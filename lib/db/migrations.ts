@@ -362,6 +362,11 @@ async function migrateToV8(db: SQLite.SQLiteDatabase) {
   await addColumnIfMissing(db, 'learn_settings', 'srs_day_step_on', 'TEXT');
 }
 
+// v9: pcic_cards.return_at, the "again" return time of a missed card, written together with the grade (empty = none).
+async function migrateToV9(db: SQLite.SQLiteDatabase) {
+  await addColumnIfMissing(db, 'pcic_cards', 'return_at', 'INTEGER');
+}
+
 export interface Migration {
   version: number;
   up: (db: SQLite.SQLiteDatabase) => Promise<void>;
@@ -376,6 +381,7 @@ export const MIGRATIONS: readonly Migration[] = [
   { version: 6, up: migrateToV6 },
   { version: 7, up: migrateToV7 },
   { version: 8, up: migrateToV8 },
+  { version: 9, up: migrateToV9 },
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version;

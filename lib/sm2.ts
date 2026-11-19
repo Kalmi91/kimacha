@@ -22,6 +22,8 @@ export interface Sm2Card {
   halfSteps?: number;
   // practice-tab streak of wrong typed answers (2 in a row = 1 step back); undefined = 0
   wrongStreak?: number;
+  // Learn-round "again" return time (ms, Date.now()-based); written with the grade so a restart can still hold the card back
+  returnAt?: number;
 }
 
 // one correct answer is enough to graduate (the earlier 2 steps

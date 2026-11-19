@@ -24,6 +24,7 @@ const rowToPcicCard = (r: any): Sm2Card => ({
   known: !!r.known,
   halfSteps: r.half_steps ?? 0,
   wrongStreak: r.wrong_streak ?? 0,
+  ...(r.return_at != null ? { returnAt: r.return_at } : null),
 });
 
 // The SQL half of the DB: every statement runs here, the rules are in lib/db/core.ts.
@@ -188,14 +189,15 @@ class SqliteStore implements DbStore {
   async writePcicCard(pair: string, card: Sm2Card) {
     const db = await this.connect();
     await db.runAsync(
-      `INSERT INTO pcic_cards (pair, item_id, state, step, ease, interval, reps, lapses, due, last_review, introduced_at, known, half_steps, wrong_streak)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO pcic_cards (pair, item_id, state, step, ease, interval, reps, lapses, due, last_review, introduced_at, known, half_steps, wrong_streak, return_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(pair, item_id) DO UPDATE SET
          state = excluded.state, step = excluded.step, ease = excluded.ease,
          interval = excluded.interval, reps = excluded.reps, lapses = excluded.lapses,
          due = excluded.due, last_review = excluded.last_review, introduced_at = excluded.introduced_at,
-         known = excluded.known, half_steps = excluded.half_steps, wrong_streak = excluded.wrong_streak`,
-      [pair, card.itemId, card.state, card.step, card.ease, card.interval, card.reps, card.lapses, card.due, card.lastReview, card.introducedAt, card.known ? 1 : 0, card.halfSteps ?? 0, card.wrongStreak ?? 0]
+         known = excluded.known, half_steps = excluded.half_steps, wrong_streak = excluded.wrong_streak,
+         return_at = excluded.return_at`,
+      [pair, card.itemId, card.state, card.step, card.ease, card.interval, card.reps, card.lapses, card.due, card.lastReview, card.introducedAt, card.known ? 1 : 0, card.halfSteps ?? 0, card.wrongStreak ?? 0, card.returnAt ?? null]
     );
   }
 
@@ -273,6 +275,8 @@ class SqliteStore implements DbStore {
     for (const table of BACKUP_TABLES) {
       tables[table] = await db.getAllAsync(`SELECT * FROM ${table}`);
     }
+    // return_at is a same-day session timer, not progress: left out so a backup stays loadable by an older build
+    tables.pcic_cards = tables.pcic_cards.map(({ return_at: _returnAt, ...row }: any) => row);
     return tables;
   }
 

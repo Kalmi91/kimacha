@@ -421,7 +421,7 @@ describe('the native SQLiteDB on the migrated file (backup round trip, XP, PCIC 
     const columns = sql.match(/INSERT INTO pcic_cards \(([^)]*)\)/)![1].split(',').length;
     const placeholders = (sql.match(/VALUES \(([^)]*)\)/)![1].match(/\?/g) ?? []).length;
     const values = (call[1] as unknown[]).length;
-    expect([columns, placeholders, values]).toEqual([14, 14, 14]);
+    expect([columns, placeholders, values]).toEqual([15, 15, 15]);
     expect(await getDb().getPcicCard('o9')).toMatchObject(card);
     // updating the same card goes through the ON CONFLICT branch with the same values
     await getDb().upsertPcicCard({ ...card, reps: 5, halfSteps: 0, wrongStreak: 0 });
