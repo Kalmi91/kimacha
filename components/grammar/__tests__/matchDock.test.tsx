@@ -2,6 +2,7 @@
 // tone next after it, the default Next label), a solved matching pair is drawn with the success colour, and the form
 // item's Check is gone while its table is open.
 
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 
@@ -22,8 +23,12 @@ jest.mock('@/lib/ThemeContext', () => ({
 }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
+const hostPad = { current: 0 };
 function Host({ children }: { children: React.ReactNode }) {
   const dock = useDockSlot(Colors.light);
+  useEffect(() => {
+    hostPad.current = dock.value.padBottom;
+  });
   return (
     <View style={{ flex: 1 }}>
       <DockSlotProvider host={dock}>
@@ -200,6 +205,22 @@ describe.each([
     fireEvent.press(screen.getAllByTestId('grammar-option')[0]);
     expect(within(screen.getByTestId('item-root')).queryByTestId('grammar-next')).toBeNull();
     expect(within(screen.getByTestId('learn-dock')).queryByText(NEXT)).toBeTruthy();
+    view.unmount();
+  });
+
+  it('T5 choice item (GrammarDrill): the scroller reserves the dock room under the last line', async () => {
+    const view = render(
+      <Host>
+        <GrammarDrill topic={CHOICE_TOPIC} learnedLang="es" contentLang="en" onFinish={jest.fn()} kinds={['choice']} />
+      </Host>
+    );
+    await act(async () => {});
+    fireEvent.press(screen.getAllByTestId('grammar-option')[0]);
+    const spacers = view.UNSAFE_root.findAll(
+      (n) => String(n.type) === 'View' && !n.props.testID && StyleSheet.flatten(n.props.style)?.height === hostPad.current && n.props.children == null
+    );
+    expect(hostPad.current).toBeGreaterThan(0);
+    expect(spacers.length).toBeGreaterThan(0);
     view.unmount();
   });
 });

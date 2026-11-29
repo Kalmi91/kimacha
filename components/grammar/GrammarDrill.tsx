@@ -482,7 +482,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
           </>
         ) : null}
         {answered ? (
-          <DockedNext onPress={next} inline={<BrutalInkButton g={g} testID="grammar-next" label={s.grammar.nextArrow} onPress={next} />} />
+          <DockedNext onPress={next} spacer inline={<BrutalInkButton g={g} testID="grammar-next" label={s.grammar.nextArrow} onPress={next} />} />
         ) : null}
         {answered ? footer : null}
       </ScrollView>
