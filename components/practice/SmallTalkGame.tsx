@@ -7,7 +7,7 @@ import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Th
 import { Card } from '@/components/grammar/Brutal';
 import { themedEdgeStyle, themedInputStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, type GameDock } from '@/components/practice/GameFrame';
-import ResultBadge from '@/components/ResultBadge';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -281,10 +281,15 @@ export default function SmallTalkGame() {
             </Card>
 
             {state.done && state.right !== null && (
-              <View style={styles.feedback}>
-                <ResultBadge testID="smalltalk-result" correct={state.right} label={state.right ? s.card.correct : s.card.wrong} align="center" />
+              <AnswerFeedbackBox
+                correct={state.right}
+                testID="smalltalk-feedback"
+                badgeTestID="smalltalk-result"
+                badgeLabel={state.right ? s.card.correct : s.card.wrong}
+                style={styles.feedback}
+              >
                 {heard !== null && <Text testID="smalltalk-heard" style={[styles.meaning, { color: colors.textMuted }]}>{sx.heard(heard)}</Text>}
-              </View>
+              </AnswerFeedbackBox>
             )}
             {picked && (
               <Card {...card}>
@@ -398,7 +403,7 @@ const styles = StyleSheet.create({
   link: { minHeight: tapTarget, justifyContent: 'center', alignItems: 'center' },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   input: { borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: fontSize.md },
-  feedback: { alignItems: 'center', gap: spacing.sm },
+  feedback: { alignItems: 'center' },
   summary: { alignItems: 'center', gap: spacing.md },
   doneTitle: { fontSize: fontSize.xxl, fontWeight: fontWeight.bold, textAlign: 'center' },
   score: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },

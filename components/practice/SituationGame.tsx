@@ -7,7 +7,7 @@ import { fontSize, fontWeight, motion, radius, spacing, tapTarget } from '@/cons
 import { Card } from '@/components/grammar/Brutal';
 import { themedEdgeStyle, themedInputStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, type GameDock } from '@/components/practice/GameFrame';
-import ResultBadge from '@/components/ResultBadge';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import { findPcicItem, type PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -361,8 +361,13 @@ export default function SituationGame() {
               <Text testID="situations-model" style={[styles.model, { color: colors.success }]}>{sx.model(line.answers[0])}</Text>
             )}
             {heard && (
-              <View style={styles.feedback}>
-                <ResultBadge testID="situations-result" correct={heard.match.right} label={heard.match.right ? s.card.correct : s.card.wrong} align="center" />
+              <AnswerFeedbackBox
+                correct={heard.match.right}
+                testID="situations-feedback"
+                badgeTestID="situations-result"
+                badgeLabel={heard.match.right ? s.card.correct : s.card.wrong}
+                style={styles.feedback}
+              >
                 <Text testID="situations-heard" style={[styles.meaning, { color: colors.textMuted }]}>{sx.heard(heard.text)}</Text>
                 {step === 'say' && (
                   <View style={styles.said}>
@@ -377,7 +382,7 @@ export default function SituationGame() {
                     ))}
                   </View>
                 )}
-              </View>
+              </AnswerFeedbackBox>
             )}
             {typing && !state.done && (
               <TextInput
@@ -459,7 +464,7 @@ const styles = StyleSheet.create({
   link: { minHeight: tapTarget, justifyContent: 'center', alignItems: 'center' },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   input: { borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: fontSize.md },
-  feedback: { alignItems: 'center', gap: spacing.sm },
+  feedback: { alignItems: 'center' },
   said: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   saidWord: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold },
   struck: { textDecorationLine: 'line-through' },

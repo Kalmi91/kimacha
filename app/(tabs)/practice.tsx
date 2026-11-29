@@ -14,7 +14,7 @@ import { themedEdgeStyle } from '@/components/grammar/Themed';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import ScreenFeedback from '@/lib/screenFeedback';
-import ResultBadge from '@/components/ResultBadge';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import LevelCounter from '@/components/practice/LevelCounter';
 import ModeChips from '@/components/practice/ModeChips';
@@ -325,10 +325,9 @@ function ReadingMode() {
           })}
         </View>
         {answered && (
-          <View style={styles.feedback}>
-            <ResultBadge correct={correct} label={correct ? s.card.correct : s.card.wrong} />
+          <AnswerFeedbackBox correct={correct} testID="practice-feedback" badgeLabel={correct ? s.card.correct : s.card.wrong} style={styles.feedback}>
             <Text testID="practice-explanation" style={[styles.explanation, { color: colors.text }]}>{explanation}</Text>
-          </View>
+          </AnswerFeedbackBox>
         )}
       </View>,
     ),

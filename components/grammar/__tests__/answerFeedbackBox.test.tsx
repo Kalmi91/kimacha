@@ -80,6 +80,16 @@ describe('AnswerFeedbackBox, caller style and padding', () => {
     expect(StyleSheet.flatten(outer?.props.style).marginTop).toBe(16);
   });
 
+  it('brutal: a caller alignSelf goes to the outer wrapper, so the box stretches in a centred card', () => {
+    mockTheme = 'brand-light';
+    render(<AnswerFeedbackBox correct testID="box" style={{ alignSelf: 'stretch', alignItems: 'center' }} />);
+    const box = screen.getByTestId('box');
+    expect(StyleSheet.flatten(box.props.style).alignItems).toBe('center');
+    let outer = box.parent;
+    while (outer && typeof outer.type !== 'string') outer = outer.parent;
+    expect(StyleSheet.flatten(outer?.props.style).alignSelf).toBe('stretch');
+  });
+
   it('classic: the caller style stays on the one box', () => {
     mockTheme = 'light';
     render(<AnswerFeedbackBox correct testID="box" style={callerStyle} />);

@@ -59,6 +59,15 @@ describe('one answer feedback box', () => {
     expect(bad).toEqual([]);
   });
 
+  // Q5 (2026-11-27): the practice games and the reading round show a result in the box too.
+  it('no file under components/practice and not app/(tabs)/practice.tsx imports ResultBadge directly', () => {
+    const IMPORT = /(?:import|export)\s[^;]*?from\s*['"][^'"]*\/ResultBadge['"]|require\(\s*['"][^'"]*\/ResultBadge['"]\s*\)/;
+    const bad = [...walk(path.join(ROOT, 'components', 'practice')), path.join(ROOT, 'app', '(tabs)', 'practice.tsx')]
+      .filter((f) => IMPORT.test(fs.readFileSync(f, 'utf8')))
+      .map((f) => path.relative(ROOT, f).split(path.sep).join('/'));
+    expect(bad).toEqual([]);
+  });
+
   it('tense-drill renders no bare ResultBadge', () => {
     expect(files.find((f) => f.rel === 'app/grammar/tense-drill.tsx')?.src.includes('<ResultBadge')).toBe(false);
   });

@@ -6,7 +6,7 @@ import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Th
 import { Card } from '@/components/grammar/Brutal';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
-import ResultBadge from '@/components/ResultBadge';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import { findPcicItem } from '@/data/pcic';
 import { t } from '@/lib/i18n';
@@ -144,12 +144,17 @@ export default function OppositesGame() {
           })}
         </View>
         {answered && (
-          <View style={styles.feedback}>
-            <ResultBadge testID="opposites-result" correct={picked === question.answer} label={picked === question.answer ? s.card.correct : s.card.wrong} align="center" />
+          <AnswerFeedbackBox
+            correct={picked === question.answer}
+            testID="opposites-feedback"
+            badgeTestID="opposites-result"
+            badgeLabel={picked === question.answer ? s.card.correct : s.card.wrong}
+            style={styles.feedback}
+          >
             {picked !== question.answer && (
               <Text testID="opposites-answer" style={[styles.answer, { color: colors.text }]}>{s.practiceTab.opposites.answer(answerText)}</Text>
             )}
-          </View>
+          </AnswerFeedbackBox>
         )}
       </View>
     </GameFrame>
@@ -167,6 +172,6 @@ const styles = StyleSheet.create({
   options: { gap: spacing.sm },
   option: { minHeight: tapTarget + spacing.md, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, justifyContent: 'center' },
   optionText: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },
-  feedback: { alignItems: 'center', gap: spacing.sm },
+  feedback: { alignItems: 'center' },
   answer: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },
 });

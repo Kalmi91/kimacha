@@ -7,7 +7,7 @@ import { Card } from '@/components/grammar/Brutal';
 import SpeakButton from '@/components/SpeakButton';
 import { themedInputStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
-import ResultBadge from '@/components/ResultBadge';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -158,11 +158,10 @@ export default function DictationGame() {
             {...answerInputProps}
           />
           {checked && (
-            <View style={styles.feedback}>
-              <ResultBadge testID="dictation-result" correct={checked.right} label={checked.right ? s.card.correct : s.card.wrong} align="center" />
+            <AnswerFeedbackBox correct={checked.right} testID="dictation-feedback" badgeTestID="dictation-result" badgeLabel={checked.right ? s.card.correct : s.card.wrong} style={styles.feedback}>
               <Text testID="dictation-answer" style={[styles.answer, { color: colors.text }]}>{word.answer}</Text>
               <Text testID="dictation-meaning" style={[styles.meaning, { color: colors.textMuted }]}>{s.practiceTab.dictation.means(word.meaning)}</Text>
-            </View>
+            </AnswerFeedbackBox>
           )}
         </Card>
       </View>
@@ -182,7 +181,7 @@ const styles = StyleSheet.create({
   link: { minHeight: tapTarget, justifyContent: 'center', paddingHorizontal: spacing.lg },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   input: { width: '100%', borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: fontSize.md },
-  feedback: { alignItems: 'center', gap: spacing.sm },
+  feedback: { alignSelf: 'stretch', alignItems: 'center' },
   answer: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, textAlign: 'center' },
   meaning: { fontSize: fontSize.md, textAlign: 'center' },
 });
