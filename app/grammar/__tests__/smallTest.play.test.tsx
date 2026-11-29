@@ -244,8 +244,8 @@ describe.each(['brand', 'classic'] as const)('grammar small test (%s palette)', 
   it('a wrong tapped (choice) answer also offers "Accept as correct"', async () => {
     await start();
     await answer(false);
-    expect(screen.getByTestId('small-test-mistyped')).toHaveTextContent('Accept as correct');
-    expect(screen.queryByText('I mistyped')).toBeNull();
+    expect(screen.getByTestId('small-test-mistyped')).toHaveTextContent('I mistyped');
+    expect(screen.queryByText('Accept as correct')).toBeNull();
   });
 
   it('a right answer has no "Accept as correct"; a wrong one without it is a miss: the same topic comes back within 5 questions', async () => {

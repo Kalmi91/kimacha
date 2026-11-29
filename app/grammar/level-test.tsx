@@ -314,16 +314,19 @@ export default function LevelTestScreen() {
         {headerFor(result.q.id)}
         {progress}
         <XpChip earned={earned} />
-        <LevelTestFeedback
-          q={result.q}
-          topicTitle={titleOf(result.topicId)}
-          ok={result.ok}
-          given={result.given}
-          onNext={() => setResult(null)}
-          onRule={() => router.push(`/grammar/${result.topicId}` as never)}
-          practiceCount={practiceTasks.length}
-          onPractice={() => setPractice({ missed: result.q, tasks: practiceTasks, topicId: result.topicId })}
-        />
+        <DockSlotProvider host={dock}>
+          <LevelTestFeedback
+            q={result.q}
+            topicTitle={titleOf(result.topicId)}
+            ok={result.ok}
+            given={result.given}
+            onNext={() => setResult(null)}
+            onRule={() => router.push(`/grammar/${result.topicId}` as never)}
+            practiceCount={practiceTasks.length}
+            onPractice={() => setPractice({ missed: result.q, tasks: practiceTasks, topicId: result.topicId })}
+          />
+        </DockSlotProvider>
+        {dock.node}
       </View>,
       doneFor(result.q.id)
     );

@@ -51,12 +51,13 @@ import { Card } from '@/components/grammar/Brutal';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ItemAnswer from '@/components/grammar/ItemAnswer';
-import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
+import LevelTestFeedback, { DockNext } from '@/components/grammar/LevelTestFeedback';
 import { ProgressBar } from '@/components/grammar/Themed';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import ExamButton from '@/components/exam/ExamButton';
 import { missOfItem, type GrammarMiss } from '@/lib/grammar/roundMiss';
 import GrammarResult from '@/components/grammar/GrammarResult';
+import MistypedButton from '@/components/grammar/MistypedButton';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -480,9 +481,6 @@ function SmallTestLevel() {
   if (!cur || !found) return waiting();
   const part = `${inMini ? 'mini:' : run.phase === 'drill' ? 'drill:' : ''}${cur.qid}`;
   const guardOpen = () => Date.now() >= tapGuardUntil.current;
-  const mistypedButton = (
-    <ExamButton testID="small-test-mistyped" secondary label={s.acceptRight} onPress={() => settle(true, true)} />
-  );
 
   // the answer is in: the level test's result card (a typed kind shows its own, then a short card for a miss)
   if (result) {
@@ -491,16 +489,18 @@ function SmallTestLevel() {
         <View style={styles.flex}>
           {headerFor(part)}
           {progress}
-          <LevelTestFeedback
-            onAccept={() => settle(true, true)}
-            acceptTestID="small-test-mistyped"
-            q={found.q}
-            topicTitle={titleOf(cur.topic)}
-            ok={result.ok}
-            given={result.given}
-            onNext={() => settle(result.ok)}
-            onRule={() => router.push(`/grammar/${cur.topic}` as never)}
-          />
+          <DockSlotProvider host={dock}>
+            <LevelTestFeedback
+              onAccept={() => settle(true, true)}
+              acceptTestID="small-test-mistyped"
+              q={found.q}
+              topicTitle={titleOf(cur.topic)}
+              ok={result.ok}
+              given={result.given}
+              onNext={() => settle(result.ok)}
+              onRule={() => router.push(`/grammar/${cur.topic}` as never)}
+            />
+          </DockSlotProvider>{dock.node}
         </View>,
       );
     }
@@ -508,17 +508,19 @@ function SmallTestLevel() {
       <View style={styles.flex}>
         {headerFor(part)}
         {progress}
+        <DockSlotProvider host={dock}>
         <ScrollView contentContainerStyle={styles.body}>
           <AnswerFeedbackBox correct={false} badgeLabel={s.missTitle} testID="small-test-miss" style={styles.brutalCard}>
             <Text style={[styles.line, { color: colors.textMuted }]}>{titleOf(cur.topic)}</Text>
             {found.item ? <ItemAnswer item={found.item} contentLang={data.contentLang as never} given={result.given} /> : result.given ? (
               <Text testID="small-test-miss-given" style={[styles.line, { color: colors.danger }]}>{`${t().levelTest.youTyped}: ${result.given}`}</Text>
             ) : null}
-            {mistypedButton}
-            <ExamButton testID="small-test-miss-next" label={s.next} onPress={() => settle(false)} />
-            <ExamButton testID="small-test-miss-lesson" secondary label={t().levelTest.openLesson} onPress={() => router.push(`/grammar/${cur.topic}` as never)} />
           </AnswerFeedbackBox>
+          <MistypedButton testID="small-test-mistyped" onPress={() => settle(true, true)} />
+          <ExamButton testID="small-test-miss-lesson" secondary label={t().levelTest.openLesson} onPress={() => router.push(`/grammar/${cur.topic}` as never)} />
+          <DockNext testID="small-test-miss-next" onPress={() => settle(false)} />
         </ScrollView>
+        </DockSlotProvider>{dock.node}
       </View>,
     );
   }
