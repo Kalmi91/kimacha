@@ -6,7 +6,7 @@ import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Th
 import { Card } from '@/components/grammar/Brutal';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
-import ResultBadge from '@/components/ResultBadge';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
@@ -221,8 +221,13 @@ export default function ScrambleGame() {
             </Pressable>
           )}
           {state.finished && (
-            <View style={styles.feedback}>
-              {state.finished === 'clean' && <ResultBadge testID="scramble-result" correct label={s.card.correct} align="center" />}
+            <AnswerFeedbackBox
+              correct={state.finished === 'clean'}
+              testID="scramble-feedback"
+              badgeTestID={state.finished === 'clean' ? 'scramble-result' : undefined}
+              badgeLabel={state.finished === 'clean' ? s.card.correct : s.card.wrong}
+              style={styles.feedback}
+            >
               {state.finished === 'flawed' && <Text testID="scramble-result" style={[styles.note, { color: colors.text }]}>{s.practiceTab.scramble.noHalf(state.mistakes)}</Text>}
               {state.finished === 'skipped' && <Text testID="scramble-result" style={[styles.note, { color: colors.text }]}>{s.practiceTab.scramble.solution}</Text>}
               <SpeakButton
@@ -232,7 +237,7 @@ export default function ScrambleGame() {
                 style={styles.speakBtn}
                 iconStyle={styles.speakIcon}
               />
-            </View>
+            </AnswerFeedbackBox>
           )}
         </Card>
       </View>
@@ -259,7 +264,7 @@ const styles = StyleSheet.create({
   mistakes: { fontSize: fontSize.sm },
   link: { minHeight: tapTarget, justifyContent: 'center', paddingHorizontal: spacing.lg },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  feedback: { alignItems: 'center', gap: spacing.sm },
+  feedback: { alignSelf: 'stretch', alignItems: 'center' },
   note: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   speakBtn: { minHeight: tapTarget, minWidth: tapTarget, alignItems: 'center', justifyContent: 'center' },
   speakIcon: { fontSize: fontSize.xl },
