@@ -8,7 +8,8 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
 
 // Brutal skin: a margin on the front box would push it down inside the shadow's wrapper, so the margins go to the wrapper.
-const MARGIN_KEYS = ['margin', 'marginTop', 'marginBottom', 'marginLeft', 'marginRight', 'marginVertical', 'marginHorizontal', 'marginStart', 'marginEnd'];
+// alignSelf too: the wrapper is the child of the caller's layout, so only there can it stretch the box in a centred card.
+const MARGIN_KEYS = ['margin', 'marginTop', 'marginBottom', 'marginLeft', 'marginRight', 'marginVertical', 'marginHorizontal', 'marginStart', 'marginEnd', 'alignSelf'];
 function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: ViewStyle } {
   const outer: Record<string, unknown> = {};
   const inner: Record<string, unknown> = {};
