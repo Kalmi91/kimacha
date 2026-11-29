@@ -106,10 +106,6 @@
     }
   },
   "check-label": {
-    "app/grammar/form-check/[topic].tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "app/mistakes/deck.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
@@ -218,15 +214,7 @@
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
-    "app/grammar/form-check/[topic].tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "app/grammar/random.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "app/grammar/small-test.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },

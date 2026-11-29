@@ -9,7 +9,8 @@ import CardShell from '@/components/learn/CardShell';
 import ExamButton from '@/components/exam/ExamButton';
 import { BackButton, themedInputStyle } from '@/components/grammar/Themed';
 import { softTitleStyle } from '@/components/grammar/Brutal';
-import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import MistypedButton from '@/components/grammar/MistypedButton';
+import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { useTheme } from '@/lib/ThemeContext';
@@ -57,6 +58,7 @@ export default function FormCheckScreen() {
   const [sequence, setSequence] = useState(0);
   const inputRef = useRef<TextInput>(null);
   const { dockLift } = useDockLift();
+  const [dockH, setDockH] = useState(DOCK_RESERVE);
   const webKeyboardOpen = useWebKeyboardOpen();
 
   const load = useCallback(async () => {
@@ -156,7 +158,7 @@ export default function FormCheckScreen() {
       <Text testID="formcheck-progress" style={[styles.progress, { color: colors.tabIconDefault }]}>
         {state.phase === 'check' ? `${state.index + 1}/${cells.length}` : `${state.done.length}/${state.wrong.length}`}
       </Text>
-      <ScrollView style={styles.scroll} contentContainerStyle={[styles.cardBody, { paddingBottom: FAB_CLEARANCE + dockLift }]} keyboardShouldPersistTaps="handled" keyboardDismissMode={keyboardDismissOnDrag()}>
+      <ScrollView style={styles.scroll} contentContainerStyle={[styles.cardBody, { paddingBottom: FAB_CLEARANCE + dockH + dockLift }]} keyboardShouldPersistTaps="handled" keyboardDismissMode={keyboardDismissOnDrag()}>
         <CardShell compact colors={colors} onPress={dismissKeyboardOnTap}>
           <FitText variant="word" base={32} maxLines={3} reserve={100} style={[styles.prompt, { color: colors.text }]}>{`${current.verb} · ${current.person}`}</FitText>
           <TextInput
@@ -178,11 +180,16 @@ export default function FormCheckScreen() {
             </Text>
           ) : null}
         </CardShell>
-        <View style={styles.buttonRow}>
-          {state.result && !state.result.correct ? <View style={styles.secondary}><ExamButton testID="grammar-mistyped" secondary label={s.smallTest.acceptRight} onPress={() => advance(true)} /></View> : null}
-          <View style={styles.primary}><ExamButton testID="formcheck-check" accent label={state.result ? `${s.grammar.next} →` : `✓ ${s.card.check}`} onPress={state.result ? () => advance() : handleCheck} /></View>
-        </View>
+        {state.result && !state.result.correct ? <View style={styles.mistyped}><MistypedButton onPress={() => advance(true)} /></View> : null}
       </ScrollView>
+      <DockedAction
+        testID="formcheck-check"
+        tone={state.result ? 'next' : 'check'}
+        onPress={state.result ? () => advance() : handleCheck}
+        bottom={dockLift}
+        colors={colors}
+        onHeight={setDockH}
+      />
       {feedback}
     </KeyboardAvoidingView>
   );
@@ -199,9 +206,7 @@ const styles = StyleSheet.create({
   prompt: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginBottom: 12 },
   input: { borderWidth: 1, borderRadius: 12, padding: 14, fontSize: 22, textAlign: 'center' },
   result: { fontSize: 18, textAlign: 'center', marginTop: 14 },
-  buttonRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
-  primary: { flex: 1 },
-  secondary: { flex: 1 },
+  mistyped: { marginTop: 12 },
   endBody: { gap: 16, paddingBottom: 40 },
   score: { fontSize: 24, textAlign: 'center', marginVertical: 16 },
   missing: { fontSize: 17 },

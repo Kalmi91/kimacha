@@ -11,7 +11,9 @@ import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
 import ExamButton from '@/components/exam/ExamButton';
+import MistypedButton from '@/components/grammar/MistypedButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { useDockedAction } from '@/components/learn/DockSlot';
 
 // The card after EVERY answer in the level test (FB571, FB578-580, FB588, FB589): the test no longer moves on by itself.
 // Right: a green badge, the filled sentence with the right word in green, its translation, "Why not the others?" in place.
@@ -40,7 +42,7 @@ export default function LevelTestFeedback({
   /** The test's wrong-answer card: "Practice this · N" below Next (the Practice run itself passes none). */
   practiceCount?: number;
   onPractice?: () => void;
-  /** "Accept as correct" above Next after a wrong answer: the learner owns up to a typo, the answer counts as right. */
+  /** "I mistyped" under the answer box after a wrong answer: the learner owns up to a typo, the answer counts as right. */
   onAccept?: () => void;
   acceptTestID?: string;
 }) {
@@ -50,6 +52,8 @@ export default function LevelTestFeedback({
   const s = t().randomRound;
   const l = t().levelTest;
   const [whyNotOpen, setWhyNotOpen] = useState(false);
+  // Next goes on the screen's docked bar (tone next, the default label); without a dock host it stays in the footer
+  const { docked, padBottom } = useDockedAction({ tone: 'next', testID: 'level-test-next', onPress: onNext });
   const d = q.detail;
   const card = q.view.card;
   const marks = card === 'type' || card === 'tiles';
@@ -94,11 +98,11 @@ export default function LevelTestFeedback({
 
   return (
     <View style={styles.flex}>
-      <ScrollView testID="level-test-scroll" persistentScrollbar contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+      <ScrollView testID="level-test-scroll" persistentScrollbar contentContainerStyle={[styles.body, docked && { paddingBottom: padBottom }]} keyboardShouldPersistTaps="handled">
         <Text testID="level-test-topic" style={[styles.topicTitle, { color: colors.text }]}>
           {topicTitle}
         </Text>
-        <AnswerFeedbackBox correct={ok} badgeLabel={ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
+        <AnswerFeedbackBox correct={ok} testID="level-test-feedback-box" badgeLabel={ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
           {ok && d?.filled ? (
             <Text testID="level-test-feedback-sentence" style={[styles.question, { color: colors.text }]}>
               {d.filled.before}
@@ -154,17 +158,25 @@ export default function LevelTestFeedback({
           ) : null}
           {!ok && d?.table ? <TableView table={d.table} /> : null}
         </AnswerFeedbackBox>
-      </ScrollView>
-      <View style={styles.buttons}>
-        {!ok && onAccept ? <ExamButton testID={acceptTestID} secondary label={t().smallTest.acceptRight} onPress={onAccept} /> : null}
-        <ExamButton testID="level-test-next" label={s.next} onPress={onNext} />
+        {!ok && onAccept ? <MistypedButton testID={acceptTestID} onPress={onAccept} /> : null}
         {!ok && onPractice && practiceCount > 0 ? (
           <ExamButton testID="level-test-practice" secondary label={l.practiceButton(practiceCount)} onPress={onPractice} />
         ) : null}
         <ExamButton testID="level-test-rule" secondary label={l.openLesson} onPress={onRule} />
-      </View>
+      </ScrollView>
+      {docked ? null : (
+        <View style={styles.buttons}>
+          <ExamButton testID="level-test-next" label={s.next} onPress={onNext} />
+        </View>
+      )}
     </View>
   );
+}
+
+// A page without the feedback card (the small test's miss page) docks its Next the same way; the spacer keeps the scroller's end clear of the bar.
+export function DockNext({ testID, onPress }: { testID: string; onPress: () => void }) {
+  const { padBottom } = useDockedAction({ tone: 'next', testID, onPress });
+  return <View style={{ height: padBottom }} />;
 }
 
 export function TableView({

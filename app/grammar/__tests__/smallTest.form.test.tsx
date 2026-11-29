@@ -107,7 +107,7 @@ describe('grammar small test: the typed form question (FB729, FB730)', () => {
     fireEvent.changeText(screen.getByTestId('exam-input'), 'zzz');
     await press('exam-check');
     expect(has('small-test-mistyped')).toBe(true);
-    expect(screen.getByTestId('small-test-mistyped')).toHaveTextContent('Accept as correct');
+    expect(screen.getByTestId('small-test-mistyped')).toHaveTextContent('I mistyped');
     await press('small-test-mistyped');
     const st = await loadSmallState(getDb(), 'en→es', 'A1');
     expect(st.run!.answers[0]).toMatchObject({ ok: true, mistyped: true, type: 'form' });
