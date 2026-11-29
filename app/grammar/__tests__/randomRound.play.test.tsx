@@ -355,7 +355,9 @@ describe.each(['brand', 'classic'] as const)('random grammar round (%s palette)'
       const { topic, q } = await answer(i !== 0, true);
       // only the explanation card: no "Not quite!" reveal and no Next of the exam card on top of it
       expect(screen.queryByTestId('exam-next')).toBeNull();
-      expect(screen.queryAllByText('Not quite').length).toBeLessThanOrEqual(1); // the explanation box's own badge, no exam reveal
+      // exactly one result label (the explanation box's own badge, no exam reveal), and it is the right one
+      expect(screen.queryAllByText(/(^|\s)Not quite$/)).toHaveLength(i === 0 ? 1 : 0);
+      expect(screen.queryAllByText(/(^|\s)Correct$/)).toHaveLength(i === 0 ? 0 : 1);
       expect(text('random-counter')).toBe(`Practice ${i + 1}/8`);
       expect(text('random-feedback-question')).toBe(q.review.question);
       expect(text('random-feedback-answer')).toBe(q.review.answer);
