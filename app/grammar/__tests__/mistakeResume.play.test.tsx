@@ -60,7 +60,7 @@ async function progress() {
 }
 
 async function leaveAndReload(view: ReturnType<typeof render>) {
-  fireEvent.press(screen.getByText('←'));
+  fireEvent.press(screen.getByText('✕'));
   await flush();
   view.unmount();
   await flush();

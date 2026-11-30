@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -17,7 +17,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { Card } from '@/components/grammar/Brutal';
-import { ProgressBar } from '@/components/grammar/Themed';
+import RoundHeader from '@/components/RoundHeader';
 import ResultBadge from '@/components/ResultBadge';
 import ScreenFeedback from '@/lib/screenFeedback';
 import ExamButton from '@/components/exam/ExamButton';
@@ -365,25 +365,29 @@ export default function ExamScreen() {
     );
   }
 
-  const pct = exam.length > 0 ? (index / exam.length) * 100 : 0;
   return shell(
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View style={styles.header}>
-        <Pressable testID="exam-close" accessibilityRole="button" accessibilityLabel={s.exam.leaveTitle} hitSlop={12} onPress={() => setLeaving(true)}>
-          <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-        </Pressable>
-        <Text testID="exam-counter" style={[styles.counter, { color: colors.textMuted }]}>
-          {s.exam.question(index + 1, exam.length)}
-        </Text>
-        <View style={styles.closeSpacer} />
-      </View>
-      <ProgressBar testID="exam-progress" pct={pct} brutalStyle={styles.brutalProgress} trackStyle={styles.track} trackColor={colors.border} fillStyle={styles.fill} fillColor={colors.tint} />
+      <RoundHeader
+        onExit={() => setLeaving(true)}
+        exitTestID="exam-close"
+        exitLabel={s.exam.leaveTitle}
+        progress={{ done: index, total: exam.length }}
+        progressTestID="exam-progress"
+        center={
+          <Text testID="exam-counter" style={[styles.counter, { color: colors.textMuted }]}>
+            {s.exam.question(index + 1, exam.length)}
+          </Text>
+        }
+        level={level}
+        languagePair={pair}
+        currentCard={exam[index] ? `exam:${level}:q${index + 1}:${exam[index].kind}` : undefined}
+      />
       <DockSlotProvider host={dock}>
         {source && exam[index] && <ExamItemView key={index} item={exam[index]} source={source} onDone={answered} />}
       </DockSlotProvider>
       {dock.node}
     </KeyboardAvoidingView>,
-    exam[index] ? `q${index + 1}:${exam[index].kind}` : undefined,
+    undefined,
     dock.bottomOffset,
   );
 }

@@ -178,11 +178,11 @@ const ROWS: Row[] = [
     steps: [{ has: ['tabledeck-back', 'tabledeck-segments'] }],
   },
   {
-    name: 'Table drill, classic palette: the current header: no box, no SegmentBar',
+    name: 'Table drill, classic palette: the round header has the ✕ and the bar',
     palette: 'classic',
     ui: <TableDeckScreen />,
     setup: grammarState,
-    steps: [{ lacks: ['tabledeck-back', 'tabledeck-segments'] }],
+    steps: [{ has: ['tabledeck-back', 'tabledeck-segments'] }],
   },
   {
     name: 'Lesson page, brand palette: the back box, the filled start button and the table are present, the button uses the a color',

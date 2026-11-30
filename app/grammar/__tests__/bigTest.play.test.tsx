@@ -116,7 +116,7 @@ describe.each(['brand', 'classic'] as const)('grammar Big test (%s palette)', (p
     expect(text('big-test-header')).toBe('Question 1');
     expect(currentLevel()).toBe('A1');
     for (const l of BIG_TEST_LEVELS) expect(has(`big-test-step-${l}`)).toBe(true);
-    expect(screen.queryByText(/\d+\s*\/\s*\d+/)).toBeNull();
+    expect(text('big-test-header')).not.toMatch(/\d+\s*\/\s*\d+/);
     expect(has('big-test-progress')).toBe(true);
     expect(progress()).toBe(0);
     expect(['Fill the gap', 'Which statement is correct?', 'Which is the most formal?']).toContain(text('big-test-instruction'));

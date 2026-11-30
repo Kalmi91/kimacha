@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, themedInputStyle, BackButton, ActionButton } from '@/components/grammar/Themed';
+import { TitleText, themedInputStyle, CloseButton, ActionButton } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -132,7 +132,7 @@ export default function MistakesDeckScreen() {
 
   const header = (
     <View style={[styles.header, brutalHeaderRowStyle(g)]}>
-      <BackButton testID="mistakes-deck-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
+      <CloseButton testID="mistakes-deck-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
       <TitleText variant="title" style={[styles.title, { color: colors.text }]} numberOfLines={1}>
         {s.mistakes.title}
       </TitleText>

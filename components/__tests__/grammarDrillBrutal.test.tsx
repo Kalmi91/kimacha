@@ -192,7 +192,7 @@ describe('GrammarDrill, neo-brutalist', () => {
     view.unmount();
   });
 
-  it('with the classic palette the current drill shows (no segmented bar)', async () => {
+  it('with the classic palette the current drill shows the same round header (bar included)', async () => {
     await getDb().setGrammarPalette('classic');
     const view = render(
       <ThemeProvider>
@@ -201,7 +201,7 @@ describe('GrammarDrill, neo-brutalist', () => {
     );
     await flush();
     await flush();
-    expect(screen.queryByTestId('grammar-drill-segments')).toBeNull();
+    expect(screen.queryByTestId('grammar-drill-segments')).toBeTruthy();
     expect(screen.queryByTestId('grammar-drill-progress')).toBeTruthy();
     view.unmount();
   });

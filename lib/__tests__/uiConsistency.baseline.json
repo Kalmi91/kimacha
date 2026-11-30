@@ -160,53 +160,9 @@
     }
   },
   "exit-glyph": {
-    "app/exam.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "app/grammar/big-test.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "app/grammar/exam-round.tsx": {
-      "count": 2,
-      "reason": "decision pending: one exit button"
-    },
-    "app/grammar/level-test.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "app/grammar/random.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "app/grammar/small-test.tsx": {
-      "count": 3,
-      "reason": "decision pending: one exit button"
-    },
-    "app/mock-exam.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "app/placement.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "components/grammar/GrammarDrill.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
     "components/grammar/LessonSearch.tsx": {
       "count": 1,
       "reason": "the ✕ clears the search, it is not an exit"
-    },
-    "components/grammar/LessonTest.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
-    },
-    "components/grammar/LevelPractice.tsx": {
-      "count": 1,
-      "reason": "decision pending: one exit button"
     }
   },
   "next-label": {

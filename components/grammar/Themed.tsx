@@ -1,7 +1,7 @@
 import { Pressable, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { Text, type KTextProps } from '@/components/KText';
 
-import { BrutalBackButton, BrutalButton, ContinuousBar, SegmentBar, Sticker, brutalInputStyle, segmentsFilled, softTitleStyle, type BrutalFill } from '@/components/grammar/Brutal';
+import { BrutalBackButton, BrutalBox, BrutalButton, ContinuousBar, SegmentBar, Sticker, brutalInputStyle, segmentsFilled, softTitleStyle, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 
@@ -79,6 +79,44 @@ export function BackButton({
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={t().a11y.back} onPress={onPress} hitSlop={12} style={pressStyle}>
       <Text style={arrowStyle}>←</Text>
+    </Pressable>
+  );
+}
+
+const CLOSE_BOX: ViewStyle = { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' };
+const CLOSE_GLYPH: TextStyle = { fontSize: 16, fontWeight: '500' };
+
+// The ✕ that leaves a round (the sibling of BackButton, which is for pages): a BrutalBox on the brutalist
+// palette, a plain glyph on classic. Props as BackButton, `label` overrides the accessibility label.
+// The testID goes on both looks.
+export function CloseButton({
+  onPress,
+  testID,
+  label,
+  wrapStyle,
+  pressStyle,
+  arrowStyle,
+}: {
+  onPress: () => void;
+  testID?: string;
+  label?: string;
+  wrapStyle?: StyleProp<ViewStyle>;
+  pressStyle?: StyleProp<ViewStyle>;
+  arrowStyle?: StyleProp<TextStyle>;
+}) {
+  const g = useGrammarColors();
+  const a11y = label ?? t().a11y.close;
+  if (g.brutal) {
+    const box = (
+      <BrutalBox testID={testID} accessibilityLabel={a11y} onPress={onPress} offset={2} boxStyle={CLOSE_BOX}>
+        <Text style={[CLOSE_GLYPH, { color: g.ink }]}>✕</Text>
+      </BrutalBox>
+    );
+    return wrapStyle ? <View style={wrapStyle}>{box}</View> : box;
+  }
+  return (
+    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={a11y} onPress={onPress} hitSlop={12} style={pressStyle}>
+      <Text style={[{ color: g.ink }, arrowStyle]}>✕</Text>
     </Pressable>
   );
 }

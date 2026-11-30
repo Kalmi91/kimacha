@@ -32,7 +32,8 @@ import { useGrammarRoundProgress } from '@/lib/grammar/useGrammarRoundProgress';
 import { buildGlossMap } from '@/lib/games/gloss';
 import { hashString } from '@/lib/shuffle';
 import GlossText from '@/components/games/GlossText';
-import { BrutalBox, SegmentBar, Sticker, segmentsFilled, textOnFill, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
+import RoundHeader from '@/components/RoundHeader';
+import { BrutalBox, Sticker, textOnFill, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
@@ -72,6 +73,8 @@ interface Props {
   onRoundStats?: (stats: RoundStats) => void;
   /** the X closing the brutalist header (same as the lesson page's ← button: back to the lesson). */
   onClose?: () => void;
+  /** the 💬 button of the round header: level, language pair and the card id (the screen knows the item). */
+  feedback?: { level: string; languagePair: string; currentCard: string };
   /**
    * resumes an unfinished round: same seed and item list, from where it
    * stopped. If the item list no longer matches (the lesson changed), the
@@ -144,7 +147,7 @@ function findFormTable(topic: GrammarTopicData, tableId: string): Extract<Lesson
   return topic.body.find((b): b is Extract<LessonBlock, { kind: 'table' }> => b.kind === 'table' && b.id === tableId);
 }
 
-export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish, footer, kinds = CHOICE_ONLY, transformSeen, onItemChange, onAnswer, onRoundStats, onClose, resume, onProgress }: Props) {
+export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish, footer, kinds = CHOICE_ONLY, transformSeen, onItemChange, onAnswer, onRoundStats, onClose, feedback, resume, onProgress }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -251,30 +254,30 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
 
   // neo-brutalist header: segmented progress + combo sticker (b).
   const progressText = s.games.grammarChoice.progress(index + 1, round.length);
+  const roundHeader = (
+    <RoundHeader
+      onExit={onClose}
+      exitTestID="grammar-back"
+      progress={{ done: index, total: round.length }}
+      progressTestID="grammar-drill-segments"
+      center={g.brutal && combo >= 2 ? <Sticker testID="grammar-combo" label={s.grammar.comboLabel(combo)} fill="b" rotate={5} /> : undefined}
+      {...feedback}
+    />
+  );
   const header = g.brutal ? (
     <View style={styles.brutalHead}>
-      <View style={styles.brutalHeadRow}>
-        {onClose ? (
-          <BrutalBox testID="grammar-back" accessibilityLabel={s.a11y.close} offset={2} boxStyle={styles.brutalClose} onPress={onClose}>
-            <Text style={[styles.brutalCloseText, { color: g.ink }]}>✕</Text>
-          </BrutalBox>
-        ) : null}
-        <SegmentBar
-          testID="grammar-drill-segments"
-          segments={Math.min(8, Math.max(5, round.length))}
-          filled={segmentsFilled((index / round.length) * 100, Math.min(8, Math.max(5, round.length)))}
-          style={styles.brutalSegments}
-        />
-        {combo >= 2 ? <Sticker testID="grammar-combo" label={s.grammar.comboLabel(combo)} fill="b" rotate={5} /> : null}
-      </View>
+      {roundHeader}
       <Text testID="grammar-drill-progress" style={[styles.brutalProgress, { color: g.mu }, softTitleStyle(g)]}>
         {progressText}
       </Text>
     </View>
   ) : (
-    <Text testID="grammar-drill-progress" style={[styles.progress, { color: colors.tabIconDefault }]}>
-      {progressText}
-    </Text>
+    <>
+      {roundHeader}
+      <Text testID="grammar-drill-progress" style={[styles.progress, { color: colors.tabIconDefault }]}>
+        {progressText}
+      </Text>
+    </>
   );
 
   if (!isChoiceRoundItem(roundItem)) {
@@ -491,9 +494,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
 
   return (
     <ScrollView testID="grammar-drill-scroll" style={{ backgroundColor: colors.background }} contentContainerStyle={[styles.body, themedDockPad(g)]} keyboardShouldPersistTaps="handled">
-      <Text testID="grammar-drill-progress" style={[styles.progress, { color: colors.tabIconDefault }]}>
-        {s.games.grammarChoice.progress(index + 1, round.length)}
-      </Text>
+      {header}
       {badgeTense ? <TenseBadge tense={badgeTense} colors={colors} /> : null}
 
       {marking ? (

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import XpChip from '@/components/XpChip';
+import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
@@ -19,7 +19,6 @@ import {
 import { useTheme } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
 import { Card } from '@/components/grammar/Brutal';
-import { ProgressBar } from '@/components/grammar/Themed';
 import ResultBadge from '@/components/ResultBadge';
 import ExamButton from '@/components/exam/ExamButton';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
@@ -99,7 +98,7 @@ export default function LessonTest({
   const questions = dealt.questions;
   const [index, setIndex] = useState(0);
   // the XP the last right answer gave (FB591); the chip fades it
-  const [earned, setEarned] = useState(0);
+  const [, setEarned] = useState(0);
   const [answers, setAnswers] = useState<Answered[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
 
@@ -203,20 +202,23 @@ export default function LessonTest({
     return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
   }
 
-  const pct = questions.length > 0 ? (index / questions.length) * 100 : 0;
   return shell(
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View style={styles.header}>
-        <Pressable testID="lesson-test-close" accessibilityRole="button" accessibilityLabel={s.lessonTest.leaveTitle} hitSlop={12} onPress={() => setPhase('leaving')}>
-          <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-        </Pressable>
-        <Text testID="lesson-test-counter" style={[styles.counter, { color: colors.textMuted }]}>
-          {s.exam.question(index + 1, questions.length)}
-        </Text>
-        <View style={styles.closeSpacer} />
-      </View>
-      <XpChip earned={earned} />
-      <ProgressBar testID="lesson-test-progress" pct={pct} brutalStyle={styles.brutalProgress} trackStyle={styles.track} trackColor={colors.border} fillStyle={styles.fill} fillColor={colors.tint} />
+      <RoundHeader
+        onExit={() => setPhase('leaving')}
+        exitTestID="lesson-test-close"
+        exitLabel={s.lessonTest.leaveTitle}
+        progress={{ done: index, total: questions.length }}
+        progressTestID="lesson-test-progress"
+        center={
+          <Text testID="lesson-test-counter" style={[styles.counter, { color: colors.textMuted }]}>
+            {s.exam.question(index + 1, questions.length)}
+          </Text>
+        }
+        level={level}
+        languagePair={`${contentLang}→${learnedLang}`}
+        currentCard={`grammar:${topicId}:lessontest:q${index + 1}:${questions[index]?.id ?? ''}`}
+      />
       <DockSlotProvider host={dock}>
         {questions[index] && (
           <TestQuestionView key={`${topicId}:${index}:${questions[index].id}`} q={questions[index]} learnedLang={learnedLang} strictAccents={strictAccents} onDone={answered} />
@@ -224,7 +226,7 @@ export default function LessonTest({
       </DockSlotProvider>
       {dock.node}
     </KeyboardAvoidingView>,
-    `q${index + 1}:${questions[index]?.id ?? ''}`,
+    undefined,
     dock.bottomOffset
   );
 }

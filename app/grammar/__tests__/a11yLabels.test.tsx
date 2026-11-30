@@ -69,7 +69,7 @@ describe('a11y: grammar lesson page and table practice', () => {
       await getDb().setGrammarPalette(palette);
       const view = render(<ThemeProvider><TableDeckScreen /></ThemeProvider>);
       await flush();
-      const back = view.getByLabelText('Back');
+      const back = view.getByLabelText('Close');
       expect(back.props.accessibilityRole).toBe('button');
       fireEvent.press(back);
       expect(mockBack).toHaveBeenCalledTimes(1);

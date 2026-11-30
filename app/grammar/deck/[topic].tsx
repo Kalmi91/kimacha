@@ -10,7 +10,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { softTitleStyle } from '@/components/grammar/Brutal';
 import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
-import { themedInputStyle, themedEdgeStyle, BackButton, ProgressBar, ActionButton } from '@/components/grammar/Themed';
+import { themedInputStyle, themedEdgeStyle, ActionButton } from '@/components/grammar/Themed';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
@@ -36,7 +36,7 @@ import {
   wordCellsForLesson,
   type DeckState,
 } from '@/lib/grammar/tableDeck';
-import ScreenFeedback from '@/lib/screenFeedback';
+import RoundHeader from '@/components/RoundHeader';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
@@ -45,8 +45,6 @@ import CardShell from '@/components/learn/CardShell';
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
-import { DAILY_XP_GOAL } from '@/lib/dailyXp';
-import { useXpToday } from '@/lib/useXpToday';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 
@@ -86,7 +84,6 @@ export default function TableDeckScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  const xpToday = useXpToday();
   const s = t();
   const router = useRouter();
   const { persistRow } = useSessionProgress();
@@ -236,15 +233,24 @@ export default function TableDeckScreen() {
     setNow(Date.now());
   };
 
-  // one line: back, title (shrinks, then ellipsis), room for the feedback button (FB722).
-  const header = (
-    <View style={[styles.header, brutalHeaderRowStyle(g)]}>
-      <BackButton testID="tabledeck-back" onPress={() => router.back()} arrowStyle={[styles.back, { color: colors.text }]} />
-      <FitText variant="title" base={17} maxLines={1} numberOfLines={1} reserve={(g.brutal ? 90 : 60) + FEEDBACK_CORNER_CLEAR} caps={g.brutal} style={[styles.title, { color: colors.text }, g.brutal && styles.brutalTitle, softTitleStyle(g)]}>
-        {lessonTitle}
-      </FitText>
-      <View style={styles.cornerClear} />
-    </View>
+  // the round header (exit, bar, XP chip, feedback) and under it the title (shrinks, then ellipsis).
+  const headerFor = (card: string) => (
+    <>
+      <RoundHeader
+        onExit={() => router.back()}
+        exitTestID="tabledeck-back"
+        progress={items.length > 0 ? { done: doneCount(deck), total: items.length } : undefined}
+        progressTestID="tabledeck-segments"
+        level={level}
+        languagePair={deckPair}
+        currentCard={card}
+      />
+      <View style={[styles.header, brutalHeaderRowStyle(g)]}>
+        <FitText variant="title" base={17} maxLines={1} numberOfLines={1} reserve={20} caps={g.brutal} style={[styles.title, { color: colors.text }, g.brutal && styles.brutalTitle, softTitleStyle(g)]}>
+          {lessonTitle}
+        </FitText>
+      </View>
+    </>
   );
 
   if (loading) {
@@ -255,25 +261,17 @@ export default function TableDeckScreen() {
     );
   }
 
-  const pct = items.length > 0 ? (doneCount(deck) / items.length) * 100 : 0;
-
-  const progressBar = (
-    <ProgressBar testID="tabledeck-segments" pct={pct} brutalStyle={styles.brutalBar} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.successFill} />
-  );
-
-  // "2 / 130 done" left, "XP 2/50" right, under the bar (FB722).
+  // "2 / 130 done" under the header; the XP is the chip in the header.
   const metaRow = (
     <View style={styles.metaRow}>
       <Text style={[styles.metaText, { color: colors.tabIconDefault }]}>{s.tableDeck.progress(doneCount(deck), items.length)}</Text>
-      <Text style={[styles.metaText, { color: colors.tabIconDefault }]}>{s.pcic.badgeXp(xpToday, DAILY_XP_GOAL)}</Text>
     </View>
   );
 
   if (complete) {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        {header}
-        {progressBar}
+        {headerFor(`grammar:${topicId}:tabledeck`)}
         {metaRow}
         <ScrollView contentContainerStyle={styles.doneBody}>
           <Text style={styles.doneEmoji}>🎉</Text>
@@ -316,7 +314,6 @@ export default function TableDeckScreen() {
             </View>
           ) : null}
         </ScrollView>
-        <ScreenFeedback level={level} languagePair={deckPair} currentCard={`grammar:${topicId}:tabledeck`} />
       </View>
     );
   }
@@ -326,17 +323,15 @@ export default function TableDeckScreen() {
     // link / stale state).
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        {header}
-        {/* the 💬 is there on the empty deck's page too. */}
-        <ScreenFeedback level={level} languagePair={deckPair} currentCard={`grammar:${topicId}:tabledeck:empty`} />
+        {/* the 💬 is there on the empty deck's page too (in the header). */}
+        {headerFor(`grammar:${topicId}:tabledeck:empty`)}
       </View>
     );
   }
 
   return (
     <KeyboardAvoidingView style={[styles.container, { backgroundColor: colors.background }, webKeyboardOpen && WEB_TYPING_PADDING]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      {header}
-      {!webKeyboardOpen && progressBar}
+      {headerFor(`grammar:${topicId}:tabledeck:${current.id}`)}
       {metaRow}
 
       <ScrollView
@@ -421,12 +416,6 @@ export default function TableDeckScreen() {
         bottom={dockLift}
         colors={colors}
         onHeight={setDockH}
-      />
-
-      <ScreenFeedback
-        level={level}
-        languagePair={deckPair}
-        currentCard={`grammar:${topicId}:tabledeck:${current.id}`}
       />
     </KeyboardAvoidingView>
   );

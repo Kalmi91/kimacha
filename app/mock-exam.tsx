@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -19,6 +19,7 @@ import { Card } from '@/components/grammar/Brutal';
 import ExamButton from '@/components/exam/ExamButton';
 import ExamDockAction from '@/components/exam/ExamDockAction';
 import ScreenFeedback from '@/lib/screenFeedback';
+import RoundHeader from '@/components/RoundHeader';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -426,18 +427,25 @@ export default function MockExamScreen() {
     const last = taskIdx + 1 >= paper.tasks.length;
     return shell(
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={styles.header}>
-          <Pressable testID="mock-close" accessibilityRole="button" accessibilityLabel={s.leaveTitle} hitSlop={12} onPress={() => setLeaving(true)}>
-            <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-          </Pressable>
-          <Text style={[styles.paperName, { color: colors.text }]} numberOfLines={1}>
-            {paper.name}
-          </Text>
-          <Text testID="mock-clock" style={[styles.clock, { color: left <= CLOCK_WARNING_SECONDS ? colors.warning : colors.tint }]}>
-            ⏱ {formatClock(left)}
-          </Text>
-          <View style={styles.cornerClear} />
-        </View>
+        <RoundHeader
+          onExit={() => setLeaving(true)}
+          exitTestID="mock-close"
+          exitLabel={s.leaveTitle}
+          progress={{ done: taskIdx, total: paper.tasks.length }}
+          progressTestID="mock-progress"
+          center={
+            <Text testID="mock-clock" style={[styles.clock, { color: left <= CLOCK_WARNING_SECONDS ? colors.warning : colors.tint }]}>
+              ⏱ {formatClock(left)}
+            </Text>
+          }
+          xp={false}
+          level={level}
+          languagePair={pair}
+          currentCard={`mock-exam:${level}:${paper.id}:${task.id}`}
+        />
+        <Text style={[styles.paperName, { color: colors.text }]} numberOfLines={1}>
+          {paper.name}
+        </Text>
         <Text testID="mock-task-counter" style={[styles.counter, { color: colors.textMuted }]}>
           {s.taskOf(taskIdx + 1, paper.tasks.length)}
         </Text>
@@ -474,7 +482,7 @@ export default function MockExamScreen() {
         </DockSlotProvider>
         {dock.node}
       </KeyboardAvoidingView>,
-      `${paper.id}:${task.id}`,
+      undefined,
       dock.bottomOffset,
     );
   }
@@ -494,7 +502,7 @@ const styles = StyleSheet.create({
   note: { fontSize: fontSize.sm, textAlign: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, paddingHorizontal: spacing.lg },
   close: { fontSize: fontSize.xl, fontWeight: fontWeight.bold },
-  paperName: { flex: 1, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
+  paperName: { paddingHorizontal: spacing.lg, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   clock: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
   cornerClear: { width: FEEDBACK_CORNER_CLEAR - 16 },
   counter: { fontSize: fontSize.sm, textAlign: 'center', paddingTop: spacing.xs },

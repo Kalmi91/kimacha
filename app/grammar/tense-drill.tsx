@@ -7,9 +7,9 @@ import Colors from '@/constants/Colors';
 import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
+import { Card, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
-import { themedInputStyle, themedEdgeStyle, BackButton, ProgressBar, ActionButton, Badge } from '@/components/grammar/Themed';
+import { themedInputStyle, themedEdgeStyle, BackButton, ActionButton, Badge } from '@/components/grammar/Themed';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
@@ -29,7 +29,8 @@ import GrammarResult from '@/components/grammar/GrammarResult';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
-import XpChip from '@/components/XpChip';
+import RoundHeader from '@/components/RoundHeader';
+import ExamButton from '@/components/exam/ExamButton';
 import { awardXpThen } from '@/lib/xpAward';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
@@ -69,6 +70,7 @@ export default function TenseDrillScreen() {
   const [level, setLevel] = useState<DeLevel>('A1');
   const [tense, setTense] = useState<TenseChoice>('mixed');
   const [empty, setEmpty] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [round, setRound] = useState<TenseQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [right, setRight] = useState(0);
@@ -77,7 +79,7 @@ export default function TenseDrillScreen() {
   const [typed, setTyped] = useState('');
   const [checked, setChecked] = useState<{ correct: boolean } | null>(null);
   // the XP the checked answer gave (FB591); 0 shows nothing
-  const [earned, setEarned] = useState(0);
+  const [, setEarned] = useState(0);
   // the input remounts for every question, so that autoFocus runs again (the same reason as on the deck screen)
   const [seq, setSeq] = useState(0);
   const [dockH, setDockH] = useState(DOCK_RESERVE);
@@ -232,13 +234,25 @@ export default function TenseDrillScreen() {
     );
   }
 
-  const pct = round.length > 0 ? (index / round.length) * 100 : 0;
-
   return (
     <KeyboardAvoidingView style={[styles.container, { backgroundColor: colors.background }, webKeyboardOpen && WEB_TYPING_PADDING]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      {header}
-      {!webKeyboardOpen && <XpChip earned={earned} />}
-      {!webKeyboardOpen && <ProgressBar testID="tensedrill-segments" pct={pct} brutalStyle={styles.brutalBar} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.successFill} />}
+      <RoundHeader
+        onExit={() => setLeaving(true)}
+        exitTestID="tensedrill-back"
+        progress={{ done: index, total: round.length }}
+        progressTestID="tensedrill-segments"
+        center={
+          <Badge
+            label={d.progress(index + 1, round.length)}
+            rotate={4}
+            classicStyle={[styles.progressChip, { backgroundColor: colors.tint }]}
+            classicTextStyle={[styles.progressChipText, { color: colors.onTint }]}
+          />
+        }
+        level={level}
+        languagePair={`${contentLang}→de`}
+        currentCard={`grammar:tense-drill:${current.id}`}
+      />
 
       <ScrollView
         style={styles.cardScroll}
@@ -301,7 +315,24 @@ export default function TenseDrillScreen() {
         onHeight={setDockH}
       />
 
-      <ScreenFeedback level={level} languagePair={`${contentLang}→de`} currentCard={`grammar:tense-drill:${current.id}`} />
+      {/* the ✕ asks first: a tense round is not saved. The card stays mounted under the question. */}
+      {leaving ? (
+        <View testID="tensedrill-leave-overlay" accessibilityViewIsModal style={[StyleSheet.absoluteFill, styles.leaveOverlay, { backgroundColor: colors.background }]}>
+          <Card classicStyle={styles.leaveCard} boxStyle={styles.leaveBrutalCard}>
+            <Text style={[styles.leaveTitle, { color: colors.text }]}>{s.randomRound.leaveTitle}</Text>
+            <Text style={[styles.leaveLine, { color: colors.tabIconDefault }]}>{s.exam.leaveBody}</Text>
+          </Card>
+          <ExamButton
+            testID="tensedrill-leave"
+            label={s.exam.leave}
+            onPress={() => {
+              setLeaving(false);
+              setPhase('setup');
+            }}
+          />
+          <ExamButton testID="tensedrill-keep-going" secondary label={s.exam.keepGoing} onPress={() => setLeaving(false)} />
+        </View>
+      ) : null}
     </KeyboardAvoidingView>
   );
 }
@@ -311,6 +342,11 @@ const styles = StyleSheet.create({
   centered: { justifyContent: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 12 },
   headerSpacer: { width: FEEDBACK_CORNER_CLEAR },
+  leaveOverlay: { padding: 20, gap: 12, justifyContent: 'center', zIndex: 200 },
+  leaveCard: { borderRadius: 16, padding: 20, gap: 12 },
+  leaveBrutalCard: { padding: 20, gap: 12 },
+  leaveTitle: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
+  leaveLine: { fontSize: 16, textAlign: 'center' },
   back: { fontSize: 22 },
   title: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '700', paddingHorizontal: 8 },
   brutalTitle: { textTransform: 'uppercase', fontWeight: '500' },
