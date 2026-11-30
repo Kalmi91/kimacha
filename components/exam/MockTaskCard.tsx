@@ -11,6 +11,7 @@ import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
 import { speakSequence, stop as stopSpeaking } from '@/lib/speech';
 import { useTheme } from '@/lib/ThemeContext';
+import OptionTile from '@/components/OptionTile';
 import SpeakButton from '@/components/SpeakButton';
 import ClipsMcTask from './mock/ClipsMcTask';
 import ClozeTask from './mock/ClozeTask';
@@ -148,19 +149,15 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
   const optionRow = (options: string[], picked: unknown, onPick: (i: number) => void, id: string) => (
     <View style={styles.options}>
       {options.map((opt, i) => {
-        const on = picked === i;
         return (
-          <Pressable
+          <OptionTile
             key={`${i}-${opt}`}
             testID={`mock-option-${id}-${i}`}
-            accessibilityRole="button"
-            accessibilityState={{ selected: on }}
+            letter={String.fromCharCode(65 + i)}
+            label={opt}
+            state={picked === i ? 'selected' : 'idle'}
             onPress={() => onPick(i)}
-            style={[styles.option, { backgroundColor: on ? colors.tint : colors.card, borderColor: on ? colors.tint : colors.border }]}
-          >
-            <Text style={[styles.optionLetter, { color: on ? colors.onTint : colors.textMuted }]}>{String.fromCharCode(65 + i)}</Text>
-            <Text style={[styles.optionText, { color: on ? colors.onTint : colors.text }]}>{opt}</Text>
-          </Pressable>
+          />
         );
       })}
     </View>
@@ -433,9 +430,6 @@ const styles = StyleSheet.create({
   textBox: { borderLeftWidth: 4, borderRadius: radius.xs, marginBottom: spacing.sm },
   textLabel: { fontSize: fontSize.xs, fontWeight: fontWeight.bold, lineHeight: lineHeight.xs, textTransform: 'uppercase' },
   options: { gap: spacing.sm },
-  option: { minHeight: tapTarget, flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-  optionLetter: { fontSize: fontSize.md, fontWeight: fontWeight.bold, width: spacing.lg },
-  optionText: { flex: 1, fontSize: fontSize.md, lineHeight: lineHeight.md },
   tfRow: { flexDirection: 'row', gap: spacing.sm },
   tfBtn: { flex: 1, minHeight: tapTarget, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: radius.md },
   tfText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },

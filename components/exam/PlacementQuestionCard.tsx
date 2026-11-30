@@ -4,6 +4,7 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { Card } from '@/components/grammar/Brutal';
+import OptionTile from '@/components/OptionTile';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -36,15 +37,7 @@ export default function PlacementQuestionCard({ heading, text, options, correctI
       </Card>
       <View style={styles.options}>
         {options.map((option, i) => (
-          <Pressable
-            key={`${i}-${option}`}
-            testID={`placement-option-${i}`}
-            accessibilityRole="button"
-            onPress={() => onDone(i === correctIndex)}
-            style={[styles.option, themedEdgeStyle(g), { backgroundColor: colors.card, borderColor: colors.border }]}
-          >
-            <Text style={[styles.optionText, { color: colors.text }]}>{option}</Text>
-          </Pressable>
+          <OptionTile key={`${i}-${option}`} testID={`placement-option-${i}`} label={option} onPress={() => onDone(i === correctIndex)} />
         ))}
         <Pressable
           testID="placement-dont-know"

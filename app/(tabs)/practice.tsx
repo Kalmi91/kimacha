@@ -3,14 +3,12 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
-import { ON_FILL } from '@/constants/GrammarPalettes';
 import { legibleOn } from '@/constants/Skins';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { useTheme } from '@/lib/ThemeContext';
-import { useGrammarColors } from '@/lib/grammarColors';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import { Card } from '@/components/grammar/Brutal';
-import { themedEdgeStyle } from '@/components/grammar/Themed';
+import OptionTile from '@/components/OptionTile';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -54,7 +52,6 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 function ReadingMode() {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const s = t();
   const { refresh } = useLearner();
   const { dockLift } = useDockLift();
@@ -300,27 +297,15 @@ function ReadingMode() {
             const chosenWrong = answered && pick === i && i !== question.correct;
             const right = answered && i === question.correct;
             const state = right ? s.card.correct : chosenWrong ? s.card.wrong : '';
-            const fill = right ? colors.successFill : chosenWrong ? colors.danger : null;
             return (
-              <Pressable
+              <OptionTile
                 key={`${step}-${i}`}
                 testID={`practice-option-${i}`}
-                accessibilityRole="button"
+                label={option}
                 accessibilityLabel={state ? `${option}, ${state}` : option}
+                state={right ? 'right' : chosenWrong ? 'wrong' : 'idle'}
                 onPress={() => choose(i)}
-                style={[
-                  styles.option,
-                  themedEdgeStyle(g),
-                  { backgroundColor: colors.card, borderColor: colors.border },
-                  right && { backgroundColor: colors.successFill, borderColor: colors.successFill },
-                  chosenWrong && { backgroundColor: colors.danger, borderColor: colors.danger },
-                ]}
-              >
-                <Text style={[styles.optionText, { color: fill ? legibleOn(ON_FILL, fill) : colors.text }]}>
-                  {right ? '✓ ' : chosenWrong ? '✗ ' : ''}
-                  {option}
-                </Text>
-              </Pressable>
+              />
             );
           })}
         </View>
@@ -379,8 +364,6 @@ const styles = StyleSheet.create({
   caption: { fontSize: fontSize.sm, textAlign: 'center' },
   question: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, textAlign: 'center', lineHeight: lineHeight.xl },
   options: { gap: spacing.sm },
-  option: { minHeight: tapTarget, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, justifyContent: 'center' },
-  optionText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   feedback: { gap: spacing.sm },
   explanation: { fontSize: fontSize.md },
   link: { minHeight: tapTarget, justifyContent: 'center', paddingHorizontal: spacing.lg },

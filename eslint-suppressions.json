@@ -76,7 +76,7 @@
   },
   "components/grammar/GrammarDrill.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 2
     }
   },
   "components/grammar/GrammarTopic.styles.ts": {
@@ -91,7 +91,7 @@
   },
   "components/grammar/drill/WhyTransformItems.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 1
     }
   },
   "components/learn/BadgeRow.tsx": {

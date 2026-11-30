@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
+import OptionTile from '@/components/OptionTile';
 import type { MockMcQuestion } from '@/lib/exam/mock/types';
 import { useTheme } from '@/lib/ThemeContext';
 import { letterOf, mockStyles as styles } from './mockStyles';
@@ -11,24 +12,18 @@ import { letterOf, mockStyles as styles } from './mockStyles';
 type OptionsProps = { options: string[]; picked: unknown; onPick: (index: number) => void; id: string };
 
 export function MockOptions({ options, picked, onPick, id }: OptionsProps) {
-  const { theme } = useTheme();
-  const colors = Colors[theme];
   return (
     <View style={styles.options}>
       {options.map((opt, i) => {
-        const on = picked === i;
         return (
-          <Pressable
+          <OptionTile
             key={`${i}-${opt}`}
             testID={`mock-option-${id}-${i}`}
-            accessibilityRole="button"
-            accessibilityState={{ selected: on }}
+            letter={letterOf(i)}
+            label={opt}
+            state={picked === i ? 'selected' : 'idle'}
             onPress={() => onPick(i)}
-            style={[styles.option, { backgroundColor: on ? colors.tint : colors.card, borderColor: on ? colors.tint : colors.border }]}
-          >
-            <Text style={[styles.optionLetter, { color: on ? colors.onTint : colors.textMuted }]}>{letterOf(i)}</Text>
-            <Text style={[styles.optionText, { color: on ? colors.onTint : colors.text }]}>{opt}</Text>
-          </Pressable>
+          />
         );
       })}
     </View>

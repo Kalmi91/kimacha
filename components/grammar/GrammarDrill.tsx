@@ -33,7 +33,8 @@ import { buildGlossMap } from '@/lib/games/gloss';
 import { hashString } from '@/lib/shuffle';
 import GlossText from '@/components/games/GlossText';
 import RoundHeader from '@/components/RoundHeader';
-import { BrutalBox, Sticker, textOnFill, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
+import OptionTile from '@/components/OptionTile';
+import { BrutalBox, Sticker, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
@@ -442,22 +443,16 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
           {(marking ? [] : current.options).map((opt, i) => {
             const isPicked = selected === i;
             const isRightAnswer = i === current.correctIndex;
-            const fill = answered && isRightAnswer ? 'a' : answered && isPicked ? 'ink' : 'paper';
             return (
-              <BrutalBox
+              <OptionTile
                 key={opt}
                 testID="grammar-option"
-                fill={fill}
-                style={styles.brutalOption}
-                boxStyle={styles.brutalOptionInner}
+                label={opt}
+                state={answered && isRightAnswer ? 'right' : answered && isPicked ? 'wrong' : 'idle'}
                 onPress={() => selectOption(i)}
                 disabled={answered}
-              >
-                <Text style={[styles.brutalOptionText, { color: textOnFill(g, fill) }]}>{opt}</Text>
-                {answered && isRightAnswer ? (
-                  <Text style={[styles.brutalOptionText, { color: textOnFill(g, fill) }]}> ✓</Text>
-                ) : null}
-              </BrutalBox>
+                style={styles.brutalOption}
+              />
             );
           })}
         </View>
@@ -546,25 +541,15 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
         {(marking ? [] : current.options).map((opt, i) => {
           const isPicked = selected === i;
           const isRightAnswer = i === current.correctIndex;
-          let bg = colors.card;
-          let border = colors.tabIconDefault;
-          if (answered && isRightAnswer) {
-            bg = colors.successFill + '22';
-            border = colors.successFill;
-          } else if (answered && isPicked && !isRightAnswer) {
-            bg = '#EF444422';
-            border = '#EF4444';
-          }
           return (
-            <Pressable
+            <OptionTile
               key={opt}
               testID="grammar-option"
-              style={[styles.option, { backgroundColor: bg, borderColor: border }]}
+              label={opt}
+              state={answered && isRightAnswer ? 'right' : answered && isPicked ? 'wrong' : 'idle'}
               onPress={() => selectOption(i)}
               disabled={answered}
-            >
-              <Text style={[styles.optionText, { color: colors.text }]}>{opt}</Text>
-            </Pressable>
+            />
           );
         })}
       </View>

@@ -1,0 +1,144 @@
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Text } from '@/components/KText';
+
+import Colors from '@/constants/Colors';
+import { legibleOn } from '@/constants/Skins';
+import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
+import { BrutalBox, textOnFill, type BrutalFill } from '@/components/grammar/Brutal';
+import { themedEdgeStyle } from '@/components/grammar/Themed';
+import { useGrammarColors } from '@/lib/grammarColors';
+import { useTheme } from '@/lib/ThemeContext';
+
+// The one answer-option tile of every round and exam: brutal skin = a BrutalBox (square), classic and Night = a
+// Pressable with the skin's edge. `right` shows a check mark and `wrong` a cross in front of the label, so the state
+// is never colour only. The mock exam only ever passes `idle` / `selected` (no feedback before the exam is finished).
+export type OptionTileState = 'idle' | 'selected' | 'right' | 'wrong';
+
+type Props = {
+  label: string;
+  onPress: () => void;
+  testID?: string;
+  state?: OptionTileState;
+  disabled?: boolean;
+  /** A / B / C in front of the label (mock exam). */
+  letter?: string;
+  /** A second line under the label. */
+  hint?: string;
+  hintTestID?: string;
+  accessibilityLabel?: string;
+  style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
+};
+
+const BRUTAL_FILL: Record<OptionTileState, BrutalFill> = { idle: 'paper', selected: 'a', right: 'paper', wrong: 'ink' };
+
+export default function OptionTile({
+  label,
+  onPress,
+  testID,
+  state = 'idle',
+  disabled,
+  letter,
+  hint,
+  hintTestID,
+  accessibilityLabel,
+  style,
+  textStyle,
+}: Props) {
+  const { theme } = useTheme();
+  const colors = Colors[theme];
+  const g = useGrammarColors();
+  const mark = state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : '';
+  const accessibilityState = { selected: state === 'selected' || state === 'wrong', disabled: !!disabled };
+
+  let ink: string;
+  let hintInk: string;
+  let letterInk: string;
+  let fill: string;
+  let border: string;
+  if (g.brutal && !g.soft) {
+    const bf = BRUTAL_FILL[state];
+    ink = state === 'right' ? legibleOn(colors.text, colors.successFill) : textOnFill(g, bf);
+    hintInk = state === 'idle' ? g.mu : ink;
+    letterInk = ink;
+    fill = '';
+    border = '';
+  } else if (state === 'selected') {
+    fill = border = colors.tint;
+    ink = hintInk = letterInk = colors.onTint;
+  } else if (state === 'right') {
+    fill = border = colors.successFill;
+    ink = hintInk = letterInk = legibleOn(colors.text, colors.successFill);
+  } else if (state === 'wrong') {
+    fill = border = colors.danger;
+    ink = hintInk = letterInk = colors.onTint;
+  } else {
+    fill = colors.card;
+    border = colors.border;
+    ink = colors.text;
+    hintInk = letterInk = colors.textMuted;
+  }
+
+  const content = (
+    <>
+      {letter ? <Text style={[styles.letter, { color: letterInk }]}>{letter}</Text> : null}
+      <View style={styles.body}>
+        <Text style={[styles.text, { color: ink }, textStyle]}>
+          {mark}
+          {label}
+        </Text>
+        {hint ? (
+          <Text testID={hintTestID} style={[styles.hint, { color: hintInk }]}>
+            {hint}
+          </Text>
+        ) : null}
+      </View>
+    </>
+  );
+
+  if (g.brutal && !g.soft) {
+    return (
+      <BrutalBox
+        testID={testID}
+        fill={BRUTAL_FILL[state]}
+        style={style}
+        boxStyle={[styles.tile, state === 'right' ? { backgroundColor: colors.successFill } : null]}
+        onPress={onPress}
+        disabled={disabled}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={accessibilityState}
+      >
+        {content}
+      </BrutalBox>
+    );
+  }
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={accessibilityState}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.tile, styles.edge, themedEdgeStyle(g), { backgroundColor: fill, borderColor: border }, style]}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  tile: {
+    minHeight: tapTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+  },
+  edge: { borderRadius: radius.md, borderWidth: 1 },
+  body: { flex: 1, justifyContent: 'center' },
+  letter: { fontSize: fontSize.md, fontWeight: fontWeight.bold, width: spacing.lg },
+  text: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, lineHeight: lineHeight.md },
+  hint: { fontSize: fontSize.sm, marginTop: spacing.xs },
+});
