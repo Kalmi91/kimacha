@@ -74,6 +74,18 @@ describe.each([
     // the grade buttons are not inside the result box
     expect(within(box).queryByTestId('pcic-grades')).toBeNull();
   });
+
+  // 4.2.17: the box shrank to the badge in the centred card and the answer wrapped letter by letter ("y" / "o").
+  it('the box fills the card width', async () => {
+    renderCard('good');
+    await makeFlush(6)();
+    const box = screen.getByTestId('pcic-result-box');
+    // classic: the box itself; brutal: the shadow wrapper around it carries alignSelf
+    const stretched = [box, box.parent, box.parent?.parent].some(
+      (node) => node && StyleSheet.flatten(node.props.style)?.alignSelf === 'stretch',
+    );
+    expect(stretched).toBe(true);
+  });
 });
 
 describe('word card continuity', () => {

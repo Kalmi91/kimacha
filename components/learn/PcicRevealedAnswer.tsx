@@ -251,7 +251,9 @@ const styles = StyleSheet.create({
     fontWeight: fontWeight.semibold,
     textAlign: 'center',
   },
+  // alignSelf: the card centres its children, so without it the box shrinks to the badge and the answer wraps letter by letter.
   resultSection: {
+    alignSelf: 'stretch',
     alignItems: 'center',
     marginTop: 16,
   },
