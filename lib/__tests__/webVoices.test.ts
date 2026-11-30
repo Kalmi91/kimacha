@@ -119,11 +119,11 @@ describe('loading and playback', () => {
   const setPack = (size: number) => store.set('/audio/es-f/0000-abcdef00.mp3', new ArrayBuffer(size));
 
   async function loadedRef(): Promise<string> {
-    expect(webClipRef('es', 'dos')).toBeNull();
+    expect(webClipRef('es', 'dos')).toContain('"w"');
     await flush();
     await flush();
     const ref = webClipRef('es', 'dos');
-    expect(typeof ref).toBe('string');
+    expect(ref).toContain('"u"');
     return ref as string;
   }
 
@@ -156,12 +156,66 @@ describe('loading and playback', () => {
     delete (globalThis as unknown as Record<string, unknown>).Audio;
   });
 
-  it('gives null before the index is loaded and a ref after; the other gender uses its own index', async () => {
+  it('gives a waiting ref while the index loads and a clip ref after; the other gender uses its own index', async () => {
     await loadedRef();
     expect(webClipRef('es', 'dos', 'm')).toBeNull();
     expect(webClipRef('es', 'uno', 'm')).not.toBeNull();
     expect(webClipRef('es', 'nunca')).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith('/audio/manifest.json', { cache: 'no-cache' });
+  });
+
+  it('a text asked for before the index is loaded still plays its recording', async () => {
+    const early = webClipRef('es', 'dos') as string;
+    const cb = { onDone: jest.fn(), onStopped: jest.fn(), onFail: jest.fn() };
+    playWebClip(early, cb);
+    await flush();
+    await flush();
+    await flush();
+    expect(FakeAudio.last?.plays).toBe(1);
+    FakeAudio.last!.onended?.();
+    expect(cb.onDone).toHaveBeenCalledTimes(1);
+    expect(cb.onFail).not.toHaveBeenCalled();
+  });
+
+  it('a text without a recording asked for before the index is loaded fails over once', async () => {
+    const early = webClipRef('es', 'nunca') as string;
+    const cb = { onDone: jest.fn(), onStopped: jest.fn(), onFail: jest.fn() };
+    playWebClip(early, cb);
+    await flush();
+    await flush();
+    await flush();
+    expect(cb.onFail).toHaveBeenCalledTimes(1);
+    expect(cb.onDone).not.toHaveBeenCalled();
+    expect(FakeAudio.last?.plays ?? 0).toBe(0);
+  });
+
+  it('gives null at once when the site has no recordings or the load is slow', async () => {
+    store.delete('/audio/manifest.json');
+    webClipRef('es', 'dos');
+    await flush();
+    await flush();
+    expect(webClipRef('es', 'dos')).toBeNull();
+    resetWebVoicesForTest();
+    store.set('/audio/manifest.json', { v: 1, voices: { es: { f: 'es-f.11111111.idx', m: 'es-m.22222222.idx' } } });
+    const now = jest.spyOn(Date, 'now');
+    now.mockReturnValue(1_000_000);
+    expect(webClipRef('es', 'dos')).toContain('"w"');
+    now.mockReturnValue(1_003_000);
+    expect(webClipRef('es', 'dos')).toBeNull();
+    now.mockRestore();
+  });
+
+  it('stopping while waiting for the index gives onStopped and never plays', async () => {
+    const early = webClipRef('es', 'dos') as string;
+    const cb = { onDone: jest.fn(), onStopped: jest.fn(), onFail: jest.fn() };
+    playWebClip(early, cb);
+    stopWebClip();
+    await flush();
+    await flush();
+    await flush();
+    expect(cb.onStopped).toHaveBeenCalledTimes(1);
+    expect(cb.onFail).not.toHaveBeenCalled();
+    expect(FakeAudio.last?.plays ?? 0).toBe(0);
   });
 
   it('plays a hit and reports onDone once', async () => {

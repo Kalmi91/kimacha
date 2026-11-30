@@ -1,5 +1,5 @@
-// Web twin of lib/neuralModels.ts: the web build keeps the browser's own speech, so the better voice does
-// not exist here (the Settings row is hidden, `supported` is false) and nothing is ever downloaded.
+// Web twin of lib/neuralModels.ts: the better voice's engines do not exist here (the Settings row is hidden,
+// `supported` is false). The site plays the recordings of lib/webVoices.ts and keeps the browser's own speech for the rest.
 
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_ENGINES, type NeuralEngine, type NeuralLang, type SpeakerChoice, type VoiceGender } from './neuralVoices';

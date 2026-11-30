@@ -55,6 +55,7 @@ const MANIFEST_URL = '/audio/manifest.json';
 const LANGS_KEY = 'kimacha.webVoices.langs';
 const RETRY_MS = 30000;
 const PACK_WAIT_MS = 4000;
+const INDEX_WAIT_MS = 2500;
 const MAX_PACKS = 12;
 const INDEX_MAGIC = [0x4b, 0x57, 0x41, 0x31]; // "KWA1"
 const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -138,6 +139,7 @@ const indexFailedAt = new Map<string, number>();
 const packCache = new Map<string, Promise<ArrayBuffer | null>>();
 const wantedLangs = new Set<string>();
 const rememberedLangs = new Set<string>();
+const langAskedAt = new Map<string, number>();
 
 const validName = (name: unknown): name is string => typeof name === 'string' && /^[\w.-]+\.idx$/.test(name);
 
@@ -200,10 +202,37 @@ function loadIndex(name: string): void {
 
 function startLang(lang: string): void {
   wantedLangs.add(lang);
+  if (!langAskedAt.has(lang)) langAskedAt.set(lang, Date.now());
+  if (manifest) {
+    for (const name of voiceNames(lang)) loadIndex(name);
+    return;
+  }
   void loadManifest().then(m => {
     if (!m) return;
     for (const name of voiceNames(lang)) loadIndex(name);
   });
+}
+
+const voiceName = (lang: string, gender?: VoiceGender): unknown => {
+  const voices = manifest?.[lang];
+  return voices && (gender === 'm' ? voices.m : voices.f);
+};
+
+// True while the first load of this voice's index is on its way. Only in the first INDEX_WAIT_MS after the language was
+// first asked for, so a dead network cannot keep delaying speech.
+function voiceLoading(lang: string, gender?: VoiceGender): boolean {
+  if (Date.now() - (langAskedAt.get(lang) ?? 0) >= INDEX_WAIT_MS) return false;
+  if (!manifest) return manifestPending !== null;
+  const name = voiceName(lang, gender);
+  return validName(name) && indexPending.has(name);
+}
+
+async function voiceSettled(lang: string, gender?: VoiceGender): Promise<void> {
+  if (!manifest) await loadManifest();
+  const name = voiceName(lang, gender);
+  if (!validName(name)) return;
+  loadIndex(name);
+  await indexPending.get(name);
 }
 
 function langReady(lang: string): boolean {
@@ -227,26 +256,36 @@ interface ClipRef {
   l: number;
 }
 
-export function webClipRef(lang: NeuralLang, text: string, gender?: VoiceGender): string | null {
-  remember(lang);
-  if (!langReady(lang)) {
-    startLang(lang);
-    if (!manifest) return null;
-  }
-  const voices = manifest?.[lang];
-  const name = voices && (gender === 'm' ? voices.m : voices.f);
+// A text asked for while its index is still loading: playWebClip waits for the index, then plays the clip or fails over.
+interface WaitRef {
+  w: string;
+  t: string;
+  g?: VoiceGender;
+}
+
+function lookup(lang: string, text: string, gender?: VoiceGender): ClipRef | null {
+  const name = voiceName(lang, gender);
   if (!validName(name)) return null;
   const index = indexes.get(name);
   if (!index) return null;
   const clip = findWebClip(index, text);
   if (!clip) return null;
-  const ref: ClipRef = {
+  return {
     u: webPackUrl(name.split('.')[0], index, clip.pack),
     s: webPackSize(index, clip.pack),
     o: clip.offset,
     l: clip.length,
   };
-  return JSON.stringify(ref);
+}
+
+export function webClipRef(lang: NeuralLang, text: string, gender?: VoiceGender): string | null {
+  remember(lang);
+  if (!langReady(lang)) startLang(lang);
+  const clip = lookup(lang, text, gender);
+  if (clip) return JSON.stringify(clip);
+  if (!voiceLoading(lang, gender)) return null;
+  const wait: WaitRef = { w: lang, t: text, g: gender };
+  return JSON.stringify(wait);
 }
 
 function loadPack(url: string, size: number): Promise<ArrayBuffer | null> {
@@ -315,9 +354,12 @@ export function stopWebClip(): void {
 export function playWebClip(ref: string, options: WebClipOptions = {}): void {
   stopWebClip();
   let parsed: ClipRef;
+  let wait: WaitRef | null = null;
   try {
-    parsed = JSON.parse(ref) as ClipRef;
-    if (typeof parsed.u !== 'string' || !(parsed.s >= 0) || !(parsed.o >= 0) || !(parsed.l >= 0)) throw new Error('ref');
+    const json = JSON.parse(ref) as Partial<ClipRef & WaitRef>;
+    if (typeof json.w === 'string' && typeof json.t === 'string') wait = { w: json.w, t: json.t, g: json.g };
+    parsed = json as ClipRef;
+    if (!wait && (typeof parsed.u !== 'string' || !(parsed.s >= 0) || !(parsed.o >= 0) || !(parsed.l >= 0))) throw new Error('ref');
   } catch {
     options.onFail?.();
     return;
@@ -332,8 +374,29 @@ export function playWebClip(ref: string, options: WebClipOptions = {}): void {
     cb?.();
   };
   const fail = () => finish(options.onFail);
-  run.timer = setTimeout(fail, PACK_WAIT_MS);
-  void loadPack(parsed.u, parsed.s).then(bytes => {
+  if (wait) {
+    const { w, t, g } = wait;
+    run.timer = setTimeout(fail, INDEX_WAIT_MS);
+    void voiceSettled(w, g).then(() => {
+      if (run.finished) return;
+      const clip = lookup(w, t, g);
+      if (!clip) {
+        fail();
+        return;
+      }
+      if (run.timer) clearTimeout(run.timer);
+      startClip(clip);
+    }, fail);
+    return;
+  }
+  startClip(parsed);
+
+  function startClip(clip: ClipRef): void {
+    run.timer = setTimeout(fail, PACK_WAIT_MS);
+    void loadPack(clip.u, clip.s).then(bytes => playBytes(clip, bytes));
+  }
+
+  function playBytes(clip: ClipRef, bytes: ArrayBuffer | null): void {
     if (run.finished) return;
     if (!bytes) {
       fail();
@@ -345,7 +408,7 @@ export function playWebClip(ref: string, options: WebClipOptions = {}): void {
       if (!el || !BlobCtor || !UrlApi) throw new Error('no audio');
       if (run.timer) clearTimeout(run.timer);
       run.timer = null;
-      const objectUrl = UrlApi.createObjectURL(new BlobCtor([bytes.slice(parsed.o, parsed.o + parsed.l)], { type: 'audio/mpeg' }));
+      const objectUrl = UrlApi.createObjectURL(new BlobCtor([bytes.slice(clip.o, clip.o + clip.l)], { type: 'audio/mpeg' }));
       run.cleanup = () => {
         el.onended = null;
         el.onerror = null;
@@ -370,7 +433,7 @@ export function playWebClip(ref: string, options: WebClipOptions = {}): void {
     } catch {
       fail();
     }
-  });
+  }
 }
 
 // ---- warm-up and unlock ----
@@ -443,4 +506,5 @@ export function resetWebVoicesForTest(): void {
   packCache.clear();
   wantedLangs.clear();
   rememberedLangs.clear();
+  langAskedAt.clear();
 }
