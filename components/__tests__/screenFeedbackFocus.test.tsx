@@ -1,11 +1,14 @@
 // A frame draws its corner 💬 only while its screen is focused: a screen under another one in the stack stays mounted
 // (and visible on web), so it must not show a second button over the top screen's own.
+import { createContext } from 'react';
 import { render } from '@testing-library/react-native';
 
 import ScreenFeedback, { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 
 let mockFocused = true;
-jest.mock('expo-router', () => ({ useIsFocused: () => mockFocused }));
+// The frame sits outside every provider (focused by the mockFocused flag); a screen inside <ScreenFocus> has its own value.
+const mockScreenFocus = createContext<boolean | null>(null);
+jest.mock('expo-router', () => ({ useIsFocused: () => require('react').useContext(mockScreenFocus) ?? mockFocused }));
 jest.mock('@/components/FeedbackModal', () => {
   const { Text } = require('react-native');
   return {
@@ -33,5 +36,18 @@ describe('screen feedback frame focus', () => {
     mockFocused = true;
     r.rerender(frame());
     expect(r.queryAllByTestId('fb')).toHaveLength(1);
+  });
+
+  it('two screens in one frame: the unfocused one, registered last, does not take the button', () => {
+    mockFocused = true;
+    const r = render(
+      <ScreenFeedbackFrame>
+        <ScreenFeedback level="A1" languagePair="en→es" currentCard="lesson" />
+        <mockScreenFocus.Provider value={false}>
+          <ScreenFeedback level="A1" languagePair="en→es" currentCard="under" />
+        </mockScreenFocus.Provider>
+      </ScreenFeedbackFrame>,
+    );
+    expect(r.queryAllByTestId('fb').map((n) => n.props.children)).toEqual(['lesson']);
   });
 });

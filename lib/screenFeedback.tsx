@@ -65,10 +65,16 @@ export default function ScreenFeedback(props: ScreenFeedbackCard) {
   const { placement = 'corner', level, languagePair, currentCard } = props;
   const hosted = registry !== null && placement !== 'inline';
 
+  // Screens of a nested stack share one frame, so a screen under another one (not focused) takes its entry back out.
+  const focused = useScreenFocused();
   useEffect(() => {
-    if (!registry || !hosted) return;
+    if (!registry) return;
+    if (!hosted || !focused) {
+      registry.clear(id);
+      return;
+    }
     registry.set(id, { placement, level, languagePair, currentCard });
-  }, [registry, hosted, id, placement, level, languagePair, currentCard]);
+  }, [registry, hosted, focused, id, placement, level, languagePair, currentCard]);
   useEffect(() => {
     if (!registry) return;
     return () => registry.clear(id);
