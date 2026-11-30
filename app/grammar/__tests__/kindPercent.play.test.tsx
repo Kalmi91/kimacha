@@ -130,7 +130,7 @@ describe('grammar lesson screen: a half-done round is saved and resumed', () => 
     await answerForm(2, false);
 
     // ✕: back to the lesson, the round is left unfinished
-    fireEvent.press(screen.getByText('←'));
+    fireEvent.press(screen.getByText('✕'));
     await flush(1);
     expect(screen.getByTestId('grammar-kind-percent-form')).toHaveTextContent('3/10 · 20%');
 
@@ -152,7 +152,7 @@ describe('grammar lesson screen: a half-done round is saved and resumed', () => 
     fireEvent.press(screen.getByTestId('grammar-start-form'));
     await flush(1);
     await answerForm(0, false);
-    fireEvent.press(screen.getByText('←'));
+    fireEvent.press(screen.getByText('✕'));
     await flush(1);
     expect(screen.getByTestId('grammar-kind-percent-form')).toHaveTextContent('1/10 · 0%');
     const rows = await getDb().getGameProgress(GRAMMAR_PROGRESS_KEY);

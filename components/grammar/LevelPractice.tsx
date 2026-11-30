@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
@@ -16,8 +16,7 @@ import LevelTestFeedback, { TableView } from '@/components/grammar/LevelTestFeed
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
-import ScreenFeedback from '@/lib/screenFeedback';
-import XpChip from '@/components/XpChip';
+import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
 
 // The Practice run after a wrong answer in the level test (FB574, FB575): the rule on top, then the tasks one by one, each
@@ -65,7 +64,7 @@ export default function LevelPractice({
   const [index, setIndex] = useState(0);
   const [right, setRight] = useState(0);
   // the XP the answer on screen gave (FB591); 0 shows nothing
-  const [earned, setEarned] = useState(0);
+  const [, setEarned] = useState(0);
   const [result, setResult] = useState<{ ok: boolean; given?: string } | null>(null);
   // every wrong answer of the run, for the "Mistakes:" list of the end screen
   const [misses, setMisses] = useState<GrammarMiss[]>([]);
@@ -134,20 +133,19 @@ export default function LevelPractice({
   };
 
   const header = (
-    <View style={styles.header}>
-      <Pressable testID="level-practice-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={onExit}>
-        <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-      </Pressable>
-      <Text testID="level-practice-header" style={[styles.counter, { color: colors.textMuted }]}>
-        {s.practiceHeader(Math.min(index + 1, queue.length), queue.length)}
-      </Text>
-      <ScreenFeedback
-        placement="inline"
-        level={userLevel}
-        languagePair={languagePair}
-        currentCard={`grammar-level-practice:${level}:${missed.id}`}
-      />
-    </View>
+    <RoundHeader
+      onExit={onExit}
+      exitTestID="level-practice-close"
+      exitLabel={s.leave}
+      center={
+        <Text testID="level-practice-header" style={[styles.counter, { color: colors.textMuted }]}>
+          {s.practiceHeader(Math.min(index + 1, queue.length), queue.length)}
+        </Text>
+      }
+      level={userLevel}
+      languagePair={languagePair}
+      currentCard={`grammar-level-practice:${level}:${missed.id}`}
+    />
   );
 
   const d = missed.detail;
@@ -213,7 +211,6 @@ export default function LevelPractice({
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       {header}
-      {!keyboardOpen && <XpChip earned={earned} />}
       {body}
     </View>
   );

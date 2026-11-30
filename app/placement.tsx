@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View, Pressable } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import RoundHeader from '@/components/RoundHeader';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -145,10 +146,10 @@ export default function PlacementScreen() {
   // exactly which part it is about (placement:<part>).
   const fbTarget = run?.target ?? learner.target;
   const pair = pairOf(fbTarget, learner.source ?? activeSourceFor(fbTarget));
-  const shell = (children: ReactNode, part: string) => (
+  const shell = (children: ReactNode, part?: string) => (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       {children}
-      <ScreenFeedback level={run?.placement.current ?? 'A1'} languagePair={pair} currentCard={`placement:${part}`} />
+      {part ? <ScreenFeedback level={run?.placement.current ?? 'A1'} languagePair={pair} currentCard={`placement:${part}`} /> : null}
     </View>
   );
 
@@ -230,15 +231,20 @@ export default function PlacementScreen() {
   const q = run.question;
   return shell(
     <View style={styles.flex}>
-      <View style={styles.header}>
-        <Pressable testID="placement-close" accessibilityRole="button" accessibilityLabel={s.placement.leaveTitle} hitSlop={12} onPress={() => setLeaving(true)}>
-          <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-        </Pressable>
-        <Text testID="placement-counter" style={[styles.counter, { color: colors.textMuted }]}>
-          {s.placement.question(placement.asked + 1)}
-        </Text>
-        <View style={styles.closeSpacer} />
-      </View>
+      <RoundHeader
+        onExit={() => setLeaving(true)}
+        exitTestID="placement-close"
+        exitLabel={s.placement.leaveTitle}
+        xp={false}
+        center={
+          <Text testID="placement-counter" style={[styles.counter, { color: colors.textMuted }]}>
+            {s.placement.question(placement.asked + 1)}
+          </Text>
+        }
+        level={placement.current}
+        languagePair={pair}
+        currentCard={`placement:${q ? `q${placement.asked + 1}:${q.kind}` : `q${placement.asked + 1}`}`}
+      />
       <LevelDots levels={placement.levels} current={placement.current} />
       {q && (
         <PlacementQuestionCard
@@ -251,7 +257,7 @@ export default function PlacementScreen() {
         />
       )}
     </View>,
-    q ? `q${placement.asked + 1}:${q.kind}` : `q${placement.asked + 1}`,
+    undefined,
   );
 }
 

@@ -8,6 +8,7 @@ import DockedAction, { DOCK_RESERVE, type DockedActionTone } from '@/components/
 import { dockScrollInsets } from '@/components/learn/dockScrollInsets';
 import { useDockLift } from '@/components/learn/useDockLift';
 import LevelCounter from '@/components/practice/LevelCounter';
+import RoundHeader from '@/components/RoundHeader';
 import type { PcicTarget } from '@/data/pcic';
 import { t } from '@/lib/i18n';
 import { keyboardDismissOnDrag } from '@/lib/keyboardTap';
@@ -35,7 +36,7 @@ interface Props {
   currentCard: string;
   /** Bump after every credited answer: the level counter reads the due words again. */
   creditSeq?: number;
-  progress?: { text: string; label: string };
+  progress?: { text: string; label: string; done?: number; total?: number };
   /** No level counter on top (the Speak tab has no level of words to count down). Default: it is there, as in the Practice tab. */
   hideLevelCounter?: boolean;
   /** Content above the scroller, outside it (the Speak tab's back link and story progress), so it stays in view. */
@@ -79,16 +80,34 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
       onLayout={onFrameLayout ? (e) => onFrameLayout(Math.round(e.nativeEvent.layout.height)) : undefined}
     >
       <SkinBackdrop />
-      {(!hideLevelCounter || progress) && (
-        <View testID="game-header" style={styles.header}>
-          {/* No screen title: the tab navigator's header already says "Practice". */}
-          {!hideLevelCounter && <LevelCounter refreshKey={creditSeq} />}
-          {progress && (
+      {!hideLevelCounter ? (
+        <View testID="game-header">
+          {/* No screen title: the tab navigator's header already says "Practice". No exit: a tab screen has nothing to leave. */}
+          <RoundHeader
+            progress={progress?.done !== undefined && progress.total !== undefined ? { done: progress.done, total: progress.total } : undefined}
+            center={
+              progress ? (
+                <Text accessibilityLabel={progress.label} style={[styles.progress, { color: colors.tabIconDefault }]}>
+                  {progress.text}
+                </Text>
+              ) : undefined
+            }
+            level="-"
+            languagePair={pairOf(target)}
+            currentCard={currentCard}
+          />
+          <View style={styles.counterRow}>
+            <LevelCounter refreshKey={creditSeq} />
+          </View>
+        </View>
+      ) : (
+        progress && (
+          <View testID="game-header" style={styles.header}>
             <Text accessibilityLabel={progress.label} style={[styles.progress, { color: colors.tabIconDefault }]}>
               {progress.text}
             </Text>
-          )}
-        </View>
+          </View>
+        )
       )}
       {top}
       {centered ? (
@@ -125,7 +144,7 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
           onHeight={setDockH}
         />
       )}
-      <ScreenFeedback placement="header" level="-" languagePair={pairOf(target)} currentCard={currentCard} />
+      {hideLevelCounter ? <ScreenFeedback placement="header" level="-" languagePair={pairOf(target)} currentCard={currentCard} /> : null}
     </KeyboardAvoidingView>
   );
 }
@@ -171,6 +190,7 @@ export function GameSummary({ mode, target, score, total, creditSeq, onNewRound 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.md },
+  counterRow: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
   progress: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   scroll: { flex: 1 },
   footer: { position: 'absolute', left: 0, right: 0, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },

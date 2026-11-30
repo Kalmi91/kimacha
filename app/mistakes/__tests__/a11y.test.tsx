@@ -62,7 +62,7 @@ describe('a11y: mistakes screens', () => {
       await getDb().setGrammarPalette(palette);
       const view = render(<ThemeProvider><MistakesDeckScreen /></ThemeProvider>);
       await flush();
-      expect(view.getByLabelText('Back').props.accessibilityRole).toBe('button');
+      expect(view.getByLabelText('Close').props.accessibilityRole).toBe('button');
       fireEvent.changeText(view.UNSAFE_getByType(TextInput), 'No tengo tomate.');
       fireEvent.press(view.getByText('✓ Check'));
       await flush();

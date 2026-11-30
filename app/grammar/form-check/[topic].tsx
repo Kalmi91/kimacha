@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -7,7 +7,7 @@ import { Text } from '@/components/KText';
 import FitText from '@/components/FitText';
 import CardShell from '@/components/learn/CardShell';
 import ExamButton from '@/components/exam/ExamButton';
-import { BackButton, themedInputStyle } from '@/components/grammar/Themed';
+import { CloseButton, themedInputStyle } from '@/components/grammar/Themed';
 import { softTitleStyle } from '@/components/grammar/Brutal';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
@@ -112,11 +112,7 @@ export default function FormCheckScreen() {
   const feedback = <ScreenFeedback level={level} languagePair={pairOf(learnedLang as Lang)} currentCard={`grammar:${topicId}:formcheck${suffix}`} />;
   const header = (
     <View style={[styles.header, brutalHeaderRowStyle(g)]}>
-      {g.brutal ? <BackButton testID="formcheck-back" onPress={() => router.back()} /> : (
-        <Pressable testID="formcheck-back" accessibilityRole="button" accessibilityLabel={s.a11y.back} onPress={() => router.back()} hitSlop={12}>
-          <Text style={{ color: colors.text, fontSize: 22 }}>←</Text>
-        </Pressable>
-      )}
+      <CloseButton testID="formcheck-back" onPress={() => router.back()} />
       <FitText variant="title" base={17} maxLines={1} numberOfLines={1} reserve={90 + FEEDBACK_CORNER_CLEAR} style={[styles.title, { color: colors.text }, softTitleStyle(g)]}>
         {labels.title}
       </FitText>

@@ -45,9 +45,9 @@ import { advance, isResultPause, makeCtx, phaseLabel, questionsOf, runMisses, to
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import RandomOtherWrong from '@/components/grammar/RandomOtherWrong';
 import GrammarResult from '@/components/grammar/GrammarResult';
-import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
+import { themedEdgeStyle } from '@/components/grammar/Themed';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
-import XpChip from '@/components/XpChip';
+import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
 import ResultBadge from '@/components/ResultBadge';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
@@ -98,7 +98,7 @@ export default function RandomRoundScreen() {
   // FB549: a right answer in the exam-style phases moves on at once; the green badge over the next question is its mark.
   const [rightMark, setRightMark] = useState(0);
   // the XP the last answer gave (FB591); 0 shows nothing
-  const [earned, setEarned] = useState(0);
+  const [, setEarned] = useState(0);
 
   // the number of finished rounds, and whether the round in memory is already counted in it.
   const metaRef = useRef<RandomMeta>({ rounds: 0 });
@@ -283,16 +283,23 @@ export default function RandomRoundScreen() {
     else say();
   };
 
-  const header = (label: string, testID = 'random-counter') => (
-    <View style={styles.header}>
-      <Pressable testID="random-close" accessibilityRole="button" accessibilityLabel={s.leaveTitle} hitSlop={12} onPress={() => setLeaving(true)}>
-        <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-      </Pressable>
-      <Text testID={testID} style={[styles.counter, { color: colors.textMuted }]}>
-        {label}
-      </Text>
-      <View style={styles.closeSpacer} />
-    </View>
+  // the round header: ✕, the bar (a question), the counter, the XP chip and the 💬 of the card `part`.
+  const header = (label: string, part: string, bar?: { done: number; total: number }, testID = 'random-counter') => (
+    <RoundHeader
+      onExit={() => setLeaving(true)}
+      exitTestID="random-close"
+      exitLabel={s.leaveTitle}
+      progress={bar}
+      progressTestID="random-progress"
+      center={
+        <Text testID={testID} style={[styles.counter, { color: colors.textMuted }]}>
+          {label}
+        </Text>
+      }
+      level={data.userLevel}
+      languagePair={`${data.contentLang}→${data.learnedLang}`}
+      currentCard={`grammar-random:${part}`}
+    />
   );
 
   // The ✕ confirmation lies over the screen instead of replacing it: the question card stays mounted, so after
@@ -315,8 +322,7 @@ export default function RandomRoundScreen() {
     const { q, ok, topicId } = feedback;
     return shell(
       <View style={styles.flex}>
-        {header(s.phasePractice(feedback.index, feedback.of))}
-        <XpChip earned={earned} />
+        {header(s.phasePractice(feedback.index, feedback.of), `practice:${q.id}`)}
         <ScrollView contentContainerStyle={styles.body}>
           <Text testID="random-practice-title" style={[styles.topicTitle, { color: colors.text }]}>
             {titleOf(topicId)}
@@ -345,7 +351,7 @@ export default function RandomRoundScreen() {
           <ExamButton testID="random-rule" secondary label={s.rule} onPress={() => router.push(`/grammar/${topicId}` as never)} />
         </ScrollView>
       </View>,
-      leaving ? 'leave:' : `practice:${q.id}`,
+      leaving ? 'leave:' : undefined,
       undefined,
       leaveOverlay
     );
@@ -497,12 +503,10 @@ export default function RandomRoundScreen() {
 
   // a question: check / practice / re-check / full.
   const progress = phaseProgress(run);
-  const pct = progress.of > 0 ? (progress.index / progress.of) * 100 : 0;
   const ladder = phase === 'check' ? ladderLevel(run, data.levels) : null;
   return shell(
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      {header(phaseLabel(s, phase, progress.index + 1, progress.of))}
-      <ProgressBar testID="random-progress" pct={pct} brutalStyle={styles.brutalProgress} trackStyle={styles.track} trackColor={colors.border} fillStyle={styles.fill} fillColor={colors.tint} />
+      {header(phaseLabel(s, phase, progress.index + 1, progress.of), `${phase}:${pendingQ.id}`, { done: progress.index, total: progress.of })}
       {rightOverlay}
       {ladder && (
         <View style={styles.ladder}>
@@ -525,7 +529,6 @@ export default function RandomRoundScreen() {
           })}
         </View>
       )}
-      <XpChip earned={earned} />
       {phase === 'practice' && (
         <Text testID="random-practice-title" style={[styles.topicTitle, { color: colors.text }]}>
           {titleOf(run.pending.topicId)}
@@ -548,7 +551,7 @@ export default function RandomRoundScreen() {
       </DockSlotProvider>
       {dock.node}
     </KeyboardAvoidingView>,
-    leaving ? 'leave:' : `${phase}:${pendingQ.id}`,
+    leaving ? 'leave:' : undefined,
     dock.bottomOffset,
     leaveOverlay
   );

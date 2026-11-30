@@ -50,13 +50,13 @@ import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 // The test phase is the exception, its card carries the question's part and lives in LessonTest.
 export default function GrammarLessonScreen() {
   const topic = useGrammarTopic();
-  const { topicId, level, contentLang, learnedLang, lesson, phase, score, drillItemId } = topic;
+  const { topicId, level, contentLang, learnedLang, lesson, phase, score } = topic;
   const feedbackPhase = !lesson
     ? 'soon'
     : phase === 'test'
       ? null
       : phase === 'drill'
-        ? `drill${drillItemId ? `:${drillItemId}` : ''}`
+        ? null // the drill's round header carries its own 💬
         : phase === 'done' && score
           ? 'done'
           : 'lesson';
@@ -184,6 +184,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     setScore,
     drillKind,
     setDrillKind,
+    drillItemId,
     setDrillItemId,
     dock,
     scrollRef,
@@ -199,7 +200,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     finish,
   } = topic;
   // the XP the last right drill answer gave (FB591), shown while that item is on screen
-  const [earned, setEarned] = useState<{ id: string; points: number } | null>(null);
+  const [, setEarned] = useState<{ id: string; points: number } | null>(null);
   // FB750: 0.5 XP for every active minute spent on the lesson (reading) view, only while this screen is focused
   const reading = phase === 'lesson' && !!lesson;
   useFocusEffect(
@@ -367,9 +368,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <DockSlotProvider host={dock}>
-          {/* on the brutalist palette the drill's own header (X + segmented bar + combo) replaces it. */}
-          {g.brutal ? null : header}
-          <XpChip earned={earned ? earned.points : 0} />
+          {/* the drill's own round header (X, bar, XP chip, 💬) is the only header here, in every skin. */}
           {/* the lesson drill runs through the `drillKind` kind
               (the buttons start each kind separately); the Game tab's grammar-choice,
               lacking the `kinds` prop, still gets only its gap/mark round as before. */}
@@ -384,6 +383,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             onAnswer={(id, ok) => ok && awardXpThen('grammar', id, (points) => setEarned({ id, points }))}
             onRoundStats={setRoundStats}
             onClose={() => setPhase('lesson')}
+            feedback={{ level, languagePair: `${contentLang}→${learnedLang}`, currentCard: `grammar:${topicId}:drill${drillItemId ? `:${drillItemId}` : ''}` }}
             // an abandoned round continues from where it left off; it is saved
             // after every answered item.
             resume={kindProgressFromRows(progressRows, String(topicId), drillKind).run ?? undefined}

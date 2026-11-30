@@ -262,7 +262,7 @@ describe('write: the saved result and the way back', () => {
     await next();
     expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent('3 / 12');
 
-    fireEvent.press(screen.getByText('←'));
+    fireEvent.press(screen.getByText('✕'));
     await flush(2);
     expect(screen.getByTestId('grammar-kind-percent-write')).toHaveTextContent('2/12 · 8%');
 

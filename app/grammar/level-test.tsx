@@ -45,7 +45,7 @@ import LevelPractice from '@/components/grammar/LevelPractice';
 import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
 import { ProgressBar } from '@/components/grammar/Themed';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
-import XpChip from '@/components/XpChip';
+import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
 import ExamButton from '@/components/exam/ExamButton';
 import type { GrammarMiss } from '@/lib/grammar/roundMiss';
@@ -97,7 +97,7 @@ export default function LevelTestScreen() {
   const [current, setCurrent] = useState<Current | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   // the XP the answer on the result card gave (FB591); 0 shows nothing
-  const [earned, setEarned] = useState(0);
+  const [, setEarned] = useState(0);
   const [round, setRound] = useState<LevelRound>({ n: 0, right: 0, startPct: 0 });
   // the wrong answers of the round on screen, for the round-end Mistakes list (not kept over an app kill)
   const [misses, setMisses] = useState<GrammarMiss[]>([]);
@@ -243,15 +243,19 @@ export default function LevelTestScreen() {
     />
   );
   const headerFor = (part: string) => (
-    <View style={styles.header}>
-      <Pressable testID="level-test-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-        <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-      </Pressable>
-      <Text testID="level-test-header" style={[styles.counter, { color: colors.textMuted }]}>
-        {s.header(level, result || roundEnd ? round.n : round.n + 1, LEVEL_ROUND_SIZE)}
-      </Text>
-      {doneOpen ? <View style={styles.closeSpacer} /> : feedbackFor(part)}
-    </View>
+    <RoundHeader
+      onExit={() => router.back()}
+      exitTestID="level-test-close"
+      exitLabel={s.leave}
+      center={
+        <Text testID="level-test-header" style={[styles.counter, { color: colors.textMuted }]}>
+          {s.header(level, result || roundEnd ? round.n : round.n + 1, LEVEL_ROUND_SIZE)}
+        </Text>
+      }
+      level={data.userLevel}
+      languagePair={pair}
+      currentCard={doneOpen ? undefined : `grammar-level-test:${level}:${part}`}
+    />
   );
   const progress = (
     <ProgressBar
@@ -313,7 +317,6 @@ export default function LevelTestScreen() {
       <View style={styles.flex}>
         {headerFor(result.q.id)}
         {progress}
-        <XpChip earned={earned} />
         <DockSlotProvider host={dock}>
           <LevelTestFeedback
             q={result.q}
@@ -410,7 +413,6 @@ export default function LevelTestScreen() {
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {headerFor(pendingQ.id)}
       {progress}
-      <XpChip />
       <DockSlotProvider host={dock}>
         <TestQuestionView
           key={`${asked}:${current.topicId}:${pendingQ.id}`}

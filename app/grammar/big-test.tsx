@@ -41,7 +41,7 @@ import { Card } from '@/components/grammar/Brutal';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import ExamButton from '@/components/exam/ExamButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
-import ScreenFeedback from '@/lib/screenFeedback';
+import RoundHeader from '@/components/RoundHeader';
 
 // The grammar Big test (adaptive placement test A1 to C1, logic in lib/grammar/bigTest.ts). It measures and does not
 // teach: a tap on an option locks it and shows the right one, with no explanation, and Next moves on. The header shows the
@@ -134,17 +134,16 @@ export default function BigTestScreen() {
     return tp ? tp.title[ctx.contentLang] ?? tp.title.en : id;
   };
 
-  const feedback = (card: string) => (
-    <ScreenFeedback placement="inline" level={ctx.userLevel} languagePair={pair} currentCard={card} />
-  );
   const header = (card: string, counter: string | null) => (
-    <View style={styles.header}>
-      <Pressable testID="big-test-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-        <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-      </Pressable>
-      <Text testID="big-test-header" style={[styles.counter, { color: colors.textMuted }]}>{counter ?? ''}</Text>
-      {feedback(card)}
-    </View>
+    <RoundHeader
+      onExit={() => router.back()}
+      exitTestID="big-test-close"
+      exitLabel={s.leave}
+      center={<Text testID="big-test-header" style={[styles.counter, { color: colors.textMuted }]}>{counter ?? ''}</Text>}
+      level={ctx.userLevel}
+      languagePair={pair}
+      currentCard={card}
+    />
   );
   const bar = (pct: number, label: string, testID?: string) => (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={label} testID={testID}>

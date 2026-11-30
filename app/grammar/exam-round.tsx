@@ -32,7 +32,7 @@ import { t } from '@/lib/i18n';
 import { sourceFor } from '@/lib/languagePair';
 import { useLearner } from '@/lib/learner';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
-import ScreenFeedback from '@/lib/screenFeedback';
+import RoundHeader from '@/components/RoundHeader';
 import { useTheme } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
 
@@ -164,11 +164,7 @@ export default function ExamRoundScreen() {
   if (state === 'empty') {
     return shell(
       <View style={styles.flex}>
-        <View style={styles.header}>
-          <Pressable testID="exam-round-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-            <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-          </Pressable>
-        </View>
+        <RoundHeader onExit={() => router.back()} exitTestID="exam-round-close" exitLabel={s.leave} xp={false} />
         <Text testID="exam-round-empty" style={[styles.line, { color: colors.textMuted }]}>{s.empty}</Text>
       </View>,
     );
@@ -230,15 +226,19 @@ export default function ExamRoundScreen() {
   const complete = Object.keys(run.answers).length >= text.gaps.length && text.gaps.every((_, i) => typeof run.answers[String(i)] === 'number');
   const part = `${text.id}:${run.checked ? 'result' : 'text'}`;
   const header = (
-    <View style={styles.header}>
-      <Pressable testID="exam-round-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-        <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-      </Pressable>
-      <Text testID="exam-round-header" style={[styles.counter, { color: colors.textMuted }]}>
-        {`${s.title(loaded.level)} · ${s.textOf(run.index + 1, run.texts.length)}`}
-      </Text>
-      <ScreenFeedback placement="inline" level={loaded.userLevel} languagePair={pair} currentCard={`grammar-exam-round:${loaded.level}:${part}`} />
-    </View>
+    <RoundHeader
+      onExit={() => router.back()}
+      exitTestID="exam-round-close"
+      exitLabel={s.leave}
+      center={
+        <Text testID="exam-round-header" style={[styles.counter, { color: colors.textMuted }]}>
+          {`${s.title(loaded.level)} · ${s.textOf(run.index + 1, run.texts.length)}`}
+        </Text>
+      }
+      level={loaded.userLevel}
+      languagePair={pair}
+      currentCard={`grammar-exam-round:${loaded.level}:${part}`}
+    />
   );
 
   if (!run.checked) {

@@ -60,7 +60,7 @@ import GrammarResult from '@/components/grammar/GrammarResult';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
-import ScreenFeedback from '@/lib/screenFeedback';
+import RoundHeader from '@/components/RoundHeader';
 
 // The grammar Small test ("A1 test" .. "C1 test", route /grammar/small-test?level=a1 .. c1): 10 or 20 adaptive questions per round, the level's
 // topics (core first), the engine and the saved run are lib/grammar/smallTest.ts. Screens: the round start (topic list with
@@ -215,11 +215,7 @@ function SmallTestLevel() {
   const waiting = () =>
     shell(
       <View style={styles.flex}>
-        <View style={styles.header}>
-          <Pressable testID="small-test-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-            <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-          </Pressable>
-        </View>
+        <RoundHeader onExit={() => router.back()} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
         <ActivityIndicator style={styles.flex} color={colors.tint} />
       </View>,
     );
@@ -227,11 +223,7 @@ function SmallTestLevel() {
   if (empty) {
     return shell(
       <View style={styles.flex}>
-        <View style={styles.header}>
-          <Pressable testID="small-test-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-            <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-          </Pressable>
-        </View>
+        <RoundHeader onExit={() => router.back()} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
         <Text testID="small-test-empty" style={[styles.line, { color: colors.text, padding: spacing.lg }]}>{s.empty}</Text>
       </View>,
     );
@@ -258,13 +250,15 @@ function SmallTestLevel() {
             ? s.header(level, run.answers.length, size)
             : s.headerRound(level, run.round);
   const headerFor = (part: string) => (
-    <View style={styles.header}>
-      <Pressable testID="small-test-close" accessibilityRole="button" accessibilityLabel={s.leave} hitSlop={12} onPress={() => router.back()}>
-        <Text style={[styles.close, { color: colors.textMuted }]}>✕</Text>
-      </Pressable>
-      <Text testID="small-test-header" style={[styles.counter, { color: colors.textMuted }]}>{headerText}</Text>
-      <ScreenFeedback placement="inline" level={data.userLevel} languagePair={pair} currentCard={`grammar-small-test:${level}:${part}`} />
-    </View>
+    <RoundHeader
+      onExit={() => router.back()}
+      exitTestID="small-test-close"
+      exitLabel={s.leave}
+      center={<Text testID="small-test-header" style={[styles.counter, { color: colors.textMuted }]}>{headerText}</Text>}
+      level={data.userLevel}
+      languagePair={pair}
+      currentCard={`grammar-small-test:${level}:${part}`}
+    />
   );
   const prog = levelProgress(st, view.coreIds);
   // the Grammar tab's level number (LevelStanding.tsx, useLevelShown): the larger of the stored standing and levelPercent; labelled with shownLabel
