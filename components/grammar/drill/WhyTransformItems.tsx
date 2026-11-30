@@ -296,7 +296,7 @@ export function TransformDrillItem({
   // Check (and then Next) is a bar docked above the keyboard, as on the word card (DockSlot).
   const { docked, padBottom } = useDockedAction(
     result === null
-      ? { label: `✓ ${s.grammar.check}`, tone: 'check', testID: 'transform-check', onPress: check }
+      ? { label: `✓ ${s.grammar.check}`, tone: 'check', testID: 'transform-check', disabled: input.trim() === '', onPress: check }
       : { tone: 'next', testID: 'transform-next', onPress: () => onDone(result === 'ok', input), secondary: mistypedDock(result === 'bad', () => onDone(true)) }
   );
 
