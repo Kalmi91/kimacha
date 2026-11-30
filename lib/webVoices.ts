@@ -41,7 +41,8 @@ interface DocumentLike {
 }
 
 interface Globals {
-  fetch?: (url: string, init?: { cache?: string }) => Promise<ResponseLike>;
+  fetch?: (url: string, init?: { cache?: string; signal?: unknown }) => Promise<ResponseLike>;
+  AbortController?: new () => { signal: unknown; abort(): void };
   Audio?: new () => AudioLike;
   Blob?: new (parts: ArrayBuffer[], options: { type: string }) => unknown;
   URL?: { createObjectURL(blob: unknown): string; revokeObjectURL(url: string): void };
@@ -56,6 +57,8 @@ const LANGS_KEY = 'kimacha.webVoices.langs';
 const RETRY_MS = 30000;
 const PACK_WAIT_MS = 4000;
 const INDEX_WAIT_MS = 2500;
+const MIN_PACK_WAIT_MS = 1000;
+const FETCH_TIMEOUT_MS = 30000;
 const MAX_PACKS = 12;
 const INDEX_MAGIC = [0x4b, 0x57, 0x41, 0x31]; // "KWA1"
 const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -137,11 +140,23 @@ const indexes = new Map<string, WebAudioIndex | null>();
 const indexPending = new Map<string, Promise<WebAudioIndex | null>>();
 const indexFailedAt = new Map<string, number>();
 const packCache = new Map<string, Promise<ArrayBuffer | null>>();
-const wantedLangs = new Set<string>();
 const rememberedLangs = new Set<string>();
 const langAskedAt = new Map<string, number>();
 
 const validName = (name: unknown): name is string => typeof name === 'string' && /^[\w.-]+\.idx$/.test(name);
+
+// Runs one download (request and body) and cuts it off after FETCH_TIMEOUT_MS, so a hung request cannot hold its
+// place in the caches for the whole visit.
+async function timed<T>(work: (signal: unknown) => Promise<T>): Promise<T> {
+  const Ctl = glob().AbortController;
+  const ctl = typeof Ctl === 'function' ? new Ctl() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS) : null;
+  try {
+    return await work(ctl?.signal);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 function loadManifest(): Promise<Manifest | null> {
   if (manifest) return Promise.resolve(manifest);
@@ -151,9 +166,11 @@ function loadManifest(): Promise<Manifest | null> {
   if (manifestFailedAt && Date.now() - manifestFailedAt < RETRY_MS) return Promise.resolve(null);
   const run = (async (): Promise<Manifest | null> => {
     try {
-      const res = await doFetch(MANIFEST_URL, { cache: 'no-cache' });
-      if (!res.ok) throw new Error('manifest');
-      const json = (await res.json()) as { v?: unknown; voices?: unknown } | null;
+      const json = await timed(async signal => {
+        const res = await doFetch(MANIFEST_URL, { cache: 'no-cache', signal });
+        if (!res.ok) throw new Error('manifest');
+        return (await res.json()) as { v?: unknown; voices?: unknown } | null;
+      });
       if (!json || json.v !== 1 || typeof json.voices !== 'object' || json.voices === null) throw new Error('manifest');
       manifest = json.voices as Manifest;
       return manifest;
@@ -182,12 +199,12 @@ function loadIndex(name: string): void {
   if (failed && Date.now() - failed < RETRY_MS) return;
   const run = (async (): Promise<WebAudioIndex | null> => {
     try {
-      const res = await doFetch(`/audio/${name}`);
-      if (!res.ok) {
-        indexes.set(name, null);
-        return null;
-      }
-      const parsed = parseWebAudioIndex(await res.arrayBuffer());
+      const bytes = await timed(async signal => {
+        const res = await doFetch(`/audio/${name}`, { signal });
+        if (!res.ok) throw new Error('index'); // a server error is retried later, like a dead network
+        return res.arrayBuffer();
+      });
+      const parsed = parseWebAudioIndex(bytes);
       indexes.set(name, parsed);
       return parsed;
     } catch {
@@ -201,7 +218,6 @@ function loadIndex(name: string): void {
 }
 
 function startLang(lang: string): void {
-  wantedLangs.add(lang);
   if (!langAskedAt.has(lang)) langAskedAt.set(lang, Date.now());
   if (manifest) {
     for (const name of voiceNames(lang)) loadIndex(name);
@@ -295,10 +311,11 @@ function loadPack(url: string, size: number): Promise<ArrayBuffer | null> {
   if (typeof doFetch !== 'function') return Promise.resolve(null);
   const run = (async (): Promise<ArrayBuffer | null> => {
     try {
-      const res = await doFetch(url);
-      if (!res.ok) return null;
-      const bytes = await res.arrayBuffer();
-      return bytes.byteLength === size ? bytes : null;
+      const bytes = await timed(async signal => {
+        const res = await doFetch(url, { signal });
+        return res.ok ? res.arrayBuffer() : null;
+      });
+      return bytes && bytes.byteLength === size ? bytes : null;
     } catch {
       return null;
     }
@@ -376,6 +393,7 @@ export function playWebClip(ref: string, options: WebClipOptions = {}): void {
   const fail = () => finish(options.onFail);
   if (wait) {
     const { w, t, g } = wait;
+    const askedAt = Date.now();
     run.timer = setTimeout(fail, INDEX_WAIT_MS);
     void voiceSettled(w, g).then(() => {
       if (run.finished) return;
@@ -385,14 +403,15 @@ export function playWebClip(ref: string, options: WebClipOptions = {}): void {
         return;
       }
       if (run.timer) clearTimeout(run.timer);
-      startClip(clip);
+      // the wait for the index counts into the pack's time, so the browser voice is never later than PACK_WAIT_MS
+      startClip(clip, Math.max(PACK_WAIT_MS - (Date.now() - askedAt), MIN_PACK_WAIT_MS));
     }, fail);
     return;
   }
-  startClip(parsed);
+  startClip(parsed, PACK_WAIT_MS);
 
-  function startClip(clip: ClipRef): void {
-    run.timer = setTimeout(fail, PACK_WAIT_MS);
+  function startClip(clip: ClipRef, waitMs: number): void {
+    run.timer = setTimeout(fail, waitMs);
     void loadPack(clip.u, clip.s).then(bytes => playBytes(clip, bytes));
   }
 
@@ -504,7 +523,6 @@ export function resetWebVoicesForTest(): void {
   indexPending.clear();
   indexFailedAt.clear();
   packCache.clear();
-  wantedLangs.clear();
   rememberedLangs.clear();
   langAskedAt.clear();
 }

@@ -161,7 +161,25 @@ describe('loading and playback', () => {
     expect(webClipRef('es', 'dos', 'm')).toBeNull();
     expect(webClipRef('es', 'uno', 'm')).not.toBeNull();
     expect(webClipRef('es', 'nunca')).toBeNull();
-    expect(fetchMock).toHaveBeenCalledWith('/audio/manifest.json', { cache: 'no-cache' });
+    expect(fetchMock).toHaveBeenCalledWith('/audio/manifest.json', expect.objectContaining({ cache: 'no-cache' }));
+  });
+
+  it('retries an index after a server error instead of giving the voice up for the visit', async () => {
+    const good = store.get('/audio/es-f.11111111.idx') as ArrayBuffer;
+    store.delete('/audio/es-f.11111111.idx');
+    const now = jest.spyOn(Date, 'now');
+    now.mockReturnValue(1_000_000);
+    webClipRef('es', 'dos');
+    await flush();
+    await flush();
+    expect(webClipRef('es', 'dos')).toBeNull();
+    store.set('/audio/es-f.11111111.idx', good);
+    now.mockReturnValue(1_031_000);
+    expect(webClipRef('es', 'dos')).toBeNull();
+    await flush();
+    await flush();
+    expect(webClipRef('es', 'dos')).toContain('"u"');
+    now.mockRestore();
   });
 
   it('a text asked for before the index is loaded still plays its recording', async () => {

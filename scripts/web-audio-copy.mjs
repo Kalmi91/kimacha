@@ -51,12 +51,25 @@ if (mode === 'copy') {
     process.exit(0);
   }
   let live = false;
+  let body;
   try {
-    const res = await fetch(`${String(siteUrl).replace(/\/+$/, '')}/audio/manifest.json`, { cache: 'no-cache' });
-    const json = await res.json();
+    const res = await fetch(`${String(siteUrl).replace(/\/+$/, '')}/audio/manifest.json`, {
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(20000),
+    });
+    body = await res.text();
+  } catch (e) {
+    console.error(
+      `web audio guard: could not reach ${siteUrl} to see whether it has recorded voices (${e?.name ?? 'error'}).\n` +
+        'Fix: try again when the site answers, or set KIMACHA_NO_WEB_AUDIO=1 to deploy without recorded voices on purpose.',
+    );
+    process.exit(1);
+  }
+  try {
+    const json = JSON.parse(body);
     live = !!json && typeof json === 'object' && 'v' in json && 'voices' in json;
   } catch {
-    live = false;
+    live = false; // the app's own page: no manifest on the live site
   }
   if (live) {
     console.error(
@@ -65,7 +78,7 @@ if (mode === 'copy') {
     );
     process.exit(1);
   }
-  console.log('web audio guard: the live site has no recorded voices (no manifest or not reachable), nothing to remove');
+  console.log('web audio guard: the live site has no recorded voices, nothing to remove');
 } else {
   console.error('usage: web-audio-copy.mjs copy <dist> | guard <dist> <site url>');
   process.exit(2);
