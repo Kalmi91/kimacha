@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
-import { themedEdgeStyle } from '@/components/grammar/Themed';
+import OptionTile from '@/components/OptionTile';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import { findPcicItem } from '@/data/pcic';
 import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
-import { useGrammarColors } from '@/lib/grammarColors';
 import { creditRight, creditWrong } from '@/lib/practice/gameRound';
 import {
   OPPOSITES_MODE,
@@ -36,7 +35,6 @@ import { useSingleFlight } from '@/lib/useSingleFlight';
 export default function OppositesGame() {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const s = t();
   const game = useGameRound(oppositesLogic);
   const runOnce = useSingleFlight();
@@ -126,20 +124,17 @@ export default function OppositesGame() {
             const label = oppositeText(findPcicItem(id)!, target);
             const isAnswer = id === question.answer;
             const isWrongPick = answered && id === picked && !isAnswer;
-            const fill = answered && isAnswer ? colors.successFill : isWrongPick ? colors.danger : colors.card;
-            const ink = isWrongPick ? colors.onTint : colors.text;
             return (
-              <Pressable
+              <OptionTile
                 key={id}
                 testID={`opposites-option-${i}`}
-                accessibilityRole="button"
+                label={label}
                 accessibilityLabel={label}
-                accessibilityState={{ selected: id === picked, disabled: answered }}
+                state={answered && isAnswer ? 'right' : isWrongPick ? 'wrong' : 'idle'}
+                disabled={answered}
+                textStyle={styles.optionText}
                 onPress={() => choose(id)}
-                style={[styles.option, themedEdgeStyle(g), { backgroundColor: fill, borderColor: answered && (isAnswer || isWrongPick) ? fill : colors.border }]}
-              >
-                <Text style={[styles.optionText, { color: ink }]}>{answered && isAnswer ? `✓ ${label}` : isWrongPick ? `✗ ${label}` : label}</Text>
-              </Pressable>
+              />
             );
           })}
         </View>
@@ -170,8 +165,7 @@ const styles = StyleSheet.create({
   speakBtn: { minHeight: tapTarget, minWidth: tapTarget, alignItems: 'center', justifyContent: 'center' },
   speakIcon: { fontSize: fontSize.xl },
   options: { gap: spacing.sm },
-  option: { minHeight: tapTarget + spacing.md, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, justifyContent: 'center' },
-  optionText: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },
+  optionText: { fontSize: fontSize.lg, textAlign: 'center' },
   feedback: { alignItems: 'center' },
   answer: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },
 });

@@ -38,6 +38,7 @@ import {
 } from '@/lib/grammar/bigTest';
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
 import { Card } from '@/components/grammar/Brutal';
+import OptionTile from '@/components/OptionTile';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import ExamButton from '@/components/exam/ExamButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
@@ -314,12 +315,12 @@ export default function BigTestScreen() {
             const right = answered && order[i] === item.correct;
             const wrong = answered && picked === order[i] && order[i] !== item.correct;
             return (
-              <Pressable
+              <OptionTile
                 key={`${i}-${option}`}
                 testID={`big-test-option-${i}`}
-                accessibilityRole="button"
+                label={option}
+                state={right ? 'right' : wrong ? 'wrong' : 'idle'}
                 accessibilityLabel={s.optionLabel(i + 1, option)}
-                accessibilityState={{ disabled: answered }}
                 disabled={answered}
                 onPress={() =>
                   guarded(() => {
@@ -330,19 +331,7 @@ export default function BigTestScreen() {
                     step(answerBigTest(run, item, order[i]));
                   })
                 }
-                style={[
-                  styles.option,
-                  themedEdgeStyle(g),
-                  { backgroundColor: colors.card, borderColor: colors.border },
-                  right && { backgroundColor: colors.successFill, borderColor: colors.successFill },
-                  wrong && { backgroundColor: colors.danger, borderColor: colors.danger },
-                ]}
-              >
-                <Text style={[styles.optionText, { color: wrong ? colors.onTint : colors.text }]}>
-                  {right ? '✓ ' : wrong ? '✗ ' : ''}
-                  {option}
-                </Text>
-              </Pressable>
+              />
             );
           })}
         </View>
@@ -399,15 +388,6 @@ const styles = StyleSheet.create({
   instruction: { fontSize: fontSize.sm, textAlign: 'center' },
   text: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center', lineHeight: lineHeight.lg },
   options: { gap: spacing.sm },
-  option: {
-    minHeight: tapTarget,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    justifyContent: 'center',
-  },
-  optionText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   idk: {
     minHeight: tapTarget,
     borderRadius: radius.md,

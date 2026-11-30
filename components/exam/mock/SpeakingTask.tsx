@@ -3,6 +3,7 @@ import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 
 import Colors from '@/constants/Colors';
 import { lineHeight, spacing } from '@/constants/Theme';
+import OptionTile from '@/components/OptionTile';
 import SpeakButton from '@/components/SpeakButton';
 import { defaultActionLabel } from '@/components/learn/DockedAction';
 import { useDockedAction } from '@/components/learn/DockSlot';
@@ -190,22 +191,16 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
         {step === 'choose' && (
           <View style={styles.options}>
             {task.choices.map((c, i) => {
-              const on = c.id === choice?.id;
               return (
-                <Pressable
+                <OptionTile
                   key={c.id}
                   testID={`mock-speaking-choice-${c.id}`}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on }}
+                  letter={letterOf(i)}
+                  label={c.title}
+                  hint={firstSentence(c.prompt)}
+                  state={c.id === choice?.id ? 'selected' : 'idle'}
                   onPress={() => onAnswer('choice', c.id)}
-                  style={[styles.option, { backgroundColor: on ? colors.tint : colors.card, borderColor: on ? colors.tint : colors.border }]}
-                >
-                  <Text style={[styles.optionLetter, { color: on ? colors.onTint : colors.textMuted }]}>{letterOf(i)}</Text>
-                  <View style={local.choiceText}>
-                    <Text style={[styles.bold, { color: on ? colors.onTint : colors.text }]}>{c.title}</Text>
-                    <Text style={[styles.small, { color: on ? colors.onTint : colors.textMuted }]}>{firstSentence(c.prompt)}</Text>
-                  </View>
-                </Pressable>
+                />
               );
             })}
           </View>
@@ -319,7 +314,6 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
 }
 
 const local = StyleSheet.create({
-  choiceText: { flex: 1, gap: spacing.xs },
   // a window of 4 to 7 lines (the text scrolls inside when it is longer), so the field, the word count and the button are in view together
   answer: { minHeight: lineHeight.md * 4 + spacing.sm * 2 + 2, maxHeight: lineHeight.md * 7 + spacing.sm * 2 + 2, textAlignVertical: 'top' },
 });

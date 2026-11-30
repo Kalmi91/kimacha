@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { Card } from '@/components/grammar/Brutal';
+import OptionTile from '@/components/OptionTile';
 import { countWords } from '@/lib/exam/mock/score';
 import type { MockEssayTask } from '@/lib/exam/mock/types';
 import { answerInputProps } from '@/lib/inputProps';
@@ -40,21 +41,9 @@ export default function EssayTask({ task, answer, onAnswer, target, canSpeak, gl
   return (
     <MockTaskFrame instruction={task.instruction} hint={task.choices.length > 1 ? s.mockHintEssayChoose : s.mockHintEssay} glossary={glossary}>
       {task.choices.length > 1 && (
-        <View style={styles.chipRow}>
+        <View style={styles.options}>
           {task.choices.map((c) => {
-            const on = c.id === choice.id;
-            return (
-              <Pressable
-                key={c.id}
-                testID={`mock-essay-choice-${c.id}`}
-                accessibilityRole="button"
-                accessibilityState={{ selected: on }}
-                onPress={() => pick(c.id)}
-                style={[styles.wideChip, { backgroundColor: on ? colors.tint : colors.card, borderColor: on ? colors.tint : colors.border }]}
-              >
-                <Text style={[styles.chipText, { color: on ? colors.onTint : colors.text }]}>{c.title}</Text>
-              </Pressable>
-            );
+            return <OptionTile key={c.id} testID={`mock-essay-choice-${c.id}`} label={c.title} state={c.id === choice.id ? 'selected' : 'idle'} onPress={() => pick(c.id)} />;
           })}
         </View>
       )}

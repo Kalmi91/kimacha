@@ -14,6 +14,7 @@ import { findWholeWord } from '@/lib/grammar/whyTarget';
 import { optionHint } from '@/lib/grammar/optionHints';
 import { hashString, shuffleOptions } from '@/lib/shuffle';
 import { useDockedAction } from '@/components/learn/DockSlot';
+import OptionTile from '@/components/OptionTile';
 import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import { charDiff } from '@/lib/charDiff';
@@ -108,25 +109,17 @@ export function WhyDrillItem({
             const hit = answered && isRightAnswer;
             const miss = answered && isPicked && !isRightAnswer;
             return (
-              <BrutalBox
+              <OptionTile
                 key={i}
                 testID="grammar-option"
-                fill={hit ? 'a' : 'paper'}
-                dashed={miss}
-                style={miss ? styles.brutalDim : undefined}
-                boxStyle={styles.brutalWhyOption}
+                label={opt.text[contentLang] ?? opt.text.en}
+                state={hit ? 'right' : miss ? 'wrong' : 'idle'}
+                // lowercase example line under the rule's name, showing what belongs to it.
+                hint={optionHint(opt.text, contentLang) || undefined}
+                hintTestID="why-option-hint"
                 onPress={() => select(i)}
                 disabled={answered}
-              >
-                <Text style={[styles.brutalOptionText, { color: hit ? g.onFill : g.ink }]}>{opt.text[contentLang] ?? opt.text.en}</Text>
-                {hit ? <Text style={[styles.brutalOptionText, { color: g.onFill }]}> ✓</Text> : null}
-                {/* lowercase example line under the rule's name, showing what belongs to it. */}
-                {optionHint(opt.text, contentLang) ? (
-                  <Text testID="why-option-hint" style={[styles.optionHint, { color: hit ? g.onFill : g.mu }]}>
-                    {optionHint(opt.text, contentLang)}
-                  </Text>
-                ) : null}
-              </BrutalBox>
+              />
             );
           })}
         </View>
@@ -188,30 +181,17 @@ export function WhyDrillItem({
         {shown.options.map((opt, i) => {
           const isPicked = selected === i;
           const isRightAnswer = i === shown.correctIndex;
-          let bg = colors.card;
-          let border = colors.tabIconDefault;
-          if (answered && isRightAnswer) {
-            bg = colors.successFill + '22';
-            border = colors.successFill;
-          } else if (answered && isPicked && !isRightAnswer) {
-            bg = '#EF444422';
-            border = '#EF4444';
-          }
           return (
-            <Pressable
+            <OptionTile
               key={i}
               testID="grammar-option"
-              style={[styles.option, { backgroundColor: bg, borderColor: border }]}
+              label={opt.text[contentLang] ?? opt.text.en}
+              state={answered && isRightAnswer ? 'right' : answered && isPicked ? 'wrong' : 'idle'}
+              hint={optionHint(opt.text, contentLang) || undefined}
+              hintTestID="why-option-hint"
               onPress={() => select(i)}
               disabled={answered}
-            >
-              <Text style={[styles.optionText, { color: colors.text }]}>{opt.text[contentLang] ?? opt.text.en}</Text>
-              {optionHint(opt.text, contentLang) ? (
-                <Text testID="why-option-hint" style={[styles.optionHint, { color: colors.tabIconDefault }]}>
-                  {optionHint(opt.text, contentLang)}
-                </Text>
-              ) : null}
-            </Pressable>
+            />
           );
         })}
       </View>

@@ -1,14 +1,13 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
-import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
+import { fontSize, fontWeight, lineHeight, radius, spacing } from '@/constants/Theme';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockedAction } from '@/components/learn/DockSlot';
 import { Card } from '@/components/grammar/Brutal';
-import { themedEdgeStyle } from '@/components/grammar/Themed';
+import OptionTile from '@/components/OptionTile';
 import ResultBadge from '@/components/ResultBadge';
-import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import ExamButton from './ExamButton';
@@ -31,7 +30,6 @@ type Props = {
 export default function ExamChoiceCard({ heading, text, options, correctIndex, instant = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const s = t();
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -58,26 +56,7 @@ export default function ExamChoiceCard({ heading, text, options, correctIndex, i
         {options.map((option, i) => {
           const wrong = picked === i;
           const right = picked !== null && i === correctIndex;
-          return (
-            <Pressable
-              key={`${i}-${option}`}
-              testID={`exam-option-${i}`}
-              accessibilityRole="button"
-              onPress={() => choose(i)}
-              style={[
-                styles.option,
-                themedEdgeStyle(g),
-                { backgroundColor: colors.card, borderColor: colors.border },
-                right && { backgroundColor: colors.successFill, borderColor: colors.successFill },
-                wrong && { backgroundColor: colors.danger, borderColor: colors.danger },
-              ]}
-            >
-              <Text style={[styles.optionText, { color: wrong ? colors.onTint : colors.text }]}>
-                {right ? '✓ ' : wrong ? '✗ ' : ''}
-                {option}
-              </Text>
-            </Pressable>
-          );
+          return <OptionTile key={`${i}-${option}`} testID={`exam-option-${i}`} label={option} state={right ? 'right' : wrong ? 'wrong' : 'idle'} onPress={() => choose(i)} />;
         })}
       </View>
       {picked !== null && !docked && <ExamButton testID="exam-next" label={`${s.card.next} →`} onPress={() => onDone(false, picked !== null ? options[picked] : undefined)} />}
@@ -92,13 +71,4 @@ const styles = StyleSheet.create({
   heading: { fontSize: fontSize.sm, textAlign: 'center' },
   text: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center', lineHeight: lineHeight.lg },
   options: { gap: spacing.sm },
-  option: {
-    minHeight: tapTarget,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    justifyContent: 'center',
-  },
-  optionText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
 });

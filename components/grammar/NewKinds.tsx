@@ -5,6 +5,7 @@ import { Text } from '@/components/KText';
 import EasySentenceCard from '@/components/EasySentenceCard';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
+import OptionTile from '@/components/OptionTile';
 import SpeakButton from '@/components/SpeakButton';
 import { BrutalBox, inkButtonText, softCaseStyle } from '@/components/grammar/Brutal';
 import MistypedButton, { mistypedDock } from '@/components/grammar/MistypedButton';
@@ -117,9 +118,7 @@ export function SpotDrillItem({
       {phase === 'fix' ? (
         <View style={styles.options}>
           {shuffled.options.map((opt, i) => (
-            <BrutalBox key={`${opt}-${i}`} testID="spot-option" offset={2} style={styles.option} boxStyle={styles.optionInner} onPress={() => pick(i)}>
-              <Text style={[styles.optionText, { color: g.ink }]}>{opt === '' ? s.grammar.spotDelete : opt}</Text>
-            </BrutalBox>
+            <OptionTile key={`${opt}-${i}`} testID="spot-option" label={opt === '' ? s.grammar.spotDelete : opt} style={styles.option} textStyle={styles.optionText} onPress={() => pick(i)} />
           ))}
         </View>
       ) : null}
@@ -442,8 +441,7 @@ const styles = StyleSheet.create({
   note: { fontSize: 13, textAlign: 'center' },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   option: { flexBasis: '46%', flexGrow: 1 },
-  optionInner: { paddingVertical: 14, paddingHorizontal: 8, alignItems: 'center' },
-  optionText: { fontSize: 17, fontWeight: '600', textAlign: 'center', flexShrink: 1 },
+  optionText: { textAlign: 'center' },
   feedback: { padding: 14, gap: 6 },
   fixedLine: { fontSize: 20, fontWeight: '700' },
   writeSentence: { fontSize: 17, lineHeight: 24, fontWeight: '600' },

@@ -6,7 +6,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import { StyleSheet, View } from 'react-native';
 
 import GrammarDrill from '../grammar/GrammarDrill';
-import { PALETTE_FILLS } from '@/constants/GrammarPalettes';
 import Colors from '@/constants/Colors';
 import lessonJson from '@/data/games/grammar/es/presente-irregular.json';
 import type { LessonV2 } from '@/lib/grammar/lessonTypes';
@@ -47,10 +46,10 @@ describe('GrammarDrill, neo-brutalist', () => {
     pick(items[0].correctIndex);
     // correct = the fill + a check mark, feedback box + next button
     const options = screen.getAllByTestId('grammar-option');
-    expect(StyleSheet.flatten(options[items[0].correctIndex].props.style).backgroundColor).toBe(PALETTE_FILLS.brand.a);
+    expect(StyleSheet.flatten(options[items[0].correctIndex].props.style).backgroundColor).toBe(Colors.light.successFill);
     expect(screen.queryByText('Correct')).toBeTruthy();
     // the shared "right" badge (ResultBadge) also shows a ✓, so we look inside the correct option.
-    expect(within(options[items[0].correctIndex]).queryByText(' ✓')).toBeTruthy();
+    expect(within(options[items[0].correctIndex]).queryByText(/✓/)).toBeTruthy();
     expect(screen.queryByTestId('grammar-combo')).toBeNull();
     fireEvent.press(screen.getByTestId('grammar-next'));
 
@@ -145,14 +144,14 @@ describe('GrammarDrill, neo-brutalist', () => {
     view.unmount();
   });
 
-  it('why: the correct answer is a-fill + check mark, the wrong one dashed', async () => {
+  it('why: the correct answer is a-fill + check mark, the wrong one a cross', async () => {
     const { view } = await renderKind('why');
     const item = lesson.items.find((i) => i.kind === 'why') as unknown as { correctIndex: number };
     const options = screen.getAllByTestId('grammar-option');
     // we press the first option that is not correct
     const picked = options.findIndex((_, i) => i !== item.correctIndex);
     fireEvent.press(options[picked]);
-    expect(StyleSheet.flatten(screen.getAllByTestId('grammar-option')[picked].props.style).borderStyle).toBe('dashed');
+    expect(within(screen.getAllByTestId('grammar-option')[picked]).queryByText(/✗/)).toBeTruthy();
     expect(screen.queryByText('Not quite')).toBeTruthy();
     fireEvent.press(screen.getByTestId('grammar-next'));
     view.unmount();
