@@ -23,6 +23,7 @@ import { applyLearnResume, buildLearnResume, isLearnResumeFor, loadLearnResume, 
 import { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { GRAMMAR_PROGRESS_KEY } from '@/lib/grammar/syllabus';
+import { noteHuAccentForgiven } from '@/lib/huAccentIntro';
 import { EXAM_LEVELS } from '@/lib/exam/types';
 import { examStatusFor, examUnlock, levelHasLesson, type ExamLevelStatus } from '@/lib/exam/unlock';
 import { useScreenLoad } from '@/lib/useScreenLoad';
@@ -671,6 +672,7 @@ export function usePcicSession() {
     const g = (currentItem.kind === 'sentence' ? gradeSentenceAnswer : gradePcicAnswer)(answer, answerText, strictAccents, target);
     setTypedAnswer(answer);
     setGrade(g);
+    if (g.accentOnly && target === 'hu') noteHuAccentForgiven();
     if (g.match !== 'exact') setArticlePick(articleOf(g.best, target));
     speakRevealed(g.best);
   };

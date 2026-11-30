@@ -1,5 +1,6 @@
-// The form drill of the Hungarian course grades with the word cards' Hungarian rule: accents are
-// phonemic (alma/almá, öt/őt) and never forgiven, case and closing punctuation are.
+// The form drill of the Hungarian course grades with the word cards' Hungarian rule: a missing accent follows the
+// "Accents count" switch (off by default, so forgiven here; lib/__tests__/answerMatch.test.ts covers it on), case and
+// closing punctuation are always forgiven.
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import GrammarDrill from '../grammar/GrammarDrill';
@@ -34,12 +35,12 @@ async function answerWith(typed: string, lesson: LessonV2) {
 describe('Hungarian form drill: strict accents', () => {
   beforeEach(() => (speak as jest.Mock).mockClear());
 
-  it('a missing accent is wrong (almat for almát)', async () => {
-    expect(await answerWith('almat', topic('almát'))).toHaveBeenCalledWith(0, 1);
+  it('a missing accent is forgiven while the accent switch is off (almat for almát)', async () => {
+    expect(await answerWith('almat', topic('almát'))).toHaveBeenCalledWith(1, 1);
   });
 
-  it('ö and ő are different letters (őt is not öt)', async () => {
-    expect(await answerWith('öt', topic('őt'))).toHaveBeenCalledWith(0, 1);
+  it('ö and ő are forgiven too while the switch is off (öt for őt)', async () => {
+    expect(await answerWith('öt', topic('őt'))).toHaveBeenCalledWith(1, 1);
   });
 
   it('the exact form is right, and case and closing punctuation are forgiven', async () => {
@@ -50,9 +51,9 @@ describe('Hungarian form drill: strict accents', () => {
     expect(await answerWith('Almát.', topic('almát'))).toHaveBeenCalledWith(1, 1);
   });
 
-  it('an accepted variant is right, and the accent rule holds for it too', async () => {
+  it('an accepted variant is right, and a missing accent is forgiven for it too', async () => {
     expect(await answerWith('kenyeret', topic('kenyeret', ['kenyért']))).toHaveBeenCalledWith(1, 1);
-    expect(await answerWith('kenyert', topic('kenyeret', ['kenyért']))).toHaveBeenCalledWith(0, 1);
+    expect(await answerWith('kenyert', topic('kenyeret', ['kenyért']))).toHaveBeenCalledWith(1, 1);
   });
 
   it('the correct form is spoken with the Hungarian voice after Check', async () => {

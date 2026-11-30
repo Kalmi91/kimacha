@@ -389,6 +389,13 @@ const es: typeof en = {
     harder: 'Más difícil: mezclado',
     backToLesson: 'Volver a la lección',
   },
+  huAccentIntro: {
+    title: 'Los acentos no se comprueban',
+    body: (where: string) =>
+      `Por ahora, un acento que falta (á, ö, ő, ű) cuenta como correcto y se muestra la ortografía correcta. En húngaro los acentos cambian el significado (kor / kór), así que puedes activar la comprobación de acentos en Ajustes: ${where}.`,
+    lesson: 'Aprende las letras húngaras',
+    close: 'Entendido',
+  },
 };
 
 export default es;

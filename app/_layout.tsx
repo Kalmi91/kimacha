@@ -27,6 +27,7 @@ import CloudGate from '@/components/cloud/CloudGate';
 import UsageToast from '@/components/UsageToast';
 import StatusBarStrip from '@/components/StatusBarStrip';
 import SpeechFeedback from '@/components/SpeechFeedback';
+import HuAccentIntro from '@/components/HuAccentIntro';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
@@ -183,6 +184,7 @@ function RootLayoutNav() {
           <Stack.Screen name="mock-exam" options={{ headerShown: false }} />
         </Stack>
         <SpeechFeedback />
+        <HuAccentIntro />
         <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
       </View>
     </NavThemeProvider>

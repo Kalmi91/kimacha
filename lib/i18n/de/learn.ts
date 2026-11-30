@@ -381,6 +381,13 @@ const de: typeof en = {
     harder: 'Schwerer: gemischt',
     backToLesson: 'Zurück zur Lektion',
   },
+  huAccentIntro: {
+    title: 'Akzente werden nicht geprüft',
+    body: (where: string) =>
+      `Ein fehlender Akzent (á, ö, ő, ű) gilt vorerst als richtig, und die richtige Schreibweise wird angezeigt. Ungarische Akzente ändern die Bedeutung (kor / kór), deshalb kannst du die Akzentprüfung in den Einstellungen einschalten: ${where}.`,
+    lesson: 'Die ungarischen Buchstaben lernen',
+    close: 'OK',
+  },
 };
 
 export default de;

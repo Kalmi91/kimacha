@@ -383,6 +383,13 @@ const hu: typeof en = {
     harder: 'Nehezebb: keverve',
     backToLesson: 'Vissza a leckéhez',
   },
+  huAccentIntro: {
+    title: 'Az ékezeteket nem ellenőrizzük',
+    body: (where: string) =>
+      `A hiányzó ékezet (á, ö, ő, ű) egyelőre helyesnek számít, és megmutatjuk a helyes írásmódot. A magyar ékezetek megváltoztatják a jelentést (kor / kór), ezért az ékezetellenőrzést bekapcsolhatod a Beállításokban: ${where}.`,
+    lesson: 'Tanuld meg a magyar betűket',
+    close: 'Rendben',
+  },
 };
 
 export default hu;

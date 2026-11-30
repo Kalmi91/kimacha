@@ -106,7 +106,7 @@ export default {
     newWordGateHint: 'A new word you missed keeps coming back until you type it right; no other new word starts before that. Your review schedule stays the same.',
     missCap: 'Missed cards return at most 3 times',
     missCapHint: 'A missed card returns at most three times that day, then waits until tomorrow. Its review schedule stays the same.',
-    strictAccentsHint: 'A missing accent (á, é, ñ) is a mistake when typing.',
+    strictAccentsHint: (letters: string) => `A missing accent (${letters}) is a mistake when typing.`,
     articlePicker: 'Article buttons',
     articlePickerHint: 'On Spanish and German noun cards you pick the article (el/la/los/las, der/die/das) instead of typing it. ⊘ means no article.',
     // return time of a PCIC "again" card.

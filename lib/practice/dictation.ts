@@ -83,10 +83,11 @@ export function dictationWord(item: PcicItem, target: PcicTarget): { answer: str
 
 /**
  * Graded like the Words tab's typing card (accent switch included); an empty typing is never right. For German (`target`)
- * ss for ß and ae / oe / ue for the umlauts are right too while the strict-accents switch is off.
+ * ss for ß and ae / oe / ue for the umlauts are right too while the strict-accents switch is off. For Hungarian a
+ * missing accent is right while the switch is off.
  */
 export function isDictationRight(typed: string, answer: string, strictAccents: boolean, target?: PcicTarget): boolean {
-  return typed.trim() !== '' && suggestedGrade(gradePcicAnswer(typed, answer, strictAccents, target === 'de' ? 'de' : undefined)) === 'good';
+  return typed.trim() !== '' && suggestedGrade(gradePcicAnswer(typed, answer, strictAccents, target === 'de' || target === 'hu' ? target : undefined)) === 'good';
 }
 
 const isIds = (x: unknown, allowed: ReadonlySet<string>): x is string[] =>

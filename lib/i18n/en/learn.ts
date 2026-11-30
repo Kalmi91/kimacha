@@ -434,4 +434,11 @@ export default {
     harder: 'Harder: shuffled',
     backToLesson: 'Back to the lesson',
   },
+  huAccentIntro: {
+    title: 'Accents are not checked',
+    body: (where: string) =>
+      `A missing accent (á, ö, ő, ű) counts as correct for now, and the right spelling is shown. Hungarian accents change the meaning (kor / kór), so you can turn on accent checking in Settings: ${where}.`,
+    lesson: 'Learn the Hungarian letters',
+    close: 'OK',
+  },
 };

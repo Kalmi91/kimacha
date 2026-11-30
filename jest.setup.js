@@ -11,6 +11,8 @@ jest.mock('react-native-safe-area-context', () => ({
 // lib/ get it too. A test of the native layer (nativeDb, migrationsSql, ...) opts out with
 // `jest.unmock('../database')` or supplies its own jest.mock.
 jest.mock('@/lib/database', () => jest.requireActual('@/lib/database.web'));
+// The once-flag store runs on localStorage in tests (the native one needs expo-sqlite's kv-store).
+jest.mock('@/lib/onceFlag', () => jest.requireActual('@/lib/onceFlag.web'));
 
 // expo-speech-recognition is native code: tests get a stand-in whose listeners can be fired with __emit(event, payload)
 // (the last listener registered for an event wins, like the component that renders last).
