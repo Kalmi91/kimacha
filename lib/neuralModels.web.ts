@@ -5,6 +5,9 @@ import { useSyncExternalStore } from 'react';
 import { DEFAULT_ENGINES, type NeuralEngine, type NeuralLang, type SpeakerChoice, type VoiceGender } from './neuralVoices';
 import { setSpeakerChoice } from './voicePreference';
 import type { NeuralState } from './neuralModels';
+import { warmWebVoices, webClipRef } from './webVoices';
+
+warmWebVoices();
 
 const state: NeuralState = {
   supported: false,
@@ -40,8 +43,8 @@ export async function releaseStandIns(_except?: NeuralLang): Promise<void> {}
 
 export function noteNeuralTrouble(_lang: NeuralLang, _engine: NeuralEngine, _kind: 'slow' | 'failed'): void {}
 
-export function neuralPackFile(_lang: NeuralLang, _text: string, _gender?: VoiceGender): string | null {
-  return null;
+export function neuralPackFile(lang: NeuralLang, text: string, gender?: VoiceGender): string | null {
+  return webClipRef(lang, text, gender);
 }
 
 export function neuralSentenceFile(_lang: NeuralLang, _text: string, _gender?: VoiceGender): string | null {
@@ -53,7 +56,7 @@ export function setNeuralSpeaker(lang: NeuralLang, choice: SpeakerChoice): void 
 }
 
 export function chosenNeuralEngine(_lang: NeuralLang): NeuralEngine {
-  return 'piper';
+  return 'kokoro'; // on web this only means "ask for a recording first", see the gate in speech.ts
 }
 
 export async function setNeuralEnabled(_enabled: boolean): Promise<void> {}
