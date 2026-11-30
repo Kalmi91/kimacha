@@ -319,7 +319,7 @@ export function WriteDrillItem({
   const { docked, padBottom } = useDockedAction(
     result
       ? { label: s.grammar.nextArrow, tone: 'next', testID: 'grammar-next', onPress: () => onDone(result.correct, undefined, typed), secondary: mistypedDock(!result.correct, () => onDone(true, true)) }
-      : { label: `✓ ${s.grammar.check}`, tone: 'check', testID: 'write-check', onPress: check }
+      : { label: `✓ ${s.grammar.check}`, tone: 'check', testID: 'write-check', disabled: typed.trim() === '', onPress: check }
   );
 
   const why = item.why[contentLang] ?? item.why.en;
