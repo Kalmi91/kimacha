@@ -104,7 +104,7 @@ describe('the decks of the twelve pairs', () => {
     const pcic = load(false);
     for (const source of ['es', 'en']) {
       pcic.setPcicTarget('hu', source);
-      expect(LEVELS.map((level) => pcic.pcicItemsForLevel(level).length)).toEqual([1203, 1255, 1694, 601, 210]);
+      expect(LEVELS.map((level) => pcic.pcicItemsForLevel(level).length)).toEqual([1207, 1255, 1694, 601, 210]);
       // the "0 items = not offered" filter of the level pickers (onboarding, LevelPickerSheet, stats)
       expect(pcic.PCIC_VIEW_LEVELS.filter((level) => pcic.pcicItemsForLevel(level).length > 0)).toEqual(LEVELS);
     }
