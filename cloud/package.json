@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "build:web": "cd .. && npx expo export -p web && node scripts/build-web-content.mjs dist",
-    "deploy": "npm run build:web && node ../scripts/skew-check.mjs --packs ../dist && wrangler deploy"
+    "build:web": "cd .. && npx expo export -p web && node scripts/build-web-content.mjs dist && node scripts/web-audio-copy.mjs copy dist",
+    "deploy": "npm run build:web && node ../scripts/web-audio-copy.mjs guard ../dist https://kimacha.kichata.workers.dev && node ../scripts/skew-check.mjs --packs ../dist && wrangler deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261023.1",
