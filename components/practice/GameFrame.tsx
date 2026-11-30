@@ -86,19 +86,19 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
           <RoundHeader
             progress={progress?.done !== undefined && progress.total !== undefined ? { done: progress.done, total: progress.total } : undefined}
             center={
-              <View style={styles.headerCenter}>
-                <LevelCounter refreshKey={creditSeq} />
-                {progress && (
-                  <Text accessibilityLabel={progress.label} style={[styles.progress, { color: colors.tabIconDefault }]}>
-                    {progress.text}
-                  </Text>
-                )}
-              </View>
+              progress ? (
+                <Text accessibilityLabel={progress.label} style={[styles.progress, { color: colors.tabIconDefault }]}>
+                  {progress.text}
+                </Text>
+              ) : undefined
             }
             level="-"
             languagePair={pairOf(target)}
             currentCard={currentCard}
           />
+          <View style={styles.counterRow}>
+            <LevelCounter refreshKey={creditSeq} />
+          </View>
         </View>
       ) : (
         progress && (
@@ -190,7 +190,7 @@ export function GameSummary({ mode, target, score, total, creditSeq, onNewRound 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.md },
-  headerCenter: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  counterRow: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
   progress: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   scroll: { flex: 1 },
   footer: { position: 'absolute', left: 0, right: 0, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },

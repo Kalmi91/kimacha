@@ -33,7 +33,8 @@ describe.each(['brand', 'classic'] as const)('GameFrame round header, palette %s
     );
     await flush();
     const header = within(view.getByTestId('game-header')).getByTestId('round-header');
-    expect(within(header).getByTestId('level-counter')).toBeTruthy();
+    expect(within(view.getByTestId('game-header')).getByTestId('level-counter')).toBeTruthy();
+    expect(within(header).queryByTestId('level-counter')).toBeNull();
     expect(within(header).getByText('2/5')).toBeTruthy();
     expect(within(header).getByText(/XP/)).toBeTruthy();
     expect(within(header).getByLabelText(t().feedback.button)).toBeTruthy();

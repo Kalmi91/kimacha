@@ -502,7 +502,7 @@ const styles = StyleSheet.create({
   note: { fontSize: fontSize.sm, textAlign: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, paddingHorizontal: spacing.lg },
   close: { fontSize: fontSize.xl, fontWeight: fontWeight.bold },
-  paperName: { paddingHorizontal: spacing.lg, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
+  paperName: { flexShrink: 0, paddingHorizontal: spacing.lg, fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   clock: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
   cornerClear: { width: FEEDBACK_CORNER_CLEAR - 16 },
   counter: { fontSize: fontSize.sm, textAlign: 'center', paddingTop: spacing.xs },
