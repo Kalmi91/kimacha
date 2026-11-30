@@ -485,6 +485,7 @@
       "kind": "form",
       "verb": "gondol",
       "person": "Péter",
+      "q": { "en": "Write the name \"Péter\" with the ending that the verb \"gondol\" (to think of) takes: \"I think of Péter\". Write the whole word.", "es": "Escribe el nombre «Péter» con la terminación que lleva el verbo «gondol» (pensar en): «pienso en Péter». Escribe la palabra completa." },
       "answer": "Péterre",
       "table": "vonzat-ragok"
     },
@@ -525,6 +526,7 @@
       "kind": "form",
       "verb": "fél",
       "person": "Anna",
+      "q": { "en": "Write the name \"Anna\" with the ending that the verb \"fél\" (to be afraid of) takes: \"I am afraid of Anna\". Write the whole word.", "es": "Escribe el nombre «Anna» con la terminación que lleva el verbo «fél» (tener miedo de): «tengo miedo de Anna». Escribe la palabra completa." },
       "answer": "Annától",
       "table": "vonzat-ragok"
     },
@@ -604,6 +606,7 @@
       "kind": "form",
       "verb": "bízik",
       "person": "ő",
+      "q": { "en": "Write \"ő\" (him, her) as one whole word with the ending that the verb \"bízik\" (to trust) takes: \"I trust him or her\". The ending and the pronoun become one word.", "es": "Escribe «ő» (él, ella) como una sola palabra con la terminación que lleva el verbo «bízik» (confiar en): «confío en él o ella». La terminación y el pronombre forman una sola palabra." },
       "answer": "benne",
       "table": "vonzat-ragok"
     },
@@ -644,6 +647,7 @@
       "kind": "form",
       "verb": "találkozik",
       "person": "Péter",
+      "q": { "en": "Write the name \"Péter\" with the ending that the verb \"találkozik\" (to meet) takes: \"I meet Péter\". Write the whole word.", "es": "Escribe el nombre «Péter» con la terminación que lleva el verbo «találkozik» (encontrarse con): «me encuentro con Péter». Escribe la palabra completa." },
       "answer": "Péterrel",
       "table": "vonzat-ragok"
     },
@@ -684,6 +688,7 @@
       "kind": "form",
       "verb": "vár",
       "person": "ki?",
+      "q": { "en": "Write the question word \"ki?\" (who?) with the ending that the verb \"vár\" (to wait for) takes: \"Who are you waiting for?\". Write the whole word.", "es": "Escribe la palabra interrogativa «ki?» (¿quién?) con la terminación que lleva el verbo «vár» (esperar a): «¿A quién esperas?». Escribe la palabra completa." },
       "answer": "kire",
       "table": "kire-mire"
     },
@@ -763,6 +768,7 @@
       "kind": "form",
       "verb": "emlékszik",
       "person": "ő",
+      "q": { "en": "Write \"ő\" (him, her) as one whole word with the ending that the verb \"emlékszik\" (to remember) takes: \"I remember him or her\". The ending and the pronoun become one word.", "es": "Escribe «ő» (él, ella) como una sola palabra con la terminación que lleva el verbo «emlékszik» (acordarse de): «me acuerdo de él o ella». La terminación y el pronombre forman una sola palabra." },
       "answer": "rá",
       "table": "vonzat-ragok"
     },
@@ -803,6 +809,7 @@
       "kind": "form",
       "verb": "fél",
       "person": "mi?",
+      "q": { "en": "Write the question word \"mi?\" (what?) with the ending that the verb \"fél\" (to be afraid of) takes: \"What are you afraid of?\". Write the whole word.", "es": "Escribe la palabra interrogativa «mi?» (¿qué?) con la terminación que lleva el verbo «fél» (tener miedo de): «¿De qué tienes miedo?». Escribe la palabra completa." },
       "answer": "mitől",
       "table": "kire-mire"
     },
@@ -843,6 +850,7 @@
       "kind": "form",
       "verb": "találkozik",
       "person": "Anna",
+      "q": { "en": "Write the name \"Anna\" with the ending that the verb \"találkozik\" (to meet) takes: \"I meet Anna\". Write the whole word.", "es": "Escribe el nombre «Anna» con la terminación que lleva el verbo «találkozik» (encontrarse con): «me encuentro con Anna». Escribe la palabra completa." },
       "answer": "Annával",
       "table": "vonzat-ragok"
     },
@@ -922,6 +930,7 @@
       "kind": "form",
       "verb": "bízik",
       "person": "ki?",
+      "q": { "en": "Write the question word \"ki?\" (who?) with the ending that the verb \"bízik\" (to trust) takes: \"Whom do you trust?\". Write the whole word.", "es": "Escribe la palabra interrogativa «ki?» (¿quién?) con la terminación que lleva el verbo «bízik» (confiar en): «¿En quién confías?». Escribe la palabra completa." },
       "answer": "kiben",
       "table": "kire-mire"
     },
@@ -962,6 +971,7 @@
       "kind": "form",
       "verb": "találkozik",
       "person": "ő",
+      "q": { "en": "Write \"ő\" (him, her) as one whole word with the ending that the verb \"találkozik\" (to meet) takes: \"I meet him or her\". The ending and the pronoun become one word.", "es": "Escribe «ő» (él, ella) como una sola palabra con la terminación que lleva el verbo «találkozik» (encontrarse con): «me encuentro con él o ella». La terminación y el pronombre forman una sola palabra." },
       "answer": "vele",
       "table": "vonzat-ragok"
     },
@@ -1002,6 +1012,7 @@
       "kind": "form",
       "verb": "kér",
       "person": "Péter",
+      "q": { "en": "Write the name \"Péter\" with the ending that the verb \"kér\" (to ask someone for something) takes: \"I ask Péter for it\". Write the whole word.", "es": "Escribe el nombre «Péter» con la terminación que lleva el verbo «kér» (pedirle algo a alguien): «se lo pido a Péter». Escribe la palabra completa." },
       "answer": "Pétertől",
       "table": "vonzat-ragok"
     },
@@ -1081,6 +1092,7 @@
       "kind": "form",
       "verb": "gondol",
       "person": "mi?",
+      "q": { "en": "Write the question word \"mi?\" (what?) with the ending that the verb \"gondol\" (to think of) takes: \"What are you thinking of?\". Write the whole word.", "es": "Escribe la palabra interrogativa «mi?» (¿qué?) con la terminación que lleva el verbo «gondol» (pensar en): «¿En qué piensas?». Escribe la palabra completa." },
       "answer": "mire",
       "table": "kire-mire"
     },

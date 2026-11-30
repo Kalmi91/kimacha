@@ -557,6 +557,7 @@
       "kind": "form",
       "verb": "olvas",
       "person": "én",
+      "q": { "en": "Write the form of the verb \"olvas\" (to read) for \"én\" (I): \"I read\". No object is given, so use the indefinite (ordinary) conjugation, and choose the vowel by vowel harmony. Write the whole word.", "es": "Escribe la forma del verbo «olvas» (leer) para «én» (yo): «yo leo». No hay objeto, así que usa la conjugación indefinida (la normal) y elige la vocal según la armonía vocálica. Escribe la palabra completa." },
       "answer": "olvasok",
       "table": "verb-endings"
     },
@@ -609,6 +610,7 @@
       "kind": "form",
       "verb": "főz",
       "person": "ti",
+      "q": { "en": "Write the form of the verb \"főz\" (to cook) for \"ti\" (you, several people): \"you all cook\". No object is given, so use the indefinite (ordinary) conjugation, and choose the vowel by vowel harmony. Write the whole word.", "es": "Escribe la forma del verbo «főz» (cocinar) para «ti» (ustedes): «ustedes cocinan». No hay objeto, así que usa la conjugación indefinida (la normal) y elige la vocal según la armonía vocálica. Escribe la palabra completa." },
       "answer": "főztök",
       "table": "verb-endings"
     },
@@ -639,6 +641,7 @@
       "kind": "form",
       "verb": "keres",
       "person": "mi",
+      "q": { "en": "Write the form of the verb \"keres\" (to look for) for \"mi\" (we): \"we look for something\". No object is given, so use the indefinite (ordinary) conjugation, and choose the vowel by vowel harmony. Write the whole word.", "es": "Escribe la forma del verbo «keres» (buscar) para «mi» (nosotros): «nosotros buscamos algo». No hay objeto, así que usa la conjugación indefinida (la normal) y elige la vocal según la armonía vocálica. Escribe la palabra completa." },
       "answer": "keresünk",
       "table": "verb-endings"
     },

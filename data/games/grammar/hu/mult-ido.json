@@ -293,6 +293,7 @@
       "kind": "form",
       "verb": "lenni",
       "person": "én",
+      "q": { "en": "Past tense: write the form of \"lenni\" (to be) for \"én\" (I): \"I was\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «lenni» (ser, estar) para «én» (yo): «yo fui, yo estuve». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "voltam",
       "table": "past-irregular"
     },
@@ -323,6 +324,7 @@
       "kind": "form",
       "verb": "lenni",
       "person": "te",
+      "q": { "en": "Past tense: write the form of \"lenni\" (to be) for \"te\" (you, one person): \"you were\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «lenni» (ser, estar) para «te» (tú): «tú fuiste, tú estuviste». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "voltál",
       "table": "past-irregular"
     },
@@ -353,6 +355,7 @@
       "kind": "form",
       "verb": "jönni",
       "person": "ő",
+      "q": { "en": "Past tense: write the form of \"jönni\" (to come) for \"ő\" (he, she): \"he or she came\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «jönni» (venir) para «ő» (él, ella): «él o ella vino». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "jött",
       "table": "past-irregular"
     },
@@ -383,6 +386,7 @@
       "kind": "form",
       "verb": "látni",
       "person": "én",
+      "q": { "en": "Past tense: write the form of \"látni\" (to see) for \"én\" (I): \"I saw\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «látni» (ver) para «én» (yo): «yo vi». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "láttam",
       "table": "past-regular"
     },
@@ -446,6 +450,7 @@
       "kind": "form",
       "verb": "nézni",
       "person": "ő",
+      "q": { "en": "Past tense: write the form of \"nézni\" (to look at, to watch) for \"ő\" (he, she): \"he or she watched\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «nézni» (mirar) para «ő» (él, ella): «él o ella miró». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "nézett",
       "table": "past-regular"
     },
@@ -476,6 +481,7 @@
       "kind": "form",
       "verb": "tanulni",
       "person": "ti",
+      "q": { "en": "Past tense: write the form of \"tanulni\" (to study) for \"ti\" (you, several people): \"you all studied\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «tanulni» (estudiar) para «ti» (ustedes): «ustedes estudiaron». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "tanultatok",
       "table": "past-regular"
     },
@@ -558,6 +564,7 @@
       "kind": "form",
       "verb": "látni",
       "person": "ő (a filmet)",
+      "q": { "en": "Past tense, definite conjugation: write the form of \"látni\" (to see) for \"ő\" (he, she): \"he or she saw the film\". The object is \"a filmet\" (the film), a definite object, so use the definite ending. Write the whole word.", "es": "Pasado, conjugación definida: escribe la forma de «látni» (ver) para «ő» (él, ella): «él o ella vio la película». El objeto es «a filmet» (la película), un objeto determinado, así que usa la terminación definida. Escribe la palabra completa." },
       "answer": "látta",
       "table": "past-definite"
     },
@@ -588,6 +595,7 @@
       "kind": "form",
       "verb": "menni",
       "person": "te",
+      "q": { "en": "Past tense: write the form of \"menni\" (to go) for \"te\" (you, one person): \"you went\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «menni» (ir) para «te» (tú): «tú fuiste». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "mentél",
       "table": "past-irregular"
     },
@@ -670,6 +678,7 @@
       "kind": "form",
       "verb": "látni",
       "person": "te (a filmet)",
+      "q": { "en": "Past tense, definite conjugation: write the form of \"látni\" (to see) for \"te\" (you, one person): \"you saw the film\". The object is \"a filmet\" (the film), a definite object, so use the definite ending. Write the whole word.", "es": "Pasado, conjugación definida: escribe la forma de «látni» (ver) para «te» (tú): «tú viste la película». El objeto es «a filmet» (la película), un objeto determinado, así que usa la terminación definida. Escribe la palabra completa." },
       "answer": "láttad",
       "table": "past-definite"
     },
@@ -700,6 +709,7 @@
       "kind": "form",
       "verb": "venni",
       "person": "ők",
+      "q": { "en": "Past tense: write the form of \"venni\" (to buy, to take) for \"ők\" (they): \"they bought\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «venni» (comprar, tomar) para «ők» (ellos): «ellos compraron». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "vettek",
       "table": "past-eat-drink"
     },
@@ -730,6 +740,7 @@
       "kind": "form",
       "verb": "inni",
       "person": "mi",
+      "q": { "en": "Past tense: write the form of \"inni\" (to drink) for \"mi\" (we): \"we drank\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «inni» (beber) para «mi» (nosotros): «nosotros bebimos». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "ittunk",
       "table": "past-eat-drink"
     },
@@ -790,6 +801,7 @@
       "kind": "form",
       "verb": "enni",
       "person": "ő",
+      "q": { "en": "Past tense: write the form of \"enni\" (to eat) for \"ő\" (he, she): \"he or she ate\". No object is given, so use the indefinite (ordinary) conjugation. Write the whole word.", "es": "Pasado: escribe la forma de «enni» (comer) para «ő» (él, ella): «él o ella comió». No hay objeto, así que usa la conjugación indefinida (la normal). Escribe la palabra completa." },
       "answer": "evett",
       "table": "past-eat-drink"
     }
