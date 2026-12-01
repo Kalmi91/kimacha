@@ -184,7 +184,7 @@
   "items": [
     {
       "id": "nekem-van-c01",
-      "sentence": "Nekem ___ egy autóm.",
+      "sentence": "Nekem ___ egy autóm, és szeretem.",
       "options": ["van", "vagyok", "nincs"],
       "correct": 0,
       "why": {
@@ -202,7 +202,7 @@
         }
       },
       "examples": ["Nekem van egy kutyám.", "Van egy autóm."],
-      "tr": { "en": "I have a car.", "es": "Tengo un coche." }
+      "tr": { "en": "I have a car, and I like it.", "es": "Tengo un coche y me gusta." }
     },
     {
       "id": "nekem-van-f01",
@@ -558,7 +558,7 @@
     },
     {
       "id": "nekem-van-c11",
-      "sentence": "Annának ___ egy bátyja.",
+      "sentence": "Annának ___ egy bátyja: Péter.",
       "options": ["van", "nincs", "vagyok"],
       "correct": 0,
       "why": {
@@ -576,7 +576,7 @@
         }
       },
       "examples": ["Péternek van egy húga.", "Katinak nincs bátyja."],
-      "tr": { "en": "Anna has an older brother.", "es": "Anna tiene un hermano mayor." }
+      "tr": { "en": "Anna has an older brother: Péter.", "es": "Anna tiene un hermano mayor: Péter." }
     },
     {
       "id": "nekem-van-c12",
@@ -647,7 +647,7 @@
     },
     {
       "id": "nekem-van-c13",
-      "sentence": "Nekem ___ pénzem.",
+      "sentence": "Nekem ___ pénzem, ezért nem veszek kávét.",
       "options": ["nincs", "van", "nem"],
       "correct": 0,
       "why": {
@@ -665,7 +665,7 @@
         }
       },
       "examples": ["Nincs pénzem.", "Annának nincs ideje."],
-      "tr": { "en": "I have no money.", "es": "No tengo dinero." }
+      "tr": { "en": "I have no money, so I am not buying coffee.", "es": "No tengo dinero, así que no compro café." }
     },
     {
       "id": "nekem-van-c14",

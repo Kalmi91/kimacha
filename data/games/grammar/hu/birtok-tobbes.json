@@ -765,6 +765,7 @@
       "kind": "form",
       "verb": "ház",
       "person": "én (több)",
+      "q": { "en": "Write \"my houses\" in Hungarian: \"ház\" (house), the owner is \"én\" (I, my), and the owner has more than one house. Write the whole word.", "es": "Escribe «mis casas» en húngaro: «ház» (casa), el poseedor es «én» (yo, mi), y tiene más de uno. Escribe la palabra completa." },
       "answer": "házaim",
       "accept": [
         "a házaim"
@@ -808,6 +809,7 @@
       "kind": "form",
       "verb": "könyv",
       "person": "te (több)",
+      "q": { "en": "Write \"your books\" in Hungarian: \"könyv\" (book), the owner is \"te\" (you, one person, your), and the owner has more than one book. Write the whole word.", "es": "Escribe «tus libros» en húngaro: «könyv» (libro), el poseedor es «te» (tú, tu), y tiene más de uno. Escribe la palabra completa." },
       "answer": "könyveid",
       "accept": [
         "a könyveid"
@@ -851,6 +853,7 @@
       "kind": "form",
       "verb": "barát",
       "person": "ő (több)",
+      "q": { "en": "Write \"his or her friends\" in Hungarian: \"barát\" (friend), the owner is \"ő\" (he, she, his, her), and the owner has more than one friend. Write the whole word.", "es": "Escribe «sus amigos» en húngaro: «barát» (amigo), el poseedor es «ő» (él, ella, su), y tiene más de uno. Escribe la palabra completa." },
       "answer": "barátai",
       "accept": [
         "a barátai"
@@ -933,6 +936,7 @@
       "kind": "form",
       "verb": "főnök",
       "person": "mi (több)",
+      "q": { "en": "Write \"our bosses\" in Hungarian: \"főnök\" (boss), the owner is \"mi\" (we, our), and the owner has more than one boss. Write the whole word.", "es": "Escribe «nuestros jefes» en húngaro: «főnök» (jefe), el poseedor es «mi» (nosotros, nuestro), y tiene más de uno. Escribe la palabra completa." },
       "answer": "főnökeink",
       "accept": [
         "a főnökeink"
@@ -976,6 +980,7 @@
       "kind": "form",
       "verb": "autó",
       "person": "én (több)",
+      "q": { "en": "Write \"my cars\" in Hungarian: \"autó\" (car), the owner is \"én\" (I, my), and the owner has more than one car. Write the whole word.", "es": "Escribe «mis coches» en húngaro: «autó» (coche), el poseedor es «én» (yo, mi), y tiene más de uno. Escribe la palabra completa." },
       "answer": "autóim",
       "accept": [
         "az autóim"
@@ -1019,6 +1024,7 @@
       "kind": "form",
       "verb": "kutya",
       "person": "te (több)",
+      "q": { "en": "Write \"your dogs\" in Hungarian: \"kutya\" (dog), the owner is \"te\" (you, one person, your), and the owner has more than one dog. Write the whole word.", "es": "Escribe «tus perros» en húngaro: «kutya» (perro), el poseedor es «te» (tú, tu), y tiene más de uno. Escribe la palabra completa." },
       "answer": "kutyáid",
       "accept": [
         "a kutyáid"
@@ -1101,6 +1107,7 @@
       "kind": "form",
       "verb": "cipő",
       "person": "ti (több)",
+      "q": { "en": "Write \"your shoes\" (several owners) in Hungarian: \"cipő\" (shoe), the owner is \"ti\" (you, several people, your), and the owner has more than one shoe. Write the whole word.", "es": "Escribe «sus zapatos» (varios poseedores) en húngaro: «cipő» (zapato), el poseedor es «ti» (ustedes, su), y tiene más de uno. Escribe la palabra completa." },
       "answer": "cipőitek",
       "accept": [
         "a cipőitek"
@@ -1144,6 +1151,7 @@
       "kind": "form",
       "verb": "szülő",
       "person": "én (több)",
+      "q": { "en": "Write \"my parents\" in Hungarian: \"szülő\" (parent), the owner is \"én\" (I, my), and the owner has more than one parent. Write the whole word.", "es": "Escribe «mis padres» en húngaro: «szülő» (padre, madre), el poseedor es «én» (yo, mi), y tiene más de uno. Escribe la palabra completa." },
       "answer": "szüleim",
       "accept": [
         "a szüleim"
@@ -1187,6 +1195,7 @@
       "kind": "form",
       "verb": "testvér",
       "person": "ő (több)",
+      "q": { "en": "Write \"his or her brothers and sisters\" in Hungarian: \"testvér\" (brother, sister), the owner is \"ő\" (he, she, his, her), and the owner has more than one brother or sister. Write the whole word.", "es": "Escribe «sus hermanos y hermanas» en húngaro: «testvér» (hermano, hermana), el poseedor es «ő» (él, ella, su), y tiene más de uno. Escribe la palabra completa." },
       "answer": "testvérei",
       "accept": [
         "a testvérei"
@@ -1269,6 +1278,7 @@
       "kind": "form",
       "verb": "egy könyv",
       "person": "a fiúk",
+      "q": { "en": "Write \"the boys' book\" in Hungarian: the owners are \"a fiúk\" (the boys, several owners) and they have one book (\"egy könyv\"). Write the whole phrase, owner first.", "es": "Escribe «el libro de los chicos» en húngaro: los poseedores son «a fiúk» (los chicos, varios poseedores) y tienen un libro («egy könyv»). Escribe la frase completa, primero el poseedor." },
       "answer": "a fiúk könyve",
       "accept": [
         "fiúk könyve"
@@ -1312,6 +1322,7 @@
       "kind": "form",
       "verb": "több könyv",
       "person": "a tanárok",
+      "q": { "en": "Write \"the teachers' books\" in Hungarian: the owners are \"a tanárok\" (the teachers, several owners) and they have several books (\"több könyv\"). Write the whole phrase, owner first.", "es": "Escribe «los libros de los profesores» en húngaro: los poseedores son «a tanárok» (los profesores, varios poseedores) y tienen varios libros («több könyv»). Escribe la frase completa, primero el poseedor." },
       "answer": "a tanárok könyvei",
       "accept": [
         "tanárok könyvei"
@@ -1355,6 +1366,7 @@
       "kind": "form",
       "verb": "szülő",
       "person": "ők (több)",
+      "q": { "en": "Write \"their parents\" in Hungarian: \"szülő\" (parent), the owner is \"ők\" (they, their), and the owner has more than one parent. Write the whole word.", "es": "Escribe «sus padres» en húngaro: «szülő» (padre, madre), el poseedor es «ők» (ellos, su), y tiene más de uno. Escribe la palabra completa." },
       "answer": "szüleik",
       "accept": [
         "a szüleik"
