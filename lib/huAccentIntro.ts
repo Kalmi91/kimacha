@@ -38,6 +38,11 @@ export function useHuAccentIntroOpen(): boolean {
   return useSyncExternalStore(subscribe, () => open, () => false);
 }
 
+/** Non-hook read of the popup state, for code that must not open another popup at the same time. */
+export function isHuAccentIntroOpen(): boolean {
+  return open;
+}
+
 /** Test helper: close the popup without touching the stored flag. */
 export function resetHuAccentIntroForTests(): void {
   open = false;

@@ -12,7 +12,8 @@ import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
 import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
-import { gradePcicAnswer, gradeSentenceAnswer, type PcicGrade } from '@/lib/pcicMatch';
+import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
+import { noteFirstCard, noteWrongAnswer } from '@/lib/learnTips';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { sm2Review, sm2MarkKnown, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import { pickLearnSession, continueLearnSession, skipReplacement, type LearnSessionOptions } from '@/lib/pcicSession';
@@ -493,6 +494,13 @@ export function usePcicSession() {
     }
   }, [answerable, answerKey]);
 
+  // A word card of a Hungarian session is on screen: the one-time "how it works" tip (lib/learnTips.ts).
+  // Not on a sentence card (the text says "Type the Hungarian word"): the tip waits for the first word card.
+  const onSentenceCard = currentItem?.kind === 'sentence';
+  useEffect(() => {
+    if (answerable && target === 'hu' && !onSentenceCard && focusedRef.current) noteFirstCard();
+  }, [answerable, target, onSentenceCard]);
+
   const captureThinkMs = () => {
     const timer = thinkRef.current;
     if (!timer) return 0;
@@ -663,6 +671,7 @@ export function usePcicSession() {
       const g = gradePcicAnswer('', answerText, strictAccents, target);
       const revealed: PcicGrade = { ...g, match: 'wrong', accentOnly: undefined };
       setGrade(revealed);
+      if (target === 'hu') noteWrongAnswer(); // the same "what now?" moment as after a wrong typed answer
       if (revealed.match !== 'exact') setArticlePick(articleOf(revealed.best, target));
       speakRevealed(g.best);
       return;
@@ -673,6 +682,7 @@ export function usePcicSession() {
     setTypedAnswer(answer);
     setGrade(g);
     if (g.accentOnly && target === 'hu') noteHuAccentForgiven();
+    if (target === 'hu' && suggestedGrade(g) === 'again') noteWrongAnswer();
     if (g.match !== 'exact') setArticlePick(articleOf(g.best, target));
     speakRevealed(g.best);
   };

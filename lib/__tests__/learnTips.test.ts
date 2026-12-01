@@ -1,0 +1,92 @@
+import { act, renderHook } from '@testing-library/react-native';
+import { closeHuAccentIntro, noteHuAccentForgiven, resetHuAccentIntroForTests } from '@/lib/huAccentIntro';
+import {
+  closeLearnTip,
+  noteFirstCard,
+  noteWrongAnswer,
+  resetLearnTipsForTests,
+  turnOffLearnTips,
+  useLearnTip,
+} from '@/lib/learnTips';
+
+const FIRST = 'kimacha.tip.firstCard';
+const WRONG = 'kimacha.tip.afterWrong';
+const OFF = 'kimacha.tipsOff';
+
+// The jest env has no localStorage: a tiny in-memory one stands in for the browser's.
+function useMemoryStorage() {
+  const map = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: {
+      getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
+      setItem: (k: string, v: string) => void map.set(k, v),
+      clear: () => map.clear(),
+    },
+    configurable: true,
+    writable: true,
+  });
+}
+
+describe('learnTips', () => {
+  beforeEach(() => {
+    useMemoryStorage();
+    resetLearnTipsForTests();
+    resetHuAccentIntroForTests();
+  });
+
+  it('the first-card tip opens once and sets its flag at once', () => {
+    const { result } = renderHook(() => useLearnTip());
+    expect(result.current).toBeNull();
+    act(() => noteFirstCard());
+    expect(result.current).toBe('firstCard');
+    expect(localStorage.getItem(FIRST)).not.toBeNull();
+    act(() => closeLearnTip());
+    expect(result.current).toBeNull();
+    act(() => noteFirstCard());
+    expect(result.current).toBeNull();
+  });
+
+  it('the wrong-answer tip opens once and sets its flag at once', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteWrongAnswer());
+    expect(result.current).toBe('afterWrong');
+    expect(localStorage.getItem(WRONG)).not.toBeNull();
+    act(() => closeLearnTip());
+    act(() => noteWrongAnswer());
+    expect(result.current).toBeNull();
+  });
+
+  it('a second note while one is open neither replaces it nor burns the other flag', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteFirstCard());
+    act(() => noteWrongAnswer());
+    expect(result.current).toBe('firstCard');
+    expect(localStorage.getItem(WRONG)).toBeNull();
+    act(() => closeLearnTip());
+    act(() => noteWrongAnswer());
+    expect(result.current).toBe('afterWrong');
+  });
+
+  it('turning tips off closes the open tip and blocks both', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteFirstCard());
+    act(() => turnOffLearnTips());
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem(OFF)).not.toBeNull();
+    act(() => noteWrongAnswer());
+    act(() => noteFirstCard());
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem(WRONG)).toBeNull();
+  });
+
+  it('a tip does not open while the accent popup is open, and keeps its flag for the next chance', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteHuAccentForgiven());
+    act(() => noteWrongAnswer());
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem(WRONG)).toBeNull();
+    act(() => closeHuAccentIntro());
+    act(() => noteWrongAnswer());
+    expect(result.current).toBe('afterWrong');
+  });
+});

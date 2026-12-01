@@ -441,4 +441,18 @@ export default {
     lesson: 'Learn the Hungarian letters',
     close: 'OK',
   },
+  // One-time tips for Hungarian learners; the button labels are the ones really shown on the typing card.
+  learnTips: {
+    firstCard: {
+      title: 'How it works',
+      body: (check: string) =>
+        `Type the Hungarian word. Don't know it yet? Leave the field empty and tap ${check}: the app shows the word and reads it out.`,
+    },
+    afterWrong: {
+      title: 'What now?',
+      body: (next: string) => `The correct answer is shown. You can type it for practice, or tap ${next} to go on. It comes back later.`,
+    },
+    ok: 'Got it',
+    off: 'No more tips',
+  },
 };
