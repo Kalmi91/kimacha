@@ -1,4 +1,5 @@
 import { huHarmony } from '@/lib/huForms';
+import { gradePcicAnswer } from '@/lib/pcicMatch';
 import { unknownTokens } from '@/lib/knownSentence';
 import { adj, has, lacks, noun, verb } from '@/test-utils/huForms';
 
@@ -147,6 +148,23 @@ describe('huForms, comparatives and the "ülj le" card', () => {
     const ctx = { learned: [{ text: 'ülj le', pos: card?.pos }] };
     expect(unknownTokens('Ülj le!', 'hu', ctx)).toEqual([]);
     expect(unknownTokens('Léhez ülj le.', 'hu', ctx)).toEqual(['léhez']);
+  });
+
+  it('everyday answers accept the other register or the pronoun form, the first form unchanged', () => {
+    const decks = [require('@/data/words/hu/a0.json'), require('@/data/words/hu/a1.json')] as { en: string; hu: string }[][];
+    const all = decks.flat();
+    const cases: [string, string, string][] = [
+      ['how are you?', 'hogy vagy?', 'hogy van?'],
+      ['do you speak English?', 'beszél angolul?', 'beszélsz angolul?'],
+      ['I am', 'én vagyok', 'vagyok'],
+      ['you work', 'dolgozol', 'te dolgozol'],
+      ["what's your name?", 'hogy hívnak?', 'hogy hívják?'],
+    ];
+    for (const [en, first, added] of cases) {
+      const card = all.find((c) => c.en === en && c.hu.startsWith(first));
+      expect(card?.hu.split(' / ')[0]).toBe(first);
+      expect(gradePcicAnswer(added, card?.hu ?? '', false, 'hu').match).toBe('exact');
+    }
   });
 
   it('a piñata form is recognised as one word', () => {
