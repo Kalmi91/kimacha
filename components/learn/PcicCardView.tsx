@@ -591,8 +591,8 @@ export default function PcicCardView({
         onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
         tone={grade && !retypeChecking ? 'next' : 'check'}
         color={grade && !retypeChecking ? colors.successFill : undefined}
-        bottom={dockLift}
-        colors={colors}
+        brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' ? 'b' : 'a') : undefined}
+        bottom={dockLift} colors={colors}
         onHeight={setDockH}
       />}
     </KeyboardAvoidingView>
