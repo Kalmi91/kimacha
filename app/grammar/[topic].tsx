@@ -13,7 +13,7 @@ import { formGlosses } from '@/lib/grammar/formGlosses';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { syllabusTopic } from '@/lib/grammar/syllabus';
 import { kindPercent, kindProgressFromRows, kindRunKey, runSummary, type KindRun } from '@/lib/grammar/lessonScore';
-import { tableCellsForLesson, wordCellsForLesson, WORD_DECK_MIN_CARDS } from '@/lib/grammar/tableDeck';
+import { askedTableCellsForLesson, wordCellsForLesson, WORD_DECK_MIN_CARDS } from '@/lib/grammar/tableDeck';
 import { TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
 import { ARTICLE_ROUND_SIZE, isArticleLesson } from '@/lib/grammar/nounArticles';
 import { LESSON_TEST_PASS_PCT, lessonTestFromRows, lessonTestKey, lessonTestSize, lessonTestUnlocked } from '@/lib/grammar/lessonTest';
@@ -252,7 +252,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   // the deck button only where the lesson actually
   // has a conjugation table (lib/grammar/tableDeck.ts already excludes the
   // reference GridTables and vosotros rows).
-  const tableDeckCells = tableCellsForLesson(lesson, learnedLang);
+  const tableDeckCells = askedTableCellsForLesson(lesson, learnedLang);
   // a table-less lesson gets a word-deck
   // instead, built from its own vocabulary; only shown at >= 8 cards, and
   // never alongside the table-deck button (no two buttons).
