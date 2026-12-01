@@ -159,6 +159,9 @@ describe('huForms, comparatives and the "ülj le" card', () => {
       ['I am', 'én vagyok', 'vagyok'],
       ['you work', 'dolgozol', 'te dolgozol'],
       ["what's your name?", 'hogy hívnak?', 'hogy hívják?'],
+      ['hi', 'szervusz', 'szia'],
+      ['hi', 'szervusz', 'helló'],
+      ['good night', 'jó éjszakát', 'jó éjt'],
     ];
     for (const [en, first, added] of cases) {
       const card = all.find((c) => c.en === en && c.hu.startsWith(first));
