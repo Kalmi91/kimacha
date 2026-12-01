@@ -25,7 +25,7 @@ import CardNote from '@/components/learn/CardNote';
 import { SkinBackdrop, SkinHeader, SkinSpeakLabel, SkinWord } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
-import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys';
+import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAccentKeys } from '@/components/learn/useAccentKeys';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
 import MistakesEntry from '@/components/learn/MistakesEntry';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
@@ -128,7 +128,7 @@ export default function PcicCardView({
     const inner = (scrollRef.current as unknown as { getInnerViewRef?: () => View | null } | null)?.getInnerViewRef?.();
     if (inner) block.measureLayout(inner as never, (_x, y) => scrollRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: false }), () => {});
   };
-  const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, !!currentItem && noteOpenFor === currentItem.id, { compact: compactTyping, promptRef, cardKey: retypeKey });
+  const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, !!currentItem && noteOpenFor === currentItem.id, { compact: compactTyping, promptRef, cardKey: retypeKey }); const accent = useAccentKeys(target, !!grade, typedAnswer, setTypedAnswer, inputRef, colors, g);
 
   // The header's FIRST chip is the selected level,
   // tapping it opens the level picker sheet; the existing four chips are unchanged.
@@ -381,7 +381,7 @@ export default function PcicCardView({
   const answerField = <TextInput
     key={`pcic-in-${current.itemId}-${cardSeq}`} ref={inputRef} onLayout={onFieldLayout}
     style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && answerFocused && { borderColor: g.b, borderWidth: 2, ...noWebOutline() }, fieldBesidePrompt && { marginTop: 8 }]}
-    value={typedAnswer} onChangeText={setTypedAnswer} onFocus={() => setAnswerFocused(true)} onBlur={() => setAnswerFocused(false)}
+    value={typedAnswer} onChangeText={setTypedAnswer} onSelectionChange={accent.onSelectionChange} onFocus={() => setAnswerFocused(true)} onBlur={() => setAnswerFocused(false)}
     onSubmitEditing={grade ? () => nextGrade && handleGrade(nextGrade) : handleCheck}
     returnKeyType={compactTyping ? 'done' : undefined} editable={!grade}
     placeholder={s.card.typeIn(target)} placeholderTextColor={colors.tabIconDefault}
@@ -454,7 +454,7 @@ export default function PcicCardView({
               <SkinSpeakLabel />
             </View>
           </View>
-          {fieldBesidePrompt && answerField}
+          {fieldBesidePrompt && accent.row}{fieldBesidePrompt && answerField}
           {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
           {/* a short sentence under the word when the question has several
               meanings; the part marked `*…*` is bold + pink underline, the asterisks are not
@@ -553,7 +553,7 @@ export default function PcicCardView({
             </View>
           )}
 
-          {!fieldBesidePrompt && answerField}
+          {!fieldBesidePrompt && accent.row}{!fieldBesidePrompt && answerField}
 
           {grade && (
             <PcicRevealedAnswer
