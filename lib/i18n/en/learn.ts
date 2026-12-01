@@ -9,6 +9,9 @@ export default {
     wrong: 'Not quite',
     next: 'Next',
     typeSentence: 'Type the sentence',
+    // Hungarian sentences: another correct word order was accepted / the same words in an unlisted order were not.
+    altOrderNote: (usual: string) => `Correct, but this word order is less common. More usual: ${usual}`,
+    sameWordsHint: 'If you think this word order is correct too, report it with the 💬 button.',
     // the grey placeholder of the answer input field, with the name of the target language.
     typeIn: (lang: string): string => (lang === 'es' ? 'Type in Spanish' : lang === 'hu' ? 'Type in Hungarian' : lang === 'de' ? 'Type in German' : 'Type in English'),
   },

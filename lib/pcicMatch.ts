@@ -8,6 +8,7 @@
 import { germanReadings, germanRegionalVariants } from './answerMatch';
 import { levenshtein } from './levenshtein';
 import { stripTrailingPunct } from './charDiff';
+import { huAltOrders, sameWordsHu } from './huWordOrder';
 import type { Sm2Grade } from './sm2';
 import spainForms from '@/data/words-open/spain-forms.json';
 
@@ -99,6 +100,12 @@ export interface PcicGrade {
   // strict accents is OFF (otherwise this case is 'wrong'). The UI uses this
   // to show the "Missing accent, counted as correct" line.
   accentOnly?: boolean;
+  // Hungarian sentences only (opt-in): accepted because it matches a curated alternative word order, not the stored
+  // one; `best` stays the stored sentence so the UI can show the usual order.
+  altOrder?: boolean;
+  // Hungarian sentences only (opt-in): wrong, but the same words as the stored sentence in an order that is not on
+  // the list; the UI invites a report, since the order may be fine too.
+  sameWords?: boolean;
 }
 
 // A word-final ending/letter difference (the last 2 characters differ) is not a "typo".
@@ -231,14 +238,43 @@ export function withoutLeadingSubjectPronoun(sentence: string): string | null {
 
 const GRADE_RANK: Record<PcicGrade['match'], number> = { exact: 2, near: 1, wrong: 0 };
 
+// Same ranking as the Hungarian branch of gradePcicAnswer: exact > near+accentOnly > near > wrong.
+const huRank = (g: PcicGrade) => (g.match === 'exact' ? 3 : g.match === 'near' ? (g.accentOnly ? 2 : 1) : 0);
+
+// Sentence punctuation never matters for the order check (local regex: sentenceCards would make an import cycle).
+const stripPunct = (s: string) => s.replace(/[.!?¡¿,;:]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Hungarian only, opt-in: a curated other word order of the stored sentence is accepted (flagged `altOrder`); the same
+// words in an unlisted order stay wrong but are flagged `sameWords`.
+function gradeHuAltOrders(typed: string, target: string, strictAccents: boolean, full: PcicGrade): PcicGrade {
+  if (suggestedGrade(full) === 'good') return full;
+  let best: PcicGrade | null = null;
+  for (const alt of huAltOrders(target)) {
+    const g = gradePcicAnswer(stripPunct(typed), stripPunct(alt), strictAccents, 'hu');
+    if (!best || huRank(g) > huRank(best)) best = g;
+  }
+  // Only a good match counts: a typo in another order would show the "correct" note next to a diff against the
+  // stored order, so it is graded as today (against the stored sentence).
+  if (best && suggestedGrade(best) === 'good') return { ...best, best: target, altOrder: true };
+  if (sameWordsHu(typed, target)) return { ...full, sameWords: true };
+  return full;
+}
+
 /**
  * Sentence grading: grades like a word card (gradePcicAnswer), but an answer
  * without the pronoun is also accepted when the correct sentence starts with a
  * pronoun. The better grade counts; `best` is the correct form shown (the full
  * sentence stays).
  */
-export function gradeSentenceAnswer(typed: string, target: string, strictAccents = false, lang?: string): PcicGrade {
+export function gradeSentenceAnswer(
+  typed: string,
+  target: string,
+  strictAccents = false,
+  lang?: string,
+  opts?: { altOrders?: boolean }
+): PcicGrade {
   const full = gradePcicAnswer(typed, target, strictAccents, lang);
+  if (lang === 'hu' && opts?.altOrders) return gradeHuAltOrders(typed, target, strictAccents, full);
   // The dropped subject pronoun is a Spanish rule (Hungarian has its own pro-drop; not modelled here; German drops none).
   const short = lang === 'hu' || lang === 'de' ? null : withoutLeadingSubjectPronoun(target);
   if (!short) return full;
