@@ -160,10 +160,38 @@ describe('gradeSentenceAnswer: subject pronoun', () => {
 });
 
 describe('gradePcicAnswer, Hungarian answers (lang "hu")', () => {
-  it('kor is wrong for kór, even with strict accents off; the accented spelling is exact, case is forgiven', () => {
-    expect(gradePcicAnswer('kor', 'kór', false, 'hu').match).toBe('wrong');
+  it('kor for kór is accent-only near with the switch off, wrong with it on; the accented spelling is exact', () => {
+    const g = gradePcicAnswer('kor', 'kór', false, 'hu');
+    expect(g.match).toBe('near');
+    expect(g.accentOnly).toBe(true);
+    expect(suggestedGrade(g)).toBe('good');
+    expect(gradePcicAnswer('kor', 'kór', true, 'hu').match).toBe('wrong');
     expect(gradePcicAnswer('Kór', 'kór', false, 'hu').match).toBe('exact');
-    expect(gradePcicAnswer('őt', 'öt', false, 'hu').match).toBe('wrong');
+    expect(gradePcicAnswer('őt', 'öt', true, 'hu').match).toBe('wrong');
+  });
+
+  it.each([
+    ['kor', 'kór'],
+    ['ot', 'őt'],
+    ['öt', 'őt'],
+    ['tu', 'tű'],
+    ['fuzo', 'fűző'],
+    ['koszonom', 'köszönöm'],
+  ])('%s for %s: accepted with the switch off, wrong with it on', (typed, target) => {
+    const g = gradePcicAnswer(typed, target, false, 'hu');
+    expect(g.match).toBe('near');
+    expect(g.accentOnly).toBe(true);
+    expect(suggestedGrade(g)).toBe('good');
+    expect(gradePcicAnswer(typed, target, true, 'hu').match).toBe('wrong');
+  });
+
+  it('a real letter error stays wrong with the switch off', () => {
+    expect(gradePcicAnswer('kar', 'kór', false, 'hu').match).toBe('wrong');
+  });
+
+  it('German is unchanged: umlaut digraph accepted with the switch off, wrong with it on', () => {
+    expect(gradePcicAnswer('schoen', 'schön', false, 'de').match).toBe('exact');
+    expect(gradePcicAnswer('schoen', 'schön', true, 'de').match).toBe('wrong');
   });
 
   it('Spanish: a missing accent is still near (accent only) when strict accents are off', () => {
@@ -261,9 +289,10 @@ describe('gradePcicAnswer, decomposed (NFD) accents', () => {
     expect(gradePcicAnswer('café', 'café', true).match).toBe('exact');
   });
 
-  it('Hungarian: a decomposed long vowel is exact, a different accent is still wrong', () => {
+  it('Hungarian: a decomposed long vowel is exact, a different accent is accent-only (wrong with the switch on)', () => {
     expect(gradePcicAnswer('őt', 'őt', false, 'hu').match).toBe('exact');
-    expect(gradePcicAnswer('öt', 'őt', false, 'hu').match).toBe('wrong');
+    expect(gradePcicAnswer('öt', 'őt', false, 'hu').accentOnly).toBe(true);
+    expect(gradePcicAnswer('öt', 'őt', true, 'hu').match).toBe('wrong');
   });
 
   it('a missing accent is still judged by the strict-accents switch', () => {

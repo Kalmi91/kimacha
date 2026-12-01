@@ -106,7 +106,7 @@ const es: typeof en = {
     newWordGateHint: 'Una palabra nueva que fallaste vuelve hasta que la escribas bien; no empieza otra nueva antes. El calendario de repaso no cambia.',
     missCap: 'Las tarjetas falladas vuelven como máximo 3 veces',
     missCapHint: 'Una tarjeta fallada vuelve como máximo tres veces ese día; después espera hasta mañana. Su calendario de repaso no cambia.',
-    strictAccentsHint: 'Un acento que falta (á, é, ñ) cuenta como error al escribir.',
+    strictAccentsHint: (letters: string) => `Un acento que falta (${letters}) cuenta como error al escribir.`,
     articlePicker: 'Botones de artículo',
     articlePickerHint: 'En las tarjetas de sustantivos en español y en alemán eliges el artículo (el/la/los/las, der/die/das) en vez de escribirlo. ⊘ significa sin artículo.',
     missedWordDelay: 'La palabra que fallas regresa en',

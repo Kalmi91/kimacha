@@ -31,6 +31,7 @@ import { speak, stopSpeaking } from '@/lib/speech';
 import { speechBusy, useSpeechStatus } from '@/lib/speechStatus';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { useTheme } from '@/lib/ThemeContext';
+import { noteHuAccentForgiven } from '@/lib/huAccentIntro';
 
 // Dictation (beta practiceDictation, PLAN-jatekok-1021 BRIEF-A1): the word is read aloud with its article, the learner types
 // it. Right = 1 half, wrong = the correct form is shown and the word comes once more at the end of the round; two wrong
@@ -92,6 +93,7 @@ export default function DictationGame() {
       if (state.checked || !text) return;
       Keyboard.dismiss();
       const right = isDictationRight(text, word.answer, strictAccents, target);
+      if (right && target === 'hu' && !isDictationRight(text, word.answer, true, target)) noteHuAccentForgiven();
       // the verdict is saved first: a round that is left and resumed shows it again and never credits twice
       game.update(checkDictation(state, text, right));
       try {

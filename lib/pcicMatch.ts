@@ -104,8 +104,8 @@ function isAccentOnlyDiff(a: string, b: string): boolean {
 // language, in either direction; the normalization (accents, case, "/" and
 // parenthesis alternatives) is language-independent and works for English too.
 //
-// `lang` is the language of `target`. Hungarian accents are phonemic (kor/kór, öt/őt), so for 'hu' an
-// accent-only difference is always wrong, whatever the Settings switch says, and the Spanish ¿ ¡ marks
+// `lang` is the language of `target`. Hungarian follows the Settings switch like the other languages; with the
+// switch on, accents are graded because they are phonemic (kor/kór, öt/őt). The Spanish ¿ ¡ marks
 // are not Hungarian punctuation. German also writes ß as ss and an umlaut as its vowel plus e (Straße /
 // Strasse, schön / schoen); while accents are forgiven either spelling is right, with strict accents on the ß
 // and the umlaut are the spelling being graded. Other languages keep their behaviour.
@@ -141,6 +141,16 @@ export function gradePcicAnswer(typed: string, target: string, strictAccents = f
     }
   }
 
+  // Hungarian words often carry 2+ accents (koszonom / köszönöm), beyond the distance-1 check below.
+  if (hu && !strictAccents) {
+    for (const alt of alternatives) {
+      const altNorm = stripTrailingPunct(norm(alt));
+      if (altNorm !== typedNorm && foldAccents(altNorm) === foldAccents(typedNorm)) {
+        return { match: 'near', best: alt, accentOnly: true };
+      }
+    }
+  }
+
   const mexican = lang === 'es' && typedNorm === '' ? alternatives.filter((alt) => !isSpainOnly(alt)) : [];
   const pool = mexican.length > 0 ? mexican : alternatives;
   let best = pool[0];
@@ -161,7 +171,7 @@ export function gradePcicAnswer(typed: string, target: string, strictAccents = f
       // The strict-accents switch in Settings decides.
       // OFF: an accent-only difference counts as 100%. ON: a real error, like any
       // other letter difference.
-      return strictAccents || hu ? { match: 'wrong', best } : { match: 'near', best, accentOnly: true };
+      return strictAccents ? { match: 'wrong', best } : { match: 'near', best, accentOnly: true };
     }
     if (isWordFinalDiff(typedNorm, bestNorm)) return { match: 'wrong', best };
     return { match: 'near', best };

@@ -220,12 +220,29 @@ describe('indefinido-10-verbos transform accept lists', () => {
 });
 
 describe('strictAnswerMatch, Hungarian answers (lang "hu")', () => {
-  // Hungarian accents are phonemic (kor / kór: age / disease; öt / őt: five / him), so they are never forgiven,
-  // neither by default nor with strict accents off.
-  it('never forgives a missing accent: kor is not kór', () => {
-    expect(strictAnswerMatch('kor', 'kór', { lang: 'hu' })).toBe(false);
-    expect(strictAnswerMatch('kor', 'kór', { lang: 'hu', strictAccents: false })).toBe(false);
-    expect(strictAnswerMatch('őt', 'öt', { lang: 'hu' })).toBe(false);
+  // Hungarian follows the accent switch: off forgives a missing accent, on grades it (kor / kór, öt / őt are
+  // different words).
+  it('forgives a missing accent with the switch off, not with it on', () => {
+    expect(strictAnswerMatch('kor', 'kór', { lang: 'hu' })).toBe(true);
+    expect(strictAnswerMatch('kor', 'kór', { lang: 'hu', strictAccents: false })).toBe(true);
+    expect(strictAnswerMatch('kor', 'kór', { lang: 'hu', strictAccents: true })).toBe(false);
+    expect(strictAnswerMatch('őt', 'öt', { lang: 'hu', strictAccents: true })).toBe(false);
+  });
+
+  it.each([
+    ['kor', 'kór'],
+    ['ot', 'őt'],
+    ['öt', 'őt'],
+    ['tu', 'tű'],
+    ['fuzo', 'fűző'],
+    ['koszonom', 'köszönöm'],
+  ])('%s for %s follows the switch', (typed, target) => {
+    expect(strictAnswerMatch(typed, target, { lang: 'hu', strictAccents: false })).toBe(true);
+    expect(strictAnswerMatch(typed, target, { lang: 'hu', strictAccents: true })).toBe(false);
+  });
+
+  it('a real letter error stays wrong with the switch off', () => {
+    expect(strictAnswerMatch('kar', 'kór', { lang: 'hu', strictAccents: false })).toBe(false);
   });
 
   it('keeps case and punctuation forgiven, and accepts the accented spelling', () => {

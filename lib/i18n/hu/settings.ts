@@ -106,7 +106,7 @@ const hu: typeof en = {
     newWordGateHint: 'Az elrontott új szó addig jön vissza, amíg helyesen be nem írod; előtte másik új szó nem indul. Az ismétlés ütemezése nem változik.',
     missCap: 'Elrontott kártya legfeljebb 3-szor',
     missCapHint: 'Az elrontott kártya aznap legfeljebb háromszor jön vissza, utána holnapig vár. Az ismétlés ütemezése nem változik.',
-    strictAccentsHint: 'A hiányzó ékezet (á, é, ñ) hibának számít gépeléskor.',
+    strictAccentsHint: (letters: string) => `A hiányzó ékezet (${letters}) hibának számít gépeléskor.`,
     articlePicker: 'Névelő-gombok',
     articlePickerHint: 'A spanyol és a német főnévkártyákon a névelőt (el/la/los/las, der/die/das) kiválasztod, nem kell beírnod. A ⊘ azt jelenti: nincs névelő.',
     missedWordDelay: 'Az elrontott szó ennyi idő múlva jön vissza',

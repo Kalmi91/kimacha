@@ -139,12 +139,11 @@ const ALTERNATE_READINGS: Record<string, (text: string) => string[]> = {
   de: germanReadings,
 };
 
-// Hungarian accents are phonemic (kor/kór, öt/őt: different words), so they are never forgiven, whatever the
-// Settings switch says. Case and punctuation stay forgiven; ¿ and ¡ are Spanish marks and are not stripped.
-function normalizeHungarian(text: string): string[] {
-  return straightApostrophes(text)
-    .toLowerCase()
-    .normalize('NFC')
+// Hungarian follows the Settings switch: with it on accents are graded (phonemic: kor/kór, öt/őt), with it off
+// they are folded. Case and punctuation stay forgiven; ¿ and ¡ are Spanish marks and are not stripped.
+function normalizeHungarian(text: string, strictAccents?: boolean): string[] {
+  const base = straightApostrophes(text).toLowerCase().normalize('NFC');
+  return (strictAccents ? base : base.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC'))
     .replace(/[.,!?;:…"'()]/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
@@ -184,7 +183,7 @@ export function englishContractionReadings(text: string): string[] {
 }
 
 function normalizedForms(text: string, opts: MatchOptions): string[][] {
-  if (opts.lang === 'hu') return [normalizeHungarian(text)];
+  if (opts.lang === 'hu') return [normalizeHungarian(text, opts.strictAccents)];
   if (opts.lang === 'de' && opts.keepUmlauts) {
     return (opts.strictAccents ? [text] : germanReadings(text)).map(normalizeKeepingAccents);
   }

@@ -108,4 +108,12 @@ describe('parseDictation', () => {
     expect(parseDictation({ ...good, queue: [], checked: { typed: 'x', right: true } }, IDS)).toBeNull();
     expect(parseDictation({ queue: ['a'] }, IDS)).toBeNull();
   });
+  it('Hungarian follows the accent switch', () => {
+    expect(isDictationRight('viszlat', 'viszlát', false, 'hu')).toBe(true);
+    expect(isDictationRight('viszlat', 'viszlát', true, 'hu')).toBe(false);
+    expect(isDictationRight('ot', 'őt', false, 'hu')).toBe(true);
+    expect(isDictationRight('ot', 'őt', true, 'hu')).toBe(false);
+    expect(isDictationRight('tu', 'tű', false, 'hu')).toBe(true);
+    expect(isDictationRight('tu', 'tű', true, 'hu')).toBe(false);
+  });
 });

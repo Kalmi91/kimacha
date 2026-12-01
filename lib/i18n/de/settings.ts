@@ -105,7 +105,7 @@ const de: typeof en = {
     newWordGateHint: 'Ein verfehltes neues Wort kommt zurück, bis du es richtig tippst; vorher beginnt kein anderes neues. Dein Wiederholungsplan bleibt gleich.',
     missCap: 'Falsch beantwortete Karten höchstens 3-mal wiederholen',
     missCapHint: 'Eine falsch beantwortete Karte kommt an diesem Tag höchstens dreimal zurück und wartet danach bis morgen. Ihr Wiederholungsplan bleibt unverändert.',
-    strictAccentsHint: 'Ein fehlender Akzent (á, é, ñ) gilt beim Tippen als Fehler.',
+    strictAccentsHint: (letters: string) => `Ein fehlender Akzent (${letters}) gilt beim Tippen als Fehler.`,
     articlePicker: 'Artikeltasten',
     articlePickerHint: 'Auf spanischen und deutschen Nomenkarten wählst du den Artikel (el/la/los/las, der/die/das) aus, statt ihn zu tippen. ⊘ heißt: kein Artikel.',
     missedWordDelay: 'Ein verpasstes Wort kommt zurück nach',
