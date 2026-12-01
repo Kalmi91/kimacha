@@ -36,7 +36,7 @@ import {
 } from '@/lib/exam/placementQuestions';
 
 // The adaptive placement-test screen. The entry points are the onboarding level step and the level-picker
-// sheet; the questions come right here (stepped, starting from A2, at most 20) with no feedback; at the end
+// sheet; the questions come right here (stepped, starting from A2, at most 24) with no feedback; at the end
 // a suggested starting level is shown, which can be overridden. Correctly answered words graduate
 // (lib/exam/placementKnown.ts), the level is saved by "Start at". In onboarding (no saved
 // direction yet) saving also records the direction.

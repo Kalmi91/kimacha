@@ -54,7 +54,7 @@ const mount = async (target: 'hu' | 'es'): Promise<Screen> => {
   return screen;
 };
 
-/** Answers the multiple-choice questions: the first `right` ones correctly, the rest "I don't know" (all right = C1, 15 right then wrong = B2, 10 right then wrong = B1). */
+/** Answers the multiple-choice questions: the first `right` ones correctly, the rest "I don't know" (all right = C1, 18 right then wrong = B2, 12 right then wrong = B1). */
 const playChoice = async (screen: Screen, right: number) => {
   for (let n = 0; n < 40 && screen.queryByTestId('placement-dont-know'); n++) await press(screen, n < right ? 'placement-option-0' : 'placement-dont-know');
 };
@@ -74,7 +74,7 @@ describe('PlacementScreen: typing round', () => {
 
   it('Hungarian, placed at B2, five "I don\'t know": the level below is suggested, B2 stays one tap away', async () => {
     const screen = await mount('hu');
-    await playChoice(screen, 15);
+    await playChoice(screen, 18);
     expect(screen.getByTestId('exam-input')).toBeTruthy();
     for (let n = 0; n < 5; n++) await press(screen, 'exam-dont-know');
 
@@ -87,7 +87,7 @@ describe('PlacementScreen: typing round', () => {
 
   it('Hungarian, placed at B2, the right words typed: B2 stays, the score is in the breakdown', async () => {
     const screen = await mount('hu');
-    await playChoice(screen, 15);
+    await playChoice(screen, 18);
     for (const word of mockAnswers) await type(screen, word);
 
     expect(screen.getByTestId('placement-result').props.children).toBe('Suggested start: B2');
@@ -97,13 +97,13 @@ describe('PlacementScreen: typing round', () => {
 
   it('no typing part for Spanish at B2, nor for Hungarian at B1', async () => {
     const es = await mount('es');
-    await playChoice(es, 15);
+    await playChoice(es, 18);
     expect(es.queryByTestId('exam-input')).toBeNull();
     expect(es.getByTestId('placement-result')).toBeTruthy();
     es.unmount();
 
     const hu = await mount('hu');
-    await playChoice(hu, 10);
+    await playChoice(hu, 12);
     expect(hu.queryByTestId('exam-input')).toBeNull();
     expect(hu.getByTestId('placement-result').props.children).toBe('Suggested start: B1');
     expect(hu.queryByTestId('placement-typing-note')).toBeNull();

@@ -5,6 +5,7 @@ import { PCIC_LEVELS, pcicItemsForLevel, setPcicTarget, type PcicItem, type Pcic
 import {
   PLACEMENT_PATTERN,
   buildPlacementQuestion,
+  isCognatePair,
   placementLevels,
   placementPoolFor,
   placementQuestionKey,
@@ -62,7 +63,10 @@ describe('buildPlacementQuestion: word question', () => {
       built++;
     }
     // The last few words lack enough traps only when the pool is almost empty; here (nearly) all of the level's words become questions.
-    expect(built).toBeGreaterThanOrEqual(items.length - 5);
+    // Cognate words (looks like its meaning) are skipped, see isCognatePair.
+    const source = target === 'es' ? 'en' : 'es';
+    const askable = items.filter((i) => !isCognatePair((target === 'es' ? i.es : i.en).split(' / ')[0], target === 'es' ? i.en : i.es, target, source));
+    expect(built).toBeGreaterThanOrEqual(askable.length - 5);
     expect(used.size).toBe(built);
   });
 
@@ -100,9 +104,29 @@ describe('buildPlacementQuestion: word question', () => {
   });
 });
 
+describe('isCognatePair', () => {
+  it('a word that looks like its meaning is a cognate', () => {
+    expect(isCognatePair('imponer', 'to impose', 'es', 'en')).toBe(true);
+    expect(isCognatePair('atribuir', 'to attribute', 'es', 'en')).toBe(true);
+    expect(isCognatePair('mencionar', 'to mention', 'es', 'en')).toBe(true);
+    expect(isCognatePair('el chocolate', 'chocolate', 'es', 'en')).toBe(true);
+  });
+
+  it('different words, and short words, are not', () => {
+    expect(isCognatePair('perro', 'dog', 'es', 'en')).toBe(false);
+    expect(isCognatePair('sí', 'yes', 'es', 'en')).toBe(false);
+    expect(isCognatePair('mesa', 'table', 'es', 'en')).toBe(false);
+    expect(isCognatePair('y', 'and', 'es', 'en')).toBe(false);
+  });
+
+  it('works for another pair (hu target, en source)', () => {
+    expect(isCognatePair('kávé', 'coffee', 'hu', 'en')).toBe(false);
+  });
+});
+
 describe('buildPlacementQuestion: grammar and order', () => {
-  it('the order of one step: word, grammar, word, grammar, word', () => {
-    expect([...PLACEMENT_PATTERN]).toEqual(['word', 'gap', 'word', 'gap', 'word']);
+  it('the order of one step: word, grammar, word, grammar, word, grammar', () => {
+    expect([...PLACEMENT_PATTERN]).toEqual(['word', 'gap', 'word', 'gap', 'word', 'gap']);
   });
 
   it('on the A1 (es) step the grammar places have a gap sentence, every question different', () => {
@@ -111,9 +135,9 @@ describe('buildPlacementQuestion: grammar and order', () => {
     expect(pool.gaps.length).toBeGreaterThan(10);
     const used = new Set<string>();
     const kinds: string[] = [];
-    // Four steps' worth (20) of questions on the same level.
-    for (let n = 0; n < 20; n++) {
-      const q = buildPlacementQuestion({ level: 'A1', position: n % 5, target: 'es', pool, used, seed: 5 }) as PlacementQuestion;
+    // Four steps' worth (24) of questions on the same level.
+    for (let n = 0; n < 24; n++) {
+      const q = buildPlacementQuestion({ level: 'A1', position: n % 6, target: 'es', pool, used, seed: 5 }) as PlacementQuestion;
       expect(q).toBeDefined();
       kinds.push(q.kind);
       if (q.kind === 'gap') {
@@ -124,8 +148,26 @@ describe('buildPlacementQuestion: grammar and order', () => {
       }
       used.add(placementQuestionKey(q));
     }
-    expect(kinds.slice(0, 5)).toEqual([...PLACEMENT_PATTERN]);
-    expect(used.size).toBe(20);
+    expect(kinds.slice(0, 6)).toEqual([...PLACEMENT_PATTERN]);
+    expect(used.size).toBe(24);
+  });
+
+  it('a whole B2 run (es, en source) asks no cognate word question', () => {
+    setPcicTarget('es');
+    const pool = placementPoolFor('B2', 'es');
+    const used = new Set<string>();
+    let words = 0;
+    for (let n = 0; n < 24; n++) {
+      const q = buildPlacementQuestion({ level: 'B2', position: n % 6, target: 'es', pool, used, seed: 3 }) as PlacementQuestion;
+      if (q.kind === 'word') {
+        words += 1;
+        const item = pool.items.find((i) => i.id === q.itemId)!;
+        expect(isCognatePair(q.word, q.options[q.correctIndex], 'es', 'en')).toBe(false);
+        expect(item).toBeDefined();
+      }
+      used.add(placementQuestionKey(q));
+    }
+    expect(words).toBeGreaterThanOrEqual(10);
   });
 
   it('grammar comes from all written lessons of the level regardless of whether the lesson is DONE', () => {
