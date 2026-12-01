@@ -399,6 +399,10 @@ const de: typeof en = {
       title: 'Und jetzt?',
       body: (next: string) => `Die richtige Antwort wird angezeigt. Du kannst sie zum Üben eintippen oder auf ${next} tippen, um weiterzumachen. Sie kommt später wieder.`,
     },
+    levelChip: {
+      title: 'Stufe ändern',
+      body: 'Wenn es zu leicht oder zu schwer ist, tippe oben links auf die Stufe (zum Beispiel A1 ▾). Dort kannst du eine andere Stufe wählen oder den Einstufungstest machen.',
+    },
     ok: 'Verstanden',
     off: 'Keine Tipps mehr',
   },

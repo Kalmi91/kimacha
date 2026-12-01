@@ -407,6 +407,10 @@ const es: typeof en = {
       title: '¿Y ahora qué?',
       body: (next: string) => `Se muestra la respuesta correcta. Puedes escribirla para practicar o tocar ${next} para seguir. Volverá más tarde.`,
     },
+    levelChip: {
+      title: 'Cambiar de nivel',
+      body: 'Si te resulta muy fácil o muy difícil, toca la etiqueta del nivel arriba a la izquierda (por ejemplo A1 ▾). Ahí puedes elegir otro nivel o hacer la prueba de nivel.',
+    },
     ok: 'Entendido',
     off: 'No más consejos',
   },

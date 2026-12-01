@@ -401,6 +401,10 @@ const hu: typeof en = {
       title: 'És most?',
       body: (next: string) => `Látod a helyes választ. Beírhatod gyakorlásnak, vagy koppints erre: ${next}. Később visszajön.`,
     },
+    levelChip: {
+      title: 'Szintváltás',
+      body: 'Ha túl könnyű vagy túl nehéz, koppints a szint címkéjére a bal felső sarokban (például A1 ▾). Ott választhatsz másik szintet, és ott indul a szintfelmérő is.',
+    },
     ok: 'Értem',
     off: 'Nem kérek több tippet',
   },

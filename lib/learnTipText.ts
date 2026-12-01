@@ -5,5 +5,6 @@ import type { LearnTipId } from '@/lib/learnTips';
 // answer) and the docked "Next → <suggested grade>" button after a wrong one.
 export function learnTipBody(tip: LearnTipId): string {
   const s = t();
+  if (tip === 'levelChip') return s.learnTips.levelChip.body;
   return tip === 'firstCard' ? s.learnTips.firstCard.body(s.card.check) : s.learnTips.afterWrong.body(s.pcic.next(s.pcic.again));
 }

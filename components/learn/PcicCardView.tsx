@@ -156,7 +156,7 @@ export default function PcicCardView({
           <Text style={[styles.levelChipText, { color: g.onFill, fontWeight: '500' }]}>{level} ▾</Text>
         </BrutalBox>
       ) : (
-        <Pressable style={[styles.levelChip, { backgroundColor: colors.tint }]} onPress={() => setLevelSheetOpen(true)}>
+        <Pressable testID="learn-level-chip" style={[styles.levelChip, { backgroundColor: colors.tint }]} onPress={() => setLevelSheetOpen(true)}>
           <Text style={[styles.levelChipText, { color: colors.onTint }]}>{level} ▾</Text>
         </Pressable>
       )}

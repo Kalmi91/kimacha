@@ -13,7 +13,7 @@ import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
 import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
-import { noteFirstCard, noteWrongAnswer } from '@/lib/learnTips';
+import { LEVEL_TIP_AFTER, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { sm2Review, sm2MarkKnown, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import { pickLearnSession, continueLearnSession, skipReplacement, type LearnSessionOptions } from '@/lib/pcicSession';
@@ -500,6 +500,11 @@ export function usePcicSession() {
   useEffect(() => {
     if (answerable && target === 'hu' && !onSentenceCard && focusedRef.current) noteFirstCard();
   }, [answerable, target, onSentenceCard]);
+  // A few graded cards in, on any card of any learned language: the one-time "where to change the level" tip.
+  // answerKey changes with every card, so a tip that was refused comes at the next card.
+  useEffect(() => {
+    if (answerable && focusedRef.current && sessionAnswered >= LEVEL_TIP_AFTER) noteLevelChip();
+  }, [answerable, answerKey, sessionAnswered]);
 
   const captureThinkMs = () => {
     const timer = thinkRef.current;

@@ -3,6 +3,7 @@ import { closeHuAccentIntro, noteHuAccentForgiven, resetHuAccentIntroForTests } 
 import {
   closeLearnTip,
   noteFirstCard,
+  noteLevelChip,
   noteWrongAnswer,
   resetLearnTipsForTests,
   turnOffLearnTips,
@@ -11,6 +12,7 @@ import {
 
 const FIRST = 'kimacha.tip.firstCard';
 const WRONG = 'kimacha.tip.afterWrong';
+const LEVEL = 'kimacha.tip.levelChip';
 const OFF = 'kimacha.tipsOff';
 
 // The jest env has no localStorage: a tiny in-memory one stands in for the browser's.
@@ -88,5 +90,45 @@ describe('learnTips', () => {
     act(() => closeHuAccentIntro());
     act(() => noteWrongAnswer());
     expect(result.current).toBe('afterWrong');
+  });
+
+  it('the level tip opens once and sets its flag at once', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteLevelChip());
+    expect(result.current).toBe('levelChip');
+    expect(localStorage.getItem(LEVEL)).not.toBeNull();
+    act(() => closeLearnTip());
+    act(() => noteLevelChip());
+    expect(result.current).toBeNull();
+  });
+
+  it('"No more tips" blocks the level tip', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => turnOffLearnTips());
+    act(() => noteLevelChip());
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem(LEVEL)).toBeNull();
+  });
+
+  it('the level tip waits while another tip is open and opens at the next call', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteFirstCard());
+    act(() => noteLevelChip());
+    expect(result.current).toBe('firstCard');
+    expect(localStorage.getItem(LEVEL)).toBeNull();
+    act(() => closeLearnTip());
+    act(() => noteLevelChip());
+    expect(result.current).toBe('levelChip');
+  });
+
+  it('the level tip does not open while the accent popup is open', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteHuAccentForgiven());
+    act(() => noteLevelChip());
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem(LEVEL)).toBeNull();
+    act(() => closeHuAccentIntro());
+    act(() => noteLevelChip());
+    expect(result.current).toBe('levelChip');
   });
 });
