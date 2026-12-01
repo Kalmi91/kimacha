@@ -78,6 +78,7 @@ const de: typeof en = {
       n === 1 ? '1 Wort, das du schon kennst, kommt nicht mehr als neu zurück.' : `${n} Wörter, die du schon kennst, kommen nicht mehr als neu zurück.`,
     startAt: (level: string) => `Bei ${level} starten`,
     startLower: (level: string) => `Zu schwer? Starte mit ${level}`,
+    beginner: (level: string) => `Ganz am Anfang? Starte mit ${level}`,
     typingScore: (correct: number, asked: number) => `Tippen ${correct}/${asked}`,
     typingNote: (placed: string, suggested: string) => `Das Tippen war auf ${placed} noch schwer, deshalb ist der Vorschlag ${suggested}. Du kannst trotzdem mit ${placed} beginnen.`,
     chooseOther: 'Andere Stufe wählen',

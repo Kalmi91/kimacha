@@ -108,3 +108,8 @@ export function placementBreakdown(state: Pick<PlacementState, 'levels' | 'talli
     return t ? [{ level, correct: t.correct, asked: t.asked }] : [];
   });
 }
+
+/** True once any question has been answered correctly (the "complete beginner" shortcut is shown until then). */
+export function placementAnyCorrect(state: Pick<PlacementState, 'tallies'>): boolean {
+  return Object.values(state.tallies).some((t) => (t?.correct ?? 0) > 0);
+}

@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import RoundHeader from '@/components/RoundHeader';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
-import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
+import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { getDb } from '@/lib/database';
 import { pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { useLearner } from '@/lib/learner';
@@ -23,7 +23,7 @@ import ExamButton from '@/components/exam/ExamButton';
 import ExamTypeCard from '@/components/exam/ExamTypeCard';
 import PlacementQuestionCard from '@/components/exam/PlacementQuestionCard';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
-import { placementAnswer, placementBreakdown, placementFinish, placementStart, type PlacementState } from '@/lib/exam/placement';
+import { placementAnswer, placementAnyCorrect, placementBreakdown, placementFinish, placementStart, type PlacementState } from '@/lib/exam/placement';
 import { saveKnownWords } from '@/lib/exam/placementKnown';
 import { buildTypingQuestions, needsTypingRound, suggestedLevel, type PlacementTypingQuestion } from '@/lib/exam/placementTyping';
 import {
@@ -325,6 +325,13 @@ export default function PlacementScreen() {
           options={q.options}
           correctIndex={q.correctIndex}
           onDone={answered}
+          footer={
+            placementAnyCorrect(placement) ? undefined : (
+              <Pressable testID="placement-beginner" accessibilityRole="button" onPress={() => chooseLevel(placement.levels[0])} style={styles.beginner}>
+                <Text style={[styles.beginnerText, { color: colors.textMuted }]}>{s.placement.beginner(placement.levels[0])}</Text>
+              </Pressable>
+            )
+          }
         />
       )}
     </View>,
@@ -347,4 +354,6 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.sm, marginTop: spacing.sm },
   dot: { minWidth: 44, alignItems: 'center', borderRadius: radius.full, borderWidth: 1, paddingVertical: spacing.xs, paddingHorizontal: spacing.md },
   dotText: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
+  beginner: { minHeight: tapTarget, alignItems: 'center', justifyContent: 'center' },
+  beginnerText: { fontSize: fontSize.sm, textDecorationLine: 'underline' },
 });

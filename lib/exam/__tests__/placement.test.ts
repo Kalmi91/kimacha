@@ -9,6 +9,7 @@ import {
   PLACEMENT_MAX_QUESTIONS,
   placedLevel,
   placementAnswer,
+  placementAnyCorrect,
   placementBreakdown,
   placementFinish,
   placementStart,
@@ -198,5 +199,15 @@ describe('placementFinish / placedLevel', () => {
   it('a further answer does not change the closed state', () => {
     const end = play(LEVELS, () => true);
     expect(placementAnswer(end, false)).toBe(end);
+  });
+});
+
+describe('placementAnyCorrect', () => {
+  it('is false for a fresh state and after only wrong answers, true after one correct answer', () => {
+    const fresh = placementStart(LEVELS);
+    expect(placementAnyCorrect(fresh)).toBe(false);
+    const wrong = placementAnswer(placementAnswer(fresh, false), false);
+    expect(placementAnyCorrect(wrong)).toBe(false);
+    expect(placementAnyCorrect(placementAnswer(wrong, true))).toBe(true);
   });
 });
