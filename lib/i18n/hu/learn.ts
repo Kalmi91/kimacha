@@ -7,6 +7,8 @@ const hu: typeof en = {
     wrong: 'Nem egészen',
     next: 'Tovább',
     typeSentence: 'Írd be a mondatot',
+    altOrderNote: (usual: string) => `Helyes, de ez a szórend ritkább. Gyakoribb: ${usual}`,
+    sameWordsHint: 'Ha szerinted ez a szórend is helyes, jelezd a 💬 gombbal.',
     // the grey placeholder of the answer input field, with the name of the target language.
     typeIn: (lang: string): string => (lang === 'es' ? 'Írd be spanyolul' : lang === 'hu' ? 'Írd be magyarul' : lang === 'de' ? 'Írd be németül' : 'Írd be angolul'),
   },

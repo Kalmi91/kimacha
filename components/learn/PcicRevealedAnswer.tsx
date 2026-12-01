@@ -165,6 +165,13 @@ export default function PcicRevealedAnswer({
         {grade.accentOnly && (
           <Text testID="pcic-accent-note" style={[styles.accentNote, g.soft && styles.leftText, { color: colors.tabIconDefault }]}>{s.pcic.accentForgiven}</Text>
         )}
+        {/* Hungarian sentence: a curated other word order was accepted, or the same words in an unlisted order were not. */}
+        {grade.altOrder && (
+          <Text testID="pcic-alt-order-note" style={[styles.accentNote, { color: colors.tabIconDefault }]}>{s.card.altOrderNote(grade.best)}</Text>
+        )}
+        {grade.sameWords && (
+          <Text testID="pcic-same-words-hint" style={[styles.accentNote, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
+        )}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).
             It is in the target language, the other language is the gloss. */}

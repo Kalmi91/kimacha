@@ -683,7 +683,10 @@ export function usePcicSession() {
     }
     // On reveal the correct target-language form is always spoken.
     // For a sentence item, an answer without the pronoun is also accepted.
-    const g = (currentItem.kind === 'sentence' ? gradeSentenceAnswer : gradePcicAnswer)(answer, answerText, strictAccents, target);
+    // Hungarian sentences also accept the curated other word orders (this path has no dictation mode).
+    const g = currentItem.kind === 'sentence'
+      ? gradeSentenceAnswer(answer, answerText, strictAccents, target, { altOrders: target === 'hu' })
+      : gradePcicAnswer(answer, answerText, strictAccents, target);
     setTypedAnswer(answer);
     setGrade(g);
     if (g.accentOnly && target === 'hu') noteHuAccentForgiven();

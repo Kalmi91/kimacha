@@ -7,6 +7,8 @@ const es: typeof en = {
     wrong: 'Casi',
     next: 'Siguiente',
     typeSentence: 'Escribe la oración',
+    altOrderNote: (usual: string) => `Correcto, pero este orden de palabras es menos común. Más habitual: ${usual}`,
+    sameWordsHint: 'Si crees que este orden también es correcto, avísanos con el botón 💬.',
     // the grey placeholder of the answer input field, with the name of the target language.
     typeIn: (lang: string): string => (lang === 'es' ? 'Escribe en español' : lang === 'hu' ? 'Escribe en húngaro' : lang === 'de' ? 'Escribe en alemán' : 'Escribe en inglés'),
   },

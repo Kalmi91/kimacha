@@ -24,6 +24,8 @@ interface Props {
   targetWords: string[];
   // Further right orders of the same tiles (word order task `accept`); the target stays the one that is shown.
   acceptWords?: string[][];
+  // The usual (taught) sentence: when set and the build matched an `acceptWords` order instead of the target, a note names it.
+  altOrderUsual?: string;
   trapWords: string[];
   onResult: (correct: boolean) => void;
   // The tiles as built (joined), handed over right before onResult fires: the grammar result screen lists a wrong build.
@@ -51,7 +53,7 @@ interface Props {
   speakOnPress?: boolean;
 }
 
-export default function EasySentenceCard({ sourceSentence, targetWords, acceptWords, trapWords, onResult, onBuilt, speechLocale, sourceSpeechLocale, gradeButtons = false, sourceHints, onSourceHint, speakerGender, spokenSentence, speakOnPress = false }: Props) {
+export default function EasySentenceCard({ sourceSentence, targetWords, acceptWords, altOrderUsual, trapWords, onResult, onBuilt, speechLocale, sourceSpeechLocale, gradeButtons = false, sourceHints, onSourceHint, speakerGender, spokenSentence, speakOnPress = false }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -154,6 +156,12 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
 
   const canCheck = placed.length > 0;
 
+  // Hungarian: the build matched another accepted order, not the taught one -> say which order is the usual one.
+  // Without `altOrderUsual` an `acceptWords` match stays silent (the grammar course's `accept`).
+  const builtWords = placed.map((i) => bank[i]);
+  const altOrderShown =
+    result === 'correct' && !!altOrderUsual && !sentenceBuildMatch(builtWords, targetWords) && (acceptWords ?? []).some((words) => sentenceBuildMatch(builtWords, words));
+
   // Where the build went wrong: while the correct sentence is shown, the tiles outside the longest
   // common run with the target (trap word / wrong place) are red; colour + strikethrough.
   const misplaced = result && (result === 'wrong' || missed) ? sentenceBuildMisplaced(placed.map((i) => bank[i]), targetWords) : null;
@@ -227,6 +235,9 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
 
       {/* the same correct / wrong indicator on every card (colour + shape + ✓/✗ + text). */}
       {result && <ResultBadge correct={result === 'correct'} label={result === 'correct' ? s.card.correct : s.card.wrong} align="center" />}
+      {altOrderShown && (
+        <Text testID="sentence-alt-order-note" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.altOrderNote(altOrderUsual!)}</Text>
+      )}
 
       {result && gradeButtons && <SentenceGradeRow colors={colors} result={result} onOverride={(ok) => setResult(ok ? 'correct' : 'wrong')} />}
 
@@ -281,6 +292,7 @@ const styles = StyleSheet.create({
   dragging: { zIndex: 1, elevation: 6 },
   chipText: { color: '#FFF', fontSize: 16, fontWeight: '600' },
   correctLine: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
+  note: { fontSize: 12, textAlign: 'center' },
   checkBtn: { paddingHorizontal: 32, paddingVertical: 12, borderRadius: 14, marginTop: 8 },
   checkBtnPrimary: { paddingHorizontal: 44, paddingVertical: 14, borderRadius: 24, alignSelf: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 4 },
   checkBtnText: { color: '#FFF', fontSize: 16, fontWeight: '700' },

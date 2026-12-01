@@ -7,6 +7,8 @@ const de: typeof en = {
     wrong: 'Nicht ganz',
     next: 'Weiter',
     typeSentence: 'Tippe den Satz ein',
+    altOrderNote: (usual: string) => `Richtig, aber diese Wortstellung ist seltener. Üblicher: ${usual}`,
+    sameWordsHint: 'Wenn du diese Wortstellung auch für richtig hältst, melde es mit dem 💬-Knopf.',
     typeIn: (lang: string): string =>
       lang === 'es' ? 'Gib es auf Spanisch ein' : lang === 'hu' ? 'Gib es auf Ungarisch ein' : lang === 'de' ? 'Gib es auf Deutsch ein' : 'Gib es auf Englisch ein',
   },

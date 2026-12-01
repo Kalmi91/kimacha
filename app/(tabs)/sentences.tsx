@@ -32,6 +32,7 @@ import { nearMissDistractors } from '@/lib/distractors';
 import { keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { dropOrphanCards } from '@/lib/pcicSession';
 import { tileWords } from '@/lib/sentenceCards';
+import { huAltOrders } from '@/lib/huWordOrder';
 import { pickSentences, roundSeed } from '@/lib/sentencePick';
 import { loadRecentSentences, rememberRound } from '@/lib/sentenceRecent';
 import { introduceNewWord, planNewWords } from '@/lib/sentenceNewWord';
@@ -94,12 +95,20 @@ function BuildStep({ entry, target, step, hints, onHint, onResult }: { entry: Se
     );
     // A mistake step's decoys are the words of the faulty sentence the learner wrote (lib/sentenceMistakes.ts).
     const trapWords = step.kind === 'mistake' && entry.mistake ? mistakeTrapWords(targetWords, entry.mistake.wrong, vocab, target) : nearMissDistractors(targetWords, vocab, target);
-    return { source: chunk ? chunk.source : entry.source, target: chunk ? chunk.target : entry.target, targetWords, trapWords };
+    const sentence = chunk ? chunk.target : entry.target;
+    // Hungarian: the curated other word orders that the same tiles can build are also right (with a "less common" note).
+    // An alternative with a detached or attached verb prefix needs other tiles, so it is dropped here.
+    const bare = (w: string) => w.toLowerCase().replace(/^[¡¿"'(]+/, '').replace(/[.,!?;:"')]+$/, '');
+    const wordKey = (ws: string[]) => ws.map(bare).sort().join(' ');
+    const acceptWords = target === 'hu' ? huAltOrders(sentence).map(tileWords).filter((ws) => wordKey(ws) === wordKey(targetWords)) : [];
+    return { source: chunk ? chunk.source : entry.source, target: sentence, targetWords, trapWords, acceptWords };
   });
   return (
     <EasySentenceCard
       sourceSentence={tiles.source}
       targetWords={tiles.targetWords}
+      acceptWords={tiles.acceptWords.length > 0 ? tiles.acceptWords : undefined}
+      altOrderUsual={tiles.acceptWords.length > 0 ? tiles.target : undefined}
       trapWords={tiles.trapWords}
       speechLocale={speechLang(target)}
       sourceSpeechLocale={speechLang(activeSourceFor(target))}

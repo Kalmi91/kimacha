@@ -124,6 +124,10 @@ export default function TypedSentenceCard({
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null);
   // Check judged the answer wrong; the correct sentence is also shown after an override ("Knew it").
   const [missed, setMissed] = useState(false);
+  // From the last Check (Hungarian): accepted as another correct word order / wrong but the same words. Reset on the
+  // next Check; the notes below also follow `result`, so a manual override or an edit hides the one that no longer fits.
+  const [altOrder, setAltOrder] = useState(false);
+  const [sameWords, setSameWords] = useState(false);
 
   const say = (text: string, locale: string) => (speakerGender ? speak(text, locale, { gender: speakerGender }) : speak(text, locale));
   const sayAuto = (text: string, locale: string) => (speakerGender ? speakAuto(text, locale, { gender: speakerGender }) : speakAuto(text, locale));
@@ -148,8 +152,13 @@ export default function TypedSentenceCard({
     // Graded like the word card, on the sentence without its punctuation (the
     // tile card drops it too).
     // An answer without the pronoun is also correct ("Como en casa." instead of "Yo como en casa.").
-    const grade = gradeSentenceAnswer(stripSentencePunct(typed), stripSentencePunct(targetSentence), strictAccents, lang);
+    // Hungarian also accepts the curated other word orders, except when listening (dictation: the heard order counts).
+    const grade = gradeSentenceAnswer(stripSentencePunct(typed), stripSentencePunct(targetSentence), strictAccents, lang, {
+      altOrders: lang === 'hu' && !listening,
+    });
     const isCorrect = suggestedGrade(grade) === 'good';
+    setAltOrder(!!grade.altOrder);
+    setSameWords(!!grade.sameWords);
     setResult(isCorrect ? 'correct' : 'wrong');
     setMissed(!isCorrect);
     // The correct sentence is ALWAYS spoken, after a good and after a wrong answer alike (not with speakOnPress, except when listening).
@@ -259,6 +268,12 @@ export default function TypedSentenceCard({
 
           {/* the same correct / wrong indicator on every card (colour + shape + ✓/✗ + text). */}
           {result && <ResultBadge correct={result === 'correct'} label={result === 'correct' ? s.card.correct : s.card.wrong} align="center" />}
+          {result === 'correct' && altOrder && (
+            <Text testID="sentence-alt-order-note" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.altOrderNote(targetSentence)}</Text>
+          )}
+          {result === 'wrong' && sameWords && (
+            <Text testID="sentence-same-words-hint" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
+          )}
 
           {result && gradeButtons && <SentenceGradeRow colors={colors} result={result} onOverride={(ok) => setResult(ok ? 'correct' : 'wrong')} />}
         </Card>
@@ -289,6 +304,7 @@ const styles = StyleSheet.create({
   listenHint: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
   input: { width: '100%', borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16 },
   correctLine: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
+  note: { fontSize: 12, textAlign: 'center' },
   compare: { alignItems: 'center', gap: 2 },
   compareLabel: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', marginTop: 4 },
 });
