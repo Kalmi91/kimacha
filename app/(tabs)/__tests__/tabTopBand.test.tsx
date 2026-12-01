@@ -7,6 +7,12 @@ jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'htt
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
+let mockGrammarTheme = 'light';
+jest.mock('@/lib/grammarColors', () => {
+  const actual = jest.requireActual('@/lib/grammarColors');
+  return { ...actual, useGrammarColors: () => actual.grammarColorsFor(mockGrammarTheme) };
+});
+
 type Opts = Record<string, unknown>;
 const captured: { screenOptions?: Opts; screens: { name: string; options: Opts }[] } = { screens: [] };
 
@@ -49,6 +55,21 @@ describe('tab navigator header top', () => {
       const headerKeys = Object.keys(s.options).filter((k) => k.startsWith('header') && k !== 'headerShown');
       expect({ tab: s.name, headerKeys }).toEqual({ tab: s.name, headerKeys: [] });
     }
+    view.unmount();
+  });
+
+  it.each([
+    ['night-dark', false],
+    ['light', true],
+  ])('the Grammar tab header follows g.brutal (%s -> headerShown %s)', async (themeKey, shown) => {
+    mockGrammarTheme = themeKey;
+    const view = render(
+      <ThemeProvider>
+        <TabLayout />
+      </ThemeProvider>
+    );
+    await flush();
+    expect(captured.screens.find((s) => s.name === 'course')?.options.headerShown).toBe(shown);
     view.unmount();
   });
 });
