@@ -396,8 +396,8 @@ const de: typeof en = {
         `Tippe das ungarische Wort ein. Du kennst es noch nicht? Lass das Feld leer und tippe auf ${check}: Die App zeigt dir das Wort und liest es vor.`,
     },
     afterWrong: {
-      title: 'Falsche Antwort? Kein Problem',
-      body: (next: string) => `Das richtige Wort wird angezeigt. Du kannst es noch einmal eintippen oder auf ${next} tippen, um weiterzumachen. Das Wort kommt später wieder.`,
+      title: 'Und jetzt?',
+      body: (next: string) => `Die richtige Antwort wird angezeigt. Du kannst sie zum Üben eintippen oder auf ${next} tippen, um weiterzumachen. Sie kommt später wieder.`,
     },
     ok: 'Verstanden',
     off: 'Keine Tipps mehr',

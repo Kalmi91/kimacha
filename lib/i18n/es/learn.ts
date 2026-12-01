@@ -404,8 +404,8 @@ const es: typeof en = {
         `Escribe la palabra en húngaro. ¿Aún no la sabes? Deja el campo vacío y toca ${check}: la app muestra la palabra y la lee en voz alta.`,
     },
     afterWrong: {
-      title: '¿Respuesta incorrecta? No pasa nada',
-      body: (next: string) => `Se muestra la palabra correcta. Puedes escribirla de nuevo o tocar ${next} para seguir. La palabra volverá más tarde.`,
+      title: '¿Y ahora qué?',
+      body: (next: string) => `Se muestra la respuesta correcta. Puedes escribirla para practicar o tocar ${next} para seguir. Volverá más tarde.`,
     },
     ok: 'Entendido',
     off: 'No más consejos',

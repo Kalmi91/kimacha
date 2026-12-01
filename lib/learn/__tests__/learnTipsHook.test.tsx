@@ -1,4 +1,5 @@
-// The learn session opens the one-time tips only for Hungarian learners: the first card, and a wrong typed answer.
+// The learn session opens the one-time tips only for Hungarian learners: the first word card, and a wrong typed
+// answer or an empty-field Check (the "what now?" moment).
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('expo-router', () => ({
   useFocusEffect: (cb: () => void) => {
@@ -13,7 +14,11 @@ jest.mock('@/lib/learnTips', () => ({
   noteFirstCard: () => mockNoteFirstCard(),
   noteWrongAnswer: () => mockNoteWrongAnswer(),
 }));
-const mockItems = Array.from({ length: 6 }, (_, i) => ({ id: `a1-w${i}`, es: `palabra${i}`, en: `word${i}`, hu: `szo${i}`, kind: 'word', section: 'Test', order: i }));
+let mockKind = 'word';
+const mockItems = Array.from({ length: 6 }, (_, i) => ({
+  id: `a1-w${i}`, es: `palabra${i}`, en: `word${i}`, hu: `szo${i}`, section: 'Test', order: i,
+  get kind() { return mockKind; },
+}));
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1'], PCIC_VIEW_LEVELS: ['A1'],
   pcicItemsForLevel: () => mockItems,
@@ -47,7 +52,15 @@ const openWith = async (source: 'en', target: 'es' | 'hu') => {
   return hook;
 };
 
+const check = async (hook: Awaited<ReturnType<typeof openWith>>, typed: string) => {
+  act(() => hook.result.current.setTypedAnswer(typed));
+  await act(async () => {
+    await hook.result.current.handleCheck();
+  });
+};
+
 beforeEach(() => {
+  mockKind = 'word';
   mockNoteFirstCard.mockClear();
   mockNoteWrongAnswer.mockClear();
 });
@@ -56,19 +69,34 @@ it('a Hungarian target notes the first card, and a wrong typed answer', async ()
   const hook = await openWith('en', 'hu');
   await waitFor(() => expect(mockNoteFirstCard).toHaveBeenCalled());
   expect(hook.result.current.target).toBe('hu');
-  act(() => hook.result.current.setTypedAnswer('zzzzzz'));
-  await act(async () => {
-    await hook.result.current.handleCheck();
-  });
+  await check(hook, 'zzzzzz');
   expect(mockNoteWrongAnswer).toHaveBeenCalledTimes(1);
 });
 
-it('a Spanish target shows no tips at all', async () => {
+it('an empty-field Check with a Hungarian target notes the what-now tip once', async () => {
+  const hook = await openWith('en', 'hu');
+  expect(hook.result.current.currentItem).toBeTruthy();
+  await check(hook, '');
+  expect(hook.result.current.grade).toBeTruthy();
+  expect(mockNoteWrongAnswer).toHaveBeenCalledTimes(1);
+});
+
+it('a Spanish target shows no tips at all, typed wrong or empty', async () => {
   const hook = await openWith('en', 'es');
-  act(() => hook.result.current.setTypedAnswer('zzzzzz'));
-  await act(async () => {
-    await hook.result.current.handleCheck();
-  });
+  expect(hook.result.current.target).toBe('es');
+  expect(hook.result.current.currentItem).toBeTruthy();
+  await check(hook, 'zzzzzz');
+  expect(hook.result.current.grade).toBeTruthy();
+  const again = await openWith('en', 'es');
+  await check(again, '');
+  expect(again.result.current.grade).toBeTruthy();
   expect(mockNoteFirstCard).not.toHaveBeenCalled();
   expect(mockNoteWrongAnswer).not.toHaveBeenCalled();
+});
+
+it('a sentence first card does not note the first-card tip', async () => {
+  mockKind = 'sentence';
+  const hook = await openWith('en', 'hu');
+  expect(hook.result.current.currentItem?.kind).toBe('sentence');
+  expect(mockNoteFirstCard).not.toHaveBeenCalled();
 });

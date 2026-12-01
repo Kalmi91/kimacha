@@ -41,7 +41,7 @@ export function noteFirstCard(): void {
   note('firstCard');
 }
 
-/** A typed Hungarian answer was graded wrong: open the "wrong answer" tip, once per user. */
+/** A Hungarian answer was graded wrong, or revealed with an empty field: open the "what now?" tip, once per user. */
 export function noteWrongAnswer(): void {
   note('afterWrong');
 }

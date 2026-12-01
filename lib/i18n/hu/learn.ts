@@ -398,8 +398,8 @@ const hu: typeof en = {
         `Írd be a magyar szót. Még nem tudod? Hagyd üresen a mezőt, és koppints erre: ${check}. Az app megmutatja és felolvassa a szót.`,
     },
     afterWrong: {
-      title: 'Hibás válasz? Nem baj',
-      body: (next: string) => `Látod a helyes szót. Beírhatod újra, vagy koppints erre: ${next}. A szó később visszajön.`,
+      title: 'És most?',
+      body: (next: string) => `Látod a helyes választ. Beírhatod gyakorlásnak, vagy koppints erre: ${next}. Később visszajön.`,
     },
     ok: 'Értem',
     off: 'Nem kérek több tippet',

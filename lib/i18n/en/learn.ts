@@ -449,8 +449,8 @@ export default {
         `Type the Hungarian word. Don't know it yet? Leave the field empty and tap ${check}: the app shows the word and reads it out.`,
     },
     afterWrong: {
-      title: 'Wrong answer? No problem',
-      body: (next: string) => `The correct word is shown. You can type it again, or tap ${next} to go on. The word comes back later.`,
+      title: 'What now?',
+      body: (next: string) => `The correct answer is shown. You can type it for practice, or tap ${next} to go on. It comes back later.`,
     },
     ok: 'Got it',
     off: 'No more tips',

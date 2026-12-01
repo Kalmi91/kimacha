@@ -494,10 +494,12 @@ export function usePcicSession() {
     }
   }, [answerable, answerKey]);
 
-  // The first card of a Hungarian session is on screen: the one-time "how it works" tip (lib/learnTips.ts).
+  // A word card of a Hungarian session is on screen: the one-time "how it works" tip (lib/learnTips.ts).
+  // Not on a sentence card (the text says "Type the Hungarian word"): the tip waits for the first word card.
+  const onSentenceCard = currentItem?.kind === 'sentence';
   useEffect(() => {
-    if (answerable && target === 'hu' && focusedRef.current) noteFirstCard();
-  }, [answerable, target]);
+    if (answerable && target === 'hu' && !onSentenceCard && focusedRef.current) noteFirstCard();
+  }, [answerable, target, onSentenceCard]);
 
   const captureThinkMs = () => {
     const timer = thinkRef.current;
@@ -669,6 +671,7 @@ export function usePcicSession() {
       const g = gradePcicAnswer('', answerText, strictAccents, target);
       const revealed: PcicGrade = { ...g, match: 'wrong', accentOnly: undefined };
       setGrade(revealed);
+      if (target === 'hu') noteWrongAnswer(); // the same "what now?" moment as after a wrong typed answer
       if (revealed.match !== 'exact') setArticlePick(articleOf(revealed.best, target));
       speakRevealed(g.best);
       return;
