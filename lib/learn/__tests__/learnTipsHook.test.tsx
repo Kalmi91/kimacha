@@ -10,7 +10,10 @@ jest.mock('expo-router', () => ({
 jest.mock('@/lib/answerLog', () => jest.requireActual('@/lib/answerLog.web'));
 const mockNoteFirstCard = jest.fn();
 const mockNoteWrongAnswer = jest.fn();
+const mockNoteLevelChip = jest.fn();
 jest.mock('@/lib/learnTips', () => ({
+  LEVEL_TIP_AFTER: 3,
+  noteLevelChip: () => mockNoteLevelChip(),
   noteFirstCard: () => mockNoteFirstCard(),
   noteWrongAnswer: () => mockNoteWrongAnswer(),
 }));
@@ -63,6 +66,7 @@ beforeEach(() => {
   mockKind = 'word';
   mockNoteFirstCard.mockClear();
   mockNoteWrongAnswer.mockClear();
+  mockNoteLevelChip.mockClear();
 });
 
 it('a Hungarian target notes the first card, and a wrong typed answer', async () => {
@@ -99,4 +103,27 @@ it('a sentence first card does not note the first-card tip', async () => {
   const hook = await openWith('en', 'hu');
   expect(hook.result.current.currentItem?.kind).toBe('sentence');
   expect(mockNoteFirstCard).not.toHaveBeenCalled();
+});
+
+// Grades `n` cards (typed wrong, then Next) and waits until the next card is answerable.
+const gradeCards = async (hook: Awaited<ReturnType<typeof openWith>>, n: number) => {
+  for (let i = 0; i < n; i++) {
+    await check(hook, 'zzzzzz');
+    await act(async () => {
+      await hook.result.current.handleGrade('again');
+    });
+    await waitFor(() => expect(hook.result.current.grade).toBeFalsy());
+  }
+};
+
+it.each(['es', 'hu'] as const)('a %s target notes the level tip only after LEVEL_TIP_AFTER graded cards', async (target) => {
+  const hook = await openWith('en', target);
+  expect(hook.result.current.currentItem).toBeTruthy();
+  expect(mockNoteLevelChip).not.toHaveBeenCalled();
+  await gradeCards(hook, 2);
+  expect(hook.result.current.sessionAnswered).toBe(2);
+  expect(mockNoteLevelChip).not.toHaveBeenCalled();
+  await gradeCards(hook, 1);
+  await waitFor(() => expect(mockNoteLevelChip).toHaveBeenCalled());
+  expect(hook.result.current.sessionAnswered).toBe(3);
 });

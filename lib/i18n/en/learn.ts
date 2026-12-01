@@ -452,6 +452,10 @@ export default {
       title: 'What now?',
       body: (next: string) => `The correct answer is shown. You can type it for practice, or tap ${next} to go on. It comes back later.`,
     },
+    levelChip: {
+      title: 'Change your level',
+      body: 'If it feels too easy or too hard, tap the level label in the top left corner (for example A1 ▾). There you can pick another level or take the placement test.',
+    },
     ok: 'Got it',
     off: 'No more tips',
   },

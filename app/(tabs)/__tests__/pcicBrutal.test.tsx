@@ -107,7 +107,6 @@ describe('Learn tab, neo-brutalist', () => {
     expect(view.queryByText('✓ Check')).toBeTruthy();
     expect(view.queryByText(/^today:/)).toBeNull();
     expect(view.queryByTestId('learn-card')).toBeNull();
-    expect(view.queryByTestId('learn-level-chip')).toBeNull();
     expect(view.queryByTestId('learn-docked-action')).toBeNull();
     view.unmount();
   });
