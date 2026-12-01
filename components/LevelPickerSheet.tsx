@@ -37,7 +37,7 @@ type Props = {
   // get one (lib/exam/types.ts EXAM_LEVELS). A single row
   // or one per level (A1-B2, C1 has no exam yet); each row appears under its own level (`status.level`).
   exam?: ExamRow | ExamRow[];
-  // a quiet entry to the adaptive placement test below the level rows.
+  // a visible button to the adaptive placement test above the level rows.
   onPlacement?: () => void;
   // FB699: today's new-word batch is done; the active level's row is green only then (or if it has no new cards left).
   dayDone?: boolean;
@@ -71,6 +71,7 @@ export default function LevelPickerSheet({ visible, active, cards, srsDay, color
           {/* five levels + four exam rows do not fit on a short phone, so the rows are scrollable
               (the title stays on top, the sheet is at most 90% of the screen). */}
           <ScrollView showsVerticalScrollIndicator={false}>
+          {onPlacement && <PlacementEntry onPress={onPlacement} />}
           {levels.map((lvl) => {
             const total = pcicItemsForLevel(lvl).length;
             const { introduced } = levelProgress(cards, lvl, total);
@@ -102,7 +103,6 @@ export default function LevelPickerSheet({ visible, active, cards, srsDay, color
               </View>
             );
           })}
-          {onPlacement && <PlacementEntry onPress={onPlacement} />}
           </ScrollView>
         </Pressable>
       </Pressable>

@@ -147,7 +147,7 @@ describe('OnboardingScreen: language and level step', () => {
     expect(mockReplace).toHaveBeenCalledWith('/(tabs)');
   });
 
-  // below the level rows a quiet entry point to the placement test; the rows stay.
+  // above the level rows a visible entry point to the placement test; the rows stay.
   it('on the level step, under the rows there is the placement-test entry, and it leads to the placement screen', () => {
     const { getByText, getByTestId } = render(<OnboardingScreen />);
     fireEvent.press(getByText('English'));

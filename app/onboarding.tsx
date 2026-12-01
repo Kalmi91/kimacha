@@ -118,6 +118,8 @@ export default function OnboardingScreen() {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <Text variant="title" style={welcomeStyle}>{s.pcic.chooseLevel}</Text>
+        {/* a visible button to the placement test above the level rows. */}
+        <PlacementEntry onPress={() => router.push('/placement')} />
         {levels.map((lvl) => {
           const total = pcicItemsForLevel(lvl).length;
           return (
@@ -137,8 +139,6 @@ export default function OnboardingScreen() {
             </View>
           );
         })}
-        {/* a quiet entry to the placement test below the level rows. */}
-        <PlacementEntry onPress={() => router.push('/placement')} />
       </View>
     );
   }
