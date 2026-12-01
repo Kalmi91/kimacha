@@ -108,6 +108,8 @@ const es: typeof en = {
     moreNew: (n: number) => `+${n} palabras nuevas`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: '¿Más palabras nuevas hoy?',
+    huOneAnswerEnough: 'Hay varias respuestas correctas, basta con una.',
+    huVerbDictForm: 'Forma de diccionario: él/ella, presente (olvas, no olvasni).',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: 'Las palabras nuevas de hoy están hechas, pero quedan repasos. ¿Quieres más palabras nuevas?',
     moreNewNo: 'No, solo repasos',

@@ -21,7 +21,7 @@ import ScreenFeedback from '@/lib/screenFeedback';
 import SpeakButton from '@/components/SpeakButton';
 import BadgeRow from '@/components/learn/BadgeRow';
 import CardShell from '@/components/learn/CardShell';
-import CardNote from '@/components/learn/CardNote';
+import CardNote from '@/components/learn/CardNote'; import HuAnswerHint from '@/components/learn/HuAnswerHint';
 import { SkinBackdrop, SkinHeader, SkinSpeakLabel, SkinWord } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
@@ -36,8 +36,7 @@ import LevelPickerSheet from '@/components/LevelPickerSheet';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import { infoButtonVisible, questionSentenceOf } from '@/lib/infoGate';
 import { noteLessonFor } from '@/lib/grammar/noteLesson';
-import FitText from '@/components/FitText';
-import DoneBadge from '@/components/DoneBadge';
+import FitText from '@/components/FitText'; import DoneBadge from '@/components/DoneBadge';
 import type { usePcicSession } from '@/lib/learn/usePcicSession';
 import { styles } from './pcicStyles';
 import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
@@ -505,6 +504,7 @@ export default function PcicCardView({
                 </Pressable>
               ))}
           </View>
+          <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />
           {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
 
           {/* article button row from the Learn tab, ⊘ is the default.

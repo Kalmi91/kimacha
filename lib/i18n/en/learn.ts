@@ -124,6 +124,9 @@ export default {
     moreNew: (n: number) => `+${n} new words`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'More new words today?',
+    // A Hungarian card says one of the " / " answers is enough, and which verb form it asks for.
+    huOneAnswerEnough: 'Several answers are right, one is enough.',
+    huVerbDictForm: 'Type the dictionary form: he/she, present (olvas, not olvasni).',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: "Today's new words are done, but reviews are left. Do you want more new words?",
     moreNewNo: 'No, only reviews',
