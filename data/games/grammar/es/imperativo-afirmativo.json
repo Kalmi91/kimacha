@@ -277,7 +277,7 @@
     },
     {
       "id": "ia-04",
-      "sentence": "Javier, ___ aquí conmigo ahora, por favor.",
+      "sentence": "Javier, ___ aquí, quiero decirte algo.",
       "options": ["ven", "vienes", "viene"],
       "correct": 0,
       "why": {
@@ -295,7 +295,7 @@
         }
       },
       "examples": ["Ven a mi casa mañana.", "Ven temprano, por favor."],
-      "tr": { "en": "Javier, come here with me now, please.", "es": "Javier, ven aquí conmigo ahora, por favor." }
+      "tr": { "en": "Javier, come here, I want to tell you something.", "es": "Javier, ven aquí, quiero decirte algo." }
     },
     {
       "id": "ia-05",
