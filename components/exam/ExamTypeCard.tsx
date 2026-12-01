@@ -6,6 +6,8 @@ import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
 import { themedInputStyle } from '@/components/grammar/Themed';
 import ResultBadge from '@/components/ResultBadge';
+import AnswerCompare from '@/components/grammar/AnswerCompare';
+import { charDiff } from '@/lib/charDiff';
 import { answerInputProps } from '@/lib/inputProps';
 import { useDockedAction } from '@/components/learn/DockSlot';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -37,6 +39,8 @@ type Props = {
   keepUmlauts?: boolean;
   /** The result is handed over at once (`onDone(correct)`), without the card's own reveal and Next: for a screen that shows the answer itself. */
   instant?: boolean;
+  /** After a wrong typed answer: the learner's own text and the right one one under the other, the differing letters marked (the grammar tests). */
+  showDiff?: boolean;
   /** `given`: what was typed (absent for "I don't know"). */
   onDone: (correct: boolean, given?: string) => void;
 };
@@ -46,7 +50,7 @@ export function keyboardScrollY(cardBottom: number, viewportHeight: number, padB
   return Math.max(0, cardBottom - (viewportHeight - padBottom) + 8);
 }
 
-export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, sentence, targetLang, strictAccents, keepUmlauts = false, instant = false, onDone }: Props) {
+export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, sentence, targetLang, strictAccents, keepUmlauts = false, instant = false, showDiff = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -97,6 +101,12 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
     padRef.current = padBottom;
   }, [padBottom]);
 
+  // with several accepted forms the learner's text is compared to the nearest one (the same rule as the drill's transform item).
+  const closest = [answer, ...(accept ?? [])].reduce((best, c) => {
+    const wrongCount = (x: string) => charDiff(typed, x, { case: true, accents: false }).filter((d) => d.wrong).length;
+    return wrongCount(c) < wrongCount(best) ? c : best;
+  }, answer);
+
   return (
     <ScrollView
       ref={scrollRef}
@@ -146,10 +156,16 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
         {missed && (
           <View style={styles.reveal}>
             <ResultBadge correct={false} label={s.games.wrongFeedback} />
-            <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.correctAnswer}</Text>
-            <Text testID="exam-correct-answer" style={[styles.revealText, { color: colors.success }]}>
-              {answer}
-            </Text>
+            {showDiff && typed.trim() !== '' ? (
+              <AnswerCompare typed={typed} correct={closest} g={g} />
+            ) : (
+              <>
+                <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.correctAnswer}</Text>
+                <Text testID="exam-correct-answer" style={[styles.revealText, { color: colors.success }]}>
+                  {answer}
+                </Text>
+              </>
+            )}
           </View>
         )}
       </Card>
