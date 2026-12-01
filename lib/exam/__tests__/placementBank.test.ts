@@ -3,7 +3,7 @@
 
 import { PCIC_LEVELS, pcicItemsForLevel, setPcicTarget, type PcicItem } from '@/data/pcic';
 import de from '@/data/exams/placement/de.json';
-import { PLACEMENT_PATTERN, buildPlacementQuestion, placementLevels, placementPoolFor, placementQuestionKey } from '../placementQuestions';
+import { PLACEMENT_PATTERN, buildPlacementQuestion, isCognatePair, placementLevels, placementPoolFor, placementQuestionKey } from '../placementQuestions';
 import { PLACEMENT_BANK_TOPIC, placementBankGaps } from '../placementBank';
 
 const rows = PCIC_LEVELS.flatMap((level) => ((de as Record<string, { id: string; sentence: string; options: string[]; correct: number }[]>)[level] ?? []).map((row) => [`${level} ${row.id}`, level, row] as const));
@@ -78,6 +78,8 @@ describe('the placement test on the German deck (data/words/de)', () => {
       const pool = placementPoolFor(level, 'de');
       expect(pool.gaps.filter((g) => g.topicId === PLACEMENT_BANK_TOPIC)).toHaveLength(20);
       for (const item of items.filter((_, i) => i % 25 === 0)) {
+        // A cognate word (looks like its meaning) is never asked.
+        if (isCognatePair((item.de ?? '').split(' / ')[0], (item[source] as string) ?? '', 'de', source)) continue;
         const q = buildPlacementQuestion({ level, position: 0, target: 'de', pool: { items, gaps: [] }, used: new Set(Array.from(items, (o) => `w:${o.id}`).filter((k) => k !== `w:${item.id}`)), seed: 7 });
         expect(q?.kind).toBe('word');
         if (q?.kind !== 'word') continue;

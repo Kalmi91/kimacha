@@ -9,7 +9,7 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ back: mockBack, replace: mockReplace, push: jest.fn() }),
 }));
 
-// At odd positions (1, 3 within the ladder) a grammar question, otherwise a word question. The word question's id
+// At odd positions (1, 3, 5 within the ladder) a grammar question, otherwise a word question. The word question's id
 // comes from the ordinal (o100, o102, ...), the correct answer is always option 0.
 jest.mock('@/lib/exam/placementQuestions', () => ({
   ...jest.requireActual('@/lib/exam/placementQuestions'),
@@ -88,30 +88,30 @@ describe('PlacementScreen', () => {
     expect(screen.queryByTestId('exam-next')).toBeNull();
   });
 
-  it('all right -> C1 after 20 questions; correct words graduate, a grammar question brings no card', async () => {
+  it('all right -> C1 after 24 questions; correct words graduate, a grammar question brings no card', async () => {
     const screen = render(<PlacementScreen />);
     await flush();
     await play(screen, () => true);
 
     expect(screen.getByTestId('placement-result').props.children).toBe('Suggested start: C1');
-    expect(screen.getByTestId('placement-breakdown').props.children).toBe('A2 5/5, B1 5/5, B2 5/5, C1 5/5');
+    expect(screen.getByTestId('placement-breakdown').props.children).toBe('A2 6/6, B1 6/6, B2 6/6, C1 6/6');
 
-    // Of the 20 questions, the 0th, 2nd, 4th, 5th, 7th, 9th, 10th, 12th, 14th, 15th, 17th, 19th are word questions (o100 + ordinal).
+    // Of the 24 questions, the even ones (0th, 2nd, 4th, ... 22nd) are word questions (o100 + ordinal).
     const cards = await cardsById();
-    for (const n of [0, 2, 4, 5, 7, 9, 10, 12, 14, 15, 17, 19]) {
+    for (const n of [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]) {
       expect(cards.get(`o${100 + n}`)).toMatchObject({ state: 'review', interval: 1 });
     }
     expect(cards.size).toBeGreaterThanOrEqual(12);
   });
 
-  it('all wrong ("I don\'t know") -> A1 after 10 questions; word cards do not change', async () => {
+  it('all wrong ("I don\'t know") -> A1 after 12 questions; word cards do not change', async () => {
     const before = await getDb().getPcicCards();
     const screen = render(<PlacementScreen />);
     await flush();
     await play(screen, () => false);
 
     expect(screen.getByTestId('placement-result').props.children).toBe('Suggested start: A1');
-    expect(screen.getByTestId('placement-breakdown').props.children).toBe('A1 0/5, A2 0/5');
+    expect(screen.getByTestId('placement-breakdown').props.children).toBe('A1 0/6, A2 0/6');
     expect(screen.queryByTestId('placement-known')).toBeNull();
     expect(await getDb().getPcicCards()).toEqual(before);
   });

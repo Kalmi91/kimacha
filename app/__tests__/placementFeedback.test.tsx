@@ -81,9 +81,9 @@ describe('Placement test: feedback button on the typing round (Hungarian B2/C1)'
       </LearnerProvider>,
     );
     await flush();
-    // 15 right answers place the learner at B2, then the typing round starts.
+    // 18 right answers place the learner at B2, then the typing round starts.
     for (let n = 0; n < 40 && s.queryByTestId('placement-dont-know'); n++) {
-      fireEvent.press(s.getByTestId(n < 15 ? 'placement-option-0' : 'placement-dont-know'));
+      fireEvent.press(s.getByTestId(n < 18 ? 'placement-option-0' : 'placement-dont-know'));
       await flush();
     }
     expect(s.getByTestId('exam-input')).toBeTruthy();

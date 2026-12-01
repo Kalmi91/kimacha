@@ -6,14 +6,15 @@
 
 import { PCIC_LEVELS, pcicItemsForLevel, type PcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { hasLesson, syllabusForLevel } from '@/lib/grammar/syllabus';
-import { activeSourceFor } from '@/lib/languagePair';
+import { activeSourceFor, type Lang } from '@/lib/languagePair';
+import { levenshtein } from '@/lib/levenshtein';
 import { wordIn } from '@/lib/pcicItemText';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { gapSourcesForLevel, type GapSource } from './grammarItems';
 import { placementBankGaps } from './placementBank';
 
-/** The order of one step (5 questions): word, grammar, word, grammar, word. */
-export const PLACEMENT_PATTERN = ['word', 'gap', 'word', 'gap', 'word'] as const;
+/** The order of one step (6 questions): word, grammar, word, grammar, word, grammar. */
+export const PLACEMENT_PATTERN = ['word', 'gap', 'word', 'gap', 'word', 'gap'] as const;
 type PlacementKind = (typeof PLACEMENT_PATTERN)[number];
 
 /** Word question: the answer options (4) are source-language meanings. */
@@ -79,9 +80,33 @@ function sidesOf(item: PcicItem, target: PcicTarget): WordSides | undefined {
   return word && meaning ? { word, meaning } : undefined;
 }
 
+const ARTICLES: Record<Lang, string[]> = {
+  es: ['el', 'la', 'los', 'las', 'un', 'una'],
+  en: ['to', 'the', 'a', 'an'],
+  de: ['der', 'die', 'das', 'ein', 'eine'],
+  hu: ['a', 'az', 'egy'],
+};
+
+function cognateForm(text: string, lang: Lang): string {
+  let t = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim().replace(/\s+/g, ' ');
+  const first = t.split(' ')[0];
+  if (t.includes(' ') && ARTICLES[lang].includes(first)) t = t.slice(first.length + 1);
+  return t.replace(/[^\p{L}]/gu, '');
+}
+
+/** The asked word looks like its meaning (imponer / to impose): a learner guesses it without knowing the language. */
+export function isCognatePair(word: string, meaning: string, target: Lang, source: Lang): boolean {
+  const w = cognateForm(word.split(' / ')[0], target);
+  return meaning.split(/[/,;]/).some((alt) => {
+    const m = cognateForm(alt, source);
+    const longest = Math.max(w.length, m.length);
+    return longest >= 4 && levenshtein(w, m) / longest <= 0.34;
+  });
+}
+
 function wordQuestion(level: PcicLevel, item: PcicItem, items: PcicItem[], target: PcicTarget, seed: number): PlacementWordQuestion | undefined {
   const own = sidesOf(item, target);
-  if (!own) return undefined;
+  if (!own || isCognatePair(own.word, own.meaning, target, activeSourceFor(target))) return undefined;
   // Traps: a different meaning, same part of speech first (more plausible), but the text must not be the same as the asked word or the
   // right answer (a same-spelling word / synonym candidate = two right answers).
   const taken = new Set([norm(own.meaning)]);
@@ -116,7 +141,7 @@ function gapQuestion(level: PcicLevel, gap: GapSource, seed: number): PlacementG
 
 interface BuildPlacementInput {
   level: PcicLevel;
-  /** The position of the question within the step (0..4): PLACEMENT_PATTERN decides the kind. */
+  /** The position of the question within the step (0..5): PLACEMENT_PATTERN decides the kind. */
   position: number;
   target: PcicTarget;
   pool: PlacementPool;

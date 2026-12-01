@@ -2,21 +2,21 @@
 // Pure functions, no I/O: the caller (app/placement.tsx) supplies the answers one by one,
 // the questions are built by lib/exam/placementQuestions.ts.
 //
-// Flow: it starts at A2, 5 questions per step. On a level, a result of 80% or more (4 out of 5)
-// = up, 40% or less (2 out of 5) = down. The in-between result (3 out of 5) does not
-// decide yet: the same level gets one more step, and the two steps together decide (8+ out of 10
+// Flow: it starts at A2, 6 questions per step. On a level, a result of 80% or more (5 out of 6)
+// = up, 40% or less (2 out of 6) = down. The in-between result (3 or 4 out of 6) does not
+// decide yet: the same level gets one more step, and the two steps together decide (10+ out of 12
 // up, 4 or fewer down, in between it stops). It stops when it is decided between two adjacent levels,
-// when there is no level above the top one or below the bottom one, or at 20
+// when there is no level above the top one or below the bottom one, or at 24
 // questions. The suggested level is the highest level that was not failed.
 
 import type { PcicLevel } from '@/data/pcic';
 
-export const PLACEMENT_BLOCK = 5;
-export const PLACEMENT_MAX_QUESTIONS = 20;
+export const PLACEMENT_BLOCK = 6;
+export const PLACEMENT_MAX_QUESTIONS = 24;
 const PLACEMENT_START_LEVEL: PcicLevel = 'A2';
-/** From this % on: "up" (4/5, 8/10). */
+/** From this % on: "up" (5/6, 10/12). */
 const PLACEMENT_PASS_PCT = 80;
-/** Up to this %: "down" (2/5, 4/10). */
+/** Up to this %: "down" (2/6, 4/12). */
 const PLACEMENT_FAIL_PCT = 40;
 /** At most this many steps on one level (the in-between result repeats once). */
 const PLACEMENT_MAX_BLOCKS_PER_LEVEL = 2;
