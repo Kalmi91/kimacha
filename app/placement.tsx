@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import RoundHeader from '@/components/RoundHeader';
 import { useRouter } from 'expo-router';
 
@@ -20,9 +20,12 @@ import LevelRow from '@/components/LevelRow';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ExamButton from '@/components/exam/ExamButton';
+import ExamTypeCard from '@/components/exam/ExamTypeCard';
 import PlacementQuestionCard from '@/components/exam/PlacementQuestionCard';
+import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { placementAnswer, placementBreakdown, placementFinish, placementStart, type PlacementState } from '@/lib/exam/placement';
 import { saveKnownWords } from '@/lib/exam/placementKnown';
+import { buildTypingQuestions, needsTypingRound, suggestedLevel, type PlacementTypingQuestion } from '@/lib/exam/placementTyping';
 import {
   buildPlacementQuestion,
   placementLevels,
@@ -46,6 +49,10 @@ interface Run {
   question?: PlacementQuestion;
   used: string[];
   correctWords: string[];
+  /** The typing round (Hungarian B2/C1): the questions, and the ids typed right so far. Empty = no round. */
+  typingQs: PlacementTypingQuestion[];
+  typingRight: string[];
+  typingDone: number;
 }
 
 function startRun(target: PcicTarget, seed: number): Run | null {
@@ -62,7 +69,7 @@ function startRun(target: PcicTarget, seed: number): Run | null {
     used: new Set(),
     seed,
   });
-  return { target, seed, pools, placement: question ? placement : placementFinish(placement), question, used: [], correctWords: [] };
+  return { target, seed, pools, placement: question ? placement : placementFinish(placement), question, used: [], correctWords: [], typingQs: [], typingRight: [], typingDone: 0 };
 }
 
 function LevelDots({ levels, current }: { levels: PcicLevel[]; current: PcicLevel }) {
@@ -85,6 +92,8 @@ export default function PlacementScreen() {
   const s = t();
   const router = useRouter();
   const learner = useLearner();
+  // The typing question's Check bar docks above the keyboard (components/learn/DockSlot.tsx), as on the level exam.
+  const dock = useDockSlot(colors);
 
   // Starts on the first render (the level data is an already-loaded module, in the web preview too, without a seed).
   const [run, setRun] = useState<Run | null>(() => startRun(learner.target, Date.now()));
@@ -118,8 +127,23 @@ export default function PlacementScreen() {
       // The question pool is exhausted: gives a suggestion from the measurement so far.
       if (!question) placement = placementFinish(placement);
     }
-    setRun({ ...run, placement, question, used, correctWords });
-    if (placement.done) finish(correctWords);
+    // A learner placed at Hungarian B2/C1 types five words before the result; finish() then runs after the last one.
+    const typingQs =
+      placement.done && placement.placed && needsTypingRound(run.target, placement.placed)
+        ? buildTypingQuestions({ level: placement.placed, target: run.target, pool: run.pools[placement.placed]!, used: new Set(used), seed: run.seed })
+        : [];
+    setRun({ ...run, placement, question, used, correctWords, typingQs });
+    if (placement.done && typingQs.length === 0) finish(correctWords);
+  };
+
+  const typed = (correct: boolean) => {
+    if (!run) return;
+    const q = run.typingQs[run.typingDone];
+    if (!q) return;
+    const typingRight = correct ? [...run.typingRight, q.itemId] : run.typingRight;
+    const typingDone = run.typingDone + 1;
+    setRun({ ...run, typingRight, typingDone });
+    if (typingDone >= run.typingQs.length) finish([...run.correctWords, ...typingRight]);
   };
 
   const again = () => {
@@ -166,8 +190,10 @@ export default function PlacementScreen() {
   }
 
   const { placement } = run;
+  const typing = run.typingQs.length > 0 ? { correct: run.typingRight.length, asked: run.typingQs.length } : undefined;
+  const typingActive = !!typing && run.typingDone < run.typingQs.length;
 
-  if (placement.done && placement.placed) {
+  if (placement.done && placement.placed && !typingActive) {
     const levelLabels: Record<PcicLevel, string> = {
       A1: s.pcic.levelBeginner,
       A2: s.pcic.levelElementary,
@@ -176,23 +202,28 @@ export default function PlacementScreen() {
       C1: s.pcic.levelAdvanced,
     };
     const placed = placement.placed;
+    const suggested = suggestedLevel(placement.levels, placed, typing);
+    const typingFailed = !!typing && suggested !== placed;
     const lower = placement.levels[placement.levels.indexOf(placed) - 1];
     return shell(
       <ScrollView contentContainerStyle={styles.body}>
         <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
           <Text testID="placement-result" style={[styles.title, { color: colors.text }]}>
-            {s.placement.suggestedStart(placed)}
+            {s.placement.suggestedStart(suggested)}
           </Text>
           <Text testID="placement-breakdown" style={[styles.line, { color: colors.text }]}>
-            {placementBreakdown(placement)
-              .map((b) => s.placement.levelScore(b.level, b.correct, b.asked))
-              .join(', ')}
+            {[
+              ...placementBreakdown(placement).map((b) => s.placement.levelScore(b.level, b.correct, b.asked)),
+              ...(typing ? [s.placement.typingScore(typing.correct, typing.asked)] : []),
+            ].join(', ')}
           </Text>
-          <Text style={[styles.line, { color: colors.textMuted }]}>{s.placement.levelNote[placed]}</Text>
+          <Text style={[styles.line, { color: colors.textMuted }]}>{s.placement.levelNote[suggested]}</Text>
+          {typingFailed && <Text testID="placement-typing-note" style={[styles.line, { color: colors.textMuted }]}>{s.placement.typingNote(placed, suggested)}</Text>}
           {known > 0 && <Text testID="placement-known" style={[styles.line, { color: colors.textMuted }]}>{s.placement.knownWords(known)}</Text>}
         </Card>
-        <ExamButton testID="placement-start" label={s.placement.startAt(placed)} onPress={() => chooseLevel(placed)} />
-        {lower && <ExamButton testID="placement-lower" secondary label={s.placement.startLower(lower)} onPress={() => chooseLevel(lower)} />}
+        <ExamButton testID="placement-start" label={s.placement.startAt(suggested)} onPress={() => chooseLevel(suggested)} />
+        {typingFailed && <ExamButton testID="placement-start-placed" secondary label={s.placement.startAt(placed)} onPress={() => chooseLevel(placed)} />}
+        {lower && !typingFailed && <ExamButton testID="placement-lower" secondary label={s.placement.startLower(lower)} onPress={() => chooseLevel(lower)} />}
         <ExamButton testID="placement-choose" secondary label={s.placement.chooseOther} onPress={() => setChoosing(!choosing)} />
         {choosing &&
           placement.levels.map((level) => {
@@ -204,7 +235,7 @@ export default function PlacementScreen() {
                 label={levelLabels[level]}
                 introduced={levelProgress(cards, level, total).introduced}
                 total={total}
-                active={level === placed}
+                active={level === suggested}
                 colors={colors}
                 onPress={() => chooseLevel(level)}
               />
@@ -227,6 +258,44 @@ export default function PlacementScreen() {
         <ExamButton testID="placement-keep-going" secondary label={s.exam.keepGoing} onPress={() => setLeaving(false)} />
       </View>,
       'leave',
+    );
+  }
+
+  if (typingActive) {
+    const tq = run.typingQs[run.typingDone];
+    return shell(
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <RoundHeader
+          onExit={() => setLeaving(true)}
+          exitTestID="placement-close"
+          exitLabel={s.placement.leaveTitle}
+          xp={false}
+          center={
+            <Text testID="placement-counter" style={[styles.counter, { color: colors.textMuted }]}>
+              {s.placement.question(placement.asked + 1 + run.typingDone)}
+            </Text>
+          }
+          level={placement.current}
+          languagePair={pair}
+          currentCard={`placement:t${run.typingDone + 1}:word`}
+        />
+        <LevelDots levels={placement.levels} current={placement.current} />
+        <DockSlotProvider host={dock}>
+          <ExamTypeCard
+            key={run.typingDone}
+            prompt={tq.prompt}
+            hint={tq.hint}
+            answer={tq.answer}
+            sentence={false}
+            targetLang={run.target}
+            strictAccents={learner.strictAccents}
+            instant
+            onDone={typed}
+          />
+        </DockSlotProvider>
+        {dock.node}
+      </KeyboardAvoidingView>,
+      undefined,
     );
   }
 
