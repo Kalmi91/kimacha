@@ -76,6 +76,7 @@ const es: typeof en = {
     knownWords: (n: number) => `${n} ${n === 1 ? 'palabra que ya conoces no volverá' : 'palabras que ya conoces no volverán'} como nuevas.`,
     startAt: (level: string) => `Empezar en ${level}`,
     startLower: (level: string) => `¿Muy difícil? Empieza en ${level}`,
+    beginner: (level: string) => `¿Principiante total? Empieza en ${level}`,
     typingScore: (correct: number, asked: number) => `escritura ${correct}/${asked}`,
     typingNote: (placed: string, suggested: string) => `Escribir en ${placed} fue difícil, por eso la sugerencia es ${suggested}. También puedes empezar en ${placed}.`,
     chooseOther: 'Elegir otro nivel',

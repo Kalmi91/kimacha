@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
@@ -21,9 +22,11 @@ type Props = {
   options: string[];
   correctIndex: number;
   onDone: (correct: boolean) => void;
+  /** Optional content under the "I don't know" tile. */
+  footer?: ReactNode;
 };
 
-export default function PlacementQuestionCard({ heading, text, options, correctIndex, onDone }: Props) {
+export default function PlacementQuestionCard({ heading, text, options, correctIndex, onDone, footer }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -48,6 +51,7 @@ export default function PlacementQuestionCard({ heading, text, options, correctI
           <Text style={[styles.optionText, { color: colors.textMuted }]}>{s.placement.dontKnow}</Text>
         </Pressable>
       </View>
+      {footer}
     </ScrollView>
   );
 }
