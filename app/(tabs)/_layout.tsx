@@ -61,7 +61,7 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
 }
 
 export default function TabLayout() {
-  const { theme, grammarPalette } = useTheme();
+  const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const { skin } = useSkin();
@@ -171,8 +171,8 @@ export default function TabLayout() {
         options={{
           title: s.tabs.grammar,
           tabBarAccessibilityLabel: s.tabs.grammar,
-          // the brutalist course list draws its own header (title + streak sticker).
-          headerShown: grammarPalette === 'classic',
+          // the course screen draws its own header (title + feedback button) when g.brutal, else the navigator one shows.
+          headerShown: !g.brutal,
           tabBarButton: tabButton({ ios: 'book.fill', android: 'book', web: 'book' }, 'menu_book'),
         }}
       />
