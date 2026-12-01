@@ -229,13 +229,13 @@ export default function MistakesDeckScreen() {
                     <BrutalBox
                       key={gr}
                       testID={`mistakes-grade-${gr}`}
-                      fill={gr === 'good' ? 'a' : 'b'}
+                      fill={gr === 'good' ? 'b' : 'a'}
                       offset={isPre ? 5 : 3}
                       style={styles.brutalGrade}
                       boxStyle={styles.brutalGradeBox}
                       onPress={() => handleGrade(gr)}
                     >
-                      <Text style={[styles.gradeLabel, { color: gr === 'good' ? g.onA : g.onB, fontWeight: '500', textTransform: 'uppercase' }, softTitleStyle(g)]}>{s.pcic[gr]}</Text>
+                      <Text style={[styles.gradeLabel, { color: gr === 'good' ? g.onB : g.onA, fontWeight: '500', textTransform: 'uppercase' }, softTitleStyle(g)]}>{s.pcic[gr]}</Text>
                     </BrutalBox>
                   );
                 }

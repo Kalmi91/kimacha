@@ -1,11 +1,14 @@
 // FB639: after Check, every row of the word card is in the tree (the correct answer, its speaker, the example sentence, the
 // translation, the grade buttons). A row dropped by a style or markup change must fail here; where the rows sit is the
 // layout lock of scripts/ui-overlap.mjs (jest has no layout engine).
+import { StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import PcicRevealedAnswer from '../PcicRevealedAnswer';
 import Colors from '@/constants/Colors';
+import { PALETTE_FILLS } from '@/constants/GrammarPalettes';
 import type { PcicItem } from '@/data/pcic';
+import { getDb } from '@/lib/database';
 import { t } from '@/lib/i18n';
 import type { Sm2Card } from '@/lib/sm2';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -67,5 +70,14 @@ describe('PcicRevealedAnswer keeps every row', () => {
       expect(view.queryByTestId(id)).not.toBeNull();
     }
     expect(view.queryByTestId('pcic-correct-answer-2')).toBeNull();
+  });
+
+  it("brand palette: Knew it is filled with the b (blue) colour, Didn't know with the a (pink) one", async () => {
+    await getDb().setGrammarPalette('brand');
+    const view = renderCard('again', false);
+    await makeFlush(6)();
+    const bg = (id: string) => StyleSheet.flatten(view.getByTestId(id).props.style).backgroundColor;
+    expect(bg('pcic-grade-good')).toBe(PALETTE_FILLS.brand.b);
+    expect(bg('pcic-grade-again')).toBe(PALETTE_FILLS.brand.a);
   });
 });
