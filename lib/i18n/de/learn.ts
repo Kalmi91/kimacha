@@ -107,6 +107,7 @@ const de: typeof en = {
     moreNewHint: 'Heute noch mehr neue Wörter?',
     huOneAnswerEnough: 'Mehrere Antworten sind richtig, eine reicht.',
     huVerbDictForm: 'Wörterbuchform: er/sie, Präsens (olvas, nicht olvasni).',
+    wordOnlyHint: 'Gefragt ist nur das Wort, nicht der ganze Satz.',
     moreNewAsk: 'Die neuen Wörter für heute sind geschafft, aber es stehen noch Wiederholungen an. Möchtest du mehr neue Wörter?',
     moreNewNo: 'Nein, nur Wiederholungen',
     tileAnswered: 'Beantwortet',

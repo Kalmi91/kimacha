@@ -13,6 +13,7 @@ import type { Sm2Card } from '@/lib/sm2';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
 
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.setTimeout(30000);
 
 const flat = (style: unknown) => RN.StyleSheet.flatten(style as RN.StyleProp<RN.TextStyle>);

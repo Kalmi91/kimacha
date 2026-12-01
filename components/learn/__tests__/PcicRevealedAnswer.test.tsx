@@ -2,7 +2,8 @@
 // translation, the grade buttons). A row dropped by a style or markup change must fail here; where the rows sit is the
 // layout lock of scripts/ui-overlap.mjs (jest has no layout engine).
 import { StyleSheet } from 'react-native';
-import { render } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import PcicRevealedAnswer from '../PcicRevealedAnswer';
 import Colors from '@/constants/Colors';
@@ -13,6 +14,8 @@ import { t } from '@/lib/i18n';
 import type { Sm2Card } from '@/lib/sm2';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
+
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 
 jest.setTimeout(30000);
 
@@ -31,19 +34,19 @@ const card: Sm2Card = {
   due: '', lastReview: null, introducedAt: null,
 };
 
-const renderCard = (nextGrade: 'again' | 'good', accentOnly: boolean) =>
+const renderCard = (nextGrade: 'again' | 'good', accentOnly: boolean, o: { typed?: string; it?: PcicItem; target?: 'es' | 'hu'; best?: string } = {}) =>
   render(
     <ThemeProvider>
       <PcicRevealedAnswer
         colors={Colors.light}
         s={t()}
-        typedAnswer="el carr"
-        grade={{ match: nextGrade === 'good' ? 'exact' : 'wrong', best: 'el carro', accentOnly } as never}
+        typedAnswer={o.typed ?? 'el carr'}
+        grade={{ match: nextGrade === 'good' ? 'exact' : 'wrong', best: o.best ?? 'el carro', accentOnly } as never}
         nextGrade={nextGrade}
         current={card}
-        currentItem={item}
+        currentItem={o.it ?? item}
         today="2026-10-01"
-        target="es"
+        target={o.target ?? 'es'}
         onGrade={() => {}}
       />
     </ThemeProvider>,
@@ -79,5 +82,32 @@ describe('PcicRevealedAnswer keeps every row', () => {
     const bg = (id: string) => StyleSheet.flatten(view.getByTestId(id).props.style).backgroundColor;
     expect(bg('pcic-grade-good')).toBe(PALETTE_FILLS.brand.b);
     expect(bg('pcic-grade-again')).toBe(PALETTE_FILLS.brand.a);
+  });
+
+  it('word-only hint: shown for a wrong answer with 2+ extra words, not for one word, a good answer or a sentence card', async () => {
+    const long = 'mi padre compró un carro';
+    const a = renderCard('again', false, { typed: long });
+    await makeFlush(6)();
+    expect(a.queryByTestId('pcic-word-only-hint')).not.toBeNull();
+    const b = renderCard('again', false);
+    await makeFlush(6)();
+    expect(b.queryByTestId('pcic-word-only-hint')).toBeNull();
+    const c = renderCard('good', false, { typed: long });
+    await makeFlush(6)();
+    expect(c.queryByTestId('pcic-word-only-hint')).toBeNull();
+    const d = renderCard('again', false, { typed: long, it: { ...item, kind: 'sentence' } as PcicItem });
+    await makeFlush(6)();
+    expect(d.queryByTestId('pcic-word-only-hint')).toBeNull();
+  });
+
+  it('Hungarian ABC link: shown for target hu and opens the lesson, absent for es', async () => {
+    const hu = { ...item, hu: 'szia', en: 'hello' } as PcicItem;
+    const view = renderCard('again', false, { target: 'hu', it: hu, best: 'szia', typed: 'sia' });
+    await makeFlush(6)();
+    fireEvent.press(view.getByTestId('pcic-hu-abc-link'));
+    expect(router.push).toHaveBeenCalledWith('/grammar/kiejtes-abc');
+    const es = renderCard('again', false);
+    await makeFlush(6)();
+    expect(es.queryByTestId('pcic-hu-abc-link')).toBeNull();
   });
 });

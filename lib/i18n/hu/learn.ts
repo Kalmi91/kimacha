@@ -107,6 +107,7 @@ const hu: typeof en = {
     moreNewHint: 'Még több új szó ma?',
     huOneAnswerEnough: 'Több jó válasz van, egy is elég.',
     huVerbDictForm: 'Szótári alak: E/3, jelen idő (olvas, nem olvasni).',
+    wordOnlyHint: 'Csak a szót kérjük, nem az egész mondatot.',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: 'A mai új szavak megvannak, de még van ismétlés hátra. Kérsz még új szavakat?',
     moreNewNo: 'Nem, csak ismétlés',

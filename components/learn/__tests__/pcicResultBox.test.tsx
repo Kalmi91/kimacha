@@ -13,6 +13,7 @@ import type { ThemeKey } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
 
 let mockTheme = 'light';
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('@/lib/ThemeContext', () => ({
   ...jest.requireActual('@/lib/ThemeContext'),
   useTheme: () => ({ theme: mockTheme }),
