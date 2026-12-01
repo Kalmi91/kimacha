@@ -17,6 +17,7 @@ import {
   resetDeckInOrder,
   resetDeckShuffled,
   tableCellsForLesson,
+  withoutPersonPronoun,
   wordCellsForLesson,
   WORD_DECK_MIN_CARDS,
   type DeckCellState,
@@ -393,5 +394,16 @@ describe('wordCellsForLesson: skipping non-existent forms', () => {
     const cells = wordCellsForLesson(lessonFor('es', 'sustantivo-numero'));
     expect(cells.some((c: { en: string }) => /real form/i.test(c.en))).toBe(false);
     expect(cells.some((c: { es: string }) => c.es === 'lápizes' || c.es === 'vezes')).toBe(false);
+  });
+});
+
+describe('withoutPersonPronoun', () => {
+  it('strips the pronoun of the cell person, nothing else', () => {
+    expect(withoutPersonPronoun('yo mandé', 'yo')).toBe('mandé');
+    expect(withoutPersonPronoun('Ellos vivieron', 'ellos/ellas/ustedes')).toBe('vivieron');
+    expect(withoutPersonPronoun('ustedes vivieron', 'ellos/ellas/ustedes')).toBe('vivieron');
+    expect(withoutPersonPronoun('nosotras vivimos', 'nosotros')).toBe('vivimos');
+    expect(withoutPersonPronoun('tú mandé', 'yo')).toBeNull();
+    expect(withoutPersonPronoun('mandé', 'yo')).toBeNull();
   });
 });

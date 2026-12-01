@@ -74,4 +74,15 @@ describe('table-deck screen: enPrompt', () => {
     expect(screen.getByText('Correct')).toBeTruthy();
     expect(screen.getByText(first.answer)).toBeTruthy();
   });
+
+  it('accepts the answer typed with its subject pronoun', async () => {
+    render(<TableDeckScreen />);
+    await flush();
+
+    const first = cells.find((c) => screen.queryByText(c.enPrompt!) !== null)!;
+    fireEvent.changeText(screen.getByTestId('tabledeck-input'), `${first.person.split('/')[0]} ${first.answer}`);
+    fireEvent.press(screen.getByText('✓ Check'));
+    await flush();
+    expect(screen.getByText('Correct')).toBeTruthy();
+  });
 });
