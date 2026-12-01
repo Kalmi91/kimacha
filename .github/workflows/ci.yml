@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0  # the frozen-files check needs the base branch and its history
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
@@ -42,6 +44,13 @@ jobs:
       # Word list, en-track, corpus and games audits (scripts/*.mjs).
       - name: Audit data
         run: npm run audit:data
+
+      # Frozen test files are append-only: no edited or deleted line without the maintainer's trailer.
+      - name: Frozen files
+        if: github.event_name == 'pull_request'
+        env:
+          FROZEN_BASE: origin/${{ github.base_ref }}
+        run: npm run frozen:check
 
       # Coverage and its threshold (jest.config.js) are measured on main only;
       # a pull request runs the plain suite, which is faster.
