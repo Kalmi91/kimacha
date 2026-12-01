@@ -208,34 +208,6 @@
     "pos": "pron"
   },
   {
-    "id": 6210,
-    "level": "A1",
-    "es": "la madre",
-    "hu": "az anya",
-    "en": "the mother",
-    "topic": "csalad",
-    "topicOrder": 1,
-    "sentence_es": "Mi madre es húngara.",
-    "sentence_hu": "Az anyám magyar.",
-    "sentence_en": "My mother is Hungarian.",
-    "pos": "noun",
-    "gender": "f"
-  },
-  {
-    "id": 6211,
-    "level": "A1",
-    "es": "el padre",
-    "hu": "az apa",
-    "en": "the father",
-    "topic": "csalad",
-    "topicOrder": 2,
-    "sentence_es": "Mi padre es médico.",
-    "sentence_hu": "Az apám orvos.",
-    "sentence_en": "My father is a doctor.",
-    "pos": "noun",
-    "gender": "m"
-  },
-  {
     "id": 6212,
     "level": "A1",
     "es": "el hijo",
@@ -894,20 +866,6 @@
     "sentence_es": "No como carne.",
     "sentence_hu": "Nem eszem húst.",
     "sentence_en": "I do not eat meat.",
-    "pos": "noun",
-    "gender": "f"
-  },
-  {
-    "id": 6260,
-    "level": "A1",
-    "es": "la casa",
-    "hu": "a ház",
-    "en": "the house",
-    "topic": "lakas",
-    "topicOrder": 1,
-    "sentence_es": "La casa es grande.",
-    "sentence_hu": "A ház nagy.",
-    "sentence_en": "The house is big.",
     "pos": "noun",
     "gender": "f"
   },
@@ -1688,20 +1646,6 @@
     "sentence_en": "The year is short.",
     "pos": "noun",
     "gender": "m"
-  },
-  {
-    "id": 6319,
-    "level": "A1",
-    "es": "la mañana",
-    "hu": "a reggel",
-    "en": "the morning",
-    "topic": "szamok_ido",
-    "topicOrder": 10,
-    "sentence_es": "La mañana es bonita.",
-    "sentence_hu": "A reggel szép.",
-    "sentence_en": "The morning is beautiful.",
-    "pos": "noun",
-    "gender": "f"
   },
   {
     "id": 6320,
@@ -4607,34 +4551,6 @@
     "sentence_en": "The question is easy.",
     "pos": "noun",
     "gender": "f"
-  },
-  {
-    "id": 6560,
-    "level": "A1",
-    "es": "el perro",
-    "hu": "a kutya",
-    "en": "the dog",
-    "topic": "allatok",
-    "topicOrder": 1,
-    "sentence_es": "El perro es grande.",
-    "sentence_hu": "A kutya nagy.",
-    "sentence_en": "The dog is big.",
-    "pos": "noun",
-    "gender": "m"
-  },
-  {
-    "id": 6561,
-    "level": "A1",
-    "es": "el gato",
-    "hu": "a macska",
-    "en": "the cat",
-    "topic": "allatok",
-    "topicOrder": 2,
-    "sentence_es": "El gato duerme.",
-    "sentence_hu": "A macska alszik.",
-    "sentence_en": "The cat sleeps.",
-    "pos": "noun",
-    "gender": "m"
   },
   {
     "id": 6562,
