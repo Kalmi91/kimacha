@@ -7,6 +7,7 @@ import type { Lang } from '@/lib/languagePair';
 import type { Sm2Card } from '@/lib/sm2';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 
 const card: Sm2Card = {
   itemId: 'o4216', state: 'learning', step: 0, ease: 2.5, interval: 0, reps: 0, lapses: 0,

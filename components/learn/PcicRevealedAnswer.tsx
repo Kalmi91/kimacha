@@ -8,7 +8,8 @@ import { t } from '@/lib/i18n';
 import { charDiff } from '@/lib/charDiff';
 import { speechLang } from '@/lib/languages';
 import type { PcicItem, PcicTarget } from '@/data/pcic';
-import { pcicAlternatives, type PcicGrade } from '@/lib/pcicMatch';
+import { router } from 'expo-router';
+import { pcicAlternatives, typedSentenceForWord, type PcicGrade } from '@/lib/pcicMatch';
 import { sourceFor, type Lang } from '@/lib/languagePair';
 import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import { sm2PreviewDays, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
@@ -160,6 +161,11 @@ export default function PcicRevealedAnswer({
             ))}
           </Text>
         )}
+        {target === 'hu' && (
+          <Pressable accessibilityRole="button" testID="pcic-hu-abc-link" onPress={() => router.push('/grammar/kiejtes-abc' as never)}>
+            <Text style={[styles.accentNote, g.soft && styles.leftText, { color: answerColor }]}>{s.huAccentIntro.lesson} ›</Text>
+          </Pressable>
+        )}
         {/* accent strictness OFF + accent-only mismatch
             -> besides the yellow marking in the diff, it is also stated explicitly as counting for 100%. */}
         {grade.accentOnly && (
@@ -171,6 +177,9 @@ export default function PcicRevealedAnswer({
         )}
         {grade.sameWords && (
           <Text testID="pcic-same-words-hint" style={[styles.accentNote, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
+        )}
+        {nextGrade !== 'good' && currentItem.kind !== 'sentence' && typedSentenceForWord(typedAnswer, grade.best) && (
+          <Text testID="pcic-word-only-hint" style={[styles.accentNote, g.soft && styles.leftText, { color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
         )}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).

@@ -221,6 +221,12 @@ export function suggestedGrade(grade: PcicGrade): Sm2Grade {
   return 'again';
 }
 
+/** True when the typed answer has at least 2 more words than the asked word (a whole sentence typed for a word card). */
+export function typedSentenceForWord(typed: string, best: string): boolean {
+  const count = (x: string) => x.trim().split(/\s+/).filter(Boolean).length;
+  return count(typed) >= count(best) + 2;
+}
+
 // The subject pronoun may be dropped in a Spanish sentence
 // ("Como en casa." is fine instead of "Yo como en casa."). Only the FIRST word counts, and
 // accents must be exact: "él" is a pronoun, "el" an article; "tú" is a pronoun, "tu" a possessive.

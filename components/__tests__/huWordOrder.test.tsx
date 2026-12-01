@@ -10,6 +10,7 @@ import type { Sm2Card } from '@/lib/sm2';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
 
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('@/data/sentences/order-hu.json', () => ({ 'Az e-mail fontos.': ['Fontos az e-mail.'], 'Megeszem az almát.': ['Az almát eszem meg.'] }));
 jest.mock('@/lib/speech', () => ({ ...require('@/test-utils/mocks').speechMock(), stop: jest.fn() }));
 jest.setTimeout(30000);

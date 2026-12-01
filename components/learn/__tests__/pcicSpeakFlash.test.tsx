@@ -9,6 +9,7 @@ import type { ThemeKey } from '@/lib/ThemeContext';
 import type { Sm2Card } from '@/lib/sm2';
 import PcicRevealedAnswer from '@/components/learn/PcicRevealedAnswer';
 
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('@/lib/ThemeContext', () => ({ useTheme: () => ({ theme: mockTheme }) }));
 let mockTheme: ThemeKey = 'light';

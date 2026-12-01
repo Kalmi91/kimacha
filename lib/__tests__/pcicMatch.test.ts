@@ -1,5 +1,5 @@
 import { findPcicItem, setPcicTarget } from '@/data/pcic';
-import { pcicAlternatives, gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, withoutLeadingSubjectPronoun } from '../pcicMatch';
+import { pcicAlternatives, gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, withoutLeadingSubjectPronoun, typedSentenceForWord } from '../pcicMatch';
 
 describe('pcicAlternatives', () => {
   it('expands a slash alternative into both single-word forms', () => {
@@ -328,5 +328,14 @@ describe('Hungarian hyphen, dash and quote tolerance', () => {
     expect(gradeSentenceAnswer('Kuldj egy emailt.', 'Küldj egy e-mailt.', false, 'hu')).toMatchObject({ accentOnly: true });
     expect(gradeSentenceAnswer('Egy emailt kuldok.', 'Egy e-mailt küldök.', true, 'hu').match).toBe('wrong');
     expect(gradeSentenceAnswer('Egy emailt kérek.', 'Egy e-mailt kérek.', false, 'hu')).toEqual({ match: 'exact', best: 'Egy e-mailt kérek.' });
+  });
+});
+
+describe('typedSentenceForWord', () => {
+  it('is true only when the typed answer has at least 2 more words than the asked word', () => {
+    expect(typedSentenceForWord('szia hogy vagy', 'szia')).toBe(true);
+    expect(typedSentenceForWord('szia te', 'szia')).toBe(false);
+    expect(typedSentenceForWord('', 'szia')).toBe(false);
+    expect(typedSentenceForWord('mi padre compró un carro', 'el carro')).toBe(true);
   });
 });
