@@ -32,18 +32,16 @@ describe('Night result card on the typed tasks', () => {
 
   it('right answer: green border box, Correct badge, fixed word in green', () => {
     answer('está');
-    expect(flat('fix-correct')).toMatchObject({ borderColor: '#34D399', backgroundColor: '#1E293B' });
-    expect(screen.getByText('Correct')).toBeTruthy();
-    expect(screen.getByText('✓')).toBeTruthy();
+    expect(flat('fix-correct')).toMatchObject({ borderLeftColor: '#34D399', borderLeftWidth: 6, backgroundColor: '#273449' });
+    expect(screen.getByText('✓ Correct')).toBeTruthy();
     expect(StyleSheet.flatten(screen.getByText('está').props.style).color).toBe('#34D399');
     expect(screen.getByTestId('fix-explain')).toBeTruthy();
   });
 
   it('wrong answer: red border box, Not quite badge, typed word struck through', () => {
     answer('estan');
-    expect(flat('fix-wrong')).toMatchObject({ borderColor: '#F87171', backgroundColor: '#1E293B' });
-    expect(screen.getByText('Not quite')).toBeTruthy();
-    expect(screen.getByText('✗')).toBeTruthy();
+    expect(flat('fix-wrong')).toMatchObject({ borderLeftColor: '#F87171', borderLeftWidth: 6, backgroundColor: '#273449' });
+    expect(screen.getByText('✗ Not quite')).toBeTruthy();
     expect(flat('answer-compare-typed')).toMatchObject({ color: '#F87171', textDecorationLine: 'line-through' });
     expect(screen.getByTestId('grammar-mistyped')).toBeTruthy();
     expect(screen.getByTestId('grammar-next')).toBeTruthy();

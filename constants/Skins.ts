@@ -242,7 +242,7 @@ export const SKINS: Record<SkinId, Skin> = {
         bg: '#0F172A', paper: '#1E293B', ink: '#FFFFFF', mu: '#CBD5E1', a: '#F472B6', onA: '#1F0A16', b: '#22D3EE', border: '#334155',
         extra: {
           progressTrack: '#334155', progressFill: '#F472B6', progressFill2: '#22D3EE', success: '#34D399', danger: '#F87171', warning: '#FBBF24',
-          statusBar: '#0F172A', tabBar: '#172033',
+          statusBar: '#0F172A', tabBar: '#172033', feedbackPaper: '#273449',
         },
       },
     },

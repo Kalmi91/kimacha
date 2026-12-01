@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { Text } from '@/components/KText';
 import { BrutalBox } from '@/components/grammar/Brutal';
 import ResultBadge from '@/components/ResultBadge';
 import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 
 // Brutal skin: a margin on the front box would push it down inside the shadow's wrapper, so the margins go to the wrapper.
@@ -22,6 +24,7 @@ function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 // The one box every grammar exercise shows its result in (FB754, FB755, FB763): the neutral surface of the skin,
 // a coloured BORDER (success solid after a right answer, danger dashed after a wrong one), the Correct / Wrong
 // badge as its first row, the explanation below it. Never a filled green (or accent) box.
+// Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge.
 export default function AnswerFeedbackBox({
   correct,
   children,
@@ -50,6 +53,24 @@ export default function AnswerFeedbackBox({
     borderLeftColor: tone,
     borderStyle: correct ? 'solid' : 'dashed',
   };
+  if (g.soft) {
+    const s = t();
+    const label = badgeLabel ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
+    return (
+      <View
+        testID={testID}
+        style={[
+          { backgroundColor: g.extra?.feedbackPaper ?? g.paper, borderLeftWidth: 6, borderLeftColor: tone, borderStyle: 'solid', borderRadius: g.soft.radius, paddingVertical: 14, paddingHorizontal: 16, gap: 8 },
+          style,
+        ]}
+      >
+        <Text testID={badgeTestID} accessibilityRole="text" style={{ color: tone, fontSize: 19, fontWeight: '700' }}>
+          {correct ? '✓' : '✗'} {label}
+        </Text>
+        {children}
+      </View>
+    );
+  }
   const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} />;
   if (g.brutal) {
     const { outer, inner } = splitMargin(style);

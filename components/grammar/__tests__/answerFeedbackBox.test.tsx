@@ -45,11 +45,13 @@ describe.each([
     expect(within(box).getByTestId('badge')).toBeTruthy();
     expect(within(box).getByText('why')).toBeTruthy();
     const style = StyleSheet.flatten(box.props.style);
-    expect(style.borderColor).toBe(correct ? (g.extra?.success ?? colors.success) : (g.extra?.danger ?? colors.danger));
-    expect(style.borderStyle).toBe(correct ? 'solid' : 'dashed');
+    // Night: the result is a coloured left stripe (always solid), not a full frame
+    const night = theme === 'night-dark';
+    expect(night ? style.borderLeftColor : style.borderColor).toBe(correct ? (g.extra?.success ?? colors.success) : (g.extra?.danger ?? colors.danger));
+    expect(style.borderStyle).toBe(correct || night ? 'solid' : 'dashed');
     expect(style.backgroundColor).not.toBe(colors.successFill);
     expect(style.backgroundColor).not.toBe(colors.danger);
-    expect(style.backgroundColor).toBe(g.paper);
+    expect(style.backgroundColor).toBe(night ? g.extra?.feedbackPaper : g.paper);
     // the badge is the first row of the box
     const first = box.children[0];
     expect(typeof first).not.toBe('string');
