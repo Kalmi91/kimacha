@@ -24,7 +24,7 @@ function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 // The one box every grammar exercise shows its result in (FB754, FB755, FB763): the neutral surface of the skin,
 // a coloured BORDER (success solid after a right answer, danger dashed after a wrong one), the Correct / Wrong
 // badge as its first row, the explanation below it. Never a filled green (or accent) box.
-// Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge.
+// Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge (except with `frame`).
 export default function AnswerFeedbackBox({
   correct,
   children,
@@ -32,6 +32,7 @@ export default function AnswerFeedbackBox({
   badgeLabel,
   badgeTestID,
   style,
+  frame,
 }: {
   correct: boolean;
   children?: ReactNode;
@@ -39,6 +40,8 @@ export default function AnswerFeedbackBox({
   badgeLabel?: string;
   badgeTestID?: string;
   style?: StyleProp<ViewStyle>;
+  // Night word card: keep the framed box with the badge instead of the stripe.
+  frame?: boolean;
 }) {
   const g = useGrammarColors();
   const { theme } = useTheme();
@@ -51,9 +54,9 @@ export default function AnswerFeedbackBox({
     borderRightColor: tone,
     borderBottomColor: tone,
     borderLeftColor: tone,
-    borderStyle: correct ? 'solid' : 'dashed',
+    borderStyle: correct || g.soft ? 'solid' : 'dashed',
   };
-  if (g.soft) {
+  if (g.soft && !frame) {
     const s = t();
     const label = badgeLabel ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
     return (
@@ -71,8 +74,8 @@ export default function AnswerFeedbackBox({
       </View>
     );
   }
-  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} />;
-  if (g.brutal) {
+  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} />;
+  if (g.brutal && !g.soft) {
     const { outer, inner } = splitMargin(style);
     return (
       <BrutalBox testID={testID} fill="paper" dashed={!correct} style={outer} boxStyle={[{ padding: 16, gap: 8 }, inner, border]}>

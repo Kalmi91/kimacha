@@ -22,11 +22,13 @@ export default function ResultBadge({
   label,
   align = 'center',
   testID,
+  borderless,
 }: {
   correct: boolean;
   label?: string;
   align?: 'flex-start' | 'center';
   testID?: string;
+  borderless?: boolean;
 }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -50,6 +52,7 @@ export default function ResultBadge({
         styles.badge,
         { backgroundColor: fill, borderColor: g.ink },
         correct ? styles.solid : styles.dashed,
+        borderless && { borderWidth: 0 },
         !g.brutal && styles.rounded,
         soft,
         g.soft && { borderRadius: g.soft.radius },

@@ -108,9 +108,9 @@ export default function PcicRevealedAnswer({
   return (
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
-      <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" style={[styles.resultSection, g.soft && styles.resultSectionLeft]}>
+      <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame style={styles.resultSection}>
         {!typedExact && (
-        <Text testID="pcic-diff-line" style={[styles.diffLine, g.soft && styles.leftText]}>
+        <Text testID="pcic-diff-line" style={styles.diffLine}>
           {charDiff(typedAnswer, grade.best, { case: true, accents: false }).map((d, i) => (
             <Text
               key={i}
@@ -127,8 +127,8 @@ export default function PcicRevealedAnswer({
           ))}
         </Text>
         )}
-        <View style={[styles.answerRow, g.soft && styles.answerRowLeft]}>
-          <Text testID="pcic-correct-answer" variant="word" style={[styles.correctAnswer, g.soft && styles.leftText, { color: answerColor }]}>
+        <View style={styles.answerRow}>
+          <Text testID="pcic-correct-answer" variant="word" style={[styles.correctAnswer, { color: answerColor }]}>
             {grade.best}
             <SpainFormLabel forms={target === 'es' ? spainFormsInAnswer(grade.best) : []} label={s.pcic.spainLabel} color={colors.text} testID="pcic-answer-spain" />
           </Text>
@@ -138,8 +138,8 @@ export default function PcicRevealedAnswer({
           </View>
         </View>
         {showAllAccepted && alsoAlternatives.map((alt, i) => (
-          <View key={alt} style={[styles.answerRow, g.soft && styles.answerRowLeft]}>
-            <Text testID={`pcic-correct-answer-${i + 2}`} variant="word" style={[styles.correctAnswer, g.soft && styles.leftText, { color: answerColor }]}>
+          <View key={alt} style={styles.answerRow}>
+            <Text testID={`pcic-correct-answer-${i + 2}`} variant="word" style={[styles.correctAnswer, { color: answerColor }]}>
               {alt}
               <SpainFormLabel forms={target === 'es' ? spainFormsInAnswer(alt) : []} label={s.pcic.spainLabel} color={colors.text} testID={`pcic-alternative-spain-${i}`} />
             </Text>
@@ -150,7 +150,7 @@ export default function PcicRevealedAnswer({
           </View>
         ))}
         {!showAllAccepted && alsoAlternatives.length > 0 && (
-          <Text testID="learn-also" style={[styles.alsoLine, g.soft && styles.leftText, { color: colors.tabIconDefault }]}>
+          <Text testID="learn-also" style={[styles.alsoLine,{ color: colors.tabIconDefault }]}>
             {s.pcic.alsoLabel}:{' '}
             {alsoAlternatives.map((alt, i) => (
               <Text key={alt}>
@@ -163,13 +163,13 @@ export default function PcicRevealedAnswer({
         )}
         {target === 'hu' && (
           <Pressable accessibilityRole="button" testID="pcic-hu-abc-link" onPress={() => router.push('/grammar/kiejtes-abc' as never)}>
-            <Text style={[styles.accentNote, g.soft && styles.leftText, { color: answerColor }]}>{s.huAccentIntro.lesson} ›</Text>
+            <Text style={[styles.accentNote, { color: answerColor }]}>{s.huAccentIntro.lesson} ›</Text>
           </Pressable>
         )}
         {/* accent strictness OFF + accent-only mismatch
             -> besides the yellow marking in the diff, it is also stated explicitly as counting for 100%. */}
         {grade.accentOnly && (
-          <Text testID="pcic-accent-note" style={[styles.accentNote, g.soft && styles.leftText, { color: colors.tabIconDefault }]}>{s.pcic.accentForgiven}</Text>
+          <Text testID="pcic-accent-note" style={[styles.accentNote,{ color: colors.tabIconDefault }]}>{s.pcic.accentForgiven}</Text>
         )}
         {/* Hungarian sentence: a curated other word order was accepted, or the same words in an unlisted order were not. */}
         {grade.altOrder && (
@@ -179,7 +179,7 @@ export default function PcicRevealedAnswer({
           <Text testID="pcic-same-words-hint" style={[styles.accentNote, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
         )}
         {nextGrade !== 'good' && currentItem.kind !== 'sentence' && typedSentenceForWord(typedAnswer, grade.best) && (
-          <Text testID="pcic-word-only-hint" style={[styles.accentNote, g.soft && styles.leftText, { color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
+          <Text testID="pcic-word-only-hint" style={[styles.accentNote,{ color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
         )}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).
@@ -273,10 +273,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 16,
   },
-  // Night: the box children stretch to the full width so the title and the diff line sit at the left.
-  resultSectionLeft: {
-    alignItems: 'stretch',
-  },
   // there must be a visible gap between the "Not quite!" badge and the typed (wrong) word (it used to be 0 px, the two elements touched).
   diffLine: {
     fontSize: 20,
@@ -306,14 +302,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 48,
     marginTop: 8,
-  },
-  // Night: the content under the title is left-aligned; the right padding stays so the text never runs under the speaker.
-  answerRowLeft: {
-    justifyContent: 'flex-start',
-    paddingLeft: 0,
-  },
-  leftText: {
-    textAlign: 'left',
   },
   answerSpeak: {
     position: 'absolute',

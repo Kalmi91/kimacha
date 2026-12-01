@@ -89,15 +89,23 @@ describe.each([
   });
 });
 
-describe('word card result box alignment', () => {
-  it.each([
-    ['night-dark', 'stretch'],
-    ['light', 'center'],
-  ])('%s: the box alignItems is %s', async (theme, expected) => {
-    mockTheme = theme;
+describe('word card result box, Night', () => {
+  beforeEach(() => {
+    mockTheme = 'night-dark';
+  });
+
+  it('right: the badge is the gradient pill', async () => {
+    renderCard('good');
+    await makeFlush(6)();
+    expect(within(screen.getByTestId('pcic-result-badge')).getByTestId('result-badge-gradient')).toBeTruthy();
+  });
+
+  it('wrong: a solid 2 px frame, no left stripe', async () => {
     renderCard('again');
     await makeFlush(6)();
-    expect(StyleSheet.flatten(screen.getByTestId('pcic-result-box').props.style).alignItems).toBe(expected);
+    const style = StyleSheet.flatten(screen.getByTestId('pcic-result-box').props.style);
+    expect(style).toMatchObject({ borderWidth: 2, borderStyle: 'solid' });
+    expect(style.borderLeftWidth).not.toBe(6);
   });
 });
 
