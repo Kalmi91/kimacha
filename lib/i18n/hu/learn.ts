@@ -390,6 +390,20 @@ const hu: typeof en = {
     lesson: 'Tanuld meg a magyar betűket',
     close: 'Rendben',
   },
+  // One-time tips for Hungarian learners; the button labels are the ones really shown on the typing card.
+  learnTips: {
+    firstCard: {
+      title: 'Így működik',
+      body: (check: string) =>
+        `Írd be a magyar szót. Még nem tudod? Hagyd üresen a mezőt, és koppints erre: ${check}. Az app megmutatja és felolvassa a szót.`,
+    },
+    afterWrong: {
+      title: 'Hibás válasz? Nem baj',
+      body: (next: string) => `Látod a helyes szót. Beírhatod újra, vagy koppints erre: ${next}. A szó később visszajön.`,
+    },
+    ok: 'Értem',
+    off: 'Nem kérek több tippet',
+  },
 };
 
 export default hu;

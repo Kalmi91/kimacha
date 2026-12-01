@@ -396,6 +396,20 @@ const es: typeof en = {
     lesson: 'Aprende las letras húngaras',
     close: 'Entendido',
   },
+  // One-time tips for Hungarian learners; the button labels are the ones really shown on the typing card.
+  learnTips: {
+    firstCard: {
+      title: 'Cómo funciona',
+      body: (check: string) =>
+        `Escribe la palabra en húngaro. ¿Aún no la sabes? Deja el campo vacío y toca ${check}: la app muestra la palabra y la lee en voz alta.`,
+    },
+    afterWrong: {
+      title: '¿Respuesta incorrecta? No pasa nada',
+      body: (next: string) => `Se muestra la palabra correcta. Puedes escribirla de nuevo o tocar ${next} para seguir. La palabra volverá más tarde.`,
+    },
+    ok: 'Entendido',
+    off: 'No más consejos',
+  },
 };
 
 export default es;
