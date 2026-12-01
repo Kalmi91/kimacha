@@ -15,7 +15,7 @@ describe('word lookup in the Hungarian course', () => {
   });
 
   it('finds the verb form behind its pronoun, but not the tail of a phrase', () => {
-    expect(findWordByText('vannak', 'hu', 'hu')?.hu).toBe('ők vannak');
+    expect(findWordByText('vannak', 'hu', 'hu')?.hu).toBe('ők vannak / vannak');
     // "a fű a kertben" = the grass; "kertben" alone is not that.
     expect(findWordByText('kertben', 'hu', 'hu')).toBeUndefined();
     expect(findWordByText('magyarul', 'hu', 'hu')).toBeUndefined();
