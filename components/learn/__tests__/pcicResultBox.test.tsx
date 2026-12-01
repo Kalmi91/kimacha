@@ -88,6 +88,18 @@ describe.each([
   });
 });
 
+describe('word card result box alignment', () => {
+  it.each([
+    ['night-dark', 'stretch'],
+    ['light', 'center'],
+  ])('%s: the box alignItems is %s', async (theme, expected) => {
+    mockTheme = theme;
+    renderCard('again');
+    await makeFlush(6)();
+    expect(StyleSheet.flatten(screen.getByTestId('pcic-result-box').props.style).alignItems).toBe(expected);
+  });
+});
+
 describe('word card continuity', () => {
   beforeEach(() => {
     mockTheme = 'light';

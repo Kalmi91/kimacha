@@ -271,7 +271,7 @@ const DETECTORS: Record<string, Detector> = {
 const OWNERS: Record<string, string[]> = {
   'check-label': ['components/learn/DockedAction.tsx', 'components/learn/DockSlot.tsx', 'components/learn/InlineAction.tsx'],
   'next-label': ['components/learn/DockedAction.tsx', 'components/learn/DockSlot.tsx', 'components/learn/InlineAction.tsx'],
-  'result-label': ['components/ResultBadge.tsx'],
+  'result-label': ['components/ResultBadge.tsx', 'components/grammar/AnswerFeedbackBox.tsx'],
   'exit-glyph': ['components/grammar/Themed.tsx'],
   'no-autofocus': [],
   'progress-bar-height': ['components/grammar/Themed.tsx'],
