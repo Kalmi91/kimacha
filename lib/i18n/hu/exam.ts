@@ -76,6 +76,8 @@ const hu: typeof en = {
     knownWords: (n: number) => `${n} szó, amit már ismersz, nem jön vissza újként.`,
     startAt: (level: string) => `Kezdés itt: ${level}`,
     startLower: (level: string) => `Túl nehéz? Kezdd ${level} szinten`,
+    typingScore: (correct: number, asked: number) => `gépelés ${correct}/${asked}`,
+    typingNote: (placed: string, suggested: string) => `A gépelés ${placed} szinten még nehéz volt, ezért a javaslat ${suggested}. A ${placed} szintet is választhatod.`,
     chooseOther: 'Másik szint választása',
     again: 'Újra kitöltöm',
     emptyBody: 'Még nincs elég anyag a szintfelméréshez.',

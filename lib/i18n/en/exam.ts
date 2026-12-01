@@ -80,6 +80,8 @@ export default {
     knownWords: (n: number) => `${n} ${n === 1 ? 'word' : 'words'} you already know will not come back as new.`,
     startAt: (level: string) => `Start at ${level}`,
     startLower: (level: string) => `Too hard? Start at ${level}`,
+    typingScore: (correct: number, asked: number) => `typing ${correct}/${asked}`,
+    typingNote: (placed: string, suggested: string) => `Typing was hard at ${placed}, so the suggestion is ${suggested}. You can still start at ${placed}.`,
     chooseOther: 'Choose another level',
     again: 'Take it again',
     emptyBody: 'There is not enough material for a placement test yet.',
