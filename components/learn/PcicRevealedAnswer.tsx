@@ -191,11 +191,11 @@ export default function PcicRevealedAnswer({
         {GRADES.map((gr) => {
           const isPre = nextGrade === gr;
           if (g.brutal) {
-            // box (good = a, again = b). The two buttons are
+            // box (good = b, again = a). The two buttons are
             // identical (same shadow offset, the row spans the card's full width).
             // The theme's button variant: senior = stacked + icon, zen = text only,
             // the "Knew it" underlined.
-            const fill = gr === 'good' ? 'a' : 'b';
+            const fill = gr === 'good' ? 'b' : 'a';
             const labelColor = actionTextColor(g, fill, variant);
             return (
               <BrutalBox

@@ -33,7 +33,7 @@ export default function SentenceGradeRow({
       {GRADES.map((gr) => {
         const isPre = (result === 'correct') === (gr === 'good');
         if (g.brutal) {
-          const fill = gr === 'good' ? 'a' : 'b';
+          const fill = gr === 'good' ? 'b' : 'a';
           const labelColor = actionTextColor(g, fill, variant);
           return (
             <BrutalBox

@@ -15,12 +15,14 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 
 import { fireEvent, render } from '@testing-library/react-native';
-import { Animated, TextInput } from 'react-native';
+import { Animated, StyleSheet, TextInput } from 'react-native';
 
+import { PALETTE_FILLS } from '@/constants/GrammarPalettes';
 import { getDb } from '@/lib/database';
 import { validateMistakesPayload } from '@/lib/mistakes/format';
 import sample from '@/lib/mistakes/__fixtures__/sample.json';
 import { sm2NewCard, sm2Review } from '@/lib/sm2';
+import { ThemeProvider } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
 import MistakesDeckScreen from '../deck';
 import { makeFlush } from '@/test-utils/flush';
@@ -104,5 +106,18 @@ describe('Deck (app/mistakes/deck.tsx)', () => {
     fireEvent.press(getByTestId('mistake-answer-speak'));
     expect(timing).toHaveBeenCalledTimes(1);
     timing.mockRestore();
+  });
+
+  it("brand palette: Knew it is filled with the b (blue) colour, Didn't know with the a (pink) one", async () => {
+    await getDb().setGrammarPalette('brand');
+    await seedBatch();
+    const { getByText, getByTestId, UNSAFE_getByType } = render(<ThemeProvider><MistakesDeckScreen /></ThemeProvider>);
+    await flush();
+    fireEvent.changeText(UNSAFE_getByType(TextInput), 'No tengo tomate.');
+    fireEvent.press(getByText('✓ Check'));
+    await flush();
+    const bg = (id: string) => StyleSheet.flatten(getByTestId(id).props.style).backgroundColor;
+    expect(bg('mistakes-grade-good')).toBe(PALETTE_FILLS.brand.b);
+    expect(bg('mistakes-grade-again')).toBe(PALETTE_FILLS.brand.a);
   });
 });
