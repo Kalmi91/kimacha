@@ -38,6 +38,7 @@ export default function TestQuestionView({
           strictAccents={strictAccents}
           keepUmlauts={v.keepUmlauts}
           instant={instant}
+          showDiff
           onDone={onDone}
         />
       );
