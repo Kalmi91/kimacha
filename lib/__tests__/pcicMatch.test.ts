@@ -300,3 +300,33 @@ describe('gradePcicAnswer, decomposed (NFD) accents', () => {
     expect(gradePcicAnswer('cafe', 'café', false)).toMatchObject({ match: 'near', accentOnly: true });
   });
 });
+
+describe('Hungarian hyphen, dash and quote tolerance', () => {
+  it('a hyphen difference is exact', () => {
+    expect(gradePcicAnswer('email', 'e-mail', false, 'hu')).toEqual({ match: 'exact', best: 'e-mail' });
+    expect(gradePcicAnswer('e mail', 'e-mail', false, 'hu')).toEqual({ match: 'exact', best: 'e-mail' });
+    expect(gradePcicAnswer('e-mail', 'e-mail', false, 'hu')).toEqual({ match: 'exact', best: 'e-mail' });
+    expect(gradePcicAnswer('e\u2013mail', 'e-mail', false, 'hu').match).toBe('exact');
+  });
+  it('quote marks around the answer do not count', () => {
+    expect(gradePcicAnswer('\u201Eszia\u201D', 'szia', false, 'hu').match).toBe('exact');
+    expect(gradePcicAnswer('"szia"', 'szia', false, 'hu').match).toBe('exact');
+  });
+  it('a hyphen difference together with a missing accent grades like the missing accent alone', () => {
+    expect(gradePcicAnswer('kekkorond', 'kék-körönd', false, 'hu')).toEqual({ match: 'near', best: 'kék-körönd', accentOnly: true });
+    expect(gradePcicAnswer('kekkorond', 'kék-körönd', true, 'hu')).toEqual(gradePcicAnswer('kek-korond', 'kék-körönd', true, 'hu'));
+  });
+  it('a really wrong answer stays wrong', () => {
+    expect(gradePcicAnswer('levél', 'e-mail', false, 'hu').match).toBe('wrong');
+  });
+  it('es and en keep today behaviour', () => {
+    expect(gradePcicAnswer('email', 'e-mail', false, 'es')).toEqual({ match: 'near', best: 'e-mail' });
+    expect(gradePcicAnswer('email', 'e-mail', false, 'en')).toEqual({ match: 'near', best: 'e-mail' });
+  });
+  it('sentences go through the same reading', () => {
+    expect(gradeSentenceAnswer('Kuldj egy emailt.', 'Küldj egy e-mailt.', false, 'hu').match).not.toBe('wrong');
+    expect(gradeSentenceAnswer('Kuldj egy emailt.', 'Küldj egy e-mailt.', false, 'hu')).toMatchObject({ accentOnly: true });
+    expect(gradeSentenceAnswer('Egy emailt kuldok.', 'Egy e-mailt küldök.', true, 'hu').match).toBe('wrong');
+    expect(gradeSentenceAnswer('Egy emailt kérek.', 'Egy e-mailt kérek.', false, 'hu')).toEqual({ match: 'exact', best: 'Egy e-mailt kérek.' });
+  });
+});

@@ -20,6 +20,7 @@ const isSpainOnly = (alt: string) =>
 // question and exclamation marks, the period and the comma are never
 // an error, neither at the start (¿ ¡), nor at the end (? ! .), nor mid-sentence (comma). The
 // apostrophe and the hyphen stay (in English "don't", "well-known" they are part of the word).
+// Hungarian is the exception: there hyphens, dashes and quote marks are compared in a tolerant reading too (see huReading).
 const IGNORED_PUNCT = /[¿?¡!.,;:…]/g;
 
 // A keyboard or a paste can send an accented letter decomposed (base letter + combining mark, NFD);
@@ -30,8 +31,19 @@ function normalize(s: string): string {
 
 const IGNORED_PUNCT_HU = /[?!.,;:…]/g;
 
-function normalizeHu(s: string): string {
-  return s.normalize('NFC').trim().toLowerCase().replace(IGNORED_PUNCT_HU, ' ').replace(/\s+/g, ' ').trim();
+// Hungarian readings: 'plain' as is; 'joined' drops the quote marks and every hyphen or dash;
+// 'spaced' drops the quote marks and turns every hyphen or dash into a space.
+type HuReading = 'plain' | 'joined' | 'spaced';
+const HU_QUOTES = /["\u201E\u201D\u201C\u0027\u2019\u00AB\u00BB]/g;
+const HU_DASHES = /[-\u2010\u2011\u2013\u2014]/g;
+
+function huReading(s: string, reading: HuReading): string {
+  if (reading === 'plain') return s;
+  return s.replace(HU_QUOTES, '').replace(HU_DASHES, reading === 'joined' ? '' : ' ');
+}
+
+function normalizeHu(s: string, reading: HuReading = 'plain'): string {
+  return huReading(s.normalize('NFC'), reading).trim().toLowerCase().replace(IGNORED_PUNCT_HU, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function foldAccents(s: string): string {
@@ -110,8 +122,20 @@ function isAccentOnlyDiff(a: string, b: string): boolean {
 // Strasse, schön / schoen); while accents are forgiven either spelling is right, with strict accents on the ß
 // and the umlaut are the spelling being graded. Other languages keep their behaviour.
 export function gradePcicAnswer(typed: string, target: string, strictAccents = false, lang?: string): PcicGrade {
+  if (lang !== 'hu') return gradePcicReading(typed, target, strictAccents, lang, 'plain');
+  // Hungarian: the best of the three readings; exact > near+accentOnly > near > wrong.
+  const rank = (g: PcicGrade) => (g.match === 'exact' ? 3 : g.match === 'near' ? (g.accentOnly ? 2 : 1) : 0);
+  let best = gradePcicReading(typed, target, strictAccents, lang, 'plain');
+  for (const reading of ['joined', 'spaced'] as const) {
+    const g = gradePcicReading(typed, target, strictAccents, lang, reading);
+    if (rank(g) > rank(best)) best = g;
+  }
+  return best;
+}
+
+function gradePcicReading(typed: string, target: string, strictAccents: boolean, lang: string | undefined, reading: HuReading): PcicGrade {
   const hu = lang === 'hu';
-  const norm = hu ? normalizeHu : normalize;
+  const norm = hu ? (s: string) => normalizeHu(s, reading) : normalize;
   const alternatives = pcicAlternatives(target);
   const typedNorm = stripTrailingPunct(norm(typed));
 
