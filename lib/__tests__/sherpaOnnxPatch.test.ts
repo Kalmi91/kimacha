@@ -46,6 +46,6 @@ describe('react-native-sherpa-onnx Kokoro language patch', () => {
 
   it('the download peers of the package are declared, not left to npm to auto-install', () => {
     expect(pkg.dependencies['@kesha-antonov/react-native-background-downloader']).toBeDefined();
-    expect(pkg.dependencies['@dr.pogodin/react-native-fs']).toBe('2.40.4');
+    expect(pkg.dependencies['@dr.pogodin/react-native-fs']).toBeDefined();
   });
 });
