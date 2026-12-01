@@ -3,7 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { BrutalButton } from '@/components/grammar/Brutal';
+import { BrutalButton, type BrutalFill } from '@/components/grammar/Brutal';
 import ExamButton from '@/components/exam/ExamButton';
 import { useSkinDecor } from '@/components/skins';
 import { legibleOn } from '@/constants/Skins';
@@ -43,17 +43,19 @@ export type DockActionButtonProps = {
   /** The button's id (default on the brutal skins: `learn-docked-action`). */
   testID?: string;
   disabled?: boolean;
+  /** Brutal skins: overrides the tone's fill, e.g. the words card's Next follows the grade colour. */
+  brutalFill?: BrutalFill;
 };
 
 // The one Check / Next button, shared by the docked bar (DockedAction) and the inline twin (InlineAction),
 // so the two cannot drift. Moved here 1:1 from DockedAction (the `inlineCheckBtn` style values are unchanged).
-export function DockActionButton({ label, onPress, tone, color, testID, disabled }: DockActionButtonProps) {
+export function DockActionButton({ label, onPress, tone, color, testID, disabled, brutalFill }: DockActionButtonProps) {
   const g = useGrammarColors();
   const checkFill = useSkinDecor().checkFill;
   const text = label ?? defaultActionLabel(tone);
   return g.brutal ? (
     // Check = ink fill, Next = the fill.
-    <BrutalButton testID={testID ?? 'learn-docked-action'} label={text} fill={tone === 'next' ? 'a' : checkFill ?? 'ink'} icon={tone === 'next' ? '→' : '✓'} disabled={disabled} onPress={onPress} />
+    <BrutalButton testID={testID ?? 'learn-docked-action'} label={text} fill={brutalFill ?? (tone === 'next' ? 'a' : checkFill ?? 'ink')} icon={tone === 'next' ? '→' : '✓'} disabled={disabled} onPress={onPress} />
   ) : (
     <Pressable
       testID={testID}
@@ -83,9 +85,11 @@ type Props = {
   disabled?: boolean;
   /** A quieter second button above the main one. */
   secondary?: { label: string; testID?: string; onPress: () => void };
+  /** Brutal skins: overrides the tone's fill, e.g. the words card's Next follows the grade colour. */
+  brutalFill?: BrutalFill;
 };
 
-export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary }: Props) {
+export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill }: Props) {
   return (
     <View
       testID="learn-dock"
@@ -97,7 +101,7 @@ export default function DockedAction({ label, onPress, tone, color, bottom, colo
           <ExamButton testID={secondary.testID} secondary label={secondary.label} onPress={secondary.onPress} />
         </View>
       ) : null}
-      <DockActionButton testID={testID} label={label} tone={tone} color={color} disabled={disabled} onPress={onPress} />
+      <DockActionButton testID={testID} label={label} tone={tone} color={color} disabled={disabled} brutalFill={brutalFill} onPress={onPress} />
     </View>
   );
 }
