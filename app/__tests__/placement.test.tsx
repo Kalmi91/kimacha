@@ -142,6 +142,24 @@ describe('PlacementScreen', () => {
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
+  it('"Too hard?" starts one level below the suggestion; it is not shown at the first level', async () => {
+    const screen = render(<PlacementScreen />);
+    await flush();
+    await play(screen, () => true);
+    expect(screen.getByText('Too hard? Start at B2')).toBeTruthy();
+    await press(screen, 'placement-lower');
+
+    expect(await getDb().getPcicLevel()).toBe('B2');
+    expect(mockBack).toHaveBeenCalledTimes(1);
+    expect(mockReplace).not.toHaveBeenCalled();
+
+    const first = render(<PlacementScreen />);
+    await flush();
+    await play(first, () => false);
+    expect(first.getByTestId('placement-result').props.children).toBe('Suggested start: A1');
+    expect(first.queryByTestId('placement-lower')).toBeNull();
+  });
+
   it('"Take it again" starts a new placement test', async () => {
     const screen = render(<PlacementScreen />);
     await flush();

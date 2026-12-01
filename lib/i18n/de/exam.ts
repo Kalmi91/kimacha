@@ -77,6 +77,7 @@ const de: typeof en = {
     knownWords: (n: number) =>
       n === 1 ? '1 Wort, das du schon kennst, kommt nicht mehr als neu zurück.' : `${n} Wörter, die du schon kennst, kommen nicht mehr als neu zurück.`,
     startAt: (level: string) => `Bei ${level} starten`,
+    startLower: (level: string) => `Zu schwer? Starte mit ${level}`,
     chooseOther: 'Andere Stufe wählen',
     again: 'Noch einmal machen',
     emptyBody: 'Für einen Einstufungstest gibt es noch nicht genug Material.',
