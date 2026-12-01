@@ -18,6 +18,7 @@ import { DEFAULT_AGAIN_DELAY_SEC } from '../pcicSession';
 import type { ExamplePair, LessonV2 } from './lessonTypes';
 import { PCIC_LEVELS, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
 import { normalizeWordToken, type Level } from '@/data/words';
+import { strictAnswerMatch, type MatchOptions } from '../answerMatch';
 import { hashString, shuffleArray } from '../shuffle';
 import enA0 from '@/data/words/en/a0.json';
 import enA1 from '@/data/words/en/a1.json';
@@ -146,6 +147,16 @@ export function askedTableCellsForLesson(lesson: GrammarTopicData | null | undef
   const asked = askedText(lesson);
   const kept = cells.filter((c) => c.answer.split(' / ').some((form) => occursAsWord(asked, form)));
   return kept.length < 2 ? cells : kept;
+}
+
+/** The typed answer without its leading subject pronoun when that pronoun belongs to the cell's person ("yo mandé" -> "mandé"), else null. */
+export function withoutPersonPronoun(typed: string, person: string, opts: MatchOptions = {}): string | null {
+  const words = typed.trim().split(/\s+/);
+  if (words.length < 2) return null;
+  const pronouns = person.split('/').map((p) => p.trim()).filter(Boolean);
+  if (pronouns.includes('nosotros')) pronouns.push('nosotras');
+  if (pronouns.includes('vosotros')) pronouns.push('vosotras');
+  return pronouns.some((p) => strictAnswerMatch(words[0], p, opts)) ? words.slice(1).join(' ') : null;
 }
 
 const normalizeAsked = (s: string): string => s.normalize('NFC').toLowerCase().trim();

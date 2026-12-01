@@ -34,6 +34,7 @@ import {
   resetDeckShuffled,
   askedTableCellsForLesson,
   wordCellsForLesson,
+  withoutPersonPronoun,
   type DeckState,
 } from '@/lib/grammar/tableDeck';
 import RoundHeader from '@/components/RoundHeader';
@@ -75,6 +76,8 @@ interface DeckItem {
   enPrompt?: string;
   /** The table cell's infinitive, shown under an enPrompt. */
   verb?: string;
+  /** The table row's person label ("yo", "ellos/ellas/ustedes"), table cells only. */
+  person?: string;
   /** the conjugation cell's infinitive is hidden, shown on the hint button (or
    *  after Check); there is none for a column header (person table) or a word deck. */
   hintVerb?: boolean;
@@ -141,6 +144,7 @@ export default function TableDeckScreen() {
             promptBig: c.enPrompt ?? (isInfinitive(c.verb) ? c.person : `${c.person} · ${c.verb}`),
             enPrompt: c.enPrompt,
             verb: c.verb,
+            person: c.person,
             hintVerb: isInfinitive(c.verb),
           }))
         : // in es→en the question is the Spanish word, the answer is the English word.
@@ -188,7 +192,9 @@ export default function TableDeckScreen() {
 
   const handleCheck = () => {
     if (!current) return;
-    const correct = typed.trim().length > 0 && strictAnswerMatch(typed, current.answer, { strictAccents, lang: learnedLang });
+    const matchOpts = { strictAccents, lang: learnedLang };
+    const bare = current.verb && current.person ? withoutPersonPronoun(typed, current.person, matchOpts) : null;
+    const correct = typed.trim().length > 0 && (strictAnswerMatch(typed, current.answer, matchOpts) || (bare !== null && strictAnswerMatch(bare, current.answer, matchOpts)));
     setChecked({ correct });
     setEarned(0);
     if (correct) awardXpThen('grammar', `deck:${current.id}`, setEarned);
