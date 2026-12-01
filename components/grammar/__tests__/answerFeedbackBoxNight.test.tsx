@@ -16,12 +16,12 @@ jest.setTimeout(30000);
 const flush = makeFlush(6);
 const flat = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
 
-async function renderWithSkin(skin: SkinId, correct: boolean) {
+async function renderWithSkin(skin: SkinId, correct: boolean, frame?: boolean) {
   await getDb().setGrammarPalette('brand');
   await getDb().setSkin(skin);
   const view = render(
     <ThemeProvider>
-      <AnswerFeedbackBox correct={correct} testID="box" badgeTestID="title">
+      <AnswerFeedbackBox correct={correct} testID="box" badgeTestID="title" frame={frame}>
         <Text>explanation</Text>
       </AnswerFeedbackBox>
     </ThemeProvider>,
@@ -54,6 +54,13 @@ describe('AnswerFeedbackBox Night', () => {
     const title = screen.getByTestId('title');
     expect(title.props.children.join('')).toMatch(/^✗ /);
     expect(StyleSheet.flatten(title.props.style).color).toBe('#F87171');
+  });
+
+  it('frame: wrong keeps a solid 2 px frame and a borderless badge', async () => {
+    await renderWithSkin('night', false, true);
+    await waitFor(() => expect(flat('box')).toMatchObject({ borderWidth: 2, borderStyle: 'solid', borderColor: '#F87171' }));
+    expect(flat('box').borderLeftWidth).not.toBe(6);
+    expect(flat('title').borderWidth).toBe(0);
   });
 
   it('brutal skin is unchanged: dashed when wrong, ResultBadge present', async () => {
