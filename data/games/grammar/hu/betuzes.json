@@ -273,10 +273,10 @@
           },
           "examples": [
             {
-              "es": "Szabó: esz, á, bé, ó.",
+              "es": "Szabó: esz, a, bé, ó.",
               "tr": {
-                "en": "Szabó: esz, á, bé, ó.",
-                "es": "Szabó: esz, á, bé, ó."
+                "en": "Szabó: esz, a, bé, ó.",
+                "es": "Szabó: esz, a, bé, ó."
               }
             },
             {
@@ -339,10 +339,10 @@
           },
           "examples": [
             {
-              "es": "Szabó: esz, á, bé, hosszú ó.",
+              "es": "Szabó: esz, a, bé, hosszú ó.",
               "tr": {
-                "en": "Szabó: esz, á, bé, long ó.",
-                "es": "Szabó: esz, á, bé, ó larga."
+                "en": "Szabó: esz, a, bé, long ó.",
+                "es": "Szabó: esz, a, bé, ó larga."
               }
             },
             {
@@ -739,8 +739,8 @@
     }
   ],
   "speak": {
-    "en": "In Hungarian we spell with letter names. A vowel is said the way it sounds: «a», «á», «e», «é», and so on up to «ű», so a long vowel has its own name. Most consonants are the consonant plus é: «bé», «cé», «csé», but «ef», «el», «esz» are different. The sign «sz» is one letter, and its name is «esz». Here is a whole name spelled: «Szabó: esz, á, bé, ó.» The letters «j» and «ly» sound the same, but their names differ: «jé» and «elipszilon». In an email, the @ sign is «kukac» and the dot is «pont». To ask for a spelling, say «Hogy írják?» or «Betűzné, kérem?»",
-    "es": "En húngaro se deletrea con los nombres de las letras. Una vocal se dice como suena: «a», «á», «e», «é», y así hasta «ű», así que la vocal larga tiene su propio nombre. La mayoría de las consonantes son la consonante más é: «bé», «cé», «csé», pero «ef», «el», «esz» son distintas. El signo «sz» es una sola letra, y su nombre es «esz». Aquí hay un nombre completo deletreado: «Szabó: esz, á, bé, ó.» Las letras «j» y «ly» suenan igual, pero sus nombres son distintos: «jé» y «elipszilon». En un correo, el signo @ es «kukac» y el punto es «pont». Para pedir un deletreo, di «Hogy írják?» o «Betűzné, kérem?»"
+    "en": "In Hungarian we spell with letter names. A vowel is said the way it sounds: «a», «á», «e», «é», and so on up to «ű», so a long vowel has its own name. Most consonants are the consonant plus é: «bé», «cé», «csé», but «ef», «el», «esz» are different. The sign «sz» is one letter, and its name is «esz». Here is a whole name spelled: «Szabó: esz, a, bé, ó.» The letters «j» and «ly» sound the same, but their names differ: «jé» and «elipszilon». In an email, the @ sign is «kukac» and the dot is «pont». To ask for a spelling, say «Hogy írják?» or «Betűzné, kérem?»",
+    "es": "En húngaro se deletrea con los nombres de las letras. Una vocal se dice como suena: «a», «á», «e», «é», y así hasta «ű», así que la vocal larga tiene su propio nombre. La mayoría de las consonantes son la consonante más é: «bé», «cé», «csé», pero «ef», «el», «esz» son distintas. El signo «sz» es una sola letra, y su nombre es «esz». Aquí hay un nombre completo deletreado: «Szabó: esz, a, bé, ó.» Las letras «j» y «ly» suenan igual, pero sus nombres son distintos: «jé» y «elipszilon». En un correo, el signo @ es «kukac» y el punto es «pont». Para pedir un deletreo, di «Hogy írják?» o «Betűzné, kérem?»"
   },
   "glossary": [
     {
@@ -850,7 +850,7 @@
     },
     {
       "id": "betuzes-c02",
-      "sentence": "Szabó: ___, á, bé, ó.",
+      "sentence": "Szabó: ___, a, bé, ó.",
       "options": [
         "es",
         "zé",
@@ -942,11 +942,11 @@
     {
       "id": "betuzes-w01",
       "kind": "why",
-      "es": "Szabó: esz, á, bé, ó.",
+      "es": "Szabó: esz, a, bé, ó.",
       "target": "esz",
       "tr": {
-        "en": "Szabó: esz, á, bé, ó.",
-        "es": "Szabó: esz, á, bé, ó."
+        "en": "Szabó: esz, a, bé, ó.",
+        "es": "Szabó: esz, a, bé, ó."
       },
       "options": [
         {
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "betuzes-c13",
-      "sentence": "Szabó: esz, á, bé, ___ ó.",
+      "sentence": "Szabó: esz, a, bé, ___ ó.",
       "options": [
         "rövid",
         "hosszú",
