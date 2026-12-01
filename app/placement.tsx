@@ -176,6 +176,7 @@ export default function PlacementScreen() {
       C1: s.pcic.levelAdvanced,
     };
     const placed = placement.placed;
+    const lower = placement.levels[placement.levels.indexOf(placed) - 1];
     return shell(
       <ScrollView contentContainerStyle={styles.body}>
         <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
@@ -191,6 +192,7 @@ export default function PlacementScreen() {
           {known > 0 && <Text testID="placement-known" style={[styles.line, { color: colors.textMuted }]}>{s.placement.knownWords(known)}</Text>}
         </Card>
         <ExamButton testID="placement-start" label={s.placement.startAt(placed)} onPress={() => chooseLevel(placed)} />
+        {lower && <ExamButton testID="placement-lower" secondary label={s.placement.startLower(lower)} onPress={() => chooseLevel(lower)} />}
         <ExamButton testID="placement-choose" secondary label={s.placement.chooseOther} onPress={() => setChoosing(!choosing)} />
         {choosing &&
           placement.levels.map((level) => {

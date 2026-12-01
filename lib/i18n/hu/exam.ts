@@ -75,6 +75,7 @@ const hu: typeof en = {
     },
     knownWords: (n: number) => `${n} szó, amit már ismersz, nem jön vissza újként.`,
     startAt: (level: string) => `Kezdés itt: ${level}`,
+    startLower: (level: string) => `Túl nehéz? Kezdd ${level} szinten`,
     chooseOther: 'Másik szint választása',
     again: 'Újra kitöltöm',
     emptyBody: 'Még nincs elég anyag a szintfelméréshez.',
