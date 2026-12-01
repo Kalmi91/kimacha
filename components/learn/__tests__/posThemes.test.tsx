@@ -80,3 +80,23 @@ it('shows the word class on a Hungarian-deck card, but not on a Hungarian senten
   view.rerender(<PcicCardView {...huProps} currentItem={{ ...huItem, kind: 'sentence' }} />);
   expect(view.queryByTestId('learn-pos')).toBeNull();
 });
+
+it('tells a Hungarian learner that one answer is enough and which verb form is asked, but not on a person-form card or a sentence', () => {
+  const huItem = { id: 'h20015', es: 'poner', en: 'put', hu: 'tesz / rak', kind: 'phrase' as const, section: '', order: 1, pos: 'verb' as const };
+  const huProps = { ...props, target: 'hu' as const, sourceLang: 'en' as const, languagePair: 'en→hu' as const, answerText: 'tesz / rak', promptSource: 'put' };
+  const hint = () => view.getByTestId('learn-answer-hint').props.children;
+  const view = render(<PcicCardView {...huProps} currentItem={huItem} />);
+  expect(hint()).toBe(`${t().pcic.huOneAnswerEnough} ${t().pcic.huVerbDictForm}`);
+  view.rerender(<PcicCardView {...huProps} currentItem={huItem} grade={{ best: 'tesz', match: 'exact' }} />);
+  expect(hint()).toBe(`${t().pcic.huOneAnswerEnough} ${t().pcic.huVerbDictForm}`);
+  view.rerender(<PcicCardView {...huProps} answerText="olvas" currentItem={{ ...huItem, en: 'to read', hu: 'olvas' }} />);
+  expect(hint()).toBe(t().pcic.huVerbDictForm);
+  view.rerender(<PcicCardView {...huProps} answerText="megyek / én megyek" currentItem={{ ...huItem, en: 'I go', hu: 'megyek / én megyek' }} />);
+  expect(hint()).toBe(t().pcic.huOneAnswerEnough);
+  view.rerender(<PcicCardView {...huProps} answerText="anya" currentItem={{ ...huItem, en: 'mother', hu: 'anya', pos: 'noun' }} />);
+  expect(view.queryByTestId('learn-answer-hint')).toBeNull();
+  view.rerender(<PcicCardView {...huProps} currentItem={{ ...huItem, kind: 'sentence' }} />);
+  expect(view.queryByTestId('learn-answer-hint')).toBeNull();
+  view.rerender(<PcicCardView {...props} answerText="read / study" />);
+  expect(view.queryByTestId('learn-answer-hint')).toBeNull();
+});
