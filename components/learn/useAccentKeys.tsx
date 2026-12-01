@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { TextInput, TextInputProps } from 'react-native';
 import AccentKeys from '@/components/learn/AccentKeys';
 import { accentKeysFor, insertAtCaret } from '@/lib/accentKeys';
@@ -15,6 +15,8 @@ export function useAccentKeys(
   inputRef: React.RefObject<TextInput | null>, colors: ThemeColors, g: GrammarColors,
 ) {
   const caretRef = useRef<Caret | null>(null);
+  // a new card starts with "append at the end"
+  useEffect(() => { caretRef.current = null; }, [target]);
   const keys = graded ? [] : accentKeysFor(target);
   const onKey = (ch: string) => {
     const r = insertAtCaret(typedAnswer, caretRef.current, ch);

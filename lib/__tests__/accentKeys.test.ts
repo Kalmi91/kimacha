@@ -19,4 +19,11 @@ describe('insertAtCaret', () => {
   it('replaces a selected range', () => {
     expect(insertAtCaret('abcd', { start: 1, end: 3 }, 'ű')).toEqual({ text: 'aűd', caret: 2 });
   });
+  it('clamps a stale selection past the end', () => {
+    expect(insertAtCaret('', { start: 4, end: 4 }, 'á')).toEqual({ text: 'á', caret: 1 });
+    expect(insertAtCaret('ol', { start: 9, end: 9 }, 'á')).toEqual({ text: 'olá', caret: 3 });
+  });
+  it('clamps a reversed out-of-range selection', () => {
+    expect(insertAtCaret('ol', { start: 9, end: 1 }, 'á')).toEqual({ text: 'oá', caret: 2 });
+  });
 });

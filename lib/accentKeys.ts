@@ -16,7 +16,8 @@ export function insertAtCaret(
   selection: { start: number; end: number } | null,
   ch: string,
 ): { text: string; caret: number } {
-  const start = selection ? Math.min(selection.start, selection.end) : text.length;
-  const end = selection ? Math.max(selection.start, selection.end) : text.length;
+  const clamp = (n: number) => Math.min(Math.max(n, 0), text.length);
+  const start = selection ? clamp(Math.min(selection.start, selection.end)) : text.length;
+  const end = selection ? clamp(Math.max(selection.start, selection.end)) : text.length;
   return { text: text.slice(0, start) + ch + text.slice(end), caret: start + ch.length };
 }
