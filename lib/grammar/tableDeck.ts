@@ -136,6 +136,46 @@ export function tableCellsForLesson(lesson: GrammarTopicData | null | undefined,
   return cells;
 }
 
+/**
+ * The deck's cells: tableCellsForLesson, kept only where one of the cell's answer forms is asked by the lesson itself
+ * (askedForms). A lesson that would be left with fewer than 2 cells keeps all of them (never an empty deck).
+ */
+export function askedTableCellsForLesson(lesson: GrammarTopicData | null | undefined, learnedLang: string = 'es'): DeckCell[] {
+  const cells = tableCellsForLesson(lesson, learnedLang);
+  if (!lesson) return cells;
+  const asked = askedText(lesson);
+  const kept = cells.filter((c) => c.answer.split(' / ').some((form) => occursAsWord(asked, form)));
+  return kept.length < 2 ? cells : kept;
+}
+
+const normalizeAsked = (s: string): string => s.normalize('NFC').toLowerCase().trim();
+
+/** What the lesson itself asks outside the deck: glossary words, typed answers (+ accept), the correct option of a choice
+ *  item. Distractors, example sentences, order tiles and body text do not count. */
+export function askedForms(lesson: GrammarTopicData): Set<string> {
+  const out = new Set<string>();
+  const add = (v: unknown) => {
+    if (typeof v === 'string') out.add(normalizeAsked(v));
+  };
+  for (const g of lesson.glossary ?? []) add(g.word);
+  for (const it of lesson.items as unknown as { answer?: unknown; accept?: unknown; options?: unknown; correct?: unknown }[]) {
+    add(it.answer);
+    if (Array.isArray(it.accept)) it.accept.forEach(add);
+    if (typeof it.correct === 'number' && Array.isArray(it.options)) add(it.options[it.correct]);
+  }
+  return out;
+}
+
+const askedText = (lesson: GrammarTopicData): string => Array.from(askedForms(lesson)).join('\n');
+
+// whole-word match with Unicode letter boundaries ("dijo" is not inside "dijimos")
+function occursAsWord(text: string, form: string): boolean {
+  const f = normalizeAsked(form);
+  if (!f) return false;
+  const esc = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, 'u').test(text);
+}
+
 // The scheduler only looks at `id`, never at the card's content, so the same engine
 // also serves the word deck (wordCellsForLesson below) next to the table deck, without
 // being duplicated or typed per source array.
