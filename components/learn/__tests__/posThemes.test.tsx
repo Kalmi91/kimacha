@@ -73,7 +73,7 @@ it('does not infer an English class from the Spanish prompt or label a sentence 
 
 it('shows the word class on a Hungarian-deck card, but not on a Hungarian sentence', () => {
   const huItem = { id: 'h20015', es: 'poner', en: 'put', hu: 'tesz / rak', kind: 'phrase' as const, section: '', order: 1, pos: 'verb' as const };
-  const huProps = { ...props, target: 'hu' as const, sourceLang: 'en' as const, languagePair: 'en→hu', answerText: 'tesz / rak', promptSource: 'put' };
+  const huProps = { ...props, target: 'hu' as const, sourceLang: 'en' as const, languagePair: 'en→hu' as const, answerText: 'tesz / rak', promptSource: 'put' };
   const view = render(<PcicCardView {...huProps} currentItem={huItem} />);
   expect(view.getByTestId('learn-pos')).toBeTruthy();
   expect(view.getByText(t().pos.verb)).toBeTruthy();
