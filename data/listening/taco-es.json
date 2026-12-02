@@ -1,0 +1,21 @@
+{
+  "id": "es-taco",
+  "lang": "es",
+  "level": "A2",
+  "durationSec": 140,
+  "pairs": [],
+  "questions": [
+    { "id": "k1", "q": "¿Qué pregunta Lupita primero?", "options": ["Si todavía hay tacos al pastor", "Si hay agua de horchata", "Si hay tacos de suadero"], "answer": 0 },
+    { "id": "k2", "q": "¿Cuántos tacos de pastor pide Lupita al principio?", "options": ["Dos", "Cuatro", "Tres"], "answer": 2 },
+    { "id": "k3", "q": "¿Qué lleva un taco «con todo»?", "options": ["Cebolla, cilantro y piña", "Solo cebolla y salsa", "Queso y frijoles"], "answer": 0 },
+    { "id": "k4", "q": "¿Cuántos tacos de suadero pide Lupita?", "options": ["Uno", "Dos", "Tres"], "answer": 1 },
+    { "id": "k5", "q": "¿Cuánto cuesta un taco de suadero?", "options": ["Veinte pesos", "Veinticinco pesos", "Veintidós pesos"], "answer": 2 },
+    { "id": "k6", "q": "¿Dónde come Lupita?", "options": ["Ahí mismo, en la taquería", "En su casa", "En su carro"], "answer": 0 },
+    { "id": "k7", "q": "¿Qué salsa pica mucho?", "options": ["La verde", "La roja", "La de piña"], "answer": 1 },
+    { "id": "k8", "q": "¿Qué agua pide Lupita?", "options": ["De jamaica", "De limón", "De horchata"], "answer": 2 },
+    { "id": "k9", "q": "¿Cuánto cuesta el agua?", "options": ["Veinticinco pesos", "Veinte pesos", "Treinta pesos"], "answer": 0 },
+    { "id": "k10", "q": "¿En qué se cocina el pastor?", "options": ["En una olla", "En un trompo", "En el horno"], "answer": 1 },
+    { "id": "k11", "q": "¿Cuánto paga Lupita en total?", "options": ["Ciento veinticinco pesos", "Doscientos pesos", "Ciento cuarenta y nueve pesos"], "answer": 2 },
+    { "id": "k12", "q": "¿Cuánto cambio recibe Lupita?", "options": ["Cincuenta y un pesos", "Veinticinco pesos", "Cuarenta y cuatro pesos"], "answer": 0 }
+  ]
+}

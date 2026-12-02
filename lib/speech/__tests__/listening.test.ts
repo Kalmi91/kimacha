@@ -5,6 +5,8 @@ import {
   TAXI,
   LO,
   GUSTAR,
+  TACO,
+  HISTORIA_1,
   listenTitle,
   listenTeaser,
   answerQuiz,
@@ -51,7 +53,17 @@ describe('listening data', () => {
   });
 
   it('Spanish has the greetings, the taxi, the lo and the gustar, in that order', () => {
-    expect(listeningItems('es')).toEqual([GREETINGS, TAXI, LO, GUSTAR]);
+    expect(listeningItems('es')).toEqual([GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1]);
+    expect(TACO.id).toBe('es-taco');
+    expect(TACO.pairs).toHaveLength(0);
+    expect(TACO.questions).toHaveLength(12);
+    expect(runKeyFor(TACO)).toBe('speech-listen-run-es-taco');
+    expect(quizKeyFor(TACO)).toBe('speech-listen-quiz-es-taco');
+    expect(HISTORIA_1.id).toBe('es-historia-1');
+    expect(HISTORIA_1.pairs).toHaveLength(0);
+    expect(HISTORIA_1.questions).toHaveLength(12);
+    expect(runKeyFor(HISTORIA_1)).toBe('speech-listen-run-es-historia-1');
+    expect(quizKeyFor(HISTORIA_1)).toBe('speech-listen-quiz-es-historia-1');
     expect(GUSTAR.id).toBe('es-gustar');
     expect(GUSTAR.pairs).toHaveLength(0);
     expect(GUSTAR.questions).toHaveLength(8);
@@ -74,7 +86,7 @@ describe('listening data', () => {
   });
 
   it('title and teaser per item id', () => {
-    const sx = { greetTitle: 'g', taxiTitle: 't', loTitle: 'l', gustarTitle: 'gu', greetTeaser: 'gt', greetTeaserEn: 'ge', taxiTeaser: 'tt', loTeaser: 'lt', gustarTeaser: 'gut' };
+    const sx = { greetTitle: 'g', taxiTitle: 't', loTitle: 'l', gustarTitle: 'gu', greetTeaser: 'gt', greetTeaserEn: 'ge', taxiTeaser: 'tt', loTeaser: 'lt', gustarTeaser: 'gut', tacoTitle: 'ta', tacoTeaser: 'tat', historia1Title: 'hi', historia1Teaser: 'hit' };
     expect(listenTitle('es-greetings', sx)).toBe('g');
     expect(listenTitle('es-taxi', sx)).toBe('t');
     expect(listenTitle('es-lo', sx)).toBe('l');
@@ -84,10 +96,14 @@ describe('listening data', () => {
     expect(listenTeaser('es-taxi', 'es', sx)).toBe('tt');
     expect(listenTeaser('es-lo', 'es', sx)).toBe('lt');
     expect(listenTeaser('es-gustar', 'es', sx)).toBe('gut');
+    expect(listenTitle('es-taco', sx)).toBe('ta');
+    expect(listenTitle('es-historia-1', sx)).toBe('hi');
+    expect(listenTeaser('es-taco', 'es', sx)).toBe('tat');
+    expect(listenTeaser('es-historia-1', 'es', sx)).toBe('hit');
   });
 
   it('the questions of every item: unique ids, 3 distinct options, the answer in range', () => {
-    for (const item of [GREETINGS, GREETINGS_EN, TAXI, LO, GUSTAR]) {
+    for (const item of [GREETINGS, GREETINGS_EN, TAXI, LO, GUSTAR, TACO, HISTORIA_1]) {
       const qs = item.questions ?? [];
       expect(new Set(qs.map((q) => q.id)).size).toBe(qs.length);
       for (const q of qs) {

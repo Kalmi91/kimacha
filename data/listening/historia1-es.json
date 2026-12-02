@@ -1,0 +1,21 @@
+{
+  "id": "es-historia-1",
+  "lang": "es",
+  "level": "A2",
+  "durationSec": 237,
+  "pairs": [],
+  "questions": [
+    { "id": "h1", "q": "¿Dónde fundaron los mexicas Tenochtitlan?", "options": ["En una isla de un lago", "En una montaña", "En la costa del Golfo"], "answer": 0 },
+    { "id": "h2", "q": "¿Qué animal sobre un nopal debían buscar los mexicas?", "options": ["Un jaguar", "Un águila", "Una serpiente"], "answer": 1 },
+    { "id": "h3", "q": "¿Cuántos habitantes calculan los historiadores para la ciudad?", "options": ["Unos quinientos", "Decenas de miles", "Entre doscientos mil y cuatrocientos mil"], "answer": 2 },
+    { "id": "h4", "q": "¿Con cuántos hombres llegó Cortés?", "options": ["Unos quinientos", "Unos trece", "Decenas de miles"], "answer": 0 },
+    { "id": "h5", "q": "¿Qué lengua hablaba Aguilar con Malintzin?", "options": ["Náhuatl", "Maya", "Español"], "answer": 1 },
+    { "id": "h6", "q": "¿Qué lengua hablaba Malintzin con los mexicas?", "options": ["Maya", "Español", "Náhuatl"], "answer": 2 },
+    { "id": "h7", "q": "¿Quiénes fueron aliados de los españoles?", "options": ["Los tlaxcaltecas", "Los mexicas", "Los mayas"], "answer": 0 },
+    { "id": "h8", "q": "Según María, ¿qué es la historia de Quetzalcóatl?", "options": ["Una carta de Cortés", "Un mito inventado después de la conquista", "Una leyenda de Tlaxcala"], "answer": 1 },
+    { "id": "h9", "q": "¿Qué enfermedad llegó en mil quinientos veinte?", "options": ["Gripe", "Sarampión", "Viruela"], "answer": 2 },
+    { "id": "h10", "q": "¿Cuándo cayó la ciudad?", "options": ["En mil quinientos veintiuno", "En mil quinientos diecinueve", "En mil quinientos veinte"], "answer": 0 },
+    { "id": "h11", "q": "¿Quiénes encontraron la piedra de Coyolxauhqui?", "options": ["Unos historiadores", "Trabajadores de la compañía de electricidad", "Los españoles"], "answer": 1 },
+    { "id": "h12", "q": "¿Qué dicen los lingüistas sobre «ombligo de la luna»?", "options": ["Que es seguro", "Que viene del maya", "Que no están seguros"], "answer": 2 }
+  ]
+}
