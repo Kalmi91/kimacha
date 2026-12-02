@@ -159,6 +159,15 @@ export function withoutPersonPronoun(typed: string, person: string, opts: MatchO
   return pronouns.some((p) => strictAnswerMatch(words[0], p, opts)) ? words.slice(1).join(' ') : null;
 }
 
+/** The deck screen's verdict: the typed text matches the cell's answer on its own, or after the cell person's subject
+ *  pronoun ("yo llegué" for "llegué"); the pronoun is only taken off on a cell with both a verb and a person. */
+export function deckAnswerIsRight(typed: string, cell: { answer: string; verb?: string; person?: string }, opts: MatchOptions = {}): boolean {
+  if (typed.trim().length === 0) return false;
+  if (strictAnswerMatch(typed, cell.answer, opts)) return true;
+  const bare = cell.verb && cell.person ? withoutPersonPronoun(typed, cell.person, opts) : null;
+  return bare !== null && strictAnswerMatch(bare, cell.answer, opts);
+}
+
 const normalizeAsked = (s: string): string => s.normalize('NFC').toLowerCase().trim();
 
 /** What the lesson itself asks outside the deck: glossary words, typed answers (+ accept), the correct option of a choice
