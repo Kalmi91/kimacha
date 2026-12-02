@@ -1,0 +1,22 @@
+jest.mock('../appLog', () => ({ appLog: { exportText: () => 'Kimacha diagnostics\n' } }));
+jest.mock('../answerLog', () => ({ answerLog: { exportText: jest.fn() } }));
+jest.mock('../rejectedAnswerLog', () => ({ rejectedAnswerLog: { exportText: jest.fn() } }));
+jest.mock('expo-file-system', () => ({ File: jest.fn().mockImplementation(() => ({ uri: 'cache/log', create: jest.fn(), write: mockWrite })), Paths: { cache: 'cache' } }));
+jest.mock('expo-sharing', () => ({ shareAsync: jest.fn() }));
+import { answerLog } from '../answerLog';
+import { rejectedAnswerLog } from '../rejectedAnswerLog';
+import { exportAppLog } from '../exportAppLog';
+const mockWrite = jest.fn();
+const rejected = 'Rejected answers\n1970-01-01T00:00:00.000Z deck t:1 lang=es accents=1 typed="x" expected="y" codes=U+0078\n';
+it('adds the rejected section after the answer section only when it is not empty', async () => {
+  (answerLog.exportText as jest.Mock).mockReturnValue('Answer log\nrow\n');
+  (rejectedAnswerLog.exportText as jest.Mock).mockReturnValue('');
+  await exportAppLog();
+  expect(mockWrite).toHaveBeenLastCalledWith('Kimacha diagnostics\n\nAnswer log\nrow\n');
+  (rejectedAnswerLog.exportText as jest.Mock).mockReturnValue(rejected);
+  await exportAppLog();
+  expect(mockWrite).toHaveBeenLastCalledWith(`Kimacha diagnostics\n\nAnswer log\nrow\n\n${rejected}`);
+  (answerLog.exportText as jest.Mock).mockReturnValue('');
+  await exportAppLog();
+  expect(mockWrite).toHaveBeenLastCalledWith(`Kimacha diagnostics\n\n${rejected}`);
+});

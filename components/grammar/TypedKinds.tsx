@@ -19,6 +19,7 @@ import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { speechLang } from '@/lib/languages';
 import { fixedSentence } from '@/lib/grammar/fixedSentence';
 import type { BankItem, ClozeItem, ContentLang, FixItem, NounItem } from '@/lib/grammar/lessonTypes';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { clozeParts, filledCloze, filledSentence, gradeCloze, isBankAnswerRight, isFixAnswerRight, isNounAnswerRight } from '@/lib/grammar/typedKinds';
 import { hashString, shuffleArray } from '@/lib/shuffle';
 import { speak, stopSpeaking } from '@/lib/speech';
@@ -154,6 +155,7 @@ function TypedItem({
     if (result || typed.trim() === '') return;
     Keyboard.dismiss(); // the feedback (right answer, why) must not sit behind the keyboard
     const typedRight = isRight(typed);
+    if (!typedRight || forceWrong) rejectedAnswerLog.append({ at: Date.now(), where: typedRight ? `${prefix}+tap` : prefix, itemId, typed, expected: answer, lang: learnedLang, strictAccents });
     if (endOnMiss && !(typedRight && !forceWrong)) return onDone(false, undefined, typed);
     setResult({ correct: typedRight && !forceWrong, typedRight });
     onShown?.(typedRight && !forceWrong);
@@ -274,6 +276,9 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
     if (result || typed.some((x) => x.trim() === '')) return;
     Keyboard.dismiss();
     const graded = gradeCloze(item, typed, strictAccents);
+    graded.forEach((ok, i) => {
+      if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'cloze', itemId: `${item.id}#${i}`, typed: typed[i], expected: [item.answers[i], ...(item.accept?.[i] ?? [])].join(' | '), lang: learnedLang, strictAccents });
+    });
     if (endOnMiss && !graded.every(Boolean)) return onDone(false, undefined, filledCloze(item.text, typed));
     setResult(graded);
     onShown?.(graded.every(Boolean));
