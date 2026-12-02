@@ -25,7 +25,7 @@ import enA1 from '@/data/words/en/a1.json';
 import enA2 from '@/data/words/en/a2.json';
 import enB1 from '@/data/words/en/b1.json';
 
-interface DeckCell {
+export interface DeckCell {
   /** Stable within a lesson: `${tableId}::${person}::${verb}` (all lowercased). */
   id: string;
   /** The row's own label, e.g. "tú", "él/ella/usted". */
