@@ -339,3 +339,13 @@ describe('typedSentenceForWord', () => {
     expect(typedSentenceForWord('mi padre compró un carro', 'el carro')).toBe(true);
   });
 });
+
+describe('German card "bitte" (hu)', () => {
+  const card = (require('../../data/words/de/a1.json') as { id: number; hu: string }[]).find((w) => w.id === 306110)!;
+
+  it('accepts kérem and kérlek, not kérek', () => {
+    expect(gradePcicAnswer('kérlek', card.hu, false, 'hu').match).toBe('exact');
+    expect(gradePcicAnswer('kérem', card.hu, false, 'hu').match).toBe('exact');
+    expect(gradePcicAnswer('kérek', card.hu, false, 'hu').match).not.toBe('exact');
+  });
+});
