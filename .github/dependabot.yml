@@ -30,6 +30,9 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "@react-native/*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # 2.41.0 breaks the Android release build (codegen fails on ArrayBuffer); the PR CI does not run codegen.
+      - dependency-name: "@dr.pogodin/react-native-fs"
+        versions: [">=2.41.0"]
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:
