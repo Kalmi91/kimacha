@@ -39,6 +39,16 @@ Try a UI change in the web build (`npm run web`) or on a device too.
 - No AI attribution lines in commit messages or pull request text, such as a `Co-Authored-By` naming
   an AI or "Generated with". The commit hook and CI reject them in commit messages.
 
+## Frozen test files
+
+Files named `*.frozen.test.ts`, `*.frozen.test.tsx` and `*.frozen.jsonl` only grow. Add a case or a test, but
+never edit or delete an existing line, and never delete or rename the file. `npm run frozen:check` (part of
+`npm run gate`, and a step in CI) compares your branch with `main` and fails on any changed or removed line.
+
+A reported bug first becomes a new failing case in a frozen file, and only then gets fixed. If an old expectation
+really has to change, ask the maintainer. Only after his explicit yes, add the line
+`Frozen-change: <path of the file>` to the commit message and quote his approval in the pull request.
+
 ## Data rules
 
 The product rules are in [docs/NORTH-STAR.md](../docs/NORTH-STAR.md). The ones that decide most reviews:

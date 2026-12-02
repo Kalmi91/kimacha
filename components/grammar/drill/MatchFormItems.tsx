@@ -11,7 +11,7 @@ import SpeakButton from '@/components/SpeakButton';
 import { speechLang } from '@/lib/languages';
 import type { GrammarTopicData } from '@/lib/games/content';
 import { pickMatchDistractors } from '@/lib/grammar/matchDistractors';
-import { strictAnswerMatch } from '@/lib/answerMatch';
+import { isFormAnswerRight } from '@/lib/grammar/typedAnswer';
 import { bestOn } from '@/constants/Skins';
 import { hashString, shuffleNoFixedPoints } from '@/lib/shuffle';
 import { useDockedAction } from '@/components/learn/DockSlot';
@@ -307,16 +307,7 @@ export function FormDrillItem({
 
   const check = () => {
     Keyboard.dismiss();
-    const targets = [item.answer, ...(item.accept ?? [])];
-    // Hungarian: the word cards' rule (the accent switch decides; case and punctuation are always forgiven).
-    // German: the umlaut and the ß are the grammar point (Vater / Väter), so they are never dropped; the accent switch only
-    // decides whether the digraph spelling (Vaeter, Strasse) is taken for the real letters.
-    const ok =
-      learnedLang === 'hu'
-        ? targets.some((c) => strictAnswerMatch(value, c, { lang: 'hu', strictAccents }))
-        : learnedLang === 'de'
-          ? targets.some((c) => strictAnswerMatch(value, c, { lang: 'de', keepUmlauts: true, strictAccents }))
-          : targets.some((c) => strictAnswerMatch(value, c, { strictAccents: true }));
+    const ok = isFormAnswerRight(value, item, learnedLang, strictAccents);
     setCorrect(ok);
     setChecked(true);
     // the correct form is spoken after Check, after right and wrong answers alike, as on the

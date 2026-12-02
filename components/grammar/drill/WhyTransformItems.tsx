@@ -3,7 +3,7 @@ import { Keyboard, Pressable, TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { t } from '@/lib/i18n';
-import { strictAnswerMatch } from '@/lib/answerMatch';
+import { isTransformAnswerRight } from '@/lib/grammar/typedAnswer';
 import { answerInputProps } from '@/lib/inputProps';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { TENSE_EVERYDAY } from '@/lib/grammar/formTenseCue';
@@ -258,8 +258,7 @@ export function TransformDrillItem({
 
   const check = () => {
     Keyboard.dismiss();
-    const candidates = [item.answer, ...(item.accept ?? [])];
-    const ok = candidates.some((c) => strictAnswerMatch(input, c, { strictAccents }));
+    const ok = isTransformAnswerRight(input, item, strictAccents);
     setResult(ok ? 'ok' : 'bad');
     // the correct sentence is spoken, after right and wrong answers alike.
     speak(item.answer, speechLang(typeLang));
