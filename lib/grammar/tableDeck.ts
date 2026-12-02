@@ -25,7 +25,7 @@ import enA1 from '@/data/words/en/a1.json';
 import enA2 from '@/data/words/en/a2.json';
 import enB1 from '@/data/words/en/b1.json';
 
-interface DeckCell {
+export interface DeckCell {
   /** Stable within a lesson: `${tableId}::${person}::${verb}` (all lowercased). */
   id: string;
   /** The row's own label, e.g. "tú", "él/ella/usted". */
@@ -157,6 +157,15 @@ export function withoutPersonPronoun(typed: string, person: string, opts: MatchO
   if (pronouns.includes('nosotros')) pronouns.push('nosotras');
   if (pronouns.includes('vosotros')) pronouns.push('vosotras');
   return pronouns.some((p) => strictAnswerMatch(words[0], p, opts)) ? words.slice(1).join(' ') : null;
+}
+
+/** The deck screen's verdict: the typed text matches the cell's answer on its own, or after the cell person's subject
+ *  pronoun ("yo llegué" for "llegué"); the pronoun is only taken off on a cell with both a verb and a person. */
+export function deckAnswerIsRight(typed: string, cell: { answer: string; verb?: string; person?: string }, opts: MatchOptions = {}): boolean {
+  if (typed.trim().length === 0) return false;
+  if (strictAnswerMatch(typed, cell.answer, opts)) return true;
+  const bare = cell.verb && cell.person ? withoutPersonPronoun(typed, cell.person, opts) : null;
+  return bare !== null && strictAnswerMatch(bare, cell.answer, opts);
 }
 
 const normalizeAsked = (s: string): string => s.normalize('NFC').toLowerCase().trim();

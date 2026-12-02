@@ -18,7 +18,6 @@ import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
 import { countLearningToday } from '@/lib/learningDay';
 import type { Level } from '@/data/words';
-import { strictAnswerMatch } from '@/lib/answerMatch';
 import { speak } from '@/lib/speech';
 import { activeSourceFor, pairOf, type Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
@@ -34,7 +33,7 @@ import {
   resetDeckShuffled,
   askedTableCellsForLesson,
   wordCellsForLesson,
-  withoutPersonPronoun,
+  deckAnswerIsRight,
   type DeckState,
 } from '@/lib/grammar/tableDeck';
 import RoundHeader from '@/components/RoundHeader';
@@ -192,9 +191,7 @@ export default function TableDeckScreen() {
 
   const handleCheck = () => {
     if (!current) return;
-    const matchOpts = { strictAccents, lang: learnedLang };
-    const bare = current.verb && current.person ? withoutPersonPronoun(typed, current.person, matchOpts) : null;
-    const correct = typed.trim().length > 0 && (strictAnswerMatch(typed, current.answer, matchOpts) || (bare !== null && strictAnswerMatch(bare, current.answer, matchOpts)));
+    const correct = deckAnswerIsRight(typed, current, { strictAccents, lang: learnedLang });
     setChecked({ correct });
     setEarned(0);
     if (correct) awardXpThen('grammar', `deck:${current.id}`, setEarned);
