@@ -84,6 +84,9 @@ export interface DB {
   // other per-pair setting/state in this interface.
   getGameProgress(gameId: string): Promise<{ itemId: string; state: string; data: unknown }[]>;
   setGameProgress(gameId: string, itemId: string, state: string, data?: unknown): Promise<void>;
+  // The same rows under an explicit pair key (a deck that ignores the learning direction).
+  getGameProgressFor(pair: string, gameId: string): Promise<{ itemId: string; state: string; data: unknown }[]>;
+  setGameProgressFor(pair: string, gameId: string, itemId: string, state: string, data?: unknown): Promise<void>;
   // the complete progress of a game/course (e.g. grammar) for the active pair.
   resetGameProgress(gameId: string): Promise<void>;
   // the level exam result per level (passed or not, best score),

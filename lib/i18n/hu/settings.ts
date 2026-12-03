@@ -203,6 +203,20 @@ const hu: typeof en = {
     errorTitle: 'Nem sikerült elküldeni. Próbáld újra.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  biology: {
+    switchLabel: 'Biología',
+    switchHint: 'Ökológia szópakli, magyar és spanyol. Csak a telefonon.',
+    row: (n: string) => `Biología: 1.1 Ecología (${n})`,
+    title: 'Biología 1.1',
+    pick: 'Válaszd ki a magyar jelentést',
+    step: (n: string) => `${n}. lépés / 3`,
+    review: 'Ismétlés',
+    right: 'Helyes!',
+    wrong: (a: string) => `Nem egészen. Helyes válasz: ${a}`,
+    example: 'Példa',
+    allDone: 'A kör véget ért. Az ismétlések esedékességkor jönnek vissza.',
+    back: 'Vissza a Beállításokhoz',
+  },
   missedWords: {
     title: 'Hibás szavak gyakorlása',
     row: 'Hibás szavak gyakorlása (béta)',

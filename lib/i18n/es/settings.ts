@@ -203,6 +203,20 @@ const es: typeof en = {
     errorTitle: 'No se pudo enviar. Inténtalo de nuevo.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  biology: {
+    switchLabel: 'Biología',
+    switchHint: 'Mazo de palabras de ecología, húngaro y español. Solo en el móvil.',
+    row: (n: string) => `Biología: 1.1 Ecología (${n})`,
+    title: 'Biología 1.1',
+    pick: 'Elige el significado en húngaro',
+    step: (n: string) => `Paso ${n}/3`,
+    review: 'Repaso',
+    right: '¡Correcto!',
+    wrong: (a: string) => `No exactamente. Respuesta correcta: ${a}`,
+    example: 'Ejemplo',
+    allDone: 'Ronda terminada. Los repasos vuelven cuando toquen.',
+    back: 'Volver a Ajustes',
+  },
   missedWords: {
     title: 'Practicar palabras falladas',
     row: 'Practicar palabras falladas (beta)',

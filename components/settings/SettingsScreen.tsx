@@ -23,6 +23,8 @@ import { articleOptionsFor } from '@/lib/articlePicker';
 import { requestCloudSignIn, useIsCloudGuest } from '@/lib/cloud/guest';
 import { useSettingsScreen } from '@/lib/settings/useSettingsScreen';
 import { loadMissedWords } from '@/lib/missedWords';
+import { useBiologySwitch } from '@/lib/biology/useBiologySwitch';
+import { BIOLOGY_WORD_COUNT } from '@/lib/biology/count';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
@@ -91,6 +93,8 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
   useEffect(() => {
     if (section === 'learning') void loadMissedWords(pairOf(getPcicTarget())).then((w) => setMissedCount(w.length));
   }, [section]);
+  // Kálmán's Biología deck: a phone-only switch (default off); the deck row appears while it is on.
+  const biology = useBiologySwitch(section === 'learning');
   // the direction sheet lists all 12 pairs: its rows scroll inside a list that leaves room for the title on a small phone.
   const sheetListMax = useWindowDimensions().height * 0.6;
   // web guest (no cloud account yet): the sign-in row below
@@ -220,6 +224,24 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
         </View>
         <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
       </Row>
+
+      {biology.available && (
+        <Row>
+          <View style={styles.difficultyLabelBox}>
+            <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.biology.switchLabel}</Text>
+            <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.biology.switchHint}</Text>
+          </View>
+          <BrutalSwitch testID="settings-biology" accessibilityLabel={s.biology.switchLabel} value={biology.enabled} onValueChange={biology.toggle} />
+        </Row>
+      )}
+      {biology.enabled && (
+        <Row onPress={() => router.push('/biology')}>
+          <View testID="settings-biology-deck" style={styles.difficultyLabelBox}>
+            <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.biology.row(String(BIOLOGY_WORD_COUNT))}</Text>
+          </View>
+          <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
+        </Row>
+      )}
 
       {/* the "weekly goal reached" card is gone (felesleges);
           the reached state stays as the green tag on the goal row below. */}

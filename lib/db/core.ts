@@ -356,6 +356,18 @@ export class DbCore implements DB {
     await this.store.writeGameProgress(await this.ready(), gameId, itemId, state, data);
   }
 
+  // The same rows under an explicit pair key, for a deck that does not follow the learning direction
+  // (lib/biology: always Hungarian and Spanish).
+  async getGameProgressFor(pair: string, gameId: string) {
+    await this.ready();
+    return this.store.readGameProgress(pair, gameId);
+  }
+
+  async setGameProgressFor(pair: string, gameId: string, itemId: string, state: string, data?: unknown) {
+    await this.ready();
+    await this.store.writeGameProgress(pair, gameId, itemId, state, data);
+  }
+
   async resetGameProgress(gameId: string) {
     await this.store.deleteGameProgress(await this.ready(), gameId);
   }

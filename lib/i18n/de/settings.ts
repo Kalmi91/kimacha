@@ -197,6 +197,20 @@ const de: typeof en = {
     errorTitle: 'Senden fehlgeschlagen. Bitte versuche es noch einmal.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  biology: {
+    switchLabel: 'Biología',
+    switchHint: 'Ökologie-Wortschatz, Ungarisch und Spanisch. Nur auf dem Handy.',
+    row: (n: string) => `Biología: 1.1 Ecología (${n})`,
+    title: 'Biología 1.1',
+    pick: 'Wähle die ungarische Bedeutung',
+    step: (n: string) => `Schritt ${n}/3`,
+    review: 'Wiederholung',
+    right: 'Richtig!',
+    wrong: (a: string) => `Nicht ganz. Richtige Antwort: ${a}`,
+    example: 'Beispiel',
+    allDone: 'Runde fertig. Wiederholungen kommen, wenn sie fällig sind.',
+    back: 'Zurück zu den Einstellungen',
+  },
   missedWords: {
     title: 'Falsche Wörter üben',
     row: 'Falsche Wörter üben (Beta)',

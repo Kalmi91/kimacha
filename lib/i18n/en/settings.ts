@@ -208,6 +208,20 @@ export default {
     errorTitle: 'Could not send. Please try again.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  biology: {
+    switchLabel: 'Biología',
+    switchHint: 'Ecology word deck, Hungarian and Spanish. Phone only.',
+    row: (n: string) => `Biología: 1.1 Ecología (${n})`,
+    title: 'Biología 1.1',
+    pick: 'Pick the Hungarian meaning',
+    step: (n: string) => `Step ${n}/3`,
+    review: 'Review',
+    right: 'Right!',
+    wrong: (a: string) => `Not quite. Correct answer: ${a}`,
+    example: 'Example',
+    allDone: 'Round done. Reviews come back when they are due.',
+    back: 'Back to Settings',
+  },
   missedWords: {
     title: 'Practice missed words',
     row: 'Practice missed words (beta)',
