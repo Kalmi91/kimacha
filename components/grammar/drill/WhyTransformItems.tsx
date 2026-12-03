@@ -4,6 +4,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { t } from '@/lib/i18n';
 import { isTransformAnswerRight } from '@/lib/grammar/typedAnswer';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { answerInputProps } from '@/lib/inputProps';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { TENSE_EVERYDAY } from '@/lib/grammar/formTenseCue';
@@ -259,6 +260,7 @@ export function TransformDrillItem({
   const check = () => {
     Keyboard.dismiss();
     const ok = isTransformAnswerRight(input, item, strictAccents);
+    if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'transform', itemId: item.id, typed: input, expected: [item.answer, ...(item.accept ?? [])].join(' | '), lang: learnedLang ?? '', strictAccents });
     setResult(ok ? 'ok' : 'bad');
     // the correct sentence is spoken, after right and wrong answers alike.
     speak(item.answer, speechLang(typeLang));

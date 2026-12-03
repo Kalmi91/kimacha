@@ -18,6 +18,7 @@ import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
 import { countLearningToday } from '@/lib/learningDay';
 import type { Level } from '@/data/words';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { speak } from '@/lib/speech';
 import { activeSourceFor, pairOf, type Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
@@ -192,6 +193,7 @@ export default function TableDeckScreen() {
   const handleCheck = () => {
     if (!current) return;
     const correct = deckAnswerIsRight(typed, current, { strictAccents, lang: learnedLang });
+    if (!correct) rejectedAnswerLog.append({ at: Date.now(), where: 'deck', itemId: `${topicId}:${current.id}`, typed, expected: current.answer, lang: learnedLang, strictAccents });
     setChecked({ correct });
     setEarned(0);
     if (correct) awardXpThen('grammar', `deck:${current.id}`, setEarned);

@@ -12,6 +12,7 @@ import { speechLang } from '@/lib/languages';
 import type { GrammarTopicData } from '@/lib/games/content';
 import { pickMatchDistractors } from '@/lib/grammar/matchDistractors';
 import { isFormAnswerRight } from '@/lib/grammar/typedAnswer';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { bestOn } from '@/constants/Skins';
 import { hashString, shuffleNoFixedPoints } from '@/lib/shuffle';
 import { useDockedAction } from '@/components/learn/DockSlot';
@@ -308,6 +309,8 @@ export function FormDrillItem({
   const check = () => {
     Keyboard.dismiss();
     const ok = isFormAnswerRight(value, item, learnedLang, strictAccents);
+    // the log carries the strictness isFormAnswerRight really applied: outside Hungarian and German the accent is always required
+    if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'form', itemId: item.id, typed: value, expected: [item.answer, ...(item.accept ?? [])].join(' | '), lang: learnedLang, strictAccents: learnedLang === 'hu' || learnedLang === 'de' ? strictAccents : true });
     setCorrect(ok);
     setChecked(true);
     // the correct form is spoken after Check, after right and wrong answers alike, as on the

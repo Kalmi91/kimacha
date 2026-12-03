@@ -24,6 +24,7 @@ import { useSessionProgress } from '@/lib/useSessionProgress';
 import { countLearningToday } from '@/lib/learningDay';
 import { awardXpThen } from '@/lib/xpAward';
 import { strictAnswerMatch } from '@/lib/answerMatch';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { answerInputProps } from '@/lib/inputProps';
 import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -93,6 +94,7 @@ export default function FormCheckScreen() {
     if (!current || state.result || checkedKey.current === key) return;
     checkedKey.current = key;
     const correct = typed.trim().length > 0 && strictAnswerMatch(typed, current.answer, { strictAccents, lang: learnedLang });
+    if (!correct) rejectedAnswerLog.append({ at: Date.now(), where: 'form-check', itemId: `${topicId}:${current.id}`, typed, expected: current.answer, lang: learnedLang, strictAccents });
     save({ ...state, result: { id: current.id, typed, correct } });
     if (correct) awardXpThen('grammar', `formcheck:${current.id}`, () => {});
     void countLearningToday();

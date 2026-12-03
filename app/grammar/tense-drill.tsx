@@ -13,6 +13,7 @@ import { themedInputStyle, themedEdgeStyle, BackButton, ActionButton, Badge } fr
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { countLearningToday } from '@/lib/learningDay';
 import { charDiff } from '@/lib/charDiff';
@@ -122,6 +123,7 @@ export default function TenseDrillScreen() {
   const handleCheck = () => {
     if (!current) return;
     const correct = gradeTense(typed, current, { strictAccents });
+    if (!correct) rejectedAnswerLog.append({ at: Date.now(), where: 'tense-drill', itemId: current.id, typed, expected: current.answer, lang: 'de', strictAccents });
     setChecked({ correct });
     setEarned(0);
     if (!correct) setMisses((m) => [...m, { prompt: `${current.personLabel} · ${current.infinitive}`, given: typed.trim() || null, correct: current.answer }]);

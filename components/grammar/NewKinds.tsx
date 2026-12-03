@@ -24,6 +24,7 @@ import { fixedSentence } from '@/lib/grammar/fixedSentence';
 import { orderDistractors } from '@/lib/grammar/orderTiles';
 import type { BankItem, ClozeItem, ContentLang, DictationItem, FixItem, NounItem, OrderItem, SpotItem, WriteItem } from '@/lib/grammar/lessonTypes';
 import { isWriteAnswerRight } from '@/lib/grammar/writeAnswer';
+import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { BankDrillItem, ClozeDrillItem, FixDrillItem, NounDrillItem } from './TypedKinds';
 
 // three new task kinds, FOR NOW only in the
@@ -212,6 +213,7 @@ export function DictationDrillItem({
     // Lenient check (punctuation, sentence without a pronoun, accent setting), as on the sentence card.
     const grade = gradeSentenceAnswer(typed, item.es, strictAccents, learnedLang);
     const ok = suggestedGrade(grade) === 'good';
+    if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'dictation', itemId: item.id, typed, expected: item.es, lang: learnedLang, strictAccents });
     setResult({ correct: ok });
     speak(item.es, locale); // the right sentence is also spoken after the answer
   };
@@ -310,7 +312,9 @@ export function WriteDrillItem({
   const check = () => {
     if (result || typed.trim() === '') return;
     Keyboard.dismiss();
-    setResult({ correct: isWriteAnswerRight(typed, item, strictAccents) });
+    const ok = isWriteAnswerRight(typed, item, strictAccents);
+    if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'write', itemId: item.id, typed, expected: [item.es, ...(item.accept ?? [])].join(' | '), lang: learnedLang, strictAccents });
+    setResult({ correct: ok });
     speak(item.es, locale);
   };
 

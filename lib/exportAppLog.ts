@@ -3,13 +3,15 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { appLog } from './appLog';
 import { answerLog } from './answerLog';
+import { rejectedAnswerLog } from './rejectedAnswerLog';
 import { t } from './i18n';
 
 export async function exportAppLog(): Promise<void> {
   const s = t().settings.diagnostics;
   try {
     const answers = answerLog.exportText();
-    const text = appLog.exportText() + (answers ? `\n${answers}` : '');
+    const rejected = rejectedAnswerLog.exportText();
+    const text = appLog.exportText() + (answers ? `\n${answers}` : '') + (rejected ? `\n${rejected}` : '');
     const name = 'kimacha-diagnostics.txt';
     if (Platform.OS === 'web') {
       const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
