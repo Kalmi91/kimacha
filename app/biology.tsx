@@ -31,7 +31,7 @@ import ScreenFeedback from '@/lib/screenFeedback';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import type { Level } from '@/data/words';
 import { buildRound, answerHead } from '@/lib/biology/ladder';
-import { hungarianAnswer, matchHungarian, matchSpanish } from '@/lib/biology/match';
+import { correctAnswerText, matchHungarian, matchSpanish } from '@/lib/biology/match';
 import { buildOptions } from '@/lib/biology/options';
 import { applyBiologyEffect, loadBiologyProgress } from '@/lib/biology/storage';
 import type { BioOption, BioProgress, BioQueueItem, BioWord } from '@/lib/biology/types';
@@ -178,7 +178,7 @@ function BiologyDeckScreen() {
   const chip = head.review ? s.biology.review : s.biology.step(String(step));
   // rungs 1 and 2 show the Spanish word, rung 3 and the reviews show the Hungarian
   const promptText = step === 3 ? word.hu : word.es;
-  const correctText = step === 2 ? hungarianAnswer(word) : word.es;
+  const correctText = correctAnswerText(word, step);
   const answered = checked !== null;
 
   return (

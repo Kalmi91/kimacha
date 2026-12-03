@@ -12,10 +12,11 @@ import { getDb } from '@/lib/database';
 import { makeFlush } from '@/test-utils/flush';
 import words from '@/data/biologia/ecologia-1-1.json';
 import { hungarianAnswer, splitMeanings } from '@/lib/biology/match';
+import type { BioWord } from '@/lib/biology/types';
 import BiologyDeck from '../biology';
 const flush = makeFlush(8);
 
-const first = words[0];
+const first = words[0] as BioWord;
 
 it('a wrong step-1 answer shows the Hungarian meaning, not the Spanish word', async () => {
   await getDb().setOnboarding('en', 'es');
