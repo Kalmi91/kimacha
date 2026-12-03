@@ -1,0 +1,21 @@
+{
+  "id": "es-historia-2",
+  "lang": "es",
+  "level": "A2",
+  "durationSec": 204,
+  "pairs": [],
+  "questions": [
+    { "id": "i1", "q": "¿En qué año ocuparon los franceses España?", "options": ["En mil ochocientos ocho", "En mil ochocientos diez", "En mil ochocientos veintiuno"], "answer": 0 },
+    { "id": "i2", "q": "¿Quién fue puesto como rey por Napoleón?", "options": ["Hidalgo", "Su hermano José", "Su hijo"], "answer": 1 },
+    { "id": "i3", "q": "¿En qué pueblo dio Hidalgo el Grito?", "options": ["Chilpancingo", "Chihuahua", "Dolores"], "answer": 2 },
+    { "id": "i4", "q": "¿Qué usó Josefa Ortiz para avisar?", "options": ["Un zapato", "Una carta", "Una campana"], "answer": 0 },
+    { "id": "i5", "q": "¿Qué imagen llevaban los insurgentes en su bandera?", "options": ["Un águila", "La Virgen de Guadalupe", "Un nopal"], "answer": 1 },
+    { "id": "i6", "q": "¿Dónde fusilaron a Hidalgo?", "options": ["En Dolores", "En Chilpancingo", "En Chihuahua"], "answer": 2 },
+    { "id": "i7", "q": "¿Qué presentó Morelos en mil ochocientos trece?", "options": ["Los Sentimientos de la Nación", "El Plan de Iguala", "Los Tratados de Córdoba"], "answer": 0 },
+    { "id": "i8", "q": "¿Cuáles son las tres garantías del Plan de Iguala?", "options": ["Tierra, libertad y paz", "Religión, independencia y unión", "Ley, trabajo y pan"], "answer": 1 },
+    { "id": "i9", "q": "¿Cuándo firmaron los Tratados de Córdoba?", "options": ["El dieciséis de septiembre", "El veintisiete de septiembre", "El veinticuatro de agosto"], "answer": 2 },
+    { "id": "i10", "q": "¿Cuándo entró el Ejército Trigarante a la Ciudad de México?", "options": ["El veintisiete de septiembre", "El veinticuatro de agosto", "El quince de septiembre"], "answer": 0 },
+    { "id": "i11", "q": "¿En qué año aceptó España la independencia?", "options": ["En mil ochocientos veintiuno", "En mil ochocientos treinta y seis", "En mil ochocientos veinticuatro"], "answer": 1 },
+    { "id": "i12", "q": "¿Quién firmó en mil ochocientos veintinueve un decreto contra la esclavitud?", "options": ["Miguel Hidalgo", "Agustín de Iturbide", "Vicente Guerrero"], "answer": 2 }
+  ]
+}

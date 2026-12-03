@@ -94,6 +94,16 @@ afterEach(() => {
 });
 
 describe('Speak tab: greetings listening', () => {
+  it('Spanish also shows the history 2-5 cards', async () => {
+    const view = await mount();
+    const titles = [sx.historia2Title, sx.historia3Title, sx.historia4Title, sx.historia5Title];
+    for (const n of [2, 3, 4, 5]) {
+      expect(view.getByText(titles[n - 2])).toBeTruthy();
+      expect(view.getByTestId(`speech-listen-card-es-historia-${n}`)).toBeTruthy();
+    }
+    view.unmount();
+  });
+
   it('Spanish shows two cards, English one, other targets none', async () => {
     const view = await mount();
     expect(view.getByText(sx.greetTitle)).toBeTruthy();
