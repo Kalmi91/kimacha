@@ -7,6 +7,9 @@ import { getDb } from '@/lib/database';
 import { addDays, sm2Review, type Sm2Card } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
+import { recordWordAnswer } from '@/lib/missedWords';
+import { pairOf } from '@/lib/languagePair';
+import { getPcicTarget } from '@/data/pcic';
 
 export type PracticeResult = 'correct' | 'wrongTyped' | 'wrongOther';
 export type SrsMove = 'forward' | 'back' | 'none';
@@ -60,5 +63,11 @@ export async function recordPracticeResult(
   const srsDay = await loadSrsDay(db, today);
   const moved = outcome.srs === 'forward' && card.due <= srsDay ? sm2Review(card, 'good', srsDay, today) : outcome.srs === 'back' ? sm2StepBack(card, srsDay, today) : card;
   await db.upsertPcicCard({ ...moved, halfSteps: outcome.halfSteps, wrongStreak: outcome.wrongStreak });
+  // Missed-words drill: a right typed answer or a wrong typed one counts, anything else does not.
+  try {
+    if (result !== 'wrongOther') await recordWordAnswer(cardId, result === 'correct', pairOf(getPcicTarget()));
+  } catch (e) {
+    console.warn('missedWords: practice hook failed', e);
+  }
   return outcome;
 }

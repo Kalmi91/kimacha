@@ -1,0 +1,122 @@
+// "Practice missed words (beta)": the words the learner got wrong, with a miss counter and a streak.
+// Stored in game_progress (per active pair, already in the backup): gameId 'missed-words', itemId = the PCIC item id,
+// state 'active' | 'cleared' | 'none', data { misses, streak }. Built from the past too (seedFromHistory, once per pair).
+import { getDb } from '@/lib/database';
+import { answerLog, type AnswerLogEntry } from '@/lib/answerLog';
+import { findPcicItem, type PcicItem } from '@/data/pcic';
+import type { Sm2Card } from '@/lib/sm2';
+
+export const MISSED_GAME_ID = 'missed-words';
+export const CLEAR_STREAK = 5;
+export const MISSED_ROUND_SIZE = 20;
+const SEED_MARKER = '__seeded';
+
+export interface MissedEntry { misses: number; streak: number }
+export interface MissedRow extends MissedEntry { state: 'active' | 'cleared' | 'none' }
+export interface MissedWord { item: PcicItem; misses: number; streak: number }
+
+// Pure: the next row after one answer, or null when nothing is to be stored (a never-missed word is not tracked).
+export function applyAnswer(prev: MissedEntry | null, knew: boolean): MissedRow | null {
+  if (!knew) return { misses: (prev?.misses ?? 0) + 1, streak: 0, state: 'active' };
+  if (!prev || prev.misses <= 0) return null;
+  const streak = prev.streak + 1;
+  return { misses: prev.misses, streak, state: streak >= CLEAR_STREAK ? 'cleared' : 'active' };
+}
+
+// Pure: the rows the past answers imply. misses = max(card lapses, wrong log entries), streak = right answers after the last wrong one.
+export function seedFromHistory(cards: Sm2Card[], log: AnswerLogEntry[], isWord: (id: string) => boolean): Map<string, MissedRow> {
+  const lapses = new Map(cards.map((c) => [c.itemId, c.lapses]));
+  const wrong = new Map<string, number>();
+  const streak = new Map<string, number>();
+  for (const e of log) {
+    if (!isWord(e.itemId)) continue;
+    if (e.knew) streak.set(e.itemId, (streak.get(e.itemId) ?? 0) + 1);
+    else { wrong.set(e.itemId, (wrong.get(e.itemId) ?? 0) + 1); streak.set(e.itemId, 0); }
+  }
+  const rows = new Map<string, MissedRow>();
+  for (const id of new Set([...lapses.keys(), ...wrong.keys()])) {
+    if (!isWord(id)) continue;
+    const misses = Math.max(lapses.get(id) ?? 0, wrong.get(id) ?? 0);
+    if (misses <= 0) continue;
+    const s = streak.get(id) ?? 0;
+    rows.set(id, { misses, streak: s, state: s >= CLEAR_STREAK ? 'cleared' : 'active' });
+  }
+  return rows;
+}
+
+const isWordId = (id: string): boolean => {
+  const kind = findPcicItem(id)?.kind;
+  return kind === 'word' || kind === 'phrase';
+};
+
+const seeded = new Set<string>();
+/** For tests: forget which pairs were seeded. */
+export function resetMissedSeedCache(): void { seeded.clear(); }
+
+const asEntry = (data: unknown): MissedEntry => {
+  const d = (data ?? {}) as Partial<MissedEntry>;
+  return { misses: Number(d.misses) || 0, streak: Number(d.streak) || 0 };
+};
+
+async function readRows(): Promise<Map<string, MissedRow>> {
+  const rows = await getDb().getGameProgress(MISSED_GAME_ID);
+  return new Map(rows.map((r) => [r.itemId, { ...asEntry(r.data), state: r.state as MissedRow['state'] }]));
+}
+
+const writeRow = (itemId: string, row: MissedRow) =>
+  getDb().setGameProgress(MISSED_GAME_ID, itemId, row.state, { misses: row.misses, streak: row.streak });
+
+// Once per pair; never overwrites a row that already exists. Best effort: it never throws.
+export async function ensureSeeded(pair: string): Promise<void> {
+  if (seeded.has(pair)) return;
+  try {
+    const existing = await readRows();
+    if (!existing.has(SEED_MARKER)) {
+      const rows = seedFromHistory(await getDb().getPcicCards(), answerLog.recent(pair), isWordId);
+      for (const [id, row] of rows) if (!existing.has(id)) await writeRow(id, row);
+      await getDb().setGameProgress(MISSED_GAME_ID, SEED_MARKER, 'done');
+    }
+    seeded.add(pair);
+  } catch (e) {
+    console.warn('missedWords: seeding failed', e);
+  }
+}
+
+// Records one answer to a word; returns the previous row (null: none) so an undo can restore it. Never throws.
+export async function recordWordAnswer(itemId: string, knew: boolean, pair: string): Promise<MissedRow | null> {
+  try {
+    if (!isWordId(itemId)) return null;
+    await ensureSeeded(pair);
+    const prev = (await readRows()).get(itemId) ?? null;
+    const next = applyAnswer(prev, knew);
+    if (next) await writeRow(itemId, next);
+    return prev;
+  } catch (e) {
+    console.warn('missedWords: record failed', e);
+    return null;
+  }
+}
+
+export async function restoreWordEntry(itemId: string, prev: MissedRow | null): Promise<void> {
+  try {
+    await writeRow(itemId, prev ?? { misses: 0, streak: 0, state: 'none' });
+  } catch (e) {
+    console.warn('missedWords: restore failed', e);
+  }
+}
+
+// The active words of the current deck, most missed first.
+export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
+  await ensureSeeded(pair);
+  const out: MissedWord[] = [];
+  try {
+    for (const [id, row] of await readRows()) {
+      if (row.state !== 'active' || row.misses <= 0) continue;
+      const item = findPcicItem(id);
+      if (item && (item.kind === 'word' || item.kind === 'phrase')) out.push({ item, misses: row.misses, streak: row.streak });
+    }
+  } catch (e) {
+    console.warn('missedWords: load failed', e);
+  }
+  return out.sort((a, b) => b.misses - a.misses || (a.item.id < b.item.id ? -1 : a.item.id > b.item.id ? 1 : 0));
+}

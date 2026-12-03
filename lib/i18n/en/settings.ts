@@ -207,4 +207,20 @@ export default {
     thanks: 'Thank you!',
     errorTitle: 'Could not send. Please try again.',
   },
+  // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  missedWords: {
+    title: 'Practice missed words',
+    row: 'Practice missed words (beta)',
+    rowCount: (n: string) => `${n} to practice`,
+    headerCount: (n: string) => `${n} missed words`,
+    missed: (n: string) => `Missed ${n}×`,
+    streak: (n: string, g: string) => `Right in a row: ${n}/${g}`,
+    placeholder: 'Type the answer',
+    right: 'Right!',
+    wrong: (a: string) => `Not quite. Correct answer: ${a}`,
+    cleared: 'Cleared! This word is out of the list.',
+    empty: 'No missed words. Nothing to practice here.',
+    roundDone: 'Round done.',
+    again: 'Another round',
+  },
 };

@@ -276,7 +276,7 @@ const OWNERS: Record<string, string[]> = {
   'no-autofocus': [],
   'progress-bar-height': ['components/grammar/Themed.tsx'],
   'speak-glyph': ['components/SpeakButton.tsx'],
-  'answer-input': [],
+  'answer-input': ['components/learn/AnswerInput.tsx'],
 };
 
 // How to fix it (one line, shown in the failure message).
@@ -288,7 +288,7 @@ const HINTS: Record<string, string> = {
   'no-autofocus': 'remove autoFocus (focus through useFocusOnNewCard)',
   'progress-bar-height': 'drop the height prop: the shared ProgressBar height (components/grammar/Themed.tsx) applies',
   'speak-glyph': 'use the shared SpeakButton (components/SpeakButton.tsx)',
-  'answer-input': 'no shared answer input exists yet: do not add a new own TextInput',
+  'answer-input': 'use the shared components/learn/AnswerInput instead of your own TextInput',
 };
 
 const RULES = Object.keys(DETECTORS).sort();

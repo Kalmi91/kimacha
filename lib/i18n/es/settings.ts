@@ -202,6 +202,22 @@ const es: typeof en = {
     thanks: '¡Gracias!',
     errorTitle: 'No se pudo enviar. Inténtalo de nuevo.',
   },
+  // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  missedWords: {
+    title: 'Practicar palabras falladas',
+    row: 'Practicar palabras falladas (beta)',
+    rowCount: (n: string) => `${n} por practicar`,
+    headerCount: (n: string) => `${n} palabras falladas`,
+    missed: (n: string) => `Fallada ${n}×`,
+    streak: (n: string, g: string) => `Seguidas correctas: ${n}/${g}`,
+    placeholder: 'Escribe la respuesta',
+    right: '¡Correcto!',
+    wrong: (a: string) => `No del todo. Respuesta correcta: ${a}`,
+    cleared: '¡Superada! Esta palabra sale de la lista.',
+    empty: 'No hay palabras falladas. Nada que practicar aquí.',
+    roundDone: 'Ronda terminada.',
+    again: 'Otra ronda',
+  },
 };
 
 export default es;
