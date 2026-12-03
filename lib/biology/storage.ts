@@ -9,15 +9,17 @@ import type { BioEffect } from './ladder';
 import type { BioProgress, BioStep } from './types';
 
 export const BIOLOGY_GAME_ID = 'biologia';
+// The deck is always Hungarian and Spanish: its rows sit under this fixed pair key, whatever learning pair is active.
+export const BIOLOGY_PAIR = 'hu-es';
 const SWITCH_ITEM = '__switch';
 
 export async function getBiologyEnabled(): Promise<boolean> {
-  const rows = await getDb().getGameProgress(BIOLOGY_GAME_ID);
+  const rows = await getDb().getGameProgressFor(BIOLOGY_PAIR, BIOLOGY_GAME_ID);
   return rows.some((r) => r.itemId === SWITCH_ITEM && r.state === 'on');
 }
 
 export async function setBiologyEnabled(on: boolean): Promise<void> {
-  await getDb().setGameProgress(BIOLOGY_GAME_ID, SWITCH_ITEM, on ? 'on' : 'off');
+  await getDb().setGameProgressFor(BIOLOGY_PAIR, BIOLOGY_GAME_ID, SWITCH_ITEM, on ? 'on' : 'off');
 }
 
 function isStep(v: unknown): v is BioStep {
@@ -25,7 +27,7 @@ function isStep(v: unknown): v is BioStep {
 }
 
 export async function loadBiologyProgress(): Promise<Map<string, BioProgress>> {
-  const rows = await getDb().getGameProgress(BIOLOGY_GAME_ID);
+  const rows = await getDb().getGameProgressFor(BIOLOGY_PAIR, BIOLOGY_GAME_ID);
   const out = new Map<string, BioProgress>();
   for (const r of rows) {
     if (r.itemId === SWITCH_ITEM) continue;
@@ -36,7 +38,7 @@ export async function loadBiologyProgress(): Promise<Map<string, BioProgress>> {
 }
 
 async function save(p: BioProgress): Promise<void> {
-  await getDb().setGameProgress(BIOLOGY_GAME_ID, p.id, p.card ? 'review' : 'ladder', { step: p.step, card: p.card });
+  await getDb().setGameProgressFor(BIOLOGY_PAIR, BIOLOGY_GAME_ID, p.id, p.card ? 'review' : 'ladder', { step: p.step, card: p.card });
 }
 
 /** Writes what an answer changed (rung reached, first review card, SM-2 grade) and returns the updated progress. */
