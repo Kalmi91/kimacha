@@ -377,6 +377,13 @@ async function enterCourse(page, pair, ctx) {
     await page.click(pos);
     await page.settle();
   }
+  // Hungarian learners get a one-time tip over the first card (components/learn/LearnTip.tsx, since 4.2.19); its
+  // backdrop covers the tab bar, so the course-tab tap would land on it. "No more tips" also stops the later ones.
+  const tipOff = await page.find({ testId: 'learn-tip-off' }, 5000);
+  if (tipOff) {
+    await page.click(tipOff);
+    await page.settle();
+  }
   const tab = await page.find({ css: ctx.courseTabCss }, 15000);
   if (!tab) {
     const tabs = await page.eval(`[...document.querySelectorAll('[role="tab"]')].map((e) => e.getAttribute('aria-label')).join(' | ')`).catch(() => '');
