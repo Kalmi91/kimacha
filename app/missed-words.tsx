@@ -6,6 +6,7 @@ import { Text } from '@/components/KText';
 import { TitleText, BackButton, ActionButton } from '@/components/grammar/Themed';
 import InlineAction from '@/components/learn/InlineAction';
 import AnswerInput from '@/components/learn/AnswerInput';
+import { styles as pcicStyles } from '@/components/learn/pcicStyles';
 import { Card } from '@/components/grammar/Brutal';
 import { BetaSticker } from '@/components/BetaSticker';
 import Colors from '@/constants/Colors';
@@ -115,15 +116,15 @@ export default function MissedWordsScreen() {
             <Text testID="missed-words-counter" style={[styles.counter, { color: colors.tabIconDefault }]}>
               {m.missed(String(current.misses))} · {m.streak(String(current.streak), String(CLEAR_STREAK))}
             </Text>
-            <Text style={[styles.prompt, { color: colors.text }]}>{wordIn(current.item, sourceLang)}</Text>
+            <Text style={[pcicStyles.frontText, styles.prompt, { color: colors.text }]}>{wordIn(current.item, sourceLang)}</Text>
             <AnswerInput
               testID="missed-words-input"
+              target={target}
               cardKey={`missed-${current.item.id}-${cardSeq}`}
               style={styles.input}
               value={typed}
               onChangeText={setTyped}
               editable={!result}
-              placeholder={m.placeholder}
               onSubmitEditing={() => { void handleCheck(); }}
             />
             {result ? (
@@ -157,7 +158,7 @@ const styles = StyleSheet.create({
   card: { padding: 16, borderRadius: 12 },
   body: { fontSize: 16, lineHeight: 22, marginBottom: 12 },
   counter: { fontSize: 14, marginBottom: 12 },
-  prompt: { fontSize: 26, fontWeight: '700', marginBottom: 16 },
+  prompt: { marginBottom: 16 },
   input: { marginBottom: 14 },
   result: { fontSize: 16, fontWeight: '600', marginBottom: 12 },
   button: { paddingVertical: 12, borderRadius: 8, alignItems: 'center' },

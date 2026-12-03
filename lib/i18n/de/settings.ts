@@ -204,7 +204,6 @@ const de: typeof en = {
     headerCount: (n: string) => `${n} falsche Wörter`,
     missed: (n: string) => `${n}× falsch`,
     streak: (n: string, g: string) => `Richtig in Folge: ${n}/${g}`,
-    placeholder: 'Antwort eintippen',
     right: 'Richtig!',
     wrong: (a: string) => `Nicht ganz. Richtige Antwort: ${a}`,
     cleared: 'Geschafft! Dieses Wort verschwindet aus der Liste.',
