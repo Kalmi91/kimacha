@@ -210,7 +210,6 @@ const es: typeof en = {
     headerCount: (n: string) => `${n} palabras falladas`,
     missed: (n: string) => `Fallada ${n}×`,
     streak: (n: string, g: string) => `Seguidas correctas: ${n}/${g}`,
-    placeholder: 'Escribe la respuesta',
     right: '¡Correcto!',
     wrong: (a: string) => `No del todo. Respuesta correcta: ${a}`,
     cleared: '¡Superada! Esta palabra sale de la lista.',

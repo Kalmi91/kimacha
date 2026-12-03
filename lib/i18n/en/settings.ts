@@ -215,7 +215,6 @@ export default {
     headerCount: (n: string) => `${n} missed words`,
     missed: (n: string) => `Missed ${n}×`,
     streak: (n: string, g: string) => `Right in a row: ${n}/${g}`,
-    placeholder: 'Type the answer',
     right: 'Right!',
     wrong: (a: string) => `Not quite. Correct answer: ${a}`,
     cleared: 'Cleared! This word is out of the list.',

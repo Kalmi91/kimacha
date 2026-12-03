@@ -210,7 +210,6 @@ const hu: typeof en = {
     headerCount: (n: string) => `${n} hibás szó`,
     missed: (n: string) => `${n}× hibázva`,
     streak: (n: string, g: string) => `Egymás után jó: ${n}/${g}`,
-    placeholder: 'Írd be a választ',
     right: 'Helyes!',
     wrong: (a: string) => `Nem egészen. Helyes válasz: ${a}`,
     cleared: 'Kész! Ez a szó kikerül a listáról.',
