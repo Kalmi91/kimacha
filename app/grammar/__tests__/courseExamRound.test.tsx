@@ -1,5 +1,6 @@
-// The exam round entry on the Grammar tab: under the A1 lesson list, for a Spanish and an English course, in both skins;
-// not on A2 and not while searching. Mock pattern: courseLevelTabs.test.tsx.
+// The exam round entry on the Grammar tab, for a Spanish and an English course, in both skins: not on A2 and not
+// while searching. The A1 button under the lesson list left the tab on 2026-12-03 (Kálmán: "Igen, mind a 7").
+// Mock pattern: courseLevelTabs.test.tsx.
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -61,12 +62,6 @@ describe.each([
       );
       await flush();
     };
-
-    it('shows the button under the A1 lessons and opens the exam round route', async () => {
-      await open();
-      fireEvent.press(screen.getByTestId('grammar-exam-round-A1'));
-      expect(mockPush).toHaveBeenCalledWith('/grammar/exam-round?level=A1');
-    });
 
     it('is not there on A2', async () => {
       await open();

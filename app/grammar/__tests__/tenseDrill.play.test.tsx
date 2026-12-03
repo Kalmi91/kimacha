@@ -1,5 +1,5 @@
-// The German tense drill, walked the way a learner walks it: the Grammar tab of the German course offers it (the Spanish
-// course does not), the setup offers the levels and the tenses a level teaches, a round asks "person · verb" in a tense, the
+// The German tense drill, walked the way a learner walks it (its Grammar tab entry left the tab on 2026-12-03, Kálmán:
+// "Igen, mind a 7"): the setup offers the levels and the tenses a level teaches, a round asks "person · verb" in a tense, the
 // typed form is graded strictly for the umlaut and the ß, a wrong answer shows the right one, and the round ends with a result.
 
 jest.mock('expo-speech', () => ({
@@ -31,7 +31,6 @@ import { getDb } from '@/lib/database.web';
 import { setLanguage, t } from '@/lib/i18n';
 import { speak } from '@/lib/speech';
 import { buildTenseRound } from '@/lib/games/deTenseDrill';
-import GrammarSyllabusScreen from '@/app/(tabs)/course';
 import TenseDrillScreen from '../tense-drill';
 import { makeFlush } from '@/test-utils/flush';
 
@@ -65,22 +64,6 @@ describe('the German tense drill', () => {
   afterEach(() => {
     jest.restoreAllMocks();
     setLanguage('en');
-  });
-
-  it('is offered by the German course only', async () => {
-    const db = getDb();
-    await db.setOnboarding('en', 'de');
-    (db as any).__setLevelForTest('A1');
-    const de = render(<GrammarSyllabusScreen />);
-    await flush(4);
-    fireEvent.press(screen.getByTestId('grammar-tense-drill-start'));
-    expect(mockPush).toHaveBeenCalledWith('/grammar/tense-drill');
-    de.unmount();
-
-    await db.setOnboarding('en', 'es');
-    render(<GrammarSyllabusScreen />);
-    await flush(4);
-    expect(screen.queryByTestId('grammar-tense-drill-start')).toBeNull();
   });
 
   it('the setup starts on the learner\'s level and offers only the tenses the level teaches', async () => {

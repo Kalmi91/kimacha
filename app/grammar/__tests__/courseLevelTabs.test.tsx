@@ -1,5 +1,5 @@
-// The Grammar tab as sketched: Big test card, A1-C1 level buttons (one level selected, its lessons below), the overall
-// "Your level" bar, one test row per level; in both skins. Mock pattern: courseBigTest.test.tsx.
+// The Grammar tab: Big test card, A1-C1 level buttons (one level selected, its lessons below), the course bar
+// "A1–C1 · N%", the selected level's test row; in both skins. Mock pattern: courseBigTest.test.tsx.
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -82,18 +82,14 @@ describe.each([
   };
   const selected = (lvl: string) => screen.getByTestId(`grammar-level-${lvl}`).props.accessibilityState?.selected === true;
 
-  it('shows the Big test card, five level buttons, the overall bar and a test row per level; nothing else is lost', async () => {
+  // 2026-12-03, Kálmán: "Igen, mind a 7": one test row, the selected level's (it was one row per level).
+  it('shows the Big test card, five level buttons, the course bar and the selected level\'s test row only', async () => {
     await open();
     expect(screen.getByTestId('big-test-card')).toBeTruthy();
-    for (const l of LEVELS) {
-      expect(screen.getByTestId(`grammar-level-${l}`)).toBeTruthy();
-      expect(screen.getByTestId(`grammar-test-row-${l}`)).toBeTruthy();
-    }
-    expect(screen.getByTestId('grammar-overall-bar')).toHaveTextContent(/^Your level: A1 · overall \d+%$/);
-    // what the tab had before stays reachable
-    expect(screen.getByTestId('grammar-random-start')).toBeTruthy();
-    expect(screen.getByTestId('grammar-level-test-A1')).toBeTruthy();
-    expect(screen.getByTestId('grammar-level-standing-A1')).toBeTruthy();
+    for (const l of LEVELS) expect(screen.getByTestId(`grammar-level-${l}`)).toBeTruthy();
+    expect(screen.getByTestId('grammar-test-row-A1')).toBeTruthy();
+    for (const l of LEVELS.filter((x) => x !== 'A1')) expect(screen.queryByTestId(`grammar-test-row-${l}`)).toBeNull();
+    expect(screen.getByTestId('grammar-overall-bar')).toHaveTextContent(/^A1–C1 · \d+%$/);
     expect(screen.queryByTestId('grammar-exam-strip-A1')).toBeNull();
     expect(screen.getByTestId(`grammar-topic-${syllabusForLevel('A1', 'es')[0].id}`)).toBeTruthy();
   });
@@ -113,9 +109,12 @@ describe.each([
     await saveResumeValue(getDb(), key, null);
   });
 
+  // 2026-12-03, Kálmán: "Igen, mind a 7": the level's row shows once its level button is pressed.
   it.each(['A2', 'B1', 'B2', 'C1'])('the %s test row starts the Small test and carries its own Continue mark', async (lvl) => {
     const key = smallKey(PAIR, lvl);
     await open();
+    fireEvent.press(screen.getByTestId(`grammar-level-${lvl}`));
+    await flush();
     expect(screen.queryByTestId(`grammar-test-row-resume-${lvl}`)).toBeNull();
     screen.unmount();
     const run = { round: 1, seed: 1, phase: 'learn', topics: [{ id: 'x', isNew: true }], topicRuns: { x: {} }, answers: [], pending: [], current: null, stopTopic: null, mini: null };
@@ -147,11 +146,13 @@ describe.each([
     expect(selected('A2')).toBe(true);
   });
 
-  it('the default is the level of the last Big test; the overall bar names it', async () => {
+  // 2026-12-03, Kálmán: "Igen, mind a 7": the bar on top is the course bar "A1–C1 · N%", it no longer names the level.
+  it('the default is the level of the last Big test; its test row is the one shown', async () => {
     await saveResumeValue(getDb(), bigTestResultKey(PAIR), storedResult('B1'));
     await open();
     expect(selected('B1')).toBe(true);
-    expect(screen.getByTestId('grammar-overall-bar')).toHaveTextContent(/^Your level: B1 · overall \d+%$/);
+    expect(screen.getByTestId('grammar-test-row-B1')).toBeTruthy();
+    expect(screen.getByTestId('grammar-overall-bar')).toHaveTextContent(/^A1–C1 · \d+%$/);
   });
 
   it('the choice is saved and wins over the Big test level after leaving and reopening the tab', async () => {
@@ -172,16 +173,15 @@ describe.each([
     expect(selected('A1')).toBe(true);
   });
 
-  it('every test row starts the Small test of its level, the old level-test button of the level header stays', async () => {
+  // 2026-12-03, Kálmán: "Igen, mind a 7": the old level-test button left the tab.
+  it('every level\'s test row starts the Small test of its level', async () => {
     await open();
     for (const l of LEVELS) {
+      fireEvent.press(screen.getByTestId(`grammar-level-${l}`));
+      await flush();
       fireEvent.press(screen.getByTestId(`grammar-test-row-${l}`));
       expect(mockPush).toHaveBeenLastCalledWith(`/grammar/small-test?level=${l.toLowerCase()}`);
     }
-    fireEvent.press(screen.getByTestId('grammar-level-A2'));
-    await flush();
-    fireEvent.press(screen.getByTestId('grammar-level-test-A2'));
-    expect(mockPush).toHaveBeenLastCalledWith('/grammar/level-test?level=A2');
   });
 
   it('a test row reads "A1 topic test N%" and is a named button', async () => {
