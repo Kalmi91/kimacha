@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View, Pressable, ScrollView, Modal, Platform, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/KText';
 import { TitleText, BackButton, themedSheetStyle } from '@/components/grammar/Themed';
@@ -22,6 +22,9 @@ import { languages, pairLabel, supportedPairs } from '@/lib/languages';
 import { articleOptionsFor } from '@/lib/articlePicker';
 import { requestCloudSignIn, useIsCloudGuest } from '@/lib/cloud/guest';
 import { useSettingsScreen } from '@/lib/settings/useSettingsScreen';
+import { loadMissedWords } from '@/lib/missedWords';
+import { getPcicTarget } from '@/data/pcic';
+import { pairOf } from '@/lib/languagePair';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
@@ -83,6 +86,11 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
   const g = useGrammarColors();
   const s = t();
   const router = useRouter();
+  // "Practice missed words (beta)" row: how many words are on the list (null until read).
+  const [missedCount, setMissedCount] = useState<number | null>(null);
+  useEffect(() => {
+    if (section === 'learning') void loadMissedWords(pairOf(getPcicTarget())).then((w) => setMissedCount(w.length));
+  }, [section]);
   // the direction sheet lists all 12 pairs: its rows scroll inside a list that leaves room for the title on a small phone.
   const sheetListMax = useWindowDimensions().height * 0.6;
   // web guest (no cloud account yet): the sign-in row below
@@ -201,6 +209,14 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>
             {pairLabel(direction[0], direction[1])}
           </Text>
+        </View>
+        <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
+      </Row>
+
+      <Row onPress={() => router.push('/missed-words')}>
+        <View testID="settings-missed-words" style={styles.difficultyLabelBox}>
+          <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.missedWords.row}</Text>
+          {missedCount !== null && <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.missedWords.rowCount(String(missedCount))}</Text>}
         </View>
         <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
       </Row>

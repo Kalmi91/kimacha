@@ -31,6 +31,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { arrangeQueue, emptyFatigue, FATIGUE_KEY, isFatigueReview, readFatigue, recordMiss, undoMiss, type FatigueOptions, type FatigueState } from '@/lib/learn/fatigue';
 import { answerLog } from '@/lib/answerLog';
+import { ensureSeeded, recordWordAnswer, restoreWordEntry, type MissedRow } from '@/lib/missedWords';
 import { currentRun, FATIGUE_DETECTOR, FATIGUE_OFFER_KEY, readFatigueOffer, shouldOfferFatigue, type FatigueOffer, type FatigueOfferState } from '@/lib/learn/fatigueDetector';
 
 // How long the level picker sheet takes to close (the RN-web Modal's 250 ms exit animation, which starts about 100 ms late, plus a margin).
@@ -60,6 +61,8 @@ interface UndoEntry {
   fatigueMiss?: { day: string; parked: boolean };
   answerPair?: string;
   answerThinkMs?: number;
+  // The missed-words row before this grade (null = none), put back by the undo.
+  missedBefore?: MissedRow | null;
   // "Don't learn this" on a new word: the new word that took its place (undo takes it back out).
   added?: string;
 }
@@ -560,6 +563,8 @@ export function usePcicSession() {
     const gradeSrsDay = day !== todayRef.current
       ? await advanceLearnSrsDay(getDb(), day, [...allCards.values()], fatigueOptionsRef.current.missCap ? readFatigue(fatigueRef.current, day).parked : [], level)
       : srsDay;
+    // Seed the missed-words rows from the past before this grade lands in pcic_cards / answer_log, so it is not counted twice.
+    await ensureSeeded(languagePair);
     const next = sm2Review(current, g, gradeSrsDay, day);
     await getDb().upsertPcicCard(next);
     // The daily streak is now written by PCIC grading (the
@@ -581,7 +586,8 @@ export function usePcicSession() {
       await persistFatigue(updated);
     }
     answerLog.append({ at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' });
-    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs });
+    const missedBefore = await recordWordAnswer(current.itemId, g !== 'again', languagePair);
+    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore });
     setSessionAnswered((n) => n + 1);
     if (wasNew) setSessionNew((n) => n + 1);
     if (g === 'again') setSessionAgain((n) => n + 1);
@@ -746,6 +752,7 @@ export function usePcicSession() {
     // The floor is 0 because it can be pressed during a session reset (load) too.
     if (entry.counted) {
       answerLog.removeLast(entry.answerPair ?? languagePair, entry.before.itemId);
+      if (entry.missedBefore !== undefined) await restoreWordEntry(entry.before.itemId, entry.missedBefore);
       thinkRef.current = { key: `${entry.before.itemId}-${cardSeq}-${loadSeq}`, startedAt: Date.now(), thinkMs: entry.answerThinkMs ?? null };
       setSessionAnswered((n) => Math.max(0, n - 1));
       if (entry.wasNew) setSessionNew((n) => Math.max(0, n - 1));

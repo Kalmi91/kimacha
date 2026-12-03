@@ -174,6 +174,7 @@ function RootLayoutNav() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="credits" options={{ headerShown: false }} />
           <Stack.Screen name="settings-learning" options={{ headerShown: false }} />
+          <Stack.Screen name="missed-words" options={{ headerShown: false }} />
           <Stack.Screen name="settings-voice" options={{ headerShown: false }} />
           <Stack.Screen name="settings-data" options={{ headerShown: false }} />
           <Stack.Screen name="themes" options={{ headerShown: false }} />

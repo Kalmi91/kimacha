@@ -202,6 +202,22 @@ const hu: typeof en = {
     thanks: 'Köszönjük!',
     errorTitle: 'Nem sikerült elküldeni. Próbáld újra.',
   },
+  // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  missedWords: {
+    title: 'Hibás szavak gyakorlása',
+    row: 'Hibás szavak gyakorlása (béta)',
+    rowCount: (n: string) => `${n} gyakorolnivaló`,
+    headerCount: (n: string) => `${n} hibás szó`,
+    missed: (n: string) => `${n}× hibázva`,
+    streak: (n: string, g: string) => `Egymás után jó: ${n}/${g}`,
+    placeholder: 'Írd be a választ',
+    right: 'Helyes!',
+    wrong: (a: string) => `Nem egészen. Helyes válasz: ${a}`,
+    cleared: 'Kész! Ez a szó kikerül a listáról.',
+    empty: 'Nincs hibás szó. Itt nincs mit gyakorolni.',
+    roundDone: 'A kör véget ért.',
+    again: 'Újabb kör',
+  },
 };
 
 export default hu;

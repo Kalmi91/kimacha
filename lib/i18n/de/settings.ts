@@ -196,6 +196,22 @@ const de: typeof en = {
     thanks: 'Danke!',
     errorTitle: 'Senden fehlgeschlagen. Bitte versuche es noch einmal.',
   },
+  // "Practice missed words (beta)": Settings row + app/missed-words.tsx.
+  missedWords: {
+    title: 'Falsche Wörter üben',
+    row: 'Falsche Wörter üben (Beta)',
+    rowCount: (n: string) => `${n} zum Üben`,
+    headerCount: (n: string) => `${n} falsche Wörter`,
+    missed: (n: string) => `${n}× falsch`,
+    streak: (n: string, g: string) => `Richtig in Folge: ${n}/${g}`,
+    placeholder: 'Antwort eintippen',
+    right: 'Richtig!',
+    wrong: (a: string) => `Nicht ganz. Richtige Antwort: ${a}`,
+    cleared: 'Geschafft! Dieses Wort verschwindet aus der Liste.',
+    empty: 'Keine falschen Wörter. Hier gibt es nichts zu üben.',
+    roundDone: 'Runde beendet.',
+    again: 'Noch eine Runde',
+  },
 };
 
 export default de;
