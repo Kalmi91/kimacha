@@ -5,6 +5,10 @@ import lo from '@/data/listening/lo-es.json';
 import gustar from '@/data/listening/gustar-es.json';
 import taco from '@/data/listening/taco-es.json';
 import historia1 from '@/data/listening/historia1-es.json';
+import historia2 from '@/data/listening/historia2-es.json';
+import historia3 from '@/data/listening/historia3-es.json';
+import historia4 from '@/data/listening/historia4-es.json';
+import historia5 from '@/data/listening/historia5-es.json';
 import type { PcicTarget } from '@/data/pcic';
 import { shuffleArray, shuffleNoFixedPoints } from '@/lib/shuffle';
 
@@ -41,16 +45,20 @@ export const LO: ListeningData = lo;
 export const GUSTAR: ListeningData = gustar;
 export const TACO: ListeningData = taco;
 export const HISTORIA_1: ListeningData = historia1;
+export const HISTORIA_2: ListeningData = historia2;
+export const HISTORIA_3: ListeningData = historia3;
+export const HISTORIA_4: ListeningData = historia4;
+export const HISTORIA_5: ListeningData = historia5;
 
 /** The listening items of a target language, in the order of the list (empty = that target has none). */
 export function listeningItems(target: PcicTarget): ListeningData[] {
-  return target === 'es' ? [GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1] : target === 'en' ? [GREETINGS_EN] : [];
+  return target === 'es' ? [GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5] : target === 'en' ? [GREETINGS_EN] : [];
 }
 
 /** The title of a listening item (the greetings are the default). */
 export function listenTitle(
   id: string,
-  sx: { taxiTitle: string; loTitle: string; gustarTitle: string; tacoTitle: string; historia1Title: string; greetTitle: string },
+  sx: { taxiTitle: string; loTitle: string; gustarTitle: string; tacoTitle: string; historia1Title: string; historia2Title: string; historia3Title: string; historia4Title: string; historia5Title: string; greetTitle: string },
 ): string {
   return id === 'es-taxi'
     ? sx.taxiTitle
@@ -62,7 +70,15 @@ export function listenTitle(
           ? sx.tacoTitle
           : id === 'es-historia-1'
             ? sx.historia1Title
-            : sx.greetTitle;
+            : id === 'es-historia-2'
+              ? sx.historia2Title
+              : id === 'es-historia-3'
+                ? sx.historia3Title
+                : id === 'es-historia-4'
+                  ? sx.historia4Title
+                  : id === 'es-historia-5'
+                    ? sx.historia5Title
+                    : sx.greetTitle;
 }
 
 /** The teaser of a listening item (the greetings are the default, English has its own). */
@@ -75,6 +91,10 @@ export function listenTeaser(
     gustarTeaser: string;
     tacoTeaser: string;
     historia1Teaser: string;
+    historia2Teaser: string;
+    historia3Teaser: string;
+    historia4Teaser: string;
+    historia5Teaser: string;
     greetTeaser: string;
     greetTeaserEn: string;
   },
@@ -89,9 +109,17 @@ export function listenTeaser(
           ? sx.tacoTeaser
           : id === 'es-historia-1'
             ? sx.historia1Teaser
-            : target === 'en'
-              ? sx.greetTeaserEn
-              : sx.greetTeaser;
+            : id === 'es-historia-2'
+              ? sx.historia2Teaser
+              : id === 'es-historia-3'
+                ? sx.historia3Teaser
+                : id === 'es-historia-4'
+                  ? sx.historia4Teaser
+                  : id === 'es-historia-5'
+                    ? sx.historia5Teaser
+                    : target === 'en'
+                      ? sx.greetTeaserEn
+                      : sx.greetTeaser;
 }
 
 /** The `game_progress` game of the finished listening steps (the item is the data id). */

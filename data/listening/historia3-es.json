@@ -1,0 +1,21 @@
+{
+  "id": "es-historia-3",
+  "lang": "es",
+  "level": "A2",
+  "durationSec": 234,
+  "pairs": [],
+  "questions": [
+    { "id": "r1", "q": "¿Dónde fue guía María hoy?", "options": ["En el Templo Mayor", "En el Monumento a la Revolución", "En la calle Madero"], "answer": 1 },
+    { "id": "r2", "q": "Al principio, ¿qué le ofrece José a María?", "options": ["Poner música", "Ir por otra calle", "Parar a comer"], "answer": 0 },
+    { "id": "r3", "q": "¿Cuántos kilómetros de ferrocarril hicieron en los años de Díaz?", "options": ["Unos cien", "Unos dos mil", "Unos diecinueve mil"], "answer": 2 },
+    { "id": "r4", "q": "¿Qué pasaba con la tierra en mil novecientos diez?", "options": ["Cada familia tenía tierra", "El Estado tenía toda la tierra", "La mayoría de las familias del campo no tenía tierra"], "answer": 2 },
+    { "id": "r5", "q": "¿Desde dónde proclamó Madero el Plan de San Luis?", "options": ["Desde París", "Desde San Antonio, Texas", "Desde Columbus, Nuevo México"], "answer": 1 },
+    { "id": "r6", "q": "¿Por qué no van por la calle Madero?", "options": ["Porque es peatonal", "Porque hay mucho tráfico", "Porque está cerrada por una fiesta"], "answer": 0 },
+    { "id": "r7", "q": "¿Dónde murió Porfirio Díaz?", "options": ["En París", "En San Antonio", "En la Ciudad de México"], "answer": 0 },
+    { "id": "r8", "q": "¿Qué pasó el veintidós de febrero de mil novecientos trece?", "options": ["Zapata firmó el Plan de Ayala", "Díaz renunció", "Mataron a Madero y a Pino Suárez"], "answer": 2 },
+    { "id": "r9", "q": "¿Qué atacó Pancho Villa en mil novecientos dieciséis?", "options": ["El Monumento a la Revolución", "Un pueblo de Nuevo México", "La calle Madero"], "answer": 1 },
+    { "id": "r10", "q": "¿Cuántas personas murieron en la guerra?", "options": ["Unos diecinueve mil", "Entre uno y dos millones", "Unas cien"], "answer": 1 },
+    { "id": "r11", "q": "Según María, ¿de qué fue la base el artículo veintisiete?", "options": ["El día de descanso", "Los ferrocarriles", "La reforma agraria"], "answer": 2 },
+    { "id": "r12", "q": "Al final, ¿por qué quiere irse José?", "options": ["Su esposa lo espera para bailar", "Tiene otro cliente", "Quiere comer tacos"], "answer": 0 }
+  ]
+}
