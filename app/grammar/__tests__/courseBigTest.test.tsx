@@ -87,7 +87,8 @@ describe.each([
   it('a course that has lessons but no Big test data (Spanish speaker learning German): the normal list, no card', async () => {
     await getDb().setOnboarding('es', 'de');
     await open();
-    expect(screen.getByTestId('grammar-random-start')).toBeTruthy();
+    // the marker of the normal list was the random round card until 2026-12-03 (Kálmán: "Igen, mind a 7")
+    expect(screen.getByTestId('grammar-level-buttons')).toBeTruthy();
     expect(screen.queryByTestId('grammar-no-course')).toBeNull();
     expect(screen.queryByTestId('big-test-card')).toBeNull();
     expect(screen.queryByTestId('big-test-start')).toBeNull();

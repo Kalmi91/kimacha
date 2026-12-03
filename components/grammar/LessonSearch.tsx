@@ -7,8 +7,8 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { softEdgeStyle } from '@/components/grammar/Brutal';
 import { t } from '@/lib/i18n';
 
-// The search field of the Grammar tab. It sits above the scrolling list (not inside it), so it stays
-// visible while the keyboard is open.
+// The search field of the Grammar tab. It sits inside the scrolling list, after the level test row and before
+// the lessons, at a fixed child position (the same mounted element while typing, so the keyboard focus is kept).
 export default function LessonSearch({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const { theme } = useTheme();
   const colors = Colors[theme];

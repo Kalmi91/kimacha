@@ -8,19 +8,18 @@ import { ProgressBar } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import type { Level } from '@/data/words';
-import { levelPercent, shownLabel } from '@/lib/grammar/levelTest';
+import { shownLabel } from '@/lib/grammar/levelTest';
 import { levelTestRoute, hasSmallTest } from '@/lib/grammar/levelTestRoute';
 import { hasSavedSmallRun } from '@/lib/grammar/smallTest';
 import { getDb } from '@/lib/database';
-import type { TopicEvidence } from '@/lib/grammar/randomRound';
+import { overallScore, type TopicEvidence } from '@/lib/grammar/randomRound';
 import { hasLesson, syllabusForLevel } from '@/lib/grammar/syllabus';
-import { useLevelShown } from '@/lib/grammar/useLevelShown';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 
 // The level part of the Grammar tab (both skins): the A1-C1 level buttons (one level selected, its lessons are listed
-// below by the tab), the overall "Your level" bar and one test row per level with the level's standing.
+// below by the tab), the course bar (first-last level + overall %) and the test row of the selected level.
 
 export function LevelButtons({ levels, selected, current, onSelect }: { levels: Level[]; selected: Level; current: Level; onSelect: (l: Level) => void }) {
   const { theme } = useTheme();
@@ -70,12 +69,12 @@ export function LevelButtons({ levels, selected, current, onSelect }: { levels: 
   );
 }
 
-// "Your level: A2 · overall 34%": the level is the last Big test's, the percent the existing overall score of the tab.
-export function OverallBar({ level, pct }: { level: string; pct: number }) {
+// The course bar "A1–C1 · 34%": the percent is the existing overall score of the tab (all written lessons).
+export function OverallBar({ label, pct }: { label: string; pct: number }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  const text = t().levelTabs.yourOverall(level, pct);
+  const text = `${label} · ${pct}%`;
   const bar = (
     <ProgressBar
       continuous
@@ -104,15 +103,17 @@ export function OverallBar({ level, pct }: { level: string; pct: number }) {
   );
 }
 
-function LevelTestRow({
+export function LevelTestRow({
   level,
   learnedLang,
   contentLang,
+  lessonPcts,
   evidence,
 }: {
   level: Level;
   learnedLang: string;
   contentLang: string;
+  lessonPcts: Map<string, number>;
   evidence: Map<string, TopicEvidence>;
 }) {
   const { theme } = useTheme();
@@ -124,9 +125,9 @@ function LevelTestRow({
     () => syllabusForLevel(level, learnedLang).filter((tp) => hasLesson(learnedLang, tp.id)).map((tp) => tp.id),
     [level, learnedLang]
   );
-  // the same number as the level header's standing and the level test's bar (lib/grammar/useLevelShown.ts)
-  const pct = useLevelShown(`${contentLang}→${learnedLang}`, level, levelPercent(ids, evidence), evidence);
-  const shown = pct === null ? null : shownLabel(pct);
+  // the average over the level's written lessons of max(lesson %, test %), the same rule as the course bar
+  const pct = overallScore(ids, lessonPcts, evidence);
+  const shown = shownLabel(pct);
   const label = s.testRow(level, shown);
   const empty = ids.length === 0;
   const pair = `${contentLang}→${learnedLang}`;
@@ -147,7 +148,7 @@ function LevelTestRow({
   const bar = (
     <ProgressBar
       continuous
-      pct={pct ?? 0}
+      pct={pct}
       brutalStyle={styles.brutalBar}
       trackStyle={styles.track}
       trackColor={colors.border}
@@ -190,26 +191,6 @@ function LevelTestRow({
   );
 }
 
-export function LevelTestRows({
-  levels,
-  learnedLang,
-  contentLang,
-  evidence,
-}: {
-  levels: Level[];
-  learnedLang: string;
-  contentLang: string;
-  evidence: Map<string, TopicEvidence>;
-}) {
-  return (
-    <View testID="grammar-test-rows" style={styles.rows}>
-      {levels.map((lvl) => (
-        <LevelTestRow key={lvl} level={lvl} learnedLang={learnedLang} contentLang={contentLang} evidence={evidence} />
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   chipRow: { flexDirection: 'row', gap: spacing.sm },
   chipOuter: { flex: 1 },
@@ -220,7 +201,6 @@ const styles = StyleSheet.create({
   card: { padding: spacing.md, gap: spacing.xs },
   classicCard: { borderRadius: radius.lg, borderWidth: 1 },
   cardTitle: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
-  rows: { gap: spacing.sm },
   rowBox: { minHeight: tapTarget, justifyContent: 'center', padding: spacing.md, gap: spacing.xs },
   rowText: { fontSize: fontSize.sm, fontWeight: fontWeight.bold },
   track: { height: 4, borderRadius: 2, overflow: 'hidden' },

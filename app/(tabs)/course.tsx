@@ -31,10 +31,6 @@ import {
   evidenceFromRows,
   GRAMMAR_RANDOM_KEY,
   overallScore,
-  phaseProgress,
-  runFromRows,
-  weakTopicCount,
-  type RoundRun,
   type TopicEvidence,
 } from '@/lib/grammar/randomRound';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -42,14 +38,11 @@ import { loadBigTestCard, loadBigTestKnownTopics } from '@/lib/grammar/bigTest';
 import { grammarTabLevelKey, parseTabLevel } from '@/lib/grammar/levelTestRoute';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import BigTestCard from '@/components/grammar/BigTestCard';
-import { LevelButtons, LevelTestRows, OverallBar } from '@/components/grammar/GrammarLevelPanel';
+import { LevelButtons, LevelTestRow, OverallBar } from '@/components/grammar/GrammarLevelPanel';
 import LessonSearch from '@/components/grammar/LessonSearch';
 import { styles } from '@/components/grammar/courseStyles';
 import { filterTopicsBySearch, normalizeSearch } from '@/lib/grammar/lessonSearch';
 import { BrutalBox, SegmentBar, Sticker, segmentsFilled, softCaseStyle, softTitleStyle } from '@/components/grammar/Brutal';
-import { ExamRoundButton, LevelTestButton } from '@/components/grammar/ExamStrip';
-import { examRoundAvailable } from '@/lib/grammar/examRound';
-import LevelStanding from '@/components/grammar/LevelStanding';
 import { ExamTagClassic } from '@/components/grammar/ExamTag';
 import { topicKindCount } from '@/lib/grammar/randomRoundView';
 import { SkinBackdrop, SkinHeader } from '@/components/skins/Slots';
@@ -89,9 +82,8 @@ export default function GrammarSyllabusScreen() {
   const [percents, setPercents] = useState<Map<string, number>>(new Map());
   // lessons that passed the end-of-lesson test ("Test passed" mark).
   const [testPassed, setTestPassed] = useState<Set<string>>(new Set());
-  // the random grammar round (lib/grammar/randomRound.ts): per-topic test evidence + the open round, if any.
+  // per-topic test evidence of the random grammar round (lib/grammar/randomRound.ts).
   const [evidence, setEvidence] = useState<Map<string, TopicEvidence>>(new Map());
-  const [randomRun, setRandomRun] = useState<RoundRun | null>(null);
   // the Big test card: a run in progress and the last stored result level, reloaded on every focus.
   const [bigTest, setBigTest] = useState<{ running: boolean; level: string | null; ready: boolean }>({ running: false, level: null, ready: false });
   // Strong topics of the last Big test: a mark only, no evidence, no percent.
@@ -125,7 +117,6 @@ export default function GrammarSyllabusScreen() {
     setTestPassed(lessonTestPassedTopics(rows));
     const randomRows = await db.getGameProgress(GRAMMAR_RANDOM_KEY);
     setEvidence(evidenceFromRows(randomRows));
-    setRandomRun(runFromRows(randomRows));
     const pair = `${sourceFor(target, source)}→${target}`;
     const card = await loadBigTestCard(db, pair, target);
     setBigTest({ ...card, ready: true });
@@ -144,23 +135,7 @@ export default function GrammarSyllabusScreen() {
   );
 
   const coverage = lessonCoverage(learnedLang);
-  const doneCount = [...progress.values()].filter((p) => p.state === 'done').length;
 
-  // the entry card of the random round: the title (start / continue the open round) and the grammar score line.
-  const rr = s.randomRound;
-  const randomTitle = (() => {
-    if (!randomRun) return `🎲 ${rr.start}`;
-    const { phase, of, index: answered } = phaseProgress(randomRun);
-    // the number of the NEXT question, the same as the round screen's counter.
-    const index = Math.min(answered + 1, of);
-    const label =
-      phase === 'check' ? rr.phaseCheck(index, of)
-      : phase === 'practice' ? rr.phasePractice(index, of)
-      : phase === 'recheck' ? rr.phaseRecheck(index, of)
-      : phase === 'full' ? rr.phaseFull(index, of)
-      : rr.done;
-    return `🎲 ${rr.continueRound(label)}`;
-  })();
   const writtenIds = useMemo(
     () => syllabusLevels(learnedLang).flatMap((lvl) => syllabusForLevel(lvl, learnedLang)).filter((tp) => hasLesson(learnedLang, tp.id)).map((tp) => tp.id),
     [learnedLang]
@@ -176,7 +151,8 @@ export default function GrammarSyllabusScreen() {
     return m;
   }, [writtenIds, percents, progress]);
   const overallPct = overallScore(writtenIds, lessonPcts, evidence);
-  const randomScore = rr.score(overallPct, weakTopicCount(evidence));
+  // the course bar: "A1–C1 · 34%"
+  const courseBarLabel = `${syllabusLevels(learnedLang)[0]}–${syllabusLevels(learnedLang).slice(-1)[0]}`;
 
   // the selected level (its lessons are listed), kept per language pair for the next visit
   const shownLevel: Level = openLevel ?? level;
@@ -207,9 +183,6 @@ export default function GrammarSyllabusScreen() {
         topics: topicsForUnit(unit.id, learnedLang),
       }));
   const noMatch = searching && groups[0].topics.length === 0;
-  // the exam round entry sits under the A1 lesson list (not while searching)
-  const showExamRound = !searching && shownLevel === 'A1' && examRoundAvailable(learnedLang, 'A1');
-  const examRoundWrap = { alignItems: 'flex-start', marginTop: 8 } as const;
   const levelTag = (topic: { level: string }) => (searching ? ` · ${topic.level}` : '');
 
   // A German course with no written lesson at all: say so, never list the Spanish syllabus or an empty one.
@@ -227,9 +200,6 @@ export default function GrammarSyllabusScreen() {
   // Neo-brutalist:
   // the classic palette renders today's look below.
   if (g.brutal) {
-    const shownTopics = syllabusForLevel(shownLevel, learnedLang);
-    const shownWritten = shownTopics.filter((tp) => hasLesson(learnedLang, tp.id)).length;
-    const shownDone = shownTopics.filter((tp) => progress.get(tp.id)?.state === 'done').length;
     return (
       <View style={[styles.container, { backgroundColor: g.bg }]}>
         <SkinBackdrop />
@@ -244,50 +214,14 @@ export default function GrammarSyllabusScreen() {
             </View>
           </SkinHeader>
         </View>
-        <LessonSearch value={query} onChange={setQuery} />
         <ScrollView contentContainerStyle={styles.brutalBody} keyboardShouldPersistTaps="handled">
-          {/* While searching, the rest of the tab (cards, level buttons, tests) steps aside so only the matching lessons show. */}
-          {!searching ? (
-          <>
-          <Text style={[styles.brutalSmall, { color: g.mu }]}>
-            {s.grammar.coverage(doneCount, coverage.written, coverage.planned)}
-          </Text>
-
-          <BigTestCard learnedLang={learnedLang} {...bigTest} />
-
-          <BrutalBox
-            testID="grammar-random-start"
-            fill="a"
-            onPress={() => router.push('/grammar/random' as never)}
-            boxStyle={styles.brutalTopic}
-          >
-            <Text variant="title" style={[styles.brutalTopicTitle, { color: g.onFill }, softTitleStyle(g)]}>{randomTitle}</Text>
-            <Text style={[styles.brutalBlurb, { color: g.onFill }]}>{randomScore}</Text>
-          </BrutalBox>
-
-          {learnedLang === 'de' ? (
-            <BrutalBox
-              testID="grammar-tense-drill-start"
-              fill="paper"
-              onPress={() => router.push('/grammar/tense-drill' as never)}
-              boxStyle={styles.brutalTopic}
-            >
-              <Text variant="title" style={[styles.brutalTopicTitle, { color: g.ink }, softTitleStyle(g)]}>{`🔤 ${s.tenseDrill.start}`}</Text>
-              <Text style={[styles.brutalBlurb, { color: g.ink }]}>{s.tenseDrill.blurb}</Text>
-            </BrutalBox>
-          ) : null}
-
-          <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} />
-          <OverallBar level={bigTest.level ?? level} pct={overallPct} />
-          <LevelTestRows levels={tabLevels} learnedLang={learnedLang} contentLang={contentLang} evidence={evidence} />
-          <Text style={[styles.brutalSmall, { color: g.mu }]}>
-            {s.grammar.levelMeta(shownDone, shownTopics.length, shownWritten)}
-            {shownLevel === level ? ` · ${s.grammar.yourLevel}` : ''}
-          </Text>
-          <LevelStanding level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} evidence={evidence} />
-          <LevelTestButton level={shownLevel} />
-          </>
-          ) : null}
+          {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
+              The search field sits at a fixed child position, so it is the same mounted element while typing. */}
+          {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} /> : null}
+          {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
+          {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
+          {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
+          <LessonSearch value={query} onChange={setQuery} />
           {noMatch ? <Text testID="grammar-search-none" style={[styles.brutalSmall, { color: g.mu }]}>{s.grammar.searchNone}</Text> : null}
           {groups.map((unit) => (
             <View key={unit.id} style={styles.brutalUnit}>
@@ -369,13 +303,9 @@ export default function GrammarSyllabusScreen() {
             </View>
           ))}
 
-          {showExamRound ? <View style={examRoundWrap}><ExamRoundButton level="A1" /></View> : null}
+          {!searching && bigTest.level !== null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
 
-          {!searching ? (
-          <>
-          <Text style={[styles.footNote, { color: g.mu }]}>{s.grammar.footNote}</Text>
-          </>
-          ) : null}
+          {!searching ? <Text style={[styles.footNote, { color: g.mu }]}>{s.grammar.footNote}</Text> : null}
         </ScrollView>
       </View>
     );
@@ -385,79 +315,23 @@ export default function GrammarSyllabusScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* This is now the root of the Grammar tab, not a pushed screen,
           the title+back row comes from the tab navigator's own header (s.tabs.grammar). */}
-      {!searching ? (
-        <Text style={[styles.subtitle, { color: colors.tabIconDefault, marginTop: 12 }]}>
-          {s.grammar.coverage(doneCount, coverage.written, coverage.planned)}
-        </Text>
-      ) : (
-        <View style={{ height: 12 }} />
-      )}
-      <LessonSearch value={query} onChange={setQuery} />
+      <View style={{ height: 12 }} />
 
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
-        {/* While searching, the rest of the tab (cards, level buttons, tests) steps aside so only the matching lessons show. */}
-        {!searching ? (
-        <>
-        <BigTestCard learnedLang={learnedLang} {...bigTest} />
-
-        <Pressable
-          testID="grammar-random-start"
-          style={[styles.randomCard, { backgroundColor: colors.card, borderColor: colors.tint }]}
-          onPress={() => router.push('/grammar/random' as never)}
-        >
-          <Text style={[styles.levelName, { color: colors.text }]}>{randomTitle}</Text>
-          <Text style={[styles.levelMeta, { color: colors.tabIconDefault }]}>{randomScore}</Text>
-        </Pressable>
-
-        {learnedLang === 'de' ? (
-          <Pressable
-            testID="grammar-tense-drill-start"
-            style={[styles.randomCard, { backgroundColor: colors.card, borderColor: colors.tint }]}
-            onPress={() => router.push('/grammar/tense-drill' as never)}
-          >
-            <Text style={[styles.levelName, { color: colors.text }]}>{`🔤 ${s.tenseDrill.start}`}</Text>
-            <Text style={[styles.levelMeta, { color: colors.tabIconDefault }]}>{s.tenseDrill.blurb}</Text>
-          </Pressable>
-        ) : null}
-
-        <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} />
-        <OverallBar level={bigTest.level ?? level} pct={overallPct} />
-        <LevelTestRows levels={tabLevels} learnedLang={learnedLang} contentLang={contentLang} evidence={evidence} />
-        </>
-        ) : null}
+        {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
+            The search field sits at a fixed child position, so it is the same mounted element while typing. */}
+        {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} /> : null}
+        {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
+        {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
+        {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
+        <LessonSearch value={query} onChange={setQuery} />
         {noMatch ? <Text testID="grammar-search-none" style={[styles.levelMeta, { color: colors.tabIconDefault }]}>{s.grammar.searchNone}</Text> : null}
 
         {[shownLevel].map((lvl) => {
-          const topics = syllabusForLevel(lvl, learnedLang);
-          const written = topics.filter((tp) => hasLesson(learnedLang, tp.id)).length;
-          const done = topics.filter((tp) => progress.get(tp.id)?.state === 'done').length;
           const isOpen = lvl === shownLevel;
-          const isCurrent = lvl === level;
 
           return (
             <View key={lvl} style={styles.levelBlock}>
-              {!searching ? (
-              <>
-              <View
-                testID={`grammar-level-header-${lvl}`}
-                style={[
-                  styles.levelHeader,
-                  { backgroundColor: colors.card, borderColor: isCurrent ? colors.tint : 'transparent' },
-                ]}
-              >
-                <Text style={[styles.levelName, { color: colors.text }]}>
-                  {lvl}
-                  {isCurrent ? ` · ${s.grammar.yourLevel}` : ''}
-                </Text>
-                <Text style={[styles.levelMeta, { color: colors.tabIconDefault }]}>
-                  {s.grammar.levelMeta(done, topics.length, written)}
-                </Text>
-                <LevelStanding level={lvl} learnedLang={learnedLang} contentLang={contentLang} evidence={evidence} />
-              </View>
-              <LevelTestButton level={lvl} />
-              </>
-              ) : null}
-
               {isOpen
                 ? groups.map((unit) => (
                     <View key={unit.id} style={styles.unitBlock}>
@@ -560,7 +434,7 @@ export default function GrammarSyllabusScreen() {
           );
         })}
 
-        {showExamRound ? <View style={examRoundWrap}><ExamRoundButton level="A1" /></View> : null}
+        {!searching && bigTest.level !== null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
 
         {!searching ? <Text style={[styles.footNote, { color: colors.tabIconDefault }]}>{s.grammar.footNote}</Text> : null}
       </ScrollView>

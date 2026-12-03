@@ -71,7 +71,8 @@ describe.each([
     expect(screen.queryByText(unitTitle)).toBeTruthy();
     expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(24);
     expect(screen.getAllByTestId(/^grammar-level-[ABC][12]$/)).toHaveLength(5);
-    expect(screen.queryByTestId('grammar-random-start')).toBeTruthy();
+    // the marker of the normal list was the random round card until 2026-12-03 (Kálmán: "Igen, mind a 7")
+    expect(screen.queryByTestId('grammar-level-buttons')).toBeTruthy();
 
     fireEvent.press(screen.getByTestId('grammar-level-A2'));
     await flush(1);
