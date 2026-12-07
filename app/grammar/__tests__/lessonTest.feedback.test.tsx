@@ -7,6 +7,7 @@ jest.mock('expo-speech', () => ({
   getAvailableVoicesAsync: jest.fn(async () => []),
 }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
+jest.mock('@/lib/xpAward', () => ({ ...jest.requireActual('@/lib/xpAward'), awardXpThen: jest.fn() }));
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn() }),
   usePathname: () => '/grammar',
@@ -19,6 +20,7 @@ jest.mock('expo-router', () => ({
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { awardXpThen } from '@/lib/xpAward';
 import LessonTest from '@/components/grammar/LessonTest';
 import { getDb } from '@/lib/database.web';
 import { buildLessonTest, type LessonTestQuestion } from '@/lib/grammar/lessonTest';
@@ -148,6 +150,67 @@ describe('lesson test: the shared feedback after every answer', () => {
     await playRight(list, at);
     await answer(list[at], true);
     expect(screen.getByTestId('level-test-feedback-badge')).toHaveTextContent(/Correct/);
+    expect(counter()).toBe(`Question ${at + 1} / ${list.length}`);
+    expect(screen.queryByTestId('exam-input')).toBeNull();
+    await press('level-test-next');
+    expect(counter()).toBe(`Question ${at + 2} / ${list.length}`);
+  });
+
+  it('match, right: "Correct" box, then Next', async () => {
+    const list = qs();
+    const at = first('match');
+    expect(at).toBeGreaterThanOrEqual(0);
+    await mount();
+    await playRight(list, at);
+    await answer(list[at], true);
+    expect(screen.getByTestId('level-test-feedback-badge')).toHaveTextContent(/Correct/);
+    await press('level-test-next');
+    if (at + 1 < list.length) expect(counter()).toBe(`Question ${at + 2} / ${list.length}`);
+    else expect(screen.getByTestId('lesson-test-score')).toBeTruthy();
+  });
+
+  it('match, wrong: one "Not quite" box that lists the right pairs, then Next', async () => {
+    const list = qs();
+    const at = first('match');
+    const v = list[at].view;
+    if (v.card !== 'match') throw new Error('unreachable');
+    await mount();
+    await playRight(list, at);
+    await answer(list[at], false);
+    expect(screen.getByTestId('level-test-feedback-badge')).toHaveTextContent(/Not quite/);
+    expect(screen.getAllByText('Not quite')).toHaveLength(1);
+    expect(screen.queryByTestId('exam-next')).toBeNull();
+    for (const p of v.pairs) expect(screen.getByTestId('level-test-feedback-question')).toHaveTextContent(new RegExp(`${p.left} = ${p.right}`));
+    await press('level-test-next');
+    if (at + 1 < list.length) expect(counter()).toBe(`Question ${at + 2} / ${list.length}`);
+    else expect(screen.getByTestId('lesson-test-score')).toBeTruthy();
+  });
+
+  it('the XP of a right answer is awarded at answer time, also if the learner leaves before Next', async () => {
+    const list = qs();
+    await mount();
+    await answer(list[0], true);
+    expect(awardXpThen).toHaveBeenCalledTimes(1);
+    expect(awardXpThen).toHaveBeenCalledWith('grammar', list[0].id, expect.any(Function));
+    await press('lesson-test-close');
+    await press('lesson-test-keep-going');
+    await press('level-test-next');
+    expect(awardXpThen).toHaveBeenCalledTimes(1);
+  });
+
+  it('a double tap on Next on the last question saves and awards once', async () => {
+    const list = qs();
+    const onSave = await mount();
+    await playRight(list, list.length - 1);
+    await answer(list[list.length - 1], true);
+    expect(awardXpThen).toHaveBeenCalledTimes(list.length);
+    const next = screen.getByTestId('level-test-next');
+    fireEvent.press(next);
+    fireEvent.press(next);
+    await flush();
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(awardXpThen).toHaveBeenCalledTimes(list.length);
+    expect(screen.getByTestId('lesson-test-score')).toHaveTextContent(new RegExp(`^${list.length}/${list.length}`));
   });
 
   it('the score is the number of right answers (one right, one wrong)', async () => {

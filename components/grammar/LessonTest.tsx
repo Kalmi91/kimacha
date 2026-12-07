@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
@@ -132,10 +132,21 @@ export default function LessonTest({
     setPhase('result');
   };
 
-  const answered = (correct: boolean) => {
-    setShown(null);
+  // the XP of a right answer is awarded at answer time (as before the shared feedback); Next only counts the answer
+  const onAnswer = (ok: boolean, given?: string) => {
     setEarned(0);
-    if (correct) awardXpThen('grammar', questions[index].id, setEarned);
+    if (ok) awardXpThen('grammar', questions[index].id, setEarned);
+    setShown({ ok, given });
+  };
+
+  // Next counts an answer once: a double tap (same round and question) is ignored
+  const counted = useRef('');
+  const round = useRef(0);
+  const answered = (correct: boolean) => {
+    const key = `${round.current}:${index}`;
+    if (counted.current === key) return;
+    counted.current = key;
+    setShown(null);
     const all = [...answers, { q: questions[index], correct }];
     setAnswers(all);
     if (index + 1 >= questions.length) finish(all);
@@ -143,6 +154,7 @@ export default function LessonTest({
   };
 
   const retry = () => {
+    round.current += 1;
     setDealt((d) => deal(d.missed, d.used));
     setIndex(0);
     setAnswers([]);
@@ -234,7 +246,8 @@ export default function LessonTest({
             learnedLang={learnedLang}
             strictAccents={strictAccents}
             instant
-            onDone={(ok, given) => setShown({ ok, given })}
+            matchAtOnce
+            onDone={onAnswer}
           />
         ) : null}
       </DockSlotProvider>
