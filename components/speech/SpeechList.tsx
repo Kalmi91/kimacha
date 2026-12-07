@@ -9,6 +9,7 @@ import { PCIC_LEVELS, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
+import { DRILL_SOURCES } from '@/lib/speech/errorDrill';
 import { clock, listenTeaser, listenTitle, listeningItems } from '@/lib/speech/listening';
 import { storiesOfLevel, type SpeechStory, type StoryProgress } from '@/lib/speech/stories';
 import { useTheme } from '@/lib/ThemeContext';
@@ -30,9 +31,11 @@ interface Props {
   /** The ids of the listening items that have been finished once (the done tick). */
   listenDone: ReadonlySet<string>;
   onListen: (id: string) => void;
+  /** Opens the speech drill from "Mis errores" (its data is read only then). */
+  onDrill: () => void;
 }
 
-export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen }: Props) {
+export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -55,6 +58,17 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
           </Card>
         </Pressable>
   ));
+  const dx = t().errorDrill;
+  const drillCard = target === 'es' && DRILL_SOURCES.includes(source) && (
+    <Pressable testID="speech-drill-card" accessibilityRole="button" onPress={onDrill}>
+      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
+        <View style={styles.cardText}>
+          <Text style={[styles.title, { color: colors.text }]}>{dx.title}</Text>
+          <Text style={[styles.teaser, { color: colors.textMuted }]}>{dx.teaser}</Text>
+        </View>
+      </Card>
+    </Pressable>
+  );
   const frame = { testID: 'speech-screen', target, currentCard: 'speech-list', hideLevelCounter: true } as const;
 
   if (!hasStories) {
@@ -62,6 +76,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
       <GameFrame {...frame} centered>
         <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>
         {listenCard}
+        {drillCard}
       </GameFrame>
     );
   }
@@ -93,6 +108,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
           })}
         </View>
         {listenCard}
+        {drillCard}
         {stories.length === 0 && <Text testID="speech-empty-level" style={[styles.emptyLevel, { color: colors.textMuted }]}>{sx.emptyLevel}</Text>}
         {stories.map((story) => {
           const best = progress.get(story.id);

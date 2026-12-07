@@ -250,6 +250,24 @@ const es: typeof en = {
       again: 'Otra vez',
     },
   },
+  // La práctica oral de "Mis errores" en la pestaña Hablar (components/speech/SpeechDrill.tsx): una palabra nueva cada vez, di la frase y luego otra vez de memoria.
+  errorDrill: {
+    title: 'Práctica oral: en la cocina',
+    teaser: 'Una palabra nueva cada vez: di la frase y luego dila otra vez de memoria.',
+    repeatPrompt: 'Di la frase',
+    ownPrompt: 'Ahora dila otra vez de memoria',
+    right: 'Bien.',
+    retry: 'Repítelo',
+    answerIs: 'La respuesta',
+    progress: (n: number, total: number) => `Palabra ${n} de ${total}`,
+    listenWord: 'Escuchar la palabra',
+    listenSentence: 'Escuchar la frase',
+    skip: 'Saltar',
+    doneTitle: 'Práctica terminada',
+    doneScore: (right: number, total: number) => `${right} de ${total} bien a la primera`,
+    again: 'Otra vez',
+    back: 'Volver a la pestaña Hablar',
+  },
   // Pestaña Hablar (beta speechTab, PLAN-beszed): una historia en la que el alumno habla (components/speech/).
   speechTab: {
     levelPickerLabel: 'Nivel de las historias',

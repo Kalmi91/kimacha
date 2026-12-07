@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import SpeechDone from '@/components/speech/SpeechDone';
+import SpeechDrill from '@/components/speech/SpeechDrill';
 import { awardXpThen } from '@/lib/xpAward';
 import SpeechIntro from '@/components/speech/SpeechIntro';
 import SpeechListen from '@/components/speech/SpeechListen';
@@ -50,7 +51,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 // direction, the open run (kept in the resume store after every answer, so leaving the tab and coming back, also after the app was
 // killed, continues where the learner was) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'listen';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'listen' | 'drill';
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
@@ -160,7 +161,7 @@ export default function SpeechTab() {
   const backRef = useRef<() => boolean>(() => false);
   useEffect(() => {
     backRef.current = () => {
-      if (screen === 'listen') {
+      if (screen === 'listen' || screen === 'drill') {
         setScreen('list');
         return true;
       }
@@ -234,6 +235,9 @@ export default function SpeechTab() {
   if (screen === 'listen' && listenItem) {
     return <SpeechListen key={listenItem.id} item={listenItem} onBack={toList} onFinished={() => setListenDone((s) => new Set(s).add(listenItem.id))} />;
   }
+  if (screen === 'drill') {
+    return <SpeechDrill target={target} source={source} strictAccents={strictAccents} micOk={micOk} onBack={toList} />;
+  }
   if (!story || screen === 'list') {
     return (
       <SpeechList
@@ -250,6 +254,7 @@ export default function SpeechTab() {
           setListenId(id);
           setScreen('listen');
         }}
+        onDrill={() => setScreen('drill')}
       />
     );
   }
