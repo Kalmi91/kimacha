@@ -308,6 +308,7 @@ const hu: typeof en = {
     testRow: (lvl: string, pct: number | null) => (pct === null ? `${lvl} témazáró` : `${lvl} témazáró ${pct}%`),
     resume: 'Folytatás',
     levelButton: (lvl: string) => `${lvl} szint`,
+    courseBarStart: 'Nagy teszt indítása',
   },
 };
 
