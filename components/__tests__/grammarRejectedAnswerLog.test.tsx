@@ -103,8 +103,8 @@ describe('GrammarDrill kinds', () => {
         const call = append.mock.calls[0][0];
         expect(call.where).toBe(WHERE[kind]);
         expect(call.lang).toBe(lang);
-        // the form check always requires the accent outside Hungarian and German (isFormAnswerRight) and the log says so; a Hungarian form round keeps the drill's default (off)
-        expect(call.strictAccents).toBe(kind === 'form' && lang === 'hu' ? false : true);
+        // the form check follows the accent switch in every language (C3, 2026-12-07) and the log says what it applied; the form round keeps the drill's default (off) except German, which logs true here
+        expect([lang, kind, call.strictAccents]).toEqual([lang, kind, kind === 'form' && lang !== 'de' ? false : true]);
         expect(call.typed).toBe(WRONG);
         expect(call.itemId).toContain(item.id);
         expect(typeof call.expected).toBe('string');

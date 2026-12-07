@@ -309,8 +309,7 @@ export function FormDrillItem({
   const check = () => {
     Keyboard.dismiss();
     const ok = isFormAnswerRight(value, item, learnedLang, strictAccents);
-    // the log carries the strictness isFormAnswerRight really applied: outside Hungarian and German the accent is always required
-    if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'form', itemId: item.id, typed: value, expected: [item.answer, ...(item.accept ?? [])].join(' | '), lang: learnedLang, strictAccents: learnedLang === 'hu' || learnedLang === 'de' ? strictAccents : true });
+    if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'form', itemId: item.id, typed: value, expected: [item.answer, ...(item.accept ?? [])].join(' | '), lang: learnedLang, strictAccents });
     setCorrect(ok);
     setChecked(true);
     // the correct form is spoken after Check, after right and wrong answers alike, as on the
