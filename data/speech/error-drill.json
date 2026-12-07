@@ -1,0 +1,77 @@
+{
+  "id": "cocina-articulos",
+  "target": "es",
+  "title": "En la cocina",
+  "items": [
+    {
+      "id": "cuchillo",
+      "word": "el cuchillo",
+      "meaning": { "en": "the knife", "hu": "a kés", "de": "das Messer" },
+      "answers": ["Corto la cebolla con el cuchillo."],
+      "hint": "Cuchillo es masculino: el cuchillo. Cebolla es femenino: la cebolla."
+    },
+    {
+      "id": "sofa",
+      "word": "el sofá",
+      "meaning": { "en": "the sofa", "hu": "a kanapé", "de": "das Sofa" },
+      "answers": ["En la sala hay un sofá y una mesa."],
+      "hint": "Sofá termina en -á, pero es masculino: un sofá."
+    },
+    {
+      "id": "papel",
+      "word": "el papel",
+      "meaning": { "en": "the paper", "hu": "a papír", "de": "das Papier" },
+      "answers": ["En el baño hay un papel y un periódico.", "En el baño hay papel y un periódico."],
+      "hint": "Papel y periódico son masculinos: un papel, un periódico."
+    },
+    {
+      "id": "refrigerador",
+      "word": "el refrigerador",
+      "meaning": { "en": "the fridge", "hu": "a hűtőszekrény", "de": "der Kühlschrank" },
+      "answers": ["En el refrigerador hay leche y huevos."],
+      "hint": "Después de «en» hace falta el artículo: en el refrigerador."
+    },
+    {
+      "id": "sandia",
+      "word": "la sandía",
+      "meaning": { "en": "the watermelon", "hu": "a görögdinnye", "de": "die Wassermelone" },
+      "answers": ["La sandía es jugosa."],
+      "hint": "Sandía es femenino: la sandía."
+    },
+    {
+      "id": "olla",
+      "word": "la olla",
+      "meaning": { "en": "the pot", "hu": "a fazék", "de": "der Topf" },
+      "answers": ["En la cocina hay una olla y un plato."],
+      "hint": "Olla es femenino: una olla. Plato es masculino: un plato. Y en la cocina."
+    },
+    {
+      "id": "recamara",
+      "word": "la recámara",
+      "meaning": { "en": "the bedroom (Mexican Spanish)", "hu": "a hálószoba (mexikói spanyol)", "de": "das Schlafzimmer (mexikanisches Spanisch)" },
+      "answers": ["En la recámara hay una cama.", "En el cuarto hay una cama."],
+      "hint": "Para el lugar: en la recámara, con el artículo."
+    },
+    {
+      "id": "trapo",
+      "word": "el trapo",
+      "meaning": { "en": "the cloth, the rag", "hu": "a rongy", "de": "der Lappen" },
+      "answers": ["Seco los vasos con el trapo."],
+      "hint": "Los vasos, en plural. Con el trapo: trapo es masculino."
+    },
+    {
+      "id": "horno",
+      "word": "el horno",
+      "meaning": { "en": "the oven", "hu": "a sütő", "de": "der Ofen" },
+      "answers": ["Saco el pan del horno."],
+      "hint": "de + el = del: del horno, no «del el horno»."
+    },
+    {
+      "id": "receta",
+      "word": "la receta",
+      "meaning": { "en": "the recipe", "hu": "a recept", "de": "das Rezept" },
+      "answers": ["Dime una receta de eso.", "Dame una receta de eso."],
+      "hint": "Receta termina en -a: es femenino, una receta."
+    }
+  ]
+}

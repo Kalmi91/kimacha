@@ -279,6 +279,24 @@ export default {
       again: 'Again',
     },
   },
+  // The speech drill from "Mis errores" on the Speak tab (components/speech/SpeechDrill.tsx): one new word at a time, say the sentence, say it again from memory.
+  errorDrill: {
+    title: 'Speech drill: in the kitchen',
+    teaser: 'One new word at a time: say the sentence, then say it again from memory.',
+    repeatPrompt: 'Say the sentence',
+    ownPrompt: 'Now say it again from memory',
+    right: 'Bien.',
+    retry: 'Repítelo',
+    answerIs: 'The answer',
+    progress: (n: number, total: number) => `Word ${n} of ${total}`,
+    listenWord: 'Listen to the word',
+    listenSentence: 'Listen to the sentence',
+    skip: 'Skip',
+    doneTitle: 'Drill finished',
+    doneScore: (right: number, total: number) => `${right} of ${total} right the first time`,
+    again: 'Again',
+    back: 'Back to the Speak tab',
+  },
   // Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into (components/speech/).
   speechTab: {
     levelPickerLabel: 'Story level',
