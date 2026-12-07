@@ -100,6 +100,8 @@ const de: typeof en = {
     fatigueDetector: 'Müdigkeitserkennung',
     fatigueDetectorHint: 'Beim Lernen erkennt sie langsamere Antworten oder Karten, die du immer wieder falsch beantwortest. Dann bietet sie dir an, mit gut bekannten Wörtern weiterzumachen. Der Wiederholungsplan bleibt unverändert.',
     newWordGate: 'Neues Wort erst nach dem richtigen vorigen',
+    introCard: 'Neue A1-Wörter zuerst zeigen',
+    introCardHint: 'Auf A1 wird ein neues Wort zuerst in drei Schritten gezeigt (Wort, Bedeutung, Beispiel), und du markierst es als gelernt, bevor du es tippst. Nach 2 Tagen kommt es zum Tippen zurück. Aus: Neue Wörter werden sofort getippt.',
     noPileUp: 'Ausgelassene Tage häufen sich nicht an',
     noPileUpHint: 'Deine Wörter rücken erst einen Tag weiter, wenn du die Wiederholungen dieses Tages erledigt hast. Ein ausgelassener Tag fügt nichts hinzu. Neue Wörter kommen erst nach den Wiederholungen.',
     newWordGateHint: 'Ein verfehltes neues Wort kommt zurück, bis du es richtig tippst; vorher beginnt kein anderes neues. Dein Wiederholungsplan bleibt gleich.',

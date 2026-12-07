@@ -15,7 +15,8 @@ import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from
 import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { LEVEL_TIP_AFTER, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
-import { sm2Review, sm2MarkKnown, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
+import { sm2Review, sm2MarkKnown, sm2MarkLearned, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
+import { introSides, introSpokenWord, shouldIntro } from '@/lib/learn/introCard';
 import { pickLearnSession, continueLearnSession, skipReplacement, type LearnSessionOptions } from '@/lib/pcicSession';
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
 import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
@@ -101,7 +102,7 @@ export function usePcicSession() {
   // The stepper of the Settings "Missed word comes back
   // after"; it supplies the returnAt of the "again" branch of requeueAfterGrade.
   // Both come from the learner store (load() refreshes them).
-  const { strictAccents, againDelaySec, hasLevel, refresh, setLevel: saveLevel } = useLearner();
+  const { strictAccents, againDelaySec, hasLevel, introCard, refresh, setLevel: saveLevel } = useLearner();
   const [allCards, setAllCards] = useState<Map<string, Sm2Card>>(new Map());
   const [queue, setRawQueue] = useState<Sm2Card[]>([]);
   const [fatigue, setFatigue] = useState<FatigueState>(() => emptyFatigue(''));
@@ -189,6 +190,8 @@ export function usePcicSession() {
   // a fresh InputConnection, and the focus effect below opens the keyboard on every mount.
   // The counter also covers the case when the same card comes back (again).
   const [cardSeq, setCardSeq] = useState(0);
+  // Bumped by "Not yet" on the A1 intro card: the same card can be the next one again (a one-card queue), and its word is spoken again.
+  const [introSeq, setIntroSeq] = useState(0);
 
   // `overrideLevel` for the immediate switch coming from the level picker sheet,
   // so that there is no need to wait a render round for setLevel (the new level is
@@ -222,7 +225,7 @@ export function usePcicSession() {
     // no longer exist in the loaded corpus) before the
     // session is built from them.
     const cards = dropOrphanCards(cardsForLevel(rawCards, lvl), (id) => findPcicItem(id) !== undefined);
-    await refresh(['strictAccents']);
+    await refresh(['strictAccents', 'introCard']);
     const { tiredButton, missCap, fatigueDetector, newWordGate } = await refresh(['tiredButton', 'missCap', 'fatigueDetector', 'newWordGate']);
     const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGate: newWordGate };
     const loadedFatigue = tiredButton || missCap || fatigueDetector ? readFatigue(await loadResumeValue(db, FATIGUE_KEY), day) : emptyFatigue(day);
@@ -478,18 +481,25 @@ export function usePcicSession() {
   // decides that it is not revealed yet); on reveal (when the `grade` state
   // changes) it should not repeat.
   // The prompt waits while the more-new-words question (FB542) replaces the card.
+  // The A1 intro card (lib/learn/introCard.ts) replaces the typing card of a brand-new A1 word: the TARGET word is
+  // spoken once on entry (and again on returning to the tab, the same rule as the prompt), the source prompt never,
+  // the keyboard stays closed and the think timer does not start.
+  const introActive = !loading && !askMoreNew && !fatigueOffer && !grade && !!current && !!currentItem
+    && shouldIntro(level, current.state, introCard, currentItem.kind) && introSides(currentItem, target, sourceLang) !== null;
   useEffect(() => {
-    if (focusedRef.current && !loading && !askMoreNew && !fatigueOffer && currentItem && promptSource && !grade) {
-      speakAuto(promptSource, speechLang(sourceLang)); // silent right after the app opens (lib/speech.ts)
+    if (focusedRef.current && !loading && !askMoreNew && !fatigueOffer && currentItem && !grade) {
+      const introWord = introActive ? introSpokenWord(currentItem, target) : undefined;
+      if (introWord) speakAuto(introWord, speechLang(target)); // silent right after the app opens (lib/speech.ts)
+      else if (!introActive && promptSource) speakAuto(promptSource, speechLang(sourceLang));
     }
     // On a card change, any read-aloud in progress
     // (e.g. the word + example sentence chain after Check) should stop (same pattern).
     return () => stopSpeaking();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq]);
-  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade, `${current?.itemId}-${cardSeq}-${loadSeq}`);
+  }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq, introSeq]);
+  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive, `${current?.itemId}-${cardSeq}-${loadSeq}`);
 
-  const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade;
+  const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive;
   const answerKey = `${current?.itemId}-${cardSeq}-${loadSeq}`;
   useEffect(() => {
     if (answerable) {
@@ -807,6 +817,48 @@ export function usePcicSession() {
     await track(inner());
   };
 
+  // The A1 intro card's "I learned it": the card enters review with a 2-day first gap (sm2MarkLearned), introduced today.
+  // It is no answer: no XP, no answer log, no missed-words row, no session tile. Undo puts the card back as new (the same
+  // entry shape as "Don't learn this"). The streak counts the day, as a grade does.
+  const handleIntroLearned = async () => {
+    if (!current || !introActive || gradingRef.current || undoingRef.current || pendingSkipRef.current > 0) return;
+    const key = `${cardSeq}|${loadSeq}`;
+    if (actedRef.current === key) return;
+    actedRef.current = key;
+    gradingRef.current = true;
+    try {
+      const learned = await track((async () => {
+        const before = { ...current };
+        const day = localDateString();
+        const learnSrsDay = day !== todayRef.current
+          ? await advanceLearnSrsDay(getDb(), day, [...allCards.values()], fatigueOptionsRef.current.missCap ? readFatigue(fatigueRef.current, day).parked : [], level)
+          : srsDay;
+        const next = sm2MarkLearned(current, learnSrsDay, day);
+        await getDb().upsertPcicCard(next);
+        await getDb().updateStreak();
+        setAllCards((prev) => new Map(prev).set(next.itemId, next));
+        setLastGraded({ before, after: next, typed: '', grade: null, wasNew: true, g: 'good', counted: false });
+        advance(next, 'good'); noteCardGraded();
+        return true;
+      })());
+      if (!learned) actedRef.current = null;
+    } catch (e) {
+      actedRef.current = null;
+      throw e;
+    } finally {
+      gradingRef.current = false;
+    }
+  };
+
+  // The A1 intro card's "Not yet": nothing is saved and it is no miss; the card goes to the end of today's queue and comes
+  // back still new, so its intro starts again from side 1.
+  const handleIntroNotYet = () => {
+    if (!current || !introActive || gradingRef.current || undoingRef.current || pendingSkipRef.current > 0) return;
+    setQueue((prev) => (prev.length > 1 ? [...prev.slice(1), prev[0]] : prev));
+    setIntroSeq((n) => n + 1);
+    setCardSeq((n) => n + 1);
+  };
+
   // Progress reset (the old 🗑️) moved to the Settings tab.
 
   // There are no more due/new cards, but the topic still has
@@ -906,6 +958,10 @@ export function usePcicSession() {
     handleCheck,
     handleGrade,
     handleDontLearn,
+    introActive,
+    introKey: `${current?.itemId}-${cardSeq}-${loadSeq}`,
+    handleIntroLearned,
+    handleIntroNotYet,
     tired,
     showTired,
     handleTired,

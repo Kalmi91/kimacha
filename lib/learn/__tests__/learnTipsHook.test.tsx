@@ -42,6 +42,7 @@ const openWith = async (source: 'en', target: 'es' | 'hu') => {
   const db = getDb();
   await db.setOnboarding(source, target);
   await db.resetPcicCards();
+  await db.setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
   await db.resetGameProgress(RESUME_GAME_ID);
   await db.setPcicLevel('A1');
   await db.setDailyNewLimit(5);

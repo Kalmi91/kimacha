@@ -24,6 +24,8 @@ import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote'; import HuAnswerHint from '@/components/learn/HuAnswerHint';
 import { SkinBackdrop, SkinHeader, SkinSpeakLabel, SkinWord } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction';
+import IntroCard from '@/components/learn/IntroCard';
+import { introSides } from '@/lib/learn/introCard';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAccentKeys } from '@/components/learn/useAccentKeys';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
@@ -42,7 +44,10 @@ import { styles } from './pcicStyles';
 import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
-export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone'> & { srsDay?: string; dayDone?: boolean };
+// The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
+type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet';
+export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | IntroProps> & { srsDay?: string; dayDone?: boolean }
+  & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
 export default function PcicCardView({
   loading,
@@ -103,6 +108,7 @@ export default function PcicCardView({
   handleCheck,
   handleGrade,
   handleDontLearn,
+  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet,
 }: PcicCardViewProps) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -205,6 +211,22 @@ export default function PcicCardView({
     );
   }
 
+  // The level picker sheet, the same on every screen of the card (typing, intro, the questions, the done screen).
+  const levelSheet = (
+    <LevelPickerSheet
+      visible={levelSheetOpen}
+      active={level}
+      cards={allLevelCards} srsDay={srsDay}
+      colors={colors}
+      title={s.pcic.chooseLevel}
+      target={target}
+      exam={examRow}
+      onPlacement={openPlacement} dayDone={dayDone}
+      onSelect={handleSelectLevel}
+      onClose={() => setLevelSheetOpen(false)}
+    />
+  );
+
   // FB542: today's new words are done but reviews are left: the question replaces the card until it is answered.
   // The header (with the 💬 button) stays.
   if (askMoreNew && current && currentItem) {
@@ -212,18 +234,7 @@ export default function PcicCardView({
       <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
         <SkinBackdrop />
         {headerRow}
-        <LevelPickerSheet
-          visible={levelSheetOpen}
-          active={level}
-          cards={allLevelCards} srsDay={srsDay}
-          colors={colors}
-          title={s.pcic.chooseLevel}
-          target={target}
-          exam={examRow}
-          onPlacement={openPlacement} dayDone={dayDone}
-          onSelect={handleSelectLevel}
-          onClose={() => setLevelSheetOpen(false)}
-        />
+        {levelSheet}
         <MoreNewAsk colors={colors} onPick={handleAskMoreNew} onDecline={handleDeclineMoreNew} />
       </View>
     );
@@ -234,18 +245,7 @@ export default function PcicCardView({
       <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
         <SkinBackdrop />
         {headerRow}
-        <LevelPickerSheet
-          visible={levelSheetOpen}
-          active={level}
-          cards={allLevelCards} srsDay={srsDay}
-          colors={colors}
-          title={s.pcic.chooseLevel}
-          target={target}
-          exam={examRow}
-          onPlacement={openPlacement} dayDone={dayDone}
-          onSelect={handleSelectLevel}
-          onClose={() => setLevelSheetOpen(false)}
-        />
+        {levelSheet}
         <FatigueOffer colors={colors} offer={fatigueOffer} onAccept={handleFatigueOfferAccept} onDecline={handleFatigueOfferDecline} />
       </View>
     );
@@ -260,18 +260,7 @@ export default function PcicCardView({
       <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
         <SkinBackdrop />
         {headerRow}
-        <LevelPickerSheet
-          visible={levelSheetOpen}
-          active={level}
-          cards={allLevelCards} srsDay={srsDay}
-          colors={colors}
-          title={s.pcic.chooseLevel}
-          target={target}
-          exam={examRow}
-          onPlacement={openPlacement} dayDone={dayDone}
-          onSelect={handleSelectLevel}
-          onClose={() => setLevelSheetOpen(false)}
-        />
+        {levelSheet}
         <View style={styles.doneHeader}>
           {/* drawn badge (check mark + confetti) instead of the 🎉 emoji, in the neo-brutalist style. */}
           <DoneBadge />
@@ -351,6 +340,20 @@ export default function PcicCardView({
     queue.length
   );
 
+  // The A1 intro card (components/learn/IntroCard.tsx) takes the place of the typing card of a brand-new A1 word; the header,
+  // the progress bar and the level sheet stay.
+  const intro = introActive ? introSides(currentItem, target, sourceLang) : null;
+  if (intro && handleIntroLearned && handleIntroNotYet) {
+    return (
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <SkinBackdrop />
+        {headerRow}
+        {levelSheet}
+        <ProgressBar testID="learn-progress" continuous pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />
+        <IntroCard key={introKey} sides={intro} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
+      </View>
+    );
+  }
   // The page/step badge placed at the top of the card (CardShell's chip prop),
   // in place of the earlier stepBadge texts in sectionRow.
   const chipLabel =
@@ -394,18 +397,7 @@ export default function PcicCardView({
     >
       <SkinBackdrop />
       {headerRow}
-      <LevelPickerSheet
-        visible={levelSheetOpen}
-        active={level}
-        cards={allLevelCards} srsDay={srsDay}
-        colors={colors}
-        title={s.pcic.chooseLevel}
-        target={target}
-        exam={examRow}
-        onPlacement={openPlacement} dayDone={dayDone}
-        onSelect={handleSelectLevel}
-        onClose={() => setLevelSheetOpen(false)}
-      />
+      {levelSheet}
 
       {!webKeyboardOpen && !compactTyping && (
       <ProgressBar

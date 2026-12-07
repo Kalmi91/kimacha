@@ -105,6 +105,8 @@ const es: typeof en = {
     dontLearn: 'No aprender esto',
     learningStep: (step: number, total: number) => `paso ${step}/${total}`,
     newBadge: 'nueva',
+    introLearned: 'Ya lo aprendí',
+    introNotYet: 'Todavía no',
     moreNew: (n: number) => `+${n} palabras nuevas`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: '¿Más palabras nuevas hoy?',

@@ -102,6 +102,8 @@ const hu: typeof en = {
     dontLearn: 'Ezt nem tanulom',
     learningStep: (step: number, total: number) => `${step}/${total}. lépés`,
     newBadge: 'új',
+    introLearned: 'Megtanultam',
+    introNotYet: 'Még nem',
     moreNew: (n: number) => `+${n} új szó`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'Még több új szó ma?',

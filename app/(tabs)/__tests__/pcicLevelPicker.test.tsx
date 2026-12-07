@@ -41,6 +41,7 @@ const flush = makeFlush(4);
 describe('PCIC tab: level picker', () => {
   beforeEach(async () => {
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().setPcicLevel('B1');
   });
 

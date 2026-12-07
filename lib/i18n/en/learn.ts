@@ -121,6 +121,8 @@ export default {
     dontLearn: "Don't learn this",
     learningStep: (step: number, total: number) => `step ${step}/${total}`,
     newBadge: 'new',
+    introLearned: 'I learned it',
+    introNotYet: 'Not yet',
     moreNew: (n: number) => `+${n} new words`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'More new words today?',

@@ -199,6 +199,25 @@ export function pickSm2Session(
   return [...dueReview, ...learning, ...newCards];
 }
 
+// The A1 intro card's "I learned it": the word enters review with a 2-day first gap. With ease 2.0 the normal good branch of
+// sm2Review then gives 4, 8, 16, 32 days. Not `known` (that is the 60-day "don't learn this"). `today` is the learning
+// clock the due date counts from, `calendarDay` the real day: it stamps lastReview and introducedAt, so the word uses up
+// one of today's new-word slots like a typed first answer would.
+export const LEARNED_INTERVAL_DAYS = 2;
+export const LEARNED_EASE = 2.0;
+export function sm2MarkLearned(card: Sm2Card, today: string, calendarDay: string = today): Sm2Card {
+  return {
+    ...card,
+    state: 'review',
+    step: 0,
+    interval: LEARNED_INTERVAL_DAYS,
+    ease: LEARNED_EASE,
+    due: addDays(today, LEARNED_INTERVAL_DAYS),
+    lastReview: calendarDay,
+    introducedAt: card.introducedAt ?? calendarDay,
+  };
+}
+
 /** The word counts as known,
  *  but still comes back for a check rarely (KNOWN_INTERVAL_DAYS). Ease untouched. */
 export function sm2MarkKnown(card: Sm2Card, today: string, calendarDay: string = today): Sm2Card {

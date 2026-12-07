@@ -18,6 +18,11 @@ import type { SrsDayState } from '../learn/srsDay';
 // so a missing column (old DB) falls back to B1, not A1.
 const DEFAULT_PCIC_LEVEL: PcicLevel = 'B1';
 
+// The A1 intro card switch is one game_progress row under a fixed pair key (see getIntroCard).
+const INTRO_CARD_PAIR = 'app';
+const INTRO_CARD_GAME_ID = 'learn-intro-card';
+const INTRO_CARD_ITEM_ID = 'switch';
+
 // game_progress.data_json <-> the value a game stored; a broken JSON reads as no data.
 export const encodeGameData = (data: unknown): string | null => (data !== undefined ? JSON.stringify(data) : null);
 export function decodeGameData(json: string | null | undefined): unknown {
@@ -218,6 +223,18 @@ export class DbCore implements DB {
 
   async setNewWordGate(v: boolean): Promise<void> {
     await this.setSettings({ new_word_gate: v ? 1 : 0 });
+  }
+
+  // The A1 intro card switch (lib/learn/introCard.ts), on unless the learner switched it off; one switch for every
+  // language pair. It lives in a game_progress row under a fixed pair key (as the Biología switch does), not in a
+  // learn_settings column: no schema version, and the backup and the cloud state already carry those rows.
+  async getIntroCard(): Promise<boolean> {
+    const row = (await this.getGameProgressFor(INTRO_CARD_PAIR, INTRO_CARD_GAME_ID)).find((r) => r.itemId === INTRO_CARD_ITEM_ID);
+    return row?.state !== 'off';
+  }
+
+  async setIntroCard(v: boolean): Promise<void> {
+    await this.setGameProgressFor(INTRO_CARD_PAIR, INTRO_CARD_GAME_ID, INTRO_CARD_ITEM_ID, v ? 'on' : 'off');
   }
 
   async getNoPileUp(): Promise<boolean> {

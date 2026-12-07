@@ -103,11 +103,11 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
   const choices = useSpeakerChoices();
   const {
     level, direction, directionSheetOpen, setDirectionSheetOpen, weeklyGoal, dailyNewLimit, againDelaySec,
-    strictAccents, articlePicker, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, goalReached, missingVoices, resetLevels, hasGrammarProgress, resetOpen,
+    strictAccents, articlePicker, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, introCard, goalReached, missingVoices, resetLevels, hasGrammarProgress, resetOpen,
     setResetOpen, examSeeded, handleStrictAccentsToggle, handleArticlePickerToggle, handleSelectDirection,
     handleWeeklyGoalChange, handleDailyNewLimitChange, handleAgainDelayChange, handleBackup, handleRestore,
     handleResetDeck, handleResetGrammar, handleSeedExamA1,
-    handleTiredButtonToggle, handleMissCapToggle, handleFatigueDetectorToggle, handleNewWordGateToggle, handleNoPileUpToggle,
+    handleTiredButtonToggle, handleMissCapToggle, handleFatigueDetectorToggle, handleNewWordGateToggle, handleNoPileUpToggle, handleIntroCardToggle,
   } = useSettingsScreen();
 
   // the language's own name for the hint ("Magyar"), not its code.
@@ -326,6 +326,14 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.settings.fatigueDetectorHint}</Text>
         </View>
         <BrutalSwitch testID="settings-fatigue-detector" accessibilityLabel={s.settings.fatigueDetector} value={fatigueDetector} onValueChange={handleFatigueDetectorToggle} />
+      </Row>
+
+      <Row>
+        <View style={styles.difficultyLabelBox}>
+          <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.introCard}</Text>
+          <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.settings.introCardHint}</Text>
+        </View>
+        <BrutalSwitch testID="settings-intro-card" accessibilityLabel={s.settings.introCard} value={introCard} onValueChange={handleIntroCardToggle} />
       </Row>
 
       <Row>
