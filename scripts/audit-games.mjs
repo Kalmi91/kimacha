@@ -550,6 +550,23 @@ function auditExamplePairs(examples, path, minCount) {
   for (const ex of examples) {
     if (!ex?.es) p1.push({ path, issue: 'example missing es' });
     checkLangs(ex?.tr, `${path} example tr`);
+    if (ex?.mark !== undefined) checkMark(ex.mark, ex.es, `${path} example mark`);
+  }
+}
+
+// A hand-marked form ("s[i]guió"): brackets balanced (no nesting), none empty, and the text
+// with the brackets removed is exactly the original.
+function checkMark(mark, original, path) {
+  if (typeof mark !== 'string') {
+    p1.push({ path, issue: 'mark is not a string' });
+    return;
+  }
+  if (!/^(?:[^[\]]|\[[^[\]]+\])*$/.test(mark)) {
+    p1.push({ path, issue: `mark "${mark}" has unbalanced, nested or empty brackets` });
+    return;
+  }
+  if (mark.replace(/[[\]]/g, '') !== original) {
+    p1.push({ path, issue: `mark "${mark}" without brackets is not "${original}"` });
   }
 }
 
@@ -591,6 +608,24 @@ function auditLessonBody(topic, path) {
         }
         if (!Array.isArray(block.rows) || block.rows.length < 1) {
           p1.push({ path: blockPath, issue: 'table needs >=1 row' });
+        }
+        // marks, when present, has the shape of rows; a cell is '' or the form with
+        // the changed letters in [brackets].
+        if (block.marks !== undefined) {
+          if (!Array.isArray(block.marks) || block.marks.length !== (block.rows?.length ?? 0)) {
+            p1.push({ path: blockPath, issue: `marks needs ${block.rows?.length ?? 0} rows, has ${block.marks?.length ?? 0}` });
+          } else {
+            block.marks.forEach((row, ri) => {
+              const rowLen = block.rows?.[ri]?.length ?? 0;
+              if (!Array.isArray(row) || row.length !== rowLen) {
+                p1.push({ path: `${blockPath} marks[${ri}]`, issue: `needs ${rowLen} cells, has ${row?.length ?? 0}` });
+              } else {
+                row.forEach((cell, ci) => {
+                  if (cell !== '') checkMark(cell, block.rows[ri][ci], `${blockPath} marks[${ri}][${ci}]`);
+                });
+              }
+            });
+          }
         }
         // enPrompt, when present, is rows x verb-columns (rows minus
         // the person column), one English sentence per cell.

@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors, { isDarkTheme } from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
-import { useGrammarColors } from '@/lib/grammarColors';
+import { MARK_BG, MARK_INK, useGrammarColors } from '@/lib/grammarColors';
+import { splitMarked } from '@/lib/grammar/markedParts';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { accentColor, themedInkEdgeStyle } from '@/components/grammar/Themed';
 import SpeakButton from '@/components/SpeakButton';
@@ -33,6 +34,26 @@ interface Props {
   learnedLang: string;
 }
 
+// A hand-marked form ("s[i]guió"): the unchanged letters in `plainColor`, the changed letters
+// bold on the highlighter. The nested nodes carry testIDs for the tests.
+function MarkedText({ mark, plainColor, style }: { mark: string; plainColor: string; style?: StyleProp<TextStyle> }) {
+  return (
+    <Text style={[style, { color: plainColor }]}>
+      {splitMarked(mark).map((part, i) =>
+        part.marked ? (
+          <Text key={i} testID="mark-hl" style={{ color: MARK_INK, backgroundColor: MARK_BG, fontWeight: '700' }}>
+            {part.text}
+          </Text>
+        ) : (
+          <Text key={i} testID="mark-plain" style={{ color: plainColor }}>
+            {part.text}
+          </Text>
+        ),
+      )}
+    </Text>
+  );
+}
+
 function ExampleRow({ ex, contentLang, learnedLang, colors }: {
   ex: ExamplePair;
   contentLang: Props['contentLang'];
@@ -42,7 +63,11 @@ function ExampleRow({ ex, contentLang, learnedLang, colors }: {
   return (
     <View style={styles.exampleBlock}>
       <View style={styles.exampleRow}>
-        <Text style={[styles.exampleEs, { color: colors.text }]}>{ex.es}</Text>
+        {ex.mark ? (
+          <MarkedText mark={ex.mark} plainColor={colors.text} style={styles.exampleEs} />
+        ) : (
+          <Text style={[styles.exampleEs, { color: colors.text }]}>{ex.es}</Text>
+        )}
         <SpeakButton testID="lessonbody-speak" onPress={() => speak(ex.es, speechLang(learnedLang))} iconStyle={styles.speak} hitSlop={10} />
       </View>
       <Text style={[styles.exampleTr, { color: colors.tabIconDefault }]}>{ex.tr[contentLang] ?? ex.tr.en}</Text>
@@ -53,9 +78,10 @@ function ExampleRow({ ex, contentLang, learnedLang, colors }: {
 // a conjugation `table` block
 // in per-person boxes, the stem faint, the ending bold and coloured by
 // verb class. isConjugationTable decides whether a block belongs here.
-function ConjugationTable({ header, rows, contentLang, colors, isDark }: {
+function ConjugationTable({ header, rows, marks, contentLang, colors, isDark }: {
   header: Lang4[];
   rows: string[][];
+  marks?: string[][];
   contentLang: Props['contentLang'];
   colors: (typeof Colors)['light'];
   isDark: boolean;
@@ -108,7 +134,9 @@ function ConjugationTable({ header, rows, contentLang, colors, isDark }: {
                       themedInkEdgeStyle(g),
                     ]}
                   >
-                    {split ? (
+                    {marks ? (
+                      <MarkedText mark={marks[ri]?.[ci + 1] || form} plainColor={colors.tabIconDefault} style={styles.chipStem} />
+                    ) : split ? (
                       <>
                         <Text style={[styles.chipStem, { color: colors.tabIconDefault }]}>{split.stem}</Text>
                         <Text style={[styles.chipEnding, { color }]}>{split.ending}</Text>
@@ -130,9 +158,10 @@ function ConjugationTable({ header, rows, contentLang, colors, isDark }: {
 // the old grid view of non-conjugation (reference) tables, but with the system
 // font and flex cells so it fits without scrolling. Only with 5+ columns
 // does sideways scrolling remain (`scroll`), there the cells are content-wide.
-function GridTable({ header, rows, contentLang, colors }: {
+function GridTable({ header, rows, marks, contentLang, colors }: {
   header: Lang4[];
   rows: string[][];
+  marks?: string[][];
   contentLang: Props['contentLang'];
   colors: (typeof Colors)['light'];
 }) {
@@ -145,6 +174,13 @@ function GridTable({ header, rows, contentLang, colors }: {
     screenW - 32
   );
   const cellFor = (ci: number) => ({ flex: plan.weights[ci] });
+  // the mark of a cell of the PLANNED rows (the plan may have swapped rows and columns); the first
+  // column (row labels) is never marked. In a table with marks an unmarked form is shown whole, in the same grey.
+  const markOf = (ri: number, ci: number): string | undefined => {
+    if (!marks || ci === 0) return undefined;
+    const m = plan.transposed ? marks[ci - 1]?.[ri + 1] : marks[ri]?.[ci];
+    return m || plan.rows[ri]?.[ci];
+  };
   if (plan.mode === 'stack') {
     // too wide for a grid on this screen: one small card per row, the row label on top, "column: value" lines below
     return (
@@ -155,7 +191,11 @@ function GridTable({ header, rows, contentLang, colors }: {
             {row.slice(1).map((cell, ci) => (
               <View key={ci} style={styles.gridStackLine}>
                 <Text style={[styles.gridStackLabel, { color: colors.tabIconDefault }]}>{plan.header[ci + 1]}</Text>
-                <Text style={[styles.gridStackValue, { color: colors.text }]}>{cell}</Text>
+                {markOf(ri, ci + 1) ? (
+                  <MarkedText mark={markOf(ri, ci + 1)!} plainColor={colors.tabIconDefault} style={styles.gridStackValue} />
+                ) : (
+                  <Text style={[styles.gridStackValue, { color: colors.text }]}>{cell}</Text>
+                )}
               </View>
             ))}
           </View>
@@ -181,11 +221,15 @@ function GridTable({ header, rows, contentLang, colors }: {
       </View>
       {plan.rows.map((row, ri) => (
         <View key={ri} style={[styles.gridRow, ri % 2 === 1 ? { backgroundColor: colors.tabIconDefault + '11' } : undefined]}>
-          {row.map((cell, ci) => (
-            <Text key={ci} style={[styles.gridCell, cellFor(ci), ci === 0 ? styles.gridHeaderCell : undefined, { color: colors.text }]}>
-              {cell}
-            </Text>
-          ))}
+          {row.map((cell, ci) =>
+            markOf(ri, ci) ? (
+              <MarkedText key={ci} mark={markOf(ri, ci)!} plainColor={colors.tabIconDefault} style={[styles.gridCell, cellFor(ci)]} />
+            ) : (
+              <Text key={ci} style={[styles.gridCell, cellFor(ci), ci === 0 ? styles.gridHeaderCell : undefined, { color: colors.text }]}>
+                {cell}
+              </Text>
+            ),
+          )}
         </View>
       ))}
     </View>
@@ -350,6 +394,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                 <ConjugationTable
                   header={block.header}
                   rows={block.rows}
+                  marks={block.marks}
                   contentLang={contentLang}
                   colors={colors}
                   isDark={isDark}
@@ -358,6 +403,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                 <GridTable
                   header={block.header}
                   rows={block.rows}
+                  marks={block.marks}
                   contentLang={contentLang}
                   colors={colors}
                 />
