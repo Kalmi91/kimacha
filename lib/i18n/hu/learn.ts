@@ -46,6 +46,13 @@ const hu: typeof en = {
     chipWord: 'Szó',
     chipGrammar: 'Nyelvtan',
     allDone: 'Egyelőre minden kész',
+    total: (n: number) => `${n} kártya összesen`,
+    liveTitle: 'Szavak, amiket sokszor elrontasz',
+    liveMore: (n: number) => `+${n} további`,
+    clear: 'Kiürítés',
+    clearTitle: 'Hibáim kiürítése',
+    clearConfirm: (n: number) => `Mind a ${n} kártya törlődik a Hibáim közül, az elrontott szavak is. Ezt nem lehet visszavonni.`,
+    clearYes: 'Kiürítés',
   },
   levelCard: {
     title: 'Szinted',

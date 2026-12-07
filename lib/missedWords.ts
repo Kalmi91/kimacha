@@ -4,6 +4,8 @@
 import { getDb } from '@/lib/database';
 import { answerLog, type AnswerLogEntry } from '@/lib/answerLog';
 import { findPcicItem, type PcicItem } from '@/data/pcic';
+import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
+import { wordIn } from '@/lib/pcicItemText';
 import type { Sm2Card } from '@/lib/sm2';
 
 export const MISSED_GAME_ID = 'missed-words';
@@ -119,4 +121,18 @@ export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
     console.warn('missedWords: load failed', e);
   }
   return out.sort((a, b) => b.misses - a.misses || (a.item.id < b.item.id ? -1 : a.item.id > b.item.id ? 1 : 0));
+}
+
+// The live list of a direction, the way the drill shows it (a word with both the target and the source form).
+export async function loadMissedFor(target: Lang, source?: string | null): Promise<MissedWord[]> {
+  const src = sourceFor(target, source);
+  return (await loadMissedWords(pairOf(target, source))).filter((w) => wordIn(w.item, target) && wordIn(w.item, src));
+}
+
+// Empties the live list of the active pair. The seed marker is written back, so the next load does not
+// rebuild the list from the answer history. Another pair's rows are not touched.
+export async function clearMissedWords(): Promise<void> {
+  const db = getDb();
+  await db.resetGameProgress(MISSED_GAME_ID);
+  await db.setGameProgress(MISSED_GAME_ID, SEED_MARKER, 'done');
 }

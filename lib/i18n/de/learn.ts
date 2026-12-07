@@ -46,6 +46,13 @@ const de: typeof en = {
     chipWord: 'Wort',
     chipGrammar: 'Grammatik',
     allDone: 'Fürs Erste alles erledigt',
+    total: (n: number) => `${n} Karten insgesamt`,
+    liveTitle: 'Wörter, die du oft falsch hast',
+    liveMore: (n: number) => `+${n} weitere`,
+    clear: 'Liste leeren',
+    clearTitle: 'Meine Fehler leeren',
+    clearConfirm: (n: number) => `Alle ${n} Karten aus Meine Fehler werden gelöscht, auch die falsch beantworteten Wörter. Das lässt sich nicht rückgängig machen.`,
+    clearYes: 'Leeren',
   },
   levelCard: {
     title: 'Deine Stufe',

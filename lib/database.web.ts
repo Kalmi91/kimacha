@@ -227,6 +227,11 @@ export class MemoryStore implements DbStore {
       .sort((a, b) => (a.importedAt < b.importedAt ? 1 : a.importedAt > b.importedAt ? -1 : 0));
   }
 
+  async deleteMistakes() {
+    this.mistakeBatches.clear();
+    this.mistakeCards.clear();
+  }
+
   async readMistakeCards(pair: string) {
     return this.cardsOf(this.mistakeCards, pair);
   }

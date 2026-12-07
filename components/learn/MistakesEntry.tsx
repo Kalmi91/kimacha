@@ -8,7 +8,9 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill, softTitleStyle } from '@/components/grammar/Brutal';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
-import { useLoadOnMount } from '@/lib/useLoadOnMount';
+import { useFocusLoad } from '@/lib/useFocusLoad';
+import { useLearner } from '@/lib/learner';
+import { loadMissedFor } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
@@ -18,37 +20,45 @@ type ColorScheme = (typeof Colors)['light'];
 
 // PCIC entry point: standalone, loads its own data too, so that
 // app/(tabs)/index.tsx (785 lines) does not grow past 800 because of one state + loading.
-// Only renders if there is at least one loaded "Hibáim" ("My mistakes") batch; the PCIC's
+// Only renders if there is at least one loaded "Hibáim" ("My mistakes") batch or one live missed word; the PCIC's
 // existing fields/buttons (BadgeRow, chips) stay untouched.
 export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
   const g = useGrammarColors();
   const [visible, setVisible] = useState(false);
   const [dueCount, setDueCount] = useState(0);
 
+  const { refresh } = useLearner();
+
   const load = useCallback(async () => {
     const db = getDb();
     const rows = await db.getMistakeBatches();
-    if (rows.length === 0) {
+    const { target, source } = await refresh(['direction']);
+    const live = (await loadMissedFor(target, source)).length;
+    if (rows.length === 0 && live === 0) {
       setVisible(false);
       return;
     }
-    const batches: MistakesBatch[] = [];
-    for (const row of rows) {
-      try {
-        batches.push(JSON.parse(row.json));
-      } catch {
-        // saveMistakeBatch only ever stores an already-validated payload.
+    let due = 0;
+    if (rows.length > 0) {
+      const batches: MistakesBatch[] = [];
+      for (const row of rows) {
+        try {
+          batches.push(JSON.parse(row.json));
+        } catch {
+          // saveMistakeBatch only ever stores an already-validated payload.
+        }
       }
+      const cards = cardsForBatches(batches);
+      const progress = await db.getMistakeCards();
+      const today = localDateString();
+      due = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today).length;
     }
-    const cards = cardsForBatches(batches);
-    const progress = await db.getMistakeCards();
-    const today = localDateString();
-    const session = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today);
-    setDueCount(session.length);
+    setDueCount(due + live);
     setVisible(true);
-  }, []);
+  }, [refresh]);
 
-  useLoadOnMount(load);
+  // Also after practice, after "Empty" on the report and after a language-pair change.
+  useFocusLoad(load);
 
   if (!visible) return null;
 

@@ -81,6 +81,8 @@ export interface DbStore {
   deletePcicCards(pair: string, itemIds?: string[]): Promise<void>;
   writeMistakeBatch(batchId: string, json: string, importedAt: string): Promise<void>;
   readMistakeBatches(): Promise<MistakeBatchRow[]>;
+  /** Every row of mistake_batches and mistake_cards, all pairs; no other table. */
+  deleteMistakes(): Promise<void>;
   readMistakeCards(pair: string): Promise<Sm2Card[]>;
   writeMistakeCard(pair: string, card: Sm2Card): Promise<void>;
 
