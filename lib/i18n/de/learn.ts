@@ -46,12 +46,15 @@ const de: typeof en = {
     chipWord: 'Wort',
     chipGrammar: 'Grammatik',
     allDone: 'Fürs Erste alles erledigt',
-    total: (n: number) => `${n} Karten insgesamt`,
+    total: (n: number) => (n === 1 ? '1 Karte insgesamt' : `${n} Karten insgesamt`),
     liveTitle: 'Wörter, die du oft falsch hast',
     liveMore: (n: number) => `+${n} weitere`,
     clear: 'Liste leeren',
     clearTitle: 'Meine Fehler leeren',
-    clearConfirm: (n: number) => `Alle ${n} Karten aus Meine Fehler werden gelöscht, auch die falsch beantworteten Wörter. Das lässt sich nicht rückgängig machen.`,
+    clearConfirm: (n: number) =>
+      n === 1
+        ? 'Die 1 Karte aus Meine Fehler wird gelöscht, auch das falsch beantwortete Wort. Das lässt sich nicht rückgängig machen.'
+        : `Alle ${n} Karten aus Meine Fehler werden gelöscht, auch die falsch beantworteten Wörter. Das lässt sich nicht rückgängig machen.`,
     clearYes: 'Leeren',
   },
   levelCard: {

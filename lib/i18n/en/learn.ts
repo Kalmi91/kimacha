@@ -55,12 +55,15 @@ export default {
     chipWord: 'Word',
     chipGrammar: 'Grammar',
     allDone: 'All done for now',
-    total: (n: number) => `${n} cards in total`,
+    total: (n: number) => (n === 1 ? '1 card in total' : `${n} cards in total`),
     liveTitle: 'Words you keep missing',
     liveMore: (n: number) => `+${n} more`,
     clear: 'Empty the list',
     clearTitle: 'Empty My mistakes',
-    clearConfirm: (n: number) => `This deletes all ${n} cards from My mistakes, the missed words too. It cannot be undone.`,
+    clearConfirm: (n: number) =>
+      n === 1
+        ? 'This deletes the 1 card from My mistakes, the missed word too. It cannot be undone.'
+        : `This deletes all ${n} cards from My mistakes, the missed words too. It cannot be undone.`,
     clearYes: 'Empty',
   },
   // the Stats tab's level card (lib/progressLevel.ts): A1-C1, 80% of the words + every grammar topic.

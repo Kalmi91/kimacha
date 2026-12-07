@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/KText';
 import { router } from 'expo-router';
@@ -10,7 +10,7 @@ import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useFocusLoad } from '@/lib/useFocusLoad';
 import { useLearner } from '@/lib/learner';
-import { loadMissedExisting } from '@/lib/missedWords';
+import { loadMissedExisting, subscribeMissedChange } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
@@ -63,6 +63,8 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
   }, [target, source]);
   // Also after practice, after "Empty" on the report and after a language-pair change.
   useFocusLoad(load);
+  // And right after any write of the missed-words rows (a miss, a removal, Empty), on the same screen: the same cheap read.
+  useEffect(() => subscribeMissedChange(() => { void load().catch((e) => console.warn('mistakes entry: reload failed', e)); }), [load]);
 
   if (!visible) return null;
 
