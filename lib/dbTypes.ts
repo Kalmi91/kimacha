@@ -47,6 +47,8 @@ export interface DB {
   setFatigueDetector(v: boolean): Promise<void>;
   getNewWordGate(): Promise<boolean>;
   setNewWordGate(v: boolean): Promise<void>;
+  getIntroCard(): Promise<boolean>;
+  setIntroCard(v: boolean): Promise<void>;
   getNoPileUp(): Promise<boolean>;
   setNoPileUp(v: boolean): Promise<void>;
   getSrsDay(): Promise<SrsDayState | null>;

@@ -41,6 +41,7 @@ describe('Learn tab: the exam row "Practice words" button draws from the missing
     await getDb().setOnboarding('en', 'es');
     await getDb().setDailyNewLimit(10);
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().resetGameProgress(GRAMMAR_PROGRESS_KEY);
     await getDb().resetGameProgress(EXAM_PROGRESS_KEY);
     await getDb().setPcicNewBonus(0, today);

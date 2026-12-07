@@ -101,6 +101,8 @@ export default {
     fatigueDetector: 'Fatigue detector',
     fatigueDetectorHint: 'While you study, it watches for slower answers or cards you keep missing. It then offers to continue with words you know well. Your review schedule stays the same.',
     newWordGate: 'New word only after the last one is right',
+    introCard: 'Show new A1 words first',
+    introCardHint: 'On A1 a new word is first shown in three taps (word, meaning, example) and you mark it learned before you type it. It comes back to be typed after 2 days. Off: new words are typed right away.',
     noPileUp: "Missed days don't pile up",
     noPileUpHint: "Your words move on a day only after you finish that day's reviews, so a missed day adds nothing. New words come after the reviews are done.",
     newWordGateHint: 'A new word you missed keeps coming back until you type it right; no other new word starts before that. Your review schedule stays the same.',

@@ -55,6 +55,7 @@ describe('PCIC tab: on reopening, the round resumes where it left off', () => {
 
   beforeEach(async () => {
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().setNoPileUp(true);
     await getDb().resetGameProgress(RESUME_GAME_ID);
     await getDb().setPcicNewBonus(0, today);

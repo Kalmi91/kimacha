@@ -40,6 +40,7 @@ beforeEach(async () => {
   const db = getDb();
   await db.setOnboarding('en', 'es'); await db.resetPcicCards(); await db.resetGameProgress(RESUME_GAME_ID);
   await db.setPcicLevel('A1'); await db.setPcicNewBonus(0, day);
+  await db.setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
   await db.setTiredButton(false); await db.setMissCap(false); await db.setFatigueDetector(false);
 });
 

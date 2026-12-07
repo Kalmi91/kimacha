@@ -59,6 +59,7 @@ describe('Learn tab: XP today chip', () => {
     __resetForTests();
     setLanguage('en');
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().resetGameProgress(RESUME_GAME_ID);
     await getDb().setPcicNewBonus(0, today);
     await getDb().setPcicLevel('A1');

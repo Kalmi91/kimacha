@@ -37,6 +37,7 @@ it('resetting a level clears misses and parked cards, preserves tired mode, and 
   const day = localDateString();
   await db.setOnboarding('en', 'es');
   await db.resetPcicCards();
+  await db.setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
   await db.resetGameProgress(RESUME_GAME_ID);
   await db.setPcicLevel('A1');
   await db.setTiredButton(true);

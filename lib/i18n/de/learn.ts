@@ -102,6 +102,8 @@ const de: typeof en = {
     dontLearn: 'Nicht lernen',
     learningStep: (step: number, total: number) => `Schritt ${step}/${total}`,
     newBadge: 'neu',
+    introLearned: "Ich hab's gelernt",
+    introNotYet: 'Noch nicht',
     moreNew: (n: number) => `+${n} neue Wörter`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'Heute noch mehr neue Wörter?',

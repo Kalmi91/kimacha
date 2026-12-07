@@ -73,6 +73,7 @@ const ANSWERS: Record<string, string> = {
 describe('PCIC tab: sentence card', () => {
   beforeEach(async () => {
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().resetGameProgress(RESUME_GAME_ID);
     await getDb().setOnboarding('en', 'es');
     await getDb().setDailyNewLimit(10);

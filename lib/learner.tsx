@@ -26,6 +26,7 @@ export type LearnerField =
   | 'fatigueDetector'
   | 'newWordGate'
   | 'noPileUp'
+  | 'introCard'
   | 'againDelaySec'
   | 'articlePicker'
   | 'feedbackBtnSide';
@@ -46,6 +47,7 @@ export interface LearnerState {
   fatigueDetector: boolean;
   newWordGate: boolean;
   noPileUp: boolean;
+  introCard: boolean;
   againDelaySec: number;
   articlePicker: boolean;
   feedbackBtnSide: 'left' | 'right';
@@ -63,6 +65,7 @@ export interface LearnerActions {
   setFatigueDetector: (v: boolean) => Promise<void>;
   setNewWordGate: (v: boolean) => Promise<void>;
   setNoPileUp: (v: boolean) => Promise<void>;
+  setIntroCard: (v: boolean) => Promise<void>;
   setAgainDelaySec: (sec: number) => Promise<void>;
   setArticlePicker: (v: boolean) => Promise<void>;
   setFeedbackBtnSide: (side: 'left' | 'right') => Promise<void>;
@@ -83,6 +86,7 @@ export class LearnerStore {
     fatigueDetector: false,
     newWordGate: true,
     noPileUp: true,
+    introCard: true,
     againDelaySec: DEFAULT_AGAIN_DELAY_SEC,
     articlePicker: true,
     feedbackBtnSide: 'right',
@@ -132,6 +136,7 @@ export class LearnerStore {
     if (want('fatigueDetector')) patch.fatigueDetector = await db.getFatigueDetector();
     if (want('newWordGate')) patch.newWordGate = await db.getNewWordGate();
     if (want('noPileUp')) patch.noPileUp = await db.getNoPileUp();
+    if (want('introCard')) patch.introCard = await db.getIntroCard();
     if (want('againDelaySec')) patch.againDelaySec = await db.getAgainDelaySec();
     if (want('articlePicker')) patch.articlePicker = await db.getArticlePicker();
     if (want('feedbackBtnSide')) patch.feedbackBtnSide = await db.getFeedbackBtnSide();
@@ -185,6 +190,11 @@ export class LearnerStore {
     await getDb().setNoPileUp(v);
   };
 
+  setIntroCard = async (v: boolean) => {
+    this.commit({ introCard: v });
+    await getDb().setIntroCard(v);
+  };
+
   setAgainDelaySec = async (sec: number) => {
     this.commit({ againDelaySec: sec });
     await getDb().setAgainDelaySec(sec);
@@ -211,6 +221,7 @@ export class LearnerStore {
     setFatigueDetector: this.setFatigueDetector,
     setNewWordGate: this.setNewWordGate,
     setNoPileUp: this.setNoPileUp,
+    setIntroCard: this.setIntroCard,
     setAgainDelaySec: this.setAgainDelaySec,
     setArticlePicker: this.setArticlePicker,
     setFeedbackBtnSide: this.setFeedbackBtnSide,

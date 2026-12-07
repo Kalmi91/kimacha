@@ -31,6 +31,7 @@ const flush = makeFlush(4);
 describe('PCIC tab: the input field placeholder', () => {
   beforeEach(async () => {
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
   });
 
   it('in the en→es direction "Type in Spanish"', async () => {

@@ -54,6 +54,7 @@ describe('PCIC tab: o1666 hint and o436 note with the lesson link', () => {
   beforeEach(async () => {
     mockPush.mockClear();
     await getDb().resetPcicCards();
+    await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().setOnboarding('en', 'es');
     await getDb().setPcicLevel('B1');
     jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => {});
