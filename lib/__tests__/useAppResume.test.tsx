@@ -5,9 +5,11 @@
 const mockReplace = jest.fn();
 const mockPush = jest.fn();
 let mockPathname = '/';
+let mockParams: { level?: string } = {};
 jest.mock('expo-router', () => ({
   router: { replace: (...a: unknown[]) => mockReplace(...a), push: (...a: unknown[]) => mockPush(...a) },
   usePathname: () => mockPathname,
+  useGlobalSearchParams: () => mockParams,
 }));
 
 import { renderHook } from '@testing-library/react-native';

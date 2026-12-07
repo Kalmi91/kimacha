@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { router, usePathname } from 'expo-router';
+import { router, useGlobalSearchParams, usePathname } from 'expo-router';
 
 import { getDb } from '@/lib/database';
 import { loadResumePath, resumablePath, resumeSteps, saveResumePath } from '@/lib/resumeRoute';
@@ -10,6 +10,7 @@ import { loadResumePath, resumablePath, resumeSteps, saveResumePath } from '@/li
 // home screen would overwrite the saved place. `onboardingDone` is null while the startup check is running.
 export function useAppResume(onboardingDone: boolean | null): void {
   const pathname = usePathname();
+  const level = useGlobalSearchParams<{ level?: string }>().level;
   const [settled, setSettled] = useState(false);
   const pathRef = useRef(pathname);
   const skipPath = useRef<string | null>(null);
@@ -43,7 +44,7 @@ export function useAppResume(onboardingDone: boolean | null): void {
       if (pathname === skipPath.current) return;
       skipPath.current = null;
     }
-    const path = resumablePath(pathname);
+    const path = resumablePath(pathname, typeof level === 'string' ? level : undefined);
     if (path) void saveResumePath(getDb(), path);
-  }, [pathname, settled]);
+  }, [pathname, level, settled]);
 }
