@@ -220,7 +220,7 @@ export default function GrammarSyllabusScreen() {
         <ScrollView contentContainerStyle={styles.brutalBody} keyboardShouldPersistTaps="handled">
           {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
               The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-          {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} /> : null}
+          {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null}
           {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
           {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
           {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
@@ -323,7 +323,7 @@ export default function GrammarSyllabusScreen() {
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
             The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-        {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} /> : null}
+        {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null}
         {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
         {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
         {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}

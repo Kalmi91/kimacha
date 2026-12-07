@@ -71,11 +71,13 @@ export function LevelButtons({ levels, selected, current, onSelect }: { levels: 
 
 // The course bar "A1–C1 · 34%": the percent is the existing overall score of the tab (all written lessons).
 // With `onStart` the whole bar is a button (a second way into the Big test); without it it is a plain card.
-export function OverallBar({ label, pct, onStart }: { label: string; pct: number; onStart?: () => void }) {
+export function OverallBar({ label, pct, onStart, running }: { label: string; pct: number; onStart?: () => void; running?: boolean }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const text = `${label} · ${pct}%`;
+  // the same wording as the Big test card: while a test is running the bar continues it
+  const startLabel = running ? t().bigTest.continue : t().levelTabs.courseBarStart;
   const bar = (
     <ProgressBar
       continuous
@@ -97,7 +99,7 @@ export function OverallBar({ label, pct, onStart }: { label: string; pct: number
     );
     if (onStart) {
       return (
-        <BrutalBox testID="grammar-course-bar-start" fill="paper" boxStyle={styles.card} accessibilityLabel={t().levelTabs.courseBarStart} onPress={onStart}>
+        <BrutalBox testID="grammar-course-bar-start" fill="paper" boxStyle={styles.card} accessibilityLabel={startLabel} onPress={onStart}>
           <View testID="grammar-overall" style={styles.barGap}>{inner}</View>
         </BrutalBox>
       );
@@ -116,7 +118,7 @@ export function OverallBar({ label, pct, onStart }: { label: string; pct: number
   );
   if (!onStart) return card;
   return (
-    <Pressable testID="grammar-course-bar-start" accessibilityRole="button" accessibilityLabel={t().levelTabs.courseBarStart} onPress={onStart}>
+    <Pressable testID="grammar-course-bar-start" accessibilityRole="button" accessibilityLabel={startLabel} onPress={onStart}>
       {card}
     </Pressable>
   );
