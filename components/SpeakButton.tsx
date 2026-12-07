@@ -19,6 +19,10 @@ type Props = {
   speaking?: boolean;
   /** a different icon (e.g. 💡 on the hint button), in the same game style. */
   icon?: string;
+  /** Caller-owned play state: shows 🔉 while true, else 🔊 (🐢 with `slow`). Like `icon`, it skips the internal speech-status tracking. */
+  playing?: boolean;
+  /** With `playing`: the idle glyph is 🐢 (the slow-speed button). */
+  slow?: boolean;
   /** Label next to the icon (the "Read aloud" rows); without it, icon only. */
   label?: string;
   testID?: string;
@@ -44,7 +48,9 @@ type Props = {
 export default function SpeakButton({
   onPress,
   speaking = false,
-  icon: iconProp,
+  icon: iconOwn,
+  playing,
+  slow,
   label,
   testID,
   accessibilityLabel,
@@ -57,6 +63,7 @@ export default function SpeakButton({
   size,
   fill,
 }: Props) {
+  const iconProp = iconOwn ?? (playing === undefined ? undefined : playing ? '🔉' : slow ? '🐢' : '🔊');
   const g = useGrammarColors();
   const status = useSpeechStatus();
   const [pressedRun, setPressedRun] = useState<number | null>(null);

@@ -37,7 +37,7 @@ export default function MockPlayer({ audio, id, lines, canSpeak, testKey }: Prop
         <>
           <SpeakButton
             testID={`mock-play${suffix}`}
-            icon={playing ? '🔉' : '🔊'}
+            playing={playing}
             label={playing ? t().audio.playing : s.play}
             onPress={() => audio.play(id, lines)}
             disabled={left <= 0 || audio.playingId !== null}

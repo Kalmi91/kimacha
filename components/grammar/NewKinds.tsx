@@ -239,7 +239,8 @@ export function DictationDrillItem({
         />
         <SpeakButton
           testID="dictation-slow"
-          icon={active ? '🔉' : '🐢'}
+          playing={active}
+          slow
           label={s.grammar.dictationSlow}
           onPress={() => speak(item.es, locale, { rate: 0.55 })}
           style={[styles.playBtn, styles.playClassic, { backgroundColor: g.paper }]}
