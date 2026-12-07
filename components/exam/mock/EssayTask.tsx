@@ -1,18 +1,18 @@
 import { useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { Card } from '@/components/grammar/Brutal';
 import OptionTile from '@/components/OptionTile';
 import { countWords } from '@/lib/exam/mock/score';
 import type { MockEssayTask } from '@/lib/exam/mock/types';
-import { answerInputProps } from '@/lib/inputProps';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import MockPlayer from './MockPlayer';
 import MockTaskFrame from './MockTaskFrame';
 import { mockStyles as styles, type MockKindProps } from './mockStyles';
 import { useMockAudio } from './useMockAudio';
+import AnswerInput from '@/components/learn/AnswerInput';
 
 // essay: with several choices one is active at a time (a chooser on top), then the prompt, the input (the text or
 // recording to answer), a multiline field with a live word count against the range, and a sign under / over the range.
@@ -58,10 +58,12 @@ export default function EssayTask({ task, answer, onAnswer, target, canSpeak, gl
           </Text>
         </Card>
       ) : null}
-      <TextInput
+      <AnswerInput
+        bare
+        target={target}
+        cardKey="mock-essay-text"
         testID="mock-essay-text"
         accessibilityLabel={choice.title}
-        {...answerInputProps}
         value={text}
         onChangeText={(v) => onAnswer('text', v)}
         multiline

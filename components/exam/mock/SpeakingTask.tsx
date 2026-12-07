@@ -12,6 +12,7 @@ import { formatClock } from '@/lib/exam/mock/session';
 import type { MockSpeakingChoice, MockSpeakingTask } from '@/lib/exam/mock/types';
 import { t } from '@/lib/i18n';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { speechLang } from '@/lib/languages';
 import { speak, stop as stopSpeaking } from '@/lib/speech';
 import { speechBusy, useSpeechStatus } from '@/lib/speechStatus';
@@ -172,7 +173,11 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
   const notes = (
     <>
       <Text style={[styles.question, { color: colors.text }]}>{s.speakNotes}</Text>
-      <TextInput
+      <AnswerInput
+        bare
+        stockKeyboard
+        target={target}
+        cardKey="mock-speaking-notes"
         testID="mock-speaking-notes"
         accessibilityLabel={s.speakNotes}
         value={textOf('notes')}
@@ -266,8 +271,12 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
                   keyboard's microphone button; the answer is dictated with the stock keyboard. The field keeps its focus (and the
                   keyboard stays up) from one question to the next. With a photo or a written stimulus to look at it does not grab
                   the keyboard by itself: the learner looks first, then taps the field. */}
-              <TextInput
-                ref={answerRef}
+              <AnswerInput
+                bare
+                stockKeyboard
+                target={target}
+                cardKey="mock-speaking-answer"
+                inputRef={answerRef}
                 testID="mock-speaking-answer"
                 accessibilityLabel={turn.ask}
                 value={textOf(turn.id)}

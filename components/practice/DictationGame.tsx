@@ -1,18 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
 import SpeakButton from '@/components/SpeakButton';
-import { themedInputStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { answerInputProps } from '@/lib/inputProps';
-import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import {
   checkDictation,
   currentWordId,
@@ -58,8 +56,6 @@ export default function DictationGame() {
   const word = item ? dictationWord(item, target) : null;
   const checked = state?.checked ?? null;
   const turn = state?.turn ?? 0;
-  const inputRef = useRef<TextInput>(null);
-  useFocusOnNewCard(inputRef, !!game.loaded && !!word && !checked, `${headId}-${turn}`);
 
   // The word is read aloud when it comes up, and again when it comes back (a new turn); not after the check, and not
   // when a resumed round opens on the feedback.
@@ -141,23 +137,20 @@ export default function DictationGame() {
           <Pressable testID="dictation-replay" accessibilityRole="button" onPress={play} style={styles.link}>
             <Text style={[styles.linkText, { color: colors.tint }]}>{active ? s.audio[audio.phase === 'loading' ? 'loading' : 'playing'] : s.practiceTab.dictation.listenAgain}</Text>
           </Pressable>
-          <TextInput
-            key={turn}
-            ref={inputRef}
+          <AnswerInput
+            target={target}
+            cardKey={`${headId}-${turn}`}
+            ready={!!game.loaded && !!word && !checked}
             testID="dictation-input"
             style={[
-              styles.input,
-              { color: colors.text, borderColor: checked ? (checked.right ? colors.successFill : colors.danger) : colors.tabIconDefault },
-              themedInputStyle(g),
+              { borderColor: checked ? (checked.right ? colors.successFill : colors.danger) : colors.tabIconDefault },
               g.brutal && checked && { borderColor: checked.right ? colors.successFill : colors.danger },
             ]}
             placeholder={s.card.typeIn(target)}
-            placeholderTextColor={colors.tabIconDefault}
             value={checked ? checked.typed : typed}
             onChangeText={setTyped}
             onSubmitEditing={checked ? next : check}
             editable={!checked}
-            {...answerInputProps}
           />
           {checked && (
             <AnswerFeedbackBox correct={checked.right} testID="dictation-feedback" badgeTestID="dictation-result" badgeLabel={checked.right ? s.card.correct : s.card.wrong} style={styles.feedback}>
@@ -182,7 +175,6 @@ const styles = StyleSheet.create({
   bigIcon: { fontSize: fontSize.xxl },
   link: { minHeight: tapTarget, justifyContent: 'center', paddingHorizontal: spacing.lg },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  input: { width: '100%', borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: fontSize.md },
   feedback: { alignSelf: 'stretch', alignItems: 'center' },
   answer: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, textAlign: 'center' },
   meaning: { fontSize: fontSize.md, textAlign: 'center' },

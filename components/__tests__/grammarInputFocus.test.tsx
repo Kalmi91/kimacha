@@ -74,6 +74,8 @@ describe('typed grammar inputs focus on each new item', () => {
 });
 
 describe('no bare autoFocus is left on a grammar / practice typed input', () => {
+  const SHARED_FIELD = ['app/grammar/deck/[topic].tsx', 'app/grammar/tense-drill.tsx', 'components/practice/DictationGame.tsx'];
+  const answerInputSrc = fs.readFileSync(path.join(__dirname, '..', 'learn', 'AnswerInput.tsx'), 'utf8');
   it.each([
     'app/grammar/deck/[topic].tsx',
     'app/grammar/tense-drill.tsx',
@@ -84,6 +86,8 @@ describe('no bare autoFocus is left on a grammar / practice typed input', () => 
   ])('%s', (file) => {
     const src = fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
     expect(src).not.toMatch(/^\s*autoFocus\b/m);
-    expect(src).toContain('useFocusOnNewCard(');
+    // these three render the shared AnswerInput, which itself calls useFocusOnNewCard (owner's yes, 2026-12-07)
+    const sharedField = SHARED_FIELD.includes(file) && src.includes('<AnswerInput') && answerInputSrc.includes('useFocusOnNewCard(');
+    expect(src.includes('useFocusOnNewCard(') || sharedField).toBe(true);
   });
 });

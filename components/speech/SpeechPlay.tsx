@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
+import { Keyboard, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
@@ -13,7 +13,7 @@ import SpeakButton from '@/components/SpeakButton';
 import type { PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
-import { answerInputProps } from '@/lib/inputProps';
+import AnswerInput from '@/components/learn/AnswerInput';
 import type { Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
 import type { SpokenMatch } from '@/lib/practice/situationMatch';
@@ -465,7 +465,10 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
           );
         })}
         {!voice && !run.done && (
-            <TextInput
+            <AnswerInput
+              bare
+              target={target}
+              cardKey="speech-type-input"
               testID="speech-type-input"
               style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault, backgroundColor: colors.card }, themedInputStyle(g)]}
               placeholder={s.card.typeIn(target)}
@@ -475,7 +478,6 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
             onFocus={() => setFocusTick((n) => n + 1)}
               onSubmitEditing={() => submitTyped(typed)}
               submitBehavior="submit"
-              {...answerInputProps}
             />
         )}
         {run.done && closingOf(story, run, source) && (

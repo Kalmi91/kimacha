@@ -12,8 +12,8 @@ import MistypedButton, { mistypedDock } from '@/components/grammar/MistypedButto
 import { useDockedAction } from '@/components/learn/DockSlot';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
-import { answerInputProps } from '@/lib/inputProps';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { speechLang } from '@/lib/languages';
 import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import { tileWords } from '@/lib/sentenceCards';
@@ -249,10 +249,12 @@ export function DictationDrillItem({
         />
       </View>
       <BrutalBox dashed={!!result && !result.correct} boxStyle={styles.inputBox}>
-        <TextInput
-          ref={inputRef}
+        <AnswerInput
+          bare
+          target={learnedLang}
+          cardKey="dictation-input"
+          inputRef={inputRef}
           testID="dictation-input"
-          {...answerInputProps}
           style={[styles.input, { color: g.ink }]}
           value={typed}
           onChangeText={setTyped}
@@ -337,10 +339,12 @@ export function WriteDrillItem({
       </BrutalBox>
       <Text style={[styles.writeLabel, { color: g.ink }]}>{s.grammar.writeHint}</Text>
       <BrutalBox dashed={!!result && !result.correct} boxStyle={styles.inputBox}>
-        <TextInput
-          ref={inputRef}
+        <AnswerInput
+          bare
+          target={learnedLang}
+          cardKey="write-input"
+          inputRef={inputRef}
           testID="write-input"
-          {...answerInputProps}
           multiline
           submitBehavior="blurAndSubmit"
           style={[styles.input, styles.writeInput, { color: g.ink }]}

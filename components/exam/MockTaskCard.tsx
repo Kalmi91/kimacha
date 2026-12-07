@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import type { GlossaryEntry } from '@/lib/exam/mock/glossary';
 import { countWords } from '@/lib/exam/mock/score';
 import { DEFAULT_PLAYS, isAuthoredKindTask, type MockTarget, type MockTask, type MockTaskAnswer } from '@/lib/exam/mock/types';
-import { answerInputProps } from '@/lib/inputProps';
 import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
 import { speakSequence, stop as stopSpeaking } from '@/lib/speech';
@@ -25,6 +24,7 @@ import TransformTask from './mock/TransformTask';
 
 import { softCaseStyle } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
+import AnswerInput from '@/components/learn/AnswerInput';
 // one mock-exam task on screen. The structure of the old (4afeb8c^) components/exam/ExamTaskCard.tsx:
 // the instruction in the TARGET language, as on a real paper (a short help in the interface
 // language under it), then the items. Nothing says whether an answer is right: that only comes out
@@ -340,9 +340,11 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
                 {i + 1}. {g.text}
               </Text>,
             )}
-            <TextInput
+            <AnswerInput
+              bare
+              target={target}
+              cardKey={`mock-gap-${i}`}
               testID={`mock-gap-${i}`}
-              {...answerInputProps}
               placeholder={g.hint ? `${g.hint}…` : undefined}
               placeholderTextColor={colors.textMuted}
               value={String(answer[String(i)] ?? '')}
@@ -353,9 +355,11 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
         ))}
 
       {task.kind === 'dictation' && (
-        <TextInput
+        <AnswerInput
+          bare
+          target={target}
+          cardKey="mock-dictation"
           testID="mock-dictation"
-          {...answerInputProps}
           value={String(answer.text ?? '')}
           onChangeText={(v) => onAnswer('text', v)}
           multiline
@@ -369,9 +373,11 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
           {task.fields.map((f) => (
             <View key={f.id} style={styles.item}>
               <Text style={[styles.small, { color: colors.textMuted }]}>{f.label}</Text>
-              <TextInput
+              <AnswerInput
+                bare
+                target={target}
+                cardKey={`mock-field-${f.id}`}
                 testID={`mock-field-${f.id}`}
-                {...answerInputProps}
                 value={String(answer[f.id] ?? '')}
                 onChangeText={(v) => onAnswer(f.id, v)}
                 keyboardType={f.type === 'number' ? 'numeric' : 'default'}
@@ -385,9 +391,11 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
       {task.kind === 'short_message' && (
         <>
           <Text style={[styles.body, { color: colors.text }]}>{task.prompt}</Text>
-          <TextInput
+          <AnswerInput
+            bare
+            target={target}
+            cardKey="mock-message"
             testID="mock-message"
-            {...answerInputProps}
             value={String(answer.text ?? '')}
             onChangeText={(v) => onAnswer('text', v)}
             multiline

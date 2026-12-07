@@ -1,17 +1,17 @@
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import type { MockTransformTask } from '@/lib/exam/mock/types';
-import { answerInputProps } from '@/lib/inputProps';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import MockTaskFrame from './MockTaskFrame';
 import { mockStyles as styles, type MockKindProps } from './mockStyles';
+import AnswerInput from '@/components/learn/AnswerInput';
 
 // transform: the first sentence, the word to use (highlighted, in capitals), and the second sentence as
 // `before [input] after`. The answer key: item index -> the typed words.
 
-export default function TransformTask({ task, answer, onAnswer, glossary }: MockKindProps<MockTransformTask>) {
+export default function TransformTask({ task, answer, onAnswer, target, glossary }: MockKindProps<MockTransformTask>) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t().mockExam;
@@ -29,10 +29,12 @@ export default function TransformTask({ task, answer, onAnswer, glossary }: Mock
           </View>
           <View style={styles.row}>
             {item.before ? <Text style={[styles.body, { color: colors.text }]}>{item.before}</Text> : null}
-            <TextInput
+            <AnswerInput
+              bare
+              target={target}
+              cardKey={`mock-transform-${i}`}
               testID={`mock-transform-${i}`}
               accessibilityLabel={s.mockGapLabel(i + 1)}
-              {...answerInputProps}
               value={String(answer[String(i)] ?? '')}
               onChangeText={(v) => onAnswer(String(i), v)}
               style={[styles.input, styles.inlineInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}
