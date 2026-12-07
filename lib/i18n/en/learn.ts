@@ -439,6 +439,7 @@ export default {
     // uses the same screen, only these two strings change.
     wordChip: 'WORD',
     wordPromptCaption: 'meaning',
+    wordArticleNote: 'no el/la needed',
     // in the es→en direction the question is the Spanish word, the answer is the English word.
     wordPromptCaptionEn: 'How do you say it in English?',
     // caption for a cell with an English prompt (translate to Spanish).

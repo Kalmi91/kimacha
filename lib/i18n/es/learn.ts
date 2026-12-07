@@ -395,6 +395,7 @@ const es: typeof en = {
     promptCaption: 'persona · verbo',
     wordChip: 'PALABRA',
     wordPromptCaption: 'significado',
+    wordArticleNote: 'sin el/la',
     // in the es→en direction the question is the Spanish word, the answer is the English word.
     wordPromptCaptionEn: '¿Cómo se dice en inglés?',
     promptCaptionEn: 'traducir al español',

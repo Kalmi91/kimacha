@@ -161,9 +161,13 @@ export function withoutPersonPronoun(typed: string, person: string, opts: MatchO
 
 /** The deck screen's verdict: the typed text matches the cell's answer on its own, or after the cell person's subject
  *  pronoun ("yo llegué" for "llegué"); the pronoun is only taken off on a cell with both a verb and a person. */
-export function deckAnswerIsRight(typed: string, cell: { answer: string; verb?: string; person?: string }, opts: MatchOptions = {}): boolean {
+export function deckAnswerIsRight(typed: string, cell: { answer: string; verb?: string; person?: string; word?: boolean }, opts: MatchOptions = {}): boolean {
   if (typed.trim().length === 0) return false;
   if (strictAnswerMatch(typed, cell.answer, opts)) return true;
+  // a word card (Spanish word deck): the card shows the article noun as "el libro", the learner may type the bare noun
+  // (the glossary cards are bare, so the deck asks for no article anywhere; the card says so)
+  const bareNoun = cell.word ? ARTICLE_NOUN.exec(cell.answer)?.[1] : undefined;
+  if (bareNoun && strictAnswerMatch(typed, bareNoun, opts)) return true;
   const bare = cell.verb && cell.person ? withoutPersonPronoun(typed, cell.person, opts) : null;
   return bare !== null && strictAnswerMatch(bare, cell.answer, opts);
 }

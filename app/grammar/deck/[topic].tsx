@@ -81,6 +81,8 @@ interface DeckItem {
   /** the conjugation cell's infinitive is hidden, shown on the hint button (or
    *  after Check); there is none for a column header (person table) or a word deck. */
   hintVerb?: boolean;
+  /** a Spanish word card: the article of a noun is not asked for (lib/grammar/tableDeck.ts deckAnswerIsRight). */
+  word?: boolean;
 }
 
 export default function TableDeckScreen() {
@@ -149,7 +151,7 @@ export default function TableDeckScreen() {
           }))
         : // in es→en the question is the Spanish word, the answer is the English word.
           wordCellsForLesson(lesson, target).map((c) =>
-            target === 'en' ? { id: c.id, answer: c.en, promptBig: c.es } : { id: c.id, answer: c.es, promptBig: c.en }
+            target === 'en' ? { id: c.id, answer: c.en, promptBig: c.es } : { id: c.id, answer: c.es, promptBig: c.en, word: true }
           );
     await refresh(['strictAccents', 'againDelaySec']);
     const levelData = await db.getLevel();
@@ -348,7 +350,7 @@ export default function TableDeckScreen() {
         <CardShell compact colors={colors} onPress={dismissKeyboardOnTap}>
           {mode === 'word' ? (
             <Text style={[styles.promptCaption, { color: colors.tabIconDefault }]}>
-              {learnedLang === 'en' ? s.tableDeck.wordPromptCaptionEn : s.tableDeck.wordPromptCaption}
+              {learnedLang === 'en' ? s.tableDeck.wordPromptCaptionEn : `${s.tableDeck.wordPromptCaption} · ${s.tableDeck.wordArticleNote}`}
             </Text>
           ) : null}
           <FitText variant="word" base={32} maxLines={3} reserve={100} style={[styles.promptBig, { color: colors.text }]}>
