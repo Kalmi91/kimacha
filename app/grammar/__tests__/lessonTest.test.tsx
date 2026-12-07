@@ -86,12 +86,14 @@ const solve = async (q: LessonTestQuestion, ok: boolean) => {
   } else {
     throw new Error('presente-regular nem tartalmaz ilyen kártyát');
   }
+  // the shared feedback shows after every answer (right: "Correct", wrong: "Not quite"), Next moves on
   if (!ok) {
     expect(screen.getByText('Not quite')).toBeTruthy();
-    await press('exam-next');
   } else {
     expect(screen.queryByText('Not quite')).toBeNull();
+    expect(screen.getByTestId('level-test-feedback-badge')).toHaveTextContent(/Correct/);
   }
+  await press('level-test-next');
 };
 
 const runTest = async (wrongAt: number[]) => {
@@ -160,7 +162,7 @@ describe.each(['brand', 'classic'] as const)('end-of-lesson test (%s palette)', 
     expect(fill('grammar-back-course')).not.toBe(test);
   });
 
-  it('B2 a + 80%: 10 questions, no feedback after a correct one; 10/10 passed, saved, back to grammar', async () => {
+  it('B2 a + 80%: 10 questions, the shared feedback after every answer; 10/10 passed, saved, back to grammar', async () => {
     await seedBest(['match', 'form', 'why', 'transform']);
     await open();
     await playChoiceRound();

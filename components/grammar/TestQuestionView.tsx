@@ -5,7 +5,7 @@ import ExamTilesCard from '@/components/exam/ExamTilesCard';
 import ExamTypeCard from '@/components/exam/ExamTypeCard';
 
 // One question of a grammar test on its exam card (the lesson test and the random round share it).
-// `instant`: no reveal and Next on the card, `onDone` fires at once (the match card has no such mode, the random round leaves it out).
+// `instant`: no reveal and Next on the card, `onDone` fires at once (the random round leaves it out).
 export default function TestQuestionView({
   q,
   learnedLang,
@@ -45,6 +45,6 @@ export default function TestQuestionView({
     case 'tiles':
       return <ExamTilesCard prompt={v.prompt} answerTokens={v.answerTokens} acceptTokens={v.acceptTokens} sentence={v.sentence} distractors={v.distractors ?? []} instant={instant} onDone={onDone} />;
     case 'match':
-      return <ExamMatchCard pairs={v.pairs} onDone={onDone} />;
+      return <ExamMatchCard pairs={v.pairs} instant={instant} onDone={onDone} />;
   }
 }

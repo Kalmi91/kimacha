@@ -104,6 +104,7 @@ const solveOk = async (q: LessonTestQuestion) => {
   } else {
     throw new Error('presente-regular nem tartalmaz ilyen kártyát');
   }
+  await press('level-test-next'); // the shared feedback shows after every answer, Next moves on
 };
 
 describe.each(['brand', 'classic'] as const)('grammar lesson: 💬 on every part (%s palette)', (palette) => {
