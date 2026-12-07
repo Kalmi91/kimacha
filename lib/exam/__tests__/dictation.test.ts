@@ -44,7 +44,7 @@ describe('compareDictation: case, punctuation', () => {
 
 describe('compareDictation: accent per the "Accents count" setting', () => {
   it('accent strictness OFF: a missing accent is not an error', () => {
-    expect(compareDictation('donde esta el bano', '¿Dónde está el baño?', loose).correct).toBe(false); // ñ is a separate letter
+    expect(compareDictation('donde esta el bano', '¿Dónde está el baño?', loose).correct).toBe(true); // C2: ñ typed as n is accepted
     expect(compareDictation('donde esta el baño', '¿Dónde está el baño?', loose).correct).toBe(true);
     expect(compareDictation('ella esta aqui', 'Ella está aquí', loose).correct).toBe(true);
   });
@@ -60,9 +60,14 @@ describe('compareDictation: accent per the "Accents count" setting', () => {
     expect(compareDictation('ella está aquí', 'Ella está aquí', strict).correct).toBe(true);
   });
 
-  it('ñ is a separate letter, not an accent: año does not match ano even with accent strictness OFF', () => {
-    expect(compareDictation('tengo un ano', 'Tengo un año', loose)).toMatchObject({ correct: false, missing: ['año'], extra: ['ano'] });
+  it('C2: with accent strictness OFF, ano is right for año (ñ typed as n)', () => {
+    expect(compareDictation('tengo un ano', 'Tengo un año', loose)).toMatchObject({ correct: true, missing: [], extra: [] });
     expect(compareDictation('tengo un año', 'Tengo un año', loose).correct).toBe(true);
+  });
+
+  it('C2: with accent strictness ON, ano is still not año; a real letter difference stays wrong', () => {
+    expect(compareDictation('tengo un ano', 'Tengo un año', strict)).toMatchObject({ correct: false, missing: ['año'], extra: ['ano'] });
+    expect(compareDictation('tengo un anio', 'Tengo un año', loose)).toMatchObject({ correct: false, missing: ['año'], extra: ['anio'] });
   });
 
   it('the uppercase accented and the decomposed (NFD) form also match', () => {

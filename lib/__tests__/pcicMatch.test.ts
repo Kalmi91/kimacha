@@ -85,6 +85,44 @@ describe('gradePcicAnswer strict accents', () => {
   });
 });
 
+// Acceptance rule C1: with accents not counting, any number of missing accents is right.
+describe('gradePcicAnswer: several missing accents (C1)', () => {
+  it('"ultimo ano" is right for "último año" when accents do not count', () => {
+    const g = gradePcicAnswer('ultimo ano', 'último año');
+    expect(g).toMatchObject({ match: 'near', accentOnly: true });
+    expect(suggestedGrade(g)).toBe('good');
+  });
+
+  it('three missing accents are right when accents do not count', () => {
+    expect(suggestedGrade(gradePcicAnswer('tambien esta aqui', 'también está aquí'))).toBe('good');
+  });
+
+  it('strict accents stay strict', () => {
+    expect(gradePcicAnswer('ultimo ano', 'último año', true).match).toBe('wrong');
+  });
+
+  it('a real letter difference next to missing accents stays wrong', () => {
+    expect(gradePcicAnswer('ultima ano', 'último año').match).toBe('wrong');
+  });
+});
+
+// Acceptance rule C6: a missing apostrophe is right on a word card.
+describe('gradePcicAnswer: missing apostrophe (C6)', () => {
+  it('"dont" is right for "don\'t" (strict accents off and on)', () => {
+    expect(suggestedGrade(gradePcicAnswer('dont', "don't"))).toBe('good');
+    expect(suggestedGrade(gradePcicAnswer('dont', "don't", true))).toBe('good');
+  });
+
+  it('a missing apostrophe inside a longer English answer is right', () => {
+    expect(suggestedGrade(gradePcicAnswer('i dont know', "I don't know"))).toBe('good');
+  });
+
+  it('a real letter difference stays wrong', () => {
+    expect(gradePcicAnswer('dnt', "don't").match).toBe('wrong');
+    expect(gradePcicAnswer('doesnt', "don't").match).toBe('wrong');
+  });
+});
+
 describe('suggestedGrade', () => {
   it('an exact match suggests Knew it', () => {
     expect(suggestedGrade({ match: 'exact', best: 'x' })).toBe('good');
@@ -124,7 +162,7 @@ describe('gradePcicAnswer: punctuation', () => {
   });
 
   it('the English apostrophe stays part of the word', () => {
-    expect(gradePcicAnswer("dont", "don't").match).not.toBe('exact');
+    expect(gradePcicAnswer("dont", "don't").match).toBe('exact'); // C6: a missing apostrophe is accepted
     expect(gradePcicAnswer("don't", "Don't.").match).toBe('exact');
   });
 });
