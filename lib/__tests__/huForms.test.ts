@@ -1,5 +1,5 @@
 import { huHarmony } from '@/lib/huForms';
-import { gradePcicAnswer } from '@/lib/pcicMatch';
+import { gradePcicAnswer, gradeSentenceAnswer } from '@/lib/pcicMatch';
 import { unknownTokens } from '@/lib/knownSentence';
 import { adj, has, lacks, noun, verb } from '@/test-utils/huForms';
 
@@ -167,6 +167,34 @@ describe('huForms, comparatives and the "ülj le" card', () => {
       const card = all.find((c) => c.en === en && c.hu.startsWith(first));
       expect(card?.hu.split(' / ')[0]).toBe(first);
       expect(gradePcicAnswer(added, card?.hu ?? '', false, 'hu').match).toBe('exact');
+    }
+  });
+
+  it('card 20003 "a mi / miénk": every shown form is accepted, as a word and in the sentence', () => {
+    const card = (require('@/data/words/hu/a2.json') as { id: number; hu: string; sentence_hu: string }[]).find((c) => c.id === 20003);
+    expect(card?.hu.startsWith('a mi / miénk')).toBe(true);
+    for (const typed of ['a mi', 'miénk', 'a miénk', 'A mi']) {
+      expect([typed, gradePcicAnswer(typed, card?.hu ?? '', false, 'hu').match]).toEqual([typed, 'exact']);
+    }
+  });
+
+  it('card 20003: the sentence typed as shown is accepted', () => {
+    const card = (require('@/data/words/hu/a2.json') as { id: number; sentence_hu: string }[]).find((c) => c.id === 20003);
+    for (const typed of ['A mi házunk kicsi.', 'a mi házunk kicsi', 'A mi házunk kicsi']) {
+      expect([typed, gradeSentenceAnswer(typed, card?.sentence_hu ?? '', false, 'hu').match]).toEqual([typed, 'exact']);
+    }
+  });
+
+  it('card 20076 "szimpatikus / kedves" also accepts barátságos', () => {
+    const card = (require('@/data/words/hu/a2.json') as { id: number; hu: string }[]).find((c) => c.id === 20076);
+    expect(card?.hu.split(' / ')[0]).toBe('szimpatikus');
+    expect(gradePcicAnswer('barátságos', card?.hu ?? '', false, 'hu').match).toBe('exact');
+  });
+
+  it('card 6100 "szia": the shown text and its casing, punctuation and space variants are accepted', () => {
+    const card = (require('@/data/words/hu/a0.json') as { id: number; hu: string }[]).find((c) => c.id === 6100);
+    for (const typed of ['szia', 'Szia', 'Szia!', 'szia ', card?.hu ?? '']) {
+      expect([typed, gradePcicAnswer(typed, card?.hu ?? '', false, 'hu').match]).toEqual([typed, 'exact']);
     }
   });
 
