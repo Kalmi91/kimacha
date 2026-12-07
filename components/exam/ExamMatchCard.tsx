@@ -12,7 +12,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { hashString, shuffleArray } from '@/lib/shuffle';
 import { useTheme } from '@/lib/ThemeContext';
-import ExamButton from './ExamButton';
+import InlineAction from '@/components/learn/InlineAction';
 
 // matching. Left column = words of the learned language, the source-language meanings below;
 // tapping a meaning assigns it as the pair of the selected left row (the selection then moves to
@@ -123,9 +123,9 @@ export default function ExamMatchCard({ pairs, onDone }: Props) {
         )}
       </Card>
       {docked ? null : missed ? (
-        <ExamButton testID="exam-next" label={`${s.card.next} →`} onPress={() => onDone(false)} />
+        <InlineAction tone="next" testID="exam-next" onPress={() => onDone(false)} />
       ) : (
-        <ExamButton testID="exam-check" label={s.card.check} onPress={check} disabled={!allAssigned} />
+        <InlineAction tone="check" testID="exam-check" onPress={check} disabled={!allAssigned} />
       )}
     </ScrollView>
   );

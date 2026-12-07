@@ -86,18 +86,6 @@
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
-    "components/exam/ExamMatchCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamTilesCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamTypeCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "components/grammar/NewKinds.tsx": {
       "count": 2,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
@@ -142,27 +130,7 @@
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
-    "components/NewWordCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamMatchCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamTilesCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamTypeCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "components/grammar/GrammarDrill.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/grammar/LevelTestFeedback.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },

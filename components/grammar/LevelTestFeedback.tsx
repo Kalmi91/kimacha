@@ -11,6 +11,7 @@ import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
 import ExamButton from '@/components/exam/ExamButton';
+import InlineAction from '@/components/learn/InlineAction';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockedAction } from '@/components/learn/DockSlot';
@@ -166,7 +167,7 @@ export default function LevelTestFeedback({
       </ScrollView>
       {docked ? null : (
         <View style={styles.buttons}>
-          <ExamButton testID="level-test-next" label={s.next} onPress={onNext} />
+          <InlineAction tone="next" testID="level-test-next" onPress={onNext} />
         </View>
       )}
     </View>

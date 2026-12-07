@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { Card } from '@/components/grammar/Brutal';
-import { ActionButton } from '@/components/grammar/Themed';
+import InlineAction from '@/components/learn/InlineAction';
 import SpeakButton from '@/components/SpeakButton';
 import { stop as stopSpeech, speak, speakAuto } from '@/lib/speech';
 import type { VoiceGender } from '@/lib/neuralVoices';
@@ -51,16 +51,7 @@ export default function NewWordCard({ word, meaning, speechLocale, speakerGender
       <Text testID="new-word-word" style={[styles.word, { color: colors.text }]}>{word}</Text>
       {speechLocale ? <SpeakButton testID="new-word-speak" onPress={() => say(false)} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} /> : null}
       <Text testID="new-word-meaning" style={[styles.meaning, { color: colors.text }]}>{meaning}</Text>
-      <ActionButton
-        testID="new-word-next"
-        label={`${s.card.next} →`}
-        fill="a"
-        onPress={onNext}
-        brutalStyle={styles.brutalBtn}
-        classicStyle={[styles.btn, { backgroundColor: colors.accent }]}
-        classicTextStyle={[styles.btnText, { color: colors.onTint }]}
-        classicRole={null}
-      />
+      <InlineAction tone="next" testID="new-word-next" onPress={onNext} />
     </Card>
   );
 }
@@ -74,7 +65,4 @@ const styles = StyleSheet.create({
   speakBtn: { alignSelf: 'center', padding: 4 },
   speakIcon: { fontSize: 26 },
   speakBrutal: { alignSelf: 'center' },
-  brutalBtn: { alignSelf: 'stretch' },
-  btn: { paddingHorizontal: 44, paddingVertical: 14, borderRadius: 24, alignSelf: 'center', marginTop: 8 },
-  btnText: { fontSize: 16, fontWeight: '700' },
 });

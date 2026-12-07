@@ -440,9 +440,6 @@ describe('UI consistency gate: calibration (the detectors flag the known own var
     'components/grammar/TypedKinds.tsx',
     'components/grammar/drill/MatchFormItems.tsx',
     'components/grammar/drill/WhyTransformItems.tsx',
-    'components/exam/ExamTypeCard.tsx',
-    'components/exam/ExamMatchCard.tsx',
-    'components/exam/ExamTilesCard.tsx',
     'components/speech/SpeechPlay.tsx',
   ])('check-label flags %s', (file) => {
     expect(flagged('check-label', file)).toBe(true);
@@ -450,9 +447,7 @@ describe('UI consistency gate: calibration (the detectors flag the known own var
 
   it.each([
     'components/EasySentenceCard.tsx',
-    'components/NewWordCard.tsx',
     'components/grammar/GrammarDrill.tsx',
-    'components/grammar/LevelTestFeedback.tsx',
     'app/grammar/random.tsx',
     'app/grammar/big-test.tsx',
   ])('next-label flags %s', (file) => {
