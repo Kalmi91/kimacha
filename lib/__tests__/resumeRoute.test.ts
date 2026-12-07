@@ -50,6 +50,17 @@ describe('resumeSteps', () => {
   });
 });
 
+describe('grammar small test', () => {
+  it('saving the small-test path keeps its level', () => {
+    expect(resumablePath('/grammar/small-test', 'a2')).toBe('/grammar/small-test?level=a2');
+    expect(resumablePath('/grammar/small-test?level=b1')).toBe('/grammar/small-test?level=b1');
+  });
+
+  it('resuming a saved small test leads back to /grammar/small-test?level=<level>', () => {
+    expect(resumeSteps('/grammar/small-test?level=a2', 'es')).toEqual(['/(tabs)/course', '/grammar/small-test?level=a2']);
+  });
+});
+
 describe('save and read back', () => {
   beforeEach(async () => {
     await getDb().resetGameProgress(RESUME_GAME_ID);
