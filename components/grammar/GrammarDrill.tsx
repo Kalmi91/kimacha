@@ -33,6 +33,7 @@ import { buildGlossMap } from '@/lib/games/gloss';
 import { hashString } from '@/lib/shuffle';
 import GlossText from '@/components/games/GlossText';
 import RoundHeader from '@/components/RoundHeader';
+import SpeakButton from '@/components/SpeakButton';
 import OptionTile from '@/components/OptionTile';
 import { BrutalBox, Sticker, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
@@ -371,6 +372,13 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     });
   };
 
+  // replay of the sentence the automatic play speaks (gap item, correct option filled in); only after the answer,
+  // before it the spoken sentence would give the answer away.
+  const replay =
+    answered && !marking
+      ? () => speak(current.item.sentence.replace('___', current.options[current.correctIndex]), speechLang(learnedLang))
+      : undefined;
+
   // the badge only shows on the gap branch (choice); the mark item
   // has no `tense` field (lessonTypes.ts).
   const badgeTense = !marking && !isMarkItem(current.item) ? current.item.tense : undefined;
@@ -477,6 +485,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
               />
             ))}
           </AnswerFeedbackBox>
+          {replay ? <SpeakButton testID="choice-speak" onPress={replay} brutalStyle={styles.formSpeakBrutal} /> : null}
           </>
         ) : null}
         {answered ? (
@@ -574,6 +583,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
               style={[styles.example, { color: colors.text }]}
             />
           ))}
+          {replay ? <SpeakButton testID="choice-speak" onPress={replay} style={styles.formSpeak} iconStyle={styles.formSpeakIcon} /> : null}
           {footer}
         </AnswerFeedbackBox>
       ) : null}
