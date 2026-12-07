@@ -304,6 +304,7 @@ const de: typeof en = {
     testRow: (lvl: string, pct: number | null) => (pct === null ? `${lvl}-Thementest` : `${lvl}-Thementest ${pct}%`),
     resume: 'Fortsetzen',
     levelButton: (lvl: string) => `Niveau ${lvl}`,
+    courseBarStart: 'Großen Test starten',
   },
 };
 

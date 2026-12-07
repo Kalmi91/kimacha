@@ -34,7 +34,8 @@ import {
   type TopicEvidence,
 } from '@/lib/grammar/randomRound';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { loadBigTestCard, loadBigTestKnownTopics } from '@/lib/grammar/bigTest';
+import { hasBigTest, loadBigTestCard, loadBigTestKnownTopics } from '@/lib/grammar/bigTest';
+import { bigTestStartRoute } from '@/lib/grammar/bigTestRoute';
 import { grammarTabLevelKey, parseTabLevel } from '@/lib/grammar/levelTestRoute';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import BigTestCard from '@/components/grammar/BigTestCard';
@@ -151,6 +152,8 @@ export default function GrammarSyllabusScreen() {
     return m;
   }, [writtenIds, percents, progress]);
   const overallPct = overallScore(writtenIds, lessonPcts, evidence);
+  // the course bar is a second way into the Big test, the same decision as the card's start button
+  const startBigTest = () => router.push(bigTestStartRoute(bigTest.running, bigTest.ready) as never);
   // the course bar: "A1–C1 · 34%"
   const courseBarLabel = `${syllabusLevels(learnedLang)[0]}–${syllabusLevels(learnedLang).slice(-1)[0]}`;
 
@@ -217,7 +220,7 @@ export default function GrammarSyllabusScreen() {
         <ScrollView contentContainerStyle={styles.brutalBody} keyboardShouldPersistTaps="handled">
           {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
               The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-          {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} /> : null}
+          {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} /> : null}
           {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
           {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
           {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
@@ -320,7 +323,7 @@ export default function GrammarSyllabusScreen() {
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
             The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-        {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} /> : null}
+        {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} /> : null}
         {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
         {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
         {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}

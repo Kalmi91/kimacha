@@ -70,7 +70,8 @@ export function LevelButtons({ levels, selected, current, onSelect }: { levels: 
 }
 
 // The course bar "A1–C1 · 34%": the percent is the existing overall score of the tab (all written lessons).
-export function OverallBar({ label, pct }: { label: string; pct: number }) {
+// With `onStart` the whole bar is a button (a second way into the Big test); without it it is a plain card.
+export function OverallBar({ label, pct, onStart }: { label: string; pct: number; onStart?: () => void }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -88,18 +89,36 @@ export function OverallBar({ label, pct }: { label: string; pct: number }) {
     />
   );
   if (g.brutal) {
-    return (
-      <BrutalBox testID="grammar-overall" fill="paper" boxStyle={styles.card}>
+    const inner = (
+      <>
         <Text testID="grammar-overall-bar" style={[styles.cardTitle, { color: g.ink }]}>{text}</Text>
         {bar}
+      </>
+    );
+    if (onStart) {
+      return (
+        <BrutalBox testID="grammar-course-bar-start" fill="paper" boxStyle={styles.card} accessibilityLabel={t().levelTabs.courseBarStart} onPress={onStart}>
+          <View testID="grammar-overall" style={styles.barGap}>{inner}</View>
+        </BrutalBox>
+      );
+    }
+    return (
+      <BrutalBox testID="grammar-overall" fill="paper" boxStyle={styles.card}>
+        {inner}
       </BrutalBox>
     );
   }
-  return (
+  const card = (
     <View testID="grammar-overall" style={[styles.card, styles.classicCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <Text testID="grammar-overall-bar" style={[styles.cardTitle, { color: colors.text }]}>{text}</Text>
       {bar}
     </View>
+  );
+  if (!onStart) return card;
+  return (
+    <Pressable testID="grammar-course-bar-start" accessibilityRole="button" accessibilityLabel={t().levelTabs.courseBarStart} onPress={onStart}>
+      {card}
+    </Pressable>
   );
 }
 
@@ -200,6 +219,7 @@ const styles = StyleSheet.create({
   classicChip: { minHeight: tapTarget, justifyContent: 'center', alignItems: 'center', borderRadius: radius.md, borderWidth: 1.5 },
   card: { padding: spacing.md, gap: spacing.xs },
   classicCard: { borderRadius: radius.lg, borderWidth: 1 },
+  barGap: { gap: spacing.xs },
   cardTitle: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
   rowBox: { minHeight: tapTarget, justifyContent: 'center', padding: spacing.md, gap: spacing.xs },
   rowText: { fontSize: fontSize.sm, fontWeight: fontWeight.bold },

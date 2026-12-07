@@ -326,5 +326,6 @@ export default {
     testRow: (lvl: string, pct: number | null) => (pct === null ? `${lvl} topic test` : `${lvl} topic test ${pct}%`),
     resume: 'Continue',
     levelButton: (lvl: string) => `Level ${lvl}`,
+    courseBarStart: 'Start the Big test',
   },
 };

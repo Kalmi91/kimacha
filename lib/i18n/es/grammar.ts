@@ -308,6 +308,7 @@ const es: typeof en = {
     testRow: (lvl: string, pct: number | null) => (pct === null ? `Prueba de temas ${lvl}` : `Prueba de temas ${lvl} ${pct}%`),
     resume: 'Continuar',
     levelButton: (lvl: string) => `Nivel ${lvl}`,
+    courseBarStart: 'Iniciar la Gran prueba',
   },
 };
 
