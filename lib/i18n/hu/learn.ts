@@ -389,6 +389,7 @@ const hu: typeof en = {
     promptCaption: 'személy · ige',
     wordChip: 'SZÓ',
     wordPromptCaption: 'jelentés',
+    wordArticleNote: 'névelő nélkül',
     // in the es→en direction the question is the Spanish word, the answer is the English word.
     wordPromptCaptionEn: 'Hogy mondják angolul?',
     promptCaptionEn: 'fordítsd le spanyolra',

@@ -1445,8 +1445,8 @@
         "to": "ir-a"
       },
       "prompt": {
-        "en": "She eats at home because she is hungry.",
-        "es": "Come en casa porque tiene hambre."
+        "en": "She eats at home because she is hungry. (change only \"eats\")",
+        "es": "Come en casa porque tiene hambre. (cambia solo «come»)"
       },
       "answer": "Va a comer en casa porque tiene hambre.",
       "wordIds": [
@@ -1468,8 +1468,8 @@
         "to": "ir-a"
       },
       "prompt": {
-        "en": "We are tired, so we sleep.",
-        "es": "Estamos cansados, por eso dormimos."
+        "en": "We are tired, so we sleep. (change only \"sleep\")",
+        "es": "Estamos cansados, por eso dormimos. (cambia solo «dormimos»)"
       },
       "answer": "Estamos cansados, por eso vamos a dormir.",
       "wordIds": [
@@ -1513,8 +1513,8 @@
         "to": "ir-a"
       },
       "prompt": {
-        "en": "It is hot, so they drink water.",
-        "es": "Hace calor, así que beben agua."
+        "en": "It is hot, so they drink water. (change only \"drink\")",
+        "es": "Hace calor, así que beben agua. (cambia solo «beben»)"
       },
       "answer": "Hace calor, así que van a beber agua.",
       "wordIds": [

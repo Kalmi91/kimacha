@@ -389,6 +389,7 @@ const de: typeof en = {
     promptCaption: 'Person · Verb',
     wordChip: 'WORT',
     wordPromptCaption: 'Bedeutung',
+    wordArticleNote: 'ohne Artikel',
     wordPromptCaptionEn: 'Wie sagt man das auf Englisch?',
     promptCaptionEn: 'ins Spanische übersetzen',
     showVerb: 'Verb zeigen',
