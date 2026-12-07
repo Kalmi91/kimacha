@@ -172,8 +172,15 @@ function gradePcicReading(typed: string, target: string, strictAccents: boolean,
     }
   }
 
-  // Hungarian words often carry 2+ accents (koszonom / köszönöm), beyond the distance-1 check below.
-  if (hu && !strictAccents) {
+  // A missing apostrophe is right ("dont" for "don't"), the way grammar answers already are.
+  const noApostrophe = (s: string) => s.replace(/[’‘ʼ´`′']/g, '');
+  for (const alt of alternatives) {
+    const altNorm = stripTrailingPunct(norm(alt));
+    if (noApostrophe(altNorm) === noApostrophe(typedNorm)) return { match: 'exact', best: alt };
+  }
+
+  // With accents not counting, any number of missing accents is right (koszonom / köszönöm, ultimo ano / último año).
+  if (!strictAccents) {
     for (const alt of alternatives) {
       const altNorm = stripTrailingPunct(norm(alt));
       if (altNorm !== typedNorm && foldAccents(altNorm) === foldAccents(typedNorm)) {

@@ -5,7 +5,7 @@
 //
 // Rule: case and punctuation do not count (the keyboard itself inserts the period and the
 // capital letter). Accents follow the existing "Accents count" setting (lib/pcicMatch.ts): when on,
-// an accent error is an error, when off it is not; ñ is a separate letter, not an accent (año ≠ ano). A Spanish
+// an accent error is an error, when off it is not; with it off ñ typed as n is right too (año = ano). A Spanish
 // sentence-initial subject pronoun may be omitted (as with a typed sentence).
 
 import { withoutLeadingSubjectPronoun } from '@/lib/pcicMatch';
@@ -42,8 +42,8 @@ interface DictationOptions {
 const PUNCT = /[¿?¡!.,;:…"“”«»()[\]{}\u2014\u2013]/g;
 
 function foldAccents(s: string): string {
-  // ñ is a separate letter: we protect it before NFD, otherwise "año" and "ano" would count as the same.
-  return s.normalize('NFC').replace(/ñ/g, '\uE000').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\uE000/g, 'ñ');
+  // Only used with strict accents OFF: ñ typed as n is right too ("ano" for "año"), like on a word card.
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 /** The comparison key of a word: lower case, no punctuation, and with strict accents OFF, no accents. */
