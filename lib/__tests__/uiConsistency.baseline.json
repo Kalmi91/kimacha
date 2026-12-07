@@ -4,25 +4,13 @@
       "count": 1,
       "reason": "decision pending: one answer input"
     },
-    "app/grammar/form-check/[topic].tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
     "app/grammar/tense-drill.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "app/mistakes/deck.tsx": {
       "count": 1,
       "reason": "decision pending: one answer input"
     },
     "components/FeedbackModal.tsx": {
       "count": 1,
       "reason": "feedback text box, not an answer input"
-    },
-    "components/TypedSentenceCard.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
     },
     "components/board/BoardScreen.tsx": {
       "count": 1,
@@ -33,10 +21,6 @@
       "reason": "login field, not an answer input"
     },
     "components/exam/ExamSpeakCard.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/exam/ExamTypeCard.tsx": {
       "count": 1,
       "reason": "decision pending: one answer input"
     },
@@ -77,7 +61,7 @@
       "reason": "decision pending: one answer input"
     },
     "components/grammar/drill/WhyTransformItems.tsx": {
-      "count": 2,
+      "count": 1,
       "reason": "decision pending: one answer input"
     },
     "components/learn/PcicCardView.tsx": {
@@ -89,14 +73,6 @@
       "reason": "decision pending: one answer input"
     },
     "components/practice/DictationGame.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/practice/SituationGame.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/practice/SmallTalkGame.tsx": {
       "count": 1,
       "reason": "decision pending: one answer input"
     },

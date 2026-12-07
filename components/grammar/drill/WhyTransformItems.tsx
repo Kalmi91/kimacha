@@ -6,6 +6,7 @@ import { t } from '@/lib/i18n';
 import { isTransformAnswerRight } from '@/lib/grammar/typedAnswer';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { answerInputProps } from '@/lib/inputProps';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { TENSE_EVERYDAY } from '@/lib/grammar/formTenseCue';
 import { TENSE_NAMES, type ContentLang, type TransformItem, type WhyItem } from '@/lib/grammar/lessonTypes';
@@ -365,16 +366,15 @@ export function TransformDrillItem({
       </View>
 
       <Text style={[styles.transformLabel, { color: colors.text }]}>{s.grammar.rewriteTo(tenseName(item.tense.to))}</Text>
-      <TextInput
-        ref={inputRef}
+      <AnswerInput
+        target={typeLang}
+        cardKey={item.id}
         testID="transform-input"
-        {...answerInputProps}
-        style={[styles.transformInput, { color: colors.text, borderColor: inputBorder }]}
+        style={{ borderColor: inputBorder }}
         value={input}
         onChangeText={setInput}
         editable={result === null}
         placeholder={s.card.typeIn(typeLang)}
-        placeholderTextColor={colors.tabIconDefault}
       />
 
       {result === null ? (

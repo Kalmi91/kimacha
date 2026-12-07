@@ -1,7 +1,7 @@
-import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, themedInputStyle, CloseButton, ActionButton } from '@/components/grammar/Themed';
+import { TitleText, CloseButton, ActionButton } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -19,8 +19,7 @@ import { speak } from '@/lib/speech';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
-import { answerInputProps } from '@/lib/inputProps';
-import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { requeueAfterGrade } from '@/lib/pcicSession';
 import type { Sm2Card, Sm2Grade } from '@/lib/sm2';
 import { gradeMistakeCard } from '@/lib/mistakes/grade';
@@ -103,8 +102,6 @@ export default function MistakesDeckScreen() {
   const complete = !loading && queue.length === 0;
   // bumped on every grade: the field remounts and the focus runs again, also when the last card comes straight back
   const [seq, setSeq] = useState(0);
-  const inputRef = useRef<TextInput>(null);
-  useFocusOnNewCard(inputRef, !loading && !!currentCard, `${current?.itemId}-${seq}`);
 
   const handleCheck = () => {
     if (!currentCard) return;
@@ -180,17 +177,15 @@ export default function MistakesDeckScreen() {
             <Text style={[styles.promptEn, { color: colors.tabIconDefault }]}>{currentCard.promptEn}</Text>
           )}
 
-          <TextInput
-            key={`m-in-${seq}`}
-            ref={inputRef}
-            style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
+          <AnswerInput
+            target="es"
+            cardKey={`${current?.itemId}-${seq}`}
+            style={styles.input}
             value={typed}
             onChangeText={setTyped}
             onSubmitEditing={checked ? () => handleGrade(nextGrade) : handleCheck}
             editable={!checked}
             placeholder={s.card.typeIn('es')}
-            placeholderTextColor={colors.tabIconDefault}
-            {...answerInputProps}
           />
 
           {checked && (
@@ -290,7 +285,7 @@ const styles = StyleSheet.create({
   cardScrollContent: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: 8 },
   promptBig: { fontSize: 26, fontWeight: '700', textAlign: 'center', marginBottom: 6 },
   promptEn: { fontSize: 14, textAlign: 'center', marginBottom: 16 },
-  input: { width: '100%', borderWidth: 2, borderRadius: 12, padding: 14, fontSize: 18, textAlign: 'center', marginTop: 12 },
+  input: { marginTop: 12 },
   resultSection: { alignItems: 'center', marginTop: 16 },
   diffLine: { fontSize: 20, fontWeight: '700', textAlign: 'center', letterSpacing: 1, marginBottom: 6 },
   frontRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 8 },

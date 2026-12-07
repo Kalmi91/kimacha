@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, Keyboard, View } from 'react-native';
+import { ScrollView, StyleSheet, Keyboard, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { speak, speakAuto, stop as stopSpeech } from '@/lib/speech';
 import type { VoiceGender } from '@/lib/neuralVoices';
@@ -8,7 +8,6 @@ import { ON_FILL } from '@/constants/GrammarPalettes';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { Card } from '@/components/grammar/Brutal';
-import { themedInputStyle } from '@/components/grammar/Themed';
 import ResultBadge from '@/components/ResultBadge';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { dockScrollInsets } from '@/components/learn/dockScrollInsets';
@@ -17,9 +16,8 @@ import { t } from '@/lib/i18n';
 import { gradeSentenceAnswer, suggestedGrade, withoutLeadingSubjectPronoun } from '@/lib/pcicMatch';
 import { charDiff } from '@/lib/charDiff';
 import { useDiffStyles } from '@/lib/useDiffStyles';
-import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { stripSentencePunct } from '@/lib/sentenceCards';
-import { answerInputProps } from '@/lib/inputProps';
 import { keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import HintedSentence from '@/components/HintedSentence';
 import SpeakButton from '@/components/SpeakButton';
@@ -178,8 +176,6 @@ export default function TypedSentenceCard({
 
   const dockInsets = dockScrollInsets(dockH, dockLift, keyboardOpen);
   const scroller = useRef<ScrollView>(null);
-  const inputRef = useRef<TextInput>(null);
-  useFocusOnNewCard(inputRef, true, `${sourceSentence}|${targetSentence}`);
 
   // The correct sentence is shown after a miss; with something typed, it comes with the answer
   // marked up so the learner sees WHERE the mistake is (an empty answer has nothing to compare).
@@ -224,18 +220,16 @@ export default function TypedSentenceCard({
           {revealed && <HintedSentence text={sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, { color: colors.text }]} />}
           {speakOnPress && !listening && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />}
 
-          <TextInput
-            ref={inputRef}
+          <AnswerInput
+            target={lang ?? ''}
+            cardKey={`${sourceSentence}|${targetSentence}`}
             style={[
-              styles.input,
-              { color: colors.text, borderColor: result === 'correct' ? colors.successFill : result === 'wrong' ? colors.danger : colors.tabIconDefault },
-              themedInputStyle(g),
+              { borderColor: result === 'correct' ? colors.successFill : result === 'wrong' ? colors.danger : colors.tabIconDefault },
               g.brutal && result && { borderColor: result === 'correct' ? colors.successFill : colors.danger },
               // FB540: a right sentence turns the field green (dark text on the fill, as on the result badge).
               result === 'correct' && { backgroundColor: colors.successFill, color: ON_FILL },
             ]}
             placeholder={s.card.typeSentence}
-            placeholderTextColor={colors.tabIconDefault}
             value={typed}
             onChangeText={(v) => {
               setTyped(v);
@@ -245,7 +239,6 @@ export default function TypedSentenceCard({
             }}
             onSubmitEditing={result ? () => onResult(result === 'correct', typed) : handleCheck}
             editable={result !== 'correct'}
-            {...answerInputProps}
           />
 
           {showCorrect && !cmp && <Text style={[styles.correctLine, { color: colors.success }]}>{targetSentence}</Text>}
@@ -302,7 +295,6 @@ const styles = StyleSheet.create({
   speakIcon: { fontSize: 22 },
   speakBrutal: { alignSelf: 'center' },
   listenHint: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
-  input: { width: '100%', borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16 },
   correctLine: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
   note: { fontSize: 12, textAlign: 'center' },
   compare: { alignItems: 'center', gap: 2 },

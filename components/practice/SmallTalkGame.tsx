@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import EasySentenceCard from '@/components/EasySentenceCard';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
-import { themedEdgeStyle, themedInputStyle } from '@/components/grammar/Themed';
+import { themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, type GameDock } from '@/components/practice/GameFrame';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
@@ -13,7 +13,7 @@ import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { currentLanguage, t } from '@/lib/i18n';
-import { answerInputProps } from '@/lib/inputProps';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { speechLang } from '@/lib/languages';
 import { useLearner } from '@/lib/learner';
 import {
@@ -327,15 +327,15 @@ export default function SmallTalkGame() {
 
             {tiles}
             {answering && typing && (
-              <TextInput
+              <AnswerInput
+                target={target}
+                cardKey="typed"
+                ready={false} // this field never took the keyboard on its own
                 testID="smalltalk-type-input"
-                style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
                 placeholder={s.card.typeIn(target)}
-                placeholderTextColor={colors.tabIconDefault}
                 value={typed}
                 onChangeText={setTyped}
                 onSubmitEditing={() => submitOwn(typed)}
-                {...answerInputProps}
               />
             )}
             {answering && micOk && (
@@ -402,7 +402,6 @@ const styles = StyleSheet.create({
   micLabel: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   link: { minHeight: tapTarget, justifyContent: 'center', alignItems: 'center' },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  input: { borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: fontSize.md },
   feedback: { alignItems: 'center' },
   summary: { alignItems: 'center', gap: spacing.md },
   doneTitle: { fontSize: fontSize.xxl, fontWeight: fontWeight.bold, textAlign: 'center' },

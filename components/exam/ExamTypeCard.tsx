@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Keyboard, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
-import { themedInputStyle } from '@/components/grammar/Themed';
 import ResultBadge from '@/components/ResultBadge';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import { charDiff } from '@/lib/charDiff';
-import { answerInputProps } from '@/lib/inputProps';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { useDockedAction } from '@/components/learn/DockSlot';
-import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
@@ -63,9 +61,6 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
   const cardBottom = useRef(0);
   const viewportH = useRef(0);
   const padRef = useRef(0);
-  // the keyboard opens by itself, with the word card's single delayed focus (plain autoFocus left Gboard up with a dead field)
-  const inputRef = useRef<TextInput>(null);
-  useFocusOnNewCard(inputRef, true, prompt);
   useEffect(() => {
     if (!instant) return;
     const sub = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => {
@@ -137,21 +132,16 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
             )}
           </Text>
         ) : null}
-        <TextInput
-          ref={inputRef}
+        <AnswerInput
+          target={targetLang}
+          cardKey={prompt}
           testID="exam-input"
-          style={[
-            styles.input,
-            { color: colors.text, borderColor: missed ? colors.danger : colors.border },
-            themedInputStyle(g),
-          ]}
+          style={{ borderColor: missed ? colors.danger : colors.border }}
           placeholder={sentence ? s.card.typeSentence : s.card.typeIn(targetLang)}
-          placeholderTextColor={colors.textMuted}
           value={typed}
           onChangeText={setTyped}
           onSubmitEditing={missed ? () => onDone(false, typed) : check}
           editable={!missed}
-          {...answerInputProps}
         />
         {missed && (
           <View style={styles.reveal}>
@@ -189,13 +179,6 @@ const styles = StyleSheet.create({
   brutalCard: { padding: spacing.lg, gap: spacing.md },
   prompt: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, textAlign: 'center' },
   hint: { fontSize: fontSize.sm, textAlign: 'center' },
-  input: {
-    minHeight: 48,
-    borderWidth: 1,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.md,
-    fontSize: fontSize.md,
-  },
   reveal: { gap: spacing.xs },
   revealLabel: { fontSize: fontSize.sm, textAlign: 'center' },
   revealText: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },
