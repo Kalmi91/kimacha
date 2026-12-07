@@ -4,7 +4,8 @@ import { useRouter } from 'expo-router';
 
 import { Text } from '@/components/KText';
 import { TitleText, BackButton, ActionButton } from '@/components/grammar/Themed';
-import InlineAction from '@/components/learn/InlineAction';
+import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { useDockLift } from '@/components/learn/useDockLift';
 import AnswerInput from '@/components/learn/AnswerInput';
 import { styles as pcicStyles } from '@/components/learn/pcicStyles';
 import { Card } from '@/components/grammar/Brutal';
@@ -42,6 +43,8 @@ export default function MissedWordsScreen() {
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
   const [cardSeq, setCardSeq] = useState(0);
   const busyRef = useRef(false);
+  const { dockLift } = useDockLift();
+  const [dockH, setDockH] = useState(DOCK_RESERVE);
 
   const load = useCallback(async () => {
     const { target: dir, source: src, strictAccents } = await refresh(['direction', 'strictAccents']);
@@ -103,7 +106,7 @@ export default function MissedWordsScreen() {
       </View>
       {ready && total > 0 ? <Text testID="missed-words-total" style={[styles.count, { color: colors.tabIconDefault }]}>{m.headerCount(String(total))}</Text> : null}
 
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.container, { paddingBottom: FAB_CLEARANCE + dockH + dockLift }]} keyboardShouldPersistTaps="handled">
         {ready && !current ? (
           <Card testID="missed-words-empty-card" classicStyle={styles.card}>
             <Text testID="missed-words-empty" style={[styles.body, { color: colors.text }]}>{total > 0 ? m.roundDone : m.empty}</Text>
@@ -133,14 +136,21 @@ export default function MissedWordsScreen() {
                   {result.knew ? m.right : m.wrong(result.grade.best)}
                 </Text>
                 {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.success }]}>{m.cleared}</Text> : null}
-                <InlineAction testID="missed-words-next" tone="next" onPress={handleNext} />
               </>
-            ) : (
-              <InlineAction testID="missed-words-check" tone="check" onPress={() => { void handleCheck(); }} />
-            )}
+            ) : null}
           </Card>
         ) : null}
       </ScrollView>
+      {current && answerText ? (
+        <DockedAction
+          testID={result ? 'missed-words-next' : 'missed-words-check'}
+          tone={result ? 'next' : 'check'}
+          onPress={result ? handleNext : () => { void handleCheck(); }}
+          bottom={dockLift}
+          colors={colors}
+          onHeight={setDockH}
+        />
+      ) : null}
       <ScreenFeedback placement="header" level="-" languagePair={pairOf(target)} currentCard="missed-words" />
     </View>
   );
