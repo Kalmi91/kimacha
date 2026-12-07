@@ -229,8 +229,10 @@ class SqliteStore implements DbStore {
 
   async deleteMistakes() {
     const db = await this.connect();
-    await db.runAsync('DELETE FROM mistake_batches');
-    await db.runAsync('DELETE FROM mistake_cards');
+    await db.withTransactionAsync(async () => {
+      await db.runAsync('DELETE FROM mistake_batches');
+      await db.runAsync('DELETE FROM mistake_cards');
+    });
   }
 
   async readMistakeCards(pair: string) {

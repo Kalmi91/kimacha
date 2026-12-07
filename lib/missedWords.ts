@@ -110,6 +110,10 @@ export async function restoreWordEntry(itemId: string, prev: MissedRow | null): 
 // The active words of the current deck, most missed first.
 export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
   await ensureSeeded(pair);
+  return readMissedWords();
+}
+
+async function readMissedWords(): Promise<MissedWord[]> {
   const out: MissedWord[] = [];
   try {
     for (const [id, row] of await readRows()) {
@@ -127,6 +131,14 @@ export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
 export async function loadMissedFor(target: Lang, source?: string | null): Promise<MissedWord[]> {
   const src = sourceFor(target, source);
   return (await loadMissedWords(pairOf(target, source))).filter((w) => wordIn(w.item, target) && wordIn(w.item, src));
+}
+
+// The rows that already exist, nothing more: it never seeds (no card table, no answer log), so it is cheap enough for
+// the Learn tab's entry link. A pair that was never seeded shows its list only after the first missed word or the
+// first opening of the report / the drill.
+export async function loadMissedExisting(target: Lang, source?: string | null): Promise<MissedWord[]> {
+  const src = sourceFor(target, source);
+  return (await readMissedWords()).filter((w) => wordIn(w.item, target) && wordIn(w.item, src));
 }
 
 // Empties the live list of the active pair. The seed marker is written back, so the next load does not

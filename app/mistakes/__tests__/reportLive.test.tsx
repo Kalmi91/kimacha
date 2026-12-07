@@ -188,3 +188,78 @@ describe('Report: live missed words, total, empty', () => {
     expect(view.queryByTestId('mistakes-live-row')).toBeNull();
   });
 });
+
+describe('Report: failures, overlapping loads, pair change', () => {
+  beforeEach(async () => {
+    jest.restoreAllMocks();
+    setPcicTarget('es');
+    await getDb().setOnboarding('en', 'es');
+    resetMissedSeedCache();
+    await getDb().clearMistakes();
+    await getDb().resetGameProgress(MISSED_GAME_ID);
+    await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('R3. a failing Empty leaves no unhandled rejection and the screen shows what is stored', async () => {
+    await saveBatch();
+    const unhandled = jest.fn();
+    process.on('unhandledRejection', unhandled);
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    jest.spyOn(getDb(), 'clearMistakes').mockRejectedValueOnce(new Error('db down'));
+    const d = dialog();
+    const view = open();
+    fireEvent.press(await view.findByTestId('mistakes-clear'));
+    await act(async () => { d.press('destructive'); await flush(); });
+    await new Promise((r) => setTimeout(r, 20));
+    process.off('unhandledRejection', unhandled);
+    expect(unhandled).not.toHaveBeenCalled();
+    expect((await getDb().getMistakeBatches()).length).toBe(1);
+    expect(JSON.stringify(view.getByTestId('mistakes-total').props.children)).toContain(String(batchCardCount()));
+  });
+
+  it('R3b. a failing load on focus keeps the last good screen', async () => {
+    await saveBatch();
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const view = open();
+    await view.findByTestId('mistakes-total');
+    jest.spyOn(getDb(), 'getMistakeBatches').mockRejectedValueOnce(new Error('db down'));
+    await refocus();
+    expect(JSON.stringify(view.getByTestId('mistakes-total').props.children)).toContain(String(batchCardCount()));
+  });
+
+  it('R4. an older load that finishes late does not overwrite a newer one', async () => {
+    await saveBatch();
+    const real = getDb().getMistakeBatches.bind(getDb());
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => { release = r; });
+    jest.spyOn(getDb(), 'getMistakeBatches').mockImplementationOnce(async () => {
+      const rows = await real();
+      await gate; // the first (mount) load returns the old rows only after the newer load is done
+      return rows;
+    });
+    const view = open();
+    await flush();
+    await getDb().clearMistakes();
+    await refocus();
+    await waitFor(() => expect(view.getByText('No mistakes loaded yet.')).toBeTruthy());
+    await act(async () => { release(); await flush(); });
+    expect(view.getByText('No mistakes loaded yet.')).toBeTruthy();
+  });
+
+  it('R5. after a language-pair change the report reads and clears the rows of the new pair', async () => {
+    await setMissed(words[0].id, 2);
+    await getDb().setOnboarding('hu', 'es');
+    await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
+    await setMissed(words[1].id, 4);
+    const d = dialog();
+    const view = open();
+    await view.findByTestId('mistakes-live');
+    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(1);
+    fireEvent.press(view.getByTestId('mistakes-clear'));
+    await act(async () => { d.press('destructive'); await flush(); });
+    await getDb().setOnboarding('en', 'es');
+    const old = await getDb().getGameProgress(MISSED_GAME_ID);
+    expect(old.find((r) => r.itemId === words[0].id)).toMatchObject({ state: 'active' });
+  });
+});

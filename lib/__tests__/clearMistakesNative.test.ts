@@ -31,3 +31,12 @@ describe('clearMistakes (native db)', () => {
     expect(statements.filter((s) => !s.startsWith('DELETE'))).toEqual([]);
   });
 });
+
+describe('clearMistakes (native db) transaction', () => {
+  it('both deletes run inside one transaction', async () => {
+    mockFakeDb.withTransactionAsync.mockClear();
+    mockSql.length = 0;
+    await getDb().clearMistakes();
+    expect(mockFakeDb.withTransactionAsync).toHaveBeenCalledTimes(1);
+  });
+});

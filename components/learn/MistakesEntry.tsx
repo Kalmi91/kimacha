@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/KText';
 import { router } from 'expo-router';
@@ -10,7 +10,7 @@ import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useFocusLoad } from '@/lib/useFocusLoad';
 import { useLearner } from '@/lib/learner';
-import { loadMissedFor } from '@/lib/missedWords';
+import { loadMissedExisting } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
@@ -27,17 +27,17 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
   const [visible, setVisible] = useState(false);
   const [dueCount, setDueCount] = useState(0);
 
-  const { refresh } = useLearner();
+  // The direction comes from the learner store's state (the Learn screen refreshes it); the entry itself never
+  // refreshes the store, so a Learn focus through the entry notifies nobody.
+  const { target, source } = useLearner();
+  const run = useRef(0);
 
   const load = useCallback(async () => {
+    const mine = ++run.current;
     const db = getDb();
     const rows = await db.getMistakeBatches();
-    const { target, source } = await refresh(['direction']);
-    const live = (await loadMissedFor(target, source)).length;
-    if (rows.length === 0 && live === 0) {
-      setVisible(false);
-      return;
-    }
+    // Only the missed-word rows that already exist: the entry never starts the seeding (card table + answer log).
+    const live = (await loadMissedExisting(target, source)).length;
     let due = 0;
     if (rows.length > 0) {
       const batches: MistakesBatch[] = [];
@@ -53,10 +53,14 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
       const today = localDateString();
       due = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today).length;
     }
+    if (mine !== run.current) return; // a newer load started: this older result must not overwrite it
+    if (rows.length === 0 && live === 0) {
+      setVisible(false);
+      return;
+    }
     setDueCount(due + live);
     setVisible(true);
-  }, [refresh]);
-
+  }, [target, source]);
   // Also after practice, after "Empty" on the report and after a language-pair change.
   useFocusLoad(load);
 

@@ -22,7 +22,10 @@ const useRunOnFocus: (cb: () => void) => void = typeof focusEffect === 'function
 export function useFocusLoad(load: () => void | Promise<unknown>) {
   useRunOnFocus(
     useCallback(() => {
-      void load();
+      // A failing load must not become an unhandled rejection; the screen keeps what it showed.
+      Promise.resolve()
+        .then(load)
+        .catch((e) => console.warn('useFocusLoad: load failed', e));
     }, [load]),
   );
 }

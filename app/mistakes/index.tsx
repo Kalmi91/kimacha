@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, View, Pressable, ActivityIndicator } from 'react-native';
 import { Text } from '@/components/KText';
 import { TitleText, themedInkEdgeStyle, BackButton, ActionButton } from '@/components/grammar/Themed';
@@ -56,35 +56,45 @@ export default function MistakesReportScreen() {
   const [sourceLang, setSourceLang] = useState<Lang>('en');
   const { refresh } = useLearner();
 
+  const run = useRef(0);
+
   const load = useCallback(async () => {
-    const db = getDb();
-    const rows = await db.getMistakeBatches();
-    const parsed: MistakesBatch[] = [];
-    for (const row of rows) {
-      try {
-        parsed.push(JSON.parse(row.json));
-      } catch {
-        // saveMistakeBatch only ever stores a payload that already passed
-        // validateMistakesPayload, so this should not happen; skip rather
-        // than crash the report on a corrupted row.
+    const mine = ++run.current;
+    try {
+      const db = getDb();
+      const rows = await db.getMistakeBatches();
+      const parsed: MistakesBatch[] = [];
+      for (const row of rows) {
+        try {
+          parsed.push(JSON.parse(row.json));
+        } catch {
+          // saveMistakeBatch only ever stores a payload that already passed
+          // validateMistakesPayload, so this should not happen; skip rather
+          // than crash the report on a corrupted row.
+        }
       }
+      const cards = cardsForBatches(parsed);
+      const progress = await db.getMistakeCards();
+      const today = localDateString();
+      const session = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today);
+      const levelData = await db.getLevel();
+      // The live missed words of the current direction (the drill's own list), the first section.
+      const { target: dir, source } = await refresh(['direction']);
+      const words = await loadMissedFor(dir, source);
+      if (mine !== run.current) return; // a newer load started: this older result must not overwrite it
+      setLevel((levelData.level as Level) ?? 'A1');
+      setTarget(dir);
+      setSourceLang(sourceFor(dir, source));
+      setLive(words);
+      setBatches(parsed);
+      setCardCount(cards.length);
+      setDueCount(session.length);
+      setLoading(false);
+    } catch (e) {
+      // A failing read keeps what the screen showed last (no spinner for ever on the first load).
+      console.warn('mistakes report: load failed', e);
+      if (mine === run.current) setLoading(false);
     }
-    const cards = cardsForBatches(parsed);
-    const progress = await db.getMistakeCards();
-    const today = localDateString();
-    const session = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today);
-    const levelData = await db.getLevel();
-    // The live missed words of the current direction (the drill's own list), the first section.
-    const { target: dir, source } = await refresh(['direction']);
-    const words = await loadMissedFor(dir, source);
-    setLevel((levelData.level as Level) ?? 'A1');
-    setTarget(dir);
-    setSourceLang(sourceFor(dir, source));
-    setLive(words);
-    setBatches(parsed);
-    setCardCount(cards.length);
-    setDueCount(session.length);
-    setLoading(false);
   }, [refresh]);
 
   // Reload every time the screen gains focus: coming back from the deck shows the new due number.
@@ -93,7 +103,6 @@ export default function MistakesReportScreen() {
       void load();
     }, [load]),
   );
-
   const header = (
     <View style={[styles.headerRow, brutalHeaderRowStyle(g)]}>
       <BackButton testID="mistakes-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
@@ -126,8 +135,13 @@ export default function MistakesReportScreen() {
   // "Empty": the two mistake tables and the live list of this pair, after one confirm.
   const confirmClear = () => {
     const run = async () => {
-      await getDb().clearMistakes();
-      await clearMissedWords();
+      try {
+        await getDb().clearMistakes();
+        await clearMissedWords();
+      } catch (e) {
+        console.warn('mistakes report: empty failed', e);
+      }
+      // Also after a failure: the screen shows what is really stored.
       await load();
     };
     const question = s.mistakes.clearConfirm(total);

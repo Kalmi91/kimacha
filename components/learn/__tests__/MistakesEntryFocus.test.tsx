@@ -23,6 +23,7 @@ import { getDb } from '@/lib/database';
 import { cardsForBatches } from '@/lib/mistakes/deck';
 import { validateMistakesPayload } from '@/lib/mistakes/format';
 import sample from '@/lib/mistakes/__fixtures__/sample.json';
+import { answerLog } from '@/lib/answerLog';
 import { MISSED_GAME_ID, resetMissedSeedCache } from '@/lib/missedWords';
 import { sm2NewCard } from '@/lib/sm2';
 import MistakesEntry from '../MistakesEntry';
@@ -91,5 +92,63 @@ describe('MistakesEntry on focus', () => {
     const { getByText } = render(<MistakesEntry colors={Colors.light} />);
     await flush();
     expect(getByText('📕 My mistakes (8)')).toBeTruthy();
+  });
+});
+
+describe('MistakesEntry load rules', () => {
+  beforeEach(async () => {
+    setPcicTarget('es');
+    await getDb().setOnboarding('en', 'es');
+    resetMissedSeedCache();
+    await getDb().clearMistakes();
+    await getDb().resetGameProgress(MISSED_GAME_ID);
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('R1. a Learn focus on a never-seeded pair reads no card table and no answer log, and writes no row', async () => {
+    const cards = jest.spyOn(getDb(), 'getPcicCards');
+    const log = jest.spyOn(answerLog, 'recent');
+    const { toJSON } = render(<MistakesEntry colors={Colors.light} />);
+    await flush();
+    await refocus();
+    expect(cards).not.toHaveBeenCalled();
+    expect(log).not.toHaveBeenCalled();
+    expect(await getDb().getGameProgress(MISSED_GAME_ID)).toEqual([]);
+    expect(toJSON()).toBeNull();
+  });
+
+  it('R1b. existing missed-word rows without the marker are counted', async () => {
+    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: 2, streak: 0 });
+    const { getByText } = render(<MistakesEntry colors={Colors.light} />);
+    await flush();
+    expect(getByText('📕 My mistakes (1)')).toBeTruthy();
+  });
+
+  it('R2. a Learn focus does not read the direction row (no learner refresh through the entry)', async () => {
+    await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
+    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: 2, streak: 0 });
+    const onboarding = jest.spyOn(getDb(), 'getOnboarding');
+    const { getByText } = render(<MistakesEntry colors={Colors.light} />);
+    await flush();
+    await refocus();
+    expect(onboarding).not.toHaveBeenCalled();
+    expect(getByText('📕 My mistakes (1)')).toBeTruthy();
+  });
+
+  it('R3. a failing load keeps the last label and leaves no unhandled rejection', async () => {
+    const b = batch();
+    await getDb().saveMistakeBatch(b.batchId, JSON.stringify(b), '2026-09-23T10:00:00.000Z');
+    const unhandled = jest.fn();
+    process.on('unhandledRejection', unhandled);
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const { getByText } = render(<MistakesEntry colors={Colors.light} />);
+    await flush();
+    expect(getByText('📕 My mistakes (7)')).toBeTruthy();
+    jest.spyOn(getDb(), 'getMistakeBatches').mockRejectedValueOnce(new Error('db down'));
+    await refocus();
+    await new Promise((r) => setTimeout(r, 20));
+    process.off('unhandledRejection', unhandled);
+    expect(unhandled).not.toHaveBeenCalled();
+    expect(getByText('📕 My mistakes (7)')).toBeTruthy();
   });
 });
