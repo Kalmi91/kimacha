@@ -448,8 +448,6 @@ describe('UI consistency gate: calibration (the detectors flag the known own var
   it.each([
     'components/EasySentenceCard.tsx',
     'components/grammar/GrammarDrill.tsx',
-    'app/grammar/random.tsx',
-    'app/grammar/big-test.tsx',
   ])('next-label flags %s', (file) => {
     expect(flagged('next-label', file)).toBe(true);
   });

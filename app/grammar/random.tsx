@@ -52,6 +52,7 @@ import { awardXpThen } from '@/lib/xpAward';
 import ResultBadge from '@/components/ResultBadge';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ExamButton from '@/components/exam/ExamButton';
+import ExamDockAction from '@/components/exam/ExamDockAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -323,7 +324,8 @@ export default function RandomRoundScreen() {
     return shell(
       <View style={styles.flex}>
         {header(s.phasePractice(feedback.index, feedback.of), `practice:${q.id}`)}
-        <ScrollView contentContainerStyle={styles.body}>
+        <DockSlotProvider host={dock}>
+        <ScrollView style={{ marginBottom: dock.bottomOffset }} contentContainerStyle={styles.body}>
           <Text testID="random-practice-title" style={[styles.topicTitle, { color: colors.text }]}>
             {titleOf(topicId)}
           </Text>
@@ -347,12 +349,14 @@ export default function RandomRoundScreen() {
               </Text>
             ) : null}
           </AnswerFeedbackBox>
-          <ExamButton testID="random-next" label={s.next} onPress={() => setFeedback(null)} />
+          <ExamDockAction tone="next" testID="random-next" onPress={() => setFeedback(null)} />
           <ExamButton testID="random-rule" secondary label={s.rule} onPress={() => router.push(`/grammar/${topicId}` as never)} />
         </ScrollView>
+        </DockSlotProvider>
+        {dock.node}
       </View>,
       leaving ? 'leave:' : undefined,
-      undefined,
+      dock.bottomOffset,
       leaveOverlay
     );
   }

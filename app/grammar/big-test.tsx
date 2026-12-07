@@ -42,6 +42,8 @@ import OptionTile from '@/components/OptionTile';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import ExamButton from '@/components/exam/ExamButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
+import ExamDockAction from '@/components/exam/ExamDockAction';
 import RoundHeader from '@/components/RoundHeader';
 
 // The grammar Big test (adaptive placement test A1 to C1, logic in lib/grammar/bigTest.ts). It measures and does not
@@ -62,6 +64,8 @@ const tapGuardOpen = (until: { current: number }) => Date.now() >= until.current
 export default function BigTestScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
+  // the Next (and "I mistyped") of an answered question dock above the keyboard (components/learn/DockSlot.tsx)
+  const dock = useDockSlot(colors);
   const g = useGrammarColors();
   const s = t().bigTest;
   const router = useRouter();
@@ -303,7 +307,8 @@ export default function BigTestScreen() {
     <View style={styles.flex}>
       {header(`grammar-big-test:${level}:${item.id}`, s.questionNumber(bigTestQuestionNumber(run)))}
       {stepper(run)}
-      <ScrollView testID="big-test-scroll" contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+      <DockSlotProvider host={dock}>
+      <ScrollView testID="big-test-scroll" style={{ marginBottom: dock.bottomOffset }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
           <Text testID="big-test-instruction" style={[styles.instruction, { color: colors.textMuted }]}>{instruction}</Text>
           {lines.map((line, i) => (
@@ -346,21 +351,19 @@ export default function BigTestScreen() {
             <Text style={[styles.idkText, { color: colors.textMuted }]}>{s.dontKnow}</Text>
           </Pressable>
         ) : (
-          <View style={styles.actions}>
-            {canMistype ? (
-              <View style={styles.flex}>
-                <ExamButton testID="big-test-mistyped" secondary label={s.misclicked} onPress={() => step(markBigTestMistyped(run))} />
-              </View>
-            ) : null}
-            <View style={styles.flex}>
-              <ExamButton testID="big-test-next" label={s.next} onPress={() => step(nextBigTest(run, pool))} />
-            </View>
-          </View>
+          <ExamDockAction
+            tone="next"
+            testID="big-test-next"
+            onPress={() => step(nextBigTest(run, pool))}
+            secondary={canMistype ? { label: s.misclicked, testID: 'big-test-mistyped', onPress: () => step(markBigTestMistyped(run)) } : undefined}
+          />
         )}
         {answered && last.mistyped ? (
           <Text testID="big-test-mistyped-done" style={[styles.line, { color: colors.success }]}>{s.countedRight}</Text>
         ) : null}
       </ScrollView>
+      </DockSlotProvider>
+      {dock.node}
     </View>
   );
 }

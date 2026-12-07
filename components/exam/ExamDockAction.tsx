@@ -10,9 +10,11 @@ type Props = {
   testID: string;
   disabled?: boolean;
   onPress: () => void;
+  /** A second, quieter button above the main one (the big test's "I mistyped"). */
+  secondary?: { label: string; testID?: string; onPress: () => void };
 };
 
-export default function ExamDockAction({ tone, label, testID, disabled, onPress }: Props) {
-  useDockedAction({ tone, label, testID, disabled, onPress });
+export default function ExamDockAction({ tone, label, testID, disabled, onPress, secondary }: Props) {
+  useDockedAction({ tone, label, testID, disabled, onPress, secondary });
   return null;
 }
