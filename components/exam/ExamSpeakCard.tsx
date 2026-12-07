@@ -8,6 +8,7 @@ import { themedInputStyle } from '@/components/grammar/Themed';
 import ResultBadge from '@/components/ResultBadge';
 import { useDockedAction } from '@/components/learn/DockSlot';
 import { compareDictation, type DictationResult, type DictationWord } from '@/lib/exam/dictation';
+import { speakVerdict } from '@/lib/exam/speakJudge';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { t } from '@/lib/i18n';
@@ -59,7 +60,7 @@ export default function ExamSpeakCard({ prompt, expected, mode, targetLang, stri
   useFocusOnNewCard(inputRef, true, `${mode}|${prompt}`);
 
   const check = () => {
-    const r = compareDictation(typed, expected, { strictAccents, subjectDrop: targetLang === 'es' });
+    const r = speakVerdict(typed, expected, { strictAccents, targetLang });
     if (r.correct) onDone(true);
     else setResult(r);
   };
