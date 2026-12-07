@@ -587,7 +587,7 @@ export default function PcicCardView({
           unchanged) switches to "Next", its label states the suggested grade;
           the two buttons in the card remain for override. */}
       {!(retypeOpen && retypeFocused && kbHeight > 0 && !retypeChecking) && !(stepAside && !grade) && <DockedAction
-        label={grade && nextGrade && !retypeChecking ? s.pcic.next(s.pcic[nextGrade]) : `✓ ${s.card.check}`}
+        label={grade && nextGrade && !retypeChecking ? s.pcic.next(s.pcic[nextGrade]) : undefined}
         onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
         tone={grade && !retypeChecking ? 'next' : 'check'}
         color={grade && !retypeChecking ? colors.successFill : undefined}
