@@ -227,6 +227,14 @@ class SqliteStore implements DbStore {
     return rows.map((r: any) => ({ batchId: r.batch_id, json: r.json, importedAt: r.imported_at }));
   }
 
+  async deleteMistakes() {
+    const db = await this.connect();
+    await db.withTransactionAsync(async () => {
+      await db.runAsync('DELETE FROM mistake_batches');
+      await db.runAsync('DELETE FROM mistake_cards');
+    });
+  }
+
   async readMistakeCards(pair: string) {
     const db = await this.connect();
     const rows = await db.getAllAsync<any>('SELECT * FROM mistake_cards WHERE pair = ?', [pair]);

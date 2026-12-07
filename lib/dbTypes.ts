@@ -122,6 +122,7 @@ export interface DB {
   // and their SM-2 progress, kept separate from pcic_cards.
   saveMistakeBatch(batchId: string, json: string, importedAt: string): Promise<void>;
   getMistakeBatches(): Promise<MistakeBatchRow[]>;
+  clearMistakes(): Promise<void>;
   getMistakeCards(): Promise<Sm2Card[]>;
   upsertMistakeCard(card: Sm2Card): Promise<void>;
   exportAll(): Promise<BackupPayload>;

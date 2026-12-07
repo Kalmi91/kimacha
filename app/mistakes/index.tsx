@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View, Pressable, ActivityIndicator } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { Alert, Platform, ScrollView, StyleSheet, View, Pressable, ActivityIndicator } from 'react-native';
 import { Text } from '@/components/KText';
 import { TitleText, themedInkEdgeStyle, BackButton, ActionButton } from '@/components/grammar/Themed';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -9,11 +9,14 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
+import { useLearner } from '@/lib/learner';
+import { wordIn } from '@/lib/pcicItemText';
+import { clearMissedWords, loadMissedFor, type MissedWord } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
 import { getPcicTarget } from '@/data/pcic';
-import { activeSourceFor, pairOf } from '@/lib/languagePair';
+import { activeSourceFor, pairOf, sourceFor, type Lang } from '@/lib/languagePair';
 import type { MistakesBatch } from '@/lib/mistakes/format';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
 import { Card } from '@/components/grammar/Brutal';
@@ -33,6 +36,9 @@ function lessonTitle(lessonId: string): string {
   return title?.[activeSourceFor('es')] ?? title?.en ?? lessonId;
 }
 
+// At most this many live missed words are listed, the rest is one "+N" line.
+const LIVE_ROWS = 30;
+
 export default function MistakesReportScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -43,31 +49,53 @@ export default function MistakesReportScreen() {
   const [loading, setLoading] = useState(true);
   const [batches, setBatches] = useState<MistakesBatch[]>([]);
   const [dueCount, setDueCount] = useState(0);
+  const [cardCount, setCardCount] = useState(0);
   const [level, setLevel] = useState<Level>('A1');
+  const [live, setLive] = useState<MissedWord[]>([]);
+  const [target, setTarget] = useState<Lang>('es');
+  const [sourceLang, setSourceLang] = useState<Lang>('en');
+  const { refresh } = useLearner();
+
+  const run = useRef(0);
 
   const load = useCallback(async () => {
-    const db = getDb();
-    const rows = await db.getMistakeBatches();
-    const parsed: MistakesBatch[] = [];
-    for (const row of rows) {
-      try {
-        parsed.push(JSON.parse(row.json));
-      } catch {
-        // saveMistakeBatch only ever stores a payload that already passed
-        // validateMistakesPayload, so this should not happen; skip rather
-        // than crash the report on a corrupted row.
+    const mine = ++run.current;
+    try {
+      const db = getDb();
+      const rows = await db.getMistakeBatches();
+      const parsed: MistakesBatch[] = [];
+      for (const row of rows) {
+        try {
+          parsed.push(JSON.parse(row.json));
+        } catch {
+          // saveMistakeBatch only ever stores a payload that already passed
+          // validateMistakesPayload, so this should not happen; skip rather
+          // than crash the report on a corrupted row.
+        }
       }
+      const cards = cardsForBatches(parsed);
+      const progress = await db.getMistakeCards();
+      const today = localDateString();
+      const session = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today);
+      const levelData = await db.getLevel();
+      // The live missed words of the current direction (the drill's own list), the first section.
+      const { target: dir, source } = await refresh(['direction']);
+      const words = await loadMissedFor(dir, source);
+      if (mine !== run.current) return; // a newer load started: this older result must not overwrite it
+      setLevel((levelData.level as Level) ?? 'A1');
+      setTarget(dir);
+      setSourceLang(sourceFor(dir, source));
+      setLive(words);
+      setBatches(parsed);
+      setCardCount(cards.length);
+      setDueCount(session.length);
+      setLoading(false);
+    } catch (e) {
+      // A failing read keeps what the screen showed last (no spinner for ever on the first load).
+      console.warn('mistakes report: load failed', e);
+      if (mine === run.current) setLoading(false);
     }
-    const cards = cardsForBatches(parsed);
-    const progress = await db.getMistakeCards();
-    const today = localDateString();
-    const session = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today);
-    const levelData = await db.getLevel();
-    setLevel((levelData.level as Level) ?? 'A1');
-    setBatches(parsed);
-    setDueCount(session.length);
-    setLoading(false);
-  }, []);
+  }, [refresh]);
 
   // Reload every time the screen gains focus: coming back from the deck shows the new due number.
   useFocusEffect(
@@ -75,7 +103,6 @@ export default function MistakesReportScreen() {
       void load();
     }, [load]),
   );
-
   const header = (
     <View style={[styles.headerRow, brutalHeaderRowStyle(g)]}>
       <BackButton testID="mistakes-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
@@ -92,7 +119,7 @@ export default function MistakesReportScreen() {
     );
   }
 
-  if (batches.length === 0) {
+  if (batches.length === 0 && live.length === 0) {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         {header}
@@ -102,19 +129,75 @@ export default function MistakesReportScreen() {
     );
   }
 
+  // One number: the live missed words of this direction + every card of every batch.
+  const total = live.length + cardCount;
+
+  // "Empty": the two mistake tables and the live list of this pair, after one confirm.
+  const confirmClear = () => {
+    const run = async () => {
+      try {
+        await getDb().clearMistakes();
+        await clearMissedWords();
+      } catch (e) {
+        console.warn('mistakes report: empty failed', e);
+      }
+      // Also after a failure: the screen shows what is really stored.
+      await load();
+    };
+    const question = s.mistakes.clearConfirm(total);
+    if (Platform.OS === 'web') {
+      if (window.confirm(`${s.mistakes.clearTitle}\n${question}`)) void run();
+    } else {
+      Alert.alert(s.mistakes.clearTitle, question, [
+        { text: s.feedback.cancel, style: 'cancel' },
+        { text: s.mistakes.clearYes, style: 'destructive', onPress: () => { void run(); } },
+      ]);
+    }
+  };
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {header}
+      <Text testID="mistakes-total" style={[styles.count, { color: colors.tabIconDefault }]}>{s.mistakes.total(total)}</Text>
       <ScrollView contentContainerStyle={styles.body}>
-        <ActionButton
-          testID="mistakes-practice-btn"
-          fill="a"
-          label={s.mistakes.practice(dueCount)}
-          onPress={() => router.push('/mistakes/deck' as never)}
-          classicStyle={[styles.practiceBtn, { backgroundColor: colors.tint }]}
-          classicTextStyle={[styles.practiceBtnText, { color: colors.onTint }]}
-          classicRole={null}
-        />
+        {live.length > 0 && (
+          <Card testID="mistakes-live" classicStyle={styles.batchCard}>
+            <Text variant="title" style={[styles.sectionTitle, { color: colors.text }]}>{s.mistakes.liveTitle}</Text>
+            {live.slice(0, LIVE_ROWS).map((w) => (
+              <View key={w.item.id} testID="mistakes-live-row" style={styles.itemRow}>
+                <Text style={{ color: colors.text }}>
+                  <Text style={styles.correction}>{wordIn(w.item, sourceLang)}</Text>
+                  {' → '}
+                  <Text style={styles.correction}>{wordIn(w.item, target)}</Text>
+                </Text>
+                <Text style={[styles.note, { color: colors.tabIconDefault }]}>{s.missedWords.missed(String(w.misses))}</Text>
+              </View>
+            ))}
+            {live.length > LIVE_ROWS && (
+              <Text testID="mistakes-live-more" style={[styles.note, { color: colors.tabIconDefault }]}>{s.mistakes.liveMore(live.length - LIVE_ROWS)}</Text>
+            )}
+            <ActionButton
+              testID="mistakes-live-practice"
+              fill="a"
+              label={s.missedWords.title}
+              onPress={() => router.push('/missed-words' as never)}
+              classicStyle={[styles.practiceBtn, { backgroundColor: colors.tint }]}
+              classicTextStyle={[styles.practiceBtnText, { color: colors.onTint }]}
+            />
+          </Card>
+        )}
+
+        {batches.length > 0 && (
+          <ActionButton
+            testID="mistakes-practice-btn"
+            fill="a"
+            label={s.mistakes.practice(dueCount)}
+            onPress={() => router.push('/mistakes/deck' as never)}
+            classicStyle={[styles.practiceBtn, { backgroundColor: colors.tint }]}
+            classicTextStyle={[styles.practiceBtnText, { color: colors.onTint }]}
+            classicRole={null}
+          />
+        )}
 
         {batches.map((batch) => {
           const doubtfulSentences = batch.sentences.filter((sn) => sn.doubtful);
@@ -186,6 +269,15 @@ export default function MistakesReportScreen() {
             </Card>
           );
         })}
+
+        <ActionButton
+          testID="mistakes-clear"
+          fill="paper"
+          label={s.mistakes.clear}
+          onPress={confirmClear}
+          classicStyle={[styles.clearBtn, { borderColor: colors.danger }]}
+          classicTextStyle={[styles.clearBtnText, { color: colors.danger }]}
+        />
       </ScrollView>
       <ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard="mistakes:report" />
     </View>
@@ -199,6 +291,9 @@ const styles = StyleSheet.create({
   back: { fontSize: 22, width: 32 },
   backSpacer: { width: FEEDBACK_CORNER_CLEAR },
   title: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '700' },
+  count: { fontSize: 13, textAlign: 'center', marginBottom: 8 },
+  clearBtn: { borderRadius: 14, borderWidth: 1, paddingVertical: 12, alignItems: 'center' },
+  clearBtnText: { fontSize: 15, fontWeight: '700' },
   emptyText: { fontSize: 15, textAlign: 'center', marginTop: 24 },
   body: { paddingBottom: 40, gap: 14 },
   practiceBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center' },

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/KText';
 import { router } from 'expo-router';
@@ -8,7 +8,9 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill, softTitleStyle } from '@/components/grammar/Brutal';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
-import { useLoadOnMount } from '@/lib/useLoadOnMount';
+import { useFocusLoad } from '@/lib/useFocusLoad';
+import { useLearner } from '@/lib/learner';
+import { loadMissedExisting, subscribeMissedChange } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
@@ -18,37 +20,51 @@ type ColorScheme = (typeof Colors)['light'];
 
 // PCIC entry point: standalone, loads its own data too, so that
 // app/(tabs)/index.tsx (785 lines) does not grow past 800 because of one state + loading.
-// Only renders if there is at least one loaded "Hibáim" ("My mistakes") batch; the PCIC's
+// Only renders if there is at least one loaded "Hibáim" ("My mistakes") batch or one live missed word; the PCIC's
 // existing fields/buttons (BadgeRow, chips) stay untouched.
 export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
   const g = useGrammarColors();
   const [visible, setVisible] = useState(false);
   const [dueCount, setDueCount] = useState(0);
 
+  // The direction comes from the learner store's state (the Learn screen refreshes it); the entry itself never
+  // refreshes the store, so a Learn focus through the entry notifies nobody.
+  const { target, source } = useLearner();
+  const run = useRef(0);
+
   const load = useCallback(async () => {
+    const mine = ++run.current;
     const db = getDb();
     const rows = await db.getMistakeBatches();
-    if (rows.length === 0) {
+    // Only the missed-word rows that already exist: the entry never starts the seeding (card table + answer log).
+    const live = (await loadMissedExisting(target, source)).length;
+    let due = 0;
+    if (rows.length > 0) {
+      const batches: MistakesBatch[] = [];
+      for (const row of rows) {
+        try {
+          batches.push(JSON.parse(row.json));
+        } catch {
+          // saveMistakeBatch only ever stores an already-validated payload.
+        }
+      }
+      const cards = cardsForBatches(batches);
+      const progress = await db.getMistakeCards();
+      const today = localDateString();
+      due = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today).length;
+    }
+    if (mine !== run.current) return; // a newer load started: this older result must not overwrite it
+    if (rows.length === 0 && live === 0) {
       setVisible(false);
       return;
     }
-    const batches: MistakesBatch[] = [];
-    for (const row of rows) {
-      try {
-        batches.push(JSON.parse(row.json));
-      } catch {
-        // saveMistakeBatch only ever stores an already-validated payload.
-      }
-    }
-    const cards = cardsForBatches(batches);
-    const progress = await db.getMistakeCards();
-    const today = localDateString();
-    const session = pickMistakeSession(progress, cards, await loadSrsDay(db, today), undefined, today);
-    setDueCount(session.length);
+    setDueCount(due + live);
     setVisible(true);
-  }, []);
-
-  useLoadOnMount(load);
+  }, [target, source]);
+  // Also after practice, after "Empty" on the report and after a language-pair change.
+  useFocusLoad(load);
+  // And right after any write of the missed-words rows (a miss, a removal, Empty), on the same screen: the same cheap read.
+  useEffect(() => subscribeMissedChange(() => { void load().catch((e) => console.warn('mistakes entry: reload failed', e)); }), [load]);
 
   if (!visible) return null;
 

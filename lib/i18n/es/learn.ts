@@ -46,6 +46,16 @@ const es: typeof en = {
     chipWord: 'Palabra',
     chipGrammar: 'Gramática',
     allDone: 'Todo listo por ahora',
+    total: (n: number) => (n === 1 ? '1 tarjeta en total' : `${n} tarjetas en total`),
+    liveTitle: 'Palabras que sigues fallando',
+    liveMore: (n: number) => `+${n} más`,
+    clear: 'Vaciar la lista',
+    clearTitle: 'Vaciar Mis errores',
+    clearConfirm: (n: number) =>
+      n === 1
+        ? 'Se borrará la tarjeta de Mis errores, también la palabra fallada. No se puede deshacer.'
+        : `Se borrarán las ${n} tarjetas de Mis errores, también las palabras falladas. No se puede deshacer.`,
+    clearYes: 'Vaciar',
   },
   levelCard: {
     title: 'Tu nivel',

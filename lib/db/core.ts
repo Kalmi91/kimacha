@@ -462,6 +462,11 @@ export class DbCore implements DB {
     return this.store.readMistakeBatches();
   }
 
+  // "Empty" on the My mistakes report: the batches and the SM-2 rows of the deck, nothing else.
+  async clearMistakes(): Promise<void> {
+    await this.store.deleteMistakes();
+  }
+
   async getMistakeCards(): Promise<Sm2Card[]> {
     return this.store.readMistakeCards(await this.ready());
   }

@@ -4,6 +4,8 @@
 import { getDb } from '@/lib/database';
 import { answerLog, type AnswerLogEntry } from '@/lib/answerLog';
 import { findPcicItem, type PcicItem } from '@/data/pcic';
+import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
+import { wordIn } from '@/lib/pcicItemText';
 import type { Sm2Card } from '@/lib/sm2';
 
 export const MISSED_GAME_ID = 'missed-words';
@@ -49,6 +51,15 @@ const isWordId = (id: string): boolean => {
   return kind === 'word' || kind === 'phrase';
 };
 
+// Change signal: bumped after every write of the missed-words rows (a miss, a removal, an undo, Empty), so the Learn
+// tab's entry link re-reads the existing rows at once. In memory only, no timer, no polling.
+const listeners = new Set<() => void>();
+export function subscribeMissedChange(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => { listeners.delete(fn); };
+}
+const notifyMissedChange = () => { for (const fn of [...listeners]) fn(); };
+
 const seeded = new Set<string>();
 /** For tests: forget which pairs were seeded. */
 export function resetMissedSeedCache(): void { seeded.clear(); }
@@ -89,7 +100,7 @@ export async function recordWordAnswer(itemId: string, knew: boolean, pair: stri
     await ensureSeeded(pair);
     const prev = (await readRows()).get(itemId) ?? null;
     const next = applyAnswer(prev, knew);
-    if (next) await writeRow(itemId, next);
+    if (next) { await writeRow(itemId, next); notifyMissedChange(); }
     return prev;
   } catch (e) {
     console.warn('missedWords: record failed', e);
@@ -100,6 +111,7 @@ export async function recordWordAnswer(itemId: string, knew: boolean, pair: stri
 export async function restoreWordEntry(itemId: string, prev: MissedRow | null): Promise<void> {
   try {
     await writeRow(itemId, prev ?? { misses: 0, streak: 0, state: 'none' });
+    notifyMissedChange();
   } catch (e) {
     console.warn('missedWords: restore failed', e);
   }
@@ -108,6 +120,10 @@ export async function restoreWordEntry(itemId: string, prev: MissedRow | null): 
 // The active words of the current deck, most missed first.
 export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
   await ensureSeeded(pair);
+  return readMissedWords();
+}
+
+async function readMissedWords(): Promise<MissedWord[]> {
   const out: MissedWord[] = [];
   try {
     for (const [id, row] of await readRows()) {
@@ -119,4 +135,27 @@ export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
     console.warn('missedWords: load failed', e);
   }
   return out.sort((a, b) => b.misses - a.misses || (a.item.id < b.item.id ? -1 : a.item.id > b.item.id ? 1 : 0));
+}
+
+// The live list of a direction, the way the drill shows it (a word with both the target and the source form).
+export async function loadMissedFor(target: Lang, source?: string | null): Promise<MissedWord[]> {
+  const src = sourceFor(target, source);
+  return (await loadMissedWords(pairOf(target, source))).filter((w) => wordIn(w.item, target) && wordIn(w.item, src));
+}
+
+// The rows that already exist, nothing more: it never seeds (no card table, no answer log), so it is cheap enough for
+// the Learn tab's entry link. A pair that was never seeded shows its list only after the first missed word or the
+// first opening of the report / the drill.
+export async function loadMissedExisting(target: Lang, source?: string | null): Promise<MissedWord[]> {
+  const src = sourceFor(target, source);
+  return (await readMissedWords()).filter((w) => wordIn(w.item, target) && wordIn(w.item, src));
+}
+
+// Empties the live list of the active pair. The seed marker is written back, so the next load does not
+// rebuild the list from the answer history. Another pair's rows are not touched.
+export async function clearMissedWords(): Promise<void> {
+  const db = getDb();
+  await db.resetGameProgress(MISSED_GAME_ID);
+  await db.setGameProgress(MISSED_GAME_ID, SEED_MARKER, 'done');
+  notifyMissedChange();
 }
