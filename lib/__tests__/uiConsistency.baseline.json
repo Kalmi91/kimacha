@@ -62,14 +62,6 @@
     }
   },
   "next-label": {
-    "app/grammar/big-test.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "app/grammar/random.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "components/EasySentenceCard.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
