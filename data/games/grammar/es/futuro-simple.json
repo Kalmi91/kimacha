@@ -266,6 +266,56 @@
           "dirán"
         ]
       ],
+      "marks": [
+        [
+          "",
+          "[tendr]é",
+          "[podr]é",
+          "[har]é",
+          "[saldr]é",
+          "[dir]é"
+        ],
+        [
+          "",
+          "[tendr]ás",
+          "[podr]ás",
+          "[har]ás",
+          "[saldr]ás",
+          "[dir]ás"
+        ],
+        [
+          "",
+          "[tendr]á",
+          "[podr]á",
+          "[har]á",
+          "[saldr]á",
+          "[dir]á"
+        ],
+        [
+          "",
+          "[tendr]emos",
+          "[podr]emos",
+          "[har]emos",
+          "[saldr]emos",
+          "[dir]emos"
+        ],
+        [
+          "",
+          "[tendr]éis",
+          "[podr]éis",
+          "[har]éis",
+          "[saldr]éis",
+          "[dir]éis"
+        ],
+        [
+          "",
+          "[tendr]án",
+          "[podr]án",
+          "[har]án",
+          "[saldr]án",
+          "[dir]án"
+        ]
+      ],
       "enPrompt": [
         ["I will have", "I will be able to", "I will do", "I will go out", "I will say"],
         ["you will have", "you will be able to", "you will do", "you will go out", "you will say"],

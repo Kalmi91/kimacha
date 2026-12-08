@@ -127,6 +127,74 @@
           "han vuelto"
         ]
       ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "he [hecho]",
+          "he [visto]",
+          "he [dicho]",
+          "he [escrito]",
+          "he [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "has [hecho]",
+          "has [visto]",
+          "has [dicho]",
+          "has [escrito]",
+          "has [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "ha [hecho]",
+          "ha [visto]",
+          "ha [dicho]",
+          "ha [escrito]",
+          "ha [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "hemos [hecho]",
+          "hemos [visto]",
+          "hemos [dicho]",
+          "hemos [escrito]",
+          "hemos [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "habéis [hecho]",
+          "habéis [visto]",
+          "habéis [dicho]",
+          "habéis [escrito]",
+          "habéis [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "han [hecho]",
+          "han [visto]",
+          "han [dicho]",
+          "han [escrito]",
+          "han [vuelto]"
+        ]
+      ],
       "enPrompt": [
         ["I have spoken", "I have eaten", "I have lived", "I have done", "I have seen", "I have said", "I have written", "I have returned"],
         ["you have spoken", "you have eaten", "you have lived", "you have done", "you have seen", "you have said", "you have written", "you have returned"],
