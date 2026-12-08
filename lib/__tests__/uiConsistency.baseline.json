@@ -245,22 +245,5 @@
       "reason": "decision pending: one correct/wrong wording"
     }
   },
-  "speak-glyph": {
-    "components/exam/MockTaskCard.tsx": {
-      "count": 1,
-      "reason": "decision pending: one speak button"
-    },
-    "components/exam/mock/MockPlayer.tsx": {
-      "count": 1,
-      "reason": "decision pending: one speak button"
-    },
-    "components/exam/mock/SpeakingTask.tsx": {
-      "count": 1,
-      "reason": "decision pending: one speak button"
-    },
-    "components/grammar/NewKinds.tsx": {
-      "count": 1,
-      "reason": "decision pending: one speak button"
-    }
-  }
+  "speak-glyph": {}
 }

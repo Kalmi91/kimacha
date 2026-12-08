@@ -249,7 +249,7 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
                 {canSpeak ? (
                   <SpeakButton
                     testID="mock-speaking-replay"
-                    icon={audio.text === turn.ask && speechBusy(audio.phase) ? '🔉' : '🔊'}
+                    playing={audio.text === turn.ask && speechBusy(audio.phase)}
                     label={audio.text === turn.ask && speechBusy(audio.phase) ? t().audio[audio.phase === 'loading' ? 'loading' : 'playing'] : s.speakReplay}
                     onPress={replay}
                     style={[styles.linkBox, styles.playRow]}

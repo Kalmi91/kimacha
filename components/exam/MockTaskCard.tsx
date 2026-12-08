@@ -190,7 +190,7 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
             <>
               <SpeakButton
                 testID="mock-play"
-                icon={playing ? '🔉' : '🔊'}
+                playing={playing}
                 label={playing ? t().audio.playing : s.play}
                 onPress={playAudio}
                 disabled={playing || plays >= maxPlays}
