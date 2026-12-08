@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { View, Pressable, TextInput, ScrollView, KeyboardAvoidingView, Platform, ActivityIndicator, useWindowDimensions } from 'react-native';
-import { Text } from '@/components/KText'; import { noWebOutline } from '@/lib/gradientStyle';
-import { TitleText, themedInkEdgeStyle, themedInputStyle, ProgressBar, ActionButton } from '@/components/grammar/Themed';
+import { View, Pressable, ScrollView, KeyboardAvoidingView, Platform, ActivityIndicator, useWindowDimensions } from 'react-native';
+import { Text } from '@/components/KText';
+import { TitleText, themedInkEdgeStyle, ProgressBar, ActionButton } from '@/components/grammar/Themed';
 import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 import { speak } from '@/lib/speech';
@@ -27,13 +27,12 @@ import DockedAction from '@/components/learn/DockedAction';
 import IntroCard from '@/components/learn/IntroCard';
 import { introSides } from '@/lib/learn/introCard';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
-import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAccentKeys } from '@/components/learn/useAccentKeys';
+import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
 import MistakesEntry from '@/components/learn/MistakesEntry';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
 import FatigueOffer from '@/components/learn/FatigueOffer';
 import RetypePractice, { useRetypeRowScroll, type RetypeHandle } from '@/components/learn/RetypePractice';
-import { answerInputProps } from '@/lib/inputProps';
 import LevelPickerSheet from '@/components/LevelPickerSheet';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import { infoButtonVisible, questionSentenceOf } from '@/lib/infoGate';
@@ -122,7 +121,7 @@ export default function PcicCardView({
   // above the keys before they open (otherwise the window pans and the header slides under the status bar).
   const scrollRef = useRef<ScrollView>(null), promptRef = useRef<View>(null);
   const [retypeOpenKey, setRetypeOpenKey] = useState(''); const retypeRef = useRef<RetypeHandle>(null); const [retypePending, setRetypePending] = useState(false);
-  const [answerFocused, setAnswerFocused] = useState(false); const [retypeFocused, setRetypeFocused] = useState(false); const rowScroll = useRetypeRowScroll(scrollRef);
+  const [retypeFocused, setRetypeFocused] = useState(false); const rowScroll = useRetypeRowScroll(scrollRef);
   const { height: windowH } = useWindowDimensions();
   const fieldBesidePrompt = Platform.OS === 'android' && shortWindow(windowH);
   const compactTyping = Platform.OS === 'android' && !grade && compactTypingNeeded(windowH, kbHeight, dockLift);
@@ -133,7 +132,16 @@ export default function PcicCardView({
     const inner = (scrollRef.current as unknown as { getInnerViewRef?: () => View | null } | null)?.getInnerViewRef?.();
     if (inner) block.measureLayout(inner as never, (_x, y) => scrollRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: false }), () => {});
   };
-  const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, !!currentItem && noteOpenFor === currentItem.id, { compact: compactTyping, promptRef, cardKey: retypeKey }); const accent = useAccentKeys(target, !!grade, typedAnswer, setTypedAnswer, inputRef, colors, g);
+  const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, !!currentItem && noteOpenFor === currentItem.id, { compact: compactTyping, promptRef, cardKey: retypeKey });
+  // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
+  const field = useAnswerInput({
+    target, cardKey: `pcic-in-${current?.itemId}-${cardSeq}`, ready: false, inputRef, onLayout: onFieldLayout,
+    style: fieldBesidePrompt && { marginTop: 8 },
+    value: typedAnswer, onChangeText: setTypedAnswer,
+    onSubmitEditing: grade ? () => { const ng = suggestedGrade(grade); ng && handleGrade(ng); } : handleCheck,
+    returnKeyType: compactTyping ? 'done' : undefined, editable: !grade,
+    placeholder: s.card.typeIn(target), placeholderTextColor: colors.tabIconDefault,
+  });
 
   // The header's FIRST chip is the selected level,
   // tapping it opens the level picker sheet; the existing four chips are unchanged.
@@ -380,15 +388,6 @@ export default function PcicCardView({
   const nextGrade = grade ? suggestedGrade(grade) : null;
   const dockInsets = dockScrollInsets(dockH, dockLift, kbHeight > 0);
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
-  const answerField = <TextInput
-    key={`pcic-in-${current.itemId}-${cardSeq}`} ref={inputRef} onLayout={onFieldLayout}
-    style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && answerFocused && { borderColor: g.b, borderWidth: 2, ...noWebOutline() }, fieldBesidePrompt && { marginTop: 8 }]}
-    value={typedAnswer} onChangeText={setTypedAnswer} onSelectionChange={accent.onSelectionChange} onFocus={() => setAnswerFocused(true)} onBlur={() => setAnswerFocused(false)}
-    onSubmitEditing={grade ? () => nextGrade && handleGrade(nextGrade) : handleCheck}
-    returnKeyType={compactTyping ? 'done' : undefined} editable={!grade}
-    placeholder={s.card.typeIn(target)} placeholderTextColor={colors.tabIconDefault}
-    {...answerInputProps}
-  />;
 
   return (
     <KeyboardAvoidingView
@@ -445,7 +444,7 @@ export default function PcicCardView({
               <SkinSpeakLabel />
             </View>
           </View>
-          {fieldBesidePrompt && accent.row}{fieldBesidePrompt && answerField}
+          {fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
           {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
           {/* a short sentence under the word when the question has several
               meanings; the part marked `*…*` is bold + pink underline, the asterisks are not
@@ -545,7 +544,7 @@ export default function PcicCardView({
             </View>
           )}
 
-          {!fieldBesidePrompt && accent.row}{!fieldBesidePrompt && answerField}
+          {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
 
           {grade && (
             <PcicRevealedAnswer

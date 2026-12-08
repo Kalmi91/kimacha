@@ -3,6 +3,7 @@ import { TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { ActionButton, themedInputStyle } from '@/components/grammar/Themed';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import { useAnswerInput } from './AnswerInput';
 import Colors from '@/constants/Colors';
 import { charDiff } from '@/lib/charDiff';
 import { useDiffStyles } from '@/lib/useDiffStyles';
@@ -10,7 +11,6 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
-import { answerInputProps } from '@/lib/inputProps';
 import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import { styles } from './pcicStyles';
 
@@ -49,6 +49,13 @@ const RetypePractice = forwardRef<RetypeHandle, {
     inputRef.current?.blur();
   };
   useImperativeHandle(ref, () => ({ check }));
+  const field = useAnswerInput({
+    bare: true, target, cardKey: 'retype', inputRef, testID: 'learn-retype-input',
+    style: [styles.input, styles.retypeInput, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)],
+    value: typed, onChangeText: (v) => { setTyped(v); setResult(null); }, onSubmitEditing: check,
+    onFocus: () => blockRef.current && onFocusField?.(blockRef.current), onBlur: onBlurField,
+    placeholder: s.placeholder, placeholderTextColor: colors.tabIconDefault,
+  });
   const pending = open && result === null;
   useEffect(() => { onPendingChange?.(pending); }, [pending]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => onPendingChange?.(false), []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -63,19 +70,7 @@ const RetypePractice = forwardRef<RetypeHandle, {
   return (
     <View ref={blockRef} style={styles.retypeBlock}>
       <View style={styles.retypeRow}>
-      <TextInput
-        ref={inputRef}
-        testID="learn-retype-input"
-        style={[styles.input, styles.retypeInput, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
-        value={typed}
-        onChangeText={(v) => { setTyped(v); setResult(null); }}
-        onSubmitEditing={check}
-        onFocus={() => blockRef.current && onFocusField?.(blockRef.current)}
-        onBlur={onBlurField}
-        placeholder={s.placeholder}
-        placeholderTextColor={colors.tabIconDefault}
-        {...answerInputProps}
-      />
+      {field.input}
       {result !== null && (
         <ActionButton testID="learn-retype-again" label={s.again} accessibilityLabel={s.again} onPress={again}
           brutalBoxStyle={skin === 'popart' ? { flex: 1 } : undefined}

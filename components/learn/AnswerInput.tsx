@@ -28,7 +28,8 @@ type Props = Pick<TextInputProps, 'value' | 'onChangeText' | 'onSubmitEditing' |
   inputRef?: Ref<TextInput>;
 };
 
-export default function AnswerInput({ target, cardKey, ready = true, style, value, onChangeText, placeholder, onFocus, onBlur, bare, stockKeyboard, inputRef: outerRef, ...rest }: Props) {
+// `useAnswerInput`: the same field as `{ row, input }` elements, for callers whose layout or tests need the field as a direct child.
+export function useAnswerInput({ target, cardKey, ready = true, style, value, onChangeText, placeholder, onFocus, onBlur, bare, stockKeyboard, inputRef: outerRef, ...rest }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -37,9 +38,7 @@ export default function AnswerInput({ target, cardKey, ready = true, style, valu
   const [focused, setFocused] = useState(false);
   useFocusOnNewCard(inputRef, ready && !bare, cardKey);
   const accent = useAccentKeys(target, rest.editable === false || !!bare, value ?? '', onChangeText ?? (() => {}), inputRef, colors, g);
-  return (
-    <>
-    {accent.row}
+  const input = (
     <TextInput
       key={cardKey}
       ref={inputRef}
@@ -51,6 +50,11 @@ export default function AnswerInput({ target, cardKey, ready = true, style, valu
       {...rest}
       {...(stockKeyboard ? null : answerInputProps)}
     />
-    </>
   );
+  return { row: accent.row, input };
+}
+
+export default function AnswerInput(props: Props) {
+  const f = useAnswerInput(props);
+  return <>{f.row}{f.input}</>;
 }
