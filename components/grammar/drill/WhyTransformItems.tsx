@@ -10,6 +10,7 @@ import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { TENSE_EVERYDAY } from '@/lib/grammar/formTenseCue';
 import { TENSE_NAMES, type ContentLang, type TransformItem, type WhyItem } from '@/lib/grammar/lessonTypes';
 import { speak } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { speechLang } from '@/lib/languages';
 import { findWholeWord } from '@/lib/grammar/whyTarget';
 import { optionHint } from '@/lib/grammar/optionHints';
@@ -263,7 +264,7 @@ export function TransformDrillItem({
     if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'transform', itemId: item.id, typed: input, expected: [item.answer, ...(item.accept ?? [])].join(' | '), lang: learnedLang ?? '', strictAccents });
     setResult(ok ? 'ok' : 'bad');
     // the correct sentence is spoken, after right and wrong answers alike.
-    speak(item.answer, speechLang(typeLang));
+    say(item.answer, typeLang);
   };
 
   // with several accepted forms the learner's answer is compared to the nearest one.

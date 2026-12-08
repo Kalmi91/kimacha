@@ -21,6 +21,7 @@ import { countLearningToday } from '@/lib/learningDay';
 import type { Level } from '@/data/words';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { speak } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { activeSourceFor, pairOf, type Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
 import AnswerInput from '@/components/learn/AnswerInput';
@@ -197,7 +198,7 @@ export default function TableDeckScreen() {
     setChecked({ correct });
     setEarned(0);
     if (correct) awardXpThen('grammar', `deck:${current.id}`, setEarned);
-    speak(current.answer, speechLang(learnedLang));
+    say(current.answer, learnedLang);
   };
 
   // `asRight` = the "I mistyped" button: a wrong answer counts as right (FB723).

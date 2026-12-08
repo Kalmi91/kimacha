@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import { Keyboard, TextInput } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { speak, speakAuto, speakSequence, stopSpeaking } from '@/lib/speech';
+import { speakAuto, speakSequence, stopSpeaking } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -675,7 +676,7 @@ export function usePcicSession() {
         { text: example, locale: speechLang(target) },
       ]);
     } else {
-      speak(best, speechLang(target));
+      say(best, target);
     }
   };
 

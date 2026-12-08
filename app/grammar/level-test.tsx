@@ -12,6 +12,7 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { speechLang } from '@/lib/languages';
 import { playChime } from '@/lib/chime';
 import { speak, stopSpeaking } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
@@ -324,7 +325,7 @@ export default function LevelTestScreen() {
             ok={result.ok}
             given={result.given}
             onNext={() => setResult(null)}
-            replay={result.q.say ? () => speak(result.q.say!, speechLang(data.learnedLang)) : undefined}
+            replay={result.q.say ? () => say(result.q.say!, data.learnedLang) : undefined}
             onRule={() => router.push(`/grammar/${result.topicId}` as never)}
             practiceCount={practiceTasks.length}
             onPractice={() => setPractice({ missed: result.q, tasks: practiceTasks, topicId: result.topicId })}

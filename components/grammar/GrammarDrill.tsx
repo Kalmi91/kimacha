@@ -24,6 +24,7 @@ import { type ContentLang, type LessonBlock } from '@/lib/grammar/lessonTypes';
 import { missOfItem, type GrammarMiss } from '@/lib/grammar/roundMiss';
 import { markTokens } from '@/lib/games/grammarMark';
 import { speak } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { speechLang } from '@/lib/languages';
 import { buildGrammarRound, grammarRoundItemKind, isChoiceRoundItem, wrongExplanation } from '@/lib/games/grammarChoice';
 import { pickTransformRound, TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
@@ -378,7 +379,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
   // before it the spoken sentence would give the answer away.
   const replay =
     answered && !marking
-      ? () => speak(current.item.sentence.replace('___', current.options[current.correctIndex]), speechLang(learnedLang))
+      ? () => say(current.item.sentence.replace('___', current.options[current.correctIndex]), learnedLang)
       : undefined;
 
   // the badge only shows on the gap branch (choice); the mark item
