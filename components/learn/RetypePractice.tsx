@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import { TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { ActionButton, themedInputStyle } from '@/components/grammar/Themed';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import Colors from '@/constants/Colors';
 import { charDiff } from '@/lib/charDiff';
 import { useDiffStyles } from '@/lib/useDiffStyles';
@@ -88,9 +89,13 @@ const RetypePractice = forwardRef<RetypeHandle, {
           ))}
         </Text>
       )}
-      {result !== null && (
-        <Text testID="learn-retype-result" style={[styles.moreNewAsk, { color: colors.text }]}>{result.right ? s.right : s.wrong}</Text>
-      )}
+      {result !== null && (result.right ? (
+        <AnswerFeedbackBox correct testID="learn-retype-result" />
+      ) : (
+        <AnswerFeedbackBox correct={false} testID="learn-retype-result">
+          <Text style={{ color: colors.text, fontSize: 18 }}>{result.best}</Text>
+        </AnswerFeedbackBox>
+      ))}
     </View>
   );
 });

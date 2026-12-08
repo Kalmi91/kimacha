@@ -9,6 +9,7 @@ import CardShell from '@/components/learn/CardShell';
 import ExamButton from '@/components/exam/ExamButton';
 import { CloseButton } from '@/components/grammar/Themed';
 import { softTitleStyle } from '@/components/grammar/Brutal';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
@@ -168,9 +169,11 @@ export default function FormCheckScreen() {
             placeholder={s.card.typeIn(learnedLang)}
           />
           {state.result ? (
-            <Text testID="formcheck-result" style={[styles.result, { color: state.result.correct ? colors.success : colors.danger }]}>
-              {`${state.result.correct ? `✓ ${s.grammar.correct}` : `✕ ${s.randomRound.wrong}`} · ${current.answer}`}
-            </Text>
+            <AnswerFeedbackBox correct={state.result.correct} style={styles.resultBox}>
+              <Text testID="formcheck-result" style={[styles.result, { color: colors.text }]}>
+                {state.result.correct ? `✓ ${current.answer}` : current.answer}
+              </Text>
+            </AnswerFeedbackBox>
           ) : null}
         </CardShell>
         {state.result && !state.result.correct ? <View style={styles.mistyped}><MistypedButton onPress={() => advance(true)} /></View> : null}
@@ -197,7 +200,8 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   cardBody: { flexGrow: 1, paddingTop: 8 },
   prompt: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginBottom: 12 },
-  result: { fontSize: 18, textAlign: 'center', marginTop: 14 },
+  result: { fontSize: 18, textAlign: 'center' },
+  resultBox: { marginTop: 14 },
   mistyped: { marginTop: 12 },
   endBody: { gap: 16, paddingBottom: 40 },
   score: { fontSize: 24, textAlign: 'center', marginVertical: 16 },

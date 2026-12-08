@@ -95,14 +95,6 @@
     "app/(tabs)/practice.tsx": {
       "count": 1,
       "reason": "decision pending: one correct/wrong wording"
-    },
-    "app/grammar/form-check/[topic].tsx": {
-      "count": 1,
-      "reason": "decision pending: one correct/wrong wording"
-    },
-    "components/learn/RetypePractice.tsx": {
-      "count": 1,
-      "reason": "decision pending: one correct/wrong wording"
     }
   },
   "speak-glyph": {}

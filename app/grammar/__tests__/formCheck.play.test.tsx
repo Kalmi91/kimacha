@@ -71,13 +71,15 @@ describe('form check playthrough', () => {
     expectFeedback();
     await answer(cells[0].answer);
     await check('');
-    expect(screen.getByTestId('formcheck-result')).toHaveTextContent(`✕ Not quite · ${cells[1].answer}`);
+    expect(screen.getByText(/Not quite/)).toBeTruthy();
+    expect(screen.getByTestId('formcheck-result')).toHaveTextContent(cells[1].answer);
     expect((await saved()).result).toEqual({ id: cells[1].id, typed: '', correct: false });
     view.unmount();
     view = render(<FormCheckScreen />);
     await flush();
     expect(screen.getByText(prompt(1))).toBeTruthy();
-    expect(screen.getByTestId('formcheck-result')).toHaveTextContent(`✕ Not quite · ${cells[1].answer}`);
+    expect(screen.getByText(/Not quite/)).toBeTruthy();
+    expect(screen.getByTestId('formcheck-result')).toHaveTextContent(cells[1].answer);
     await next();
     expect((await saved()).wrong).toEqual([{ id: cells[1].id, typed: '' }]);
     expect(screen.getByText(prompt(2))).toBeTruthy();
