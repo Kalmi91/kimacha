@@ -1,11 +1,10 @@
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
-import { ActionButton } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
-import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
+import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -26,10 +25,10 @@ import { gradeMistakeCard } from '@/lib/mistakes/grade';
 import type { MistakesBatch } from '@/lib/mistakes/format';
 import { cardsForBatches, pickMistakeSession, suggestedMistakeGrade, type MistakeCard } from '@/lib/mistakes/deck';
 import CardShell from '@/components/learn/CardShell';
+import DeckShell from '@/components/learn/DeckShell';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import type { Level } from '@/data/words';
@@ -118,52 +117,40 @@ export default function MistakesDeckScreen() {
     setSeq((n) => n + 1);
   };
 
-  if (loading) {
-    return (
-      <View style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
-        <ActivityIndicator size="large" color={colors.tint} />
-      </View>
-    );
-  }
+  const frame = {
+    colors,
+    backTestID: 'mistakes-deck-back',
+    title: s.mistakes.title,
+    onBack: () => router.back(),
+    level,
+    done: { title: s.mistakes.allDone, buttonLabel: s.mistakes.title, onPress: () => router.back(), feedbackCard: 'mistakes:deck:done' },
+    dockH,
+    dockLift,
+  };
 
-  const header = (
-    <ScreenHeader testID="mistakes-deck-back" onBack={() => router.back()} title={s.mistakes.title} titleVariant="title" titleLines={1} kind="close" family="compact" />
-  );
+  if (loading) return <DeckShell {...frame} state="loading" />;
 
-  if (complete || !currentCard) {
-    return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
-        {header}
-        <View style={styles.doneBody}>
-          <Text style={styles.doneEmoji}>🎉</Text>
-          <Text variant="title" style={[styles.doneTitle, { color: colors.text }]}>{s.mistakes.allDone}</Text>
-          <ActionButton
-            fill="a"
-            label={s.mistakes.title}
-            onPress={() => router.back()}
-            brutalStyle={styles.brutalDone}
-            classicStyle={[styles.btn, { backgroundColor: colors.tint }]}
-            classicTextStyle={[styles.btnTextOnTint, { color: colors.onTint }]}
-            classicRole={null}
-          />
-        </View>
-        <ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard="mistakes:deck:done" />
-      </View>
-    );
-  }
+  if (complete || !currentCard) return <DeckShell {...frame} state="done" />;
 
   const nextGrade: Sm2Grade = suggestedMistakeGrade(typed, currentCard.answer);
 
   return (
-    <KeyboardAvoidingView style={[styles.container, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      {header}
-
-      <ScrollView
-        style={styles.cardScroll}
-        contentContainerStyle={[styles.cardScrollContent, { paddingBottom: 16 + dockH + dockLift }]}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode={keyboardDismissOnDrag()}
-      >
+    <DeckShell
+      {...frame}
+      state="round"
+      dock={
+        <DockedAction
+          label={checked ? s.pcic.next(s.pcic[nextGrade]) : undefined}
+          onPress={checked ? () => handleGrade(nextGrade) : handleCheck}
+          tone={checked ? 'next' : 'check'}
+          color={checked ? colors.successFill : undefined}
+          bottom={dockLift}
+          colors={colors}
+          onHeight={setDockH}
+        />
+      }
+      feedback={<ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard={`mistakes:deck:${currentCard.cardId}`} />}
+    >
         <CardShell compact colors={colors} chip={CHIP_LABEL[currentCard.kind](s)} onPress={dismissKeyboardOnTap}>
           <Text variant="word" style={[styles.promptBig, { color: colors.text }]}>{currentCard.prompt}</Text>
           {currentCard.kind === 'drill' && (
@@ -247,31 +234,13 @@ export default function MistakesDeckScreen() {
             </View>
           )}
         </CardShell>
-      </ScrollView>
-
-      <DockedAction
-        label={checked ? s.pcic.next(s.pcic[nextGrade]) : undefined}
-        onPress={checked ? () => handleGrade(nextGrade) : handleCheck}
-        tone={checked ? 'next' : 'check'}
-        color={checked ? colors.successFill : undefined}
-        bottom={dockLift}
-        colors={colors}
-        onHeight={setDockH}
-      />
-
-      <ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard={`mistakes:deck:${currentCard.cardId}`} />
-    </KeyboardAvoidingView>
+    </DeckShell>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, justifyContent: 'flex-start' },
-  centered: { justifyContent: 'center' },
   brutalGrade: { flex: 1 },
   brutalGradeBox: { paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
-  brutalDone: { alignSelf: 'stretch', marginTop: 10 },
-  cardScroll: { flex: 1, width: '100%' },
-  cardScrollContent: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: 8 },
   promptBig: { fontSize: 26, fontWeight: '700', textAlign: 'center', marginBottom: 6 },
   promptEn: { fontSize: 14, textAlign: 'center', marginBottom: 16 },
   input: { marginTop: 12 },
@@ -288,9 +257,4 @@ const styles = StyleSheet.create({
   gradesRow: { flexDirection: 'row', gap: 8, marginTop: 24, width: '100%' },
   gradeBtn: { flex: 1, borderRadius: 12, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
   gradeLabel: { fontSize: 14, fontWeight: '700', color: '#FFFFFF' },
-  doneBody: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  doneEmoji: { fontSize: 52 },
-  doneTitle: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
-  btn: { marginTop: 10, alignSelf: 'stretch', paddingVertical: 14, borderRadius: 26, alignItems: 'center' },
-  btnTextOnTint: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
 });

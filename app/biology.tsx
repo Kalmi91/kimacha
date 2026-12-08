@@ -1,11 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { Text } from '@/components/KText';
-import { ActionButton } from '@/components/grammar/Themed';
 
 import Colors from '@/constants/Colors';
-import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
+import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
@@ -22,10 +21,10 @@ import { pairOf } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
 import AnswerInput from '@/components/learn/AnswerInput';
 import CardShell from '@/components/learn/CardShell';
+import DeckShell from '@/components/learn/DeckShell';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import OptionTile from '@/components/OptionTile';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import type { Level } from '@/data/words';
@@ -132,39 +131,20 @@ function BiologyDeckScreen() {
     }
   };
 
-  if (loading) {
-    return (
-      <View style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
-        <ActivityIndicator size="large" color={colors.tint} />
-      </View>
-    );
-  }
+  const frame = {
+    colors,
+    backTestID: 'biology-back',
+    title: s.biology.title,
+    onBack: () => router.back(),
+    level,
+    done: { title: s.biology.allDone, buttonLabel: s.biology.back, onPress: () => router.back(), feedbackCard: 'biology:done' },
+    dockH,
+    dockLift,
+  };
 
-  const header = (
-    <ScreenHeader testID="biology-back" onBack={() => router.back()} title={s.biology.title} titleVariant="title" titleLines={1} kind="close" family="compact" />
-  );
+  if (loading) return <DeckShell {...frame} state="loading" />;
 
-  if (!head || !word) {
-    return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
-        {header}
-        <View style={styles.doneBody}>
-          <Text style={styles.doneEmoji}>🎉</Text>
-          <Text variant="title" style={[styles.doneTitle, { color: colors.text }]}>{s.biology.allDone}</Text>
-          <ActionButton
-            fill="a"
-            label={s.biology.back}
-            onPress={() => router.back()}
-            brutalStyle={styles.brutalDone}
-            classicStyle={[styles.btn, { backgroundColor: colors.tint }]}
-            classicTextStyle={[styles.btnTextOnTint, { color: colors.onTint }]}
-            classicRole={null}
-          />
-        </View>
-        <ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard="biology:done" />
-      </View>
-    );
-  }
+  if (!head || !word) return <DeckShell {...frame} state="done" />;
 
   const step = head.step;
   const chip = head.review ? s.biology.review : s.biology.step(String(step));
@@ -174,15 +154,23 @@ function BiologyDeckScreen() {
   const answered = checked !== null;
 
   return (
-    <KeyboardAvoidingView style={[styles.container, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      {header}
-
-      <ScrollView
-        style={styles.cardScroll}
-        contentContainerStyle={[styles.cardScrollContent, { paddingBottom: 16 + dockH + dockLift }]}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode={keyboardDismissOnDrag()}
-      >
+    <DeckShell
+      {...frame}
+      state="round"
+      dock={
+        (typing || answered) && (
+          <DockedAction
+            onPress={answered ? handleNext : handleCheck}
+            tone={answered ? 'next' : 'check'}
+            color={answered ? colors.successFill : undefined}
+            bottom={dockLift}
+            colors={colors}
+            onHeight={setDockH}
+          />
+        )
+      }
+      feedback={<ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard={`biology:${head.id}:${head.review ? 'review' : step}`} />}
+    >
         <CardShell compact colors={colors} chip={chip} chipTone={head.review ? 'neutral' : 'new'} onPress={dismissKeyboardOnTap}>
           <View style={styles.frontRow}>
             <Text variant="word" testID="biology-prompt" style={[styles.promptBig, { color: colors.text }]}>{promptText}</Text>
@@ -249,29 +237,11 @@ function BiologyDeckScreen() {
             </View>
           )}
         </CardShell>
-      </ScrollView>
-
-      {(typing || answered) && (
-        <DockedAction
-          onPress={answered ? handleNext : handleCheck}
-          tone={answered ? 'next' : 'check'}
-          color={answered ? colors.successFill : undefined}
-          bottom={dockLift}
-          colors={colors}
-          onHeight={setDockH}
-        />
-      )}
-
-      <ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard={`biology:${head.id}:${head.review ? 'review' : step}`} />
-    </KeyboardAvoidingView>
+    </DeckShell>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, justifyContent: 'flex-start' },
-  centered: { justifyContent: 'center' },
-  cardScroll: { flex: 1, width: '100%' },
-  cardScrollContent: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: 8 },
   promptBig: { flexShrink: 1, fontSize: 26, fontWeight: '700', textAlign: 'center', marginBottom: 6 },
   frontRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'center', gap: 8, marginTop: 4 },
   speakBtn: { padding: 4, flexShrink: 0 },
@@ -285,10 +255,4 @@ const styles = StyleSheet.create({
   exampleBlock: { marginTop: 16, alignItems: 'center', width: '100%' },
   exampleLabel: { fontSize: 12, fontWeight: '700' },
   exampleText: { flexShrink: 1, fontSize: 15, textAlign: 'center' },
-  doneBody: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  doneEmoji: { fontSize: 52 },
-  doneTitle: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
-  brutalDone: { alignSelf: 'stretch', marginTop: 10 },
-  btn: { marginTop: 10, alignSelf: 'stretch', paddingVertical: 14, borderRadius: 26, alignItems: 'center' },
-  btnTextOnTint: { fontSize: 16, fontWeight: '700' },
 });
