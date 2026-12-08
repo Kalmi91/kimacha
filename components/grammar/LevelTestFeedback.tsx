@@ -12,6 +12,7 @@ import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
 import ExamButton from '@/components/exam/ExamButton';
 import InlineAction from '@/components/learn/InlineAction';
+import SpeakButton from '@/components/SpeakButton';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockedAction } from '@/components/learn/DockSlot';
@@ -32,6 +33,7 @@ export default function LevelTestFeedback({
   onPractice,
   onAccept,
   acceptTestID = 'level-test-accept',
+  replay,
 }: {
   q: LessonTestQuestion;
   /** Absent in the lesson test (the learner is already inside the lesson): no title line. */
@@ -48,6 +50,8 @@ export default function LevelTestFeedback({
   /** "I mistyped" under the answer box after a wrong answer: the learner owns up to a typo, the answer counts as right. */
   onAccept?: () => void;
   acceptTestID?: string;
+  /** Speaks again what the screen read aloud at answer time (same text, same language); absent where the screen speaks nothing. */
+  replay?: () => void;
 }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -162,7 +166,9 @@ export default function LevelTestFeedback({
             )
           ) : null}
           {!ok && d?.table ? <TableView table={d.table} /> : null}
+          {replay && !g.brutal ? <SpeakButton testID="level-test-speak" onPress={replay} style={styles.speak} iconStyle={styles.speakIcon} /> : null}
         </AnswerFeedbackBox>
+        {replay && g.brutal ? <SpeakButton testID="level-test-speak" onPress={replay} brutalStyle={styles.speakBrutal} /> : null}
         {!ok && onAccept ? <MistypedButton testID={acceptTestID} onPress={onAccept} /> : null}
         {!ok && onPractice && practiceCount > 0 ? (
           <ExamButton testID="level-test-practice" secondary label={l.practiceButton(practiceCount)} onPress={onPractice} />
@@ -247,5 +253,8 @@ const styles = StyleSheet.create({
   cell: { flex: 1, fontSize: fontSize.sm, padding: spacing.xs },
   cellCompact: { paddingVertical: 2 },
   headCell: { fontWeight: fontWeight.semibold },
+  speak: { alignSelf: 'center', padding: 4 },
+  speakIcon: { fontSize: 22 },
+  speakBrutal: { alignSelf: 'center' },
   buttons: { gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: FAB_CLEARANCE },
 });
