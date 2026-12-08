@@ -317,7 +317,7 @@ export default function RandomRoundScreen() {
       <View style={styles.flex}>
         {header(phaseLabel(s, exam.phase, feedback.index, feedback.of), `${exam.phase}:${q.id}`, { done: feedback.index, total: feedback.of })}
         <DockSlotProvider host={dock}>
-          <LevelTestFeedback q={q} ok={ok} given={exam.given} onNext={() => setFeedback(null)} />
+          <LevelTestFeedback q={q} ok={ok} given={exam.given} onNext={() => setFeedback(null)} replay={q.say ? () => speak(q.say!, speechLang(data.learnedLang)) : undefined} />
         </DockSlotProvider>
         {dock.node}
       </View>,

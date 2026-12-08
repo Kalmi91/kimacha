@@ -194,7 +194,7 @@ export default function LevelPractice({
     );
   } else if (result && cur) {
     body = (
-      <LevelTestFeedback q={cur.q} topicTitle={topicTitle} ok={result.ok} given={result.given} onNext={next} onRule={onRule} onAccept={accept} acceptTestID="level-practice-accept" />
+      <LevelTestFeedback q={cur.q} topicTitle={topicTitle} ok={result.ok} given={result.given} onNext={next} onRule={onRule} onAccept={accept} acceptTestID="level-practice-accept" replay={cur.q.say ? () => speak(cur.q.say!, speechLang(learnedLang)) : undefined} />
     );
   } else if (cur) {
     body = (
