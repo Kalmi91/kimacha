@@ -18,7 +18,7 @@ import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import AnswerInput from '@/components/learn/AnswerInput';
 import { speechLang } from '@/lib/languages';
 import { fixedSentence } from '@/lib/grammar/fixedSentence';
-import type { BankItem, ClozeItem, ContentLang, FixItem, NounItem } from '@/lib/grammar/lessonTypes';
+import type { BankItem, ClozeItem, ContentLang, FixItem, LessonBlock, NounItem } from '@/lib/grammar/lessonTypes';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { clozeParts, filledCloze, filledSentence, gradeCloze, isBankAnswerRight, isFixAnswerRight, isNounAnswerRight } from '@/lib/grammar/typedKinds';
 import { hashString, shuffleArray } from '@/lib/shuffle';
@@ -247,10 +247,14 @@ type TypedProps<T> = {
   onDone: (correct: boolean, mistyped?: boolean, given?: string) => void;
   onShown?: (correct: boolean) => void;
   endOnMiss?: boolean;
+  /** The lesson's body: its verb tables tell the person of a form for a written-out subject ("yo como"). */
+  lessonBody?: readonly LessonBlock[];
+  /** The lesson's topic id (imperative and impersonal lessons take no written subject). */
+  lessonTopic?: string;
 };
 
 // ---------------------------------------------------------------- open cloze
-export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss }: TypedProps<ClozeItem>) {
+export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss, lessonBody, lessonTopic }: TypedProps<ClozeItem>) {
   const g = useGrammarColors();
   const s = t();
   const parts = useMemo(() => clozeParts(item.text), [item.text]);
@@ -277,7 +281,7 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
   const check = () => {
     if (result || typed.some((x) => x.trim() === '')) return;
     Keyboard.dismiss();
-    const graded = gradeCloze(item, typed, strictAccents);
+    const graded = gradeCloze(item, typed, strictAccents, { learnedLang, body: lessonBody, topic: lessonTopic });
     graded.forEach((ok, i) => {
       if (!ok) rejectedAnswerLog.append({ at: Date.now(), where: 'cloze', itemId: `${item.id}#${i}`, typed: typed[i], expected: [item.answers[i], ...(item.accept?.[i] ?? [])].join(' | '), lang: learnedLang, strictAccents });
     });
@@ -370,7 +374,7 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
 }
 
 // ---------------------------------------------------------------- error correction: find AND type the fix
-export function FixDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss }: TypedProps<FixItem>) {
+export function FixDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss, lessonBody, lessonTopic }:TypedProps<FixItem>) {
   const g = useGrammarColors();
   const s = t();
   const words = useMemo(() => item.es.split(/\s+/).filter(Boolean), [item.es]);
@@ -421,7 +425,7 @@ export function FixDrillItem({ item, learnedLang, contentLang, strictAccents, on
       head={head}
       enabled={found}
       forceWrong={wrongTaps.size > 0}
-      isRight={(typed) => isFixAnswerRight(typed, item, strictAccents)}
+      isRight={(typed) => isFixAnswerRight(typed, item, strictAccents, { learnedLang, body: lessonBody, topic: lessonTopic })}
       answer={item.answer}
       filled={fixedSentence(item.es, item.wrongIndex, item.answer)}
       why={item.explain[contentLang] ?? item.explain.en}
@@ -442,7 +446,7 @@ export function bankDisplayOrder(item: Pick<BankItem, 'id' | 'bank'>): string[] 
   return shuffleArray(item.bank, hashString(item.id));
 }
 
-export function BankDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss }: TypedProps<BankItem>) {
+export function BankDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss, lessonBody, lessonTopic }:TypedProps<BankItem>) {
   const g = useGrammarColors();
   const s = t();
   const shownBank = useMemo(() => bankDisplayOrder(item), [item]);
@@ -468,7 +472,7 @@ export function BankDrillItem({ item, learnedLang, contentLang, strictAccents, o
       prefix="bank"
       itemId={item.id}
       head={head}
-      isRight={(typed) => isBankAnswerRight(typed, item, strictAccents)}
+      isRight={(typed) => isBankAnswerRight(typed, item, strictAccents, { learnedLang, body: lessonBody, topic: lessonTopic })}
       answer={item.answer}
       filled={filledSentence(item.es, item.answer)}
       why={item.why[contentLang] ?? item.why.en}

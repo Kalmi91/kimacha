@@ -329,6 +329,8 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
             contentLang={contentLang as ContentLang}
             strictAccents={strictAccents}
             lessonItems={topic.items}
+            lessonBody={topic.body}
+            lessonTopic={topic.topic}
             onDone={(ok, _mistyped, given) => completeItem(ok, undefined, given)}
           />
         )}

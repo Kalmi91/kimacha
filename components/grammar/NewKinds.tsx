@@ -22,7 +22,7 @@ import { speak, stopSpeaking } from '@/lib/speech';
 import { speechBusy, useSpeechStatus } from '@/lib/speechStatus';
 import { fixedSentence } from '@/lib/grammar/fixedSentence';
 import { orderDistractors } from '@/lib/grammar/orderTiles';
-import type { BankItem, ClozeItem, ContentLang, DictationItem, FixItem, NounItem, OrderItem, SpotItem, WriteItem } from '@/lib/grammar/lessonTypes';
+import type { BankItem, ClozeItem, ContentLang, DictationItem, FixItem, LessonBlock, NounItem, OrderItem, SpotItem, WriteItem } from '@/lib/grammar/lessonTypes';
 import { isWriteAnswerRight } from '@/lib/grammar/writeAnswer';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { BankDrillItem, ClozeDrillItem, FixDrillItem, NounDrillItem } from './TypedKinds';
@@ -402,6 +402,8 @@ export function NewKindDrillItem({
   contentLang,
   strictAccents,
   lessonItems,
+  lessonBody,
+  lessonTopic,
   onDone,
   onShown,
   endOnMiss,
@@ -412,6 +414,9 @@ export function NewKindDrillItem({
   strictAccents: boolean;
   /** The items of the lesson (the word order task takes its unneeded tiles from them). */
   lessonItems?: readonly unknown[];
+  /** The lesson's body (the typed kinds read the person of a form from its verb tables, for a written-out subject). */
+  lessonBody?: readonly LessonBlock[];
+  lessonTopic?: string;
   onDone: (correct: boolean, mistyped?: boolean, given?: string) => void;
   /** The typed kinds: the answer is checked and its feedback is on screen, before Next. */
   onShown?: (correct: boolean) => void;
@@ -428,11 +433,11 @@ export function NewKindDrillItem({
     case 'write':
       return <WriteDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} />;
     case 'opencloze':
-      return <ClozeDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} />;
+      return <ClozeDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} lessonTopic={lessonTopic} />;
     case 'fix':
-      return <FixDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} />;
+      return <FixDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} lessonTopic={lessonTopic} />;
     case 'bank':
-      return <BankDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} />;
+      return <BankDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} lessonTopic={lessonTopic} />;
     case 'noun':
       return <NounDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} />;
   }
