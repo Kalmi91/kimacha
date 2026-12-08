@@ -31,6 +31,8 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
   // refreshes the store, so a Learn focus through the entry notifies nobody.
   const { target, source } = useLearner();
   const run = useRef(0);
+  // fb829: the entry shows for 3 s only; once hidden it stays hidden until the next screen focus.
+  const dismissed = useRef(false);
 
   const load = useCallback(async () => {
     const mine = ++run.current;
@@ -59,12 +61,25 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
       return;
     }
     setDueCount(due + live);
-    setVisible(true);
+    if (!dismissed.current) setVisible(true);
   }, [target, source]);
   // Also after practice, after "Empty" on the report and after a language-pair change.
-  useFocusLoad(load);
+  const loadOnFocus = useCallback(() => {
+    dismissed.current = false;
+    return load();
+  }, [load]);
+  useFocusLoad(loadOnFocus);
   // And right after any write of the missed-words rows (a miss, a removal, Empty), on the same screen: the same cheap read.
   useEffect(() => subscribeMissedChange(() => { void load().catch((e) => console.warn('mistakes entry: reload failed', e)); }), [load]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const id = setTimeout(() => {
+      dismissed.current = true;
+      setVisible(false);
+    }, 3000);
+    return () => clearTimeout(id);
+  }, [visible]);
 
   if (!visible) return null;
 
