@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
 
@@ -22,7 +22,8 @@ import type { BankItem, ClozeItem, ContentLang, FixItem, LessonBlock, NounItem }
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { clozeParts, filledCloze, filledSentence, gradeCloze, isBankAnswerRight, isFixAnswerRight, isNounAnswerRight } from '@/lib/grammar/typedKinds';
 import { hashString, shuffleArray } from '@/lib/shuffle';
-import { speak, stopSpeaking } from '@/lib/speech';
+import { speak } from '@/lib/speech';
+import { useStopSpeechOnLeave } from '@/lib/say';
 
 type Lang = ContentLang;
 
@@ -149,7 +150,7 @@ function TypedItem({
   const [result, setResult] = useState<{ correct: boolean; typedRight: boolean } | null>(null);
   const inputRef = useRef<TextInput>(null);
   useFocusOnNewCard(inputRef, enabled, itemId);
-  useEffect(() => () => stopSpeaking(), []);
+  useStopSpeechOnLeave();
 
   const check = () => {
     if (result || typed.trim() === '') return;
@@ -263,7 +264,7 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
   const firstRef = useRef<TextInput>(null);
   const inputs = useRef<(TextInput | null)[]>([]);
   useFocusOnNewCard(firstRef, true, item.id);
-  useEffect(() => () => stopSpeaking(), []);
+  useStopSpeechOnLeave();
 
   // the next empty gap after gap i (then from the start), or -1 when i is the only one left
   const nextEmpty = (i: number) => {

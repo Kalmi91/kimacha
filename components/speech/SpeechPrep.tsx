@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
@@ -10,8 +9,8 @@ import SpeakButton from '@/components/SpeakButton';
 import type { PcicTarget } from '@/data/pcic';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
-import { speechLang } from '@/lib/languages';
-import { speak, stopSpeaking } from '@/lib/speech';
+import { stopSpeaking } from '@/lib/speech';
+import { say, useStopSpeechOnLeave } from '@/lib/say';
 import { speakable, type SpeechStory, type StoryBranch } from '@/lib/speech/stories';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -44,11 +43,11 @@ export default function SpeechPrep({ story, target, source, onStart, onBack }: P
   const colors = Colors[theme];
   const sx = t().speechTab;
   // leaving the preparation stops what is being read
-  useEffect(() => () => stopSpeaking(), []);
+  useStopSpeechOnLeave();
   const ways = waysFrom(story, story.turns[0].id);
   const hear = (text: string) => {
     stopSpeaking();
-    speak(speakable(text), speechLang(target));
+    say(speakable(text), target);
   };
   // the lines under a caption: what answers the turn, or (back) what she can be asked back
   const sayRows = (turn: SpeechStory['turns'][number], i: number, back: boolean) =>

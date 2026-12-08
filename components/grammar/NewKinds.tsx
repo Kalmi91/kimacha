@@ -19,6 +19,7 @@ import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import { tileWords } from '@/lib/sentenceCards';
 import { hashString, shuffleOptions } from '@/lib/shuffle';
 import { speak, stopSpeaking } from '@/lib/speech';
+import { useStopSpeechOnLeave } from '@/lib/say';
 import { speechBusy, useSpeechStatus } from '@/lib/speechStatus';
 import { fixedSentence } from '@/lib/grammar/fixedSentence';
 import { orderDistractors } from '@/lib/grammar/orderTiles';
@@ -310,7 +311,7 @@ export function WriteDrillItem({
   useFocusOnNewCard(inputRef, true, item.id);
 
   // The right sentence is spoken after the answer only; leaving the task silences it.
-  useEffect(() => () => stopSpeaking(), []);
+  useStopSpeechOnLeave();
 
   const check = () => {
     if (result || typed.trim() === '') return;

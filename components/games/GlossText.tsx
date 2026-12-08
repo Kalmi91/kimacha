@@ -4,9 +4,8 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
 import SpeakButton from '@/components/SpeakButton';
-import { speak } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { t } from '@/lib/i18n';
-import { speechLang } from '@/lib/languages';
 import { normalizeWordToken } from '@/data/words';
 import type { GlossInfo } from '@/lib/games/gloss';
 
@@ -110,7 +109,7 @@ export default function GlossText({
                 accessibilityLabel={t().a11y.speak}
                 style={[styles.iconBtn, { borderColor: colors.tabIconDefault }]}
                 iconStyle={styles.iconBtnText}
-                onPress={() => shown && speak(shown.learned, speechLang(learnedLang))}
+                onPress={() => shown && say(shown.learned, learnedLang)}
               />
             </View>
           </Pressable>

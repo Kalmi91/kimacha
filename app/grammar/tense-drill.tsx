@@ -18,6 +18,7 @@ import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { countLearningToday } from '@/lib/learningDay';
 import { charDiff } from '@/lib/charDiff';
 import { speak } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { speechLang } from '@/lib/languages';
 import { sourceFor } from '@/lib/languagePair';
 import AnswerInput from '@/components/learn/AnswerInput';
@@ -125,7 +126,7 @@ export default function TenseDrillScreen() {
     setEarned(0);
     if (!correct) setMisses((m) => [...m, { prompt: `${current.personLabel} · ${current.infinitive}`, given: typed.trim() || null, correct: current.answer }]);
     if (correct) awardXpThen('grammar', current.id, setEarned);
-    speak(current.answer, speechLang('de'));
+    say(current.answer, 'de');
   };
 
   const handleNext = () => {

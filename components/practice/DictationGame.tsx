@@ -8,7 +8,6 @@ import SpeakButton from '@/components/SpeakButton';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { t } from '@/lib/i18n';
-import { speechLang } from '@/lib/languages';
 import { useGrammarColors } from '@/lib/grammarColors';
 import AnswerInput from '@/components/learn/AnswerInput';
 import {
@@ -25,7 +24,8 @@ import {
 } from '@/lib/practice/dictation';
 import { creditRight, creditWrong } from '@/lib/practice/gameRound';
 import { useGameRound } from '@/lib/practice/useGameRound';
-import { speak, stopSpeaking } from '@/lib/speech';
+import { stopSpeaking } from '@/lib/speech';
+import { say } from '@/lib/say';
 import { speechBusy, useSpeechStatus } from '@/lib/speechStatus';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { useTheme } from '@/lib/ThemeContext';
@@ -61,7 +61,7 @@ export default function DictationGame() {
   // when a resumed round opens on the feedback.
   const autoSay = word && !checked ? word.say : null;
   useEffect(() => {
-    if (autoSay) speak(autoSay, speechLang(target));
+    if (autoSay) say(autoSay, target);
   }, [autoSay, turn, target]);
 
   if (!game.loaded) return null;
@@ -81,7 +81,7 @@ export default function DictationGame() {
 
   const play = () => {
     stopSpeaking();
-    speak(word.say, speechLang(target));
+    say(word.say, target);
   };
   const check = () => {
     void runOnce(async () => {

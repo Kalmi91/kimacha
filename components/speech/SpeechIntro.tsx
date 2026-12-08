@@ -10,8 +10,8 @@ import type { PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
-import { speechLang } from '@/lib/languages';
-import { speak, stopSpeaking } from '@/lib/speech';
+import { stopSpeaking } from '@/lib/speech';
+import { say } from '@/lib/say';
 import type { AnswerMode, SpeechStory, StoryWord } from '@/lib/speech/stories';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -41,7 +41,7 @@ export default function SpeechIntro({ story, target, source, words, mode, micOk,
   const chosen: AnswerMode = micOk ? mode : 'type';
   const hear = (text: string) => {
     stopSpeaking();
-    speak(text, speechLang(target));
+    say(text, target);
   };
   const segments: { id: AnswerMode; label: string; off: boolean }[] = [
     { id: 'voice', label: sx.byVoice, off: !micOk },

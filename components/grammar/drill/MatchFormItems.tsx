@@ -7,6 +7,7 @@ import { type ContentLang, type FormItem, type LessonBlock, type MatchItem } fro
 import { formTenseCue } from '@/lib/grammar/formTenseCue';
 import { starSegments } from '@/lib/grammar/starSegments';
 import { speak } from '@/lib/speech';
+import { say } from '@/lib/say';
 import SpeakButton from '@/components/SpeakButton';
 import { speechLang } from '@/lib/languages';
 import type { GrammarTopicData } from '@/lib/games/content';
@@ -315,7 +316,7 @@ export function FormDrillItem({
     setChecked(true);
     // the correct form is spoken after Check, after right and wrong answers alike, as on the
     // word card; the 🔊 is the same SpeakButton as there; the transform item already did this.
-    speak(item.answer, speechLang(learnedLang));
+    say(item.answer, learnedLang);
   };
 
   // Check (and then Next) is a bar docked above the keyboard, as on the word card (DockSlot).
@@ -438,7 +439,7 @@ export function FormDrillItem({
         <AnswerFeedbackBox correct={correct} badgeLabel={correct ? s.games.correctFeedback : s.games.wrongFeedback} style={styles.explainCard}>
           {!correct ? <AnswerCompare typed={value} correct={item.answer} g={g} /> : null}
           {item.examples?.length ? <FormExamples examples={item.examples} textColor={colors.text} accent={colors.tint} /> : null}
-          <SpeakButton testID="form-speak" onPress={() => speak(item.answer, speechLang(learnedLang))} style={styles.formSpeak} iconStyle={styles.formSpeakIcon} />
+          <SpeakButton testID="form-speak" onPress={() => say(item.answer, learnedLang)} style={styles.formSpeak} iconStyle={styles.formSpeakIcon} />
           {!correct && !docked ? <MistypedButton onPress={() => onDone(true)} /> : null}
           {docked ? null : (
             <Pressable testID="grammar-next" style={[styles.btn, { backgroundColor: colors.tint, marginTop: 12 }]} onPress={() => onDone(correct, value)}>
