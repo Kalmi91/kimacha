@@ -344,5 +344,6 @@ export interface LessonV2 {
   glossary?: { word: string; gloss: Lang4 }[];
   items: (GrammarGapItem | GrammarMarkItem | MatchItem | FormItem | WhyItem | TransformItem | SpotItem | OrderItem | DictationItem | WriteItem | ClozeItem | FixItem | BankItem | NounItem)[];
   focusTopic?: string; // word topic whose cards belong to the lesson's word set alongside the transform words
+  shuffleForms?: boolean; // opt-in: the form items of a round come in a seeded mixed order (default: authored order)
   noWordDeck?: boolean; // this lesson has no "Practice the words" deck (switches off the automatic word deck)
 }
