@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import { Keyboard, TextInput } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { speakAuto, speakSequence, stopSpeaking } from '@/lib/speech';
-import { say } from '@/lib/say';
+import { speakAuto, stopSpeaking } from '@/lib/speech';
+import { speakRevealed as speakRevealedShared } from '@/lib/learn/speakRevealed';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { noteCardGraded } from '@/lib/cloud/guest';
 import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
-import { exampleIn, wordIn } from '@/lib/pcicItemText';
+import { wordIn } from '@/lib/pcicItemText';
 import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
@@ -665,20 +665,7 @@ export function usePcicSession() {
     setCardSeq((n) => n + 1);
   };
 
-  // After Check, after reading the word aloud, the example sentence
-  // is also spoken automatically in a chain, if the item has one (exampleEs/exampleEn).
-  // Both are spoken in the target language, not always Spanish.
-  const speakRevealed = (best: string) => {
-    const example = currentItem ? exampleIn(currentItem, target) : undefined;
-    if (example) {
-      speakSequence([
-        { text: best, locale: speechLang(target) },
-        { text: example, locale: speechLang(target) },
-      ]);
-    } else {
-      say(best, target);
-    }
-  };
+  const speakRevealed = (best: string) => speakRevealedShared(best, currentItem, target);
 
   const handleCheck = async () => {
     if (!current || !currentItem || !answerText) return;
