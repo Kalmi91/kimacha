@@ -12,6 +12,7 @@ import { softTitleStyle } from '@/components/grammar/Brutal';
 import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
 import { themedEdgeStyle, ActionButton } from '@/components/grammar/Themed';
 import { t } from '@/lib/i18n';
+import { closeOrCourse } from '@/lib/closeScreen';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
@@ -241,7 +242,7 @@ export default function TableDeckScreen() {
   const headerFor = (card: string) => (
     <>
       <RoundHeader
-        onExit={() => router.back()}
+        onExit={() => closeOrCourse(router)}
         exitTestID="tabledeck-back"
         progress={items.length > 0 ? { done: doneCount(deck), total: items.length } : undefined}
         progressTestID="tabledeck-segments"
@@ -302,7 +303,7 @@ export default function TableDeckScreen() {
             classicTextStyle={[styles.btnTextOnTint, { color: colors.tint }]}
             classicRole={null}
           />
-          <Pressable style={styles.ghostBtn} onPress={() => router.back()}>
+          <Pressable style={styles.ghostBtn} onPress={() => closeOrCourse(router)}>
             <Text style={[styles.ghostBtnText, { color: colors.tabIconDefault }]}>{s.tableDeck.backToLesson}</Text>
           </Pressable>
           {misses.length > 0 ? (
