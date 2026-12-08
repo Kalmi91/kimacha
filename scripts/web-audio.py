@@ -9,6 +9,11 @@ Commands:
   count                         unique texts per language (A0-A2 screens), characters, recorded/missing per es/en voice
   gen --lang hu|de --models DIR [--shard I/N] [--limit N] [--threads 1] [--gain 1.0]
                                 Piper clips into STORE/clips/<lang>/<voice>/<name>.mp3 (resumable)
+  gen --lang es|en [--shard I/N] [--limit N] [--threads 1]
+                                the es/en texts that no Kokoro pack has yet, both voices (f, m), with tts-pack.py's
+                                synthesis and sentence-pack encoding, into STORE/clips/kokoro/work/<lang>/<g>/<hash>.mp3
+                                (names: tp.assign_files over all web keys, so they do not depend on what is missing;
+                                needs TTS_PACK_HOME for the Kokoro model; --limit = missing texts per voice)
   build [--voices es-f,es-m,en-f,en-m,hu-x,de-x] [--pack-kb 192]
                                 packs + indexes + manifest into STORE/out/audio (swapped in only when all voices are done)
   verify [--sample 200]         reads STORE/out/audio like the web client and decodes a random sample per voice
@@ -279,6 +284,15 @@ def load_kokoro_indexes():
     return idx
 
 
+KOKORO_WORK = STORE / "clips" / "kokoro" / "work"
+
+
+def kokoro_names(first):
+    """{lang: {"<g>|<key>": "<lang>/<g>/<hash>.mp3"}} for every web text in both voices (tts-pack.py's own rule)."""
+    keys = {lang: [f"{g}|{k}" for k in first[lang] for g in ("f", "m")] for lang in tp.LANGS}
+    return tp.assign_files(keys)
+
+
 class Clips:
     """Finds the existing clip file of (voice dir, key), or None."""
 
@@ -286,6 +300,7 @@ class Clips:
         self.kokoro = load_kokoro_indexes()
         self.names = {}
         first = first_appearance(units)
+        self.kfiles = kokoro_names(first)
         for lang in PIPER:
             self.names[lang] = clip_names(list(first[lang].keys()))
 
@@ -299,7 +314,9 @@ class Clips:
             r = (files.get(lang) or {}).get(f"{g}|{key}")
             if r and (work / r).is_file():
                 return work / r
-        return None
+        r = self.kfiles[lang].get(f"{g}|{key}")
+        p = KOKORO_WORK / r if r else None
+        return p if p and p.is_file() and p.stat().st_size > 0 else None
 
 
 # ---------------------------------------------------------------- pack + index (build and selftest share this)
@@ -412,6 +429,11 @@ def cmd_selftest(args):
     # name function: repeat hash gets -2, -3
     nm = clip_names(["a", "b", "a"])
     print("ok   names" if len(set(nm.values())) == len(nm) else "FAIL names")
+    # Kokoro clip names: both voices of every text, unique per (lang, g), the (g, key) layout of tts-pack.py
+    kn = kokoro_names({"es": {"hola": 1, "adiós": 1}, "en": {"hello": 1}})
+    okk = kn["es"]["f|hola"] == f"es/f/{tp.hash_hex('hola')}.{tp.EXT}" and kn["en"]["m|hello"].startswith("en/m/") and len(kn["es"]) == 4
+    print("ok   kokoro names" if okk else "FAIL kokoro names")
+    bad += not okk
     tmp = Path(tempfile.mkdtemp(prefix="webaudio-selftest-"))
     try:
         rnd = random.Random(7)
@@ -508,7 +530,75 @@ def trim_silence(a, rate, thr=0.004, pad_ms=25):
     return a[max(int(idx[0]) - pad, 0): min(int(idx[-1]) + pad + 1, len(a))]
 
 
+def cmd_gen_kokoro(args):
+    lang = args.lang
+    try:
+        si, sn = (int(x) for x in args.shard.split("/"))
+        assert 0 <= si < sn
+    except Exception:
+        print("--shard must be I/N with 0 <= I < N")
+        return 1
+    units, _ = collect()
+    first = first_appearance(units)
+    files = kokoro_names(first)
+    clips = Clips(units)
+    todo = []  # (g, key); the shard is taken over the full key list, so it does not move while clips appear
+    for pos, key in enumerate(first[lang]):
+        if pos % sn != si:
+            continue
+        for g in ("f", "m"):
+            if not clips.path(f"{lang}-{g}", key):
+                todo.append((g, key))
+    if args.limit:
+        left = {"f": args.limit, "m": args.limit}
+        pick = []
+        for g, key in todo:
+            if left[g] > 0:
+                left[g] -= 1
+                pick.append((g, key))
+        todo = pick
+    tp.SET = "sentences"  # sentence-pack encoding (VBR), as the Kokoro sentence clips web-audio already reuses
+    try:
+        k = tp.make_kokoro(args.threads)
+        code = tp.LANG_CODE[lang]
+        if lang == "es":
+            try:
+                k.create("hola", voice=tp.VOICES["es"][0], lang=code)
+            except Exception:
+                code = "es"
+    except Exception as e:
+        print("cannot load the engine:", str(e)[:200])
+        return 1
+    (STORE / "clips").mkdir(parents=True, exist_ok=True)
+    failf = STORE / "clips" / f"kokoro-{lang}.fail-{si}.txt"
+    t0 = time.time()
+    written = failed = 0
+    for n, (g, key) in enumerate(todo):
+        pk = f"{g}|{key}"
+        path = KOKORO_WORK / files[lang][pk]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            samples, sr = k.create(key, voice=tp.voice_of(lang, pk), speed=1.0, lang=code)
+            if sr != tp.SAMPLE_RATE:
+                raise ValueError(f"sample rate {sr}")
+            samples = tp.trim_silence(samples)
+            if len(samples) < int(0.05 * tp.SAMPLE_RATE):
+                raise ValueError("audio shorter than 50 ms")
+            tp.write_audio(path, samples)
+            written += 1
+        except Exception as e:
+            failed += 1
+            with failf.open("a", encoding="utf-8") as f:
+                f.write(f"{pk}\t{str(e)[:150]}".replace("\n", " ") + "\n")
+        if (n + 1) % 500 == 0:
+            print(f"{lang} shard {si}/{sn}: {n + 1}/{len(todo)}, written {written}, failed {failed}, {time.time() - t0:.0f} s", flush=True)
+    print(f"done {lang} shard {si}/{sn}: written {written}, failed {failed}, {time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
 def cmd_gen(args):
+    if args.lang in ("es", "en"):
+        return cmd_gen_kokoro(args)
     import numpy as np
     import soundfile as sf
 
@@ -737,7 +827,7 @@ def main():
     sub.add_parser("selftest")
     sub.add_parser("count")
     g = sub.add_parser("gen")
-    g.add_argument("--lang", choices=("hu", "de"), required=True)
+    g.add_argument("--lang", choices=("es", "en", "hu", "de"), required=True)
     g.add_argument("--models")
     g.add_argument("--shard", default="0/1")
     g.add_argument("--limit", type=int, default=0)
