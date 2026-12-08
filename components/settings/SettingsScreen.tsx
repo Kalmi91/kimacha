@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View, Pressable, ScrollView, Modal, Platform, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, BackButton, themedSheetStyle } from '@/components/grammar/Themed';
+import { TitleText, themedSheetStyle } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
@@ -29,7 +29,7 @@ import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
-import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
 import { useNeuralState } from '@/lib/neuralModels';
 import { useSpeakerChoices } from '@/lib/voicePreference';
@@ -124,11 +124,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <SkinBackdrop />
       {section !== 'home' && (
-        <View style={[styles.headerRow, brutalHeaderRowStyle(g)]}>
-          <BackButton testID={`settings-${section}-back`} onPress={() => router.back()} wrapStyle={styles.exitBtn} pressStyle={styles.exitBtn} arrowStyle={[styles.exitIcon, { color: g.ink }]} />
-          <TitleText style={[styles.folderTitle, { color: g.ink }]}>{s.settings.folders[section]}</TitleText>
-          <View style={styles.exitBtn} />
-        </View>
+        <ScreenHeader testID={`settings-${section}-back`} onBack={() => router.back()} title={s.settings.folders[section]} iconColor={g.ink} titleColor={g.ink} rowStyle={{ paddingBottom: undefined, gap: 8 }} iconStyle={{ fontSize: 28 }} />
       )}
       {/* the page grew past one screen (the version line at its bottom was
           unreachable), so the settings list scrolls. The modal stays outside, pinned to the screen. */}
@@ -522,10 +518,6 @@ const styles = StyleSheet.create({
   brutalOptionText: { fontWeight: '500', textTransform: 'uppercase' },
   brutalSheetOptionOuter: { marginBottom: 10 },
   brutalSheetOption: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 16 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', padding: 20, gap: 8 },
-  folderTitle: { flex: 1, fontSize: 22, fontWeight: '700', textAlign: 'center' },
-  exitBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  exitIcon: { fontSize: 28 },
   // Content of the Themes row (sample + name + arrow).
   themeRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   themeChevron: { marginLeft: 'auto', fontSize: 22, fontWeight: '700' },

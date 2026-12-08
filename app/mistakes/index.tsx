@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, View, Pressable, ActivityIndicator } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, themedInkEdgeStyle, BackButton, ActionButton } from '@/components/grammar/Themed';
+import { themedInkEdgeStyle, ActionButton } from '@/components/grammar/Themed';
 import { useFocusEffect, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -20,9 +20,8 @@ import { activeSourceFor, pairOf, sourceFor, type Lang } from '@/lib/languagePai
 import type { MistakesBatch } from '@/lib/mistakes/format';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
 import { Card } from '@/components/grammar/Brutal';
-import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import type { Level } from '@/data/words';
 
 // one row per loaded batch (newest
@@ -104,11 +103,7 @@ export default function MistakesReportScreen() {
     }, [load]),
   );
   const header = (
-    <View style={[styles.headerRow, brutalHeaderRowStyle(g)]}>
-      <BackButton testID="mistakes-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
-      <TitleText variant="title" style={[styles.title, { color: colors.text }]}>{s.mistakes.title}</TitleText>
-      <View style={styles.backSpacer} />
-    </View>
+    <ScreenHeader testID="mistakes-back" onBack={() => router.back()} title={s.mistakes.title} titleVariant="title" family="compact" />
   );
 
   if (loading) {
@@ -287,10 +282,6 @@ export default function MistakesReportScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20 },
   centered: { justifyContent: 'center' },
-  headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  back: { fontSize: 22, width: 32 },
-  backSpacer: { width: FEEDBACK_CORNER_CLEAR },
-  title: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '700' },
   count: { fontSize: 13, textAlign: 'center', marginBottom: 8 },
   clearBtn: { borderRadius: 14, borderWidth: 1, paddingVertical: 12, alignItems: 'center' },
   clearBtnText: { fontSize: 15, fontWeight: '700' },

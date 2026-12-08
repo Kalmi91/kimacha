@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, Pressable, ScrollView, Linking } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, accentColor, BackButton, themedLinkStyle } from '@/components/grammar/Themed';
+import { accentColor, themedLinkStyle } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -9,7 +9,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { Card } from '@/components/grammar/Brutal';
-import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { FONT_LICENSES } from '@/constants/Fonts';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { getPcicTarget } from '@/data/pcic';
@@ -38,11 +38,7 @@ export default function CreditsScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <View style={[styles.headerRow, brutalHeaderRowStyle(g)]}>
-        <BackButton testID="credits-back" onPress={() => router.back()} wrapStyle={styles.exitBtn} pressStyle={styles.exitBtn} arrowStyle={[styles.exitIcon, { color: colors.text }]} />
-        <TitleText variant="title" style={[styles.title, styles.titleInRow, { color: colors.text }]}>{s.credits.title}</TitleText>
-        <View style={styles.exitBtn} />
-      </View>
+      <ScreenHeader testID="credits-back" onBack={() => router.back()} title={s.credits.title} titleVariant="title" />
 
       <ScrollView contentContainerStyle={styles.container}>
         <Wrap>
@@ -74,30 +70,6 @@ export default function CreditsScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
-    paddingBottom: 0,
-  },
-  titleInRow: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  exitBtn: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  exitIcon: {
-    fontSize: 26,
-    fontWeight: '700',
   },
   container: {
     padding: 20,

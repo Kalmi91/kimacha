@@ -23,7 +23,8 @@ jest.mock('expo-sharing', () => ({}));
 jest.mock('expo-document-picker', () => ({}));
 
 import { StyleSheet } from 'react-native';
-import { fireEvent, render, type ReactTestInstance } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
+import type { ReactTestInstance } from 'react-test-renderer';
 
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
