@@ -11,6 +11,7 @@ export default function TestQuestionView({
   learnedLang,
   strictAccents,
   instant,
+  matchAtOnce,
   bottomPad,
   onDone,
 }: {
@@ -18,6 +19,8 @@ export default function TestQuestionView({
   learnedLang: string;
   strictAccents: boolean;
   instant?: boolean;
+  /** Only the lesson test: a wrong match pairing reports at once (the shared feedback shows the pairs). The other screens keep the card's own reveal. */
+  matchAtOnce?: boolean;
   bottomPad?: number;
   onDone: (correct: boolean, given?: string) => void;
 }) {
@@ -45,6 +48,6 @@ export default function TestQuestionView({
     case 'tiles':
       return <ExamTilesCard prompt={v.prompt} answerTokens={v.answerTokens} acceptTokens={v.acceptTokens} sentence={v.sentence} distractors={v.distractors ?? []} instant={instant} onDone={onDone} />;
     case 'match':
-      return <ExamMatchCard pairs={v.pairs} onDone={onDone} />;
+      return <ExamMatchCard pairs={v.pairs} instant={matchAtOnce} onDone={onDone} />;
   }
 }

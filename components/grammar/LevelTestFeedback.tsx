@@ -34,12 +34,14 @@ export default function LevelTestFeedback({
   acceptTestID = 'level-test-accept',
 }: {
   q: LessonTestQuestion;
-  topicTitle: string;
+  /** Absent in the lesson test (the learner is already inside the lesson): no title line. */
+  topicTitle?: string;
   ok: boolean;
   /** What was pressed or typed; absent for "I don't know". */
   given?: string;
   onNext: () => void;
-  onRule: () => void;
+  /** "Open the lesson" under the box; absent in the lesson test. */
+  onRule?: () => void;
   /** The test's wrong-answer card: "Practice this · N" below Next (the Practice run itself passes none). */
   practiceCount?: number;
   onPractice?: () => void;
@@ -100,9 +102,11 @@ export default function LevelTestFeedback({
   return (
     <View style={styles.flex}>
       <ScrollView testID="level-test-scroll" persistentScrollbar contentContainerStyle={[styles.body, docked && { paddingBottom: padBottom }]} keyboardShouldPersistTaps="handled">
-        <Text testID="level-test-topic" style={[styles.topicTitle, { color: colors.text }]}>
-          {topicTitle}
-        </Text>
+        {topicTitle ? (
+          <Text testID="level-test-topic" style={[styles.topicTitle, { color: colors.text }]}>
+            {topicTitle}
+          </Text>
+        ) : null}
         <AnswerFeedbackBox correct={ok} testID="level-test-feedback-box" badgeLabel={ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
           {ok && d?.filled ? (
             <Text testID="level-test-feedback-sentence" style={[styles.question, { color: colors.text }]}>
@@ -163,7 +167,7 @@ export default function LevelTestFeedback({
         {!ok && onPractice && practiceCount > 0 ? (
           <ExamButton testID="level-test-practice" secondary label={l.practiceButton(practiceCount)} onPress={onPractice} />
         ) : null}
-        <ExamButton testID="level-test-rule" secondary label={l.openLesson} onPress={onRule} />
+        {onRule ? <ExamButton testID="level-test-rule" secondary label={l.openLesson} onPress={onRule} /> : null}
       </ScrollView>
       {docked ? null : (
         <View style={styles.buttons}>

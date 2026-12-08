@@ -20,10 +20,12 @@ import InlineAction from '@/components/learn/InlineAction';
 // right the exam moves on, otherwise the correct pairs are shown and "Next" moves on.
 type Props = {
   pairs: { left: string; right: string }[];
+  /** No reveal and no Next on the card: a wrong pairing reports at once (the screen shows the shared feedback). */
+  instant?: boolean;
   onDone: (correct: boolean) => void;
 };
 
-export default function ExamMatchCard({ pairs, onDone }: Props) {
+export default function ExamMatchCard({ pairs, instant, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -60,6 +62,7 @@ export default function ExamMatchCard({ pairs, onDone }: Props) {
   const allAssigned = assigned.every((a) => a !== null);
   const check = () => {
     if (assigned.every((a, i) => a === i)) onDone(true);
+    else if (instant) onDone(false);
     else setMissed(true);
   };
 

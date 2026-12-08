@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
@@ -22,6 +22,7 @@ import { Card } from '@/components/grammar/Brutal';
 import ResultBadge from '@/components/ResultBadge';
 import ExamButton from '@/components/exam/ExamButton';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
+import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -29,7 +30,7 @@ import GrammarResult from '@/components/grammar/GrammarResult';
 
 // the end-of-lesson test screen of a grammar lesson. There is no intro
 // (under the lesson's done-page button it says "10 questions, pass 80%"): questions (no lives;
-// no feedback after a right answer, after a wrong one the right one is shown, as in the level exam) ->
+// after every answer the shared feedback box shows (right or wrong, as in the small test), Next moves on) ->
 // result (the missed items with the right answer and the lesson's explanation). A fail does not
 // lock anything, a retry draws new items. Saving is done by the parent (`onSave`).
 
@@ -101,6 +102,8 @@ export default function LessonTest({
   const [, setEarned] = useState(0);
   const [answers, setAnswers] = useState<Answered[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
+  // the answer just given: the shared feedback shows until Next (then the answer is counted)
+  const [shown, setShown] = useState<{ ok: boolean; given?: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -129,9 +132,21 @@ export default function LessonTest({
     setPhase('result');
   };
 
-  const answered = (correct: boolean) => {
+  // the XP of a right answer is awarded at answer time (as before the shared feedback); Next only counts the answer
+  const onAnswer = (ok: boolean, given?: string) => {
     setEarned(0);
-    if (correct) awardXpThen('grammar', questions[index].id, setEarned);
+    if (ok) awardXpThen('grammar', questions[index].id, setEarned);
+    setShown({ ok, given });
+  };
+
+  // Next counts an answer once: a double tap (same round and question) is ignored
+  const counted = useRef('');
+  const round = useRef(0);
+  const answered = (correct: boolean) => {
+    const key = `${round.current}:${index}`;
+    if (counted.current === key) return;
+    counted.current = key;
+    setShown(null);
     const all = [...answers, { q: questions[index], correct }];
     setAnswers(all);
     if (index + 1 >= questions.length) finish(all);
@@ -139,9 +154,11 @@ export default function LessonTest({
   };
 
   const retry = () => {
+    round.current += 1;
     setDealt((d) => deal(d.missed, d.used));
     setIndex(0);
     setAnswers([]);
+    setShown(null);
     setSummary(null);
     setPhase('running');
   };
@@ -220,9 +237,19 @@ export default function LessonTest({
         currentCard={`grammar:${topicId}:lessontest:q${index + 1}:${questions[index]?.id ?? ''}`}
       />
       <DockSlotProvider host={dock}>
-        {questions[index] && (
-          <TestQuestionView key={`${topicId}:${index}:${questions[index].id}`} q={questions[index]} learnedLang={learnedLang} strictAccents={strictAccents} onDone={answered} />
-        )}
+        {questions[index] && shown ? (
+          <LevelTestFeedback q={questions[index]} ok={shown.ok} given={shown.given} onNext={() => answered(shown.ok)} />
+        ) : questions[index] ? (
+          <TestQuestionView
+            key={`${topicId}:${index}:${questions[index].id}`}
+            q={questions[index]}
+            learnedLang={learnedLang}
+            strictAccents={strictAccents}
+            instant
+            matchAtOnce
+            onDone={onAnswer}
+          />
+        ) : null}
       </DockSlotProvider>
       {dock.node}
     </KeyboardAvoidingView>,
