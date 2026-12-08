@@ -34,6 +34,7 @@ import {
   runFromRows,
   topicPercent,
   topicTicked,
+  type AskPhase,
   type EvidenceAnswer,
   type RandomMeta,
   type RoundMode,
@@ -49,8 +50,8 @@ import { themedEdgeStyle } from '@/components/grammar/Themed';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
-import ResultBadge from '@/components/ResultBadge';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
 import ExamButton from '@/components/exam/ExamButton';
 import ExamDockAction from '@/components/exam/ExamDockAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -62,10 +63,10 @@ import ScreenFeedback from '@/lib/screenFeedback';
 // question per weak topic) or a full round (20 questions over the whole syllabus). The engine
 // (lib/grammar/randomRound.ts) picks and scores; this screen only draws, saves every answer as evidence
 // and keeps the open round (`_run`) so it can be continued. Check / re-check / full run exam-style (a right
-// answer shows nothing, a wrong one shows the right one); the practice cards answer at once (`instant`) and the
+// answer is followed by the shared feedback box, then Next); the practice cards answer at once (`instant`) and the
 // explanation card after them shows the right answer and the why.
 // FB549: every answer, in every phase, reads the right sentence aloud; a right one first chimes and is marked green
-// (on the explanation card in the practice, a short green badge over the next question elsewhere).
+// (on the explanation card in the practice, the shared feedback box elsewhere).
 
 /** The practice feedback card: shown after an answer of the practice phase. */
 interface Feedback {
@@ -74,10 +75,9 @@ interface Feedback {
   topicId: string;
   index: number;
   of: number;
+  /** The exam-style phases (check / re-check / full): the shared LevelTestFeedback after every answer. */
+  exam?: { phase: AskPhase; given?: string };
 }
-
-// how long the green badge of a right answer stays over the next question
-const RIGHT_MARK_MS = 900;
 
 const pctText = (p: number | null) => (p === null ? '–' : `${p}%`);
 
@@ -96,8 +96,6 @@ export default function RandomRoundScreen() {
   const [evidence, setEvidence] = useState<Map<string, TopicEvidence>>(new Map());
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [leaving, setLeaving] = useState(false);
-  // FB549: a right answer in the exam-style phases moves on at once; the green badge over the next question is its mark.
-  const [rightMark, setRightMark] = useState(0);
   // the XP the last answer gave (FB591); 0 shows nothing
   const [, setEarned] = useState(0);
 
@@ -191,12 +189,6 @@ export default function RandomRoundScreen() {
     };
   }, [refresh, beginRun, commit, enqueue]);
 
-  useEffect(() => {
-    if (rightMark === 0) return;
-    const timer = setTimeout(() => setRightMark(0), RIGHT_MARK_MS);
-    return () => clearTimeout(timer);
-  }, [rightMark]);
-
   // the sentence that was read aloud must not go on over another screen
   useEffect(() => () => stopSpeaking(), []);
 
@@ -255,7 +247,7 @@ export default function RandomRoundScreen() {
   const pendingQ =
     run.pending && phase !== 'done' ? questionsOf(data, run.seed, run.pending.topicId).find((q) => q.id === run.pending?.qid) : undefined;
 
-  const answered = (ok: boolean) => {
+  const answered = (ok: boolean, given?: string) => {
     if (!run.pending || !pendingQ || phase === 'done') return;
     const { topicId } = run.pending;
     const answer: EvidenceAnswer = { id: pendingQ.id, kind: pendingQ.kind, ok, at: localDateString() };
@@ -275,7 +267,7 @@ export default function RandomRoundScreen() {
     setEarned(0);
     if (ok) awardXpThen(phase === 'practice' ? 'levelPractice' : 'grammar', pendingQ.id, setEarned);
     if (phase === 'practice') setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of });
-    else if (ok) setRightMark((n) => n + 1);
+    else setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of, exam: { phase, given } });
     // FB549: a right answer chimes first and the sentence follows; a wrong one is only read out
     const say = () => {
       if (pendingQ.say) speak(pendingQ.say, speechLang(data.learnedLang));
@@ -319,6 +311,21 @@ export default function RandomRoundScreen() {
   ) : null;
 
   // practice: after the answer, the explanation card.
+  if (feedback?.exam) {
+    const { q, ok, exam } = feedback;
+    return shell(
+      <View style={styles.flex}>
+        {header(phaseLabel(s, exam.phase, feedback.index, feedback.of), `${exam.phase}:${q.id}`, { done: feedback.index, total: feedback.of })}
+        <DockSlotProvider host={dock}>
+          <LevelTestFeedback q={q} ok={ok} given={exam.given} onNext={() => setFeedback(null)} />
+        </DockSlotProvider>
+        {dock.node}
+      </View>,
+      leaving ? 'leave:' : undefined,
+      dock.bottomOffset,
+      leaveOverlay
+    );
+  }
   if (feedback) {
     const { q, ok, topicId } = feedback;
     return shell(
@@ -362,17 +369,6 @@ export default function RandomRoundScreen() {
   }
 
   const checkSteps = run.steps.filter((st) => st.phase === 'check');
-  const rightOverlay =
-    rightMark > 0 ? (
-      // a zero-height anchor under the progress bar: the badge lies over the top of the next question, centered,
-      // and never covers the ✕ or the counter
-      <View pointerEvents="none" style={styles.rightMarkAnchor}>
-        <View style={styles.rightMark}>
-          <ResultBadge testID="random-right-mark" correct align="center" label={s.correct} />
-        </View>
-      </View>
-    ) : null;
-
   // mixed round: the check result (weak topics), until the practice starts.
   if (isResultPause(run)) {
     const hasWeak = run.weak.length > 0;
@@ -511,7 +507,6 @@ export default function RandomRoundScreen() {
   return shell(
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {header(phaseLabel(s, phase, progress.index + 1, progress.of), `${phase}:${pendingQ.id}`, { done: progress.index, total: progress.of })}
-      {rightOverlay}
       {ladder && (
         <View style={styles.ladder}>
           {data.levels.map((lvl) => {
@@ -549,7 +544,8 @@ export default function RandomRoundScreen() {
           q={pendingQ}
           learnedLang={data.learnedLang}
           strictAccents={strictAccents}
-          instant={phase === 'practice'}
+          instant
+          matchAtOnce={phase !== 'practice'}
           onDone={answered}
         />
       </DockSlotProvider>
@@ -592,7 +588,5 @@ const styles = StyleSheet.create({
   missedQuestion: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   missedLabel: { fontSize: fontSize.sm },
   missedAnswer: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
-  rightMarkAnchor: { height: 0, zIndex: 10 },
-  rightMark: { position: 'absolute', top: spacing.sm, left: 0, right: 0, alignItems: 'center' },
   missedWhy: { fontSize: fontSize.sm },
 });

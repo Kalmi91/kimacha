@@ -78,14 +78,14 @@ const questions: LessonTestQuestion[] = ['dup-a', 'dup-b'].flatMap((topic) =>
   buildLessonTest(lessonFor('es', topic)!, { seed: SEED, learnedLang: 'es', contentLang: 'en', size: 9999 })
 );
 
-// Taps the right or a wrong option of the question on screen; a wrong one needs its "Next".
+// Taps the right or a wrong option of the question on screen; every answer needs its "Next" on the shared feedback box.
 const answer = async (ok: boolean) => {
   const sentence = text('exam-text');
   const q = questions.find((x) => x.view.card === 'choice' && x.view.text === sentence)!;
   const v = q.view;
   if (v.card !== 'choice') throw new Error('choice only');
   await press(`exam-option-${ok ? v.correctIndex : (v.correctIndex + 1) % v.options.length}`);
-  if (!ok) await press('exam-next');
+  await press('level-test-next');
 };
 
 describe('random round, lessons with the same item ids', () => {

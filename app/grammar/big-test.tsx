@@ -40,6 +40,7 @@ import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
 import { Card } from '@/components/grammar/Brutal';
 import OptionTile from '@/components/OptionTile';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ExamButton from '@/components/exam/ExamButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -340,6 +341,12 @@ export default function BigTestScreen() {
             );
           })}
         </View>
+        {answered ? (
+          <AnswerFeedbackBox correct={last.right} testID="big-test-feedback" badgeTestID="big-test-feedback-badge" style={styles.brutalCard}>
+            <Text style={[styles.instruction, { color: colors.textMuted }]}>{t().exam.correctAnswer}</Text>
+            <Text testID="big-test-feedback-answer" style={[styles.text, { color: colors.success }]}>{original[item.correct]}</Text>
+          </AnswerFeedbackBox>
+        ) : null}
         {!answered ? (
           <Pressable
             testID="big-test-idk"
