@@ -295,6 +295,50 @@
         ["we put", "we knew", "we came", "we said"],
         ["you all put", "you all knew", "you all came", "you all said"],
         ["they put", "they knew", "they came", "they said"]
+      ],
+      "marks": [
+        [
+          "",
+          "[pus]e",
+          "[sup]e",
+          "[vin]e",
+          "[dij]e"
+        ],
+        [
+          "",
+          "[pus]iste",
+          "[sup]iste",
+          "[vin]iste",
+          "[dij]iste"
+        ],
+        [
+          "",
+          "[pus]o",
+          "[sup]o",
+          "[vin]o",
+          "[dij]o"
+        ],
+        [
+          "",
+          "[pus]imos",
+          "[sup]imos",
+          "[vin]imos",
+          "[dij]imos"
+        ],
+        [
+          "",
+          "[pus]isteis",
+          "[sup]isteis",
+          "[vin]isteis",
+          "[dij]isteis"
+        ],
+        [
+          "",
+          "[pus]ieron",
+          "[sup]ieron",
+          "[vin]ieron",
+          "[dij]eron"
+        ]
       ]
     },
     {
@@ -367,6 +411,44 @@
         ["we were", "we went", "we gave"],
         ["you all were", "you all went", "you all gave"],
         ["they were", "they went", "they gave"]
+      ],
+      "marks": [
+        [
+          "",
+          "[fui]",
+          "[fui]",
+          "d[i]"
+        ],
+        [
+          "",
+          "[fuiste]",
+          "[fuiste]",
+          "d[i]ste"
+        ],
+        [
+          "",
+          "[fue]",
+          "[fue]",
+          "d[io]"
+        ],
+        [
+          "",
+          "[fuimos]",
+          "[fuimos]",
+          "d[i]mos"
+        ],
+        [
+          "",
+          "[fuisteis]",
+          "[fuisteis]",
+          "d[i]steis"
+        ],
+        [
+          "",
+          "[fueron]",
+          "[fueron]",
+          "d[ie]ron"
+        ]
       ]
     },
     {
