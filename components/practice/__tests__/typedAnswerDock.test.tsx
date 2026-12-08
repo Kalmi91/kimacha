@@ -1,0 +1,93 @@
+// Item 30: with the keyboard open on a typed answer (Situations "Say it", Small talk "The app asks") the scroller goes to its end,
+// so the answer field ends above the docked Check bar; the same when the keyboard closes (nothing hidden behind the bar).
+
+jest.mock('@/lib/speech', () => ({ ...require('@/test-utils/mocks').speechMock(), stop: jest.fn() }));
+jest.mock('expo-router', () => require('@/test-utils/mocks').focusEffectRouterMock());
+jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
+
+import { act, fireEvent, render } from '@testing-library/react-native';
+import { DeviceEventEmitter, ScrollView, Text } from 'react-native';
+
+import GameFrame from '@/components/practice/GameFrame';
+import SituationGame from '@/components/practice/SituationGame';
+import SmallTalkGame from '@/components/practice/SmallTalkGame';
+import { getDb } from '@/lib/database';
+import { SITUATIONS, SITUATIONS_MODE, savedSituation, startSituation } from '@/lib/practice/situations';
+import { SMALLTALK_MODE, savedSmallTalk, smalltalkTopics, startSmallTalk } from '@/lib/practice/smalltalk';
+import { saveResumeValue } from '@/lib/resumeStore';
+import { ThemeProvider } from '@/lib/ThemeContext';
+import { makeFlush } from '@/test-utils/flush';
+
+jest.setTimeout(60000);
+
+const flush = makeFlush(20);
+const scrollToEnd = ScrollView.prototype.scrollToEnd as unknown as jest.Mock;
+const dock = { testID: 'frame-dock', label: 'Go', tone: 'check' as const, onPress: () => {} };
+const kb = async (open: boolean) => {
+  await act(async () => { DeviceEventEmitter.emit(open ? 'keyboardDidShow' : 'keyboardDidHide', { endCoordinates: { height: open ? 300 : 0 } }); });
+  await flush();
+};
+const mount = async (node: React.ReactElement) => {
+  const view = render(<ThemeProvider>{node}</ThemeProvider>);
+  await flush();
+  return view;
+};
+
+beforeEach(async () => {
+  scrollToEnd.mockClear();
+  await getDb().resetPcicCards();
+  await getDb().setOnboarding('en', 'es');
+  await saveResumeValue(getDb(), SITUATIONS_MODE, null);
+  await saveResumeValue(getDb(), SMALLTALK_MODE, null);
+});
+
+describe('GameFrame keepFieldAboveDock', () => {
+  const frame = (on: boolean) => (
+    <GameFrame testID="frame" target="es" currentCard="test" dock={dock} scrollToEndOnDock={false} keepFieldAboveDock={on}>
+      <Text>content</Text>
+    </GameFrame>
+  );
+
+  it('on: the keyboard opening and closing sends the scroller to its end', async () => {
+    const view = await mount(frame(true));
+    await kb(true);
+    expect(scrollToEnd).toHaveBeenCalledTimes(1);
+    await kb(false);
+    expect(scrollToEnd).toHaveBeenCalledTimes(2);
+    view.unmount();
+  });
+
+  it('off (default): the keyboard does not move the scroller', async () => {
+    const view = await mount(frame(false));
+    await kb(true);
+    expect(scrollToEnd).not.toHaveBeenCalled();
+    view.unmount();
+  });
+});
+
+describe('the typed answer keeps its field above the Check bar', () => {
+  it('Situations: typing open + keyboard opens -> scroller goes to its end', async () => {
+    const family = SITUATIONS[0];
+    const known = new Set(family.words.flatMap((w) => w.forms.map((f) => f.toLowerCase())));
+    await saveResumeValue(getDb(), SITUATIONS_MODE, savedSituation({ ...startSituation(family, known, 11), step: 'say', index: 0 }));
+    const view = await mount(<SituationGame />);
+    fireEvent.press(view.getByTestId('situations-type'));
+    await flush();
+    scrollToEnd.mockClear();
+    await kb(true);
+    expect(scrollToEnd).toHaveBeenCalled();
+    view.unmount();
+  });
+
+  it('Small talk: "The app asks" typing + keyboard opens -> scroller goes to its end', async () => {
+    const topic = smalltalkTopics('es')[0];
+    await saveResumeValue(getDb(), SMALLTALK_MODE, savedSmallTalk({ ...startSmallTalk(topic, 11), step: 'asks', index: 0 }));
+    const view = await mount(<SmallTalkGame />);
+    const type = view.queryByTestId('smalltalk-type');
+    if (type) { fireEvent.press(type); await flush(); }
+    scrollToEnd.mockClear();
+    await kb(true);
+    expect(scrollToEnd).toHaveBeenCalled();
+    view.unmount();
+  });
+});
