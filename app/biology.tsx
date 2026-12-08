@@ -15,6 +15,7 @@ import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { charDiff } from '@/lib/charDiff';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
 import { speak } from '@/lib/speech';
 import { getPcicTarget } from '@/data/pcic';
@@ -231,9 +232,13 @@ function BiologyDeckScreen() {
 
           {answered && (
             <View style={styles.resultSection}>
-              <Text testID="biology-verdict" style={[styles.verdict, { color: checked ? colors.successFill : colors.text }]}>
-                {checked ? s.biology.right : s.biology.wrong(correctText)}
-              </Text>
+              {checked ? (
+                <AnswerFeedbackBox correct testID="biology-verdict" />
+              ) : (
+                <AnswerFeedbackBox correct={false}>
+                  <Text testID="biology-verdict" style={[styles.verdict, { color: colors.text }]}>{s.biology.wrong(correctText)}</Text>
+                </AnswerFeedbackBox>
+              )}
               {step === 3 && !checked && typed.trim().length > 0 && (
                 <Text style={styles.diffLine}>
                   {charDiff(typed, word.es, { case: true, accents: !strict }).map((d, i) => (
