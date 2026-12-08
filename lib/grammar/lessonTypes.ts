@@ -108,6 +108,9 @@ export const TENSE_NAMES: Record<TenseId, Lang4> = {
 export interface ExamplePair {
   es: string;
   tr: Lang4;
+  // optional: `es` with the changed letters in square brackets ("S[i]guió el camino."),
+  // drawn highlighted; brackets removed it equals `es`.
+  mark?: string;
 }
 
 export type LessonBlock =
@@ -119,6 +122,9 @@ export type LessonBlock =
       title: Lang4;
       header: Lang4[];
       rows: string[][];
+      // optional, same shape as `rows`: a cell is '' (no change in that form) or the form with
+      // the changed letters in square brackets ("s[i]guió"). Display only, never read as an answer.
+      marks?: string[][];
       // english prompt per cell (rows x verb-columns, same shape as
       // `rows` minus the person column), for the table-deck's "translate the
       // English sentence" mode; a table without it keeps the person·verb prompt.

@@ -3,6 +3,12 @@ import { BASE, ON_FILL, PALETTE_FILLS, type FillPaletteId } from '@/constants/Gr
 import { SKINS, bestOn, isSkinId, skinColorsFor } from '@/constants/Skins';
 import { useTheme, type ThemeKey } from '@/lib/ThemeContext';
 
+// The highlighter for the changed letters of a verb form (lesson tables and examples):
+// a yellow background with a near-black letter, readable in every skin and in light and dark
+// (the letter carries its own background, so the card colour behind it does not matter).
+export const MARK_BG = '#FFE45C';
+export const MARK_INK = '#1A1A1A';
+
 export type GrammarColors = {
   bg: string;
   paper: string;

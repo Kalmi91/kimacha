@@ -32,21 +32,24 @@
               "tr": {
                 "en": "She asked for the bill.",
                 "es": "Ella pidió la cuenta."
-              }
+              },
+              "mark": "Ella p[i]dió la cuenta."
             },
             {
               "es": "El niño durmió en el sofá.",
               "tr": {
                 "en": "The boy slept on the sofa.",
                 "es": "El niño durmió en el sofá."
-              }
+              },
+              "mark": "El niño d[u]rmió en el sofá."
             },
             {
               "es": "Siguió el camino.",
               "tr": {
                 "en": "He followed the road.",
                 "es": "Siguió el camino."
-              }
+              },
+              "mark": "S[i]guió el camino."
             }
           ]
         },
@@ -90,21 +93,24 @@
               "tr": {
                 "en": "She read the letter.",
                 "es": "Ella leyó la carta."
-              }
+              },
+              "mark": "Ella le[y]ó la carta."
             },
             {
               "es": "Ellos oyeron un ruido.",
               "tr": {
                 "en": "They heard a noise.",
                 "es": "Ellos oyeron un ruido."
-              }
+              },
+              "mark": "Ellos o[y]eron un ruido."
             },
             {
               "es": "El vaso se cayó.",
               "tr": {
                 "en": "The glass fell.",
                 "es": "El vaso se cayó."
-              }
+              },
+              "mark": "El vaso se ca[y]ó."
             }
           ]
         },
@@ -119,21 +125,24 @@
               "tr": {
                 "en": "I read your message.",
                 "es": "Leí tu mensaje."
-              }
+              },
+              "mark": "Le[í] tu mensaje."
             },
             {
               "es": "¿Oíste la canción?",
               "tr": {
                 "en": "Did you hear the song?",
                 "es": "¿Oíste la canción?"
-              }
+              },
+              "mark": "¿O[í]ste la canción?"
             },
             {
               "es": "Creímos la historia.",
               "tr": {
                 "en": "We believed the story.",
                 "es": "Creímos la historia."
-              }
+              },
+              "mark": "Cre[í]mos la historia."
             }
           ]
         },
@@ -271,6 +280,50 @@
           "they felt",
           "they followed"
         ]
+      ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "p[i]dió",
+          "d[u]rmió",
+          "s[i]ntió",
+          "s[i]guió"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "p[i]dieron",
+          "d[u]rmieron",
+          "s[i]ntieron",
+          "s[i]guieron"
+        ]
       ]
     },
     {
@@ -366,6 +419,44 @@
           "they served",
           "they got dressed",
           "they said goodbye"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "s[i]rvió",
+          "se v[i]stió",
+          "se desp[i]dió"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "s[i]rvieron",
+          "se v[i]stieron",
+          "se desp[i]dieron"
         ]
       ]
     },
@@ -478,6 +569,50 @@
           "they believed",
           "they heard",
           "they fell"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "le[í]",
+          "cre[í]",
+          "o[í]",
+          "ca[í]"
+        ],
+        [
+          "",
+          "le[í]ste",
+          "cre[í]ste",
+          "o[í]ste",
+          "ca[í]ste"
+        ],
+        [
+          "",
+          "le[y]ó",
+          "cre[y]ó",
+          "o[y]ó",
+          "ca[y]ó"
+        ],
+        [
+          "",
+          "le[í]mos",
+          "cre[í]mos",
+          "o[í]mos",
+          "ca[í]mos"
+        ],
+        [
+          "",
+          "le[í]steis",
+          "cre[í]steis",
+          "o[í]steis",
+          "ca[í]steis"
+        ],
+        [
+          "",
+          "le[y]eron",
+          "cre[y]eron",
+          "o[y]eron",
+          "ca[y]eron"
         ]
       ]
     },
