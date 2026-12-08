@@ -7,6 +7,7 @@ import { Card } from '@/components/grammar/Brutal';
 import { themedInputStyle } from '@/components/grammar/Themed';
 import ResultBadge from '@/components/ResultBadge';
 import { useDockedAction } from '@/components/learn/DockSlot';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { compareDictation, type DictationResult, type DictationWord } from '@/lib/exam/dictation';
 import { speakVerdict } from '@/lib/exam/speakJudge';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -85,8 +86,12 @@ export default function ExamSpeakCard({ prompt, expected, mode, targetLang, stri
         </Text>
         {/* Intentionally no answerInputProps: it would turn off the suggestion bar, and with it could
             also hide the keyboard's microphone button; dictation needs the stock keyboard. */}
-        <TextInput
-          ref={inputRef}
+        <AnswerInput
+          bare
+          stockKeyboard
+          target={targetLang}
+          cardKey="exam-speak-input"
+          inputRef={inputRef}
           testID="exam-speak-input"
           style={[
             styles.input,

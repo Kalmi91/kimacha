@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { useRouter } from 'expo-router';
 
@@ -9,7 +9,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { Card, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
-import { themedInputStyle, themedEdgeStyle, BackButton, ActionButton, Badge } from '@/components/grammar/Themed';
+import { themedEdgeStyle, BackButton, ActionButton, Badge } from '@/components/grammar/Themed';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
@@ -20,8 +20,7 @@ import { charDiff } from '@/lib/charDiff';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import { sourceFor } from '@/lib/languagePair';
-import { answerInputProps } from '@/lib/inputProps';
-import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import type { DeLevel } from '@/lib/deForms';
 import type { DeDrillTense } from '@/lib/deConjugate';
 import { DE_DRILL_LEVELS, buildTenseRound, gradeTense, tensesAtLevel, type TenseQuestion } from '@/lib/games/deTenseDrill';
@@ -117,8 +116,6 @@ export default function TenseDrillScreen() {
   };
 
   const current = round[index];
-  const inputRef = useRef<TextInput>(null);
-  useFocusOnNewCard(inputRef, !loading && phase === 'play' && !!current, `${current?.id}-${seq}`);
 
   const handleCheck = () => {
     if (!current) return;
@@ -270,18 +267,16 @@ export default function TenseDrillScreen() {
           {meaning ? <Text style={[styles.promptInfinitive, { color: colors.tabIconDefault }]}>{meaning}</Text> : null}
           {current.own ? <Text style={[styles.ownHint, { color: colors.tabIconDefault }]}>{d.ownHint}</Text> : null}
 
-          <TextInput
-            key={`tense-in-${current.id}-${seq}`}
-            ref={inputRef}
+          <AnswerInput
+            target="de"
+            cardKey={`${current.id}-${seq}`}
+            ready={!loading && phase === 'play'}
             testID="tensedrill-input"
-            style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
             value={typed}
             onChangeText={setTyped}
             onSubmitEditing={checked ? handleNext : handleCheck}
             editable={!checked}
             placeholder={d.caption}
-            placeholderTextColor={colors.tabIconDefault}
-            {...answerInputProps}
           />
 
           {checked && (
@@ -372,7 +367,6 @@ const styles = StyleSheet.create({
   promptBig: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginBottom: 20 },
   promptInfinitive: { fontSize: 15, fontStyle: 'italic', textAlign: 'center', marginTop: -12, marginBottom: 12 },
   ownHint: { fontSize: 13, textAlign: 'center', marginBottom: 10 },
-  input: { width: '100%', borderWidth: 2, borderRadius: 12, padding: 14, fontSize: 18, textAlign: 'center' },
   resultSection: { alignItems: 'center', marginTop: 16 },
   correctLine: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
   diffLine: { fontSize: 20, fontWeight: '700', textAlign: 'center', letterSpacing: 1, marginBottom: 6 },

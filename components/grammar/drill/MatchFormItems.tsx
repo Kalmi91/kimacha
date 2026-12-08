@@ -17,6 +17,7 @@ import { bestOn } from '@/constants/Skins';
 import { hashString, shuffleNoFixedPoints } from '@/lib/shuffle';
 import { useDockedAction } from '@/components/learn/DockSlot';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import LessonBody from '@/components/grammar/LessonBody';
 import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
@@ -357,8 +358,11 @@ export function FormDrillItem({
           </Text>
         </BrutalBox>
         <BrutalBox dashed={checked && !correct} style={checked && !correct ? styles.brutalDim : undefined} boxStyle={styles.brutalInputBox}>
-          <TextInput
-            ref={inputRef}
+          <AnswerInput
+            bare
+            target={learnedLang}
+            cardKey="formInput"
+            inputRef={inputRef}
             testID="formInput"
             style={[styles.brutalInput, { color: g.ink }]}
             value={value}
@@ -366,8 +370,6 @@ export function FormDrillItem({
             editable={!checked}
             placeholder={s.card.typeIn(learnedLang)}
             placeholderTextColor={g.mu}
-            autoCapitalize="none"
-            autoCorrect={false}
           />
         </BrutalBox>
         {!checked ? (
@@ -413,8 +415,11 @@ export function FormDrillItem({
       <Text style={[styles.formPrompt, { color: colors.text }]}>
         {verbLabel} · {item.person}
       </Text>
-      <TextInput
-        ref={inputRef}
+      <AnswerInput
+        bare
+        target={learnedLang}
+        cardKey="formInput"
+        inputRef={inputRef}
         testID="formInput"
         style={[styles.formInput, { color: colors.text, borderColor: colors.tabIconDefault }]}
         value={value}
@@ -422,8 +427,6 @@ export function FormDrillItem({
         editable={!checked}
         placeholder={s.card.typeIn(learnedLang)}
         placeholderTextColor={colors.tabIconDefault}
-        autoCapitalize="none"
-        autoCorrect={false}
       />
       {!checked ? (
         docked ? null : (

@@ -5,7 +5,6 @@ import Colors from '@/constants/Colors';
 import { t } from '@/lib/i18n';
 import { isTransformAnswerRight } from '@/lib/grammar/typedAnswer';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
-import { answerInputProps } from '@/lib/inputProps';
 import AnswerInput from '@/components/learn/AnswerInput';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { TENSE_EVERYDAY } from '@/lib/grammar/formTenseCue';
@@ -310,10 +309,12 @@ export function TransformDrillItem({
 
         <Text style={[styles.brutalQuestion, { color: g.ink }, softTitleStyle(g)]}>{s.grammar.rewriteTo(tenseName(item.tense.to))}</Text>
         <BrutalBox dashed={result === 'bad'} style={result === 'bad' ? styles.brutalDim : undefined} boxStyle={styles.brutalInputBox}>
-          <TextInput
-            ref={inputRef}
+          <AnswerInput
+            bare
+            target={typeLang}
+            cardKey="transform-input"
+            inputRef={inputRef}
             testID="transform-input"
-            {...answerInputProps}
             style={[styles.brutalInput, { color: g.ink }]}
             value={input}
             onChangeText={setInput}

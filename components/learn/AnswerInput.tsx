@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { TextInput, type StyleProp, type TextInputProps, type TextStyle } from 'react-native';
 
 import Colors from '@/constants/Colors';
@@ -14,34 +14,42 @@ import { styles } from './pcicStyles';
 
 // The ONE typed-answer field (look = the word field of the Learn card). The keyboard opens through
 // useFocusOnNewCard whenever `cardKey` changes; there is no autoFocus.
-type Props = Pick<TextInputProps, 'value' | 'onChangeText' | 'onSubmitEditing' | 'editable' | 'placeholder' | 'testID' | 'returnKeyType' | 'accessibilityLabel'> & {
+// `bare`: the caller owns the look (only `style` is applied), no accent key row, no focus on a new card, no default placeholder;
+// for fields that are not a Learn-card word field (exam / mock tasks, notes) and fields that run their own focus call.
+// `stockKeyboard`: no answerInputProps (a dictated answer needs the stock keyboard with its suggestion bar and microphone).
+// `inputRef`: the caller's ref (object or callback) to the field (refocus, blur), set next to AnswerInput's own.
+type Props = Pick<TextInputProps, 'value' | 'onChangeText' | 'onSubmitEditing' | 'editable' | 'placeholder' | 'placeholderTextColor' | 'testID' | 'returnKeyType' | 'accessibilityLabel' | 'onFocus' | 'onBlur' | 'onLayout' | 'submitBehavior' | 'multiline' | 'keyboardType'> & {
   target: string;
   cardKey: string;
   ready?: boolean;
   style?: StyleProp<TextStyle>;
+  bare?: boolean;
+  stockKeyboard?: boolean;
+  inputRef?: Ref<TextInput>;
 };
 
-export default function AnswerInput({ target, cardKey, ready = true, style, value, onChangeText, placeholder, ...rest }: Props) {
+export default function AnswerInput({ target, cardKey, ready = true, style, value, onChangeText, placeholder, onFocus, onBlur, bare, stockKeyboard, inputRef: outerRef, ...rest }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const inputRef = useRef<TextInput>(null);
+  useImperativeHandle(outerRef, () => inputRef.current as TextInput); // the caller's ref (object or callback) points at the field
   const [focused, setFocused] = useState(false);
-  useFocusOnNewCard(inputRef, ready, cardKey);
-  const accent = useAccentKeys(target, rest.editable === false, value ?? '', onChangeText ?? (() => {}), inputRef, colors, g);
+  useFocusOnNewCard(inputRef, ready && !bare, cardKey);
+  const accent = useAccentKeys(target, rest.editable === false || !!bare, value ?? '', onChangeText ?? (() => {}), inputRef, colors, g);
   return (
     <>
     {accent.row}
     <TextInput
       key={cardKey}
       ref={inputRef}
-      style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: g.b, borderWidth: 2, ...noWebOutline() }, style]}
+      style={bare ? style : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: g.b, borderWidth: 2, ...noWebOutline() }, style]}
       value={value} onChangeText={onChangeText} onSelectionChange={accent.onSelectionChange}
-      onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-      placeholder={placeholder ?? t().card.typeIn(target)}
+      onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+      placeholder={bare ? placeholder : placeholder ?? t().card.typeIn(target)}
       placeholderTextColor={colors.tabIconDefault}
       {...rest}
-      {...answerInputProps}
+      {...(stockKeyboard ? null : answerInputProps)}
     />
     </>
   );

@@ -1,13 +1,5 @@
 {
   "answer-input": {
-    "app/grammar/deck/[topic].tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "app/grammar/tense-drill.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
     "components/FeedbackModal.tsx": {
       "count": 1,
       "reason": "feedback text box, not an answer input"
@@ -20,63 +12,15 @@
       "count": 2,
       "reason": "login field, not an answer input"
     },
-    "components/exam/ExamSpeakCard.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/exam/MockTaskCard.tsx": {
-      "count": 4,
-      "reason": "decision pending: one answer input"
-    },
-    "components/exam/mock/ClozeTask.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/exam/mock/EssayTask.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/exam/mock/SpeakingTask.tsx": {
-      "count": 2,
-      "reason": "decision pending: one answer input"
-    },
-    "components/exam/mock/TransformTask.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
     "components/grammar/LessonSearch.tsx": {
       "count": 1,
       "reason": "search field, not an answer input"
-    },
-    "components/grammar/NewKinds.tsx": {
-      "count": 2,
-      "reason": "decision pending: one answer input"
-    },
-    "components/grammar/TypedKinds.tsx": {
-      "count": 2,
-      "reason": "decision pending: one answer input"
-    },
-    "components/grammar/drill/MatchFormItems.tsx": {
-      "count": 2,
-      "reason": "decision pending: one answer input"
-    },
-    "components/grammar/drill/WhyTransformItems.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
     },
     "components/learn/PcicCardView.tsx": {
       "count": 1,
       "reason": "decision pending: one answer input"
     },
     "components/learn/RetypePractice.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/practice/DictationGame.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/speech/SpeechPlay.tsx": {
       "count": 1,
       "reason": "decision pending: one answer input"
     }

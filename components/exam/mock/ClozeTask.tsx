@@ -1,8 +1,7 @@
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import type { MockClozeTask } from '@/lib/exam/mock/types';
-import { answerInputProps } from '@/lib/inputProps';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import { MockOptions } from './MockChoice';
@@ -11,6 +10,7 @@ import MockTaskFrame from './MockTaskFrame';
 import MockTextBox, { GapParagraph } from './MockTextBox';
 import { mockStyles as styles, type MockKindProps } from './mockStyles';
 import { useMockAudio } from './useMockAudio';
+import AnswerInput from '@/components/learn/AnswerInput';
 
 // cloze: the text with numbered gaps, and under it one row per gap: the options (multiple choice) or an input (open gap;
 // the word to transform stands beside it in capitals). With a recording (note completion) the player comes first.
@@ -60,10 +60,12 @@ export default function ClozeTask({ task, answer, onAnswer, target, canSpeak, gl
         ) : (
           <View key={i} style={styles.row}>
             <Text style={[styles.question, { color: colors.text }]}>{i + 1}.</Text>
-            <TextInput
+            <AnswerInput
+              bare
+              target={target}
+              cardKey={`mock-cloze-${i}`}
               testID={`mock-cloze-${i}`}
               accessibilityLabel={s.mockGapLabel(i + 1)}
-              {...answerInputProps}
               value={String(answer[String(i)] ?? '')}
               onChangeText={(v) => onAnswer(String(i), v)}
               style={[styles.input, styles.inlineInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}

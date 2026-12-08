@@ -14,8 +14,8 @@ import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
 import { charDiff } from '@/lib/charDiff';
 import { t } from '@/lib/i18n';
-import { answerInputProps } from '@/lib/inputProps';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { speechLang } from '@/lib/languages';
 import { fixedSentence } from '@/lib/grammar/fixedSentence';
 import type { BankItem, ClozeItem, ContentLang, FixItem, NounItem } from '@/lib/grammar/lessonTypes';
@@ -176,10 +176,12 @@ function TypedItem({
       {enabled ? (
         <>
           <BrutalBox dashed={!!result && !result.correct} boxStyle={styles.inputBox}>
-            <TextInput
-              ref={inputRef}
+            <AnswerInput
+              bare
+              target={learnedLang}
+              cardKey={`${prefix}-input`}
+              inputRef={inputRef}
               testID={`${prefix}-input`}
-              {...answerInputProps}
               style={[styles.input, { color: g.ink }]}
               value={typed}
               onChangeText={setTyped}
@@ -307,13 +309,15 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
                 ))}
               {i < parts.length - 1 ? (
                 <BrutalBox dashed={!!result && !result[i]} boxStyle={styles.clozeBox}>
-                  <TextInput
-                    ref={(el) => {
+                  <AnswerInput
+                    bare
+                    target={learnedLang}
+                    cardKey={`cloze-input-${i}`}
+                    inputRef={(el) => {
                       inputs.current[i] = el;
                       if (i === 0) firstRef.current = el;
                     }}
                     testID={`cloze-input-${i}`}
-                    {...answerInputProps}
                     style={[styles.clozeInput, { color: g.ink }]}
                     value={typed[i]}
                     onChangeText={(v) => setTyped((prev) => prev.map((x, k) => (k === i ? v : x)))}
