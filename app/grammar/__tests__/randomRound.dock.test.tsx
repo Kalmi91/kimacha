@@ -87,7 +87,7 @@ const answer = async (ok: boolean, instant = false) => {
   if (!found || found.q.view.card !== 'choice') throw new Error(`no question for "${sentence}"`);
   const v = found.q.view;
   await press(`exam-option-${ok ? v.correctIndex : (v.correctIndex + 1) % v.options.length}`);
-  if (!ok && !instant) await press('exam-next');
+  if (!instant) await press('level-test-next');
   return found;
 };
 

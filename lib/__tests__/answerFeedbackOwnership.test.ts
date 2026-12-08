@@ -9,7 +9,6 @@ const OWNER = 'components/grammar/AnswerFeedbackBox.tsx';
 // A bare badge with no feedback box next to it: path -> why it stays.
 const BARE_BADGES: Record<string, string> = {
   'components/grammar/LessonTest.tsx': 'the lesson test verdict (passed / not yet) on the result screen, not an answer box',
-  'app/grammar/random.tsx': 'the floating right-mark over the next question (the answer box itself uses AnswerFeedbackBox)',
 };
 
 function walk(dir: string): string[] {

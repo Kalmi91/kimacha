@@ -107,14 +107,14 @@ const onScreen = () => {
   return found;
 };
 
-// Answers the question on screen (a tap on the right or a wrong option; a wrong one needs its "Next", except in the
-// practice, where the card hands the answer over at once and the explanation card shows the right one).
+// Answers the question on screen (a tap on the right or a wrong option; every answer needs its "Next" on the shared
+// feedback box, except in the practice, where the explanation card shows the right one).
 const answer = async (ok: boolean, instant = false) => {
   const found = onScreen();
   const v = found.q.view;
   if (v.card !== 'choice') throw new Error('choice only');
   await press(`exam-option-${ok ? v.correctIndex : (v.correctIndex + 1) % v.options.length}`);
-  if (!ok && !instant) await press('exam-next');
+  if (!instant) await press('level-test-next');
   return found;
 };
 
@@ -164,12 +164,12 @@ describe.each(['brand', 'classic'] as const)('random grammar round (%s palette)'
       await open();
       const { q } = onScreen();
       expect(q.say).toBeTruthy();
-      await answer(true);
+      await answer(true, true);
       expect(mockChime).toHaveBeenCalledTimes(1);
       expect(mockSpeak).toHaveBeenCalledTimes(1);
       expect(mockSpeak).toHaveBeenCalledWith(q.say, 'es-MX');
       expect(mockChime.mock.invocationCallOrder[0]).toBeLessThan(mockSpeak.mock.invocationCallOrder[0]);
-      expect(screen.getByTestId('random-right-mark')).toHaveTextContent(/Correct/);
+      expect(screen.getByText('Correct')).toBeTruthy(); // the shared feedback box replaces the floating mark
     });
 
     it('the sentence waits for the end of the chime', async () => {
@@ -493,17 +493,15 @@ describe.each(['brand', 'classic'] as const)('random grammar round (%s palette)'
     const { q } = onScreen();
     const v = q.view;
     if (v.card !== 'choice') throw new Error('choice only');
-    await press(`exam-option-${(v.correctIndex + 1) % v.options.length}`); // wrong: the card reveals the right option
-    expect(screen.getByTestId('exam-next')).toBeTruthy();
+    await press(`exam-option-${(v.correctIndex + 1) % v.options.length}`); // wrong: the shared box shows the right answer
+    expect(screen.getByTestId('level-test-next')).toBeTruthy();
     await press('random-close');
     await press('random-keep-going');
-    // the same card as it was left: still revealed, still waiting for Next, a tap on the right option does nothing
-    expect(screen.getByTestId('exam-next')).toBeTruthy();
+    // the same box as it was left: still waiting for Next; the answer is already saved (at answer time)
+    expect(screen.getByTestId('level-test-next')).toBeTruthy();
     expect(text('random-counter')).toBe('Check 1/10');
-    await press(`exam-option-${v.correctIndex}`);
-    expect(text('random-counter')).toBe('Check 1/10');
-    expect(evidenceFromRows(await rows()).size).toBe(0);
-    await press('exam-next');
+    expect(evidenceFromRows(await rows()).size).toBe(1);
+    await press('level-test-next');
     expect(text('random-counter')).toBe('Check 2/10');
     const answers = [...evidenceFromRows(await rows()).values()].flatMap((e) => e.answers);
     expect(answers.map((a) => [a.id, a.ok])).toEqual([[q.id, false]]);
