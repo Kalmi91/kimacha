@@ -145,6 +145,50 @@
         ["usted", "hable", "coma", "escriba", "diga", "haga", "vaya", "ponga", "salga", "sea", "tenga", "venga"],
         ["ustedes", "hablen", "coman", "escriban", "digan", "hagan", "vayan", "pongan", "salgan", "sean", "tengan", "vengan"]
       ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "[di]",
+          "[haz]",
+          "[ve]",
+          "[pon]",
+          "[sal]",
+          "[sé]",
+          "[ten]",
+          "[ven]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d[ig]a",
+          "ha[g]a",
+          "[vay]a",
+          "pon[g]a",
+          "sal[g]a",
+          "[se]a",
+          "ten[g]a",
+          "ven[g]a"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d[ig]an",
+          "ha[g]an",
+          "[vay]an",
+          "pon[g]an",
+          "sal[g]an",
+          "[se]an",
+          "ten[g]an",
+          "ven[g]an"
+        ]
+      ],
       "enPrompt": [
         ["speak! (informal)", "eat! (informal)", "write! (informal)", "say! (informal)", "do! (informal)", "go! (informal)", "put! (informal)", "go out! (informal)", "be! (informal)", "have! (informal)", "come! (informal)"],
         ["speak! (formal)", "eat! (formal)", "write! (formal)", "say! (formal)", "do! (formal)", "go! (formal)", "put! (formal)", "go out! (formal)", "be! (formal)", "have! (formal)", "come! (formal)"],

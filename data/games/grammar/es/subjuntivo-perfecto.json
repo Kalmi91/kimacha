@@ -290,6 +290,74 @@
           "hayan vuelto"
         ]
       ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "haya [hecho]",
+          "haya [visto]",
+          "haya [dicho]",
+          "haya [escrito]",
+          "haya [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "hayas [hecho]",
+          "hayas [visto]",
+          "hayas [dicho]",
+          "hayas [escrito]",
+          "hayas [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "haya [hecho]",
+          "haya [visto]",
+          "haya [dicho]",
+          "haya [escrito]",
+          "haya [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "hayamos [hecho]",
+          "hayamos [visto]",
+          "hayamos [dicho]",
+          "hayamos [escrito]",
+          "hayamos [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "hayáis [hecho]",
+          "hayáis [visto]",
+          "hayáis [dicho]",
+          "hayáis [escrito]",
+          "hayáis [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "hayan [hecho]",
+          "hayan [visto]",
+          "hayan [dicho]",
+          "hayan [escrito]",
+          "hayan [vuelto]"
+        ]
+      ],
       "enPrompt": [
         ["that I have spoken", "that I have eaten", "that I have lived", "that I have done", "that I have seen", "that I have said", "that I have written", "that I have returned"],
         ["that you have spoken", "that you have eaten", "that you have lived", "that you have done", "that you have seen", "that you have said", "that you have written", "that you have returned"],

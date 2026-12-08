@@ -268,6 +268,74 @@
           "habrán vuelto"
         ]
       ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "habré [hecho]",
+          "habré [visto]",
+          "habré [dicho]",
+          "habré [escrito]",
+          "habré [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "habrás [hecho]",
+          "habrás [visto]",
+          "habrás [dicho]",
+          "habrás [escrito]",
+          "habrás [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "habrá [hecho]",
+          "habrá [visto]",
+          "habrá [dicho]",
+          "habrá [escrito]",
+          "habrá [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "habremos [hecho]",
+          "habremos [visto]",
+          "habremos [dicho]",
+          "habremos [escrito]",
+          "habremos [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "habréis [hecho]",
+          "habréis [visto]",
+          "habréis [dicho]",
+          "habréis [escrito]",
+          "habréis [vuelto]"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "habrán [hecho]",
+          "habrán [visto]",
+          "habrán [dicho]",
+          "habrán [escrito]",
+          "habrán [vuelto]"
+        ]
+      ],
       "enPrompt": [
         ["I will have spoken", "I will have eaten", "I will have lived", "I will have done", "I will have seen", "I will have said", "I will have written", "I will have returned"],
         ["you will have spoken", "you will have eaten", "you will have lived", "you will have done", "you will have seen", "you will have said", "you will have written", "you will have returned"],
@@ -328,6 +396,38 @@
           "ellos/ellas/ustedes",
           "habrán",
           "habrían"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "[habr]é",
+          "[habr]ía"
+        ],
+        [
+          "",
+          "[habr]ás",
+          "[habr]ías"
+        ],
+        [
+          "",
+          "[habr]á",
+          "[habr]ía"
+        ],
+        [
+          "",
+          "[habr]emos",
+          "[habr]íamos"
+        ],
+        [
+          "",
+          "[habr]éis",
+          "[habr]íais"
+        ],
+        [
+          "",
+          "[habr]án",
+          "[habr]ían"
         ]
       ],
       "enPrompt": [
