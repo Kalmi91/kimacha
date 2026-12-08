@@ -209,6 +209,7 @@ const de: typeof en = {
     review: 'Wiederholung',
     right: 'Richtig!',
     wrong: (a: string) => `Nicht ganz. Richtige Antwort: ${a}`,
+    wrongAnswer: (a: string) => `Richtige Antwort: ${a}`,
     example: 'Beispiel',
     allDone: 'Runde fertig. Wiederholungen kommen, wenn sie fällig sind.',
     back: 'Zurück zu den Einstellungen',

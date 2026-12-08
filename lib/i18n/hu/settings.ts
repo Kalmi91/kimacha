@@ -215,6 +215,7 @@ const hu: typeof en = {
     review: 'Ismétlés',
     right: 'Helyes!',
     wrong: (a: string) => `Nem egészen. Helyes válasz: ${a}`,
+    wrongAnswer: (a: string) => `Helyes válasz: ${a}`,
     example: 'Példa',
     allDone: 'A kör véget ért. Az ismétlések esedékességkor jönnek vissza.',
     back: 'Vissza a Beállításokhoz',

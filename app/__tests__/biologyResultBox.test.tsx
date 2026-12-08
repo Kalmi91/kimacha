@@ -38,3 +38,15 @@ it('a wrong answer shows the shared Not quite result box and the right answer', 
   expect(view.getByText('Not quite')).toBeTruthy();
   expect(String(view.getByTestId('biology-verdict').props.children)).toContain(rightText);
 });
+
+it('a wrong answer says Not quite once and still shows the right answer', async () => {
+  await getDb().setOnboarding('en', 'es');
+  const view = render(<BiologyDeck />);
+  await flush();
+  const rightText = splitMeanings(first.hu)[0];
+  const wrongIdx = [0, 1, 2, 3].find((i) => !within(view.getByTestId(`biology-option-${i}`)).queryByText(rightText))!;
+  fireEvent.press(view.getByTestId(`biology-option-${wrongIdx}`));
+  await flush();
+  expect(view.queryAllByText(/Not quite/)).toHaveLength(1);
+  expect(String(view.getByTestId('biology-verdict').props.children)).toContain(rightText);
+});

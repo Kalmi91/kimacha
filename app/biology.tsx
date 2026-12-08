@@ -236,7 +236,7 @@ function BiologyDeckScreen() {
                 <AnswerFeedbackBox correct testID="biology-verdict" />
               ) : (
                 <AnswerFeedbackBox correct={false}>
-                  <Text testID="biology-verdict" style={[styles.verdict, { color: colors.text }]}>{s.biology.wrong(correctText)}</Text>
+                  <Text testID="biology-verdict" style={[styles.verdict, { color: colors.text }]}>{s.biology.wrongAnswer(correctText)}</Text>
                 </AnswerFeedbackBox>
               )}
               {step === 3 && !checked && typed.trim().length > 0 && (
