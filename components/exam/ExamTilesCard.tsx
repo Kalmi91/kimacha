@@ -13,7 +13,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { hashString, shuffleArray } from '@/lib/shuffle';
 import { useTheme } from '@/lib/ThemeContext';
-import ExamButton from './ExamButton';
+import InlineAction from '@/components/learn/InlineAction';
 
 // sentence assembly with tiles. The source-language sentence has to be built in the target
 // language; the decoy tiles come from learned words. After a correct build there is no feedback
@@ -108,9 +108,9 @@ export default function ExamTilesCard({ prompt, answerTokens, acceptTokens, sent
         )}
       </Card>
       {docked ? null : missed ? (
-        <ExamButton testID="exam-next" label={`${s.card.next} →`} onPress={() => onDone(false)} />
+        <InlineAction tone="next" testID="exam-next" onPress={() => onDone(false)} />
       ) : (
-        <ExamButton testID="exam-check" label={s.card.check} onPress={check} disabled={placed.length === 0} />
+        <InlineAction tone="check" testID="exam-check" onPress={check} disabled={placed.length === 0} />
       )}
     </ScrollView>
   );
