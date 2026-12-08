@@ -1,0 +1,3678 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`deck shell sites, brand look Biology deck done card: title, button label, one call of the handler: done 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": null,
+                    "props": {
+                      "pointerEvents": "none",
+                      "style": {
+                        "backgroundColor": "#111111",
+                        "bottom": -2,
+                        "left": 2,
+                        "position": "absolute",
+                        "right": -2,
+                        "top": 2,
+                      },
+                    },
+                    "type": "View",
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          "✕",
+                        ],
+                        "props": {
+                          "style": {
+                            "color": "#111111",
+                            "fontSize": 16,
+                            "fontWeight": "500",
+                          },
+                        },
+                        "type": "Text",
+                      },
+                    ],
+                    "props": {
+                      "accessibilityLabel": "Close",
+                      "accessibilityRole": "button",
+                      "accessibilityState": {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      },
+                      "accessibilityValue": {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      },
+                      "accessible": true,
+                      "collapsable": false,
+                      "focusable": true,
+                      "style": {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#111111",
+                        "borderStyle": "solid",
+                        "borderWidth": 2.5,
+                        "height": 34,
+                        "justifyContent": "center",
+                        "width": 34,
+                      },
+                      "testID": "biology-back",
+                    },
+                    "type": "View",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "marginBottom": 2,
+                    "marginRight": 2,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "fontSize": 22,
+                "width": 32,
+              },
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "Biología 1.1",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#111111",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "500",
+                "textAlign": "center",
+                "textTransform": "uppercase",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "borderBottomColor": "#111111",
+            "borderBottomWidth": 2.5,
+            "flexDirection": "row",
+            "marginBottom": 12,
+            "paddingBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "🎉",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 52,
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              "Round done. Reviews come back when they are due.",
+            ],
+            "props": {
+              "style": {
+                "color": "#111111",
+                "fontSize": 20,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -3,
+                    "left": 3,
+                    "position": "absolute",
+                    "right": -3,
+                    "top": 3,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      "Back to Settings",
+                    ],
+                    "props": {
+                      "style": {
+                        "color": "#111111",
+                        "fontSize": 16,
+                        "fontWeight": "500",
+                        "textTransform": "uppercase",
+                      },
+                    },
+                    "type": "Text",
+                  },
+                ],
+                "props": {
+                  "accessibilityRole": "button",
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "justifyContent": "center",
+                    "minHeight": 44,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "alignSelf": "stretch",
+                "marginBottom": 3,
+                "marginRight": 3,
+                "marginTop": 10,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flex": 1,
+            "gap": 12,
+            "justifyContent": "center",
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -2,
+                    "left": 2,
+                    "position": "absolute",
+                    "right": -2,
+                    "top": 2,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      "💬",
+                    ],
+                    "props": {
+                      "style": {
+                        "fontSize": 15,
+                      },
+                    },
+                    "type": "Text",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "height": 30,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  "testID": "feedback-fab",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 2,
+                "marginRight": 2,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderRadius": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 58,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "biology-back",
+    "feedback-fab",
+  ],
+}
+`;
+
+exports[`deck shell sites, brand look Biology deck loading, round (before and after a check): loading 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": null,
+        "props": {
+          "color": "#EC4899",
+          "size": "large",
+        },
+        "type": "ActivityIndicator",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "center",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [],
+}
+`;
+
+exports[`deck shell sites, brand look Biology deck loading, round (before and after a check): round after check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": null,
+                    "props": {
+                      "pointerEvents": "none",
+                      "style": {
+                        "backgroundColor": "#111111",
+                        "bottom": -2,
+                        "left": 2,
+                        "position": "absolute",
+                        "right": -2,
+                        "top": 2,
+                      },
+                    },
+                    "type": "View",
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          "✕",
+                        ],
+                        "props": {
+                          "style": {
+                            "color": "#111111",
+                            "fontSize": 16,
+                            "fontWeight": "500",
+                          },
+                        },
+                        "type": "Text",
+                      },
+                    ],
+                    "props": {
+                      "accessibilityLabel": "Close",
+                      "accessibilityRole": "button",
+                      "accessibilityState": {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      },
+                      "accessibilityValue": {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      },
+                      "accessible": true,
+                      "collapsable": false,
+                      "focusable": true,
+                      "style": {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#111111",
+                        "borderStyle": "solid",
+                        "borderWidth": 2.5,
+                        "height": 34,
+                        "justifyContent": "center",
+                        "width": 34,
+                      },
+                      "testID": "biology-back",
+                    },
+                    "type": "View",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "marginBottom": 2,
+                    "marginRight": 2,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "fontSize": 22,
+                "width": 32,
+              },
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "Biología 1.1",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#111111",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "500",
+                "textAlign": "center",
+                "textTransform": "uppercase",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "borderBottomColor": "#111111",
+            "borderBottomWidth": 2.5,
+            "flexDirection": "row",
+            "marginBottom": 12,
+            "paddingBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "marginBottom": 3,
+                    "marginRight": 3,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -3,
+                    "left": 3,
+                    "position": "absolute",
+                    "right": -3,
+                    "top": 3,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityRole": "button",
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "justifyContent": "center",
+                    "minHeight": 44,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  },
+                  "testID": "learn-docked-action",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 3,
+                "marginRight": 3,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "backgroundColor": "#FFFBEA",
+            "bottom": 0,
+            "left": 0,
+            "paddingBottom": 10,
+            "paddingHorizontal": 20,
+            "paddingTop": 8,
+            "position": "absolute",
+            "right": 0,
+          },
+          "testID": "learn-dock",
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -2,
+                    "left": 2,
+                    "position": "absolute",
+                    "right": -2,
+                    "top": 2,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "height": 30,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  "testID": "feedback-fab",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 2,
+                "marginRight": 2,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderRadius": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 58,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "biology-back",
+    "learn-card",
+    "biology-prompt",
+    "biology-prompt-speak",
+    "biology-prompt-speak-flash",
+    "biology-option-0",
+    "biology-option-1",
+    "biology-option-2",
+    "biology-option-3",
+    "biology-verdict",
+    "biology-example",
+    "biology-example-speak",
+    "biology-example-speak-flash",
+    "learn-dock",
+    "learn-docked-action",
+    "feedback-fab",
+  ],
+}
+`;
+
+exports[`deck shell sites, brand look Biology deck loading, round (before and after a check): round before check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": null,
+                    "props": {
+                      "pointerEvents": "none",
+                      "style": {
+                        "backgroundColor": "#111111",
+                        "bottom": -2,
+                        "left": 2,
+                        "position": "absolute",
+                        "right": -2,
+                        "top": 2,
+                      },
+                    },
+                    "type": "View",
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          "✕",
+                        ],
+                        "props": {
+                          "style": {
+                            "color": "#111111",
+                            "fontSize": 16,
+                            "fontWeight": "500",
+                          },
+                        },
+                        "type": "Text",
+                      },
+                    ],
+                    "props": {
+                      "accessibilityLabel": "Close",
+                      "accessibilityRole": "button",
+                      "accessibilityState": {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      },
+                      "accessibilityValue": {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      },
+                      "accessible": true,
+                      "collapsable": false,
+                      "focusable": true,
+                      "style": {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#111111",
+                        "borderStyle": "solid",
+                        "borderWidth": 2.5,
+                        "height": 34,
+                        "justifyContent": "center",
+                        "width": 34,
+                      },
+                      "testID": "biology-back",
+                    },
+                    "type": "View",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "marginBottom": 2,
+                    "marginRight": 2,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "fontSize": 22,
+                "width": 32,
+              },
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "Biología 1.1",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#111111",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "500",
+                "textAlign": "center",
+                "textTransform": "uppercase",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "borderBottomColor": "#111111",
+            "borderBottomWidth": 2.5,
+            "flexDirection": "row",
+            "marginBottom": 12,
+            "paddingBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "marginBottom": 3,
+                    "marginRight": 3,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -2,
+                    "left": 2,
+                    "position": "absolute",
+                    "right": -2,
+                    "top": 2,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "height": 30,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  "testID": "feedback-fab",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 2,
+                "marginRight": 2,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderRadius": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 58,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "biology-back",
+    "learn-card",
+    "biology-prompt",
+    "biology-prompt-speak",
+    "biology-prompt-speak-flash",
+    "biology-option-0",
+    "biology-option-1",
+    "biology-option-2",
+    "biology-option-3",
+    "feedback-fab",
+  ],
+}
+`;
+
+exports[`deck shell sites, brand look Mistakes deck done card: title, button label, one call of the handler: done 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": null,
+                    "props": {
+                      "pointerEvents": "none",
+                      "style": {
+                        "backgroundColor": "#111111",
+                        "bottom": -2,
+                        "left": 2,
+                        "position": "absolute",
+                        "right": -2,
+                        "top": 2,
+                      },
+                    },
+                    "type": "View",
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          "✕",
+                        ],
+                        "props": {
+                          "style": {
+                            "color": "#111111",
+                            "fontSize": 16,
+                            "fontWeight": "500",
+                          },
+                        },
+                        "type": "Text",
+                      },
+                    ],
+                    "props": {
+                      "accessibilityLabel": "Close",
+                      "accessibilityRole": "button",
+                      "accessibilityState": {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      },
+                      "accessibilityValue": {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      },
+                      "accessible": true,
+                      "collapsable": false,
+                      "focusable": true,
+                      "style": {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#111111",
+                        "borderStyle": "solid",
+                        "borderWidth": 2.5,
+                        "height": 34,
+                        "justifyContent": "center",
+                        "width": 34,
+                      },
+                      "testID": "mistakes-deck-back",
+                    },
+                    "type": "View",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "marginBottom": 2,
+                    "marginRight": 2,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "fontSize": 22,
+                "width": 32,
+              },
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "My mistakes",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#111111",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "500",
+                "textAlign": "center",
+                "textTransform": "uppercase",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "borderBottomColor": "#111111",
+            "borderBottomWidth": 2.5,
+            "flexDirection": "row",
+            "marginBottom": 12,
+            "paddingBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "🎉",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 52,
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              "All done for now",
+            ],
+            "props": {
+              "style": {
+                "color": "#111111",
+                "fontSize": 20,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -3,
+                    "left": 3,
+                    "position": "absolute",
+                    "right": -3,
+                    "top": 3,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      "My mistakes",
+                    ],
+                    "props": {
+                      "style": {
+                        "color": "#111111",
+                        "fontSize": 16,
+                        "fontWeight": "500",
+                        "textTransform": "uppercase",
+                      },
+                    },
+                    "type": "Text",
+                  },
+                ],
+                "props": {
+                  "accessibilityRole": "button",
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "justifyContent": "center",
+                    "minHeight": 44,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "alignSelf": "stretch",
+                "marginBottom": 3,
+                "marginRight": 3,
+                "marginTop": 10,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flex": 1,
+            "gap": 12,
+            "justifyContent": "center",
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -2,
+                    "left": 2,
+                    "position": "absolute",
+                    "right": -2,
+                    "top": 2,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      "💬",
+                    ],
+                    "props": {
+                      "style": {
+                        "fontSize": 15,
+                      },
+                    },
+                    "type": "Text",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "height": 30,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  "testID": "feedback-fab",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 2,
+                "marginRight": 2,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderRadius": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 58,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "mistakes-deck-back",
+    "feedback-fab",
+  ],
+}
+`;
+
+exports[`deck shell sites, brand look Mistakes deck loading, round (before and after a check): loading 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": null,
+        "props": {
+          "color": "#EC4899",
+          "size": "large",
+        },
+        "type": "ActivityIndicator",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "center",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [],
+}
+`;
+
+exports[`deck shell sites, brand look Mistakes deck loading, round (before and after a check): round after check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": null,
+                    "props": {
+                      "pointerEvents": "none",
+                      "style": {
+                        "backgroundColor": "#111111",
+                        "bottom": -2,
+                        "left": 2,
+                        "position": "absolute",
+                        "right": -2,
+                        "top": 2,
+                      },
+                    },
+                    "type": "View",
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          "✕",
+                        ],
+                        "props": {
+                          "style": {
+                            "color": "#111111",
+                            "fontSize": 16,
+                            "fontWeight": "500",
+                          },
+                        },
+                        "type": "Text",
+                      },
+                    ],
+                    "props": {
+                      "accessibilityLabel": "Close",
+                      "accessibilityRole": "button",
+                      "accessibilityState": {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      },
+                      "accessibilityValue": {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      },
+                      "accessible": true,
+                      "collapsable": false,
+                      "focusable": true,
+                      "style": {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#111111",
+                        "borderStyle": "solid",
+                        "borderWidth": 2.5,
+                        "height": 34,
+                        "justifyContent": "center",
+                        "width": 34,
+                      },
+                      "testID": "mistakes-deck-back",
+                    },
+                    "type": "View",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "marginBottom": 2,
+                    "marginRight": 2,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "fontSize": 22,
+                "width": 32,
+              },
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "My mistakes",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#111111",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "500",
+                "textAlign": "center",
+                "textTransform": "uppercase",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "borderBottomColor": "#111111",
+            "borderBottomWidth": 2.5,
+            "flexDirection": "row",
+            "marginBottom": 12,
+            "paddingBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "marginBottom": 3,
+                    "marginRight": 3,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -3,
+                    "left": 3,
+                    "position": "absolute",
+                    "right": -3,
+                    "top": 3,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityRole": "button",
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "justifyContent": "center",
+                    "minHeight": 44,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  },
+                  "testID": "learn-docked-action",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 3,
+                "marginRight": 3,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "backgroundColor": "#FFFBEA",
+            "bottom": 0,
+            "left": 0,
+            "paddingBottom": 10,
+            "paddingHorizontal": 20,
+            "paddingTop": 8,
+            "position": "absolute",
+            "right": 0,
+          },
+          "testID": "learn-dock",
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -2,
+                    "left": 2,
+                    "position": "absolute",
+                    "right": -2,
+                    "top": 2,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "height": 30,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  "testID": "feedback-fab",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 2,
+                "marginRight": 2,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderRadius": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 58,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "mistakes-deck-back",
+    "learn-card",
+    "mistake-answer-speak",
+    "mistake-answer-speak-flash",
+    "mistakes-grade-again",
+    "mistakes-grade-good",
+    "learn-dock",
+    "learn-docked-action",
+    "feedback-fab",
+  ],
+}
+`;
+
+exports[`deck shell sites, brand look Mistakes deck loading, round (before and after a check): round before check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": null,
+                    "props": {
+                      "pointerEvents": "none",
+                      "style": {
+                        "backgroundColor": "#111111",
+                        "bottom": -2,
+                        "left": 2,
+                        "position": "absolute",
+                        "right": -2,
+                        "top": 2,
+                      },
+                    },
+                    "type": "View",
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          "✕",
+                        ],
+                        "props": {
+                          "style": {
+                            "color": "#111111",
+                            "fontSize": 16,
+                            "fontWeight": "500",
+                          },
+                        },
+                        "type": "Text",
+                      },
+                    ],
+                    "props": {
+                      "accessibilityLabel": "Close",
+                      "accessibilityRole": "button",
+                      "accessibilityState": {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      },
+                      "accessibilityValue": {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      },
+                      "accessible": true,
+                      "collapsable": false,
+                      "focusable": true,
+                      "style": {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#111111",
+                        "borderStyle": "solid",
+                        "borderWidth": 2.5,
+                        "height": 34,
+                        "justifyContent": "center",
+                        "width": 34,
+                      },
+                      "testID": "mistakes-deck-back",
+                    },
+                    "type": "View",
+                  },
+                ],
+                "props": {
+                  "style": {
+                    "marginBottom": 2,
+                    "marginRight": 2,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "fontSize": 22,
+                "width": 32,
+              },
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "My mistakes",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#111111",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "500",
+                "textAlign": "center",
+                "textTransform": "uppercase",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "borderBottomColor": "#111111",
+            "borderBottomWidth": 2.5,
+            "flexDirection": "row",
+            "marginBottom": 12,
+            "paddingBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "marginBottom": 3,
+                    "marginRight": 3,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -3,
+                    "left": 3,
+                    "position": "absolute",
+                    "right": -3,
+                    "top": 3,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityRole": "button",
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#111111",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "justifyContent": "center",
+                    "minHeight": 44,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  },
+                  "testID": "learn-docked-action",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 3,
+                "marginRight": 3,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "backgroundColor": "#FFFBEA",
+            "bottom": 0,
+            "left": 0,
+            "paddingBottom": 10,
+            "paddingHorizontal": 20,
+            "paddingTop": 8,
+            "position": "absolute",
+            "right": 0,
+          },
+          "testID": "learn-dock",
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": null,
+                "props": {
+                  "pointerEvents": "none",
+                  "style": {
+                    "backgroundColor": "#111111",
+                    "bottom": -2,
+                    "left": 2,
+                    "position": "absolute",
+                    "right": -2,
+                    "top": 2,
+                  },
+                },
+                "type": "View",
+              },
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#EC4899",
+                    "borderColor": "#111111",
+                    "borderStyle": "solid",
+                    "borderWidth": 2.5,
+                    "height": 30,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  "testID": "feedback-fab",
+                },
+                "type": "View",
+              },
+            ],
+            "props": {
+              "style": {
+                "marginBottom": 2,
+                "marginRight": 2,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderRadius": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 58,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "mistakes-deck-back",
+    "learn-card",
+    "learn-dock",
+    "learn-docked-action",
+    "feedback-fab",
+  ],
+}
+`;
+
+exports[`deck shell sites, classic look Biology deck done card: title, button label, one call of the handler: done 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  "✕",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#1E293B",
+                    "fontSize": 22,
+                    "width": 32,
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityLabel": "Close",
+              "accessibilityRole": "button",
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "hitSlop": 12,
+              "testID": "biology-back",
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "Biología 1.1",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#1E293B",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "marginBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "🎉",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 52,
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              "Round done. Reviews come back when they are due.",
+            ],
+            "props": {
+              "style": {
+                "color": "#1E293B",
+                "fontSize": 20,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  "Back to Settings",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16,
+                    "fontWeight": "700",
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "style": {
+                "alignItems": "center",
+                "alignSelf": "stretch",
+                "backgroundColor": "#2563EB",
+                "borderRadius": 26,
+                "marginTop": 10,
+                "paddingVertical": 14,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flex": 1,
+            "gap": 12,
+            "justifyContent": "center",
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "💬",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 15,
+              },
+            },
+            "type": "Text",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#2563EB",
+            "borderRadius": 15,
+            "height": 30,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 56,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "biology-back",
+  ],
+}
+`;
+
+exports[`deck shell sites, classic look Biology deck loading, round (before and after a check): loading 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": null,
+        "props": {
+          "color": "#EC4899",
+          "size": "large",
+        },
+        "type": "ActivityIndicator",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "center",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [],
+}
+`;
+
+exports[`deck shell sites, classic look Biology deck loading, round (before and after a check): round after check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  "✕",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#1E293B",
+                    "fontSize": 22,
+                    "width": 32,
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityLabel": "Close",
+              "accessibilityRole": "button",
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "hitSlop": 12,
+              "testID": "biology-back",
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "Biología 1.1",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#1E293B",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "marginBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderRadius": 20,
+                    "elevation": 4,
+                    "justifyContent": "flex-start",
+                    "minHeight": 0,
+                    "padding": 32,
+                    "paddingBottom": 20,
+                    "paddingTop": 18,
+                    "shadowColor": "#000",
+                    "shadowOffset": {
+                      "height": 4,
+                      "width": 0,
+                    },
+                    "shadowOpacity": 0.1,
+                    "shadowRadius": 12,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "color": "#fff",
+                    "fontSize": 18,
+                    "fontWeight": "700",
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "style": {
+                "alignItems": "center",
+                "alignSelf": "stretch",
+                "backgroundColor": "#178640",
+                "borderRadius": 14,
+                "justifyContent": "center",
+                "minHeight": 44,
+                "paddingHorizontal": 16,
+                "paddingVertical": 12,
+                "width": "100%",
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "bottom": 0,
+            "left": 0,
+            "paddingBottom": 10,
+            "paddingHorizontal": 20,
+            "paddingTop": 8,
+            "position": "absolute",
+            "right": 0,
+          },
+          "testID": "learn-dock",
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "💬",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 15,
+              },
+            },
+            "type": "Text",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#2563EB",
+            "borderRadius": 15,
+            "height": 30,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 56,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "biology-back",
+    "biology-prompt",
+    "biology-prompt-speak",
+    "biology-prompt-speak-flash",
+    "biology-option-0",
+    "biology-option-1",
+    "biology-option-2",
+    "biology-option-3",
+    "biology-verdict",
+    "biology-example",
+    "biology-example-speak",
+    "biology-example-speak-flash",
+    "learn-dock",
+  ],
+}
+`;
+
+exports[`deck shell sites, classic look Biology deck loading, round (before and after a check): round before check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  "✕",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#1E293B",
+                    "fontSize": 22,
+                    "width": 32,
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityLabel": "Close",
+              "accessibilityRole": "button",
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "hitSlop": 12,
+              "testID": "biology-back",
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "Biología 1.1",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#1E293B",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "marginBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderRadius": 20,
+                    "elevation": 4,
+                    "justifyContent": "flex-start",
+                    "minHeight": 0,
+                    "padding": 32,
+                    "paddingBottom": 20,
+                    "paddingTop": 18,
+                    "shadowColor": "#000",
+                    "shadowOffset": {
+                      "height": 4,
+                      "width": 0,
+                    },
+                    "shadowOpacity": 0.1,
+                    "shadowRadius": 12,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "💬",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 15,
+              },
+            },
+            "type": "Text",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#2563EB",
+            "borderRadius": 15,
+            "height": 30,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 56,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "biology-back",
+    "biology-prompt",
+    "biology-prompt-speak",
+    "biology-prompt-speak-flash",
+    "biology-option-0",
+    "biology-option-1",
+    "biology-option-2",
+    "biology-option-3",
+  ],
+}
+`;
+
+exports[`deck shell sites, classic look Mistakes deck done card: title, button label, one call of the handler: done 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  "✕",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#1E293B",
+                    "fontSize": 22,
+                    "width": 32,
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityLabel": "Close",
+              "accessibilityRole": "button",
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "hitSlop": 12,
+              "testID": "mistakes-deck-back",
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "My mistakes",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#1E293B",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "marginBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "🎉",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 52,
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              "All done for now",
+            ],
+            "props": {
+              "style": {
+                "color": "#1E293B",
+                "fontSize": 20,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  "My mistakes",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16,
+                    "fontWeight": "700",
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "style": {
+                "alignItems": "center",
+                "alignSelf": "stretch",
+                "backgroundColor": "#2563EB",
+                "borderRadius": 26,
+                "marginTop": 10,
+                "paddingVertical": 14,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flex": 1,
+            "gap": 12,
+            "justifyContent": "center",
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "💬",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 15,
+              },
+            },
+            "type": "Text",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#2563EB",
+            "borderRadius": 15,
+            "height": 30,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 56,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "mistakes-deck-back",
+  ],
+}
+`;
+
+exports[`deck shell sites, classic look Mistakes deck loading, round (before and after a check): loading 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": null,
+        "props": {
+          "color": "#EC4899",
+          "size": "large",
+        },
+        "type": "ActivityIndicator",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFBEA",
+        "flex": 1,
+        "justifyContent": "center",
+        "padding": 20,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [],
+}
+`;
+
+exports[`deck shell sites, classic look Mistakes deck loading, round (before and after a check): round after check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  "✕",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#1E293B",
+                    "fontSize": 22,
+                    "width": 32,
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityLabel": "Close",
+              "accessibilityRole": "button",
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "hitSlop": 12,
+              "testID": "mistakes-deck-back",
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "My mistakes",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#1E293B",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "marginBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderRadius": 20,
+                    "elevation": 4,
+                    "justifyContent": "flex-start",
+                    "minHeight": 0,
+                    "padding": 32,
+                    "paddingBottom": 20,
+                    "paddingTop": 18,
+                    "shadowColor": "#000",
+                    "shadowOffset": {
+                      "height": 4,
+                      "width": 0,
+                    },
+                    "shadowOpacity": 0.1,
+                    "shadowRadius": 12,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "color": "#fff",
+                    "fontSize": 18,
+                    "fontWeight": "700",
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "style": {
+                "alignItems": "center",
+                "alignSelf": "stretch",
+                "backgroundColor": "#178640",
+                "borderRadius": 14,
+                "justifyContent": "center",
+                "minHeight": 44,
+                "paddingHorizontal": 16,
+                "paddingVertical": 12,
+                "width": "100%",
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "bottom": 0,
+            "left": 0,
+            "paddingBottom": 10,
+            "paddingHorizontal": 20,
+            "paddingTop": 8,
+            "position": "absolute",
+            "right": 0,
+          },
+          "testID": "learn-dock",
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "💬",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 15,
+              },
+            },
+            "type": "Text",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#2563EB",
+            "borderRadius": 15,
+            "height": 30,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 56,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "mistakes-deck-back",
+    "mistake-answer-speak",
+    "mistake-answer-speak-flash",
+    "learn-dock",
+  ],
+}
+`;
+
+exports[`deck shell sites, classic look Mistakes deck loading, round (before and after a check): round before check 1`] = `
+{
+  "frame": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  "✕",
+                ],
+                "props": {
+                  "style": {
+                    "color": "#1E293B",
+                    "fontSize": 22,
+                    "width": 32,
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityLabel": "Close",
+              "accessibilityRole": "button",
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "hitSlop": 12,
+              "testID": "mistakes-deck-back",
+            },
+            "type": "View",
+          },
+          {
+            "children": [
+              "My mistakes",
+            ],
+            "props": {
+              "numberOfLines": 1,
+              "style": {
+                "color": "#1E293B",
+                "flex": 1,
+                "fontSize": 17,
+                "fontWeight": "700",
+                "textAlign": "center",
+              },
+            },
+            "type": "Text",
+          },
+          {
+            "children": null,
+            "props": {
+              "style": {
+                "width": 66,
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "marginBottom": 12,
+          },
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "accessibilityState": {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  },
+                  "accessibilityValue": {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  },
+                  "accessible": true,
+                  "collapsable": false,
+                  "focusable": true,
+                  "style": {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderRadius": 20,
+                    "elevation": 4,
+                    "justifyContent": "flex-start",
+                    "minHeight": 0,
+                    "padding": 32,
+                    "paddingBottom": 20,
+                    "paddingTop": 18,
+                    "shadowColor": "#000",
+                    "shadowOffset": {
+                      "height": 4,
+                      "width": 0,
+                    },
+                    "shadowOpacity": 0.1,
+                    "shadowRadius": 12,
+                  },
+                },
+                "type": "View",
+              },
+            ],
+            "props": {},
+            "type": "View",
+          },
+        ],
+        "props": {
+          "contentContainerStyle": {
+            "flexGrow": 1,
+            "justifyContent": "flex-start",
+            "paddingBottom": 92,
+            "paddingTop": 8,
+          },
+          "keyboardDismissMode": "on-drag",
+          "keyboardShouldPersistTaps": "handled",
+          "style": {
+            "flex": 1,
+            "width": "100%",
+          },
+        },
+        "type": "RCTScrollView",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": "...",
+                "props": {
+                  "style": {
+                    "color": "#fff",
+                    "fontSize": 18,
+                    "fontWeight": "700",
+                  },
+                },
+                "type": "Text",
+              },
+            ],
+            "props": {
+              "accessibilityState": {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              },
+              "accessibilityValue": {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              },
+              "accessible": true,
+              "collapsable": false,
+              "focusable": true,
+              "style": {
+                "alignItems": "center",
+                "alignSelf": "stretch",
+                "backgroundColor": "#257DA4",
+                "borderRadius": 14,
+                "justifyContent": "center",
+                "minHeight": 44,
+                "paddingHorizontal": 16,
+                "paddingVertical": 12,
+                "width": "100%",
+              },
+            },
+            "type": "View",
+          },
+        ],
+        "props": {
+          "style": {
+            "backgroundColor": "#F8FAFC",
+            "bottom": 0,
+            "left": 0,
+            "paddingBottom": 10,
+            "paddingHorizontal": 20,
+            "paddingTop": 8,
+            "position": "absolute",
+            "right": 0,
+          },
+          "testID": "learn-dock",
+        },
+        "type": "View",
+      },
+      {
+        "children": [
+          {
+            "children": [
+              "💬",
+            ],
+            "props": {
+              "style": {
+                "fontSize": 15,
+              },
+            },
+            "type": "Text",
+          },
+        ],
+        "props": {
+          "accessibilityLabel": "Feedback",
+          "accessibilityRole": "button",
+          "accessibilityState": {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          },
+          "accessibilityValue": {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          },
+          "accessible": true,
+          "collapsable": false,
+          "focusable": true,
+          "hitSlop": 4,
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#2563EB",
+            "borderRadius": 15,
+            "height": 30,
+            "justifyContent": "center",
+            "position": "absolute",
+            "right": 8,
+            "top": 8,
+            "width": 56,
+            "zIndex": 100,
+          },
+        },
+        "type": "View",
+      },
+    ],
+    "props": {
+      "style": {
+        "backgroundColor": "#F8FAFC",
+        "flex": 1,
+        "justifyContent": "flex-start",
+        "padding": 20,
+        "paddingBottom": 0,
+      },
+    },
+    "type": "View",
+  },
+  "ids": [
+    "mistakes-deck-back",
+    "learn-dock",
+  ],
+}
+`;
