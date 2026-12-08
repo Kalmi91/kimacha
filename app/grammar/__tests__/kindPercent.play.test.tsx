@@ -24,6 +24,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database.web';
 import { hashString, shuffleNoFixedPoints } from '@/lib/shuffle';
+import { buildGrammarRound } from '@/lib/games/grammarChoice';
+import { getGrammarTopic, isFormItem } from '@/lib/games/content';
 import { GRAMMAR_PROGRESS_KEY, lessonKinds } from '@/lib/grammar/syllabus';
 import GrammarLessonScreen from '../[topic]';
 import { makeFlush } from '@/test-utils/flush';
@@ -36,8 +38,12 @@ const flush = makeFlush(3);
 // +1: the unmatched extra on the right (taken from the lesson's other match item).
 const RIGHT_ORDER = shuffleNoFixedPoints(7, hashString('se-match-01'));
 
-// ser-estar's 12 form items minus the 2 vosotros ones (se-form-09/10), in authored order, buildGrammarRound does not shuffle form items.
-const FORM_ANSWERS = ['soy', 'estoy', 'eres', 'estás', 'es', 'está', 'somos', 'estamos', 'son', 'están'];
+// ser-estar's form items (the vosotros ones drop out): a round of 10. buildGrammarRound mixes the form block with the
+// round seed (GrammarDrill: hashString(`${topic}:${Date.now()}`)), so the clock is fixed where the answers matter.
+const NOW = 1700000000000;
+const FORM_ANSWERS = buildGrammarRound(getGrammarTopic('es', 'ser-estar')!, hashString(`ser-estar:${NOW}`))
+  .filter((r) => isFormItem(r.item as never))
+  .map((r) => (r.item as { answer: string }).answer);
 
 const KIND_COUNT = lessonKinds('es', 'ser-estar').length;
 
@@ -118,6 +124,12 @@ describe('grammar lesson screen: lesson % = average of ALL kinds', () => {
 
 describe('grammar lesson screen: a half-done round is saved and resumed', () => {
   beforeEach(clearProgress);
+  beforeEach(() => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW);
+  });
+  afterEach(() => {
+    (Date.now as jest.Mock).mockRestore();
+  });
 
   it('shows "3/10 · 20%" for 2 right of 3 answered, resumes at item 4, and a weaker restart does not lower the best', async () => {
     render(<GrammarLessonScreen />);

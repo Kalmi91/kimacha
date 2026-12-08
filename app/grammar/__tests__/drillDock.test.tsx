@@ -27,6 +27,9 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { getDb } from '@/lib/database.web';
 import { GRAMMAR_PROGRESS_KEY } from '@/lib/grammar/syllabus';
+import { buildGrammarRound } from '@/lib/games/grammarChoice';
+import { getGrammarTopic, isFormItem } from '@/lib/games/content';
+import { hashString } from '@/lib/shuffle';
 import { speechLang } from '@/lib/languages';
 import { speak } from '@/lib/speech';
 import GrammarLessonScreen from '../[topic]';
@@ -108,28 +111,42 @@ describe('grammar drill: the Check button docks above the keyboard', () => {
 // User feedback: "pronounce the words here too": the conjugation drill pronounces
 // the correct form after Check the same way as the word card (after a right and a wrong answer too), and the same 🔊 button can say it again.
 describe('grammar drill: the correct conjugated form is spoken', () => {
-  beforeEach(() => (speak as jest.Mock).mockClear());
+  // the form block is mixed with the round seed (GrammarDrill: hashString(`${topic}:${Date.now()}`)):
+  // the clock is fixed, and FIRST is the answer of the round's first form item.
+  const NOW = 1700000000000;
+  const FIRST = (
+    buildGrammarRound(getGrammarTopic('es', 'ser-estar')!, hashString(`ser-estar:${NOW}`)).find((r) =>
+      isFormItem(r.item as never)
+    )!.item as { answer: string }
+  ).answer;
+  beforeEach(() => {
+    (speak as jest.Mock).mockClear();
+    jest.spyOn(Date, 'now').mockReturnValue(NOW);
+  });
+  afterEach(() => {
+    (Date.now as jest.Mock).mockRestore();
+  });
 
-  it('after a wrong answer the correct form (soy) is spoken, the 🔊 button speaks it again', async () => {
+  it('after a wrong answer the correct form is spoken, the 🔊 button speaks it again', async () => {
     await openKind('ser-estar', 'form');
     expect(speak).not.toHaveBeenCalled(); // does not reveal the answer before Check
 
     fireEvent.changeText(screen.getByTestId('formInput'), 'xxx');
     fireEvent.press(screen.getByTestId('formCheck'));
     await flush(1);
-    expect(speak).toHaveBeenCalledWith('soy', speechLang('es'));
+    expect(speak).toHaveBeenCalledWith(FIRST, speechLang('es'));
 
     (speak as jest.Mock).mockClear();
     fireEvent.press(screen.getByTestId('form-speak'));
-    expect(speak).toHaveBeenCalledWith('soy', speechLang('es'));
+    expect(speak).toHaveBeenCalledWith(FIRST, speechLang('es'));
   });
 
   it('it is spoken after a correct answer too', async () => {
     await openKind('ser-estar', 'form');
-    fireEvent.changeText(screen.getByTestId('formInput'), 'soy');
+    fireEvent.changeText(screen.getByTestId('formInput'), FIRST);
     fireEvent.press(screen.getByTestId('formCheck'));
     await flush(1);
-    expect(speak).toHaveBeenCalledWith('soy', speechLang('es'));
+    expect(speak).toHaveBeenCalledWith(FIRST, speechLang('es'));
   });
 });
 

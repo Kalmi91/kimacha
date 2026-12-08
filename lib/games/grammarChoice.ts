@@ -161,10 +161,8 @@ export function buildGrammarRound(topic: GrammarTopicData, seed: number): Gramma
   const authoredFormItems: GrammarMatchFormRoundItem[] = allItems
     .filter((item): item is FormItem => isFormItem(item))
     .map((item) => ({ item }));
-  // opt-in per lesson (`shuffleForms`): only the order INSIDE the form block changes, seeded from the round seed
-  const formItems = topic.shuffleForms
-    ? shuffleArray(authoredFormItems, hashString(`${topic.topic}:form:${seed}`))
-    : authoredFormItems;
+  // every lesson: only the order INSIDE the form block changes, seeded from the round seed
+  const formItems = shuffleArray(authoredFormItems, hashString(`${topic.topic}:form:${seed}`));
   // the `why` items also go at the END of the round, in authored order,
   // following the pattern of match/form.
   const whyItems: GrammarWhyRoundItem[] = allItems
