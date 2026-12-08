@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, CloseButton, ActionButton } from '@/components/grammar/Themed';
+import { ActionButton } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -29,10 +29,9 @@ import CardShell from '@/components/learn/CardShell';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
-import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import type { Level } from '@/data/words';
 
 // the PCIC card surface (CardShell,
@@ -128,13 +127,7 @@ export default function MistakesDeckScreen() {
   }
 
   const header = (
-    <View style={[styles.header, brutalHeaderRowStyle(g)]}>
-      <CloseButton testID="mistakes-deck-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
-      <TitleText variant="title" style={[styles.title, { color: colors.text }]} numberOfLines={1}>
-        {s.mistakes.title}
-      </TitleText>
-      <View style={styles.backSpacer} />
-    </View>
+    <ScreenHeader testID="mistakes-deck-back" onBack={() => router.back()} title={s.mistakes.title} titleVariant="title" titleLines={1} kind="close" family="compact" />
   );
 
   if (complete || !currentCard) {
@@ -274,13 +267,9 @@ export default function MistakesDeckScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, justifyContent: 'flex-start' },
   centered: { justifyContent: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  back: { fontSize: 22, width: 32 },
-  backSpacer: { width: FEEDBACK_CORNER_CLEAR },
   brutalGrade: { flex: 1 },
   brutalGradeBox: { paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
   brutalDone: { alignSelf: 'stretch', marginTop: 10 },
-  title: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '700' },
   cardScroll: { flex: 1, width: '100%' },
   cardScrollContent: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: 8 },
   promptBig: { fontSize: 26, fontWeight: '700', textAlign: 'center', marginBottom: 6 },

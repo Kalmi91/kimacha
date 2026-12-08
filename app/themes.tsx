@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, BackButton } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 
 import { BrutalBox } from '@/components/grammar/Brutal';
@@ -10,7 +9,7 @@ import { SkinBackdrop } from '@/components/skins/Slots';
 import ThemeSwatch from '@/components/skins/ThemeSwatch';
 import { PALETTE_FILLS, type FillPaletteId } from '@/constants/GrammarPalettes';
 import { SKIN_GROUPS, SKINS, type SkinId } from '@/constants/Skins';
-import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
@@ -84,11 +83,7 @@ export default function ThemesScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: g.bg }]}>
       <SkinBackdrop />
-      <View style={[styles.headerRow, brutalHeaderRowStyle(g)]}>
-        <BackButton testID="themes-back" onPress={() => router.back()} wrapStyle={styles.exitBtn} pressStyle={styles.exitBtn} arrowStyle={[styles.exitIcon, { color: g.ink }]} />
-        <TitleText style={[styles.title, { color: g.ink }]}>{s.settings.themes.title}</TitleText>
-        <View style={styles.exitBtn} />
-      </View>
+      <ScreenHeader testID="themes-back" onBack={() => router.back()} title={s.settings.themes.title} iconColor={g.ink} titleColor={g.ink} />
 
       <ScrollView contentContainerStyle={styles.container}>
         <MixEntry active={chosen === 'mix'} onPress={() => router.push('/theme-mix')} />
@@ -169,10 +164,6 @@ export default function ThemesScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', padding: 20, paddingBottom: 0 },
-  exitBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  exitIcon: { fontSize: 26, fontWeight: '700' },
-  title: { flex: 1, fontSize: 22, fontWeight: '700', textAlign: 'center' },
   container: { padding: 20, paddingBottom: 48 },
   mixOuter: { marginBottom: 16 },
   mixBox: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, paddingHorizontal: 16 },

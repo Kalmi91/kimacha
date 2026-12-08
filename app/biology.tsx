@@ -2,12 +2,11 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { Text } from '@/components/KText';
-import { TitleText, CloseButton, ActionButton } from '@/components/grammar/Themed';
+import { ActionButton } from '@/components/grammar/Themed';
 
 import Colors from '@/constants/Colors';
 import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
-import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
@@ -26,10 +25,9 @@ import CardShell from '@/components/learn/CardShell';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import OptionTile from '@/components/OptionTile';
-import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import type { Level } from '@/data/words';
 import { buildRound, answerHead } from '@/lib/biology/ladder';
 import { correctAnswerText, matchHungarian, matchSpanish } from '@/lib/biology/match';
@@ -55,7 +53,6 @@ function loadWords(): BioWord[] {
 function BiologyDeckScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const diff = useDiffStyles();
   const s = t();
   const router = useRouter();
@@ -144,13 +141,7 @@ function BiologyDeckScreen() {
   }
 
   const header = (
-    <View style={[styles.header, brutalHeaderRowStyle(g)]}>
-      <CloseButton testID="biology-back" onPress={() => router.back()} wrapStyle={styles.back} arrowStyle={[styles.back, { color: colors.text }]} />
-      <TitleText variant="title" style={[styles.title, { color: colors.text }]} numberOfLines={1}>
-        {s.biology.title}
-      </TitleText>
-      <View style={styles.backSpacer} />
-    </View>
+    <ScreenHeader testID="biology-back" onBack={() => router.back()} title={s.biology.title} titleVariant="title" titleLines={1} kind="close" family="compact" />
   );
 
   if (!head || !word) {
@@ -279,10 +270,6 @@ function BiologyDeckScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, justifyContent: 'flex-start' },
   centered: { justifyContent: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  back: { fontSize: 22, width: 32 },
-  backSpacer: { width: FEEDBACK_CORNER_CLEAR },
-  title: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '700' },
   cardScroll: { flex: 1, width: '100%' },
   cardScrollContent: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: 8 },
   promptBig: { flexShrink: 1, fontSize: 26, fontWeight: '700', textAlign: 'center', marginBottom: 6 },
