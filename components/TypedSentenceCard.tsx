@@ -224,6 +224,8 @@ export default function TypedSentenceCard({
             target={lang ?? ''}
             cardKey={`${sourceSentence}|${targetSentence}`}
             style={[
+              // main's field look: a centred 18 px line scrolled the start of a long answer out of view.
+              { fontSize: 16, textAlign: 'left', paddingHorizontal: 12, paddingVertical: 10 },
               { borderColor: result === 'correct' ? colors.successFill : result === 'wrong' ? colors.danger : colors.tabIconDefault },
               g.brutal && result && { borderColor: result === 'correct' ? colors.successFill : colors.danger },
               // FB540: a right sentence turns the field green (dark text on the fill, as on the result badge).
