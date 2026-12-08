@@ -20,12 +20,18 @@ export interface SubjectContext {
   learnedLang: string;
   /** The lesson's body (its verb tables). */
   body?: readonly LessonBlock[];
+  /** The lesson's topic id (imperative and impersonal lessons take no written subject). */
+  topic?: string;
 }
 
 /** Where the gap stands: the text before it, and the infinitive its item names (if any). */
 export interface GapInfo {
   before: string;
   infinitive?: string | null;
+  /** The text inside the hint parentheses right after the gap, e.g. eber, ¡tú!. */
+  hint?: string | null;
+  /** The text after the gap (up to the next gap). */
+  after?: string;
 }
 
 /** The closed list of words directly after which a subject can still stand (besides sentence start and a comma). */
@@ -63,6 +69,11 @@ export function gapHasSubjectRoom(before: string): boolean {
   if (t.endsWith(',')) return true;
   const last = plain(t.split(/\s+/).pop() ?? '');
   return SUBJECT_ROOM_WORDS.includes(last);
+}
+
+/** The hint right after an open cloze gap: the text inside its parentheses (null when there is none). */
+export function clozeHint(textAfterGap: string): string | null {
+  return /^\s*\(([^)]*)\)/.exec(textAfterGap)?.[1] ?? null;
 }
 
 /** The infinitive an open cloze gap names: `___ (comer)`, `___ (comer, yo)`; the first word of the hint right after the gap. */
@@ -113,11 +124,36 @@ function conjugatePersons(infinitive: string, form: string): Set<SubjectPerson> 
   return out;
 }
 
+// R1/R4: lessons and verbs that take no written subject (commands, `haber`, weather verbs). Closed lists.
+const NO_SUBJECT_TOPICS: readonly string[] = ['imperativo', 'haber-impersonal'];
+const NO_SUBJECT_INFINITIVES: readonly string[] = ['haber', 'llover', 'nevar', 'granizar', 'tronar', 'amanecer', 'anochecer'];
+// R5: `hacer` before one of these is weather (hace sol), not a verb with a subject. Closed list.
+export const WEATHER_WORDS: readonly string[] = ['sol', 'calor', 'frio', 'viento', 'fresco', 'tiempo'];
+const WEATHER_SKIP: readonly string[] = ['el', 'la', 'un', 'una', 'mucho', 'mucha', 'muy', 'buen', 'mal'];
+
+function weatherFollows(after: string | undefined): boolean {
+  const words = plain((after ?? '').replace(/^\s*\([^)]*\)/, '')).split(/[^a-zñ]+/).filter(Boolean);
+  const next = words.find((w) => !WEATHER_SKIP.includes(w));
+  return next !== undefined && WEATHER_WORDS.includes(next);
+}
+
+/** R3: the persons a hint such as `(vivir, yo)` names (empty when it names none). */
+function hintPersons(hint: string | null | undefined): SubjectPerson[] {
+  const out: SubjectPerson[] = [];
+  for (const raw of (hint ?? '').split(/[\s,]+/)) {
+    const tok = raw.replace(/[^a-záéíóúñ]/gi, '').toLowerCase();
+    const p = LABEL_PERSON_ACCENTED[tok] ?? LABEL_PERSON[tok];
+    if (p) out.push(p);
+  }
+  return out;
+}
+
 /** The persons of `form` from data (see the file header); empty when the data does not know. */
 export function personsOfForm(form: string, gap: GapInfo, body: readonly LessonBlock[] | undefined): SubjectPerson[] {
   if (/[/()]/.test(form)) return [];
-  if (gap.infinitive) return [...conjugatePersons(gap.infinitive.toLowerCase(), form)];
-  return body ? [...tablePersons(body, form)] : [];
+  const found = gap.infinitive ? [...conjugatePersons(gap.infinitive.toLowerCase(), form)] : body ? [...tablePersons(body, form)] : [];
+  const named = hintPersons(gap.hint);
+  return named.length > 0 ? found.filter((p) => named.includes(p)) : found;
 }
 
 export function pronounsOf(persons: readonly SubjectPerson[]): string[] {
@@ -128,6 +164,11 @@ export function pronounsOf(persons: readonly SubjectPerson[]): string[] {
 export function writtenSubjectRight(typed: string, forms: readonly string[], gap: GapInfo, subject: SubjectContext | undefined, strictAccents: boolean): boolean {
   if (!subject || subject.learnedLang !== 'es') return false;
   if (typed.trim().split(/\s+/).length < 2) return false;
+  if (NO_SUBJECT_TOPICS.some((x) => subject.topic?.startsWith(x))) return false;
+  if (/[¡!]/.test(gap.hint ?? '')) return false;
+  const inf = gap.infinitive?.toLowerCase();
+  if (inf && NO_SUBJECT_INFINITIVES.includes(inf)) return false;
+  if (inf === 'hacer' && weatherFollows(gap.after)) return false;
   if (!gapHasSubjectRoom(gap.before)) return false;
   return forms.some((form) =>
     pronounsOf(personsOfForm(form, gap, subject.body)).some((p) => strictAnswerMatch(typed, `${p} ${form}`, { strictAccents })),

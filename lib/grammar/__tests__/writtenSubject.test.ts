@@ -217,19 +217,24 @@ describe('written-out subject: every Spanish lesson (zero false accepts)', () =>
     for (const file of lessons) {
       const lesson = JSON.parse(fs.readFileSync(path.join(DIR, file), 'utf8'));
       const body: LessonBlock[] = lesson.body;
-      const subject = { learnedLang: 'es', body };
-      const check = (gradeWith: (typed: string, on: boolean) => boolean, form: string, hasRoom: boolean, inf: string | null) => {
+      const subject = { learnedLang: 'es', body, topic: lesson.topic as string };
+      const topicBanned = /^(imperativo|haber-impersonal)/.test(lesson.topic);
+      const check = (gradeWith: (typed: string, on: boolean) => boolean, form: string, hasRoom: boolean, inf: string | null, hintText: string | null = null, after = '') => {
         allGaps++;
-        const truth = inf ? rawConjPersons(inf, form) : rawTablePersons(body, form);
+        const rawTruth = inf ? rawConjPersons(inf, form) : rawTablePersons(body, form);
+        // the independent reading of the no-pronoun rules: commands, impersonal and weather verbs, hint persons
+        const banned = topicBanned || /[¡!]/.test(hintText ?? '') || (inf !== null && (['haber', 'llover', 'nevar', 'granizar', 'tronar', 'amanecer', 'anochecer'].includes(inf) || (inf === 'hacer' && weatherAfter(after))));
+        const named = (hintText ?? '').split(/[\s,]+/).map((x) => LABEL_PERSON[x.replace(/[^a-záéíóúñ]/gi, '').toLowerCase()]).filter(Boolean);
+        const truth = new Set([...rawTruth].filter((p) => named.length === 0 || named.includes(p)));
         // what the subject rule adds: a pronoun answer that was not right before (an `accept` may already hold one)
         const added = (typed: string) => gradeWith(typed, true) && !gradeWith(typed, false);
         const accepted = ALL_PRONOUNS.filter((p) => added(`${p} ${form}`));
         if (accepted.length > 0) applies++;
         for (const p of accepted) {
-          if (!hasRoom || !truth.has(PERSON_OF[p])) falseAccepts++;
+          if (banned || !hasRoom || !truth.has(PERSON_OF[p])) falseAccepts++;
         }
         for (const p of ALL_PRONOUNS) {
-          if (hasRoom && truth.has(PERSON_OF[p]) && !gradeWith(`${p} ${form}`, true)) missed++;
+          if (!banned && hasRoom && truth.has(PERSON_OF[p]) && !gradeWith(`${p} ${form}`, true)) missed++;
         }
       };
       for (const it of lesson.items) {
@@ -245,11 +250,12 @@ describe('written-out subject: every Spanish lesson (zero false accepts)', () =>
               const t = it.answers.map((a: string, k: number) => (k === i ? typed : a));
               return gradeCloze(it, t, false, on ? subject : undefined)[i];
             };
-            check(typedAll, form, room, inf);
+            const hintText = /^\s*\(([^)]*)\)/.exec(parts[i + 1] ?? '')?.[1] ?? null;
+            check(typedAll, form, room, inf, hintText, parts[i + 1] ?? '');
           }
         } else if (it.kind === 'bank') {
           const before = it.es.split('___')[0];
-          check((typed, on) => isBankAnswerRight(typed, it, false, on ? subject : undefined), it.answer, roomBefore(before), it.word ?? null);
+          check((typed, on) => isBankAnswerRight(typed, it, false, on ? subject : undefined), it.answer, roomBefore(before), it.word ?? null, null, it.es.split('___')[1] ?? '');
         } else if (it.kind === 'fix') {
           const before = it.es.split(' ').slice(0, it.wrongIndex).join(' ');
           check((typed, on) => isFixAnswerRight(typed, it, false, on ? subject : undefined), it.answer, roomBefore(before), null);
@@ -264,6 +270,12 @@ describe('written-out subject: every Spanish lesson (zero false accepts)', () =>
   });
 });
 
+function weatherAfter(after: string): boolean {
+  const words = after.replace(/^\s*\([^)]*\)/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-zñ]+/).filter(Boolean);
+  const next = words.find((w) => !['el', 'la', 'un', 'una', 'mucho', 'mucha', 'muy', 'buen', 'mal'].includes(w));
+  return !!next && ['sol', 'calor', 'frio', 'viento', 'fresco', 'tiempo'].includes(next);
+}
+
 /** The test's own, independent reading of "room for a subject" (the rule of the brief, in its own words). */
 function roomBefore(before: string): boolean {
   const t = before.replace(/[\s¿¡"'«“‘(]+$/, '');
@@ -273,3 +285,62 @@ function roomBefore(before: string): boolean {
   const last = t.split(/\s+/).pop()!.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   return ['y', 'pero', 'porque', 'cuando', 'si', 'que', 'hoy', 'ayer', 'manana', 'ahora', 'siempre'].includes(last);
 }
+
+describe('written-out subject: the coordinator review (imperative, impersonal, weather, hint persons)', () => {
+  const sub = (topic: string) => ({ learnedLang: 'es', body: BODY, topic });
+  const gt = (text: string, answers: string[], i: number, typed: string, topic = 'presente-regular') => gradeCloze(cloze(text, answers), answers.map((a, k) => (k === i ? typed : a)), false, sub(topic))[i];
+
+  it('R1: no pronoun in an imperative lesson, the plain answer stays right', () => {
+    expect(gt('Señor, ___ (comer) despacio y ___ (tener) cuidado.', ['coma', 'tenga'], 0, 'yo coma', 'imperativo-afirmativo')).toBe(false);
+    expect(gt('Señor, ___ (comer) despacio y ___ (tener) cuidado.', ['coma', 'tenga'], 0, 'usted coma', 'imperativo-afirmativo')).toBe(false);
+    expect(gt('Niños, ___ (hacer) silencio.', ['hagan'], 0, 'ellos hagan', 'imperativo-afirmativo')).toBe(false);
+    expect(gt('Doctora, ___ (poner) los papeles aquí.', ['ponga'], 0, 'yo ponga', 'imperativo-afirmativo')).toBe(false);
+    expect(gt('Doctora, ___ (poner) los papeles aquí.', ['ponga'], 0, 'ponga', 'imperativo-afirmativo')).toBe(true);
+    const fix = { es: 'Señor, come despacio, por favor.', wrongIndex: 1, answer: 'coma' };
+    expect(isFixAnswerRight('él coma', fix, false, sub('imperativo-afirmativo'))).toBe(false);
+    expect(isFixAnswerRight('coma', fix, false, sub('imperativo-afirmativo'))).toBe(true);
+  });
+
+  it('R2: no pronoun when the hint holds "¡" or "!"', () => {
+    const text = 'Si ___ (tener, tú) sed, ___ (beber, ¡tú!) agua.';
+    expect(gt(text, ['tienes', 'bebe'], 1, 'él bebe')).toBe(false);
+    expect(gt(text, ['tienes', 'bebe'], 1, 'ella bebe')).toBe(false);
+    expect(gt(text, ['tienes', 'bebe'], 1, 'tú bebe')).toBe(false);
+    expect(gt(text, ['tienes', 'bebe'], 1, 'bebe')).toBe(true);
+  });
+
+  it('R3: a person named in the hint limits the pronouns to that person', () => {
+    const text = 'Hoy, ___ (vivir, yo) aquí.';
+    expect(gt(text, ['vivo'], 0, 'yo vivo')).toBe(true);
+    expect(gt('Si ___ (tener, tú) sed, bebes agua.', ['tienes'], 0, 'tú tienes')).toBe(true);
+    expect(gt('Hoy, ___ (hablar, él) mucho.', ['habla'], 0, 'ella habla')).toBe(true);
+    expect(gt('Hoy, ___ (hablar, él) mucho.', ['habla'], 0, 'yo habla')).toBe(false);
+    expect(gt('Hoy, ___ (comer, nosotros) mucho.', ['comía'], 0, 'yo comía')).toBe(false);
+    expect(gt('Hoy, ___ (comer, yo) mucho.', ['comía'], 0, 'él comía')).toBe(false);
+    expect(gt('Hoy, ___ (comer, yo) mucho.', ['comía'], 0, 'yo comía')).toBe(true);
+  });
+
+  it('R4: no pronoun for haber, haber-impersonal lessons and the weather verbs', () => {
+    expect(gt('Mañana ___ (haber) una fiesta.', ['habrá'], 0, 'usted habrá')).toBe(false);
+    expect(gt('Hoy ___ (haber) poca gente.', ['hay'], 0, 'ella hay', 'haber-impersonal-tiempos')).toBe(false);
+    expect(gt('Hoy ___ (comer) poca gente.', ['como'], 0, 'yo como', 'haber-impersonal-tiempos')).toBe(false);
+    const bank = { es: 'Mañana ___ una fiesta en mi casa.', word: 'haber', answer: 'habrá', accept: ['hay'] };
+    expect(isBankAnswerRight('usted habrá', bank, false, sub('haber-impersonal-tiempos'))).toBe(false);
+    for (const v of ['llover', 'nevar', 'granizar', 'tronar', 'amanecer', 'anochecer']) {
+      expect(gt(`Hoy ___ (${v}) mucho.`, ['llueve'], 0, 'ella llueve')).toBe(false);
+    }
+  });
+
+  it('R5: no pronoun for hacer before a weather word', () => {
+    expect(gt('Si ___ (hacer) sol mañana, vamos.', ['hace'], 0, 'ella hace')).toBe(false);
+    expect(gt('Cuando ___ (hacer) mucho calor, comemos helado.', ['hace'], 0, 'él hace')).toBe(false);
+    expect(gt('Si ___ (hacer) un buen frío, vamos.', ['hace'], 0, 'él hace')).toBe(false);
+    expect(gt('Cuando ___ (hacer) el tiempo bueno, salimos.', ['hace'], 0, 'él hace')).toBe(false);
+    expect(gt('Cuando ___ (hacer) viento, salimos.', ['hace'], 0, 'él hace')).toBe(false);
+    expect(gt('Cuando ___ (hacer) fresco, salimos.', ['hace'], 0, 'él hace')).toBe(false);
+    expect(gt('Cuando ___ (hacer) calor, comemos.', ['haga'], 0, 'él haga')).toBe(false);
+    expect(gt('Hoy ___ (hacer) la tarea.', ['hago'], 0, 'yo hago')).toBe(true);
+    const bank = { es: 'Hoy ___ mucho frío.', word: 'hacer', answer: 'hace' };
+    expect(isBankAnswerRight('él hace', bank, false, sub('x'))).toBe(false);
+  });
+});

@@ -398,6 +398,7 @@ export function NewKindDrillItem({
   strictAccents,
   lessonItems,
   lessonBody,
+  lessonTopic,
   onDone,
   onShown,
   endOnMiss,
@@ -410,6 +411,7 @@ export function NewKindDrillItem({
   lessonItems?: readonly unknown[];
   /** The lesson's body (the typed kinds read the person of a form from its verb tables, for a written-out subject). */
   lessonBody?: readonly LessonBlock[];
+  lessonTopic?: string;
   onDone: (correct: boolean, mistyped?: boolean, given?: string) => void;
   /** The typed kinds: the answer is checked and its feedback is on screen, before Next. */
   onShown?: (correct: boolean) => void;
@@ -426,11 +428,11 @@ export function NewKindDrillItem({
     case 'write':
       return <WriteDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} />;
     case 'opencloze':
-      return <ClozeDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} />;
+      return <ClozeDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} lessonTopic={lessonTopic} />;
     case 'fix':
-      return <FixDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} />;
+      return <FixDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} lessonTopic={lessonTopic} />;
     case 'bank':
-      return <BankDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} />;
+      return <BankDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} lessonBody={lessonBody} lessonTopic={lessonTopic} />;
     case 'noun':
       return <NounDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} onShown={onShown} endOnMiss={endOnMiss} />;
   }
