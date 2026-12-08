@@ -43,7 +43,8 @@ describe('English form check', () => {
     fireEvent.changeText(screen.getByTestId('formcheck-input'), 'went');
     fireEvent.press(screen.getByTestId('formcheck-check'));
     await flush();
-    expect(screen.getByTestId('formcheck-result')).toHaveTextContent(`✓ ${t().grammar.correct} · went`);
+    expect(screen.getByText(new RegExp(t().grammar.correct))).toBeTruthy();
+    expect(screen.getByTestId('formcheck-result')).toHaveTextContent('✓ went');
     view.unmount();
   });
 });

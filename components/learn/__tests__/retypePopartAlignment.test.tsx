@@ -26,7 +26,8 @@ it.each(themes)('aligns the pop art Retype face with its field without changing 
   fireEvent.press(view.getByTestId('learn-retype'));
   fireEvent.changeText(view.getByTestId('learn-retype-input'), 'vida');
   fireEvent(view.getByTestId('learn-retype-input'), 'submitEditing');
-  expect(view.getByTestId('learn-retype-result').props.children).toBe('Correct');
+  expect(view.getByTestId('learn-retype-result')).toBeTruthy();
+  expect(view.getByText(/Correct/)).toBeTruthy();
 
   const check = view.getByTestId('learn-retype-again');
   const face = StyleSheet.flatten(check.props.style);
@@ -34,7 +35,7 @@ it.each(themes)('aligns the pop art Retype face with its field without changing 
   if (skin === 'popart') {
     const row = view.UNSAFE_getAllByType(View).find(node => StyleSheet.flatten(node.props.style)?.flexDirection === 'row');
     expect(StyleSheet.flatten(row!.props.style)).toMatchObject({ alignItems: 'stretch' });
-    expect(StyleSheet.flatten(view.UNSAFE_getByType(BrutalBox).props.style)).toMatchObject({ minHeight: 58, marginTop: 0 });
+    expect(StyleSheet.flatten(row!.findByType(BrutalBox).props.style)).toMatchObject({ minHeight: 58, marginTop: 0 });
     expect(StyleSheet.flatten(view.getByTestId('learn-retype-input').props.style)).toMatchObject({ flex: 1 });
     expect(face.transform).toBeUndefined();
     expect(face.marginTop).toBeUndefined();

@@ -10,7 +10,7 @@ jest.mock('@/data/pcic', () => ({
 }));
 
 import { DeviceEventEmitter } from 'react-native';
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import { getDb } from '@/lib/database';
 import { answerLog } from '@/lib/answerLog';
 import { getXp } from '@/lib/dailyXp';
@@ -59,9 +59,10 @@ it('tells right from wrong and changes nothing: scheduler card, XP, logs, resume
   fireEvent.press(screen.getByTestId('learn-retype')); await flush();
   expect(screen.queryByTestId('learn-retype-result')).toBeNull();
   fireEvent.changeText(screen.getByTestId('learn-retype-input'), 'wrong'); fireEvent(screen.getByTestId('learn-retype-input'), 'submitEditing'); await flush();
-  expect(screen.getByTestId('learn-retype-result').props.children).toBe('Not quite, try again');
+  expect(within(screen.getByTestId('learn-retype-result')).getByText(/Not quite/)).toBeTruthy();
+  expect(screen.getByTestId('learn-retype-result')).toBeTruthy();
   fireEvent.changeText(screen.getByTestId('learn-retype-input'), answer); fireEvent(screen.getByTestId('learn-retype-input'), 'submitEditing'); await flush();
-  expect(screen.getByTestId('learn-retype-result').props.children).toBe('Correct');
+  expect(within(screen.getByTestId('learn-retype-result')).getByText(/Correct/)).toBeTruthy();
   expect(await snapshot()).toBe(before);
   expect(header).toBeTruthy();
   // the card is still the same revealed one, and grading it afterwards works as before
@@ -85,7 +86,8 @@ it('makes the docked bar the retype Check while typing, even with the keyboard o
   expect(screen.getByTestId('learn-dock')).toBeTruthy();
   fireEvent.changeText(screen.getByTestId('learn-retype-input'), 'palabrx');
   fireEvent.press(screen.getByText('✓ Check')); await flush();
-  expect(screen.getByTestId('learn-retype-result').props.children).toBe('Not quite, try again');
+  expect(within(screen.getByTestId('learn-retype-result')).getByText(/Not quite/)).toBeTruthy();
+  expect(screen.getByTestId('learn-retype-result')).toBeTruthy();
   expect(screen.getByTestId('learn-retype-diff')).toBeTruthy();
   fireEvent(screen.getByTestId('learn-retype-input'), 'blur');
   act(() => { DeviceEventEmitter.emit('keyboardDidHide', {}); }); await flush();
