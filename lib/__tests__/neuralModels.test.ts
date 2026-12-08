@@ -3,7 +3,7 @@
 // switch and the engine choice do. The word pack's URL may not exist yet, so a 404 on it must not stop the
 // models.
 
-import { NEURAL_MODELS, PACK_BYTES, PACK_KEY, PIPER_MODEL_KEYS, SENTENCE_PACK_BYTES, SENTENCES_KEY, packSpaceNeeded, voiceFor } from '../neuralVoices';
+import { NEURAL_MODELS, PACK_BYTES, PACK_FIX_BYTES, PACK_FIX_KEY, PACK_FIX_URL, PACK_KEY, PIPER_MODEL_KEYS, SENTENCE_PACK_BYTES, SENTENCES_KEY, packSpaceNeeded, voiceFor } from '../neuralVoices';
 
 const FILES = '/data/files';
 const TTS = `${FILES}/tts`;
@@ -66,7 +66,10 @@ jest.mock('react-native-sherpa-onnx/extraction', () => ({
       return { success: false, paused: true, reason: 'paused' };
     }
     if (archive.modelId === 'pack') mockFs.set(`${target}/index.json`, JSON.stringify({ version: 1, engine: 'kokoro-v1.0', files: { es: { 'el perro': 'es/27956ac4.mp3' } } }));
-    else if (archive.modelId === 'sentences') mockFs.set(`${target}/index.json`, JSON.stringify(SENTENCE_INDEX));
+    else if (archive.modelId === 'pack-fix') {
+      mockFs.set(`${target}/es/f/00a79fa8.mp3`, 'boosted');
+      mockFs.set(`${target}/kimacha-tts-pack-v2-patch1.ok`, '{}');
+    } else if (archive.modelId === 'sentences') mockFs.set(`${target}/index.json`, JSON.stringify(SENTENCE_INDEX));
     else mockFs.set(`${target}/${(require('../neuralVoices').NEURAL_MODELS as typeof NEURAL_MODELS)[archive.modelId].dir}/tokens.txt`, 't');
     return { success: true };
   },
@@ -851,5 +854,79 @@ describe('better voice: switch and engine choice', () => {
     mockReady.add('es:piper:es_MX-claude-high');
     mockReady.add('es:piper:es_MX-ald-medium');
     expect(m.neuralEngineFor('es')).toBe('piper');
+  });
+});
+
+describe('better voice: the word pack fix download', () => {
+  const FIX_MARKER = `${TTS}/kimacha-tts-pack-v2/kimacha-tts-pack-v2-patch1.ok`;
+  const installPack = () => {
+    mockFs.set(`${TTS}/kimacha-tts-pack-v2/index.json`, JSON.stringify({ version: 1, engine: 'kokoro-v1.0', files: { es: { 'f|el perro': 'es/f/00a79fa8.mp3' } } }));
+    mockFs.set(`${TTS}/kimacha-tts-pack-v2/es/f/00a79fa8.mp3`, 'old');
+    mockFs.set(`${TTS}/kimacha-tts-pack-v2.ok`, '1');
+  };
+
+  it('the URL and size constants', () => {
+    expect(PACK_FIX_URL).toBe('https://github.com/Kalmi91/kimacha/releases/download/tts-pack-v2-patch1/kimacha-tts-pack-v2-patch1.tar.bz2');
+    expect(PACK_FIX_BYTES).toBeGreaterThan(0);
+    expect(packSpaceNeeded([PACK_FIX_KEY])).toBeGreaterThan(PACK_FIX_BYTES);
+  });
+
+  it('installed means its marker is inside the installed word pack folder', async () => {
+    installPack();
+    let m = load();
+    await m.startNeural();
+    expect(m.getNeuralState().installed[PACK_KEY]).toBe(true);
+    expect(m.getNeuralState().installed[PACK_FIX_KEY]).toBe(false);
+    mockFs.set(FIX_MARKER, '{}');
+    m = load();
+    await m.startNeural();
+    expect(m.getNeuralState().installed[PACK_FIX_KEY]).toBe(true);
+    expect(mockDownloads).toHaveLength(0); // nothing at start
+  });
+
+  it('on a phone with the v2 pack the fix alone is fetched, extracted over the pack folder, and the pack stays', async () => {
+    installPack();
+    const m = load();
+    await m.startNeural();
+    await m.downloadNeural([PACK_KEY]);
+    expect(mockDownloads).toHaveLength(0);
+    await m.downloadNeural([PACK_FIX_KEY]);
+    expect(mockDownloads.map(d => d.url)).toEqual([PACK_FIX_URL]);
+    expect(mockExtracted).toEqual([{ id: PACK_FIX_KEY, target: `${TTS}/kimacha-tts-pack-v2` }]);
+    expect(mockFs.get(`${TTS}/kimacha-tts-pack-v2/es/f/00a79fa8.mp3`)).toBe('boosted');
+    expect(mockFs.has(`${TTS}/kimacha-tts-pack-v2/index.json`)).toBe(true);
+    expect(m.getNeuralState().installed[PACK_KEY]).toBe(true);
+    expect(m.getNeuralState().installed[PACK_FIX_KEY]).toBe(true);
+    await m.downloadNeural([PACK_FIX_KEY]);
+    expect(mockDownloads).toHaveLength(1);
+  });
+
+  it('in one call it comes after the word pack job', async () => {
+    const m = load();
+    await m.startNeural();
+    await m.downloadNeural([PACK_KEY, PACK_FIX_KEY]);
+    expect(mockDownloads.map(d => d.url)).toEqual([expect.stringContaining('kimacha-tts-pack-v2.tar.bz2'), PACK_FIX_URL]);
+    expect(m.getNeuralState().installed[PACK_FIX_KEY]).toBe(true);
+  });
+
+  it('never without the word pack: not installed, or its own download failed', async () => {
+    let m = load();
+    await m.startNeural();
+    await m.downloadNeural([PACK_FIX_KEY]);
+    expect(mockDownloads).toHaveLength(0);
+    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-pack-v2/kimacha-tts-pack-v2.tar.bz2'] = 404;
+    m = load();
+    await m.startNeural();
+    await m.downloadNeural([PACK_KEY, PACK_FIX_KEY]);
+    expect(mockDownloads.map(d => d.url)).toHaveLength(1);
+    expect(m.getNeuralState().download.failed).toEqual([PACK_KEY]);
+  });
+
+  it('the voices download and the full set never fetch it', async () => {
+    installPack();
+    const m = load();
+    await m.startNeural();
+    await m.downloadNeural();
+    expect(mockDownloads.some(d => d.url === PACK_FIX_URL)).toBe(false);
   });
 });

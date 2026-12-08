@@ -26,6 +26,9 @@ import {
   LEGACY_SENTENCES_KEY,
   NEURAL_MODELS,
   PACK_DIR,
+  PACK_FIX_KEY,
+  PACK_FIX_MARKER,
+  PACK_FIX_URL,
   PACK_KEY,
   PACK_URL,
   SENTENCES_KEY,
@@ -124,9 +127,10 @@ const ttsDir = (fs: Fs) => `${fs.DocumentDirectoryPath}/tts`;
 // The two packs (word, sentence) install into their own folder; a model's archive carries its own.
 const isPack = (key: string) => key === PACK_KEY || key === SENTENCES_KEY;
 const packDirName = (key: string) => (key === SENTENCES_KEY ? SENTENCE_PACK_DIR : PACK_DIR);
-const itemDir = (fs: Fs, key: string) => `${ttsDir(fs)}/${isPack(key) ? packDirName(key) : NEURAL_MODELS[key].dir}`;
-const itemMarker = (fs: Fs, key: string) => `${itemDir(fs, key)}.ok`;
-const itemUrl = (key: string) => (key === PACK_KEY ? PACK_URL : key === SENTENCES_KEY ? SENTENCE_PACK_URL : NEURAL_MODELS[key].archive);
+const itemDir = (fs: Fs, key: string) => `${ttsDir(fs)}/${isPack(key) || key === PACK_FIX_KEY ? packDirName(key) : NEURAL_MODELS[key].dir}`;
+// The fix's marker sits inside the word pack folder (the pack's own .ok stays as it is).
+const itemMarker = (fs: Fs, key: string) => (key === PACK_FIX_KEY ? `${itemDir(fs, key)}/${PACK_FIX_MARKER}` : `${itemDir(fs, key)}.ok`);
+const itemUrl = (key: string) => (key === PACK_FIX_KEY ? PACK_FIX_URL : key === PACK_KEY ? PACK_URL : key === SENTENCES_KEY ? SENTENCE_PACK_URL : NEURAL_MODELS[key].archive);
 
 let packIndex: PackIndex | null = null;
 let packRoot: string | null = null;
@@ -138,6 +142,7 @@ async function readInstalled(fs: Fs): Promise<Record<string, boolean>> {
   for (const key of [...Object.keys(NEURAL_MODELS), PACK_KEY, SENTENCES_KEY]) {
     installed[key] = await fs.exists(itemMarker(fs, key)).catch(() => false);
   }
+  installed[PACK_FIX_KEY] = installed[PACK_KEY] && (await fs.exists(itemMarker(fs, PACK_FIX_KEY)).catch(() => false));
   installed[LEGACY_PACK_KEY] = await fs.exists(`${ttsDir(fs)}/${LEGACY_PACK_DIR}.ok`).catch(() => false);
   installed[LEGACY_SENTENCES_KEY] = (await Promise.all(LEGACY_SENTENCE_PACK_DIRS.map(dir => fs.exists(`${ttsDir(fs)}/${dir}.ok`).catch(() => false)))).some(Boolean);
   return installed;
@@ -435,12 +440,17 @@ export async function downloadNeural(keys?: string[]): Promise<void> {
   if (!state.supported || state.download.running) return;
   const fs = getFs();
   const { extractArchive } = require('react-native-sherpa-onnx/extraction') as typeof import('react-native-sherpa-onnx/extraction');
-  const jobs: Job[] = (keys ?? modelItems(state.engines))
-    .filter(key => !state.installed[key])
-    .map(key => {
-      const url = itemUrl(key);
-      return { key, url, file: `${ttsDir(fs)}/dl/${url.split('/').pop()}`, bytes: itemBytes(key) };
-    });
+  const makeJob = (key: string): Job => {
+    const url = itemUrl(key);
+    return { key, url, file: `${ttsDir(fs)}/dl/${url.split('/').pop()}`, bytes: itemBytes(key) };
+  };
+  let jobs: Job[] = (keys ?? modelItems(state.engines)).filter(key => !state.installed[key]).map(makeJob);
+  // The word pack's fix (PACK_FIX_KEY, only ever named by the Recordings row's tap, after the pack's own call) is never
+  // fetched without the word pack: installed already, or in this very run. A recordings call that stopped for lack of
+  // space leaves the fix alone too.
+  if (!jobs.some(job => job.key === PACK_KEY) && (!state.installed[PACK_KEY] || (state.download.lowSpace && !keys?.includes(PACK_KEY)))) {
+    jobs = jobs.filter(job => job.key !== PACK_FIX_KEY);
+  }
   if (jobs.length === 0) return;
   // The recordings are big (about 955 MB, twice that while unpacking): with too little free space nothing starts and the
   // Settings row says how much is needed. A phone that cannot tell its free space just goes ahead.
@@ -472,6 +482,8 @@ export async function downloadNeural(keys?: string[]): Promise<void> {
 
   for (const job of jobs) {
     const dir = itemDir(fs, job.key);
+    const isFix = job.key === PACK_FIX_KEY;
+    if (isFix && failed.includes(PACK_KEY)) continue; // no word pack on the phone: nothing to fix
     let size = job.bytes;
     try {
       const transfer = fs.downloadFile({
@@ -480,7 +492,7 @@ export async function downloadNeural(keys?: string[]): Promise<void> {
         progressDivider: 1,
         progressInterval: 400,
         begin: ({ contentLength }) => {
-          if (isPack(job.key) && contentLength > 0) {
+          if ((isPack(job.key) || isFix) && contentLength > 0) {
             totalBytes += contentLength - size; // the server's size replaces the one built in
             size = contentLength;
           }
@@ -490,10 +502,13 @@ export async function downloadNeural(keys?: string[]): Promise<void> {
       const result = await transfer.promise;
       if (result.statusCode !== 200) throw new Error(`HTTP ${result.statusCode}`);
       show(size, 'unpack');
-      await fs.unlink(dir).catch(() => {});
-      await fs.unlink(`${dir}.ok`).catch(() => {});
+      // the fix unpacks over the installed pack folder: nothing is removed first
+      if (!isFix) {
+        await fs.unlink(dir).catch(() => {});
+        await fs.unlink(`${dir}.ok`).catch(() => {});
+      }
       // the packs' files sit at the archive root, the models' in their own folder
-      const target = isPack(job.key) ? dir : ttsDir(fs);
+      const target = isPack(job.key) || isFix ? dir : ttsDir(fs);
       await fs.mkdir(target);
       const extracted = await extractArchive({ modelId: job.key, archivePath: job.file, format: 'tar.bz2' }, target, {
         force: true,
@@ -501,13 +516,13 @@ export async function downloadNeural(keys?: string[]): Promise<void> {
       });
       // a paused or cut-off extraction comes back as { success: false }, not as an error: no marker for it
       if (!extracted?.success) throw new Error(`extraction stopped (${extracted?.success === false ? (extracted.reason ?? 'paused') : 'no result'})`);
-      await fs.writeFile(`${dir}.ok`, '1', 'utf8');
+      if (!isFix) await fs.writeFile(`${dir}.ok`, '1', 'utf8'); // the fix's marker came out of its own archive
       doneBytes += size;
       console.log(`[neural] installed ${job.key} (${size} bytes)`);
     } catch (e) {
       failed.push(job.key);
       console.log(`[neural] download failed ${job.key}: ${String(e).slice(0, 120)}`);
-      await fs.unlink(dir).catch(() => {});
+      if (!isFix) await fs.unlink(dir).catch(() => {}); // a failed fix leaves the pack as it was
     } finally {
       await fs.unlink(job.file).catch(() => {});
     }
