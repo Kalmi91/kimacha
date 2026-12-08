@@ -103,18 +103,41 @@ export function verbClassOf(infinitive: string): VerbClass | null {
   return null;
 }
 
-// The regular present-tense endings per verb class (all six persons).
+// The regular endings per verb class: present, pretérito indefinido, imperfecto,
+// presente de subjuntivo, imperfecto de subjuntivo (all six persons each).
 // splitStemEnding only splits on an ending that belongs here, otherwise null (soy,
 // tengo, voy: the stem would fit, but the remainder is not a regular ending).
 const REGULAR_ENDINGS: Record<VerbClass, string[]> = {
-  ar: ['o', 'as', 'a', 'amos', 'áis', 'an'],
-  er: ['o', 'es', 'e', 'emos', 'éis', 'en'],
-  ir: ['o', 'es', 'e', 'imos', 'ís', 'en'],
+  ar: [
+    'o', 'as', 'a', 'amos', 'áis', 'an',
+    'é', 'aste', 'ó', 'asteis', 'aron',
+    'aba', 'abas', 'ábamos', 'abais', 'aban',
+    'e', 'es', 'emos', 'éis', 'en',
+    'ara', 'aras', 'áramos', 'arais', 'aran',
+  ],
+  er: [
+    'o', 'es', 'e', 'emos', 'éis', 'en',
+    'í', 'iste', 'ió', 'imos', 'isteis', 'ieron',
+    'ía', 'ías', 'íamos', 'íais', 'ían',
+    'a', 'as', 'amos', 'áis', 'an',
+    'iera', 'ieras', 'iéramos', 'ierais', 'ieran',
+  ],
+  ir: [
+    'o', 'es', 'e', 'imos', 'ís', 'en',
+    'í', 'iste', 'ió', 'isteis', 'ieron',
+    'ía', 'ías', 'íamos', 'íais', 'ían',
+    'a', 'as', 'amos', 'áis', 'an',
+    'iera', 'ieras', 'iéramos', 'ierais', 'ieran',
+  ],
 };
+
+// Future and conditional: the stem is the WHOLE infinitive (hablar + é, hablar + ía).
+const FUTURE_CONDITIONAL_ENDINGS = ['é', 'ás', 'á', 'emos', 'éis', 'án', 'ía', 'ías', 'íamos', 'íais', 'ían'];
 
 // The stem = the infinitive minus its last 2 letters (hablar -> habl; reflexive
 // levantarse -> levant). If the form (case-insensitively) starts with the stem
 // AND the remainder is a regular ending, it splits (hablamos -> habl + amos).
+// For future/conditional the stem is the whole infinitive (hablaré -> hablar + é).
 // If not, null (irregular: soy, tengo, voy), the UI shows the whole form
 // in bold. For a multi-word cell (me levanto) the leading word(s) (the pronoun) go
 // before the stem in the returned stem field: "me levant" + "o".
@@ -127,14 +150,17 @@ export function splitStemEnding(form: string, infinitive: string): { stem: strin
   const lead = words.slice(0, -1).join(' ');
 
   const base = infinitive.toLowerCase().endsWith('se') ? infinitive.slice(0, -2) : infinitive;
-  const rawStem = base.slice(0, -2);
-  if (!lastWord.toLowerCase().startsWith(rawStem.toLowerCase())) return null;
+  const lowerWord = lastWord.toLowerCase();
 
-  const ending = lastWord.slice(rawStem.length);
-  if (!REGULAR_ENDINGS[verbClass].includes(ending.toLowerCase())) return null;
+  const tryStem = (stemLen: number, endings: string[]) => {
+    if (!lowerWord.startsWith(base.slice(0, stemLen).toLowerCase())) return null;
+    const ending = lastWord.slice(stemLen);
+    if (!endings.includes(ending.toLowerCase())) return null;
+    const stem = lastWord.slice(0, stemLen);
+    return { stem: lead ? `${lead} ${stem}` : stem, ending };
+  };
 
-  const stem = lead ? `${lead} ${lastWord.slice(0, rawStem.length)}` : lastWord.slice(0, rawStem.length);
-  return { stem, ending };
+  return tryStem(base.length - 2, REGULAR_ENDINGS[verbClass]) ?? tryStem(base.length, FUTURE_CONDITIONAL_ENDINGS);
 }
 
 // every VERB (column) gets its own color by its column index,
