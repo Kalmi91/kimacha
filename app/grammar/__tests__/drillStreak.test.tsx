@@ -31,7 +31,8 @@ import { makeFlush } from '@/test-utils/flush';
 
 const flush = makeFlush(3);
 
-// ser-estar's form items minus the 2 vosotros ones, in authored order (a round of 10; form items are not shuffled).
+// ser-estar's form answers (a round of 10). The form block is mixed per round, so a "right" answer here may be
+// marked wrong; the streak counts every answered item, so no assertion below depends on it.
 const FORM_ANSWERS = ['soy', 'estoy', 'eres', 'estás', 'es', 'está', 'somos', 'estamos', 'son', 'están'];
 
 const answerForm = async (i: number, right = true) => {

@@ -15,7 +15,7 @@ function authoredFormIds(lang: string, topic: string): string[] {
   return (t.items as { id: string; kind?: string }[]).filter((i) => i.kind === 'form').map((i) => i.id);
 }
 
-describe('shuffleForms (opt-in per lesson)', () => {
+describe('form shuffle: gustar', () => {
   it('gustar: same set, some seed reorders, same seed same order', () => {
     const authored = authoredFormIds('es', 'gustar');
     expect(authored.length).toBeGreaterThan(1);
@@ -37,16 +37,6 @@ describe('shuffleForms (opt-in per lesson)', () => {
       const first = kinds.indexOf('F');
       expect(kinds.slice(first, first + authored.length).every((k) => k === 'F')).toBe(true);
       expect(kinds.filter((k) => k === 'F').length).toBe(authored.length);
-      const noShuffle = buildGrammarRound({ ...t, shuffleForms: undefined } as never, seed).map((r) =>
-        (r.item as { kind?: string }).kind === 'form' ? 'F' : 'x'
-      );
-      expect(noShuffle.indexOf('F')).toBe(first);
     }
-  });
-
-  it('ser-estar (no flag): authored order for every seed', () => {
-    const authored = authoredFormIds('es', 'ser-estar');
-    expect(authored.length).toBeGreaterThan(1);
-    for (const seed of SEEDS) expect(formIds('es', 'ser-estar', seed)).toEqual(authored);
   });
 });
