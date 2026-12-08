@@ -167,7 +167,7 @@ function TypedItem({
       ? null
       : result
         ? { label: s.grammar.nextArrow, tone: 'next', testID: 'grammar-next', onPress: () => onDone(result.correct, undefined, typed), secondary: mistypedDock(!result.typedRight, () => onDone(true, true)) }
-        : { label: `✓ ${s.grammar.check}`, tone: 'check', testID: `${prefix}-check`, disabled: typed.trim() === '', onPress: check }
+        : { tone: 'check', testID: `${prefix}-check`, disabled: typed.trim() === '', onPress: check }
   );
 
   return (
@@ -287,7 +287,7 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
   const { docked, padBottom } = useDockedAction(
     result
       ? { label: s.grammar.nextArrow, tone: 'next', testID: 'grammar-next', onPress: () => onDone(allRight, undefined, filledCloze(item.text, typed)), secondary: mistypedDock(!allRight, () => onDone(true, true)) }
-      : { label: `✓ ${s.grammar.check}`, tone: 'check', testID: 'cloze-check', disabled: typed.some((x) => x.trim() === ''), onPress: check }
+      : { tone: 'check', testID: 'cloze-check', disabled: typed.some((x) => x.trim() === ''), onPress: check }
   );
 
   return (

@@ -10,7 +10,7 @@ import OptionTile from '@/components/OptionTile';
 import ResultBadge from '@/components/ResultBadge';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
-import ExamButton from './ExamButton';
+import InlineAction from '@/components/learn/InlineAction';
 
 // multiple-choice item (grammar gap sentence, reading). A tap answers immediately: if it is
 // correct the exam moves on, if wrong the correct answer is shown highlighted and "Next" moves on.
@@ -59,7 +59,7 @@ export default function ExamChoiceCard({ heading, text, options, correctIndex, i
           return <OptionTile key={`${i}-${option}`} testID={`exam-option-${i}`} label={option} state={right ? 'right' : wrong ? 'wrong' : 'idle'} onPress={() => choose(i)} />;
         })}
       </View>
-      {picked !== null && !docked && <ExamButton testID="exam-next" label={`${s.card.next} →`} onPress={() => onDone(false, picked !== null ? options[picked] : undefined)} />}
+      {picked !== null && !docked && <InlineAction tone="next" testID="exam-next" onPress={() => onDone(false, picked !== null ? options[picked] : undefined)} />}
     </ScrollView>
   );
 }

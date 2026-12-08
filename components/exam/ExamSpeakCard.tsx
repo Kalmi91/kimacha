@@ -14,6 +14,7 @@ import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import ExamButton from './ExamButton';
+import InlineAction from '@/components/learn/InlineAction';
 
 // oral item with the keyboard's microphone.
 // The learner says the sentence with the microphone button of the text field's keyboard, the
@@ -115,10 +116,10 @@ export default function ExamSpeakCard({ prompt, expected, mode, targetLang, stri
         )}
       </Card>
       {missed ? (
-        docked ? null : <ExamButton testID="exam-next" label={`${s.card.next} →`} onPress={() => onDone(false)} />
+        docked ? null : <InlineAction tone="next" testID="exam-next" onPress={() => onDone(false)} />
       ) : (
         <>
-          {docked ? null : <ExamButton testID="exam-check" label={s.card.check} onPress={check} disabled={typed.trim().length === 0} />}
+          {docked ? null : <InlineAction tone="check" testID="exam-check" onPress={check} disabled={typed.trim().length === 0} />}
           <ExamButton testID="exam-dont-know" secondary label={s.exam.dontKnow} onPress={() => setResult(compareDictation('', expected, { strictAccents, subjectDrop: false }))} />
         </>
       )}

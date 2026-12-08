@@ -262,7 +262,7 @@ export default function MistakesDeckScreen() {
       </ScrollView>
 
       <DockedAction
-        label={checked ? s.pcic.next(s.pcic[nextGrade]) : `✓ ${s.card.check}`}
+        label={checked ? s.pcic.next(s.pcic[nextGrade]) : undefined}
         onPress={checked ? () => handleGrade(nextGrade) : handleCheck}
         tone={checked ? 'next' : 'check'}
         color={checked ? colors.successFill : undefined}

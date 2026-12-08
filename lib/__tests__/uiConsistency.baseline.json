@@ -106,19 +106,11 @@
     }
   },
   "check-label": {
-    "app/mistakes/deck.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "components/EasySentenceCard.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
     "components/exam/ExamMatchCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamSpeakCard.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
@@ -131,23 +123,19 @@
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
     "components/grammar/NewKinds.tsx": {
-      "count": 4,
+      "count": 2,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
     "components/grammar/TypedKinds.tsx": {
-      "count": 4,
+      "count": 2,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
     "components/grammar/drill/MatchFormItems.tsx": {
-      "count": 3,
+      "count": 2,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
     "components/grammar/drill/WhyTransformItems.tsx": {
-      "count": 3,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/learn/PcicCardView.tsx": {
-      "count": 1,
+      "count": 2,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
     "components/speech/SpeechListen.tsx": {
@@ -182,15 +170,7 @@
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },
-    "components/exam/ExamChoiceCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
     "components/exam/ExamMatchCard.tsx": {
-      "count": 1,
-      "reason": "convert to the shared action button (DockedAction / InlineAction)"
-    },
-    "components/exam/ExamSpeakCard.tsx": {
       "count": 1,
       "reason": "convert to the shared action button (DockedAction / InlineAction)"
     },

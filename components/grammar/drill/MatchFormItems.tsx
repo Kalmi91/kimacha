@@ -323,7 +323,7 @@ export function FormDrillItem({
       ? { tone: 'next', testID: 'grammar-next', onPress: () => onDone(correct, value), secondary: mistypedDock(!correct, () => onDone(true)) }
       : tableOpen
         ? null
-        : { label: `✓ ${s.grammar.check}`, tone: 'check', testID: 'formCheck', disabled: value.trim() === '', onPress: check }
+        : { tone: 'check', testID: 'formCheck', disabled: value.trim() === '', onPress: check }
   );
 
   // brutalist inflection drill: the prompt in a box, the input field has a 2.5 px ink
