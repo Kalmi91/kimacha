@@ -17,6 +17,9 @@ Commands (count, gen, verify, pack, coverage take --set words|sentences; words i
                                 missing deck sentence recordings in the selected levels (read-only)
   migrate                       (words) copy the v1 recordings (work/<lang>/<hash>.mp3, the word's own hash voice) into
                                 the v2 layout work/<lang>/<g>/<hash>.mp3; only the other person is then generated
+  boost-onsets [--lang es] [--max-ratio 0.13] [--dry-run]
+                                (words) raise the weak first consonant (d b v g + a o u ü l r) of the es clips, in place;
+                                the original is kept once in work-orig/ and the boost is always computed from it
   pack                          kimacha-tts-pack-v2.tar.bz2 with index.json
                                 (--set sentences: kimacha-tts-sentences-v3.tar.bz2)
 
@@ -56,6 +59,7 @@ import json
 import os
 import random
 import re
+import shutil
 import sys
 import tarfile
 import time
@@ -631,7 +635,33 @@ def cmd_selftest(_args) -> int:
             print(f"sentence ({lang}, {g_used}, {key!r}) -> {files[lang][sk]} {voice_of(lang, sk)} {'ok' if good else 'FAIL'}")
     finally:
         SET = saved
+    ok &= _selftest_boost()
     return 0 if ok else 1
+
+
+def _selftest_boost() -> bool:
+    import numpy as np
+
+    t = np.arange(int(0.5 * SAMPLE_RATE)) / SAMPLE_RATE
+    a = (0.6 * np.sin(2 * np.pi * 200 * t)).astype(np.float32)
+    a[: int(0.07 * SAMPLE_RATE)] *= 0.1  # quiet start, vowel from 70 ms
+    b, g = boost_onset(a)
+    e, f = int(0.07 * SAMPLE_RATE), int(0.012 * SAMPLE_RATE)
+    s0 = int(0.025 * SAMPLE_RATE)
+    want = 0.3 * float(np.abs(a).max()) / float(np.abs(a[s0:e]).max())
+    good = abs(g - want) < 1e-6 and np.allclose(b[e:], a[e:]) and np.allclose(b[: e - f], a[: e - f] * g, atol=1e-6)
+    good &= float(np.abs(b).max()) <= 0.99
+    # fade: monotone from g to 1 inside the last 12 ms
+    env = b[e - f: e] / np.where(np.abs(a[e - f: e]) > 1e-6, a[e - f: e], np.nan)
+    good &= bool(np.nanmax(env) <= g + 1e-3 and np.nanmin(env) >= 1 - 1e-3)
+    # cap
+    q = a.copy()
+    q[: int(0.07 * SAMPLE_RATE)] *= 0.01
+    good &= abs(boost_onset(q)[1] - 8.0) < 1e-6
+    # idempotence: boosting the same source twice gives the same result (the command always starts from the backup)
+    good &= bool(np.array_equal(boost_onset(a)[0], boost_onset(a)[0]))
+    print(f"boost-onsets gain {g:.2f} cap/fade/idempotence {'ok' if good else 'FAIL'}")
+    return bool(good)
 
 
 def count_sentences() -> int:
@@ -744,6 +774,86 @@ def write_audio(path: Path, samples):
     else:
         sf.write(str(tmp), samples, SAMPLE_RATE, format="OGG", subtype="VORBIS")
     os.replace(tmp, path)
+
+
+def onset_candidate(key: str) -> bool:
+    """First word (after leading punctuation) starts with d/b/v + vowel or l r, or g + a o u ü l r."""
+    w = key.lstrip("¿¡\"( 	").lower()
+    if len(w) < 2:
+        return False
+    # d/b/v: any vowel or l/r ("debajo" must be in); g: only a o u ü l r (ge/gi are /x/)
+    return (w[0] in "dbv" and w[1] in "aeiouáéíóúülr") or (w[0] == "g" and w[1] in "aouülr")
+
+
+def onset_ratio(a, sr=SAMPLE_RATE) -> float:
+    import numpy as np
+
+    pk = float(np.abs(a).max()) if len(a) else 0.0
+    s = int(0.025 * sr)
+    if pk <= 0 or len(a) <= s:
+        return 1.0
+    return float(np.abs(a[s: s + int(0.04 * sr)]).max()) / pk
+
+
+def boost_onset(a, sr=SAMPLE_RATE, start_ms=25, end_ms=70, fade_ms=12, target=0.3, cap=8.0):
+    """Flat gain on [0, end-fade], raised-cosine back to 1.0 over fade_ms ending at end_ms. Returns (new, gain)."""
+    import numpy as np
+
+    s, e, f = int(sr * start_ms / 1000), int(sr * end_ms / 1000), int(sr * fade_ms / 1000)
+    pk = float(np.abs(a).max())
+    on = float(np.abs(a[s:e]).max())
+    g = min(cap, target * pk / on) if on > 0 else 1.0
+    g = max(1.0, min(g, 0.99 / max(float(np.abs(a[:e]).max()), 1e-9)))  # never clip
+    env = np.ones(len(a))
+    env[: e - f] = g
+    t = np.arange(f) / f
+    env[e - f: e] = 1 + (g - 1) * 0.5 * (1 + np.cos(np.pi * t))
+    return (a * env).astype(np.float32), g
+
+
+def cmd_boost_onsets(args) -> int:
+    if SET != "words":
+        print("boost-onsets: words set only")
+        return 1
+    idx = json.loads((OUT / "index.json").read_text(encoding="utf-8"))["files"].get(args.lang, {})
+    orig_root = OUT / "work-orig"
+    rows, errors, skipped = [], 0, 0
+    per = {}
+    for k, rel in idx.items():
+        g, key = k.split("|", 1)
+        if not onset_candidate(key):
+            continue
+        cur, bak = AUDIO / rel, orig_root / rel
+        src = bak if bak.exists() else cur
+        if not src.exists():
+            skipped += 1
+            continue
+        try:
+            a, _ = read_audio(src)
+            before = onset_ratio(a)
+            if before >= args.max_ratio:
+                continue
+            b, gain = boost_onset(a)
+            if gain <= 1.0:
+                continue
+            per[g] = per.get(g, 0) + 1
+            row = {"key": key, "g": g, "file": rel, "ratio_before": round(before, 3), "ratio_after": round(onset_ratio(b), 3), "gain": round(gain, 2)}
+            if not args.dry_run:
+                if not bak.exists():
+                    bak.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(cur, bak)
+                write_audio(cur, b)
+                row["ratio_after"] = round(onset_ratio(read_audio(cur)[0]), 3)
+            rows.append(row)
+        except Exception as e:
+            errors += 1
+            print(f"error {rel}: {str(e)[:100]}")
+    print(f"{'dry-run' if args.dry_run else 'boosted'} {args.lang}: {len(rows)} clips {per}, skipped {skipped}, errors {errors}")
+    for r in rows[:5]:
+        print("  ", r)
+    if not args.dry_run:
+        (OUT / "boost-onsets.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
+    return 0 if errors == 0 else 1
 
 
 def make_kokoro(threads: int):
@@ -997,12 +1107,16 @@ def main() -> int:
     v.add_argument("--n", type=int, default=20)
     with_set(sub.add_parser("pack"))
     with_set(sub.add_parser("migrate"))
+    bo = with_set(sub.add_parser("boost-onsets"))
+    bo.add_argument("--lang", choices=LANGS, default="es")
+    bo.add_argument("--max-ratio", type=float, default=0.13)
+    bo.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if getattr(args, "set", "words") == "sentences":
         global SET, OUT, AUDIO, PACK_FILE
         SET, OUT = "sentences", SENT_OUT
         AUDIO, PACK_FILE = OUT / "work", OUT / SENT_PACK_NAME
-    return {"selftest": cmd_selftest, "count": cmd_count, "gen": cmd_gen, "verify": cmd_verify, "pack": cmd_pack, "migrate": cmd_migrate, "coverage": cmd_coverage}[args.cmd](args)
+    return {"selftest": cmd_selftest, "count": cmd_count, "gen": cmd_gen, "verify": cmd_verify, "pack": cmd_pack, "migrate": cmd_migrate, "coverage": cmd_coverage, "boost-onsets": cmd_boost_onsets}[args.cmd](args)
 
 
 if __name__ == "__main__":
