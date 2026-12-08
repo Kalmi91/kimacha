@@ -52,10 +52,12 @@ interface Props {
   scrollToEndOnDock?: boolean;
   /** The measured height of the frame (what is below the navigator header and above the tab bar), at every layout. */
   onFrameLayout?: (height: number) => void;
+  /** A typed answer field is on screen: when the keyboard opens or closes the scroller goes to its end, so the field ends above the docked bar (as the Sentences card does). */
+  keepFieldAboveDock?: boolean;
   children: ReactNode;
 }
 
-export default function GameFrame({ testID, target, currentCard, creditSeq = 0, progress, hideLevelCounter = false, top, dock, centered = false, footer, scrollKey, scrollToEndOnDock = true, onFrameLayout, children }: Props) {
+export default function GameFrame({ testID, target, currentCard, creditSeq = 0, progress, hideLevelCounter = false, top, dock, centered = false, footer, scrollKey, scrollToEndOnDock = true, onFrameLayout, keepFieldAboveDock = false, children }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const { dockLift, kbHeight } = useDockLift();
@@ -72,6 +74,12 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   useEffect(() => {
     if ((dockId && scrollToEndOnDock) || scrollKey !== undefined) scroll.current?.scrollToEnd({ animated: true });
   }, [dockId, scrollKey, scrollToEndOnDock]);
+  const keyboardOpen = kbHeight > 0;
+  const firstKeyboard = useRef(true);
+  useEffect(() => {
+    if (firstKeyboard.current) { firstKeyboard.current = false; return; }
+    if (keepFieldAboveDock) scroll.current?.scrollToEnd({ animated: true });
+  }, [keyboardOpen, keepFieldAboveDock]);
   return (
     <KeyboardAvoidingView
       testID={testID}
@@ -119,6 +127,7 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
           contentContainerStyle={{ paddingBottom: insets.paddingBottom }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={keyboardDismissOnDrag()}
+          onContentSizeChange={keepFieldAboveDock ? () => { if (keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); } : undefined}
         >
           {children}
         </ScrollView>

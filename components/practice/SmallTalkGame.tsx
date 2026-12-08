@@ -246,6 +246,7 @@ export default function SmallTalkGame() {
       dock={dock}
       scrollKey={part === 'build' ? `${state.index}:${cardH}` : undefined}
       scrollToEndOnDock={!answering}
+      keepFieldAboveDock={typing && answering}
     >
       <View style={styles.box}>
         <Text style={[styles.caption, { color: colors.tint }]}>{titles[part]}</Text>
