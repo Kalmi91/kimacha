@@ -75,8 +75,14 @@ describe('form task and the accent switch', () => {
     expect(rejected[0]).toMatchObject({ where: 'form', lang: 'de' });
   });
 
-  it('Hungarian is unchanged: the form round does not load the switch (default off)', async () => {
+  it('Hungarian, switch ON: a missing accent is wrong and the log says strict', async () => {
     const rejected = await formRound('hu', 'allapot-van', true, strip);
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0]).toMatchObject({ where: 'form', lang: 'hu', strictAccents: true });
+  });
+
+  it('Hungarian, switch OFF: the missing accent is right', async () => {
+    const rejected = await formRound('hu', 'allapot-van', false, strip);
     expect(rejected).toHaveLength(0);
   });
 });

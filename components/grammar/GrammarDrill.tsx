@@ -194,10 +194,10 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     onAnswer?.(round[index].item.id, wasCorrect);
     if (!wasCorrect && miss) missesRef.current.push(miss);
   };
-  // the Settings accent-strictness switch, fetched once, only if the round needs it (transform, dictation, write, a form outside Hungarian (German:
+  // the Settings accent-strictness switch, fetched once, only if the round needs it (transform, dictation, write, a form (German:
   // there it decides whether the digraph spelling counts for the umlaut and the ß; elsewhere whether a missing accent counts)).
   const { strictAccents, refresh } = useLearner();
-  const hasTransform = kinds.some((k) => ['transform', 'dictation', 'write', 'opencloze', 'fix', 'bank', 'noun'].includes(k)) || (kinds.includes('form') && learnedLang !== 'hu');
+  const hasTransform = kinds.some((k) => ['transform', 'dictation', 'write', 'opencloze', 'fix', 'bank', 'noun'].includes(k)) || kinds.includes('form');
   useEffect(() => {
     if (!hasTransform) return;
     refresh(['strictAccents']).catch(() => {
