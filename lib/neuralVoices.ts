@@ -116,6 +116,14 @@ export const PACK_BYTES = 269171160;
 export const PACK_URL = 'https://github.com/Kalmi91/kimacha/releases/download/tts-pack-v2/kimacha-tts-pack-v2.tar.bz2';
 export const PACK_DIR = 'kimacha-tts-pack-v2';
 export const LEGACY_PACK_DIR = 'kimacha-tts-pack-v1';
+// The word pack's fix download (scripts/tts-pack.py patch, 2026-12-08): the 585 Spanish clips whose first consonant was
+// boosted (#307), in the pack's own layout plus the marker file below. It extracts INTO the installed PACK_DIR, over the
+// old clips, and is installed when the marker is there. Not part of requiredItems/packItems: downloadNeural adds it after
+// the word pack job, and only when the word pack is installed or fetched in the same call.
+export const PACK_FIX_KEY = 'pack-fix';
+export const PACK_FIX_BYTES = 3343523;
+export const PACK_FIX_URL = 'https://github.com/Kalmi91/kimacha/releases/download/tts-pack-v2-patch1/kimacha-tts-pack-v2-patch1.tar.bz2';
+export const PACK_FIX_MARKER = 'kimacha-tts-pack-v2-patch1.ok';
 // state.installed keys of the legacy packs (not downloadable items: they only tell Settings that older recordings are in use)
 export const LEGACY_PACK_KEY = 'legacy-pack';
 export const LEGACY_SENTENCES_KEY = 'legacy-sentences';
@@ -263,14 +271,14 @@ export function packItems(sentencePackUrl: string = SENTENCE_PACK_URL): string[]
 // parts, since each archive is deleted once it is unpacked.
 export const UNPACK_FACTOR = 1.3;
 export function packSpaceNeeded(keys: string[]): number {
-  const sizes = keys.filter(key => key === PACK_KEY || key === SENTENCES_KEY).map(itemBytes);
+  const sizes = keys.filter(key => key === PACK_KEY || key === SENTENCES_KEY || key === PACK_FIX_KEY).map(itemBytes);
   if (sizes.length === 0) return 0;
   return Math.ceil(sizes.reduce((sum, bytes) => sum + bytes * UNPACK_FACTOR, 0) + Math.max(...sizes));
 }
 
 // The size built in for an item key (the two packs and the models).
 export function itemBytes(key: string): number {
-  return key === PACK_KEY ? PACK_BYTES : key === SENTENCES_KEY ? SENTENCE_PACK_BYTES : NEURAL_MODELS[key]?.bytes ?? 0;
+  return key === PACK_KEY ? PACK_BYTES : key === PACK_FIX_KEY ? PACK_FIX_BYTES : key === SENTENCES_KEY ? SENTENCE_PACK_BYTES : NEURAL_MODELS[key]?.bytes ?? 0;
 }
 
 // Bytes still to fetch for the items that are not installed yet (the packs included).

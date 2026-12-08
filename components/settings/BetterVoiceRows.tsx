@@ -14,6 +14,8 @@ import { downloadNeural, setNeuralEnabled, useNeuralState } from '@/lib/neuralMo
 import {
   LEGACY_PACK_KEY,
   LEGACY_SENTENCES_KEY,
+  PACK_FIX_BYTES,
+  PACK_FIX_KEY,
   PACK_KEY,
   PIPER_MODEL_KEYS,
   SENTENCES_KEY,
@@ -39,11 +41,15 @@ export default function BetterVoiceRows({ Row }: { Row: RowComponent }) {
   const items = modelItems(state.engines);
   const packs = packItems();
   const packsMissing = packs.filter(key => !state.installed[key]);
+  // The word pack's small fix download: counted only on a phone that has the word pack, so it is missing there until its marker is.
+  const fixMissing = !!state.installed[PACK_KEY] && !state.installed[PACK_FIX_KEY];
+  // Its few MB join the question when only the fix is missing; next to a pack they stay inside the pack's size.
+  const recordingsBytes = missingBytes(packs, state.installed) || (fixMissing ? PACK_FIX_BYTES : 0);
   const hasOlderRecordings = !!(state.installed[LEGACY_PACK_KEY] || state.installed[LEGACY_SENTENCES_KEY]);
   const missing = items.filter(key => !state.installed[key]);
   const usable = usableNow;
   const { running, percent, phase } = state.download;
-  const isPackKey = (key: string) => key === PACK_KEY || key === SENTENCES_KEY;
+  const isPackKey = (key: string) => key === PACK_KEY || key === SENTENCES_KEY || key === PACK_FIX_KEY;
   const failed = state.download.failed.filter(key => !isPackKey(key));
   const packFailed = state.download.failed.filter(isPackKey);
   // Nothing downloads without a question that names the size (the phone may be on mobile data).
@@ -53,8 +59,13 @@ export default function BetterVoiceRows({ Row }: { Row: RowComponent }) {
       { text: s.confirmYes, onPress: go },
     ]);
   };
+  // The fix is its own call after the packs' (state is fresh then): it only fetches when the word pack is on the phone and its marker is not.
+  const fetchRecordings = async () => {
+    await downloadNeural(packs);
+    await downloadNeural([PACK_FIX_KEY]);
+  };
   const askMissing = () => confirmDownload(missingBytes(items, state.installed), () => void downloadNeural(items), s.confirmModel);
-  const askRecordings = () => confirmDownload(missingBytes(packs, state.installed), () => void downloadNeural(packs), s.confirmRecordings);
+  const askRecordings = () => confirmDownload(recordingsBytes, () => void fetchRecordings(), s.confirmRecordings);
 
   const right = running ? (
     <Text style={[styles.status, styles.stackAction, { color: colors.text }]}>{phase === 'unpack' ? s.unpacking : s.downloading(percent)}</Text>
@@ -106,7 +117,7 @@ export default function BetterVoiceRows({ Row }: { Row: RowComponent }) {
           </>
         )}
       </Row>
-      {packsMissing.length > 0 && (
+      {(packsMissing.length > 0 || fixMissing) && (
         <Row>
           {/* One column: the text takes the full card width and the button sits under it, so a narrow screen
               never squeezes the text into a few characters per line next to the wide button. */}
@@ -134,7 +145,7 @@ export default function BetterVoiceRows({ Row }: { Row: RowComponent }) {
             <Text style={[styles.status, styles.stackAction, { color: colors.text }]}>{phase === 'unpack' ? s.unpacking : s.downloading(percent)}</Text>
           ) : (
             <Pressable testID="settings-recordings-download" accessibilityRole="button" style={[styles.button, styles.stackAction, { borderColor: g.a }]} onPress={askRecordings}>
-              <Text style={[styles.buttonText, { color: g.ink }]}>{s.download(formatMegabytes(missingBytes(packs, state.installed)))}</Text>
+              <Text style={[styles.buttonText, { color: g.ink }]}>{s.download(formatMegabytes(recordingsBytes))}</Text>
             </Pressable>
           )}
           </View>

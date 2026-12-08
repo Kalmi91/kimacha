@@ -5,7 +5,7 @@ import { Alert, View } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { ThemeProvider } from '@/lib/ThemeContext';
-import { NEURAL_MODELS, PACK_BYTES, PACK_KEY, PIPER_MODEL_KEYS, SENTENCE_PACK_BYTES, SENTENCES_KEY, formatMegabytes } from '@/lib/neuralVoices';
+import { NEURAL_MODELS, PACK_BYTES, PACK_FIX_BYTES, PACK_FIX_KEY, PACK_KEY, PIPER_MODEL_KEYS, SENTENCE_PACK_BYTES, SENTENCES_KEY, formatMegabytes } from '@/lib/neuralVoices';
 import BetterVoiceRows from '../BetterVoiceRows';
 import SpeakerPickerRows from '../SpeakerPickerRows';
 
@@ -187,5 +187,25 @@ describe('BetterVoiceRows: why the chosen voice is not speaking', () => {
   it('says nothing when the trouble belongs to an engine that is no longer the chosen one', () => {
     mockState = { ...stateWith(allPiper), issues: { es: { engine: 'kokoro', kind: 'slow', at: 1 } } };
     expect(show().queryByTestId('settings-better-voice-es-issue')).toBeNull();
+  });
+});
+
+describe('BetterVoiceRows: the word pack fix', () => {
+  it('a phone with the v2 pack and the sentences shows the row for the fix alone, and its tap fetches only the fix', async () => {
+    mockState = stateWith({ ...allPiper, [PACK_KEY]: true, [SENTENCES_KEY]: true });
+    const view = show();
+    expect(view.getByText(`Download (${formatMegabytes(PACK_FIX_BYTES)})`)).toBeTruthy();
+    fireEvent.press(view.getByTestId('settings-recordings-download'));
+    expect(alertSpy.mock.calls[0][1]).toContain(formatMegabytes(PACK_FIX_BYTES));
+    expect(mockDownload).not.toHaveBeenCalled();
+    lastButtons(alertSpy).find(b => b.text === 'Download')?.onPress?.();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(mockDownload.mock.calls).toEqual([[[PACK_KEY, SENTENCES_KEY]], [[PACK_FIX_KEY]]]); // the first call has nothing left to fetch
+  });
+
+  it('once its marker is there the row is gone', () => {
+    mockState = stateWith({ ...allPiper, [PACK_KEY]: true, [SENTENCES_KEY]: true, [PACK_FIX_KEY]: true });
+    expect(show().queryByTestId('settings-recordings-download')).toBeNull();
   });
 });

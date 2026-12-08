@@ -20,6 +20,10 @@ Commands (count, gen, verify, pack, coverage take --set words|sentences; words i
   boost-onsets [--lang es] [--max-ratio 0.13] [--dry-run]
                                 (words) raise the weak first consonant (d b v g + a o u ü l r) of the es clips, in place;
                                 the original is kept once in work-orig/ and the boost is always computed from it
+  patch [--name kimacha-tts-pack-v2-patch1]
+                                (words) fix download for phones with the v2 pack: the clips listed in boost-onsets.json
+                                from work/, at their v2 index paths (es/f/<hash>.mp3), plus the marker <name>.ok
+                                (a JSON list of the files); the app extracts it INTO the installed pack folder
   pack                          kimacha-tts-pack-v2.tar.bz2 with index.json
                                 (--set sentences: kimacha-tts-sentences-v3.tar.bz2)
 
@@ -1076,6 +1080,30 @@ def cmd_pack(_args) -> int:
     return 0
 
 
+def cmd_patch(args) -> int:
+    if SET != "words":
+        print("patch: words set only")
+        return 1
+    rows = json.loads((OUT / "boost-onsets.json").read_text(encoding="utf-8"))
+    rels = sorted({r["file"] for r in rows})
+    missing = [r for r in rels if not (AUDIO / r).exists()]
+    if missing:
+        print(f"patch: {len(missing)} clips missing in work/, first {missing[0]}")
+        return 1
+    marker = f"{args.name}.ok"
+    out = OUT / f"{args.name}.tar.bz2"
+    tmp = out.with_name(out.name + ".part")
+    marker_path = OUT / marker
+    marker_path.write_text(json.dumps({"name": args.name, "files": rels}, ensure_ascii=False, indent=0), encoding="utf-8")
+    with tarfile.open(tmp, "w:bz2", compresslevel=9) as tar:
+        for rel in rels:
+            tar.add(AUDIO / rel, arcname=rel)
+        tar.add(marker_path, arcname=marker)
+    os.replace(tmp, out)
+    print(f"patch {out} {out.stat().st_size} bytes, files {len(rels)} clips + marker {marker}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Kimacha Kokoro word pack")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1111,12 +1139,14 @@ def main() -> int:
     bo.add_argument("--lang", choices=LANGS, default="es")
     bo.add_argument("--max-ratio", type=float, default=0.13)
     bo.add_argument("--dry-run", action="store_true")
+    pa = with_set(sub.add_parser("patch"))
+    pa.add_argument("--name", default="kimacha-tts-pack-v2-patch1")
     args = ap.parse_args()
     if getattr(args, "set", "words") == "sentences":
         global SET, OUT, AUDIO, PACK_FILE
         SET, OUT = "sentences", SENT_OUT
         AUDIO, PACK_FILE = OUT / "work", OUT / SENT_PACK_NAME
-    return {"selftest": cmd_selftest, "count": cmd_count, "gen": cmd_gen, "verify": cmd_verify, "pack": cmd_pack, "migrate": cmd_migrate, "coverage": cmd_coverage, "boost-onsets": cmd_boost_onsets}[args.cmd](args)
+    return {"selftest": cmd_selftest, "count": cmd_count, "gen": cmd_gen, "verify": cmd_verify, "pack": cmd_pack, "migrate": cmd_migrate, "coverage": cmd_coverage, "boost-onsets": cmd_boost_onsets, "patch": cmd_patch}[args.cmd](args)
 
 
 if __name__ == "__main__":
