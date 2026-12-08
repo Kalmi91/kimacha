@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -7,7 +7,7 @@ import { Text } from '@/components/KText';
 import FitText from '@/components/FitText';
 import CardShell from '@/components/learn/CardShell';
 import ExamButton from '@/components/exam/ExamButton';
-import { CloseButton, themedInputStyle } from '@/components/grammar/Themed';
+import { CloseButton } from '@/components/grammar/Themed';
 import { softTitleStyle } from '@/components/grammar/Brutal';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
@@ -25,9 +25,8 @@ import { countLearningToday } from '@/lib/learningDay';
 import { awardXpThen } from '@/lib/xpAward';
 import { strictAnswerMatch } from '@/lib/answerMatch';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
-import { answerInputProps } from '@/lib/inputProps';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
-import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 import { pairOf, type Lang } from '@/lib/languagePair';
 import type { Level } from '@/data/words';
@@ -57,7 +56,6 @@ export default function FormCheckScreen() {
   const [state, setState] = useState<FormCheckState>(() => freshFormCheckState([]));
   const [typed, setTyped] = useState('');
   const [sequence, setSequence] = useState(0);
-  const inputRef = useRef<TextInput>(null);
   const { dockLift } = useDockLift();
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const webKeyboardOpen = useWebKeyboardOpen();
@@ -81,7 +79,6 @@ export default function FormCheckScreen() {
 
   const currentId = state.phase === 'check' ? state.order[state.index] : state.phase === 'practice' ? state.queue[0] : undefined;
   const current = cells.find((cell) => cell.id === currentId);
-  useFocusOnNewCard(inputRef, !loading && !!current && !state.result, `${currentId}-${sequence}`);
 
   const save = (next: FormCheckState) => {
     setState(next);
@@ -159,18 +156,16 @@ export default function FormCheckScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={[styles.cardBody, { paddingBottom: FAB_CLEARANCE + dockH + dockLift }]} keyboardShouldPersistTaps="handled" keyboardDismissMode={keyboardDismissOnDrag()}>
         <CardShell compact colors={colors} onPress={dismissKeyboardOnTap}>
           <FitText variant="word" base={32} maxLines={3} reserve={100} style={[styles.prompt, { color: colors.text }]}>{`${current.verb} · ${current.person}`}</FitText>
-          <TextInput
-            key={`${current.id}-${sequence}`}
-            ref={inputRef}
+          <AnswerInput
+            target={learnedLang}
+            cardKey={`${current.id}-${sequence}`}
+            ready={!state.result}
             testID="formcheck-input"
-            style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
             value={typed}
             onChangeText={setTyped}
             onSubmitEditing={state.result ? () => advance() : handleCheck}
             editable={!state.result}
             placeholder={s.card.typeIn(learnedLang)}
-            placeholderTextColor={colors.tabIconDefault}
-            {...answerInputProps}
           />
           {state.result ? (
             <Text testID="formcheck-result" style={[styles.result, { color: state.result.correct ? colors.success : colors.danger }]}>
@@ -202,7 +197,6 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   cardBody: { flexGrow: 1, paddingTop: 8 },
   prompt: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginBottom: 12 },
-  input: { borderWidth: 1, borderRadius: 12, padding: 14, fontSize: 22, textAlign: 'center' },
   result: { fontSize: 18, textAlign: 'center', marginTop: 14 },
   mistyped: { marginTop: 12 },
   endBody: { gap: 16, paddingBottom: 40 },

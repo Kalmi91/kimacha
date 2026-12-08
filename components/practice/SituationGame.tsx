@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import EasySentenceCard from '@/components/EasySentenceCard';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, motion, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
-import { themedEdgeStyle, themedInputStyle } from '@/components/grammar/Themed';
+import { themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty, type GameDock } from '@/components/practice/GameFrame';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
@@ -14,7 +14,7 @@ import { getDb } from '@/lib/database';
 import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress } from '@/lib/grammar/syllabus';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
-import { answerInputProps } from '@/lib/inputProps';
+import AnswerInput from '@/components/learn/AnswerInput';
 import { knownTokens, resolvedTensesFromLessons } from '@/lib/knownSentence';
 import { activeSourceFor } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
@@ -385,15 +385,15 @@ export default function SituationGame() {
               </AnswerFeedbackBox>
             )}
             {typing && !state.done && (
-              <TextInput
+              <AnswerInput
+                target={target}
+                cardKey="typed"
+                ready={false} // this field never took the keyboard on its own
                 testID="situations-type-input"
-                style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
                 placeholder={s.card.typeIn(target)}
-                placeholderTextColor={colors.tabIconDefault}
                 value={typed}
                 onChangeText={setTyped}
                 onSubmitEditing={() => submitTyped(typed)}
-                {...answerInputProps}
               />
             )}
             {!state.done && micOk && (
@@ -463,7 +463,6 @@ const styles = StyleSheet.create({
   micLabel: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   link: { minHeight: tapTarget, justifyContent: 'center', alignItems: 'center' },
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  input: { borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: fontSize.md },
   feedback: { alignItems: 'center' },
   said: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   saidWord: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold },
