@@ -9,6 +9,7 @@ import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { sourceFor } from '@/lib/languagePair';
 import { t } from '@/lib/i18n';
+import { closeOrCourse } from '@/lib/closeScreen';
 import { useTheme } from '@/lib/ThemeContext';
 import { syllabusForLevel, syllabusLevels, hasLesson } from '@/lib/grammar/syllabus';
 import { GRAMMAR_RANDOM_KEY, evidenceFromRows, type TopicEvidence } from '@/lib/grammar/randomRound';
@@ -215,7 +216,7 @@ function SmallTestLevel() {
   const waiting = () =>
     shell(
       <View style={styles.flex}>
-        <RoundHeader onExit={() => router.back()} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
+        <RoundHeader onExit={() => closeOrCourse(router)} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
         <ActivityIndicator style={styles.flex} color={colors.tint} />
       </View>,
     );
@@ -223,7 +224,7 @@ function SmallTestLevel() {
   if (empty) {
     return shell(
       <View style={styles.flex}>
-        <RoundHeader onExit={() => router.back()} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
+        <RoundHeader onExit={() => closeOrCourse(router)} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
         <Text testID="small-test-empty" style={[styles.line, { color: colors.text, padding: spacing.lg }]}>{s.empty}</Text>
       </View>,
     );
@@ -251,7 +252,7 @@ function SmallTestLevel() {
             : s.headerRound(level, run.round);
   const headerFor = (part: string) => (
     <RoundHeader
-      onExit={() => router.back()}
+      onExit={() => closeOrCourse(router)}
       exitTestID="small-test-close"
       exitLabel={s.leave}
       center={<Text testID="small-test-header" style={[styles.counter, { color: colors.textMuted }]}>{headerText}</Text>}
@@ -373,7 +374,7 @@ function SmallTestLevel() {
             label={s.endLater}
             onPress={() => {
               commit(abandonRound(st));
-              router.back();
+              closeOrCourse(router);
             }}
           />
         </ScrollView>
@@ -403,7 +404,7 @@ function SmallTestLevel() {
           scoreTestID="small-test-end-title"
           misses={misses}
           onRetake={() => (drillN > 0 ? commit(startDrill(st, view.pool)) : goNext ? (commit(closeRound(st)), router.replace(levelTestRoute(goNext) as never)) : newRound())}
-          onBack={() => (commit(closeRound(st)), router.back())}
+          onBack={() => (commit(closeRound(st)), closeOrCourse(router))}
           retakeLabel={drillN > 0 ? s.endDrill(drillN) : goNext ? s.endNext(goNext) : s.newRound}
           retakeTestID={drillN > 0 ? 'small-test-end-drill' : goNext ? 'small-test-end-next' : 'small-test-end-new'}
           backTestID="small-test-end-done"

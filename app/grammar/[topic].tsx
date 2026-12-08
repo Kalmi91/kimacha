@@ -5,6 +5,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import { closeOrCourse } from '@/lib/closeScreen';
 import { normalizeWordToken } from '@/data/words';
 import { cumulativeCorpusWordIds, grammarKindCounts, type GrammarGapItem, type GrammarItem } from '@/lib/games/content';
 import { buildGlossMap } from '@/lib/games/gloss';
@@ -223,7 +224,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel={s.a11y.back} onPress={() => router.back()} hitSlop={12}>
+          <Pressable accessibilityRole="button" accessibilityLabel={s.a11y.back} onPress={() => closeOrCourse(router)} hitSlop={12}>
             <Text style={[styles.back, { color: colors.text }]}>←</Text>
           </Pressable>
           <FitText variant="title" base={17} maxLines={2} reserve={100 + FEEDBACK_CORNER_CLEAR} style={[styles.title, { color: colors.text }]}>
@@ -289,7 +290,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         testID="grammar-back"
         accessibilityLabel={s.a11y.back}
         boxStyle={styles.brutalBack}
-        onPress={() => (phase === 'lesson' ? router.back() : setPhase('lesson'))}
+        onPress={() => (phase === 'lesson' ? closeOrCourse(router) : setPhase('lesson'))}
       >
         <Text style={[styles.back, { color: g.ink }]}>←</Text>
       </BrutalBox>
@@ -303,7 +304,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     </View>
   ) : (
     <View style={styles.header}>
-      <Pressable accessibilityRole="button" accessibilityLabel={s.a11y.back} onPress={() => (phase === 'lesson' ? router.back() : setPhase('lesson'))} hitSlop={12}>
+      <Pressable accessibilityRole="button" accessibilityLabel={s.a11y.back} onPress={() => (phase === 'lesson' ? closeOrCourse(router) : setPhase('lesson'))} hitSlop={12}>
         <Text style={[styles.back, { color: colors.text }]}>←</Text>
       </Pressable>
       <FitText variant="title" base={17} maxLines={2} reserve={130 + FEEDBACK_CORNER_CLEAR} style={[styles.title, { color: colors.text }]}>
@@ -357,7 +358,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           level={level}
           previous={lessonTestResult}
           onSave={(r) => saveRow(lessonTestKey(String(topicId)), r.passed ? 'passed' : 'failed', r)}
-          onBackToSyllabus={() => router.back()}
+          onBackToSyllabus={() => closeOrCourse(router)}
           onLeave={() => setPhase('lesson')}
         />
       </View>
