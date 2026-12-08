@@ -213,6 +213,7 @@ const es: typeof en = {
     review: 'Repaso',
     right: '¡Correcto!',
     wrong: (a: string) => `No exactamente. Respuesta correcta: ${a}`,
+    wrongAnswer: (a: string) => `Respuesta correcta: ${a}`,
     example: 'Ejemplo',
     allDone: 'Ronda terminada. Los repasos vuelven cuando toquen.',
     back: 'Volver a Ajustes',

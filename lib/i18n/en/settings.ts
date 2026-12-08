@@ -218,6 +218,7 @@ export default {
     review: 'Review',
     right: 'Right!',
     wrong: (a: string) => `Not quite. Correct answer: ${a}`,
+    wrongAnswer: (a: string) => `Correct answer: ${a}`,
     example: 'Example',
     allDone: 'Round done. Reviews come back when they are due.',
     back: 'Back to Settings',
