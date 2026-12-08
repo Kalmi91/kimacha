@@ -10,8 +10,8 @@
     {
       "kind": "text",
       "text": {
-        "en": "A connector joins two ideas into one sentence. Spanish needs only a few small words for this: y (and), o (or), pero (but), porque (because), and for a result por eso, así que and entonces (so). They never change with the person or the number, so there is little to memorize. What needs attention is two spelling changes (y becomes e, o becomes u) and not mixing up porque, which is followed by the reason, with por eso, which comes after the reason. The question ¿por qué? is in the lesson «Question words».",
-        "es": "Un conector une dos ideas en una sola frase. El español necesita pocas palabras pequeñas para esto: y, o, pero, porque, y para un resultado por eso, así que y entonces. No cambian con la persona ni con el número, así que hay poco que memorizar. Lo que pide atención son dos cambios de escritura (y pasa a e, o pasa a u) y no confundir porque, que va seguido de la razón, con por eso, que va después de la razón. La pregunta ¿por qué? está en la lección «Interrogativos»."
+        "en": "A connector joins two ideas into one sentence. Spanish needs only a few small words for this: y (and), o (or), pero (but), porque (because), and for a result por eso, así que and entonces (so). They never change with the person or the number, so there is little to memorize. What needs attention is two spelling changes (y becomes e, o becomes u) and not mixing up the order: with porque, first the result, then the reason; with por eso, first the reason, then the result. The question ¿por qué? is in the lesson «Question words».",
+        "es": "Un conector une dos ideas en una sola frase. El español necesita pocas palabras pequeñas para esto: y, o, pero, porque, y para un resultado por eso, así que y entonces. No cambian con la persona ni con el número, así que hay poco que memorizar. Lo que pide atención son dos cambios de escritura (y pasa a e, o pasa a u) y no confundir el orden: con porque, primero el resultado y después la razón; con por eso, primero la razón y después el resultado. La pregunta ¿por qué? está en la lección «Interrogativos»."
       }
     },
     {
@@ -479,8 +479,8 @@
     }
   ],
   "speak": {
-    "en": "A connector joins two ideas into one sentence. The word for and adds one idea to another, and the word for or gives a choice. The word for but sets two ideas against each other, and a comma goes before it. The word for because gives the reason, and it comes after the result. To give the result, use the phrase for that is why, or the phrase for so; both come after the reason. In conversation, the word for then reacts to what someone has just said. Two of these words change their spelling: and becomes the letter e before the sound i, and or becomes the letter u before the sound o. Listen to the sound, not to the letters.",
-    "es": "Un conector une dos ideas en una frase. Y suma una idea a otra, y o ofrece una elección. Pero opone dos ideas, y antes de pero va una coma. Porque da la razón, y va después del resultado. Para dar el resultado se usa por eso o así que, que van después de la razón. En una conversación, entonces reacciona a lo que alguien acaba de decir. Dos de estas palabras cambian de escritura: y se vuelve e delante del sonido i, y o se vuelve u delante del sonido o. Escucha el sonido, no las letras."
+    "en": "A connector joins two ideas into one sentence. The word for and adds one idea to another, and the word for or gives a choice. The word for but sets two ideas against each other, and a comma goes before it. The word for because gives the reason: first the result, then the reason. To give the result, use the phrase for that is why, or the phrase for so: first the reason, then the result. In conversation, the word for then reacts to what someone has just said. Two of these words change their spelling: and becomes the letter e before the sound i, and or becomes the letter u before the sound o. Listen to the sound, not to the letters.",
+    "es": "Un conector une dos ideas en una frase. Y suma una idea a otra, y o ofrece una elección. Pero opone dos ideas, y antes de pero va una coma. Porque da la razón: primero el resultado, después la razón. Para dar el resultado se usa por eso o así que: primero la razón, después el resultado. En una conversación, entonces reacciona a lo que alguien acaba de decir. Dos de estas palabras cambian de escritura: y se vuelve e delante del sonido i, y o se vuelve u delante del sonido o. Escucha el sonido, no las letras."
   },
   "glossary": [
     {
@@ -758,8 +758,8 @@
           "es": "Por qué: dos palabras con acento, la pregunta. Aquí no encaja, porque pregunta, y esta parte tiene que responder. Correcto: ¿Por qué no comes? Porque no tengo hambre."
         },
         "Por eso": {
-          "en": "Por eso: «that is why». It does not fit here, because it gives a result after a reason that was already said, and nobody has given a reason yet. Correct: ¿Por qué no comes? Porque no tengo hambre.",
-          "es": "Por eso: da un resultado después de una razón ya dicha. Aquí no encaja, porque nadie ha dado todavía una razón. Correcto: ¿Por qué no comes? Porque no tengo hambre."
+          "en": "Por eso: «that is why». It does not fit here, because it gives the result, so the reason has to come first, and nobody has given a reason yet. Correct: ¿Por qué no comes? Porque no tengo hambre.",
+          "es": "Por eso: da el resultado, así que primero tiene que ir la razón. Aquí no encaja, porque nadie ha dado todavía una razón. Correcto: ¿Por qué no comes? Porque no tengo hambre."
         }
       },
       "examples": [
@@ -1229,8 +1229,8 @@
       "options": [
         {
           "text": {
-            "en": "the reason, after the result",
-            "es": "la razón, después del resultado"
+            "en": "first the result, then the reason",
+            "es": "primero el resultado, después la razón"
           },
           "wrong": {
             "en": "this would be porque, and the second half would have to be the reason for studying a lot; here it goes against the first half",
@@ -1239,8 +1239,8 @@
         },
         {
           "text": {
-            "en": "the result, after the reason",
-            "es": "el resultado, después de la razón"
+            "en": "first the reason, then the result",
+            "es": "primero la razón, después el resultado"
           },
           "wrong": {
             "en": "this would be por eso, and the second half would be the result of studying a lot; here the exam is hard in spite of it",
@@ -1268,18 +1268,18 @@
       "options": [
         {
           "text": {
-            "en": "the result, after the reason",
-            "es": "el resultado, después de la razón"
+            "en": "first the reason, then the result",
+            "es": "primero la razón, después el resultado"
           },
           "wrong": {
-            "en": "this would be por eso, which comes after the reason; here the reason (the metro is slow) comes after the connector",
-            "es": "esto sería por eso, que va después de la razón; aquí la razón (el metro es lento) va después del conector"
+            "en": "this would be por eso (first the reason, then the result); here the second part gives the reason (the metro is slow)",
+            "es": "esto sería por eso (primero la razón, después el resultado); aquí la segunda parte da la razón (el metro es lento)"
           }
         },
         {
           "text": {
-            "en": "the reason, after the result",
-            "es": "la razón, después del resultado"
+            "en": "first the result, then the reason",
+            "es": "primero el resultado, después la razón"
           }
         },
         {
@@ -1307,14 +1307,14 @@
       "options": [
         {
           "text": {
-            "en": "the result, after the reason",
-            "es": "el resultado, después de la razón"
+            "en": "first the reason, then the result",
+            "es": "primero la razón, después el resultado"
           }
         },
         {
           "text": {
-            "en": "the reason, after the result",
-            "es": "la razón, después del resultado"
+            "en": "first the result, then the reason",
+            "es": "primero el resultado, después la razón"
           },
           "wrong": {
             "en": "this would be porque, with the reason after it; here the reason (there is an exam tomorrow) comes before the connector",
@@ -1362,8 +1362,8 @@
         },
         {
           "text": {
-            "en": "the reason, after the result",
-            "es": "la razón, después del resultado"
+            "en": "first the result, then the reason",
+            "es": "primero el resultado, después la razón"
           },
           "wrong": {
             "en": "this would be porque, with the reason after it; here the reason (my friend is sick) comes first",
@@ -1620,8 +1620,8 @@
         "es": "Mañana hay examen, por eso estudiamos hoy. Hace frío, así que tomamos un café."
       },
       "why": {
-        "en": "Por eso and así que both give the result after a reason.",
-        "es": "Por eso y así que dan el resultado después de una razón."
+        "en": "Por eso and así que both give the result: first the reason, then the result.",
+        "es": "Por eso y así que dan el resultado: primero la razón, después el resultado."
       }
     },
     {
@@ -1812,8 +1812,8 @@
         "es": "Estamos cansados, por eso dormimos."
       },
       "why": {
-        "en": "Por eso gives the result after the reason (tired).",
-        "es": "Por eso da el resultado después de la razón (cansado)."
+        "en": "With por eso, first comes the reason (tired), then the result.",
+        "es": "Con por eso, primero va la razón (cansado) y después el resultado."
       }
     },
     {
