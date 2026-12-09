@@ -1,6 +1,7 @@
 // "Practice missed words (beta)": the words the learner got wrong, with a miss counter and a streak.
 // Stored in game_progress (per active pair, already in the backup): gameId 'missed-words', itemId = the PCIC item id,
-// state 'active' | 'cleared' | 'none', data { misses, streak }. Built from the past too (seedFromHistory, once per pair).
+// state 'active' | 'cleared' | 'none', data { misses, streak, lastMissed? }. Built from the past too (seedFromHistory, once per pair).
+// lastMissed = Date.now() of the last miss recorded in the app; seeded and older rows have none.
 import { getDb } from '@/lib/database';
 import { answerLog, type AnswerLogEntry } from '@/lib/answerLog';
 import { findPcicItem, type PcicItem } from '@/data/pcic';
@@ -15,9 +16,9 @@ export const MISSED_ROUND_SIZE = 20;
 export const MISTAKES_MIN_MISSES = 11;
 const SEED_MARKER = '__seeded';
 
-export interface MissedEntry { misses: number; streak: number }
+export interface MissedEntry { misses: number; streak: number; lastMissed?: number }
 export interface MissedRow extends MissedEntry { state: 'active' | 'cleared' | 'none' }
-export interface MissedWord { item: PcicItem; misses: number; streak: number }
+export interface MissedWord { item: PcicItem; misses: number; streak: number; lastMissed?: number }
 
 // Pure: the next row after one answer, or null when nothing is to be stored (a never-missed word is not tracked).
 export function applyAnswer(prev: MissedEntry | null, knew: boolean): MissedRow | null {
@@ -68,7 +69,8 @@ export function resetMissedSeedCache(): void { seeded.clear(); }
 
 const asEntry = (data: unknown): MissedEntry => {
   const d = (data ?? {}) as Partial<MissedEntry>;
-  return { misses: Number(d.misses) || 0, streak: Number(d.streak) || 0 };
+  const at = Number(d.lastMissed);
+  return { misses: Number(d.misses) || 0, streak: Number(d.streak) || 0, ...(at > 0 ? { lastMissed: at } : {}) };
 };
 
 async function readRows(): Promise<Map<string, MissedRow>> {
@@ -77,7 +79,9 @@ async function readRows(): Promise<Map<string, MissedRow>> {
 }
 
 const writeRow = (itemId: string, row: MissedRow) =>
-  getDb().setGameProgress(MISSED_GAME_ID, itemId, row.state, { misses: row.misses, streak: row.streak });
+  getDb().setGameProgress(MISSED_GAME_ID, itemId, row.state, {
+    misses: row.misses, streak: row.streak, ...(row.lastMissed !== undefined ? { lastMissed: row.lastMissed } : {}),
+  });
 
 // Once per pair; never overwrites a row that already exists. Best effort: it never throws.
 export async function ensureSeeded(pair: string): Promise<void> {
@@ -102,7 +106,8 @@ export async function recordWordAnswer(itemId: string, knew: boolean, pair: stri
     await ensureSeeded(pair);
     const prev = (await readRows()).get(itemId) ?? null;
     const next = applyAnswer(prev, knew);
-    if (next) { await writeRow(itemId, next); notifyMissedChange(); }
+    const lastMissed = knew ? prev?.lastMissed : Date.now();
+    if (next) { await writeRow(itemId, { ...next, ...(lastMissed !== undefined ? { lastMissed } : {}) }); notifyMissedChange(); }
     return prev;
   } catch (e) {
     console.warn('missedWords: record failed', e);
@@ -125,13 +130,34 @@ export async function loadMissedWords(pair: string): Promise<MissedWord[]> {
   return readMissedWords();
 }
 
+// Pure: one round of the drill from the list (most missed first, as loadMissedWords gives it). Half the round is the most
+// missed words, the other half the newest misses (rows without a time count as old; among those the fewer misses first),
+// taking turns, so a word missed for the first time comes up even when more than a round of older words were missed more
+// (Kálmán 2026-12-09: the same 20 words came every round and new ones never did).
+export function pickMissedRound(words: MissedWord[], size: number = MISSED_ROUND_SIZE): MissedWord[] {
+  const hard = words.slice(0, Math.ceil(size / 2));
+  const inHard = new Set(hard.map((w) => w.item.id));
+  const fresh = words
+    .filter((w) => !inHard.has(w.item.id))
+    .sort((a, b) => (b.lastMissed ?? 0) - (a.lastMissed ?? 0) || a.misses - b.misses)
+    .slice(0, size - hard.length);
+  const out: MissedWord[] = [];
+  for (let i = 0; i < Math.max(hard.length, fresh.length); i++) {
+    if (i < hard.length) out.push(hard[i]);
+    if (i < fresh.length) out.push(fresh[i]);
+  }
+  return out;
+}
+
 async function readMissedWords(): Promise<MissedWord[]> {
   const out: MissedWord[] = [];
   try {
     for (const [id, row] of await readRows()) {
       if (row.state !== 'active' || row.misses <= 0) continue;
       const item = findPcicItem(id);
-      if (item && (item.kind === 'word' || item.kind === 'phrase')) out.push({ item, misses: row.misses, streak: row.streak });
+      if (item && (item.kind === 'word' || item.kind === 'phrase')) {
+        out.push({ item, misses: row.misses, streak: row.streak, ...(row.lastMissed !== undefined ? { lastMissed: row.lastMissed } : {}) });
+      }
     }
   } catch (e) {
     console.warn('missedWords: load failed', e);

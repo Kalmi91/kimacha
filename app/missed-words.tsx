@@ -29,7 +29,7 @@ import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speakRevealed } from '@/lib/learn/speakRevealed';
 import { gradePcicAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
-import { CLEAR_STREAK, MISSED_ROUND_SIZE, applyAnswer, loadMissedWords, recordWordAnswer, type MissedWord } from '@/lib/missedWords';
+import { CLEAR_STREAK, applyAnswer, loadMissedWords, pickMissedRound, recordWordAnswer, type MissedWord } from '@/lib/missedWords';
 
 // "Practice missed words (beta)": only the words the learner got wrong, most missed first. It does not touch
 // pcic_cards (the SM-2 schedule) or the answer log; the counts live in lib/missedWords.ts.
@@ -64,7 +64,7 @@ export default function MissedWordsScreen() {
     setStrict(strictAccents);
     setPair(p);
     setTotal(words.length);
-    setRound(words.slice(0, MISSED_ROUND_SIZE));
+    setRound(pickMissedRound(words));
     setTyped('');
     setResult(null);
     setReady(true);
