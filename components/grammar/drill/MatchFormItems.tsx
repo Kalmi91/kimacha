@@ -12,6 +12,7 @@ import SpeakButton from '@/components/SpeakButton';
 import { speechLang } from '@/lib/languages';
 import type { GrammarTopicData } from '@/lib/games/content';
 import { pickMatchDistractors } from '@/lib/grammar/matchDistractors';
+import { huPairTexts } from '@/lib/grammar/huPairs';
 import { isFormAnswerRight } from '@/lib/grammar/typedAnswer';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { bestOn } from '@/constants/Skins';
@@ -36,6 +37,7 @@ export function MatchDrillItem({
   lesson,
   contentLang,
   learnedLang,
+  huText,
   colors,
   s,
   onDone,
@@ -45,17 +47,23 @@ export function MatchDrillItem({
   lesson?: GrammarTopicData;
   contentLang?: string;
   learnedLang: string;
+  // the lesson's Hungarian sidecar (pair `en` text -> Hungarian): a Hungarian speaker's source column.
+  huText?: Readonly<Record<string, string>> | null;
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
   // the second argument is the number of right pairs (one mistake = one pair lost).
   onDone: (correct: boolean, correctUnits?: number) => void;
 }) {
+  // A Hungarian speaker gets the source column in Hungarian, but only when every pair of the item has a Hungarian text
+  // (a half-Hungarian column would mix languages); otherwise the item keeps its own Spanish/English columns.
+  const huMap = contentLang === 'hu' && huPairTexts(item, huText) ? huText : null;
+  const sourceOf = (p: MatchItem['pairs'][number]) => (huMap ? (huMap[p.en] ?? '') : learnedLang === 'en' ? p.es : p.en);
   const [extra] = useState(() =>
     pickMatchDistractors(
       item,
       lesson,
       contentLang ?? 'es',
-      (p) => (learnedLang === 'en' ? p.es : p.en),
+      sourceOf,
       (p) => (learnedLang === 'en' ? p.en : p.es)
     )
   );
@@ -74,7 +82,7 @@ export function MatchDrillItem({
   const g = useGrammarColors();
   // `pairs` {es, en} are literally Spanish/English; the right column is the LEARNED language
   // (English in the es→en direction), the left one is the other.
-  const leftText = (p: MatchItem['pairs'][number]) => (learnedLang === 'en' ? p.es : p.en);
+  const leftText = sourceOf;
   const rightText = (p: MatchItem['pairs'][number]) => (learnedLang === 'en' ? p.en : p.es);
   const leftAt = (li: number) => (li === n ? extra!.left : leftText(item.pairs[li]));
   const rightAt = (id: number) => (id === n ? extra!.right : rightText(item.pairs[id]));

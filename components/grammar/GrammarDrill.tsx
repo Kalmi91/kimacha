@@ -41,6 +41,7 @@ import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { MatchDrillItem, FormDrillItem } from '@/components/grammar/drill/MatchFormItems';
+import { huPairMap } from '@/lib/grammar/huPairs';
 import { WhyDrillItem, TransformDrillItem } from '@/components/grammar/drill/WhyTransformItems';
 import { BrutalInkButton, DockedNext, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
@@ -288,7 +289,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
       <ScrollView testID="grammar-drill-scroll" style={{ backgroundColor: colors.background }} contentContainerStyle={[styles.body, themedDockPad(g)]} keyboardShouldPersistTaps="handled">
         {header}
         {isMatchItem(roundItem.item) ? (
-          <MatchDrillItem key={roundItem.item.id} item={roundItem.item} lesson={topic} contentLang={contentLang} learnedLang={learnedLang} colors={colors} s={s} onDone={completeItem} />
+          <MatchDrillItem key={roundItem.item.id} item={roundItem.item} lesson={topic} contentLang={contentLang} learnedLang={learnedLang} huText={contentLang === 'hu' ? huPairMap(learnedLang, topic.topic) : null} colors={colors} s={s} onDone={completeItem} />
         ) : isFormItem(roundItem.item) ? (
           <FormDrillItem
             key={roundItem.item.id}

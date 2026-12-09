@@ -325,6 +325,8 @@ interface WordDeckCard {
   en: string;
   /** Spanish side. en→es direction: the answer to type; es→en direction: the prompt. */
   es: string;
+  /** The Hungarian meaning, where there is one: a Hungarian speaker's prompt (instead of the Spanish / English side). */
+  hu?: string;
 }
 
 // Closed-class parts of speech (finite form list): article, preposition, pronoun,
@@ -425,6 +427,15 @@ export function wordCellsForLesson(
   lesson: GrammarTopicData | null | undefined,
   learnedLang: string = 'es'
 ): WordDeckCard[] {
+  return wordCellsWithHu(lesson, learnedLang).map(({ hu: _hu, ...card }) => card);
+}
+
+/** The same cards as wordCellsForLesson, each also with its Hungarian meaning (`hu`) where there is one: the deck screen
+ *  asks a Hungarian speaker in Hungarian instead of the Spanish / English side. */
+export function wordCellsWithHu(
+  lesson: GrammarTopicData | null | undefined,
+  learnedLang: string = 'es'
+): WordDeckCard[] {
   if (!lesson) return [];
   // the lesson itself asks for no word deck (lesson-level switch-off).
   if (lesson.noWordDeck) return [];
@@ -445,7 +456,7 @@ export function wordCellsForLesson(
     // are in the glossary only for tuning (audit-games), they do not belong as word cards.
     if (NON_WORD_GLOSS.test(g.gloss.en)) continue;
     seen.add(key);
-    cards.push({ id: `glossary::${key}`, es: g.word, en: g.gloss.en });
+    cards.push({ id: `glossary::${key}`, es: g.word, en: g.gloss.en, ...(g.gloss.hu ? { hu: g.gloss.hu } : {}) });
   }
 
   const pcic = pcicWordIndex(lesson.level);
@@ -497,6 +508,23 @@ function enWordsUpTo(level: Level): EnWordEntry[] {
   const words = EN_WORDS_BY_FILE.slice(0, EN_FILE_COUNT[level] ?? 2).flat();
   enWordsCache.set(level, words);
   return words;
+}
+
+// The Hungarian meaning of an English word-list entry (data/words/en/gloss-hu/<level>.json, key = the entry's id).
+// Read only when a word deck is built (the deck screen), then kept.
+let enHuGloss: Map<number, string> | null = null;
+function enWordHu(id: number): string | undefined {
+  if (!enHuGloss) {
+    const files = [
+      require('@/data/words/en/gloss-hu/a0.json'),
+      require('@/data/words/en/gloss-hu/a1.json'),
+      require('@/data/words/en/gloss-hu/a2.json'),
+      require('@/data/words/en/gloss-hu/b1.json'),
+    ] as { k: number; hu?: string }[][];
+    enHuGloss = new Map();
+    for (const file of files) for (const g of file) if (g.hu) enHuGloss.set(g.k, g.hu);
+  }
+  return enHuGloss.get(id);
 }
 
 const enIndexCache = new Map<Level, Map<string, EnWordEntry>>();
@@ -586,19 +614,19 @@ function lessonSentencesEn(lesson: LessonV2): string[] {
 function wordCellsForEnglishLesson(lesson: LessonV2): WordDeckCard[] {
   const cards: WordDeckCard[] = [];
   const seen = new Set<string>(); // lowercase English answer: one word once (mergeDeckState/answerCell key on id)
-  const push = (id: string, es: string, enRaw: string) => {
+  const push = (id: string, es: string, enRaw: string, hu?: string) => {
     const en = enRaw.split(' / ')[0]; // for a slash answer the card asks for the main form
     const key = en.trim().toLowerCase();
     if (!key || !es.trim() || seen.has(key)) return;
     seen.add(key);
-    cards.push({ id, es, en });
+    cards.push(hu ? { id, es, en, hu } : { id, es, en });
   };
 
   // 1) the author's glossary: `word` is the English word, gloss.es is the Spanish question
   for (const g of lesson.glossary ?? []) {
     if (NON_WORD_GLOSS.test(g.gloss.en)) continue;
     const key = enToken(g.word);
-    if (key) push(`glossary::${key}`, g.gloss.es, g.word);
+    if (key) push(`glossary::${key}`, g.gloss.es, g.word, g.gloss.hu);
   }
 
   // 2) words tied to the lesson's topic, within its level (the topic field of the word list)
@@ -606,7 +634,7 @@ function wordCellsForEnglishLesson(lesson: LessonV2): WordDeckCard[] {
   if (topics.size > 0) {
     const linked = enWordsUpTo(lesson.level).filter((w) => w.topic && topics.has(w.topic));
     linked.sort((a, b) => (a.topicOrder ?? 0) - (b.topicOrder ?? 0));
-    for (const w of linked) push(`topic::${w.id}`, w.es, w.en);
+    for (const w of linked) push(`topic::${w.id}`, w.es, w.en, enWordHu(w.id));
   }
 
   // 3) the content words of the example sentences, if they are one-word English word-list entries
@@ -616,7 +644,7 @@ function wordCellsForEnglishLesson(lesson: LessonV2): WordDeckCard[] {
       const key = enToken(raw);
       if (!key || FUNCTION_WORDS_EN.has(key)) continue;
       const hit = index.get(key);
-      if (hit) push(`word::${key}`, hit.es, hit.en);
+      if (hit) push(`word::${key}`, hit.es, hit.en, enWordHu(hit.id));
     }
   }
 

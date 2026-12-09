@@ -30,6 +30,7 @@ import { t } from '@/lib/i18n';
 import { orderDistractors } from '@/lib/grammar/orderTiles';
 import { tileWords } from '@/lib/sentenceCards';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
+import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { fixedSentence } from '@/components/grammar/NewKinds';
 import { formDetail, formTask, splitAtWord, trText, whyNotOf, type QuestionDetail } from '@/lib/grammar/resultDetail';
 
@@ -197,7 +198,12 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
     if (item.pairs.length < 2) return null;
     // The pair {es, en} is literally Spanish/English; the left side of the exam card is the LEARNED language.
     const learnedIsEn = ctx.learnedLang === 'en';
-    const pairs = item.pairs.map((p) => ({ left: learnedIsEn ? p.en : p.es, right: learnedIsEn ? p.es : p.en }));
+    // A Hungarian speaker gets the right side in Hungarian when every pair has a text in the lesson's sidecar.
+    const hu = ctx.contentLang === 'hu' ? huPairTexts(item, huPairMap(ctx.learnedLang, ctx.topic.topic)) : null;
+    const pairs = item.pairs.map((p, i) => ({
+      left: learnedIsEn ? p.en : p.es,
+      right: hu ? hu[i] : learnedIsEn ? p.es : p.en,
+    }));
     return {
       id: item.id,
       kind,

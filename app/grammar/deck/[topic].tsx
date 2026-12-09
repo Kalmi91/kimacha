@@ -22,7 +22,7 @@ import type { Level } from '@/data/words';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { speak } from '@/lib/speech';
 import { say } from '@/lib/say';
-import { activeSourceFor, pairOf, type Lang } from '@/lib/languagePair';
+import { activeSourceFor, pairOf, sourceFor, type Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
 import AnswerInput from '@/components/learn/AnswerInput';
 import { GRAMMAR_PROGRESS_KEY, lessonFor, syllabusTopic } from '@/lib/grammar/syllabus';
@@ -34,7 +34,7 @@ import {
   resetDeckInOrder,
   resetDeckShuffled,
   askedTableCellsForLesson,
-  wordCellsForLesson,
+  wordCellsWithHu,
   deckAnswerIsRight,
   type DeckState,
 } from '@/lib/grammar/tableDeck';
@@ -131,8 +131,10 @@ export default function TableDeckScreen() {
   const load = useCallback(async () => {
     const db = getDb();
     const id = String(topicId);
-    const { target } = await refresh(['direction']);
+    const { target, source } = await refresh(['direction']);
     setLearnedLang(target);
+    // a Hungarian speaker's word cards ask in Hungarian, where the card has the meaning (else the card's own side).
+    const huSource = sourceFor(target, source) === 'hu';
     const lesson = lessonFor(target, id);
     const tableCells = askedTableCellsForLesson(lesson, target);
     // table cells win where they exist (unchanged behavior); a
@@ -151,8 +153,10 @@ export default function TableDeckScreen() {
             hintVerb: isInfinitive(c.verb),
           }))
         : // in es→en the question is the Spanish word, the answer is the English word.
-          wordCellsForLesson(lesson, target).map((c) =>
-            target === 'en' ? { id: c.id, answer: c.en, promptBig: c.es } : { id: c.id, answer: c.es, promptBig: c.en, word: true }
+          wordCellsWithHu(lesson, target).map((c) =>
+            target === 'en'
+              ? { id: c.id, answer: c.en, promptBig: (huSource && c.hu) || c.es }
+              : { id: c.id, answer: c.es, promptBig: (huSource && c.hu) || c.en, word: true }
           );
     await refresh(['strictAccents', 'againDelaySec']);
     const levelData = await db.getLevel();

@@ -207,5 +207,7 @@
  "This would give ¿Quién llegas a casa?, but quién asks about a PERSON, while what is missing is the TIME; correctly: ¿Cuándo llegas a casa?": "Ebből ¿Quién llegas a casa? lenne, de a quién SZEMÉLYRE kérdez, itt viszont az IDŐ hiányzik; helyesen: ¿Cuándo llegas a casa?",
  "This would give ¿Cuántas libros tienes?, but cuántas is feminine, while libros is masculine; correctly: ¿Cuántos libros tienes?": "Ebből ¿Cuántas libros tienes? lenne, de a cuántas nőnemű, a libros viszont hímnemű; helyesen: ¿Cuántos libros tienes?",
  "This would give No sé adónde vive., but adónde asks about a destination (where to), while living is not a movement; correctly: No sé dónde vive.": "Ebből No sé adónde vive. lenne, de az adónde célra kérdez (hová), a lakás viszont nem mozgás; helyesen: No sé dónde vive.",
- "This would give ¿Dónde son esos hombres?, but dónde asks about a PLACE, while here we ask about WHO those people are; correctly: ¿Quiénes son esos hombres?": "Ebből ¿Dónde son esos hombres? lenne, de a dónde HELYRE kérdez, itt viszont azt kérdezzük, KIK azok az emberek; helyesen: ¿Quiénes son esos hombres?"
+ "This would give ¿Dónde son esos hombres?, but dónde asks about a PLACE, while here we ask about WHO those people are; correctly: ¿Quiénes son esos hombres?": "Ebből ¿Dónde son esos hombres? lenne, de a dónde HELYRE kérdez, itt viszont azt kérdezzük, KIK azok az emberek; helyesen: ¿Quiénes son esos hombres?",
+ "manner": "mód",
+ "reason": "ok"
 }

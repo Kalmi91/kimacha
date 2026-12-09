@@ -39,7 +39,8 @@ export function pickMatchDistractors(
     if (n < 2) return null;
     for (let i = 0; i < n; i++) {
       const a = pool[(seed + i) % n];
-      if (lefts.has(norm(leftOf(a))) || words(leftOf(a)) > maxLeft) continue;
+      // an empty left text = no Hungarian text for this pair (a Hungarian speaker's source column): not an extra
+      if (!leftOf(a) || lefts.has(norm(leftOf(a))) || words(leftOf(a)) > maxLeft) continue;
       for (let j = 1; j < n; j++) {
         const b = pool[(seed + i + j) % n];
         if (words(rightOf(b)) > maxRight || norm(leftOf(b)) === norm(leftOf(a)) || rights.has(norm(rightOf(b))) || norm(rightOf(b)) === norm(rightOf(a))) continue;
