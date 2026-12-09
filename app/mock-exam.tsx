@@ -31,6 +31,8 @@ import { buildMockExam, mockExamSignature } from '@/lib/exam/mock/build';
 import { buildGlossaryIndex, mockGlossary } from '@/lib/exam/mock/glossary';
 import { buildLexicon } from '@/lib/exam/mock/writing';
 import { mockExamAnswers } from '@/lib/exam/mock/evidence';
+import { mockWordAnswers } from '@/lib/exam/mock/wordAnswers';
+import { recordWordAnswer } from '@/lib/missedWords';
 import { followedChoice, scoreMockExam, type MockResult } from '@/lib/exam/mock/score';
 import { mergeExamAnswers } from '@/lib/grammar/examEvidence';
 import { GRAMMAR_RANDOM_KEY, evidenceFromRows } from '@/lib/grammar/randomRound';
@@ -173,6 +175,8 @@ export default function MockExamScreen() {
     const merged = mergeExamAnswers(evidenceFromRows(await db.getGameProgress(GRAMMAR_RANDOM_KEY)), graded, localDateString());
     for (const topic of merged.touched) await db.setGameProgress(GRAMMAR_RANDOM_KEY, topic, 'evidence', merged.evidence.get(topic));
     await clearMockSession(db, target, level);
+    // The answered gap words count toward "My mistakes" (recordWordAnswer never throws).
+    for (const w of mockWordAnswers(ex, res, all)) await recordWordAnswer(w.itemId, w.knew, pairOf(target));
     setSaved(null);
     setGrammarMissed(graded.some((a) => !a.ok));
     setResult(res);

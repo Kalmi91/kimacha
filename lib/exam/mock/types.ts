@@ -71,7 +71,7 @@ export interface MockTrueFalseTask extends MockTaskBase {
 export interface MockGapMcTask extends MockTaskBase {
   kind: 'gap_mc';
   /** A sentence with one `___` place and 3 answers (target-language words). */
-  gaps: ({ text: string } & MockChoice)[];
+  gaps: ({ text: string; itemId?: string } & MockChoice)[];
 }
 
 /** Typed gap: a sentence with one `___` place, the missing word must be typed in (open gap filling). */
@@ -80,7 +80,7 @@ export interface MockGapTypeTask extends MockTaskBase, MockPlays {
   /** If present, the sentences are read aloud (note completion after listening), and the gapped text is on screen. */
   audio?: string[];
   /** `hint`: the first letter of the missing word (the UI shows it in the input field), so that the open gap has fewer correct solutions. */
-  gaps: { text: string; answer: string; hint?: string }[];
+  gaps: { text: string; answer: string; hint?: string; itemId?: string }[];
 }
 
 /** Dictation: the recording must be written down verbatim (both listening and writing get a point). */
