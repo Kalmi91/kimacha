@@ -15,14 +15,6 @@
     "components/grammar/LessonSearch.tsx": {
       "count": 1,
       "reason": "search field, not an answer input"
-    },
-    "components/learn/PcicCardView.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
-    },
-    "components/learn/RetypePractice.tsx": {
-      "count": 1,
-      "reason": "decision pending: one answer input"
     }
   },
   "check-label": {

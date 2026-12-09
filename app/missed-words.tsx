@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 
@@ -7,6 +7,10 @@ import { TitleText, BackButton, ActionButton } from '@/components/grammar/Themed
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import AnswerInput from '@/components/learn/AnswerInput';
+import RevealedAnswerBody from '@/components/learn/RevealedAnswerBody';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import SpeakButton from '@/components/SpeakButton';
+import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from '@/components/learn/pcicStyles';
 import { Card } from '@/components/grammar/Brutal';
 import { BetaSticker } from '@/components/BetaSticker';
@@ -20,6 +24,10 @@ import { useLearner } from '@/lib/learner';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
 import { wordIn } from '@/lib/pcicItemText';
+import { speechLang } from '@/lib/languages';
+import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
+import { useStopSpeechOnLeave } from '@/lib/say';
+import { speakRevealed } from '@/lib/learn/speakRevealed';
 import { gradePcicAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { CLEAR_STREAK, MISSED_ROUND_SIZE, applyAnswer, loadMissedWords, recordWordAnswer, type MissedWord } from '@/lib/missedWords';
 
@@ -43,6 +51,7 @@ export default function MissedWordsScreen() {
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
   const [cardSeq, setCardSeq] = useState(0);
   const busyRef = useRef(false);
+  const mountedRef = useRef(true);
   const { dockLift } = useDockLift();
   const [dockH, setDockH] = useState(DOCK_RESERVE);
 
@@ -66,6 +75,15 @@ export default function MissedWordsScreen() {
   const current = round[0];
   const answerText = current ? wordIn(current.item, target) : undefined;
 
+  useStopSpeechOnLeave();
+  useEffect(() => () => { mountedRef.current = false; }, []);
+  // The card's prompt is read aloud when it is shown (silent right after the app opens, lib/speech.ts), like the Learn card.
+  useEffect(() => {
+    if (current && answerText) speakAuto(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang));
+    return () => stopSpeaking();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.item.id, cardSeq]);
+
   const handleCheck = async () => {
     if (!current || !answerText || result || busyRef.current) return;
     busyRef.current = true;
@@ -77,6 +95,7 @@ export default function MissedWordsScreen() {
       const cleared = next?.state === 'cleared';
       setRound((r) => [{ ...r[0], misses: next?.misses ?? r[0].misses, streak: next?.streak ?? r[0].streak }, ...r.slice(1)]);
       setResult({ grade, knew, cleared });
+      if (mountedRef.current) speakRevealed(grade.best, current.item, target);
     } finally {
       busyRef.current = false;
     }
@@ -119,7 +138,13 @@ export default function MissedWordsScreen() {
             <Text testID="missed-words-counter" style={[styles.counter, { color: colors.tabIconDefault }]}>
               {m.missed(String(current.misses))} · {m.streak(String(current.streak), String(CLEAR_STREAK))}
             </Text>
-            <Text style={[pcicStyles.frontText, styles.prompt, { color: colors.text }]}>{wordIn(current.item, sourceLang)}</Text>
+            <View style={styles.promptRow}>
+              <Text style={[pcicStyles.frontText, styles.promptText, { color: colors.text }]}>{wordIn(current.item, sourceLang)}</Text>
+              <View style={{ alignItems: 'center' }}>
+                <SpeakButton testID="missed-words-prompt-speak" onPress={() => speak(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang))} style={styles.speakBtn} iconStyle={styles.speakIcon} />
+                <SkinSpeakLabel />
+              </View>
+            </View>
             <AnswerInput
               testID="missed-words-input"
               target={target}
@@ -132,9 +157,9 @@ export default function MissedWordsScreen() {
             />
             {result ? (
               <>
-                <Text testID="missed-words-result" style={[styles.result, { color: result.knew ? colors.success : colors.danger }]}>
-                  {result.knew ? m.right : m.wrong(result.grade.best)}
-                </Text>
+                <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame style={styles.resultBox}>
+                  <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} />
+                </AnswerFeedbackBox>
                 {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.success }]}>{m.cleared}</Text> : null}
               </>
             ) : null}
@@ -168,8 +193,12 @@ const styles = StyleSheet.create({
   card: { padding: 16, borderRadius: 12 },
   body: { fontSize: 16, lineHeight: 22, marginBottom: 12 },
   counter: { fontSize: 14, marginBottom: 12 },
-  prompt: { marginBottom: 16 },
+  promptRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
+  promptText: { flexShrink: 1 },
+  speakBtn: { padding: 4, flexShrink: 0 },
+  speakIcon: { fontSize: 22 },
   input: { marginBottom: 14 },
+  resultBox: { alignSelf: 'stretch', alignItems: 'center', marginBottom: 12 },
   result: { fontSize: 16, fontWeight: '600', marginBottom: 12 },
   button: { paddingVertical: 12, borderRadius: 8, alignItems: 'center' },
   buttonText: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
