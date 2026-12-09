@@ -9,6 +9,7 @@ import SpeechListen from '@/components/speech/SpeechListen';
 import SpeechList from '@/components/speech/SpeechList';
 import SpeechPlay from '@/components/speech/SpeechPlay';
 import SpeechPrep from '@/components/speech/SpeechPrep';
+import SpeechTalk from '@/components/speech/SpeechTalk';
 import { PCIC_LEVELS, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress } from '@/lib/grammar/syllabus';
@@ -51,7 +52,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 // direction, the open run (kept in the resume store after every answer, so leaving the tab and coming back, also after the app was
 // killed, continues where the learner was) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'listen' | 'drill';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'listen' | 'drill' | 'talk';
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
@@ -161,7 +162,7 @@ export default function SpeechTab() {
   const backRef = useRef<() => boolean>(() => false);
   useEffect(() => {
     backRef.current = () => {
-      if (screen === 'listen' || screen === 'drill') {
+      if (screen === 'listen' || screen === 'drill' || screen === 'talk') {
         setScreen('list');
         return true;
       }
@@ -238,6 +239,9 @@ export default function SpeechTab() {
   if (screen === 'drill') {
     return <SpeechDrill target={target} source={source} strictAccents={strictAccents} micOk={micOk} onBack={toList} />;
   }
+  if (screen === 'talk') {
+    return <SpeechTalk target={target} source={source} onBack={toList} />;
+  }
   if (!story || screen === 'list') {
     return (
       <SpeechList
@@ -255,6 +259,7 @@ export default function SpeechTab() {
           setScreen('listen');
         }}
         onDrill={() => setScreen('drill')}
+        onTalk={() => setScreen('talk')}
       />
     );
   }

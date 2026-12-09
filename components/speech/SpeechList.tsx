@@ -7,6 +7,7 @@ import { accentColor, themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame from '@/components/practice/GameFrame';
 import { PCIC_LEVELS, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { talkAvailable } from '@/lib/speech/talk/config';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import { DRILL_SOURCES } from '@/lib/speech/errorDrill';
@@ -33,9 +34,11 @@ interface Props {
   onListen: (id: string) => void;
   /** Opens the speech drill from "Mis errores" (its data is read only then). */
   onDrill: () => void;
+  /** Opens the AI conversation (the card shows only where `talkAvailable()` and the target is Spanish). */
+  onTalk: () => void;
 }
 
-export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill }: Props) {
+export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill, onTalk }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -69,6 +72,17 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
       </Card>
     </Pressable>
   );
+  const tx = t().speechTalk;
+  const talkCard = target === 'es' && talkAvailable() && (
+    <Pressable testID="speech-talk-card" accessibilityRole="button" onPress={onTalk}>
+      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
+        <View style={styles.cardText}>
+          <Text style={[styles.title, { color: colors.text }]}>{tx.title}</Text>
+          <Text style={[styles.teaser, { color: colors.textMuted }]}>{tx.teaser}</Text>
+        </View>
+      </Card>
+    </Pressable>
+  );
   const frame = { testID: 'speech-screen', target, currentCard: 'speech-list', hideLevelCounter: true } as const;
 
   if (!hasStories) {
@@ -77,6 +91,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
         <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>
         {listenCard}
         {drillCard}
+        {talkCard}
       </GameFrame>
     );
   }
@@ -109,6 +124,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
         </View>
         {listenCard}
         {drillCard}
+        {talkCard}
         {stories.length === 0 && <Text testID="speech-empty-level" style={[styles.emptyLevel, { color: colors.textMuted }]}>{sx.emptyLevel}</Text>}
         {stories.map((story) => {
           const best = progress.get(story.id);
