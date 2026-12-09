@@ -3,6 +3,7 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 
 import { TALK_DEFAULT_MODEL } from './config';
 import { restore, serialize, type TalkLog, type TalkMemory, type TalkPrefs, type TalkState } from './session';
+import type { SentCursor } from './transcript';
 import type { TalkFocus } from './types';
 
 // The AI conversation's saved values live only in the resume store (game_progress / web localStorage): no other database writer is called.
@@ -11,6 +12,7 @@ const KEY_PREFS = 'speech-talk-prefs';
 const KEY_MEMORY = 'speech-talk-memory';
 const KEY_LOG = 'speech-talk-log';
 const KEY_CONSENT = 'speech-talk-consent';
+const KEY_SENT = 'speech-talk-sent';
 const MAX_LOGS = 30;
 const MAX_LOG_ERRORS = 40;
 
@@ -74,3 +76,13 @@ export async function loadConsent(db: DB): Promise<boolean> {
 }
 
 export const saveConsent = (db: DB): Promise<boolean> => saveResumeValue(db, KEY_CONSENT, true);
+
+// Where the transcript upload stands for one talk (transcript.ts): a resumed talk continues the numbering and sends nothing twice.
+export async function loadSentCursor(db: DB, talkId: string): Promise<SentCursor> {
+  const v = await loadResumeValue(db, KEY_SENT);
+  const c = (v && typeof v === 'object' ? v : {}) as Partial<SentCursor>;
+  if (c.talkId === talkId && typeof c.part === 'number' && typeof c.sentAt === 'number') return { talkId, part: c.part, sentAt: c.sentAt };
+  return { talkId, part: 0, sentAt: 0 };
+}
+
+export const saveSentCursor = (db: DB, cursor: SentCursor): Promise<boolean> => saveResumeValue(db, KEY_SENT, cursor);
