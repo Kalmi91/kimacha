@@ -44,7 +44,7 @@ const SHEET_CLOSE_MS = 500;
 // It does not use the FSRS `cards`/`sessionQueue` scheduler and does not touch it.
 
 // Sentence thinning (thinSentences).
-function pcicIntroOrder(memberIds: string[]): string[] {
+export function pcicIntroOrder(memberIds: string[]): string[] {
   return thinSentences(memberIds, (id) => findPcicItem(id)?.kind, (id) => id);
 }
 
