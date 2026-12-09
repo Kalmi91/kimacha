@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "ok-3pl",
+      "forms": [
+        { "verb": "megjavít", "en": "to repair", "es": "reparar", "de": "reparieren" },
+        { "verb": "megold", "en": "to solve", "es": "resolver", "de": "lösen" },
+        { "verb": "elintéz", "en": "to settle", "es": "resolver, tramitar", "de": "erledigen" },
+        { "verb": "aláír", "en": "to sign", "es": "firmar", "de": "unterschreiben" }
+      ],
       "title": {
         "en": "They, with no subject: the 3rd person plural",
         "es": "Ellos, sin sujeto: la 3.ª persona del plural"

@@ -180,6 +180,11 @@
     {
       "kind": "table",
       "id": "perifrasis",
+      "forms": [
+        { "verb": "trabajar", "en": "to work", "hu": "dolgozni", "de": "arbeiten" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "estudiar", "en": "to study", "hu": "tanulni", "de": "lernen, studieren" }
+      ],
       "title": {
         "en": "Periphrasis + person",
         "es": "Perífrasis + persona"

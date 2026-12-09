@@ -14,6 +14,10 @@
     {
       "kind": "table",
       "id": "ik-regular",
+      "forms": [
+        { "verb": "lakik", "en": "to live", "es": "vivir", "de": "wohnen" },
+        { "verb": "dolgozik", "en": "to work", "es": "trabajar", "de": "arbeiten" }
+      ],
       "title": { "en": "Two -ik verbs in the present tense", "es": "Dos verbos en -ik en presente" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -71,6 +75,11 @@
     {
       "kind": "table",
       "id": "ik-harmony",
+      "forms": [
+        { "verb": "úszik", "en": "to swim", "es": "nadar", "de": "schwimmen" },
+        { "verb": "érkezik", "en": "to arrive", "es": "llegar", "de": "ankommen" },
+        { "verb": "költözik", "en": "to move", "es": "mudarse", "de": "umziehen" }
+      ],
       "title": { "en": "-om, -em, -öm: the vowel decides", "es": "-om, -em, -öm: decide la vocal" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -90,6 +99,10 @@
     {
       "kind": "table",
       "id": "ik-eszik-iszik",
+      "forms": [
+        { "verb": "eszik", "en": "to eat", "es": "comer", "de": "essen" },
+        { "verb": "iszik", "en": "to drink", "es": "beber", "de": "trinken" }
+      ],
       "title": { "en": "eszik and iszik: the present stems esz- and isz-", "es": "eszik e iszik: los temas de presente esz- e isz-" },
       "header": [
         { "en": "Person", "es": "Persona" },

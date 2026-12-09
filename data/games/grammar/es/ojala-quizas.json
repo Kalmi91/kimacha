@@ -180,6 +180,11 @@
     {
       "kind": "table",
       "id": "ojala",
+      "forms": [
+        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "ganar", "en": "to win, earn", "hu": "nyerni, keresni", "de": "gewinnen, verdienen" }
+      ],
       "title": {
         "en": "Trigger + form",
         "es": "Detonante + forma"

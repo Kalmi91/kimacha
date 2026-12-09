@@ -173,6 +173,12 @@
     {
       "kind": "table",
       "id": "ind-cr-e-i",
+      "forms": [
+        { "verb": "pedir", "en": "to ask for", "hu": "kérni", "de": "bitten um" },
+        { "verb": "dormir", "en": "to sleep", "hu": "aludni", "de": "schlafen" },
+        { "verb": "sentir", "en": "to feel", "hu": "érezni", "de": "fühlen" },
+        { "verb": "seguir", "en": "to follow", "hu": "követni, folytatni", "de": "folgen, weitermachen" }
+      ],
       "title": {
         "en": "Stem change e→i, o→u (preterite)",
         "es": "Cambio e→i, o→u (perfecto simple)"
@@ -329,6 +335,11 @@
     {
       "kind": "table",
       "id": "ind-cr-e-i-2",
+      "forms": [
+        { "verb": "servir", "en": "to serve", "hu": "szolgálni, felszolgálni", "de": "dienen, servieren" },
+        { "verb": "vestirse", "en": "to get dressed", "hu": "felöltözni", "de": "sich anziehen" },
+        { "verb": "despedirse", "en": "to say goodbye", "hu": "elköszönni", "de": "sich verabschieden" }
+      ],
       "title": {
         "en": "More -ir verbs with a stem change",
         "es": "Más verbos en -ir con cambio de raíz"
@@ -463,6 +474,12 @@
     {
       "kind": "table",
       "id": "ind-cr-i-y",
+      "forms": [
+        { "verb": "leer", "en": "to read", "hu": "olvasni", "de": "lesen" },
+        { "verb": "creer", "en": "to believe", "hu": "hinni", "de": "glauben" },
+        { "verb": "oír", "en": "to hear", "hu": "hallani", "de": "hören" },
+        { "verb": "caer", "en": "to fall", "hu": "esni", "de": "fallen" }
+      ],
       "title": {
         "en": "The i between vowels becomes y (preterite)",
         "es": "La i entre vocales pasa a y (perfecto simple)"

@@ -6,7 +6,8 @@ import { render, screen } from '@testing-library/react-native';
 import LessonBody from '../grammar/LessonBody';
 import lessonJson from '@/data/games/grammar/es/indefinido-cambios-raiz.json';
 import type { LessonBlock, LessonV2 } from '@/lib/grammar/lessonTypes';
-import { MARK_BG, MARK_INK } from '@/lib/grammarColors';
+import { columnColor } from '../grammar/FormTable';
+import Colors from '@/constants/Colors';
 
 jest.mock('@/lib/ThemeContext', () => ({
   useTheme: () => ({ theme: 'light' }),
@@ -45,12 +46,15 @@ describe('LessonBody changed-letter marks', () => {
     const hl = screen.getAllByTestId('mark-hl');
     expect(hl.map((n) => n.props.children)).toEqual(['i', 'i']);
     const style = StyleSheet.flatten(hl[0].props.style);
-    expect(style.backgroundColor).toBe(MARK_BG);
-    expect(style.color).toBe(MARK_INK);
+    // D2 look (owner's yes, 2026-12-08): no highlighter background, the changed letter and the
+    // ending take the column colour in bold
+    expect(style.backgroundColor).toBeUndefined();
+    expect(style.color).toBe(columnColor(0, false, Colors.light.card));
     expect(style.fontWeight).toBe('700');
-    // the unchanged letters are separate grey nodes; a form without a mark is whole, grey
+    expect(screen.getAllByTestId('form-new').map((n) => n.props.children)).toEqual(['í', 'í', 'ió', 'ió']);
+    // the unchanged letters are separate grey nodes; the ending is no longer grey
     const plain = screen.getAllByTestId('mark-plain').map((n) => n.props.children);
-    expect(plain).toEqual(expect.arrayContaining(['s', 'guió', 'seguí', 'pedí']));
+    expect(plain).toEqual(expect.arrayContaining(['segu', 'ped', 's', 'gu', 'p', 'd']));
     expect(StyleSheet.flatten(screen.getAllByTestId('mark-plain')[0].props.style).backgroundColor).toBeUndefined();
   });
 

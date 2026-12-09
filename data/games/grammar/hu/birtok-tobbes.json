@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "poss-pl-massalhangzo",
+      "forms": [
+        { "verb": "ház", "en": "house", "es": "casa", "de": "Haus" },
+        { "verb": "barát", "en": "friend", "es": "amigo", "de": "Freund" },
+        { "verb": "könyv", "en": "book", "es": "libro", "de": "Buch" },
+        { "verb": "főnök", "en": "boss", "es": "jefe", "de": "Chef" }
+      ],
       "title": {
         "en": "Several things: nouns ending in a consonant",
         "es": "Varias cosas: sustantivos terminados en consonante"
@@ -91,6 +97,11 @@
     {
       "kind": "table",
       "id": "poss-pl-magan",
+      "forms": [
+        { "verb": "autó", "en": "car", "es": "coche", "de": "Auto" },
+        { "verb": "kutya", "en": "dog", "es": "perro", "de": "Hund" },
+        { "verb": "cipő", "en": "shoe", "es": "zapato", "de": "Schuh" }
+      ],
       "title": {
         "en": "Several things: nouns ending in a vowel",
         "es": "Varias cosas: sustantivos terminados en vocal"
@@ -258,6 +269,10 @@
     {
       "kind": "table",
       "id": "poss-szulo",
+      "forms": [
+        { "verb": "szülő", "en": "parent", "es": "padre, madre", "de": "Elternteil" },
+        { "verb": "testvér", "en": "brother, sister", "es": "hermano, hermana", "de": "Bruder, Schwester" }
+      ],
       "title": {
         "en": "Two family words",
         "es": "Dos palabras de familia"
@@ -312,6 +327,12 @@
     {
       "kind": "table",
       "id": "poss-egy-tobb",
+      "forms": [
+        { "verb": "ház", "note": "egy", "en": "one house", "es": "una casa", "de": "ein Haus" },
+        { "verb": "ház", "note": "több", "en": "several", "es": "varias", "de": "mehrere" },
+        { "verb": "könyv", "note": "egy", "en": "one book", "es": "un libro", "de": "ein Buch" },
+        { "verb": "könyv", "note": "több", "en": "several", "es": "varios", "de": "mehrere" }
+      ],
       "title": {
         "en": "One thing or several things?",
         "es": "¿Una cosa o varias cosas?"

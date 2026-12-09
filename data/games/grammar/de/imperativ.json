@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "imperativ-regelmaessig",
+      "forms": [
+        { "verb": "kommen", "en": "to come", "es": "venir", "hu": "jönni" },
+        { "verb": "machen", "en": "to do, make", "es": "hacer", "hu": "csinálni" },
+        { "verb": "arbeiten", "en": "to work", "es": "trabajar", "hu": "dolgozni" },
+        { "verb": "sein", "en": "to be", "es": "ser, estar", "hu": "lenni" }
+      ],
       "title": {
         "en": "Regular verbs and sein",
         "es": "Verbos regulares y sein"
@@ -70,6 +76,13 @@
     {
       "kind": "table",
       "id": "imperativ-stammwechsel",
+      "forms": [
+        { "verb": "sprechen", "en": "to speak", "es": "hablar", "hu": "beszélni" },
+        { "verb": "nehmen", "en": "to take", "es": "tomar", "hu": "venni, fogni" },
+        { "verb": "lesen", "en": "to read", "es": "leer", "hu": "olvasni" },
+        { "verb": "fahren", "en": "to drive, go", "es": "conducir, ir", "hu": "vezetni, menni" },
+        { "verb": "schlafen", "en": "to sleep", "es": "dormir", "hu": "aludni" }
+      ],
       "title": {
         "en": "Stem-changing verbs",
         "es": "Verbos con cambio de raíz"
@@ -130,6 +143,12 @@
     {
       "kind": "table",
       "id": "imperativ-trennbar",
+      "forms": [
+        { "verb": "aufstehen", "en": "to get up", "es": "levantarse", "hu": "felkelni" },
+        { "verb": "aufmachen", "en": "to open", "es": "abrir", "hu": "kinyitni" },
+        { "verb": "zumachen", "en": "to close", "es": "cerrar", "hu": "becsukni" },
+        { "verb": "mitkommen", "en": "to come along", "es": "venir también", "hu": "velünk jönni" }
+      ],
       "title": {
         "en": "Separable verbs",
         "es": "Verbos separables"

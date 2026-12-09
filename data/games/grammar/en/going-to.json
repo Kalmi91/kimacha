@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "gt-forms",
+      "forms": [
+        { "verb": "be going to", "es": "ir a (futuro)", "hu": "fog (jövő idő)", "de": "werden (Zukunft)" }
+      ],
       "title": {
         "en": "Be going to",
         "es": "Be going to"

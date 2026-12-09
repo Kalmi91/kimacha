@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "prefix-imperative",
+      "forms": [
+        { "verb": "felhív", "stem": "hív", "en": "to call", "es": "llamar", "de": "anrufen" },
+        { "verb": "megnéz", "stem": "néz", "en": "to look at", "es": "mirar, ver", "de": "ansehen" },
+        { "verb": "elolvas", "stem": "olvas", "en": "to read", "es": "leer", "de": "lesen" },
+        { "verb": "kinyit", "stem": "nyit", "en": "to open", "es": "abrir", "de": "öffnen" }
+      ],
       "title": {
         "en": "Imperative: the prefix drops behind the verb (definite forms)",
         "es": "Imperativo: el prefijo pasa detrás del verbo (formas definidas)"

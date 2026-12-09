@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "on-jelen",
+      "forms": [
+        { "verb": "dolgozik", "en": "to work", "es": "trabajar", "de": "arbeiten" },
+        { "verb": "vár", "en": "to wait", "es": "esperar", "de": "warten" },
+        { "verb": "lát", "note": "+ a levelet", "en": "to see", "es": "ver", "de": "sehen" },
+        { "verb": "kér", "note": "+ a számlát", "en": "to ask for", "es": "pedir", "de": "bitten um" }
+      ],
       "title": {
         "en": "Present tense: te, Ön, ti, Önök",
         "es": "Presente: te, Ön, ti, Önök"
@@ -303,6 +309,12 @@
     {
       "kind": "table",
       "id": "on-felszolito",
+      "forms": [
+        { "verb": "vár", "en": "to wait", "es": "esperar", "de": "warten" },
+        { "verb": "kér", "en": "to ask for", "es": "pedir", "de": "bitten um" },
+        { "verb": "ül", "en": "to sit", "es": "sentarse", "de": "sitzen" },
+        { "verb": "jön", "en": "to come", "es": "venir", "de": "kommen" }
+      ],
       "title": {
         "en": "Requests and orders: te, Ön, ti, Önök",
         "es": "Peticiones y órdenes: te, Ön, ti, Önök"
@@ -497,6 +509,12 @@
     {
       "kind": "table",
       "id": "on-feltetel",
+      "forms": [
+        { "verb": "segít", "en": "to help", "es": "ayudar", "de": "helfen" },
+        { "verb": "tud", "en": "to be able", "es": "poder", "de": "können" },
+        { "verb": "kér", "en": "to ask for", "es": "pedir", "de": "bitten um" },
+        { "verb": "megmond", "note": "+ a nevét", "en": "to tell", "es": "decir", "de": "sagen" }
+      ],
       "title": {
         "en": "Polite conditional: te, Ön, ti, Önök",
         "es": "Condicional cortés: te, Ön, ti, Önök"

@@ -17,6 +17,11 @@
     {
       "kind": "table",
       "id": "hh-past",
+      "forms": [
+        { "verb": "mehet", "note": "menni", "en": "can go", "es": "poder ir", "de": "gehen können" },
+        { "verb": "várhat", "note": "várni", "en": "can wait", "es": "poder esperar", "de": "warten können" },
+        { "verb": "jöhet", "note": "jönni", "en": "can come", "es": "poder venir", "de": "kommen können" }
+      ],
       "title": {
         "en": "Past: -hat/-het + the past ending (indefinite)",
         "es": "Pasado: -hat/-het + la terminación de pasado (indefinido)"
@@ -81,6 +86,12 @@
     {
       "kind": "table",
       "id": "hh-past-def",
+      "forms": [
+        { "verb": "kérhet", "note": "+ egy kávét", "en": "may ask for · a coffee", "es": "poder pedir · un café", "de": "bitten dürfen · einen Kaffee" },
+        { "verb": "kérhet", "note": "+ a számlát", "en": "may ask for · the bill", "es": "poder pedir · la cuenta", "de": "bitten dürfen · die Rechnung" },
+        { "verb": "láthat", "note": "+ egy lakást", "en": "may see · a flat", "es": "poder ver · un piso", "de": "sehen dürfen · eine Wohnung" },
+        { "verb": "láthat", "note": "+ a lakást", "en": "may see · the flat", "es": "poder ver · el piso", "de": "sehen dürfen · die Wohnung" }
+      ],
       "title": {
         "en": "Past with an object: indefinite or definite",
         "es": "Pasado con complemento: indefinido o determinado"
@@ -273,6 +284,11 @@
     {
       "kind": "table",
       "id": "hh-cond",
+      "forms": [
+        { "verb": "mehet", "note": "menni", "en": "can go", "es": "poder ir", "de": "gehen können" },
+        { "verb": "várhat", "note": "várni", "en": "can wait", "es": "poder esperar", "de": "warten können" },
+        { "verb": "jöhet", "note": "jönni", "en": "can come", "es": "poder venir", "de": "kommen können" }
+      ],
       "title": {
         "en": "Conditional: -hat/-het + -na/-ne (indefinite)",
         "es": "Condicional: -hat/-het + -na/-ne (indefinido)"
@@ -337,6 +353,10 @@
     {
       "kind": "table",
       "id": "hh-cond-def",
+      "forms": [
+        { "verb": "kérhet", "note": "+ a számlát", "en": "may ask for · the bill", "es": "poder pedir · la cuenta", "de": "bitten dürfen · die Rechnung" },
+        { "verb": "láthat", "note": "+ a lakást", "en": "may see · the flat", "es": "poder ver · el piso", "de": "sehen dürfen · die Wohnung" }
+      ],
       "title": {
         "en": "Conditional with a definite object",
         "es": "Condicional con complemento determinado"

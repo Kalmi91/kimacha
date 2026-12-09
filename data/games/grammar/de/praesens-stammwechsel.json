@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "stammwechsel-a",
+      "forms": [
+        { "verb": "fahren", "en": "to drive, go", "es": "conducir, ir", "hu": "vezetni, menni" },
+        { "verb": "schlafen", "en": "to sleep", "es": "dormir", "hu": "aludni" },
+        { "verb": "laufen", "en": "to run, walk", "es": "correr, andar", "hu": "futni, menni" },
+        { "verb": "tragen", "en": "to carry, wear", "es": "llevar", "hu": "vinni, viselni" }
+      ],
       "title": {
         "en": "a becomes ä",
         "es": "a pasa a ä"
@@ -91,6 +97,12 @@
     {
       "kind": "table",
       "id": "stammwechsel-e-i",
+      "forms": [
+        { "verb": "sprechen", "en": "to speak", "es": "hablar", "hu": "beszélni" },
+        { "verb": "essen", "en": "to eat", "es": "comer", "hu": "enni" },
+        { "verb": "helfen", "en": "to help", "es": "ayudar", "hu": "segíteni" },
+        { "verb": "nehmen", "en": "to take", "es": "tomar", "hu": "venni, fogni" }
+      ],
       "title": {
         "en": "e becomes i",
         "es": "e pasa a i"
@@ -165,6 +177,12 @@
     {
       "kind": "table",
       "id": "stammwechsel-ie-irregulaer",
+      "forms": [
+        { "verb": "sehen", "en": "to see", "es": "ver", "hu": "látni" },
+        { "verb": "lesen", "en": "to read", "es": "leer", "hu": "olvasni" },
+        { "verb": "wissen", "en": "to know", "es": "saber", "hu": "tudni" },
+        { "verb": "werden", "en": "to become, will", "es": "volverse, futuro", "hu": "válni, fog" }
+      ],
       "title": {
         "en": "e becomes ie, and two irregular verbs",
         "es": "e pasa a ie, y dos verbos irregulares"

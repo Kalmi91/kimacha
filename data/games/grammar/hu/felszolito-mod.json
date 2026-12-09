@@ -14,6 +14,10 @@
     {
       "kind": "table",
       "id": "imp-forms",
+      "forms": [
+        { "verb": "várni", "en": "to wait", "es": "esperar", "de": "warten" },
+        { "verb": "kérni", "en": "to ask for", "es": "pedir", "de": "um etwas bitten" }
+      ],
       "title": { "en": "The imperative: regular verbs", "es": "El imperativo: verbos regulares" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -66,6 +70,12 @@
     {
       "kind": "table",
       "id": "imp-irregular",
+      "forms": [
+        { "verb": "menni", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "jönni", "en": "to come", "es": "venir", "de": "kommen" },
+        { "verb": "enni", "en": "to eat", "es": "comer", "de": "essen" },
+        { "verb": "inni", "en": "to drink", "es": "beber", "de": "trinken" }
+      ],
       "title": { "en": "Irregular verbs: menni, jönni, enni, inni", "es": "Verbos irregulares: menni, jönni, enni, inni" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -84,6 +94,12 @@
     {
       "kind": "table",
       "id": "imp-assimilation",
+      "forms": [
+        { "verb": "olvasni", "en": "to read", "es": "leer", "de": "lesen" },
+        { "verb": "hozni", "en": "to bring", "es": "traer", "de": "bringen" },
+        { "verb": "segíteni", "en": "to help", "es": "ayudar", "de": "helfen" },
+        { "verb": "sietni", "en": "to hurry", "es": "apresurarse", "de": "sich beeilen" }
+      ],
       "title": { "en": "The j changes after s, z and t", "es": "La j cambia después de s, z y t" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -139,6 +155,10 @@
     {
       "kind": "table",
       "id": "imp-definite",
+      "forms": [
+        { "verb": "nézni", "en": "to look at", "es": "mirar", "de": "ansehen" },
+        { "verb": "olvasni", "en": "to read", "es": "leer", "de": "lesen" }
+      ],
       "title": { "en": "With a definite object (a/az + noun, a name, ezt/azt)", "es": "Con objeto definido (a/az + sustantivo, un nombre, ezt/azt)" },
       "header": [
         { "en": "Person", "es": "Persona" },

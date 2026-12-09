@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "regulaere-verben",
+      "forms": [
+        { "verb": "kommen", "en": "to come", "es": "venir", "hu": "jönni" },
+        { "verb": "wohnen", "en": "to live", "es": "vivir", "hu": "lakni" },
+        { "verb": "lernen", "en": "to learn", "es": "aprender", "hu": "tanulni" },
+        { "verb": "machen", "en": "to do, make", "es": "hacer", "hu": "csinálni" }
+      ],
       "title": {
         "en": "Regular verbs in the present tense",
         "es": "Verbos regulares en presente"
@@ -218,6 +224,12 @@
     {
       "kind": "table",
       "id": "besondere-staemme",
+      "forms": [
+        { "verb": "arbeiten", "en": "to work", "es": "trabajar", "hu": "dolgozni" },
+        { "verb": "finden", "en": "to find", "es": "encontrar", "hu": "találni" },
+        { "verb": "heißen", "en": "to be called", "es": "llamarse", "hu": "hívják" },
+        { "verb": "tanzen", "en": "to dance", "es": "bailar", "hu": "táncolni" }
+      ],
       "title": {
         "en": "Verbs with a special stem",
         "es": "Verbos con raíz especial"

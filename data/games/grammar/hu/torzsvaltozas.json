@@ -485,6 +485,12 @@
     {
       "kind": "table",
       "id": "birtok-torzs",
+      "forms": [
+        { "verb": "levél", "en": "letter", "es": "carta", "de": "Brief" },
+        { "verb": "kéz", "en": "hand", "es": "mano", "de": "Hand" },
+        { "verb": "ló", "en": "horse", "es": "caballo", "de": "Pferd" },
+        { "verb": "tükör", "en": "mirror", "es": "espejo", "de": "Spiegel" }
+      ],
       "title": {
         "en": "The same stems with possessive endings",
         "es": "Las mismas raíces con terminaciones posesivas"

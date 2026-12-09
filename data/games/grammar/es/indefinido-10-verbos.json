@@ -18,6 +18,9 @@
     {
       "kind": "table",
       "id": "ind10-estar",
+      "forms": [
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" }
+      ],
       "title": {
         "en": "estar (preterite)",
         "es": "estar (perfecto simple)"
@@ -96,6 +99,9 @@
     {
       "kind": "table",
       "id": "ind10-ir",
+      "forms": [
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" }
+      ],
       "title": {
         "en": "ir (preterite)",
         "es": "ir (perfecto simple)"
@@ -148,6 +154,9 @@
     {
       "kind": "table",
       "id": "ind10-ser",
+      "forms": [
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" }
+      ],
       "title": {
         "en": "ser (preterite)",
         "es": "ser (perfecto simple)"
@@ -200,6 +209,9 @@
     {
       "kind": "table",
       "id": "ind10-tener",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" }
+      ],
       "title": {
         "en": "tener (preterite)",
         "es": "tener (perfecto simple)"
@@ -278,6 +290,9 @@
     {
       "kind": "table",
       "id": "ind10-saber",
+      "forms": [
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" }
+      ],
       "title": {
         "en": "saber (preterite)",
         "es": "saber (perfecto simple)"
@@ -356,6 +371,9 @@
     {
       "kind": "table",
       "id": "ind10-poder",
+      "forms": [
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" }
+      ],
       "title": {
         "en": "poder (preterite)",
         "es": "poder (perfecto simple)"
@@ -434,6 +452,9 @@
     {
       "kind": "table",
       "id": "ind10-mirar",
+      "forms": [
+        { "verb": "mirar", "en": "to look at", "hu": "nézni", "de": "anschauen" }
+      ],
       "title": {
         "en": "mirar (preterite)",
         "es": "mirar (perfecto simple)"
@@ -486,6 +507,9 @@
     {
       "kind": "table",
       "id": "ind10-pasar",
+      "forms": [
+        { "verb": "pasar", "en": "to pass, happen", "hu": "telni, történni", "de": "vergehen, passieren" }
+      ],
       "title": {
         "en": "pasar (preterite)",
         "es": "pasar (perfecto simple)"
@@ -538,6 +562,9 @@
     {
       "kind": "table",
       "id": "ind10-esperar",
+      "forms": [
+        { "verb": "esperar", "en": "to wait, hope", "hu": "várni, remélni", "de": "warten, hoffen" }
+      ],
       "title": {
         "en": "esperar (preterite)",
         "es": "esperar (perfecto simple)"
@@ -590,6 +617,9 @@
     {
       "kind": "table",
       "id": "ind10-necesitar",
+      "forms": [
+        { "verb": "necesitar", "en": "to need", "hu": "szüksége van", "de": "brauchen" }
+      ],
       "title": {
         "en": "necesitar (preterite)",
         "es": "necesitar (perfecto simple)"
@@ -642,6 +672,9 @@
     {
       "kind": "table",
       "id": "ind10-gustar",
+      "forms": [
+        { "verb": "gustar", "en": "to be pleasing", "hu": "tetszik", "de": "gefallen" }
+      ],
       "title": {
         "en": "gustar (preterite)",
         "es": "gustar (perfecto simple)"

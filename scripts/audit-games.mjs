@@ -570,7 +570,29 @@ function checkMark(mark, original, path) {
   }
 }
 
-function auditLessonBody(topic, path) {
+// `forms` of a word-form table: one entry per word column (per row with formsByRow), each with the dictionary
+// word and its meaning in every learner language of the course.
+function checkForms(block, path, learned) {
+  if (block.forms === undefined) {
+    if (block.formsByRow) p1.push({ path, issue: 'formsByRow without forms' });
+    return;
+  }
+  const words = block.formsByRow ? (block.rows?.length ?? 0) : (block.header?.length ?? 1) - 1;
+  if (!Array.isArray(block.forms) || block.forms.length !== words) {
+    p1.push({ path, issue: `forms needs ${words} entries, has ${block.forms?.length ?? 0}` });
+    return;
+  }
+  block.forms.forEach((form, i) => {
+    if (typeof form?.verb !== 'string' || !form.verb.trim()) p1.push({ path: `${path} forms[${i}]`, issue: 'forms entry missing verb' });
+    for (const lang of ['en', 'es', 'hu', 'de']) {
+      if (lang !== learned && (typeof form?.[lang] !== 'string' || !form[lang].trim())) {
+        p1.push({ path: `${path} forms[${i}]`, issue: `forms entry "${form?.verb}" has no '${lang}' meaning` });
+      }
+    }
+  });
+}
+
+function auditLessonBody(topic, path, learned) {
   if (!Array.isArray(topic.body) || topic.body.length === 0) {
     p1.push({ path, issue: 'V2 lesson missing body blocks' });
     return;
@@ -609,6 +631,7 @@ function auditLessonBody(topic, path) {
         if (!Array.isArray(block.rows) || block.rows.length < 1) {
           p1.push({ path: blockPath, issue: 'table needs >=1 row' });
         }
+        checkForms(block, blockPath, learned);
         // marks, when present, has the shape of rows; a cell is '' or the form with
         // the changed letters in [brackets].
         if (block.marks !== undefined) {
@@ -1231,7 +1254,7 @@ function auditGrammarTopic(topic, filePath, lang = 'es') {
   if (isV2) {
     if ('rule' in topic) p1.push({ path, issue: 'V2 lesson (schema 2) must not have a rule field' });
     if ('more' in topic) p1.push({ path, issue: 'V2 lesson (schema 2) must not have a more field' });
-    auditLessonBody(topic, path);
+    auditLessonBody(topic, path, lang);
     auditLessonSpeak(topic, path, lang);
   } else {
     checkLangs(topic.rule, `${path} rule`);

@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "sein-war",
+      "forms": [
+        { "verb": "sein", "note": "Präteritum", "en": "to be", "es": "ser, estar", "hu": "lenni" }
+      ],
       "title": {
         "en": "sein in the simple past",
         "es": "sein en pretérito"
@@ -61,6 +64,9 @@
     {
       "kind": "table",
       "id": "haben-hatte",
+      "forms": [
+        { "verb": "haben", "note": "Präteritum", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" }
+      ],
       "title": {
         "en": "haben in the simple past",
         "es": "haben en pretérito"

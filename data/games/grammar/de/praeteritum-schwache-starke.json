@@ -17,6 +17,14 @@
     {
       "kind": "table",
       "id": "praeteritum-schwach",
+      "forms": [
+        { "verb": "machen", "en": "to do, make", "es": "hacer", "hu": "csinálni" },
+        { "verb": "arbeiten", "en": "to work", "es": "trabajar", "hu": "dolgozni" },
+        { "verb": "kaufen", "en": "to buy", "es": "comprar", "hu": "venni" },
+        { "verb": "lernen", "en": "to learn", "es": "aprender", "hu": "tanulni" },
+        { "verb": "wohnen", "en": "to live", "es": "vivir", "hu": "lakni" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "Weak verbs: stem + -te",
         "es": "Verbos débiles: raíz + -te"
@@ -75,6 +83,19 @@
     {
       "kind": "table",
       "id": "praeteritum-stark",
+      "forms": [
+        { "verb": "gehen", "en": "to go", "es": "ir", "hu": "menni" },
+        { "verb": "kommen", "en": "to come", "es": "venir", "hu": "jönni" },
+        { "verb": "sehen", "en": "to see", "es": "ver", "hu": "látni" },
+        { "verb": "trinken", "en": "to drink", "es": "beber", "hu": "inni" },
+        { "verb": "schreiben", "en": "to write", "es": "escribir", "hu": "írni" },
+        { "verb": "fahren", "en": "to drive, go", "es": "conducir, ir", "hu": "vezetni, menni" },
+        { "verb": "nehmen", "en": "to take", "es": "tomar", "hu": "venni, fogni" },
+        { "verb": "geben", "en": "to give", "es": "dar", "hu": "adni" },
+        { "verb": "bleiben", "en": "to stay", "es": "quedarse", "hu": "maradni" },
+        { "verb": "finden", "en": "to find", "es": "encontrar", "hu": "találni" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "Strong verbs: new vowel",
         "es": "Verbos fuertes: vocal nueva"
@@ -163,6 +184,13 @@
     {
       "kind": "table",
       "id": "praeteritum-gemischt",
+      "forms": [
+        { "verb": "bringen", "en": "to bring", "es": "traer", "hu": "hozni" },
+        { "verb": "denken", "en": "to think", "es": "pensar", "hu": "gondolni" },
+        { "verb": "wissen", "en": "to know", "es": "saber", "hu": "tudni" },
+        { "verb": "kennen", "en": "to know", "es": "conocer", "hu": "ismerni" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "Mixed verbs: new vowel + -te",
         "es": "Verbos mixtos: vocal nueva + -te"

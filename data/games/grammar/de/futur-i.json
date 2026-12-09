@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "werden",
+      "forms": [
+        { "verb": "werden", "en": "to become, will", "es": "volverse, futuro", "hu": "válni, fog" }
+      ],
       "title": {
         "en": "werden in the present tense",
         "es": "werden en presente"
@@ -61,6 +64,11 @@
     {
       "kind": "table",
       "id": "futur-formen",
+      "forms": [
+        { "verb": "kommen", "en": "to come", "es": "venir", "hu": "jönni" },
+        { "verb": "lernen", "en": "to learn", "es": "aprender", "hu": "tanulni" },
+        { "verb": "helfen", "en": "to help", "es": "ayudar", "hu": "segíteni" }
+      ],
       "title": {
         "en": "The Futur I with three verbs",
         "es": "El Futur I con tres verbos"

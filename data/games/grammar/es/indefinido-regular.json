@@ -70,6 +70,11 @@
     {
       "kind": "table",
       "id": "indefinido-regular",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" }
+      ],
       "title": {
         "en": "Preterite, regular verbs",
         "es": "Perfecto simple, verbos regulares"
@@ -142,6 +147,11 @@
     {
       "kind": "table",
       "id": "indefinido-regular-2",
+      "forms": [
+        { "verb": "trabajar", "en": "to work", "hu": "dolgozni", "de": "arbeiten" },
+        { "verb": "aprender", "en": "to learn", "hu": "tanulni", "de": "lernen" },
+        { "verb": "escribir", "en": "to write", "hu": "írni", "de": "schreiben" }
+      ],
       "title": {
         "en": "More regular verbs, preterite",
         "es": "Más verbos regulares, perfecto simple"
@@ -184,6 +194,9 @@
     {
       "kind": "table",
       "id": "ind-reg-salir",
+      "forms": [
+        { "verb": "salir", "en": "to go out", "hu": "kimenni, elindulni", "de": "ausgehen" }
+      ],
       "title": {
         "en": "salir (preterite)",
         "es": "salir (perfecto simple)"
@@ -236,6 +249,9 @@
     {
       "kind": "table",
       "id": "ind-reg-llegar",
+      "forms": [
+        { "verb": "llegar", "en": "to arrive", "hu": "megérkezni", "de": "ankommen" }
+      ],
       "title": {
         "en": "llegar (preterite)",
         "es": "llegar (perfecto simple)"
@@ -314,6 +330,9 @@
     {
       "kind": "table",
       "id": "ind-reg-empezar",
+      "forms": [
+        { "verb": "empezar", "en": "to begin", "hu": "elkezdeni", "de": "anfangen" }
+      ],
       "title": {
         "en": "empezar (preterite)",
         "es": "empezar (perfecto simple)"
@@ -392,6 +411,9 @@
     {
       "kind": "table",
       "id": "ind-reg-cenar",
+      "forms": [
+        { "verb": "cenar", "en": "to have dinner", "hu": "vacsorázni", "de": "zu Abend essen" }
+      ],
       "title": {
         "en": "cenar (preterite)",
         "es": "cenar (perfecto simple)"
@@ -444,6 +466,9 @@
     {
       "kind": "table",
       "id": "ind-reg-comprar",
+      "forms": [
+        { "verb": "comprar", "en": "to buy", "hu": "venni", "de": "kaufen" }
+      ],
       "title": {
         "en": "comprar (preterite)",
         "es": "comprar (perfecto simple)"
@@ -496,6 +521,9 @@
     {
       "kind": "table",
       "id": "ind-reg-buscar",
+      "forms": [
+        { "verb": "buscar", "en": "to look for", "hu": "keresni", "de": "suchen" }
+      ],
       "title": {
         "en": "buscar (preterite)",
         "es": "buscar (perfecto simple)"
@@ -574,6 +602,9 @@
     {
       "kind": "table",
       "id": "ind-reg-recibir",
+      "forms": [
+        { "verb": "recibir", "en": "to receive", "hu": "kapni", "de": "bekommen" }
+      ],
       "title": {
         "en": "recibir (preterite)",
         "es": "recibir (perfecto simple)"
@@ -626,6 +657,9 @@
     {
       "kind": "table",
       "id": "ind-reg-cambiar",
+      "forms": [
+        { "verb": "cambiar", "en": "to change", "hu": "változtatni", "de": "ändern, wechseln" }
+      ],
       "title": {
         "en": "cambiar (preterite)",
         "es": "cambiar (perfecto simple)"
@@ -678,6 +712,9 @@
     {
       "kind": "table",
       "id": "ind-reg-terminar",
+      "forms": [
+        { "verb": "terminar", "en": "to finish", "hu": "befejezni", "de": "beenden" }
+      ],
       "title": {
         "en": "terminar (preterite)",
         "es": "terminar (perfecto simple)"
@@ -730,6 +767,9 @@
     {
       "kind": "table",
       "id": "ind-reg-vender",
+      "forms": [
+        { "verb": "vender", "en": "to sell", "hu": "eladni", "de": "verkaufen" }
+      ],
       "title": {
         "en": "vender (preterite)",
         "es": "vender (perfecto simple)"
@@ -782,6 +822,9 @@
     {
       "kind": "table",
       "id": "ind-reg-beber",
+      "forms": [
+        { "verb": "beber", "en": "to drink", "hu": "inni", "de": "trinken" }
+      ],
       "title": {
         "en": "beber (preterite)",
         "es": "beber (perfecto simple)"
@@ -834,6 +877,9 @@
     {
       "kind": "table",
       "id": "ind-reg-ver",
+      "forms": [
+        { "verb": "ver", "en": "to see", "hu": "látni", "de": "sehen" }
+      ],
       "title": {
         "en": "ver (preterite)",
         "es": "ver (perfecto simple)"
@@ -886,6 +932,9 @@
     {
       "kind": "table",
       "id": "ind-reg-cerrar",
+      "forms": [
+        { "verb": "cerrar", "en": "to close", "hu": "bezárni", "de": "schließen" }
+      ],
       "title": {
         "en": "cerrar (preterite)",
         "es": "cerrar (perfecto simple)"
@@ -938,6 +987,9 @@
     {
       "kind": "table",
       "id": "ind-reg-romper",
+      "forms": [
+        { "verb": "romper", "en": "to break", "hu": "eltörni", "de": "zerbrechen" }
+      ],
       "title": {
         "en": "romper (preterite)",
         "es": "romper (perfecto simple)"
@@ -990,6 +1042,9 @@
     {
       "kind": "table",
       "id": "ind-reg-explicar",
+      "forms": [
+        { "verb": "explicar", "en": "to explain", "hu": "elmagyarázni", "de": "erklären" }
+      ],
       "title": {
         "en": "explicar (preterite)",
         "es": "explicar (perfecto simple)"
@@ -1068,6 +1123,9 @@
     {
       "kind": "table",
       "id": "ind-reg-mandar",
+      "forms": [
+        { "verb": "mandar", "en": "to send", "hu": "küldeni", "de": "schicken" }
+      ],
       "title": {
         "en": "mandar (preterite)",
         "es": "mandar (perfecto simple)"
@@ -1120,6 +1178,9 @@
     {
       "kind": "table",
       "id": "ind-reg-viajar",
+      "forms": [
+        { "verb": "viajar", "en": "to travel", "hu": "utazni", "de": "reisen" }
+      ],
       "title": {
         "en": "viajar (preterite)",
         "es": "viajar (perfecto simple)"
@@ -1172,6 +1233,9 @@
     {
       "kind": "table",
       "id": "ind-reg-abrir",
+      "forms": [
+        { "verb": "abrir", "en": "to open", "hu": "kinyitni", "de": "öffnen" }
+      ],
       "title": {
         "en": "abrir (preterite)",
         "es": "abrir (perfecto simple)"
@@ -1224,6 +1288,9 @@
     {
       "kind": "table",
       "id": "ind-reg-esperar",
+      "forms": [
+        { "verb": "esperar", "en": "to wait, hope", "hu": "várni, remélni", "de": "warten, hoffen" }
+      ],
       "title": {
         "en": "esperar (preterite)",
         "es": "esperar (perfecto simple)"
@@ -1276,6 +1343,9 @@
     {
       "kind": "table",
       "id": "ind-reg-visitar",
+      "forms": [
+        { "verb": "visitar", "en": "to visit", "hu": "meglátogatni", "de": "besuchen" }
+      ],
       "title": {
         "en": "visitar (preterite)",
         "es": "visitar (perfecto simple)"

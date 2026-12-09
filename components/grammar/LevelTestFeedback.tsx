@@ -7,6 +7,7 @@ import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import type { LessonTestQuestion } from '@/lib/grammar/lessonTest';
 import { diffWords, type ResultTable } from '@/lib/grammar/resultDetail';
+import FormTable from '@/components/grammar/FormTable';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -206,6 +207,15 @@ export function TableView({
   return (
     <View testID="level-test-table" style={styles.group}>
       {compact ? null : <Text style={[styles.label, { color: colors.textMuted }]}>{table.title}</Text>}
+      {table.form ? (
+        <FormTable
+          model={table.form.model}
+          learnedLang={table.form.lang}
+          highlight={{ ...table.form.hl, testID: 'level-test-table-hl' }}
+          compact={compact}
+          onHighlightLayout={onHighlightLayout}
+        />
+      ) : (
       <View style={[styles.table, { borderColor: colors.border }]}>
         <View style={styles.row}>
           {table.header.map((h, c) => (
@@ -231,6 +241,7 @@ export function TableView({
           </View>
         ))}
       </View>
+      )}
     </View>
   );
 }

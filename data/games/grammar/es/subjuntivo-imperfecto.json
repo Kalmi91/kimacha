@@ -180,6 +180,19 @@
     {
       "kind": "table",
       "id": "imperfecto-subj",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" },
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" },
+        { "verb": "querer", "en": "to want", "hu": "akarni, szeretni", "de": "wollen" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+      ],
       "title": {
         "en": "Imperfect subjunctive, 11 verbs",
         "es": "Imperfecto de subjuntivo, 11 verbos"

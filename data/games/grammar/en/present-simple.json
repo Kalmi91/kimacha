@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "ps-aff",
+      "forms": [
+        { "verb": "work", "es": "trabajar", "hu": "dolgozni", "de": "arbeiten" },
+        { "verb": "play", "es": "jugar", "hu": "játszani", "de": "spielen" },
+        { "verb": "watch", "es": "mirar, ver", "hu": "nézni", "de": "ansehen" },
+        { "verb": "study", "es": "estudiar", "hu": "tanulni", "de": "lernen" }
+      ],
       "title": {
         "en": "Present Simple, affirmative",
         "es": "Presente Simple, afirmativa"

@@ -17,6 +17,11 @@
     {
       "kind": "table",
       "id": "hg-forms",
+      "forms": [
+        { "verb": "have", "es": "tener", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "have got", "es": "tener", "hu": "van neki", "de": "haben" },
+        { "verb": "have got", "head": true, "es": "tener", "hu": "van neki", "de": "haben" }
+      ],
       "title": {
         "en": "Have and have got",
         "es": "Have y have got"

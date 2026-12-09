@@ -158,6 +158,16 @@
     {
       "kind": "table",
       "id": "fut-perf",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "ver", "en": "to see", "hu": "látni", "de": "sehen" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" },
+        { "verb": "escribir", "en": "to write", "hu": "írni", "de": "schreiben" },
+        { "verb": "volver", "en": "to return", "hu": "visszatérni", "de": "zurückkehren" }
+      ],
       "title": {
         "en": "Future perfect, 8 verbs",
         "es": "Futuro perfecto, 8 verbos"
@@ -348,6 +358,10 @@
     {
       "kind": "table",
       "id": "haber-aux",
+      "forms": [
+        { "verb": "haber", "note": "futuro", "en": "to have (auxiliary)", "hu": "segédige", "de": "haben (Hilfsverb)" },
+        { "verb": "haber", "note": "condicional", "en": "to have (auxiliary)", "hu": "segédige", "de": "haben (Hilfsverb)" }
+      ],
       "title": {
         "en": "Forms of haber: future and conditional",
         "es": "Formas de haber: futuro y condicional"

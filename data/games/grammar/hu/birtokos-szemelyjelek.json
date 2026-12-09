@@ -82,6 +82,12 @@
     {
       "kind": "table",
       "id": "birtok-massalhangzo",
+      "forms": [
+        { "verb": "ház", "en": "house", "es": "casa", "de": "Haus" },
+        { "verb": "kulcs", "en": "key", "es": "llave", "de": "Schlüssel" },
+        { "verb": "könyv", "en": "book", "es": "libro", "de": "Buch" },
+        { "verb": "főnök", "en": "boss", "es": "jefe", "de": "Chef" }
+      ],
       "title": {
         "en": "Nouns ending in a consonant",
         "es": "Sustantivos terminados en consonante"
@@ -156,6 +162,11 @@
     {
       "kind": "table",
       "id": "birtok-magan",
+      "forms": [
+        { "verb": "autó", "en": "car", "es": "coche", "de": "Auto" },
+        { "verb": "kutya", "en": "dog", "es": "perro", "de": "Hund" },
+        { "verb": "cipő", "en": "shoe", "es": "zapato", "de": "Schuh" }
+      ],
       "title": {
         "en": "Nouns ending in a vowel",
         "es": "Sustantivos terminados en vocal"
@@ -220,6 +231,23 @@
     {
       "kind": "table",
       "id": "birtok-harmadik",
+      "forms": [
+        { "verb": "ház", "en": "house", "es": "casa", "de": "Haus" },
+        { "verb": "kulcs", "en": "key", "es": "llave", "de": "Schlüssel" },
+        { "verb": "orvos", "en": "doctor", "es": "médico", "de": "Arzt" },
+        { "verb": "tanár", "en": "teacher", "es": "profesor", "de": "Lehrer" },
+        { "verb": "könyv", "en": "book", "es": "libro", "de": "Buch" },
+        { "verb": "főnök", "en": "boss", "es": "jefe", "de": "Chef" },
+        { "verb": "barát", "en": "friend", "es": "amigo", "de": "Freund" },
+        { "verb": "telefon", "en": "phone", "es": "teléfono", "de": "Telefon" },
+        { "verb": "kert", "en": "garden", "es": "jardín", "de": "Garten" },
+        { "verb": "család", "en": "family", "es": "familia", "de": "Familie" },
+        { "verb": "autó", "en": "car", "es": "coche", "de": "Auto" },
+        { "verb": "kutya", "en": "dog", "es": "perro", "de": "Hund" },
+        { "verb": "apa", "stem": "ap", "en": "father", "es": "padre", "de": "Vater" },
+        { "verb": "anya", "stem": "any", "en": "mother", "es": "madre", "de": "Mutter" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "His, her, their: -a/-e or -ja/-je?",
         "es": "De él, de ella, de ellos: ¿-a/-e o -ja/-je?"

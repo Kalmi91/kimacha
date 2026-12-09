@@ -396,6 +396,11 @@
     {
       "kind": "table",
       "id": "clause-verbs",
+      "forms": [
+        { "verb": "hazaér", "en": "to get home · present (future or habit)", "es": "llegar a casa · presente (futuro o hábito)", "de": "heimkommen · Präsens (Zukunft oder Gewohnheit)" },
+        { "verb": "hazaér", "en": "to get home · past", "es": "llegar a casa · pasado", "de": "heimkommen · Vergangenheit" },
+        { "verb": "megeszik", "note": "+ a vacsorát", "en": "to eat up · past", "es": "comerse · pasado", "de": "aufessen · Vergangenheit" }
+      ],
       "title": {
         "en": "hazaér and megeszik in a time clause",
         "es": "hazaér y megeszik en una oración temporal"

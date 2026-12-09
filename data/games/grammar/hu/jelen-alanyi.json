@@ -17,6 +17,11 @@
     {
       "kind": "table",
       "id": "conj-regular",
+      "forms": [
+        { "verb": "tanul", "en": "to study", "es": "estudiar", "de": "lernen" },
+        { "verb": "beszél", "en": "to speak", "es": "hablar", "de": "sprechen" },
+        { "verb": "repül", "en": "to fly", "es": "volar", "de": "fliegen" }
+      ],
       "title": {
         "en": "Three regular verbs: tanul (to study), beszél (to speak), repül (to fly)",
         "es": "Tres verbos regulares: tanul (estudiar), beszél (hablar), repül (volar)"
@@ -146,6 +151,11 @@
     {
       "kind": "table",
       "id": "conj-sz",
+      "forms": [
+        { "verb": "olvas", "en": "to read", "es": "leer", "de": "lesen" },
+        { "verb": "néz", "en": "to look at", "es": "mirar", "de": "ansehen" },
+        { "verb": "főz", "en": "to cook", "es": "cocinar", "de": "kochen" }
+      ],
       "title": {
         "en": "The stem ends in s, sz or z: te = -ol / -el / -öl",
         "es": "El tema acaba en s, sz o z: te = -ol / -el / -öl"

@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "haber-tiempos",
+      "forms": [
+        { "verb": "haber", "en": "there is, there are", "hu": "van (létezik)", "de": "es gibt" }
+      ],
       "title": {
         "en": "Hay in five tenses",
         "es": "Hay en cinco tiempos"

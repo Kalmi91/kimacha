@@ -259,6 +259,9 @@
     {
       "kind": "table",
       "id": "lak-lek-overview",
+      "forms": [
+        { "verb": "szeretni", "en": "to love", "es": "querer", "de": "lieben" }
+      ],
       "noTableDeck": true,
       "title": {
         "en": "Who does it to whom? szeretni (to love)",

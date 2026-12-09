@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "be-present",
+      "forms": [
+        { "verb": "to be", "es": "ser, estar", "hu": "lenni", "de": "sein" },
+        { "verb": "be", "head": true, "es": "ser, estar", "hu": "lenni", "de": "sein" }
+      ],
       "title": {
         "en": "To be, present tense",
         "es": "To be, presente"

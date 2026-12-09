@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "konjunktiv-ii-vergangenheit-formen",
+      "forms": [
+        { "verb": "haben", "note": "gemacht", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" },
+        { "verb": "sein", "note": "gegangen", "en": "to be", "es": "ser, estar", "hu": "lenni" }
+      ],
       "title": {
         "en": "Konjunktiv II in the past with hätte and wäre",
         "es": "Konjunktiv II en pasado con hätte y wäre"

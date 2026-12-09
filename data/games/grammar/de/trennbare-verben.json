@@ -77,6 +77,15 @@
     {
       "kind": "table",
       "id": "trennbar-a",
+      "forms": [
+        { "verb": "aufstehen", "en": "to get up", "es": "levantarse", "hu": "felkelni" },
+        { "verb": "anrufen", "en": "to call", "es": "llamar", "hu": "felhívni" },
+        { "verb": "einkaufen", "en": "to shop", "es": "hacer la compra", "hu": "bevásárolni" },
+        { "verb": "mitkommen", "en": "to come along", "es": "venir también", "hu": "velünk jönni" },
+        { "verb": "ankommen", "en": "to arrive", "es": "llegar", "hu": "megérkezni" },
+        { "verb": "abfahren", "en": "to leave", "es": "salir", "hu": "elindulni" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "Separable verbs in the present tense, part one",
         "es": "Verbos separables en presente, primera parte"
@@ -151,6 +160,15 @@
     {
       "kind": "table",
       "id": "trennbar-b",
+      "forms": [
+        { "verb": "aussteigen", "en": "to get off", "es": "bajarse", "hu": "leszállni" },
+        { "verb": "einsteigen", "en": "to get on", "es": "subir", "hu": "felszállni" },
+        { "verb": "fernsehen", "en": "to watch TV", "es": "ver la tele", "hu": "tévézni" },
+        { "verb": "anfangen", "en": "to begin", "es": "empezar", "hu": "elkezdeni" },
+        { "verb": "aufmachen", "en": "to open", "es": "abrir", "hu": "kinyitni" },
+        { "verb": "zumachen", "en": "to close", "es": "cerrar", "hu": "becsukni" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "Separable verbs in the present tense, part two",
         "es": "Verbos separables en presente, segunda parte"

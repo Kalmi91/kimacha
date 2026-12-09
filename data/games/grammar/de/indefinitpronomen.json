@@ -57,6 +57,11 @@
     {
       "kind": "table",
       "id": "indefinit-verben",
+      "forms": [
+        { "verb": "sprechen", "en": "to speak", "es": "hablar", "hu": "beszélni" },
+        { "verb": "kommen", "en": "to come", "es": "venir", "hu": "jönni" },
+        { "verb": "sein", "en": "to be", "es": "ser, estar", "hu": "lenni" }
+      ],
       "title": {
         "en": "Which verb form follows",
         "es": "Qué forma verbal sigue"

@@ -201,6 +201,11 @@
     {
       "kind": "table",
       "id": "temporales",
+      "forms": [
+        { "verb": "llegar", "en": "to arrive", "hu": "megérkezni", "de": "ankommen" },
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "salir", "en": "to go out", "hu": "kimenni, elindulni", "de": "ausgehen" }
+      ],
       "title": {
         "en": "Connector + person",
         "es": "Conector + persona"

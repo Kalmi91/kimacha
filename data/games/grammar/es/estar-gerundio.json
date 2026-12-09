@@ -90,6 +90,17 @@
     {
       "kind": "table",
       "id": "gerundio",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" },
+        { "verb": "leer", "en": "to read", "hu": "olvasni", "de": "lesen" },
+        { "verb": "dormir", "en": "to sleep", "hu": "aludni", "de": "schlafen" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "pedir", "en": "to ask for", "hu": "kérni", "de": "bitten um" }
+      ],
+      "formsByRow": true,
       "title": {
         "en": "Gerund, regular and irregular forms",
         "es": "Gerundio, formas regulares e irregulares"
@@ -146,6 +157,9 @@
     {
       "kind": "table",
       "id": "estar-presente",
+      "forms": [
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" }
+      ],
       "title": {
         "en": "Estar, present tense",
         "es": "Estar, presente"

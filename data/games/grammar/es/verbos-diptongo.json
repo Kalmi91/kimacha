@@ -114,6 +114,12 @@
     {
       "kind": "table",
       "id": "presente-diptongo",
+      "forms": [
+        { "verb": "querer", "en": "to want", "hu": "akarni, szeretni", "de": "wollen" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "pedir", "en": "to ask for", "hu": "kérni", "de": "bitten um" },
+        { "verb": "jugar", "en": "to play", "hu": "játszani", "de": "spielen" }
+      ],
       "title": {
         "en": "Present tense: querer, poder, pedir, jugar",
         "es": "Presente: querer, poder, pedir, jugar"

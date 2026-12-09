@@ -164,6 +164,12 @@
     {
       "kind": "table",
       "id": "person-shift",
+      "forms": [
+        { "verb": "lenni", "en": "to be", "es": "ser, estar", "de": "sein" },
+        { "verb": "jönni", "en": "to come", "es": "venir", "de": "kommen" },
+        { "verb": "dolgozni", "en": "to work", "es": "trabajar", "de": "arbeiten" },
+        { "verb": "maradni", "en": "to stay", "es": "quedarse", "de": "bleiben" }
+      ],
       "title": {
         "en": "Which person after the shift?",
         "es": "¿Qué persona después del cambio?"
@@ -313,6 +319,12 @@
     {
       "kind": "table",
       "id": "e-forms",
+      "forms": [
+        { "verb": "lenni", "en": "to be", "es": "ser, estar", "de": "sein" },
+        { "verb": "jönni", "en": "to come", "es": "venir", "de": "kommen" },
+        { "verb": "dolgozni", "en": "to work", "es": "trabajar", "de": "arbeiten" },
+        { "verb": "maradni", "en": "to stay", "es": "quedarse", "de": "bleiben" }
+      ],
       "title": {
         "en": "The verb with -e (indirect yes/no question)",
         "es": "El verbo con -e (pregunta indirecta de sí o no)"
@@ -447,6 +459,12 @@
     {
       "kind": "table",
       "id": "request-shift",
+      "forms": [
+        { "verb": "segíteni", "en": "to help", "es": "ayudar", "de": "helfen" },
+        { "verb": "jönni", "en": "to come", "es": "venir", "de": "kommen" },
+        { "verb": "dolgozni", "en": "to work", "es": "trabajar", "de": "arbeiten" },
+        { "verb": "maradni", "en": "to stay", "es": "quedarse", "de": "bleiben" }
+      ],
       "title": {
         "en": "The -j form after the shift",
         "es": "La forma -j después del cambio"

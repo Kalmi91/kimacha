@@ -97,6 +97,9 @@
     {
       "kind": "table",
       "id": "reszes-pronouns",
+      "forms": [
+        { "verb": "-nak/-nek", "stem": "nek", "en": "to, for", "es": "a, para", "de": "für, zu (Dativ)" }
+      ],
       "title": {
         "en": "To me, to you...",
         "es": "A mí, a ti..."

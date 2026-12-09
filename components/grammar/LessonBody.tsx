@@ -4,7 +4,9 @@ import { Text } from '@/components/KText';
 
 import Colors, { isDarkTheme } from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
-import { MARK_BG, MARK_INK, useGrammarColors } from '@/lib/grammarColors';
+import { useGrammarColors } from '@/lib/grammarColors';
+import FormTable, { columnColor } from '@/components/grammar/FormTable';
+import { formModel, type FormModel } from '@/lib/grammar/formTable';
 import { splitMarked } from '@/lib/grammar/markedParts';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { accentColor, themedInkEdgeStyle } from '@/components/grammar/Themed';
@@ -12,11 +14,11 @@ import SpeakButton from '@/components/SpeakButton';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import type { ContentLang, ExamplePair, Lang4, LessonBlock } from '@/lib/grammar/lessonTypes';
-import { isConjugationTable, planGridTable, personGloss, splitStemEnding, verbClassOf, verbColumnColor } from '@/lib/grammar/tableShape';
+import { isConjugationTable, planGridTable } from '@/lib/grammar/tableShape';
 import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 
-// the short explanatory line under the legend, on every conjugation
-// table (not lesson data, so it lives here, not in a JSON body block).
+// the short explanatory line under a table of several verbs (not lesson data, so it lives here,
+// not in a JSON body block).
 const LEGEND_CAPTION: Lang4 = {
   en: 'Each row is one person; each colour is one verb.',
   es: 'Cada fila es una persona, cada color es un verbo.',
@@ -34,14 +36,14 @@ interface Props {
   learnedLang: string;
 }
 
-// A hand-marked form ("s[i]guió"): the unchanged letters in `plainColor`, the changed letters
-// bold on the highlighter. The nested nodes carry testIDs for the tests.
-function MarkedText({ mark, plainColor, style }: { mark: string; plainColor: string; style?: StyleProp<TextStyle> }) {
+// A hand-marked text ("S[i]guió el camino."): the unchanged letters in `plainColor`, the changed letters
+// bold in `markColor`, no background. The nested nodes carry testIDs for the tests.
+function MarkedText({ mark, plainColor, markColor, style }: { mark: string; plainColor: string; markColor: string; style?: StyleProp<TextStyle> }) {
   return (
     <Text style={[style, { color: plainColor }]}>
       {splitMarked(mark).map((part, i) =>
         part.marked ? (
-          <Text key={i} testID="mark-hl" style={{ color: MARK_INK, backgroundColor: MARK_BG, fontWeight: '700' }}>
+          <Text key={i} testID="mark-hl" style={{ color: markColor, fontWeight: '700' }}>
             {part.text}
           </Text>
         ) : (
@@ -54,17 +56,18 @@ function MarkedText({ mark, plainColor, style }: { mark: string; plainColor: str
   );
 }
 
-function ExampleRow({ ex, contentLang, learnedLang, colors }: {
+function ExampleRow({ ex, contentLang, learnedLang, colors, markColor }: {
   ex: ExamplePair;
   contentLang: Props['contentLang'];
   learnedLang: string;
   colors: (typeof Colors)['light'];
+  markColor: string;
 }) {
   return (
     <View style={styles.exampleBlock}>
       <View style={styles.exampleRow}>
         {ex.mark ? (
-          <MarkedText mark={ex.mark} plainColor={colors.text} style={styles.exampleEs} />
+          <MarkedText mark={ex.mark} plainColor={colors.text} markColor={markColor} style={styles.exampleEs} />
         ) : (
           <Text style={[styles.exampleEs, { color: colors.text }]}>{ex.es}</Text>
         )}
@@ -75,82 +78,23 @@ function ExampleRow({ ex, contentLang, learnedLang, colors }: {
   );
 }
 
-// a conjugation `table` block
-// in per-person boxes, the stem faint, the ending bold and coloured by
-// verb class. isConjugationTable decides whether a block belongs here.
-function ConjugationTable({ header, rows, marks, contentLang, colors, isDark }: {
-  header: Lang4[];
-  rows: string[][];
-  marks?: string[][];
+// a word-form table (persons x words), with the one-line explanation when it is a conjugation table of different verbs
+function WordFormTable({ model, conjugation, contentLang, learnedLang, colors }: {
+  model: FormModel;
+  conjugation: boolean;
   contentLang: Props['contentLang'];
+  learnedLang: string;
   colors: (typeof Colors)['light'];
-  isDark: boolean;
 }) {
-  const g = useGrammarColors();
-  const verbHeaders = header.slice(1);
-  // if no form can be split cleanly into stem+ending, there is no common
-  // base in the table, so the stem/ending split makes no sense (irregular); the
-  // whole table then goes as one piece, not cell by cell (within a column, half
-  // should not be split and half not).
-  const isRegularTable = rows.every((row) => verbHeaders.every((h, ci) => splitStemEnding(row[ci + 1], h.es) !== null));
-
+  const severalVerbs = conjugation && model.columns.length > 1 && new Set(model.columns.map((c) => c.verb)).size === model.columns.length;
   return (
-    <View style={styles.pblocks}>
-      <View style={styles.legend}>
-        {verbHeaders.map((h, ci) => {
-          const color = verbColumnColor(ci, isDark);
-          const verbClass = isRegularTable ? verbClassOf(h.es) : null;
-          return (
-            <Text key={ci} style={[styles.legendItem, { color: colors.tabIconDefault }]}>
-              <Text style={{ color, fontWeight: '700' }}>{h.es}</Text>
-              {verbClass ? ` -${verbClass}` : ''}
-            </Text>
-          );
-        })}
-      </View>
-      <Text style={[styles.legendCaption, { color: colors.tabIconDefault }]}>
-        {LEGEND_CAPTION[contentLang] ?? LEGEND_CAPTION.en}
-      </Text>
-      {rows.map((row, ri) => {
-        const person = row[0];
-        const gloss = personGloss(person, contentLang);
-        return (
-          <Card key={ri} classicStyle={[styles.pblock, { backgroundColor: colors.tabIconDefault + '14' }]}>
-            <View style={styles.pblockWho}>
-              <Text style={[styles.pblockPerson, { color: colors.text }]}>{person}</Text>
-              {gloss ? <Text style={[styles.pblockGloss, { color: colors.tabIconDefault }]}>{gloss}</Text> : null}
-            </View>
-            <View style={styles.pblockForms}>
-              {verbHeaders.map((h, ci) => {
-                const form = row[ci + 1];
-                const color = verbColumnColor(ci, isDark);
-                const split = isRegularTable ? splitStemEnding(form, h.es) : null;
-                return (
-                  <View
-                    key={ci}
-                    style={[
-                      styles.chip,
-                      { backgroundColor: colors.card, borderColor: colors.tabIconDefault + '55' },
-                      themedInkEdgeStyle(g),
-                    ]}
-                  >
-                    {marks ? (
-                      <MarkedText mark={marks[ri]?.[ci + 1] || form} plainColor={colors.tabIconDefault} style={styles.chipStem} />
-                    ) : split ? (
-                      <>
-                        <Text style={[styles.chipStem, { color: colors.tabIconDefault }]}>{split.stem}</Text>
-                        <Text style={[styles.chipEnding, { color }]}>{split.ending}</Text>
-                      </>
-                    ) : (
-                      <Text style={[styles.chipEnding, { color }]}>{form}</Text>
-                    )}
-                  </View>
-                );
-              })}
-            </View>
-          </Card>
-        );
-      })}
+    <View style={styles.formBlock}>
+      <FormTable model={model} learnedLang={learnedLang} />
+      {severalVerbs ? (
+        <Text style={[styles.legendCaption, { color: colors.tabIconDefault }]}>
+          {LEGEND_CAPTION[contentLang] ?? LEGEND_CAPTION.en}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -158,12 +102,13 @@ function ConjugationTable({ header, rows, marks, contentLang, colors, isDark }: 
 // the old grid view of non-conjugation (reference) tables, but with the system
 // font and flex cells so it fits without scrolling. Only with 5+ columns
 // does sideways scrolling remain (`scroll`), there the cells are content-wide.
-function GridTable({ header, rows, marks, contentLang, colors }: {
+function GridTable({ header, rows, marks, contentLang, colors, markColor }: {
   header: Lang4[];
   rows: string[][];
   marks?: string[][];
   contentLang: Props['contentLang'];
   colors: (typeof Colors)['light'];
+  markColor: string;
 }) {
   const g = useGrammarColors();
   // the lesson body has a 16 px gutter on each side; the plan decides: fits, swapped to fit, or fixed column widths + scroll
@@ -192,7 +137,7 @@ function GridTable({ header, rows, marks, contentLang, colors }: {
               <View key={ci} style={styles.gridStackLine}>
                 <Text style={[styles.gridStackLabel, { color: colors.tabIconDefault }]}>{plan.header[ci + 1]}</Text>
                 {markOf(ri, ci + 1) ? (
-                  <MarkedText mark={markOf(ri, ci + 1)!} plainColor={colors.tabIconDefault} style={styles.gridStackValue} />
+                  <MarkedText mark={markOf(ri, ci + 1)!} plainColor={colors.tabIconDefault} markColor={markColor} style={styles.gridStackValue} />
                 ) : (
                   <Text style={[styles.gridStackValue, { color: colors.text }]}>{cell}</Text>
                 )}
@@ -223,7 +168,7 @@ function GridTable({ header, rows, marks, contentLang, colors }: {
         <View key={ri} style={[styles.gridRow, ri % 2 === 1 ? { backgroundColor: colors.tabIconDefault + '11' } : undefined]}>
           {row.map((cell, ci) =>
             markOf(ri, ci) ? (
-              <MarkedText key={ci} mark={markOf(ri, ci)!} plainColor={colors.tabIconDefault} style={[styles.gridCell, cellFor(ci)]} />
+              <MarkedText key={ci} mark={markOf(ri, ci)!} plainColor={colors.tabIconDefault} markColor={markColor} style={[styles.gridCell, cellFor(ci)]} />
             ) : (
               <Text key={ci} style={[styles.gridCell, cellFor(ci), ci === 0 ? styles.gridHeaderCell : undefined, { color: colors.text }]}>
                 {cell}
@@ -237,59 +182,19 @@ function GridTable({ header, rows, marks, contentLang, colors }: {
   return grid;
 }
 
-// a one-verb conjugation table, compact: two columns (left: singular, right:
-// plural), per cell the person small and below it the bold form.
-function CompactVerbTable({ header, rows, colors, isDark }: {
-  header: Lang4[];
-  rows: string[][];
-  colors: (typeof Colors)['light'];
-  isDark: boolean;
-}) {
-  const g = useGrammarColors();
-  const verb = header[1].es;
-  const color = verbColumnColor(0, isDark);
-  const isRegularTable = rows.every((row) => splitStemEnding(row[1], verb) !== null);
-  const half = Math.ceil(rows.length / 2);
-  const cell = (row: string[], ri: number) => {
-    const split = isRegularTable ? splitStemEnding(row[1], verb) : null;
-    return (
-      <View
-        key={ri}
-        testID={`compact-cell-${ri}`}
-        style={[
-          styles.compactCell,
-          { backgroundColor: colors.card, borderColor: colors.tabIconDefault + '55' },
-          themedInkEdgeStyle(g),
-        ]}
-      >
-        <Text style={[styles.compactPerson, { color: colors.tabIconDefault }]} numberOfLines={1}>{row[0]}</Text>
-        <Text style={styles.compactForm}>
-          {split ? <Text style={{ color: colors.tabIconDefault }}>{split.stem}</Text> : null}
-          <Text style={{ color, fontWeight: '700' }}>{split ? split.ending : row[1]}</Text>
-        </Text>
-      </View>
-    );
-  };
-  return (
-    <View style={styles.compactGrid}>
-      <View style={styles.compactCol}>{rows.slice(0, half).map((row, ri) => cell(row, ri))}</View>
-      <View style={styles.compactCol}>{rows.slice(half).map((row, ri) => cell(row, half + ri))}</View>
-    </View>
-  );
-}
-
 // consecutive one-verb conjugation tables (lib/grammar/tableGroups.ts)
-// as one tabbed group: the verbs are chips, one table is visible at a time, compact.
-function TableTabs({ tables, contentLang, colors, isDark, titleColor }: {
+// as one tabbed group: the verbs are chips, one table is visible at a time.
+function TableTabs({ tables, contentLang, learnedLang, colors, titleColor }: {
   tables: TableBlock[];
   contentLang: Props['contentLang'];
+  learnedLang: string;
   colors: (typeof Colors)['light'];
-  isDark: boolean;
   titleColor: string;
 }) {
   const g = useGrammarColors();
   const [sel, setSel] = useState(0);
   const cur = tables[sel] ?? tables[0];
+  const model = formModel(cur, contentLang, learnedLang);
   return (
     <View style={styles.section} testID={`tables-${tables[0].id}`}>
       <View style={styles.tabRow}>
@@ -315,7 +220,7 @@ function TableTabs({ tables, contentLang, colors, isDark, titleColor }: {
       </View>
       <View style={styles.section} testID={`table-${cur.id}`}>
         <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{cur.title[contentLang] ?? cur.title.en}</Text>
-        <CompactVerbTable header={cur.header} rows={cur.rows} colors={colors} isDark={isDark} />
+        {model ? <FormTable key={cur.id} model={model} learnedLang={learnedLang} rowTestID="compact-cell" /> : null}
       </View>
     </View>
   );
@@ -329,6 +234,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
   // on the brutalist palette the headings are ink-coloured (the lime / cyan fill
   // is unreadable as text on paper).
   const titleColor = accentColor(g, colors.tint);
+  const markColor = columnColor(0, isDark, colors.card);
 
   return (
     <View style={styles.body}>
@@ -339,8 +245,8 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
               key={entry.index}
               tables={entry.tables}
               contentLang={contentLang}
+              learnedLang={learnedLang}
               colors={colors}
-              isDark={isDark}
               titleColor={titleColor}
             />
           );
@@ -377,7 +283,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                     {point.text[contentLang] ?? point.text.en}
                   </Text>
                   {point.examples.map((ex, ei) => (
-                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
+                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={markColor} />
                   ))}
                 </Card>
               ))}
@@ -386,19 +292,12 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
         }
 
         if (block.kind === 'table') {
-          const conjugation = isConjugationTable(block.header, block.rows);
+          const model = formModel(block, contentLang, learnedLang);
           return (
             <View key={i} style={styles.section} testID={`table-${block.id}`}>
               <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
-              {conjugation ? (
-                <ConjugationTable
-                  header={block.header}
-                  rows={block.rows}
-                  marks={block.marks}
-                  contentLang={contentLang}
-                  colors={colors}
-                  isDark={isDark}
-                />
+              {model ? (
+                <WordFormTable model={model} conjugation={isConjugationTable(block.header, block.rows)} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
               ) : (
                 <GridTable
                   header={block.header}
@@ -406,6 +305,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                   marks={block.marks}
                   contentLang={contentLang}
                   colors={colors}
+                  markColor={markColor}
                 />
               )}
             </View>
@@ -427,7 +327,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                   </View>
                   <Text style={[styles.pointText, { color: colors.tabIconDefault }]}>{pair.note[contentLang] ?? pair.note.en}</Text>
                   {pair.examples.map((ex, ei) => (
-                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
+                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={markColor} />
                   ))}
                 </Card>
               ))}
@@ -456,34 +356,11 @@ const styles = StyleSheet.create({
   exampleEs: { fontSize: 15, fontWeight: '700', flex: 1 },
   exampleTr: { fontSize: 13 },
   speak: { fontSize: 16 },
-  // conjugation tables: one box per person, the forms as chips.
-  pblocks: { gap: 8 },
-  pblock: { borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12, gap: 6 },
-  pblockWho: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  pblockPerson: { fontWeight: '700', fontSize: 15 },
-  pblockGloss: { fontSize: 12.5, fontStyle: 'italic' },
-  pblockForms: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderRadius: 999,
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  chipStem: { fontSize: 16 },
-  chipEnding: { fontSize: 16, fontWeight: '700' },
-  // tabbed group + compact (2-column) one-verb table.
+  // tabbed group of one-verb tables.
   tabRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   tab: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, borderWidth: StyleSheet.hairlineWidth },
   tabText: { fontSize: 14, fontWeight: '700' },
-  compactGrid: { flexDirection: 'row', gap: 6 },
-  compactCol: { flex: 1, gap: 6 },
-  compactCell: { borderRadius: 10, paddingVertical: 6, paddingHorizontal: 10, borderWidth: StyleSheet.hairlineWidth },
-  compactPerson: { fontSize: 11.5, fontStyle: 'italic' },
-  compactForm: { fontSize: 17 },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  legendItem: { fontSize: 13.5 },
+  formBlock: { gap: 6 },
   legendCaption: { fontSize: 12, fontStyle: 'italic' },
   // non-conjugation (reference) tables: the old grid, monospace and
   // without a fixed minWidth; flex cells, unless scrolling because of 5+ columns.

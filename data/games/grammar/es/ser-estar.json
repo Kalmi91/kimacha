@@ -299,6 +299,9 @@
     {
       "kind": "table",
       "id": "ser-presente",
+      "forms": [
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" }
+      ],
       "title": {
         "en": "Ser, present tense",
         "es": "Ser, presente"
@@ -351,6 +354,9 @@
     {
       "kind": "table",
       "id": "estar-presente",
+      "forms": [
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" }
+      ],
       "title": {
         "en": "Estar, present tense",
         "es": "Estar, presente"

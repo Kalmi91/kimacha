@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "plusquamperfekt-formen",
+      "forms": [
+        { "verb": "haben", "note": "gemacht", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" },
+        { "verb": "sein", "note": "gegangen", "en": "to be", "es": "ser, estar", "hu": "lenni" }
+      ],
       "title": {
         "en": "The Plusquamperfekt of two verbs",
         "es": "El Plusquamperfekt de dos verbos"

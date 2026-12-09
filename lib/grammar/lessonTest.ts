@@ -25,7 +25,7 @@ import {
 import { buildGrammarRound, grammarRoundItemKind, isChoiceRoundItem, type GrammarRoundItem } from '@/lib/games/grammarChoice';
 import { scoredKinds } from '@/lib/grammar/syllabus';
 import { kindProgressFromRows } from '@/lib/grammar/lessonScore';
-import { TENSE_NAMES } from '@/lib/grammar/lessonTypes';
+import { TENSE_NAMES, type ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
 import { orderDistractors } from '@/lib/grammar/orderTiles';
 import { tileWords } from '@/lib/sentenceCards';
@@ -222,7 +222,7 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
         ...(ctx.learnedLang === 'de' ? { keepUmlauts: true } : {}),
       },
       review: { question: task.question, answer: item.answer },
-      detail: formDetail(item, tableBlock, ctx.topic.body, pick, ctx.learnedLang),
+      detail: formDetail(item, tableBlock, ctx.topic.body, pick, ctx.learnedLang, ctx.contentLang as ContentLang),
     };
   }
   if (isWhyItem(item)) {

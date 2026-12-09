@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "def-vs-indef",
+      "forms": [
+        { "verb": "lát", "note": "egy kutyát", "en": "to see · not specific", "es": "ver · no específico", "de": "sehen · unbestimmt" },
+        { "verb": "lát", "note": "a kutyát", "en": "to see · specific", "es": "ver · específico", "de": "sehen · bestimmt" }
+      ],
       "noTableDeck": true,
       "title": {
         "en": "Two sets, one verb: lát (to see)",
@@ -368,6 +372,10 @@
     {
       "kind": "table",
       "id": "def-back",
+      "forms": [
+        { "verb": "látni", "note": "+ a kutyát", "en": "to see the dog", "es": "ver al perro", "de": "den Hund sehen" },
+        { "verb": "várni", "note": "+ Annát", "en": "to wait for Anna", "es": "esperar a Anna", "de": "auf Anna warten" }
+      ],
       "title": {
         "en": "Specific object: back-vowel verbs",
         "es": "Objeto concreto: verbos de vocales posteriores"
@@ -422,6 +430,10 @@
     {
       "kind": "table",
       "id": "def-front",
+      "forms": [
+        { "verb": "kérni", "note": "+ a kávét", "en": "to ask for the coffee", "es": "pedir el café", "de": "um den Kaffee bitten" },
+        { "verb": "szeretni", "note": "+ ezt", "en": "to like this", "es": "gustar esto", "de": "das hier mögen" }
+      ],
       "title": {
         "en": "Specific object: front-vowel verbs",
         "es": "Objeto concreto: verbos de vocales anteriores"
@@ -476,6 +488,11 @@
     {
       "kind": "table",
       "id": "def-sibilant",
+      "forms": [
+        { "verb": "olvasni", "note": "+ az újságot", "en": "to read the newspaper", "es": "leer el periódico", "de": "die Zeitung lesen" },
+        { "verb": "nézni", "note": "+ a sorozatot", "en": "to watch the series", "es": "ver la serie", "de": "die Serie schauen" },
+        { "verb": "főzni", "note": "+ a levest", "en": "to cook the soup", "es": "cocinar la sopa", "de": "die Suppe kochen" }
+      ],
       "title": {
         "en": "Stems in -s, -sz, -z: the j merges",
         "es": "Raíces en -s, -sz, -z: la j se fusiona"

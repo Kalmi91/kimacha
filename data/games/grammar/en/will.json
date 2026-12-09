@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "wl-forms",
+      "forms": [
+        { "verb": "will", "es": "futuro", "hu": "fog (jövő idő)", "de": "werden (Zukunft)" },
+        { "verb": "will not", "es": "futuro negativo", "hu": "nem fog", "de": "nicht werden" }
+      ],
       "title": {
         "en": "Will and will not",
         "es": "Will y will not"

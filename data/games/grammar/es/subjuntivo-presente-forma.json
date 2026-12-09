@@ -158,6 +158,18 @@
     {
       "kind": "table",
       "id": "subjuntivo",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" },
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "pedir", "en": "to ask for", "hu": "kérni", "de": "bitten um" }
+      ],
       "title": {
         "en": "Present subjunctive, 10 verbs",
         "es": "Presente de subjuntivo, 10 verbos"

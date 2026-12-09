@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "konjunktiv-i-formen",
+      "forms": [
+        { "verb": "sein", "en": "to be", "es": "ser, estar", "hu": "lenni" },
+        { "verb": "haben", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" },
+        { "verb": "kommen", "en": "to come", "es": "venir", "hu": "jönni" },
+        { "verb": "können", "en": "can", "es": "poder", "hu": "tudni, -hat/-het" }
+      ],
       "title": {
         "en": "Konjunktiv I of four important verbs",
         "es": "Konjunktiv I de cuatro verbos importantes"

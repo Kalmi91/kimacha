@@ -70,6 +70,12 @@
     {
       "kind": "table",
       "id": "tu-usted-formas",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "querer", "en": "to want", "hu": "akarni, szeretni", "de": "wollen" }
+      ],
       "title": {
         "en": "Subject pronouns with hablar, ser, tener and querer",
         "es": "Pronombres sujeto con hablar, ser, tener y querer"

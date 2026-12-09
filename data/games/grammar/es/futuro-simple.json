@@ -114,6 +114,11 @@
     {
       "kind": "table",
       "id": "futuro-simple-regular",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" }
+      ],
       "title": {
         "en": "Regular conjugation",
         "es": "Conjugación regular"
@@ -186,6 +191,13 @@
     {
       "kind": "table",
       "id": "futuro-simple-irregular",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "salir", "en": "to go out", "hu": "kimenni, elindulni", "de": "ausgehen" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+      ],
       "title": {
         "en": "Irregular verbs, full conjugation",
         "es": "Verbos irregulares, conjugación completa"
