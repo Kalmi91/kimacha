@@ -37,7 +37,7 @@
   },
   "components/learn/RetypePractice.tsx": {
     "missing": ["read-aloud"],
-    "reason": "Read-aloud lives in the parent PcicCardView (SpeakButton), which renders RetypePractice; the result already uses AnswerFeedbackBox."
+    "reason": "The retype field itself is silent: the answer is read aloud on reveal by usePcicSession (speakRevealed), and the revealed box above it (RevealedAnswerBody) has the speaker buttons; the result already uses AnswerFeedbackBox."
   },
   "components/speech/SpeechDrill.tsx": {
     "missing": ["result-box"],
