@@ -412,6 +412,7 @@ describe('blind mode, voice choice and the past lists (step 7)', () => {
     view.unmount();
     const next = await mount();
     await openTalk(next);
+    await press(next, 'speech-talk-settings-open');
     await press(next, 'speech-talk-logs-open');
     expect(next.getByTestId('speech-talk-logs')).toBeTruthy();
     const logs = await loadTalkLogs(getDb());
@@ -428,6 +429,7 @@ describe('blind mode, voice choice and the past lists (step 7)', () => {
     await consented();
     const view = await mount();
     await openTalk(view);
+    await press(view, 'speech-talk-settings-open');
     await press(view, 'speech-talk-logs-open');
     await press(view, 'speech-talk-log-5');
     expect(view.getByText(new RegExp(`${sx.colWhy}: ser ${sx.solved}`))).toBeTruthy();
@@ -475,8 +477,21 @@ describe('blind mode, voice choice and the past lists (step 7)', () => {
     await press(view, 'speech-talk-settings-open');
     expect(view.getByLabelText(t().feedback.button)).toBeTruthy();
     await press(view, 'speech-talk-settings-close');
+    await press(view, 'speech-talk-settings-open');
     await press(view, 'speech-talk-logs-open');
     expect(view.getByLabelText(t().feedback.button)).toBeTruthy();
+    view.unmount();
+  });
+
+  it('K16: the past lists are not on the start screen, they open from the settings sheet', async () => {
+    await consented();
+    const view = await mount();
+    await openTalk(view);
+    expect(view.queryByTestId('speech-talk-logs-open')).toBeNull();
+    await press(view, 'speech-talk-settings-open');
+    expect(view.getByTestId('speech-talk-logs-open')).toBeTruthy();
+    await press(view, 'speech-talk-logs-open');
+    expect(view.getByTestId('speech-talk-logs')).toBeTruthy();
     view.unmount();
   });
 });

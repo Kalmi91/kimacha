@@ -11,16 +11,17 @@ import type { TalkPrefs } from '@/lib/speech/talk/session';
 import { useTheme } from '@/lib/ThemeContext';
 
 // S3b of the AI conversation: the settings sheet over the start screen. Two choosers (model, voice), one switch (blind mode) and Close:
-// five taps, no typed field. Every change is handed up at once (the caller saves it).
+// five taps plus the past mistake lists, no typed field. Every change is handed up at once (the caller saves it).
 
 interface Props {
   target: PcicTarget;
   prefs: TalkPrefs;
   onChange: (prefs: TalkPrefs) => void;
+  onLogs: () => void;
   onClose: () => void;
 }
 
-export default function SpeechTalkSettings({ target, prefs, onChange, onClose }: Props) {
+export default function SpeechTalkSettings({ target, prefs, onChange, onLogs, onClose }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -58,6 +59,9 @@ export default function SpeechTalkSettings({ target, prefs, onChange, onClose }:
         </View>
         <Text style={[styles.prompt, { color: colors.textMuted }]}>{sx.setBlind}</Text>
         {chip('speech-talk-blind-switch', prefs.blind ? sx.switchOn : sx.switchOff, prefs.blind, () => onChange({ ...prefs, blind: !prefs.blind }))}
+        <Pressable testID="speech-talk-logs-open" accessibilityRole="button" onPress={onLogs} style={styles.link}>
+          <Text style={[styles.linkText, { color: colors.text }]}>{sx.pastLists}</Text>
+        </Pressable>
       </View>
     </GameFrame>
   );
@@ -69,4 +73,6 @@ const styles = StyleSheet.create({
   prompt: { fontSize: fontSize.sm, fontWeight: fontWeight.bold, textTransform: 'uppercase' },
   chip: { flex: 1, minHeight: tapTarget, borderRadius: radius.md, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.md },
   chipText: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold },
+  link: { minHeight: tapTarget, justifyContent: 'center' },
+  linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
 });

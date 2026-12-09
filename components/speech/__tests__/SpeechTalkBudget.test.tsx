@@ -86,7 +86,7 @@ describe('the input frame of the AI conversation (R3)', () => {
 });
 
 describe('settings sheet, past lists and the start screen with both (S3b, S6, S3)', () => {
-  it('S3b has no typed field and at most 7 tappable elements', async () => {
+  it('S3b has no typed field and at most 8 tappable elements', async () => {
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
@@ -94,7 +94,7 @@ describe('settings sheet, past lists and the start screen with both (S3b, S6, S3
     await press(view, 'speech-talk-settings-open');
     expect(view.getByTestId('speech-talk-settings')).toBeTruthy();
     expect(inputs(view)).toBe(0);
-    expect(buttons(view)).toBeLessThanOrEqual(7);
+    expect(buttons(view)).toBeLessThanOrEqual(8);
     view.unmount();
   });
 
@@ -103,6 +103,7 @@ describe('settings sheet, past lists and the start screen with both (S3b, S6, S3
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
     await press(view, 'speech-talk-card');
+    await press(view, 'speech-talk-settings-open');
     await press(view, 'speech-talk-logs-open');
     expect(view.getByTestId('speech-talk-logs')).toBeTruthy();
     expect(inputs(view)).toBe(0);
@@ -115,8 +116,24 @@ describe('settings sheet, past lists and the start screen with both (S3b, S6, S3
     await flush();
     await press(view, 'speech-talk-card');
     expect(view.getByTestId('speech-talk-settings-open')).toBeTruthy();
-    expect(view.getByTestId('speech-talk-logs-open')).toBeTruthy();
+    expect(view.queryByTestId('speech-talk-logs-open')).toBeNull();
     expect(buttons(view)).toBeLessThanOrEqual(8);
+    view.unmount();
+  });
+});
+
+describe('K16: buttons and links together stay within the budget', () => {
+  const tappable = (view: ReturnType<typeof render>) => view.queryAllByRole('button').length + view.queryAllByRole('link').length;
+
+  it('S3 has at most 8 buttons and links together, S3b at most 8', async () => {
+    await saveConsent(getDb());
+    const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
+    await flush();
+    await press(view, 'speech-talk-card');
+    expect(tappable(view)).toBeLessThanOrEqual(8);
+    await press(view, 'speech-talk-settings-open');
+    expect(view.getByTestId('speech-talk-logs-open')).toBeTruthy();
+    expect(tappable(view)).toBeLessThanOrEqual(8);
     view.unmount();
   });
 });
