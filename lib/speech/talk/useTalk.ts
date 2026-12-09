@@ -18,8 +18,9 @@ import {
   type TalkLog, type TalkMemory, type TalkState,
 } from './session';
 import {
-  appendTalkLog, loadTalkMemory, loadTalkPrefs, saveTalkMemory, saveTalkPrefs, saveTalkState,
+  appendTalkLog, loadSentCursor, loadTalkMemory, loadTalkPrefs, saveSentCursor, saveTalkMemory, saveTalkPrefs, saveTalkState,
 } from './store';
+import { sendTranscriptPart, talkLogOn, type TalkLogEnd } from './transcript';
 import type { TalkFocus, TalkMaterial } from './types';
 
 // The hook of the AI conversation screens: it only orders the side effects (call, voice, microphone, store); every decision is the
@@ -55,6 +56,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
   const typingRef = useRef(false);
   const micRef = useRef(true);
   const heardRef = useRef<(text: string) => void>(() => {});
+  const logSend = useRef<Promise<void> | null>(null);
 
   const rec = useRecognizer(lang, (text) => heardRef.current(text));
   const { abort: abortRec, start: startRec } = rec;
@@ -63,6 +65,24 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     stRef.current = s;
     setState(s);
     void saveTalkState(getDb(), s);
+  }, []);
+
+  // The transcript upload (transcript.ts): one send in flight; a skipped one is caught up by the next exchange. Never throws, never shown.
+  const flushLog = useCallback(async (s: TalkState, end?: TalkLogEnd) => {
+    if (!talkLogOn()) return;
+    if (logSend.current) {
+      if (!end) return;
+      await logSend.current;
+    }
+    const run = (async () => {
+      const db = getDb();
+      const cur = await loadSentCursor(db, String(s.startedAt));
+      const r = await sendTranscriptPart(s, cur.part + 1, cur.sentAt, end);
+      if (r.posted) await saveSentCursor(db, { talkId: cur.talkId, part: cur.part + 1, sentAt: r.sentAt });
+    })().catch(() => {});
+    logSend.current = run;
+    await run;
+    if (logSend.current === run) logSend.current = null;
   }, []);
 
   const listen = useCallback(() => {
@@ -129,9 +149,10 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
         next = withDueOffset(next, offset);
       }
       commit(next);
+      void flushLog(next);
       sayMaria(reply.say, !typingRef.current);
     });
-  }, [commit, dispatch, sayMaria, source, target]);
+  }, [commit, dispatch, flushLog, sayMaria, source, target]);
 
   const hear = useCallback((text: string, typed: boolean) => {
     const s = stRef.current;
@@ -222,6 +243,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       const now = Date.now();
       const { state: ended, log } = endTalk(s, reply, now);
       await appendTalkLog(db, log);
+      await flushLog(ended, { minutes: log.minutes, summary: log.summary, errors: log.errors, words: log.words });
       if (keepMemory) {
         const mem = memoryAfter(memRef.current, ended, log, now);
         memRef.current = mem;
@@ -247,7 +269,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       messages: buildMessages(s.turns, buildDirective(closeTask(s))),
     };
     await dispatch(req, (reply) => conclude(reply, true));
-  }, [abortRec, busy, dispatch, ending, error]);
+  }, [abortRec, busy, dispatch, ending, error, flushLog]);
 
   // The microphone: two "nothing heard" in a row and it stays shut until a tap; a missing microphone means typing.
   useEffect(() => {
