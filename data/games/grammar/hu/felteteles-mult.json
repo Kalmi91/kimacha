@@ -288,6 +288,10 @@
     {
       "kind": "table",
       "id": "kellett-volna",
+      "forms": [
+        { "verb": "menni", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "tanulni", "en": "to study", "es": "estudiar", "de": "lernen, studieren" }
+      ],
       "title": {
         "en": "kellett volna: the person goes on the infinitive",
         "es": "kellett volna: la persona va en el infinitivo"

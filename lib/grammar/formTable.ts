@@ -27,6 +27,8 @@ export interface FormViewColumn {
 export interface FormModel {
   persons: string[];
   columns: FormViewColumn[];
+  /** The first header when it says more than "Person" or "Pronoun" ("Who → whom"): shown in the corner. */
+  corner?: string;
   /** The table has hand marks (`marks`). */
   marked: boolean;
 }
@@ -68,7 +70,8 @@ export function formModel(block: TableBlock, contentLang: ContentLang, learnedLa
     };
   });
   if (learnedLang === 'es') endingTags(columns);
-  return { persons, columns, marked: !!marks };
+  const corner = /^(person|pronoun)$/i.test(header[0].en.trim()) ? undefined : localized(header[0], contentLang);
+  return { persons, columns, corner, marked: !!marks };
 }
 
 // ---- layout
@@ -118,6 +121,8 @@ export interface FormPlan {
   personWidth: number;
   /** Width of every column on its own page, by column index. */
   widths: number[];
+  /** Some form of several words does not fit on one line: every such form of the table is drawn on two. */
+  breakCompounds: boolean;
 }
 
 /**
@@ -128,10 +133,12 @@ export function planFormTable(model: FormModel, available: number, scale = 1, ex
   const needs = (fontSize: number) => {
     const px = fontSize * scale + extra;
     const small = (fontSize - 4) * scale + extra;
+    // the person labels are bold, about a tenth wider than the plain-weight estimate
+    const corner = model.corner ? widest(breakable(model.corner), small) : 0;
     const person = {
-      min: widest(model.persons.flatMap(breakable), small * 1.06 + 1) + 2 * PERSON_PAD,
+      min: Math.max(widest(model.persons.flatMap(breakable), small * 1.16 + 1), corner) + 2 * PERSON_PAD,
       // a wide screen has room for long labels on one line
-      ideal: Math.min(Math.max(PERSON_MAX, available * 0.3), widest(model.persons, small * 1.06 + 1) + 2 * PERSON_PAD),
+      ideal: Math.min(Math.max(PERSON_MAX, available * 0.3), widest(model.persons, small * 1.16 + 1) + 2 * PERSON_PAD),
     };
     const columns = model.columns.map((c) => {
       const forms = c.cells.map((x) => x.form);
@@ -174,9 +181,14 @@ export function planFormTable(model: FormModel, available: number, scale = 1, ex
           widths[c] += wanted > spare ? (spare * toIdeal) / wanted : toIdeal + (spare - wanted) / page.length;
         }
       }
-      return { mode: 'table', fontSize, pages, personWidth, widths };
+      // a margin on the estimate: one form fitting by a hair beside others that wrap looks broken
+      const breakCompounds = model.columns.some((column, c) =>
+        column.cells.some((x) => x.form.includes(' ') && widest([x.form], (fontSize * scale + extra) * 1.1) + 2 * CELL_PAD > widths[c]),
+      );
+      return { mode: 'table', fontSize, pages, personWidth, widths, breakCompounds };
     }
   }
   const { columns } = needs(14);
-  return { mode: 'stack', fontSize: 14, pages: [model.columns.map((_, c) => c)], personWidth: 0, widths: columns.map((c) => c.min) };
+  const pages = [model.columns.map((_, c) => c)];
+  return { mode: 'stack', fontSize: 14, pages, personWidth: 0, widths: columns.map((c) => c.min), breakCompounds: false };
 }

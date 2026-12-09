@@ -14,7 +14,7 @@ import SpeakButton from '@/components/SpeakButton';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import type { ContentLang, ExamplePair, Lang4, LessonBlock } from '@/lib/grammar/lessonTypes';
-import { planGridTable } from '@/lib/grammar/tableShape';
+import { isConjugationTable, planGridTable } from '@/lib/grammar/tableShape';
 import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 
 // the short explanatory line under a table of several verbs (not lesson data, so it lives here,
@@ -78,14 +78,15 @@ function ExampleRow({ ex, contentLang, learnedLang, colors, markColor }: {
   );
 }
 
-// a word-form table (persons x words), with the one-line explanation when its columns are different verbs
-function WordFormTable({ model, contentLang, learnedLang, colors }: {
+// a word-form table (persons x words), with the one-line explanation when it is a conjugation table of different verbs
+function WordFormTable({ model, conjugation, contentLang, learnedLang, colors }: {
   model: FormModel;
+  conjugation: boolean;
   contentLang: Props['contentLang'];
   learnedLang: string;
   colors: (typeof Colors)['light'];
 }) {
-  const severalVerbs = model.columns.length > 1 && new Set(model.columns.map((c) => c.verb)).size === model.columns.length;
+  const severalVerbs = conjugation && model.columns.length > 1 && new Set(model.columns.map((c) => c.verb)).size === model.columns.length;
   return (
     <View style={styles.formBlock}>
       <FormTable model={model} learnedLang={learnedLang} />
@@ -296,7 +297,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
             <View key={i} style={styles.section} testID={`table-${block.id}`}>
               <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
               {model ? (
-                <WordFormTable model={model} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
+                <WordFormTable model={model} conjugation={isConjugationTable(block.header, block.rows)} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
               ) : (
                 <GridTable
                   header={block.header}

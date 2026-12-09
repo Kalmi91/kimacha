@@ -244,8 +244,8 @@
         { "verb": "család", "en": "family", "es": "familia", "de": "Familie" },
         { "verb": "autó", "en": "car", "es": "coche", "de": "Auto" },
         { "verb": "kutya", "en": "dog", "es": "perro", "de": "Hund" },
-        { "verb": "apa", "en": "father", "es": "padre", "de": "Vater" },
-        { "verb": "anya", "en": "mother", "es": "madre", "de": "Mutter" }
+        { "verb": "apa", "stem": "ap", "en": "father", "es": "padre", "de": "Vater" },
+        { "verb": "anya", "stem": "any", "en": "mother", "es": "madre", "de": "Mutter" }
       ],
       "formsByRow": true,
       "title": {

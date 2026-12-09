@@ -109,11 +109,12 @@ function stemPositions(word: string, lemma: string, stem: string, lang: string):
   }
   // the stem may begin like the prefix (gehen): then it is a prefix only when the stem starts again behind it
   const prefix = PREFIXES[lang]?.find((p) => word.startsWith(p) && (!stem.startsWith(p) || (lang === 'de' && word[p.length] === stem[0])));
-  if (prefix) {
-    const behind = alignStem(word.slice(prefix.length), stem);
-    if (behind.length > 0) return behind.map((i) => i + prefix.length);
-  }
-  return alignStem(word, stem);
+  const behind = prefix ? alignStem(word.slice(prefix.length), stem) : [];
+  const found = prefix && behind.length > 0 ? behind.map((i) => i + prefix.length) : alignStem(word, stem);
+  // German ei -> ie (schreiben, schrieb): the two letters changed places, so both are new
+  const swapped = lang === 'de' && stem.includes('ei') ? word.indexOf('ie') : -1;
+  if (swapped >= 0 && swapped - (found[0] ?? 0) === stem.indexOf('ei')) return found.filter((i) => i !== swapped && i !== swapped + 1);
+  return found;
 }
 
 /** Positions (in the bare form) of the letters inside the brackets of a hand mark ("s[i]guió"). */
@@ -130,6 +131,25 @@ function markedPositions(mark: string): Set<number> {
     }
   }
   return out;
+}
+
+/**
+ * A form of several words on two lines, the same way in every cell: it breaks beside the word that carries the
+ * stem ("ha / visto", "mennem / kellett volna"), else before the last word ("ha / ido").
+ */
+export function breakCompound(parts: FormSegment[]): FormSegment[] {
+  const form = parts.map((p) => p.text).join('');
+  if (!form.includes(' ')) return parts;
+  const first = parts.findIndex((p) => p.stem);
+  const stemAt = first < 0 ? -1 : parts.slice(0, first).reduce((sum, p) => sum + p.text.length, 0);
+  const wordStart = stemAt < 0 ? -1 : form.lastIndexOf(' ', stemAt) + 1;
+  const at = wordStart < 0 ? form.lastIndexOf(' ') : wordStart === 0 ? form.indexOf(' ') : wordStart - 1;
+  let start = 0;
+  return parts.map((p) => {
+    const local = at - start;
+    start += p.text.length;
+    return local >= 0 && local < p.text.length ? { ...p, text: `${p.text.slice(0, local)}\n${p.text.slice(local + 1)}` } : p;
+  });
 }
 
 export interface ColorOptions {

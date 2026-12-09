@@ -121,6 +121,7 @@ function formCut(table: TableBlock, shownRows: number[] | null, ri: number, ci: 
     lang: learnedLang,
     model: {
       marked: model.marked,
+      corner: model.corner,
       persons: persons.map((p) => model.persons[p]),
       columns: words.map((w) => ({ ...model.columns[w], cells: persons.map((p) => model.columns[w].cells[p]) })),
     },

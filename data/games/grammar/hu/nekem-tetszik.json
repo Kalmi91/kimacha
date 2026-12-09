@@ -18,10 +18,10 @@
       "kind": "table",
       "id": "thing-agrees",
       "forms": [
-        { "verb": "tetszik", "en": "to like", "es": "gustar", "de": "gefallen" },
-        { "verb": "hiányzik", "en": "to miss", "es": "hacer falta, extrañar", "de": "fehlen" },
+        { "verb": "tetszik", "en": "to please", "es": "gustar", "de": "gefallen" },
+        { "verb": "hiányzik", "en": "to be missing", "es": "faltar", "de": "fehlen" },
         { "verb": "fáj", "en": "to hurt", "es": "doler", "de": "wehtun" },
-        { "verb": "kell", "en": "to need", "es": "hacer falta", "de": "brauchen" }
+        { "verb": "kell", "en": "to be needed", "es": "hacer falta", "de": "nötig sein" }
       ],
       "title": {
         "en": "The verb agrees with the thing (ő = one thing, ők = several things, múlt = past)",
@@ -455,6 +455,12 @@
     {
       "kind": "table",
       "id": "poss-experiencer",
+      "forms": [
+        { "verb": "fej", "en": "head", "es": "cabeza", "de": "Kopf" },
+        { "verb": "has", "en": "belly", "es": "barriga", "de": "Bauch" },
+        { "verb": "láb", "en": "leg", "es": "pierna", "de": "Bein" },
+        { "verb": "eszembe jut", "stem": "esz", "en": "comes to mind", "es": "se viene a la mente", "de": "fällt mir ein" }
+      ],
       "title": {
         "en": "Whose? The dative pronoun and the matching ending",
         "es": "¿De quién? El pronombre en dativo y la terminación que le corresponde"

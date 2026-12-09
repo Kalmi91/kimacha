@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "inf-personal",
+      "forms": [
+        { "verb": "menni", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "dolgozni", "en": "to work", "es": "trabajar", "de": "arbeiten" },
+        { "verb": "tanulni", "en": "to study", "es": "estudiar", "de": "lernen" },
+        { "verb": "jönni", "en": "to come", "es": "venir", "de": "kommen" }
+      ],
       "title": {
         "en": "The infinitive with personal endings",
         "es": "El infinitivo con terminaciones personales"

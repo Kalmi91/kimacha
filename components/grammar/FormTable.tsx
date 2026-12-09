@@ -12,7 +12,7 @@ import { useSkin } from '@/lib/useSkin';
 import { contrastRatio } from '@/lib/contrast';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { themedInkEdgeStyle } from '@/components/grammar/Themed';
-import { colorForm, type FormSegment } from '@/lib/grammar/formColors';
+import { breakCompound, colorForm, type FormSegment } from '@/lib/grammar/formColors';
 import { CELL_PAD, PERSON_PAD, planFormTable, wrapSlashes, type FormCell, type FormModel, type FormViewColumn } from '@/lib/grammar/formTable';
 import { splitStemEnding, verbColumnColor } from '@/lib/grammar/tableShape';
 
@@ -34,19 +34,22 @@ interface FormTextProps {
   color: string;
   muted: string;
   marked: boolean;
+  /** Draw a form of several words on two lines. */
+  broken?: boolean;
   style?: StyleProp<TextStyle>;
   testID?: string;
 }
 
 /** One form: muted stem letters, the rest bold in `color`. */
-function FormText({ cell, column, lang, color, muted, marked, style, testID }: FormTextProps) {
-  const parts = colorForm(cell.form, column.verb, lang, { stem: column.stem, constant: column.constant, mark: cell.mark });
+function FormText({ cell, column, lang, color, muted, marked, broken, style, testID }: FormTextProps) {
+  const colored = colorForm(cell.form, column.verb, lang, { stem: column.stem, constant: column.constant, mark: cell.mark });
+  const parts = broken ? breakCompound(colored) : colored;
   const look = (p: FormSegment): TextStyle => (p.stem ? { color: muted, fontWeight: '400' } : { color, fontWeight: '700' });
   const idOf = (p: FormSegment) => (p.stem ? (marked ? 'mark-plain' : 'form-stem') : p.marked ? 'mark-hl' : 'form-new');
   if (parts.length === 1) {
     return (
       <Text testID={testID ?? idOf(parts[0])} maxFontSizeMultiplier={MAX_FONT_SCALE} style={[style, look(parts[0])]}>
-        {cell.form}
+        {parts[0].text}
       </Text>
     );
   }
@@ -121,6 +124,7 @@ export default function FormTable({ model, learnedLang, highlight, compact = fal
         color={colorOf(ci)}
         muted={muted}
         marked={model.marked}
+        broken={plan.breakCompounds}
         style={{ fontSize }}
         testID={hl ? highlight.testID : undefined}
       />
@@ -168,7 +172,13 @@ export default function FormTable({ model, learnedLang, highlight, compact = fal
       ) : null}
       <View testID="form-table" style={[styles.card, { borderColor: line, backgroundColor: colors.card }, themedInkEdgeStyle(g)]}>
         <View style={styles.row}>
-          <View style={{ width: plan.personWidth }} />
+          <View style={[styles.corner, { width: plan.personWidth }]}>
+            {model.corner ? (
+              <Text testID="form-corner" maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.sub, { color: muted }]}>
+                {model.corner}
+              </Text>
+            ) : null}
+          </View>
           {shown.map((ci) => {
             const column = model.columns[ci];
             const color = colorOf(ci);
@@ -228,6 +238,7 @@ const styles = StyleSheet.create({
   head: { flexBasis: 0, flexShrink: 1, paddingVertical: 7, paddingHorizontal: CELL_PAD },
   verb: { fontWeight: '700' },
   sub: { fontSize: 12 },
+  corner: { justifyContent: 'flex-end', paddingHorizontal: PERSON_PAD, paddingVertical: 7 },
   person: { justifyContent: 'center', paddingHorizontal: PERSON_PAD },
   personText: { fontWeight: '700' },
   cell: { flexBasis: 0, flexShrink: 1, justifyContent: 'center', paddingHorizontal: CELL_PAD },

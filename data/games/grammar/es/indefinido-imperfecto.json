@@ -212,7 +212,7 @@
       "kind": "table",
       "id": "ind-imp-hablar",
       "forms": [
-        { "verb": "hablar", "note": "perfecto simple", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "hablar", "note": "indefinido", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
         { "verb": "hablar", "note": "imperfecto", "en": "to speak", "hu": "beszélni", "de": "sprechen" }
       ],
       "title": {
@@ -278,7 +278,7 @@
       "kind": "table",
       "id": "ind-imp-comer",
       "forms": [
-        { "verb": "comer", "note": "perfecto simple", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "comer", "note": "indefinido", "en": "to eat", "hu": "enni", "de": "essen" },
         { "verb": "comer", "note": "imperfecto", "en": "to eat", "hu": "enni", "de": "essen" }
       ],
       "title": {
@@ -344,7 +344,7 @@
       "kind": "table",
       "id": "ind-imp-ser",
       "forms": [
-        { "verb": "ser", "note": "perfecto simple", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ser", "note": "indefinido", "en": "to be", "hu": "lenni", "de": "sein" },
         { "verb": "ser", "note": "imperfecto", "en": "to be", "hu": "lenni", "de": "sein" }
       ],
       "title": {
@@ -410,7 +410,7 @@
       "kind": "table",
       "id": "ind-imp-ir",
       "forms": [
-        { "verb": "ir", "note": "perfecto simple", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "ir", "note": "indefinido", "en": "to go", "hu": "menni", "de": "gehen" },
         { "verb": "ir", "note": "imperfecto", "en": "to go", "hu": "menni", "de": "gehen" }
       ],
       "title": {
@@ -476,7 +476,7 @@
       "kind": "table",
       "id": "ind-imp-tener",
       "forms": [
-        { "verb": "tener", "note": "perfecto simple", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "tener", "note": "indefinido", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
         { "verb": "tener", "note": "imperfecto", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" }
       ],
       "title": {
@@ -542,7 +542,7 @@
       "kind": "table",
       "id": "ind-imp-hacer",
       "forms": [
-        { "verb": "hacer", "note": "perfecto simple", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "hacer", "note": "indefinido", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
         { "verb": "hacer", "note": "imperfecto", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" }
       ],
       "title": {
