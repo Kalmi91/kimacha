@@ -9,8 +9,7 @@ import { useDockLift } from '@/components/learn/useDockLift';
 import AnswerInput from '@/components/learn/AnswerInput';
 import RevealedAnswerBody from '@/components/learn/RevealedAnswerBody';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
-import SpeakButton from '@/components/SpeakButton';
-import { SkinSpeakLabel } from '@/components/skins/Slots';
+import { ArticleRow, PosChip, PromptWord, cardPos } from '@/components/learn/AnswerPrompt';
 import { styles as pcicStyles } from '@/components/learn/pcicStyles';
 import { Card } from '@/components/grammar/Brutal';
 import { BetaSticker } from '@/components/BetaSticker';
@@ -29,6 +28,7 @@ import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speakRevealed } from '@/lib/learn/speakRevealed';
 import { gradePcicAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
+import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { CLEAR_STREAK, applyAnswer, loadMissedWords, pickMissedRound, recordWordAnswer, type MissedWord } from '@/lib/missedWords';
 
 // "Practice missed words (beta)": only the words the learner got wrong, most missed first. It does not touch
@@ -43,6 +43,8 @@ export default function MissedWordsScreen() {
   const [target, setTarget] = useState<Lang>('es');
   const [sourceLang, setSourceLang] = useState<Lang>('en');
   const [strict, setStrict] = useState(false);
+  const [articlePicker, setArticlePicker] = useState(true);
+  const [pick, setPick] = useState<ArticlePick>('');
   const [pair, setPair] = useState('');
   const [ready, setReady] = useState(false);
   const [total, setTotal] = useState(0);
@@ -56,16 +58,18 @@ export default function MissedWordsScreen() {
   const [dockH, setDockH] = useState(DOCK_RESERVE);
 
   const load = useCallback(async () => {
-    const { target: dir, source: src, strictAccents } = await refresh(['direction', 'strictAccents']);
+    const { target: dir, source: src, strictAccents, articlePicker: pickerOn } = await refresh(['direction', 'strictAccents', 'articlePicker']);
     const p = pairOf(dir, src);
     const words = (await loadMissedWords(p)).filter((w) => wordIn(w.item, dir) && wordIn(w.item, sourceFor(dir, src)));
     setTarget(dir);
     setSourceLang(sourceFor(dir, src));
     setStrict(strictAccents);
+    setArticlePicker(pickerOn);
     setPair(p);
     setTotal(words.length);
     setRound(pickMissedRound(words));
     setTyped('');
+    setPick('');
     setResult(null);
     setReady(true);
   }, [refresh]);
@@ -88,12 +92,16 @@ export default function MissedWordsScreen() {
     if (!current || !answerText || result || busyRef.current) return;
     busyRef.current = true;
     try {
-      const grade = gradePcicAnswer(typed, answerText, strict, target);
+      // The picked article and the typed word are graded together, as on the Learn card (lib/learn/usePcicSession.ts).
+      const answer = composeAnswer(articlePicker ? pick : '', typed);
+      const grade = gradePcicAnswer(answer, answerText, strict, target);
       const knew = suggestedGrade(grade) === 'good';
       const prev = await recordWordAnswer(current.item.id, knew, pair);
       const next = applyAnswer(prev ?? { misses: current.misses, streak: current.streak }, knew);
       const cleared = next?.state === 'cleared';
       setRound((r) => [{ ...r[0], misses: next?.misses ?? r[0].misses, streak: next?.streak ?? r[0].streak }, ...r.slice(1)]);
+      setTyped(answer);
+      if (grade.match !== 'exact') setPick(articleOf(grade.best, target));
       setResult({ grade, knew, cleared });
       if (mountedRef.current) speakRevealed(grade.best, current.item, target);
     } finally {
@@ -107,11 +115,13 @@ export default function MissedWordsScreen() {
     if (result.cleared) setTotal((n) => Math.max(0, n - 1));
     setRound((r) => (result.knew ? r.slice(1) : [...r.slice(1), r[0]]));
     setTyped('');
+    setPick('');
     setResult(null);
     setCardSeq((n) => n + 1);
   };
 
   const m = s.missedWords;
+  const pos = current ? cardPos(current.item, target) : null;
 
   return (
     <View testID="missed-words-screen" style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -138,13 +148,9 @@ export default function MissedWordsScreen() {
             <Text testID="missed-words-counter" style={[styles.counter, { color: colors.tabIconDefault }]}>
               {m.missed(String(current.misses))} · {m.streak(String(current.streak), String(CLEAR_STREAK))}
             </Text>
-            <View style={styles.promptRow}>
-              <Text style={[pcicStyles.frontText, styles.promptText, { color: colors.text }]}>{wordIn(current.item, sourceLang)}</Text>
-              <View style={{ alignItems: 'center' }}>
-                <SpeakButton testID="missed-words-prompt-speak" onPress={() => speak(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang))} style={styles.speakBtn} iconStyle={styles.speakIcon} />
-                <SkinSpeakLabel />
-              </View>
-            </View>
+            <PromptWord word={wordIn(current.item, sourceLang) ?? ''} lang={sourceLang} speakTestID="missed-words-prompt-speak" onSpeak={() => speak(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang))} />
+            <View style={pcicStyles.sectionRow}>{pos ? <PosChip pos={pos} /> : null}</View>
+            <ArticleRow item={current.item} target={target} answerText={answerText} pick={pick} onPick={setPick} disabled={!!result} />
             <AnswerInput
               testID="missed-words-input"
               target={target}
@@ -193,10 +199,6 @@ const styles = StyleSheet.create({
   card: { padding: 16, borderRadius: 12 },
   body: { fontSize: 16, lineHeight: 22, marginBottom: 12 },
   counter: { fontSize: 14, marginBottom: 12 },
-  promptRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
-  promptText: { flexShrink: 1 },
-  speakBtn: { padding: 4, flexShrink: 0 },
-  speakIcon: { fontSize: 22 },
   input: { marginBottom: 14 },
   resultBox: { alignSelf: 'stretch', alignItems: 'center', marginBottom: 12 },
   result: { fontSize: 16, fontWeight: '600', marginBottom: 12 },
