@@ -36,7 +36,7 @@ import { TextInput } from 'react-native';
 
 import { getDb } from '@/lib/database';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
-import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
+import { FLOW_GAME_ID, readFlowRows } from '@/lib/learn/a1Flow';
 import { addDays } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
 import PcicScreen from '../index';
@@ -157,8 +157,7 @@ describe('Learn tab: the A1 beginner flow, learned -> matching -> recall', () =>
     expect(second.getByTestId('match-tile-l-a1-w2')).toBeTruthy();
   });
 
-  it('with the switch off the stage rows are ignored: plain typing cards, the words are cards again', async () => {
-    const view = render(<PcicScreen />);
+  it('with the switch off the stage rows are ignored: plain typing cards, the words are cards again', async () => {    const view = render(<PcicScreen />);
     await flush();
     for (let i = 0; i < 3; i++) await learn(view);
     view.unmount();
@@ -168,5 +167,137 @@ describe('Learn tab: the A1 beginner flow, learned -> matching -> recall', () =>
     expect(off.queryByTestId('learn-match-window')).toBeNull();
     expect(off.queryByTestId('intro-word')).toBeNull();
     expect(off.UNSAFE_queryByType(TextInput)).not.toBeNull();
+  });
+});
+
+// The second half, on the next day: the recall card comes first, "knew it" sends the word to the same day's typing,
+// "didn't know" back to the matching window, a wrong typed answer returns it, the first right one starts review (interval 2).
+describe('Learn tab: the A1 beginner flow, next day recall -> typing', () => {
+  let focusSpy: jest.SpyInstance;
+  const goToTomorrow = () => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    d.setHours(12, 0, 0, 0);
+    jest.useFakeTimers({ now: d, doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+  };
+  const typeAnswer = async (view: View, text: string) => {
+    fireEvent.changeText(view.UNSAFE_getByType(TextInput), text);
+    await act(async () => { fireEvent.press(view.getByText('✓ Check')); });
+    await flush();
+  };
+  const press = async (view: View, label: string) => { await act(async () => { fireEvent.press(view.getByText(label)); }); await flush(); };
+  const recall = async (view: View, id: string, source: string, hu: string, answer: 'recall-knew' | 'recall-didnt') => {
+    expect(view.getByTestId('recall-source')).toHaveTextContent(source);
+    expect(view.queryByTestId('recall-word')).toBeNull(); // the target word is hidden until "Reveal"
+    await act(async () => { fireEvent.press(view.getByTestId('recall-reveal')); });
+    expect(view.getByTestId('recall-word')).toHaveTextContent(hu);
+    expect(view.getByTestId('recall-example')).toHaveTextContent(`A ${hu}.`);
+    await act(async () => { fireEvent.press(view.getByTestId(answer)); });
+    await flush();
+    void id;
+  };
+  beforeEach(async () => {
+    const db = getDb();
+    await db.setOnboarding('en', 'hu');
+    await db.resetPcicCards();
+    await db.resetGameProgress(RESUME_GAME_ID);
+    await db.resetGameProgress(FLOW_GAME_ID);
+    await db.setPcicLevel('A1');
+    await db.setDailyNewLimit(3);
+    await db.setIntroCard(true);
+    focusSpy = jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => {});
+  });
+  afterEach(() => { focusSpy.mockRestore(); jest.useRealTimers(); });
+
+  it('day 1 three words flawless; next day: recall first (source only, reveal, then knew / did not know), typing the same day, window for the missed one', async () => {
+    const day1 = render(<PcicScreen />);
+    await flush();
+    for (let i = 0; i < 3; i++) await learn(day1);
+    for (const id of ['a1-w0', 'a1-w1', 'a1-w2']) pair(day1, id);
+    await cont(day1);
+    const today = localDateString();
+    const tomorrow = addDays(today, 1);
+    expect(await stages()).toEqual({ 'a1-w0': ['recall', tomorrow], 'a1-w1': ['recall', tomorrow], 'a1-w2': ['recall', tomorrow] });
+    // the same day nothing is due yet: no recall card
+    expect(day1.queryByTestId('recall-source')).toBeNull();
+    day1.unmount();
+
+    goToTomorrow();
+    await getDb().setDailyNewLimit(0); // only the flow's cards are in tomorrow's queue
+    const view = render(<PcicScreen />);
+    await flush();
+    // recall comes first, before anything else in the queue
+    await recall(view, 'a1-w0', 'apple', 'alma', 'recall-knew');
+    await recall(view, 'a1-w1', 'house', 'ház', 'recall-didnt');
+    await recall(view, 'a1-w2', 'water', 'víz', 'recall-knew');
+    expect(await stages()).toEqual({ 'a1-w0': ['type', undefined], 'a1-w1': ['match', undefined], 'a1-w2': ['type', undefined] });
+    expect(view.queryByTestId('recall-source')).toBeNull();
+
+    // "knew it" -> the normal typing card, the same day: apple -> alma, typed right
+    expect(view.queryByTestId('intro-word')).toBeNull();
+    expect(view.UNSAFE_queryByType(TextInput)).not.toBeNull();
+    await typeAnswer(view, 'alma');
+    await press(view, 'Knew it');
+    const cards = async () => Object.fromEntries((await getDb().getPcicCards()).map((c) => [c.itemId, c]));
+    const first = (await cards())['a1-w0'];
+    expect(first.state).toBe('review');
+    expect(first.interval).toBe(2);
+    expect(first.due).toBe(addDays(localDateString(), 2));
+    expect((await stages())['a1-w0']).toEqual(['done', undefined]); // 'done' reads as no stage
+    expect(readFlowRows(await getDb().getGameProgress(FLOW_GAME_ID)).map((r) => r.itemId)).not.toContain('a1-w0');
+
+    // water -> víz typed wrong: no graduation, the stage stays, the word comes back (the only card left)
+    await typeAnswer(view, 'xyz');
+    await press(view, "Didn't know");
+    expect((await stages())['a1-w2']).toEqual(['type', undefined]);
+    expect((await cards())['a1-w2'].state).toBe('learning');
+    await typeAnswer(view, 'víz');
+    await press(view, 'Knew it');
+    const second = (await cards())['a1-w2'];
+    expect(second.state).toBe('review');
+    expect(second.interval).toBe(2);
+    expect(second.due).toBe(addDays(localDateString(), 2));
+    expect((await getDb().getGameProgress(FLOW_GAME_ID)).find((r) => r.itemId === 'a1-w2')?.state).toBe('done');
+
+    // the word that was not known is back in a matching window today (1 waiting, nothing else left)
+    expect(view.getByTestId('learn-match-window')).toBeTruthy();
+    expect(view.getByTestId('match-tile-l-a1-w1')).toHaveTextContent('house');
+  });
+
+  it('exiting and re-entering the same day keeps the typing card of a word that was "knew it"', async () => {
+    const day1 = render(<PcicScreen />);
+    await flush();
+    for (let i = 0; i < 3; i++) await learn(day1);
+    for (const id of ['a1-w0', 'a1-w1', 'a1-w2']) pair(day1, id);
+    await cont(day1);
+    day1.unmount();
+    goToTomorrow();
+    await getDb().setDailyNewLimit(0);
+    const view = render(<PcicScreen />);
+    await flush();
+    await recall(view, 'a1-w0', 'apple', 'alma', 'recall-knew');
+    await recall(view, 'a1-w1', 'house', 'ház', 'recall-knew');
+    await recall(view, 'a1-w2', 'water', 'víz', 'recall-knew');
+    view.unmount();
+    const again = render(<PcicScreen />);
+    await flush();
+    expect(again.queryByTestId('recall-source')).toBeNull();
+    expect(again.queryByTestId('intro-word')).toBeNull();
+    expect(again.getByText('✓ Check')).toBeTruthy();
+    expect(again.UNSAFE_queryByType(TextInput)).not.toBeNull();
+  });
+
+  it('with the switch off the recall card does not show', async () => {
+    const day1 = render(<PcicScreen />);
+    await flush();
+    for (let i = 0; i < 3; i++) await learn(day1);
+    for (const id of ['a1-w0', 'a1-w1', 'a1-w2']) pair(day1, id);
+    await cont(day1);
+    day1.unmount();
+    goToTomorrow();
+    await getDb().setIntroCard(false);
+    const off = render(<PcicScreen />);
+    await flush();
+    expect(off.queryByTestId('recall-source')).toBeNull();
   });
 });

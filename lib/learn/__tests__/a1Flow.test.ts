@@ -4,7 +4,7 @@ import type { PcicItem } from '@/data/pcic';
 import type { Sm2Card } from '@/lib/sm2';
 import {
   buildMatchWindow, flawlessIds, freshProgress, liveFlowRows, matchRows, matchWindowDue, readFlowRows, recallDue, recallDueDay,
-  stagedIds, tapTile, windowComplete, withoutStaged, type FlowRow, type MatchProgress, type MatchWindow,
+  missingTypeCards, nextRecall, stagedIds, tapTile, typeGraduates, windowComplete, withStage, withoutRow, withoutStaged, type FlowRow, type MatchProgress, type MatchWindow,
 } from '../a1Flow';
 
 const WORDS: [string, string, string][] = [
@@ -215,5 +215,66 @@ describe('tapping tiles', () => {
   it('an unfinished window is not complete', () => {
     const p = tap(win, tap(win, freshProgress(), 'left', 'a1-w0'), 'right', 'a1-w0');
     expect(windowComplete(win, p)).toBe(false);
+  });
+});
+
+describe('recall and typing stages', () => {
+  const recallDeck: PcicItem[] = deck.map((d) => ({ ...d, exampleEn: `The ${d.en}.`, exampleHu: `A ${d.hu}.` }));
+  const itemOf = (id: string) => recallDeck.find((d) => d.id === id);
+  const rows: FlowRow[] = [
+    { itemId: 'a1-w1', stage: 'recall', due: '2026-12-10' }, { itemId: 'a1-w0', stage: 'recall', due: '2026-12-09' },
+    { itemId: 'a1-w2', stage: 'recall', due: '2026-12-11' }, { itemId: 'a1-w3', stage: 'match', at: 1 },
+  ];
+
+  it('the recall card is the oldest due word, source side en -> hu, with both examples; none before its day', () => {
+    const r = nextRecall(rows, '2026-12-10', itemOf, 'hu', 'en')!;
+    expect(r.itemId).toBe('a1-w0');
+    expect(r.sides.translation).toBe('apple');
+    expect(r.sides.word).toBe('alma');
+    expect(r.sides.example).toEqual({ text: 'A alma.', translation: 'The apple.' });
+    expect(nextRecall(rows, '2026-12-08', itemOf, 'hu', 'en')).toBeNull();
+  });
+
+  it('hu -> en: the source side is Hungarian, the revealed word English', () => {
+    const r = nextRecall(rows, '2026-12-10', itemOf, 'en', 'hu')!;
+    expect(r.sides.translation).toBe('alma');
+    expect(r.sides.word).toBe('apple');
+  });
+
+  it('a word that cannot be shown is skipped, the next due one is offered', () => {
+    const skipFirst = (id: string) => (id === 'a1-w0' ? undefined : itemOf(id));
+    expect(nextRecall(rows, '2026-12-10', skipFirst, 'hu', 'en')!.itemId).toBe('a1-w1');
+  });
+
+  it('answers move a word between stages: knew it -> type, did not know -> match', () => {
+    const knew = withStage(rows, 'a1-w0', 'type');
+    expect(knew.find((r) => r.itemId === 'a1-w0')).toEqual({ itemId: 'a1-w0', stage: 'type' });
+    expect(recallDue(knew, '2026-12-10').map((r) => r.itemId)).toEqual(['a1-w1']);
+    const missed = withStage(rows, 'a1-w0', 'match', { at: 7 });
+    expect(matchRows(missed).map((r) => r.itemId)).toEqual(['a1-w3', 'a1-w0']);
+    expect(withoutRow(knew, 'a1-w0').some((r) => r.itemId === 'a1-w0')).toBe(false);
+  });
+
+  it('a type row stays live for a card that was missed once (learning), a match row does not', () => {
+    const live = liveFlowRows(
+      [{ itemId: 'a1-w0', stage: 'type' }, { itemId: 'a1-w1', stage: 'match', at: 1 }, { itemId: 'a1-w2', stage: 'type' }],
+      [card('a1-w0', 'learning'), card('a1-w1', 'learning'), card('a1-w2', 'review')],
+    );
+    expect(live.map((r) => r.itemId)).toEqual(['a1-w0']);
+  });
+
+  it('the typing card is rebuilt into a queue that lacks it', () => {
+    const cards = [card('a1-w0'), card('a1-w1'), card('a1-w2')];
+    const typeRows: FlowRow[] = [{ itemId: 'a1-w0', stage: 'type' }, { itemId: 'a1-w1', stage: 'type' }, { itemId: 'a1-w2', stage: 'recall', due: 'x' }];
+    expect(missingTypeCards([cards[0]], cards, typeRows).map((c) => c.itemId)).toEqual(['a1-w1']);
+  });
+
+  it('only a right typed answer in stage type graduates; a wrong one and other stages do not', () => {
+    expect(typeGraduates('type', 'good')).toBe(true);
+    expect(typeGraduates('type', 'easy')).toBe(true);
+    expect(typeGraduates('type', 'again')).toBe(false);
+    expect(typeGraduates('type', 'hard')).toBe(false);
+    expect(typeGraduates('match', 'good')).toBe(false);
+    expect(typeGraduates(undefined, 'good')).toBe(false);
   });
 });

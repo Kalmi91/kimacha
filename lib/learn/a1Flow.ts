@@ -5,6 +5,7 @@
 // game_progress and the screens (BeginnerCard, LearnMatchWindow) draw them.
 import type { PcicItem } from '@/data/pcic';
 import type { Lang } from '@/lib/languagePair';
+import { introSides, type IntroSides } from '@/lib/learn/introCard';
 import { wordIn } from '@/lib/pcicItemText';
 import { hashString, mulberry32 } from '@/lib/shuffle';
 import { addDays, type Sm2Card } from '@/lib/sm2';
@@ -38,12 +39,15 @@ export function readFlowRows(rows: { itemId: string; state: string; data?: unkno
   return out;
 }
 
-/** A stage row only counts for a card that still exists as a new card introduced earlier (a progress reset or a "known" mark drops it). */
+/**
+ * A stage row only counts for a card that still exists as a new card introduced earlier (a progress reset or a "known" mark
+ * drops it). A 'type' card whose first typed answer was wrong is a 'learning' card (back after the again-delay): its row stays.
+ */
 export function liveFlowRows(rows: FlowRow[], cards: Sm2Card[]): FlowRow[] {
   const byId = new Map(cards.map((c) => [c.itemId, c]));
   return rows.filter((r) => {
     const c = byId.get(r.itemId);
-    return !!c && c.state === 'new' && !!c.introducedAt;
+    return !!c && !!c.introducedAt && (c.state === 'new' || (r.stage === 'type' && c.state === 'learning'));
   });
 }
 
@@ -71,6 +75,46 @@ export function matchWindowDue(matchCount: number, queueEmpty: boolean): boolean
 export function recallDue(rows: readonly FlowRow[], today: string): FlowRow[] {
   return rows.filter((r) => r.stage === 'recall' && !!r.due && r.due <= today).sort((a, b) => (a.due! < b.due! ? -1 : a.due! > b.due! ? 1 : 0));
 }
+
+export interface RecallCardModel {
+  itemId: string;
+  /** The source word and example (what the card shows first) and the target word and example (after the reveal). */
+  sides: IntroSides;
+}
+
+/** The recall card to show now: the oldest due 'recall' row whose word can be shown; null when none is due. */
+export function nextRecall(
+  rows: readonly FlowRow[],
+  today: string,
+  itemOf: (id: string) => PcicItem | undefined,
+  target: Lang,
+  source: Lang,
+): RecallCardModel | null {
+  for (const row of recallDue(rows, today)) {
+    const item = itemOf(row.itemId);
+    const sides = item ? introSides(item, target, source) : null;
+    if (sides) return { itemId: row.itemId, sides };
+  }
+  return null;
+}
+
+/** The row of one word with a new stage (the other rows untouched); a 'match' row carries its entry time. */
+export function withStage(rows: readonly FlowRow[], itemId: string, stage: FlowStage, extra: { at?: number; due?: string } = {}): FlowRow[] {
+  return [...rows.filter((r) => r.itemId !== itemId), { itemId, stage, ...extra }];
+}
+
+export const withoutRow = (rows: readonly FlowRow[], itemId: string): FlowRow[] => rows.filter((r) => r.itemId !== itemId);
+
+/** The cards in stage 'type' that the queue lacks (after a reload the typing card of the same day is rebuilt from its row). */
+export function missingTypeCards<T extends Sm2Card>(queue: readonly T[], cards: readonly Sm2Card[], rows: readonly FlowRow[]): Sm2Card[] {
+  const inQueue = new Set(queue.map((c) => c.itemId));
+  const typeIds = new Set(rows.filter((r) => r.stage === 'type').map((r) => r.itemId));
+  return cards.filter((c) => typeIds.has(c.itemId) && !inQueue.has(c.itemId));
+}
+
+/** A right typed answer (good, easy) in stage 'type' graduates the word: it enters review with the first gap of 2 days. */
+export const typeGraduates = (stage: FlowStage | undefined, grade: 'again' | 'hard' | 'good' | 'easy'): boolean =>
+  stage === 'type' && (grade === 'good' || grade === 'easy');
 
 export interface MatchTile {
   /** Unique within the window. */
