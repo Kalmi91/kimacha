@@ -133,6 +133,8 @@ export default {
     newBadge: 'new',
     introLearned: 'I learned it',
     introNotYet: 'Not yet',
+    matchHint: 'Match each word with its pair. Some words have no pair.',
+    matchContinue: 'Continue',
     moreNew: (n: number) => `+${n} new words`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'More new words today?',

@@ -1,5 +1,6 @@
-// The A1 intro card in the Learn session: "I learned it" persists a review card (2 days, introduced today) with no typing
-// first, "Not yet" persists nothing and the card comes back as an intro, the switch and the level decide when it shows.
+// The A1 beginner card in the Learn session: "I learned it" keeps the card new, introduced today, in the flow stage "match"
+// (no typing first, no review yet), "Not yet" persists nothing and the card comes back as an intro, the switch and the level
+// decide when it shows.
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 let mockFocus: (() => void) | null = null;
 jest.mock('expo-router', () => ({
@@ -27,7 +28,7 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { getDb } from '@/lib/database';
 import { getXp } from '@/lib/dailyXp';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
-import { addDays } from '@/lib/sm2';
+import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
 import { localDateString } from '@/lib/usageStats';
 import { usePcicSession } from '../usePcicSession';
 
@@ -55,6 +56,7 @@ beforeEach(async () => {
   await db.setFatigueDetector(false);
   await db.setNewWordGate(true);
   await db.setIntroCard(true);
+  await db.resetGameProgress(FLOW_GAME_ID);
 });
 
 it('a new A1 card opens as an intro: nothing typed, nothing graded', async () => {
@@ -65,15 +67,15 @@ it('a new A1 card opens as an intro: nothing typed, nothing graded', async () =>
   expect(hook.result.current.typedAnswer).toBe('');
 });
 
-it('"I learned it" saves a review card due in 2 days, introduced today, with no typed answer before it', async () => {
+it('"I learned it" does not start the review: the card stays new, introduced today, in the flow stage "match", with no typed answer before it', async () => {
   const db = getDb();
   const hook = await open();
   await act(async () => { await hook.result.current.handleIntroLearned(); });
-  const srsDay = hook.result.current.srsDay;
   expect(await db.getPcicCard('a1-w0')).toMatchObject({
-    state: 'review', step: 0, interval: 2, ease: 2, reps: 0, lapses: 0, due: addDays(srsDay, 2), introducedAt: day, lastReview: day,
+    state: 'new', step: 0, interval: 0, reps: 0, lapses: 0, due: '', introducedAt: day, lastReview: day,
   });
   expect((await db.getPcicCard('a1-w0'))?.known).toBeFalsy();
+  expect((await db.getGameProgress(FLOW_GAME_ID)).map((r) => [r.itemId, r.state])).toEqual([['a1-w0', 'match']]);
   expect(hook.result.current.current?.itemId).toBe('a1-w1');
   expect(hook.result.current.introActive).toBe(true);
   expect(hook.result.current.doneToday).toBe(1);
@@ -123,6 +125,7 @@ it('undo after "I learned it" puts the card back as new, and the XP is untouched
   expect(hook.result.current.current?.state).toBe('new');
   expect(hook.result.current.introActive).toBe(true);
   expect(await db.getPcicCard('a1-w0')).toMatchObject({ state: 'new', introducedAt: null });
+  expect((await db.getGameProgress(FLOW_GAME_ID)).map((r) => r.state)).toEqual(['undone']);
   expect((await getXp(day)).xp).toBe(xpBefore);
   expect(hook.result.current.lastGraded).toBeNull();
   expect(hook.result.current.doneToday).toBe(0);

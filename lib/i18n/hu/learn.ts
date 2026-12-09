@@ -111,6 +111,8 @@ const hu: typeof en = {
     newBadge: 'új',
     introLearned: 'Megtanultam',
     introNotYet: 'Még nem',
+    matchHint: 'Párosítsd össze a szavakat. Néhány szónak nincs párja.',
+    matchContinue: 'Tovább',
     moreNew: (n: number) => `+${n} új szó`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'Még több új szó ma?',

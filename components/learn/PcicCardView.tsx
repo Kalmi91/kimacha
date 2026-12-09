@@ -24,7 +24,7 @@ import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote'; import HuAnswerHint from '@/components/learn/HuAnswerHint';
 import { SkinBackdrop, SkinHeader, SkinSpeakLabel, SkinWord } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction';
-import IntroCard from '@/components/learn/IntroCard';
+import BeginnerCard from '@/components/learn/BeginnerCard'; import LearnMatchWindow from '@/components/learn/LearnMatchWindow';
 import { introSides } from '@/lib/learn/introCard';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
@@ -44,7 +44,7 @@ import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
 // The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
-type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet';
+type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'flowRows';
 export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | IntroProps> & { srsDay?: string; dayDone?: boolean }
   & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
@@ -107,7 +107,7 @@ export default function PcicCardView({
   handleCheck,
   handleGrade,
   handleDontLearn,
-  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet,
+  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone,
 }: PcicCardViewProps) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -153,7 +153,7 @@ export default function PcicCardView({
 
   // The 💬 button sits in the header row's right end (the Learn tab has no navigator header); its card context follows the
   // screen: the sentence card, the done screen, or the word card on top.
-  const feedbackCard = current && currentItem ? `pcic:${current.itemId}` : 'pcic';
+  const feedbackCard = matchWindow ? 'learn:a1:match' : introActive && current ? `learn:a1:intro:${current.itemId}` : current && currentItem ? `pcic:${current.itemId}` : 'pcic';
 
   const headerRow = (
     <SkinHeader>
@@ -234,6 +234,11 @@ export default function PcicCardView({
       onClose={() => setLevelSheetOpen(false)}
     />
   );
+
+  // The A1 matching window (components/learn/LearnMatchWindow.tsx) comes before the next card; the header (with the 💬 button) stays.
+  if (matchWindow && handleMatchDone) {
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} /></View>;
+  }
 
   // FB542: today's new words are done but reviews are left: the question replaces the card until it is answered.
   // The header (with the 💬 button) stays.
@@ -348,7 +353,7 @@ export default function PcicCardView({
     queue.length
   );
 
-  // The A1 intro card (components/learn/IntroCard.tsx) takes the place of the typing card of a brand-new A1 word; the header,
+  // The A1 beginner card (components/learn/BeginnerCard.tsx) takes the place of the typing card of a brand-new A1 word; the header,
   // the progress bar and the level sheet stay.
   const intro = introActive ? introSides(currentItem, target, sourceLang) : null;
   if (intro && handleIntroLearned && handleIntroNotYet) {
@@ -358,7 +363,7 @@ export default function PcicCardView({
         {headerRow}
         {levelSheet}
         <ProgressBar testID="learn-progress" continuous pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />
-        <IntroCard key={introKey} sides={intro} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
+        <BeginnerCard key={introKey} sides={intro} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
       </View>
     );
   }

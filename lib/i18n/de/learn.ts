@@ -114,6 +114,8 @@ const de: typeof en = {
     newBadge: 'neu',
     introLearned: "Ich hab's gelernt",
     introNotYet: 'Noch nicht',
+    matchHint: 'Ordne jedem Wort sein Paar zu. Manche Wörter haben kein Paar.',
+    matchContinue: 'Weiter',
     moreNew: (n: number) => `+${n} neue Wörter`,
     moreNewShort: (n: number) => `+${n}`,
     moreNewHint: 'Heute noch mehr neue Wörter?',
