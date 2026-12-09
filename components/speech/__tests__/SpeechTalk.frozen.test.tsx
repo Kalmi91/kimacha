@@ -358,3 +358,125 @@ describe('the end screen', () => {
     view.unmount();
   });
 });
+
+describe('blind mode, voice choice and the past lists (step 7)', () => {
+  const consented = async () => {
+    await saveConsent(getDb());
+  };
+  const { loadTalkPrefs } = require('@/lib/speech/talk/store') as typeof import('@/lib/speech/talk/store');
+  const prefsNow = () => loadTalkPrefs(getDb());
+
+  it('R10: blind mode hides María, a tap shows only that bubble, the voice is unchanged, the switch is kept', async () => {
+    await consented();
+    fetchMock.mockResolvedValueOnce(okResp(reply({ say: 'Hola uno.', newWords: [{ word: 'hola', gloss: 'hello' }] })))
+      .mockResolvedValueOnce(okResp(reply({ say: 'Hola dos.' })));
+    const view = await mount();
+    await startTalk(view);
+    await press(view, 'speech-talk-blind');
+    expect(view.queryByText('Hola uno.')).toBeNull();
+    expect(view.getAllByText(sx.hidden).length).toBe(1);
+    expect(view.queryByTestId('speech-talk-newword-hola')).toBeNull();
+    expect(view.queryByTestId('speech-talk-mark')).toBeNull();
+    expect((await prefsNow()).blind).toBe(true);
+    // the voice is called as without blind mode
+    expect((speak as jest.Mock).mock.calls.at(-1)?.[0]).toBe('Hola uno.');
+    await press(view, 'speech-talk-type');
+    await typeAndSend(view, 'me llamo Ana');
+    expect(view.getAllByText(sx.hidden).length).toBe(2);
+    expect(view.getByText('me llamo Ana')).toBeTruthy();
+    expect((speak as jest.Mock).mock.calls.at(-1)?.[0]).toBe('Hola dos.');
+    fireEvent.press(view.getAllByTestId('speech-talk-bubble-ai')[0]);
+    await flush();
+    expect(view.getByText('Hola uno.')).toBeTruthy();
+    expect(view.queryByText('Hola dos.')).toBeNull();
+    view.unmount();
+    const again = await mount();
+    await openTalk(again);
+    expect((await prefsNow()).blind).toBe(true);
+    again.unmount();
+  });
+
+  it('R15: the end gives the summary, the ticked list and Palabras, the log is saved and shows on the past lists', async () => {
+    await consented();
+    fetchMock.mockResolvedValueOnce(okResp(reply()))
+      .mockResolvedValueOnce(okResp(reply({ say: 'Casi.', verdict: 'fix', err: { wrong: 'yo es', meant: 'I am', correct: 'yo soy', why: 'ser' } })))
+      .mockResolvedValueOnce(okResp(reply({ say: 'Bien hecho.', done: true })));
+    const view = await mount();
+    await startTalk(view);
+    await press(view, 'speech-talk-type');
+    await typeAndSend(view, 'yo es');
+    await press(view, 'speech-talk-end');
+    expect(view.getByTestId('speech-talk-end-screen')).toBeTruthy();
+    expect((await loadTalkLogs(getDb())).length).toBe(1);
+    expect(view.getByTestId('speech-talk-copy')).toBeTruthy();
+    view.unmount();
+    const next = await mount();
+    await openTalk(next);
+    await press(next, 'speech-talk-logs-open');
+    expect(next.getByTestId('speech-talk-logs')).toBeTruthy();
+    const logs = await loadTalkLogs(getDb());
+    await press(next, `speech-talk-log-${logs[0].at}`);
+    if (logs[0].errors.length > 0) expect(next.getByTestId('speech-talk-log-err-0')).toBeTruthy();
+    await press(next, 'speech-talk-logs-back');
+    expect(next.getByTestId('speech-talk-start')).toBeTruthy();
+    next.unmount();
+  });
+
+  it('R15: the ticked row of a solved mistake is on the end screen and the past list', async () => {
+    const solved = { at: 5, focus: 'mixed' as const, minutes: 2, summary: 'Bien.', errors: [{ wrong: 'yo es', meant: 'I am', correct: 'yo soy', why: 'ser', turn: 1, resolved: true }], words: [] };
+    await saveResumeValue(getDb(), 'speech-talk-log', [solved]);
+    await consented();
+    const view = await mount();
+    await openTalk(view);
+    await press(view, 'speech-talk-logs-open');
+    await press(view, 'speech-talk-log-5');
+    expect(view.getByText(new RegExp(`${sx.colWhy}: ser ${sx.solved}`))).toBeTruthy();
+    view.unmount();
+    const end = render(<ThemeProvider><SpeechTalkEnd target="es" log={solved} onBack={() => {}} /></ThemeProvider>);
+    await flush();
+    expect(end.getByText(new RegExp(`${sx.colWhy}: ser ${sx.solved}`))).toBeTruthy();
+    end.unmount();
+  });
+
+  it('R27: the phone voice asks for no engine, the better voice goes the usual way, the choice is kept', async () => {
+    await consented();
+    fetchMock.mockResolvedValue(okResp(reply({ say: 'Hola uno.' })));
+    const view = await mount();
+    await openTalk(view);
+    await press(view, 'speech-talk-settings-open');
+    await press(view, 'speech-talk-voice-phone');
+    await press(view, 'speech-talk-model-strong');
+    expect((await prefsNow()).voice).toBe('phone');
+    expect((await prefsNow()).model).toBe('strong');
+    await press(view, 'speech-talk-settings-close');
+    await press(view, 'speech-talk-go');
+    const phoneCall = lastSpeak() as unknown as [string, string, { engine?: string }];
+    expect(phoneCall[2].engine).toBe('system');
+    view.unmount();
+
+    await saveResumeValue(getDb(), 'speech-talk-state', null);
+    (speak as jest.Mock).mockClear();
+    const again = await mount();
+    await openTalk(again);
+    await press(again, 'speech-talk-settings-open');
+    expect(again.getByTestId('speech-talk-voice-phone').props.accessibilityState.selected).toBe(true);
+    await press(again, 'speech-talk-voice-better');
+    await press(again, 'speech-talk-settings-close');
+    await press(again, 'speech-talk-go');
+    const betterCall = lastSpeak() as unknown as [string, string, { engine?: string }];
+    expect(betterCall[2].engine).toBeUndefined();
+    again.unmount();
+  });
+
+  it('R19: the settings sheet and the past lists have the feedback button', async () => {
+    await consented();
+    const view = await mount();
+    await openTalk(view);
+    await press(view, 'speech-talk-settings-open');
+    expect(view.getByLabelText(t().feedback.button)).toBeTruthy();
+    await press(view, 'speech-talk-settings-close');
+    await press(view, 'speech-talk-logs-open');
+    expect(view.getByLabelText(t().feedback.button)).toBeTruthy();
+    view.unmount();
+  });
+});

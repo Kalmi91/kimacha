@@ -275,8 +275,8 @@ function isHeadlessWeb(): boolean {
   return /HeadlessChrome/.test(String(ua ?? ''));
 }
 
-// `gender` picks the male / female voice of the better voice (speakerGenderFor gives the one of another text).
-export function speak(text: string, locale: string, options: Speech.SpeechOptions & { gender?: VoiceGender; strict?: boolean } = {}, reportErrors = true): void {
+// `gender` picks the male / female voice of the better voice (speakerGenderFor gives the one of another text); engine 'system' = the phone only.
+export function speak(text: string, locale: string, options: Speech.SpeechOptions & { gender?: VoiceGender; strict?: boolean; engine?: 'system' } = {}, reportErrors = true): void {
   if (!text) return;
   if (isHeadlessWeb()) {
     setTimeout(() => options.onDone?.(), 0);
@@ -288,7 +288,7 @@ export function speak(text: string, locale: string, options: Speech.SpeechOption
   stop();
   const run = speakingRun;
   setSpeechStatus(run, 'loading', text);
-  const { gender, strict, ...phoneOptions } = options;
+  const { gender, strict, engine, ...phoneOptions } = options;
   cancelSpeech = () => options.onStopped?.();
   let finished = false;
   const finish = (callback?: () => void) => {
@@ -310,7 +310,7 @@ export function speak(text: string, locale: string, options: Speech.SpeechOption
       if (!reportErrors || !options.onError) options.onDone?.();
     },
   }, run, reportErrors);
-  if (speakBetter(text, locale, {
+  if (engine !== 'system' && speakBetter(text, locale, {
     rate: options.rate, gender, strict,
     onDone: () => finish(options.onDone),
     onStopped: () => finish(options.onStopped),

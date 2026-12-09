@@ -16,6 +16,7 @@ import { useTheme } from '@/lib/ThemeContext';
 
 // S4 of the AI conversation: María's and the learner's bubbles, the feedback bar (green after ok, yellow after fix; the corrected
 // sentence is NOT shown here, it is on the end screen), the big microphone, "Type it" (the one typed field) and End.
+// Blind mode (the eye in the header): María's bubbles show "•••" until tapped (only that bubble), no mark, no new words; the voice is the same.
 
 type Talk = ReturnType<typeof useTalk>;
 
@@ -23,6 +24,8 @@ interface Props {
   target: PcicTarget;
   focus: TalkFocus;
   talk: Talk;
+  blind: boolean;
+  onBlind: (blind: boolean) => void;
   onBack: () => void;
 }
 
@@ -40,13 +43,14 @@ function withMark(text: string, word: string | undefined, color: string) {
   );
 }
 
-export default function SpeechTalkChat({ target, focus, talk, onBack }: Props) {
+export default function SpeechTalkChat({ target, focus, talk, blind, onBlind, onBack }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const sx = t().speechTalk;
   const [typed, setTyped] = useState('');
   const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
+  const [peek, setPeek] = useState<ReadonlySet<number>>(new Set());
   const { state, phase, error, typing } = talk;
   const turns: TalkTurn[] = state?.turns ?? [];
   const last = turns[turns.length - 1];
@@ -58,6 +62,11 @@ export default function SpeechTalkChat({ target, focus, talk, onBack }: Props) {
   const toggle = (k: string) => setShown((s) => {
     const n = new Set(s);
     if (!n.delete(k)) n.add(k);
+    return n;
+  });
+  const peekAt = (i: number) => setPeek((s) => {
+    const n = new Set(s);
+    if (!n.delete(i)) n.add(i);
     return n;
   });
   const send = () => {
@@ -74,6 +83,19 @@ export default function SpeechTalkChat({ target, focus, talk, onBack }: Props) {
         <Text testID="speech-talk-material" style={[styles.topTitle, { color: colors.text }]}>{label}</Text>
         <Text testID="speech-talk-minutes" style={[styles.topCount, { color: colors.textMuted }]}>{sx.minutes(talk.minutes)}</Text>
       </View>
+      <Pressable
+        testID="speech-talk-blind"
+        accessibilityRole="button"
+        accessibilityLabel={sx.setBlind}
+        accessibilityState={{ selected: blind }}
+        onPress={() => {
+          setPeek(new Set());
+          onBlind(!blind);
+        }}
+        style={styles.backPress}
+      >
+        <Text style={[styles.eye, { color: colors.text, opacity: blind ? 1 : 0.5 }]}>{blind ? '🙈' : '👁'}</Text>
+      </Pressable>
     </View>
   );
 
@@ -134,17 +156,23 @@ export default function SpeechTalkChat({ target, focus, talk, onBack }: Props) {
       <View style={styles.box}>
         {turns.map((turn, i) => {
           const mine = turn.who === 'me';
+          const hide = blind && !mine && !peek.has(i);
+          const Bubble = blind && !mine ? Pressable : View;
           return (
             <View key={`${turn.at}-${i}`} style={mine ? styles.rowMe : styles.rowAi}>
-              <View testID={mine ? 'speech-talk-bubble-me' : 'speech-talk-bubble-ai'} style={[styles.bubble, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: mine ? colors.tint : colors.card }]}>
+              <Bubble
+                testID={mine ? 'speech-talk-bubble-me' : 'speech-talk-bubble-ai'}
+                {...(blind && !mine ? { accessibilityRole: 'button' as const, onPress: () => peekAt(i) } : {})}
+                style={[styles.bubble, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: mine ? colors.tint : colors.card }]}
+              >
                 <Text style={[styles.bubbleText, { color: mine ? colors.onTint : colors.text }]}>
-                  {mine ? turn.text : withMark(turn.text, turn === lastAi ? mark : undefined, colors.tint)}
+                  {mine ? turn.text : hide ? sx.hidden : withMark(turn.text, !blind && turn === lastAi ? mark : undefined, colors.tint)}
                 </Text>
                 {!mine && (
                   <SpeakButton testID={`speech-talk-replay-${i}`} accessibilityLabel={sx.listenAgain} onPress={() => talk.replay(turn.text)} style={styles.tool} iconStyle={styles.toolIcon} />
                 )}
-              </View>
-              {!mine && turn.newWords?.map((w) => (
+              </Bubble>
+              {!mine && !blind && turn.newWords?.map((w) => (
                 <Pressable key={w.word} testID={`speech-talk-newword-${w.word}`} accessibilityRole="button" onPress={() => toggle(`${i}:${w.word}`)} style={styles.newWord}>
                   <Text style={[styles.newWordText, { color: colors.textMuted }]}>{shown.has(`${i}:${w.word}`) ? sx.meaning(w.word, w.gloss) : w.word}</Text>
                 </Pressable>
@@ -173,6 +201,7 @@ const styles = StyleSheet.create({
   backArrow: { fontSize: fontSize.xxl },
   topText: { flex: 1 },
   topTitle: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
+  eye: { fontSize: fontSize.xl },
   topCount: { fontSize: fontSize.sm },
   box: { marginHorizontal: spacing.xl, paddingTop: spacing.md, gap: spacing.md },
   rowAi: { alignItems: 'flex-start', gap: spacing.xs },

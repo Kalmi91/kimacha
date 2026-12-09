@@ -76,6 +76,8 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     setSpeaking(true);
     speak(text, lang, {
       gender: 'f',
+      // "phone's voice" in the settings: no better-voice engine is asked at all
+      ...(stRef.current?.voice === 'phone' ? { engine: 'system' as const } : {}),
       onDone: () => {
         setSpeaking(false);
         if (auto && alive.current && !stRef.current?.ended) listen();

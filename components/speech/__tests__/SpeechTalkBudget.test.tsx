@@ -84,3 +84,39 @@ describe('the input frame of the AI conversation (R3)', () => {
     view.unmount();
   });
 });
+
+describe('settings sheet, past lists and the start screen with both (S3b, S6, S3)', () => {
+  it('S3b has no typed field and at most 7 tappable elements', async () => {
+    await saveConsent(getDb());
+    const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
+    await flush();
+    await press(view, 'speech-talk-card');
+    await press(view, 'speech-talk-settings-open');
+    expect(view.getByTestId('speech-talk-settings')).toBeTruthy();
+    expect(inputs(view)).toBe(0);
+    expect(buttons(view)).toBeLessThanOrEqual(7);
+    view.unmount();
+  });
+
+  it('S6 has no typed field', async () => {
+    await saveConsent(getDb());
+    const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
+    await flush();
+    await press(view, 'speech-talk-card');
+    await press(view, 'speech-talk-logs-open');
+    expect(view.getByTestId('speech-talk-logs')).toBeTruthy();
+    expect(inputs(view)).toBe(0);
+    view.unmount();
+  });
+
+  it('S3 with Settings and Past lists still has at most 8 tappable elements', async () => {
+    await saveConsent(getDb());
+    const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
+    await flush();
+    await press(view, 'speech-talk-card');
+    expect(view.getByTestId('speech-talk-settings-open')).toBeTruthy();
+    expect(view.getByTestId('speech-talk-logs-open')).toBeTruthy();
+    expect(buttons(view)).toBeLessThanOrEqual(8);
+    view.unmount();
+  });
+});
