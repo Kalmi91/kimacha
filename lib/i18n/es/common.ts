@@ -10,6 +10,10 @@ const es: typeof en = {
     noEngine: 'No hay motor de voz ni voces disponibles en este dispositivo. Activa la síntesis de voz en los ajustes del dispositivo o del navegador.',
     noVoice: 'No hay una voz instalada para este idioma. Instálala en los ajustes del dispositivo o del navegador.',
     failed: 'No se pudo reproducir el audio. Inténtalo de nuevo o revisa los ajustes de voz del dispositivo o del navegador.',
+    webTap: 'Toca 🔊 para activar el sonido.',
+    webNoVoice: (lang: string): string =>
+      `Este navegador no tiene voz en ${lang === 'es' ? 'español' : lang === 'hu' ? 'húngaro' : lang === 'de' ? 'alemán' : 'inglés'}.`,
+    webNoEngine: 'Este navegador no puede leer en voz alta.',
   },
   onboarding: {
     welcome: '¡Bienvenido a Kimacha! Gracias por usar la app, significa mucho.',

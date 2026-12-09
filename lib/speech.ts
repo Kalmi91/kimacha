@@ -35,6 +35,7 @@ import { playPackFile, stopPack } from './packAudio';
 import { neuralTimeLimitMs, voiceFor, type NeuralEngine, type NeuralLang, type VoiceGender } from './neuralVoices';
 import { onVoiceSettingsChange, preferredGender } from './voicePreference';
 import { setSpeechStatus } from './speechStatus';
+import { setWebSound } from './webSoundHint';
 
 let voiceLanguages: Set<string> | null = null;
 let voicesByLanguage: Map<string, Speech.Voice[]> | null = null;
@@ -100,6 +101,7 @@ export async function loadVoices(): Promise<void> {
       clearTimeout(timer);
       loading = null;
       voicesSettled = true;
+      setWebSound({ voiceLangs: voiceLanguages }); // row 768: the web card names a language the browser cannot speak
     }
   })();
   return loading;
@@ -441,6 +443,7 @@ export function stop(): void {
 // background, until the learner first touches the screen (the root layout reports each touch). Whatever the
 // learner asks for (a speaker button, a Check) goes through speak() and always sounds.
 let quietStart = true;
+setWebSound({ waitingForTouch: true }); // row 768: the web card says a tap turns the sound on
 
 export function speakAuto(text: string, locale: string, options: Speech.SpeechOptions & { gender?: VoiceGender; strict?: boolean } = {}): void {
   if (quietStart) return;
@@ -449,6 +452,7 @@ export function speakAuto(text: string, locale: string, options: Speech.SpeechOp
 
 export function noteSpeechTouch(): void {
   quietStart = false;
+  setWebSound({ waitingForTouch: false });
 }
 
 // The lesson screen's stop button calls this (the same button
@@ -478,7 +482,10 @@ export function watchAppStateForSpeech(): () => void {
   appStateSub?.remove();
   appStateSub = AppState.addEventListener('change', state => {
     stop();
-    if (state === 'background') quietStart = true;
+    if (state === 'background') {
+      quietStart = true;
+      setWebSound({ waitingForTouch: true });
+    }
   });
   return () => {
     appStateSub?.remove();
@@ -599,4 +606,5 @@ export function resetVoiceCache(): void {
   speakingRun += 1;
   setSpeechStatus(speakingRun, 'idle');
   quietStart = true;
+  setWebSound({ waitingForTouch: true, voiceLangs: null });
 }

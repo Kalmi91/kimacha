@@ -10,6 +10,10 @@ const de: typeof en = {
     noEngine: 'Auf diesem Gerät sind keine Sprachengine oder Stimmen verfügbar. Aktiviere die Sprachausgabe in den Geräte- oder Browsereinstellungen.',
     noVoice: 'Für diese Sprache ist keine Stimme installiert. Installiere sie in den Geräte- oder Browsereinstellungen.',
     failed: 'Audio konnte nicht abgespielt werden. Versuche es erneut oder prüfe die Spracheinstellungen des Geräts oder Browsers.',
+    webTap: 'Tippe auf 🔊, um den Ton einzuschalten.',
+    webNoVoice: (lang: string): string =>
+      `Dieser Browser hat keine ${lang === 'es' ? 'spanische' : lang === 'hu' ? 'ungarische' : lang === 'de' ? 'deutsche' : 'englische'} Stimme.`,
+    webNoEngine: 'Dieser Browser kann nicht vorlesen.',
   },
   onboarding: {
     welcome: 'Willkommen bei Kimacha! Danke, dass du die App benutzt, das bedeutet mir viel.',

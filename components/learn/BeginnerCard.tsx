@@ -11,6 +11,7 @@ import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
 import DockedAction from '@/components/learn/DockedAction';
+import WebSoundHint from '@/components/learn/WebSoundHint';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from './pcicStyles';
 
@@ -51,6 +52,7 @@ export default function BeginnerCard({ sides, target, colors, onLearned, onNotYe
               <SkinSpeakLabel />
             </View>
           </View>
+          <WebSoundHint langs={[target]} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
             <View style={styles.exampleBlock}>
