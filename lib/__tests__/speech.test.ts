@@ -237,6 +237,25 @@ describe('final consonant clipping on android', () => {
   });
 });
 
+// Web feedback 827: "az apa" / "nagy" were quiet and clipped in the dictation game on the web build.
+describe('short Hungarian words on web', () => {
+  it('pads the utterance on web like on android, so a short word is not cut off', async () => {
+    await withVoices(['hu-HU']);
+    const os = Platform.OS;
+    const synth = Object.getOwnPropertyDescriptor(globalThis, 'speechSynthesis');
+    (Platform as { OS: string }).OS = 'web';
+    Object.defineProperty(globalThis, 'speechSynthesis', { value: {}, configurable: true });
+    try {
+      speak('nagy', 'hu-HU');
+      expect((mocked.speak as jest.Mock).mock.calls[0][0]).toBe('nagy ');
+    } finally {
+      (Platform as { OS: string }).OS = os;
+      if (synth) Object.defineProperty(globalThis, 'speechSynthesis', synth);
+      else Reflect.deleteProperty(globalThis, 'speechSynthesis');
+    }
+  });
+});
+
 // the headless browser test of the web build must not make sound on the machine.
 describe('headless browser on web', () => {
   const onWebWithUserAgent = async (userAgent: string, fn: () => Promise<void>) => {

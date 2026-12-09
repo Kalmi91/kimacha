@@ -257,9 +257,10 @@ export function voiceIdFor(locale: string): string | undefined {
 // last phoneme boundary, so an utterance that ends in a fricative ("comes",
 // "hablas", "tres") gets its final /s/ clipped, the same complaint people file
 // against Google TTS itself. Padding the utterance gives the engine something
-// to end on, and the padding is silent.
+// to end on, and the padding is silent. Web feedback 827: the browser's speechSynthesis cuts a short word
+// ("az apa", "nagy") the same way, so the web build gets the same pad.
 function padForAndroid(text: string): string {
-  return Platform.OS === 'android' ? `${text} ` : text;
+  return Platform.OS === 'android' || Platform.OS === 'web' ? `${text} ` : text;
 }
 
 // Some agent's test run spoke the words aloud.
