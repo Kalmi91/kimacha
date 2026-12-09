@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import { Keyboard, TextInput } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { speakAuto, stopSpeaking } from '@/lib/speech';
+import { speak, speakAuto, speakerGenderFor, stopSpeaking } from '@/lib/speech';
 import { speakRevealed as speakRevealedShared } from '@/lib/learn/speakRevealed';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { noteCardGraded } from '@/lib/cloud/guest';
 import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
-import { wordIn } from '@/lib/pcicItemText';
+import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
@@ -18,6 +18,7 @@ import { LEVEL_TIP_AFTER, noteFirstCard, noteLevelChip, noteWrongAnswer } from '
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { sm2Review, sm2MarkKnown, sm2MarkLearned, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import { introSides, introSpokenWord, shouldIntro } from '@/lib/learn/introCard';
+import { FLOW_GAME_ID, buildMatchWindow, liveFlowRows, matchRows, matchWindowDue, missingTypeCards, nextRecall, readFlowRows, recallDueDay, stagedIds, typeGraduates, withStage, withoutRow, withoutStaged, type FlowRow } from '@/lib/learn/a1Flow';
 import { pickLearnSession, continueLearnSession, skipReplacement, type LearnSessionOptions } from '@/lib/pcicSession';
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
 import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
@@ -48,6 +49,11 @@ export function pcicIntroOrder(memberIds: string[]): string[] {
   return thinSentences(memberIds, (id) => findPcicItem(id)?.kind, (id) => id);
 }
 
+// The same order without the words that are in a stage of the A1 beginner flow (lib/learn/a1Flow.ts): they are not new cards any more.
+function flowOrder(memberIds: string[], staged: ReadonlySet<string>): string[] {
+  return withoutStaged(pcicIntroOrder(memberIds), staged);
+}
+
 // Snapshot of one undoable grade. `counted` = whether it also advanced the
 // counters (the "Don't learn this" button will write false here).
 interface UndoEntry {
@@ -65,6 +71,10 @@ interface UndoEntry {
   answerThinkMs?: number;
   // The missed-words row before this grade (null = none), put back by the undo.
   missedBefore?: MissedRow | null;
+  // An A1 beginner card's "I learned it": the undo also takes the word out of its flow stage.
+  flow?: boolean;
+  // A right typed answer that graduated a word out of stage 'type': the undo puts the stage back.
+  typeDone?: boolean;
   // "Don't learn this" on a new word: the new word that took its place (undo takes it back out).
   added?: string;
 }
@@ -193,6 +203,17 @@ export function usePcicSession() {
   const [cardSeq, setCardSeq] = useState(0);
   // Bumped by "Not yet" on the A1 intro card: the same card can be the next one again (a one-card queue), and its word is spoken again.
   const [introSeq, setIntroSeq] = useState(0);
+  // The A1 beginner flow (lib/learn/a1Flow.ts): the stage rows of the words that were marked learned (empty with the intro
+  // switch off or at another level), the same ids as a ref for the queue builders, and a counter that renews the matching window.
+  const [flowRows, setFlowRowsState] = useState<FlowRow[]>([]);
+  const flowRowsRef = useRef<FlowRow[]>([]);
+  // The rows are also kept in a ref, so a handler right after another one (a grade, a recall answer) sees the latest rows.
+  const setFlowRows = useCallback((next: FlowRow[] | ((prev: FlowRow[]) => FlowRow[])) => {
+    flowRowsRef.current = typeof next === 'function' ? next(flowRowsRef.current) : next;
+    setFlowRowsState(flowRowsRef.current);
+  }, []);
+  const stagedRef = useRef<ReadonlySet<string>>(new Set());
+  const [windowSeq, setWindowSeq] = useState(0);
 
   // `overrideLevel` for the immediate switch coming from the level picker sheet,
   // so that there is no need to wait a render round for setLevel (the new level is
@@ -226,7 +247,10 @@ export function usePcicSession() {
     // no longer exist in the loaded corpus) before the
     // session is built from them.
     const cards = dropOrphanCards(cardsForLevel(rawCards, lvl), (id) => findPcicItem(id) !== undefined);
-    await refresh(['strictAccents', 'introCard']);
+    const { introCard: introOn } = await refresh(['strictAccents', 'introCard']);
+    // With the switch off the flow is off: its stage rows are ignored and the words are plain SRS cards.
+    const flow = introOn ? liveFlowRows(readFlowRows(await db.getGameProgress(FLOW_GAME_ID)), cards) : [];
+    stagedRef.current = stagedIds(flow);
     const { tiredButton, missCap, fatigueDetector, newWordGate } = await refresh(['tiredButton', 'missCap', 'fatigueDetector', 'newWordGate']);
     const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGate: newWordGate };
     const loadedFatigue = tiredButton || missCap || fatigueDetector ? readFatigue(await loadResumeValue(db, FATIGUE_KEY), day) : emptyFatigue(day);
@@ -262,16 +286,19 @@ export function usePcicSession() {
     setToday(day);
     setDailyXp(await getXp(day));
     setAllCards(new Map(cards.map((c) => [c.itemId, c])));
+    setFlowRows(flow);
     // Card-level resume: the saved order and the "again" timers are put back on the rebuilt queue (invalid after a day change / level change).
     const resume = await loadLearnResume(db, lvl);
     // The tired button was switched off while tired mode was on: the saved order is the tired one, so only its top card is kept (C56).
     const staleTired = resume !== null && !(tiredButton || fatigueDetector) && readFatigue(await loadResumeValue(db, FATIGUE_KEY), day).tired;
     const resumeOrder = staleTired ? { ...resume, order: resume.order.slice(0, 1) } : resume;
-    const picked = pickLearnSession(cards, pcicIntroOrder(newOrder), { srsDay: reviewDay, calendarDay: day, noPileUp, parked, newLimit: pcicSessionNewLimit({ limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }) });
+    const pickedBase = pickLearnSession(cards, flowOrder(newOrder, stagedRef.current), { srsDay: reviewDay, calendarDay: day, noPileUp, parked, newLimit: pcicSessionNewLimit({ limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }) });
+    // The typing cards of the flow (a recall answered "knew it" earlier today) are rebuilt from their rows after a reload.
+    const picked = [...pickedBase, ...missingTypeCards(pickedBase, cards, flow).filter((c) => !parked.includes(c.itemId))];
     const prevReviewIds = reviewIdsRef.current;
     reviewIdsRef.current = new Set(picked.filter((c) => isFatigueReview(c, day)).map((c) => c.itemId));
     // The card that was on screen when the learner left stays first even if a lowered daily limit dropped it (C52).
-    const leftOn = isLearnResumeFor(resume, day, lvl) ? cards.find((c) => c.itemId === resume.order[0] && c.state === 'new') : undefined;
+    const leftOn = isLearnResumeFor(resume, day, lvl) ? cards.find((c) => c.itemId === resume.order[0] && c.state === 'new' && !stagedRef.current.has(c.itemId)) : undefined;
     const restored = applyLearnResume(leftOn && !picked.some((c) => c.itemId === leftOn.itemId) ? [leftOn, ...picked] : picked, resumeOrder, day, lvl);
     // The card that was on top before leaving stays on top (tired mode, the new-word gate or an expired timer must not re-sort it away).
     const keepFirst = isLearnResumeFor(resume, day, lvl) && restored[0]?.itemId === resume.order[0];
@@ -295,7 +322,7 @@ export function usePcicSession() {
     pickerOnRef.current = pickerOn;
     if (!pickerOn) setArticlePick('');
     setNewDeclinedDay(declinedDay);
-    setAskMoreNew(!noPileUp && shouldAskMoreNew(resumed, cards, pcicIntroOrder(newOrder), day, { limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }, declinedDay));
+    setAskMoreNew(!noPileUp && shouldAskMoreNew(resumed, cards, flowOrder(newOrder, stagedRef.current), day, { limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }, declinedDay));
     // A refocus on the same day, level and language pair (tab switch, back from another screen) keeps the session as it
     // was: the tiles and the undo (while its card is unchanged in the DB), and the typed or revealed answer while the
     // same card is on top. A level switch, a new day or a pair change starts fresh.
@@ -485,22 +512,45 @@ export function usePcicSession() {
   // The A1 intro card (lib/learn/introCard.ts) replaces the typing card of a brand-new A1 word: the TARGET word is
   // spoken once on entry (and again on returning to the tab, the same rule as the prompt), the source prompt never,
   // the keyboard stays closed and the think timer does not start.
-  const introActive = !loading && !askMoreNew && !fatigueOffer && !grade && !!current && !!currentItem
+  // The A1 matching window (lib/learn/a1Flow.ts) comes before the next card once 3 words are marked learned, or when 1-2 are
+  // left and nothing else is queued. It is derived (not stored), so it is the same window until a result changes the rows.
+  const queueEmpty = queue.length === 0;
+  const windowModel = useMemo(() => {
+    const rows = matchRows(flowRows);
+    if (!introCard || !matchWindowDue(rows.length, queueEmpty)) return null;
+    return buildMatchWindow({ rows: flowRows, itemOf: findPcicItem, deck: pcicItemsForLevel(level), cards: allCards, source: sourceLang, target, seed: windowSeq });
+  }, [flowRows, queueEmpty, windowSeq, introCard, level, allCards, sourceLang, target]);
+  // The next-day recall card of a matching-window word comes first, before anything else in the queue (it is derived, like the window).
+  const recallModel = useMemo(
+    () => (introCard && level === 'A1' ? nextRecall(flowRows, today, findPcicItem, target, sourceLang) : null),
+    [flowRows, today, introCard, level, target, sourceLang],
+  );
+  const recallOpen = !!recallModel && !loading && !grade && !fatigueOffer;
+  const matchOpen = !!windowModel && !loading && !grade && !fatigueOffer && !recallOpen;
+  // A word in a flow stage has no intro card: its typing card (stage 'type') is the plain card.
+  const inFlow = !!current && flowRows.some((r) => r.itemId === current.itemId);
+  const introActive = !loading && !askMoreNew && !fatigueOffer && !grade && !matchOpen && !recallOpen && !inFlow && !!current && !!currentItem
     && shouldIntro(level, current.state, introCard, currentItem.kind) && introSides(currentItem, target, sourceLang) !== null;
   useEffect(() => {
-    if (focusedRef.current && !loading && !askMoreNew && !fatigueOffer && currentItem && !grade) {
+    if (focusedRef.current && !loading && !askMoreNew && !fatigueOffer && currentItem && !grade && !matchOpen && !recallOpen) {
       const introWord = introActive ? introSpokenWord(currentItem, target) : undefined;
-      if (introWord) speakAuto(introWord, speechLang(target)); // silent right after the app opens (lib/speech.ts)
-      else if (!introActive && promptSource) speakAuto(promptSource, speechLang(sourceLang));
+      if (introWord) {
+        // The word, then its example sentence once the word has ended (both in the target language).
+        const example = exampleIn(currentItem, target)?.trim();
+        const locale = speechLang(target);
+        // silent right after the app opens (lib/speech.ts)
+        if (example) speakAuto(introWord, locale, { onDone: () => speak(example, locale, { gender: speakerGenderFor(introWord, locale) }) });
+        else speakAuto(introWord, locale);
+      } else if (!introActive && promptSource) speakAuto(promptSource, speechLang(sourceLang));
     }
     // On a card change, any read-aloud in progress
     // (e.g. the word + example sentence chain after Check) should stop (same pattern).
     return () => stopSpeaking();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq, introSeq]);
-  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive, `${current?.itemId}-${cardSeq}-${loadSeq}`);
+  }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq, introSeq, matchOpen, recallOpen]);
+  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen, `${current?.itemId}-${cardSeq}-${loadSeq}`);
 
-  const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive;
+  const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen;
   const answerKey = `${current?.itemId}-${cardSeq}-${loadSeq}`;
   useEffect(() => {
     if (answerable) {
@@ -576,8 +626,15 @@ export function usePcicSession() {
       : srsDay;
     // Seed the missed-words rows from the past before this grade lands in pcic_cards / answer_log, so it is not counted twice.
     await ensureSeeded(languagePair);
-    const next = sm2Review(current, g, gradeSrsDay, day);
+    // A word in the flow's stage 'type': the first right answer sends it to review with a 2-day gap (and clears the stage);
+    // a wrong one is a plain miss (it comes back after the again-delay, the stage stays).
+    const graduates = typeGraduates(flowRowsRef.current.find((r) => r.itemId === current.itemId)?.stage, g);
+    const next = graduates ? { ...sm2MarkLearned(current, gradeSrsDay, day), reps: current.reps + 1 } : sm2Review(current, g, gradeSrsDay, day);
     await getDb().upsertPcicCard(next);
+    if (graduates) {
+      await getDb().setGameProgress(FLOW_GAME_ID, current.itemId, 'done');
+      setFlowRows((prev) => withoutRow(prev, current.itemId));
+    }
     // The daily streak is now written by PCIC grading (the
     // Learn tab, the only earlier caller, was removed); after the first call of the day the method is
     // a no-op, so it is safe on Again too.
@@ -598,7 +655,7 @@ export function usePcicSession() {
     }
     answerLog.append({ at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' });
     const missedBefore = await recordWordAnswer(current.itemId, g !== 'again', languagePair);
-    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore });
+    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates });
     setSessionAnswered((n) => n + 1);
     if (wasNew) setSessionNew((n) => n + 1);
     if (g === 'again') setSessionAgain((n) => n + 1);
@@ -611,7 +668,7 @@ export function usePcicSession() {
     const activeCards = [...cards.values()];
     const introducedAllLevels = [...activeCards, ...allLevelCards.filter((c) => !cards.has(c.itemId) && findPcicItem(c.itemId) !== undefined)].filter((c) => c.introducedAt === today).length;
     const introducedThisLevel = activeCards.filter((c) => c.introducedAt === today).length;
-    setAskMoreNew(!noPileUpRef.current && shouldAskMoreNew(queueAfter, activeCards, pcicIntroOrder(newOrder), today, { limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }, newDeclinedDay));
+    setAskMoreNew(!noPileUpRef.current && shouldAskMoreNew(queueAfter, activeCards, flowOrder(newOrder, stagedRef.current), today, { limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }, newDeclinedDay));
   };
 
   const sessionOpts = (cards: Map<string, Sm2Card>): LearnSessionOptions => {
@@ -627,7 +684,7 @@ export function usePcicSession() {
 
   const afterReviews = (queueAfter: Sm2Card[], changed: Sm2Card) => {
     const cards = new Map(allCards).set(changed.itemId, changed);
-    return continueLearnSession(queueAfter, [...cards.values()], pcicIntroOrder(newOrder), sessionOpts(cards), reviewIdsRef.current);
+    return continueLearnSession(queueAfter, [...cards.values()], flowOrder(newOrder, stagedRef.current), sessionOpts(cards), reviewIdsRef.current);
   };
 
   // FB542: "+N" on the question: the same budget step as the done screen's buttons, the fresh cards one at a time among
@@ -638,7 +695,7 @@ export function usePcicSession() {
     const introducedThisLevel = activeCards.filter((c) => c.introducedAt === today).length;
     const introducedAllLevels = cardsAllLevels.filter((c) => c.introducedAt === today).length;
     setAskMoreNew(false);
-    const top = newTopUp(queue, activeCards, pcicIntroOrder(newOrder), today, { limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }, step);
+    const top = newTopUp(queue, activeCards, flowOrder(newOrder, stagedRef.current), today, { limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }, step);
     if (!top) return;
     setPcicBonus(top.bonus);
     track(getDb().setPcicNewBonus(top.bonus, today)).catch(() => {
@@ -731,6 +788,17 @@ export function usePcicSession() {
     lastGradedRef.current = null;
     const inner = async () => {
     await getDb().upsertPcicCard(entry.before);
+    if (entry.flow) {
+      // The word leaves its flow stage (no per-row delete: any state but the three stages reads as none).
+      stagedRef.current = new Set([...stagedRef.current].filter((id) => id !== entry.before.itemId));
+      setFlowRows((prev) => prev.filter((r) => r.itemId !== entry.before.itemId));
+      await getDb().setGameProgress(FLOW_GAME_ID, entry.before.itemId, 'undone');
+    }
+    if (entry.typeDone) {
+      // The undone right typed answer: the word is in stage 'type' again.
+      await getDb().setGameProgress(FLOW_GAME_ID, entry.before.itemId, 'type');
+      setFlowRows((prev) => withStage(prev, entry.before.itemId, 'type'));
+    }
     // Take the grade's XP back, so undo + grade again cannot farm it.
     if (entry.xp) setDailyXp(await addXp(-entry.xp.points, entry.xp.date));
     setAllCards((prev) => new Map(prev).set(entry.before.itemId, entry.before));
@@ -791,7 +859,7 @@ export function usePcicSession() {
       }
       setAllCards((prev) => new Map(prev).set(next.itemId, next));
       const cards = new Map(allCards).set(next.itemId, next);
-      const added = before.state === 'new' ? skipReplacement(queue, [...cards.values()], pcicIntroOrder(newOrder), sessionOpts(cards)) : null;
+      const added = before.state === 'new' ? skipReplacement(queue, [...cards.values()], flowOrder(newOrder, stagedRef.current), sessionOpts(cards)) : null;
       setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew: false, g: 'good', counted: false, added: added?.itemId });
       setQueue((prev) => {
         const requeued = requeueAfterGrade(prev, next, srsDay);
@@ -805,9 +873,10 @@ export function usePcicSession() {
     await track(inner());
   };
 
-  // The A1 intro card's "I learned it": the card enters review with a 2-day first gap (sm2MarkLearned), introduced today.
-  // It is no answer: no XP, no answer log, no missed-words row, no session tile. Undo puts the card back as new (the same
-  // entry shape as "Don't learn this"). The streak counts the day, as a grade does.
+  // The A1 beginner card's "I learned it": the word does NOT enter review. It is stored as introduced today (so it uses one of
+  // today's new-word slots) and gets the flow stage 'match' (lib/learn/a1Flow.ts); the matching window takes it from there.
+  // It is no answer: no XP, no answer log, no missed-words row, no session tile. Undo puts the card back as new and takes
+  // it out of the stage (the same entry shape as "Don't learn this"). The streak counts the day, as a grade does.
   const handleIntroLearned = async () => {
     if (!current || !introActive || gradingRef.current || undoingRef.current || pendingSkipRef.current > 0) return;
     const key = `${cardSeq}|${loadSeq}`;
@@ -818,14 +887,16 @@ export function usePcicSession() {
       const learned = await track((async () => {
         const before = { ...current };
         const day = localDateString();
-        const learnSrsDay = day !== todayRef.current
-          ? await advanceLearnSrsDay(getDb(), day, [...allCards.values()], fatigueOptionsRef.current.missCap ? readFatigue(fatigueRef.current, day).parked : [], level)
-          : srsDay;
-        const next = sm2MarkLearned(current, learnSrsDay, day);
+        // The word stays a new card (not in review yet) but counts as introduced today; its flow stage is 'match'.
+        const next: Sm2Card = { ...current, introducedAt: current.introducedAt ?? day, lastReview: day };
+        const at = Date.now();
         await getDb().upsertPcicCard(next);
+        await getDb().setGameProgress(FLOW_GAME_ID, next.itemId, 'match', { at });
         await getDb().updateStreak();
+        stagedRef.current = new Set(stagedRef.current).add(next.itemId); // before advance(): the queue builders must not offer it again
+        setFlowRows((prev) => [...prev.filter((r) => r.itemId !== next.itemId), { itemId: next.itemId, stage: 'match', at }]);
         setAllCards((prev) => new Map(prev).set(next.itemId, next));
-        setLastGraded({ before, after: next, typed: '', grade: null, wasNew: true, g: 'good', counted: false });
+        setLastGraded({ before, after: next, typed: '', grade: null, wasNew: true, g: 'good', counted: false, flow: true });
         advance(next, 'good'); noteCardGraded();
         return true;
       })());
@@ -847,6 +918,35 @@ export function usePcicSession() {
     setCardSeq((n) => n + 1);
   };
 
+  // The matching window's "Continue": a word with no wrong attempt moves on to 'recall', due tomorrow (the calendar day, local);
+  // the others stay in 'match' and come in the next window today. The undo of the last "learned" ends here.
+  const handleMatchDone = async (flawless: string[]) => {
+    if (!windowModel || undoingRef.current || gradingRef.current) return;
+    const due = recallDueDay(localDateString());
+    setLastGraded(null);
+    setFlowRows((prev) => prev.map((r) => (flawless.includes(r.itemId) ? { itemId: r.itemId, stage: 'recall', due } : r)));
+    setWindowSeq((n) => n + 1);
+    await track(Promise.all(flawless.map((id) => getDb().setGameProgress(FLOW_GAME_ID, id, 'recall', { due }))));
+  };
+
+  // The next-day recall card's answer. "Knew it": the word goes to stage 'type' and its normal typing card is appended to today's
+  // queue (not shown now). "Didn't know": back to stage 'match', it joins today's matching windows.
+  const handleRecall = async (knew: boolean) => {
+    if (!recallModel || !recallOpen || undoingRef.current || gradingRef.current) return;
+    const id = recallModel.itemId;
+    const card = allCards.get(id);
+    setLastGraded(null);
+    if (knew) {
+      setFlowRows((prev) => withStage(prev, id, 'type'));
+      if (card) setQueue((prev) => (prev.some((c) => c.itemId === id) ? prev : [...prev, card]));
+      await track(getDb().setGameProgress(FLOW_GAME_ID, id, 'type'));
+    } else {
+      const at = Date.now();
+      setFlowRows((prev) => withStage(prev, id, 'match', { at }));
+      await track(getDb().setGameProgress(FLOW_GAME_ID, id, 'match', { at }));
+    }
+  };
+
   // Progress reset (the old 🗑️) moved to the Settings tab.
 
   // There are no more due/new cards, but the topic still has
@@ -865,7 +965,7 @@ export function usePcicSession() {
     setQueue(
       pickLearnSession(
         activeCards,
-        pcicIntroOrder(newOrder),
+        flowOrder(newOrder, stagedRef.current),
         { srsDay, calendarDay: today, noPileUp: noPileUpRef.current,
           parked: fatigueOptionsRef.current.missCap ? fatigueRef.current.parked : [],
           newLimit: pcicSessionNewLimit({ limit: dailyNewLimit, bonus: next, introducedAllLevels, introducedThisLevel: introducedToday }) }
@@ -950,6 +1050,11 @@ export function usePcicSession() {
     introKey: `${current?.itemId}-${cardSeq}-${loadSeq}`,
     handleIntroLearned,
     handleIntroNotYet,
+    matchWindow: matchOpen ? windowModel : null,
+    handleMatchDone,
+    recallCard: recallOpen ? recallModel : null,
+    handleRecall,
+    flowRows,
     tired,
     showTired,
     handleTired,
