@@ -242,7 +242,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     }
     setEnding(true);
     const req: TalkRequest = {
-      model: s.model,
+      model: 'strong', // the closing summary always goes to the stronger model, whatever the talk uses
       system: buildSystem(material.current ?? { sure: [], due: [], hard: [], mistakes: [], grammar: [], tenses: [], level: 'A1' }, memRef.current, currentLanguage()),
       messages: buildMessages(s.turns, buildDirective(closeTask(s))),
     };
