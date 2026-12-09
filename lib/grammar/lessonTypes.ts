@@ -113,6 +113,24 @@ export interface ExamplePair {
   mark?: string;
 }
 
+// One column of a word-form table (persons x words). Not a Lang4 (it has `verb`), so the overlays leave it alone:
+// the meanings of all learner languages of the course are authored here.
+export interface FormColumn {
+  /** The dictionary word the forms come from, in the learned language. */
+  verb: string;
+  /** The bold header line is the table's own (localized) header text, not `verb` ("short form"). */
+  head?: boolean;
+  /** A learned-language qualifier under the verb ("indefinido", "+ a kutyát"). */
+  note?: string;
+  /** The stem, where it cannot be derived from `verb`. */
+  stem?: string;
+  // the meaning, per learner language of the course
+  en?: string;
+  es?: string;
+  hu?: string;
+  de?: string;
+}
+
 export type LessonBlock =
   | { kind: 'text'; text: Lang4 }
   | { kind: 'list'; title?: Lang4; items: { text: Lang4; examples: ExamplePair[] }[] }
@@ -125,6 +143,11 @@ export type LessonBlock =
       // optional, same shape as `rows`: a cell is '' (no change in that form) or the form with
       // the changed letters in square brackets ("s[i]guió"). Display only, never read as an answer.
       marks?: string[][];
+      // set on a word-form table: one entry per word column, it is drawn as a persons x words table
+      // (components/grammar/FormTable.tsx). With `formsByRow` the rows are the words and the header the
+      // persons; the screen turns it around.
+      forms?: FormColumn[];
+      formsByRow?: boolean;
       // english prompt per cell (rows x verb-columns, same shape as
       // `rows` minus the person column), for the table-deck's "translate the
       // English sentence" mode; a table without it keeps the person·verb prompt.

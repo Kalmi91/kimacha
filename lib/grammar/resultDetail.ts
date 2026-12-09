@@ -2,7 +2,8 @@
 // "why not the others" texts, the table with the asked cell, the rule and the typed-mistake lookup. Pure, no React.
 // lessonTest.ts calls these from `toQuestion`; every field is optional and the other screens ignore them.
 
-import type { LessonBlock, FormItem, Lang4 } from '@/lib/grammar/lessonTypes';
+import type { ContentLang, LessonBlock, FormItem, Lang4 } from '@/lib/grammar/lessonTypes';
+import { formModel, type FormModel } from '@/lib/grammar/formTable';
 import { currentLanguage, t } from '@/lib/i18n';
 import { formTenseCue } from '@/lib/grammar/formTenseCue';
 
@@ -15,6 +16,8 @@ export interface ResultTable {
   rows: string[][];
   /** The asked cell (row and column inside `rows`). */
   hl?: { row: number; col: number };
+  /** Set on a word-form table: the same cut, drawn as the lesson draws it (`hl` of `form` counts word columns only). */
+  form?: { model: FormModel; lang: string; hl: { row: number; col: number } };
 }
 
 export interface QuestionDetail {
@@ -103,8 +106,30 @@ export function ruleBefore(body: LessonBlock[], table: TableBlock, pick: Pick): 
   return undefined;
 }
 
+/**
+ * The part of a word-form table the result card shows: the asked word's column with the persons of `shownRows`, or,
+ * when the table's rows are not persons, the asked row. Undefined for a reference table.
+ */
+function formCut(table: TableBlock, shownRows: number[] | null, ri: number, ci: number, contentLang: ContentLang, learnedLang: string): ResultTable['form'] {
+  const model = formModel(table, contentLang, learnedLang);
+  if (!model) return undefined;
+  // the rows of the model (persons) and its columns (words), and which of them was asked
+  const [person, word] = table.formsByRow ? [ci - 1, ri] : [ri, ci - 1];
+  const persons = table.formsByRow ? model.persons.map((_, i) => i) : (shownRows ?? [ri]);
+  const words = table.formsByRow || shownRows ? [word] : model.columns.map((_, i) => i);
+  return {
+    lang: learnedLang,
+    model: {
+      marked: model.marked,
+      persons: persons.map((p) => model.persons[p]),
+      columns: words.map((w) => ({ ...model.columns[w], cells: persons.map((p) => model.columns[w].cells[p]) })),
+    },
+    hl: { row: persons.indexOf(person), col: words.indexOf(word) },
+  };
+}
+
 /** The result data of a form item. */
-export function formDetail(item: FormItem, table: TableBlock | undefined, body: LessonBlock[], pick: Pick, learnedLang = ''): QuestionDetail {
+export function formDetail(item: FormItem, table: TableBlock | undefined, body: LessonBlock[], pick: Pick, learnedLang = '', contentLang: ContentLang = 'en'): QuestionDetail {
   if (!table) return {};
   const detail: QuestionDetail = { rule: ruleBefore(body, table, pick) };
   const ci = askedColumn(table, item.verb);
@@ -121,6 +146,8 @@ export function formDetail(item: FormItem, table: TableBlock | undefined, body: 
           hl: { row: shown.findIndex((r) => r[0] === item.person), col: 1 },
         }
       : { title, header: table.header.map((h) => pick(h)), rows: [table.rows[ri]], hl: { row: 0, col: ci } };
+    const shownRows = isPersonTable(table) ? table.rows.flatMap((r, i) => (shown.includes(r) ? [i] : [])) : null;
+    if (ci > 0) detail.table!.form = formCut(table, shownRows, ri, ci, contentLang, learnedLang);
   }
   // the item's own texts: looked up with the accents kept first ("tú gusta" is not "tu gusta"), then accent-free
   const wrongExact = new Map<string, string>();

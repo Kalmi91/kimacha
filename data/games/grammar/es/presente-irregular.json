@@ -158,6 +158,11 @@
     {
       "kind": "table",
       "id": "presente-irregular-go",
+      "forms": [
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "poner", "en": "to put", "hu": "tenni, rakni", "de": "stellen, legen" },
+        { "verb": "salir", "en": "to go out", "hu": "kimenni, elindulni", "de": "ausgehen" }
+      ],
       "title": {
         "en": "-go group, present tense",
         "es": "Grupo -go, presente"
@@ -268,6 +273,11 @@
     {
       "kind": "table",
       "id": "presente-irregular-fuerte",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+      ],
       "title": {
         "en": "Doubly irregular verbs, present tense",
         "es": "Verbos doblemente irregulares, presente"
@@ -378,6 +388,10 @@
     {
       "kind": "table",
       "id": "presente-ser-ir",
+      "forms": [
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" }
+      ],
       "title": {
         "en": "Fully irregular: ser and ir, present tense",
         "es": "Totalmente irregulares: ser e ir, presente"
@@ -440,6 +454,11 @@
     {
       "kind": "table",
       "id": "presente-irregular-zco",
+      "forms": [
+        { "verb": "conocer", "en": "to know (a person)", "hu": "ismerni", "de": "kennen" },
+        { "verb": "parecer", "en": "to seem", "hu": "tűnni", "de": "scheinen" },
+        { "verb": "conducir", "en": "to drive", "hu": "vezetni", "de": "fahren, lenken" }
+      ],
       "title": {
         "en": "-zco group, present tense",
         "es": "Grupo -zco, presente"
@@ -550,6 +569,11 @@
     {
       "kind": "table",
       "id": "presente-irregular-igo",
+      "forms": [
+        { "verb": "traer", "en": "to bring", "hu": "hozni", "de": "bringen" },
+        { "verb": "caer", "en": "to fall", "hu": "esni", "de": "fallen" },
+        { "verb": "oír", "en": "to hear", "hu": "hallani", "de": "hören" }
+      ],
       "title": {
         "en": "-igo group and oír, present tense",
         "es": "Grupo -igo y oír, presente"
@@ -660,6 +684,11 @@
     {
       "kind": "table",
       "id": "presente-irregular-yo",
+      "forms": [
+        { "verb": "dar", "en": "to give", "hu": "adni", "de": "geben" },
+        { "verb": "ver", "en": "to see", "hu": "látni", "de": "sehen" },
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" }
+      ],
       "title": {
         "en": "One-off yo forms: dar, ver, saber",
         "es": "Formas de yo únicas: dar, ver, saber"
@@ -770,6 +799,11 @@
     {
       "kind": "table",
       "id": "presente-irregular-epq",
+      "forms": [
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "querer", "en": "to want", "hu": "akarni, szeretni", "de": "wollen" }
+      ],
       "title": {
         "en": "estar, poder and querer, present tense",
         "es": "Estar, poder y querer, presente"
@@ -880,6 +914,10 @@
     {
       "kind": "table",
       "id": "presente-irregular-sv",
+      "forms": [
+        { "verb": "seguir", "en": "to follow", "hu": "követni, folytatni", "de": "folgen, weitermachen" },
+        { "verb": "valer", "en": "to be worth, cost", "hu": "érni, kerülni", "de": "wert sein, kosten" }
+      ],
       "title": {
         "en": "seguir and valer, present tense",
         "es": "Seguir y valer, presente"

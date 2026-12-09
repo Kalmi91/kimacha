@@ -17,6 +17,14 @@
     {
       "kind": "table",
       "id": "muv-igek",
+      "forms": [
+        { "verb": "vág", "en": "to cut", "es": "cortar", "de": "schneiden" },
+        { "verb": "ír", "en": "to write", "es": "escribir", "de": "schreiben" },
+        { "verb": "főz", "en": "to cook", "es": "cocinar", "de": "kochen" },
+        { "verb": "javít", "en": "to repair", "es": "arreglar", "de": "reparieren" },
+        { "verb": "takarít", "en": "to clean", "es": "limpiar", "de": "putzen" },
+        { "verb": "épít", "en": "to build", "es": "construir", "de": "bauen" }
+      ],
       "title": {
         "en": "Base verb and causative verb",
         "es": "Verbo base y verbo causativo"
@@ -173,6 +181,12 @@
     {
       "kind": "table",
       "id": "muv-vagat",
+      "forms": [
+        { "verb": "vágat", "note": "+ hajat", "en": "have cut · present", "es": "hacer cortar · presente", "de": "schneiden lassen · Präsens" },
+        { "verb": "vágat", "note": "+ a hajam", "en": "present, definite", "es": "presente, definido", "de": "Präsens, bestimmt" },
+        { "verb": "vágat", "note": "+ hajat, múlt", "en": "past", "es": "pasado", "de": "Vergangenheit" },
+        { "verb": "vágat", "note": "+ a hajam, múlt", "en": "past, definite", "es": "pasado, definido", "de": "Vergangenheit, bestimmt" }
+      ],
       "title": {
         "en": "vágat: present and past, indefinite and definite",
         "es": "vágat: presente y pasado, indefinido y determinado"
@@ -247,6 +261,12 @@
     {
       "kind": "table",
       "id": "muv-epittet",
+      "forms": [
+        { "verb": "építtet", "note": "+ házat", "en": "have built · present", "es": "mandar construir · presente", "de": "bauen lassen · Präsens" },
+        { "verb": "építtet", "note": "+ a házat", "en": "present, definite", "es": "presente, definido", "de": "Präsens, bestimmt" },
+        { "verb": "építtet", "note": "+ házat, múlt", "en": "past", "es": "pasado", "de": "Vergangenheit" },
+        { "verb": "építtet", "note": "+ a házat, múlt", "en": "past, definite", "es": "pasado, definido", "de": "Vergangenheit, bestimmt" }
+      ],
       "title": {
         "en": "építtet: the same with a front verb",
         "es": "építtet: lo mismo con un verbo anterior"

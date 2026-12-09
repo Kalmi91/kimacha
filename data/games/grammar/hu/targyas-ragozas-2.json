@@ -17,6 +17,11 @@
     {
       "kind": "table",
       "id": "def-back-sibilant",
+      "forms": [
+        { "verb": "olvas", "en": "read", "es": "leer", "de": "lesen" },
+        { "verb": "hoz", "en": "bring", "es": "traer", "de": "bringen" },
+        { "verb": "mos", "en": "wash", "es": "lavar", "de": "waschen" }
+      ],
       "title": {
         "en": "Back verbs ending in -s or -z",
         "es": "Verbos de vocales posteriores terminados en -s o -z"
@@ -156,6 +161,13 @@
     {
       "kind": "table",
       "id": "def-front",
+      "forms": [
+        { "verb": "kér", "en": "ask for", "es": "pedir", "de": "bitten um" },
+        { "verb": "ért", "en": "understand", "es": "entender", "de": "verstehen" },
+        { "verb": "néz", "en": "watch", "es": "mirar, ver", "de": "ansehen" },
+        { "verb": "keres", "en": "look for", "es": "buscar", "de": "suchen" },
+        { "verb": "főz", "en": "cook", "es": "cocinar", "de": "kochen" }
+      ],
       "title": {
         "en": "Front verbs: -i in the 3rd person",
         "es": "Verbos de vocales anteriores: -i en la 3.ª persona"
@@ -389,6 +401,12 @@
     {
       "kind": "table",
       "id": "def-it",
+      "forms": [
+        { "verb": "javít", "en": "to fix · present", "es": "arreglar · presente", "de": "reparieren · Präsens" },
+        { "verb": "javít", "en": "to fix · past", "es": "arreglar · pasado", "de": "reparieren · Vergangenheit" },
+        { "verb": "tanít", "en": "to teach · present", "es": "enseñar · presente", "de": "unterrichten · Präsens" },
+        { "verb": "tanít", "en": "to teach · past", "es": "enseñar · pasado", "de": "unterrichten · Vergangenheit" }
+      ],
       "title": {
         "en": "Verbs in -ít take -ja",
         "es": "Los verbos en -ít toman -ja"
@@ -516,6 +534,12 @@
     {
       "kind": "table",
       "id": "def-sz",
+      "forms": [
+        { "verb": "tesz", "en": "put", "es": "poner", "de": "legen" },
+        { "verb": "vesz", "en": "buy", "es": "comprar", "de": "kaufen" },
+        { "verb": "visz", "en": "take along", "es": "llevar", "de": "mitnehmen" },
+        { "verb": "hisz", "en": "believe", "es": "creer", "de": "glauben" }
+      ],
       "title": {
         "en": "tesz, vesz, visz, hisz: the sz-verbs",
         "es": "tesz, vesz, visz, hisz: los verbos en -sz"
@@ -590,6 +614,12 @@
     {
       "kind": "table",
       "id": "def-eat-drink",
+      "forms": [
+        { "verb": "eszik", "en": "to eat · present", "es": "comer · presente", "de": "essen · Präsens" },
+        { "verb": "eszik", "en": "to eat · past", "es": "comer · pasado", "de": "essen · Vergangenheit" },
+        { "verb": "iszik", "en": "to drink · present", "es": "beber · presente", "de": "trinken · Präsens" },
+        { "verb": "iszik", "en": "to drink · past", "es": "beber · pasado", "de": "trinken · Vergangenheit" }
+      ],
       "title": {
         "en": "eszik and iszik with a specific object",
         "es": "eszik e iszik con objeto determinado"
@@ -739,6 +769,12 @@
     {
       "kind": "table",
       "id": "def-past",
+      "forms": [
+        { "verb": "olvas", "en": "read", "es": "leer", "de": "lesen" },
+        { "verb": "hoz", "en": "bring", "es": "traer", "de": "bringen" },
+        { "verb": "néz", "en": "watch", "es": "mirar, ver", "de": "ansehen" },
+        { "verb": "kér", "en": "ask for", "es": "pedir", "de": "bitten um" }
+      ],
       "title": {
         "en": "Past tense with a specific object: no j, no merging",
         "es": "Pasado con objeto determinado: sin j, sin fusión"

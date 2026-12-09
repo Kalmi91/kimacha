@@ -14,6 +14,11 @@
     {
       "kind": "table",
       "id": "cond-forms",
+      "forms": [
+        { "verb": "szeretni", "en": "to like", "es": "querer, gustar", "de": "mögen, lieben" },
+        { "verb": "kérni", "en": "to ask for", "es": "pedir", "de": "bitten um" },
+        { "verb": "lenni", "en": "to be", "es": "ser, estar", "de": "sein" }
+      ],
       "title": { "en": "The conditional with -ne (front-vowel verbs)", "es": "El condicional con -ne (verbos de vocal anterior)" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -33,6 +38,11 @@
     {
       "kind": "table",
       "id": "cond-back",
+      "forms": [
+        { "verb": "tudni", "en": "to be able", "es": "poder, saber", "de": "können, wissen" },
+        { "verb": "várni", "en": "to wait", "es": "esperar", "de": "warten" },
+        { "verb": "olvasni", "en": "to read", "es": "leer", "de": "lesen" }
+      ],
       "title": { "en": "The conditional with -na (back-vowel verbs)", "es": "El condicional con -na (verbos de vocal posterior)" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -89,6 +99,12 @@
     {
       "kind": "table",
       "id": "cond-infinitive",
+      "forms": [
+        { "verb": "enni", "en": "to eat", "es": "comer", "de": "essen" },
+        { "verb": "inni", "en": "to drink", "es": "beber", "de": "trinken" },
+        { "verb": "menni", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "jönni", "en": "to come", "es": "venir", "de": "kommen" }
+      ],
       "title": { "en": "Check the infinitive: enni, inni, menni, jönni", "es": "Mira el infinitivo: enni, inni, menni, jönni" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -109,6 +125,10 @@
     {
       "kind": "table",
       "id": "cond-definite",
+      "forms": [
+        { "verb": "kérni", "en": "to ask for", "es": "pedir", "de": "bitten um" },
+        { "verb": "várni", "en": "to wait for", "es": "esperar", "de": "warten auf" }
+      ],
       "title": {
         "en": "With a definite object (a/az + noun, a name): -ném, -néd, -né",
         "es": "Con objeto definido (a/az + sustantivo, un nombre): -ném, -néd, -né"

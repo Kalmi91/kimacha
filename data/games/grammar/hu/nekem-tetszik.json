@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "thing-agrees",
+      "forms": [
+        { "verb": "tetszik", "en": "to like", "es": "gustar", "de": "gefallen" },
+        { "verb": "hiányzik", "en": "to miss", "es": "hacer falta, extrañar", "de": "fehlen" },
+        { "verb": "fáj", "en": "to hurt", "es": "doler", "de": "wehtun" },
+        { "verb": "kell", "en": "to need", "es": "hacer falta", "de": "brauchen" }
+      ],
       "title": {
         "en": "The verb agrees with the thing (ő = one thing, ők = several things, múlt = past)",
         "es": "El verbo concuerda con la cosa (ő = una cosa, ők = varias cosas, múlt = pasado)"
@@ -302,6 +308,10 @@
     {
       "kind": "table",
       "id": "person-subject",
+      "forms": [
+        { "verb": "tetszik", "en": "to please", "es": "gustar", "de": "gefallen" },
+        { "verb": "hiányzik", "en": "to be missed", "es": "ser extrañado", "de": "vermisst werden" }
+      ],
       "title": {
         "en": "When the person is the one who pleases or is missed",
         "es": "Cuando la persona es quien gusta o a quien se extraña"

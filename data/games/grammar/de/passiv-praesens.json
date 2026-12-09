@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "werden-passiv",
+      "forms": [
+        { "verb": "werden", "en": "to become, will", "es": "volverse, futuro", "hu": "válni, fog" }
+      ],
       "title": {
         "en": "werden with different subjects",
         "es": "werden con distintos sujetos"

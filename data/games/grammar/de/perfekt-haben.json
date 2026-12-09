@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "perfekt-muster",
+      "forms": [
+        { "verb": "haben", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" },
+        { "verb": "machen", "head": true, "en": "to do, make", "es": "hacer", "hu": "csinálni" }
+      ],
       "title": {
         "en": "haben + participle",
         "es": "haben + participio"

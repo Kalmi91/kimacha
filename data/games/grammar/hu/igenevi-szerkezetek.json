@@ -316,6 +316,9 @@
     {
       "kind": "table",
       "id": "altal-szemelyek",
+      "forms": [
+        { "verb": "által", "en": "by", "es": "por", "de": "von, durch" }
+      ],
       "title": {
         "en": "által with a person: by me, by you...",
         "es": "által con una persona: por mí, por ti..."

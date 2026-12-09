@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "perfekt-sein-muster",
+      "forms": [
+        { "verb": "sein", "en": "to be", "es": "ser, estar", "hu": "lenni" },
+        { "verb": "gehen", "head": true, "en": "to go", "es": "ir", "hu": "menni" }
+      ],
       "title": {
         "en": "sein + participle",
         "es": "sein + participio"

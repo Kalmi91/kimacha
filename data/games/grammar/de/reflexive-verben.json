@@ -71,6 +71,11 @@
     {
       "kind": "table",
       "id": "reflexive-verben",
+      "forms": [
+        { "verb": "sich waschen", "en": "to wash", "es": "lavarse", "hu": "mosakodni" },
+        { "verb": "sich freuen", "en": "to be happy", "es": "alegrarse", "hu": "örülni" },
+        { "verb": "sich setzen", "en": "to sit down", "es": "sentarse", "hu": "leülni" }
+      ],
       "title": {
         "en": "Three reflexive verbs in the present",
         "es": "Tres verbos reflexivos en presente"

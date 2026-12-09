@@ -17,6 +17,11 @@
     {
       "kind": "table",
       "id": "modalverben-a",
+      "forms": [
+        { "verb": "können", "en": "can", "es": "poder", "hu": "tudni, -hat/-het" },
+        { "verb": "müssen", "en": "must", "es": "tener que", "hu": "kell" },
+        { "verb": "wollen", "en": "to want", "es": "querer", "hu": "akarni" }
+      ],
       "title": {
         "en": "können, müssen, wollen",
         "es": "können, müssen, wollen"
@@ -81,6 +86,11 @@
     {
       "kind": "table",
       "id": "modalverben-b",
+      "forms": [
+        { "verb": "dürfen", "en": "may", "es": "tener permiso", "hu": "szabad" },
+        { "verb": "sollen", "en": "should", "es": "deber", "hu": "kellene" },
+        { "verb": "möchten", "en": "would like", "es": "quisiera", "hu": "szeretne" }
+      ],
       "title": {
         "en": "dürfen, sollen, möchten",
         "es": "dürfen, sollen, möchten"

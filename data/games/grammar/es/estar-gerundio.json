@@ -146,6 +146,9 @@
     {
       "kind": "table",
       "id": "estar-presente",
+      "forms": [
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" }
+      ],
       "title": {
         "en": "Estar, present tense",
         "es": "Estar, presente"

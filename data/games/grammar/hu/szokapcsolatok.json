@@ -268,6 +268,12 @@
     {
       "kind": "table",
       "id": "szukseg-birtok",
+      "forms": [
+        { "verb": "szükség", "en": "need", "es": "necesidad", "de": "Bedarf, Notwendigkeit" },
+        { "verb": "kedv", "en": "wish, mood", "es": "ganas", "de": "Lust, Laune" },
+        { "verb": "jog", "en": "right", "es": "derecho", "de": "Recht" },
+        { "verb": "dolog", "en": "task", "es": "cosa que hacer", "de": "Aufgabe" }
+      ],
       "title": {
         "en": "The possessed noun in the van-chunks",
         "es": "El sustantivo poseído en los bloques con van"

@@ -81,6 +81,12 @@
     {
       "kind": "table",
       "id": "konjunktiv-ii-formen",
+      "forms": [
+        { "verb": "sein", "en": "to be", "es": "ser, estar", "hu": "lenni" },
+        { "verb": "haben", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" },
+        { "verb": "können", "en": "can", "es": "poder", "hu": "tudni, -hat/-het" },
+        { "verb": "werden", "en": "to become, will", "es": "volverse, futuro", "hu": "válni, fog" }
+      ],
       "title": {
         "en": "The Konjunktiv II of four verbs",
         "es": "El Konjunktiv II de cuatro verbos"

@@ -211,6 +211,10 @@
     {
       "kind": "table",
       "id": "ind-imp-hablar",
+      "forms": [
+        { "verb": "hablar", "note": "perfecto simple", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "hablar", "note": "imperfecto", "en": "to speak", "hu": "beszélni", "de": "sprechen" }
+      ],
       "title": {
         "en": "Hablar, preterite and imperfect",
         "es": "Hablar, perfecto simple e imperfecto"
@@ -273,6 +277,10 @@
     {
       "kind": "table",
       "id": "ind-imp-comer",
+      "forms": [
+        { "verb": "comer", "note": "perfecto simple", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "comer", "note": "imperfecto", "en": "to eat", "hu": "enni", "de": "essen" }
+      ],
       "title": {
         "en": "Comer, preterite and imperfect",
         "es": "Comer, perfecto simple e imperfecto"
@@ -335,6 +343,10 @@
     {
       "kind": "table",
       "id": "ind-imp-ser",
+      "forms": [
+        { "verb": "ser", "note": "perfecto simple", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ser", "note": "imperfecto", "en": "to be", "hu": "lenni", "de": "sein" }
+      ],
       "title": {
         "en": "Ser, preterite and imperfect",
         "es": "Ser, perfecto simple e imperfecto"
@@ -397,6 +409,10 @@
     {
       "kind": "table",
       "id": "ind-imp-ir",
+      "forms": [
+        { "verb": "ir", "note": "perfecto simple", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "ir", "note": "imperfecto", "en": "to go", "hu": "menni", "de": "gehen" }
+      ],
       "title": {
         "en": "Ir, preterite and imperfect",
         "es": "Ir, perfecto simple e imperfecto"
@@ -459,6 +475,10 @@
     {
       "kind": "table",
       "id": "ind-imp-tener",
+      "forms": [
+        { "verb": "tener", "note": "perfecto simple", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "tener", "note": "imperfecto", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" }
+      ],
       "title": {
         "en": "Tener, preterite and imperfect",
         "es": "Tener, perfecto simple e imperfecto"
@@ -521,6 +541,10 @@
     {
       "kind": "table",
       "id": "ind-imp-hacer",
+      "forms": [
+        { "verb": "hacer", "note": "perfecto simple", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "hacer", "note": "imperfecto", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" }
+      ],
       "title": {
         "en": "Hacer, preterite and imperfect",
         "es": "Hacer, perfecto simple e imperfecto"

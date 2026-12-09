@@ -112,6 +112,13 @@
     {
       "kind": "table",
       "id": "sz-present",
+      "forms": [
+        { "verb": "tesz", "en": "put, do", "es": "poner, hacer", "de": "legen, tun" },
+        { "verb": "vesz", "en": "buy, take", "es": "comprar, tomar", "de": "kaufen, nehmen" },
+        { "verb": "visz", "en": "carry, take along", "es": "llevar", "de": "tragen, mitnehmen" },
+        { "verb": "hisz", "en": "believe", "es": "creer", "de": "glauben" },
+        { "verb": "lesz", "en": "become, will be", "es": "llegar a ser, ser en el futuro", "de": "werden, wird sein" }
+      ],
       "title": {
         "en": "The five sz-verbs: present tense",
         "es": "Los cinco verbos en -sz: presente"
@@ -196,6 +203,13 @@
     {
       "kind": "table",
       "id": "sz-past",
+      "forms": [
+        { "verb": "tesz", "en": "put, do", "es": "poner, hacer", "de": "legen, tun" },
+        { "verb": "vesz", "en": "buy, take", "es": "comprar, tomar", "de": "kaufen, nehmen" },
+        { "verb": "visz", "en": "carry, take along", "es": "llevar", "de": "tragen, mitnehmen" },
+        { "verb": "hisz", "en": "believe", "es": "creer", "de": "glauben" },
+        { "verb": "lesz", "en": "become, will be", "es": "llegar a ser, ser en el futuro", "de": "werden, wird sein" }
+      ],
       "title": {
         "en": "The five sz-verbs: past tense",
         "es": "Los cinco verbos en -sz: pasado"
@@ -355,6 +369,12 @@
     {
       "kind": "table",
       "id": "sz-def-present",
+      "forms": [
+        { "verb": "tesz", "en": "put", "es": "poner", "de": "legen" },
+        { "verb": "vesz", "en": "buy", "es": "comprar", "de": "kaufen" },
+        { "verb": "visz", "en": "take along", "es": "llevar", "de": "mitnehmen" },
+        { "verb": "hisz", "en": "believe", "es": "creer", "de": "glauben" }
+      ],
       "title": {
         "en": "With a specific object: present tense",
         "es": "Con objeto determinado: presente"
@@ -408,6 +428,12 @@
     {
       "kind": "table",
       "id": "sz-def-past",
+      "forms": [
+        { "verb": "tesz", "en": "put", "es": "poner", "de": "legen" },
+        { "verb": "vesz", "en": "buy", "es": "comprar", "de": "kaufen" },
+        { "verb": "visz", "en": "take along", "es": "llevar", "de": "mitnehmen" },
+        { "verb": "hisz", "en": "believe", "es": "creer", "de": "glauben" }
+      ],
       "title": {
         "en": "With a specific object: past tense",
         "es": "Con objeto determinado: pasado"
@@ -461,6 +487,12 @@
     {
       "kind": "table",
       "id": "ik-present",
+      "forms": [
+        { "verb": "alszik", "en": "sleep", "es": "dormir", "de": "schlafen" },
+        { "verb": "fekszik", "en": "lie, be lying", "es": "estar acostado", "de": "liegen" },
+        { "verb": "megy", "en": "go", "es": "ir", "de": "gehen" },
+        { "verb": "jön", "en": "come", "es": "venir", "de": "kommen" }
+      ],
       "title": {
         "en": "alszik, fekszik, megy, jön: present tense",
         "es": "alszik, fekszik, megy, jön: presente"
@@ -535,6 +567,12 @@
     {
       "kind": "table",
       "id": "ik-past",
+      "forms": [
+        { "verb": "alszik", "en": "sleep", "es": "dormir", "de": "schlafen" },
+        { "verb": "fekszik", "en": "lie, be lying", "es": "estar acostado", "de": "liegen" },
+        { "verb": "megy", "en": "go", "es": "ir", "de": "gehen" },
+        { "verb": "jön", "en": "come", "es": "venir", "de": "kommen" }
+      ],
       "title": {
         "en": "alszik, fekszik, megy, jön: past tense",
         "es": "alszik, fekszik, megy, jön: pasado"
@@ -706,6 +744,12 @@
     {
       "kind": "table",
       "id": "imp-sz",
+      "forms": [
+        { "verb": "tesz", "en": "to put, do", "es": "poner, hacer", "de": "legen, tun" },
+        { "verb": "vesz", "en": "to buy, take", "es": "comprar, tomar", "de": "kaufen, nehmen" },
+        { "verb": "visz", "en": "to take along", "es": "llevar", "de": "mitnehmen" },
+        { "verb": "hisz", "en": "to believe", "es": "creer", "de": "glauben" }
+      ],
       "title": {
         "en": "Commands: tesz, vesz, visz, hisz",
         "es": "Órdenes: tesz, vesz, visz, hisz"
@@ -794,6 +838,12 @@
     {
       "kind": "table",
       "id": "imp-ik",
+      "forms": [
+        { "verb": "alszik", "en": "to sleep", "es": "dormir", "de": "schlafen" },
+        { "verb": "fekszik", "en": "to lie", "es": "estar acostado", "de": "liegen" },
+        { "verb": "megy", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "jön", "en": "to come", "es": "venir", "de": "kommen" }
+      ],
       "title": {
         "en": "Commands: alszik, fekszik, megy, jön",
         "es": "Órdenes: alszik, fekszik, megy, jön"

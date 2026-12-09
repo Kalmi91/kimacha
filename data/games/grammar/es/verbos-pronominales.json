@@ -217,6 +217,12 @@
     {
       "kind": "table",
       "id": "pronominales-presente",
+      "forms": [
+        { "verb": "darse cuenta", "en": "to realize", "hu": "észrevenni", "de": "bemerken" },
+        { "verb": "acordarse", "en": "to remember", "hu": "emlékezni", "de": "sich erinnern" },
+        { "verb": "quejarse", "en": "to complain", "hu": "panaszkodni", "de": "sich beschweren" },
+        { "verb": "parecerse", "en": "to look like", "hu": "hasonlítani", "de": "ähneln" }
+      ],
       "title": {
         "en": "Pronominal verbs, present tense",
         "es": "Verbos pronominales, presente"

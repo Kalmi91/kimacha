@@ -17,6 +17,12 @@
     {
       "kind": "table",
       "id": "finished-forms",
+      "forms": [
+        { "verb": "olvasni", "en": "to read", "es": "leer", "de": "lesen" },
+        { "verb": "enni", "en": "to eat", "es": "comer", "de": "essen" },
+        { "verb": "írni", "en": "to write", "es": "escribir", "de": "schreiben" },
+        { "verb": "tanulni", "en": "to learn", "es": "aprender", "de": "lernen" }
+      ],
       "title": {
         "en": "Result verbs in the past tense (definite object)",
         "es": "Verbos de resultado en pasado (objeto determinado)"

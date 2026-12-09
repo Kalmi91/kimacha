@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "haben-formen",
+      "forms": [
+        { "verb": "haben", "en": "to have", "es": "tener, haber", "hu": "birtokolni (van neki)" }
+      ],
       "title": {
         "en": "haben in the present tense",
         "es": "haben en presente"

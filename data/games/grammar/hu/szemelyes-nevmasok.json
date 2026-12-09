@@ -14,6 +14,9 @@
     {
       "kind": "table",
       "id": "pronoun-forms",
+      "forms": [
+        { "verb": "lenni", "en": "to be", "es": "ser, estar", "de": "sein" }
+      ],
       "title": { "en": "Pronouns with lenni (to be)", "es": "Pronombres con lenni (ser, estar)" },
       "header": [
         { "en": "Pronoun", "es": "Pronombre" },

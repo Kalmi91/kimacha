@@ -117,6 +117,9 @@
     {
       "kind": "table",
       "id": "pi-be",
+      "forms": [
+        { "verb": "be", "es": "ser, estar", "hu": "lenni", "de": "sein" }
+      ],
       "title": {
         "en": "The past of to be",
         "es": "El pasado de to be"

@@ -17,6 +17,11 @@
     {
       "kind": "table",
       "id": "past-volna",
+      "forms": [
+        { "verb": "tudni", "en": "to know", "es": "saber", "de": "wissen, können" },
+        { "verb": "menni", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "lenni", "en": "to be", "es": "ser, estar", "de": "sein" }
+      ],
       "title": {
         "en": "Past tense + volna",
         "es": "Pasado + volna"
@@ -156,6 +161,10 @@
     {
       "kind": "table",
       "id": "past-volna-def",
+      "forms": [
+        { "verb": "venni", "note": "+ egy kabátot", "en": "to buy · indefinite", "es": "comprar · indefinido", "de": "kaufen · unbestimmt" },
+        { "verb": "venni", "note": "+ a kabátot", "en": "to buy · definite", "es": "comprar · definido", "de": "kaufen · bestimmt" }
+      ],
       "title": {
         "en": "Indefinite or definite object? The past verb decides",
         "es": "¿Objeto indefinido o definido? Lo decide el verbo en pasado"
@@ -210,6 +219,11 @@
     {
       "kind": "table",
       "id": "modal-volna",
+      "forms": [
+        { "verb": "szeretni", "en": "would have liked", "es": "me habría gustado", "de": "hätte gern" },
+        { "verb": "mehetni", "en": "could have gone", "es": "habría podido ir", "de": "hätte gehen können" },
+        { "verb": "jöhetni", "en": "could have come", "es": "habría podido venir", "de": "hätte kommen können" }
+      ],
       "title": {
         "en": "szerettem volna, mehettem volna",
         "es": "szerettem volna, mehettem volna"

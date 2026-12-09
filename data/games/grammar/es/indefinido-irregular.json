@@ -136,6 +136,12 @@
     {
       "kind": "table",
       "id": "indefinido-fuerte-1",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" }
+      ],
       "title": {
         "en": "Strong-stem verbs, preterite",
         "es": "Verbos de raíz fuerte, perfecto simple"
@@ -218,6 +224,12 @@
     {
       "kind": "table",
       "id": "indefinido-fuerte-2",
+      "forms": [
+        { "verb": "poner", "en": "to put", "hu": "tenni, rakni", "de": "stellen, legen" },
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" },
+        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+      ],
       "title": {
         "en": "More strong-stem verbs, preterite",
         "es": "Más verbos de raíz fuerte, perfecto simple"
@@ -344,6 +356,11 @@
     {
       "kind": "table",
       "id": "indefinido-ser-ir-dar",
+      "forms": [
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "dar", "en": "to give", "hu": "adni", "de": "geben" }
+      ],
       "title": {
         "en": "Ser, ir and dar, preterite",
         "es": "Ser, ir y dar, perfecto simple"

@@ -114,6 +114,11 @@
     {
       "kind": "table",
       "id": "reflexivos-presente",
+      "forms": [
+        { "verb": "levantarse", "en": "to get up", "hu": "felkelni", "de": "aufstehen" },
+        { "verb": "ducharse", "en": "to shower", "hu": "zuhanyozni", "de": "duschen" },
+        { "verb": "acostarse", "en": "to go to bed", "hu": "lefeküdni", "de": "ins Bett gehen" }
+      ],
       "title": {
         "en": "Reflexive verbs, present tense",
         "es": "Verbos reflexivos, presente"

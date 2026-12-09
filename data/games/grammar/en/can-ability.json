@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "ca-forms",
+      "forms": [
+        { "verb": "swim", "es": "nadar", "hu": "úszni", "de": "schwimmen" },
+        { "verb": "speak", "es": "hablar", "hu": "beszélni", "de": "sprechen" }
+      ],
       "title": {
         "en": "Can + verb",
         "es": "Can + verbo"

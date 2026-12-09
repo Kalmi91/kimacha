@@ -106,6 +106,10 @@
     {
       "kind": "table",
       "id": "gustar-presente",
+      "forms": [
+        { "verb": "gustar", "note": "+ una cosa", "en": "to be pleasing", "hu": "tetszik", "de": "gefallen" },
+        { "verb": "gustar", "note": "+ varias cosas", "en": "to be pleasing", "hu": "tetszik", "de": "gefallen" }
+      ],
       "title": {
         "en": "Gustar, present tense",
         "es": "Gustar, presente"

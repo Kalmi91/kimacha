@@ -136,6 +136,12 @@
     {
       "kind": "table",
       "id": "modales-presente",
+      "forms": [
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "querer", "en": "to want", "hu": "akarni, szeretni", "de": "wollen" },
+        { "verb": "tener que", "en": "to have to", "hu": "kell", "de": "müssen" },
+        { "verb": "deber", "en": "must, should", "hu": "kell, illik", "de": "sollen" }
+      ],
       "title": {
         "en": "The four structures, present tense",
         "es": "Las cuatro estructuras, presente"

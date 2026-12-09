@@ -14,6 +14,10 @@
     {
       "kind": "table",
       "id": "lesz-forms",
+      "forms": [
+        { "verb": "lenni", "en": "to be · now", "es": "ser, estar · ahora", "de": "sein · jetzt" },
+        { "verb": "lenni", "en": "will be", "es": "será, estará", "de": "werden sein" }
+      ],
       "title": { "en": "lenni: now and later", "es": "lenni: ahora y después" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -32,6 +36,10 @@
     {
       "kind": "table",
       "id": "fog-forms",
+      "forms": [
+        { "verb": "fog", "en": "will + infinitive", "es": "futuro + infinitivo", "de": "werden + Infinitiv" },
+        { "verb": "fog", "en": "will · definite object", "es": "futuro · objeto definido", "de": "werden · bestimmtes Objekt" }
+      ],
       "title": { "en": "fog: the helper for the future", "es": "fog: el auxiliar del futuro" },
       "header": [
         { "en": "Person", "es": "Persona" },

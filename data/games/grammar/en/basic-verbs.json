@@ -17,6 +17,14 @@
     {
       "kind": "table",
       "id": "bv-forms",
+      "forms": [
+        { "verb": "be", "es": "ser, estar", "hu": "lenni", "de": "sein" },
+        { "verb": "have", "es": "tener", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "go", "es": "ir", "hu": "menni", "de": "gehen" },
+        { "verb": "want", "es": "querer", "hu": "akarni", "de": "wollen" },
+        { "verb": "need", "es": "necesitar", "hu": "szüksége van", "de": "brauchen" },
+        { "verb": "live", "es": "vivir", "hu": "élni, lakni", "de": "leben, wohnen" }
+      ],
       "title": {
         "en": "Basic verbs",
         "es": "Verbos básicos"

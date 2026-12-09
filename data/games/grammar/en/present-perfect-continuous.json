@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "pfc-aux",
+      "forms": [
+        { "verb": "be", "head": true, "es": "ser, estar", "hu": "lenni", "de": "sein" },
+        { "verb": "be", "head": true, "es": "ser, estar", "hu": "lenni", "de": "sein" }
+      ],
       "title": {
         "en": "The helper verb forms",
         "es": "Las formas del auxiliar"

@@ -17,6 +17,9 @@
     {
       "kind": "table",
       "id": "haber-tiempos",
+      "forms": [
+        { "verb": "haber", "en": "to have (auxiliary)", "hu": "segédige", "de": "haben (Hilfsverb)" }
+      ],
       "title": {
         "en": "Hay in five tenses",
         "es": "Hay en cinco tiempos"

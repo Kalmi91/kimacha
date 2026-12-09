@@ -17,6 +17,13 @@
     {
       "kind": "table",
       "id": "modalverben-praeteritum",
+      "forms": [
+        { "verb": "können", "en": "can", "es": "poder", "hu": "tudni, -hat/-het" },
+        { "verb": "müssen", "en": "must", "es": "tener que", "hu": "kell" },
+        { "verb": "wollen", "en": "to want", "es": "querer", "hu": "akarni" },
+        { "verb": "dürfen", "en": "may", "es": "tener permiso", "hu": "szabad" },
+        { "verb": "sollen", "en": "should", "es": "deber", "hu": "kellene" }
+      ],
       "title": {
         "en": "The modal verbs in the simple past",
         "es": "Los verbos modales en pretérito"

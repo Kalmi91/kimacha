@@ -157,6 +157,9 @@
     {
       "kind": "table",
       "id": "val-vel-pronouns",
+      "forms": [
+        { "verb": "-val/-vel", "stem": "vel", "en": "with", "es": "con", "de": "mit" }
+      ],
       "title": {
         "en": "With me, with you...",
         "es": "Conmigo, contigo..."

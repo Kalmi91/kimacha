@@ -63,6 +63,11 @@
     {
       "kind": "table",
       "id": "gern-satz",
+      "forms": [
+        { "verb": "spielen", "en": "to play", "es": "jugar", "hu": "játszani" },
+        { "verb": "kochen", "en": "to cook", "es": "cocinar", "hu": "főzni" },
+        { "verb": "essen", "en": "to eat", "es": "comer", "hu": "enni" }
+      ],
       "title": {
         "en": "The verb with gern",
         "es": "El verbo con gern"
@@ -127,6 +132,9 @@
     {
       "kind": "table",
       "id": "moegen-formen",
+      "forms": [
+        { "verb": "mögen", "en": "to like", "es": "gustar", "hu": "szeretni" }
+      ],
       "title": {
         "en": "mögen in the present tense",
         "es": "mögen en presente"

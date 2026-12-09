@@ -150,6 +150,11 @@
     {
       "kind": "table",
       "id": "verb-endings",
+      "forms": [
+        { "verb": "olvas", "en": "to read", "es": "leer", "de": "lesen" },
+        { "verb": "keres", "en": "to look for", "es": "buscar", "de": "suchen" },
+        { "verb": "főz", "en": "to cook", "es": "cocinar", "de": "kochen" }
+      ],
       "title": { "en": "Verb endings: I, we, you (all)", "es": "Terminaciones del verbo: yo, nosotros, ustedes" },
       "header": [
         { "en": "Person", "es": "Persona" },

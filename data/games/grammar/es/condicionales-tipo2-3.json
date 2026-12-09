@@ -138,6 +138,13 @@
     {
       "kind": "table",
       "id": "irreal",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" }
+      ],
       "title": {
         "en": "Five verbs' unreal forms",
         "es": "Formas irreales de cinco verbos"

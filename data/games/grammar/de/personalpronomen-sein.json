@@ -62,6 +62,9 @@
     {
       "kind": "table",
       "id": "sein-formen",
+      "forms": [
+        { "verb": "sein", "en": "to be", "es": "ser, estar", "hu": "lenni" }
+      ],
       "title": {
         "en": "sein in the present tense",
         "es": "sein en presente"

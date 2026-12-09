@@ -114,6 +114,9 @@
     {
       "kind": "table",
       "id": "ir-a-presente",
+      "forms": [
+        { "verb": "ir a", "note": "+ infinitivo", "en": "going to", "hu": "fog (közeljövő)", "de": "werden (nahe Zukunft)" }
+      ],
       "title": {
         "en": "Ir a + infinitive, present tense",
         "es": "Ir a + infinitivo, presente"

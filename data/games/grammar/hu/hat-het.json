@@ -71,6 +71,10 @@
     {
       "kind": "table",
       "id": "hat-het-conj",
+      "forms": [
+        { "verb": "vár", "en": "to wait", "es": "esperar", "de": "warten" },
+        { "verb": "kér", "en": "to ask for", "es": "pedir", "de": "bitten um" }
+      ],
       "title": { "en": "Regular verbs: all persons", "es": "Verbos regulares: todas las personas" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -187,6 +191,12 @@
     {
       "kind": "table",
       "id": "hat-het-irreg",
+      "forms": [
+        { "verb": "megy", "en": "to go", "es": "ir", "de": "gehen" },
+        { "verb": "jön", "en": "to come", "es": "venir", "de": "kommen" },
+        { "verb": "eszik", "en": "to eat", "es": "comer", "de": "essen" },
+        { "verb": "iszik", "en": "to drink", "es": "beber", "de": "trinken" }
+      ],
       "title": { "en": "Verbs with a shortened stem", "es": "Verbos con la raíz acortada" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -233,6 +243,10 @@
     {
       "kind": "table",
       "id": "hat-het-def",
+      "forms": [
+        { "verb": "kérhet", "note": "egy kávét", "en": "indefinite", "es": "indefinido", "de": "unbestimmt" },
+        { "verb": "kérhet", "note": "a számlát", "en": "definite", "es": "definido", "de": "bestimmt" }
+      ],
       "title": { "en": "kérhet: indefinite and definite", "es": "kérhet: indefinida y definida" },
       "header": [
         { "en": "Person", "es": "Persona" },

@@ -14,6 +14,11 @@
     {
       "kind": "table",
       "id": "past-regular",
+      "forms": [
+        { "verb": "lát", "en": "see", "es": "ver", "de": "sehen" },
+        { "verb": "néz", "en": "look at, watch", "es": "mirar", "de": "anschauen, ansehen" },
+        { "verb": "tanul", "en": "study", "es": "estudiar", "de": "lernen" }
+      ],
       "title": { "en": "Past tense: regular verbs", "es": "Pasado: verbos regulares" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -91,6 +96,11 @@
     {
       "kind": "table",
       "id": "past-irregular",
+      "forms": [
+        { "verb": "lenni", "en": "be", "es": "ser, estar", "de": "sein" },
+        { "verb": "menni", "en": "go", "es": "ir", "de": "gehen" },
+        { "verb": "jönni", "en": "come", "es": "venir", "de": "kommen" }
+      ],
       "title": { "en": "Irregular but very common: be, go, come", "es": "Irregulares pero muy comunes: ser/estar, ir, venir" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -110,6 +120,11 @@
     {
       "kind": "table",
       "id": "past-eat-drink",
+      "forms": [
+        { "verb": "enni", "en": "eat", "es": "comer", "de": "essen" },
+        { "verb": "inni", "en": "drink", "es": "beber", "de": "trinken" },
+        { "verb": "venni", "en": "buy, take", "es": "comprar, tomar", "de": "kaufen, nehmen" }
+      ],
       "title": { "en": "Irregular: eat, drink, buy", "es": "Irregulares: comer, beber, comprar" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -129,6 +144,10 @@
     {
       "kind": "table",
       "id": "past-definite",
+      "forms": [
+        { "verb": "lát", "note": "+ egy film", "en": "to see · indefinite", "es": "ver · indefinido", "de": "sehen · unbestimmt" },
+        { "verb": "lát", "note": "+ a film", "en": "to see · definite", "es": "ver · definido", "de": "sehen · bestimmt" }
+      ],
       "title": { "en": "Indefinite and definite object: lát", "es": "Objeto indefinido y definido: lát" },
       "header": [
         { "en": "Person", "es": "Persona" },

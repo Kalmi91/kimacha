@@ -142,6 +142,11 @@
     {
       "kind": "table",
       "id": "kerelem-t",
+      "forms": [
+        { "verb": "kérelem", "stem": "kérelm", "en": "application", "es": "solicitud", "de": "Antrag" },
+        { "verb": "levél", "en": "letter", "es": "carta", "de": "Brief" },
+        { "verb": "válasz", "en": "reply", "es": "respuesta", "de": "Antwort" }
+      ],
       "title": {
         "en": "Your, my, our: possessive + -t",
         "es": "Tu, mi, nuestro: posesivo + -t"

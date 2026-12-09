@@ -222,6 +222,12 @@
     {
       "kind": "table",
       "id": "modal-forms",
+      "forms": [
+        { "verb": "akar", "en": "want", "es": "querer", "de": "wollen" },
+        { "verb": "tud", "en": "can", "es": "poder, saber", "de": "können" },
+        { "verb": "fog", "en": "will", "es": "futuro", "de": "werden" },
+        { "verb": "szeret", "en": "like", "es": "gustar", "de": "mögen" }
+      ],
       "title": {
         "en": "Helper verbs in the present tense",
         "es": "Verbos auxiliares en presente"

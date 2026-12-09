@@ -191,6 +191,12 @@
     {
       "kind": "table",
       "id": "postp-pron-a",
+      "forms": [
+        { "verb": "alatt", "en": "under", "es": "debajo de", "de": "unter" },
+        { "verb": "mellett", "en": "next to", "es": "al lado de", "de": "neben" },
+        { "verb": "előtt", "en": "in front of", "es": "delante de", "de": "vor" },
+        { "verb": "mögött", "en": "behind", "es": "detrás de", "de": "hinter" }
+      ],
       "title": {
         "en": "With pronouns (1)",
         "es": "Con pronombres (1)"
@@ -265,6 +271,12 @@
     {
       "kind": "table",
       "id": "postp-pron-b",
+      "forms": [
+        { "verb": "fölött", "en": "above", "es": "encima de", "de": "über" },
+        { "verb": "között", "stem": "közt", "en": "between", "es": "entre", "de": "zwischen" },
+        { "verb": "után", "en": "after", "es": "después de", "de": "nach" },
+        { "verb": "nélkül", "en": "without", "es": "sin", "de": "ohne" }
+      ],
       "title": {
         "en": "With pronouns (2)",
         "es": "Con pronombres (2)"

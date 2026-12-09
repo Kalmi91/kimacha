@@ -92,6 +92,11 @@
     {
       "kind": "table",
       "id": "condicional-regular",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" }
+      ],
       "title": {
         "en": "Condicional simple, regular verbs",
         "es": "Condicional simple, verbos regulares"
@@ -164,6 +169,12 @@
     {
       "kind": "table",
       "id": "condicional-irregular",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+      ],
       "title": {
         "en": "Condicional simple, irregular-stem verbs",
         "es": "Condicional simple, verbos de raíz irregular"

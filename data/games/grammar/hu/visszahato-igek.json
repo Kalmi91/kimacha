@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "refl-pron",
+      "forms": [
+        { "verb": "maga", "en": "self", "es": "uno mismo", "de": "selbst" },
+        { "verb": "maga", "en": "self · accusative", "es": "sí mismo · acusativo", "de": "selbst · Akkusativ" }
+      ],
       "title": {
         "en": "maga: myself, yourself, himself...",
         "es": "maga: yo mismo, tú mismo, él mismo..."
@@ -160,6 +164,12 @@
     {
       "kind": "table",
       "id": "kod-verbs",
+      "forms": [
+        { "verb": "mosakodik", "en": "wash", "es": "lavarse", "de": "sich waschen" },
+        { "verb": "öltözködik", "en": "get dressed", "es": "vestirse", "de": "sich anziehen" },
+        { "verb": "borotválkozik", "en": "shave", "es": "afeitarse", "de": "sich rasieren" },
+        { "verb": "fésülködik", "en": "comb one's hair", "es": "peinarse", "de": "sich kämmen" }
+      ],
       "title": {
         "en": "Reflexive -ik verbs, present tense",
         "es": "Verbos reflexivos en -ik, presente"

@@ -17,6 +17,10 @@
     {
       "kind": "table",
       "id": "mh-forms",
+      "forms": [
+        { "verb": "must", "es": "deber", "hu": "muszáj", "de": "müssen" },
+        { "verb": "have to", "es": "tener que", "hu": "kell", "de": "müssen" }
+      ],
       "title": {
         "en": "Must and have to",
         "es": "Must y have to"

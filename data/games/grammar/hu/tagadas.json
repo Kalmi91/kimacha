@@ -14,6 +14,9 @@
     {
       "kind": "table",
       "id": "neg-dolgozik",
+      "forms": [
+        { "verb": "nem dolgozik", "en": "does not work", "es": "no trabaja", "de": "arbeitet nicht" }
+      ],
       "title": { "en": "nem + verb: nem dolgozik", "es": "nem + verbo: nem dolgozik" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -59,6 +62,9 @@
     {
       "kind": "table",
       "id": "neg-lenni",
+      "forms": [
+        { "verb": "nem lenni", "en": "not to be", "es": "no ser, no estar", "de": "nicht sein" }
+      ],
       "title": { "en": "lenni in the negative", "es": "lenni en negativo" },
       "header": [
         { "en": "Person", "es": "Persona" },

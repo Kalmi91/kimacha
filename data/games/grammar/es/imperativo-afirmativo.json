@@ -122,6 +122,19 @@
     {
       "kind": "table",
       "id": "imperativo",
+      "forms": [
+        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
+        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
+        { "verb": "escribir", "en": "to write", "hu": "írni", "de": "schreiben" },
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
+        { "verb": "poner", "en": "to put", "hu": "tenni, rakni", "de": "stellen, legen" },
+        { "verb": "salir", "en": "to go out", "hu": "kimenni, elindulni", "de": "ausgehen" },
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" }
+      ],
       "title": {
         "en": "Imperative, affirmative",
         "es": "Imperativo afirmativo"

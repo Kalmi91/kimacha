@@ -17,6 +17,13 @@
     {
       "kind": "table",
       "id": "szr-belso-felszin",
+      "forms": [
+        { "verb": "-ban/-ben", "stem": "benn", "en": "in", "es": "en", "de": "in" },
+        { "verb": "-ból/-ből", "stem": "belől", "en": "out of", "es": "de dentro", "de": "aus" },
+        { "verb": "-on/-en/-ön", "stem": "rajt", "en": "on", "es": "sobre", "de": "auf" },
+        { "verb": "-ra/-re", "stem": "rá", "en": "onto", "es": "sobre, hacia", "de": "hinauf, auf" },
+        { "verb": "-ról/-ről", "stem": "ról", "en": "about", "es": "acerca de", "de": "über" }
+      ],
       "title": {
         "en": "In, out of, on, onto, about",
         "es": "Dentro, fuera de, sobre, hacia arriba, acerca de"
@@ -101,6 +108,12 @@
     {
       "kind": "table",
       "id": "szr-kozel",
+      "forms": [
+        { "verb": "-nál/-nél", "stem": "nál", "en": "at", "es": "en casa de", "de": "bei" },
+        { "verb": "-tól/-től", "stem": "től", "en": "from", "es": "de, de parte de", "de": "von" },
+        { "verb": "-hoz/-hez/-höz", "stem": "hozz", "en": "to", "es": "hacia, a casa de", "de": "zu" },
+        { "verb": "-ért", "stem": "ért", "en": "for", "es": "por, para", "de": "für" }
+      ],
       "title": {
         "en": "At, from, to, for",
         "es": "En casa de, de parte de, hacia, por"

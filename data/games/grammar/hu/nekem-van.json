@@ -14,6 +14,9 @@
     {
       "kind": "table",
       "id": "owner-pronouns",
+      "forms": [
+        { "verb": "-nak/-nek", "stem": "nek", "en": "owner form", "es": "forma de poseedor", "de": "Besitzerform" }
+      ],
       "title": { "en": "Who has it? (to me, to you ...)", "es": "¿Quién lo tiene? (para mí, para ti...)" },
       "header": [
         { "en": "Person", "es": "Persona" },
@@ -31,6 +34,11 @@
     {
       "kind": "table",
       "id": "owned-forms",
+      "forms": [
+        { "verb": "autó", "en": "car", "es": "coche", "de": "Auto" },
+        { "verb": "kutya", "en": "dog", "es": "perro", "de": "Hund" },
+        { "verb": "ház", "en": "house", "es": "casa", "de": "Haus" }
+      ],
       "title": { "en": "The thing owned: the ending shows the owner", "es": "La cosa poseída: la terminación indica al dueño" },
       "header": [
         { "en": "Person", "es": "Persona" },

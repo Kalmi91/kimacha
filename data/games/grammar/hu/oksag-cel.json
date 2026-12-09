@@ -199,6 +199,10 @@
     {
       "kind": "table",
       "id": "miatt-forms",
+      "forms": [
+        { "verb": "miatt", "en": "because of", "es": "por culpa de, a causa de", "de": "wegen" },
+        { "verb": "ért", "en": "for", "es": "por, para", "de": "für" }
+      ],
       "title": {
         "en": "miatt and ért with personal endings",
         "es": "miatt y ért con terminaciones personales"
@@ -424,6 +428,12 @@
     {
       "kind": "table",
       "id": "j-purpose",
+      "forms": [
+        { "verb": "tanulni", "en": "to study", "es": "estudiar", "de": "lernen" },
+        { "verb": "sietni", "en": "to hurry", "es": "darse prisa", "de": "sich beeilen" },
+        { "verb": "beszélni", "en": "to speak", "es": "hablar", "de": "sprechen" },
+        { "verb": "lenni", "en": "to be", "es": "ser, estar", "de": "sein" }
+      ],
       "title": {
         "en": "The -j form in purpose clauses",
         "es": "La forma -j en las cláusulas de finalidad"

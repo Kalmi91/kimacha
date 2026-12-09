@@ -158,6 +158,11 @@
     {
       "kind": "table",
       "id": "disparadores",
+      "forms": [
+        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" },
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
+        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" }
+      ],
       "title": {
         "en": "Trigger + form",
         "es": "Detonante + forma"
