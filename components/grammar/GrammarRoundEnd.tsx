@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { closeOrCourse } from '@/lib/closeScreen';
 
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
@@ -69,7 +70,7 @@ export default function GrammarRoundEnd({ topicId, learnedLang = 'es', score, pr
       total={score.total}
       misses={roundStats?.misses ?? []}
       onRetake={retake}
-      onBack={() => router.back()}
+      onBack={() => closeOrCourse(router)}
       header={header}
       middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={() => setPhase('lesson')} />}
     >
