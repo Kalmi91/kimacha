@@ -11,7 +11,7 @@ import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { wordIn } from '@/lib/pcicItemText';
-import { clearMissedWords, loadMissedFor, type MissedWord } from '@/lib/missedWords';
+import { clearMissedWords, loadMissedFor, MISTAKES_MIN_MISSES, type MissedWord } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
@@ -34,9 +34,6 @@ function lessonTitle(lessonId: string): string {
   const title = syllabusTopic(lessonId)?.title;
   return title?.[activeSourceFor('es')] ?? title?.en ?? lessonId;
 }
-
-// At most this many live missed words are listed, the rest is one "+N" line.
-const LIVE_ROWS = 30;
 
 export default function MistakesReportScreen() {
   const { theme } = useTheme();
@@ -79,7 +76,7 @@ export default function MistakesReportScreen() {
       const levelData = await db.getLevel();
       // The live missed words of the current direction (the drill's own list), the first section.
       const { target: dir, source } = await refresh(['direction']);
-      const words = await loadMissedFor(dir, source);
+      const words = (await loadMissedFor(dir, source)).filter((w) => w.misses >= MISTAKES_MIN_MISSES);
       if (mine !== run.current) return; // a newer load started: this older result must not overwrite it
       setLevel((levelData.level as Level) ?? 'A1');
       setTarget(dir);
@@ -158,7 +155,7 @@ export default function MistakesReportScreen() {
         {live.length > 0 && (
           <Card testID="mistakes-live" classicStyle={styles.batchCard}>
             <Text variant="title" style={[styles.sectionTitle, { color: colors.text }]}>{s.mistakes.liveTitle}</Text>
-            {live.slice(0, LIVE_ROWS).map((w) => (
+            {live.map((w) => (
               <View key={w.item.id} testID="mistakes-live-row" style={styles.itemRow}>
                 <Text style={{ color: colors.text }}>
                   <Text style={styles.correction}>{wordIn(w.item, sourceLang)}</Text>
@@ -168,9 +165,6 @@ export default function MistakesReportScreen() {
                 <Text style={[styles.note, { color: colors.tabIconDefault }]}>{s.missedWords.missed(String(w.misses))}</Text>
               </View>
             ))}
-            {live.length > LIVE_ROWS && (
-              <Text testID="mistakes-live-more" style={[styles.note, { color: colors.tabIconDefault }]}>{s.mistakes.liveMore(live.length - LIVE_ROWS)}</Text>
-            )}
             <ActionButton
               testID="mistakes-live-practice"
               fill="a"
