@@ -51,6 +51,7 @@ export default function MissedWordsScreen() {
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
   const [cardSeq, setCardSeq] = useState(0);
   const busyRef = useRef(false);
+  const mountedRef = useRef(true);
   const { dockLift } = useDockLift();
   const [dockH, setDockH] = useState(DOCK_RESERVE);
 
@@ -75,6 +76,7 @@ export default function MissedWordsScreen() {
   const answerText = current ? wordIn(current.item, target) : undefined;
 
   useStopSpeechOnLeave();
+  useEffect(() => () => { mountedRef.current = false; }, []);
   // The card's prompt is read aloud when it is shown (silent right after the app opens, lib/speech.ts), like the Learn card.
   useEffect(() => {
     if (current && answerText) speakAuto(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang));
@@ -93,7 +95,7 @@ export default function MissedWordsScreen() {
       const cleared = next?.state === 'cleared';
       setRound((r) => [{ ...r[0], misses: next?.misses ?? r[0].misses, streak: next?.streak ?? r[0].streak }, ...r.slice(1)]);
       setResult({ grade, knew, cleared });
-      speakRevealed(grade.best, current.item, target);
+      if (mountedRef.current) speakRevealed(grade.best, current.item, target);
     } finally {
       busyRef.current = false;
     }

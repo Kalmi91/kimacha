@@ -142,4 +142,34 @@ describe('missed words read aloud and show the Learn card result', () => {
     expect(shared(missedBox).type).toBe(shared(learnBox).type);
     await act(async () => {});
   });
+
+  it('g. another round reads the first prompt again, also when it is the same word', async () => {
+    await seed(withExample);
+    const view = open();
+    await check(view, withExample.es!);
+    fireEvent.press(view.getByTestId('missed-words-next'));
+    await view.findByTestId('missed-words-again');
+    mockSpeakAuto.mockClear();
+    fireEvent.press(view.getByTestId('missed-words-again'));
+    await view.findByTestId('missed-words-card');
+    await waitFor(() => expect(mockSpeakAuto).toHaveBeenCalledWith(withExample.en, speechLang('en')));
+  });
+
+  it('h. nothing is spoken when the screen is left while the check is still awaiting', async () => {
+    await seed(withExample);
+    const missed = require('@/lib/missedWords');
+    let release: (v: null) => void = () => {};
+    const spy = jest.spyOn(missed, 'recordWordAnswer').mockImplementation(() => new Promise((r) => { release = r; }));
+    const view = open();
+    await view.findByTestId('missed-words-card');
+    fireEvent.changeText(view.getByTestId('missed-words-input'), 'zzzzzz');
+    fireEvent.press(view.getByTestId('missed-words-check'));
+    view.unmount();
+    mockSpeak.mockClear();
+    mockSpeakSequence.mockClear();
+    await act(async () => { release(null); });
+    spy.mockRestore();
+    expect(mockSpeak).not.toHaveBeenCalled();
+    expect(mockSpeakSequence).not.toHaveBeenCalled();
+  });
 });
