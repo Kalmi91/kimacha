@@ -108,7 +108,20 @@ export default function SpeechTalk({ target, source, onBack }: Props) {
   };
 
   if (screen === 'settings' && prefs) {
-    return <SpeechTalkSettings target={target} prefs={prefs} onChange={change} onClose={() => setScreen('start')} />;
+    return (
+      <SpeechTalkSettings
+        target={target}
+        prefs={prefs}
+        onChange={change}
+        onLogs={() => {
+          void loadTalkLogs(getDb()).then((all) => {
+            setLogs(all);
+            setScreen('logs');
+          });
+        }}
+        onClose={() => setScreen('start')}
+      />
+    );
   }
 
   if (screen === 'logs') return <SpeechTalkLogs target={target} logs={logs} onBack={() => setScreen('start')} />;
@@ -124,12 +137,6 @@ export default function SpeechTalk({ target, source, onBack }: Props) {
           void talk.begin(focus);
         }}
         onSettings={() => setScreen('settings')}
-        onLogs={() => {
-          void loadTalkLogs(getDb()).then((all) => {
-            setLogs(all);
-            setScreen('logs');
-          });
-        }}
         onBack={onBack}
       />
     );

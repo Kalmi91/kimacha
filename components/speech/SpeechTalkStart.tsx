@@ -10,7 +10,7 @@ import { t } from '@/lib/i18n';
 import type { TalkFocus } from '@/lib/speech/talk/types';
 import { useTheme } from '@/lib/ThemeContext';
 
-// S3 of the AI conversation (Settings and the past lists are links to other screens, role "link"; the tap count of R3 counts buttons): four choosers (the last one used is marked), one big Start, Settings and the past mistake lists. No typed field.
+// S3 of the AI conversation (the tap count of R3 counts buttons and links): four choosers (the last one used is marked), one big Start and Settings (the past mistake lists open from there). No typed field.
 
 const FOCI: TalkFocus[] = ['words', 'mistakes', 'grammar', 'mixed'];
 
@@ -20,11 +20,10 @@ interface Props {
   onFocus: (focus: TalkFocus) => void;
   onStart: () => void;
   onSettings: () => void;
-  onLogs: () => void;
   onBack: () => void;
 }
 
-export default function SpeechTalkStart({ target, focus, onFocus, onStart, onSettings, onLogs, onBack }: Props) {
+export default function SpeechTalkStart({ target, focus, onFocus, onStart, onSettings, onBack }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -63,11 +62,8 @@ export default function SpeechTalkStart({ target, focus, onFocus, onStart, onSet
           );
         })}
         <View style={styles.links}>
-          <Pressable testID="speech-talk-settings-open" accessibilityRole="link" onPress={onSettings} style={styles.link}>
+          <Pressable testID="speech-talk-settings-open" accessibilityRole="button" onPress={onSettings} style={styles.link}>
             <Text style={[styles.linkText, { color: colors.text }]}>{sx.settings}</Text>
-          </Pressable>
-          <Pressable testID="speech-talk-logs-open" accessibilityRole="link" onPress={onLogs} style={styles.link}>
-            <Text style={[styles.linkText, { color: colors.text }]}>{sx.pastLists}</Text>
           </Pressable>
         </View>
       </View>
