@@ -125,46 +125,46 @@ describe('Report: live missed words, total, empty', () => {
 
   it('6. live missed words are the first section, most missed first; a word that left is gone after refocus', async () => {
     await saveBatch();
-    await setMissed(words[0].id, 2);
-    await setMissed(words[1].id, 5);
-    await setMissed(words[2].id, 3);
+    await setMissed(words[0].id, 12);
+    await setMissed(words[1].id, 15);
+    await setMissed(words[2].id, 13);
     const view = open();
     await view.findByTestId('mistakes-live');
     const textOf = (node: any): string => (typeof node === 'string' ? node : (node.children ?? []).map(textOf).join(''));
     const rows = () => view.getAllByTestId('mistakes-live-row').map(textOf);
     expect(rows()).toHaveLength(3);
-    expect(rows()[0]).toContain('5');
-    expect(rows()[1]).toContain('3');
-    expect(rows()[2]).toContain('2');
+    expect(rows()[0]).toContain('15');
+    expect(rows()[1]).toContain('13');
+    expect(rows()[2]).toContain('12');
     // first section: before the first batch card
     const tree = JSON.stringify(view.toJSON());
     expect(tree.indexOf('mistakes-live')).toBeGreaterThan(-1);
     expect(tree.indexOf('mistakes-live')).toBeLessThan(tree.indexOf('mistakes-batch'));
 
     await setMissed(words[1].id, 5, 'cleared');
-    await setMissed(words[3].id, 9);
+    await setMissed(words[3].id, 19);
     await refocus();
     await waitFor(() => expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(3));
     const after = rows();
-    expect(after[0]).toContain('9');
+    expect(after[0]).toContain('19');
     expect(after.join('|')).not.toContain(words[1].es as string);
 
     fireEvent.press(view.getByTestId('mistakes-live-practice'));
     expect(mockPush).toHaveBeenCalledWith('/missed-words');
   });
 
-  it('6b. at most 30 live rows, then a +N line', async () => {
-    for (let i = 0; i < 33; i++) await setMissed(words[i].id, 1 + i);
+  it('6b. all live rows render, no +N line', async () => {
+    for (let i = 0; i < 33; i++) await setMissed(words[i].id, 11 + i);
     const view = open();
     await view.findByTestId('mistakes-live');
-    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(30);
-    expect(JSON.stringify(view.getByTestId('mistakes-live-more').props.children)).toContain('+3');
+    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(33);
+    expect(view.queryByTestId('mistakes-live-more')).toBeNull();
   });
 
   it('7. mistakes-total = live missed words + batch cards', async () => {
     await saveBatch();
-    await setMissed(words[0].id, 2);
-    await setMissed(words[1].id, 1);
+    await setMissed(words[0].id, 12);
+    await setMissed(words[1].id, 11);
     const view = open();
     const total = await view.findByTestId('mistakes-total');
     expect(JSON.stringify(total.props.children)).toContain(String(batchCardCount() + 2));
@@ -251,7 +251,7 @@ describe('Report: failures, overlapping loads, pair change', () => {
     await setMissed(words[0].id, 2);
     await getDb().setOnboarding('hu', 'es');
     await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
-    await setMissed(words[1].id, 4);
+    await setMissed(words[1].id, 14);
     const d = dialog();
     const view = open();
     await view.findByTestId('mistakes-live');

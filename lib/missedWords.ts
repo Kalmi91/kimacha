@@ -11,6 +11,8 @@ import type { Sm2Card } from '@/lib/sm2';
 export const MISSED_GAME_ID = 'missed-words';
 export const CLEAR_STREAK = 5;
 export const MISSED_ROUND_SIZE = 20;
+// The "My mistakes" report lists only words missed more than 10 times (misses >= 11).
+export const MISTAKES_MIN_MISSES = 11;
 const SEED_MARKER = '__seeded';
 
 export interface MissedEntry { misses: number; streak: number }
