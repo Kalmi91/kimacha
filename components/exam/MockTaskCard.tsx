@@ -110,9 +110,13 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
         ? 'read_mc_q'
         : task.kind === 'match' && task.optionsInTarget
           ? 'match_text'
-          : (task.kind === 'listen_mc' || task.kind === 'listen_dialogue') && task.prompts
-            ? (`${task.kind}_q` as const)
-            : task.kind;
+          : task.kind === 'listen_match' && task.optionsInTarget
+            ? 'listen_place'
+            : task.kind === 'form_fill' && task.message
+              ? 'form_fill_text'
+              : (task.kind === 'listen_mc' || task.kind === 'listen_dialogue') && task.prompts
+                ? (`${task.kind}_q` as const)
+                : task.kind;
   const isDialogue = task.kind === 'listen_dialogue';
 
   const playAudio = () => {
@@ -370,6 +374,14 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
       {task.kind === 'form_fill' && (
         <>
           <Text style={[styles.body, { color: colors.text }]}>{task.context}</Text>
+          {task.message
+            ? textBox(
+                s.formMessage,
+                <Text testID="mock-form-message" style={[styles.body, { color: colors.text }]}>
+                  {task.message}
+                </Text>,
+              )
+            : null}
           {task.fields.map((f) => (
             <View key={f.id} style={styles.item}>
               <Text style={[styles.small, { color: colors.textMuted }]}>{f.label}</Text>

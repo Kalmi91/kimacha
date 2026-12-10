@@ -175,3 +175,25 @@ export const ES_A1_LISTENING_DIALOGUES: A1ListeningText[] = [
     ],
   },
 ];
+
+/** Listening task 2: one person says something in a place without naming it; the learner picks the place (Spanish options). */
+export interface A1ListeningPlace {
+  id: string;
+  /** What the person says (read aloud). */
+  line: string;
+  /** The place, as a Spanish option; every place of the list is different. */
+  place: string;
+}
+
+export const ES_A1_LISTENING_PLACES: A1ListeningPlace[] = [
+  { id: 'restaurante', line: 'Buenas tardes. Una mesa para tres personas, por favor. ¿Nos trae el menú?', place: 'En un restaurante.' },
+  { id: 'mercado', line: 'Quiero dos kilos de manzanas, por favor. ¿Cuánto es?', place: 'En el mercado.' },
+  { id: 'ropa', line: '¿Tiene esta camisa en azul? Esta es muy pequeña para mí.', place: 'En una tienda de ropa.' },
+  { id: 'hospital', line: 'Buenos días, doctor. Mi hijo está enfermo y no come nada.', place: 'En el hospital.' },
+  { id: 'banco', line: 'Buenos días. Necesito dinero de mi cuenta, por favor. Son quinientos pesos.', place: 'En el banco.' },
+  { id: 'biblioteca', line: 'Quiero llevar estos dos libros a mi casa. ¿Para cuántos días?', place: 'En la biblioteca.' },
+  { id: 'farmacia', line: 'Necesito una medicina para la cabeza. ¿Cuánto cuesta?', place: 'En la farmacia.' },
+  { id: 'cine', line: 'Dos personas para la película de las ocho, por favor.', place: 'En el cine.' },
+  { id: 'hotel', line: 'Buenas noches. Vamos a dormir aquí dos noches. ¿A qué hora es el desayuno?', place: 'En un hotel.' },
+  { id: 'escuela', line: 'Buenos días, maestra. Hoy no tengo mi cuaderno.', place: 'En la escuela.' },
+];

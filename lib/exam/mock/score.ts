@@ -264,11 +264,14 @@ ${p.question}` : p.text, p.options, p.correct, answer[String(i)])));
       });
       break;
     case 'form_fill':
-      // The form is the learner's own data, it cannot be scored for truth: it needs a filled-in, meaningful value that matches
-      // the field's kind (a number for a number, an e-mail address for an address, a two-word name for a name, not a jumble of letters).
+      // A field with `answers` (the Spanish A1 form of a made-up person, row 490) scores only the value the message gives, without
+      // case, accents, spaces and punctuation. A field without them is the learner's own data, which cannot be scored for truth:
+      // it needs a filled-in, meaningful value that matches the field's kind (a number for a number, an e-mail address for an
+      // address, a two-word name for a name, not a jumble of letters).
       for (const f of task.fields) {
         const raw = String(answer[f.id] ?? '').trim();
-        items.push({ label: f.label, given: raw, expected: f.type === 'number' ? '123' : '…', ok: checkField(f, raw) });
+        if (f.answers) items.push({ label: f.label, given: raw, expected: f.answers[0] ?? '', ok: openMatches(raw, f.answers) });
+        else items.push({ label: f.label, given: raw, expected: f.type === 'number' ? '123' : '…', ok: checkField(f, raw) });
       }
       break;
     case 'short_message': {

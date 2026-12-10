@@ -1,12 +1,12 @@
 // The authored A1 reading of the Spanish practice exam (FB648-FB651): texts of several sentences with a Spanish comprehension
 // question (not a one-sentence translation), and a match of Spanish signs to Spanish meanings (no English options).
 
-import { ES_A1_READING_SIGNS, ES_A1_READING_TEXTS, ES_A1_TRUE_FALSE_TEXTS } from '@/data/exams/mock/es-a1-reading-texts';
+import { ES_A1_READING_SIGNS, ES_A1_READING_STORIES, ES_A1_READING_TEXTS, ES_A1_TRUE_FALSE_TEXTS } from '@/data/exams/mock/es-a1-reading-texts';
 import { pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
 import { buildMockExam } from '../build';
 import { buildGlossaryIndex, mockGlossary } from '../glossary';
 import { scoreMockTask } from '../score';
-import type { MockExam, MockLevel, MockMatchTask, MockReadMcTask, MockTrueFalseTask } from '../types';
+import type { MockExam, MockLevel, MockMatchTask, MockPassageMcTask, MockReadMcTask, MockTrueFalseTask } from '../types';
 
 afterAll(() => setPcicTarget('es'));
 
@@ -40,19 +40,19 @@ describe('authored A1 reading data', () => {
 });
 
 describe('es A1 reading paper', () => {
-  it.each([1, 2, 3, 7, 12])('seed %i: reading-1 is 3 texts with Spanish questions and answers, reading-2 a Spanish-only match', (seed) => {
+  it.each([1, 2, 3, 7, 12])('seed %i: reading-1 is one longer story with 5 Spanish questions (row 487), reading-2 a Spanish-only match', (seed) => {
     const tasks = reading(es('A1', seed));
-    const r1 = tasks[0] as MockReadMcTask;
+    const r1 = tasks[0] as MockPassageMcTask;
     expect(r1.id).toBe('reading-1');
-    expect(r1.kind).toBe('read_mc');
-    expect(r1.passages).toHaveLength(3);
-    for (const p of r1.passages) {
-      const src = ES_A1_READING_TEXTS.find((t) => t.text === p.text)!;
-      expect(src).toBeDefined();
-      expect(p.question).toBe(src.question);
-      expect(p.options[p.correct]).toBe(src.correct);
-      expect([...p.options].sort()).toEqual([src.correct, ...src.wrong].sort());
-    }
+    expect(r1.kind).toBe('passage_mc');
+    const src = ES_A1_READING_STORIES.find((s) => s.text === r1.text)!;
+    expect(src).toBeDefined();
+    expect(r1.questions).toHaveLength(5);
+    r1.questions.forEach((q, i) => {
+      expect(q.stem).toBe(src.questions[i].question);
+      expect(q.options[q.correct]).toBe(src.questions[i].correct);
+      expect([...q.options].sort()).toEqual([src.questions[i].correct, ...src.questions[i].wrong].sort());
+    });
     const r2 = tasks[1] as MockMatchTask;
     expect(r2.id).toBe('reading-2');
     expect(r2.kind).toBe('match');
@@ -66,17 +66,17 @@ describe('es A1 reading paper', () => {
     for (const o of r2.options) expect(ES_A1_READING_SIGNS.some((s) => s.meaning === o.text)).toBe(true);
   });
 
-  it('the seed changes the picked texts', () => {
-    const firsts = new Set([1, 2, 3, 4, 5, 6, 7, 8].map((s) => (reading(es('A1', s))[0] as MockReadMcTask).passages.map((p) => p.text).join('|')));
+  it('the seed changes the picked story', () => {
+    const firsts = new Set([1, 2, 3, 4, 5, 6, 7, 8].map((s) => (reading(es('A1', s))[0] as MockPassageMcTask).text));
     expect(firsts.size).toBeGreaterThan(1);
   });
 
   it('the right answers score full marks, a wrong one is not a point', () => {
-    const [r1, r2] = reading(es('A1', 1)) as [MockReadMcTask, MockMatchTask];
-    const right1 = Object.fromEntries(r1.passages.map((p, i) => [String(i), p.correct]));
+    const [r1, r2] = reading(es('A1', 1)) as [MockPassageMcTask, MockMatchTask];
+    const right1 = Object.fromEntries(r1.questions.map((q, i) => [String(i), q.correct]));
     const res1 = scoreMockTask(r1, right1);
     expect(res1.items.every((i) => i.ok)).toBe(true);
-    const wrong1 = Object.fromEntries(r1.passages.map((p, i) => [String(i), (p.correct + 1) % 3]));
+    const wrong1 = Object.fromEntries(r1.questions.map((q, i) => [String(i), (q.correct + 1) % 3]));
     expect(scoreMockTask(r1, wrong1).items.some((i) => i.ok)).toBe(false);
     expect(scoreMockTask(r2, r2.answer).items.every((i) => i.ok)).toBe(true);
   });
@@ -127,11 +127,10 @@ describe('es A1 reading: true / false (task 3)', () => {
 });
 
 describe('es A1 reading: the review carries the question', () => {
-  it('the review label of an authored text is the text and its question; a generated one only the text', () => {
-    const r1 = reading(es('A1', 1))[0] as MockReadMcTask;
+  it('the review label of a story question is the question; a generated text keeps only the text', () => {
+    const r1 = reading(es('A1', 1))[0] as MockPassageMcTask;
     const res = scoreMockTask(r1, {});
-    expect(res.items[0].label).toBe(`${r1.passages[0].text}
-${r1.passages[0].question}`);
+    expect(res.items.map((i) => i.label)).toEqual(r1.questions.map((q) => q.stem));
     const a2 = reading(es('A2', 1))[0] as MockReadMcTask;
     expect(scoreMockTask(a2, {}).items[0].label).toBe(a2.passages[0].text);
   });
