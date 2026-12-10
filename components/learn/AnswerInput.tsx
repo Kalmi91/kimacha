@@ -18,7 +18,7 @@ import { styles } from './pcicStyles';
 // for fields that are not a Learn-card word field (exam / mock tasks, notes) and fields that run their own focus call.
 // `stockKeyboard`: no answerInputProps (a dictated answer needs the stock keyboard with its suggestion bar and microphone).
 // `inputRef`: the caller's ref (object or callback) to the field (refocus, blur), set next to AnswerInput's own.
-type Props = Pick<TextInputProps, 'value' | 'onChangeText' | 'onSubmitEditing' | 'editable' | 'placeholder' | 'placeholderTextColor' | 'testID' | 'returnKeyType' | 'accessibilityLabel' | 'onFocus' | 'onBlur' | 'onLayout' | 'submitBehavior' | 'multiline' | 'keyboardType'> & {
+type Props = Pick<TextInputProps, 'value' | 'onChangeText' | 'onSubmitEditing' | 'editable' | 'placeholder' | 'placeholderTextColor' | 'testID' | 'returnKeyType' | 'accessibilityLabel' | 'onFocus' | 'onBlur' | 'onLayout' | 'submitBehavior' | 'multiline' | 'keyboardType' | 'onContentSizeChange'> & {
   target: string;
   cardKey: string;
   ready?: boolean;

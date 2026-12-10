@@ -242,6 +242,9 @@ export default {
     // the microphone of the keyboard listens in the keyboard's language, so the hint names the language to switch it to.
     speakAnswerHint: (lang: string) =>
       `Speak with your keyboard's microphone, or type. Set the keyboard to ${lang === 'es' ? 'Spanish' : lang === 'hu' ? 'Hungarian' : lang === 'de' ? 'German' : 'English'} so it understands you.`,
+    // on the web the turn has its own microphone button (a computer has no keyboard microphone)
+    speakAnswerHintMic: (lang: string) =>
+      `Tap the microphone and speak ${lang === 'es' ? 'Spanish' : lang === 'hu' ? 'Hungarian' : lang === 'de' ? 'German' : 'English'}, or type. What you say is added to your answer.`,
     speakWords: (n: number, min: number) => `${n} ${n === 1 ? 'word' : 'words'}, aim for at least ${min}`,
     speakNextQuestion: 'Next question',
     speakPrevQuestion: 'Previous question',

@@ -235,6 +235,8 @@ const es: typeof en = {
     speakAnswerPlaceholder: 'Tu respuesta',
     speakAnswerHint: (lang: string) =>
       `Habla con el micrófono del teclado o escribe. Pon el teclado en ${lang === 'es' ? 'español' : lang === 'hu' ? 'húngaro' : lang === 'de' ? 'alemán' : 'inglés'} para que te entienda.`,
+    speakAnswerHintMic: (lang: string) =>
+      `Toca el micrófono y habla en ${lang === 'es' ? 'español' : lang === 'hu' ? 'húngaro' : lang === 'de' ? 'alemán' : 'inglés'} o escribe. Lo que digas se añade a tu respuesta.`,
     speakWords: (n: number, min: number) => `${n} ${n === 1 ? 'palabra' : 'palabras'}, intenta llegar al menos a ${min}`,
     speakNextQuestion: 'Siguiente pregunta',
     speakPrevQuestion: 'Pregunta anterior',
