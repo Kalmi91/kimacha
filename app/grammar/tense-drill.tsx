@@ -333,6 +333,7 @@ export default function TenseDrillScreen() {
             }}
           />
           <ExamButton testID="tensedrill-keep-going" secondary label={s.exam.keepGoing} onPress={() => setLeaving(false)} />
+          <ScreenFeedback level={level} languagePair={`${contentLang}→de`} currentCard="grammar:tense-drill:leave" />
         </View>
       ) : null}
     </KeyboardAvoidingView>
