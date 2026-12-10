@@ -8,6 +8,11 @@ export default {
     noEngine: 'No speech engine or voices are available on this device. Enable text-to-speech in your device or browser settings.',
     noVoice: 'No voice for this language is installed. Install it in your device or browser settings.',
     failed: 'Audio could not play. Try again or check your device or browser speech settings.',
+    // Row 768: the one line a web card shows when its read-aloud cannot be heard (components/learn/WebSoundHint.tsx).
+    webTap: 'Tap 🔊 to turn on sound.',
+    webNoVoice: (lang: string): string =>
+      `This browser has no ${lang === 'es' ? 'Spanish' : lang === 'hu' ? 'Hungarian' : lang === 'de' ? 'German' : 'English'} voice.`,
+    webNoEngine: 'This browser cannot read aloud.',
   },
   onboarding: {
     welcome: 'Welcome to Kimacha! Thank you for using the app, it means a lot.',

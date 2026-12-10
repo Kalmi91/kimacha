@@ -23,7 +23,7 @@ import BadgeRow from '@/components/learn/BadgeRow';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote'; import HuAnswerHint from '@/components/learn/HuAnswerHint';
 import { SkinBackdrop, SkinHeader, SkinSpeakLabel, SkinWord } from '@/components/skins/Slots';
-import DockedAction from '@/components/learn/DockedAction';
+import DockedAction from '@/components/learn/DockedAction'; import WebSoundHint from '@/components/learn/WebSoundHint';
 import BeginnerCard from '@/components/learn/BeginnerCard'; import LearnMatchWindow from '@/components/learn/LearnMatchWindow'; import RecallCard from '@/components/learn/RecallCard';
 import { introSides } from '@/lib/learn/introCard';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
@@ -453,7 +453,7 @@ export default function PcicCardView({
               <SkinSpeakLabel />
             </View>
           </View>
-          {fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
+          <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
           {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
           {/* a short sentence under the word when the question has several
               meanings; the part marked `*…*` is bold + pink underline, the asterisks are not

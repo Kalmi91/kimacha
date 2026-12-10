@@ -10,6 +10,10 @@ const hu: typeof en = {
     noEngine: 'Nem érhető el beszédmotor vagy hang ezen az eszközön. Engedélyezd a felolvasást az eszköz vagy a böngésző beállításaiban.',
     noVoice: 'Ehhez a nyelvhez nincs telepített hang. Telepítsd az eszköz vagy a böngésző beállításaiban.',
     failed: 'Nem sikerült lejátszani a hangot. Próbáld újra, vagy ellenőrizd az eszköz vagy a böngésző beszédbeállításait.',
+    webTap: 'A hanghoz koppints a 🔊 gombra.',
+    webNoVoice: (lang: string): string =>
+      `Ebben a böngészőben nincs ${lang === 'es' ? 'spanyol' : lang === 'hu' ? 'magyar' : lang === 'de' ? 'német' : 'angol'} hang.`,
+    webNoEngine: 'Ez a böngésző nem tud felolvasni.',
   },
   onboarding: {
     welcome: 'Üdv a Kimachában! Köszönöm, hogy használod az appot, sokat jelent.',
