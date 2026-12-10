@@ -1,6 +1,8 @@
 import { useEffect, type RefObject } from 'react';
 import { Keyboard, Platform, type TextInput } from 'react-native';
 
+import { forgetFocusedInput } from './textInputRecord';
+
 // The keyboard opens a moment after the fresh field mounted, on a new card and on one that came back
 // (`cardKey` changes for both). With `autoFocus` Android asked for it while the field was still attaching,
 // and Gboard sometimes opened with its letters never reaching the field, until the next card.
@@ -13,10 +15,6 @@ import { Keyboard, Platform, type TextInput } from 'react-native';
 // Keyboard.isVisible() is always false, so the last try blurred a field whose phone keyboard was already open and
 // closed it (web keyboard smoke, 4.2.16).
 const FOCUS_TRIES_MS = [150, 450, 2500];
-// React Native's own record of the focused field: focus() on a field it counts as focused does nothing. Clearing
-// only the record (the field keeps its focus) lets focus() ask for the keyboard again.
-const TextInputState: { blurInput(input: unknown): void } =
-  require('react-native/Libraries/Components/TextInput/TextInputState').default;
 
 export function useFocusOnNewCard(inputRef: RefObject<TextInput | null>, ready: boolean, cardKey: string): void {
   useEffect(() => {
@@ -28,7 +26,7 @@ export function useFocusOnNewCard(inputRef: RefObject<TextInput | null>, ready: 
       const focused = n > 0 && !!input?.isFocused?.();
       const last = n === FOCUS_TRIES_MS.length - 1;
       const reask = last && Platform.OS !== 'web';
-      if (focused && reask) TextInputState.blurInput(input); // still no keyboard long after: ask again, no native blur
+      if (focused && reask) forgetFocusedInput(input); // still no keyboard long after: ask again, no native blur
       if (!focused || reask) input?.focus();
       if (!last) timer = setTimeout(() => attempt(n + 1), FOCUS_TRIES_MS[n + 1] - FOCUS_TRIES_MS[n]);
     };
