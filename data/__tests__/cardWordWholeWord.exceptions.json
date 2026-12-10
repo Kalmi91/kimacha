@@ -1,3 +1,4 @@
 [
-  {"key":"d101528","field":"sentence_en","reason":"Stale copy of o1528 in the generated German deck: its Spanish says cepillo de dientes, which English only calls a toothbrush, and its German side (Zahnbürste) waits for decision K7; the words-open card already has a new sentence that the next deck build brings over."}
+  {"key":"d101528","field":"sentence_en","reason":"Stale copy of o1528 in the generated German deck: its Spanish says cepillo de dientes, which English only calls a toothbrush, and its German side (Zahnbürste) waits for decision K7; the words-open card already has a new sentence that the next deck build brings over."},
+  {"key":"d101382","field":"sentence_en","reason":"Retirar here means take away, remove (Nimm deinen Rucksack aus dem Flur); 'to withdraw' or 'to pull back' has no natural English sentence with this German and Spanish meaning, so the English says take out, and backpack is the only word that holds back."}
 ]
