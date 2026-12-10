@@ -239,6 +239,8 @@ const de: typeof en = {
     speakAnswerPlaceholder: 'Deine Antwort',
     speakAnswerHint: (lang: string) =>
       `Sprich mit dem Mikrofon deiner Tastatur oder tippe. Stelle die Tastatur auf ${lang === 'es' ? 'Spanisch' : lang === 'hu' ? 'Ungarisch' : lang === 'de' ? 'Deutsch' : 'Englisch'} ein, damit sie dich versteht.`,
+    speakAnswerHintMic: (lang: string) =>
+      `Tippe auf das Mikrofon und sprich ${lang === 'es' ? 'Spanisch' : lang === 'hu' ? 'Ungarisch' : lang === 'de' ? 'Deutsch' : 'Englisch'} oder tippe. Was du sagst, kommt ans Ende deiner Antwort.`,
     speakWords: (n: number, min: number) => `${n} ${n === 1 ? 'Wort' : 'Wörter'}, ziele auf mindestens ${min}`,
     speakNextQuestion: 'Nächste Frage',
     speakPrevQuestion: 'Vorherige Frage',

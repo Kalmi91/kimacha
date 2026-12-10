@@ -236,6 +236,8 @@ const hu: typeof en = {
     // a billentyűzet mikrofonja a billentyűzet nyelvén hallgat, ezért a súgó megnevezi a nyelvet, amelyre át kell állítani.
     speakAnswerHint: (lang: string) =>
       `Beszélj a billentyűzet mikrofonjával, vagy gépeld be. Állítsd a billentyűzetet ${lang === 'es' ? 'spanyolra' : lang === 'hu' ? 'magyarra' : lang === 'de' ? 'németre' : 'angolra'}, hogy megértsen.`,
+    speakAnswerHintMic: (lang: string) =>
+      `Koppints a mikrofonra, és beszélj ${lang === 'es' ? 'spanyolul' : lang === 'hu' ? 'magyarul' : lang === 'de' ? 'németül' : 'angolul'}, vagy gépeld be. Amit mondasz, a válaszod végére kerül.`,
     speakWords: (n: number, min: number) => `${n} szó, legalább ${min} szóra törekedj`,
     speakNextQuestion: 'Következő kérdés',
     speakPrevQuestion: 'Előző kérdés',

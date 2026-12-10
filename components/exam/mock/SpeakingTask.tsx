@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
-import { lineHeight, spacing } from '@/constants/Theme';
+import { lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import OptionTile from '@/components/OptionTile';
 import SpeakButton from '@/components/SpeakButton';
 import { defaultActionLabel } from '@/components/learn/DockedAction';
@@ -15,6 +15,7 @@ import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import AnswerInput from '@/components/learn/AnswerInput';
 import { speechLang } from '@/lib/languages';
 import { speak, stop as stopSpeaking } from '@/lib/speech';
+import { isMicOffError, isNothingHeardError, recognitionAvailable, useRecognizer } from '@/lib/speechRecognition';
 import { speechBusy, useSpeechStatus } from '@/lib/speechStatus';
 import { useTheme } from '@/lib/ThemeContext';
 import ExamButton from '../ExamButton';
@@ -157,6 +158,42 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
     speak(turn.ask, speechLang(target));
   };
 
+  // --- On the web the turn has its own microphone (a computer has no keyboard microphone, row 828): one sentence per press,
+  // added to the end of the answer. The phone app keeps the keyboard's microphone (see the field below).
+  const webMic = Platform.OS === 'web';
+  const [micOk, setMicOk] = useState(false);
+  useEffect(() => {
+    if (!webMic) return;
+    let live = true;
+    void recognitionAvailable().then((ok) => {
+      if (live) setMicOk(ok);
+    });
+    return () => {
+      live = false;
+    };
+  }, [webMic]);
+  const rec = useRecognizer(speechLang(target), (heard) => {
+    if (!turn) return;
+    const before = textOf(turn.id).trimEnd();
+    onAnswer(turn.id, before ? `${before} ${heard}` : heard);
+  });
+  const { abort: abortMic, reset: resetMic } = rec;
+  // a new question (or step) closes the microphone, so a late result cannot land on it
+  useEffect(
+    () => () => {
+      abortMic();
+      resetMic();
+    },
+    [step, turnIdx, abortMic, resetMic],
+  );
+  const sx = t().speechTab;
+  const micError = rec.error;
+
+  // --- On the web the text area does not grow by itself: its height follows the text between the 4 and 7 lines of the window
+  // (local.answer), as the phone's field does. The height belongs to the turn it was measured on.
+  const [grown, setGrown] = useState<{ id: string; h: number } | null>(null);
+  const grownHeight = webMic && grown && grown.id === turn?.id ? Math.min(Math.max(grown.h, ANSWER_MIN), ANSWER_MAX) : undefined;
+
   // --- The one primary button at the bottom (docked above the keyboard on the exam screen).
   const lastTurn = turnIdx >= turns.length - 1;
   const primary =
@@ -291,10 +328,33 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
                 placeholder={s.speakAnswerPlaceholder}
                 placeholderTextColor={colors.textMuted}
                 multiline
-                style={[styles.input, local.answer, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}
+                onContentSizeChange={webMic ? (e) => setGrown({ id: turn.id, h: e.nativeEvent.contentSize.height }) : undefined}
+                style={[styles.input, local.answer, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }, grownHeight !== undefined && { height: grownHeight }]}
               />
+              {webMic && micOk && (
+                <Pressable
+                  testID="mock-speaking-mic"
+                  accessibilityRole="button"
+                  accessibilityLabel={rec.listening ? sx.listening : sx.pressToSpeak}
+                  onPress={() => {
+                    if (rec.listening) rec.stop();
+                    else {
+                      stopSpeaking();
+                      void rec.start();
+                    }
+                  }}
+                  style={[local.mic, { backgroundColor: rec.listening ? colors.danger : colors.tint }]}
+                >
+                  <Text style={[styles.link, { color: colors.onTint }]}>🎤 {rec.listening ? sx.listening : sx.pressToSpeak}</Text>
+                </Pressable>
+              )}
+              {webMic && micError && (
+                <Text testID="mock-speaking-mic-error" style={[styles.small, { color: colors.warning }]}>
+                  {isMicOffError(micError) ? sx.micOff : isNothingHeardError(micError) ? sx.micMiss : sx.micRetry}
+                </Text>
+              )}
               <Text testID="mock-speaking-hint" style={[styles.small, { color: colors.textMuted }]}>
-                {s.speakAnswerHint(target)}
+                {webMic && micOk ? s.speakAnswerHintMic(target) : s.speakAnswerHint(target)}
               </Text>
               <Text testID="mock-speaking-words" style={[styles.small, { color: countWords(textOf(turn.id)) >= turn.minWords ? colors.success : colors.textMuted }]}>
                 {s.speakWords(countWords(textOf(turn.id)), turn.minWords)}
@@ -322,7 +382,11 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
   );
 }
 
+const ANSWER_MIN = lineHeight.md * 4 + spacing.sm * 2 + 2;
+const ANSWER_MAX = lineHeight.md * 7 + spacing.sm * 2 + 2;
+
 const local = StyleSheet.create({
   // a window of 4 to 7 lines (the text scrolls inside when it is longer), so the field, the word count and the button are in view together
-  answer: { minHeight: lineHeight.md * 4 + spacing.sm * 2 + 2, maxHeight: lineHeight.md * 7 + spacing.sm * 2 + 2, textAlignVertical: 'top' },
+  answer: { minHeight: ANSWER_MIN, maxHeight: ANSWER_MAX, textAlignVertical: 'top' },
+  mic: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: tapTarget, paddingHorizontal: spacing.md, borderRadius: radius.full },
 });

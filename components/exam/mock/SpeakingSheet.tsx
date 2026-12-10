@@ -1,4 +1,4 @@
-import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { radius, spacing } from '@/constants/Theme';
@@ -18,17 +18,21 @@ import { mockStyles as styles } from './mockStyles';
 export function SpeakingPhotos({ keys }: { keys: string[] }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
+  // on a wide screen (a computer) a full-width photo would fill the window and push the question and the answer field out of
+  // view (row 828): the photo is at most half the window tall, narrower and centred then; on a phone it stays at full width
+  const { height: windowHeight } = useWindowDimensions();
   return (
     <>
       {keys.map((key) => {
         const photo = examPhoto(key);
         if (!photo) return null;
+        const ratio = photo.width / photo.height;
         return (
           <View key={key} style={local.photoBox}>
             <Image
               testID={`mock-speaking-photo-${key}`}
               source={photo.source}
-              style={[local.photo, { aspectRatio: photo.width / photo.height }]}
+              style={[local.photo, { aspectRatio: ratio, maxWidth: (windowHeight / 2) * ratio }]}
               resizeMode="cover"
               accessible={false}
             />
@@ -88,6 +92,6 @@ export default function SpeakingSheet({ choice, talkMinutes, photos = true }: Pr
 const local = StyleSheet.create({
   photoBox: { width: '100%', gap: spacing.xs },
   // height: 'auto' is needed because on web the local image's own pixel height would override the aspectRatio.
-  photo: { width: '100%', height: 'auto', borderRadius: radius.sm },
+  photo: { width: '100%', height: 'auto', alignSelf: 'center', borderRadius: radius.sm },
   credit: { fontSize: 11, lineHeight: 15, textAlign: 'center', textDecorationLine: 'underline' },
 });
