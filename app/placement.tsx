@@ -11,6 +11,7 @@ import { useLearner } from '@/lib/learner';
 import { t } from '@/lib/i18n';
 import { activeSourceFor, pairOf } from '@/lib/languagePair';
 import { useTheme } from '@/lib/ThemeContext';
+import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { levelProgress } from '@/lib/pcicLevels';
@@ -101,6 +102,10 @@ export default function PlacementScreen() {
   const [known, setKnown] = useState(0);
   const [cards, setCards] = useState<Sm2Card[]>([]);
   const [choosing, setChoosing] = useState(false);
+  // A hardware Back on a question (multiple choice or the typing round) asks like the ✕, and Back on the question keeps
+  // going where the test stood; on the result it is left to the navigator.
+  const onResult = !!run && run.placement.done && !!run.placement.placed && run.typingDone >= run.typingQs.length;
+  useBackAsksBeforeLeave(!!run && !onResult, setLeaving);
 
   const finish = async (words: string[]) => {
     const db = getDb();

@@ -15,6 +15,7 @@ import { t } from '@/lib/i18n';
 import { pairOf, sourceFor } from '@/lib/languagePair';
 import { recordWordAnswer } from '@/lib/missedWords';
 import { useTheme } from '@/lib/ThemeContext';
+import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { Card } from '@/components/grammar/Brutal';
@@ -123,6 +124,8 @@ export default function ExamScreen() {
   const [finishFailed, setFinishFailed] = useState<ExamItemResult[] | null>(null);
   // Tells the exam runs apart in the grammar evidence ids; set at every start, kept across the finishFailed retry.
   const runId = useRef(0);
+  // A hardware Back on a question asks like the ✕, and Back on the question keeps going with the answers given so far.
+  useBackAsksBeforeLeave(phase === 'running' && !finishFailed, setLeaving);
 
   const make = useCallback(
     (src: Source): ExamItem[] =>
