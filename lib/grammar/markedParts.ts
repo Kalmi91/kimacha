@@ -23,3 +23,10 @@ export function splitMarked(s: string): MarkPart[] {
 export function stripMarks(s: string): string {
   return s.replace(/[[\]]/g, '');
 }
+
+// The word of a marked sentence that holds the mark, bare and lower-case, without the punctuation around it:
+// "¿O[í]ste la canción?" -> "oíste". Undefined when nothing is marked.
+export function markedWord(s: string): string | undefined {
+  const word = s.split(/\s+/).find((w) => w.includes('['));
+  return word === undefined ? undefined : stripMarks(word).toLowerCase().replace(/^[¿¡"'(«]+|[.,;:!?"')»…]+$/g, '');
+}

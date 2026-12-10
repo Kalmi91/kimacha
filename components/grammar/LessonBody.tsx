@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
@@ -6,15 +6,15 @@ import Colors, { isDarkTheme } from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import FormTable, { columnColor } from '@/components/grammar/FormTable';
-import { formModel, type FormModel } from '@/lib/grammar/formTable';
-import { splitMarked } from '@/lib/grammar/markedParts';
+import { formColumnsOf, formModel, type FormModel } from '@/lib/grammar/formTable';
+import { markedWord, splitMarked } from '@/lib/grammar/markedParts';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { accentColor, themedInkEdgeStyle } from '@/components/grammar/Themed';
 import SpeakButton from '@/components/SpeakButton';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import type { ContentLang, ExamplePair, Lang4, LessonBlock } from '@/lib/grammar/lessonTypes';
-import { isConjugationTable, planGridTable } from '@/lib/grammar/tableShape';
+import { isVerbTable, planGridTable } from '@/lib/grammar/tableShape';
 import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 
 // the short explanatory line under a table of several verbs (not lesson data, so it lives here,
@@ -235,6 +235,13 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
   // is unreadable as text on paper).
   const titleColor = accentColor(g, colors.tint);
   const markColor = columnColor(0, isDark, colors.card);
+  // a marked example takes the table colour of its verb ("S[i]guió" -> the seguir column, row 831); a word in
+  // no table keeps the first column's colour
+  const formColumns = useMemo(() => formColumnsOf(blocks, contentLang, learnedLang), [blocks, contentLang, learnedLang]);
+  const exampleMarkColor = (ex: ExamplePair) => {
+    const word = ex.mark ? markedWord(ex.mark) : undefined;
+    return columnColor((word === undefined ? undefined : formColumns.get(word)) ?? 0, isDark, colors.card);
+  };
 
   return (
     <View style={styles.body}>
@@ -283,7 +290,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                     {point.text[contentLang] ?? point.text.en}
                   </Text>
                   {point.examples.map((ex, ei) => (
-                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={markColor} />
+                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={exampleMarkColor(ex)} />
                   ))}
                 </Card>
               ))}
@@ -297,7 +304,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
             <View key={i} style={styles.section} testID={`table-${block.id}`}>
               <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
               {model ? (
-                <WordFormTable model={model} conjugation={isConjugationTable(block.header, block.rows)} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
+                <WordFormTable model={model} conjugation={isVerbTable(block.header, block.rows)} contentLang={contentLang} learnedLang={learnedLang} colors={colors} />
               ) : (
                 <GridTable
                   header={block.header}
@@ -327,7 +334,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
                   </View>
                   <Text style={[styles.pointText, { color: colors.tabIconDefault }]}>{pair.note[contentLang] ?? pair.note.en}</Text>
                   {pair.examples.map((ex, ei) => (
-                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={markColor} />
+                    <ExampleRow key={ei} ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={exampleMarkColor(ex)} />
                   ))}
                 </Card>
               ))}

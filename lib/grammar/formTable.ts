@@ -74,6 +74,25 @@ export function formModel(block: TableBlock, contentLang: ContentLang, learnedLa
   return { persons, columns, corner, marked: !!marks };
 }
 
+/**
+ * The column of every word drawn in the word-form tables of a lesson body, lower-case ("siguió" -> 3), so a marked
+ * example can take its verb's colour. A word met again keeps the column it had first.
+ */
+export function formColumnsOf(blocks: LessonBlock[], contentLang: ContentLang, learnedLang: string): Map<string, number> {
+  const columns = new Map<string, number>();
+  for (const block of blocks) {
+    const model = block.kind === 'table' ? formModel(block, contentLang, learnedLang) : null;
+    model?.columns.forEach((column, ci) => {
+      for (const cell of column.cells) {
+        for (const word of cell.form.toLowerCase().split(/\s+/)) {
+          if (word && !columns.has(word)) columns.set(word, ci);
+        }
+      }
+    });
+  }
+  return columns;
+}
+
 // ---- layout
 
 export const FORM_MAX_COLUMNS = 4;
