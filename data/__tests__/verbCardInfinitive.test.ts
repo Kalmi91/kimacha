@@ -1,6 +1,7 @@
 // A Spanish verb card (data/words-open, and the es side of data/words/en) shows its infinitive in the example
 // sentence as a whole word: "ir", not "voy" (row 398). For a -se verb the form without -se also counts
-// ("levantar" for "levantarse"). Ratchet: today's deviations are in verbCardInfinitive.baseline.json, each with a
+// ("levantar" for "levantarse"), and so does the infinitive with 1-2 attached pronouns, which is still unconjugated
+// ("levantarme", "dármelo"; compared without accents). Ratchet: today's deviations are in verbCardInfinitive.baseline.json, each with a
 // reason and bound to the exact card word and sentence. A new card or a changed sentence must pass; a fixed card
 // must leave the list, and the list never grows.
 import fs from 'fs';
@@ -11,11 +12,12 @@ const DECKS: { deck: string; key: 'order' | 'id' }[] = [{ deck: 'words-open', ke
 const LEVEL_FILE = /^(a0|a1|a2|b1|b2|c1|c2)\.json$/;
 const LOW = new Set(['a0', 'a1', 'a2']);
 // The list only shrinks: this is the size on 2026-12-09. Never raise it.
-const BASELINE_MAX = 1275;
+const BASELINE_MAX = 1228;
 
 const INFINITIVE = /^\p{L}*(?:ar|er|ir|ír)(?:se)?$/u;
 const NOT_LETTER_BEFORE = '(?<![\\p{L}\\p{N}_])';
 const NOT_LETTER_AFTER = '(?![\\p{L}\\p{N}_])';
+const CLITICS = '(?:me|te|se|nos|os|lo|la|los|las|le|les){1,2}';
 
 /** The infinitive head of each alternative of the card word ("volver / regresar", "solicitar (un empleo)"). */
 function infinitiveHeads(es: string): string[] {
@@ -24,14 +26,24 @@ function infinitiveHeads(es: string): string[] {
     .filter((h) => INFINITIVE.test(h));
 }
 
+const escape = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+
 function hasWholeWord(sentence: string, word: string): boolean {
-  const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`${NOT_LETTER_BEFORE}${esc}${NOT_LETTER_AFTER}`, 'iu').test(sentence);
+  return new RegExp(`${NOT_LETTER_BEFORE}${escape(word)}${NOT_LETTER_AFTER}`, 'iu').test(sentence);
+}
+
+/** The infinitive with 1-2 attached pronouns as one word ("levantarme", "dármelo"), accents ignored. */
+function hasInfinitiveWithPronouns(sentence: string, base: string): boolean {
+  return new RegExp(`${NOT_LETTER_BEFORE}${escape(fold(base))}${CLITICS}${NOT_LETTER_AFTER}`, 'iu').test(fold(sentence));
 }
 
 function showsInfinitive(heads: string[], sentence: string): boolean {
   const s = sentence.normalize('NFC');
-  return heads.some((h) => hasWholeWord(s, h) || (h.endsWith('se') && hasWholeWord(s, h.slice(0, -2))));
+  return heads.some((h) => {
+    const base = h.endsWith('se') ? h.slice(0, -2) : h;
+    return hasWholeWord(s, h) || (h.endsWith('se') && hasWholeWord(s, base)) || hasInfinitiveWithPronouns(s, base);
+  });
 }
 
 type Card = { id: string; level: string; es: string; sentence: string; heads: string[]; ok: boolean };
@@ -91,6 +103,9 @@ describe('Spanish verb cards show the infinitive in the example sentence', () =>
     expect(showsInfinitive(['levantarse'], 'Es bueno levantarse temprano.')).toBe(true);
     expect(showsInfinitive(['levantarse'], 'Hay que levantar la mano.')).toBe(true);
     expect(showsInfinitive(['levantarse'], 'Me levanto a las siete.')).toBe(false);
+    expect(showsInfinitive(['levantarse'], 'Quiero levantarme temprano.')).toBe(true);
+    expect(showsInfinitive(['dar'], '¿Puedes dármelo mañana?')).toBe(true);
+    expect(showsInfinitive(['levantarse'], 'Nos levantamos a las siete.')).toBe(false);
     expect(showsInfinitive(['oír'], 'Me gusta oír música.')).toBe(true);
     expect(showsInfinitive(['volver', 'regresar'], 'Quiero regresar mañana.')).toBe(true);
   });
