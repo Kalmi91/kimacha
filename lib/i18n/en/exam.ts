@@ -166,7 +166,7 @@ export default {
     continue: 'Continue',
     timeUp: 'Time is up. Unanswered questions score 0.',
     leaveTitle: 'Leave the exam',
-    leaveBody: 'Finished papers are saved. The paper you are on starts again when you resume.',
+    leaveBody: 'Your answers are saved. When you resume, you continue on this task with the time you had left.',
     leave: 'Leave',
     keepGoing: 'Keep going',
     passed: 'Passed',

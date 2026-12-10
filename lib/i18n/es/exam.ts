@@ -160,7 +160,7 @@ const es: typeof en = {
     continue: 'Continuar',
     timeUp: 'Se acabó el tiempo. Las preguntas sin responder valen 0.',
     leaveTitle: 'Salir del examen',
-    leaveBody: 'Las pruebas terminadas se guardan. La prueba en curso empieza de nuevo al continuar.',
+    leaveBody: 'Tus respuestas se guardan. Al continuar, sigues en esta tarea con el tiempo que te quedaba.',
     leave: 'Salir',
     keepGoing: 'Seguir',
     passed: 'Aprobado',

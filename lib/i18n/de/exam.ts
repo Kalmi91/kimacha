@@ -162,7 +162,7 @@ const de: typeof en = {
     continue: 'Weiter',
     timeUp: 'Die Zeit ist um. Unbeantwortete Fragen zählen 0 Punkte.',
     leaveTitle: 'Prüfung verlassen',
-    leaveBody: 'Abgeschlossene Teile sind gespeichert. Der Teil, in dem du gerade bist, beginnt beim Fortsetzen von vorn.',
+    leaveBody: 'Deine Antworten sind gespeichert. Beim Fortsetzen machst du bei dieser Aufgabe mit der restlichen Zeit weiter.',
     leave: 'Verlassen',
     keepGoing: 'Weitermachen',
     passed: 'Bestanden',
