@@ -40,6 +40,7 @@ import CardShell from '@/components/learn/CardShell';
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
+import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 
 // The German tense drill (Grammar tab, German course): a verb, a person and a tense are shown ("er/sie/es · aufstehen",
 // Perfekt), the learner types the form with its pronoun ("er ist aufgestanden"). The verbs are the verbs of the German deck up to
@@ -86,6 +87,9 @@ export default function TenseDrillScreen() {
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const { dockLift } = useDockLift();
   const webKeyboardOpen = useWebKeyboardOpen();
+  // A hardware Back on a task asks like the ✕, and Back on the question keeps going on the same task; on the setup and
+  // the result it is left to the navigator.
+  useBackAsksBeforeLeave(!loading && phase === 'play', setLeaving);
 
   const load = useCallback(async () => {
     const { target, source } = await refresh(['direction', 'strictAccents']);
