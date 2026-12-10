@@ -207,24 +207,23 @@ export default function LessonTest({
     );
   }
 
-  if (phase === 'leaving') {
-    return shell(
-      <View style={styles.body}>
-        <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-          <Text style={[styles.title, { color: colors.text }]}>{s.lessonTest.leaveTitle}</Text>
-          <Text style={[styles.line, { color: colors.textMuted }]}>{s.exam.leaveBody}</Text>
-        </Card>
-        <ExamButton testID="lesson-test-leave" label={s.exam.leave} onPress={onLeave} />
-        <ExamButton testID="lesson-test-keep-going" secondary label={s.exam.keepGoing} onPress={() => setPhase('running')} />
-      </View>,
-      'leave'
-    );
-  }
+  const leaveBody = (
+    <View style={styles.body}>
+      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
+        <Text style={[styles.title, { color: colors.text }]}>{s.lessonTest.leaveTitle}</Text>
+        <Text style={[styles.line, { color: colors.textMuted }]}>{s.exam.leaveBody}</Text>
+      </Card>
+      <ExamButton testID="lesson-test-leave" label={s.exam.leave} onPress={onLeave} />
+      <ExamButton testID="lesson-test-keep-going" secondary label={s.exam.keepGoing} onPress={() => setPhase('running')} />
+    </View>
+  );
 
   if (!strictReady || questions.length === 0) {
+    if (phase === 'leaving') return shell(leaveBody, 'leave');
     return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
   }
 
+  // The leave question lies over the question view, which stays mounted under it (a half-typed answer survives "Keep going").
   return shell(
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <RoundHeader
@@ -258,8 +257,13 @@ export default function LessonTest({
         ) : null}
       </DockSlotProvider>
       {dock.node}
+      {phase === 'leaving' ? (
+        <View accessibilityViewIsModal style={[StyleSheet.absoluteFill, styles.leaveOverlay, { backgroundColor: colors.background }]}>
+          {leaveBody}
+        </View>
+      ) : null}
     </KeyboardAvoidingView>,
-    undefined,
+    phase === 'leaving' ? 'leave' : undefined,
     dock.bottomOffset
   );
 }
@@ -268,6 +272,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, paddingTop: spacing.xl },
   flex: { flex: 1 },
   centered: { flex: 1 },
+  leaveOverlay: { paddingTop: spacing.xl, zIndex: 200 },
   body: { padding: spacing.lg, paddingBottom: FAB_CLEARANCE, gap: spacing.md },
   card: { borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md },
   brutalCard: { padding: spacing.lg, gap: spacing.md },
