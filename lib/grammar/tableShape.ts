@@ -65,6 +65,18 @@ export function isConjugationTable(header: Lang4[], rows: string[][]): boolean {
   return rows.every((row) => isPersonLabel(row[0]));
 }
 
+// The accented -ír infinitives (oír, reír, freír) that INFINITIVE_RE does not match.
+const ACCENTED_IR_RE = /^[a-zàáâäèéêëìíîïòóôöùúûüñç]*ír(se)?$/i;
+
+// True for a table of persons x verbs, the accented -ír infinitives counted too: the lesson body puts its
+// "each colour is one verb" caption under it (row 831: the leer/creer/oír/caer table had none). It is kept apart
+// from isConjugationTable, because widening that one would also change the form drill and the table deck.
+export function isVerbTable(header: Lang4[], rows: string[][]): boolean {
+  if (header.length < 2 || rows.length === 0) return false;
+  const verb = (h: Lang4) => isInfinitive(h.es) || ACCENTED_IR_RE.test(h.es.trim());
+  return header.slice(1).every(verb) && rows.every((row) => isPersonLabel(row[0]));
+}
+
 // person table = the label of every row is a personal pronoun
 // (yo, tú, él/ella/usted...), but cells 2..n of the header are NOT all infinitives
 // (e.g. "Sujeto -> pronombre de objeto indirecto", "Persona -> ir a + infinitivo",
