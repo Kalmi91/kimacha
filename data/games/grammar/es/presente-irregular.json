@@ -1316,6 +1316,13 @@
       }
     },
     {
+      "word": "ponemos",
+      "gloss": {
+        "en": "we put",
+        "es": "nosotros ponemos"
+      }
+    },
+    {
       "word": "traigo",
       "gloss": {
         "en": "I bring",
@@ -3017,6 +3024,106 @@
       "trial": true,
       "prompt": { "en": "Ana tells the truth.", "es": "Ana dice la verdad." },
       "es": "Ana dice la verdad."
+    },
+    {
+      "id": "pi-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Tienes hermanos?", "es": "¿Tienes hermanos?" },
+      "es": "Sí, tengo dos hermanas.",
+      "traps": ["tenemos"]
+    },
+    {
+      "id": "pi-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Ustedes tienen perro?", "es": "¿Ustedes tienen perro?" },
+      "es": "No, tenemos un gato.",
+      "traps": ["tengo"]
+    },
+    {
+      "id": "pi-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Vienes a mi casa?", "es": "¿Vienes a mi casa?" },
+      "es": "Sí, vengo con mi hermano.",
+      "traps": ["venimos"]
+    },
+    {
+      "id": "pi-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿De dónde vienen ustedes?", "es": "¿De dónde vienen ustedes?" },
+      "es": "Venimos de México.",
+      "traps": ["vengo"]
+    },
+    {
+      "id": "pi-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Dices la verdad?", "es": "¿Dices la verdad?" },
+      "es": "Sí, digo la verdad.",
+      "traps": ["decimos"]
+    },
+    {
+      "id": "pi-order-11",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Qué dicen ustedes en la mañana?", "es": "¿Qué dicen ustedes en la mañana?" },
+      "es": "Decimos buenos días.",
+      "traps": ["digo"]
+    },
+    {
+      "id": "pi-order-12",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Qué haces ahora?", "es": "¿Qué haces ahora?" },
+      "es": "Hago la cena.",
+      "traps": ["hacemos"]
+    },
+    {
+      "id": "pi-order-13",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Qué hacen ustedes el domingo?", "es": "¿Qué hacen ustedes el domingo?" },
+      "es": "Hacemos la comida en casa.",
+      "accept": ["En casa hacemos la comida."],
+      "traps": ["hago"]
+    },
+    {
+      "id": "pi-order-14",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Dónde pones las llaves?", "es": "¿Dónde pones las llaves?" },
+      "es": "Pongo las llaves en la mesa.",
+      "accept": ["En la mesa pongo las llaves."],
+      "traps": ["ponemos"]
+    },
+    {
+      "id": "pi-order-15",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Ustedes ponen la mesa?", "es": "¿Ustedes ponen la mesa?" },
+      "es": "Sí, ponemos la mesa.",
+      "traps": ["pongo"]
+    },
+    {
+      "id": "pi-order-16",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿A qué hora sales de casa?", "es": "¿A qué hora sales de casa?" },
+      "es": "Salgo a las ocho.",
+      "accept": ["A las ocho salgo."],
+      "traps": ["salimos"]
+    },
+    {
+      "id": "pi-order-17",
+      "kind": "order",
+      "trial": true,
+      "prompt": { "en": "¿Cuándo salen ustedes de vacaciones?", "es": "¿Cuándo salen ustedes de vacaciones?" },
+      "es": "Salimos en julio.",
+      "accept": ["En julio salimos."],
+      "traps": ["salgo"]
     }
   ]
 }

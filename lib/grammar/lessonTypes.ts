@@ -261,6 +261,9 @@ export interface OrderItem {
   es: string;
   /** Further correct sentences made of the same words in another order; never shown (the answer shown stays `es`). */
   accept?: string[];
+  /** Unneeded tiles that are always in the bank (e.g. the sibling verb form, rows 820-821); at most 2, each a word of
+   *  another sentence of the lesson. The rest of the 2 or 3 unneeded tiles is picked as usual (lib/grammar/orderTiles.ts). */
+  traps?: string[];
 }
 
 /** Dictation: the sentence is played (replayable, also slower), the learner types it in. */
