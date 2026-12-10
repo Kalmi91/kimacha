@@ -1008,6 +1008,20 @@ function auditNewKindItem(item, itemPath, topic, checkWords) {
         }
       }
     }
+    // fixed unneeded tiles (rows 820-821, the sibling verb form): at most 2 single words, none of them in the right
+    // sentence; the data test (lib/grammar/__tests__/orderTiles.test.tsx) holds them to words of the lesson's other sentences.
+    if (item.traps !== undefined) {
+      const own = new Set(words.map(normalize));
+      if (!Array.isArray(item.traps) || item.traps.length > 2) {
+        p1.push({ path: itemPath, issue: 'order traps must be an array of at most 2 words' });
+      } else {
+        for (const w of item.traps) {
+          if (typeof w !== 'string' || !w.trim() || /\s/.test(w.trim())) p1.push({ path: itemPath, issue: 'order trap must be one non-empty word' });
+          else if (own.has(normalize(w))) p1.push({ path: itemPath, issue: `order trap is a word of the right sentence: "${w}"` });
+          else checkWords(w);
+        }
+      }
+    }
   } else if (item.kind === 'dictation') {
     checkLangs(item.tr, `${itemPath} tr`);
   } else if (item.kind === 'write') {
