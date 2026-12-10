@@ -3,7 +3,8 @@
 //   R11  if a normalized question appears on at least two cards, every one of them must have a hint
 //   R12  the hint contains exactly one *…* marker; the first 2 letters of the marked word (lowercase, accents stripped) match the
 //        first 2 letters of one of the question's words (juego/jugar, llevo/llevar, played/play), at most 8 words; an English
-//        irregular verb form is fine too (be: am/is/are/was/were, have: has/had, do: does/did, go: goes/went)
+//        irregular verb form is fine too (be: am/is/are/was/were, have: has/had, do: does/did, go: goes/went); the marked word
+//        is not a longer, different word built on a question word (who: *Whoever*, row 830), an ending is fine (*plays*)
 //   R13  a hint is allowed only on a card covered by R11, or on a card whose order is in the `confusable` set (confusable group: scripts/words-open-confusable.json),
 //        or on a card listed in R13_EXCEPTIONS below
 //        splitAlternatives: splits the question into alternatives at commas/semicolons; if two cards share an alternative
@@ -19,6 +20,19 @@ const HINT_MAX_WORDS = 8;
 // 1666 (la cintura, waist): FB560, Kálmán asked for the English example sentence on this very card (a2.json hint_en).
 const R13_EXCEPTIONS = new Set([1666]);
 const fold = (w) => w.normalize('NFD').replace(/[̀-ͯ]/g, '');
+// R12 (row 830): the marked word may carry an ending of the question word (plays, played, casas, hablarle), but it may
+// not be a longer, different word built on it (who -> *Whoever*). Endings of English and Spanish, accents folded.
+const ENDING = /^(?:s|es|ed|d|ing|er|ers|est|ly|n|en|r|st|'s|a|as|o|os|me|te|se|lo|la|le|nos|los|las|les|e|an|emos|ia|ias|ian|iamos)$/;
+const letters = (w) => w.replace(/[^\p{L}']/gu, '');
+const endingOf = (q, rest) => ENDING.test(rest) || (rest[0] === q[q.length - 1] && /^.(?:ed|ing|er|est|en)$/.test(rest));
+// The question word the marked word is built on, or undefined; a marked word that is one of the question's words
+// (sign, signal: *signal*) or one of them with an ending is fine.
+function builtOnWord(qWords, markedRaw) {
+  const marked = letters(markedRaw);
+  const qs = qWords.map((w) => fold(w)).filter((q) => q.length >= 2);
+  if (qs.some((q) => marked === q || (marked.startsWith(q) && endingOf(q, marked.slice(q.length))))) return undefined;
+  return qs.find((q) => marked.startsWith(q));
+}
 const IRREGULAR = {
   be: ['am', 'is', 'are', 'was', 'were'],
   have: ['has', 'had'],
@@ -100,6 +114,10 @@ export function checkMultiMeaning({
           const first = fold(marked[1].trim().split(/\s+/)[0].toLowerCase());
           if (!qWords.some((w) => fold(w).slice(0, 2) === m || IRREGULAR[w]?.includes(first))) {
             fail('R12', `${tag(c)}: a jelölt "${marked[1]}" első 2 betűje nem egyezik a kérdés ("${k}") egyik szavával sem: "${h}"`);
+          }
+          const builtOn = builtOnWord(qWords, first);
+          if (builtOn) {
+            fail('R12', `${tag(c)}: a jelölt "${marked[1]}" egy másik, hosszabb szó a kérdés "${builtOn}" szavára építve, nem a kérdés szava: "${h}"`);
           }
         }
       }

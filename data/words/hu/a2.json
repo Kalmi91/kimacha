@@ -668,7 +668,7 @@
     "en": "some",
     "sentence_es": "Algún día voy a viajar.",
     "sentence_hu": "Valamelyik nap majd utazom.",
-    "sentence_en": "Someday I am going to travel.",
+    "sentence_en": "Some day I am going to travel.",
     "pos": "adj"
   },
   {
@@ -2897,7 +2897,7 @@
     "en": "memo book, small notebook",
     "sentence_es": "Escribo mi nombre en la libreta.",
     "sentence_hu": "A nevemet a jegyzetfüzetbe írom.",
-    "sentence_en": "I write my name in the notebook.",
+    "sentence_en": "I write my name in the small notebook.",
     "pos": "noun",
     "gender": "f"
   },
@@ -11236,7 +11236,7 @@
     "en": "cent (hundredth of a peso)",
     "sentence_es": "¿Cuántos centavos son un peso?",
     "sentence_hu": "Hány centavo egy peso?",
-    "sentence_en": "How many centavos are in a peso?",
+    "sentence_en": "How many cents are in a peso?",
     "pos": "noun",
     "gender": "m"
   },
