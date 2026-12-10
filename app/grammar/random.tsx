@@ -58,6 +58,7 @@ import ExamDockAction from '@/components/exam/ExamDockAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ScreenFeedback from '@/lib/screenFeedback';
+import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 
 // The random grammar round (Grammar tab): a mixed round (10 check questions on a level ladder -> the
 // check result with the weak topics -> 8 practice questions with an explanation after each -> one re-check
@@ -192,6 +193,11 @@ export default function RandomRoundScreen() {
 
   // the sentence that was read aloud must not go on over another screen
   useEffect(() => () => stopSpeaking(), []);
+
+  // A hardware Back where the ✕ is (a question, an answer's feedback) asks like the ✕, and Back on the question keeps
+  // going where the round stood; on the check result and the end of the round it is left to the navigator.
+  const onQuestion = !!run && (!!feedback || (currentPhase(run) !== 'done' && !isResultPause(run) && !!run.pending));
+  useBackAsksBeforeLeave(!!data && onQuestion, setLeaving);
 
   // the 💬 is on every part of the round; `part` tells the Feedback sheet exactly which one it is about
   // (grammar-random:<phase>:<question id or empty>). On a typed question the 💬 sits above the docked bar.

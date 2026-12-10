@@ -1,4 +1,4 @@
-// A screen in app/ with a leave question (its ✕ asks "Leave ...?" with a "Keep going" choice) must also handle Android's
+// A screen in app/ (or components/grammar/) with a leave question (its ✕ asks "Leave ...?" with a "Keep going" choice) must also handle Android's
 // hardware Back, so that Back asks the same question instead of leaving and losing the progress. Ratchet: the screens in
 // backAsksBeforeLeave.baseline.json are known gaps; a new gap fails, a fixed gap must leave the list, and no new screen
 // may join the list. Pattern: typedAnswerScreens.test.ts.
@@ -40,7 +40,8 @@ function walk(dir: string): string[] {
   return out;
 }
 
-const scoped = walk(path.join(ROOT, 'app'))
+// app/ and components/grammar/ (the lesson test is a component of app/grammar/[topic].tsx with its own leave question).
+const scoped = [...walk(path.join(ROOT, 'app')), ...walk(path.join(ROOT, 'components', 'grammar'))]
   .map((f) => ({ rel: path.relative(ROOT, f).split(path.sep).join('/'), src: fs.readFileSync(f, 'utf8') }))
   .filter((f) => hasLeaveQuestion(f.src))
   .sort((a, b) => (a.rel < b.rel ? -1 : 1));
@@ -87,6 +88,15 @@ describe('a hardware Back on a screen with a leave question asks first', () => {
 
   it('the level exam, the placement test and the practice exam handle Back and are not on the baseline', () => {
     for (const rel of ['app/exam.tsx', 'app/mock-exam.tsx', 'app/placement.tsx']) {
+      const f = scoped.find((s) => s.rel === rel);
+      expect(f).toBeDefined();
+      expect(handlesBack(f!.src)).toBe(true);
+      expect(baseline[rel]).toBeUndefined();
+    }
+  });
+
+  it('the mixed grammar round, the tense drill and the lesson test handle Back and are not on the baseline', () => {
+    for (const rel of ['app/grammar/random.tsx', 'app/grammar/tense-drill.tsx', 'components/grammar/LessonTest.tsx']) {
       const f = scoped.find((s) => s.rel === rel);
       expect(f).toBeDefined();
       expect(handlesBack(f!.src)).toBe(true);

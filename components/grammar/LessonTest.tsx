@@ -27,6 +27,7 @@ import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ScreenFeedback from '@/lib/screenFeedback';
 import GrammarResult from '@/components/grammar/GrammarResult';
+import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 
 // the end-of-lesson test screen of a grammar lesson. There is no intro
 // (under the lesson's done-page button it says "10 questions, pass 80%"): questions (no lives;
@@ -104,6 +105,11 @@ export default function LessonTest({
   const [summary, setSummary] = useState<Summary | null>(null);
   // the answer just given: the shared feedback shows until Next (then the answer is counted)
   const [shown, setShown] = useState<{ ok: boolean; given?: string } | null>(null);
+  // A hardware Back on a question asks like the ✕, and Back on the question keeps going where the test stood (the
+  // answers given so far count); on the result it is left to the navigator.
+  useBackAsksBeforeLeave(phase !== 'result' && strictReady && questions.length > 0, (update) =>
+    setPhase((p) => (p === 'result' ? p : update(p === 'leaving') ? 'leaving' : 'running'))
+  );
 
   useEffect(() => {
     let alive = true;
