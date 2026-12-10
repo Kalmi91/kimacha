@@ -4,6 +4,7 @@
 // open) keeps its flag unset and comes at the next chance.
 import { useSyncExternalStore } from 'react';
 import { isHuAccentIntroOpen } from '@/lib/huAccentIntro';
+import { setLearnTipOpen } from '@/lib/learnTipOpen';
 import { isFlagSet, setFlag } from '@/lib/onceFlag';
 
 export type LearnTipId = 'firstCard' | 'afterWrong' | 'levelChip';
@@ -28,6 +29,7 @@ const subscribe = (cb: () => void) => {
 };
 
 function emit(): void {
+  setLearnTipOpen(open !== null);
   for (const cb of [...listeners]) cb();
 }
 
@@ -73,5 +75,6 @@ export function useLearnTip(): LearnTipId | null {
 /** Test helper: close the tip without touching the stored flags. */
 export function resetLearnTipsForTests(): void {
   open = null;
+  setLearnTipOpen(false);
   listeners.clear();
 }
