@@ -46,7 +46,7 @@ describe('useFocusOnNewCard retry', () => {
     expect(focus).toHaveBeenCalledTimes(3);
   });
 
-  it('a field that counts as focused but has no keyboard is left alone while its show can still come, and blurred and focused again only on the last try', () => {
+  it('a field that counts as focused but has no keyboard is left alone while its show can still come, and asked again (no native blur) only on the last try', () => {
     const blur = jest.spyOn(TextInput.prototype as unknown as { blur: () => void }, 'blur').mockImplementation(() => {});
     focus.mockImplementation(() => { focused = true; });
     render(<Field />);
@@ -55,10 +55,10 @@ describe('useFocusOnNewCard retry', () => {
     expect(blur).not.toHaveBeenCalled();
     expect(focus).toHaveBeenCalledTimes(1);
     advance(1);
-    expect(blur).toHaveBeenCalledTimes(1);
+    expect(blur).not.toHaveBeenCalled();
     expect(focus).toHaveBeenCalledTimes(2);
     advance(5000);
-    expect(blur).toHaveBeenCalledTimes(1);
+    expect(blur).not.toHaveBeenCalled();
     expect(focus).toHaveBeenCalledTimes(2);
   });
 

@@ -15,6 +15,7 @@ import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
 import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { LEVEL_TIP_AFTER, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
+import { useLearnTipOpen } from '@/lib/learnTipOpen';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { sm2Review, sm2MarkKnown, sm2MarkLearned, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import { introSides, introSpokenWord, shouldIntro } from '@/lib/learn/introCard';
@@ -372,7 +373,11 @@ export function usePcicSession() {
   const focusedRef = useRef(false);
   useFocusEffect(useCallback(() => {
     focusedRef.current = true;
-    return () => { focusedRef.current = false; };
+    return () => {
+      focusedRef.current = false;
+      // the field gives its focus back: a field still focused on return asks for no keyboard (row 408)
+      inputRef.current?.blur();
+    };
   }, []));
 
   // A refocus with the deck already on screen refreshes it without the spinner.
@@ -548,7 +553,9 @@ export function usePcicSession() {
     return () => stopSpeaking();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq, introSeq, matchOpen, recallOpen]);
-  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen, `${current?.itemId}-${cardSeq}-${loadSeq}`);
+  // Not under a tip: its window takes the keyboard, and closing it gives none back (row 408).
+  const tipOpen = useLearnTipOpen();
+  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen && !tipOpen, `${current?.itemId}-${cardSeq}-${loadSeq}`);
 
   const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen;
   const answerKey = `${current?.itemId}-${cardSeq}-${loadSeq}`;
