@@ -46,5 +46,9 @@
   "components/speech/SpeechPlay.tsx": {
     "missing": ["result-box"],
     "reason": "GAP: judges what was said or typed and shows right and wrong words as its own coloured said-words view, not the shared result box."
+  },
+  "components/speech/SpeechTalkChat.tsx": {
+    "missing": ["result-box"],
+    "reason": "Chat with María, the AI partner: the typed line is a chat message with no single right answer, so there is no per-answer result; her reply is read aloud. Added with Kálmán's yes, 2026-12-09."
   }
 }
