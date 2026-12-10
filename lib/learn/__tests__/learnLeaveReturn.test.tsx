@@ -668,6 +668,8 @@ it('C26 The fatigue offer across tab switch, reopen and decline', async () => {
 });
 
 it('C27 "Again" timer runs out while on another tab', async () => {
+  // Start at local noon, so the 10-minute shift below never crosses midnight (near 00:00 the day changed and the card order reset).
+  const start = new Date(); start.setHours(12, 0, 0, 0); t0 = start.getTime(); shiftClock(0);
   await getDb().setNewWordGate(false);
   const hook0 = await open();
   await grade(hook0, 'again');
