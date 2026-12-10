@@ -8,9 +8,15 @@ import { Keyboard, Platform, type TextInput } from 'react-native';
 // FOCUS_TRIES_MS.length times within 2.5 s, and only while the keyboard is not up. A field that counts as focused but has
 // no keyboard is left alone until the last try: its show can still be on its way (up to 2.6 s on the emulator), and a
 // blur in the middle of it closed the keyboard right after it opened (11-25). Only the last try takes the show as lost
-// and blurs and focuses again. Not on the web: there Keyboard.isVisible() is always false, so the last try blurred
-// a field whose phone keyboard was already open and closed it (web keyboard smoke, 4.2.16).
+// and asks for the keyboard again, without a blur: the show can still be on its way even then (3 s on the emulator,
+// 12-09), and the blur's hide outlived the new show and shut the keyboard (row 408). Not on the web: there
+// Keyboard.isVisible() is always false, so the last try blurred a field whose phone keyboard was already open and
+// closed it (web keyboard smoke, 4.2.16).
 const FOCUS_TRIES_MS = [150, 450, 2500];
+// React Native's own record of the focused field: focus() on a field it counts as focused does nothing. Clearing
+// only the record (the field keeps its focus) lets focus() ask for the keyboard again.
+const TextInputState: { blurInput(input: unknown): void } =
+  require('react-native/Libraries/Components/TextInput/TextInputState').default;
 
 export function useFocusOnNewCard(inputRef: RefObject<TextInput | null>, ready: boolean, cardKey: string): void {
   useEffect(() => {
@@ -22,7 +28,7 @@ export function useFocusOnNewCard(inputRef: RefObject<TextInput | null>, ready: 
       const focused = n > 0 && !!input?.isFocused?.();
       const last = n === FOCUS_TRIES_MS.length - 1;
       const reask = last && Platform.OS !== 'web';
-      if (focused && reask) input?.blur(); // still no keyboard long after: the show request was lost, ask again
+      if (focused && reask) TextInputState.blurInput(input); // still no keyboard long after: ask again, no native blur
       if (!focused || reask) input?.focus();
       if (!last) timer = setTimeout(() => attempt(n + 1), FOCUS_TRIES_MS[n + 1] - FOCUS_TRIES_MS[n]);
     };
