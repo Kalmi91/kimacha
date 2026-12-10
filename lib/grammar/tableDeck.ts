@@ -175,16 +175,16 @@ export function deckAnswerIsRight(typed: string, cell: { answer: string; verb?: 
 const normalizeAsked = (s: string): string => s.normalize('NFC').toLowerCase().trim();
 
 /** What the lesson itself asks outside the deck: glossary words, typed answers (+ accept), the correct option of a choice
- *  item. Distractors, example sentences, order tiles and body text do not count. */
+ *  item. Distractors, example sentences, order tiles (an order item's `accept` orders too) and body text do not count. */
 export function askedForms(lesson: GrammarTopicData): Set<string> {
   const out = new Set<string>();
   const add = (v: unknown) => {
     if (typeof v === 'string') out.add(normalizeAsked(v));
   };
   for (const g of lesson.glossary ?? []) add(g.word);
-  for (const it of lesson.items as unknown as { answer?: unknown; accept?: unknown; options?: unknown; correct?: unknown }[]) {
+  for (const it of lesson.items as unknown as { kind?: unknown; answer?: unknown; accept?: unknown; options?: unknown; correct?: unknown }[]) {
     add(it.answer);
-    if (Array.isArray(it.accept)) it.accept.forEach(add);
+    if (Array.isArray(it.accept) && it.kind !== 'order') it.accept.forEach(add);
     if (typeof it.correct === 'number' && Array.isArray(it.options)) add(it.options[it.correct]);
   }
   return out;

@@ -8,7 +8,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { OrderDrillItem } from '@/components/grammar/NewKinds';
 import { ThemeProvider } from '@/lib/ThemeContext';
-import { grammarKindCounts, isOrderItem, type GrammarItem, type GrammarTopicData } from '@/lib/games/content';
+import { getGrammarTopics, grammarKindCounts, isOrderItem, type GrammarItem, type GrammarTopicData } from '@/lib/games/content';
 import { withOverlay } from '@/lib/grammar/overlay';
 import { tileWords } from '@/lib/sentenceCards';
 import { speak } from '@/lib/speech';
@@ -17,6 +17,7 @@ import deSidecar from '@/data/games/grammar-de/es/presente-irregular.json';
 import { buildLessonTest } from '../lessonTest';
 import { orderDistractorCount, orderDistractors } from '../orderTiles';
 import { lessonFor } from '../syllabus';
+import { askedTableCellsForLesson } from '../tableDeck';
 import type { OrderItem } from '../lessonTypes';
 
 jest.mock('@/lib/speech', () => ({ ...require('@/test-utils/mocks').speechMock(), stop: jest.fn() }));
@@ -102,6 +103,29 @@ describe('presente-irregular: question → answer word order (rows 820-821)', ()
     for (const it of asked) expect({ id: it.id, inTest: ids.has(it.id) }).toEqual({ id: it.id, inTest: false });
     expect(grammarKindCounts(lesson).order).toBe(orders.length);
     expect(orders.length).toBe(17);
+  });
+});
+
+describe('the table deck stays as it was', () => {
+  const cells = (l: GrammarTopicData, lang: string) => askedTableCellsForLesson(l, lang).map((c) => `${c.verb}:${c.person}:${c.answer}`);
+
+  it('an order item never adds a cell to a deck (its accept orders are tiles, not typed answers)', () => {
+    for (const lang of ['es', 'en', 'hu', 'de']) {
+      for (const l of getGrammarTopics(lang)) {
+        const without = { ...l, items: (l.items as GrammarItem[]).filter((i) => !isOrderItem(i)) } as unknown as GrammarTopicData;
+        expect({ where: `${lang}/${l.topic}`, cells: cells(l, lang) }).toEqual({ where: `${lang}/${l.topic}`, cells: cells(without, lang) });
+      }
+    }
+  });
+
+  it('the new items and the "poner" gloss (it lets the word gate know ponemos) leave the presente-irregular deck alone', () => {
+    const ids = new Set(asked.map((it) => it.id));
+    const before = {
+      ...lesson,
+      items: (lesson.items as GrammarItem[]).filter((i) => !ids.has(i.id)),
+      glossary: (lesson.glossary ?? []).filter((g) => g.word !== 'poner'),
+    } as unknown as GrammarTopicData;
+    expect(cells(lesson, 'es')).toEqual(cells(before, 'es'));
   });
 });
 
