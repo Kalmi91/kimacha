@@ -69,14 +69,14 @@ describe('score per skill: independent of the papers, the hits scale to 25 point
     const reading = e.papers.find((p) => p.id === 'reading')!;
     const total = reading.tasks.reduce((n, t) => n + mockTaskItemCount(t), 0);
     const first = reading.tasks[0];
-    if (first.kind !== 'read_mc') throw new Error('nincs read_mc');
+    if (first.kind !== 'passage_mc') throw new Error('nincs passage_mc');
     const half: MockAnswers = {};
-    first.passages.forEach((p, i) => ((half[first.id] ??= {})[String(i)] = p.correct));
+    first.questions.forEach((q, i) => ((half[first.id] ??= {})[String(i)] = q.correct));
     const result = scoreMockExam(e, half);
     const skill = result.skills.find((s) => s.skill === 'reading')!;
-    expect(skill.correct).toBe(first.passages.length);
+    expect(skill.correct).toBe(first.questions.length);
     expect(skill.total).toBe(total);
-    expect(skill.points).toBe(Math.round((first.passages.length / total) * 25));
+    expect(skill.points).toBe(Math.round((first.questions.length / total) * 25));
   });
 
   it('unanswered (clock ran out) = 0 points, the exam fails (under every rule)', () => {
@@ -241,13 +241,14 @@ describe('real task sets: they pass with every right answer', () => {
       for (const t of p.tasks) {
         const a: Record<string, string | number | boolean | null> = {};
         if (t.kind === 'read_mc') t.passages.forEach((x, i) => (a[String(i)] = x.correct));
+        if (t.kind === 'passage_mc') t.questions.forEach((x, i) => (a[String(i)] = x.correct));
         if (t.kind === 'gap_mc') t.gaps.forEach((x, i) => (a[String(i)] = x.correct));
         if (t.kind === 'gap_type') t.gaps.forEach((x, i) => (a[String(i)] = x.answer));
         if (t.kind === 'dictation') a.text = t.text;
         if (t.kind === 'listen_mc' || t.kind === 'listen_dialogue') t.questions.forEach((x, i) => (a[String(i)] = x.correct));
         if (t.kind === 'true_false') t.statements.forEach((x, i) => (a[String(i)] = x.answer));
         if (t.kind === 'match' || t.kind === 'listen_match') Object.assign(a, t.answer);
-        if (t.kind === 'form_fill') for (const f of t.fields) a[f.id] = GOOD_FORM[f.check ?? 'word'];
+        if (t.kind === 'form_fill') for (const f of t.fields) a[f.id] = f.answers?.[0] ?? GOOD_FORM[f.check ?? 'word'];
         if (t.kind === 'short_message') a.text = `${t.points.map((x) => x.keywords[0]).join(' ')} ${DISTINCT_WORDS.slice(0, t.minWords).join(' ')}`;
         if (t.kind === 'speaking') {
           // the first sheet of every task, the model answer of each of its turns

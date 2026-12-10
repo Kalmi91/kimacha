@@ -91,14 +91,14 @@ describe('buildMockExam: es A1 (an English speaker learns Spanish)', () => {
   });
 
   it('reading: text comprehension, matching, true/false, gap sentence; listening: three tasks; writing: form + message', () => {
-    expect(kinds(paper(e, 'reading').tasks)).toEqual(['read_mc', 'match', 'true_false', 'gap_mc']);
+    expect(kinds(paper(e, 'reading').tasks)).toEqual(['passage_mc', 'match', 'true_false', 'gap_mc']);
     expect(kinds(paper(e, 'listening').tasks)).toEqual(['listen_mc', 'listen_match', 'listen_dialogue']);
     expect(kinds(paper(e, 'writing').tasks)).toEqual(['form_fill', 'short_message']);
   });
 
-  it('the item count follows the plan (A1: 3 texts, 5 matching, 4 statements, 5 gaps; 5 / 4 / 3 listening)', () => {
+  it('the item count follows the plan (A1: a story with 5 questions, 5 matching, 4 statements, 5 gaps; 5 / 4 / 3 listening)', () => {
     const [read, match, tf, gap] = paper(e, 'reading').tasks.map(mockTaskItemCount);
-    expect([read, match, tf, gap]).toEqual([3, 5, 4, 5]);
+    expect([read, match, tf, gap]).toEqual([5, 5, 4, 5]);
     expect(paper(e, 'listening').tasks.map(mockTaskItemCount)).toEqual([5, 4, 3]);
   });
 
@@ -145,8 +145,8 @@ describe('buildMockExam: es A1 (an English speaker learns Spanish)', () => {
       if (task.kind !== 'match' && task.kind !== 'listen_match') continue;
       expect(task.options.length).toBe(task.prompts.length + 1);
       const sources = new Set(items.map((i) => i.exampleEn?.trim()));
-      // the authored A1 signs have Spanish meanings: a1Reading.test.ts
-      if (!(task.kind === 'match' && task.optionsInTarget)) for (const p of task.prompts) expect(sources.has(task.options.find((o) => o.id === task.answer[p.id])!.text)).toBe(true);
+      // the authored A1 signs have Spanish meanings (a1Reading.test.ts), the A1 listening places are Spanish places (a1TasksRework.test.ts)
+      if (!task.optionsInTarget) for (const p of task.prompts) expect(sources.has(task.options.find((o) => o.id === task.answer[p.id])!.text)).toBe(true);
       expect(new Set(Object.values(task.answer)).size).toBe(task.prompts.length);
       expect(new Set(task.options.map((o) => o.text)).size).toBe(task.options.length);
       if (task.kind === 'listen_match') expect(task.audio).toHaveLength(task.prompts.length);

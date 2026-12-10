@@ -7,7 +7,7 @@ import { PCIC_LEVELS, pcicItemsForLevel, setPcicTarget, type PcicTarget } from '
 import { MOCK_WRITING } from '../author';
 import { buildMockExam } from '../build';
 import { scoreMockExam, scoreMockTask } from '../score';
-import type { MockAnswers, MockFormFillTask, MockShortMessageTask } from '../types';
+import type { MockAnswers, MockFormField, MockFormFillTask, MockShortMessageTask } from '../types';
 import { assessMessage, buildLexicon, checkField, foldedTokens, isNonsenseToken } from '../writing';
 
 afterAll(() => setPcicTarget('es'));
@@ -115,12 +115,26 @@ describe('writing message: a good answer gets a high score, the scoring is propo
 });
 
 describe('form: filled in AND with a sensible value', () => {
-  const fields = Object.fromEntries(form.fields.map((f) => [f.id, f]));
-  const GOOD_FORM = { nombre: 'Ana Kovács', edad: '30', nacionalidad: 'húngara', direccion: 'Calle Ficticia 123', telefono: '55 0000 0000', correo: 'ana@example.com', nivel: 'A1' };
+  // A field without `answers` (the learner's own data) is checked for a value fitting its kind; these are the fields the es A1
+  // form had until row 490.
+  const OWN_DATA_FIELDS: MockFormField[] = [
+    { id: 'nombre', label: 'Nombre y apellidos', type: 'text', check: 'fullname' },
+    { id: 'edad', label: 'Edad', type: 'number', check: 'age' },
+    { id: 'nacionalidad', label: 'Nacionalidad', type: 'text', check: 'word' },
+    { id: 'direccion', label: 'Dirección (calle y número)', type: 'text', check: 'address' },
+    { id: 'telefono', label: 'Teléfono', type: 'number', check: 'phone' },
+    { id: 'correo', label: 'Correo electrónico', type: 'text', check: 'email' },
+    { id: 'nivel', label: '¿Qué nivel estudia? (A1, A2...)', type: 'text', check: 'level' },
+  ];
+  const fields = Object.fromEntries(OWN_DATA_FIELDS.map((f) => [f.id, f]));
+  // Row 490: the es A1 form is a made-up person's, filled in from their message; only the values of the message score.
+  const GOOD_FORM = Object.fromEntries(form.fields.map((f) => [f.id, f.answers![0]]));
+  const OWN_DATA = { nombre: 'Ana Kovács', edad: '30', profesion: 'ingeniera', ciudad: 'Toluca', dia: 'viernes', horario: 'mediodía', idioma: 'chino' };
 
-  it('empty = 0, good data = all', () => {
+  it('empty = 0, the values of the message = all, your own plausible data = 0', () => {
     expect(scoreMockTask(form, {}).correct).toBe(0);
     expect(scoreMockTask(form, GOOD_FORM).correct).toBe(form.fields.length);
+    expect(scoreMockTask(form, OWN_DATA).correct).toBe(0);
   });
 
   it('"asdf" (or a plain "x") in every field = 0 points', () => {
@@ -160,7 +174,7 @@ describe('at paper level: meaningless writing is 0 points, a good one 25', () =>
     const [formTask, msgTask] = writing.tasks;
     const answers = (f: Record<string, string>, text: string): MockAnswers => ({ [formTask.id]: f, [msgTask.id]: { text } });
     const asdfForm = Object.fromEntries((formTask as MockFormFillTask).fields.map((f) => [f.id, 'asdf']));
-    const goodForm = { nombre: 'Ana Kovács', edad: '30', nacionalidad: 'húngara', direccion: 'Calle Ficticia 123', telefono: '5500000000', correo: 'ana@example.com', nivel: 'A1' };
+    const goodForm = Object.fromEntries((formTask as MockFormFillTask).fields.map((f) => [f.id, f.answers![0]]));
     const pts = (a: MockAnswers) => scoreMockExam(exam, a, { lexicon: LEX_ES }).skills.find((p) => p.skill === 'writing')!.points;
     expect(pts(answers({}, ''))).toBe(0);
     expect(pts(answers(asdfForm, 'asdf '.repeat(60)))).toBe(0);
