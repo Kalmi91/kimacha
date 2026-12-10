@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -41,9 +41,11 @@ import {
   clearMockSession,
   formatClock,
   readMockOverview,
+  resumedStart,
   saveMockLast,
   saveMockSession,
   secondsLeft,
+  type MockOpenPaper,
   type MockSession,
 } from '@/lib/exam/mock/session';
 import type { MockAnswers, MockExam, MockLevel, MockTarget, MockTaskAnswer } from '@/lib/exam/mock/types';
@@ -52,8 +54,9 @@ import { isExamLearned } from '@/lib/exam/unlock';
 // The mock-exam screen, laid out like the official exam. Intro -> per paper: paper intro, clock,
 // tasks (no immediate feedback) -> result (per group: 30 / 50) -> review. The oral part is a paper of
 // speaking tasks like the others (the placeholder phase is the reserve for an empty file; a speaking task's
-// preparation time stops the clock). Saved per paper: the answers of a finished paper are kept, an
-// abandoned paper restarts from the beginning. State: lib/exam/mock/session.ts, task set: lib/exam/mock/build.ts.
+// preparation time stops the clock). Saved per paper, and the paper left midway (the learner leaves, or the app goes
+// to the background) with its task, answers and remaining time; resuming continues there (feedback row 492).
+// State: lib/exam/mock/session.ts, task set: lib/exam/mock/build.ts.
 
 type Phase = 'loading' | 'unavailable' | 'empty' | 'intro' | 'paperIntro' | 'task' | 'speaking' | 'result' | 'review';
 
@@ -80,6 +83,8 @@ export default function MockExamScreen() {
   // The known words of the target language, for the sense check of the writing task (lib/exam/mock/writing.ts).
   const [lexicon, setLexicon] = useState<ReadonlySet<string> | undefined>(undefined);
   const [saved, setSaved] = useState<MockSession | null>(null);
+  // The paper left midway, taken from the save on resume: starting that paper continues at its task and remaining time.
+  const [openPaper, setOpenPaper] = useState<MockOpenPaper | null>(null);
   const [canSpeak, setCanSpeak] = useState(true);
   const [paperIdx, setPaperIdx] = useState(0);
   const [taskIdx, setTaskIdx] = useState(0);
@@ -219,6 +224,39 @@ export default function MockExamScreen() {
     if (phase === 'task' && left <= 0) void closeRef.current(true);
   }, [phase, left]);
 
+  // The paper left midway (the learner leaves, or the app goes to the background and may be closed there) is saved with
+  // its task, the answers given and the seconds left. Only the paper's state is written. A failed write keeps the old save.
+  const saveOpenPaper = () => {
+    if (phase !== 'task' || !exam || !paper || done.includes(paper.id)) return Promise.resolve();
+    const open: MockOpenPaper = { paper: paper.id, task: taskIdx, secondsLeft: secondsLeft(startedAt, paper.minutes, pausedAtRef.current ?? Date.now()) };
+    return saveMockSession(getDb(), target, level, { seed: exam.seed, sig: mockExamSignature(exam), done, answers, open }).catch(() => undefined);
+  };
+  const saveOpenRef = useRef(saveOpenPaper);
+  useEffect(() => {
+    saveOpenRef.current = saveOpenPaper;
+  });
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') void saveOpenRef.current();
+    });
+    return () => sub.remove();
+  }, []);
+
+  // Android's hardware Back on a task does what the ✕ does: it asks before leaving, and Back on that question keeps going.
+  // Elsewhere (paper intro, result) it is left to the navigator.
+  const backRef = useRef<() => boolean>(() => false);
+  useEffect(() => {
+    backRef.current = () => {
+      if (phase !== 'task' || !task || closeError) return false;
+      setLeaving((l) => !l);
+      return true;
+    };
+  });
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => backRef.current());
+    return () => sub.remove();
+  }, []);
+
   const startPaper = () => {
     if (!paper) return;
     if (paper.placeholder) {
@@ -230,11 +268,14 @@ export default function MockExamScreen() {
       return;
     }
     const t0 = Date.now();
+    // The paper left midway continues at its task with the seconds it had left: the clock did not run outside the exam.
+    const from = openPaper?.paper === paper.id ? openPaper : null;
+    setOpenPaper(null);
     pausedAtRef.current = null;
     setPausedAt(null);
-    setStartedAt(t0);
+    setStartedAt(from ? resumedStart(paper.minutes, from.secondsLeft, t0) : t0);
     setNow(t0);
-    setTaskIdx(0);
+    setTaskIdx(from ? Math.min(from.task, paper.tasks.length - 1) : 0);
     setPhase('task');
   };
 
@@ -257,6 +298,7 @@ export default function MockExamScreen() {
     setGrammarMissed(false);
     setPaperIdx(0);
     setTaskIdx(0);
+    setOpenPaper(null);
   };
 
   const rebuild = () => buildMockExam({ target, level, items: pcicItemsForLevel(level), seed: Date.now() });
@@ -272,8 +314,10 @@ export default function MockExamScreen() {
     setAnswers(saved.answers);
     setDone(saved.done);
     setTimedOut(false);
-    setPaperIdx(Math.max(0, exam.papers.findIndex((p) => !saved.done.includes(p.id))));
+    const idx = Math.max(0, exam.papers.findIndex((p) => !saved.done.includes(p.id)));
+    setPaperIdx(idx);
     setTaskIdx(0);
+    setOpenPaper(saved.open && saved.open.paper === exam.papers[idx]?.id ? saved.open : null);
     setPhase('paperIntro');
   };
 
@@ -420,7 +464,14 @@ export default function MockExamScreen() {
             <Text style={[styles.line, { color: colors.textMuted }]}>{s.leaveBody}</Text>
           </>,
         )}
-        <ExamButton testID="mock-leave" label={s.leave} onPress={() => router.back()} />
+        <ExamButton
+          testID="mock-leave"
+          label={s.leave}
+          onPress={() => {
+            void saveOpenPaper();
+            router.back();
+          }}
+        />
         <ExamButton testID="mock-keep-going" secondary label={s.keepGoing} onPress={() => setLeaving(false)} />
       </View>,
       'leave',

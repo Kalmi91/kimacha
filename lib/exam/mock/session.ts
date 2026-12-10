@@ -1,9 +1,10 @@
 // Part-by-part saving of the practice exam and the result.
 // It writes into the existing `game_progress` table under the `mock-exam` game key (no new table or
 // migration, the backup carries it automatically, see the pattern of lib/exam/result.ts):
-//   - `<direction>-<level>-session`: the abandoned exam (core + the answers of the finished papers)
+//   - `<direction>-<level>-session`: the abandoned exam (core + the answers given + the paper left midway)
 //   - `<direction>-<level>`: the latest result (the Stats "Practice exam" card shows this)
-// We save paper by paper: the answers of a finished paper are kept, an abandoned paper starts over.
+// A finished paper is saved when it closes; the paper left midway (the learner left, or the app went to the
+// background) is saved with its task and remaining time, and resumes there (feedback row 492).
 
 import type { MockResult } from './score';
 import type { MockAnswers, MockLevel, MockTarget } from './types';
@@ -17,8 +18,19 @@ export interface MockSession {
   sig: string;
   /** Ids of the papers already closed (lib/exam/mock/types.ts MockPaper.id). */
   done: string[];
-  /** The answers to the tasks of the closed papers. */
+  /** The answers given so far: the closed papers' and the open paper's. */
   answers: MockAnswers;
+  /** The paper left midway, if any: it resumes at this task with this much time (only the paper's state, no content). */
+  open?: MockOpenPaper;
+}
+
+export interface MockOpenPaper {
+  /** MockPaper.id of the paper that was open. */
+  paper: string;
+  /** Index of the task the learner was on. */
+  task: number;
+  /** Seconds left on its clock when it was left. */
+  secondsLeft: number;
 }
 
 export interface MockLast {
@@ -47,6 +59,18 @@ function isSession(data: unknown): data is MockSession {
   return !!d && typeof d.seed === 'number' && typeof d.sig === 'string' && Array.isArray(d.done) && !!d.answers && typeof d.answers === 'object';
 }
 
+function isOpenPaper(data: unknown): data is MockOpenPaper {
+  const d = data as Partial<MockOpenPaper> | null | undefined;
+  return !!d && typeof d.paper === 'string' && Number.isInteger(d.task) && d.task! >= 0 && typeof d.secondsLeft === 'number' && d.secondsLeft >= 0;
+}
+
+/** A malformed open paper is dropped: the finished papers can still be resumed. */
+function withValidOpen(session: MockSession): MockSession {
+  if (session.open === undefined || isOpenPaper(session.open)) return session;
+  const { open: _dropped, ...rest } = session;
+  return rest;
+}
+
 function isLast(data: unknown): data is MockLast {
   const d = data as Partial<MockLast> | null | undefined;
   return !!d && typeof d.passed === 'boolean' && typeof d.date === 'string' && Array.isArray(d.groups);
@@ -59,7 +83,7 @@ export async function readMockOverview(store: ProgressStore, target: MockTarget,
   for (const level of levels) {
     const last = rows.find((r) => r.itemId === lastId(target, level))?.data;
     const session = rows.find((r) => r.itemId === sessionId(target, level))?.data;
-    out[level] = { ...(isLast(last) ? { last } : {}), ...(isSession(session) ? { session } : {}) };
+    out[level] = { ...(isLast(last) ? { last } : {}), ...(isSession(session) ? { session: withValidOpen(session) } : {}) };
   }
   return out;
 }
@@ -99,6 +123,11 @@ export async function saveMockLast(store: ProgressStore, target: MockTarget, lev
 /** How many seconds are left of a paper (never goes below 0). */
 export function secondsLeft(startedAt: number, minutes: number, now: number): number {
   return Math.max(0, Math.ceil((startedAt + minutes * 60_000 - now) / 1000));
+}
+
+/** The start time that makes a resumed paper's clock show `left` seconds at `now` (capped at the paper's time). */
+export function resumedStart(minutes: number, left: number, now: number): number {
+  return now - (minutes * 60 - Math.min(Math.max(0, left), minutes * 60)) * 1000;
 }
 
 /** m:ss. */

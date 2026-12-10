@@ -160,7 +160,7 @@ const hu: typeof en = {
     continue: 'Tovább',
     timeUp: 'Lejárt az idő. A megválaszolatlan kérdések 0 pontot érnek.',
     leaveTitle: 'Kilépés a vizsgából',
-    leaveBody: 'A befejezett vizsgarészek el vannak mentve. A folyamatban lévő vizsgarész újraindul, amikor folytatod.',
+    leaveBody: 'A válaszaid mentve vannak. Folytatáskor ennél a feladatnál kezdesz, a megmaradt idővel.',
     leave: 'Kilépés',
     keepGoing: 'Folytatom',
     passed: 'Sikeres',
