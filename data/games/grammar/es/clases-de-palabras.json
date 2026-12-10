@@ -260,19 +260,22 @@
     {
       "word": "mía",
       "gloss": {
-        "en": "mine (feminine)"
+        "en": "mine (feminine)",
+        "hu": "enyém (nőnemű)"
       }
     },
     {
       "word": "mío",
       "gloss": {
-        "en": "mine (masculine)"
+        "en": "mine (masculine)",
+        "hu": "enyém (hímnemű)"
       }
     },
     {
       "word": "poco",
       "gloss": {
-        "en": "little, a little"
+        "en": "little, a little",
+        "hu": "kevés, egy kicsi"
       }
     },
     {
@@ -289,16 +292,16 @@
         "es": "de manera rápida (adverbio)"
       }
     },
-    { "word": "él", "gloss": { "en": "he" } },
-    { "word": "ella", "gloss": { "en": "she" } },
-    { "word": "en", "gloss": { "en": "in, on, at" } },
-    { "word": "de", "gloss": { "en": "of, from" } },
-    { "word": "a", "gloss": { "en": "to, at" } },
-    { "word": "con", "gloss": { "en": "with" } },
-    { "word": "y", "gloss": { "en": "and" } },
-    { "word": "pero", "gloss": { "en": "but" } },
-    { "word": "o", "gloss": { "en": "or" } },
-    { "word": "porque", "gloss": { "en": "because" } }
+    { "word": "él", "gloss": { "en": "he", "hu": "ő (férfi)" } },
+    { "word": "ella", "gloss": { "en": "she", "hu": "ő (nő)" } },
+    { "word": "en", "gloss": { "en": "in, on, at", "hu": "-ban/-ben, -on/-en/-ön, -nál/-nél" } },
+    { "word": "de", "gloss": { "en": "of, from", "hu": "-nak/-nek, -ból/-ből, -tól/-től" } },
+    { "word": "a", "gloss": { "en": "to, at", "hu": "-ra/-re, -nál/-nél, -hoz/-hez/-höz" } },
+    { "word": "con", "gloss": { "en": "with", "hu": "-val/-vel" } },
+    { "word": "y", "gloss": { "en": "and", "hu": "és" } },
+    { "word": "pero", "gloss": { "en": "but", "hu": "de" } },
+    { "word": "o", "gloss": { "en": "or", "hu": "vagy" } },
+    { "word": "porque", "gloss": { "en": "because", "hu": "mert" } }
   ],
   "items": [
     {
