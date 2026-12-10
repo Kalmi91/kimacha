@@ -79,7 +79,7 @@ export function mockTaskTexts(task: MockTask): string[] {
     case 'listen_match':
       return [];
     case 'form_fill':
-      return [task.context, ...task.fields.map((f) => f.label)];
+      return [task.context, ...(task.message ? [task.message] : []), ...task.fields.map((f) => f.label)];
     case 'short_message':
       return [task.prompt];
     // The authored kinds (B1-C1): the visible text only, the recordings are not shown.

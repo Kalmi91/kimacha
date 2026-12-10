@@ -1,14 +1,17 @@
 // The practice exam's authored texts in the target language, as on a real paper.
 // The task instructions are short, level-faithful sentences; the writing tasks were carried over from the hand-written
 // writing part of the old (4afeb8c^) data/exams/mock/{es/a1,es/a2}.json that follows the official structure
-// (the keywords of the content points are unchanged); the English writing tasks are new, written for the two levels
+// (the keywords of the content points are unchanged), except the Spanish A1 form, which since row 490 is a made-up person's
+// form filled in from their message; the English writing tasks are new, written for the two levels
 // of Kimacha's English exam research. The reading
 // and listening content does not come from here: lib/exam/mock/build.ts builds it from the level's words.
 
-import { DEFAULT_PLAYS, TASK_WORD, type MockFormFillTask, type MockShortMessageTask, type MockTarget } from './types';
+import { ES_A1_APPLICANTS, ES_A1_FORM_FIELD_IDS, type A1Applicant, type A1FormFieldId } from '@/data/exams/mock/es-a1-writing-applicants';
+import { DEFAULT_PLAYS, TASK_WORD, type MockFormField, type MockFormFillTask, type MockShortMessageTask, type MockTarget } from './types';
 
 export type MockInstructionKind =
   | 'read_mc'
+  | 'read_story'
   | 'match'
   | 'true_false'
   | 'gap_mc'
@@ -16,6 +19,7 @@ export type MockInstructionKind =
   | 'listen_mc'
   | 'listen_mc_q'
   | 'listen_match'
+  | 'listen_place'
   | 'listen_dialogue'
   | 'listen_fill'
   | 'dictation';
@@ -24,6 +28,7 @@ export type MockInstructionKind =
 const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
   es: {
     read_mc: 'Lea los textos y marque la opción correcta.',
+    read_story: 'Lea el texto y conteste a las preguntas. Marque la opción correcta.',
     match: 'Lea las frases y relacione cada una con su significado. Hay más significados que frases.',
     true_false: 'Lea el texto y marque si las frases son verdaderas (✓) o falsas (✗).',
     gap_mc: 'Complete las frases. Elija la opción correcta para cada hueco.',
@@ -31,12 +36,15 @@ const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
     listen_mc: 'Va a escuchar unas frases. Se escuchan {times}. Marque la opción correcta.',
     listen_mc_q: 'Va a escuchar un texto corto. Se escucha {times}. Conteste a las preguntas.',
     listen_match: 'Va a escuchar unas frases. Relacione cada una con su significado. Hay más significados que frases.',
+    listen_place:
+      'Va a escuchar a unas personas. Cada persona se escucha {times}. ¿Dónde está cada una? Relacione a cada persona con un lugar. Hay más lugares que personas.',
     listen_dialogue: 'Va a escuchar una conversación. Se escucha {times}. Conteste a las preguntas.',
     listen_fill: 'Va a escuchar unas frases. Se escuchan {times}. Escriba la palabra que falta.',
     dictation: 'Va a escuchar un texto. Se escucha {times}. Escríbalo tal como lo oye.',
   },
   en: {
     read_mc: 'Read the texts and choose the correct option.',
+    read_story: 'Read the text and answer the questions. Choose the correct option.',
     match: 'Read the sentences and match each one with its meaning. There are more meanings than sentences.',
     true_false: 'Read the text. Are the sentences right (✓) or wrong (✗)?',
     gap_mc: 'Complete the sentences. Choose the correct word for each gap.',
@@ -44,6 +52,7 @@ const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
     listen_mc: 'You will hear some sentences. You hear them {times}. Choose the correct option.',
     listen_mc_q: 'You will hear a short text. You hear it {times}. Answer the questions.',
     listen_match: 'You will hear some sentences. Match each one with its meaning. There are more meanings than sentences.',
+    listen_place: 'You will hear some people. You hear each person {times}. Where is each one? Match each person with a place. There are more places than people.',
     listen_dialogue: 'You will hear a conversation. You hear it {times}. Answer the questions.',
     listen_fill: 'You will hear some sentences. You hear them {times}. Write the missing word.',
     dictation: 'You will hear a text. You hear it {times}. Write it down exactly as you hear it.',
@@ -51,6 +60,7 @@ const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
   // hu: the A1 / A2 papers of the Hungarian exam are speaking only (nothing is generated), so these are not shown today; they keep the table complete.
   hu: {
     read_mc: 'Olvassa el a szövegeket, és válassza ki a helyes választ.',
+    read_story: 'Olvassa el a szöveget, és válaszoljon a kérdésekre. Válassza ki a helyes választ.',
     match: 'Olvassa el a mondatokat, és párosítsa mindegyiket a jelentésével. Több jelentés van, mint mondat.',
     true_false: 'Olvassa el a szöveget. Igazak (✓) vagy hamisak (✗) a mondatok?',
     gap_mc: 'Egészítse ki a mondatokat. Minden hiányzó szóhoz válassza ki a helyes lehetőséget.',
@@ -58,6 +68,7 @@ const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
     listen_mc: 'Néhány mondatot fog hallani. Ezeket {times} hallja. Válassza ki a helyes választ.',
     listen_mc_q: 'Egy rövid szöveget fog hallani. Ezt {times} hallja. Válaszoljon a kérdésekre.',
     listen_match: 'Néhány mondatot fog hallani. Párosítsa mindegyiket a jelentésével. Több jelentés van, mint mondat.',
+    listen_place: 'Néhány embert fog hallani. Mindenkit {times} hall. Hol van mindegyikük? Párosítson mindenkit egy hellyel. Több hely van, mint ember.',
     listen_dialogue: 'Egy beszélgetést fog hallani. Ezt {times} hallja. Válaszoljon a kérdésekre.',
     listen_fill: 'Néhány mondatot fog hallani. Ezeket {times} hallja. Írja be a hiányzó szót.',
     dictation: 'Egy szöveget fog hallani. Ezt {times} hallja. Írja le pontosan úgy, ahogy hallja.',
@@ -65,6 +76,7 @@ const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
   // de: the A1 / A2 papers of the German exam are speaking only (nothing is generated), so these are not shown today; they keep the table complete.
   de: {
     read_mc: 'Lesen Sie die Texte und wählen Sie die richtige Lösung.',
+    read_story: 'Lesen Sie den Text und beantworten Sie die Fragen. Wählen Sie die richtige Lösung.',
     match: 'Lesen Sie die Sätze und ordnen Sie jedem Satz die passende Bedeutung zu. Es gibt mehr Bedeutungen als Sätze.',
     true_false: 'Lesen Sie den Text. Sind die Sätze richtig (✓) oder falsch (✗)?',
     gap_mc: 'Ergänzen Sie die Sätze. Wählen Sie für jede Lücke die richtige Lösung.',
@@ -72,6 +84,7 @@ const INSTRUCTIONS: Record<MockTarget, Record<MockInstructionKind, string>> = {
     listen_mc: 'Sie hören einige Sätze. Sie hören jeden Satz {times}. Wählen Sie die richtige Lösung.',
     listen_mc_q: 'Sie hören einen kurzen Text. Sie hören ihn {times}. Beantworten Sie die Fragen.',
     listen_match: 'Sie hören einige Sätze. Ordnen Sie jedem Satz die passende Bedeutung zu. Es gibt mehr Bedeutungen als Sätze.',
+    listen_place: 'Sie hören einige Personen. Sie hören jede Person {times}. Wo ist jede Person? Ordnen Sie jeder Person einen Ort zu. Es gibt mehr Orte als Personen.',
     listen_dialogue: 'Sie hören ein Gespräch. Sie hören es {times}. Beantworten Sie die Fragen.',
     listen_fill: 'Sie hören einige Sätze. Sie hören jeden Satz {times}. Schreiben Sie das fehlende Wort.',
     dictation: 'Sie hören einen Text. Sie hören ihn {times}. Schreiben Sie ihn genau so auf, wie Sie ihn hören.',
@@ -93,23 +106,34 @@ export function mockInstruction(target: MockTarget, kind: MockInstructionKind, t
 
 type WritingTask = Omit<MockFormFillTask, 'id' | 'skill'> | Omit<MockShortMessageTask, 'id' | 'skill'>;
 
-/** The tasks of the writing paper (key: `<direction>:<level>`). */
+const ES_A1_FORM_LABELS: Record<A1FormFieldId, Pick<MockFormField, 'label' | 'type'>> = {
+  nombre: { label: 'Nombre y apellido', type: 'text' },
+  edad: { label: 'Edad', type: 'number' },
+  profesion: { label: 'Profesión', type: 'text' },
+  ciudad: { label: 'Ciudad donde vive', type: 'text' },
+  dia: { label: 'Día de la clase', type: 'text' },
+  horario: { label: 'Horario (mañana, tarde o noche)', type: 'text' },
+  idioma: { label: 'Idioma que quiere estudiar', type: 'text' },
+};
+
+/**
+ * Writing task 1 of the Spanish A1 paper (row 490): a made-up person's message and that person's enrolment form. The learner
+ * fills it in from the message (reading and spelling), not with their own data; only the value of the message scores.
+ */
+export function esA1ApplicationForm(person: A1Applicant): Omit<MockFormFillTask, 'id' | 'skill'> {
+  return {
+    kind: 'form_fill',
+    instruction: 'TAREA 1. Lea el mensaje y complete la ficha.',
+    context: 'Usted trabaja en una escuela de idiomas en línea. Esta persona quiere tomar clases. Complete su ficha de inscripción con los datos del mensaje.',
+    message: person.message,
+    fields: ES_A1_FORM_FIELD_IDS.map((id) => ({ id, ...ES_A1_FORM_LABELS[id], answers: person.answers[id] })),
+  };
+}
+
+/** The tasks of the writing paper (key: `<direction>:<level>`). The Spanish A1 form is shown with the first person here; the builder picks the person by the seed. */
 export const MOCK_WRITING: Record<string, WritingTask[]> = {
   'es:A1': [
-    {
-      kind: 'form_fill',
-      instruction: 'TAREA 1. Complete el formulario con sus datos.',
-      context: 'Usted quiere apuntarse a un curso de español en una escuela de la Ciudad de México. Complete la ficha de inscripción.',
-      fields: [
-        { id: 'nombre', label: 'Nombre y apellidos', type: 'text', check: 'fullname' },
-        { id: 'edad', label: 'Edad', type: 'number', check: 'age' },
-        { id: 'nacionalidad', label: 'Nacionalidad', type: 'text', check: 'word' },
-        { id: 'direccion', label: 'Dirección (calle y número)', type: 'text', check: 'address' },
-        { id: 'telefono', label: 'Teléfono', type: 'number', check: 'phone' },
-        { id: 'correo', label: 'Correo electrónico', type: 'text', check: 'email' },
-        { id: 'nivel', label: '¿Qué nivel estudia? (A1, A2...)', type: 'text', check: 'level' },
-      ],
-    },
+    esA1ApplicationForm(ES_A1_APPLICANTS[0]),
     {
       kind: 'short_message',
       instruction: 'TAREA 2. Escriba un texto de 30 a 40 palabras.',

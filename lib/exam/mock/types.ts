@@ -49,7 +49,7 @@ export interface MockMatchTask extends MockTaskBase, MockPlays {
   /** The source-language meanings (one more than the number of prompts). */
   options: { id: string; text: string }[];
   answer: Record<string, string>;
-  /** The options are target-language texts too (the authored A1 reading match), so the glossary covers them. */
+  /** The options are target-language texts too: the authored A1 reading match (the glossary covers them) and the A1 listening places (A1 words, no glossary on a listening task). */
   optionsInTarget?: boolean;
 }
 
@@ -110,11 +110,15 @@ export interface MockFormField {
   label: string;
   type: 'text' | 'number';
   check?: MockFormCheck;
+  /** The values the task's message gives (the first is shown in the review): with them only these score, `check` is not used. */
+  answers?: string[];
 }
 
 export interface MockFormFillTask extends MockTaskBase {
   kind: 'form_fill';
   context: string;
+  /** A made-up person's message (Spanish A1, row 490): the fields are filled in from it, not with the learner's own data. */
+  message?: string;
   fields: MockFormField[];
 }
 

@@ -101,7 +101,8 @@ const NO_EXTRA = { readGapType: 0, listenFill: 0, dictationSentences: 0 } as con
 const ES_COUNTS: Record<WordLevel, MockCounts> = {
   A1: {
     maxWords: 8,
-    readPassages: 3,
+    // A1: the questions of the one reading story (row 487), not a number of texts.
+    readPassages: 5,
     readMatch: 5,
     readTrueFalse: 4,
     readTextSentences: 3,

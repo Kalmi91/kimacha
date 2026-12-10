@@ -11,12 +11,13 @@
 //
 // Pure module: no database, no loaded corpus, the caller supplies the data.
 
-import { ES_A1_READING_SIGNS, ES_A1_READING_TEXTS, ES_A1_TRUE_FALSE_TEXTS } from '@/data/exams/mock/es-a1-reading-texts';
-import { ES_A1_LISTENING_DIALOGUES, ES_A1_LISTENING_TEXTS, type A1ListeningText } from '@/data/exams/mock/es-a1-listening-texts';
+import { ES_A1_READING_SIGNS, ES_A1_READING_STORIES, ES_A1_TRUE_FALSE_TEXTS } from '@/data/exams/mock/es-a1-reading-texts';
+import { ES_A1_LISTENING_DIALOGUES, ES_A1_LISTENING_PLACES, ES_A1_LISTENING_TEXTS, type A1ListeningText } from '@/data/exams/mock/es-a1-listening-texts';
+import { ES_A1_APPLICANTS } from '@/data/exams/mock/es-a1-writing-applicants';
 import type { PcicItem } from '@/data/pcic';
 import { wordIn } from '@/lib/pcicItemText';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
-import { mockInstruction, MOCK_WRITING, type MockInstructionKind } from './author';
+import { esA1ApplicationForm, mockInstruction, MOCK_WRITING, type MockInstructionKind } from './author';
 import { authoredFormCount, authoredTasks } from './authored';
 import { getMockBlueprint } from './blueprint';
 import {
@@ -30,6 +31,7 @@ import {
   type MockListenTask,
   type MockMatchTask,
   type MockPaper,
+  type MockPassageMcTask,
   type MockReadMcTask,
   type MockSkill,
   type MockTarget,
@@ -240,11 +242,13 @@ export function buildMockExam(input: MockBuildInput): MockExam {
     return passages.length ? draft('reading', 'read_mc', { kind: 'read_mc', passages }) : null;
   };
 
-  // The authored A1 reading (es): texts of several sentences with a Spanish comprehension question, not a translation.
-  const authoredReadMc = (): Draft => {
-    const picked = shuffleArray(ES_A1_READING_TEXTS, rank('a1text')).slice(0, c.readPassages);
-    const passages: MockReadMcTask['passages'] = picked.map((p) => ({ text: p.text, question: p.question, ...choice(p.correct, p.wrong, `a1o:${p.id}`) }));
-    return draft('reading', 'read_mc', { kind: 'read_mc', passages });
+  // The authored A1 reading task 1 (es, row 487): ONE longer story, its Spanish questions in the order of the text.
+  const authoredReadStory = (): Draft => {
+    const story = shuffleArray(ES_A1_READING_STORIES, rank('a1story'))[0];
+    const questions: MockPassageMcTask['questions'] = story.questions
+      .slice(0, c.readPassages)
+      .map((q, i) => ({ stem: q.question, ...choice(q.correct, q.wrong, `a1so:${story.id}:${i}`) }));
+    return draft('reading', 'read_story', { kind: 'passage_mc', title: story.title, text: story.text, questions });
   };
 
   // The authored A1 match: Spanish signs matched to the Spanish sentence that says what they mean (one meaning too many).
@@ -283,6 +287,30 @@ export function buildMockExam(input: MockBuildInput): MockExam {
       answer,
     };
     return draft(kind === 'match' ? 'reading' : 'listening', kind, body);
+  };
+
+  // The authored A1 listening task 2 (es): people say something in a place without naming it, the options are Spanish places (one too many).
+  const authoredListenPlaces = (): Draft => {
+    const picked = shuffleArray(ES_A1_LISTENING_PLACES, rank('a1place')).slice(0, c.listenMatch + 1);
+    const heard = picked.slice(0, c.listenMatch);
+    const texts = shuffleArray(picked.map((x) => x.place), rank('a1place:order'));
+    const options = texts.map((text, i) => ({ id: String.fromCharCode(97 + i), text }));
+    const answer: Record<string, string> = {};
+    const prompts = heard.map((x, i) => {
+      const pid = `p${i + 1}`;
+      answer[pid] = options.find((o) => o.text === x.place)!.id;
+      return { id: pid, text: '' };
+    });
+    const body: Omit<MockMatchTask, 'id' | 'instruction' | 'skill'> = {
+      kind: 'listen_match',
+      audio: heard.map((x) => x.line),
+      plays: DEFAULT_PLAYS,
+      prompts,
+      options,
+      answer,
+      optionsInTarget: true,
+    };
+    return draft('listening', 'listen_place', body);
   };
 
   // A three-line text and statements (a true one is the translation of a sentence from the text, a false one of another).
@@ -364,8 +392,10 @@ export function buildMockExam(input: MockBuildInput): MockExam {
     return draft('listening', 'dictation', { kind: 'dictation', audio: picked.map((s) => s.target), plays, text: picked.map((s) => s.target).join(' ') });
   };
 
-  // --- Writing: the authored tasks (with instruction and content points); the number comes from the assembly.
-  const writing: Draft[] = (MOCK_WRITING[`${target}:${level}`] ?? []).map((w) => ({
+  // --- Writing: the authored tasks (with instruction and content points); the number comes from the assembly. The Spanish A1
+  // form belongs to a made-up person (row 490): the seed picks the person.
+  const applicant = shuffleArray(ES_A1_APPLICANTS, rank('a1form'))[0];
+  const writing: Draft[] = (MOCK_WRITING[`${target}:${level}`] ?? []).map((spec) => (target === 'es' && level === 'A1' && spec.kind === 'form_fill' ? esA1ApplicationForm(applicant) : spec)).map((w) => ({
     skill: 'writing' as const,
     instruction: null,
     task: { ...w, id: '', skill: 'writing', instruction: w.instruction.replace(TASK_PREFIX, '') } as MockTask,
@@ -374,10 +404,10 @@ export function buildMockExam(input: MockBuildInput): MockExam {
   const drafts: Record<MockSkill, (Draft | null)[]> = { reading: [], writing, listening: [], speaking: [], use: [] };
   if (bp.plan === 'es-official') {
     const a1 = level === 'A1';
-    drafts.reading = [a1 ? authoredReadMc() : readMc(), a1 ? authoredMatch() : matchDraft('match', c.readMatch, 'rm'), a1 ? authoredTrueFalse() : trueFalse(), gapMc()];
+    drafts.reading = [a1 ? authoredReadStory() : readMc(), a1 ? authoredMatch() : matchDraft('match', c.readMatch, 'rm'), a1 ? authoredTrueFalse() : trueFalse(), gapMc()];
     drafts.listening = [
       a1 ? authoredListenMc() : listenDraft('listen_mc', c.listenMc, 'lm', DEFAULT_PLAYS),
-      matchDraft('listen_match', c.listenMatch, 'lx'),
+      a1 ? authoredListenPlaces() : matchDraft('listen_match', c.listenMatch, 'lx'),
       a1 ? authoredListenDialogue() : listenDraft('listen_dialogue', c.listenDialogue, 'ld', DEFAULT_PLAYS),
     ];
   } else if (bp.plan === 'en-a1') {
