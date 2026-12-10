@@ -1,7 +1,7 @@
 // The web gate's guest mode: a first visit sees the how-to video, a later one meets the welcome screen, the save offer comes after
 // five graded cards, and a guest who signs in keeps the cards. Mock pattern: lib/cloud/__tests__/sync.test.ts.
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import CloudGate from '@/components/cloud/CloudGate';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
@@ -457,5 +457,29 @@ describe('CloudGate: the remembered language', () => {
     setLanguage('es');
     expect(store.map.get(UI_LANG_KEY)).toBe('es');
     expect(rememberedLanguage()).toBe('es');
+  });
+});
+
+describe('CloudGate: the note buttons on a wide screen', () => {
+  // Kálmán's report (2026-12-10, web on a desktop): the "declined" note's OK button sat at the left edge, the text in the middle.
+  // A stretched button with a max width starts at the left edge once the screen is wider than the cap.
+  it('the capped-width OK button of the declined note is centred, not stretched from the left edge', async () => {
+    memoryStorage();
+    gate();
+    await flush();
+    fireEvent.press(screen.getByTestId('howto-skip'));
+    await gradeCards(GUEST_OFFER_AFTER);
+    fireEvent.press(screen.getByTestId('cloud-ask-no'));
+
+    let node: ReturnType<typeof screen.getByTestId> | null = screen.getByTestId('cloud-declined-ok');
+    let capped: { alignSelf?: string; maxWidth?: unknown } | null = null;
+    while (node && !capped) {
+      const style = StyleSheet.flatten(node.props.style) as { alignSelf?: string; maxWidth?: unknown } | undefined;
+      if (style?.maxWidth !== undefined) capped = style;
+      node = node.parent;
+    }
+    expect(capped).not.toBeNull();
+    // the notice column centres its children (alignItems: 'center'), so no alignSelf means centred too
+    expect(capped!.alignSelf ?? 'center').toBe('center');
   });
 });

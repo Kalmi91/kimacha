@@ -267,7 +267,8 @@ const styles = StyleSheet.create({
   notice: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
   noticeTitle: { fontSize: fontSize.xl, lineHeight: lineHeight.xl, textAlign: 'center' },
   noticeText: { fontSize: fontSize.md, lineHeight: lineHeight.md, textAlign: 'center' },
-  button: { alignSelf: 'stretch', maxWidth: 360 },
+  // full width on a phone, a centred 360 on a wide screen (a stretched button with a cap starts at the left edge)
+  button: { alignSelf: 'center', width: '100%', maxWidth: 360 },
   classicButton: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xl },
   classicButtonText: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
 });
