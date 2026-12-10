@@ -1,13 +1,15 @@
 // FB754 / FB755 / FB763: one after-answer box for every grammar exercise: the badge INSIDE it, a neutral
-// surface, a coloured border (success solid / danger dashed), never a filled green or danger box.
+// surface, a coloured border (success solid / danger dashed); FB779 (Kálmán 2026-12-09 "Kitöltött mindenhol"): the box is a light tint of the state colour.
 
 import { render, screen, within } from '@testing-library/react-native';
 import { StyleSheet, Text } from 'react-native';
 
-import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import AnswerFeedbackBox, { RESULT_TINT } from '@/components/grammar/AnswerFeedbackBox';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
 import Colors from '@/constants/Colors';
 import { grammarColorsFor } from '@/lib/grammarColors';
+import { contrastRatio } from '@/lib/contrast';
+import { mixColor } from '@/lib/mixColor';
 import type { ThemeKey } from '@/lib/ThemeContext';
 
 let mockTheme = 'light';
@@ -51,7 +53,7 @@ describe.each([
     expect(style.borderStyle).toBe(correct || night ? 'solid' : 'dashed');
     expect(style.backgroundColor).not.toBe(colors.successFill);
     expect(style.backgroundColor).not.toBe(colors.danger);
-    expect(style.backgroundColor).toBe(night ? g.extra?.feedbackPaper : g.paper);
+    expect(style.backgroundColor).toBe(night ? g.extra?.feedbackPaper : mixColor(correct ? (g.extra?.success ?? colors.success) : (g.extra?.danger ?? colors.danger), g.paper, RESULT_TINT));
     // the badge is the first row of the box
     const first = box.children[0];
     expect(typeof first).not.toBe('string');
@@ -116,5 +118,34 @@ describe('AnswerFeedbackBox, retro95 light skin', () => {
     expect(style.borderRightColor).toBe(tone);
     expect(style.borderBottomColor).toBe(tone);
     expect(style.borderLeftColor).toBe(tone);
+  });
+});
+
+// FB779: the result box is a filled box (tint of the state colour under a solid border), in every skin, body text AA.
+describe.each([
+  ['classic', 'light'],
+  ['classic dark', 'dark'],
+  ['brutal', 'brand-light'],
+  ['night frame', 'night-dark'],
+] as const)('AnswerFeedbackBox is a filled box, %s', (_skin, theme) => {
+  beforeEach(() => {
+    mockTheme = theme;
+  });
+
+  it.each([true, false])('correct=%s: tinted fill, solid border, not the plain paper, text readable', (correct) => {
+    render(
+      <AnswerFeedbackBox correct={correct} testID="box" frame>
+        <Text>why</Text>
+      </AnswerFeedbackBox>
+    );
+    const colors = Colors[theme as keyof typeof Colors];
+    const g = grammarColorsFor(theme as ThemeKey);
+    const tone = correct ? (g.extra?.success ?? colors.success) : (g.extra?.danger ?? colors.danger);
+    const style = StyleSheet.flatten(screen.getByTestId('box').props.style);
+    expect(style.backgroundColor).not.toBe(g.paper);
+    expect(style.backgroundColor).toBe(mixColor(tone, g.paper, RESULT_TINT));
+    expect(style).toMatchObject({ borderStyle: correct || theme === 'night-dark' ? 'solid' : 'dashed', borderColor: tone });
+    expect(style.borderWidth).toBeGreaterThanOrEqual(2);
+    expect(contrastRatio(g.ink, style.backgroundColor as string)).toBeGreaterThanOrEqual(4.5);
   });
 });
