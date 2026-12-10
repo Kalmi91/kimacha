@@ -13,6 +13,7 @@ import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress, syllabusTopic } from '@
 import { resolvedTensesFromLessons, type ResolvedTense } from '@/lib/knownSentence';
 import { t } from '@/lib/i18n';
 import { pairOf, sourceFor } from '@/lib/languagePair';
+import { recordWordAnswer } from '@/lib/missedWords';
 import { useTheme } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
@@ -208,6 +209,10 @@ export default function ExamScreen() {
   const answered = (correct: boolean) => {
     const all = [...results, { item: exam[index], correct }];
     setResults(all);
+    // A word answer counts toward "My mistakes" (a failed match item does not say which pair was wrong, so only a right one counts).
+    const item = exam[index];
+    const wordIds = item.kind === 'word_type' ? [item.itemId] : item.kind === 'match' && correct ? item.itemIds : [];
+    for (const id of wordIds) void recordWordAnswer(id, correct, pairOf(source?.target ?? 'es'));
     if (index + 1 >= exam.length) finish(all).catch(() => setFinishFailed(all));
     else setIndex(index + 1);
   };

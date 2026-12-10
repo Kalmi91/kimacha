@@ -309,12 +309,12 @@ export function buildMockExam(input: MockBuildInput): MockExam {
 
   const gapMc = (): Draft | null => {
     if (gapMcHosts.length < 2) return null;
-    const gaps: MockGapMcTask['gaps'] = gapMcHosts.map((g) => ({ text: g.text, options: g.options!, correct: g.correct! }));
+    const gaps: MockGapMcTask['gaps'] = gapMcHosts.map((g) => ({ text: g.text, options: g.options!, correct: g.correct!, itemId: g.sentence.itemId }));
     return draft('reading', 'gap_mc', { kind: 'gap_mc', gaps });
   };
 
   const gapType = (): Draft | null =>
-    gapTypeHosts.length >= 2 ? draft('reading', 'gap_type', { kind: 'gap_type', gaps: gapTypeHosts.map((g) => ({ text: g.text, answer: g.word, hint: g.word[0] })) }) : null;
+    gapTypeHosts.length >= 2 ? draft('reading', 'gap_type', { kind: 'gap_type', gaps: gapTypeHosts.map((g) => ({ text: g.text, answer: g.word, hint: g.word[0], itemId: g.sentence.itemId })) }) : null;
 
   // Gap filled after listening: the sentences are read aloud, the gapped text is on screen.
   const listenFill = (plays: number): Draft | null =>
@@ -323,7 +323,7 @@ export function buildMockExam(input: MockBuildInput): MockExam {
           kind: 'gap_type',
           audio: gapListenHosts.map((g) => g.sentence.target),
           plays,
-          gaps: gapListenHosts.map((g) => ({ text: g.text, answer: g.word })),
+          gaps: gapListenHosts.map((g) => ({ text: g.text, answer: g.word, itemId: g.sentence.itemId })),
         })
       : null;
 
