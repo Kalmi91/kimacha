@@ -2396,7 +2396,7 @@
     "en": "reservation / booking",
     "topic": "travel",
     "topicOrder": 17,
-    "sentence_es": "El viernes en la noche tenemos una reserva.",
+    "sentence_es": "El viernes en la noche tenemos una reservación.",
     "sentence_en": "On Friday night we have a booking.",
     "pos": "noun",
     "gender": "f"
@@ -6149,7 +6149,7 @@
     "hint_es": "Es la tienda *más cerca* de mi casa.",
     "topic": "superlatives",
     "topicOrder": 36,
-    "sentence_es": "La farmacia más cerca de aquí está en la plaza.",
+    "sentence_es": "La farmacia más cercana está en la plaza.",
     "sentence_en": "The nearest drugstore is in the square.",
     "pos": "noun",
     "gender": "m"
@@ -7496,7 +7496,7 @@
     "en": "taxi driver",
     "topic": "travel",
     "topicOrder": 55,
-    "sentence_es": "El conductor del taxi conoce la ciudad.",
+    "sentence_es": "El taxista conoce la ciudad.",
     "sentence_en": "The taxi driver knows the city.",
     "pos": "noun",
     "gender": "m"
@@ -8146,7 +8146,7 @@
     "en": "the nearest hotel",
     "topic": "superlatives",
     "topicOrder": 40,
-    "sentence_es": "El hotel más cerca de aquí está a diez minutos.",
+    "sentence_es": "El hotel más cercano está a diez minutos de aquí.",
     "sentence_en": "The nearest hotel is ten minutes from here.",
     "pos": "noun",
     "gender": "m"
