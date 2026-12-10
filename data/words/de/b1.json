@@ -1730,7 +1730,7 @@
     "hu": "gondosság, óvatosság",
     "sentence_de": "Vorsicht! Die Straße ist nass und das Auto kommt schnell.",
     "sentence_es": "¡Cuidado! La calle está mojada y el carro viene rápido.",
-    "sentence_en": "Careful! The street is wet and the car is coming fast.",
+    "sentence_en": "Take care! The street is wet and the car is coming fast.",
     "sentence_hu": "Vigyázz! Vizes az utca, és az autó gyorsan jön.",
     "pos": "noun",
     "src": "o882"
@@ -1758,7 +1758,7 @@
     "hu": "aki",
     "sentence_de": "Wer zuerst kommt, sucht sich den Tisch aus.",
     "sentence_es": "Quien llega primero elige la mesa.",
-    "sentence_en": "Whoever arrives first picks the table.",
+    "sentence_en": "The person who arrives first picks the table.",
     "sentence_hu": "Aki elsőnek ér oda, az választ asztalt.",
     "pos": "pron",
     "src": "o891"
@@ -2836,7 +2836,7 @@
     "hu": "szokás",
     "sentence_de": "In meinem Viertel ist es üblich, alle Nachbarn zu grüßen.",
     "sentence_es": "En mi barrio es costumbre saludar a todos los vecinos.",
-    "sentence_en": "In my neighborhood it is customary to greet all the neighbors.",
+    "sentence_en": "In my neighborhood it is the custom to greet all the neighbors.",
     "sentence_hu": "A környékemen szokás köszönni minden szomszédnak.",
     "pos": "noun",
     "src": "o1263"
@@ -10270,7 +10270,7 @@
     "hu": "képviselő",
     "sentence_de": "Der Abgeordnete meines Viertels schlägt ein neues Gesetz vor.",
     "sentence_es": "El diputado de mi barrio propone una ley nueva.",
-    "sentence_en": "The congressman of my neighborhood proposes a new law.",
+    "sentence_en": "The member of congress for my neighborhood proposes a new law.",
     "sentence_hu": "A negyedem képviselője új törvényt javasol.",
     "pos": "noun",
     "src": "o3041"
@@ -10718,7 +10718,7 @@
     "hu": "villamos energia, áram",
     "sentence_de": "Ohne Strom funktionieren weder das Licht noch der Kühlschrank.",
     "sentence_es": "Sin electricidad no funcionan ni la luz ni el refrigerador.",
-    "sentence_en": "Without electricity neither the light nor the refrigerator works.",
+    "sentence_en": "Without electric power neither the light nor the refrigerator works.",
     "sentence_hu": "Áram nélkül sem a lámpa, sem a hűtő nem működik.",
     "pos": "noun",
     "src": "o3080"
@@ -14064,7 +14064,7 @@
     "hu": "kilátó",
     "sentence_de": "Wir sind lange gestiegen, um den Aussichtspunkt zu erreichen.",
     "sentence_es": "Subimos mucho rato para llegar al mirador.",
-    "sentence_en": "We climbed for a long time to reach the viewpoint.",
+    "sentence_en": "We climbed for a long time to reach the lookout point.",
     "sentence_hu": "Sokáig másztunk, hogy elérjük a kilátót.",
     "pos": "noun",
     "src": "o3586"
@@ -20910,7 +20910,7 @@
     "hu": "web, világháló",
     "sentence_de": "Ich habe die Webseite der Bank besucht, um mein Konto zu sehen.",
     "sentence_es": "Visité la web del banco para ver mi cuenta.",
-    "sentence_en": "I visited the bank's website to see my account.",
+    "sentence_en": "I visited the bank's web page to see my account.",
     "sentence_hu": "Meglátogattam a bank weboldalát, hogy megnézzem a számlámat.",
     "pos": "noun",
     "src": "o4673"
@@ -22240,7 +22240,7 @@
     "hu": "áram / villamos energia",
     "sentence_de": "Der Strom erreicht alle Häuser.",
     "sentence_es": "La electricidad llega a todas las casas.",
-    "sentence_en": "Electricity reaches every house.",
+    "sentence_en": "Electric power reaches every house.",
     "sentence_hu": "Az áram minden házba eljut.",
     "pos": "noun",
     "src": "h22271"
