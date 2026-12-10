@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { View, Pressable, ScrollView, KeyboardAvoidingView, Platform, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, themedInkEdgeStyle, ProgressBar, ActionButton } from '@/components/grammar/Themed';
+import { TitleText, ProgressBar, ActionButton } from '@/components/grammar/Themed';
 import { dismissKeyboardOnTap, keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 import { speak } from '@/lib/speech';
@@ -13,16 +13,14 @@ import { t } from '@/lib/i18n';
 import { speechLang } from '@/lib/languages';
 import { DAILY_XP_GOAL } from '@/lib/dailyXp';
 import { suggestedGrade } from '@/lib/pcicMatch';
-import { articleOptionsFor, articlePickerApplies, articleRowAppliesForPos, type ArticlePick } from '@/lib/articlePicker';
 import { LEARNING_STEPS } from '@/lib/sm2';
 import { PCIC_NEW_BONUS_STEP, PCIC_NEW_BONUS_STEPS, countFinishedToday, dayProgressPercent, finishedInBatch } from '@/lib/pcicSession';
-import { posOf } from '@/lib/pcicPos';
 import ScreenFeedback from '@/lib/screenFeedback';
-import SpeakButton from '@/components/SpeakButton';
+import { ArticleRow, PosChip, PromptWord, cardPos } from '@/components/learn/AnswerPrompt';
 import BadgeRow from '@/components/learn/BadgeRow';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote'; import HuAnswerHint from '@/components/learn/HuAnswerHint';
-import { SkinBackdrop, SkinHeader, SkinSpeakLabel, SkinWord } from '@/components/skins/Slots';
+import { SkinBackdrop, SkinHeader } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction'; import WebSoundHint from '@/components/learn/WebSoundHint';
 import BeginnerCard from '@/components/learn/BeginnerCard'; import LearnMatchWindow from '@/components/learn/LearnMatchWindow'; import RecallCard from '@/components/learn/RecallCard';
 import { introSides } from '@/lib/learn/introCard';
@@ -37,7 +35,7 @@ import LevelPickerSheet from '@/components/LevelPickerSheet';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import { infoButtonVisible, questionSentenceOf } from '@/lib/infoGate';
 import { noteLessonFor } from '@/lib/grammar/noteLesson';
-import FitText from '@/components/FitText'; import DoneBadge from '@/components/DoneBadge';
+import DoneBadge from '@/components/DoneBadge';
 import type { usePcicSession } from '@/lib/learn/usePcicSession';
 import { styles } from './pcicStyles';
 import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
@@ -380,13 +378,8 @@ export default function PcicCardView({
         ? s.pcic.learningStep(current.step + 1, LEARNING_STEPS)
         : undefined;
 
-  // Part-of-speech chip under the word, from the Spanish form (lib/pcicPos.ts).
-  // posOf runs only for es as the target language (the
-  // rule/corpus is built on Spanish word forms, it makes no sense for English as the target).
-  // English and Hungarian decks carry the part of speech on the card itself (FB660); a sentence never gets a chip.
-  const pos = target === 'es' ? posOf(currentItem) : (target === 'en' || target === 'hu') && currentItem.kind !== 'sentence' && currentItem.pos ? { pos: currentItem.pos } : null;
-  // German decks carry the part of speech on the card itself: only a noun (or an unknown) gets the der / die / das row.
-  const rowPos = target === 'de' ? (currentItem.pos ? { pos: currentItem.pos } : null) : pos;
+  // Part-of-speech chip under the word, shared with every typed word screen (components/learn/AnswerPrompt.tsx).
+  const pos = cardPos(currentItem, target);
   // FB622/FB623: an (i) whose note has the answer waits for Check; FB621/FB634: a hint-less card shows its prompt-language sentence.
   const hasNote = (!!currentItem.note || !!currentItem.image) && infoButtonVisible(`${currentItem.note ?? ''} ${noteLessonFor(currentItem.noteLesson, target, sourceLang)?.title ?? ''}`, answerText, !!grade);
   const questionSentence = grade ? undefined : questionSentenceOf(currentItem, sourceLang, answerText);
@@ -438,21 +431,7 @@ export default function PcicCardView({
         >
           {/* the 🔊 next to the word speaks the English again (added afterwards),
               with the same call as the read-aloud on opening a card. */}
-          <View ref={promptRef} collapsable={false} style={styles.wordRow}>
-            {/* a long word / sentence ("reason (justification)", "they are
-                going to arrive") with a font size that depends on its length and a shrinking width;
-                without this the native row extended beyond the card and its left edge was clipped. */}
-            <SkinWord word={promptSource ?? ''} lang={sourceLang}>
-              <FitText variant="word" base={32} maxLines={compactTyping ? 2 : 3} reserve={150} style={[styles.frontText, { color: colors.text }]}>
-                {promptSource ?? ''}
-              </FitText>
-            </SkinWord>
-            {/* the senior theme puts a text label under the 🔊 (SkinSpeakLabel). */}
-            <View style={{ alignItems: 'center' }}>
-              <SpeakButton onPress={() => speak(promptSource ?? '', speechLang(sourceLang))} style={styles.speakBtn} iconStyle={styles.speakIcon} />
-              <SkinSpeakLabel />
-            </View>
-          </View>
+          <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
           <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
           {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
           {/* a short sentence under the word when the question has several
@@ -475,13 +454,7 @@ export default function PcicCardView({
               while typing and after reveal, so that the item can be told apart even with an English
               prompt that repeats three times. */}
           <View style={styles.sectionRow}>
-            {pos && (
-              <View testID="learn-pos" style={[styles.posChip, { backgroundColor: colors.background }, themedInkEdgeStyle(g)]}>
-                <Text style={[styles.posChipText, { color: colors.tabIconDefault }]}>
-                  {pos.gender ? `${s.pos[pos.pos]} · ${pos.gender}` : s.pos[pos.pos]}
-                </Text>
-              </View>
-            )}
+            {pos && <PosChip pos={pos} />}
             <Text style={[styles.sectionText, { color: colors.tabIconDefault }]}>{currentItem.section}</Text>
             {/* (i) only on a card with an explanation; tapping toggles the
                 card's `note` below the chip row (it does not cover the Check bar or the 💬). */}
@@ -507,51 +480,7 @@ export default function PcicCardView({
           <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />
           {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
 
-          {/* article button row from the Learn tab, ⊘ is the default.
-              Addition: on PCIC the chip already shows when it is not a noun, so the
-              row appears only for noun/unknown part of speech (lib/articlePicker.ts).
-              It appears for the languages with an article set (es, de). */}
-          {articleOptionsFor(target).length > 0 &&
-            articlePickerApplies(target, currentItem.kind !== 'sentence', answerText) &&
-            articleRowAppliesForPos(rowPos) && (
-            <View style={styles.articleRow}>
-              {([...articleOptionsFor(target), ''] as ArticlePick[]).map((opt) => {
-                const active = articlePick === opt;
-                if (g.brutal) {
-                  return (
-                    <BrutalBox
-                      key={opt || 'none'}
-                      fill={active ? 'a' : 'paper'}
-                      offset={2}
-                      disabled={!!grade}
-                      onPress={() => setArticlePick(active ? '' : opt)}
-                      style={grade ? styles.brutalDim : undefined}
-                      boxStyle={styles.brutalArticle}
-                      accessibilityLabel={opt || 'sin artículo'}
-                    >
-                      <Text style={[styles.articleChipText, { color: active ? g.onFill : g.ink, fontWeight: '500' }]}>{opt || '⊘'}</Text>
-                    </BrutalBox>
-                  );
-                }
-                return (
-                  <Pressable
-                    key={opt || 'none'}
-                    disabled={!!grade}
-                    onPress={() => setArticlePick(active ? '' : opt)}
-                    style={[
-                      styles.articleChip,
-                      { backgroundColor: active ? colors.tint : colors.background, opacity: grade ? 0.6 : 1 },
-                    ]}
-                    accessibilityLabel={opt || 'sin artículo'}
-                  >
-                    <Text style={[styles.articleChipText, { color: active ? colors.background : colors.text }]}>
-                      {opt || '⊘'}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          )}
+          <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
 
           {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
 
