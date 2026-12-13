@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 
 import LessonBody from '../grammar/LessonBody';
-import lessonJson from '@/data/games/grammar/es/indefinido-cambios-raiz.json';
+import lessonJson from '@/data/games/grammar/es/indefinido-irregular.json';
 import type { LessonBlock, LessonV2 } from '@/lib/grammar/lessonTypes';
 import { columnColor } from '../grammar/FormTable';
 import Colors from '@/constants/Colors';

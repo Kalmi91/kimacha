@@ -17,6 +17,7 @@ import type { Level } from '@/data/words';
 import { EN_SYLLABUS, EN_UNITS } from './syllabusEn';
 import { withHuTitles, type HuTitles } from './huOverlay';
 import { withOverlayTitles, type OverlaySyllabus } from './overlay';
+import { withTopicAliases } from './topicAlias';
 
 export interface SyllabusTopic {
   id: string;
@@ -82,8 +83,6 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   // --- A2 ---
   'indefinido-regular': 'core-plus',
   'indefinido-irregular': 'core-plus',
-  'indefinido-cambios-raiz': 'core',
-  'indefinido-10-verbos': 'core-plus',
   imperfecto: 'core-plus',
   'indefinido-imperfecto': 'core-plus',
   'haber-impersonal-tiempos': 'core',
@@ -505,7 +504,7 @@ export function doneGrammarTopicProgress(
   const legacy = new Map<string, GrammarTopicProgress>();
   const perKind = new Map<string, Map<GrammarKind, GrammarTopicProgress>>();
 
-  for (const row of rows) {
+  for (const row of withTopicAliases(rows)) {
     if (row.state !== 'done') continue;
     const data = (row.data ?? {}) as { correct?: number; total?: number };
     const progress: GrammarTopicProgress = { state: 'done', correct: data.correct ?? 0, total: data.total ?? 0 };

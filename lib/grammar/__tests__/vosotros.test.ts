@@ -1,7 +1,7 @@
-// User feedback (grammar:indefinido-10-verbos:drill): "get rid of
+// User feedback (grammar:indefinido-irregular:drill): "get rid of
 // vosotros from exercises". Unit fixtures for isVosotrosItem/filterVosotros/
 // filterVosotrosPairs, plus a couple of corpus-anchored checks (the real
-// indefinido-10-verbos lesson, and the two known false-positive words) so a
+// indefinido-irregular lesson, and the two known false-positive words) so a
 // future content edit can't silently reintroduce either failure mode.
 
 import { filterVosotros, filterVosotrosPairs, isVosotrosItem } from '../vosotros';
@@ -139,21 +139,21 @@ describe('filterVosotrosPairs', () => {
 });
 
 // Corpus-anchored: the real lesson this feedback was filed against.
-describe('indefinido-10-verbos (real lesson)', () => {
-  const lesson = lessonFor('es', 'indefinido-10-verbos');
-  if (!lesson) throw new Error('indefinido-10-verbos lesson not found');
+describe('indefinido-irregular (real lesson)', () => {
+  const lesson = lessonFor('es', 'indefinido-irregular');
+  if (!lesson) throw new Error('indefinido-irregular lesson not found');
 
   // the 4 vosotros transform items became ustedes items, nothing is dropped any more.
-  it('has no vosotros transform item left, all 55 are played', () => {
+  it('has no vosotros transform item left, all 34 are played', () => {
     const all = (lesson.items as TransformItem[]).filter((i) => i.kind === 'transform');
-    expect(all).toHaveLength(55);
-    expect(filterVosotros(all)).toHaveLength(55);
+    expect(all).toHaveLength(34);
+    expect(filterVosotros(all)).toHaveLength(34);
   });
 
   it('grammarKindCounts and buildGrammarRound agree on the count', () => {
     const counts = grammarKindCounts(lesson);
-    expect(counts.transform).toBe(55);
+    expect(counts.transform).toBe(34);
     const round = buildGrammarRound(lesson, 1).filter((r) => 'item' in r && r.item.kind === 'transform');
-    expect(round).toHaveLength(55);
+    expect(round).toHaveLength(34);
   });
 });

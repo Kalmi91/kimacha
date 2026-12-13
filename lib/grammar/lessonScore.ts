@@ -4,6 +4,8 @@
 // (written in app/grammar/[topic].tsx's `finish`, one round at a time, every
 // kind) turn into one cumulative lesson percentage.
 
+import { withTopicAliases } from './topicAlias';
+
 /** `null` when nothing has been answered yet, otherwise the rounded percent. */
 export function lessonPercent(answered: number, correct: number): number | null {
   if (answered === 0) return null;
@@ -200,7 +202,8 @@ export function kindProgressFromRows(rows: Row[], topicId: string, kind: ScoredK
  * exercise kinds (empty: unknown lesson). Where the lesson's kind-level rows
  * are missing (earlier data), the old topic-level counter is the fallback.
  */
-export function lessonScoresByTopic(rows: Row[], kindsOf: (topicId: string) => ScoredKind[]): Map<string, number> {
+export function lessonScoresByTopic(rawRows: Row[], kindsOf: (topicId: string) => ScoredKind[]): Map<string, number> {
+  const rows = withTopicAliases(rawRows);
   const topics = new Set<string>();
   for (const row of rows) {
     const m = row.itemId.match(/^(.+?):(choice|article|match|form|why|transform|spot|order|dictation|write|opencloze|fix|bank|noun):(best|run|answered|correct)$/);

@@ -56,40 +56,19 @@ describe('formTenseCue', () => {
 });
 
 describe('the question of a tense form item (FB705)', () => {
-  const lesson = lessonFor('es', 'indefinido-10-verbos') as LessonV2;
-  const item = lesson.items.find((i) => (i as { id: string }).id === 'i10-form-04') as FormItem;
+  const lesson = lessonFor('es', 'indefinido-irregular') as LessonV2;
+  const item = lesson.items.find((i) => (i as { id: string }).id === 'ii-form-09') as FormItem;
   const table = lesson.body.find((b) => b.kind === 'table' && b.id === item.table) as Extract<LessonBlock, { kind: 'table' }>;
 
-  it('i10-form-04 tells which tense and gives the time adverb sentence', () => {
+  it('ii-form-09 tells which tense and gives the time adverb sentence', () => {
     const { question } = formTask(item, table, pickEn);
     expect(question).toContain('Past (finished action)');
-    expect(question).toContain('poder');
-    expect(question).toContain('Ayer, ellos/ellas/ustedes ___ (poder).');
+    expect(question).toContain('decir');
+    expect(question).toContain('Ayer, ellos/ellas/ustedes ___ (decir).');
   });
 
   it('the Spanish wording uses the Spanish everyday name', () => {
     const { question } = formTask(item, table, (l) => l.es ?? l.en);
     expect(question).toContain('Pasado (acción terminada)');
-  });
-});
-
-describe('the ser table and items of indefinido-10-verbos (FB704)', () => {
-  const lesson = lessonFor('es', 'indefinido-10-verbos') as LessonV2;
-
-  it('has the ind10-ser table with the six forms, ir and ser alike', () => {
-    const ser = lesson.body.find((b) => b.kind === 'table' && b.id === 'ind10-ser') as Extract<LessonBlock, { kind: 'table' }>;
-    const ir = lesson.body.find((b) => b.kind === 'table' && b.id === 'ind10-ir') as Extract<LessonBlock, { kind: 'table' }>;
-    expect(ser.rows.map((r) => r[1])).toEqual(['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron']);
-    expect(ser.rows.map((r) => r[1])).toEqual(ir.rows.map((r) => r[1]));
-  });
-
-  it('has as many items as an average verb gets (about 8.5) and the title says 11', () => {
-    const serItems = lesson.items.filter((i) => {
-      const x = i as { id: string };
-      return /^(i10-tr-5[1-5]|i10-06|i10-form-06|i10-why-06|i10-cloze-06)$/.test(x.id);
-    });
-    expect(serItems.length).toBeGreaterThanOrEqual(8);
-    expect(lesson.title.en).toContain('11 most frequent verbs');
-    expect(lesson.title.es).toContain('11 verbos más frecuentes');
   });
 });

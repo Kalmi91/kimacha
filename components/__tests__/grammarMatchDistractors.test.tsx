@@ -67,8 +67,8 @@ describe('match drill extras', () => {
     expect(pickMatchDistractors(own, onlySentences, 'xx', l, r)).toBeNull();
   });
 
-  it('icr-match-01 (es lesson indefinido-cambios-raiz): extras are null or short', () => {
-    const icr = getGrammarTopic('es', 'indefinido-cambios-raiz')!;
+  it('icr-match-01 (es lesson indefinido-irregular): extras are null or short', () => {
+    const icr = getGrammarTopic('es', 'indefinido-irregular')!;
     const it = icr.items.find((i) => i.id === 'icr-match-01') as MatchItem;
     const got = pickMatchDistractors(it, icr, 'es', (p) => p.en, (p) => p.es);
     if (got) {

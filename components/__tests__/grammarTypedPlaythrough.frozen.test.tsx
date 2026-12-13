@@ -131,12 +131,8 @@ async function playKind(lang: string, topic: string, contentLang: string, kind: 
 const DRILL_LESSONS: [string, string, string][] = [
   ['es', 'indefinido-regular', 'en'],
   ['es', 'indefinido-irregular', 'en'],
-  ['es', 'indefinido-cambios-raiz', 'en'],
-  ['es', 'indefinido-10-verbos', 'en'],
   ['es', 'indefinido-regular', 'hu'],
   ['es', 'indefinido-irregular', 'hu'],
-  ['es', 'indefinido-cambios-raiz', 'hu'],
-  ['es', 'indefinido-10-verbos', 'hu'],
   ['en', 'ability_past', 'es'],
   ['hu', 'allapot-van', 'en'],
   ['de', 'artikel-genus', 'en'],

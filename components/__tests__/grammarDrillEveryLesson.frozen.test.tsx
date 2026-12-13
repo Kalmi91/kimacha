@@ -108,8 +108,8 @@ function typeAndCheck(kind: string, item: Item, n: number): string {
 }
 
 describe('GrammarDrill: every lesson of the course, every typed item graded right (frozen)', () => {
-  it('plays the lessons of the grammar course (299 lessons on 2026-12-02)', () => {
-    expect(CASES.length).toBeGreaterThanOrEqual(299);
+  it('plays the lessons of the grammar course (297 lessons on 2026-12-02)', () => {
+    expect(CASES.length).toBeGreaterThanOrEqual(297);
   });
 
   describe.each([false, true])('strict accents %s', (strict) => {

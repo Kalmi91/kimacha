@@ -206,13 +206,13 @@ describe('eitherArticle (PROMPT-POLICY 5)', () => {
   });
 });
 
-// indefinido-10-verbos: according to the lesson's own text, in Mexico the
+// the preterite lessons: according to the lesson's own text, in Mexico the
 // vosotros form is never used and ustedes always replaces it, but the `accept`
 // list of the vosotros items used to accept only the vosotros form;
 // a learner who typed the ustedes form got a correct answer marked red. The
 // GrammarDrill `check()` (components/grammar/GrammarDrill.tsx) checks
 // a transform item in exactly this way: against any of `[item.answer, ...(item.accept ?? [])]`.
-describe('indefinido-10-verbos transform accept lists', () => {
+describe('preterite transform accept lists', () => {
   it('accepts the Mexican ustedes form alongside the taught vosotros form', () => {
     const candidates = ['Mirasteis la película tarde.', 'Vosotros mirasteis la película tarde.', 'Ustedes miraron la película tarde.'];
     expect(candidates.some((c) => strictAnswerMatch('Ustedes miraron la película tarde.', c))).toBe(true);

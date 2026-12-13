@@ -71,9 +71,24 @@
       "kind": "table",
       "id": "indefinido-regular",
       "forms": [
-        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
-        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
-        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" }
+        {
+          "verb": "hablar",
+          "en": "to speak",
+          "hu": "beszélni",
+          "de": "sprechen"
+        },
+        {
+          "verb": "comer",
+          "en": "to eat",
+          "hu": "enni",
+          "de": "essen"
+        },
+        {
+          "verb": "vivir",
+          "en": "to live",
+          "hu": "élni, lakni",
+          "de": "leben, wohnen"
+        }
       ],
       "title": {
         "en": "Preterite, regular verbs",
@@ -98,42 +113,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "hablé",
-          "comí",
-          "viví"
-        ],
-        [
-          "tú",
-          "hablaste",
-          "comiste",
-          "viviste"
-        ],
-        [
-          "él/ella/usted",
-          "habló",
-          "comió",
-          "vivió"
-        ],
-        [
-          "nosotros",
-          "hablamos",
-          "comimos",
-          "vivimos"
-        ],
-        [
-          "vosotros",
-          "hablasteis",
-          "comisteis",
-          "vivisteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "hablaron",
-          "comieron",
-          "vivieron"
-        ]
+        ["yo", "hablé", "comí", "viví"],
+        ["tú", "hablaste", "comiste", "viviste"],
+        ["él/ella/usted", "habló", "comió", "vivió"],
+        ["nosotros", "hablamos", "comimos", "vivimos"],
+        ["vosotros", "hablasteis", "comisteis", "vivisteis"],
+        ["ellos/ellas/ustedes", "hablaron", "comieron", "vivieron"]
       ],
       "enPrompt": [
         ["I spoke", "I ate", "I lived"],
@@ -148,9 +133,24 @@
       "kind": "table",
       "id": "indefinido-regular-2",
       "forms": [
-        { "verb": "trabajar", "en": "to work", "hu": "dolgozni", "de": "arbeiten" },
-        { "verb": "aprender", "en": "to learn", "hu": "tanulni", "de": "lernen" },
-        { "verb": "escribir", "en": "to write", "hu": "írni", "de": "schreiben" }
+        {
+          "verb": "trabajar",
+          "en": "to work",
+          "hu": "dolgozni",
+          "de": "arbeiten"
+        },
+        {
+          "verb": "aprender",
+          "en": "to learn",
+          "hu": "tanulni",
+          "de": "lernen"
+        },
+        {
+          "verb": "escribir",
+          "en": "to write",
+          "hu": "írni",
+          "de": "schreiben"
+        }
       ],
       "title": {
         "en": "More regular verbs, preterite",
@@ -195,7 +195,12 @@
       "kind": "table",
       "id": "ind-reg-salir",
       "forms": [
-        { "verb": "salir", "en": "to go out", "hu": "kimenni, elindulni", "de": "ausgehen" }
+        {
+          "verb": "salir",
+          "en": "to go out",
+          "hu": "kimenni, elindulni",
+          "de": "ausgehen"
+        }
       ],
       "title": {
         "en": "salir (preterite)",
@@ -212,30 +217,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "salí"
-        ],
-        [
-          "tú",
-          "saliste"
-        ],
-        [
-          "él/ella/usted",
-          "salió"
-        ],
-        [
-          "nosotros",
-          "salimos"
-        ],
-        [
-          "vosotros",
-          "salisteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "salieron"
-        ]
+        ["yo", "salí"],
+        ["tú", "saliste"],
+        ["él/ella/usted", "salió"],
+        ["nosotros", "salimos"],
+        ["vosotros", "salisteis"],
+        ["ellos/ellas/ustedes", "salieron"]
       ],
       "enPrompt": [
         ["I left"],
@@ -248,171 +235,14 @@
     },
     {
       "kind": "table",
-      "id": "ind-reg-llegar",
-      "forms": [
-        { "verb": "llegar", "en": "to arrive", "hu": "megérkezni", "de": "ankommen" }
-      ],
-      "title": {
-        "en": "llegar (preterite)",
-        "es": "llegar (perfecto simple)"
-      },
-      "header": [
-        {
-          "en": "Person",
-          "es": "Persona"
-        },
-        {
-          "en": "llegar",
-          "es": "llegar"
-        }
-      ],
-      "rows": [
-        [
-          "yo",
-          "llegué"
-        ],
-        [
-          "tú",
-          "llegaste"
-        ],
-        [
-          "él/ella/usted",
-          "llegó"
-        ],
-        [
-          "nosotros",
-          "llegamos"
-        ],
-        [
-          "vosotros",
-          "llegasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "llegaron"
-        ]
-      ],
-      "enPrompt": [
-        ["I arrived"],
-        ["you arrived"],
-        ["she arrived"],
-        ["we arrived"],
-        ["you all arrived"],
-        ["they arrived"]
-      ],
-      "marks": [
-        [
-          "",
-          "lle[gu]é"
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ]
-      ]
-    },
-    {
-      "kind": "table",
-      "id": "ind-reg-empezar",
-      "forms": [
-        { "verb": "empezar", "en": "to begin", "hu": "elkezdeni", "de": "anfangen" }
-      ],
-      "title": {
-        "en": "empezar (preterite)",
-        "es": "empezar (perfecto simple)"
-      },
-      "header": [
-        {
-          "en": "Person",
-          "es": "Persona"
-        },
-        {
-          "en": "empezar",
-          "es": "empezar"
-        }
-      ],
-      "rows": [
-        [
-          "yo",
-          "empecé"
-        ],
-        [
-          "tú",
-          "empezaste"
-        ],
-        [
-          "él/ella/usted",
-          "empezó"
-        ],
-        [
-          "nosotros",
-          "empezamos"
-        ],
-        [
-          "vosotros",
-          "empezasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "empezaron"
-        ]
-      ],
-      "enPrompt": [
-        ["I started"],
-        ["you started"],
-        ["she started"],
-        ["we started"],
-        ["you all started"],
-        ["they started"]
-      ],
-      "marks": [
-        [
-          "",
-          "empe[c]é"
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ]
-      ]
-    },
-    {
-      "kind": "table",
       "id": "ind-reg-cenar",
       "forms": [
-        { "verb": "cenar", "en": "to have dinner", "hu": "vacsorázni", "de": "zu Abend essen" }
+        {
+          "verb": "cenar",
+          "en": "to have dinner",
+          "hu": "vacsorázni",
+          "de": "zu Abend essen"
+        }
       ],
       "title": {
         "en": "cenar (preterite)",
@@ -429,30 +259,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "cené"
-        ],
-        [
-          "tú",
-          "cenaste"
-        ],
-        [
-          "él/ella/usted",
-          "cenó"
-        ],
-        [
-          "nosotros",
-          "cenamos"
-        ],
-        [
-          "vosotros",
-          "cenasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "cenaron"
-        ]
+        ["yo", "cené"],
+        ["tú", "cenaste"],
+        ["él/ella/usted", "cenó"],
+        ["nosotros", "cenamos"],
+        ["vosotros", "cenasteis"],
+        ["ellos/ellas/ustedes", "cenaron"]
       ],
       "enPrompt": [
         ["I had dinner"],
@@ -467,7 +279,12 @@
       "kind": "table",
       "id": "ind-reg-comprar",
       "forms": [
-        { "verb": "comprar", "en": "to buy", "hu": "venni", "de": "kaufen" }
+        {
+          "verb": "comprar",
+          "en": "to buy",
+          "hu": "venni",
+          "de": "kaufen"
+        }
       ],
       "title": {
         "en": "comprar (preterite)",
@@ -484,30 +301,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "compré"
-        ],
-        [
-          "tú",
-          "compraste"
-        ],
-        [
-          "él/ella/usted",
-          "compró"
-        ],
-        [
-          "nosotros",
-          "compramos"
-        ],
-        [
-          "vosotros",
-          "comprasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "compraron"
-        ]
+        ["yo", "compré"],
+        ["tú", "compraste"],
+        ["él/ella/usted", "compró"],
+        ["nosotros", "compramos"],
+        ["vosotros", "comprasteis"],
+        ["ellos/ellas/ustedes", "compraron"]
       ],
       "enPrompt": [
         ["I bought"],
@@ -520,90 +319,14 @@
     },
     {
       "kind": "table",
-      "id": "ind-reg-buscar",
-      "forms": [
-        { "verb": "buscar", "en": "to look for", "hu": "keresni", "de": "suchen" }
-      ],
-      "title": {
-        "en": "buscar (preterite)",
-        "es": "buscar (perfecto simple)"
-      },
-      "header": [
-        {
-          "en": "Person",
-          "es": "Persona"
-        },
-        {
-          "en": "buscar",
-          "es": "buscar"
-        }
-      ],
-      "rows": [
-        [
-          "yo",
-          "busqué"
-        ],
-        [
-          "tú",
-          "buscaste"
-        ],
-        [
-          "él/ella/usted",
-          "buscó"
-        ],
-        [
-          "nosotros",
-          "buscamos"
-        ],
-        [
-          "vosotros",
-          "buscasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "buscaron"
-        ]
-      ],
-      "enPrompt": [
-        ["I looked for"],
-        ["you looked for"],
-        ["she looked for"],
-        ["we looked for"],
-        ["you all looked for"],
-        ["they looked for"]
-      ],
-      "marks": [
-        [
-          "",
-          "bus[qu]é"
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ]
-      ]
-    },
-    {
-      "kind": "table",
       "id": "ind-reg-recibir",
       "forms": [
-        { "verb": "recibir", "en": "to receive", "hu": "kapni", "de": "bekommen" }
+        {
+          "verb": "recibir",
+          "en": "to receive",
+          "hu": "kapni",
+          "de": "bekommen"
+        }
       ],
       "title": {
         "en": "recibir (preterite)",
@@ -620,30 +343,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "recibí"
-        ],
-        [
-          "tú",
-          "recibiste"
-        ],
-        [
-          "él/ella/usted",
-          "recibió"
-        ],
-        [
-          "nosotros",
-          "recibimos"
-        ],
-        [
-          "vosotros",
-          "recibisteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "recibieron"
-        ]
+        ["yo", "recibí"],
+        ["tú", "recibiste"],
+        ["él/ella/usted", "recibió"],
+        ["nosotros", "recibimos"],
+        ["vosotros", "recibisteis"],
+        ["ellos/ellas/ustedes", "recibieron"]
       ],
       "enPrompt": [
         ["I received"],
@@ -658,7 +363,12 @@
       "kind": "table",
       "id": "ind-reg-cambiar",
       "forms": [
-        { "verb": "cambiar", "en": "to change", "hu": "változtatni", "de": "ändern, wechseln" }
+        {
+          "verb": "cambiar",
+          "en": "to change",
+          "hu": "változtatni",
+          "de": "ändern, wechseln"
+        }
       ],
       "title": {
         "en": "cambiar (preterite)",
@@ -675,30 +385,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "cambié"
-        ],
-        [
-          "tú",
-          "cambiaste"
-        ],
-        [
-          "él/ella/usted",
-          "cambió"
-        ],
-        [
-          "nosotros",
-          "cambiamos"
-        ],
-        [
-          "vosotros",
-          "cambiasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "cambiaron"
-        ]
+        ["yo", "cambié"],
+        ["tú", "cambiaste"],
+        ["él/ella/usted", "cambió"],
+        ["nosotros", "cambiamos"],
+        ["vosotros", "cambiasteis"],
+        ["ellos/ellas/ustedes", "cambiaron"]
       ],
       "enPrompt": [
         ["I changed"],
@@ -713,7 +405,12 @@
       "kind": "table",
       "id": "ind-reg-terminar",
       "forms": [
-        { "verb": "terminar", "en": "to finish", "hu": "befejezni", "de": "beenden" }
+        {
+          "verb": "terminar",
+          "en": "to finish",
+          "hu": "befejezni",
+          "de": "beenden"
+        }
       ],
       "title": {
         "en": "terminar (preterite)",
@@ -730,30 +427,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "terminé"
-        ],
-        [
-          "tú",
-          "terminaste"
-        ],
-        [
-          "él/ella/usted",
-          "terminó"
-        ],
-        [
-          "nosotros",
-          "terminamos"
-        ],
-        [
-          "vosotros",
-          "terminasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "terminaron"
-        ]
+        ["yo", "terminé"],
+        ["tú", "terminaste"],
+        ["él/ella/usted", "terminó"],
+        ["nosotros", "terminamos"],
+        ["vosotros", "terminasteis"],
+        ["ellos/ellas/ustedes", "terminaron"]
       ],
       "enPrompt": [
         ["I finished"],
@@ -768,7 +447,12 @@
       "kind": "table",
       "id": "ind-reg-vender",
       "forms": [
-        { "verb": "vender", "en": "to sell", "hu": "eladni", "de": "verkaufen" }
+        {
+          "verb": "vender",
+          "en": "to sell",
+          "hu": "eladni",
+          "de": "verkaufen"
+        }
       ],
       "title": {
         "en": "vender (preterite)",
@@ -785,30 +469,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "vendí"
-        ],
-        [
-          "tú",
-          "vendiste"
-        ],
-        [
-          "él/ella/usted",
-          "vendió"
-        ],
-        [
-          "nosotros",
-          "vendimos"
-        ],
-        [
-          "vosotros",
-          "vendisteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "vendieron"
-        ]
+        ["yo", "vendí"],
+        ["tú", "vendiste"],
+        ["él/ella/usted", "vendió"],
+        ["nosotros", "vendimos"],
+        ["vosotros", "vendisteis"],
+        ["ellos/ellas/ustedes", "vendieron"]
       ],
       "enPrompt": [
         ["I sold"],
@@ -823,7 +489,12 @@
       "kind": "table",
       "id": "ind-reg-beber",
       "forms": [
-        { "verb": "beber", "en": "to drink", "hu": "inni", "de": "trinken" }
+        {
+          "verb": "beber",
+          "en": "to drink",
+          "hu": "inni",
+          "de": "trinken"
+        }
       ],
       "title": {
         "en": "beber (preterite)",
@@ -840,30 +511,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "bebí"
-        ],
-        [
-          "tú",
-          "bebiste"
-        ],
-        [
-          "él/ella/usted",
-          "bebió"
-        ],
-        [
-          "nosotros",
-          "bebimos"
-        ],
-        [
-          "vosotros",
-          "bebisteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "bebieron"
-        ]
+        ["yo", "bebí"],
+        ["tú", "bebiste"],
+        ["él/ella/usted", "bebió"],
+        ["nosotros", "bebimos"],
+        ["vosotros", "bebisteis"],
+        ["ellos/ellas/ustedes", "bebieron"]
       ],
       "enPrompt": [
         ["I drank"],
@@ -876,64 +529,14 @@
     },
     {
       "kind": "table",
-      "id": "ind-reg-ver",
-      "forms": [
-        { "verb": "ver", "en": "to see", "hu": "látni", "de": "sehen" }
-      ],
-      "title": {
-        "en": "ver (preterite)",
-        "es": "ver (perfecto simple)"
-      },
-      "header": [
-        {
-          "en": "Person",
-          "es": "Persona"
-        },
-        {
-          "en": "ver",
-          "es": "ver"
-        }
-      ],
-      "rows": [
-        [
-          "yo",
-          "vi"
-        ],
-        [
-          "tú",
-          "viste"
-        ],
-        [
-          "él/ella/usted",
-          "vio"
-        ],
-        [
-          "nosotros",
-          "vimos"
-        ],
-        [
-          "vosotros",
-          "visteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "vieron"
-        ]
-      ],
-      "enPrompt": [
-        ["I saw"],
-        ["you saw"],
-        ["she saw"],
-        ["we saw"],
-        ["you all saw"],
-        ["they saw"]
-      ]
-    },
-    {
-      "kind": "table",
       "id": "ind-reg-cerrar",
       "forms": [
-        { "verb": "cerrar", "en": "to close", "hu": "bezárni", "de": "schließen" }
+        {
+          "verb": "cerrar",
+          "en": "to close",
+          "hu": "bezárni",
+          "de": "schließen"
+        }
       ],
       "title": {
         "en": "cerrar (preterite)",
@@ -950,30 +553,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "cerré"
-        ],
-        [
-          "tú",
-          "cerraste"
-        ],
-        [
-          "él/ella/usted",
-          "cerró"
-        ],
-        [
-          "nosotros",
-          "cerramos"
-        ],
-        [
-          "vosotros",
-          "cerrasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "cerraron"
-        ]
+        ["yo", "cerré"],
+        ["tú", "cerraste"],
+        ["él/ella/usted", "cerró"],
+        ["nosotros", "cerramos"],
+        ["vosotros", "cerrasteis"],
+        ["ellos/ellas/ustedes", "cerraron"]
       ],
       "enPrompt": [
         ["I closed"],
@@ -988,7 +573,12 @@
       "kind": "table",
       "id": "ind-reg-romper",
       "forms": [
-        { "verb": "romper", "en": "to break", "hu": "eltörni", "de": "zerbrechen" }
+        {
+          "verb": "romper",
+          "en": "to break",
+          "hu": "eltörni",
+          "de": "zerbrechen"
+        }
       ],
       "title": {
         "en": "romper (preterite)",
@@ -1005,30 +595,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "rompí"
-        ],
-        [
-          "tú",
-          "rompiste"
-        ],
-        [
-          "él/ella/usted",
-          "rompió"
-        ],
-        [
-          "nosotros",
-          "rompimos"
-        ],
-        [
-          "vosotros",
-          "rompisteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "rompieron"
-        ]
+        ["yo", "rompí"],
+        ["tú", "rompiste"],
+        ["él/ella/usted", "rompió"],
+        ["nosotros", "rompimos"],
+        ["vosotros", "rompisteis"],
+        ["ellos/ellas/ustedes", "rompieron"]
       ],
       "enPrompt": [
         ["I broke"],
@@ -1041,90 +613,14 @@
     },
     {
       "kind": "table",
-      "id": "ind-reg-explicar",
-      "forms": [
-        { "verb": "explicar", "en": "to explain", "hu": "elmagyarázni", "de": "erklären" }
-      ],
-      "title": {
-        "en": "explicar (preterite)",
-        "es": "explicar (perfecto simple)"
-      },
-      "header": [
-        {
-          "en": "Person",
-          "es": "Persona"
-        },
-        {
-          "en": "explicar",
-          "es": "explicar"
-        }
-      ],
-      "rows": [
-        [
-          "yo",
-          "expliqué"
-        ],
-        [
-          "tú",
-          "explicaste"
-        ],
-        [
-          "él/ella/usted",
-          "explicó"
-        ],
-        [
-          "nosotros",
-          "explicamos"
-        ],
-        [
-          "vosotros",
-          "explicasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "explicaron"
-        ]
-      ],
-      "enPrompt": [
-        ["I explained"],
-        ["you explained"],
-        ["she explained"],
-        ["we explained"],
-        ["you all explained"],
-        ["they explained"]
-      ],
-      "marks": [
-        [
-          "",
-          "expli[qu]é"
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ]
-      ]
-    },
-    {
-      "kind": "table",
       "id": "ind-reg-mandar",
       "forms": [
-        { "verb": "mandar", "en": "to send", "hu": "küldeni", "de": "schicken" }
+        {
+          "verb": "mandar",
+          "en": "to send",
+          "hu": "küldeni",
+          "de": "schicken"
+        }
       ],
       "title": {
         "en": "mandar (preterite)",
@@ -1141,30 +637,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "mandé"
-        ],
-        [
-          "tú",
-          "mandaste"
-        ],
-        [
-          "él/ella/usted",
-          "mandó"
-        ],
-        [
-          "nosotros",
-          "mandamos"
-        ],
-        [
-          "vosotros",
-          "mandasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "mandaron"
-        ]
+        ["yo", "mandé"],
+        ["tú", "mandaste"],
+        ["él/ella/usted", "mandó"],
+        ["nosotros", "mandamos"],
+        ["vosotros", "mandasteis"],
+        ["ellos/ellas/ustedes", "mandaron"]
       ],
       "enPrompt": [
         ["I sent"],
@@ -1179,7 +657,12 @@
       "kind": "table",
       "id": "ind-reg-viajar",
       "forms": [
-        { "verb": "viajar", "en": "to travel", "hu": "utazni", "de": "reisen" }
+        {
+          "verb": "viajar",
+          "en": "to travel",
+          "hu": "utazni",
+          "de": "reisen"
+        }
       ],
       "title": {
         "en": "viajar (preterite)",
@@ -1196,30 +679,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "viajé"
-        ],
-        [
-          "tú",
-          "viajaste"
-        ],
-        [
-          "él/ella/usted",
-          "viajó"
-        ],
-        [
-          "nosotros",
-          "viajamos"
-        ],
-        [
-          "vosotros",
-          "viajasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "viajaron"
-        ]
+        ["yo", "viajé"],
+        ["tú", "viajaste"],
+        ["él/ella/usted", "viajó"],
+        ["nosotros", "viajamos"],
+        ["vosotros", "viajasteis"],
+        ["ellos/ellas/ustedes", "viajaron"]
       ],
       "enPrompt": [
         ["I traveled"],
@@ -1234,7 +699,12 @@
       "kind": "table",
       "id": "ind-reg-abrir",
       "forms": [
-        { "verb": "abrir", "en": "to open", "hu": "kinyitni", "de": "öffnen" }
+        {
+          "verb": "abrir",
+          "en": "to open",
+          "hu": "kinyitni",
+          "de": "öffnen"
+        }
       ],
       "title": {
         "en": "abrir (preterite)",
@@ -1251,30 +721,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "abrí"
-        ],
-        [
-          "tú",
-          "abriste"
-        ],
-        [
-          "él/ella/usted",
-          "abrió"
-        ],
-        [
-          "nosotros",
-          "abrimos"
-        ],
-        [
-          "vosotros",
-          "abristeis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "abrieron"
-        ]
+        ["yo", "abrí"],
+        ["tú", "abriste"],
+        ["él/ella/usted", "abrió"],
+        ["nosotros", "abrimos"],
+        ["vosotros", "abristeis"],
+        ["ellos/ellas/ustedes", "abrieron"]
       ],
       "enPrompt": [
         ["I opened"],
@@ -1289,7 +741,12 @@
       "kind": "table",
       "id": "ind-reg-esperar",
       "forms": [
-        { "verb": "esperar", "en": "to wait, hope", "hu": "várni, remélni", "de": "warten, hoffen" }
+        {
+          "verb": "esperar",
+          "en": "to wait, hope",
+          "hu": "várni, remélni",
+          "de": "warten, hoffen"
+        }
       ],
       "title": {
         "en": "esperar (preterite)",
@@ -1306,30 +763,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "esperé"
-        ],
-        [
-          "tú",
-          "esperaste"
-        ],
-        [
-          "él/ella/usted",
-          "esperó"
-        ],
-        [
-          "nosotros",
-          "esperamos"
-        ],
-        [
-          "vosotros",
-          "esperasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "esperaron"
-        ]
+        ["yo", "esperé"],
+        ["tú", "esperaste"],
+        ["él/ella/usted", "esperó"],
+        ["nosotros", "esperamos"],
+        ["vosotros", "esperasteis"],
+        ["ellos/ellas/ustedes", "esperaron"]
       ],
       "enPrompt": [
         ["I waited"],
@@ -1344,7 +783,12 @@
       "kind": "table",
       "id": "ind-reg-visitar",
       "forms": [
-        { "verb": "visitar", "en": "to visit", "hu": "meglátogatni", "de": "besuchen" }
+        {
+          "verb": "visitar",
+          "en": "to visit",
+          "hu": "meglátogatni",
+          "de": "besuchen"
+        }
       ],
       "title": {
         "en": "visitar (preterite)",
@@ -1361,30 +805,12 @@
         }
       ],
       "rows": [
-        [
-          "yo",
-          "visité"
-        ],
-        [
-          "tú",
-          "visitaste"
-        ],
-        [
-          "él/ella/usted",
-          "visitó"
-        ],
-        [
-          "nosotros",
-          "visitamos"
-        ],
-        [
-          "vosotros",
-          "visitasteis"
-        ],
-        [
-          "ellos/ellas/ustedes",
-          "visitaron"
-        ]
+        ["yo", "visité"],
+        ["tú", "visitaste"],
+        ["él/ella/usted", "visitó"],
+        ["nosotros", "visitamos"],
+        ["vosotros", "visitasteis"],
+        ["ellos/ellas/ustedes", "visitaron"]
       ],
       "enPrompt": [
         ["I visited"],
@@ -1393,6 +819,174 @@
         ["we visited"],
         ["you all visited"],
         ["they visited"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-mirar",
+      "forms": [
+        {
+          "verb": "mirar",
+          "en": "to look at",
+          "hu": "nézni",
+          "de": "anschauen"
+        }
+      ],
+      "title": {
+        "en": "mirar (preterite)",
+        "es": "mirar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "mirar",
+          "es": "mirar"
+        }
+      ],
+      "rows": [
+        ["yo", "miré"],
+        ["tú", "miraste"],
+        ["él/ella/usted", "miró"],
+        ["nosotros", "miramos"],
+        ["vosotros", "mirasteis"],
+        ["ellos/ellas/ustedes", "miraron"]
+      ],
+      "enPrompt": [
+        ["I looked"],
+        ["you looked"],
+        ["she looked"],
+        ["we looked"],
+        ["you all looked"],
+        ["they looked"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-pasar",
+      "forms": [
+        {
+          "verb": "pasar",
+          "en": "to pass, happen",
+          "hu": "telni, történni",
+          "de": "vergehen, passieren"
+        }
+      ],
+      "title": {
+        "en": "pasar (preterite)",
+        "es": "pasar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "pasar",
+          "es": "pasar"
+        }
+      ],
+      "rows": [
+        ["yo", "pasé"],
+        ["tú", "pasaste"],
+        ["él/ella/usted", "pasó"],
+        ["nosotros", "pasamos"],
+        ["vosotros", "pasasteis"],
+        ["ellos/ellas/ustedes", "pasaron"]
+      ],
+      "enPrompt": [
+        ["I passed"],
+        ["you passed"],
+        ["she passed"],
+        ["we passed"],
+        ["you all passed"],
+        ["they passed"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-necesitar",
+      "forms": [
+        {
+          "verb": "necesitar",
+          "en": "to need",
+          "hu": "szüksége van",
+          "de": "brauchen"
+        }
+      ],
+      "title": {
+        "en": "necesitar (preterite)",
+        "es": "necesitar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "necesitar",
+          "es": "necesitar"
+        }
+      ],
+      "rows": [
+        ["yo", "necesité"],
+        ["tú", "necesitaste"],
+        ["él/ella/usted", "necesitó"],
+        ["nosotros", "necesitamos"],
+        ["vosotros", "necesitasteis"],
+        ["ellos/ellas/ustedes", "necesitaron"]
+      ],
+      "enPrompt": [
+        ["I needed"],
+        ["you needed"],
+        ["she needed"],
+        ["we needed"],
+        ["you all needed"],
+        ["they needed"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-gustar",
+      "forms": [
+        {
+          "verb": "gustar",
+          "en": "to be pleasing",
+          "hu": "tetszik",
+          "de": "gefallen"
+        }
+      ],
+      "title": {
+        "en": "gustar (preterite)",
+        "es": "gustar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "gustar",
+          "es": "gustar"
+        }
+      ],
+      "rows": [
+        ["yo", "gusté"],
+        ["tú", "gustaste"],
+        ["él/ella/usted", "gustó"],
+        ["nosotros", "gustamos"],
+        ["vosotros", "gustasteis"],
+        ["ellos/ellas/ustedes", "gustaron"]
+      ],
+      "enPrompt": [
+        ["I was liked"],
+        ["you were liked"],
+        ["she was liked"],
+        ["we were liked"],
+        ["you all were liked"],
+        ["they were liked"]
       ]
     },
     {
@@ -1583,13 +1177,6 @@
     {
       "kind": "tip",
       "text": {
-        "en": "A few yo-forms change their spelling so the sound stays the same: buscar → busqué, llegar → llegué, empezar → empecé.",
-        "es": "Algunas formas de yo cambian la ortografía para que el sonido no cambie: buscar → busqué, llegar → llegué, empezar → empecé."
-      }
-    },
-    {
-      "kind": "tip",
-      "text": {
         "en": "In Latin America, Mexico included, ustedes replaces vosotros with the third person plural: ustedes hablaron, comieron, vivieron, not hablasteis, comisteis, vivisteis.",
         "es": "En Latinoamérica, también en México, ustedes sustituye a vosotros con la tercera persona del plural: ustedes hablaron, comieron, vivieron, no hablasteis, comisteis, vivisteis."
       }
@@ -1668,11 +1255,7 @@
     {
       "id": "ir-01",
       "sentence": "Ayer ___ con mi madre por teléfono.",
-      "options": [
-        "hablé",
-        "hablo",
-        "hablaba"
-      ],
+      "options": ["hablé", "hablo", "hablaba"],
       "correct": 0,
       "why": {
         "en": "Ayer is a closed point in time, so the preterite: hablé.",
@@ -1688,24 +1271,20 @@
           "es": "'Hablaba' expresa costumbre o una acción de fondo, no un hecho único y terminado; con ella la frase diría que solías hablar con tu madre por teléfono, no que lo hiciste una vez ayer. Correctamente para un hábito: Hablaba con mi madre por teléfono todos los días."
         }
       },
-      "examples": [
-        "Ayer trabajé hasta las ocho.",
-        "Anoche cené con mis amigos."
-      ],
+      "examples": ["Ayer trabajé hasta las ocho.", "Anoche cené con mis amigos."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "Yesterday I spoke with my mother on the phone.", "es": "Ayer hablé con mi madre por teléfono." }
+      "tr": {
+        "en": "Yesterday I spoke with my mother on the phone.",
+        "es": "Ayer hablé con mi madre por teléfono."
+      }
     },
     {
       "id": "ir-02",
       "sentence": "¿A qué hora ___ (tú) del trabajo ayer?",
-      "options": [
-        "saliste",
-        "sales",
-        "salió"
-      ],
+      "options": ["saliste", "sales", "salió"],
       "correct": 0,
       "why": {
         "en": "The tú form of an -ir verb is -iste: saliste.",
@@ -1721,24 +1300,20 @@
           "es": "'Salió' es la forma de él: con ella la pregunta sería a qué hora salió ÉL del trabajo, no tú; correctamente sobre él: ¿A qué hora salió él del trabajo ayer?"
         }
       },
-      "examples": [
-        "¿Cuándo llegaste a México?",
-        "¿Qué comiste ayer?"
-      ],
+      "examples": ["¿Qué comiste ayer?"],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "What time did you leave work yesterday?", "es": "¿A qué hora saliste (tú) del trabajo ayer?" }
+      "tr": {
+        "en": "What time did you leave work yesterday?",
+        "es": "¿A qué hora saliste (tú) del trabajo ayer?"
+      }
     },
     {
       "id": "ir-03",
       "sentence": "Mi hermano ___ la casa el mes pasado.",
-      "options": [
-        "vendió",
-        "vende",
-        "vendí"
-      ],
+      "options": ["vendió", "vende", "vendí"],
       "correct": 0,
       "why": {
         "en": "One person (él) plus an -er verb in the past: -ió with the accent: vendió.",
@@ -1754,24 +1329,20 @@
           "es": "'Vendí' es la forma de yo: con ella la frase diría que YO vendí la casa, no mi hermano; correctamente sobre mí: Yo vendí la casa el mes pasado."
         }
       },
-      "examples": [
-        "Ella escribió una carta.",
-        "El tren salió a las seis."
-      ],
+      "examples": ["Ella escribió una carta.", "El tren salió a las seis."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "My brother sold the house last month.", "es": "Mi hermano vendió la casa el mes pasado." }
+      "tr": {
+        "en": "My brother sold the house last month.",
+        "es": "Mi hermano vendió la casa el mes pasado."
+      }
     },
     {
       "id": "ir-04",
       "sentence": "Nosotros ___ en un hotel pequeño la semana pasada.",
-      "options": [
-        "comimos",
-        "comemos",
-        "comen"
-      ],
+      "options": ["comimos", "comemos", "comen"],
       "correct": 0,
       "why": {
         "en": "The we-form of an -er verb in the past is -imos: comimos (present: comemos).",
@@ -1787,90 +1358,20 @@
           "es": "'Comen' habla de ellos: con ella la frase diría que ELLOS comieron en el hotel, no nosotros; correctamente sobre ellos: Ellos comieron en un hotel pequeño la semana pasada."
         }
       },
-      "examples": [
-        "Bebimos café después de la cena.",
-        "Aprendimos mucho ese año."
-      ],
+      "examples": ["Bebimos café después de la cena.", "Aprendimos mucho ese año."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "We ate at a small hotel last week.", "es": "Nosotros comimos en un hotel pequeño la semana pasada." }
-    },
-    {
-      "id": "ir-05",
-      "sentence": "Ellos ___ la película anoche.",
-      "options": [
-        "vieron",
-        "ven",
-        "vimos"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "The ellos form of an -er/-ir verb is -ieron; ver has a short stem, so vieron (no accent).",
-        "es": "La forma de ellos en -er/-ir es -ieron; ver da vieron, sin tilde."
-      },
-      "wrong": {
-        "ven": {
-          "en": "'Ven' is the present: with it the sentence would claim they are watching the movie now, not that they watched it last night; correctly for the present: Ellos ven la película ahora.",
-          "es": "'Ven' es presente: con ella la frase diría que están viendo la película ahora, no que la vieron anoche; correctamente para el presente: Ellos ven la película ahora."
-        },
-        "vimos": {
-          "en": "'Vimos' is about us: with it the sentence would mean WE watched the movie, not them; correctly about us: Nosotros vimos la película anoche.",
-          "es": "'Vimos' habla de nosotros: con ella la frase diría que NOSOTROS vimos la película, no ellos; correctamente sobre nosotros: Nosotros vimos la película anoche."
-        }
-      },
-      "examples": [
-        "Los niños salieron temprano.",
-        "Mis padres vivieron en Puebla."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "They watched the movie last night.", "es": "Ellos vieron la película anoche." }
-    },
-    {
-      "id": "ir-06",
-      "sentence": "Yo ___ a la tienda y compré pan.",
-      "options": [
-        "llegué",
-        "llego",
-        "llegé"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Verbs in -gar take -gué in the yo form so the g stays hard: llegué.",
-        "es": "Los verbos en -gar hacen -gué en yo para mantener el sonido: llegué."
-      },
-      "wrong": {
-        "llego": {
-          "en": "'Llego' is the present: with it the sentence would claim I am arriving at the shop right now, not that I got there earlier and bought bread; correctly for the present: Llego a la tienda ahora.",
-          "es": "'Llego' es presente: con ella la frase diría que llego a la tienda ahora mismo, no que llegué antes y compré pan; correctamente para el presente: Llego a la tienda ahora."
-        },
-        "llegé": {
-          "en": "That form does not exist: verbs ending in -gar need a u before the e in the yo form, so the sound stays hard, correctly: llegué, not llegé.",
-          "es": "Esa forma no existe: los verbos en -gar necesitan una u antes de la e en la forma de yo para mantener el sonido duro, correctamente: llegué, no llegé."
-        }
-      },
-      "examples": [
-        "Busqué las llaves toda la mañana.",
-        "Empecé el curso en enero."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "I arrived at the store and bought bread.", "es": "Yo llegué a la tienda y compré pan." }
+      "tr": {
+        "en": "We ate at a small hotel last week.",
+        "es": "Nosotros comimos en un hotel pequeño la semana pasada."
+      }
     },
     {
       "id": "ir-07",
       "sentence": "Ella ___ la ventana porque hacía frío.",
-      "options": [
-        "cerró",
-        "cerro",
-        "cierra"
-      ],
+      "options": ["cerró", "cerro", "cierra"],
       "correct": 0,
       "why": {
         "en": "Third person preterite with the accent: cerró. The stem change (cierra) only happens in the present.",
@@ -1886,24 +1387,20 @@
           "es": "'Cierra' es presente: con ella la frase diría que ella cierra la ventana ahora mismo, no que la cerró antes porque hacía frío; correctamente para el presente: Ella cierra la ventana ahora."
         }
       },
-      "examples": [
-        "El niño rompió el vaso.",
-        "El profesor explicó la lección."
-      ],
+      "examples": ["El niño rompió el vaso."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "She closed the window because it was cold.", "es": "Ella cerró la ventana porque hacía frío." }
+      "tr": {
+        "en": "She closed the window because it was cold.",
+        "es": "Ella cerró la ventana porque hacía frío."
+      }
     },
     {
       "id": "ir-08",
       "sentence": "¿Ustedes ___ el mensaje que les mandé?",
-      "options": [
-        "recibieron",
-        "reciben",
-        "recibimos"
-      ],
+      "options": ["recibieron", "reciben", "recibimos"],
       "correct": 0,
       "why": {
         "en": "Ustedes always takes the third person plural: recibieron.",
@@ -1919,24 +1416,20 @@
           "es": "'Recibimos' habla de nosotros: con ella la pregunta sería si NOSOTROS recibimos el mensaje, no ustedes; correctamente sobre nosotros: ¿Recibimos el mensaje que nos mandaste?"
         }
       },
-      "examples": [
-        "¿Ustedes hablaron con el médico?",
-        "Ustedes comieron muy tarde."
-      ],
+      "examples": ["¿Ustedes hablaron con el médico?", "Ustedes comieron muy tarde."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "Did you receive the message I sent you?", "es": "¿Ustedes recibieron el mensaje que les mandé?" }
+      "tr": {
+        "en": "Did you receive the message I sent you?",
+        "es": "¿Ustedes recibieron el mensaje que les mandé?"
+      }
     },
     {
       "id": "ir-09",
       "sentence": "En 2019 nosotros ___ a México por primera vez.",
-      "options": [
-        "viajamos",
-        "viajábamos",
-        "viajaremos"
-      ],
+      "options": ["viajamos", "viajábamos", "viajaremos"],
       "correct": 0,
       "why": {
         "en": "A specific year means a closed event: viajamos. (The form looks the same in the present; the year decides.)",
@@ -1952,24 +1445,20 @@
           "es": "'Viajaremos' es futuro: con ella la frase diría que vamos a viajar a México, no que ya pasó en 2019; correctamente para el futuro: El año que viene viajaremos a México."
         }
       },
-      "examples": [
-        "El año pasado cambiamos de casa.",
-        "En marzo empezamos el trabajo."
-      ],
+      "examples": ["El año pasado cambiamos de casa."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "In 2019 we traveled to Mexico for the first time.", "es": "En 2019 nosotros viajamos a México por primera vez." }
+      "tr": {
+        "en": "In 2019 we traveled to Mexico for the first time.",
+        "es": "En 2019 nosotros viajamos a México por primera vez."
+      }
     },
     {
       "id": "ir-10",
-      "sentence": "Yo no ___ nada ayer porque estuve enfermo.",
-      "options": [
-        "comí",
-        "como",
-        "comía"
-      ],
+      "sentence": "Yo no ___ nada ayer porque estaba enfermo.",
+      "options": ["comí", "como", "comía"],
       "correct": 0,
       "why": {
         "en": "The negative uses the same past: no comí, tied to one specific day.",
@@ -1978,64 +1467,27 @@
       "wrong": {
         "como": {
           "en": "'Como' is the present: with it the sentence would claim I generally do not eat anything now, not that I did not eat yesterday because I was sick; correctly for the present: No como nada por la mañana.",
-          "es": "'Como' es presente: con ella la frase diría que en general no como nada ahora, no que ayer no comí porque estuve enfermo; correctamente para el presente: No como nada por la mañana."
+          "es": "'Como' es presente: con ella la frase diría que en general no como nada ahora, no que ayer no comí porque estaba enfermo; correctamente para el presente: No como nada por la mañana."
         },
         "comía": {
           "en": "'Comía' would mean that back then I generally did not use to eat, describing an old habit, not one specific day; correctly for a habit: De niño no comía verduras.",
           "es": "'Comía' diría que en aquella época en general no solía comer, describiría una costumbre antigua, no un día concreto; correctamente para un hábito: De niño no comía verduras."
         }
       },
-      "examples": [
-        "No salí de casa el domingo.",
-        "No recibí tu mensaje."
-      ],
+      "examples": ["No salí de casa el domingo.", "No recibí tu mensaje."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "I didn't eat anything yesterday because I was sick.", "es": "Yo no comí nada ayer porque estuve enfermo." }
-    },
-    {
-      "id": "ir-11",
-      "sentence": "El concierto ___ a las nueve y terminó a las once.",
-      "options": [
-        "empezó",
-        "empieza",
-        "empezaba"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "A definite start and end are two closed events: empezó y terminó.",
-        "es": "Un principio y un final concretos son hechos cerrados: empezó y terminó."
-      },
-      "wrong": {
-        "empieza": {
-          "en": "'Empieza' is the present: with it the sentence would claim the concert is starting now, while the other half, 'terminó', is already in the past, which is a contradiction; correctly for the present: El concierto empieza a las nueve hoy.",
-          "es": "'Empieza' es presente: con ella la frase diría que el concierto empieza ahora, mientras la otra mitad, 'terminó', ya está en pasado, lo cual es una contradicción; correctamente para el presente: El concierto empieza a las nueve hoy."
-        },
-        "empezaba": {
-          "en": "'Empezaba' would describe an ongoing background action or habit, not one precisely marked, single start; correctly for background: El concierto empezaba cuando llegamos.",
-          "es": "'Empezaba' describiría una acción de fondo continua o una costumbre, no un comienzo único y preciso; correctamente para el fondo: El concierto empezaba cuando llegamos."
-        }
-      },
-      "examples": [
-        "La clase terminó a las dos.",
-        "La tienda abrió el lunes."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "The concert started at nine and ended at eleven.", "es": "El concierto empezó a las nueve y terminó a las once." }
+      "tr": {
+        "en": "I didn't eat anything yesterday because I was sick.",
+        "es": "Yo no comí nada ayer porque estaba enfermo."
+      }
     },
     {
       "id": "ir-12",
       "sentence": "Hace dos días ___ (yo) a mi hermana en el aeropuerto.",
-      "options": [
-        "esperé",
-        "espero",
-        "esperaba"
-      ],
+      "options": ["esperé", "espero", "esperaba"],
       "correct": 0,
       "why": {
         "en": "Hace dos días marks a closed moment: esperé.",
@@ -2051,15 +1503,40 @@
           "es": "'Esperaba' marca una acción de fondo: con ella la frase diría que estaba esperando cuando pasó algo más, no que la espera misma fue un hecho terminado; correctamente para el fondo: La esperaba cuando llegó su vuelo."
         }
       },
-      "examples": [
-        "Hace un mes visité a mi familia.",
-        "Hace tres años cambié de trabajo."
-      ],
+      "examples": ["Hace un mes visité a mi familia.", "Hace tres años cambié de trabajo."],
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "Two days ago I waited for my sister at the airport.", "es": "Hace dos días esperé (yo) a mi hermana en el aeropuerto." }
+      "tr": {
+        "en": "Two days ago I waited for my sister at the airport.",
+        "es": "Hace dos días esperé (yo) a mi hermana en el aeropuerto."
+      }
+    },
+    {
+      "id": "i10-05",
+      "sentence": "Mi hermano ___ dinero para el viaje.",
+      "options": ["necesitó", "necesito", "necesitaron"],
+      "correct": 0,
+      "why": {
+        "en": "Necesitar is regular: él/ella takes -ó (necesitó). Mi hermano is one person.",
+        "es": "Necesitar es regular: él/ella lleva -ó (necesitó). Mi hermano es una persona."
+      },
+      "wrong": {
+        "necesito": {
+          "en": "«Necesito» belongs to yo: «Yo necesito dinero» would mean I need money, not my brother.",
+          "es": "«Necesito» es de yo: «Yo necesito dinero» significaría que YO necesito dinero, no mi hermano."
+        },
+        "necesitaron": {
+          "en": "«Necesitaron» is plural: it would mean SEVERAL people needed money, but mi hermano is one person.",
+          "es": "«Necesitaron» es plural: significaría que VARIAS personas necesitaron dinero, pero mi hermano es una sola persona."
+        }
+      },
+      "examples": ["Ayer tú necesitaste ayuda en casa.", "Mi prima necesitó lentes nuevos el año pasado."],
+      "tr": {
+        "en": "My brother needed money for the trip.",
+        "es": "Mi hermano necesitó dinero para el viaje."
+      }
     },
     {
       "id": "ir-match-01",
@@ -2076,10 +1553,6 @@
         {
           "es": "vivieron en Puebla",
           "en": "they lived in Puebla"
-        },
-        {
-          "es": "llegué tarde",
-          "en": "I arrived late"
         },
         {
           "es": "saliste temprano",
@@ -2346,32 +1819,260 @@
       }
     },
     {
-      "id": "ir-tr-01",
-      "kind": "transform",
+      "id": "i10-form-05",
+      "kind": "form",
+      "verb": "gustar",
+      "person": "él/ella/usted",
+      "answer": "gustó",
+      "table": "ind10-gustar",
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
-      "prompt": {
-        "es": "Llego a la escuela temprano esta mañana.",
-        "en": "I arrive at school early this morning."
-      },
-      "answer": "Llegué a la escuela temprano esta mañana.",
-      "accept": [
-        "Yo llegué a la escuela temprano esta mañana.",
-        "Esta mañana llegué a la escuela temprano.",
-        "Esta mañana yo llegué a la escuela temprano."
-      ],
-      "wordIds": [
-        "149",
-        "118",
-        "176",
-        "173"
-      ],
-      "why": {
-        "en": "A finished past action: indefinido. llegar, yo: llego → llegué (g becomes gu before é).",
-        "es": "Una acción pasada y terminada: perfecto simple. llegar, yo: llego → llegué (la g cambia a gu delante de é)."
+      "wrong": {
+        "gusta": {
+          "en": "Gusta is in the present tense. This task asks for the preterite (indefinido): gustó.",
+          "es": "Gusta está en presente. Esta tarea pide pretérito indefinido: gustó."
+        },
+        "gustar": {
+          "en": "The infinitive does not change with the person. Conjugate gustar for él, ella and usted: gustó.",
+          "es": "El infinitivo no cambia con la persona. Conjuga gustar para él, ella and usted: gustó."
+        }
       }
+    },
+    {
+      "kind": "why",
+      "id": "ir-why-01",
+      "es": "Hablé con mi madre ayer.",
+      "target": "Hablé",
+      "tr": {
+        "en": "I talked to my mother yesterday.",
+        "es": "Hablé con mi madre ayer."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-AR verb, yo: -é",
+            "es": "verbo en -AR, yo: -é"
+          }
+        },
+        {
+          "text": {
+            "en": "-ER/-IR verb, yo: -í",
+            "es": "verbo en -ER/-IR, yo: -í"
+          },
+          "wrong": {
+            "en": "-í is the yo ending of -er/-ir verbs (comí, viví); hablar is an -ar verb, so yo takes -é.",
+            "es": "-í es la terminación de yo de los verbos en -er/-ir (comí, viví); hablar es un verbo en -ar, así que yo lleva -é."
+          }
+        },
+        {
+          "text": {
+            "en": "present tense, yo: -o",
+            "es": "presente, yo: -o"
+          },
+          "wrong": {
+            "en": "-o is the present (hablo: what I usually do or do now); the accented -é marks one finished action.",
+            "es": "-o es el presente (hablo: lo que hago normalmente o ahora); la -é con tilde marca una acción terminada."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ir-why-02",
+      "es": "Mi tía comió en casa.",
+      "target": "comió",
+      "tr": {
+        "en": "My aunt ate at home.",
+        "es": "Mi tía comió en casa."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-AR verb, ella: -ó",
+            "es": "verbo en -AR, ella: -ó"
+          },
+          "wrong": {
+            "en": "-ó alone is the ending of -ar verbs (habló); comer is an -er verb, so it takes -ió.",
+            "es": "-ó sola es la terminación de los verbos en -ar (habló); comer es un verbo en -er, así que lleva -ió."
+          }
+        },
+        {
+          "text": {
+            "en": "-ER/-IR verb, ella: -ió",
+            "es": "verbo en -ER/-IR, ella: -ió"
+          }
+        },
+        {
+          "text": {
+            "en": "present tense, ella: -e",
+            "es": "presente, ella: -e"
+          },
+          "wrong": {
+            "en": "-e is the present of an -er verb (come: she usually eats); the accented -ió marks one finished action.",
+            "es": "-e es el presente de un verbo en -er (come: normalmente come); la terminación -ió con tilde marca una acción terminada."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "ir-why-03",
+      "es": "Ayer hablamos con el profesor.",
+      "target": "hablamos",
+      "tr": {
+        "en": "Yesterday we talked to the teacher.",
+        "es": "Ayer hablamos con el profesor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "present: a habit",
+            "es": "presente: una costumbre"
+          },
+          "wrong": {
+            "en": "A habit would need a word like «siempre» or «todos los días»; ayer points to ONE finished action.",
+            "es": "Una costumbre necesitaría una palabra como «siempre» o «todos los días»; ayer señala UNA acción terminada."
+          }
+        },
+        {
+          "text": {
+            "en": "present: happening now",
+            "es": "presente: ocurre ahora"
+          },
+          "wrong": {
+            "en": "Ayer means yesterday: the action is over, so it cannot be happening now.",
+            "es": "Ayer es el día anterior: la acción ya terminó, así que no puede estar ocurriendo ahora."
+          }
+        },
+        {
+          "text": {
+            "en": "preterite: the time word marks a finished action",
+            "es": "perfecto simple: la palabra de tiempo marca una acción terminada"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ir-why-04",
+      "es": "Los niños comieron pizza.",
+      "target": "comieron",
+      "tr": {
+        "en": "The children ate pizza.",
+        "es": "Los niños comieron pizza."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-AR verb, ellos: -aron",
+            "es": "verbo en -AR, ellos: -aron"
+          },
+          "wrong": {
+            "en": "-aron is for -ar verbs (hablaron); comer is an -er verb, so ellos takes -ieron.",
+            "es": "-aron es para los verbos en -ar (hablaron); comer es un verbo en -er, así que ellos lleva -ieron."
+          }
+        },
+        {
+          "text": {
+            "en": "present tense, ellos: -en",
+            "es": "presente, ellos: -en"
+          },
+          "wrong": {
+            "en": "-en is the present (comen: they usually eat); -ieron marks one finished past action.",
+            "es": "-en es el presente (comen: normalmente comen); -ieron marca una acción pasada y terminada."
+          }
+        },
+        {
+          "text": {
+            "en": "-ER/-IR verb, ellos: -ieron",
+            "es": "verbo en -ER/-IR, ellos: -ieron"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ir-why-05",
+      "es": "Tú escribiste una carta.",
+      "target": "escribiste",
+      "tr": {
+        "en": "You wrote a letter.",
+        "es": "Tú escribiste una carta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-AR verb, tú: -aste",
+            "es": "verbo en -AR, tú: -aste"
+          },
+          "wrong": {
+            "en": "-aste is for -ar verbs (hablaste); escribir is an -ir verb, so tú takes -iste.",
+            "es": "-aste es para los verbos en -ar (hablaste); escribir es un verbo en -ir, así que tú lleva -iste."
+          }
+        },
+        {
+          "text": {
+            "en": "-ER/-IR verb, tú: -iste",
+            "es": "verbo en -ER/-IR, tú: -iste"
+          }
+        },
+        {
+          "text": {
+            "en": "present tense, tú: -es",
+            "es": "presente, tú: -es"
+          },
+          "wrong": {
+            "en": "-es is the present (escribes: you usually write); -iste marks one finished action.",
+            "es": "-es es el presente (escribes: normalmente escribes); -iste marca una acción terminada."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "i10-why-05",
+      "es": "Me gustó la película.",
+      "target": "gustó",
+      "tr": {
+        "en": "I liked the movie.",
+        "es": "Me gustó la película."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "one thing pleased me, once and finished",
+            "es": "una cosa me agradó, una vez y terminada"
+          }
+        },
+        {
+          "text": {
+            "en": "several things pleased me",
+            "es": "varias cosas me agradaron"
+          },
+          "wrong": {
+            "en": "Several things would need the plural: «Me gustaron las películas». Here there is one movie.",
+            "es": "Varias cosas necesitarían el plural: «Me gustaron las películas». Aquí hay una sola película."
+          }
+        },
+        {
+          "text": {
+            "en": "present tense: I like it in general",
+            "es": "presente: me gusta en general"
+          },
+          "wrong": {
+            "en": "«Me gusta la película» is the present, a general liking; the accent on -ó says it was on that one occasion, finished.",
+            "es": "«Me gusta la película» es el presente, un gusto general; la tilde en -ó dice que pasó en esa ocasión, terminada."
+          }
+        }
+      ],
+      "correctIndex": 0
     },
     {
       "id": "ir-tr-02",
@@ -2385,17 +2086,8 @@
         "en": "In the afternoon you buy bread at the market."
       },
       "answer": "Por la tarde compraste pan en el mercado.",
-      "accept": [
-        "Por la tarde tú compraste pan en el mercado.",
-        "Compraste pan en el mercado por la tarde.",
-        "Tú compraste pan en el mercado por la tarde."
-      ],
-      "wordIds": [
-        "174",
-        "144",
-        "27",
-        "257"
-      ],
+      "accept": ["Por la tarde tú compraste pan en el mercado.", "Compraste pan en el mercado por la tarde.", "Tú compraste pan en el mercado por la tarde."],
+      "wordIds": ["174", "144", "27", "257"],
       "why": {
         "en": "A finished past action: indefinido. -AR verb, tú: compras → compraste.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -AR, tú: compras → compraste."
@@ -2413,16 +2105,8 @@
         "en": "My sister opens the kitchen window."
       },
       "answer": "Mi hermana abrió la ventana de la cocina.",
-      "accept": [
-        "Ella abrió la ventana de la cocina.",
-        "Abrió la ventana de la cocina."
-      ],
-      "wordIds": [
-        "4368",
-        "147",
-        "270",
-        "269"
-      ],
+      "accept": ["Ella abrió la ventana de la cocina.", "Abrió la ventana de la cocina."],
+      "wordIds": ["4368", "147", "270", "269"],
       "why": {
         "en": "A finished past action: indefinido. -IR verb, él/ella: abre → abrió.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -IR, él/ella: abre → abrió."
@@ -2440,15 +2124,8 @@
         "en": "We sell the old house to a neighbor."
       },
       "answer": "Vendimos la casa vieja a un vecino.",
-      "accept": [
-        "Nosotros vendimos la casa vieja a un vecino."
-      ],
-      "wordIds": [
-        "238",
-        "19",
-        "68",
-        "385"
-      ],
+      "accept": ["Nosotros vendimos la casa vieja a un vecino."],
+      "wordIds": ["238", "19", "68", "385"],
       "why": {
         "en": "A finished past action: indefinido. -ER verb, nosotros: vendemos → vendimos.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -ER, nosotros: vendemos → vendimos."
@@ -2466,42 +2143,11 @@
         "en": "You all write an email to the teacher."
       },
       "answer": "Ustedes escribieron un correo a la maestra.",
-      "accept": [
-        "Escribieron un correo a la maestra."
-      ],
-      "wordIds": [
-        "146",
-        "754",
-        "4383"
-      ],
+      "accept": ["Escribieron un correo a la maestra."],
+      "wordIds": ["146", "754", "4383"],
       "why": {
         "en": "A finished past action: indefinido. -IR verb, ustedes: escriben → escribieron.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -IR, ustedes: escriben → escribieron."
-      }
-    },
-    {
-      "id": "ir-tr-06",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "prompt": {
-        "es": "Busco mis llaves en la mochila.",
-        "en": "I look for my keys in the backpack."
-      },
-      "answer": "Busqué mis llaves en la mochila.",
-      "accept": [
-        "Yo busqué mis llaves en la mochila."
-      ],
-      "wordIds": [
-        "206",
-        "271",
-        "666"
-      ],
-      "why": {
-        "en": "A finished past action: indefinido. buscar, yo: busco → busqué (c becomes qu before é).",
-        "es": "Una acción pasada y terminada: perfecto simple. buscar, yo: busco → busqué (la c cambia a qu delante de é)."
       }
     },
     {
@@ -2516,14 +2162,8 @@
         "en": "The teacher finishes the class at two."
       },
       "answer": "El profesor terminó la clase a las dos.",
-      "accept": [
-        "Terminó la clase a las dos."
-      ],
-      "wordIds": [
-        "245",
-        "219",
-        "246"
-      ],
+      "accept": ["Terminó la clase a las dos."],
+      "wordIds": ["245", "219", "246"],
       "why": {
         "en": "A finished past action: indefinido. -AR verb, él/ella: termina → terminó.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -AR, él/ella: termina → terminó."
@@ -2541,15 +2181,8 @@
         "en": "We eat tacos with friends in the park."
       },
       "answer": "Comimos tacos con amigos en el parque.",
-      "accept": [
-        "Nosotros comimos tacos con amigos en el parque."
-      ],
-      "wordIds": [
-        "25",
-        "939",
-        "40",
-        "254"
-      ],
+      "accept": ["Nosotros comimos tacos con amigos en el parque."],
+      "wordIds": ["25", "939", "40", "254"],
       "why": {
         "en": "A finished past action: indefinido. -ER verb, nosotros: comemos → comimos.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -ER, nosotros: comemos → comimos."
@@ -2567,15 +2200,8 @@
         "en": "You have dinner with your mother at night."
       },
       "answer": "Cenaste con tu madre por la noche.",
-      "accept": [
-        "Tú cenaste con tu madre por la noche.",
-        "Por la noche cenaste con tu madre."
-      ],
-      "wordIds": [
-        "877",
-        "38",
-        "55"
-      ],
+      "accept": ["Tú cenaste con tu madre por la noche.", "Por la noche cenaste con tu madre."],
+      "wordIds": ["877", "38", "55"],
       "why": {
         "en": "A finished past action: indefinido. -AR verb, tú: cenas → cenaste.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -AR, tú: cenas → cenaste."
@@ -2593,41 +2219,497 @@
         "en": "My grandparents live in a new building."
       },
       "answer": "Mis abuelos vivieron en un edificio nuevo.",
-      "wordIds": [
-        "619",
-        "48",
-        "392",
-        "67"
-      ],
+      "wordIds": ["619", "48", "392", "67"],
       "why": {
         "en": "A finished past action: indefinido. -IR verb, ellos/ellas/ustedes: viven → vivieron.",
         "es": "Una acción pasada y terminada: perfecto simple. Verbo en -IR, ellos/ellas/ustedes: viven → vivieron."
       }
     },
-    {"kind":"why","id":"ir-why-01","es":"Hablé con mi madre ayer.","target":"Hablé","tr":{"en":"I talked to my mother yesterday.","es":"Hablé con mi madre ayer."},"options":[{"text":{"en":"-AR verb, yo: -é","es":"verbo en -AR, yo: -é"}},{"text":{"en":"-ER/-IR verb, yo: -í","es":"verbo en -ER/-IR, yo: -í"},"wrong":{"en":"-í is the yo ending of -er/-ir verbs (comí, viví); hablar is an -ar verb, so yo takes -é.","es":"-í es la terminación de yo de los verbos en -er/-ir (comí, viví); hablar es un verbo en -ar, así que yo lleva -é."}},{"text":{"en":"present tense, yo: -o","es":"presente, yo: -o"},"wrong":{"en":"-o is the present (hablo: what I usually do or do now); the accented -é marks one finished action.","es":"-o es el presente (hablo: lo que hago normalmente o ahora); la -é con tilde marca una acción terminada."}}],"correctIndex":0},
-    {"kind":"why","id":"ir-why-02","es":"Mi tía comió en casa.","target":"comió","tr":{"en":"My aunt ate at home.","es":"Mi tía comió en casa."},"options":[{"text":{"en":"-AR verb, ella: -ó","es":"verbo en -AR, ella: -ó"},"wrong":{"en":"-ó alone is the ending of -ar verbs (habló); comer is an -er verb, so it takes -ió.","es":"-ó sola es la terminación de los verbos en -ar (habló); comer es un verbo en -er, así que lleva -ió."}},{"text":{"en":"-ER/-IR verb, ella: -ió","es":"verbo en -ER/-IR, ella: -ió"}},{"text":{"en":"present tense, ella: -e","es":"presente, ella: -e"},"wrong":{"en":"-e is the present of an -er verb (come: she usually eats); the accented -ió marks one finished action.","es":"-e es el presente de un verbo en -er (come: normalmente come); la terminación -ió con tilde marca una acción terminada."}}],"correctIndex":1},
-    {"kind":"why","id":"ir-why-03","es":"Ayer hablamos con el profesor.","target":"hablamos","tr":{"en":"Yesterday we talked to the teacher.","es":"Ayer hablamos con el profesor."},"options":[{"text":{"en":"present: a habit","es":"presente: una costumbre"},"wrong":{"en":"A habit would need a word like «siempre» or «todos los días»; ayer points to ONE finished action.","es":"Una costumbre necesitaría una palabra como «siempre» o «todos los días»; ayer señala UNA acción terminada."}},{"text":{"en":"present: happening now","es":"presente: ocurre ahora"},"wrong":{"en":"Ayer means yesterday: the action is over, so it cannot be happening now.","es":"Ayer es el día anterior: la acción ya terminó, así que no puede estar ocurriendo ahora."}},{"text":{"en":"preterite: the time word marks a finished action","es":"perfecto simple: la palabra de tiempo marca una acción terminada"}}],"correctIndex":2},
-    {"kind":"why","id":"ir-why-04","es":"Los niños comieron pizza.","target":"comieron","tr":{"en":"The children ate pizza.","es":"Los niños comieron pizza."},"options":[{"text":{"en":"-AR verb, ellos: -aron","es":"verbo en -AR, ellos: -aron"},"wrong":{"en":"-aron is for -ar verbs (hablaron); comer is an -er verb, so ellos takes -ieron.","es":"-aron es para los verbos en -ar (hablaron); comer es un verbo en -er, así que ellos lleva -ieron."}},{"text":{"en":"present tense, ellos: -en","es":"presente, ellos: -en"},"wrong":{"en":"-en is the present (comen: they usually eat); -ieron marks one finished past action.","es":"-en es el presente (comen: normalmente comen); -ieron marca una acción pasada y terminada."}},{"text":{"en":"-ER/-IR verb, ellos: -ieron","es":"verbo en -ER/-IR, ellos: -ieron"}}],"correctIndex":2},
-    {"kind":"why","id":"ir-why-05","es":"Tú escribiste una carta.","target":"escribiste","tr":{"en":"You wrote a letter.","es":"Tú escribiste una carta."},"options":[{"text":{"en":"-AR verb, tú: -aste","es":"verbo en -AR, tú: -aste"},"wrong":{"en":"-aste is for -ar verbs (hablaste); escribir is an -ir verb, so tú takes -iste.","es":"-aste es para los verbos en -ar (hablaste); escribir es un verbo en -ir, así que tú lleva -iste."}},{"text":{"en":"-ER/-IR verb, tú: -iste","es":"verbo en -ER/-IR, tú: -iste"}},{"text":{"en":"present tense, tú: -es","es":"presente, tú: -es"},"wrong":{"en":"-es is the present (escribes: you usually write); -iste marks one finished action.","es":"-es es el presente (escribes: normalmente escribes); -iste marca una acción terminada."}}],"correctIndex":1},
-    {"id":"ir-cloze-01","kind":"opencloze","trial":true,"text":"Ayer Ana ___ (trabajar) en la oficina y yo ___ (estudiar) en casa. Después nosotros ___ (comer) juntos.","answers":["trabajó","estudié","comimos"],"tr":{"en":"Yesterday Ana worked at the office and I studied at home. Afterwards we ate together.","es":"Ayer Ana trabajó (trabajar) en la oficina y yo estudié (estudiar) en casa. Después nosotros comimos (comer) juntos."},"why":{"en":"One finished action after another: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos).","es":"Una acción terminada tras otra: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos)."}},
-    {"id":"ir-cloze-02","kind":"opencloze","trial":true,"text":"El sábado mis amigos ___ (llegar) a mi casa. Yo ___ (abrir) la puerta y nosotros ___ (hablar) mucho.","answers":["llegaron","abrí","hablamos"],"tr":{"en":"On Saturday my friends arrived at my house. I opened the door and we talked a lot.","es":"El sábado mis amigos llegaron (llegar) a mi casa. Yo abrí (abrir) la puerta y nosotros hablamos (hablar) mucho."},"why":{"en":"Each person has its own ending: mis amigos llegaron (-aron), yo abrí (-í), nosotros hablamos (-amos).","es":"Cada persona tiene su terminación: mis amigos llegaron (-aron), yo abrí (-í), nosotros hablamos (-amos)."}},
-    {"id":"ir-cloze-03","kind":"opencloze","trial":true,"text":"Anoche tú ___ (cenar) con tu familia. Después ustedes ___ (ver) una película y tú ___ (escribir) un mensaje.","answers":["cenaste","vieron","escribiste"],"tr":{"en":"Last night you had dinner with your family. Afterwards you all watched a movie and you wrote a message.","es":"Anoche tú cenaste (cenar) con tu familia. Después ustedes vieron (ver) una película y tú escribiste (escribir) un mensaje."},"why":{"en":"Tú takes -aste or -iste (cenaste, escribiste); ustedes takes -ieron after -er/-ir verbs: vieron.","es":"Tú lleva -aste o -iste (cenaste, escribiste); ustedes lleva -ieron en los verbos -er/-ir: vieron."}},
-    {"id":"ir-cloze-04","kind":"opencloze","trial":true,"text":"La semana pasada yo ___ (comprar) un celular. Mi hermano ___ (vender) su computadora y mis padres ___ (recibir) una carta.","answers":["compré","vendió","recibieron"],"tr":{"en":"Last week I bought a cell phone. My brother sold his computer and my parents received a letter.","es":"La semana pasada yo compré (comprar) un celular. Mi hermano vendió (vender) su computadora y mis padres recibieron (recibir) una carta."},"why":{"en":"La semana pasada points to finished actions: yo compré (-é), mi hermano vendió (-ió), mis padres recibieron (-ieron).","es":"La semana pasada señala acciones terminadas: yo compré (-é), mi hermano vendió (-ió), mis padres recibieron (-ieron)."}},
-    {"id":"ir-cloze-05","kind":"opencloze","trial":true,"text":"Ayer María ___ (salir) de casa a las ocho. Ella ___ (viajar) en autobús y ___ (llegar) a la escuela a las nueve.","answers":["salió","viajó","llegó"],"tr":{"en":"Yesterday María left home at eight. She traveled by bus and arrived at school at nine.","es":"Ayer María salió (salir) de casa a las ocho. Ella viajó (viajar) en autobús y llegó (llegar) a la escuela a las nueve."},"why":{"en":"All three actions are finished, and ella always takes the accented ending: salió (-ió), viajó (-ó), llegó (-ó).","es":"Las tres acciones están terminadas, y ella siempre lleva la terminación con tilde: salió (-ió), viajó (-ó), llegó (-ó)."}},
-    {"id":"ir-fix-01","kind":"fix","trial":true,"es":"Mis padres vendió su carro.","wrongIndex":2,"answer":"vendieron","explain":{"en":"Mis padres is plural (ellos), so the ending is -ieron: vendieron.","es":"Mis padres es plural (ellos), así que la terminación es -ieron: vendieron."},"tr":{"en":"My parents sold their car.","es":"Mis padres vendieron su carro."}},
-    {"id":"ir-fix-02","kind":"fix","trial":true,"es":"Mi tía comó en un restaurante.","wrongIndex":2,"answer":"comió","explain":{"en":"Comer is an -er verb: ella takes -ió, not -ó.","es":"Comer es un verbo en -er: ella lleva -ió, no -ó."},"tr":{"en":"My aunt ate in a restaurant.","es":"Mi tía comió en un restaurante."}},
-    {"id":"ir-fix-03","kind":"fix","trial":true,"es":"Mis amigos y yo compró un carro nuevo.","wrongIndex":4,"answer":"compramos","explain":{"en":"Mis amigos y yo means we (nosotros): -amos, compramos.","es":"Mis amigos y yo es nosotros: -amos, compramos."},"tr":{"en":"My friends and I bought a new car.","es":"Mis amigos y yo compramos un carro nuevo."}},
-    {"id":"ir-fix-04","kind":"fix","trial":true,"es":"Mi hermana viví en Puebla dos años.","wrongIndex":2,"answer":"vivió","explain":{"en":"Mi hermana is one person (ella): -ió, vivió. The ending -í is only for yo.","es":"Mi hermana es una persona (ella): -ió, vivió. La terminación -í es solo para yo."},"tr":{"en":"My sister lived in Puebla for two years.","es":"Mi hermana vivió en Puebla dos años."}},
-    {"id":"ir-fix-05","kind":"fix","trial":true,"es":"Mi madre llamo a mi tía anoche.","wrongIndex":2,"answer":"llamó","explain":{"en":"Without the accent, llamo is the present (yo). The preterite of ella needs the accent: llamó.","es":"Sin tilde, llamo es el presente (yo). El perfecto simple de ella necesita la tilde: llamó."},"tr":{"en":"My mother called my aunt last night.","es":"Mi madre llamó a mi tía anoche."}},
-    {"id":"ir-bank-01","kind":"bank","trial":true,"bank":["comer","viajar","abrir"],"es":"Ayer yo ___ la puerta de la casa.","word":"abrir","answer":"abrí","tr":{"en":"Yesterday I opened the door of the house.","es":"Ayer yo abrí la puerta de la casa."},"why":{"en":"Abrir is an -IR verb, yo: abrí.","es":"Abrir es un verbo en -IR, yo: abrí."}},
-    {"id":"ir-bank-02","kind":"bank","trial":true,"bank":["escribir","beber","salir"],"es":"Anoche tú ___ una carta a tu abuela.","word":"escribir","answer":"escribiste","tr":{"en":"Last night you wrote a letter to your grandmother.","es":"Anoche tú escribiste una carta a tu abuela."},"why":{"en":"Escribir is an -IR verb, tú: escribiste.","es":"Escribir es un verbo en -IR, tú: escribiste."}},
-    {"id":"ir-bank-03","kind":"bank","trial":true,"bank":["vender","llegar","hablar"],"es":"Mis padres ___ su carro viejo ayer.","word":"vender","answer":"vendieron","tr":{"en":"My parents sold their old car yesterday.","es":"Mis padres vendieron su carro viejo ayer."},"why":{"en":"Vender is an -ER verb, ellos: vendieron.","es":"Vender es un verbo en -ER, ellos: vendieron."}},
-    {"id":"ir-bank-04","kind":"bank","trial":true,"bank":["llegar","beber","vender"],"es":"Mi hermano y yo ___ a casa tarde ayer.","word":"llegar","answer":"llegamos","tr":{"en":"My brother and I got home late yesterday.","es":"Mi hermano y yo llegamos a casa tarde ayer."},"why":{"en":"Llegar is an -AR verb, nosotros: llegamos.","es":"Llegar es un verbo en -AR, nosotros: llegamos."}},
-    {"id":"ir-bank-05","kind":"bank","trial":true,"bank":["recibir","trabajar","viajar"],"es":"Ayer mi madre ___ un mensaje de mi tía.","word":"recibir","answer":"recibió","tr":{"en":"Yesterday my mother received a message from my aunt.","es":"Ayer mi madre recibió un mensaje de mi tía."},"why":{"en":"Recibir is an -IR verb, ella: recibió.","es":"Recibir es un verbo en -IR, ella: recibió."}},
-    {"id":"ir-order-01","kind":"order","trial":true,"prompt":{"en":"My mother called my aunt.","es":"Mi madre llamó a mi tía."},"es":"Mi madre llamó a mi tía."},
-    {"id":"ir-order-02","kind":"order","trial":true,"prompt":{"en":"Ana and I ate tacos.","es":"Ana y yo comimos tacos."},"es":"Ana y yo comimos tacos."},
-    {"id":"ir-order-03","kind":"order","trial":true,"prompt":{"en":"What did you buy in the store?","es":"¿Qué compraste en la tienda?"},"es":"¿Qué compraste en la tienda?"},
-    {"id":"ir-order-04","kind":"order","trial":true,"prompt":{"en":"My friends watched a movie.","es":"Mis amigos vieron una película."},"es":"Mis amigos vieron una película."},
-    {"id":"ir-order-05","kind":"order","trial":true,"prompt":{"en":"I did not write the letter.","es":"No escribí la carta."},"es":"No escribí la carta."}
+    {
+      "id": "i10-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Miras la película tarde.",
+        "en": "You watch the movie late."
+      },
+      "answer": "Miraste la película tarde.",
+      "accept": ["Tú miraste la película tarde."],
+      "wordIds": ["208", "284", "174"],
+      "why": {
+        "en": "A finished action: indefinido. Mirar is a regular -ar verb, tú: miraste.",
+        "es": "Una acción terminada: perfecto simple. Mirar es un verbo regular en -ar, tú: miraste."
+      }
+    },
+    {
+      "id": "i10-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Pasa por la tienda.",
+        "en": "He stops by the store."
+      },
+      "answer": "Pasó por la tienda.",
+      "accept": ["Él pasó por la tienda.", "Ella pasó por la tienda.", "Usted pasó por la tienda."],
+      "wordIds": ["220", "119"],
+      "why": {
+        "en": "A finished, one-time event: indefinido. Pasar is a regular -ar verb, él: pasó.",
+        "es": "Un hecho único y terminado: perfecto simple. Pasar es un verbo regular en -ar, él: pasó."
+      }
+    },
+    {
+      "id": "i10-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Necesitas dinero para el viaje.",
+        "en": "You need money for the trip."
+      },
+      "answer": "Necesitaste dinero para el viaje.",
+      "accept": ["Tú necesitaste dinero para el viaje."],
+      "wordIds": ["143", "123", "259"],
+      "why": {
+        "en": "A finished, specific need in the past: indefinido. Necesitar is a regular -ar verb, tú: necesitaste.",
+        "es": "Una necesidad concreta y terminada en el pasado: perfecto simple. Necesitar es un verbo regular en -ar, tú: necesitaste."
+      }
+    },
+    {
+      "id": "i10-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Me gusta la música.",
+        "en": "I like the music."
+      },
+      "answer": "Me gustó la música.",
+      "accept": ["A mí me gustó la música."],
+      "wordIds": ["88", "283"],
+      "why": {
+        "en": "A single, finished moment of liking something: indefinido. With gustar the thing that pleases is the subject ('la música'), so third person singular: gustó.",
+        "es": "Un momento único y terminado de que algo gustó: perfecto simple. En gustar el sujeto es lo que gusta ('la música'), tercera persona singular: gustó."
+      }
+    },
+    {
+      "id": "i10-tr-32",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No mira la tienda.",
+        "en": "He doesn't look at the store."
+      },
+      "answer": "No miró la tienda.",
+      "accept": ["Él no miró la tienda.", "Ella no miró la tienda.", "Usted no miró la tienda."],
+      "wordIds": ["208", "119"],
+      "why": {
+        "en": "A negated, finished action: indefinido. Mirar is a regular -ar verb, él: miró.",
+        "es": "Una acción negada y terminada: perfecto simple. Mirar es un verbo regular en -ar, él: miró."
+      }
+    },
+    {
+      "id": "i10-tr-36",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No pasas por la tienda.",
+        "en": "You don't stop by the store."
+      },
+      "answer": "No pasaste por la tienda.",
+      "accept": ["Tú no pasaste por la tienda."],
+      "wordIds": ["220", "119"],
+      "why": {
+        "en": "A negated, finished event: indefinido. Pasar is a regular -ar verb, tú: pasaste.",
+        "es": "Un hecho negado y terminado: perfecto simple. Pasar es un verbo regular en -ar, tú: pasaste."
+      }
+    },
+    {
+      "id": "i10-tr-44",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No necesita el examen.",
+        "en": "He doesn't need the exam."
+      },
+      "answer": "No necesitó el examen.",
+      "accept": ["Él no necesitó el examen.", "Ella no necesitó el examen.", "Usted no necesitó el examen."],
+      "wordIds": ["143", "610"],
+      "why": {
+        "en": "A negated, finished need: indefinido. Necesitar is a regular -ar verb, él: necesitó.",
+        "es": "Una necesidad negada y terminada: perfecto simple. Necesitar es un verbo regular en -ar, él: necesitó."
+      }
+    },
+    {
+      "id": "i10-tr-48",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Le gusta el cine.",
+        "en": "He likes the movies."
+      },
+      "answer": "Le gustó el cine.",
+      "accept": ["A él le gustó el cine.", "A ella le gustó el cine.", "A usted le gustó el cine."],
+      "wordIds": ["88", "632"],
+      "why": {
+        "en": "A single, finished moment of liking something: indefinido. With gustar the thing that pleases is the subject ('el cine'), third person singular: gustó.",
+        "es": "Un momento único y terminado de que algo gustó: perfecto simple. En gustar el sujeto es lo que gusta ('el cine'), tercera persona singular: gustó."
+      }
+    },
+    {
+      "id": "ir-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer Ana ___ (trabajar) en la oficina y yo ___ (estudiar) en casa. Después nosotros ___ (comer) juntos.",
+      "answers": ["trabajó", "estudié", "comimos"],
+      "tr": {
+        "en": "Yesterday Ana worked at the office and I studied at home. Afterwards we ate together.",
+        "es": "Ayer Ana trabajó (trabajar) en la oficina y yo estudié (estudiar) en casa. Después nosotros comimos (comer) juntos."
+      },
+      "why": {
+        "en": "One finished action after another: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos).",
+        "es": "Una acción terminada tras otra: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos)."
+      }
+    },
+    {
+      "id": "ir-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La semana pasada yo ___ (comprar) un celular. Mi hermano ___ (vender) su computadora y mis padres ___ (recibir) una carta.",
+      "answers": ["compré", "vendió", "recibieron"],
+      "tr": {
+        "en": "Last week I bought a cell phone. My brother sold his computer and my parents received a letter.",
+        "es": "La semana pasada yo compré (comprar) un celular. Mi hermano vendió (vender) su computadora y mis padres recibieron (recibir) una carta."
+      },
+      "why": {
+        "en": "La semana pasada points to finished actions: yo compré (-é), mi hermano vendió (-ió), mis padres recibieron (-ieron).",
+        "es": "La semana pasada señala acciones terminadas: yo compré (-é), mi hermano vendió (-ió), mis padres recibieron (-ieron)."
+      }
+    },
+    {
+      "id": "ir-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El sábado mis amigos ___ (visitar) a mi abuela. Yo ___ (abrir) la puerta y nosotros ___ (hablar) mucho.",
+      "answers": ["visitaron", "abrí", "hablamos"],
+      "tr": {
+        "en": "On Saturday my friends visited my grandmother. I opened the door and we talked a lot.",
+        "es": "El sábado mis amigos visitaron (visitar) a mi abuela. Yo abrí (abrir) la puerta y nosotros hablamos (hablar) mucho."
+      },
+      "why": {
+        "en": "One finished action after another: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos).",
+        "es": "Una acción terminada tras otra: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos)."
+      }
+    },
+    {
+      "id": "ir-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Anoche tú ___ (cenar) con tu familia. Después ustedes ___ (mirar) una película y tú ___ (escribir) un mensaje.",
+      "answers": ["cenaste", "miraron", "escribiste"],
+      "tr": {
+        "en": "Last night you had dinner with your family. Afterwards you all watched a movie and you wrote a message.",
+        "es": "Anoche tú cenaste (cenar) con tu familia. Después ustedes miraron (mirar) una película y tú escribiste (escribir) un mensaje."
+      },
+      "why": {
+        "en": "One finished action after another: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos).",
+        "es": "Una acción terminada tras otra: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos)."
+      }
+    },
+    {
+      "id": "ir-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Anoche tú ___ (cenar) en casa. Yo ___ (abrir) la puerta y nosotros ___ (comer) pan.",
+      "answers": ["cenaste", "abrí", "comimos"],
+      "tr": {
+        "en": "Last night you had dinner at home. I opened the door and we ate bread.",
+        "es": "Anoche tú cenaste (cenar) en casa. Yo abrí (abrir) la puerta y nosotros comimos (comer) pan."
+      },
+      "why": {
+        "en": "One finished action after another: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos).",
+        "es": "Una acción terminada tras otra: Ana trabajó (ella -ó), yo estudié (-é), nosotros comimos (-imos)."
+      }
+    },
+    {
+      "id": "ir-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres vendió su carro.",
+      "wrongIndex": 2,
+      "answer": "vendieron",
+      "explain": {
+        "en": "Mis padres is plural (ellos), so the ending is -ieron: vendieron.",
+        "es": "Mis padres es plural (ellos), así que la terminación es -ieron: vendieron."
+      },
+      "tr": {
+        "en": "My parents sold their car.",
+        "es": "Mis padres vendieron su carro."
+      }
+    },
+    {
+      "id": "ir-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi tía comó en un restaurante.",
+      "wrongIndex": 2,
+      "answer": "comió",
+      "explain": {
+        "en": "Comer is an -er verb: ella takes -ió, not -ó.",
+        "es": "Comer es un verbo en -er: ella lleva -ió, no -ó."
+      },
+      "tr": {
+        "en": "My aunt ate in a restaurant.",
+        "es": "Mi tía comió en un restaurante."
+      }
+    },
+    {
+      "id": "ir-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis amigos y yo compró un carro nuevo.",
+      "wrongIndex": 4,
+      "answer": "compramos",
+      "explain": {
+        "en": "Mis amigos y yo means we (nosotros): -amos, compramos.",
+        "es": "Mis amigos y yo es nosotros: -amos, compramos."
+      },
+      "tr": {
+        "en": "My friends and I bought a new car.",
+        "es": "Mis amigos y yo compramos un carro nuevo."
+      }
+    },
+    {
+      "id": "ir-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana viví en Puebla dos años.",
+      "wrongIndex": 2,
+      "answer": "vivió",
+      "explain": {
+        "en": "Mi hermana is one person (ella): -ió, vivió. The ending -í is only for yo.",
+        "es": "Mi hermana es una persona (ella): -ió, vivió. La terminación -í es solo para yo."
+      },
+      "tr": {
+        "en": "My sister lived in Puebla for two years.",
+        "es": "Mi hermana vivió en Puebla dos años."
+      }
+    },
+    {
+      "id": "ir-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi madre llamo a mi tía anoche.",
+      "wrongIndex": 2,
+      "answer": "llamó",
+      "explain": {
+        "en": "Without the accent, llamo is the present (yo). The preterite of ella needs the accent: llamó.",
+        "es": "Sin tilde, llamo es el presente (yo). El perfecto simple de ella necesita la tilde: llamó."
+      },
+      "tr": {
+        "en": "My mother called my aunt last night.",
+        "es": "Mi madre llamó a mi tía anoche."
+      }
+    },
+    {
+      "id": "i10-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermano y yo necesitó dinero.",
+      "wrongIndex": 4,
+      "answer": "necesitamos",
+      "explain": {
+        "en": "Mi hermano y yo means we (nosotros): -amos, necesitamos.",
+        "es": "Mi hermano y yo es nosotros: -amos, necesitamos."
+      },
+      "tr": {
+        "en": "My brother and I needed money.",
+        "es": "Mi hermano y yo necesitamos dinero."
+      }
+    },
+    {
+      "id": "ir-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["comer", "viajar", "abrir"],
+      "es": "Ayer yo ___ la puerta de la casa.",
+      "word": "abrir",
+      "answer": "abrí",
+      "tr": {
+        "en": "Yesterday I opened the door of the house.",
+        "es": "Ayer yo abrí la puerta de la casa."
+      },
+      "why": {
+        "en": "Abrir is an -IR verb, yo: abrí.",
+        "es": "Abrir es un verbo en -IR, yo: abrí."
+      }
+    },
+    {
+      "id": "ir-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["escribir", "beber", "salir"],
+      "es": "Anoche tú ___ una carta a tu abuela.",
+      "word": "escribir",
+      "answer": "escribiste",
+      "tr": {
+        "en": "Last night you wrote a letter to your grandmother.",
+        "es": "Anoche tú escribiste una carta a tu abuela."
+      },
+      "why": {
+        "en": "Escribir is an -IR verb, tú: escribiste.",
+        "es": "Escribir es un verbo en -IR, tú: escribiste."
+      }
+    },
+    {
+      "id": "ir-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["vender", "llegar", "hablar"],
+      "es": "Mis padres ___ su carro viejo ayer.",
+      "word": "vender",
+      "answer": "vendieron",
+      "tr": {
+        "en": "My parents sold their old car yesterday.",
+        "es": "Mis padres vendieron su carro viejo ayer."
+      },
+      "why": {
+        "en": "Vender is an -ER verb, ellos: vendieron.",
+        "es": "Vender es un verbo en -ER, ellos: vendieron."
+      }
+    },
+    {
+      "id": "ir-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["recibir", "trabajar", "viajar"],
+      "es": "Ayer mi madre ___ un mensaje de mi tía.",
+      "word": "recibir",
+      "answer": "recibió",
+      "tr": {
+        "en": "Yesterday my mother received a message from my aunt.",
+        "es": "Ayer mi madre recibió un mensaje de mi tía."
+      },
+      "why": {
+        "en": "Recibir is an -IR verb, ella: recibió.",
+        "es": "Recibir es un verbo en -IR, ella: recibió."
+      }
+    },
+    {
+      "id": "i10-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["mirar", "ir", "poder"],
+      "es": "Anoche ellos ___ la película en el cine.",
+      "word": "mirar",
+      "answer": "miraron",
+      "tr": {
+        "en": "Last night they watched the movie at the cinema.",
+        "es": "Anoche ellos miraron la película en el cine."
+      },
+      "why": {
+        "en": "Mirar is regular, ellos: miraron.",
+        "es": "Mirar es regular, ellos: miraron."
+      }
+    },
+    {
+      "id": "i10-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["gustar", "esperar", "pasar"],
+      "es": "Ayer a mis padres les ___ el restaurante.",
+      "word": "gustar",
+      "answer": "gustó",
+      "tr": {
+        "en": "Yesterday my parents liked the restaurant.",
+        "es": "Ayer a mis padres les gustó el restaurante."
+      },
+      "why": {
+        "en": "The verb follows what pleases: el restaurante is one thing, so gustó.",
+        "es": "El verbo sigue a lo que agrada: el restaurante es una cosa, así que gustó."
+      }
+    },
+    {
+      "id": "ir-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother called my aunt.",
+        "es": "Mi madre llamó a mi tía."
+      },
+      "es": "Mi madre llamó a mi tía."
+    },
+    {
+      "id": "ir-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Ana and I ate tacos.",
+        "es": "Ana y yo comimos tacos."
+      },
+      "es": "Ana y yo comimos tacos."
+    },
+    {
+      "id": "ir-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What did you buy in the store?",
+        "es": "¿Qué compraste en la tienda?"
+      },
+      "es": "¿Qué compraste en la tienda?"
+    },
+    {
+      "id": "ir-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I did not write the letter.",
+        "es": "No escribí la carta."
+      },
+      "es": "No escribí la carta."
+    },
+    {
+      "id": "i10-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We stopped by the store.",
+        "es": "Pasamos por la tienda."
+      },
+      "es": "Pasamos por la tienda."
+    },
+    {
+      "id": "i10-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother liked the party.",
+        "es": "A mi madre le gustó la fiesta."
+      },
+      "es": "A mi madre le gustó la fiesta.",
+      "accept": ["La fiesta le gustó a mi madre.", "Le gustó la fiesta a mi madre."]
+    }
   ]
 }

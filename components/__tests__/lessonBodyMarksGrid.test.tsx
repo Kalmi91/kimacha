@@ -5,7 +5,7 @@ import { Dimensions } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 
 import LessonBody from '../grammar/LessonBody';
-import lessonJson from '@/data/games/grammar/es/indefinido-cambios-raiz.json';
+import lessonJson from '@/data/games/grammar/es/indefinido-irregular.json';
 import { planGridTable } from '@/lib/grammar/tableShape';
 import type { LessonBlock, LessonV2 } from '@/lib/grammar/lessonTypes';
 

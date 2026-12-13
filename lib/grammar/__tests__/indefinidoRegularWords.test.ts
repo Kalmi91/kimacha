@@ -11,14 +11,14 @@ if (!lesson) throw new Error('indefinido-regular must exist');
 const cells = tableCellsForLesson(lesson);
 
 const NEW_VERBS = [
-  'salir', 'llegar', 'empezar', 'cenar', 'comprar', 'buscar', 'recibir', 'cambiar', 'terminar', 'vender',
-  'beber', 'ver', 'cerrar', 'romper', 'explicar', 'mandar', 'viajar', 'abrir', 'esperar', 'visitar',
+  'salir', 'cenar', 'comprar', 'recibir', 'cambiar', 'terminar', 'vender',
+  'beber', 'cerrar', 'romper', 'mandar', 'viajar', 'abrir', 'esperar', 'visitar',
 ];
 
 const norm = (w: string) => w.toLowerCase().replace(/[¿?¡!.,;:()"«»]/g, '');
 
 describe('indefinido-regular: the verbs and words of the drills are in the tables', () => {
-  it('every one of the 20 added verbs has a one-verb table, and the six originals are still there', () => {
+  it('every one of the 15 added verbs has a one-verb table, and the six originals are still there', () => {
     const tables = lesson.body.filter((b) => b.kind === 'table');
     const verbHeaders = tables.flatMap((b) => (b.kind === 'table' && b.header.length === 2 ? [b.header[1].es] : []));
     expect(verbHeaders).toEqual(expect.arrayContaining(NEW_VERBS));
@@ -33,8 +33,7 @@ describe('indefinido-regular: the verbs and words of the drills are in the table
       expect(verbCells.every((c) => typeof c.enPrompt === 'string' && c.enPrompt.length > 0)).toBe(true);
     }
     expect(cells.some((c) => /^vosotros/i.test(c.person))).toBe(false);
-    expect(cells.find((c) => c.verb === 'ver' && c.person === 'ellos/ellas/ustedes')?.answer).toBe('vieron');
-    expect(cells.find((c) => c.verb === 'buscar' && c.person === 'yo')?.answer).toBe('busqué');
+    expect(cells.find((c) => c.verb === 'salir' && c.person === 'yo')?.answer).toBe('salí');
   });
 
   it('the word tables are gone from the lesson, every deck card is a verb form', () => {

@@ -97,12 +97,12 @@ describe('grammar lesson screen: per-kind drill buttons', () => {
   // the UI language is en in this test environment), and at the end of a round a button
   // mentioning "10" offers to continue. 4 of the 50 used to be vosotros,
   // since then they are ustedes items, so the round denominator is 55.
-  it('indefinido-10-verbos (55 transform items) shows a 10/55 round button, and finishing a round offers a retake', async () => {
-    mockTopicId = 'indefinido-10-verbos';
+  it('indefinido-irregular (34 transform items) shows a 10/34 round button, and finishing a round offers a retake', async () => {
+    mockTopicId = 'indefinido-irregular';
     const now = 1700000000000;
     jest.spyOn(Date, 'now').mockReturnValue(now);
 
-    const lesson = lessonFor('es', 'indefinido-10-verbos')!;
+    const lesson = lessonFor('es', 'indefinido-irregular')!;
     const seed = hashString(`${lesson.topic}:${now}`);
     const pool = buildGrammarRound(lesson, seed)
       .map((r) => r.item)
@@ -112,7 +112,7 @@ describe('grammar lesson screen: per-kind drill buttons', () => {
     const view = render(<GrammarLessonScreen />);
     await flush(4);
 
-    expect(within(screen.getByTestId('grammar-start-transform')).getByText(/10.*55/)).toBeTruthy();
+    expect(within(screen.getByTestId('grammar-start-transform')).getByText(/10.*34/)).toBeTruthy();
 
     fireEvent.press(screen.getByTestId('grammar-start-transform'));
     await flush(1);
@@ -129,7 +129,7 @@ describe('grammar lesson screen: per-kind drill buttons', () => {
 
     // the round's 10 items count as "practiced", with one write at the end of the round.
     const rows = await getDb().getGameProgress(GRAMMAR_PROGRESS_KEY);
-    const seenRow = rows.find((r) => r.itemId === 'indefinido-10-verbos:transform:seen');
+    const seenRow = rows.find((r) => r.itemId === 'indefinido-irregular:transform:seen');
     const seen = seenRow?.data as Record<string, number>;
     expect(Object.keys(seen).sort()).toEqual(round.map((i) => i.id).sort());
     expect(Object.values(seen).every((n) => n === 1)).toBe(true);

@@ -1,5 +1,5 @@
 // row 831: the pure helpers behind a marked example's verb colour and the caption under an oír table.
-import lessonJson from '@/data/games/grammar/es/indefinido-cambios-raiz.json';
+import lessonJson from '@/data/games/grammar/es/indefinido-irregular.json';
 import presenteIrregularJson from '@/data/games/grammar/es/presente-irregular.json';
 import type { LessonBlock, LessonV2 } from '@/lib/grammar/lessonTypes';
 import { formColumnsOf } from '../formTable';
