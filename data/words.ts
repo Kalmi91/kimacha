@@ -37,7 +37,7 @@ export interface WordEntry {
   gender?: WordGender;
   region?: WordRegion;
   plural?: WordPlural;
-  // indefinido-10-verbos drill: the lesson filters the word out of the
+  // e.g. the preterite lessons (indefinido-regular, indefinido-irregular): the lesson filters the word out of the
   // focus mode/lessonWordIds(), the card itself stays, no progress is lost.
   vosotros?: boolean;
   [key: string]: string | number | boolean | undefined;

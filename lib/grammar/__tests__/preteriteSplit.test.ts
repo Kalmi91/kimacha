@@ -1,3 +1,4 @@
+import { getOpenWords } from '@/data/openWords';
 import { lessonFor } from '../syllabus';
 import type { LessonV2 } from '../lessonTypes';
 
@@ -26,6 +27,36 @@ describe('the preterite lessons are split by regularity', () => {
   it('indefinido-regular has no strong-stem, stem-change or spelling-change form in its items or tables', () => {
     for (const which of ['items', 'tables'] as const) {
       const bad = words(regular, which).filter((w) => STRONG.test(w) || SPELL.test(w) || STEM.test(w));
+      expect(bad).toEqual([]);
+    }
+  });
+
+  // The same check as a RULE, not a list: a preterite spelling ending (-qué, -gué, -cé, -güé), a third person with -y- (leyó, oyeron),
+  // and a third person whose stem vowel changed (e -> i, o -> u: the deck has the verb as -e-/-o- but not as the form's own stem).
+  const LEMMAS = new Set(getOpenWords().flatMap((w) => w.es.toLowerCase().split(/[\s,/()]+/)));
+  const isSpellingChange = (w: string) => /^\p{L}{2,}(qué|gué|güé|cé)$/u.test(w);
+  const isYChange = (w: string) => /^\p{L}+(yó|yeron)$/u.test(w);
+  const isStemChange = (w: string) => {
+    const m = /^(\p{L}+?)(ió|ieron)$/u.exec(w);
+    if (!m) return false;
+    const stem = m[1];
+    if (LEMMAS.has(stem + 'er') || LEMMAS.has(stem + 'ir')) return false; // a regular form of a deck verb (comió, vivió)
+    const base = (c: string, to: string) => stem.replace(new RegExp(`${c}(?=[^${c}]*$)`), to);
+    return [base('i', 'e'), base('u', 'o')].some((st) => st !== stem && (LEMMAS.has(st + 'ir') || LEMMAS.has(st + 'er')));
+  };
+
+  it('the rule finds what the lists find (it is not blind)', () => {
+    for (const w of ['llegué', 'busqué', 'empecé', 'expliqué', 'pagué', 'averigüé']) expect(isSpellingChange(w)).toBe(true);
+    for (const w of ['leyó', 'oyeron', 'cayó', 'creyó']) expect(isYChange(w)).toBe(true);
+    for (const w of ['pidió', 'pidieron', 'durmió', 'sintió', 'siguió', 'sirvió']) expect(isStemChange(w)).toBe(true);
+    for (const w of ['comió', 'vivió', 'hablé', 'qué', 'comieron', 'escribió', 'salió']) {
+      expect([isSpellingChange(w), isYChange(w), isStemChange(w)]).toEqual([false, false, false]);
+    }
+  });
+
+  it('indefinido-regular has no preterite spelling change, -y- form or stem change by the rule, in items and tables', () => {
+    for (const which of ['items', 'tables'] as const) {
+      const bad = words(regular, which).filter((w) => isSpellingChange(w) || isYChange(w) || isStemChange(w));
       expect(bad).toEqual([]);
     }
   });

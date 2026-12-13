@@ -14,6 +14,7 @@
 import type { Level } from '@/data/words';
 import type { GrammarKind } from '@/lib/games/content';
 import type { GrammarTier } from '@/lib/grammar/syllabus';
+import { withTopicAliases } from '@/lib/grammar/topicAlias';
 import { shuffleArray } from '@/lib/shuffle';
 
 export const GRAMMAR_RANDOM_KEY = 'grammar-random';
@@ -221,7 +222,7 @@ function isRoundRun(v: unknown): v is RoundRun {
 /** The per-topic evidence from the game_progress rows (`_`-prefixed item ids are not topics). */
 export function evidenceFromRows(rows: ProgressRow[]): Map<string, TopicEvidence> {
   const out = new Map<string, TopicEvidence>();
-  for (const row of rows) {
+  for (const row of withTopicAliases(rows)) {
     if (row.state !== 'evidence' || row.itemId.startsWith('_')) continue;
     if (isTopicEvidence(row.data)) out.set(row.itemId, row.data);
   }
