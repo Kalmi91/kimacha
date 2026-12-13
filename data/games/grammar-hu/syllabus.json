@@ -7,6 +7,7 @@
    "a1-pronombres": "Névmások és mutató névmások",
    "a1-frase": "Kérdés, tagadás, tetszés",
    "a1-cantidad": "Mennyiség, idő, elöljárók",
+   "a2-presente": "Jelen idő: most és mióta",
    "a2-pasado": "A múlt idők",
    "a2-futuro": "Jövő idő és felszólító mód",
    "a2-pronombres": "Tárgyas és részeshatározói névmások",
@@ -149,8 +150,8 @@
     "blurb": "Választás a két múlt idő között, ellentétpárokon."
    },
    "haber-impersonal-tiempos": {
-    "title": "Volt, lesz: había, hubo, habrá, habría",
-    "blurb": "A hay más időkben: volt, lesz, lenne."
+    "title": "Van, volt: hay, había, hubo",
+    "blurb": "A hay a múltban: van, volt, szokott lenni."
    },
    "perfecto": {
     "title": "Az összetett múlt (pretérito perfecto)",

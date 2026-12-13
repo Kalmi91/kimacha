@@ -6,6 +6,7 @@
     { "id": "a1-pronombres", "level": "A1", "title": { "en": "Pronouns and demonstratives", "es": "Pronombres y demostrativos" } },
     { "id": "a1-frase", "level": "A1", "title": { "en": "Questions, negation, liking", "es": "Preguntas, negación, gustar" } },
     { "id": "a1-cantidad", "level": "A1", "title": { "en": "Quantity, time, prepositions", "es": "Cantidad, tiempo, preposiciones" } },
+    { "id": "a2-presente", "level": "A2", "title": { "en": "Present: now and how long", "es": "El presente: ahora y desde cuándo" } },
     { "id": "a2-pasado", "level": "A2", "title": { "en": "The past tenses", "es": "Los tiempos del pasado" } },
     { "id": "a2-futuro", "level": "A2", "title": { "en": "Future and imperative", "es": "Futuro e imperativo" } },
     { "id": "a2-pronombres", "level": "A2", "title": { "en": "Object pronouns", "es": "Pronombres de objeto" } },
@@ -202,6 +203,20 @@
       "blurb": { "en": "Encima de, debajo de, detrás de, enfrente de, a la izquierda, a la derecha.", "es": "Encima de, debajo de, detrás de, enfrente de, a la izquierda y a la derecha." }
     },
     {
+      "id": "estar-gerundio",
+      "level": "A2",
+      "unit": "a2-presente",
+      "title": { "en": "Right now: estar + gerund", "es": "Ahora mismo: estar + gerundio" },
+      "blurb": { "en": "Estoy comiendo: what is happening right now.", "es": "Estoy comiendo: lo que pasa ahora." }
+    },
+    {
+      "id": "hace-desde-hace",
+      "level": "A2",
+      "unit": "a2-presente",
+      "title": { "en": "How long: hace, desde hace, llevar", "es": "Cuánto tiempo: hace, desde hace, llevar" },
+      "blurb": { "en": "Hace dos años que vivo aquí, vivo aquí desde hace dos años: what began earlier and is still going.", "es": "Hace dos años que vivo aquí, vivo aquí desde hace dos años: lo que empezó antes y sigue." }
+    },
+    {
       "id": "indefinido-regular",
       "level": "A2",
       "unit": "a2-pasado",
@@ -247,8 +262,8 @@
       "id": "haber-impersonal-tiempos",
       "level": "A2",
       "unit": "a2-pasado",
-      "title": { "en": "There was, there will be: había, hubo, habrá, habría", "es": "Había, hubo, habrá, habría: hay en otros tiempos" },
-      "blurb": { "en": "Hay in other tenses: there was, there will be, there would be.", "es": "Hay en otros tiempos: había, hubo, habrá, habría." }
+      "title": { "en": "There is, there was: hay, había, hubo", "es": "Hay, había, hubo" },
+      "blurb": { "en": "Hay in the past: there is, there was, there used to be.", "es": "Hay en el pasado: hay, había, hubo." }
     },
     {
       "id": "perfecto",
@@ -263,20 +278,6 @@
       "unit": "a2-pasado",
       "title": { "en": "Present perfect or preterite?", "es": "¿Pretérito perfecto o indefinido?" },
       "blurb": { "en": "Ayer comí, esta semana he comido: closed time or time that is still going.", "es": "Ayer comí, esta semana he comido: tiempo cerrado o tiempo abierto." }
-    },
-    {
-      "id": "estar-gerundio",
-      "level": "A2",
-      "unit": "a2-pasado",
-      "title": { "en": "Right now: estar + gerund", "es": "Ahora mismo: estar + gerundio" },
-      "blurb": { "en": "Estoy comiendo: what is happening right now.", "es": "Estoy comiendo: lo que pasa ahora." }
-    },
-    {
-      "id": "hace-desde-hace",
-      "level": "A2",
-      "unit": "a2-pasado",
-      "title": { "en": "How long: hace, desde hace, llevar", "es": "Cuánto tiempo: hace, desde hace, llevar" },
-      "blurb": { "en": "Hace dos años que vivo aquí, vivo aquí desde hace dos años: what began earlier and is still going.", "es": "Hace dos años que vivo aquí, vivo aquí desde hace dos años: lo que empezó antes y sigue." }
     },
     {
       "id": "futuro-simple",

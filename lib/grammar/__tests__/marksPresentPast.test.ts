@@ -135,7 +135,7 @@ describe('marks in the present and past lessons: exact marks', () => {
     ['estar-gerundio', 'gerundio', 6, 1, '[yendo]'],
     ['ser-estar', 'estar-presente', 0, 1, 'esto[y]'],
     ['haber-impersonal-tiempos', 'haber-tiempos', 0, 1, '[hay]'],
-    ['haber-impersonal-tiempos', 'haber-tiempos', 3, 1, '[habr]á'],
+    ['haber-impersonal-tiempos', 'haber-tiempos', 2, 1, '[hubo]'],
   ];
   it('has at least 15 exact marks', () => {
     expect(SPOTS.length).toBeGreaterThanOrEqual(15);

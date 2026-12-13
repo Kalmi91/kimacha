@@ -3,26 +3,31 @@
   "topic": "haber-impersonal-tiempos",
   "level": "A2",
   "title": {
-    "en": "There was, there will be: había, hubo, habrá, habría",
-    "es": "Había, hubo, habrá, habría: hay en otros tiempos"
+    "en": "There is, there was: hay, había, hubo",
+    "es": "Hay, había, hubo"
   },
   "body": [
     {
       "kind": "text",
       "text": {
-        "en": "In the present, Spanish says hay for \"there is\" and \"there are\". In other times the same idea uses other forms of the verb haber: había, hubo, habrá, habría. These forms exist only in the singular, even before plural nouns.",
-        "es": "En presente decimos hay. En otros tiempos usamos otras formas del verbo haber: había, hubo, habrá, habría. Estas formas existen solo en singular, también delante de sustantivos en plural."
+        "en": "In the present, Spanish says hay for \"there is\" and \"there are\". In the past the same idea uses other forms of the verb haber: había, hubo. These forms exist only in the singular, even before plural nouns.",
+        "es": "En presente decimos hay. En pasado usamos otras formas del verbo haber: había, hubo. Estas formas existen solo en singular, también delante de sustantivos en plural."
       }
     },
     {
       "kind": "table",
       "id": "haber-tiempos",
       "forms": [
-        { "verb": "haber", "en": "there is, there are", "hu": "van (létezik)", "de": "es gibt" }
+        {
+          "verb": "haber",
+          "en": "there is, there are",
+          "hu": "van (létezik)",
+          "de": "es gibt"
+        }
       ],
       "title": {
-        "en": "Hay in five tenses",
-        "es": "Hay en cinco tiempos"
+        "en": "Hay in three tenses",
+        "es": "Hay en tres tiempos"
       },
       "header": [
         {
@@ -37,9 +42,7 @@
       "rows": [
         ["presente", "hay"],
         ["imperfecto", "había"],
-        ["indefinido", "hubo"],
-        ["futuro", "habrá"],
-        ["condicional", "habría"]
+        ["indefinido", "hubo"]
       ],
       "marks": [
         [
@@ -53,14 +56,6 @@
         [
           "",
           "[hubo]"
-        ],
-        [
-          "",
-          "[habr]á"
-        ],
-        [
-          "",
-          "[habr]ía"
         ]
       ]
     },
@@ -117,50 +112,6 @@
         },
         {
           "text": {
-            "en": "Habrá: what there will be in the future, a plan or a prediction (futuro simple).",
-            "es": "Habrá: lo que habrá en el futuro, un plan o una predicción (futuro simple)."
-          },
-          "examples": [
-            {
-              "es": "Mañana habrá un examen.",
-              "tr": {
-                "en": "Tomorrow there will be an exam.",
-                "es": "Mañana habrá un examen."
-              }
-            },
-            {
-              "es": "El domingo habrá fútbol en el estadio.",
-              "tr": {
-                "en": "On Sunday there will be football at the stadium.",
-                "es": "El domingo habrá fútbol en el estadio."
-              }
-            }
-          ]
-        },
-        {
-          "text": {
-            "en": "Habría: what there would be in an imagined situation (condicional).",
-            "es": "Habría: lo que habría en una situación imaginada (condicional)."
-          },
-          "examples": [
-            {
-              "es": "Con más dinero habría más opciones.",
-              "tr": {
-                "en": "With more money there would be more options.",
-                "es": "Con más dinero habría más opciones."
-              }
-            },
-            {
-              "es": "En el campo habría menos ruido.",
-              "tr": {
-                "en": "In the countryside there would be less noise.",
-                "es": "En el campo habría menos ruido."
-              }
-            }
-          ]
-        },
-        {
-          "text": {
             "en": "Always singular: the form never agrees with the noun that follows.",
             "es": "Siempre singular: la forma nunca concuerda con el sustantivo que sigue."
           },
@@ -173,18 +124,18 @@
               }
             },
             {
-              "es": "Habrá muchas personas en la fiesta.",
+              "es": "Hubo muchas personas en la fiesta.",
               "tr": {
-                "en": "There will be many people at the party.",
-                "es": "Habrá muchas personas en la fiesta."
+                "en": "There were many people at the party.",
+                "es": "Hubo muchas personas en la fiesta."
               }
             }
           ]
         },
         {
           "text": {
-            "en": "Hay que + infinitive (one has to) uses the same forms: había que, hubo que, habrá que, habría que.",
-            "es": "Hay que + infinitivo (hay que hacer algo) usa las mismas formas: había que, hubo que, habrá que, habría que."
+            "en": "Hay que + infinitive (one has to) uses the same forms: había que, hubo que.",
+            "es": "Hay que + infinitivo (hay que hacer algo) usa las mismas formas: había que, hubo que."
           },
           "examples": [
             {
@@ -195,10 +146,10 @@
               }
             },
             {
-              "es": "Habrá que estudiar para el examen.",
+              "es": "Hubo que cambiar el plan.",
               "tr": {
-                "en": "We will have to study for the exam.",
-                "es": "Habrá que estudiar para el examen."
+                "en": "We had to change the plan.",
+                "es": "Hubo que cambiar el plan."
               }
             }
           ]
@@ -228,12 +179,7 @@
         ["de niño", "había"],
         ["ayer", "hubo"],
         ["anoche", "hubo"],
-        ["hace un año", "hubo"],
-        ["mañana", "habrá"],
-        ["el lunes", "habrá"],
-        ["la próxima semana", "habrá"],
-        ["con más tiempo", "habría"],
-        ["con más dinero", "habría"]
+        ["hace un año", "hubo"]
       ],
       "marks": [
         [
@@ -259,26 +205,6 @@
         [
           "",
           "[hubo]"
-        ],
-        [
-          "",
-          "[habr]á"
-        ],
-        [
-          "",
-          "[habr]á"
-        ],
-        [
-          "",
-          "[habr]á"
-        ],
-        [
-          "",
-          "[habr]ía"
-        ],
-        [
-          "",
-          "[habr]ía"
         ]
       ]
     },
@@ -312,50 +238,26 @@
               }
             }
           ]
-        },
-        {
-          "a": "habrá",
-          "b": "habría",
-          "note": {
-            "en": "Habrá is a real plan or prediction; habría is an imagined situation, a what-if.",
-            "es": "Habrá es un plan o una predicción real; habría es una situación imaginada, una hipótesis."
-          },
-          "examples": [
-            {
-              "es": "Mañana habrá clase.",
-              "tr": {
-                "en": "Tomorrow there will be class.",
-                "es": "Mañana habrá clase."
-              }
-            },
-            {
-              "es": "Con otro plan habría tiempo para todos.",
-              "tr": {
-                "en": "With another plan there would be time for everyone.",
-                "es": "Con otro plan habría tiempo para todos."
-              }
-            }
-          ]
         }
       ]
     },
     {
       "kind": "tip",
       "text": {
-        "en": "Do not say habían or habrán. Even with plural nouns the form stays singular: había dos clases, habrá muchas personas.",
-        "es": "No digas habían ni habrán. Aunque el sustantivo esté en plural, la forma queda en singular: había dos clases, habrá muchas personas."
+        "en": "Do not say habían or hubieron. Even with plural nouns the form stays singular: había dos clases, hubo muchas personas.",
+        "es": "No digas habían ni hubieron. Aunque el sustantivo esté en plural, la forma queda en singular: había dos clases, hubo muchas personas."
       }
     }
   ],
   "speak": {
-    "en": "In the present, Spanish has one short word for there is and there are. In other times it uses other forms of the same verb. One form paints a scene or a habit in the past. Another reports one event that happened and ended. A third looks ahead to the future, and a fourth says what would exist in an imagined situation. All of them stay in the singular, even before plural nouns.",
-    "es": "En presente decimos hay. En otros tiempos usamos otras formas del mismo verbo. Había pinta una escena o una costumbre en el pasado. Hubo cuenta un hecho que pasó y terminó. Habrá mira al futuro, y habría dice lo que existiría en una situación imaginada. Todas las formas quedan en singular, también delante de plurales."
+    "en": "In the present, Spanish has one short word for there is and there are. In the past it uses other forms of the same verb. One form paints a scene or a habit in the past. Another reports one event that happened and ended. Both stay in the singular, even before plural nouns.",
+    "es": "En presente decimos hay. En pasado usamos otras formas del mismo verbo. Había pinta una escena o una costumbre en el pasado. Hubo cuenta un hecho que pasó y terminó. Las dos formas quedan en singular, también delante de plurales."
   },
   "items": [
     {
       "id": "hb-gap-01",
       "sentence": "Cuando era niño, ___ un perro en mi casa.",
-      "options": ["había", "hubo", "habrá"],
+      "options": ["había", "hubo"],
       "correct": 0,
       "why": {
         "en": "The sentence describes how things were when I was a child: a background description, so imperfecto: había.",
@@ -365,10 +267,6 @@
         "hubo": {
           "en": "Hubo would tell of one event, like a dog that showed up one day; here the dog is simply part of the scene.",
           "es": "Hubo contaría un hecho único, como un perro que apareció un día; aquí el perro es parte de la escena."
-        },
-        "habrá": {
-          "en": "Habrá looks to the future, but cuando era niño puts the sentence in the past.",
-          "es": "Habrá mira al futuro, pero cuando era niño pone la frase en el pasado."
         }
       },
       "examples": ["Antes había una tienda en la esquina.", "Siempre había comida en la casa de mi abuelo."],
@@ -411,67 +309,9 @@
       }
     },
     {
-      "id": "hb-gap-03",
-      "sentence": "Mañana ___ clase a las diez.",
-      "options": ["hubo", "habrá", "había"],
-      "correct": 1,
-      "why": {
-        "en": "Mañana points to the future, so the future form: habrá.",
-        "es": "Mañana apunta al futuro, por eso la forma de futuro: habrá."
-      },
-      "wrong": {
-        "hubo": {
-          "en": "Hubo would say that a class already took place; mañana has not happened yet.",
-          "es": "Hubo diría que una clase ya pasó; mañana todavía no ha pasado."
-        },
-        "había": {
-          "en": "Había describes the past; the sentence is about tomorrow.",
-          "es": "Había describe el pasado; la frase habla de mañana."
-        }
-      },
-      "examples": ["El lunes habrá un examen.", "Habrá música en la plaza."],
-      "tr": {
-        "en": "Tomorrow there will be class at ten.",
-        "es": "Mañana habrá clase a las diez."
-      },
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      }
-    },
-    {
-      "id": "hb-gap-04",
-      "sentence": "Con más dinero, ___ más opciones.",
-      "options": ["hubo", "habrá", "habría"],
-      "correct": 2,
-      "why": {
-        "en": "The sentence imagines another situation (with more money), so the conditional: habría.",
-        "es": "La frase imagina otra situación (con más dinero), por eso el condicional: habría."
-      },
-      "wrong": {
-        "hubo": {
-          "en": "Hubo would say that on one occasion there were more options; here nobody has more money, it is only imagined.",
-          "es": "Hubo diría que en una ocasión hubo más opciones; aquí nadie tiene más dinero, solo se imagina."
-        },
-        "habrá": {
-          "en": "Habrá is a real prediction; con más dinero, habría is a what-if that may never happen.",
-          "es": "Habrá es una predicción real; con más dinero, habría es una hipótesis que quizá nunca ocurra."
-        }
-      },
-      "examples": ["Sin lluvia habría más gente.", "Con un amigo habría menos problemas."],
-      "tr": {
-        "en": "With more money, there would be more options.",
-        "es": "Con más dinero, habría más opciones."
-      },
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      }
-    },
-    {
       "id": "hb-gap-05",
       "sentence": "Anoche ___ una fiesta en mi calle.",
-      "options": ["había", "hubo", "habría"],
+      "options": ["había", "hubo"],
       "correct": 1,
       "why": {
         "en": "One party that took place last night and ended: indefinido: hubo.",
@@ -481,10 +321,6 @@
         "había": {
           "en": "Había would suggest that a party was part of the background or happened every night; anoche points to one night.",
           "es": "Había sugeriría que la fiesta era parte del fondo o pasaba cada noche; anoche señala una sola noche."
-        },
-        "habría": {
-          "en": "Habría is a what-if; anoche is real and already over.",
-          "es": "Habría es una hipótesis; anoche es real y ya pasó."
         }
       },
       "examples": ["Hubo un concierto en el parque.", "Hubo una reunión en la oficina."],
@@ -500,7 +336,7 @@
     {
       "id": "hb-gap-06",
       "sentence": "Antes ___ mucha gente en este parque.",
-      "options": ["había", "hubo", "habrá"],
+      "options": ["había", "hubo"],
       "correct": 0,
       "why": {
         "en": "Antes introduces how things used to be, a lasting situation: imperfecto: había.",
@@ -510,10 +346,6 @@
         "hubo": {
           "en": "Hubo would mean a single event, as if the crowd appeared once; antes describes how the park used to be.",
           "es": "Hubo significaría un hecho único, como si la gente apareciera una vez; antes describe cómo era el parque."
-        },
-        "habrá": {
-          "en": "Habrá is the future; antes means before, so the sentence is about the past.",
-          "es": "Habrá es futuro; antes significa antes, así que la frase habla del pasado."
         }
       },
       "examples": ["Antes había un mercado aquí.", "Siempre había música en la plaza."],
@@ -527,67 +359,9 @@
       }
     },
     {
-      "id": "hb-gap-07",
-      "sentence": "El próximo sábado ___ un concierto en la plaza.",
-      "options": ["hubo", "habrá", "habría"],
-      "correct": 1,
-      "why": {
-        "en": "El próximo sábado is a future time, so: habrá.",
-        "es": "El próximo sábado es un tiempo futuro, por eso: habrá."
-      },
-      "wrong": {
-        "hubo": {
-          "en": "Hubo reports a concert that already took place; próximo says it has not happened yet.",
-          "es": "Hubo cuenta un concierto que ya ocurrió; próximo dice que todavía no ha pasado."
-        },
-        "habría": {
-          "en": "Habría is a what-if; this is a real plan for a real Saturday.",
-          "es": "Habría es una hipótesis; esto es un plan real para un sábado real."
-        }
-      },
-      "examples": ["Mañana habrá una película en el cine.", "El domingo habrá fútbol en el estadio."],
-      "tr": {
-        "en": "Next Saturday there will be a concert in the square.",
-        "es": "El próximo sábado habrá un concierto en la plaza."
-      },
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      }
-    },
-    {
-      "id": "hb-gap-08",
-      "sentence": "Ahora no hay tiempo, pero con otro plan ___ tiempo para todos.",
-      "options": ["había", "habrá", "habría"],
-      "correct": 2,
-      "why": {
-        "en": "Now there is no time, so another plan is only imagined: the conditional, habría.",
-        "es": "Ahora no hay tiempo, así que otro plan solo se imagina: el condicional, habría."
-      },
-      "wrong": {
-        "había": {
-          "en": "Había is the past; the sentence compares the present with an imagined plan.",
-          "es": "Había es pasado; la frase compara el presente con un plan imaginado."
-        },
-        "habrá": {
-          "en": "Habrá would promise it as a real future; but ahora no hay tiempo makes the other plan only a what-if.",
-          "es": "Habrá lo prometería como un futuro real; pero ahora no hay tiempo hace del otro plan solo una hipótesis."
-        }
-      },
-      "examples": ["Con más ventanas habría más luz.", "Con un jardín habría lugar para jugar."],
-      "tr": {
-        "en": "Right now there is no time, but with another plan there would be time for everyone.",
-        "es": "Ahora no hay tiempo, pero con otro plan habría tiempo para todos."
-      },
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      }
-    },
-    {
       "id": "hb-gap-09",
       "sentence": "Cuando vivía aquí, todos los días ___ ruido en la calle.",
-      "options": ["hubo", "había", "habrá"],
+      "options": ["hubo", "había"],
       "correct": 1,
       "why": {
         "en": "Todos los días is a habit in the past: imperfecto: había.",
@@ -597,10 +371,6 @@
         "hubo": {
           "en": "Hubo would be one noisy event; todos los días says it happened again and again.",
           "es": "Hubo sería un solo hecho ruidoso; todos los días dice que pasaba una y otra vez."
-        },
-        "habrá": {
-          "en": "Habrá is the future; cuando vivía puts the sentence in the past.",
-          "es": "Habrá es futuro; cuando vivía pone la frase en el pasado."
         }
       },
       "examples": ["Siempre había mucha gente aquí.", "Antes había más ruido en la ciudad."],
@@ -616,7 +386,7 @@
     {
       "id": "hb-gap-10",
       "sentence": "Hace un año ___ un temblor en la ciudad.",
-      "options": ["había", "hubo", "habría"],
+      "options": ["había", "hubo"],
       "correct": 1,
       "why": {
         "en": "A tremor is one event that happened and ended; hace un año marks when: hubo.",
@@ -626,10 +396,6 @@
         "había": {
           "en": "Había would treat the tremor as part of the scenery; a tremor is something that happened once.",
           "es": "Había trataría el temblor como parte del paisaje; un temblor es algo que pasó una vez."
-        },
-        "habría": {
-          "en": "Habría is a what-if; hace un año is a real, finished moment.",
-          "es": "Habría es una hipótesis; hace un año es un momento real y terminado."
         }
       },
       "examples": ["Hubo un incendio en el mercado.", "Hace dos días hubo una fiesta."],
@@ -640,35 +406,6 @@
       "tense": {
         "from": "presente",
         "to": "indefinido"
-      }
-    },
-    {
-      "id": "hb-gap-11",
-      "sentence": "¿___ clase mañana?",
-      "options": ["Hubo", "Habrá", "Había"],
-      "correct": 1,
-      "why": {
-        "en": "Mañana is tomorrow, so the question uses the future form: ¿habrá...?",
-        "es": "Mañana es el día siguiente, por eso la pregunta usa el futuro: ¿habrá...?"
-      },
-      "wrong": {
-        "Hubo": {
-          "en": "¿Hubo clase mañana? would ask about a class that already took place, which cannot be tomorrow.",
-          "es": "¿Hubo clase mañana? preguntaría por una clase que ya ocurrió, y eso no puede ser mañana."
-        },
-        "Había": {
-          "en": "¿Había clase mañana? looks back, but mañana looks forward.",
-          "es": "¿Había clase mañana? mira atrás, pero mañana mira adelante."
-        }
-      },
-      "examples": ["¿Habrá música en la fiesta?", "¿Habrá comida para todos?"],
-      "tr": {
-        "en": "Will there be class tomorrow?",
-        "es": "¿Habrá clase mañana?"
-      },
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
       }
     },
     {
@@ -717,12 +454,12 @@
           "en": "there was (event)"
         },
         {
-          "es": "habrá",
-          "en": "there will be"
+          "es": "hay que",
+          "en": "one has to"
         },
         {
-          "es": "habría",
-          "en": "there would be"
+          "es": "había que",
+          "en": "one had to"
         }
       ]
     },
@@ -808,90 +545,6 @@
     },
     {
       "kind": "form",
-      "id": "hb-form-05",
-      "verb": "haber",
-      "person": "mañana",
-      "answer": "habrá",
-      "table": "haber-marcadores",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      },
-      "wrong": {
-        "hubo": {
-          "en": "Hubo is in the preterite (indefinido). This task asks for the simple future: habrá.",
-          "es": "Hubo está en pretérito indefinido. Esta tarea pide futuro simple: habrá."
-        },
-        "había": {
-          "en": "Había is in the imperfect. This task asks for the simple future: habrá.",
-          "es": "Había está en imperfecto. Esta tarea pide futuro simple: habrá."
-        }
-      }
-    },
-    {
-      "kind": "form",
-      "id": "hb-form-06",
-      "verb": "haber",
-      "person": "futuro",
-      "answer": "habrá",
-      "table": "haber-tiempos",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      },
-      "wrong": {
-        "hay": {
-          "en": "Hay is in the present tense. This task asks for the simple future: habrá.",
-          "es": "Hay está en presente. Esta tarea pide futuro simple: habrá."
-        },
-        "había": {
-          "en": "Había is in the imperfect. This task asks for the simple future: habrá.",
-          "es": "Había está en imperfecto. Esta tarea pide futuro simple: habrá."
-        }
-      }
-    },
-    {
-      "kind": "form",
-      "id": "hb-form-07",
-      "verb": "haber",
-      "person": "con más tiempo",
-      "answer": "habría",
-      "table": "haber-marcadores",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
-      "wrong": {
-        "habrá": {
-          "en": "Habrá is the future: it says what will exist. \"Con más tiempo\" sets a condition, so the conditional is used: habría.",
-          "es": "Habrá es el futuro: dice lo que habrá. \"Con más tiempo\" pone una condición, y la condición pide el condicional: habría."
-        }
-      }
-    },
-    {
-      "kind": "form",
-      "id": "hb-form-08",
-      "verb": "haber",
-      "person": "condicional",
-      "answer": "habría",
-      "table": "haber-tiempos",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
-      "wrong": {
-        "habrá": {
-          "en": "Habrá is in the simple future. This task asks for the conditional: habría.",
-          "es": "Habrá está en futuro simple. Esta tarea pide condicional: habría."
-        },
-        "hay": {
-          "en": "Hay is in the present tense. This task asks for the conditional: habría.",
-          "es": "Hay está en presente. Esta tarea pide condicional: habría."
-        }
-      }
-    },
-    {
-      "kind": "form",
       "id": "hb-form-09",
       "verb": "haber",
       "person": "anoche",
@@ -910,18 +563,6 @@
     },
     {
       "kind": "form",
-      "id": "hb-form-10",
-      "verb": "haber",
-      "person": "el lunes",
-      "answer": "habrá",
-      "table": "haber-marcadores",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      }
-    },
-    {
-      "kind": "form",
       "id": "hb-form-11",
       "verb": "haber",
       "person": "hace un año",
@@ -935,28 +576,6 @@
         "hay": {
           "en": "Hay is in the present tense. This task asks for the preterite (indefinido): hubo.",
           "es": "Hay está en presente. Esta tarea pide pretérito indefinido: hubo."
-        }
-      }
-    },
-    {
-      "kind": "form",
-      "id": "hb-form-12",
-      "verb": "haber",
-      "person": "la próxima semana",
-      "answer": "habrá",
-      "table": "haber-marcadores",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      },
-      "wrong": {
-        "hubo": {
-          "en": "Hubo is in the preterite (indefinido). This task asks for the simple future: habrá.",
-          "es": "Hubo está en pretérito indefinido. Esta tarea pide futuro simple: habrá."
-        },
-        "había": {
-          "en": "Había is in the imperfect. This task asks for the simple future: habrá.",
-          "es": "Había está en imperfecto. Esta tarea pide futuro simple: habrá."
         }
       }
     },
@@ -1048,92 +667,6 @@
     },
     {
       "kind": "why",
-      "id": "hb-why-03",
-      "es": "Mañana habrá una reunión en la oficina.",
-      "target": "habrá",
-      "tr": {
-        "en": "Tomorrow there will be a meeting in the office.",
-        "es": "Mañana habrá una reunión en la oficina."
-      },
-      "options": [
-        {
-          "text": {
-            "en": "One event that happened",
-            "es": "Un hecho que pasó una vez"
-          },
-          "wrong": {
-            "en": "Mañana has not happened yet, so this cannot be an event that already took place.",
-            "es": "Mañana todavía no ha pasado, así que no puede ser un hecho que ya ocurrió."
-          }
-        },
-        {
-          "text": {
-            "en": "An imagined situation",
-            "es": "Una situación imaginada"
-          },
-          "wrong": {
-            "en": "A meeting planned for tomorrow is a real plan, not an imagined what-if.",
-            "es": "Una reunión planeada para mañana es un plan real, no una hipótesis imaginada."
-          }
-        },
-        {
-          "text": {
-            "en": "The future: what will happen",
-            "es": "El futuro: lo que pasará"
-          }
-        }
-      ],
-      "correctIndex": 2,
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      }
-    },
-    {
-      "kind": "why",
-      "id": "hb-why-04",
-      "es": "Con más dinero, habría más lugar.",
-      "target": "habría",
-      "tr": {
-        "en": "With more money, there would be more room.",
-        "es": "Con más dinero, habría más lugar."
-      },
-      "options": [
-        {
-          "text": {
-            "en": "The future: what will happen",
-            "es": "El futuro: lo que pasará"
-          },
-          "wrong": {
-            "en": "It is not a prediction: con más dinero imagines something that is not true now.",
-            "es": "No es una predicción: con más dinero imagina algo que ahora no es verdad."
-          }
-        },
-        {
-          "text": {
-            "en": "An imagined situation",
-            "es": "Una situación imaginada"
-          }
-        },
-        {
-          "text": {
-            "en": "Scene or habit in the past",
-            "es": "Escena o costumbre en el pasado"
-          },
-          "wrong": {
-            "en": "It is not a scene from the past: habría looks at an imagined situation.",
-            "es": "No es una escena del pasado: habría mira una situación imaginada."
-          }
-        }
-      ],
-      "correctIndex": 1,
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      }
-    },
-    {
-      "kind": "why",
       "id": "hb-why-05",
       "es": "Había dos niños en la puerta.",
       "target": "Había",
@@ -1148,8 +681,8 @@
             "es": "Una situación imaginada"
           },
           "wrong": {
-            "en": "The form is not conditional (that would be habría); the point here is why it stays singular with dos niños.",
-            "es": "La forma no es condicional (sería habría); lo importante aquí es por qué queda en singular con dos niños."
+            "en": "The form is not conditional; the point here is why it stays singular with dos niños.",
+            "es": "La forma no es condicional; lo importante aquí es por qué queda en singular con dos niños."
           }
         },
         {
@@ -1160,12 +693,12 @@
         },
         {
           "text": {
-            "en": "The future: what will happen",
-            "es": "El futuro: lo que pasará"
+            "en": "One event that happened",
+            "es": "Un hecho que pasó una vez"
           },
           "wrong": {
-            "en": "Habrá would be the future; the sentence is in the past, and the question is why it is not habían.",
-            "es": "Habrá sería el futuro; la frase está en pasado, y la pregunta es por qué no es habían."
+            "en": "Not one event that ended: the point here is why the verb stays singular with dos niños.",
+            "es": "No es un hecho que terminó: lo importante aquí es por qué el verbo queda en singular con dos niños."
           }
         }
       ],
@@ -1173,49 +706,6 @@
       "tense": {
         "from": "presente",
         "to": "imperfecto"
-      }
-    },
-    {
-      "kind": "why",
-      "id": "hb-why-06",
-      "es": "¿Habrá clase el lunes?",
-      "target": "Habrá",
-      "tr": {
-        "en": "Will there be class on Monday?",
-        "es": "¿Habrá clase el lunes?"
-      },
-      "options": [
-        {
-          "text": {
-            "en": "Scene or habit in the past",
-            "es": "Escena o costumbre en el pasado"
-          },
-          "wrong": {
-            "en": "An imperfect would look back at a scene; el lunes here is still ahead of us.",
-            "es": "Un imperfecto miraría atrás a una escena; el lunes aquí todavía está por delante."
-          }
-        },
-        {
-          "text": {
-            "en": "The future: what will happen",
-            "es": "El futuro: lo que pasará"
-          }
-        },
-        {
-          "text": {
-            "en": "One event that happened",
-            "es": "Un hecho que pasó una vez"
-          },
-          "wrong": {
-            "en": "A past event would use hubo; the question is about a Monday that has not come yet.",
-            "es": "Un hecho pasado usaría hubo; la pregunta es sobre un lunes que todavía no llega."
-          }
-        }
-      ],
-      "correctIndex": 1,
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
       }
     },
     {
@@ -1259,6 +749,49 @@
       "tense": {
         "from": "presente",
         "to": "imperfecto"
+      }
+    },
+    {
+      "kind": "why",
+      "id": "hb-why-08",
+      "es": "Ayer hubo una reunión en la oficina.",
+      "target": "hubo",
+      "tr": {
+        "en": "Yesterday there was a meeting in the office.",
+        "es": "Ayer hubo una reunión en la oficina."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Scene or habit in the past",
+            "es": "Escena o costumbre en el pasado"
+          },
+          "wrong": {
+            "en": "Not a scene or a habit: ayer marks one meeting that took place and ended.",
+            "es": "No es una escena ni una costumbre: ayer marca una reunión que ocurrió y terminó."
+          }
+        },
+        {
+          "text": {
+            "en": "One event that happened",
+            "es": "Un hecho que pasó una vez"
+          }
+        },
+        {
+          "text": {
+            "en": "Always singular, even before plurals",
+            "es": "Siempre singular, también delante de plurales"
+          },
+          "wrong": {
+            "en": "It is singular, but the question is why hubo and not había: a single event.",
+            "es": "Es singular, pero la pregunta es por qué hubo y no había: un solo hecho."
+          }
+        }
+      ],
+      "correctIndex": 1,
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
       }
     },
     {
@@ -1733,464 +1266,320 @@
       }
     },
     {
-      "id": "hb-tr-27",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy ___ (haber) poca gente en mi calle. Cuando era niño, ___ (haber) muchos niños. Ayer ___ (haber) una fiesta.",
+      "answers": ["hay", "había", "hubo"],
+      "accept": [
+        [],
+        [],
+        []
+      ],
+      "tr": {
+        "en": "Today there are few people on my street. When I was a child, there were many children. Yesterday there was a party.",
+        "es": "Hoy hay (haber) poca gente en mi calle. Cuando era niño, había (haber) muchos niños. Ayer hubo (haber) una fiesta."
       },
-      "prompt": {
-        "en": "There are about a hundred people at the wedding.",
-        "es": "Hay unas cien personas en la boda."
-      },
-      "answer": "Habrá unas cien personas en la boda.",
-      "wordIds": ["105", "20", "196", "46", "18", "21", "1150"],
       "why": {
-        "en": "A number we expect for the future: habrá.",
-        "es": "Un número que esperamos para el futuro: habrá."
+        "en": "Impersonal haber has one form per tense and never changes with the noun: hay (now), había (past background), hubo (past event).",
+        "es": "El haber impersonal tiene una sola forma por tiempo y no cambia con el sustantivo: hay (ahora), había (fondo pasado), hubo (suceso pasado)."
       }
     },
     {
-      "id": "hb-tr-28",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando llegué a la fiesta, ___ (haber) muchos niños en el jardín. De repente ___ (haber) un ruido y anoche ___ (haber) otra fiesta.",
+      "answers": ["había", "hubo", "hubo"],
+      "accept": [
+        [],
+        [],
+        []
+      ],
+      "tr": {
+        "en": "When I arrived at the party, there were many children in the garden. Suddenly there was a noise, and last night there was another party.",
+        "es": "Cuando llegué a la fiesta, había (haber) muchos niños en el jardín. De repente hubo (haber) un ruido y anoche hubo (haber) otra fiesta."
       },
-      "prompt": {
-        "en": "There is food for everyone.",
-        "es": "Hay comida para todos."
-      },
-      "answer": "Habrá comida para todos.",
-      "wordIds": ["105", "26", "95", "97"],
       "why": {
-        "en": "A promise for the future: habrá.",
-        "es": "Una promesa para el futuro: habrá."
+        "en": "Había describes the scene; hubo is for an event that happens (de repente, anoche).",
+        "es": "Había describe la escena; hubo es para un suceso que ocurre (de repente, anoche)."
       }
     },
     {
-      "id": "hb-tr-29",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hace un año ___ (haber) un temblor en la ciudad. Aquella noche no ___ (haber) luz y ___ (haber) mucha gente en la calle.",
+      "answers": ["hubo", "había", "había"],
+      "accept": [
+        [],
+        ["hubo"],
+        ["hubo"]
+      ],
+      "tr": {
+        "en": "A year ago there was an earthquake in the city. That night there was no electricity and there were many people in the street.",
+        "es": "Hace un año hubo (haber) un temblor en la ciudad. Aquella noche no había (haber) luz y había (haber) mucha gente en la calle."
       },
-      "prompt": {
-        "en": "There are classes on Monday.",
-        "es": "Hay clases el lunes."
-      },
-      "answer": "Habrá clases el lunes.",
-      "accept": ["El lunes habrá clases."],
-      "wordIds": ["105", "246", "21", "639"],
       "why": {
-        "en": "A plan for next Monday: habrá.",
-        "es": "Un plan para el próximo lunes: habrá."
+        "en": "The earthquake is an event: hubo. The situation that night (no light, many people) is the background: había.",
+        "es": "El temblor es un suceso: hubo. La situación de esa noche (sin luz, mucha gente) es el fondo: había."
       }
     },
     {
-      "id": "hb-tr-30",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer ___ (haber) un examen en mi clase. Cuando era niño, ___ (haber) un parque cerca de mi casa. Hoy ___ (haber) mucha gente.",
+      "answers": ["hubo", "había", "hay"],
+      "accept": [
+        [],
+        [],
+        []
+      ],
+      "tr": {
+        "en": "Yesterday there was an exam in my class. When I was a child, there was a park near my house. Today there are a lot of people.",
+        "es": "Ayer hubo (haber) un examen en mi clase. Cuando era niño, había (haber) un parque cerca de mi casa. Hoy hay (haber) mucha gente."
       },
-      "prompt": {
-        "en": "There is no problem.",
-        "es": "No hay problema."
-      },
-      "answer": "No habrá problema.",
-      "wordIds": ["5", "105", "129"],
       "why": {
-        "en": "A reassurance about the future: habrá.",
-        "es": "Una seguridad sobre el futuro: habrá."
+        "en": "Hubo is one event that ended, había is a past scene, hay is the present.",
+        "es": "Hubo es un hecho que terminó, había es una escena pasada, hay es el presente."
       }
     },
     {
-      "id": "hb-tr-31",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El año pasado ___ (haber) una fiesta en la plaza. Antes ___ (haber) más tiendas y ahora ___ (haber) un banco.",
+      "answers": ["hubo", "había", "hay"],
+      "accept": [
+        [],
+        [],
+        []
+      ],
+      "tr": {
+        "en": "Last year there was a party in the square. Before, there were more stores and now there is a bank.",
+        "es": "El año pasado hubo (haber) una fiesta en la plaza. Antes había (haber) más tiendas y ahora hay (haber) un banco."
       },
-      "prompt": {
-        "en": "There is an exam tomorrow.",
-        "es": "Hay un examen mañana."
-      },
-      "answer": "Habrá un examen mañana.",
-      "accept": ["Mañana habrá un examen."],
-      "wordIds": ["105", "20", "610", "173"],
       "why": {
-        "en": "With mañana, the future form is habrá.",
-        "es": "Con mañana, la forma de futuro es habrá."
+        "en": "Hubo is one event that ended, había is how things used to be, hay is the present.",
+        "es": "Hubo es un hecho que terminó, había es cómo eran las cosas, hay es el presente."
       }
     },
     {
-      "id": "hb-tr-32",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Antes habían muchos niños en el parque.",
+      "wrongIndex": 1,
+      "answer": "había",
+      "explain": {
+        "en": "Impersonal haber stays singular even with a plural noun: había muchos niños.",
+        "es": "El haber impersonal queda en singular aunque el sustantivo sea plural: había muchos niños."
       },
-      "prompt": {
-        "en": "There is more time after dinner.",
-        "es": "Hay más tiempo después de la cena."
-      },
-      "answer": "Habrá más tiempo después de la cena.",
-      "wordIds": ["105", "65", "22", "170", "56", "21", "261"],
-      "why": {
-        "en": "A prediction about later: habrá.",
-        "es": "Una predicción sobre más tarde: habrá."
+      "tr": {
+        "en": "Before, there were many children in the park.",
+        "es": "Antes había muchos niños en el parque."
       }
     },
     {
-      "id": "hb-tr-33",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hace un año había un temblor en la ciudad.",
+      "wrongIndex": 3,
+      "answer": "hubo",
+      "explain": {
+        "en": "A single event that happened (an earthquake) takes hubo, not había.",
+        "es": "Un suceso único que ocurrió (un temblor) lleva hubo, no había."
       },
-      "prompt": {
-        "en": "There is a new movie at the cinema.",
-        "es": "Hay una película nueva en el cine."
-      },
-      "answer": "Habrá una película nueva en el cine.",
-      "wordIds": ["105", "20", "284", "67", "18", "21", "632"],
-      "why": {
-        "en": "An announcement about the future: habrá.",
-        "es": "Un anuncio sobre el futuro: habrá."
+      "tr": {
+        "en": "A year ago there was an earthquake in the city.",
+        "es": "Hace un año hubo un temblor en la ciudad."
       }
     },
     {
-      "id": "hb-tr-34",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando era niño, hay un perro en mi casa.",
+      "wrongIndex": 3,
+      "answer": "había",
+      "explain": {
+        "en": "Cuando era niño puts the sentence in the past: había, not hay.",
+        "es": "Cuando era niño pone la frase en el pasado: había, no hay."
       },
-      "prompt": {
-        "en": "There is a new market on my street.",
-        "es": "Hay un mercado nuevo en mi calle."
-      },
-      "answer": "Habrá un mercado nuevo en mi calle.",
-      "wordIds": ["105", "20", "257", "67", "18", "31", "120"],
-      "why": {
-        "en": "Something that will open: habrá.",
-        "es": "Algo que abrirá: habrá."
+      "tr": {
+        "en": "When I was a child, there was a dog at my house.",
+        "es": "Cuando era niño, había un perro en mi casa."
       }
     },
     {
-      "id": "hb-tr-35",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer hay una reunión en la oficina.",
+      "wrongIndex": 1,
+      "answer": "hubo",
+      "explain": {
+        "en": "Ayer puts the sentence in the past, so hay becomes hubo: one meeting that took place.",
+        "es": "Ayer pone la frase en pasado, por eso hay pasa a hubo: una reunión que ocurrió."
       },
-      "prompt": {
-        "en": "There is football at the stadium on Sunday.",
-        "es": "Hay fútbol en el estadio el domingo."
-      },
-      "answer": "Habrá fútbol en el estadio el domingo.",
-      "accept": ["El domingo habrá fútbol en el estadio."],
-      "wordIds": ["105", "656", "18", "21", "1126", "636"],
-      "why": {
-        "en": "A scheduled event in the future: habrá.",
-        "es": "Un evento programado en el futuro: habrá."
+      "tr": {
+        "en": "Yesterday there was a meeting in the office.",
+        "es": "Ayer hubo una reunión en la oficina."
       }
     },
     {
-      "id": "hb-tr-36",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Siempre habían dos clases a las diez.",
+      "wrongIndex": 1,
+      "answer": "había",
+      "explain": {
+        "en": "Impersonal haber stays singular even with a plural noun: había dos clases.",
+        "es": "El haber impersonal queda en singular aunque el sustantivo sea plural: había dos clases."
       },
-      "prompt": {
-        "en": "There is music and dancing in the square.",
-        "es": "Hay música y baile en la plaza."
-      },
-      "answer": "Habrá música y baile en la plaza.",
-      "wordIds": ["105", "283", "15", "1002", "18", "21", "674"],
-      "why": {
-        "en": "What the program includes: habrá.",
-        "es": "Lo que incluye el programa: habrá."
+      "tr": {
+        "en": "There were always two classes at ten.",
+        "es": "Siempre había dos clases a las diez."
       }
     },
     {
-      "id": "hb-tr-37",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["haber", "ser", "ir"],
+      "es": "Ahora en mi calle ___ una tienda y un restaurante.",
+      "word": "haber",
+      "answer": "hay",
+      "tr": {
+        "en": "Now on my street there is a store and a restaurant.",
+        "es": "Ahora en mi calle hay una tienda y un restaurante."
       },
-      "prompt": {
-        "en": "There is another train at eight.",
-        "es": "Hay otro tren a las ocho."
-      },
-      "answer": "Habrá otro tren a las ocho.",
-      "wordIds": ["105", "151", "628", "34", "21", "193"],
       "why": {
-        "en": "A timetable for later: habrá.",
-        "es": "Un horario para más tarde: habrá."
+        "en": "Haber in the present, impersonal: hay.",
+        "es": "Haber en presente, impersonal: hay."
       }
     },
     {
-      "id": "hb-tr-38",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
+      "id": "hb-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["haber", "escribir", "vender"],
+      "es": "Cuando llegué, ___ muchos niños en la fiesta.",
+      "word": "haber",
+      "answer": "había",
+      "accept": ["hubo"],
+      "tr": {
+        "en": "When I arrived, there were many children at the party.",
+        "es": "Cuando llegué, había muchos niños en la fiesta."
       },
-      "prompt": {
-        "en": "You have to study for the exam.",
-        "es": "Hay que estudiar para el examen."
-      },
-      "answer": "Habrá que estudiar para el examen.",
-      "wordIds": ["105", "75", "212", "95", "21", "610"],
       "why": {
-        "en": "Hay que in the future: habrá que, a need that is coming.",
-        "es": "Hay que en futuro: habrá que, una necesidad que viene."
+        "en": "Haber describes the scene in the past: había, even with a plural noun.",
+        "es": "Haber describe la escena en el pasado: había, incluso con sustantivo plural."
       }
     },
     {
-      "id": "hb-tr-39",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
+      "id": "hb-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["haber", "vivir", "beber"],
+      "es": "De repente ___ un ruido en la calle.",
+      "word": "haber",
+      "answer": "hubo",
+      "tr": {
+        "en": "Suddenly there was a noise in the street.",
+        "es": "De repente hubo un ruido en la calle."
       },
-      "prompt": {
-        "en": "With more money there are more options.",
-        "es": "Con más dinero hay más opciones."
-      },
-      "answer": "Con más dinero habría más opciones.",
-      "accept": ["Con más dinero, habría más opciones."],
-      "wordIds": ["32", "65", "123", "105", "3361"],
       "why": {
-        "en": "An imagined situation (with more money): habría.",
-        "es": "Una situación imaginada (con más dinero): habría."
+        "en": "De repente introduces an event: hubo.",
+        "es": "De repente introduce un suceso: hubo."
       }
     },
     {
-      "id": "hb-tr-40",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
+      "id": "hb-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["haber", "ser", "ir"],
+      "es": "Ayer ___ un accidente en la calle.",
+      "word": "haber",
+      "answer": "hubo",
+      "tr": {
+        "en": "Yesterday there was an accident in the street.",
+        "es": "Ayer hubo un accidente en la calle."
       },
-      "prompt": {
-        "en": "Without rain there are more people on the beach.",
-        "es": "Sin lluvia hay más gente en la playa."
-      },
-      "answer": "Sin lluvia habría más gente en la playa.",
-      "accept": ["Sin lluvia, habría más gente en la playa."],
-      "wordIds": ["96", "988", "105", "65", "240", "18", "21", "391"],
       "why": {
-        "en": "What would happen without rain: habría.",
-        "es": "Lo que pasaría sin lluvia: habría."
+        "en": "Haber for one past event, impersonal: hubo.",
+        "es": "Haber para un hecho pasado, impersonal: hubo."
       }
     },
     {
-      "id": "hb-tr-41",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
+      "id": "hb-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": ["haber", "vivir", "hablar"],
+      "es": "Antes ___ mucha gente en el mercado.",
+      "word": "haber",
+      "answer": "había",
+      "tr": {
+        "en": "There used to be a lot of people in the market.",
+        "es": "Antes había mucha gente en el mercado."
       },
-      "prompt": {
-        "en": "In the countryside there is less noise.",
-        "es": "En el campo hay menos ruido."
-      },
-      "answer": "En el campo habría menos ruido.",
-      "wordIds": ["18", "21", "407", "105", "154", "702"],
       "why": {
-        "en": "Imagining another place: habría.",
-        "es": "Imaginando otro lugar: habría."
+        "en": "Haber for a past scene, impersonal: había.",
+        "es": "Haber para una escena pasada, impersonal: había."
       }
     },
     {
-      "id": "hb-tr-42",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
+      "id": "hb-order-01",
+      "kind": "order",
+      "trial": true,
       "prompt": {
-        "en": "There is no other option.",
-        "es": "No hay otra opción."
+        "en": "There is no time for everyone.",
+        "es": "No hay tiempo para todos."
       },
-      "answer": "No habría otra opción.",
-      "wordIds": ["5", "105", "151", "3361"],
-      "why": {
-        "en": "What the situation would be like: habría.",
-        "es": "Cómo sería la situación: habría."
-      }
+      "es": "No hay tiempo para todos."
     },
     {
-      "id": "hb-tr-43",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
+      "id": "hb-order-02",
+      "kind": "order",
+      "trial": true,
       "prompt": {
-        "en": "Is there a table for two?",
-        "es": "¿Hay una mesa para dos?"
+        "en": "There were many children.",
+        "es": "Había muchos niños."
       },
-      "answer": "¿Habría una mesa para dos?",
-      "wordIds": ["105", "20", "115", "95", "106"],
-      "why": {
-        "en": "A polite request at a restaurant: ¿habría...?",
-        "es": "Una petición amable en un restaurante: ¿habría...?"
-      }
+      "es": "Había muchos niños."
     },
     {
-      "id": "hb-tr-44",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
+      "id": "hb-order-04",
+      "kind": "order",
+      "trial": true,
       "prompt": {
-        "en": "Is there a quiet place nearby?",
-        "es": "¿Hay un lugar tranquilo cerca?"
+        "en": "There was a lot of noise.",
+        "es": "Hubo mucho ruido."
       },
-      "answer": "¿Habría un lugar tranquilo cerca?",
-      "wordIds": ["105", "20", "253", "421", "180"],
-      "why": {
-        "en": "A polite way to ask for a possibility: ¿habría...?",
-        "es": "Una manera amable de preguntar por una posibilidad: ¿habría...?"
-      }
+      "es": "Hubo mucho ruido."
     },
     {
-      "id": "hb-tr-45",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
+      "id": "hb-order-05",
+      "kind": "order",
+      "trial": true,
       "prompt": {
-        "en": "There is light in the kitchen with a big window.",
-        "es": "Hay luz en la cocina con una ventana grande."
+        "en": "Was there class?",
+        "es": "¿Había clase?"
       },
-      "answer": "Habría luz en la cocina con una ventana grande.",
-      "accept": ["Con una ventana grande habría luz en la cocina."],
-      "wordIds": ["105", "272", "18", "21", "269", "32", "20", "270", "60"],
-      "why": {
-        "en": "How the kitchen would be: habría.",
-        "es": "Cómo sería la cocina: habría."
-      }
+      "es": "¿Había clase?"
     },
     {
-      "id": "hb-tr-46",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
+      "id": "hb-order-06",
+      "kind": "order",
+      "trial": true,
       "prompt": {
-        "en": "There are books for everyone with a library.",
-        "es": "Hay libros para todos con una biblioteca."
+        "en": "There was a party.",
+        "es": "Hubo una fiesta."
       },
-      "answer": "Habría libros para todos con una biblioteca.",
-      "accept": ["Con una biblioteca habría libros para todos."],
-      "wordIds": ["105", "124", "95", "97", "32", "20", "676"],
-      "why": {
-        "en": "A hypothetical library: habría.",
-        "es": "Una biblioteca hipotética: habría."
-      }
-    },
-    {
-      "id": "hb-tr-47",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
-      "prompt": {
-        "en": "Then there is another way.",
-        "es": "Entonces hay otro camino."
-      },
-      "answer": "Entonces habría otro camino.",
-      "wordIds": ["168", "105", "151", "975"],
-      "why": {
-        "en": "A possible way out in an imagined case: habría.",
-        "es": "Un camino posible en un caso imaginado: habría."
-      }
-    },
-    {
-      "id": "hb-tr-48",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
-      "prompt": {
-        "en": "There are fewer problems with a friend here.",
-        "es": "Hay menos problemas con un amigo aquí."
-      },
-      "answer": "Habría menos problemas con un amigo aquí.",
-      "accept": ["Con un amigo aquí habría menos problemas."],
-      "wordIds": ["105", "154", "129", "32", "20", "40", "9"],
-      "why": {
-        "en": "A what-if with a friend: habría.",
-        "es": "Una hipótesis con un amigo: habría."
-      }
-    },
-    {
-      "id": "hb-tr-49",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
-      "prompt": {
-        "en": "There is something better.",
-        "es": "Hay algo mejor."
-      },
-      "answer": "Habría algo mejor.",
-      "wordIds": ["105", "99", "187"],
-      "why": {
-        "en": "A possibility we imagine: habría.",
-        "es": "Una posibilidad que imaginamos: habría."
-      }
-    },
-    {
-      "id": "hb-tr-50",
-      "kind": "transform",
-      "tense": {
-        "from": "presente",
-        "to": "condicional"
-      },
-      "prompt": {
-        "en": "You have to open the window.",
-        "es": "Hay que abrir la ventana."
-      },
-      "answer": "Habría que abrir la ventana.",
-      "wordIds": ["105", "75", "147", "21", "270"],
-      "why": {
-        "en": "Habría que is the polite suggestion: it would be good to open it.",
-        "es": "Habría que es la sugerencia amable: sería bueno abrirla."
-      }
-    },
-    {"id":"hb-cloze-01","kind":"opencloze","trial":true,"text":"Hoy ___ (haber) poca gente en mi calle. Cuando era niño, ___ (haber) muchos niños. Mañana ___ (haber) una fiesta.","answers":["hay","había","habrá"],"accept":[[],[],["hay"]],"tr":{"en":"Today there are few people on my street. When I was a child, there were many children. Tomorrow there will be a party.","es":"Hoy hay (haber) poca gente en mi calle. Cuando era niño, había (haber) muchos niños. Mañana habrá (haber) una fiesta."},"why":{"en":"Impersonal haber has one form per tense and never changes with the noun: hay (now), había (past background), habrá (future).","es":"El haber impersonal tiene una sola forma por tiempo y no cambia con el sustantivo: hay (ahora), había (fondo pasado), habrá (futuro)."}},
-    {"id":"hb-cloze-02","kind":"opencloze","trial":true,"text":"Cuando llegué a la fiesta, ___ (haber) muchos niños en el jardín. De repente ___ (haber) un ruido y mañana ___ (haber) otra fiesta.","answers":["había","hubo","habrá"],"accept":[[],[],["hay"]],"tr":{"en":"When I arrived at the party, there were many children in the garden. Suddenly there was a noise, and tomorrow there will be another party.","es":"Cuando llegué a la fiesta, había (haber) muchos niños en el jardín. De repente hubo (haber) un ruido y mañana habrá (haber) otra fiesta."},"why":{"en":"Había describes the scene; hubo is for an event that happens (de repente); habrá is the future.","es":"Había describe la escena; hubo es para un suceso que ocurre (de repente); habrá es el futuro."}},
-    {"id":"hb-cloze-03","kind":"opencloze","trial":true,"text":"Con otro plan, ___ (haber) tiempo para todos. Pero ahora no ___ (haber) tiempo y mañana ___ (haber) mucho trabajo.","answers":["habría","hay","habrá"],"accept":[[],[],["hay"]],"tr":{"en":"With another plan, there would be time for everyone. But now there is no time and tomorrow there will be a lot of work.","es":"Con otro plan, habría (haber) tiempo para todos. Pero ahora no hay (haber) tiempo y mañana habrá (haber) mucho trabajo."},"why":{"en":"Habría is the conditional (what would be), hay is now, habrá is tomorrow. None of them changes with tiempo or trabajo.","es":"Habría es el condicional (lo que habría), hay es ahora, habrá es mañana. Ninguna cambia con tiempo o trabajo."}},
-    {"id":"hb-cloze-04","kind":"opencloze","trial":true,"text":"¿Mañana ___ (haber) clase? No, mañana no ___ (haber) clase, pero hoy ___ (haber) un examen.","answers":["habrá","habrá","hay"],"accept":[["hay"],["hay"]],"tr":{"en":"\"Will there be class tomorrow?\" \"No, there will be no class tomorrow, but today there is an exam.\"","es":"¿Mañana habrá (haber) clase? No, mañana no habrá (haber) clase, pero hoy hay (haber) un examen."},"why":{"en":"Mañana points to the future: habrá. Hoy is now: hay. The form stays singular with clase and examen.","es":"Mañana apunta al futuro: habrá. Hoy es ahora: hay. La forma queda en singular con clase y examen."}},
-    {"id":"hb-cloze-05","kind":"opencloze","trial":true,"text":"Hace un año ___ (haber) un temblor en la ciudad. Aquella noche no ___ (haber) luz y ___ (haber) mucha gente en la calle.","answers":["hubo","había","había"],"accept":[[],["hubo"],["hubo"]],"tr":{"en":"A year ago there was an earthquake in the city. That night there was no electricity and there were many people in the street.","es":"Hace un año hubo (haber) un temblor en la ciudad. Aquella noche no había (haber) luz y había (haber) mucha gente en la calle."},"why":{"en":"The earthquake is an event: hubo. The situation that night (no light, many people) is the background: había.","es":"El temblor es un suceso: hubo. La situación de esa noche (sin luz, mucha gente) es el fondo: había."}},
-    {"id":"hb-fix-01","kind":"fix","trial":true,"es":"Antes habían muchos niños en el parque.","wrongIndex":1,"answer":"había","explain":{"en":"Impersonal haber stays singular even with a plural noun: había muchos niños.","es":"El haber impersonal queda en singular aunque el sustantivo sea plural: había muchos niños."},"tr":{"en":"Before, there were many children in the park.","es":"Antes había muchos niños en el parque."}},
-    {"id":"hb-fix-02","kind":"fix","trial":true,"es":"Mañana había clase a las diez.","wrongIndex":1,"answer":"habrá","accept":["hay"],"explain":{"en":"Mañana points to the future, so the form is habrá, not había.","es":"Mañana apunta al futuro, así que la forma es habrá, no había."},"tr":{"en":"Tomorrow there will be class at ten.","es":"Mañana habrá clase a las diez."}},
-    {"id":"hb-fix-03","kind":"fix","trial":true,"es":"Hace un año había un temblor en la ciudad.","wrongIndex":3,"answer":"hubo","explain":{"en":"A single event that happened (an earthquake) takes hubo, not había.","es":"Un suceso único que ocurrió (un temblor) lleva hubo, no había."},"tr":{"en":"A year ago there was an earthquake in the city.","es":"Hace un año hubo un temblor en la ciudad."}},
-    {"id":"hb-fix-04","kind":"fix","trial":true,"es":"Cuando era niño, hay un perro en mi casa.","wrongIndex":3,"answer":"había","explain":{"en":"Cuando era niño puts the sentence in the past: había, not hay.","es":"Cuando era niño pone la frase en el pasado: había, no hay."},"tr":{"en":"When I was a child, there was a dog at my house.","es":"Cuando era niño, había un perro en mi casa."}},
-    {"id":"hb-fix-05","kind":"fix","trial":true,"es":"En el futuro habrán más parques.","wrongIndex":3,"answer":"habrá","explain":{"en":"Impersonal haber has no plural: habrá, even with parques.","es":"El haber impersonal no tiene plural: habrá, incluso con parques."},"tr":{"en":"In the future there will be more parks.","es":"En el futuro habrá más parques."}},
-    {"id":"hb-bank-01","kind":"bank","trial":true,"bank":["haber","ser","ir"],"es":"Ahora en mi calle ___ una tienda y un restaurante.","word":"haber","answer":"hay","tr":{"en":"Now on my street there is a store and a restaurant.","es":"Ahora en mi calle hay una tienda y un restaurante."},"why":{"en":"Haber in the present, impersonal: hay.","es":"Haber en presente, impersonal: hay."}},
-    {"id":"hb-bank-02","kind":"bank","trial":true,"bank":["haber","escribir","vender"],"es":"Cuando llegué, ___ muchos niños en la fiesta.","word":"haber","answer":"había","accept":["hubo"],"tr":{"en":"When I arrived, there were many children at the party.","es":"Cuando llegué, había muchos niños en la fiesta."},"why":{"en":"Haber describes the scene in the past: había, even with a plural noun.","es":"Haber describe la escena en el pasado: había, incluso con sustantivo plural."}},
-    {"id":"hb-bank-03","kind":"bank","trial":true,"bank":["haber","viajar","cenar"],"es":"Mañana ___ una fiesta en mi casa.","word":"haber","answer":"habrá","accept":["hay"],"tr":{"en":"Tomorrow there will be a party at my house.","es":"Mañana habrá una fiesta en mi casa."},"why":{"en":"Haber in the future, impersonal: habrá.","es":"Haber en futuro, impersonal: habrá."}},
-    {"id":"hb-bank-04","kind":"bank","trial":true,"bank":["haber","vivir","beber"],"es":"De repente ___ un ruido en la calle.","word":"haber","answer":"hubo","tr":{"en":"Suddenly there was a noise in the street.","es":"De repente hubo un ruido en la calle."},"why":{"en":"De repente introduces an event: hubo.","es":"De repente introduce un suceso: hubo."}},
-    {"id":"hb-bank-05","kind":"bank","trial":true,"bank":["haber","vivir","hablar"],"es":"Con más dinero, ___ más opciones.","word":"haber","answer":"habría","accept":["habrá"],"tr":{"en":"With more money, there would be more options.","es":"Con más dinero, habría más opciones."},"why":{"en":"What would exist under a condition: the conditional, habría.","es":"Lo que existiría bajo una condición: el condicional, habría."}},
-    {"id":"hb-order-01","kind":"order","trial":true,"prompt":{"en":"There is no time for everyone.","es":"No hay tiempo para todos."},"es":"No hay tiempo para todos."},
-    {"id":"hb-order-02","kind":"order","trial":true,"prompt":{"en":"There were many children.","es":"Había muchos niños."},"es":"Había muchos niños."},
-    {"id":"hb-order-03","kind":"order","trial":true,"prompt":{"en":"There will be a concert.","es":"Habrá un concierto."},"es":"Habrá un concierto."},
-    {"id":"hb-order-04","kind":"order","trial":true,"prompt":{"en":"There was a lot of noise.","es":"Hubo mucho ruido."},"es":"Hubo mucho ruido."},
-    {"id":"hb-order-05","kind":"order","trial":true,"prompt":{"en":"Was there class?","es":"¿Había clase?"},"es":"¿Había clase?"}
+      "es": "Hubo una fiesta."
+    }
   ]
 }
