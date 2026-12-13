@@ -66,11 +66,11 @@ function NightResult({ prefix, g, correct, typedRight, typed, answer, filled, wh
           {at >= 0 ? (
             <>
               <GlossRuns text={filled.slice(0, at)} />
-              <Text style={{ color: ok }}>{answer}</Text>
+              <Text style={{ color: ok }}><GlossRuns text={answer} /></Text>
               <GlossRuns text={filled.slice(at + answer.length)} />
             </>
           ) : (
-            filled
+            <GlossRuns text={filled} />
           )}
         </Text>
       ) : (

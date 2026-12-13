@@ -99,6 +99,25 @@ export function GlossRuns({ text }: { text: string }) {
   return <>{runsOf(ctx, Colors[theme], text)}</>;
 }
 
+/**
+ * One word of a hand-marked text ("S[i]guió"): `children` is the already styled word (marked letters and all), `sentence` the
+ * whole bare text the word belongs to (so the name rule sees its place). Tappable like a GlossRuns word, else unchanged.
+ */
+export function GlossWord({ sentence, word, children }: { sentence: string; word: string; children: ReactNode }) {
+  const ctx = useContext(LessonGlossContext);
+  const { theme } = useTheme();
+  const info = ctx?.mapFor(sentence).get(normalizeWordToken(word));
+  if (!ctx || !info) return <>{children}</>;
+  const style = info.isNew
+    ? { color: Colors[theme].tabIconDefault, textDecorationLine: 'underline' as const, textDecorationStyle: 'dotted' as const }
+    : undefined;
+  return (
+    <Text testID="gloss-word" onPress={() => ctx.open(info)} suppressHighlighting style={style}>
+      {children}
+    </Text>
+  );
+}
+
 /** The same as a function, for a component that must keep a plain string child outside a lesson (the text itself, no wrapper). */
 export function useGlossNodes(): (text: string) => ReactNode {
   const ctx = useContext(LessonGlossContext);

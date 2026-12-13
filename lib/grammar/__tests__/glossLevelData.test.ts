@@ -58,7 +58,8 @@ describe('tap-to-translate over every es grammar lesson', () => {
       for (const text of new Set(textsOf(lesson))) {
         for (const [norm, f] of tokenFactsOf(text, { learnedLang: 'es', glossary, shared })) {
           const prev = facts.get(norm);
-          facts.set(norm, { ...f, name: f.name || prev?.name });
+          // a name only where every text spells it as one ("Ciudad de México" here, "la ciudad" there: the lower-case use is tappable)
+          facts.set(norm, { ...f, name: f.name && (prev ? prev.name : true) });
         }
         for (const l of NATIVE) {
           for (const [k, v] of buildLevelGlossMap(text, { lessonLevel: lesson.level as Level, learnedLang: 'es', nativeLang: l, glossary, shared })) maps[l].set(k, v);

@@ -83,7 +83,7 @@ export function WhyDrillItem({
                 <>
                   <GlossRuns text={item.es.slice(0, targetSpan.start)} />
                   <Text style={{ backgroundColor: g.b, color: g.onB, fontWeight: '500' }}>
-                    {item.es.slice(targetSpan.start, targetSpan.end)}
+                    <GlossRuns text={item.es.slice(targetSpan.start, targetSpan.end)} />
                   </Text>
                   <GlossRuns text={item.es.slice(targetSpan.end)} />
                 </>
@@ -154,7 +154,7 @@ export function WhyDrillItem({
               <>
                 <GlossRuns text={item.es.slice(0, targetSpan.start)} />
                 <Text style={[styles.whyTargetBold, { color: colors.tint }]}>
-                  {item.es.slice(targetSpan.start, targetSpan.end)}
+                  <GlossRuns text={item.es.slice(targetSpan.start, targetSpan.end)} />
                 </Text>
                 <GlossRuns text={item.es.slice(targetSpan.end)} />
               </>

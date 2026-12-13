@@ -7,11 +7,11 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import FormTable, { columnColor } from '@/components/grammar/FormTable';
 import { formColumnsOf, formModel, type FormModel } from '@/lib/grammar/formTable';
-import { markedWord, splitMarked } from '@/lib/grammar/markedParts';
+import { markedWord, splitMarked, stripMarks } from '@/lib/grammar/markedParts';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { accentColor, themedInkEdgeStyle } from '@/components/grammar/Themed';
 import SpeakButton from '@/components/SpeakButton';
-import { GlossRuns } from '@/components/grammar/LessonGloss';
+import { GlossRuns, GlossWord, useLessonGloss } from '@/components/grammar/LessonGloss';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import type { ContentLang, ExamplePair, Lang4, LessonBlock } from '@/lib/grammar/lessonTypes';
@@ -39,20 +39,33 @@ interface Props {
 
 // A hand-marked text ("S[i]guió el camino."): the unchanged letters in `plainColor`, the changed letters
 // bold in `markColor`, no background. The nested nodes carry testIDs for the tests.
+const markParts = (token: string, plainColor: string, markColor: string) =>
+  splitMarked(token).map((part, i) =>
+    part.marked ? (
+      <Text key={i} testID="mark-hl" style={{ color: markColor, fontWeight: '700' }}>
+        {part.text}
+      </Text>
+    ) : (
+      <Text key={i} testID="mark-plain" style={{ color: plainColor }}>
+        {part.text}
+      </Text>
+    ),
+  );
+
+// Where the lesson has tappable words in the text (tap-to-translate), each word is cut out of the marked text and wrapped in
+// GlossWord (the marked letters keep their style); otherwise the parts stay flat children of the Text.
 function MarkedText({ mark, plainColor, markColor, style }: { mark: string; plainColor: string; markColor: string; style?: StyleProp<TextStyle> }) {
+  const bare = stripMarks(mark);
+  const tappable = (useLessonGloss()?.mapFor(bare).size ?? 0) > 0;
   return (
     <Text style={[style, { color: plainColor }]}>
-      {splitMarked(mark).map((part, i) =>
-        part.marked ? (
-          <Text key={i} testID="mark-hl" style={{ color: markColor, fontWeight: '700' }}>
-            {part.text}
-          </Text>
-        ) : (
-          <Text key={i} testID="mark-plain" style={{ color: plainColor }}>
-            {part.text}
-          </Text>
-        ),
-      )}
+      {tappable
+        ? mark.split(/(\s+)(?![^[]*\])/).map((token, ti) => (
+            <GlossWord key={ti} sentence={bare} word={stripMarks(token)}>
+              {markParts(token, plainColor, markColor)}
+            </GlossWord>
+          ))
+        : markParts(mark, plainColor, markColor)}
     </Text>
   );
 }

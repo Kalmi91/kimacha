@@ -63,7 +63,7 @@ export const lessonLevelFor = (learnedLang: string, level: Level): Level => (lea
 export const glossLevelSupported = (learnedLang: string): boolean => learnedLang in LEVEL_OF;
 
 const PROPER_GLOSS = /\((name|country|city|city\/state|district|writer)\)\s*$/;
-const SENTENCE_END = /[.!?:;…»]$/;
+const SENTENCE_END = /[.!?:;…»→]["”’')]*$/;
 const LEADING_PUNCT = /^[¿¡"'“‘«(\-–—]+/;
 const isCapitalised = (raw: string): boolean => {
   const first = raw.replace(LEADING_PUNCT, '').charAt(0);
@@ -86,6 +86,9 @@ export function tokenFactsOf(text: string, opts: Pick<LevelGlossOptions, 'learne
   const levelOf = LEVEL_OF[opts.learnedLang];
   const out = new Map<string, TokenFacts>();
   const raws = text.split(/\s+/).filter(Boolean);
+  // a word that also appears in lower case somewhere in the text is a common noun, whatever its capital here
+  const lowerSeen = new Set<string>();
+  for (const raw of raws) if (!isCapitalised(raw)) lowerSeen.add(normalizeWordToken(raw));
   raws.forEach((raw, i) => {
     const norm = normalizeWordToken(raw);
     if (!norm || !/\p{L}/u.test(norm)) return;
@@ -96,8 +99,13 @@ export function tokenFactsOf(text: string, opts: Pick<LevelGlossOptions, 'learne
     // A capitalised word with no deck level is a name; at a sentence start only if nothing glosses its lower-case form.
     // A shared gloss tagged "(name)", "(country)", "(city)" ... marks a proper name whatever the case.
     const proper = level === undefined && PROPER_GLOSS.test(opts.shared[norm]?.en ?? '');
+    // A capitalised word with a deck level (Rosa, Sol, Mar, Paz, Luz ...) is a name too when it is not at a sentence start,
+    // unless the text also uses it in lower case.
     const name =
-      proper || (isCapitalised(raw) && level === undefined && !lessonGloss && !(sentenceStart && sharedGloss));
+      proper ||
+      (isCapitalised(raw) &&
+        !lessonGloss &&
+        (level === undefined ? !(sentenceStart && sharedGloss) : !sentenceStart && !lowerSeen.has(norm)));
     const prev = out.get(norm);
     out.set(norm, { level, name: name || prev?.name, lessonGloss, sharedGloss });
   });
