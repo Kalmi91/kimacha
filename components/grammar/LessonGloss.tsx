@@ -1,0 +1,107 @@
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { Text } from '@/components/KText';
+import Colors from '@/constants/Colors';
+import { useTheme } from '@/lib/ThemeContext';
+import GlossText from '@/components/games/GlossText';
+import { normalizeWordToken } from '@/data/words';
+import type { Level } from '@/data/words';
+import { cumulativeCorpusWordIds } from '@/lib/games/content';
+import type { GlossInfo } from '@/lib/games/gloss';
+import { formGlosses } from '@/lib/grammar/formGlosses';
+import { buildLevelGlossMap, glossLevelSupported } from '@/lib/grammar/glossLevel';
+
+// Tap-to-translate for a grammar lesson: the provider knows the lesson (level, glossary, languages) and owns the one
+// bubble; `GlossRuns` turns the tappable words of a Spanish text into nested, tappable <Text>. It goes where a screen
+// writes a Spanish text as the child of a <Text>; outside a provider (other screens) it renders the text unchanged.
+
+interface Ctx {
+  mapFor: (text: string) => Map<string, GlossInfo>;
+  open: (info: GlossInfo) => void;
+}
+
+const LessonGlossContext = createContext<Ctx | null>(null);
+
+export const useLessonGloss = (): Ctx | null => useContext(LessonGlossContext);
+
+interface ProviderProps {
+  lesson: { level: Level; glossary?: { word: string; gloss: Record<string, string | undefined> }[] } | null | undefined;
+  learnedLang: string;
+  contentLang: string;
+  children: ReactNode;
+}
+
+export function LessonGlossProvider({ lesson, learnedLang, contentLang, children }: ProviderProps) {
+  const [shown, setShown] = useState<GlossInfo | null>(null);
+  const supported = !!lesson && glossLevelSupported(learnedLang);
+  const level = lesson?.level;
+  const glossaryList = lesson?.glossary;
+  const ctx = useMemo<Ctx | null>(() => {
+    if (!supported || !level) return null;
+    const cache = new Map<string, Map<string, GlossInfo>>();
+    const glossary: Record<string, Record<string, string>> = {};
+    for (const g of glossaryList ?? []) {
+      const gloss: Record<string, string> = {};
+      for (const [k, v] of Object.entries(g.gloss)) if (v) gloss[k] = v;
+      glossary[normalizeWordToken(g.word)] = gloss;
+    }
+    const shared = formGlosses(learnedLang);
+    const knownWordIds = cumulativeCorpusWordIds(level, learnedLang);
+    return {
+      mapFor: (text) => {
+        let map = cache.get(text);
+        if (!map) {
+          map = buildLevelGlossMap(text, { lessonLevel: level, learnedLang, nativeLang: contentLang, glossary, shared, knownWordIds });
+          cache.set(text, map);
+        }
+        return map;
+      },
+      open: setShown,
+    };
+  }, [supported, level, glossaryList, learnedLang, contentLang]);
+  const close = useCallback(() => setShown(null), []);
+  return (
+    <LessonGlossContext.Provider value={ctx}>
+      {children}
+      {ctx ? <GlossText text="" glosses={EMPTY} learnedLang={learnedLang} disableTap forceOpen={shown} onForceClose={close} /> : null}
+    </LessonGlossContext.Provider>
+  );
+}
+
+const EMPTY = new Map<string, GlossInfo>();
+
+function runsOf(ctx: Ctx | null, colors: (typeof Colors)['light'], text: string): ReactNode {
+  if (!ctx) return text;
+  const map = ctx.mapFor(text);
+  if (map.size === 0) return text;
+  return (
+    <>
+      {text.split(/(\s+)/).map((part, i) => {
+        if (!/\S/.test(part)) return part;
+        const info = map.get(normalizeWordToken(part));
+        if (!info) return part;
+        const style = info.isNew
+          ? { color: colors.tabIconDefault, textDecorationLine: 'underline' as const, textDecorationStyle: 'dotted' as const }
+          : undefined;
+        return (
+          <Text key={i} testID="gloss-word" onPress={() => ctx.open(info)} suppressHighlighting style={style}>
+            {part}
+          </Text>
+        );
+      })}
+    </>
+  );
+}
+
+/** A Spanish text as the child of a <Text>: its tappable words are nested tappable <Text>, the rest stays plain. */
+export function GlossRuns({ text }: { text: string }) {
+  const ctx = useContext(LessonGlossContext);
+  const { theme } = useTheme();
+  return <>{runsOf(ctx, Colors[theme], text)}</>;
+}
+
+/** The same as a function, for a component that must keep a plain string child outside a lesson (the text itself, no wrapper). */
+export function useGlossNodes(): (text: string) => ReactNode {
+  const ctx = useContext(LessonGlossContext);
+  const { theme } = useTheme();
+  return (text) => runsOf(ctx, Colors[theme], text);
+}

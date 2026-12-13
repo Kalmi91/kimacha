@@ -11,6 +11,7 @@ import { markedWord, splitMarked } from '@/lib/grammar/markedParts';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { accentColor, themedInkEdgeStyle } from '@/components/grammar/Themed';
 import SpeakButton from '@/components/SpeakButton';
+import { GlossRuns } from '@/components/grammar/LessonGloss';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import type { ContentLang, ExamplePair, Lang4, LessonBlock } from '@/lib/grammar/lessonTypes';
@@ -69,7 +70,7 @@ function ExampleRow({ ex, contentLang, learnedLang, colors, markColor }: {
         {ex.mark ? (
           <MarkedText mark={ex.mark} plainColor={colors.text} markColor={markColor} style={styles.exampleEs} />
         ) : (
-          <Text style={[styles.exampleEs, { color: colors.text }]}>{ex.es}</Text>
+          <Text style={[styles.exampleEs, { color: colors.text }]}><GlossRuns text={ex.es} /></Text>
         )}
         <SpeakButton testID="lessonbody-speak" onPress={() => speak(ex.es, speechLang(learnedLang))} iconStyle={styles.speak} hitSlop={10} />
       </View>
@@ -139,7 +140,7 @@ function GridTable({ header, rows, marks, contentLang, colors, markColor }: {
                 {markOf(ri, ci + 1) ? (
                   <MarkedText mark={markOf(ri, ci + 1)!} plainColor={colors.tabIconDefault} markColor={markColor} style={styles.gridStackValue} />
                 ) : (
-                  <Text style={[styles.gridStackValue, { color: colors.text }]}>{cell}</Text>
+                  <Text style={[styles.gridStackValue, { color: colors.text }]}><GlossRuns text={cell} /></Text>
                 )}
               </View>
             ))}
@@ -171,7 +172,7 @@ function GridTable({ header, rows, marks, contentLang, colors, markColor }: {
               <MarkedText key={ci} mark={markOf(ri, ci)!} plainColor={colors.tabIconDefault} markColor={markColor} style={[styles.gridCell, cellFor(ci)]} />
             ) : (
               <Text key={ci} style={[styles.gridCell, cellFor(ci), ci === 0 ? styles.gridHeaderCell : undefined, { color: colors.text }]}>
-                {cell}
+                <GlossRuns text={cell} />
               </Text>
             ),
           )}
@@ -328,9 +329,9 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
               {block.pairs.map((pair, pi) => (
                 <Card key={pi} classicStyle={styles.card}>
                   <View style={styles.contrastRow}>
-                    <Text style={[styles.contrastSide, { color: colors.text }]}>{pair.a}</Text>
+                    <Text style={[styles.contrastSide, { color: colors.text }]}><GlossRuns text={pair.a} /></Text>
                     <Text style={[styles.contrastVs, { color: colors.tabIconDefault }]}>·</Text>
-                    <Text style={[styles.contrastSide, { color: colors.text }]}>{pair.b}</Text>
+                    <Text style={[styles.contrastSide, { color: colors.text }]}><GlossRuns text={pair.b} /></Text>
                   </View>
                   <Text style={[styles.pointText, { color: colors.tabIconDefault }]}>{pair.note[contentLang] ?? pair.note.en}</Text>
                   {pair.examples.map((ex, ei) => (

@@ -24,6 +24,7 @@ import { clozeParts, filledCloze, filledSentence, gradeCloze, isBankAnswerRight,
 import { hashString, shuffleArray } from '@/lib/shuffle';
 import { speak } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
+import { GlossRuns } from '@/components/grammar/LessonGloss';
 
 type Lang = ContentLang;
 
@@ -64,9 +65,9 @@ function NightResult({ prefix, g, correct, typedRight, typed, answer, filled, wh
         <Text testID={`${prefix}-sentence`} style={[styles.writeSentence, { color: g.ink }]}>
           {at >= 0 ? (
             <>
-              {filled.slice(0, at)}
+              <GlossRuns text={filled.slice(0, at)} />
               <Text style={{ color: ok }}>{answer}</Text>
-              {filled.slice(at + answer.length)}
+              <GlossRuns text={filled.slice(at + answer.length)} />
             </>
           ) : (
             filled
@@ -202,7 +203,7 @@ function TypedItem({
                 {result.typedRight ? (
                   <>
                     <Text testID={`${prefix}-sentence`} style={[styles.writeSentence, { color: g.ink }]}>
-                      {filled}
+                      <GlossRuns text={filled} />
                     </Text>
                   </>
                 ) : (
@@ -343,7 +344,7 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
             {!allRight && !docked ? <MistypedButton onPress={() => onDone(true, true)} /> : null}
             {allRight ? (
               <Text testID="cloze-sentence" style={[styles.writeSentence, { color: g.ink }]}>
-                {filledCloze(item.text, item.answers)}
+                <GlossRuns text={filledCloze(item.text, item.answers)} />
               </Text>
             ) : (
               <AnswerCompare typed={filledCloze(item.text, typed)} correct={filledCloze(item.text, item.answers)} g={g} />
@@ -463,7 +464,7 @@ export function BankDrillItem({ item, learnedLang, contentLang, strictAccents, o
       </View>
       <BrutalBox boxStyle={styles.promptBox}>
         <Text testID="bank-sentence-gap" style={[styles.promptText, { color: g.ink }]}>
-          {item.es}
+          <GlossRuns text={item.es} />
         </Text>
       </BrutalBox>
     </>
@@ -496,7 +497,7 @@ export function NounDrillItem({ item, learnedLang, contentLang, strictAccents, o
       <ItemHead title={item.ask[contentLang] ?? item.ask.en} />
       <BrutalBox boxStyle={styles.promptBox}>
         <Text testID="noun-base" style={[styles.promptText, { color: g.ink }]}>
-          {item.base}
+          <GlossRuns text={item.base} />
         </Text>
       </BrutalBox>
     </>

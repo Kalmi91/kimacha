@@ -559,6 +559,11 @@
     "hu": "mi (nőnemű)",
     "de": "wir (fem.)"
   },
+  "nuestra": {
+    "en": "our (fem.)",
+    "hu": "a mi ... (nőnemű)",
+    "de": "unsere (fem.)"
+  },
   "nuestras": {
     "en": "our (fem. pl.)",
     "hu": "a mi ... (nőnemű, tsz.)",
@@ -588,6 +593,11 @@
     "en": "other, another (fem.)",
     "hu": "másik, más (nőnemű)",
     "de": "andere (fem.)"
+  },
+  "otras": {
+    "en": "other (fem. pl.)",
+    "hu": "más (nőnemű, tsz.)",
+    "de": "andere (fem. Pl.)"
   },
   "otros": {
     "en": "others (masc.)",
@@ -658,6 +668,11 @@
     "en": "little, not much (fem.)",
     "hu": "kevés (nőnemű)",
     "de": "wenig (fem.)"
+  },
+  "pocas": {
+    "en": "few (fem. pl.)",
+    "hu": "kevés (nőnemű, tsz.)",
+    "de": "wenige (fem. Pl.)"
   },
   "pocos": {
     "en": "few (masc.)",
@@ -873,5 +888,30 @@
     "en": "to dress",
     "hu": "felöltöztetni",
     "de": "anziehen, kleiden"
+  },
+  "vosotros": {
+    "en": "you (pl., informal, Spain)",
+    "hu": "ti (többes szám, tegező, Spanyolország)",
+    "de": "ihr (Spanien)"
+  },
+  "vuestra": {
+    "en": "your (fem., pl. informal)",
+    "hu": "a ti ... (többes szám, nőnemű)",
+    "de": "eure (fem.)"
+  },
+  "vuestras": {
+    "en": "your (fem. pl., pl. informal)",
+    "hu": "a ti ... (többes szám, nőnemű, tsz.)",
+    "de": "eure (fem. Pl.)"
+  },
+  "vuestro": {
+    "en": "your (masc., pl. informal)",
+    "hu": "a ti ... (többes szám, hímnemű)",
+    "de": "euer (mask.)"
+  },
+  "vuestros": {
+    "en": "your (masc. pl., pl. informal)",
+    "hu": "a ti ... (többes szám, hímnemű, tsz.)",
+    "de": "eure (mask. Pl.)"
   }
 }
