@@ -48,9 +48,9 @@ describe('formColumnsOf', () => {
 });
 
 describe('isVerbTable', () => {
-  it('counts oír as a verb, where isConjugationTable does not', () => {
+  it('counts oír as a verb, and isConjugationTable agrees since -ír is an infinitive', () => {
     const t = tableOf(lessonJson, 'ind-cr-i-y');
-    expect(isConjugationTable(t.header, t.rows)).toBe(false);
+    expect(isConjugationTable(t.header, t.rows)).toBe(true);
     expect(isVerbTable(t.header, t.rows)).toBe(true);
   });
 
