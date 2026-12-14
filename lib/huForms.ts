@@ -16,6 +16,7 @@
 //     irregular verbs listed in full (lenni, menni, enni, ...) and a preverb in front (megeszik, elmegy).
 
 import { IRREGULAR_VERB_FAMILIES, RAW_NOUN_FORMS, STEM_CHANGING_NOUNS } from '@/lib/huFormTables';
+import { bindHelpers, derivedForm, modalParticiple, participleTail } from '@/lib/huFormsDerived';
 
 export { HU_CLOSED_CLASS } from '@/lib/huFormTables';
 
@@ -31,7 +32,7 @@ const ROUNDED_VOWELS = 'öőüű';
 const isVowel = (ch: string): boolean => VOWELS.includes(ch);
 
 // Neutral-vowel-only nouns that nevertheless take the back endings (híd -> hídon, cél -> célok).
-const BACK_NEUTRAL_NOUNS: ReadonlySet<string> = new Set(['híd', 'cél', 'nyíl', 'zsír', 'sír', 'szíj', 'íj', 'kín', 'derék']);
+const BACK_NEUTRAL_NOUNS: ReadonlySet<string> = new Set(['április', 'híd', 'cél', 'nyíl', 'zsír', 'sír', 'szíj', 'íj', 'kín', 'derék']);
 
 /**
  * The vowel harmony of a word: back (a o u), front unrounded (e i) or front rounded (ö ü). The last vowel
@@ -517,7 +518,9 @@ function plainVerbKnown(word: string, known: ReadonlySet<string>): boolean {
         const modal = h === 'b' ? 'hat' : 'het';
         const modalH = h === 'b' ? 'b' : 'f';
         const modalRest = suffix.slice(3);
-        if (suffix.startsWith(modal) && !VERB_ENDINGS[modalH].pastOtt.includes(modalRest) && verbSuffixes(modal, modalH, 'n').has(modalRest)) return true;
+        if (suffix.startsWith(modal) && !VERB_ENDINGS[modalH].pastOtt.includes(modalRest) && (verbSuffixes(modal, modalH, 'n').has(modalRest) || modalParticiple(h, modalRest))) return true;
+        // the participles of necessity and of possibility: olvasandó, fizetendő (-andó/-endő), olvasható, fizethető (-ható/-hető)
+        if (participleTail(h, suffix)) return true;
       }
     }
   }
@@ -561,10 +564,13 @@ export function huRecognises(token: string, known: ReadonlySet<string>): boolean
   if (token.length < 2) return false;
   if (nounKnown(token, known) || verbKnown(token, known)) return true;
   // The superlative: leg + the comparative (legnagyobb).
-  return token.startsWith('leg') && token.includes('bb') && nounKnown(token.slice(3), known);
+  if (token.startsWith('leg') && token.includes('bb') && nounKnown(token.slice(3), known)) return true;
+  return derivedForm(token, known);
 }
 
 /** The headwords of the stem-changing noun table (the test pins one expectation per row). */
 export function huStemChangingWords(): string[] {
   return [...irregularNounTable().keys()];
 }
+
+bindHelpers({ verbSuffixes, VERB_ENDINGS, HARMONIES, VERB_TYPES, withoutPreverb, nounKnown, verbKnown });
