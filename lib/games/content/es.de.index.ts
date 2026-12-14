@@ -30,7 +30,6 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'lugar-direcciones': () => require('@/data/games/grammar-de/es/lugar-direcciones.json'),
   'indefinido-regular': () => require('@/data/games/grammar-de/es/indefinido-regular.json'),
   'indefinido-irregular': () => require('@/data/games/grammar-de/es/indefinido-irregular.json'),
-  'indefinido-10-verbos': () => require('@/data/games/grammar-de/es/indefinido-10-verbos.json'),
   'imperfecto': () => require('@/data/games/grammar-de/es/imperfecto.json'),
   'indefinido-imperfecto': () => require('@/data/games/grammar-de/es/indefinido-imperfecto.json'),
   'haber-impersonal-tiempos': () => require('@/data/games/grammar-de/es/haber-impersonal-tiempos.json'),
@@ -87,6 +86,5 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'comparativos-superlativos': () => require('@/data/games/grammar-de/es/comparativos-superlativos.json'),
   'finales-causales': () => require('@/data/games/grammar-de/es/finales-causales.json'),
   'marcadores-discursivos': () => require('@/data/games/grammar-de/es/marcadores-discursivos.json'),
-  'indefinido-cambios-raiz': () => require('@/data/games/grammar-de/es/indefinido-cambios-raiz.json'),
   'cuantificadores': () => require('@/data/games/grammar-de/es/cuantificadores.json'),
 };

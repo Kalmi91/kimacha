@@ -46,13 +46,13 @@ function rightVariants(cell: DeckCell, lessonId: string): { label: string; typed
 }
 
 describe('table deck: every cell of every deck (frozen)', () => {
-  it('finds the decks of the grammar course (50 decks, 808 cells on 2026-12-02)', () => {
-    expect(DECKS.length).toBeGreaterThanOrEqual(50);
-    expect(DECKS.reduce((n, d) => n + d.cells.length, 0)).toBeGreaterThanOrEqual(808);
+  it('finds the decks of the grammar course (48 decks, 760 cells on 2026-12-02)', () => {
+    expect(DECKS.length).toBeGreaterThanOrEqual(48);
+    expect(DECKS.reduce((n, d) => n + d.cells.length, 0)).toBeGreaterThanOrEqual(760);
   });
 
-  it('the Preterite regular deck asks "I arrived" = "llegué"', () => {
-    const deck = DECKS.find((d) => d.lang === 'es' && d.id === 'indefinido-regular');
+  it('the Preterite irregular deck asks "I arrived" = "llegué"', () => {
+    const deck = DECKS.find((d) => d.lang === 'es' && d.id === 'indefinido-irregular');
     expect(deck?.cells.find((c) => c.enPrompt === 'I arrived')?.answer).toBe('llegué');
   });
 

@@ -1,5 +1,5 @@
 // Single-verb conjugation tables that follow each other in a lesson body
-// (e.g. indefinido-10-verbos: ten tables) become one tabbed group, so they
+// (e.g. the ind10-* tables of indefinido-regular: one per verb) become one tabbed group, so they
 // do not take up the space of ten tables. A pure function so it is testable.
 import type { LessonBlock } from './lessonTypes';
 import { isConjugationTable } from './tableShape';

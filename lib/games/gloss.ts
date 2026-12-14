@@ -7,6 +7,7 @@
 import { findDeSplitVerb } from '@/data/deWords';
 import { findWordByText, normalizeWordToken, type WordEntry } from '@/data/words';
 import { detachedPrefixes } from '@/lib/knownSentence';
+import { openCardGloss } from '@/data/openGloss';
 
 export interface GlossInfo {
   wordId?: number; // absent for an authored-content override (proper nouns etc.)
@@ -51,7 +52,8 @@ function glossOf(word: WordEntry, token: string, opts: ResolveGlossOptions): Glo
   return {
     wordId: word.id,
     learned: typeof learned === 'string' ? learned : token,
-    native: typeof native === 'string' ? native : '',
+    // a Hungarian / German learner of Spanish: the words-open cards carry only `en`, their hu / de meaning is an overlay
+    native: typeof native === 'string' ? native : (opts.learnedLang === 'es' ? openCardGloss(word.id, opts.nativeLang) : undefined) ?? '',
     isNew: !(opts.knownWordIds?.has(word.id) ?? false),
   };
 }

@@ -78,7 +78,7 @@ describe('grammar drill: the Check button docks above the keyboard', () => {
   });
 
   it('rewrite (transform): Check is on the docked bar, after Check the Next is in the same place', async () => {
-    await openKind('indefinido-10-verbos', 'transform');
+    await openKind('indefinido-irregular', 'transform');
 
     expect(within(screen.getByTestId('learn-dock')).getByTestId('transform-check')).toBeTruthy();
     expect(screen.getAllByTestId('transform-check')).toHaveLength(1);

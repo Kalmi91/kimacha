@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import GradientFill from '@/components/GradientFill';
 import type { GrammarColors } from '@/lib/grammarColors';
+import { useGlossNodes } from '@/components/grammar/LessonGloss';
 
 // Night (g.soft) gap in the drill sentence: a cyan-framed pill, a pink-cyan gradient when correct.
 export function NightBlank({ g, answered, isCorrect, text }: { g: GrammarColors; answered: boolean; isCorrect: boolean; text?: string }) {
@@ -32,12 +33,13 @@ export function NightBlank({ g, answered, isCorrect, text }: { g: GrammarColors;
 export function NightSentence({ g, before, after, answered, isCorrect, text }: {
   g: GrammarColors; before: string; after: string; answered: boolean; isCorrect: boolean; text?: string;
 }) {
+  const gloss = useGlossNodes();
   const pre = before.split(/\s+/).filter(Boolean);
   const post = after.split(/\s+/).filter(Boolean);
   const glueLeft = before && !/\s$/.test(before) ? pre.pop() : undefined;
   const glueRight = after && !/^\s/.test(after) ? post.shift() : undefined;
   const word = (w: string, key: string) => (
-    <Text key={key} style={{ fontSize: 20, lineHeight: 30, color: g.ink }}>{w}</Text>
+    <Text key={key} style={{ fontSize: 20, lineHeight: 30, color: g.ink }}>{gloss(w)}</Text>
   );
   return (
     <View

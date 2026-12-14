@@ -32,7 +32,6 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'lugar-direcciones', load: () => require('@/data/games/grammar/es/lugar-direcciones.json') },
   { id: 'indefinido-regular', load: () => require('@/data/games/grammar/es/indefinido-regular.json') },
   { id: 'indefinido-irregular', load: () => require('@/data/games/grammar/es/indefinido-irregular.json') },
-  { id: 'indefinido-10-verbos', load: () => require('@/data/games/grammar/es/indefinido-10-verbos.json') },
   { id: 'imperfecto', load: () => require('@/data/games/grammar/es/imperfecto.json') },
   { id: 'indefinido-imperfecto', load: () => require('@/data/games/grammar/es/indefinido-imperfecto.json') },
   { id: 'haber-impersonal-tiempos', load: () => require('@/data/games/grammar/es/haber-impersonal-tiempos.json') },
@@ -89,6 +88,5 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'comparativos-superlativos', load: () => require('@/data/games/grammar/es/comparativos-superlativos.json') },
   { id: 'finales-causales', load: () => require('@/data/games/grammar/es/finales-causales.json') },
   { id: 'marcadores-discursivos', load: () => require('@/data/games/grammar/es/marcadores-discursivos.json') },
-  { id: 'indefinido-cambios-raiz', load: () => require('@/data/games/grammar/es/indefinido-cambios-raiz.json') },
   { id: 'cuantificadores', load: () => require('@/data/games/grammar/es/cuantificadores.json') },
 ];

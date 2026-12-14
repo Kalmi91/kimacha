@@ -28,6 +28,7 @@ import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalInkButton, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
+import { GlossRuns } from '@/components/grammar/LessonGloss';
 
 // matching. The left column (English) stays in authored order,
 // the right column (Spanish) uses a seeded shuffle so the test stays deterministic
@@ -270,7 +271,7 @@ function FormExamples({ examples, textColor, accent }: { examples: string[]; tex
     <View testID="form-examples">
       {examples.map((ex, i) => (
         <Text key={i} testID={`form-example-${i}`} style={[styles.example, { color: textColor }]}>
-          {starSegments(ex).map((seg, j) => (seg.bold ? <Text key={j} style={accent ? { color: accent, fontWeight: '700' } : { color: textColor, fontWeight: '900', textDecorationLine: 'underline' }}>{seg.text}</Text> : seg.text))}
+          {starSegments(ex).map((seg, j) => (seg.bold ? <Text key={j} style={accent ? { color: accent, fontWeight: '700' } : { color: textColor, fontWeight: '900', textDecorationLine: 'underline' }}><GlossRuns text={seg.text} /></Text> : <GlossRuns key={j} text={seg.text} />))}
         </Text>
       ))}
     </View>

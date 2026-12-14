@@ -26,6 +26,7 @@ import SpeakButton from '@/components/SpeakButton';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalInkButton, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
+import { GlossRuns } from '@/components/grammar/LessonGloss';
 
 // "Why this sentence?": the learner does not choose the missing word
 // but the rule that makes the sentence the way it is. One
@@ -80,14 +81,14 @@ export function WhyDrillItem({
             <Text style={[styles.sentence, { color: g.ink }]}>
               {targetSpan ? (
                 <>
-                  {item.es.slice(0, targetSpan.start)}
+                  <GlossRuns text={item.es.slice(0, targetSpan.start)} />
                   <Text style={{ backgroundColor: g.b, color: g.onB, fontWeight: '500' }}>
-                    {item.es.slice(targetSpan.start, targetSpan.end)}
+                    <GlossRuns text={item.es.slice(targetSpan.start, targetSpan.end)} />
                   </Text>
-                  {item.es.slice(targetSpan.end)}
+                  <GlossRuns text={item.es.slice(targetSpan.end)} />
                 </>
               ) : (
-                item.es
+                <GlossRuns text={item.es} />
               )}
             </Text>
             <SpeakButton testID="why-speak" onPress={() => speak(item.es, speechLang(learnedLang))} iconStyle={styles.speak} hitSlop={10} />
@@ -151,14 +152,14 @@ export function WhyDrillItem({
           <Text style={[styles.sentence, { color: colors.text }]}>
             {targetSpan ? (
               <>
-                {item.es.slice(0, targetSpan.start)}
+                <GlossRuns text={item.es.slice(0, targetSpan.start)} />
                 <Text style={[styles.whyTargetBold, { color: colors.tint }]}>
-                  {item.es.slice(targetSpan.start, targetSpan.end)}
+                  <GlossRuns text={item.es.slice(targetSpan.start, targetSpan.end)} />
                 </Text>
-                {item.es.slice(targetSpan.end)}
+                <GlossRuns text={item.es.slice(targetSpan.end)} />
               </>
             ) : (
-              item.es
+              <GlossRuns text={item.es} />
             )}
           </Text>
           <SpeakButton testID="why-speak" onPress={() => speak(item.es, speechLang(learnedLang))} iconStyle={styles.speak} hitSlop={10} />
@@ -291,7 +292,7 @@ export function TransformDrillItem({
 
         <BrutalBox boxStyle={styles.brutalSentenceBox}>
           <View style={styles.transformCardRow}>
-            <Text style={[styles.transformSentence, { color: g.ink }]}>{sentence}</Text>
+            <Text style={[styles.transformSentence, { color: g.ink }]}><GlossRuns text={sentence} /></Text>
             <BrutalBox
               testID="transform-f"
               accessibilityLabel={s.grammar.showTranslation}
@@ -352,7 +353,7 @@ export function TransformDrillItem({
 
       <View style={[styles.transformCard, { backgroundColor: colors.card }]}>
         <View style={styles.transformCardRow}>
-          <Text style={[styles.transformSentence, { color: colors.text }]}>{sentence}</Text>
+          <Text style={[styles.transformSentence, { color: colors.text }]}><GlossRuns text={sentence} /></Text>
           <Pressable
             testID="transform-f"
             accessibilityLabel={s.grammar.showTranslation}

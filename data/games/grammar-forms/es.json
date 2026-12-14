@@ -1,4 +1,9 @@
 {
+  "acento": {
+    "en": "accent, stress",
+    "hu": "hangsúly, ékezet",
+    "de": "Betonung, Akzent"
+  },
   "acostar": {
     "en": "to put to bed",
     "hu": "lefektetni",
@@ -18,6 +23,16 @@
     "en": "adverb",
     "hu": "határozószó",
     "de": "Adverb"
+  },
+  "afirmativa": {
+    "en": "affirmative",
+    "hu": "állító",
+    "de": "bejahend"
+  },
+  "afirmativo": {
+    "en": "affirmative",
+    "hu": "állító",
+    "de": "bejahend"
   },
   "afuera": {
     "en": "outside",
@@ -69,6 +84,11 @@
     "hu": "-as végződés (nőnemű tsz.)",
     "de": "Endung -as (fem. Pl.)"
   },
+  "auxiliar": {
+    "en": "auxiliary",
+    "hu": "segédige",
+    "de": "Hilfsverb"
+  },
   "aún": {
     "en": "even, still",
     "hu": "még, még ... is",
@@ -103,6 +123,11 @@
     "en": "Cancún (city)",
     "hu": "Cancún (város)",
     "de": "Cancún (Stadt)"
+  },
+  "cardinal": {
+    "en": "cardinal (number)",
+    "hu": "tőszámnév",
+    "de": "Grundzahl"
   },
   "carlos": {
     "en": "Carlos (name)",
@@ -149,6 +174,11 @@
     "hu": "középfok",
     "de": "Komparativ"
   },
+  "concordancia": {
+    "en": "agreement",
+    "hu": "egyeztetés",
+    "de": "Kongruenz"
+  },
   "condicional": {
     "en": "conditional",
     "hu": "feltételes mód",
@@ -158,6 +188,11 @@
     "en": "connector",
     "hu": "kötőszó, összekötő",
     "de": "Konnektor"
+  },
+  "conectores": {
+    "en": "connectors",
+    "hu": "kötőszavak",
+    "de": "Konnektoren"
   },
   "confía": {
     "en": "trusts (he/she)",
@@ -169,10 +204,30 @@
     "hu": "bízom (én)",
     "de": "ich vertraue"
   },
+  "conjugación": {
+    "en": "conjugation",
+    "hu": "ragozás",
+    "de": "Konjugation"
+  },
   "conjugada": {
     "en": "conjugated (fem.)",
     "hu": "ragozott (nőnemű)",
     "de": "konjugiert (fem.)"
+  },
+  "conjugar": {
+    "en": "to conjugate",
+    "hu": "ragozni",
+    "de": "konjugieren"
+  },
+  "conjunción": {
+    "en": "conjunction",
+    "hu": "kötőszó",
+    "de": "Konjunktion"
+  },
+  "consonante": {
+    "en": "consonant",
+    "hu": "mássalhangzó",
+    "de": "Konsonant"
   },
   "continuación": {
     "en": "continuation",
@@ -188,6 +243,11 @@
     "en": "which (pl.)",
     "hu": "amelyek",
     "de": "welche (Pl.)"
+  },
+  "cuantificador": {
+    "en": "quantifier",
+    "hu": "mennyiségjelző",
+    "de": "Mengenangabe"
   },
   "cuarta": {
     "en": "fourth (fem.)",
@@ -244,6 +304,16 @@
     "hu": "túl sok (hímnemű, tsz.)",
     "de": "zu viele (mask.)"
   },
+  "demostrativo": {
+    "en": "demonstrative",
+    "hu": "mutató névmás",
+    "de": "Demonstrativ"
+  },
+  "demostrativos": {
+    "en": "demonstratives",
+    "hu": "mutató névmások",
+    "de": "Demonstrativpronomen"
+  },
   "desgracia": {
     "en": "misfortune",
     "hu": "szerencsétlenség",
@@ -253,6 +323,11 @@
     "en": "Diego (name)",
     "hu": "Diego (név)",
     "de": "Diego (Name)"
+  },
+  "diptongo": {
+    "en": "diphthong",
+    "hu": "kettőshangzó",
+    "de": "Diphthong"
   },
   "duchar": {
     "en": "to shower (oneself)",
@@ -389,6 +464,11 @@
     "hu": "folyamatos múlt",
     "de": "Imperfekt"
   },
+  "impersonal": {
+    "en": "impersonal",
+    "hu": "személytelen",
+    "de": "unpersönlich"
+  },
   "indefinido": {
     "en": "preterite (simple past)",
     "hu": "egyszerű múlt",
@@ -423,6 +503,16 @@
     "en": "interrogative",
     "hu": "kérdő",
     "de": "Interrogativ"
+  },
+  "irregular": {
+    "en": "irregular",
+    "hu": "rendhagyó",
+    "de": "unregelmäßig"
+  },
+  "irregulares": {
+    "en": "irregular (plural)",
+    "hu": "rendhagyó (többes szám)",
+    "de": "unregelmäßige"
   },
   "javier": {
     "en": "Javier (name)",
@@ -549,6 +639,11 @@
     "hu": "nekem, engem (elöljáró után)",
     "de": "mir, mich (nach Präposition)"
   },
+  "negación": {
+    "en": "negation",
+    "hu": "tagadás",
+    "de": "Verneinung"
+  },
   "neutra": {
     "en": "neutral (fem.)",
     "hu": "semleges (nőnemű)",
@@ -558,6 +653,11 @@
     "en": "we (fem.)",
     "hu": "mi (nőnemű)",
     "de": "wir (fem.)"
+  },
+  "nuestra": {
+    "en": "our (fem.)",
+    "hu": "a mi ... (nőnemű)",
+    "de": "unsere (fem.)"
   },
   "nuestras": {
     "en": "our (fem. pl.)",
@@ -569,6 +669,11 @@
     "hu": "a mi ... (hímnemű, tsz.)",
     "de": "unsere (mask. Pl.)"
   },
+  "numeral": {
+    "en": "numeral",
+    "hu": "számnév",
+    "de": "Zahlwort"
+  },
   "oaxaca": {
     "en": "Oaxaca (city/state)",
     "hu": "Oaxaca (város/állam)",
@@ -579,6 +684,11 @@
     "hu": "hallom (én)",
     "de": "ich höre"
   },
+  "ordinal": {
+    "en": "ordinal",
+    "hu": "sorszámnév",
+    "de": "Ordnungszahl"
+  },
   "os": {
     "en": "-os ending (masc. pl.)",
     "hu": "-os végződés (hímnemű tsz.)",
@@ -588,6 +698,11 @@
     "en": "other, another (fem.)",
     "hu": "másik, más (nőnemű)",
     "de": "andere (fem.)"
+  },
+  "otras": {
+    "en": "other (fem. pl.)",
+    "hu": "más (nőnemű, tsz.)",
+    "de": "andere (fem. Pl.)"
   },
   "otros": {
     "en": "others (masc.)",
@@ -619,10 +734,25 @@
     "hu": "hallottad (te)",
     "de": "du hörtest"
   },
+  "participio": {
+    "en": "past participle",
+    "hu": "melléknévi igenév (participio)",
+    "de": "Partizip"
+  },
   "pedro": {
     "en": "Pedro (name)",
     "hu": "Pedro (név)",
     "de": "Pedro (Name)"
+  },
+  "perfecto": {
+    "en": "perfect (also the perfect tense)",
+    "hu": "tökéletes (igeidő: befejezett)",
+    "de": "perfekt (auch: Perfekt)"
+  },
+  "perífrasis": {
+    "en": "periphrasis (verb phrase)",
+    "hu": "körülírás",
+    "de": "Umschreibung"
   },
   "perú": {
     "en": "Peru (country)",
@@ -659,6 +789,11 @@
     "hu": "kevés (nőnemű)",
     "de": "wenig (fem.)"
   },
+  "pocas": {
+    "en": "few (fem. pl.)",
+    "hu": "kevés (nőnemű, tsz.)",
+    "de": "wenige (fem. Pl.)"
+  },
   "pocos": {
     "en": "few (masc.)",
     "hu": "kevés (hímnemű, tsz.)",
@@ -679,15 +814,40 @@
     "hu": "az ok",
     "de": "der Grund"
   },
+  "posesivo": {
+    "en": "possessive",
+    "hu": "birtokos",
+    "de": "Possessiv"
+  },
+  "posesivos": {
+    "en": "possessives",
+    "hu": "birtokos névmások",
+    "de": "Possessivbegleiter"
+  },
   "preocupar": {
     "en": "to worry",
     "hu": "aggasztani",
     "de": "beunruhigen"
   },
+  "preposiciones": {
+    "en": "prepositions",
+    "hu": "elöljárószók",
+    "de": "Präpositionen"
+  },
   "preposición": {
     "en": "preposition",
     "hu": "elöljárószó",
     "de": "Präposition"
+  },
+  "presente": {
+    "en": "present (tense); also: present, in attendance",
+    "hu": "jelen (igeidő); anwesend",
+    "de": "Präsens; auch: anwesend"
+  },
+  "pretérito": {
+    "en": "preterite (past tense)",
+    "hu": "múlt idő (pretérito)",
+    "de": "Präteritum (Vergangenheit)"
   },
   "prohíbe": {
     "en": "prohibits, is forbidden",
@@ -729,6 +889,16 @@
     "hu": "egyenesen",
     "de": "geradeaus"
   },
+  "reflexivo": {
+    "en": "reflexive",
+    "hu": "visszaható",
+    "de": "reflexiv"
+  },
+  "reflexivos": {
+    "en": "reflexive (plural)",
+    "hu": "visszaható (többes szám)",
+    "de": "reflexive"
+  },
   "riquísima": {
     "en": "extremely tasty (fem.)",
     "hu": "nagyon finom (nőnemű)",
@@ -764,6 +934,11 @@
     "hu": "kötőmód",
     "de": "Konjunktiv"
   },
+  "subordinada": {
+    "en": "subordinate clause",
+    "hu": "alárendelt mellékmondat",
+    "de": "Nebensatz"
+  },
   "superlativo": {
     "en": "superlative",
     "hu": "felsőfok",
@@ -779,15 +954,35 @@
     "hu": "főnév",
     "de": "Substantiv"
   },
+  "sílaba": {
+    "en": "syllable",
+    "hu": "szótag",
+    "de": "Silbe"
+  },
   "ten": {
     "en": "have, hold (tú, imperative)",
     "hu": "tarts, fogd (te, felszólító)",
     "de": "hab, nimm (du, Imperativ)"
   },
+  "terminaciones": {
+    "en": "endings",
+    "hu": "végződések",
+    "de": "Endungen"
+  },
+  "terminación": {
+    "en": "ending",
+    "hu": "végződés",
+    "de": "Endung"
+  },
   "ti": {
     "en": "you (after preposition)",
     "hu": "téged, neked (elöljáró után)",
     "de": "dir, dich (nach Präposition)"
+  },
+  "tilde": {
+    "en": "written accent mark",
+    "hu": "ékezet (tilde)",
+    "de": "Akzentzeichen"
   },
   "toda": {
     "en": "all, the whole (fem.)",
@@ -869,9 +1064,44 @@
     "hu": "ige",
     "de": "Verb"
   },
+  "verbos": {
+    "en": "verbs",
+    "hu": "igék",
+    "de": "Verben"
+  },
   "vestir": {
     "en": "to dress",
     "hu": "felöltöztetni",
     "de": "anziehen, kleiden"
+  },
+  "vocal": {
+    "en": "vowel",
+    "hu": "magánhangzó",
+    "de": "Vokal"
+  },
+  "vosotros": {
+    "en": "you (pl., informal, Spain)",
+    "hu": "ti (többes szám, tegező, Spanyolország)",
+    "de": "ihr (Spanien)"
+  },
+  "vuestra": {
+    "en": "your (fem., pl. informal)",
+    "hu": "a ti ... (többes szám, nőnemű)",
+    "de": "eure (fem.)"
+  },
+  "vuestras": {
+    "en": "your (fem. pl., pl. informal)",
+    "hu": "a ti ... (többes szám, nőnemű, tsz.)",
+    "de": "eure (fem. Pl.)"
+  },
+  "vuestro": {
+    "en": "your (masc., pl. informal)",
+    "hu": "a ti ... (többes szám, hímnemű)",
+    "de": "euer (mask.)"
+  },
+  "vuestros": {
+    "en": "your (masc. pl., pl. informal)",
+    "hu": "a ti ... (többes szám, hímnemű, tsz.)",
+    "de": "eure (mask. Pl.)"
   }
 }

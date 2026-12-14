@@ -23,6 +23,7 @@ import { getScrollY, setScrollY } from '@/lib/grammar/scrollMemory';
 import { speak } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import GlossText from '@/components/games/GlossText';
+import { LessonGlossProvider, useLessonGloss } from '@/components/grammar/LessonGloss';
 import GrammarDrill from '@/components/grammar/GrammarDrill';
 import XpChip from '@/components/XpChip';
 import { awardReadingXp, awardXpThen } from '@/lib/xpAward';
@@ -63,7 +64,9 @@ export default function GrammarLessonScreen() {
           : 'lesson';
   return (
     <>
-      <GrammarLessonPhases topic={topic} />
+      <LessonGlossProvider lesson={lesson} learnedLang={learnedLang} contentLang={contentLang}>
+        <GrammarLessonPhases topic={topic} />
+      </LessonGlossProvider>
       {feedbackPhase ? (
         <ScreenFeedback
           level={level}
@@ -122,6 +125,7 @@ function ExerciseWordsSection({
   knownIds: Parameters<typeof buildGlossMap>[1]['knownWordIds'];
   overrides: Parameters<typeof buildGlossMap>[1]['overrides'];
 }) {
+  const lessonGloss = useLessonGloss();
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(1);
   // Only while open: articulos-genero lists 4K words, and the section starts closed (the list is cached).
@@ -140,8 +144,13 @@ function ExerciseWordsSection({
     return out.map((grp) => grp.join(', '));
   }, [open, words]);
   const glosses = useMemo(
-    () => (open ? buildGlossMap(text, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides }) : undefined),
-    [open, text, learnedLang, contentLang, knownIds, overrides],
+    () =>
+      open
+        ? lessonGloss
+          ? lessonGloss.mapFor(text)
+          : buildGlossMap(text, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })
+        : undefined,
+    [open, text, learnedLang, contentLang, knownIds, overrides, lessonGloss],
   );
   useEffect(() => {
     if (!open || shown >= groups.length) return;
@@ -217,6 +226,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   const g = useGrammarColors();
   const s = t();
   const router = useRouter();
+  const lessonGloss = useLessonGloss();
 
   const entry = syllabusTopic(String(topicId), learnedLang);
 
@@ -448,7 +458,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             <View style={styles.exampleRow}>
               <GlossText
                 text={w.filled}
-                glosses={buildGlossMap(w.filled, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
+                glosses={lessonGloss ? lessonGloss.mapFor(w.filled) : buildGlossMap(w.filled, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
                 learnedLang={learnedLang}
                 style={[styles.exampleText, { color: colors.text }]}
               />

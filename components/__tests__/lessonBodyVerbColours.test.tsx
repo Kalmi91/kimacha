@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 import { render, screen, within } from '@testing-library/react-native';
 
 import LessonBody from '../grammar/LessonBody';
-import lessonJson from '@/data/games/grammar/es/indefinido-cambios-raiz.json';
+import lessonJson from '@/data/games/grammar/es/indefinido-irregular.json';
 import type { LessonV2 } from '@/lib/grammar/lessonTypes';
 import { columnColor } from '../grammar/FormTable';
 import Colors from '@/constants/Colors';
@@ -17,7 +17,7 @@ jest.mock('@/lib/ThemeContext', () => ({
 const lesson = lessonJson as unknown as LessonV2;
 const colourOf = (column: number) => columnColor(column, false, Colors.light.card);
 
-describe('indefinido-cambios-raiz: marked examples in their verb colour', () => {
+describe('indefinido-irregular: marked examples in their verb colour', () => {
   it.each([
     ['Ella pidió la cuenta.', 0], // pedir, 1st column of the e→i, o→u table
     ['El niño durmió en el sofá.', 1], // dormir
@@ -42,7 +42,7 @@ describe('indefinido-cambios-raiz: marked examples in their verb colour', () => 
   });
 });
 
-describe('indefinido-cambios-raiz: the caption under every table', () => {
+describe('indefinido-irregular: the caption under every table', () => {
   it.each(['ind-cr-e-i', 'ind-cr-e-i-2','ind-cr-i-y'])('table %s has the "each colour is one verb" line', (id) => {
     render(<LessonBody blocks={lesson.body} contentLang="en" learnedLang="es" />);
     expect(within(screen.getByTestId(`table-${id}`)).getByText('Each row is one person; each colour is one verb.')).toBeTruthy();

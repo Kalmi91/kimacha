@@ -69,8 +69,8 @@ function rightVariants(cell: DeckCell, lessonId: string): string[] {
 }
 
 describe('table deck screen: every deck played to the end (frozen)', () => {
-  it('plays the decks of the grammar course (50 decks on 2026-12-02)', () => {
-    expect(DECKS.length).toBeGreaterThanOrEqual(50);
+  it('plays the decks of the grammar course (48 decks on 2026-12-02)', () => {
+    expect(DECKS.length).toBeGreaterThanOrEqual(48);
   });
 
   describe.each([false, true])('strict accents %s', (strict) => {

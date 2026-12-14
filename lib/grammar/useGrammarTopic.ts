@@ -17,6 +17,7 @@ import { sourceFor } from '@/lib/languagePair';
 import { countLearningToday } from '@/lib/learningDay';
 import type { RoundStats } from '@/components/grammar/GrammarDrill';
 import { useDockSlot } from '@/components/learn/DockSlot';
+import { withTopicAliases } from '@/lib/grammar/topicAlias';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
 import { clearDrillResume, drillToResume, loadDrillResume, saveDrillResume } from '@/lib/drillResume';
@@ -82,7 +83,8 @@ export function useGrammarTopic() {
     if (loadedLesson) {
       // before the round starts, load how many times each transform item
       // has been practiced, so the least practiced can come first.
-      const progressRows = await db.getGameProgress(GRAMMAR_PROGRESS_KEY);
+      // the rows of a lesson merged into this one count as this lesson's (lib/grammar/topicAlias.ts)
+      const progressRows = withTopicAliases(await db.getGameProgress(GRAMMAR_PROGRESS_KEY));
       const seenRow = progressRows.find((r) => r.itemId === `${String(topicId)}:transform:seen`);
       setTransformSeen((seenRow?.data as Record<string, number>) ?? {});
       // the kinds' best/run/old rows come from the same query.

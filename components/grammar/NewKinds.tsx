@@ -27,6 +27,7 @@ import type { BankItem, ClozeItem, ContentLang, DictationItem, FixItem, LessonBl
 import { isWriteAnswerRight } from '@/lib/grammar/writeAnswer';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { BankDrillItem, ClozeDrillItem, FixDrillItem, NounDrillItem } from './TypedKinds';
+import { GlossRuns } from '@/components/grammar/LessonGloss';
 
 // three new task kinds, FOR NOW only in the
 // ser-estar (error spotting + dictation) and negacion (word order + error spotting) lessons. All three are 1 unit in
@@ -128,7 +129,7 @@ export function SpotDrillItem({
       {phase === 'done' ? (
         <>
           <AnswerFeedbackBox correct={correct} badgeTestID="spot-result" style={styles.feedback}>
-            <Text style={[styles.fixedLine, { color: g.ink }]}>{fixed}</Text>
+            <Text style={[styles.fixedLine, { color: g.ink }]}><GlossRuns text={fixed} /></Text>
             <Text style={[styles.explain, { color: g.ink }]}>{item.explain[contentLang] ?? item.explain.en}</Text>
             <Text style={[styles.translation, { color: g.ink }]}>{item.tr[contentLang] ?? item.tr.en}</Text>
           </AnswerFeedbackBox>
@@ -268,7 +269,7 @@ export function DictationDrillItem({
       {result ? (
         <>
           <AnswerFeedbackBox correct={result.correct} badgeTestID="dictation-result" style={styles.feedback}>
-            {!result.correct ? <AnswerCompare typed={typed} correct={item.es} g={g} /> : <Text style={[styles.fixedLine, { color: g.ink }]}>{item.es}</Text>}
+            {!result.correct ? <AnswerCompare typed={typed} correct={item.es} g={g} /> : <Text style={[styles.fixedLine, { color: g.ink }]}><GlossRuns text={item.es} /></Text>}
             <Text style={[styles.translation, { color: g.ink }]}>{item.tr[contentLang] ?? item.tr.en}</Text>
           </AnswerFeedbackBox>
           {!result.correct && !docked ? <MistypedButton onPress={() => onDone(true, true)} /> : null}
@@ -364,7 +365,7 @@ export function WriteDrillItem({
               <>
                 {/* the lesson's own form, with its accents: the learner may have typed another accepted one */}
                 <Text testID="write-sentence" style={[styles.writeSentence, { color: g.ink }]}>
-                  {item.es}
+                  <GlossRuns text={item.es} />
                 </Text>
               </>
             ) : (

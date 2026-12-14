@@ -33,7 +33,6 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'lugar-direcciones', load: () => packEntry('grammar-es', 'lugar-direcciones') },
   { id: 'indefinido-regular', load: () => packEntry('grammar-es', 'indefinido-regular') },
   { id: 'indefinido-irregular', load: () => packEntry('grammar-es', 'indefinido-irregular') },
-  { id: 'indefinido-10-verbos', load: () => packEntry('grammar-es', 'indefinido-10-verbos') },
   { id: 'imperfecto', load: () => packEntry('grammar-es', 'imperfecto') },
   { id: 'indefinido-imperfecto', load: () => packEntry('grammar-es', 'indefinido-imperfecto') },
   { id: 'haber-impersonal-tiempos', load: () => packEntry('grammar-es', 'haber-impersonal-tiempos') },
@@ -90,6 +89,5 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'comparativos-superlativos', load: () => packEntry('grammar-es', 'comparativos-superlativos') },
   { id: 'finales-causales', load: () => packEntry('grammar-es', 'finales-causales') },
   { id: 'marcadores-discursivos', load: () => packEntry('grammar-es', 'marcadores-discursivos') },
-  { id: 'indefinido-cambios-raiz', load: () => packEntry('grammar-es', 'indefinido-cambios-raiz') },
   { id: 'cuantificadores', load: () => packEntry('grammar-es', 'cuantificadores') },
 ];

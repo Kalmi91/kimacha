@@ -1,4 +1,4 @@
-// User feedback (grammar:indefinido-10-verbos:drill): "get rid of
+// User feedback (grammar:indefinido-10-verbos:drill, a lesson since merged into indefinido-regular and indefinido-irregular): "get rid of
 // vosotros from exercises". Vosotros stays in the lesson's reference tables
 // (body `table` blocks, lib/grammar/lessonTypes.ts LessonBlock); this module
 // is the ONE place that decides whether a DRILL ITEM counts as a vosotros

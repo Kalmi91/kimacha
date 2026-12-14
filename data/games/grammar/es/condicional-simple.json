@@ -2827,6 +2827,29 @@
       }
     },
     {
+      "id": "cd-tr-51",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "There is no other option.",
+        "es": "No hay otra opción."
+      },
+      "answer": "No habría otra opción.",
+      "wordIds": [
+        "5",
+        "105",
+        "151",
+        "3361"
+      ],
+      "why": {
+        "en": "A hypothetical situation (what would exist): condicional. Impersonal haber has one form, no matter the noun: hay becomes habría.",
+        "es": "Una situación hipotética (lo que existiría): condicional. El haber impersonal tiene una sola forma, sea cual sea el sustantivo: hay pasa a habría."
+      }
+    },
+    {
       "id": "cd-cloze-01",
       "kind": "opencloze",
       "trial": true,

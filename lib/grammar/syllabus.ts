@@ -17,6 +17,7 @@ import type { Level } from '@/data/words';
 import { EN_SYLLABUS, EN_UNITS } from './syllabusEn';
 import { withHuTitles, type HuTitles } from './huOverlay';
 import { withOverlayTitles, type OverlaySyllabus } from './overlay';
+import { doneViaRemovedLessons, GRAMMAR_TOPIC_ALIAS } from './topicAlias';
 
 export interface SyllabusTopic {
   id: string;
@@ -82,8 +83,6 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   // --- A2 ---
   'indefinido-regular': 'core-plus',
   'indefinido-irregular': 'core-plus',
-  'indefinido-cambios-raiz': 'core',
-  'indefinido-10-verbos': 'core-plus',
   imperfecto: 'core-plus',
   'indefinido-imperfecto': 'core-plus',
   'haber-impersonal-tiempos': 'core',
@@ -510,6 +509,7 @@ export function doneGrammarTopicProgress(
     const data = (row.data ?? {}) as { correct?: number; total?: number };
     const progress: GrammarTopicProgress = { state: 'done', correct: data.correct ?? 0, total: data.total ?? 0 };
     const sep = row.itemId.indexOf(':');
+    if ((sep < 0 ? row.itemId : row.itemId.slice(0, sep)) in GRAMMAR_TOPIC_ALIAS) continue; // a merged-away lesson: see doneViaRemovedLessons
     if (sep < 0) {
       legacy.set(row.itemId, progress);
       continue;
@@ -536,6 +536,12 @@ export function doneGrammarTopicProgress(
       total += p.total;
     }
     result.set(topicId, { state: 'done', correct, total });
+  }
+  // a merged lesson is also done when every lesson merged into it was done
+  for (const target of new Set(Object.values(GRAMMAR_TOPIC_ALIAS))) {
+    if (result.has(target)) continue;
+    const via = doneViaRemovedLessons(target, rows);
+    if (via) result.set(target, { state: 'done', ...via });
   }
   return result;
 }

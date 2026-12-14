@@ -32,7 +32,6 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'lugar-direcciones': () => packEntry('grammar-de-es', 'lugar-direcciones'),
   'indefinido-regular': () => packEntry('grammar-de-es', 'indefinido-regular'),
   'indefinido-irregular': () => packEntry('grammar-de-es', 'indefinido-irregular'),
-  'indefinido-10-verbos': () => packEntry('grammar-de-es', 'indefinido-10-verbos'),
   'imperfecto': () => packEntry('grammar-de-es', 'imperfecto'),
   'indefinido-imperfecto': () => packEntry('grammar-de-es', 'indefinido-imperfecto'),
   'haber-impersonal-tiempos': () => packEntry('grammar-de-es', 'haber-impersonal-tiempos'),
@@ -89,6 +88,5 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'comparativos-superlativos': () => packEntry('grammar-de-es', 'comparativos-superlativos'),
   'finales-causales': () => packEntry('grammar-de-es', 'finales-causales'),
   'marcadores-discursivos': () => packEntry('grammar-de-es', 'marcadores-discursivos'),
-  'indefinido-cambios-raiz': () => packEntry('grammar-de-es', 'indefinido-cambios-raiz'),
   'cuantificadores': () => packEntry('grammar-de-es', 'cuantificadores'),
 };

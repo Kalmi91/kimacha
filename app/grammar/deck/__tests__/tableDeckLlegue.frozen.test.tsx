@@ -15,7 +15,7 @@ jest.mock('react-native-safe-area-context', () => ({
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn() }),
-  useLocalSearchParams: () => ({ topic: 'indefinido-regular' }),
+  useLocalSearchParams: () => ({ topic: 'indefinido-irregular' }),
 }));
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -28,7 +28,7 @@ import { makeFlush } from '@/test-utils/flush';
 
 const flush = makeFlush(3);
 
-const cells = askedTableCellsForLesson(lessonFor('es', 'indefinido-regular')!, 'es');
+const cells = askedTableCellsForLesson(lessonFor('es', 'indefinido-irregular')!, 'es');
 
 // Answers every other cell correctly until "I arrived" is shown, types `typed` there and returns the verdict.
 async function verdictForIArrived(typed: string, strictAccents: boolean): Promise<'Correct' | 'Wrong'> {
@@ -49,7 +49,7 @@ async function verdictForIArrived(typed: string, strictAccents: boolean): Promis
   throw new Error('the "I arrived" cell never came up');
 }
 
-describe('table deck, Preterite regular: "I arrived" = llegué (frozen)', () => {
+describe('table deck, Preterite irregular: "I arrived" = llegué (frozen)', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     const db = getDb();

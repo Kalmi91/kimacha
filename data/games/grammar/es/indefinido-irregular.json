@@ -10,6 +10,13 @@
     {
       "kind": "text",
       "text": {
+        "en": "1. Strong stems, ser, ir and dar",
+        "es": "1. Raíces fuertes, ser, ir y dar"
+      }
+    },
+    {
+      "kind": "text",
+      "text": {
         "en": "The commonest Spanish verbs take a new stem in the simple past (pretérito indefinido), and their endings lose the accent mark. This irregularity follows a system: once you recognize the groups, you will not need to learn every verb one by one.",
         "es": "Los verbos españoles más frecuentes cambian de raíz en el pretérito perfecto simple, y sus terminaciones pierden la tilde. Esta irregularidad tiene un sistema: si reconoces los grupos, no necesitas aprender cada verbo por separado."
       }
@@ -137,10 +144,30 @@
       "kind": "table",
       "id": "indefinido-fuerte-1",
       "forms": [
-        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
-        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" },
-        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
-        { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" }
+        {
+          "verb": "tener",
+          "en": "to have",
+          "hu": "birtokolni (van neki)",
+          "de": "haben"
+        },
+        {
+          "verb": "estar",
+          "en": "to be",
+          "hu": "lenni (állapot, hely)",
+          "de": "sein (Zustand, Ort)"
+        },
+        {
+          "verb": "poder",
+          "en": "to be able",
+          "hu": "tudni, -hat/-het",
+          "de": "können"
+        },
+        {
+          "verb": "hacer",
+          "en": "to do, make",
+          "hu": "csinálni",
+          "de": "machen, tun"
+        }
       ],
       "title": {
         "en": "Strong-stem verbs, preterite",
@@ -213,22 +240,72 @@
         ]
       ],
       "enPrompt": [
-        ["I had", "I was", "I could", "I did"],
-        ["you had", "you were", "you could", "you did"],
-        ["she had", "he was", "she could", "he did"],
-        ["we had", "we were", "we could", "we did"],
-        ["you all had", "you all were", "you all could", "you all did"],
-        ["they had", "they were", "they could", "they did"]
+        [
+          "I had",
+          "I was",
+          "I could",
+          "I did"
+        ],
+        [
+          "you had",
+          "you were",
+          "you could",
+          "you did"
+        ],
+        [
+          "she had",
+          "he was",
+          "she could",
+          "he did"
+        ],
+        [
+          "we had",
+          "we were",
+          "we could",
+          "we did"
+        ],
+        [
+          "you all had",
+          "you all were",
+          "you all could",
+          "you all did"
+        ],
+        [
+          "they had",
+          "they were",
+          "they could",
+          "they did"
+        ]
       ]
     },
     {
       "kind": "table",
       "id": "indefinido-fuerte-2",
       "forms": [
-        { "verb": "poner", "en": "to put", "hu": "tenni, rakni", "de": "stellen, legen" },
-        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" },
-        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" },
-        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+        {
+          "verb": "poner",
+          "en": "to put",
+          "hu": "tenni, rakni",
+          "de": "stellen, legen"
+        },
+        {
+          "verb": "saber",
+          "en": "to know",
+          "hu": "tudni",
+          "de": "wissen"
+        },
+        {
+          "verb": "venir",
+          "en": "to come",
+          "hu": "jönni",
+          "de": "kommen"
+        },
+        {
+          "verb": "decir",
+          "en": "to say",
+          "hu": "mondani",
+          "de": "sagen"
+        }
       ],
       "title": {
         "en": "More strong-stem verbs, preterite",
@@ -301,12 +378,42 @@
         ]
       ],
       "enPrompt": [
-        ["I put", "I knew", "I came", "I said"],
-        ["you put", "you knew", "you came", "you said"],
-        ["she put", "he knew", "she came", "he said"],
-        ["we put", "we knew", "we came", "we said"],
-        ["you all put", "you all knew", "you all came", "you all said"],
-        ["they put", "they knew", "they came", "they said"]
+        [
+          "I put",
+          "I knew",
+          "I came",
+          "I said"
+        ],
+        [
+          "you put",
+          "you knew",
+          "you came",
+          "you said"
+        ],
+        [
+          "she put",
+          "he knew",
+          "she came",
+          "he said"
+        ],
+        [
+          "we put",
+          "we knew",
+          "we came",
+          "we said"
+        ],
+        [
+          "you all put",
+          "you all knew",
+          "you all came",
+          "you all said"
+        ],
+        [
+          "they put",
+          "they knew",
+          "they came",
+          "they said"
+        ]
       ],
       "marks": [
         [
@@ -357,9 +464,24 @@
       "kind": "table",
       "id": "indefinido-ser-ir-dar",
       "forms": [
-        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
-        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
-        { "verb": "dar", "en": "to give", "hu": "adni", "de": "geben" }
+        {
+          "verb": "ser",
+          "en": "to be",
+          "hu": "lenni",
+          "de": "sein"
+        },
+        {
+          "verb": "ir",
+          "en": "to go",
+          "hu": "menni",
+          "de": "gehen"
+        },
+        {
+          "verb": "dar",
+          "en": "to give",
+          "hu": "adni",
+          "de": "geben"
+        }
       ],
       "title": {
         "en": "Ser, ir and dar, preterite",
@@ -422,12 +544,36 @@
         ]
       ],
       "enPrompt": [
-        ["I was", "I went", "I gave"],
-        ["you were", "you went", "you gave"],
-        ["she was", "he went", "she gave"],
-        ["we were", "we went", "we gave"],
-        ["you all were", "you all went", "you all gave"],
-        ["they were", "they went", "they gave"]
+        [
+          "I was",
+          "I went",
+          "I gave"
+        ],
+        [
+          "you were",
+          "you went",
+          "you gave"
+        ],
+        [
+          "she was",
+          "he went",
+          "she gave"
+        ],
+        [
+          "we were",
+          "we went",
+          "we gave"
+        ],
+        [
+          "you all were",
+          "you all went",
+          "you all gave"
+        ],
+        [
+          "they were",
+          "they went",
+          "they gave"
+        ]
       ],
       "marks": [
         [
@@ -669,6 +815,1328 @@
       ]
     },
     {
+      "kind": "text",
+      "text": {
+        "en": "2. Stem changes in the third person",
+        "es": "2. Cambios de raíz en la tercera persona"
+      }
+    },
+    {
+      "kind": "text",
+      "text": {
+        "en": "In the preterite, some verbs change a vowel, and always in the same places: only the third person (he, she, you formal, they) is affected. Pedir becomes pidió, dormir becomes durmió, and verbs like leer, creer, oír and caer turn the i of the ending into y: leyó, leyeron. The forms for yo, tú and nosotros stay regular.",
+        "es": "En el perfecto simple algunos verbos cambian una vocal, y siempre en los mismos lugares: solo se afecta la tercera persona (él, ella, usted, ellos, ellas, ustedes). Pedir pasa a pidió, dormir a durmió, y verbos como leer, creer, oír y caer cambian la i de la terminación por y: leyó, leyeron. Las formas de yo, tú y nosotros siguen siendo regulares."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The two groups",
+        "es": "Los dos grupos"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Group 1, -ir verbs that change their vowel in the present (e→ie, e→i, o→ue): in the third person of the preterite the vowel closes, e→i and o→u.",
+            "es": "Grupo 1, verbos en -ir que cambian de vocal en el presente (e→ie, e→i, o→ue): en la tercera persona del perfecto simple la vocal se cierra, e→i y o→u."
+          },
+          "examples": [
+            {
+              "es": "Ella pidió la cuenta.",
+              "tr": {
+                "en": "She asked for the bill.",
+                "es": "Ella pidió la cuenta."
+              },
+              "mark": "Ella p[i]dió la cuenta."
+            },
+            {
+              "es": "El niño durmió en el sofá.",
+              "tr": {
+                "en": "The boy slept on the sofa.",
+                "es": "El niño durmió en el sofá."
+              },
+              "mark": "El niño d[u]rmió en el sofá."
+            },
+            {
+              "es": "Siguió el camino.",
+              "tr": {
+                "en": "He followed the road.",
+                "es": "Siguió el camino."
+              },
+              "mark": "S[i]guió el camino."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In yo, tú and nosotros these verbs are regular and keep their original vowel: pedí, pediste, pedimos; dormí, dormiste, dormimos.",
+            "es": "En yo, tú y nosotros estos verbos son regulares y conservan su vocal original: pedí, pediste, pedimos; dormí, dormiste, dormimos."
+          },
+          "examples": [
+            {
+              "es": "Yo pedí un café.",
+              "tr": {
+                "en": "I ordered a coffee.",
+                "es": "Yo pedí un café."
+              }
+            },
+            {
+              "es": "Tú dormiste ocho horas.",
+              "tr": {
+                "en": "You slept eight hours.",
+                "es": "Tú dormiste ocho horas."
+              }
+            },
+            {
+              "es": "Sentimos frío ayer.",
+              "tr": {
+                "en": "We felt cold yesterday.",
+                "es": "Sentimos frío ayer."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Group 2, verbs whose stem ends in a vowel (leer, creer, oír, caer): the i of the ending falls between two vowels and becomes y in the third person: leyó, leyeron, oyó, oyeron.",
+            "es": "Grupo 2, verbos cuya raíz termina en vocal (leer, creer, oír, caer): la i de la terminación queda entre dos vocales y pasa a y en la tercera persona: leyó, leyeron, oyó, oyeron."
+          },
+          "examples": [
+            {
+              "es": "Ella leyó la carta.",
+              "tr": {
+                "en": "She read the letter.",
+                "es": "Ella leyó la carta."
+              },
+              "mark": "Ella le[y]ó la carta."
+            },
+            {
+              "es": "Ellos oyeron un ruido.",
+              "tr": {
+                "en": "They heard a noise.",
+                "es": "Ellos oyeron un ruido."
+              },
+              "mark": "Ellos o[y]eron un ruido."
+            },
+            {
+              "es": "El vaso se cayó.",
+              "tr": {
+                "en": "The glass fell.",
+                "es": "El vaso se cayó."
+              },
+              "mark": "El vaso se ca[y]ó."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In yo, tú and nosotros the i stays and gets a written accent: leí, leíste, leímos; oí, oíste, oímos.",
+            "es": "En yo, tú y nosotros la i se queda y lleva tilde: leí, leíste, leímos; oí, oíste, oímos."
+          },
+          "examples": [
+            {
+              "es": "Leí tu mensaje.",
+              "tr": {
+                "en": "I read your message.",
+                "es": "Leí tu mensaje."
+              },
+              "mark": "Le[í] tu mensaje."
+            },
+            {
+              "es": "¿Oíste la canción?",
+              "tr": {
+                "en": "Did you hear the song?",
+                "es": "¿Oíste la canción?"
+              },
+              "mark": "¿O[í]ste la canción?"
+            },
+            {
+              "es": "Creímos la historia.",
+              "tr": {
+                "en": "We believed the story.",
+                "es": "Creímos la historia."
+              },
+              "mark": "Cre[í]mos la historia."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Only -ir verbs change e→i or o→u. Verbs in -ar and -er that change their vowel in the present (pensar, volver, contar) keep it in the preterite: pensó, volvió.",
+            "es": "Solo los verbos en -ir cambian e→i u o→u. Los verbos en -ar y -er que cambian de vocal en el presente (pensar, volver, contar) la conservan en el perfecto simple: pensó, volvió."
+          },
+          "examples": [
+            {
+              "es": "Pensó en su familia.",
+              "tr": {
+                "en": "He thought about his family.",
+                "es": "Pensó en su familia."
+              }
+            },
+            {
+              "es": "Volvió a casa temprano.",
+              "tr": {
+                "en": "She came back home early.",
+                "es": "Volvió a casa temprano."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-cr-e-i",
+      "forms": [
+        {
+          "verb": "pedir",
+          "en": "to ask for",
+          "hu": "kérni",
+          "de": "bitten um"
+        },
+        {
+          "verb": "dormir",
+          "en": "to sleep",
+          "hu": "aludni",
+          "de": "schlafen"
+        },
+        {
+          "verb": "sentir",
+          "en": "to feel",
+          "hu": "érezni",
+          "de": "fühlen"
+        },
+        {
+          "verb": "seguir",
+          "en": "to follow",
+          "hu": "követni, folytatni",
+          "de": "folgen, weitermachen"
+        }
+      ],
+      "title": {
+        "en": "Stem change e→i, o→u (preterite)",
+        "es": "Cambio e→i, o→u (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "pedir",
+          "es": "pedir"
+        },
+        {
+          "en": "dormir",
+          "es": "dormir"
+        },
+        {
+          "en": "sentir",
+          "es": "sentir"
+        },
+        {
+          "en": "seguir",
+          "es": "seguir"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "pedí",
+          "dormí",
+          "sentí",
+          "seguí"
+        ],
+        [
+          "tú",
+          "pediste",
+          "dormiste",
+          "sentiste",
+          "seguiste"
+        ],
+        [
+          "él/ella/usted",
+          "pidió",
+          "durmió",
+          "sintió",
+          "siguió"
+        ],
+        [
+          "nosotros",
+          "pedimos",
+          "dormimos",
+          "sentimos",
+          "seguimos"
+        ],
+        [
+          "vosotros",
+          "pedisteis",
+          "dormisteis",
+          "sentisteis",
+          "seguisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "pidieron",
+          "durmieron",
+          "sintieron",
+          "siguieron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I asked for",
+          "I slept",
+          "I felt",
+          "I followed"
+        ],
+        [
+          "you asked for",
+          "you slept",
+          "you felt",
+          "you followed"
+        ],
+        [
+          "she asked for",
+          "he slept",
+          "she felt",
+          "he followed"
+        ],
+        [
+          "we asked for",
+          "we slept",
+          "we felt",
+          "we followed"
+        ],
+        [
+          "you all asked for",
+          "you all slept",
+          "you all felt",
+          "you all followed"
+        ],
+        [
+          "they asked for",
+          "they slept",
+          "they felt",
+          "they followed"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "p[i]dió",
+          "d[u]rmió",
+          "s[i]ntió",
+          "s[i]guió"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "p[i]dieron",
+          "d[u]rmieron",
+          "s[i]ntieron",
+          "s[i]guieron"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-cr-e-i-2",
+      "forms": [
+        {
+          "verb": "servir",
+          "en": "to serve",
+          "hu": "szolgálni, felszolgálni",
+          "de": "dienen, servieren"
+        },
+        {
+          "verb": "vestirse",
+          "en": "to get dressed",
+          "hu": "felöltözni",
+          "de": "sich anziehen"
+        },
+        {
+          "verb": "despedirse",
+          "en": "to say goodbye",
+          "hu": "elköszönni",
+          "de": "sich verabschieden"
+        }
+      ],
+      "title": {
+        "en": "More -ir verbs with a stem change",
+        "es": "Más verbos en -ir con cambio de raíz"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "servir",
+          "es": "servir"
+        },
+        {
+          "en": "vestirse",
+          "es": "vestirse"
+        },
+        {
+          "en": "despedirse",
+          "es": "despedirse"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "serví",
+          "me vestí",
+          "me despedí"
+        ],
+        [
+          "tú",
+          "serviste",
+          "te vestiste",
+          "te despediste"
+        ],
+        [
+          "él/ella/usted",
+          "sirvió",
+          "se vistió",
+          "se despidió"
+        ],
+        [
+          "nosotros",
+          "servimos",
+          "nos vestimos",
+          "nos despedimos"
+        ],
+        [
+          "vosotros",
+          "servisteis",
+          "os vestisteis",
+          "os despedisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "sirvieron",
+          "se vistieron",
+          "se despidieron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I served",
+          "I got dressed",
+          "I said goodbye"
+        ],
+        [
+          "you served",
+          "you got dressed",
+          "you said goodbye"
+        ],
+        [
+          "she served",
+          "he got dressed",
+          "she said goodbye"
+        ],
+        [
+          "we served",
+          "we got dressed",
+          "we said goodbye"
+        ],
+        [
+          "you all served",
+          "you all got dressed",
+          "you all said goodbye"
+        ],
+        [
+          "they served",
+          "they got dressed",
+          "they said goodbye"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "s[i]rvió",
+          "se v[i]stió",
+          "se desp[i]dió"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "s[i]rvieron",
+          "se v[i]stieron",
+          "se desp[i]dieron"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-cr-i-y",
+      "forms": [
+        {
+          "verb": "leer",
+          "en": "to read",
+          "hu": "olvasni",
+          "de": "lesen"
+        },
+        {
+          "verb": "creer",
+          "en": "to believe",
+          "hu": "hinni",
+          "de": "glauben"
+        },
+        {
+          "verb": "oír",
+          "en": "to hear",
+          "hu": "hallani",
+          "de": "hören"
+        },
+        {
+          "verb": "caer",
+          "en": "to fall",
+          "hu": "esni",
+          "de": "fallen"
+        }
+      ],
+      "title": {
+        "en": "The i between vowels becomes y (preterite)",
+        "es": "La i entre vocales pasa a y (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "leer",
+          "es": "leer"
+        },
+        {
+          "en": "creer",
+          "es": "creer"
+        },
+        {
+          "en": "oír",
+          "es": "oír"
+        },
+        {
+          "en": "caer",
+          "es": "caer"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "leí",
+          "creí",
+          "oí",
+          "caí"
+        ],
+        [
+          "tú",
+          "leíste",
+          "creíste",
+          "oíste",
+          "caíste"
+        ],
+        [
+          "él/ella/usted",
+          "leyó",
+          "creyó",
+          "oyó",
+          "cayó"
+        ],
+        [
+          "nosotros",
+          "leímos",
+          "creímos",
+          "oímos",
+          "caímos"
+        ],
+        [
+          "vosotros",
+          "leísteis",
+          "creísteis",
+          "oísteis",
+          "caísteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "leyeron",
+          "creyeron",
+          "oyeron",
+          "cayeron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I read",
+          "I believed",
+          "I heard",
+          "I fell"
+        ],
+        [
+          "you read",
+          "you believed",
+          "you heard",
+          "you fell"
+        ],
+        [
+          "she read",
+          "he believed",
+          "she heard",
+          "he fell"
+        ],
+        [
+          "we read",
+          "we believed",
+          "we heard",
+          "we fell"
+        ],
+        [
+          "you all read",
+          "you all believed",
+          "you all heard",
+          "you all fell"
+        ],
+        [
+          "they read",
+          "they believed",
+          "they heard",
+          "they fell"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "le[í]",
+          "cre[í]",
+          "o[í]",
+          "ca[í]"
+        ],
+        [
+          "",
+          "le[í]ste",
+          "cre[í]ste",
+          "o[í]ste",
+          "ca[í]ste"
+        ],
+        [
+          "",
+          "le[y]ó",
+          "cre[y]ó",
+          "o[y]ó",
+          "ca[y]ó"
+        ],
+        [
+          "",
+          "le[í]mos",
+          "cre[í]mos",
+          "o[í]mos",
+          "ca[í]mos"
+        ],
+        [
+          "",
+          "le[í]steis",
+          "cre[í]steis",
+          "o[í]steis",
+          "ca[í]steis"
+        ],
+        [
+          "",
+          "le[y]eron",
+          "cre[y]eron",
+          "o[y]eron",
+          "ca[y]eron"
+        ]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "When do we use it",
+        "es": "Cuándo lo usamos"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "To tell a finished event in the past, with a closed time: ayer, anoche, el lunes, la semana pasada. The stem change only shows up when the subject is he, she, you formal or they.",
+            "es": "Para contar un hecho terminado en el pasado, con un tiempo cerrado: ayer, anoche, el lunes, la semana pasada. El cambio de raíz solo aparece cuando el sujeto es él, ella, usted o ellos."
+          },
+          "examples": [
+            {
+              "es": "Ayer pidió una pizza.",
+              "tr": {
+                "en": "Yesterday she ordered a pizza.",
+                "es": "Ayer pidió una pizza."
+              }
+            },
+            {
+              "es": "Anoche durmieron ocho horas.",
+              "tr": {
+                "en": "Last night they slept eight hours.",
+                "es": "Anoche durmieron ocho horas."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "To tell what another person did, the most common use of these forms: stories about friends, family or neighbors.",
+            "es": "Para contar lo que hizo otra persona, el uso más común de estas formas: historias de amigos, familia o vecinos."
+          },
+          "examples": [
+            {
+              "es": "Mi hermana leyó el mensaje.",
+              "tr": {
+                "en": "My sister read the message.",
+                "es": "Mi hermana leyó el mensaje."
+              }
+            },
+            {
+              "es": "Los vecinos oyeron un ruido.",
+              "tr": {
+                "en": "The neighbors heard a noise.",
+                "es": "Los vecinos oyeron un ruido."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "To tell a chain of events, one after the other: she asked, she ate, she paid.",
+            "es": "Para contar una cadena de hechos, uno tras otro: pidió, comió, pagó."
+          },
+          "examples": [
+            {
+              "es": "Pidió la cuenta y pagó.",
+              "tr": {
+                "en": "She asked for the bill and paid.",
+                "es": "Pidió la cuenta y pagó."
+              }
+            },
+            {
+              "es": "Se vistió y salió de casa.",
+              "tr": {
+                "en": "He got dressed and left the house.",
+                "es": "Se vistió y salió de casa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Similar, yet different",
+        "es": "Parecido, pero distinto"
+      },
+      "pairs": [
+        {
+          "a": "pide",
+          "b": "pidió",
+          "note": {
+            "en": "Pide is the present: the stem has an i and the ending is -e. Pidió is the preterite: the stem also has an i, but the ending is -ió with an accent on the o. The accent tells you the event is finished.",
+            "es": "Pide es el presente: la raíz tiene i y la terminación es -e. Pidió es el perfecto simple: la raíz también tiene i, pero la terminación es -ió con tilde en la o. La tilde te dice que el hecho está terminado."
+          },
+          "examples": [
+            {
+              "es": "Ella pide la cuenta.",
+              "tr": {
+                "en": "She is asking for the bill.",
+                "es": "Ella pide la cuenta."
+              }
+            },
+            {
+              "es": "Ella pidió la cuenta.",
+              "tr": {
+                "en": "She asked for the bill.",
+                "es": "Ella pidió la cuenta."
+              }
+            }
+          ]
+        },
+        {
+          "a": "leyó",
+          "b": "leyeron",
+          "note": {
+            "en": "Same stem with y. Leyó (one person) ends in an accented ó, leyeron (several people) ends in -eron with no accent.",
+            "es": "La misma raíz con y. Leyó (una persona) termina en ó con tilde, leyeron (varias personas) termina en -eron sin tilde."
+          },
+          "examples": [
+            {
+              "es": "El niño leyó un cuento.",
+              "tr": {
+                "en": "The boy read a story.",
+                "es": "El niño leyó un cuento."
+              }
+            },
+            {
+              "es": "Los niños leyeron un cuento.",
+              "tr": {
+                "en": "The children read a story.",
+                "es": "Los niños leyeron un cuento."
+              }
+            }
+          ]
+        },
+        {
+          "a": "pedimos ahora",
+          "b": "pedimos ayer",
+          "note": {
+            "en": "In -ir verbs the nosotros form is identical in the present and in the preterite: only the context (ahora, ayer) tells them apart.",
+            "es": "En los verbos en -ir la forma de nosotros es idéntica en el presente y en el perfecto simple: solo el contexto (ahora, ayer) las distingue."
+          },
+          "examples": [
+            {
+              "es": "Ahora pedimos la cuenta.",
+              "tr": {
+                "en": "Now we are asking for the bill.",
+                "es": "Ahora pedimos la cuenta."
+              }
+            },
+            {
+              "es": "Ayer pedimos la cuenta.",
+              "tr": {
+                "en": "Yesterday we asked for the bill.",
+                "es": "Ayer pedimos la cuenta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": {
+        "en": "3. Spelling changes",
+        "es": "3. Cambios de ortografía"
+      }
+    },
+    {
+      "kind": "text",
+      "text": {
+        "en": "In the yo form, verbs ending in -car, -gar and -zar change their spelling so the sound stays the same: c → qu, g → gu, z → c. Ver also changes: vi and vio carry no accent.",
+        "es": "En la forma de yo, los verbos en -car, -gar y -zar cambian la ortografía para que el sonido no cambie: c → qu, g → gu, z → c. Ver también cambia: vi y vio no llevan tilde."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ind-reg-llegar",
+      "forms": [
+        {
+          "verb": "llegar",
+          "en": "to arrive",
+          "hu": "megérkezni",
+          "de": "ankommen"
+        }
+      ],
+      "title": {
+        "en": "llegar (preterite)",
+        "es": "llegar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "llegar",
+          "es": "llegar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "llegué"
+        ],
+        [
+          "tú",
+          "llegaste"
+        ],
+        [
+          "él/ella/usted",
+          "llegó"
+        ],
+        [
+          "nosotros",
+          "llegamos"
+        ],
+        [
+          "vosotros",
+          "llegasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "llegaron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I arrived"
+        ],
+        [
+          "you arrived"
+        ],
+        [
+          "she arrived"
+        ],
+        [
+          "we arrived"
+        ],
+        [
+          "you all arrived"
+        ],
+        [
+          "they arrived"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "lle[gu]é"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-reg-empezar",
+      "forms": [
+        {
+          "verb": "empezar",
+          "en": "to begin",
+          "hu": "elkezdeni",
+          "de": "anfangen"
+        }
+      ],
+      "title": {
+        "en": "empezar (preterite)",
+        "es": "empezar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "empezar",
+          "es": "empezar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "empecé"
+        ],
+        [
+          "tú",
+          "empezaste"
+        ],
+        [
+          "él/ella/usted",
+          "empezó"
+        ],
+        [
+          "nosotros",
+          "empezamos"
+        ],
+        [
+          "vosotros",
+          "empezasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "empezaron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I started"
+        ],
+        [
+          "you started"
+        ],
+        [
+          "she started"
+        ],
+        [
+          "we started"
+        ],
+        [
+          "you all started"
+        ],
+        [
+          "they started"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "empe[c]é"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-reg-buscar",
+      "forms": [
+        {
+          "verb": "buscar",
+          "en": "to look for",
+          "hu": "keresni",
+          "de": "suchen"
+        }
+      ],
+      "title": {
+        "en": "buscar (preterite)",
+        "es": "buscar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "buscar",
+          "es": "buscar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "busqué"
+        ],
+        [
+          "tú",
+          "buscaste"
+        ],
+        [
+          "él/ella/usted",
+          "buscó"
+        ],
+        [
+          "nosotros",
+          "buscamos"
+        ],
+        [
+          "vosotros",
+          "buscasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "buscaron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I looked for"
+        ],
+        [
+          "you looked for"
+        ],
+        [
+          "she looked for"
+        ],
+        [
+          "we looked for"
+        ],
+        [
+          "you all looked for"
+        ],
+        [
+          "they looked for"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "bus[qu]é"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-reg-ver",
+      "forms": [
+        {
+          "verb": "ver",
+          "en": "to see",
+          "hu": "látni",
+          "de": "sehen"
+        }
+      ],
+      "title": {
+        "en": "ver (preterite)",
+        "es": "ver (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "ver",
+          "es": "ver"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "vi"
+        ],
+        [
+          "tú",
+          "viste"
+        ],
+        [
+          "él/ella/usted",
+          "vio"
+        ],
+        [
+          "nosotros",
+          "vimos"
+        ],
+        [
+          "vosotros",
+          "visteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "vieron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I saw"
+        ],
+        [
+          "you saw"
+        ],
+        [
+          "she saw"
+        ],
+        [
+          "we saw"
+        ],
+        [
+          "you all saw"
+        ],
+        [
+          "they saw"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind-reg-explicar",
+      "forms": [
+        {
+          "verb": "explicar",
+          "en": "to explain",
+          "hu": "elmagyarázni",
+          "de": "erklären"
+        }
+      ],
+      "title": {
+        "en": "explicar (preterite)",
+        "es": "explicar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "explicar",
+          "es": "explicar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "expliqué"
+        ],
+        [
+          "tú",
+          "explicaste"
+        ],
+        [
+          "él/ella/usted",
+          "explicó"
+        ],
+        [
+          "nosotros",
+          "explicamos"
+        ],
+        [
+          "vosotros",
+          "explicasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "explicaron"
+        ]
+      ],
+      "enPrompt": [
+        [
+          "I explained"
+        ],
+        [
+          "you explained"
+        ],
+        [
+          "she explained"
+        ],
+        [
+          "we explained"
+        ],
+        [
+          "you all explained"
+        ],
+        [
+          "they explained"
+        ]
+      ],
+      "marks": [
+        [
+          "",
+          "expli[qu]é"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
       "kind": "tip",
       "text": {
         "en": "In Latin America, Mexico included, ustedes always replaces vosotros; the vosotros column in the tables only lives on in Spain.",
@@ -687,6 +2155,34 @@
       "text": {
         "en": "Hacer only switches from c to z in the third person singular (hizo); every other form keeps the c: hice, hiciste, hicimos, hicisteis, hicieron.",
         "es": "Hacer solo cambia de ce a zeta en la tercera persona del singular (hizo); en las demás formas se mantiene la ce: hice, hiciste, hicimos, hicisteis, hicieron."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Accent marks: leyó and oyó carry the accent on the final o (like every third person singular in -ó), while leyeron and oyeron have none. In leí, leíste, leímos the accent stands on the í, so the two vowels are read apart.",
+        "es": "Las tildes: leyó y oyó llevan tilde en la o final (como toda tercera persona del singular en -ó), mientras que leyeron y oyeron no la llevan. En leí, leíste, leímos la tilde está en la í, para que las dos vocales se lean separadas."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "The tables include the vosotros form (pedisteis, leísteis), but nobody uses it in Mexico: you say ustedes with the they form, ustedes pidieron, ustedes leyeron.",
+        "es": "Las tablas incluyen la forma de vosotros (pedisteis, leísteis), pero en México nadie la usa: se dice ustedes con la forma de ellos, ustedes pidieron, ustedes leyeron."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "The they form is the key to the later subjunctive: drop -ron and add -ra, pidieron → pidiera, durmieron → durmiera, leyeron → leyera. Learn it well now.",
+        "es": "La forma de ellos es la llave del subjuntivo que viene después: quita -ron y añade -ra, pidieron → pidiera, durmieron → durmiera, leyeron → leyera. Apréndela bien ahora."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "A few yo-forms change their spelling so the sound stays the same: buscar → busqué, llegar → llegué, empezar → empecé.",
+        "es": "Algunas formas de yo cambian la ortografía para que el sonido no cambie: buscar → busqué, llegar → llegué, empezar → empecé."
       }
     }
   ],
@@ -827,6 +2323,55 @@
         "en": "neighbor",
         "es": "el vecino"
       }
+    },
+    {
+      "word": "oí",
+      "gloss": {
+        "en": "I heard",
+        "es": "yo oí"
+      }
+    },
+    {
+      "word": "oyó",
+      "gloss": {
+        "en": "he/she heard",
+        "es": "él oyó"
+      }
+    },
+    {
+      "word": "oyeron",
+      "gloss": {
+        "en": "they heard",
+        "es": "ellos oyeron"
+      }
+    },
+    {
+      "word": "cayeron",
+      "gloss": {
+        "en": "they fell",
+        "es": "ellos cayeron"
+      }
+    },
+    {
+      "word": "oyí",
+      "gloss": {
+        "en": "not a real form",
+        "es": "forma inexistente"
+      }
+    },
+    {
+      "word": "leyste",
+      "gloss": {
+        "en": "not a real form",
+        "es": "forma inexistente"
+      }
+    },
+    {
+      "word": "curso",
+      "gloss": {
+        "en": "course",
+        "es": "el curso"
+      }
     }
   ],
   "items": [
@@ -861,40 +2406,10 @@
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "Yesterday I had a lot of work at the office.", "es": "Ayer tuve (yo) mucho trabajo en la oficina." }
-    },
-    {
-      "id": "ii-02",
-      "sentence": "El año pasado ___ (nosotros) en Guadalajara.",
-      "options": [
-        "estuvimos",
-        "estamos",
-        "tuvimos"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Estar's past stem is estuv-: estuvimos, we were there, we stayed.",
-        "es": "La raíz de estar en pasado es estuv-: estuvimos."
-      },
-      "wrong": {
-        "estamos": {
-          "en": "\"Estamos\" is present tense; if used here it would mean we are in Guadalajara RIGHT NOW, which contradicts \"el año pasado\" (last year).",
-          "es": "\"Estamos\" es presente; si se usara aquí significaría que estamos en Guadalajara AHORA, lo cual contradice \"el año pasado\"."
-        },
-        "tuvimos": {
-          "en": "\"Tuvimos\" is the nosotros/preterite form of tener (to have); the person and tense match, but the meaning doesn't: \"tuvimos en Guadalajara\" isn't a complete sentence, because tener needs a direct object (tuvimos SOMETHING), not just a place; being/staying somewhere is expressed with estar.",
-          "es": "\"Tuvimos\" es la forma de nosotros del pretérito de tener; la persona y el tiempo coinciden, pero no el significado: \"tuvimos en Guadalajara\" no es una frase completa, porque tener necesita un objeto directo (tuvimos ALGO), no solo un lugar; la estancia se expresa con estar."
-        }
-      },
-      "examples": [
-        "Estuve en casa toda la tarde.",
-        "Estuvieron aquí dos horas."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "Last year we were in Guadalajara.", "es": "El año pasado estuvimos (nosotros) en Guadalajara." }
+      "tr": {
+        "en": "Yesterday I had a lot of work at the office.",
+        "es": "Ayer tuve (yo) mucho trabajo en la oficina."
+      }
     },
     {
       "id": "ii-03",
@@ -927,73 +2442,10 @@
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "What did you do last weekend?", "es": "¿Qué hiciste (tú) el fin de semana pasado?" }
-    },
-    {
-      "id": "ii-04",
-      "sentence": "Ayer ella ___ que no podía venir.",
-      "options": [
-        "dijo",
-        "dice",
-        "dije"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Decir's past stem is dij-, third person dijo: this is about one single announcement.",
-        "es": "La raíz de decir en pasado es dij-: dijo, un solo aviso."
-      },
-      "wrong": {
-        "dice": {
-          "en": "\"Dice\" is present tense; if used here it would mean she is saying RIGHT NOW that she cannot come, not that she announced it earlier.",
-          "es": "\"Dice\" es presente; si se usara aquí significaría que ELLA lo dice AHORA, no que lo anunció antes."
-        },
-        "dije": {
-          "en": "\"Dije\" is the yo form of decir; the subject of the sentence is ella, so you need dijo.",
-          "es": "\"Dije\" es la forma de yo de decir; el sujeto de la frase es ella, así que hace falta dijo."
-        }
-      },
-      "examples": [
-        "Mis padres dijeron que sí.",
-        "El médico dijo la verdad."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "Yesterday she said she couldn't come.", "es": "Ayer ella dijo que no podía venir." }
-    },
-    {
-      "id": "ii-05",
-      "sentence": "Ayer ellos ___ los libros a la escuela.",
-      "options": [
-        "trajeron",
-        "traieron",
-        "traen"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Verbs with a -j- stem take -eron, not -ieron, in the ellos form: trajeron.",
-        "es": "Las raíces en -j- llevan -eron, no -ieron: trajeron."
-      },
-      "wrong": {
-        "traieron": {
-          "en": "\"Traieron\" is not a real Spanish form, a typo: traer's stem is traj-, and after the j the ellos form takes -eron, never -ieron: trajeron.",
-          "es": "\"Traieron\" no es una forma real, es un error: la raíz de traer es traj-, y tras la jota la forma de ellos lleva -eron, nunca -ieron: trajeron."
-        },
-        "traen": {
-          "en": "\"Traen\" is present tense; if used here it would mean they GENERALLY bring the books to school, not that they brought them on one specific occasion.",
-          "es": "\"Traen\" es presente; si se usara aquí significaría que EN GENERAL llevan los libros a la escuela, no que los trajeron una vez, en una ocasión concreta."
-        }
-      },
-      "examples": [
-        "Dijeron que llegaban tarde.",
-        "Trajimos comida para todos."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "Yesterday they brought the books to school.", "es": "Ayer ellos trajeron los libros a la escuela." }
+      "tr": {
+        "en": "What did you do last weekend?",
+        "es": "¿Qué hiciste (tú) el fin de semana pasado?"
+      }
     },
     {
       "id": "ii-06",
@@ -1026,73 +2478,10 @@
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "I went to the market and bought fruit.", "es": "Yo fui al mercado y compré fruta." }
-    },
-    {
-      "id": "ii-07",
-      "sentence": "Mi abuelo ___ profesor durante treinta años.",
-      "options": [
-        "fue",
-        "fui",
-        "iba"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Ser's past is fue, and the thirty years are a closed span.",
-        "es": "El pasado de ser es fue; treinta años es un periodo cerrado."
-      },
-      "wrong": {
-        "fui": {
-          "en": "\"Fui\" is my (yo) form; if used here it would mean I was a teacher for thirty years, not my grandfather, and it would not agree with the subject.",
-          "es": "\"Fui\" es la forma de yo; si se usara aquí significaría que YO fui profesor treinta años, no mi abuelo, y no concordaría con el sujeto."
-        },
-        "iba": {
-          "en": "\"Iba\" belongs to ir (to go), not to being; if used here the sentence would make no sense as a way to express a lasting profession.",
-          "es": "\"Iba\" pertenece a ir, no a ser; si se usara aquí, la frase no tendría sentido para expresar una profesión duradera."
-        }
-      },
-      "examples": [
-        "Fue un día difícil.",
-        "Fueron muy amables con nosotros."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "My grandfather was a teacher for thirty years.", "es": "Mi abuelo fue profesor durante treinta años." }
-    },
-    {
-      "id": "ii-08",
-      "sentence": "Ayer no ___ (nosotros) terminar el trabajo a tiempo.",
-      "options": [
-        "pudimos",
-        "podemos",
-        "pude"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Poder's past stem is pud-: pudimos, for one specific occasion when it did not work out.",
-        "es": "La raíz de poder en pasado es pud-: pudimos, en una ocasión concreta."
-      },
-      "wrong": {
-        "podemos": {
-          "en": "\"Podemos\" is present tense; if used here it would mean we generally cannot finish the work on time RIGHT NOW, not that it did not work out on one occasion.",
-          "es": "\"Podemos\" es presente; si se usara aquí significaría que EN GENERAL no podemos terminar a tiempo, no que en una ocasión no se logró."
-        },
-        "pude": {
-          "en": "\"Pude\" is the yo form of poder; the subject in brackets is nosotros, so you need pudimos.",
-          "es": "\"Pude\" es la forma de yo de poder; el sujeto entre paréntesis es nosotros, así que hace falta pudimos."
-        }
-      },
-      "examples": [
-        "No pude dormir anoche.",
-        "Pudieron entrar sin problema."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "Yesterday we couldn't finish the work on time.", "es": "Ayer no pudimos (nosotros) terminar el trabajo a tiempo." }
+      "tr": {
+        "en": "I went to the market and bought fruit.",
+        "es": "Yo fui al mercado y compré fruta."
+      }
     },
     {
       "id": "ii-09",
@@ -1125,73 +2514,10 @@
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "When did you find out the news?", "es": "¿Cuándo supiste (tú) la noticia?" }
-    },
-    {
-      "id": "ii-10",
-      "sentence": "Ayer él ___ el dinero en la mesa.",
-      "options": [
-        "puso",
-        "pone",
-        "puse"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Poner's past stem is pus-, third person puso: a one-time action.",
-        "es": "La raíz de poner en pasado es pus-: puso."
-      },
-      "wrong": {
-        "pone": {
-          "en": "\"Pone\" is present tense; if used here it would mean he is putting the money on the table RIGHT NOW, not that he did it once, on a specific occasion.",
-          "es": "\"Pone\" es presente; si se usara aquí significaría que AHORA pone el dinero en la mesa, no que lo hizo una vez, en una ocasión concreta."
-        },
-        "puse": {
-          "en": "\"Puse\" is the yo form of poner; the subject of the sentence is él, so you need puso.",
-          "es": "\"Puse\" es la forma de yo de poner; el sujeto de la frase es él, así que hace falta puso."
-        }
-      },
-      "examples": [
-        "Puse la mesa antes de comer.",
-        "Pusieron música toda la noche."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "Yesterday he put the money on the table.", "es": "Ayer él puso el dinero en la mesa." }
-    },
-    {
-      "id": "ii-11",
-      "sentence": "Ayer mis amigos ___ a la fiesta sin avisar.",
-      "options": [
-        "vinieron",
-        "vienen",
-        "vino"
-      ],
-      "correct": 0,
-      "why": {
-        "en": "Venir's past stem is vin-, ellos form vinieron: a one-time, surprise arrival.",
-        "es": "La raíz de venir en pasado es vin-: vinieron."
-      },
-      "wrong": {
-        "vienen": {
-          "en": "\"Vienen\" is present tense; if used here it would mean your friends GENERALLY come to parties without warning, not that they showed up on this one occasion.",
-          "es": "\"Vienen\" es presente; si se usara aquí significaría que tus amigos EN GENERAL vienen sin avisar a las fiestas, no que aparecieron en esta ocasión."
-        },
-        "vino": {
-          "en": "\"Vino\" is the él/ella form of venir (singular); the subject mis amigos is plural, so you need vinieron.",
-          "es": "\"Vino\" es la forma de él/ella de venir (singular); el sujeto mis amigos es plural, así que hace falta vinieron."
-        }
-      },
-      "examples": [
-        "Vino a verme el domingo.",
-        "Vinimos en autobús."
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "tr": { "en": "Yesterday my friends came to the party without warning.", "es": "Ayer mis amigos vinieron a la fiesta sin avisar." }
+      "tr": {
+        "en": "When did you find out the news?",
+        "es": "¿Cuándo supiste (tú) la noticia?"
+      }
     },
     {
       "id": "ii-12",
@@ -1224,7 +2550,330 @@
         "from": "presente",
         "to": "indefinido"
       },
-      "tr": { "en": "Last year she gave me a gift for my birthday.", "es": "El año pasado ella me dio un regalo por mi cumpleaños." }
+      "tr": {
+        "en": "Last year she gave me a gift for my birthday.",
+        "es": "El año pasado ella me dio un regalo por mi cumpleaños."
+      }
+    },
+    {
+      "id": "i10-03",
+      "sentence": "El año pasado nosotros no ___ ir a la fiesta.",
+      "options": [
+        "pudimos",
+        "podemos",
+        "pudieron"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "El año pasado is a finished past, and poder has the stem pud-: nosotros pudimos.",
+        "es": "El año pasado es un pasado terminado, y poder tiene la raíz pud-: nosotros pudimos."
+      },
+      "wrong": {
+        "podemos": {
+          "en": "«Podemos» is the present tense: we can. El año pasado asks for the past: pudimos.",
+          "es": "«Podemos» es el presente: podemos. El año pasado pide el pasado: pudimos."
+        },
+        "pudieron": {
+          "en": "«Pudieron» belongs to ellos/ustedes: it would mean THEY could not go, not us.",
+          "es": "«Pudieron» es de ellos/ustedes: significaría que ELLOS no pudieron ir, no nosotros."
+        }
+      },
+      "examples": [
+        "Ayer Marta no pudo abrir la puerta.",
+        "Anoche yo no pude dormir."
+      ],
+      "tr": {
+        "en": "Last year we could not go to the party.",
+        "es": "El año pasado nosotros no pudimos ir a la fiesta."
+      }
+    },
+    {
+      "id": "icr-01",
+      "sentence": "Ayer ella ___ la cuenta.",
+      "options": [
+        "pedió",
+        "pidió",
+        "pide"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Pedir is an -ir verb with a stem change: in the third person the e becomes i, so pidió.",
+        "es": "Pedir es un verbo en -ir con cambio de raíz: en la tercera persona la e pasa a i, y queda pidió."
+      },
+      "wrong": {
+        "pedió": {
+          "en": "\"Pedió\" puts the regular ending on the unchanged stem, but pedir changes e→i in the third person; correctly: Ayer ella pidió la cuenta.",
+          "es": "\"Pedió\" pone la terminación regular sobre la raíz sin cambio, pero pedir cambia e→i en la tercera persona; correctamente: Ayer ella pidió la cuenta."
+        },
+        "pide": {
+          "en": "\"Pide\" is the present tense, but \"ayer\" puts the event in a finished past; correctly: Ayer ella pidió la cuenta.",
+          "es": "\"Pide\" es el presente, pero \"ayer\" coloca el hecho en un pasado terminado; correctamente: Ayer ella pidió la cuenta."
+        }
+      },
+      "examples": [
+        "Ella pidió un café.",
+        "Mis amigos pidieron pizza."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "Yesterday she asked for the bill.",
+        "es": "Ayer ella pidió la cuenta."
+      }
+    },
+    {
+      "id": "icr-03",
+      "sentence": "Anoche yo ___ mucho frío.",
+      "options": [
+        "sintí",
+        "sintió",
+        "sentí"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "In yo the stem does not change, only the third person does, so sentí.",
+        "es": "En yo la raíz no cambia, solo cambia la tercera persona, así que sentí."
+      },
+      "wrong": {
+        "sintí": {
+          "en": "\"Sintí\" borrows the e→i change of the third person, but yo keeps the e; correctly: Anoche yo sentí mucho frío.",
+          "es": "\"Sintí\" toma prestado el cambio e→i de la tercera persona, pero yo conserva la e; correctamente: Anoche yo sentí mucho frío."
+        },
+        "sintió": {
+          "en": "\"Sintió\" is the form for él, ella or usted, but here the subject is yo; correctly: Anoche yo sentí mucho frío.",
+          "es": "\"Sintió\" es la forma de él, ella o usted, pero aquí el sujeto es yo; correctamente: Anoche yo sentí mucho frío."
+        }
+      },
+      "examples": [
+        "Ella sintió calor en la clase.",
+        "Sentimos el viento."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "Last night I felt very cold.",
+        "es": "Anoche yo sentí mucho frío."
+      }
+    },
+    {
+      "id": "icr-05",
+      "sentence": "La abuela nos ___ la cena.",
+      "options": [
+        "servió",
+        "sirvió",
+        "sirvieron"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Servir changes e→i in the third person: la abuela sirvió.",
+        "es": "Servir cambia e→i en la tercera persona: la abuela sirvió."
+      },
+      "wrong": {
+        "servió": {
+          "en": "\"Servió\" keeps the e of the infinitive, but the third person changes e→i; correctly: La abuela nos sirvió la cena.",
+          "es": "\"Servió\" conserva la e del infinitivo, pero la tercera persona cambia e→i; correctamente: La abuela nos sirvió la cena."
+        },
+        "sirvieron": {
+          "en": "\"Sirvieron\" is plural, but \"la abuela\" is one person; with two people it would be: Los abuelos nos sirvieron la cena.",
+          "es": "\"Sirvieron\" es plural, pero \"la abuela\" es una sola persona; con dos personas sería: Los abuelos nos sirvieron la cena."
+        }
+      },
+      "examples": [
+        "Ellos sirvieron pollo.",
+        "Serví la sopa."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "Grandmother served us dinner.",
+        "es": "La abuela nos sirvió la cena."
+      }
+    },
+    {
+      "id": "icr-08",
+      "sentence": "Ayer yo ___ un ruido en la calle.",
+      "options": [
+        "oyí",
+        "oí",
+        "oyó"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "In yo the i stays and gets an accent mark: oí. The y appears only in the third person.",
+        "es": "En yo la i se queda y lleva tilde: oí. La y aparece solo en la tercera persona."
+      },
+      "wrong": {
+        "oyí": {
+          "en": "\"Oyí\" puts the y into the yo form, but y only appears in oyó and oyeron; correctly: Ayer yo oí un ruido en la calle.",
+          "es": "\"Oyí\" mete la y en la forma de yo, pero la y solo aparece en oyó y oyeron; correctamente: Ayer yo oí un ruido en la calle."
+        },
+        "oyó": {
+          "en": "\"Oyó\" is the form for él, ella or usted, but here the subject is yo; correctly: Ayer yo oí un ruido en la calle.",
+          "es": "\"Oyó\" es la forma de él, ella o usted, pero aquí el sujeto es yo; correctamente: Ayer yo oí un ruido en la calle."
+        }
+      },
+      "examples": [
+        "El niño oyó la puerta.",
+        "Ellos oyeron la canción."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "Yesterday I heard a noise in the street.",
+        "es": "Ayer yo oí un ruido en la calle."
+      }
+    },
+    {
+      "id": "icr-10",
+      "sentence": "Tú ___ el mensaje ayer.",
+      "options": [
+        "leyste",
+        "leíste",
+        "leyó"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "In tú the i stays and carries an accent mark: leíste. The y only appears in the third person.",
+        "es": "En tú la i se queda y lleva tilde: leíste. La y aparece solo en la tercera persona."
+      },
+      "wrong": {
+        "leyste": {
+          "en": "\"Leyste\" uses the y of the third person, but tú keeps the i with an accent; correctly: Tú leíste el mensaje ayer.",
+          "es": "\"Leyste\" usa la y de la tercera persona, pero tú conserva la i con tilde; correctamente: Tú leíste el mensaje ayer."
+        },
+        "leyó": {
+          "en": "\"Leyó\" is the form for él, ella or usted, but here the subject is tú; correctly: Tú leíste el mensaje ayer.",
+          "es": "\"Leyó\" es la forma de él, ella o usted, pero aquí el sujeto es tú; correctamente: Tú leíste el mensaje ayer."
+        }
+      },
+      "examples": [
+        "Leí una carta.",
+        "Leímos la receta."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "You read the message yesterday.",
+        "es": "Tú leíste el mensaje ayer."
+      }
+    },
+    {
+      "id": "ir-05",
+      "sentence": "Ellos ___ la película anoche.",
+      "options": [
+        "vieron",
+        "ven",
+        "vimos"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The ellos form of an -er/-ir verb is -ieron; ver has a short stem, so vieron (no accent).",
+        "es": "La forma de ellos en -er/-ir es -ieron; ver da vieron, sin tilde."
+      },
+      "wrong": {
+        "ven": {
+          "en": "'Ven' is the present: with it the sentence would claim they are watching the movie now, not that they watched it last night; correctly for the present: Ellos ven la película ahora.",
+          "es": "'Ven' es presente: con ella la frase diría que están viendo la película ahora, no que la vieron anoche; correctamente para el presente: Ellos ven la película ahora."
+        },
+        "vimos": {
+          "en": "'Vimos' is about us: with it the sentence would mean WE watched the movie, not them; correctly about us: Nosotros vimos la película anoche.",
+          "es": "'Vimos' habla de nosotros: con ella la frase diría que NOSOTROS vimos la película, no ellos; correctamente sobre nosotros: Nosotros vimos la película anoche."
+        }
+      },
+      "examples": [
+        "Los niños salieron temprano.",
+        "Mis padres vivieron en Puebla."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "They watched the movie last night.",
+        "es": "Ellos vieron la película anoche."
+      }
+    },
+    {
+      "id": "ir-06",
+      "sentence": "Yo ___ a la tienda y compré pan.",
+      "options": [
+        "llegué",
+        "llego",
+        "llegé"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Verbs in -gar take -gué in the yo form so the g stays hard: llegué.",
+        "es": "Los verbos en -gar hacen -gué en yo para mantener el sonido: llegué."
+      },
+      "wrong": {
+        "llego": {
+          "en": "'Llego' is the present: with it the sentence would claim I am arriving at the shop right now, not that I got there earlier and bought bread; correctly for the present: Llego a la tienda ahora.",
+          "es": "'Llego' es presente: con ella la frase diría que llego a la tienda ahora mismo, no que llegué antes y compré pan; correctamente para el presente: Llego a la tienda ahora."
+        },
+        "llegé": {
+          "en": "That form does not exist: verbs ending in -gar need a u before the e in the yo form, so the sound stays hard, correctly: llegué, not llegé.",
+          "es": "Esa forma no existe: los verbos en -gar necesitan una u antes de la e en la forma de yo para mantener el sonido duro, correctamente: llegué, no llegé."
+        }
+      },
+      "examples": [
+        "Busqué las llaves toda la mañana.",
+        "Empecé el curso en enero."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "I arrived at the store and bought bread.",
+        "es": "Yo llegué a la tienda y compré pan."
+      }
+    },
+    {
+      "id": "ir-11",
+      "sentence": "El concierto ___ a las nueve y terminó a las once.",
+      "options": [
+        "empezó",
+        "empieza",
+        "empezaba"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A definite start and end are two closed events: empezó y terminó.",
+        "es": "Un principio y un final concretos son hechos cerrados: empezó y terminó."
+      },
+      "wrong": {
+        "empieza": {
+          "en": "'Empieza' is the present: with it the sentence would claim the concert is starting now, while the other half, 'terminó', is already in the past, which is a contradiction; correctly for the present: El concierto empieza a las nueve hoy.",
+          "es": "'Empieza' es presente: con ella la frase diría que el concierto empieza ahora, mientras la otra mitad, 'terminó', ya está en pasado, lo cual es una contradicción; correctamente para el presente: El concierto empieza a las nueve hoy."
+        },
+        "empezaba": {
+          "en": "'Empezaba' would describe an ongoing background action or habit, not one precisely marked, single start; correctly for background: El concierto empezaba cuando llegamos.",
+          "es": "'Empezaba' describiría una acción de fondo continua o una costumbre, no un comienzo único y preciso; correctamente para el fondo: El concierto empezaba cuando llegamos."
+        }
+      },
+      "examples": [
+        "La clase terminó a las dos.",
+        "La tienda abrió el lunes."
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "tr": {
+        "en": "The concert started at nine and ended at eleven.",
+        "es": "El concierto empezó a las nueve y terminó a las once."
+      }
     },
     {
       "id": "ii-match-01",
@@ -1261,6 +2910,40 @@
       }
     },
     {
+      "id": "icr-match-01",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "pidió",
+          "en": "she ordered"
+        },
+        {
+          "es": "durmió",
+          "en": "he slept"
+        },
+        {
+          "es": "sintió",
+          "en": "she felt"
+        },
+        {
+          "es": "leyó",
+          "en": "he read"
+        },
+        {
+          "es": "oyó",
+          "en": "she heard"
+        },
+        {
+          "es": "cayó",
+          "en": "he fell"
+        }
+      ],
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
       "id": "ii-form-01",
       "kind": "form",
       "verb": "tener",
@@ -1279,28 +2962,6 @@
         "tuví": {
           "en": "Irregular preterite stems take their own endings, and the yo ending is -e, with no accent: tuve.",
           "es": "Los pretéritos irregulares usan terminaciones propias, y la de yo es -e, sin acento: tuve."
-        }
-      }
-    },
-    {
-      "id": "ii-form-02",
-      "kind": "form",
-      "verb": "tener",
-      "person": "ellos/ellas/ustedes",
-      "answer": "tuvieron",
-      "table": "indefinido-fuerte-1",
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "wrong": {
-        "tienen": {
-          "en": "Tienen is in the present tense. This task asks for the preterite (indefinido): tuvieron.",
-          "es": "Tienen está en presente. Esta tarea pide pretérito indefinido: tuvieron."
-        },
-        "tenieron": {
-          "en": "Tener has an irregular stem in the preterite (indefinido): tuv-. The regular pattern does not work: tuvieron.",
-          "es": "Tener tiene una raíz irregular en pretérito indefinido: tuv-. El patrón regular no sirve: tuvieron."
         }
       }
     },
@@ -1327,28 +2988,6 @@
       }
     },
     {
-      "id": "ii-form-04",
-      "kind": "form",
-      "verb": "estar",
-      "person": "nosotros",
-      "answer": "estuvimos",
-      "table": "indefinido-fuerte-1",
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "wrong": {
-        "estamos": {
-          "en": "Estamos is in the present tense. This task asks for the preterite (indefinido): estuvimos.",
-          "es": "Estamos está en presente. Esta tarea pide pretérito indefinido: estuvimos."
-        },
-        "estábamos": {
-          "en": "Estábamos is in the imperfect. This task asks for the preterite (indefinido): estuvimos.",
-          "es": "Estábamos está en imperfecto. Esta tarea pide pretérito indefinido: estuvimos."
-        }
-      }
-    },
-    {
       "id": "ii-form-05",
       "kind": "form",
       "verb": "hacer",
@@ -1371,28 +3010,6 @@
       }
     },
     {
-      "id": "ii-form-06",
-      "kind": "form",
-      "verb": "poner",
-      "person": "yo",
-      "answer": "puse",
-      "table": "indefinido-fuerte-2",
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "wrong": {
-        "pongo": {
-          "en": "Pongo is in the present tense. This task asks for the preterite (indefinido): puse.",
-          "es": "Pongo está en presente. Esta tarea pide pretérito indefinido: puse."
-        },
-        "poní": {
-          "en": "Poner has an irregular stem in the preterite (indefinido): pus-. The regular pattern does not work: puse.",
-          "es": "Poner tiene una raíz irregular en pretérito indefinido: pus-. El patrón regular no sirve: puse."
-        }
-      }
-    },
-    {
       "id": "ii-form-07",
       "kind": "form",
       "verb": "saber",
@@ -1411,28 +3028,6 @@
         "sabiste": {
           "en": "Saber has an irregular stem in the preterite (indefinido): sup-. The regular pattern does not work: supiste.",
           "es": "Saber tiene una raíz irregular en pretérito indefinido: sup-. El patrón regular no sirve: supiste."
-        }
-      }
-    },
-    {
-      "id": "ii-form-08",
-      "kind": "form",
-      "verb": "venir",
-      "person": "él/ella/usted",
-      "answer": "vino",
-      "table": "indefinido-fuerte-2",
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "wrong": {
-        "viene": {
-          "en": "Viene is in the present tense. This task asks for the preterite (indefinido): vino.",
-          "es": "Viene está en presente. Esta tarea pide pretérito indefinido: vino."
-        },
-        "venió": {
-          "en": "Venir has an irregular stem in the preterite (indefinido): vin-. The regular pattern does not work: vino.",
-          "es": "Venir tiene una raíz irregular en pretérito indefinido: vin-. El patrón regular no sirve: vino."
         }
       }
     },
@@ -1463,28 +3058,6 @@
       }
     },
     {
-      "id": "ii-form-10",
-      "kind": "form",
-      "verb": "ser",
-      "person": "yo",
-      "answer": "fui",
-      "table": "indefinido-ser-ir-dar",
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      },
-      "wrong": {
-        "soy": {
-          "en": "Soy is in the present tense. This task asks for the preterite (indefinido): fui.",
-          "es": "Soy está en presente. Esta tarea pide pretérito indefinido: fui."
-        },
-        "era": {
-          "en": "Era is in the imperfect. This task asks for the preterite (indefinido): fui.",
-          "es": "Era está en imperfecto. Esta tarea pide pretérito indefinido: fui."
-        }
-      }
-    },
-    {
       "id": "ii-form-11",
       "kind": "form",
       "verb": "ir",
@@ -1507,25 +3080,263 @@
       }
     },
     {
-      "id": "ii-form-12",
+      "id": "i10-form-01",
       "kind": "form",
-      "verb": "dar",
-      "person": "ellos/ellas/ustedes",
-      "answer": "dieron",
+      "verb": "estar",
+      "person": "yo",
+      "answer": "estuve",
+      "table": "indefinido-fuerte-1",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "estoy": {
+          "en": "Estoy is in the present tense. This task asks for the preterite (indefinido): estuve.",
+          "es": "Estoy está en presente. Esta tarea pide pretérito indefinido: estuve."
+        },
+        "estar": {
+          "en": "The infinitive does not change with the person. Conjugate estar for yo: estuve.",
+          "es": "El infinitivo no cambia con la persona. Conjuga estar para yo: estuve."
+        }
+      }
+    },
+    {
+      "id": "i10-form-03",
+      "kind": "form",
+      "verb": "ir",
+      "person": "nosotros",
+      "answer": "fuimos",
       "table": "indefinido-ser-ir-dar",
       "tense": {
         "from": "presente",
         "to": "indefinido"
       },
       "wrong": {
-        "dan": {
-          "en": "Dan is in the present tense. This task asks for the preterite (indefinido): dieron.",
-          "es": "Dan está en presente. Esta tarea pide pretérito indefinido: dieron."
+        "vamos": {
+          "en": "Vamos is in the present tense. This task asks for the preterite (indefinido): fuimos.",
+          "es": "Vamos está en presente. Esta tarea pide pretérito indefinido: fuimos."
         },
-        "daron": {
-          "en": "Dar takes the preterite endings of -er and -ir verbs (di, diste, dio, dimos, dieron): dieron.",
-          "es": "Dar toma en pretérito indefinido las terminaciones de los verbos en -er e -ir (di, diste, dio, dimos, dieron): dieron."
+        "ir": {
+          "en": "The infinitive does not change with the person. Conjugate ir for nosotros: fuimos.",
+          "es": "El infinitivo no cambia con la persona. Conjuga ir para nosotros: fuimos."
         }
+      }
+    },
+    {
+      "id": "icr-form-01",
+      "kind": "form",
+      "verb": "pedir",
+      "person": "él/ella/usted",
+      "answer": "pidió",
+      "table": "ind-cr-e-i",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "pide": {
+          "en": "Pide is in the present tense. This task asks for the preterite (indefinido): pidió.",
+          "es": "Pide está en presente. Esta tarea pide pretérito indefinido: pidió."
+        },
+        "pedió": {
+          "en": "In the third person (él, ella, usted and ellos, ellas, ustedes) the stem vowel of pedir changes in the preterite: e becomes i: pidió.",
+          "es": "En la tercera persona (él, ella, usted y ellos, ellas, ustedes) la vocal de la raíz de pedir cambia en el pretérito indefinido: e pasa a i: pidió."
+        }
+      }
+    },
+    {
+      "id": "icr-form-03",
+      "kind": "form",
+      "verb": "sentir",
+      "person": "yo",
+      "answer": "sentí",
+      "table": "ind-cr-e-i",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "siento": {
+          "en": "Siento is in the present tense. This task asks for the preterite (indefinido): sentí.",
+          "es": "Siento está en presente. Esta tarea pide pretérito indefinido: sentí."
+        },
+        "sintí": {
+          "en": "With yo the stem vowel of sentir does not change in the preterite. The change appears only in the third person: sentí.",
+          "es": "Con yo la vocal de la raíz de sentir no cambia en el pretérito indefinido. El cambio aparece solo en la tercera persona: sentí."
+        }
+      }
+    },
+    {
+      "id": "icr-form-05",
+      "kind": "form",
+      "verb": "pedir",
+      "person": "tú",
+      "answer": "pediste",
+      "table": "ind-cr-e-i",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "pides": {
+          "en": "Pides is in the present tense. This task asks for the preterite (indefinido): pediste.",
+          "es": "Pides está en presente. Esta tarea pide pretérito indefinido: pediste."
+        },
+        "pidiste": {
+          "en": "With tú the stem vowel of pedir does not change in the preterite. The change appears only in the third person: pediste.",
+          "es": "Con tú la vocal de la raíz de pedir no cambia en el pretérito indefinido. El cambio aparece solo en la tercera persona: pediste."
+        }
+      }
+    },
+    {
+      "id": "icr-form-07",
+      "kind": "form",
+      "verb": "vestirse",
+      "person": "él/ella/usted",
+      "answer": "se vistió",
+      "table": "ind-cr-e-i-2",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "se viste": {
+          "en": "Se viste is in the present tense. This task asks for the preterite (indefinido): se vistió.",
+          "es": "Se viste está en presente. Esta tarea pide pretérito indefinido: se vistió."
+        },
+        "se vestió": {
+          "en": "In the third person (él, ella, usted and ellos, ellas, ustedes) the stem vowel of vestirse changes in the preterite: e becomes i: se vistió.",
+          "es": "En la tercera persona (él, ella, usted y ellos, ellas, ustedes) la vocal de la raíz de vestirse cambia en el pretérito indefinido: e pasa a i: se vistió."
+        }
+      }
+    },
+    {
+      "id": "icr-form-09",
+      "kind": "form",
+      "verb": "oír",
+      "person": "ellos/ellas/ustedes",
+      "answer": "oyeron",
+      "table": "ind-cr-i-y",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "oyen": {
+          "en": "Oyen is in the present tense. This task asks for the preterite (indefinido): oyeron.",
+          "es": "Oyen está en presente. Esta tarea pide pretérito indefinido: oyeron."
+        },
+        "oieron": {
+          "en": "An unstressed i between two vowels is written y: oyeron.",
+          "es": "Una i átona entre dos vocales se escribe y: oyeron."
+        }
+      }
+    },
+    {
+      "id": "icr-form-11",
+      "kind": "form",
+      "verb": "caer",
+      "person": "ellos/ellas/ustedes",
+      "answer": "cayeron",
+      "table": "ind-cr-i-y",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "wrong": {
+        "caen": {
+          "en": "Caen is in the present tense. This task asks for the preterite (indefinido): cayeron.",
+          "es": "Caen está en presente. Esta tarea pide pretérito indefinido: cayeron."
+        },
+        "caieron": {
+          "en": "An unstressed i between two vowels is written y: cayeron.",
+          "es": "Una i átona entre dos vocales se escribe y: cayeron."
+        }
+      }
+    },
+    {
+      "id": "icr-form-13",
+      "kind": "form",
+      "verb": "despedirse",
+      "person": "él/ella/usted",
+      "answer": "se despidió",
+      "table": "ind-cr-e-i-2",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
+      "id": "sp-form-01",
+      "kind": "form",
+      "verb": "llegar",
+      "person": "yo",
+      "answer": "llegué",
+      "table": "ind-reg-llegar",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
+      "id": "sp-form-02",
+      "kind": "form",
+      "verb": "buscar",
+      "person": "yo",
+      "answer": "busqué",
+      "table": "ind-reg-buscar",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
+      "id": "sp-form-03",
+      "kind": "form",
+      "verb": "empezar",
+      "person": "yo",
+      "answer": "empecé",
+      "table": "ind-reg-empezar",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
+      "id": "sp-form-04",
+      "kind": "form",
+      "verb": "explicar",
+      "person": "yo",
+      "answer": "expliqué",
+      "table": "ind-reg-explicar",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
+      "id": "sp-form-05",
+      "kind": "form",
+      "verb": "ver",
+      "person": "yo",
+      "answer": "vi",
+      "table": "ind-reg-ver",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      }
+    },
+    {
+      "id": "sp-form-06",
+      "kind": "form",
+      "verb": "ver",
+      "person": "él/ella/usted",
+      "answer": "vio",
+      "table": "ind-reg-ver",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
       }
     },
     {
@@ -1616,49 +3427,6 @@
     },
     {
       "kind": "why",
-      "id": "ii-why-03",
-      "es": "Ella hizo la comida para todos.",
-      "target": "hizo",
-      "tr": {
-        "en": "She made the food for everyone.",
-        "es": "Ella hizo la comida para todos."
-      },
-      "options": [
-        {
-          "text": {
-            "en": "ser/ir: identical forms",
-            "es": "ser/ir: formas idénticas"
-          },
-          "wrong": {
-            "en": "The ser/ir rule is about two VERBS sharing one form (fue); hizo belongs to a single verb, hacer, and here the z instead of c is what matters.",
-            "es": "La regla de ser/ir trata de dos VERBOS que comparten una forma (fue); hizo es de un solo verbo, hacer, y aquí lo que importa es la z en lugar de la c."
-          }
-        },
-        {
-          "text": {
-            "en": "hacer: the third-person form is written with z",
-            "es": "hacer: la forma de tercera persona se escribe con z"
-          }
-        },
-        {
-          "text": {
-            "en": "dar: takes -er/-ir endings",
-            "es": "dar: lleva terminaciones de -er/-ir"
-          },
-          "wrong": {
-            "en": "The dar rule is about an -ar verb taking -er/-ir endings; hacer is already an -er verb, here the c→z swap is what matters, not a swap of endings.",
-            "es": "La regla de dar habla de que un verbo -ar lleva terminaciones -er/-ir; hacer ya es un verbo -er, aquí lo importante es el cambio c→z, no un cambio de terminación."
-          }
-        }
-      ],
-      "correctIndex": 1,
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      }
-    },
-    {
-      "kind": "why",
       "id": "ii-why-04",
       "es": "Fui profesor durante diez años.",
       "target": "Fui",
@@ -1691,49 +3459,6 @@
           "wrong": {
             "en": "Strong-stem verbs get their own, recognizable stem (tuv-, estuv-); fui is instead the completely separate, shared form of BOTH ser and ir, it does not fit this pattern.",
             "es": "Los verbos de raíz fuerte tienen su propia raíz reconocible (tuv-, estuv-); fui es en cambio la forma totalmente aparte, compartida por ser E ir, no encaja en este patrón."
-          }
-        }
-      ],
-      "correctIndex": 1,
-      "tense": {
-        "from": "presente",
-        "to": "indefinido"
-      }
-    },
-    {
-      "kind": "why",
-      "id": "ii-why-05",
-      "es": "Le di las llaves a mi vecino.",
-      "target": "di",
-      "tr": {
-        "en": "I gave the keys to my neighbor.",
-        "es": "Le di las llaves a mi vecino."
-      },
-      "options": [
-        {
-          "text": {
-            "en": "ser/ir: identical forms",
-            "es": "ser/ir: formas idénticas"
-          },
-          "wrong": {
-            "en": "The ser/ir rule applies to a sentence like 'Fui al mercado'; here it is a form of dar, which, though an -ar verb, takes -er/-ir endings: di.",
-            "es": "La regla de ser/ir es para una frase como 'Fui al mercado'; aquí es una forma de dar, que aunque es -ar, lleva terminaciones de -er/-ir: di."
-          }
-        },
-        {
-          "text": {
-            "en": "dar: takes -er/-ir endings",
-            "es": "dar: lleva terminaciones de -er/-ir"
-          }
-        },
-        {
-          "text": {
-            "en": "strong stem",
-            "es": "raíz fuerte"
-          },
-          "wrong": {
-            "en": "Strong-stem verbs get their own new stem (tuv-, estuv-); dar's stem stays unchanged (d-), only its ENDING becomes -er/-ir type: di, not dé.",
-            "es": "Los verbos de raíz fuerte toman una raíz propia (tuv-, estuv-); la raíz de dar en cambio no cambia (d-), solo su TERMINACIÓN se vuelve de tipo -er/-ir: di, no dé."
           }
         }
       ],
@@ -1788,71 +3513,1538 @@
     },
     {
       "kind": "why",
-      "id": "ii-why-07",
-      "es": "Estuvimos en Guadalajara el año pasado.",
-      "target": "Estuvimos",
+      "id": "i10-why-01",
+      "es": "Estuve en la playa ayer.",
+      "target": "Estuve",
       "tr": {
-        "en": "We were in Guadalajara last year.",
-        "es": "Estuvimos en Guadalajara el año pasado."
+        "en": "I was at the beach yesterday.",
+        "es": "Estuve en la playa ayer."
       },
       "options": [
         {
           "text": {
-            "en": "dar: takes -er/-ir endings",
-            "es": "dar: lleva terminaciones de -er/-ir"
+            "en": "regular -AR verb, yo: -é",
+            "es": "verbo regular en -AR, yo: -é"
           },
           "wrong": {
-            "en": "The dar rule is about an -ar verb taking -er/-ir endings (di, diste); estar's stem instead changes completely (estuv-), that is a strong stem, not an ending swap.",
-            "es": "La regla de dar habla de un verbo -ar que lleva terminaciones -er/-ir (di, diste); la raíz de estar en cambio cambia por completo (estuv-), eso es raíz fuerte, no un cambio de terminación."
+            "en": "Estar does not follow the regular -ar pattern: its stem changes to estuv- in the preterite.",
+            "es": "Estar no sigue el patrón regular de -ar: su raíz cambia a estuv- en el perfecto simple."
           }
         },
         {
           "text": {
-            "en": "-j- stem: -eron, not -ieron",
-            "es": "raíz en -j-: -eron, no -ieron"
-          },
-          "wrong": {
-            "en": "The -j- stem rule is for verbs like decir or traer; estar's stem is estuv-, not ending in j, so it takes the regular -imos ending: estuvimos.",
-            "es": "La regla de raíz en -j- es para verbos como decir o traer; la raíz de estar es estuv-, no termina en j, por eso lleva la terminación regular -imos: estuvimos."
+            "en": "strong stem, no accent",
+            "es": "raíz fuerte, sin tilde"
           }
         },
         {
           "text": {
-            "en": "strong stem",
-            "es": "raíz fuerte"
+            "en": "present tense: a state now",
+            "es": "presente: un estado ahora"
+          },
+          "wrong": {
+            "en": "The present would be «estoy en la playa»; ayer points to a finished past.",
+            "es": "El presente sería «estoy en la playa»; ayer señala un pasado terminado."
           }
         }
       ],
-      "correctIndex": 2,
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "i10-why-03",
+      "es": "No pude ir a la fiesta.",
+      "target": "pude",
+      "tr": {
+        "en": "I could not go to the party.",
+        "es": "No pude ir a la fiesta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "strong stem pud-, no accent",
+            "es": "raíz fuerte pud-, sin tilde"
+          }
+        },
+        {
+          "text": {
+            "en": "regular -ER verb, yo: -í",
+            "es": "verbo regular en -ER, yo: -í"
+          },
+          "wrong": {
+            "en": "Poder is not regular: its stem changes to pud-, and the yo form has no accent.",
+            "es": "Poder no es regular: su raíz cambia a pud-, y la forma de yo no lleva tilde."
+          }
+        },
+        {
+          "text": {
+            "en": "present tense: I can",
+            "es": "presente: yo puedo"
+          },
+          "wrong": {
+            "en": "«Puedo» is the present: I can. Here the speaker could not on that occasion, a finished event.",
+            "es": "«Puedo» es el presente: yo puedo. Aquí el hablante no pudo en esa ocasión, un hecho terminado."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ii-tr-01",
+      "kind": "transform",
       "tense": {
         "from": "presente",
         "to": "indefinido"
+      },
+      "prompt": {
+        "en": "Today I have a lot of work.",
+        "es": "Hoy tengo mucho trabajo."
+      },
+      "answer": "Hoy tuve mucho trabajo.",
+      "accept": [
+        "Hoy yo tuve mucho trabajo.",
+        "Yo hoy tuve mucho trabajo.",
+        "Tuve mucho trabajo hoy.",
+        "Yo tuve mucho trabajo hoy.",
+        "Tuve mucho trabajo.",
+        "Yo tuve mucho trabajo."
+      ],
+      "wordIds": [
+        "16",
+        "50",
+        "52"
+      ],
+      "why": {
+        "en": "A finished past action: indefinido. Tener has a strong stem, yo: tengo → tuve, with no accent.",
+        "es": "Una acción pasada y terminada: perfecto simple. Tener tiene raíz fuerte, yo: tengo → tuve, sin tilde."
       }
     },
-    {"id":"ii-tr-01","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"en":"Today I have a lot of work.","es":"Hoy tengo mucho trabajo."},"answer":"Hoy tuve mucho trabajo.","accept":["Hoy yo tuve mucho trabajo.","Yo hoy tuve mucho trabajo.","Tuve mucho trabajo hoy.","Yo tuve mucho trabajo hoy.","Tuve mucho trabajo.","Yo tuve mucho trabajo."],"wordIds":["16","50","52"],"why":{"en":"A finished past action: indefinido. Tener has a strong stem, yo: tengo → tuve, with no accent.","es":"Una acción pasada y terminada: perfecto simple. Tener tiene raíz fuerte, yo: tengo → tuve, sin tilde."}},
-    {"id":"ii-tr-02","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"en":"My brother comes to the party. (yesterday)","es":"Mi hermano viene a la fiesta. (ayer)"},"answer":"Ayer mi hermano vino a la fiesta.","accept":["Mi hermano vino a la fiesta ayer.","Mi hermano vino ayer a la fiesta."],"wordIds":["80","42","285"],"why":{"en":"A finished past action: indefinido. Venir has a strong stem (vin-), él: viene → vino, with no accent.","es":"Una acción pasada y terminada: perfecto simple. Venir tiene raíz fuerte (vin-), él: viene → vino, sin tilde."}},
-    {"id":"ii-tr-03","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"en":"We make dinner. (last night)","es":"Hacemos la cena. (anoche)"},"answer":"Anoche hicimos la cena.","accept":["Hicimos la cena anoche.","Nosotros hicimos la cena anoche.","Anoche nosotros hicimos la cena."],"wordIds":["76","261","707"],"why":{"en":"A finished past action: indefinido. Hacer has the stem hic-, nosotros: hacemos → hicimos.","es":"Una acción pasada y terminada: perfecto simple. Hacer tiene la raíz hic-, nosotros: hacemos → hicimos."}},
-    {"id":"ii-tr-04","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"en":"They tell the truth. (yesterday)","es":"Ellos dicen la verdad. (ayer)"},"answer":"Ayer dijeron la verdad.","accept":["Dijeron la verdad ayer.","Ayer ellos dijeron la verdad.","Ellos dijeron la verdad ayer."],"wordIds":["79","286","172"],"why":{"en":"A finished past action: indefinido. Decir has the stem dij-, and after j the ending is -eron: dicen → dijeron.","es":"Una acción pasada y terminada: perfecto simple. Decir tiene la raíz dij-, y después de j la terminación es -eron: dicen → dijeron."}},
-    {"id":"ii-tr-05","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"en":"I go to the market. (yesterday)","es":"Voy al mercado. (ayer)"},"answer":"Ayer fui al mercado.","accept":["Fui al mercado ayer.","Ayer yo fui al mercado.","Yo fui al mercado ayer."],"wordIds":["33","257","172"],"why":{"en":"A finished past action: indefinido. Ir shares its preterite with ser, yo: voy → fui.","es":"Una acción pasada y terminada: perfecto simple. Ir comparte su perfecto simple con ser, yo: voy → fui."}},
-    {"id":"ii-cloze-01","kind":"opencloze","trial":true,"text":"Ayer yo ___ (tener) mucho trabajo y ___ (estar) en la oficina todo el día. Mi jefe ___ (venir) a las cinco.","answers":["tuve","estuve","vino"],"tr":{"en":"Yesterday I had a lot of work and I was at the office all day. My boss came at five.","es":"Ayer yo tuve (tener) mucho trabajo y estuve (estar) en la oficina todo el día. Mi jefe vino (venir) a las cinco."},"why":{"en":"Strong stems have no accent: yo tuve, yo estuve, él vino.","es":"Las raíces fuertes no llevan tilde: yo tuve, yo estuve, él vino."}},
-    {"id":"ii-cloze-02","kind":"opencloze","trial":true,"text":"El sábado nosotros ___ (ir) a la playa. Mis amigos ___ (hacer) tacos y yo ___ (poner) la mesa.","answers":["fuimos","hicieron","puse"],"tr":{"en":"On Saturday we went to the beach. My friends made tacos and I set the table.","es":"El sábado nosotros fuimos (ir) a la playa. Mis amigos hicieron (hacer) tacos y yo puse (poner) la mesa."},"why":{"en":"Ir: nosotros fuimos. Hacer: ellos hicieron (stem hic-). Poner: yo puse (strong stem, no accent).","es":"Ir: nosotros fuimos. Hacer: ellos hicieron (raíz hic-). Poner: yo puse (raíz fuerte, sin tilde)."}},
-    {"id":"ii-cloze-03","kind":"opencloze","trial":true,"text":"Ayer ellos ___ (venir) a mi casa y me ___ (dar) un regalo. Yo ___ (decir) gracias.","answers":["vinieron","dieron","dije"],"tr":{"en":"Yesterday they came to my house and gave me a gift. I said thank you.","es":"Ayer ellos vinieron (venir) a mi casa y me dieron (dar) un regalo. Yo dije (decir) gracias."},"why":{"en":"Venir: ellos vinieron. Dar takes -er/-ir endings: ellos dieron. Decir has the stem dij-: yo dije.","es":"Venir: ellos vinieron. Dar lleva terminaciones de -er/-ir: ellos dieron. Decir tiene la raíz dij-: yo dije."}},
-    {"id":"ii-cloze-04","kind":"opencloze","trial":true,"text":"Anoche tú ___ (estar) en la fiesta y ___ (saber) la noticia. ¿Qué ___ (hacer) tú después?","answers":["estuviste","supiste","hiciste"],"tr":{"en":"Last night you were at the party and you found out the news. What did you do afterwards?","es":"Anoche tú estuviste (estar) en la fiesta y supiste (saber) la noticia. ¿Qué hiciste (hacer) tú después?"},"why":{"en":"Tú takes -iste on a strong stem: estuviste, supiste, hiciste (hacer: c before i).","es":"Tú lleva -iste sobre una raíz fuerte: estuviste, supiste, hiciste (hacer: c antes de i)."}},
-    {"id":"ii-cloze-05","kind":"opencloze","trial":true,"text":"El año pasado nosotros ___ (estar) en Guadalajara y ___ (hacer) un viaje largo. Mi madre ___ (poner) las maletas en el carro.","answers":["estuvimos","hicimos","puso"],"tr":{"en":"Last year we were in Guadalajara and took a long trip. My mother put the suitcases in the car.","es":"El año pasado nosotros estuvimos (estar) en Guadalajara y hicimos (hacer) un viaje largo. Mi madre puso (poner) las maletas en el carro."},"why":{"en":"Strong stems: nosotros estuvimos, nosotros hicimos, ella puso (no accents).","es":"Raíces fuertes: nosotros estuvimos, nosotros hicimos, ella puso (sin tilde)."}},
-    {"id":"ii-fix-01","kind":"fix","trial":true,"es":"Ayer yo tuvé mucho trabajo.","wrongIndex":2,"answer":"tuve","explain":{"en":"Strong-stem verbs have no written accent: yo tuve.","es":"Los verbos de raíz fuerte no llevan tilde: yo tuve."},"tr":{"en":"Yesterday I had a lot of work.","es":"Ayer yo tuve mucho trabajo."}},
-    {"id":"ii-fix-02","kind":"fix","trial":true,"es":"Mi hermano hació la cena anoche.","wrongIndex":2,"answer":"hizo","explain":{"en":"Hacer is irregular: él hizo (z instead of c before o).","es":"Hacer es irregular: él hizo (z en lugar de c antes de o)."},"tr":{"en":"My brother made dinner last night.","es":"Mi hermano hizo la cena anoche."}},
-    {"id":"ii-fix-03","kind":"fix","trial":true,"es":"Mis amigos dijieron la verdad.","wrongIndex":2,"answer":"dijeron","explain":{"en":"After the j of the stem the ending is -eron, not -ieron: dijeron.","es":"Después de la j de la raíz la terminación es -eron, no -ieron: dijeron."},"tr":{"en":"My friends told the truth.","es":"Mis amigos dijeron la verdad."}},
-    {"id":"ii-fix-04","kind":"fix","trial":true,"es":"Mi madre pusó la mesa.","wrongIndex":2,"answer":"puso","explain":{"en":"Poner has a strong stem: ella puso, with no accent.","es":"Poner tiene raíz fuerte: ella puso, sin tilde."},"tr":{"en":"My mother set the table.","es":"Mi madre puso la mesa."}},
-    {"id":"ii-fix-05","kind":"fix","trial":true,"es":"Ayer fuí al mercado.","wrongIndex":1,"answer":"fui","explain":{"en":"Fui has one syllable, so it takes no written accent.","es":"Fui tiene una sola sílaba, así que no lleva tilde."},"tr":{"en":"Yesterday I went to the market.","es":"Ayer fui al mercado."}},
-    {"id":"ii-bank-01","kind":"bank","trial":true,"bank":["tener","ir","venir"],"es":"Ayer yo ___ mucho trabajo.","word":"tener","answer":"tuve","tr":{"en":"Yesterday I had a lot of work.","es":"Ayer yo tuve mucho trabajo."},"why":{"en":"Tener has a strong stem, yo: tuve.","es":"Tener tiene raíz fuerte, yo: tuve."}},
-    {"id":"ii-bank-02","kind":"bank","trial":true,"bank":["hacer","saber","estar"],"es":"Anoche mi madre ___ tacos para la fiesta.","word":"hacer","answer":"hizo","tr":{"en":"Last night my mother made tacos for the party.","es":"Anoche mi madre hizo tacos para la fiesta."},"why":{"en":"Hacer is irregular, ella: hizo.","es":"Hacer es irregular, ella: hizo."}},
-    {"id":"ii-bank-03","kind":"bank","trial":true,"bank":["decir","poner","venir"],"es":"Ellos ___ la verdad ayer.","word":"decir","answer":"dijeron","tr":{"en":"They told the truth yesterday.","es":"Ellos dijeron la verdad ayer."},"why":{"en":"Decir has the stem dij-, ellos: dijeron.","es":"Decir tiene la raíz dij-, ellos: dijeron."}},
-    {"id":"ii-bank-04","kind":"bank","trial":true,"bank":["dar","estar","venir"],"es":"Mis amigos me ___ un regalo ayer.","word":"dar","answer":"dieron","tr":{"en":"My friends gave me a gift yesterday.","es":"Mis amigos me dieron un regalo ayer."},"why":{"en":"Dar takes the -er/-ir endings, ellos: dieron.","es":"Dar lleva las terminaciones de -er/-ir, ellos: dieron."}},
-    {"id":"ii-bank-05","kind":"bank","trial":true,"bank":["ir","dar","hacer"],"es":"El año pasado nosotros ___ a Guadalajara.","word":"ir","answer":"fuimos","tr":{"en":"Last year we went to Guadalajara.","es":"El año pasado nosotros fuimos a Guadalajara."},"why":{"en":"Ir is irregular (like ser), nosotros: fuimos.","es":"Ir es irregular (como ser), nosotros: fuimos."}},
-    {"id":"ii-order-01","kind":"order","trial":true,"prompt":{"en":"My mother made tacos.","es":"Mi madre hizo tacos."},"es":"Mi madre hizo tacos."},
-    {"id":"ii-order-02","kind":"order","trial":true,"prompt":{"en":"The children came to my house.","es":"Los niños vinieron a mi casa."},"es":"Los niños vinieron a mi casa."},
-    {"id":"ii-order-03","kind":"order","trial":true,"prompt":{"en":"We did not tell the truth.","es":"No dijimos la verdad."},"es":"No dijimos la verdad."},
-    {"id":"ii-order-04","kind":"order","trial":true,"prompt":{"en":"What did you do at the party?","es":"¿Qué hiciste en la fiesta?"},"es":"¿Qué hiciste en la fiesta?"},
-    {"id":"ii-order-05","kind":"order","trial":true,"prompt":{"en":"My father set the table.","es":"Mi padre puso la mesa."},"es":"Mi padre puso la mesa."}
+    {
+      "id": "ii-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "We make dinner. (last night)",
+        "es": "Hacemos la cena. (anoche)"
+      },
+      "answer": "Anoche hicimos la cena.",
+      "accept": [
+        "Hicimos la cena anoche.",
+        "Nosotros hicimos la cena anoche.",
+        "Anoche nosotros hicimos la cena."
+      ],
+      "wordIds": [
+        "76",
+        "261",
+        "707"
+      ],
+      "why": {
+        "en": "A finished past action: indefinido. Hacer has the stem hic-, nosotros: hacemos → hicimos.",
+        "es": "Una acción pasada y terminada: perfecto simple. Hacer tiene la raíz hic-, nosotros: hacemos → hicimos."
+      }
+    },
+    {
+      "id": "ii-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "You go to the market. (yesterday)",
+        "es": "Vas al mercado. (ayer)"
+      },
+      "answer": "Ayer fuiste al mercado.",
+      "accept": [
+        "Fuiste al mercado ayer.",
+        "Ayer tú fuiste al mercado.",
+        "Tú fuiste al mercado ayer."
+      ],
+      "wordIds": [
+        "33",
+        "257",
+        "172"
+      ],
+      "why": {
+        "en": "A finished past action: indefinido. Ir shares its preterite with ser, tú: vas → fuiste.",
+        "es": "Una acción pasada y terminada: perfecto simple. Ir comparte su perfecto simple con ser, tú: vas → fuiste."
+      }
+    },
+    {
+      "id": "i10-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Vas al cine.",
+        "en": "You are going to the movies."
+      },
+      "answer": "Fuiste al cine.",
+      "accept": [
+        "Tú fuiste al cine."
+      ],
+      "wordIds": [
+        "33",
+        "632"
+      ],
+      "why": {
+        "en": "A single, finished action: indefinido. Ir is irregular (like ser), tú: fuiste.",
+        "es": "Una acción única y terminada: perfecto simple. Ir es irregular (como ser), tú: fuiste."
+      }
+    },
+    {
+      "id": "i10-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Sé la verdad.",
+        "en": "I know the truth."
+      },
+      "answer": "Supe la verdad.",
+      "accept": [
+        "Yo supe la verdad."
+      ],
+      "wordIds": [
+        "74",
+        "286"
+      ],
+      "why": {
+        "en": "In the preterite, saber shifts meaning from 'to know' to 'to find out' at a specific moment. Irregular, yo: supe.",
+        "es": "En perfecto simple, saber cambia de sentido: no es 'saber' sino 'enterarse' en un momento concreto. Es irregular, yo: supe."
+      }
+    },
+    {
+      "id": "i10-tr-11",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Están en la ciudad hoy.",
+        "en": "They are in the city today."
+      },
+      "answer": "Estuvieron en la ciudad hoy.",
+      "accept": [
+        "Ellos estuvieron en la ciudad hoy.",
+        "Ellas estuvieron en la ciudad hoy.",
+        "Ustedes estuvieron en la ciudad hoy.",
+        "Hoy estuvieron en la ciudad.",
+        "Hoy ellos estuvieron en la ciudad.",
+        "Hoy ellas estuvieron en la ciudad.",
+        "Hoy ustedes estuvieron en la ciudad."
+      ],
+      "wordIds": [
+        "2",
+        "51",
+        "52"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Estar is irregular, ellos: estuvieron.",
+        "es": "Un estado pasado y terminado: perfecto simple. Estar es irregular, ellos: estuvieron."
+      }
+    },
+    {
+      "id": "i10-tr-14",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Está en la ciudad?",
+        "en": "Is he in the city?"
+      },
+      "answer": "¿Estuvo en la ciudad?",
+      "accept": [
+        "¿Él estuvo en la ciudad?",
+        "¿Ella estuvo en la ciudad?",
+        "¿Usted estuvo en la ciudad?"
+      ],
+      "wordIds": [
+        "51",
+        "2"
+      ],
+      "why": {
+        "en": "A question about a closed past state: indefinido. Estar is irregular, él: estuvo.",
+        "es": "Una pregunta sobre un estado pasado y terminado: perfecto simple. Estar es irregular, él: estuvo."
+      }
+    },
+    {
+      "id": "i10-tr-16",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Voy a la fiesta.",
+        "en": "I am going to the party."
+      },
+      "answer": "Fui a la fiesta.",
+      "accept": [
+        "Yo fui a la fiesta."
+      ],
+      "wordIds": [
+        "33",
+        "285"
+      ],
+      "why": {
+        "en": "A single, finished action: indefinido. Ir is irregular (like ser), yo: fui.",
+        "es": "Una acción única y terminada: perfecto simple. Ir es irregular (como ser), yo: fui."
+      }
+    },
+    {
+      "id": "i10-tr-18",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Vamos al cine?",
+        "en": "Are we going to the movies?"
+      },
+      "answer": "¿Fuimos al cine?",
+      "accept": [
+        "¿Nosotros fuimos al cine?"
+      ],
+      "wordIds": [
+        "33",
+        "632"
+      ],
+      "why": {
+        "en": "A question about a finished action: indefinido. Ir is irregular, nosotros: fuimos.",
+        "es": "Una pregunta sobre una acción terminada: perfecto simple. Ir es irregular, nosotros: fuimos."
+      }
+    },
+    {
+      "id": "i10-tr-20",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Tienes un examen hoy.",
+        "en": "You have an exam today."
+      },
+      "answer": "Tuviste un examen hoy.",
+      "accept": [
+        "Tú tuviste un examen hoy.",
+        "Hoy tuviste un examen.",
+        "Hoy tú tuviste un examen."
+      ],
+      "wordIds": [
+        "16",
+        "610",
+        "52"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Tener is irregular, tú: tuviste.",
+        "es": "Un estado pasado y terminado: perfecto simple. Tener es irregular, tú: tuviste."
+      }
+    },
+    {
+      "id": "i10-tr-22",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Tienen un problema?",
+        "en": "Do they have a problem?"
+      },
+      "answer": "¿Tuvieron un problema?",
+      "accept": [
+        "¿Ellos tuvieron un problema?",
+        "¿Ellas tuvieron un problema?",
+        "¿Ustedes tuvieron un problema?"
+      ],
+      "wordIds": [
+        "16",
+        "129"
+      ],
+      "why": {
+        "en": "A question about a closed past state: indefinido. Tener is irregular, ellos: tuvieron.",
+        "es": "Una pregunta sobre un estado pasado y terminado: perfecto simple. Tener es irregular, ellos: tuvieron."
+      }
+    },
+    {
+      "id": "ir-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Busco mis llaves en la mochila.",
+        "en": "I look for my keys in the backpack."
+      },
+      "answer": "Busqué mis llaves en la mochila.",
+      "accept": [
+        "Yo busqué mis llaves en la mochila."
+      ],
+      "wordIds": [
+        "206",
+        "271",
+        "666"
+      ],
+      "why": {
+        "en": "A finished past action: indefinido. buscar, yo: busco → busqué (c becomes qu before é).",
+        "es": "Una acción pasada y terminada: perfecto simple. buscar, yo: busco → busqué (la c cambia a qu delante de é)."
+      }
+    },
+    {
+      "id": "i10-tr-25",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Sabemos del problema.",
+        "en": "We know about the problem."
+      },
+      "answer": "Supimos del problema.",
+      "accept": [
+        "Nosotros supimos del problema."
+      ],
+      "wordIds": [
+        "74",
+        "129"
+      ],
+      "why": {
+        "en": "We found out at a specific moment: indefinido. Saber is irregular, nosotros: supimos.",
+        "es": "Nos enteramos en un momento concreto: perfecto simple. Saber es irregular, nosotros: supimos."
+      }
+    },
+    {
+      "id": "i10-tr-27",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Puedes mirar la película.",
+        "en": "You can watch the movie."
+      },
+      "answer": "Pudiste mirar la película.",
+      "accept": [
+        "Tú pudiste mirar la película."
+      ],
+      "wordIds": [
+        "77",
+        "208",
+        "284"
+      ],
+      "why": {
+        "en": "In the preterite, poder means 'managed to' do something. Irregular, tú: pudiste.",
+        "es": "En perfecto simple, poder significa que algo se logró hacer. Es irregular, tú: pudiste."
+      }
+    },
+    {
+      "id": "i10-tr-29",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Podemos esperar en la tienda?",
+        "en": "Can we wait in the store?"
+      },
+      "answer": "¿Pudimos esperar en la tienda?",
+      "accept": [
+        "¿Nosotros pudimos esperar en la tienda?"
+      ],
+      "wordIds": [
+        "77",
+        "150",
+        "119"
+      ],
+      "why": {
+        "en": "A question: whether we managed to do it. Poder is irregular, nosotros: pudimos.",
+        "es": "Una pregunta: si logramos hacerlo. Poder es irregular, nosotros: pudimos."
+      }
+    },
+    {
+      "id": "i10-tr-51",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "El examen es difícil.",
+        "en": "The exam is difficult."
+      },
+      "answer": "El examen fue difícil.",
+      "wordIds": [
+        "610",
+        "11",
+        "140"
+      ],
+      "why": {
+        "en": "A finished state: indefinido. Ser is irregular, él: fue (the same as ir).",
+        "es": "Un estado terminado: perfecto simple. Ser es irregular, él: fue (igual que ir)."
+      }
+    },
+    {
+      "id": "i10-tr-53",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Son días largos.",
+        "en": "They are long days."
+      },
+      "answer": "Fueron días largos.",
+      "wordIds": [
+        "11",
+        "53",
+        "290"
+      ],
+      "why": {
+        "en": "Finished days: indefinido. Ser is irregular, ellos: fueron (the same as ir).",
+        "es": "Días terminados: perfecto simple. Ser es irregular, ellos: fueron (igual que ir)."
+      }
+    },
+    {
+      "id": "icr-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Hoy pido la cuenta.",
+        "en": "Today I ask for the bill."
+      },
+      "answer": "Hoy pedí la cuenta.",
+      "accept": [
+        "Hoy yo pedí la cuenta.",
+        "Yo pedí la cuenta hoy.",
+        "Pedí la cuenta hoy."
+      ],
+      "wordIds": [
+        "223",
+        "625"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In yo the stem does not change, only the third person does: pedir → pedí.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En yo la raíz no cambia, solo cambia la tercera persona: pedir → pedí."
+      }
+    },
+    {
+      "id": "icr-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Mis amigos piden pizza.",
+        "en": "My friends order pizza."
+      },
+      "answer": "Mis amigos pidieron pizza.",
+      "wordIds": [
+        "40",
+        "223",
+        "673"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Pedir is an -ir verb with a stem change, so in the third person e→i: pedir → pidieron.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Pedir es un verbo en -ir con cambio de raíz, y en la tercera persona e→i: pedir → pidieron."
+      }
+    },
+    {
+      "id": "icr-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No duermes bien en el hotel.",
+        "en": "You do not sleep well at the hotel."
+      },
+      "answer": "No dormiste bien en el hotel.",
+      "accept": [
+        "Tú no dormiste bien en el hotel."
+      ],
+      "wordIds": [
+        "213",
+        "3",
+        "255"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In tú the stem does not change, only the third person does: dormir → dormiste.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En tú la raíz no cambia, solo cambia la tercera persona: dormir → dormiste."
+      }
+    },
+    {
+      "id": "icr-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Mi padre no duerme en el tren.",
+        "en": "My father does not sleep on the train."
+      },
+      "answer": "Mi padre no durmió en el tren.",
+      "wordIds": [
+        "39",
+        "213",
+        "628"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Dormir is an -ir verb with a stem change, so in the third person o→u: dormir → durmió.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Dormir es un verbo en -ir con cambio de raíz, y en la tercera persona o→u: dormir → durmió."
+      }
+    },
+    {
+      "id": "icr-tr-13",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Ella siente calor en la clase.",
+        "en": "She feels hot in class."
+      },
+      "answer": "Ella sintió calor en la clase.",
+      "accept": [
+        "Sintió calor en la clase."
+      ],
+      "wordIds": [
+        "222",
+        "652",
+        "246"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Sentir is an -ir verb with a stem change, so in the third person e→i: sentir → sintió.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Sentir es un verbo en -ir con cambio de raíz, y en la tercera persona e→i: sentir → sintió."
+      }
+    },
+    {
+      "id": "icr-tr-16",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Sigo el camino.",
+        "en": "I follow the path."
+      },
+      "answer": "Seguí el camino.",
+      "accept": [
+        "Yo seguí el camino."
+      ],
+      "wordIds": [
+        "221",
+        "975"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In yo the stem does not change, only the third person does: seguir → seguí.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En yo la raíz no cambia, solo cambia la tercera persona: seguir → seguí."
+      }
+    },
+    {
+      "id": "icr-tr-19",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Mis amigos siguen el plan.",
+        "en": "My friends follow the plan."
+      },
+      "answer": "Mis amigos siguieron el plan.",
+      "wordIds": [
+        "40",
+        "221",
+        "745"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Seguir is an -ir verb with a stem change, so in the third person e→i: seguir → siguieron.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Seguir es un verbo en -ir con cambio de raíz, y en la tercera persona e→i: seguir → siguieron."
+      }
+    },
+    {
+      "id": "icr-tr-22",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Sirves el café?",
+        "en": "Do you serve the coffee?"
+      },
+      "answer": "¿Serviste el café?",
+      "accept": [
+        "¿Tú serviste el café?"
+      ],
+      "wordIds": [
+        "1650",
+        "28"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In tú the stem does not change, only the third person does: servir → serviste.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En tú la raíz no cambia, solo cambia la tercera persona: servir → serviste."
+      }
+    },
+    {
+      "id": "icr-tr-26",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Leo una carta.",
+        "en": "I read a letter."
+      },
+      "answer": "Leí una carta.",
+      "accept": [
+        "Yo leí una carta."
+      ],
+      "wordIds": [
+        "145",
+        "274"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In yo the i stays and carries an accent mark: leer → leí.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En yo la i se queda y lleva tilde: leer → leí."
+      }
+    },
+    {
+      "id": "icr-tr-29",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Los estudiantes leen la historia.",
+        "en": "The students read the story."
+      },
+      "answer": "Los estudiantes leyeron la historia.",
+      "wordIds": [
+        "382",
+        "145",
+        "250"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Between two vowels the i of the ending becomes y in the third person: leer → leyeron.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Entre dos vocales la i de la terminación pasa a y en la tercera persona: leer → leyeron."
+      }
+    },
+    {
+      "id": "icr-tr-32",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Crees a tu amigo?",
+        "en": "Do you believe your friend?"
+      },
+      "answer": "¿Creíste a tu amigo?",
+      "accept": [
+        "¿Tú creíste a tu amigo?"
+      ],
+      "wordIds": [
+        "215",
+        "40"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In tú the i stays and carries an accent mark: creer → creíste.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En tú la i se queda y lleva tilde: creer → creíste."
+      }
+    },
+    {
+      "id": "icr-tr-35",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Ustedes creen la mentira.",
+        "en": "You (all) believe the lie."
+      },
+      "answer": "Ustedes creyeron la mentira.",
+      "accept": [
+        "Creyeron la mentira."
+      ],
+      "wordIds": [
+        "215",
+        "3357"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Between two vowels the i of the ending becomes y in the third person: creer → creyeron.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Entre dos vocales la i de la terminación pasa a y en la tercera persona: creer → creyeron."
+      }
+    },
+    {
+      "id": "icr-tr-38",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "El niño oye la puerta.",
+        "en": "The boy hears the door."
+      },
+      "answer": "El niño oyó la puerta.",
+      "wordIds": [
+        "45",
+        "1025",
+        "117"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Between two vowels the i of the ending becomes y in the third person: oír → oyó.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Entre dos vocales la i de la terminación pasa a y en la tercera persona: oír → oyó."
+      }
+    },
+    {
+      "id": "icr-tr-41",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Me caigo en la calle.",
+        "en": "I fall in the street."
+      },
+      "answer": "Me caí en la calle.",
+      "accept": [
+        "Yo me caí en la calle."
+      ],
+      "wordIds": [
+        "4421",
+        "120"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In yo the i stays and carries an accent mark: caer → me caí.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En yo la i se queda y lleva tilde: caer → me caí."
+      }
+    },
+    {
+      "id": "icr-tr-44",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Mis hermanos se caen en el parque.",
+        "en": "My brothers fall in the park."
+      },
+      "answer": "Mis hermanos se cayeron en el parque.",
+      "wordIds": [
+        "42",
+        "4421",
+        "254"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. Between two vowels the i of the ending becomes y in the third person: caer → se cayeron.",
+        "es": "Un hecho pasado y terminado: perfecto simple. Entre dos vocales la i de la terminación pasa a y en la tercera persona: caer → se cayeron."
+      }
+    },
+    {
+      "id": "icr-tr-47",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Te vistes en el baño?",
+        "en": "Do you get dressed in the bathroom?"
+      },
+      "answer": "¿Te vestiste en el baño?",
+      "accept": [
+        "¿Tú te vestiste en el baño?"
+      ],
+      "wordIds": [
+        "1019",
+        "121"
+      ],
+      "why": {
+        "en": "A closed event in the past: indefinido. In tú the stem does not change, only the third person does: vestirse → te vestiste.",
+        "es": "Un hecho pasado y terminado: perfecto simple. En tú la raíz no cambia, solo cambia la tercera persona: vestirse → te vestiste."
+      }
+    },
+    {
+      "id": "ir-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Llego a la escuela temprano esta mañana.",
+        "en": "I arrive at school early this morning."
+      },
+      "answer": "Llegué a la escuela temprano esta mañana.",
+      "accept": [
+        "Yo llegué a la escuela temprano esta mañana.",
+        "Esta mañana llegué a la escuela temprano.",
+        "Esta mañana yo llegué a la escuela temprano."
+      ],
+      "wordIds": [
+        "149",
+        "118",
+        "176",
+        "173"
+      ],
+      "why": {
+        "en": "A finished past action: indefinido. llegar, yo: llego → llegué (g becomes gu before é).",
+        "es": "Una acción pasada y terminada: perfecto simple. llegar, yo: llego → llegué (la g cambia a gu delante de é)."
+      }
+    },
+    {
+      "id": "ii-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer yo ___ (tener) mucho trabajo y ___ (estar) en la oficina todo el día. Mi jefe ___ (venir) a las cinco.",
+      "answers": [
+        "tuve",
+        "estuve",
+        "vino"
+      ],
+      "tr": {
+        "en": "Yesterday I had a lot of work and I was at the office all day. My boss came at five.",
+        "es": "Ayer yo tuve (tener) mucho trabajo y estuve (estar) en la oficina todo el día. Mi jefe vino (venir) a las cinco."
+      },
+      "why": {
+        "en": "Strong stems have no accent: yo tuve, yo estuve, él vino.",
+        "es": "Las raíces fuertes no llevan tilde: yo tuve, yo estuve, él vino."
+      }
+    },
+    {
+      "id": "ii-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El sábado nosotros ___ (ir) a la playa. Mis amigos ___ (hacer) tacos y yo ___ (poner) la mesa.",
+      "answers": [
+        "fuimos",
+        "hicieron",
+        "puse"
+      ],
+      "tr": {
+        "en": "On Saturday we went to the beach. My friends made tacos and I set the table.",
+        "es": "El sábado nosotros fuimos (ir) a la playa. Mis amigos hicieron (hacer) tacos y yo puse (poner) la mesa."
+      },
+      "why": {
+        "en": "Ir: nosotros fuimos. Hacer: ellos hicieron (stem hic-). Poner: yo puse (strong stem, no accent).",
+        "es": "Ir: nosotros fuimos. Hacer: ellos hicieron (raíz hic-). Poner: yo puse (raíz fuerte, sin tilde)."
+      }
+    },
+    {
+      "id": "ii-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Anoche tú ___ (estar) en la fiesta y ___ (saber) la noticia. ¿Qué ___ (hacer) tú después?",
+      "answers": [
+        "estuviste",
+        "supiste",
+        "hiciste"
+      ],
+      "tr": {
+        "en": "Last night you were at the party and you found out the news. What did you do afterwards?",
+        "es": "Anoche tú estuviste (estar) en la fiesta y supiste (saber) la noticia. ¿Qué hiciste (hacer) tú después?"
+      },
+      "why": {
+        "en": "Tú takes -iste on a strong stem: estuviste, supiste, hiciste (hacer: c before i).",
+        "es": "Tú lleva -iste sobre una raíz fuerte: estuviste, supiste, hiciste (hacer: c antes de i)."
+      }
+    },
+    {
+      "id": "i10-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer tú no ___ (poder) venir a la fiesta. Nosotros ___ (esperar) una hora y después ___ (ir) a casa.",
+      "answers": [
+        "pudiste",
+        "esperamos",
+        "fuimos"
+      ],
+      "tr": {
+        "en": "Yesterday you could not come to the party. We waited an hour and then went home.",
+        "es": "Ayer tú no pudiste (poder) venir a la fiesta. Nosotros esperamos (esperar) una hora y después fuimos (ir) a casa."
+      },
+      "why": {
+        "en": "Poder has the stem pud-: tú pudiste. Esperar is regular: nosotros esperamos. Ir: nosotros fuimos.",
+        "es": "Poder tiene la raíz pud-: tú pudiste. Esperar es regular: nosotros esperamos. Ir: nosotros fuimos."
+      }
+    },
+    {
+      "id": "icr-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer nosotros ___ (comer) en un restaurante. Mi hermana ___ (pedir) pizza y yo ___ (pedir) tacos. El mesero ___ (servir) la comida rápido.",
+      "answers": [
+        "comimos",
+        "pidió",
+        "pedí",
+        "sirvió"
+      ],
+      "tr": {
+        "en": "Yesterday we ate at a restaurant. My sister ordered pizza and I ordered tacos. The waiter served the food fast.",
+        "es": "Ayer nosotros comimos (comer) en un restaurante. Mi hermana pidió (pedir) pizza y yo pedí (pedir) tacos. El mesero sirvió (servir) la comida rápido."
+      },
+      "why": {
+        "en": "In the third person, e becomes i: pidió, sirvió. In the yo form the stem stays: pedí.",
+        "es": "En la tercera persona, la e cambia a i: pidió, sirvió. En la forma de yo la raíz no cambia: pedí."
+      }
+    },
+    {
+      "id": "icr-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Anoche yo ___ (dormir) ocho horas, pero mi hermano no ___ (dormir). Él ___ (leer) un libro hasta tarde.",
+      "answers": [
+        "dormí",
+        "durmió",
+        "leyó"
+      ],
+      "tr": {
+        "en": "Last night I slept eight hours, but my brother did not sleep. He read a book until late.",
+        "es": "Anoche yo dormí (dormir) ocho horas, pero mi hermano no durmió (dormir). Él leyó (leer) un libro hasta tarde."
+      },
+      "why": {
+        "en": "Dormir: yo dormí, but él durmió (o becomes u in the third person). Leer: i between vowels becomes y: leyó.",
+        "es": "Dormir: yo dormí, pero él durmió (la o cambia a u en la tercera persona). Leer: la i entre vocales cambia a y: leyó."
+      }
+    },
+    {
+      "id": "icr-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El domingo mis abuelos ___ (leer) el mensaje y ___ (oír) la radio. Mi abuela ___ (servir) café a todos.",
+      "answers": [
+        "leyeron",
+        "oyeron",
+        "sirvió"
+      ],
+      "tr": {
+        "en": "On Sunday my grandparents read the message and listened to the radio. My grandmother served coffee to everyone.",
+        "es": "El domingo mis abuelos leyeron (leer) el mensaje y oyeron (oír) la radio. Mi abuela sirvió (servir) café a todos."
+      },
+      "why": {
+        "en": "Between vowels i becomes y: leyeron, oyeron. Servir changes e to i: sirvió.",
+        "es": "Entre vocales la i cambia a y: leyeron, oyeron. Servir cambia e a i: sirvió."
+      }
+    },
+    {
+      "id": "ir-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El sábado mis amigos ___ (llegar) a mi casa. Yo ___ (abrir) la puerta y nosotros ___ (hablar) mucho.",
+      "answers": [
+        "llegaron",
+        "abrí",
+        "hablamos"
+      ],
+      "tr": {
+        "en": "On Saturday my friends arrived at my house. I opened the door and we talked a lot.",
+        "es": "El sábado mis amigos llegaron (llegar) a mi casa. Yo abrí (abrir) la puerta y nosotros hablamos (hablar) mucho."
+      },
+      "why": {
+        "en": "Each person has its own ending: mis amigos llegaron (-aron), yo abrí (-í), nosotros hablamos (-amos).",
+        "es": "Cada persona tiene su terminación: mis amigos llegaron (-aron), yo abrí (-í), nosotros hablamos (-amos)."
+      }
+    },
+    {
+      "id": "ir-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Anoche tú ___ (cenar) con tu familia. Después ustedes ___ (ver) una película y tú ___ (escribir) un mensaje.",
+      "answers": [
+        "cenaste",
+        "vieron",
+        "escribiste"
+      ],
+      "tr": {
+        "en": "Last night you had dinner with your family. Afterwards you all watched a movie and you wrote a message.",
+        "es": "Anoche tú cenaste (cenar) con tu familia. Después ustedes vieron (ver) una película y tú escribiste (escribir) un mensaje."
+      },
+      "why": {
+        "en": "Tú takes -aste or -iste (cenaste, escribiste); ustedes takes -ieron after -er/-ir verbs: vieron.",
+        "es": "Tú lleva -aste o -iste (cenaste, escribiste); ustedes lleva -ieron en los verbos -er/-ir: vieron."
+      }
+    },
+    {
+      "id": "ir-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer María ___ (salir) de casa a las ocho. Ella ___ (viajar) en autobús y ___ (llegar) a la escuela a las nueve.",
+      "answers": [
+        "salió",
+        "viajó",
+        "llegó"
+      ],
+      "tr": {
+        "en": "Yesterday María left home at eight. She traveled by bus and arrived at school at nine.",
+        "es": "Ayer María salió (salir) de casa a las ocho. Ella viajó (viajar) en autobús y llegó (llegar) a la escuela a las nueve."
+      },
+      "why": {
+        "en": "All three actions are finished, and ella always takes the accented ending: salió (-ió), viajó (-ó), llegó (-ó).",
+        "es": "Las tres acciones están terminadas, y ella siempre lleva la terminación con tilde: salió (-ió), viajó (-ó), llegó (-ó)."
+      }
+    },
+    {
+      "id": "ii-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer yo tuvé mucho trabajo.",
+      "wrongIndex": 2,
+      "answer": "tuve",
+      "explain": {
+        "en": "Strong-stem verbs have no written accent: yo tuve.",
+        "es": "Los verbos de raíz fuerte no llevan tilde: yo tuve."
+      },
+      "tr": {
+        "en": "Yesterday I had a lot of work.",
+        "es": "Ayer yo tuve mucho trabajo."
+      }
+    },
+    {
+      "id": "ii-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis amigos dijieron la verdad.",
+      "wrongIndex": 2,
+      "answer": "dijeron",
+      "explain": {
+        "en": "After the j of the stem the ending is -eron, not -ieron: dijeron.",
+        "es": "Después de la j de la raíz la terminación es -eron, no -ieron: dijeron."
+      },
+      "tr": {
+        "en": "My friends told the truth.",
+        "es": "Mis amigos dijeron la verdad."
+      }
+    },
+    {
+      "id": "ii-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer fuí al mercado.",
+      "wrongIndex": 1,
+      "answer": "fui",
+      "explain": {
+        "en": "Fui has one syllable, so it takes no written accent.",
+        "es": "Fui tiene una sola sílaba, así que no lleva tilde."
+      },
+      "tr": {
+        "en": "Yesterday I went to the market.",
+        "es": "Ayer fui al mercado."
+      }
+    },
+    {
+      "id": "i10-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi madre fueron al mercado.",
+      "wrongIndex": 2,
+      "answer": "fue",
+      "explain": {
+        "en": "Mi madre is one person, so the form is singular: fue.",
+        "es": "Mi madre es una persona, así que la forma es singular: fue."
+      },
+      "tr": {
+        "en": "My mother went to the market.",
+        "es": "Mi madre fue al mercado."
+      }
+    },
+    {
+      "id": "icr-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer mi madre pedió una pizza.",
+      "wrongIndex": 3,
+      "answer": "pidió",
+      "explain": {
+        "en": "Pedir changes e to i in the third person: ella pidió.",
+        "es": "Pedir cambia e a i en la tercera persona: ella pidió."
+      },
+      "tr": {
+        "en": "Yesterday my mother ordered a pizza.",
+        "es": "Ayer mi madre pidió una pizza."
+      }
+    },
+    {
+      "id": "icr-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres dormieron ocho horas.",
+      "wrongIndex": 2,
+      "answer": "durmieron",
+      "explain": {
+        "en": "Dormir changes o to u in the third person: ellos durmieron.",
+        "es": "Dormir cambia o a u en la tercera persona: ellos durmieron."
+      },
+      "tr": {
+        "en": "My parents slept eight hours.",
+        "es": "Mis padres durmieron ocho horas."
+      }
+    },
+    {
+      "id": "icr-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Sintí mucho frío en la clase.",
+      "wrongIndex": 0,
+      "answer": "Sentí",
+      "explain": {
+        "en": "In the yo form the stem does not change: sentí. The change is only in él/ella and ellos/ellas.",
+        "es": "En la forma de yo la raíz no cambia: sentí. El cambio es solo en él/ella y ellos/ellas."
+      },
+      "tr": {
+        "en": "I felt very cold in class.",
+        "es": "Sentí mucho frío en la clase."
+      }
+    },
+    {
+      "id": "sp-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer yo llegé tarde a la clase.",
+      "wrongIndex": 2,
+      "answer": "llegué",
+      "explain": {
+        "en": "Before e, g becomes gu so the sound stays the same: llegué.",
+        "es": "Delante de e, la g se escribe gu para que el sonido no cambie: llegué."
+      },
+      "tr": {
+        "en": "Yesterday I arrived late to class.",
+        "es": "Ayer llegué tarde a la clase."
+      }
+    },
+    {
+      "id": "sp-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Anoche yo buscé mis llaves.",
+      "wrongIndex": 2,
+      "answer": "busqué",
+      "explain": {
+        "en": "Before e, c becomes qu so the sound stays the same: busqué.",
+        "es": "Delante de e, la c se escribe qu para que el sonido no cambie: busqué."
+      },
+      "tr": {
+        "en": "Last night I looked for my keys.",
+        "es": "Anoche busqué mis llaves."
+      }
+    },
+    {
+      "id": "sp-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermano vió una película.",
+      "wrongIndex": 2,
+      "answer": "vio",
+      "explain": {
+        "en": "Vio has one syllable, so it carries no accent mark: vi, vio.",
+        "es": "Vio tiene una sola sílaba, así que no lleva tilde: vi, vio."
+      },
+      "tr": {
+        "en": "My brother saw a movie.",
+        "es": "Mi hermano vio una película."
+      }
+    },
+    {
+      "id": "ii-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "ir",
+        "venir"
+      ],
+      "es": "Ayer yo ___ mucho trabajo.",
+      "word": "tener",
+      "answer": "tuve",
+      "tr": {
+        "en": "Yesterday I had a lot of work.",
+        "es": "Ayer yo tuve mucho trabajo."
+      },
+      "why": {
+        "en": "Tener has a strong stem, yo: tuve.",
+        "es": "Tener tiene raíz fuerte, yo: tuve."
+      }
+    },
+    {
+      "id": "ii-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "poner",
+        "venir"
+      ],
+      "es": "Ellos ___ la verdad ayer.",
+      "word": "decir",
+      "answer": "dijeron",
+      "tr": {
+        "en": "They told the truth yesterday.",
+        "es": "Ellos dijeron la verdad ayer."
+      },
+      "why": {
+        "en": "Decir has the stem dij-, ellos: dijeron.",
+        "es": "Decir tiene la raíz dij-, ellos: dijeron."
+      }
+    },
+    {
+      "id": "ii-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ir",
+        "dar",
+        "hacer"
+      ],
+      "es": "El año pasado nosotros ___ a Guadalajara.",
+      "word": "ir",
+      "answer": "fuimos",
+      "tr": {
+        "en": "Last year we went to Guadalajara.",
+        "es": "El año pasado nosotros fuimos a Guadalajara."
+      },
+      "why": {
+        "en": "Ir is irregular (like ser), nosotros: fuimos.",
+        "es": "Ir es irregular (como ser), nosotros: fuimos."
+      }
+    },
+    {
+      "id": "i10-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "ir",
+        "saber"
+      ],
+      "es": "Ayer mis amigos ___ un examen difícil.",
+      "word": "tener",
+      "answer": "tuvieron",
+      "tr": {
+        "en": "Yesterday my friends had a difficult exam.",
+        "es": "Ayer mis amigos tuvieron un examen difícil."
+      },
+      "why": {
+        "en": "Tener has the stem tuv-, ellos: tuvieron.",
+        "es": "Tener tiene la raíz tuv-, ellos: tuvieron."
+      }
+    },
+    {
+      "id": "icr-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pedir",
+        "dormir",
+        "leer"
+      ],
+      "es": "Ayer mi hermana ___ una pizza en el restaurante.",
+      "word": "pedir",
+      "answer": "pidió",
+      "tr": {
+        "en": "Yesterday my sister ordered a pizza at the restaurant.",
+        "es": "Ayer mi hermana pidió una pizza en el restaurante."
+      },
+      "why": {
+        "en": "Pedir changes e to i in the third person, ella: pidió.",
+        "es": "Pedir cambia e a i en la tercera persona, ella: pidió."
+      }
+    },
+    {
+      "id": "icr-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dormir",
+        "servir",
+        "leer"
+      ],
+      "es": "Mis padres ___ ocho horas anoche.",
+      "word": "dormir",
+      "answer": "durmieron",
+      "tr": {
+        "en": "My parents slept eight hours last night.",
+        "es": "Mis padres durmieron ocho horas anoche."
+      },
+      "why": {
+        "en": "Dormir changes o to u in the third person, ellos: durmieron.",
+        "es": "Dormir cambia o a u en la tercera persona, ellos: durmieron."
+      }
+    },
+    {
+      "id": "icr-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "leer",
+        "sentir",
+        "dormir"
+      ],
+      "es": "Mi madre ___ un libro ayer.",
+      "word": "leer",
+      "answer": "leyó",
+      "tr": {
+        "en": "My mother read a book yesterday.",
+        "es": "Mi madre leyó un libro ayer."
+      },
+      "why": {
+        "en": "Leer: i between vowels becomes y, ella: leyó.",
+        "es": "Leer: la i entre vocales cambia a y, ella: leyó."
+      }
+    },
+    {
+      "id": "icr-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "servir",
+        "creer",
+        "sentir"
+      ],
+      "es": "Anoche mi abuela ___ la cena a todos.",
+      "word": "servir",
+      "answer": "sirvió",
+      "tr": {
+        "en": "Last night my grandmother served dinner to everyone.",
+        "es": "Anoche mi abuela sirvió la cena a todos."
+      },
+      "why": {
+        "en": "Servir changes e to i in the third person, ella: sirvió.",
+        "es": "Servir cambia e a i en la tercera persona, ella: sirvió."
+      }
+    },
+    {
+      "id": "ir-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "beber",
+        "vender"
+      ],
+      "es": "Mi hermano y yo ___ a casa tarde ayer.",
+      "word": "llegar",
+      "answer": "llegamos",
+      "tr": {
+        "en": "My brother and I got home late yesterday.",
+        "es": "Mi hermano y yo llegamos a casa tarde ayer."
+      },
+      "why": {
+        "en": "Llegar is an -AR verb, nosotros: llegamos.",
+        "es": "Llegar es un verbo en -AR, nosotros: llegamos."
+      }
+    },
+    {
+      "id": "ii-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother made tacos.",
+        "es": "Mi madre hizo tacos."
+      },
+      "es": "Mi madre hizo tacos."
+    },
+    {
+      "id": "ii-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We did not tell the truth.",
+        "es": "No dijimos la verdad."
+      },
+      "es": "No dijimos la verdad."
+    },
+    {
+      "id": "ii-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My father set the table.",
+        "es": "Mi padre puso la mesa."
+      },
+      "es": "Mi padre puso la mesa."
+    },
+    {
+      "id": "i10-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Did you have time to wait?",
+        "es": "¿Tuviste tiempo para esperar?"
+      },
+      "es": "¿Tuviste tiempo para esperar?"
+    },
+    {
+      "id": "icr-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother ordered a pizza.",
+        "es": "Mi madre pidió una pizza."
+      },
+      "es": "Mi madre pidió una pizza."
+    },
+    {
+      "id": "icr-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The children slept eight hours.",
+        "es": "Los niños durmieron ocho horas."
+      },
+      "es": "Los niños durmieron ocho horas."
+    },
+    {
+      "id": "icr-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What did you read on the train?",
+        "es": "¿Qué leíste en el tren?"
+      },
+      "es": "¿Qué leíste en el tren?"
+    },
+    {
+      "id": "ir-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My friends watched a movie.",
+        "es": "Mis amigos vieron una película."
+      },
+      "es": "Mis amigos vieron una película."
+    }
   ]
 }

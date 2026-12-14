@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
@@ -5,6 +6,7 @@ import { charDiff } from '@/lib/charDiff';
 import { t } from '@/lib/i18n';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { softCaseStyle } from '@/components/grammar/Brutal';
+import { GlossWord, useLessonGloss } from '@/components/grammar/LessonGloss';
 
 // on a wrong answer the learner's own answer and the correct one appear one under the other, with
 // the difference highlighted in both rows: in the own row the wrong letters on an inverted (dark)
@@ -31,6 +33,41 @@ export default function AnswerCompare({
   const typedChars = typed.trim().length > 0 ? charDiff(typed, correct, fold).filter((d) => !d.missing) : [];
   // The correct row: a letter that is not in the learner's answer is highlighted.
   const correctChars = charDiff(correct, typed, fold).filter((d) => !d.missing);
+  const charNode = (d: (typeof correctChars)[number], i: number) => (
+    <Text
+      key={i}
+      style={d.wrong ? { backgroundColor: g.a, color: g.onFill, textDecorationLine: 'underline' } : undefined}
+    >
+      {d.ch}
+    </Text>
+  );
+  // Tap-to-translate (only the correct row: it is shown after the answer, and it is real Spanish): inside a lesson the words
+  // of the correct text are wrapped in GlossWord, the highlighted letters keep their style; elsewhere the chars stay flat.
+  const tappable = (useLessonGloss()?.mapFor(correct).size ?? 0) > 0;
+  const correctNodes = tappable
+    ? (() => {
+        const out: ReactNode[] = [];
+        let word: { node: ReactNode; text: string }[] = [];
+        const flush = () => {
+          if (word.length === 0) return;
+          const text = word.map((w) => w.text).join('');
+          out.push(
+            <GlossWord key={`w${out.length}`} sentence={correct} word={text}>
+              {word.map((w) => w.node)}
+            </GlossWord>,
+          );
+          word = [];
+        };
+        correctChars.forEach((d, i) => {
+          if (/\s/.test(d.ch)) {
+            flush();
+            out.push(charNode(d, i));
+          } else word.push({ node: charNode(d, i), text: d.ch });
+        });
+        flush();
+        return out;
+      })()
+    : correctChars.map(charNode);
 
   return (
     <View style={styles.wrap}>
@@ -48,14 +85,7 @@ export default function AnswerCompare({
       </Text>
       <Text style={[styles.label, { color: muted }, softCaseStyle(g)]}>{s.grammar.correctAnswer}</Text>
       <Text testID="answer-compare-correct" style={[styles.line, { color: base }]}>
-        {correctChars.map((d, i) => (
-          <Text
-            key={i}
-            style={d.wrong ? { backgroundColor: g.a, color: g.onFill, textDecorationLine: 'underline' } : undefined}
-          >
-            {d.ch}
-          </Text>
-        ))}
+        {correctNodes}
       </Text>
     </View>
   );

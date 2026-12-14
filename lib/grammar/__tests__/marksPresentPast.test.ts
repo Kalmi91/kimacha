@@ -5,7 +5,6 @@ import path from 'path';
 // A mark cell is "" (nothing to highlight) or the form with the highlighted letters in square brackets.
 
 const LESSONS = [
-  'indefinido-10-verbos',
   'indefinido-irregular',
   'indefinido-regular',
   'imperfecto',
@@ -59,10 +58,8 @@ describe('marks in the present and past lessons: shape', () => {
 
 describe('marks in the present and past lessons: which tables have them', () => {
   const WITH: Record<string, string[]> = {
-    'indefinido-10-verbos': ['ind10-estar', 'ind10-tener', 'ind10-saber', 'ind10-poder'],
-    'indefinido-irregular': ['indefinido-fuerte-2', 'indefinido-ser-ir-dar'],
-    'indefinido-regular': ['ind-reg-llegar', 'ind-reg-empezar', 'ind-reg-buscar', 'ind-reg-explicar'],
-    imperfecto: ['imperfecto-irregular'],
+    'indefinido-irregular': ['indefinido-fuerte-2', 'indefinido-ser-ir-dar', 'ind-reg-llegar', 'ind-reg-empezar', 'ind-reg-buscar', 'ind-reg-explicar'],
+        imperfecto: ['imperfecto-irregular'],
     'presente-irregular': [
       'presente-irregular-go',
       'presente-irregular-fuerte',
@@ -83,10 +80,9 @@ describe('marks in the present and past lessons: which tables have them', () => 
     'haber-impersonal-tiempos': ['haber-tiempos', 'haber-marcadores'],
   };
   const WITHOUT: Record<string, string[]> = {
-    'indefinido-10-verbos': ['ind10-ir', 'ind10-ser', 'ind10-mirar', 'ind10-pasar', 'ind10-esperar', 'ind10-necesitar', 'ind10-gustar'],
     // indefinido-fuerte-1 stays without marks: lessonBody.test.tsx (existing, not editable) needs four colours in its row.
-    'indefinido-irregular': ['indefinido-fuerte-1'],
-    'indefinido-regular': ['indefinido-regular', 'indefinido-regular-2', 'ind-reg-salir', 'ind-reg-ver', 'ind-reg-cerrar'],
+    'indefinido-irregular': ['indefinido-fuerte-1', 'ind-reg-ver'],
+    'indefinido-regular': ['indefinido-regular', 'indefinido-regular-2', 'ind-reg-salir', 'ind10-mirar', 'ind-reg-cerrar'],
     imperfecto: ['imperfecto-regular'],
     'presente-irregular': ['presente-ser-ir'],
     'presente-regular': ['presente-regular'],
@@ -108,14 +104,12 @@ describe('marks in the present and past lessons: which tables have them', () => 
 describe('marks in the present and past lessons: exact marks', () => {
   // [lesson, table id, row, column, expected mark]
   const SPOTS: [string, string, number, number, string][] = [
-    ['indefinido-10-verbos', 'ind10-tener', 0, 1, '[tuv]e'],
-    ['indefinido-10-verbos', 'ind10-estar', 2, 1, '[estuv]o'],
+    ['indefinido-irregular', 'ind-reg-llegar', 0, 1, 'lle[gu]é'],
+    ['indefinido-irregular', 'ind-reg-buscar', 0, 1, 'bus[qu]é'],
     ['indefinido-irregular', 'indefinido-fuerte-2', 5, 4, '[dij]eron'],
     ['indefinido-irregular', 'indefinido-fuerte-2', 0, 1, '[pus]e'],
     ['indefinido-irregular', 'indefinido-ser-ir-dar', 2, 1, '[fue]'],
-    ['indefinido-regular', 'ind-reg-llegar', 0, 1, 'lle[gu]é'],
-    ['indefinido-regular', 'ind-reg-buscar', 0, 1, 'bus[qu]é'],
-    ['indefinido-regular', 'ind-reg-empezar', 0, 1, 'empe[c]é'],
+    ['indefinido-irregular', 'ind-reg-empezar', 0, 1, 'empe[c]é'],
     ['imperfecto', 'imperfecto-irregular', 0, 2, '[iba]'],
     ['presente-irregular', 'presente-irregular-go', 0, 2, 'pon[g]o'],
     ['presente-irregular', 'presente-irregular-fuerte', 0, 1, 'ten[g]o'],
@@ -135,7 +129,7 @@ describe('marks in the present and past lessons: exact marks', () => {
     ['estar-gerundio', 'gerundio', 6, 1, '[yendo]'],
     ['ser-estar', 'estar-presente', 0, 1, 'esto[y]'],
     ['haber-impersonal-tiempos', 'haber-tiempos', 0, 1, '[hay]'],
-    ['haber-impersonal-tiempos', 'haber-tiempos', 3, 1, '[habr]á'],
+    ['haber-impersonal-tiempos', 'haber-tiempos', 2, 1, '[hubo]'],
   ];
   it('has at least 15 exact marks', () => {
     expect(SPOTS.length).toBeGreaterThanOrEqual(15);
@@ -148,6 +142,6 @@ describe('marks in the present and past lessons: exact marks', () => {
   it('regular cells stay empty', () => {
     expect(table('presente-irregular', 'presente-irregular-go').marks?.[3]).toEqual(['', '', '', '']);
     expect(table('verbos-diptongo', 'presente-diptongo').marks?.[3]).toEqual(['', '', '', '', '']);
-    expect(table('indefinido-regular', 'ind-reg-llegar').marks?.[1]).toEqual(['', '']);
+    expect(table('indefinido-irregular', 'ind-reg-llegar').marks?.[1]).toEqual(['', '']);
   });
 });

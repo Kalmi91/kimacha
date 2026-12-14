@@ -34,11 +34,11 @@ describe('verb form check', () => {
     expect(en).toContainEqual(expect.objectContaining({ verb: 'be', person: 'I', answer: 'was' }));
   });
 
-  it('extracts exactly 11 verbs × 5 persons in table order, never vosotros', () => {
-    expect(cells).toHaveLength(55);
-    expect(new Set(ids).size).toBe(55);
+  it('extracts exactly 23 verbs × 5 persons in table order, never vosotros', () => {
+    expect(cells).toHaveLength(115);
+    expect(new Set(ids).size).toBe(115);
     expect(cells[0]).toMatchObject({ verb: 'tener', person: 'yo', answer: 'tuve' });
-    const verbs = ['tener', 'estar', 'poder', 'hacer', 'poner', 'saber', 'venir', 'decir', 'ser', 'ir', 'dar'];
+    const verbs = ['tener', 'estar', 'poder', 'hacer', 'poner', 'saber', 'venir', 'decir', 'ser', 'ir', 'dar', 'pedir', 'dormir', 'sentir', 'seguir', 'servir', 'vestirse', 'despedirse', 'llegar', 'empezar', 'buscar', 'ver', 'explicar'];
     expect(new Set(cells.map((cell) => cell.verb))).toEqual(new Set(verbs));
     for (const verb of verbs) {
       expect(cells.filter((cell) => cell.verb === verb).map((cell) => cell.person)).toEqual(['yo', 'tú', 'él/ella/usted', 'nosotros', 'ellos/ellas/ustedes']);
@@ -61,11 +61,11 @@ describe('verb form check', () => {
     let state = freshFormCheckState(cells);
     for (let i = 0; i < cells.length; i++) state = answerFormCheck(state, i !== 2 && i !== 5, i === 2 ? 'wrong' : '');
     expect(state.phase).toBe('checkEnd');
-    expect(state.index).toBe(55);
+    expect(state.index).toBe(115);
     expect(state.wrong).toEqual([{ id: ids[2], typed: 'wrong' }, { id: ids[5], typed: '' }]);
     expect(answerFormCheck(state, true, '')).toBe(state);
     expect(startFormCheckPractice(freshFormCheckState(cells)).phase).toBe('check');
-    const allKnown = { ...freshFormCheckState(cells), phase: 'checkEnd' as const, index: 55 };
+    const allKnown = { ...freshFormCheckState(cells), phase: 'checkEnd' as const, index: 115 };
     expect(startFormCheckPractice(allKnown)).toBe(allKnown);
     expect(answerFormCheck(freshFormCheckState([]), true, '')).toEqual(freshFormCheckState([]));
   });
@@ -137,8 +137,8 @@ describe('verb form check', () => {
       { ...state, wrong: [{ id: ids[0], typed: 4 }] },
       { ...state, result: { id: ids[5], typed: 'wrong cell', correct: false } },
       { ...state, phase: ['practice'] },
-      { ...freshFormCheckState(cells), phase: 'checkEnd', index: 55, result: { typed: '', correct: true } },
-      { ...freshFormCheckState(cells), index: 55 },
+      { ...freshFormCheckState(cells), phase: 'checkEnd', index: 115, result: { typed: '', correct: true } },
+      { ...freshFormCheckState(cells), index: 115 },
       { ...freshFormCheckState(cells), wrong: [{ id: ids[0], typed: 'future' }] },
       { ...freshFormCheckState(cells), wrong: state.wrong, queue: state.queue, streaks: state.streaks },
     ];

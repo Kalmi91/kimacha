@@ -33,6 +33,7 @@ import { useGrammarRoundProgress } from '@/lib/grammar/useGrammarRoundProgress';
 import { buildGlossMap } from '@/lib/games/gloss';
 import { hashString } from '@/lib/shuffle';
 import GlossText from '@/components/games/GlossText';
+import { GlossRuns, useLessonGloss } from '@/components/grammar/LessonGloss';
 import RoundHeader from '@/components/RoundHeader';
 import SpeakButton from '@/components/SpeakButton';
 import OptionTile from '@/components/OptionTile';
@@ -213,6 +214,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     if (id) onItemChange?.(id);
   }, [round, index, onItemChange]);
 
+  const lessonGloss = useLessonGloss();
   const roundItem = round[index];
   if (!roundItem) return null;
 
@@ -439,11 +441,11 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
             <NightSentence g={g} before={before} after={after} answered={answered} isCorrect={isCorrect} text={pickedText} />
           ) : (
             <Text style={[styles.sentence, { color: g.ink }]}>
-              {before}
+              <GlossRuns text={before} />
               <Text style={{ backgroundColor: blankFill, color: blankColor, fontWeight: '500' }}>
                 {` ${answered ? pickedText : '____'} `}
               </Text>
-              {after}
+              <GlossRuns text={after} />
             </Text>
           )}
         </BrutalBox>
@@ -483,7 +485,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
               <GlossText
                 key={i}
                 text={ex}
-                glosses={buildGlossMap(ex, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
+                glosses={lessonGloss ? lessonGloss.mapFor(ex) : buildGlossMap(ex, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
                 learnedLang={learnedLang}
                 style={[styles.example, { color: g.ink }]}
               />
@@ -538,11 +540,11 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
       ) : (
         <View style={[styles.sentenceCard, { backgroundColor: colors.card }]}>
           <Text style={[styles.sentence, { color: colors.text }]}>
-            {before}
+            <GlossRuns text={before} />
             <Text style={{ color: answered ? (isCorrect ? colors.successFill : '#EF4444') : colors.tint, fontWeight: '700' }}>
               {answered ? pickedText : '____'}
             </Text>
-            {after}
+            <GlossRuns text={after} />
           </Text>
         </View>
       )}
@@ -582,7 +584,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
             <GlossText
               key={i}
               text={ex}
-              glosses={buildGlossMap(ex, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
+              glosses={lessonGloss ? lessonGloss.mapFor(ex) : buildGlossMap(ex, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
               learnedLang={learnedLang}
               style={[styles.example, { color: colors.text }]}
             />

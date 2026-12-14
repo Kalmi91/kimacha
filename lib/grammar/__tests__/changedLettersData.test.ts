@@ -1,13 +1,13 @@
-// indefinido-cambios-raiz: the changed letters are marked by hand in `marks` (tables) and
+// indefinido-irregular: the changed letters are marked by hand in `marks` (tables) and
 // `mark` (list examples). The hu / de files of the lesson are string overlays keyed by the
 // English text (no body of their own), so the one data file below serves all three source languages.
-import lessonJson from '@/data/games/grammar/es/indefinido-cambios-raiz.json';
+import lessonJson from '@/data/games/grammar/es/indefinido-irregular.json';
 import type { LessonBlock, LessonV2 } from '../lessonTypes';
 import { splitMarked, stripMarks } from '../markedParts';
 
 const lesson = lessonJson as unknown as LessonV2;
 type TableB = Extract<LessonBlock, { kind: 'table' }>;
-const tables = lesson.body.filter((b): b is TableB => b.kind === 'table');
+const tables = lesson.body.filter((b): b is TableB => b.kind === 'table' && b.id.startsWith('ind-cr-'));
 
 function markedCell(form: string): string | undefined {
   for (const t of tables) {
@@ -20,7 +20,7 @@ function markedCell(form: string): string | undefined {
   return undefined;
 }
 
-describe('indefinido-cambios-raiz marks', () => {
+describe('indefinido-irregular marks', () => {
   it('has three tables, each with marks of the same shape as rows', () => {
     expect(tables.map((t) => t.id)).toEqual(['ind-cr-e-i', 'ind-cr-e-i-2', 'ind-cr-i-y']);
     for (const t of tables) {
