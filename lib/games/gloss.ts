@@ -7,7 +7,7 @@
 import { findDeSplitVerb } from '@/data/deWords';
 import { findWordByText, normalizeWordToken, type WordEntry } from '@/data/words';
 import { detachedPrefixes } from '@/lib/knownSentence';
-import { openCardGloss } from '@/data/openGloss';
+import { huCardGloss, openCardGloss } from '@/data/openGloss';
 
 export interface GlossInfo {
   wordId?: number; // absent for an authored-content override (proper nouns etc.)
@@ -30,6 +30,8 @@ interface ResolveGlossOptions {
   // "newWords", myth "gloss", ...), keyed by normalizeWordToken(word) ->
   // { <nativeLang>: '...' }.
   overrides?: Record<string, Record<string, string>>;
+  // A language's own card lookup (an inflected form -> the card of its lemma); default: the exact text lookup.
+  findWord?: (token: string) => WordEntry | undefined;
 }
 
 export function resolveGloss(token: string, opts: ResolveGlossOptions): GlossInfo | undefined {
@@ -42,7 +44,7 @@ export function resolveGloss(token: string, opts: ResolveGlossOptions): GlossInf
     return { learned: token, native, isNew: true };
   }
 
-  const word = findWordByText(token, opts.learnedLang, opts.learnedLang);
+  const word = opts.findWord ? opts.findWord(token) : findWordByText(token, opts.learnedLang, opts.learnedLang);
   return word ? glossOf(word, token, opts) : undefined;
 }
 
@@ -53,7 +55,10 @@ function glossOf(word: WordEntry, token: string, opts: ResolveGlossOptions): Glo
     wordId: word.id,
     learned: typeof learned === 'string' ? learned : token,
     // a Hungarian / German learner of Spanish: the words-open cards carry only `en`, their hu / de meaning is an overlay
-    native: typeof native === 'string' ? native : (opts.learnedLang === 'es' ? openCardGloss(word.id, opts.nativeLang) : undefined) ?? '',
+    native:
+      typeof native === 'string'
+        ? native
+        : (opts.learnedLang === 'es' ? openCardGloss(word.id, opts.nativeLang) : opts.learnedLang === 'hu' ? huCardGloss(word.id, opts.nativeLang) : undefined) ?? '',
     isNew: !(opts.knownWordIds?.has(word.id) ?? false),
   };
 }

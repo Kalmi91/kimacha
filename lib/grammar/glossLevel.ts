@@ -4,6 +4,7 @@
 // can reuse it by adding an entry. Without an entry for the learned language nothing is tappable.
 import { LEVELS, findWordByText, normalizeWordToken, type Level } from '@/data/words';
 import { resolveGloss, type GlossInfo } from '@/lib/games/gloss';
+import { huCardOf, huLevelOf } from '@/lib/grammar/huLevel';
 
 export type Tap = 'tappable' | 'plain';
 
@@ -55,10 +56,12 @@ const LEVEL_OF: Record<string, (raw: string, norm: string) => Level | undefined>
     const word = findWordByText(raw, 'es', 'es');
     return word ? clampOpen(word.level) : undefined;
   },
+  // Hungarian: the card of the word or of its lemma (an inflected form takes its lemma's level), function words A1.
+  hu: (raw, norm) => huLevelOf(raw, norm),
 };
 
 /** A lesson level as the word decks of the language know it (the Spanish open deck has no A0 / C2). */
-export const lessonLevelFor = (learnedLang: string, level: Level): Level => (learnedLang === 'es' ? clampOpen(level) : level);
+export const lessonLevelFor = (learnedLang: string, level: Level): Level => (learnedLang === 'es' || learnedLang === 'hu' ? clampOpen(level) : level);
 
 export const glossLevelSupported = (learnedLang: string): boolean => learnedLang in LEVEL_OF;
 
@@ -135,6 +138,7 @@ export function buildLevelGlossMap(text: string, opts: LevelGlossOptions): Map<s
       nativeLang: opts.nativeLang,
       knownWordIds: opts.knownWordIds,
       overrides,
+      findWord: opts.learnedLang === 'hu' ? huCardOf : undefined,
     });
     if (info && info.native) map.set(norm, info);
   }
