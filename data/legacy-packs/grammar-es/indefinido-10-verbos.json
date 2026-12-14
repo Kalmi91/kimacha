@@ -1,0 +1,2052 @@
+{
+  "schema": 2,
+  "topic": "indefinido-10-verbos",
+  "level": "A2",
+  "focusTopic": "indefinido_10_verbos",
+  "title": {
+    "en": "Preterite, the 11 most frequent verbs",
+    "es": "Pretérito perfecto simple, los 11 verbos más frecuentes"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "These eleven verbs are the backbone of spoken Spanish: they are the ones you reach for most when telling a finished, closed event in the past. The eleven tables below show the full conjugation of six irregular verbs (estar, ir, ser, tener, saber, poder) and five regular -ar verbs (mirar, pasar, esperar, necesitar, gustar). Ir and ser look the same in the preterite (fui, fuiste, fue, fuimos, fueron): the sentence tells you which one is meant.",
+        "es": "Estos once verbos son la columna vertebral del español hablado: son los que más usas para contar un hecho terminado en el pasado. Las once tablas siguientes muestran la conjugación completa de seis verbos irregulares (estar, ir, ser, tener, saber, poder) y cinco verbos regulares en -ar (mirar, pasar, esperar, necesitar, gustar). Ir y ser son iguales en el perfecto simple (fui, fuiste, fue, fuimos, fueron): la frase te dice cuál de los dos es."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ind10-estar",
+      "forms": [
+        { "verb": "estar", "en": "to be", "hu": "lenni (állapot, hely)", "de": "sein (Zustand, Ort)" }
+      ],
+      "title": {
+        "en": "estar (preterite)",
+        "es": "estar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "estar",
+          "es": "estar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "estuve"
+        ],
+        [
+          "tú",
+          "estuviste"
+        ],
+        [
+          "él/ella/usted",
+          "estuvo"
+        ],
+        [
+          "nosotros",
+          "estuvimos"
+        ],
+        [
+          "vosotros",
+          "estuvisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "estuvieron"
+        ]
+      ],
+      "enPrompt": [
+        ["I was"],
+        ["you were"],
+        ["she was"],
+        ["we were"],
+        ["you all were"],
+        ["they were"]
+      ],
+      "marks": [
+        [
+          "",
+          "[estuv]e"
+        ],
+        [
+          "",
+          "[estuv]iste"
+        ],
+        [
+          "",
+          "[estuv]o"
+        ],
+        [
+          "",
+          "[estuv]imos"
+        ],
+        [
+          "",
+          "[estuv]isteis"
+        ],
+        [
+          "",
+          "[estuv]ieron"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-ir",
+      "forms": [
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" }
+      ],
+      "title": {
+        "en": "ir (preterite)",
+        "es": "ir (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "ir",
+          "es": "ir"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "fui"
+        ],
+        [
+          "tú",
+          "fuiste"
+        ],
+        [
+          "él/ella/usted",
+          "fue"
+        ],
+        [
+          "nosotros",
+          "fuimos"
+        ],
+        [
+          "vosotros",
+          "fuisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "fueron"
+        ]
+      ],
+      "enPrompt": [
+        ["I went"],
+        ["you went"],
+        ["she went"],
+        ["we went"],
+        ["you all went"],
+        ["they went"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-ser",
+      "forms": [
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" }
+      ],
+      "title": {
+        "en": "ser (preterite)",
+        "es": "ser (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "ser",
+          "es": "ser"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "fui"
+        ],
+        [
+          "tú",
+          "fuiste"
+        ],
+        [
+          "él/ella/usted",
+          "fue"
+        ],
+        [
+          "nosotros",
+          "fuimos"
+        ],
+        [
+          "vosotros",
+          "fuisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "fueron"
+        ]
+      ],
+      "enPrompt": [
+        ["I was (ser)"],
+        ["you were (ser)"],
+        ["she was (ser)"],
+        ["we were (ser)"],
+        ["you all were (ser)"],
+        ["they were (ser)"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-tener",
+      "forms": [
+        { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" }
+      ],
+      "title": {
+        "en": "tener (preterite)",
+        "es": "tener (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "tener",
+          "es": "tener"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "tuve"
+        ],
+        [
+          "tú",
+          "tuviste"
+        ],
+        [
+          "él/ella/usted",
+          "tuvo"
+        ],
+        [
+          "nosotros",
+          "tuvimos"
+        ],
+        [
+          "vosotros",
+          "tuvisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "tuvieron"
+        ]
+      ],
+      "enPrompt": [
+        ["I had"],
+        ["you had"],
+        ["she had"],
+        ["we had"],
+        ["you all had"],
+        ["they had"]
+      ],
+      "marks": [
+        [
+          "",
+          "[tuv]e"
+        ],
+        [
+          "",
+          "[tuv]iste"
+        ],
+        [
+          "",
+          "[tuv]o"
+        ],
+        [
+          "",
+          "[tuv]imos"
+        ],
+        [
+          "",
+          "[tuv]isteis"
+        ],
+        [
+          "",
+          "[tuv]ieron"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-saber",
+      "forms": [
+        { "verb": "saber", "en": "to know", "hu": "tudni", "de": "wissen" }
+      ],
+      "title": {
+        "en": "saber (preterite)",
+        "es": "saber (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "saber",
+          "es": "saber"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "supe"
+        ],
+        [
+          "tú",
+          "supiste"
+        ],
+        [
+          "él/ella/usted",
+          "supo"
+        ],
+        [
+          "nosotros",
+          "supimos"
+        ],
+        [
+          "vosotros",
+          "supisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "supieron"
+        ]
+      ],
+      "enPrompt": [
+        ["I found out"],
+        ["you found out"],
+        ["she found out"],
+        ["we found out"],
+        ["you all found out"],
+        ["they found out"]
+      ],
+      "marks": [
+        [
+          "",
+          "[sup]e"
+        ],
+        [
+          "",
+          "[sup]iste"
+        ],
+        [
+          "",
+          "[sup]o"
+        ],
+        [
+          "",
+          "[sup]imos"
+        ],
+        [
+          "",
+          "[sup]isteis"
+        ],
+        [
+          "",
+          "[sup]ieron"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-poder",
+      "forms": [
+        { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" }
+      ],
+      "title": {
+        "en": "poder (preterite)",
+        "es": "poder (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "poder",
+          "es": "poder"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "pude"
+        ],
+        [
+          "tú",
+          "pudiste"
+        ],
+        [
+          "él/ella/usted",
+          "pudo"
+        ],
+        [
+          "nosotros",
+          "pudimos"
+        ],
+        [
+          "vosotros",
+          "pudisteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "pudieron"
+        ]
+      ],
+      "enPrompt": [
+        ["I was able to"],
+        ["you were able to"],
+        ["she was able to"],
+        ["we were able to"],
+        ["you all were able to"],
+        ["they were able to"]
+      ],
+      "marks": [
+        [
+          "",
+          "[pud]e"
+        ],
+        [
+          "",
+          "[pud]iste"
+        ],
+        [
+          "",
+          "[pud]o"
+        ],
+        [
+          "",
+          "[pud]imos"
+        ],
+        [
+          "",
+          "[pud]isteis"
+        ],
+        [
+          "",
+          "[pud]ieron"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-mirar",
+      "forms": [
+        { "verb": "mirar", "en": "to look at", "hu": "nézni", "de": "anschauen" }
+      ],
+      "title": {
+        "en": "mirar (preterite)",
+        "es": "mirar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "mirar",
+          "es": "mirar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "miré"
+        ],
+        [
+          "tú",
+          "miraste"
+        ],
+        [
+          "él/ella/usted",
+          "miró"
+        ],
+        [
+          "nosotros",
+          "miramos"
+        ],
+        [
+          "vosotros",
+          "mirasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "miraron"
+        ]
+      ],
+      "enPrompt": [
+        ["I looked"],
+        ["you looked"],
+        ["she looked"],
+        ["we looked"],
+        ["you all looked"],
+        ["they looked"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-pasar",
+      "forms": [
+        { "verb": "pasar", "en": "to pass, happen", "hu": "telni, történni", "de": "vergehen, passieren" }
+      ],
+      "title": {
+        "en": "pasar (preterite)",
+        "es": "pasar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "pasar",
+          "es": "pasar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "pasé"
+        ],
+        [
+          "tú",
+          "pasaste"
+        ],
+        [
+          "él/ella/usted",
+          "pasó"
+        ],
+        [
+          "nosotros",
+          "pasamos"
+        ],
+        [
+          "vosotros",
+          "pasasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "pasaron"
+        ]
+      ],
+      "enPrompt": [
+        ["I passed"],
+        ["you passed"],
+        ["she passed"],
+        ["we passed"],
+        ["you all passed"],
+        ["they passed"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-esperar",
+      "forms": [
+        { "verb": "esperar", "en": "to wait, hope", "hu": "várni, remélni", "de": "warten, hoffen" }
+      ],
+      "title": {
+        "en": "esperar (preterite)",
+        "es": "esperar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "esperar",
+          "es": "esperar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "esperé"
+        ],
+        [
+          "tú",
+          "esperaste"
+        ],
+        [
+          "él/ella/usted",
+          "esperó"
+        ],
+        [
+          "nosotros",
+          "esperamos"
+        ],
+        [
+          "vosotros",
+          "esperasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "esperaron"
+        ]
+      ],
+      "enPrompt": [
+        ["I waited"],
+        ["you waited"],
+        ["she waited"],
+        ["we waited"],
+        ["you all waited"],
+        ["they waited"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-necesitar",
+      "forms": [
+        { "verb": "necesitar", "en": "to need", "hu": "szüksége van", "de": "brauchen" }
+      ],
+      "title": {
+        "en": "necesitar (preterite)",
+        "es": "necesitar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "necesitar",
+          "es": "necesitar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "necesité"
+        ],
+        [
+          "tú",
+          "necesitaste"
+        ],
+        [
+          "él/ella/usted",
+          "necesitó"
+        ],
+        [
+          "nosotros",
+          "necesitamos"
+        ],
+        [
+          "vosotros",
+          "necesitasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "necesitaron"
+        ]
+      ],
+      "enPrompt": [
+        ["I needed"],
+        ["you needed"],
+        ["she needed"],
+        ["we needed"],
+        ["you all needed"],
+        ["they needed"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "ind10-gustar",
+      "forms": [
+        { "verb": "gustar", "en": "to be pleasing", "hu": "tetszik", "de": "gefallen" }
+      ],
+      "title": {
+        "en": "gustar (preterite)",
+        "es": "gustar (perfecto simple)"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "gustar",
+          "es": "gustar"
+        }
+      ],
+      "rows": [
+        [
+          "yo",
+          "gusté"
+        ],
+        [
+          "tú",
+          "gustaste"
+        ],
+        [
+          "él/ella/usted",
+          "gustó"
+        ],
+        [
+          "nosotros",
+          "gustamos"
+        ],
+        [
+          "vosotros",
+          "gustasteis"
+        ],
+        [
+          "ellos/ellas/ustedes",
+          "gustaron"
+        ]
+      ],
+      "enPrompt": [
+        ["I was liked"],
+        ["you were liked"],
+        ["she was liked"],
+        ["we were liked"],
+        ["you all were liked"],
+        ["they were liked"]
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "For regular -ar verbs, the accent makes the difference: the yo-form ends in -é, the he-form in -ó (miré/miró). The irregulars (estuve, fui, tuve, supe, pude) carry no accent at all.",
+        "es": "En los verbos regulares en -ar, la tilde marca la diferencia: la forma de yo termina en -é, la de él en -ó (miré/miró). Los irregulares (estuve, fui, tuve, supe, pude) no llevan tilde en ninguna forma."
+      }
+    }
+  ],
+  "speak": {
+    "en": "This lesson drills the preterite forms of the eleven most frequent Spanish verbs. Six of them are irregular, the ones meaning to be somewhere, to go, to be, to have, to know and to be able, and their forms carry no accent mark. The forms of to go and to be are identical. The other five, meaning to look, to stop by, to wait, to need and to please, are regular verbs ending in ar and take the usual endings. The form for I and the form for he or she are often told apart only by the accent. In every sentence you rewrite the present-tense verb into its matching past form. In Mexico the form used in Spain for you all is never used.",
+    "es": "Esta lección practica las formas del pretérito de los once verbos más frecuentes del español. Seis son irregulares, los que significan estar, ir, ser, tener, saber y poder, y sus formas no llevan tilde. Las formas de ir y de ser son idénticas. Los otros cinco, que significan mirar, pasar, esperar, necesitar y gustar, son verbos regulares en ar y toman las terminaciones habituales. La forma de yo y la de él o ella se distinguen muchas veces solo por la tilde. En cada oración reescribes el verbo de presente en su forma de pasado correspondiente. En México nunca se usa la forma para vosotros."
+  },
+  "items": [
+    {
+      "id": "i10-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Hoy estoy en la playa.",
+        "en": "Today I am at the beach."
+      },
+      "answer": "Hoy estuve en la playa.",
+      "accept": [
+        "Hoy yo estuve en la playa.",
+        "Yo hoy estuve en la playa.",
+        "Estuve en la playa hoy.",
+        "Yo estuve en la playa hoy."
+      ],
+      "wordIds": [
+        "52",
+        "2",
+        "391"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Hoy still works because the day isn't over yet. Estar is irregular, yo: estuve.",
+        "es": "Un estado pasado y terminado: perfecto simple. Hoy sigue funcionando porque el día no ha terminado. Estar es irregular, yo: estuve."
+      }
+    },
+    {
+      "id": "i10-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Vas al cine.",
+        "en": "You are going to the movies."
+      },
+      "answer": "Fuiste al cine.",
+      "accept": [
+        "Tú fuiste al cine."
+      ],
+      "wordIds": [
+        "33",
+        "632"
+      ],
+      "why": {
+        "en": "A single, finished action: indefinido. Ir is irregular (like ser), tú: fuiste.",
+        "es": "Una acción única y terminada: perfecto simple. Ir es irregular (como ser), tú: fuiste."
+      }
+    },
+    {
+      "id": "i10-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Tiene un problema.",
+        "en": "He has a problem."
+      },
+      "answer": "Tuvo un problema.",
+      "accept": [
+        "Él tuvo un problema.",
+        "Ella tuvo un problema.",
+        "Usted tuvo un problema."
+      ],
+      "wordIds": [
+        "16",
+        "129"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Tener is irregular, él: tuvo.",
+        "es": "Un estado pasado y terminado: perfecto simple. Tener es irregular, él: tuvo."
+      }
+    },
+    {
+      "id": "i10-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Sé la verdad.",
+        "en": "I know the truth."
+      },
+      "answer": "Supe la verdad.",
+      "accept": [
+        "Yo supe la verdad."
+      ],
+      "wordIds": [
+        "74",
+        "286"
+      ],
+      "why": {
+        "en": "In the preterite, saber shifts meaning from 'to know' to 'to find out' at a specific moment. Irregular, yo: supe.",
+        "es": "En perfecto simple, saber cambia de sentido: no es 'saber' sino 'enterarse' en un momento concreto. Es irregular, yo: supe."
+      }
+    },
+    {
+      "id": "i10-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Puedo ir a la fiesta.",
+        "en": "I can go to the party."
+      },
+      "answer": "Pude ir a la fiesta.",
+      "accept": [
+        "Yo pude ir a la fiesta."
+      ],
+      "wordIds": [
+        "77",
+        "33",
+        "285"
+      ],
+      "why": {
+        "en": "In the preterite, poder means 'managed to' do something. Irregular, yo: pude.",
+        "es": "En perfecto simple, poder significa que algo se logró hacer. Es irregular, yo: pude."
+      }
+    },
+    {
+      "id": "i10-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Miras la película tarde.",
+        "en": "You watch the movie late."
+      },
+      "answer": "Miraste la película tarde.",
+      "accept": [
+        "Tú miraste la película tarde."
+      ],
+      "wordIds": [
+        "208",
+        "284",
+        "174"
+      ],
+      "why": {
+        "en": "A finished action: indefinido. Mirar is a regular -ar verb, tú: miraste.",
+        "es": "Una acción terminada: perfecto simple. Mirar es un verbo regular en -ar, tú: miraste."
+      }
+    },
+    {
+      "id": "i10-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Pasa por la tienda.",
+        "en": "He stops by the store."
+      },
+      "answer": "Pasó por la tienda.",
+      "accept": [
+        "Él pasó por la tienda.",
+        "Ella pasó por la tienda.",
+        "Usted pasó por la tienda."
+      ],
+      "wordIds": [
+        "220",
+        "119"
+      ],
+      "why": {
+        "en": "A finished, one-time event: indefinido. Pasar is a regular -ar verb, él: pasó.",
+        "es": "Un hecho único y terminado: perfecto simple. Pasar es un verbo regular en -ar, él: pasó."
+      }
+    },
+    {
+      "id": "i10-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Esperan en el parque.",
+        "en": "They wait in the park."
+      },
+      "answer": "Esperaron en el parque.",
+      "accept": [
+        "Ellos esperaron en el parque.",
+        "Ellas esperaron en el parque.",
+        "Ustedes esperaron en el parque."
+      ],
+      "wordIds": [
+        "150",
+        "254"
+      ],
+      "why": {
+        "en": "A finished period of waiting: indefinido. Esperar is a regular -ar verb, ellos: esperaron.",
+        "es": "Una espera terminada: perfecto simple. Esperar es un verbo regular en -ar, ellos: esperaron."
+      }
+    },
+    {
+      "id": "i10-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Necesitas dinero para el viaje.",
+        "en": "You need money for the trip."
+      },
+      "answer": "Necesitaste dinero para el viaje.",
+      "accept": [
+        "Tú necesitaste dinero para el viaje."
+      ],
+      "wordIds": [
+        "143",
+        "123",
+        "259"
+      ],
+      "why": {
+        "en": "A finished, specific need in the past: indefinido. Necesitar is a regular -ar verb, tú: necesitaste.",
+        "es": "Una necesidad concreta y terminada en el pasado: perfecto simple. Necesitar es un verbo regular en -ar, tú: necesitaste."
+      }
+    },
+    {
+      "id": "i10-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Me gusta la música.",
+        "en": "I like the music."
+      },
+      "answer": "Me gustó la música.",
+      "accept": [
+        "A mí me gustó la música."
+      ],
+      "wordIds": [
+        "88",
+        "283"
+      ],
+      "why": {
+        "en": "A single, finished moment of liking something: indefinido. With gustar the thing that pleases is the subject ('la música'), so third person singular: gustó.",
+        "es": "Un momento único y terminado de que algo gustó: perfecto simple. En gustar el sujeto es lo que gusta ('la música'), tercera persona singular: gustó."
+      }
+    },
+    {
+      "id": "i10-tr-11",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Están en la ciudad hoy.",
+        "en": "They are in the city today."
+      },
+      "answer": "Estuvieron en la ciudad hoy.",
+      "accept": [
+        "Ellos estuvieron en la ciudad hoy.",
+        "Ellas estuvieron en la ciudad hoy.",
+        "Ustedes estuvieron en la ciudad hoy.",
+        "Hoy estuvieron en la ciudad.",
+        "Hoy ellos estuvieron en la ciudad.",
+        "Hoy ellas estuvieron en la ciudad.",
+        "Hoy ustedes estuvieron en la ciudad."
+      ],
+      "wordIds": [
+        "2",
+        "51",
+        "52"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Estar is irregular, ellos: estuvieron.",
+        "es": "Un estado pasado y terminado: perfecto simple. Estar es irregular, ellos: estuvieron."
+      }
+    },
+    {
+      "id": "i10-tr-12",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Tenemos un examen.",
+        "en": "We have an exam."
+      },
+      "answer": "Tuvimos un examen.",
+      "accept": [
+        "Nosotros tuvimos un examen."
+      ],
+      "wordIds": [
+        "16",
+        "610"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Tener is irregular, nosotros: tuvimos.",
+        "es": "Un estado pasado y terminado: perfecto simple. Tener es irregular, nosotros: tuvimos."
+      }
+    },
+    {
+      "id": "i10-tr-13",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No estás en el parque.",
+        "en": "You are not in the park."
+      },
+      "answer": "No estuviste en el parque.",
+      "accept": [
+        "Tú no estuviste en el parque."
+      ],
+      "wordIds": [
+        "254",
+        "2"
+      ],
+      "why": {
+        "en": "A negated, closed past state: indefinido. Estar is irregular, tú: estuviste.",
+        "es": "Un estado pasado, terminado y negado: perfecto simple. Estar es irregular, tú: estuviste."
+      }
+    },
+    {
+      "id": "i10-tr-14",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Está en la ciudad?",
+        "en": "Is he in the city?"
+      },
+      "answer": "¿Estuvo en la ciudad?",
+      "accept": [
+        "¿Él estuvo en la ciudad?",
+        "¿Ella estuvo en la ciudad?",
+        "¿Usted estuvo en la ciudad?"
+      ],
+      "wordIds": [
+        "51",
+        "2"
+      ],
+      "why": {
+        "en": "A question about a closed past state: indefinido. Estar is irregular, él: estuvo.",
+        "es": "Una pregunta sobre un estado pasado y terminado: perfecto simple. Estar es irregular, él: estuvo."
+      }
+    },
+    {
+      "id": "i10-tr-15",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Estamos en el examen hoy.",
+        "en": "We are at the exam today."
+      },
+      "answer": "Estuvimos en el examen hoy.",
+      "accept": [
+        "Nosotros estuvimos en el examen hoy.",
+        "Hoy estuvimos en el examen.",
+        "Hoy nosotros estuvimos en el examen."
+      ],
+      "wordIds": [
+        "610",
+        "52",
+        "2"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Estar is irregular, nosotros: estuvimos.",
+        "es": "Un estado pasado y terminado: perfecto simple. Estar es irregular, nosotros: estuvimos."
+      }
+    },
+    {
+      "id": "i10-tr-16",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Voy a la fiesta.",
+        "en": "I am going to the party."
+      },
+      "answer": "Fui a la fiesta.",
+      "accept": [
+        "Yo fui a la fiesta."
+      ],
+      "wordIds": [
+        "33",
+        "285"
+      ],
+      "why": {
+        "en": "A single, finished action: indefinido. Ir is irregular (like ser), yo: fui.",
+        "es": "Una acción única y terminada: perfecto simple. Ir es irregular (como ser), yo: fui."
+      }
+    },
+    {
+      "id": "i10-tr-17",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No va al parque.",
+        "en": "He is not going to the park."
+      },
+      "answer": "No fue al parque.",
+      "accept": [
+        "Él no fue al parque.",
+        "Ella no fue al parque.",
+        "Usted no fue al parque."
+      ],
+      "wordIds": [
+        "33",
+        "254"
+      ],
+      "why": {
+        "en": "A negated, finished action: indefinido. Ir is irregular, él: fue.",
+        "es": "Una acción negada y terminada: perfecto simple. Ir es irregular, él: fue."
+      }
+    },
+    {
+      "id": "i10-tr-18",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Vamos al cine?",
+        "en": "Are we going to the movies?"
+      },
+      "answer": "¿Fuimos al cine?",
+      "accept": [
+        "¿Nosotros fuimos al cine?"
+      ],
+      "wordIds": [
+        "33",
+        "632"
+      ],
+      "why": {
+        "en": "A question about a finished action: indefinido. Ir is irregular, nosotros: fuimos.",
+        "es": "Una pregunta sobre una acción terminada: perfecto simple. Ir es irregular, nosotros: fuimos."
+      }
+    },
+    {
+      "id": "i10-tr-19",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Van a la tienda.",
+        "en": "They are going to the store."
+      },
+      "answer": "Fueron a la tienda.",
+      "accept": [
+        "Ellos fueron a la tienda.",
+        "Ellas fueron a la tienda.",
+        "Ustedes fueron a la tienda."
+      ],
+      "wordIds": [
+        "33",
+        "119"
+      ],
+      "why": {
+        "en": "A single, finished action: indefinido. Ir is irregular, ellos: fueron.",
+        "es": "Una acción única y terminada: perfecto simple. Ir es irregular, ellos: fueron."
+      }
+    },
+    {
+      "id": "i10-tr-20",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Tengo un examen hoy.",
+        "en": "I have an exam today."
+      },
+      "answer": "Tuve un examen hoy.",
+      "accept": [
+        "Yo tuve un examen hoy.",
+        "Hoy tuve un examen.",
+        "Hoy yo tuve un examen."
+      ],
+      "wordIds": [
+        "16",
+        "610",
+        "52"
+      ],
+      "why": {
+        "en": "A closed past state: indefinido. Tener is irregular, yo: tuve.",
+        "es": "Un estado pasado y terminado: perfecto simple. Tener es irregular, yo: tuve."
+      }
+    },
+    {
+      "id": "i10-tr-21",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No tienes dinero.",
+        "en": "You don't have money."
+      },
+      "answer": "No tuviste dinero.",
+      "accept": [
+        "Tú no tuviste dinero."
+      ],
+      "wordIds": [
+        "16",
+        "123"
+      ],
+      "why": {
+        "en": "A negated, closed past state: indefinido. Tener is irregular, tú: tuviste.",
+        "es": "Un estado pasado, terminado y negado: perfecto simple. Tener es irregular, tú: tuviste."
+      }
+    },
+    {
+      "id": "i10-tr-22",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Tienen un problema?",
+        "en": "Do they have a problem?"
+      },
+      "answer": "¿Tuvieron un problema?",
+      "accept": [
+        "¿Ellos tuvieron un problema?",
+        "¿Ellas tuvieron un problema?",
+        "¿Ustedes tuvieron un problema?"
+      ],
+      "wordIds": [
+        "16",
+        "129"
+      ],
+      "why": {
+        "en": "A question about a closed past state: indefinido. Tener is irregular, ellos: tuvieron.",
+        "es": "Una pregunta sobre un estado pasado y terminado: perfecto simple. Tener es irregular, ellos: tuvieron."
+      }
+    },
+    {
+      "id": "i10-tr-23",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Sabes la verdad.",
+        "en": "You know the truth."
+      },
+      "answer": "Supiste la verdad.",
+      "accept": [
+        "Tú supiste la verdad."
+      ],
+      "wordIds": [
+        "74",
+        "286"
+      ],
+      "why": {
+        "en": "In the preterite, saber shifts meaning to 'find out' at a specific moment. Irregular, tú: supiste.",
+        "es": "En perfecto simple, saber cambia de sentido a 'enterarse' en un momento concreto. Es irregular, tú: supiste."
+      }
+    },
+    {
+      "id": "i10-tr-24",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No sabe la verdad.",
+        "en": "He doesn't know the truth."
+      },
+      "answer": "No supo la verdad.",
+      "accept": [
+        "Él no supo la verdad.",
+        "Ella no supo la verdad.",
+        "Usted no supo la verdad."
+      ],
+      "wordIds": [
+        "74",
+        "286"
+      ],
+      "why": {
+        "en": "Negated: he didn't find out the truth at that moment. Saber is irregular, él: supo.",
+        "es": "Negado: no se enteró de la verdad en ese momento. Saber es irregular, él: supo."
+      }
+    },
+    {
+      "id": "i10-tr-25",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Sabemos del problema.",
+        "en": "We know about the problem."
+      },
+      "answer": "Supimos del problema.",
+      "accept": [
+        "Nosotros supimos del problema."
+      ],
+      "wordIds": [
+        "74",
+        "129"
+      ],
+      "why": {
+        "en": "We found out at a specific moment: indefinido. Saber is irregular, nosotros: supimos.",
+        "es": "Nos enteramos en un momento concreto: perfecto simple. Saber es irregular, nosotros: supimos."
+      }
+    },
+    {
+      "id": "i10-tr-26",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Saben la verdad?",
+        "en": "Do they know the truth?"
+      },
+      "answer": "¿Supieron la verdad?",
+      "accept": [
+        "¿Ellos supieron la verdad?",
+        "¿Ellas supieron la verdad?",
+        "¿Ustedes supieron la verdad?"
+      ],
+      "wordIds": [
+        "74",
+        "286"
+      ],
+      "why": {
+        "en": "A question: did they find out at a specific moment. Saber is irregular, ellos: supieron.",
+        "es": "Una pregunta: si se enteraron en un momento concreto. Saber es irregular, ellos: supieron."
+      }
+    },
+    {
+      "id": "i10-tr-27",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Puedes mirar la película.",
+        "en": "You can watch the movie."
+      },
+      "answer": "Pudiste mirar la película.",
+      "accept": [
+        "Tú pudiste mirar la película."
+      ],
+      "wordIds": [
+        "77",
+        "208",
+        "284"
+      ],
+      "why": {
+        "en": "In the preterite, poder means 'managed to' do something. Irregular, tú: pudiste.",
+        "es": "En perfecto simple, poder significa que algo se logró hacer. Es irregular, tú: pudiste."
+      }
+    },
+    {
+      "id": "i10-tr-28",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No puede ir al parque.",
+        "en": "He can't go to the park."
+      },
+      "answer": "No pudo ir al parque.",
+      "accept": [
+        "Él no pudo ir al parque.",
+        "Ella no pudo ir al parque.",
+        "Usted no pudo ir al parque."
+      ],
+      "wordIds": [
+        "77",
+        "33",
+        "254"
+      ],
+      "why": {
+        "en": "Negated: he didn't manage to do it. Poder is irregular, él: pudo.",
+        "es": "Negado: no logró hacerlo. Poder es irregular, él: pudo."
+      }
+    },
+    {
+      "id": "i10-tr-29",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Podemos esperar en la tienda?",
+        "en": "Can we wait in the store?"
+      },
+      "answer": "¿Pudimos esperar en la tienda?",
+      "accept": [
+        "¿Nosotros pudimos esperar en la tienda?"
+      ],
+      "wordIds": [
+        "77",
+        "150",
+        "119"
+      ],
+      "why": {
+        "en": "A question: whether we managed to do it. Poder is irregular, nosotros: pudimos.",
+        "es": "Una pregunta: si logramos hacerlo. Poder es irregular, nosotros: pudimos."
+      }
+    },
+    {
+      "id": "i10-tr-30",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Pueden mirar la película.",
+        "en": "They can watch the movie."
+      },
+      "answer": "Pudieron mirar la película.",
+      "accept": [
+        "Ellos pudieron mirar la película.",
+        "Ellas pudieron mirar la película.",
+        "Ustedes pudieron mirar la película."
+      ],
+      "wordIds": [
+        "77",
+        "208",
+        "284"
+      ],
+      "why": {
+        "en": "They managed to do it: indefinido. Poder is irregular, ellos: pudieron.",
+        "es": "Lograron hacerlo: perfecto simple. Poder es irregular, ellos: pudieron."
+      }
+    },
+    {
+      "id": "i10-tr-31",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Miro la película en la ciudad.",
+        "en": "I watch the movie in the city."
+      },
+      "answer": "Miré la película en la ciudad.",
+      "accept": [
+        "Yo miré la película en la ciudad."
+      ],
+      "wordIds": [
+        "208",
+        "284",
+        "51"
+      ],
+      "why": {
+        "en": "A finished action: indefinido. Mirar is a regular -ar verb, yo: miré.",
+        "es": "Una acción terminada: perfecto simple. Mirar es un verbo regular en -ar, yo: miré."
+      }
+    },
+    {
+      "id": "i10-tr-32",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No mira la tienda.",
+        "en": "He doesn't look at the store."
+      },
+      "answer": "No miró la tienda.",
+      "accept": [
+        "Él no miró la tienda.",
+        "Ella no miró la tienda.",
+        "Usted no miró la tienda."
+      ],
+      "wordIds": [
+        "208",
+        "119"
+      ],
+      "why": {
+        "en": "A negated, finished action: indefinido. Mirar is a regular -ar verb, él: miró.",
+        "es": "Una acción negada y terminada: perfecto simple. Mirar es un verbo regular en -ar, él: miró."
+      }
+    },
+    {
+      "id": "i10-tr-33",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Miran la ciudad?",
+        "en": "Are they looking at the city?"
+      },
+      "answer": "¿Miraron la ciudad?",
+      "accept": [
+        "¿Ellos miraron la ciudad?",
+        "¿Ellas miraron la ciudad?",
+        "¿Ustedes miraron la ciudad?"
+      ],
+      "wordIds": [
+        "208",
+        "51"
+      ],
+      "why": {
+        "en": "A question about a finished action: indefinido. Mirar is a regular -ar verb, ellos: miraron.",
+        "es": "Una pregunta sobre una acción terminada: perfecto simple. Mirar es un verbo regular en -ar, ellos: miraron."
+      }
+    },
+    {
+      "id": "i10-tr-34",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Miran la película tarde.",
+        "en": "You (all) watch the movie late."
+      },
+      "answer": "Miraron la película tarde.",
+      "accept": [
+        "Ustedes miraron la película tarde."
+      ],
+      "wordIds": [
+        "208",
+        "284",
+        "174"
+      ],
+      "why": {
+        "en": "A finished action: indefinido. Mirar is a regular -ar verb, ustedes: miraron.",
+        "es": "Una acción terminada: perfecto simple. Mirar es un verbo regular en -ar, ustedes: miraron."
+      }
+    },
+    {
+      "id": "i10-tr-35",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Paso por el parque.",
+        "en": "I stop by the park."
+      },
+      "answer": "Pasé por el parque.",
+      "accept": [
+        "Yo pasé por el parque."
+      ],
+      "wordIds": [
+        "220",
+        "254"
+      ],
+      "why": {
+        "en": "A finished, one-time event: indefinido. Pasar is a regular -ar verb, yo: pasé.",
+        "es": "Un hecho único y terminado: perfecto simple. Pasar es un verbo regular en -ar, yo: pasé."
+      }
+    },
+    {
+      "id": "i10-tr-36",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No pasas por la tienda.",
+        "en": "You don't stop by the store."
+      },
+      "answer": "No pasaste por la tienda.",
+      "accept": [
+        "Tú no pasaste por la tienda."
+      ],
+      "wordIds": [
+        "220",
+        "119"
+      ],
+      "why": {
+        "en": "A negated, finished event: indefinido. Pasar is a regular -ar verb, tú: pasaste.",
+        "es": "Un hecho negado y terminado: perfecto simple. Pasar es un verbo regular en -ar, tú: pasaste."
+      }
+    },
+    {
+      "id": "i10-tr-37",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Pasan por el cine?",
+        "en": "Do they stop by the movies?"
+      },
+      "answer": "¿Pasaron por el cine?",
+      "accept": [
+        "¿Ellos pasaron por el cine?",
+        "¿Ellas pasaron por el cine?",
+        "¿Ustedes pasaron por el cine?"
+      ],
+      "wordIds": [
+        "220",
+        "632"
+      ],
+      "why": {
+        "en": "A question about a finished event: indefinido. Pasar is a regular -ar verb, ellos: pasaron.",
+        "es": "Una pregunta sobre un hecho terminado: perfecto simple. Pasar es un verbo regular en -ar, ellos: pasaron."
+      }
+    },
+    {
+      "id": "i10-tr-38",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Pasan por la playa.",
+        "en": "You (all) stop by the beach."
+      },
+      "answer": "Pasaron por la playa.",
+      "accept": [
+        "Ustedes pasaron por la playa."
+      ],
+      "wordIds": [
+        "220",
+        "391"
+      ],
+      "why": {
+        "en": "A finished event: indefinido. Pasar is a regular -ar verb, ustedes: pasaron.",
+        "es": "Un hecho terminado: perfecto simple. Pasar es un verbo regular en -ar, ustedes: pasaron."
+      }
+    },
+    {
+      "id": "i10-tr-39",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Espero en la playa.",
+        "en": "I wait at the beach."
+      },
+      "answer": "Esperé en la playa.",
+      "accept": [
+        "Yo esperé en la playa."
+      ],
+      "wordIds": [
+        "150",
+        "391"
+      ],
+      "why": {
+        "en": "A finished period of waiting: indefinido. Esperar is a regular -ar verb, yo: esperé.",
+        "es": "Una espera terminada: perfecto simple. Esperar es un verbo regular en -ar, yo: esperé."
+      }
+    },
+    {
+      "id": "i10-tr-40",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No esperas el examen.",
+        "en": "You are not waiting for the exam."
+      },
+      "answer": "No esperaste el examen.",
+      "accept": [
+        "Tú no esperaste el examen."
+      ],
+      "wordIds": [
+        "150",
+        "610"
+      ],
+      "why": {
+        "en": "A negated, finished waiting: indefinido. Esperar is a regular -ar verb, tú: esperaste.",
+        "es": "Una espera negada y terminada: perfecto simple. Esperar es un verbo regular en -ar, tú: esperaste."
+      }
+    },
+    {
+      "id": "i10-tr-41",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Espera en el cine?",
+        "en": "Is he waiting at the movies?"
+      },
+      "answer": "¿Esperó en el cine?",
+      "accept": [
+        "¿Él esperó en el cine?",
+        "¿Ella esperó en el cine?",
+        "¿Usted esperó en el cine?"
+      ],
+      "wordIds": [
+        "150",
+        "632"
+      ],
+      "why": {
+        "en": "A question about a finished waiting: indefinido. Esperar is a regular -ar verb, él: esperó.",
+        "es": "Una pregunta sobre una espera terminada: perfecto simple. Esperar es un verbo regular en -ar, él: esperó."
+      }
+    },
+    {
+      "id": "i10-tr-42",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Esperan la fiesta.",
+        "en": "You (all) are waiting for the party."
+      },
+      "answer": "Esperaron la fiesta.",
+      "accept": [
+        "Ustedes esperaron la fiesta."
+      ],
+      "wordIds": [
+        "150",
+        "285"
+      ],
+      "why": {
+        "en": "A finished waiting: indefinido. Esperar is a regular -ar verb, ustedes: esperaron.",
+        "es": "Una espera terminada: perfecto simple. Esperar es un verbo regular en -ar, ustedes: esperaron."
+      }
+    },
+    {
+      "id": "i10-tr-43",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Necesito el dinero hoy.",
+        "en": "I need the money today."
+      },
+      "answer": "Necesité el dinero hoy.",
+      "accept": [
+        "Yo necesité el dinero hoy.",
+        "Hoy necesité el dinero.",
+        "Hoy yo necesité el dinero."
+      ],
+      "wordIds": [
+        "143",
+        "123",
+        "52"
+      ],
+      "why": {
+        "en": "A finished, specific need: indefinido. Necesitar is a regular -ar verb, yo: necesité.",
+        "es": "Una necesidad concreta y terminada: perfecto simple. Necesitar es un verbo regular en -ar, yo: necesité."
+      }
+    },
+    {
+      "id": "i10-tr-44",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No necesita el examen.",
+        "en": "He doesn't need the exam."
+      },
+      "answer": "No necesitó el examen.",
+      "accept": [
+        "Él no necesitó el examen.",
+        "Ella no necesitó el examen.",
+        "Usted no necesitó el examen."
+      ],
+      "wordIds": [
+        "143",
+        "610"
+      ],
+      "why": {
+        "en": "A negated, finished need: indefinido. Necesitar is a regular -ar verb, él: necesitó.",
+        "es": "Una necesidad negada y terminada: perfecto simple. Necesitar es un verbo regular en -ar, él: necesitó."
+      }
+    },
+    {
+      "id": "i10-tr-45",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Necesitan la música?",
+        "en": "Do they need the music?"
+      },
+      "answer": "¿Necesitaron la música?",
+      "accept": [
+        "¿Ellos necesitaron la música?",
+        "¿Ellas necesitaron la música?",
+        "¿Ustedes necesitaron la música?"
+      ],
+      "wordIds": [
+        "143",
+        "283"
+      ],
+      "why": {
+        "en": "A question about a finished need: indefinido. Necesitar is a regular -ar verb, ellos: necesitaron.",
+        "es": "Una pregunta sobre una necesidad terminada: perfecto simple. Necesitar es un verbo regular en -ar, ellos: necesitaron."
+      }
+    },
+    {
+      "id": "i10-tr-46",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Necesitan el viaje.",
+        "en": "You (all) need the trip."
+      },
+      "answer": "Necesitaron el viaje.",
+      "accept": [
+        "Ustedes necesitaron el viaje."
+      ],
+      "wordIds": [
+        "143",
+        "259"
+      ],
+      "why": {
+        "en": "A finished need: indefinido. Necesitar is a regular -ar verb, ustedes: necesitaron.",
+        "es": "Una necesidad terminada: perfecto simple. Necesitar es un verbo regular en -ar, ustedes: necesitaron."
+      }
+    },
+    {
+      "id": "i10-tr-47",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "¿Te gusta la playa?",
+        "en": "Do you like the beach?"
+      },
+      "answer": "¿Te gustó la playa?",
+      "accept": [
+        "¿A ti te gustó la playa?"
+      ],
+      "wordIds": [
+        "88",
+        "391"
+      ],
+      "why": {
+        "en": "A question about a single, finished moment of liking something: indefinido. With gustar the thing that pleases is the subject ('la playa'), third person singular: gustó.",
+        "es": "Una pregunta sobre un momento único y terminado de que algo gustó: perfecto simple. En gustar el sujeto es lo que gusta ('la playa'), tercera persona singular: gustó."
+      }
+    },
+    {
+      "id": "i10-tr-48",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Le gusta el cine.",
+        "en": "He likes the movies."
+      },
+      "answer": "Le gustó el cine.",
+      "accept": [
+        "A él le gustó el cine.",
+        "A ella le gustó el cine.",
+        "A usted le gustó el cine."
+      ],
+      "wordIds": [
+        "88",
+        "632"
+      ],
+      "why": {
+        "en": "A single, finished moment of liking something: indefinido. With gustar the thing that pleases is the subject ('el cine'), third person singular: gustó.",
+        "es": "Un momento único y terminado de que algo gustó: perfecto simple. En gustar el sujeto es lo que gusta ('el cine'), tercera persona singular: gustó."
+      }
+    },
+    {
+      "id": "i10-tr-49",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "No nos gusta la ciudad.",
+        "en": "We don't like the city."
+      },
+      "answer": "No nos gustó la ciudad.",
+      "accept": [
+        "A nosotros no nos gustó la ciudad."
+      ],
+      "wordIds": [
+        "88",
+        "51"
+      ],
+      "why": {
+        "en": "A negated, finished moment of liking something: indefinido. With gustar the thing that pleases is the subject ('la ciudad'), third person singular: gustó.",
+        "es": "Un momento negado y terminado de que algo gustó: perfecto simple. En gustar el sujeto es lo que gusta ('la ciudad'), tercera persona singular: gustó."
+      }
+    },
+    {
+      "id": "i10-tr-50",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "es": "Les gustan las películas.",
+        "en": "They like the movies."
+      },
+      "answer": "Les gustaron las películas.",
+      "accept": [
+        "A ellos les gustaron las películas.",
+        "A ellas les gustaron las películas.",
+        "A ustedes les gustaron las películas."
+      ],
+      "wordIds": [
+        "88",
+        "284"
+      ],
+      "why": {
+        "en": "A single, finished moment of liking something, plural subject: indefinido. With gustar the thing that pleases is the subject ('las películas'), third person plural: gustaron.",
+        "es": "Un momento único y terminado de que algo gustó, sujeto plural: perfecto simple. En gustar el sujeto es lo que gusta ('las películas'), tercera persona plural: gustaron."
+      }
+    },
+    {"id":"i10-01","sentence":"Ayer yo ___ en la playa.","options":["estuve","estoy","estuvo"],"correct":0,"why":{"en":"Ayer points to a finished past action, and yo takes the irregular form of estar: estuve.","es":"Ayer señala una acción pasada y terminada, y yo lleva la forma irregular de estar: estuve."},"wrong":{"estoy":{"en":"«Estoy» is the present tense: I am (now). Ayer asks for the past: estuve.","es":"«Estoy» es el presente: estoy (ahora). Ayer pide el pasado: estuve."},"estuvo":{"en":"«Estuvo» belongs to él/ella/usted: «Ella estuvo en la playa» would mean SHE was there, not me.","es":"«Estuvo» es de él/ella/usted: «Ella estuvo en la playa» significaría que ELLA estuvo allí, no yo."}},"examples":["Ayer tú estuviste en la oficina.","Anoche nosotros estuvimos en casa de Rosa."],"tr":{"en":"Yesterday I was at the beach.","es":"Ayer yo estuve en la playa."}},
+    {"id":"i10-02","sentence":"Anoche ustedes ___ al cine.","options":["fueron","van","fue"],"correct":0,"why":{"en":"Anoche is a finished past, and ustedes takes the plural: fueron (ir).","es":"Anoche es un pasado terminado, y ustedes lleva el plural: fueron (ir)."},"wrong":{"van":{"en":"«Van» is the present tense: you go. Anoche asks for the past: fueron.","es":"«Van» es el presente: ustedes van. Anoche pide el pasado: fueron."},"fue":{"en":"«Fue» is singular: «Él fue al cine» would mean ONE person went, but ustedes is plural.","es":"«Fue» es singular: «Él fue al cine» significaría que fue UNA persona, pero ustedes es plural."}},"examples":["Ayer yo fui al mercado.","El sábado ella fue a Puebla con su familia."],"tr":{"en":"Last night you all went to the movies.","es":"Anoche ustedes fueron al cine."}},
+    {"id":"i10-03","sentence":"El año pasado nosotros no ___ ir a la fiesta.","options":["pudimos","podemos","pudieron"],"correct":0,"why":{"en":"El año pasado is a finished past, and poder has the stem pud-: nosotros pudimos.","es":"El año pasado es un pasado terminado, y poder tiene la raíz pud-: nosotros pudimos."},"wrong":{"podemos":{"en":"«Podemos» is the present tense: we can. El año pasado asks for the past: pudimos.","es":"«Podemos» es el presente: podemos. El año pasado pide el pasado: pudimos."},"pudieron":{"en":"«Pudieron» belongs to ellos/ustedes: it would mean THEY could not go, not us.","es":"«Pudieron» es de ellos/ustedes: significaría que ELLOS no pudieron ir, no nosotros."}},"examples":["Ayer Marta no pudo abrir la puerta.","Anoche yo no pude dormir."],"tr":{"en":"Last year we could not go to the party.","es":"El año pasado nosotros no pudimos ir a la fiesta."}},
+    {"id":"i10-04","sentence":"¿Tú ___ la verdad ayer?","options":["supiste","sabes","supo"],"correct":0,"why":{"en":"Ayer is a finished past, and saber has the stem sup-: tú supiste.","es":"Ayer es un pasado terminado, y saber tiene la raíz sup-: tú supiste."},"wrong":{"sabes":{"en":"«Sabes» is the present tense: you know. Ayer asks for the past: supiste.","es":"«Sabes» es el presente: tú sabes. Ayer pide el pasado: supiste."},"supo":{"en":"«Supo» belongs to él/ella/usted: «¿Ella supo la verdad?» would ask about HER, not about you.","es":"«Supo» es de él/ella/usted: «¿Ella supo la verdad?» preguntaría por ELLA, no por ti."}},"examples":["Ayer Luis supo la noticia.","Anoche ustedes supieron el resultado del examen."],"tr":{"en":"Did you find out the truth yesterday?","es":"¿Tú supiste la verdad ayer?"}},
+    {"id":"i10-05","sentence":"Mi hermano ___ dinero para el viaje.","options":["necesitó","necesito","necesitaron"],"correct":0,"why":{"en":"Necesitar is regular: él/ella takes -ó (necesitó). Mi hermano is one person.","es":"Necesitar es regular: él/ella lleva -ó (necesitó). Mi hermano es una persona."},"wrong":{"necesito":{"en":"«Necesito» belongs to yo: «Yo necesito dinero» would mean I need money, not my brother.","es":"«Necesito» es de yo: «Yo necesito dinero» significaría que YO necesito dinero, no mi hermano."},"necesitaron":{"en":"«Necesitaron» is plural: it would mean SEVERAL people needed money, but mi hermano is one person.","es":"«Necesitaron» es plural: significaría que VARIAS personas necesitaron dinero, pero mi hermano es una sola persona."}},"examples":["Ayer tú necesitaste ayuda en casa.","Mi prima necesitó lentes nuevos el año pasado."],"tr":{"en":"My brother needed money for the trip.","es":"Mi hermano necesitó dinero para el viaje."}},
+    {"id":"i10-form-01","kind":"form","verb":"estar","person":"yo","answer":"estuve","table":"ind10-estar","tense":{"from":"presente","to":"indefinido"},"wrong":{"estoy":{"en":"Estoy is in the present tense. This task asks for the preterite (indefinido): estuve.","es":"Estoy está en presente. Esta tarea pide pretérito indefinido: estuve."},"estar":{"en":"The infinitive does not change with the person. Conjugate estar for yo: estuve.","es":"El infinitivo no cambia con la persona. Conjuga estar para yo: estuve."}}},
+    {"id":"i10-form-02","kind":"form","verb":"tener","person":"tú","answer":"tuviste","table":"ind10-tener","tense":{"from":"presente","to":"indefinido"},"wrong":{"tienes":{"en":"Tienes is in the present tense. This task asks for the preterite (indefinido): tuviste.","es":"Tienes está en presente. Esta tarea pide pretérito indefinido: tuviste."},"tener":{"en":"The infinitive does not change with the person. Conjugate tener for tú: tuviste.","es":"El infinitivo no cambia con la persona. Conjuga tener para tú: tuviste."}}},
+    {"id":"i10-form-03","kind":"form","verb":"ir","person":"nosotros","answer":"fuimos","table":"ind10-ir","tense":{"from":"presente","to":"indefinido"},"wrong":{"vamos":{"en":"Vamos is in the present tense. This task asks for the preterite (indefinido): fuimos.","es":"Vamos está en presente. Esta tarea pide pretérito indefinido: fuimos."},"ir":{"en":"The infinitive does not change with the person. Conjugate ir for nosotros: fuimos.","es":"El infinitivo no cambia con la persona. Conjuga ir para nosotros: fuimos."}}},
+    {"id":"i10-form-04","kind":"form","verb":"poder","person":"ellos/ellas/ustedes","answer":"pudieron","table":"ind10-poder","tense":{"from":"presente","to":"indefinido"},"wrong":{"pueden":{"en":"Pueden is in the present tense. This task asks for the preterite (indefinido): pudieron.","es":"Pueden está en presente. Esta tarea pide pretérito indefinido: pudieron."},"poder":{"en":"The infinitive does not change with the person. Conjugate poder for ellos, ellas and ustedes: pudieron.","es":"El infinitivo no cambia con la persona. Conjuga poder para ellos, ellas and ustedes: pudieron."}}},
+    {"id":"i10-form-05","kind":"form","verb":"gustar","person":"él/ella/usted","answer":"gustó","table":"ind10-gustar","tense":{"from":"presente","to":"indefinido"},"wrong":{"gusta":{"en":"Gusta is in the present tense. This task asks for the preterite (indefinido): gustó.","es":"Gusta está en presente. Esta tarea pide pretérito indefinido: gustó."},"gustar":{"en":"The infinitive does not change with the person. Conjugate gustar for él, ella and usted: gustó.","es":"El infinitivo no cambia con la persona. Conjuga gustar para él, ella and usted: gustó."}}},
+    {"kind":"why","id":"i10-why-01","es":"Estuve en la playa ayer.","target":"Estuve","tr":{"en":"I was at the beach yesterday.","es":"Estuve en la playa ayer."},"options":[{"text":{"en":"regular -AR verb, yo: -é","es":"verbo regular en -AR, yo: -é"},"wrong":{"en":"Estar does not follow the regular -ar pattern: its stem changes to estuv- in the preterite.","es":"Estar no sigue el patrón regular de -ar: su raíz cambia a estuv- en el perfecto simple."}},{"text":{"en":"strong stem, no accent","es":"raíz fuerte, sin tilde"}},{"text":{"en":"present tense: a state now","es":"presente: un estado ahora"},"wrong":{"en":"The present would be «estoy en la playa»; ayer points to a finished past.","es":"El presente sería «estoy en la playa»; ayer señala un pasado terminado."}}],"correctIndex":1},
+    {"kind":"why","id":"i10-why-02","es":"Fuiste al cine con tus amigos.","target":"Fuiste","tr":{"en":"You went to the movies with your friends.","es":"Fuiste al cine con tus amigos."},"options":[{"text":{"en":"regular -AR verb, tú: -aste","es":"verbo regular en -AR, tú: -aste"},"wrong":{"en":"Ir is irregular: it does not have -aste. Its preterite is the same as that of ser.","es":"Ir es irregular: no lleva -aste. Su perfecto simple es el mismo que el de ser."}},{"text":{"en":"present tense: you go","es":"presente: tú vas"},"wrong":{"en":"«Vas» is the present: you go. This sentence tells what happened, a finished action.","es":"«Vas» es el presente: tú vas. Esta frase cuenta lo que pasó, una acción terminada."}},{"text":{"en":"ir: its preterite is the same as ser","es":"ir: su perfecto simple es igual al de ser"}}],"correctIndex":2},
+    {"kind":"why","id":"i10-why-03","es":"No pude ir a la fiesta.","target":"pude","tr":{"en":"I could not go to the party.","es":"No pude ir a la fiesta."},"options":[{"text":{"en":"strong stem pud-, no accent","es":"raíz fuerte pud-, sin tilde"}},{"text":{"en":"regular -ER verb, yo: -í","es":"verbo regular en -ER, yo: -í"},"wrong":{"en":"Poder is not regular: its stem changes to pud-, and the yo form has no accent.","es":"Poder no es regular: su raíz cambia a pud-, y la forma de yo no lleva tilde."}},{"text":{"en":"present tense: I can","es":"presente: yo puedo"},"wrong":{"en":"«Puedo» is the present: I can. Here the speaker could not on that occasion, a finished event.","es":"«Puedo» es el presente: yo puedo. Aquí el hablante no pudo en esa ocasión, un hecho terminado."}}],"correctIndex":0},
+    {"kind":"why","id":"i10-why-04","es":"Mi madre me esperó en el parque.","target":"esperó","tr":{"en":"My mother waited for me in the park.","es":"Mi madre me esperó en el parque."},"options":[{"text":{"en":"regular -AR verb, ella: -ó","es":"verbo regular en -AR, ella: -ó"}},{"text":{"en":"strong stem, ella: no accent","es":"raíz fuerte, ella: sin tilde"},"wrong":{"en":"Esperar is a regular verb: its stem does not change, so ella keeps the accented -ó.","es":"Esperar es un verbo regular: su raíz no cambia, así que ella conserva la -ó con tilde."}},{"text":{"en":"-ER/-IR verb, ella: -ió","es":"verbo en -ER/-IR, ella: -ió"},"wrong":{"en":"Esperar is an -ar verb: ella takes -ó, not -ió.","es":"Esperar es un verbo en -ar: ella lleva -ó, no -ió."}}],"correctIndex":0},
+    {"kind":"why","id":"i10-why-05","es":"Me gustó la película.","target":"gustó","tr":{"en":"I liked the movie.","es":"Me gustó la película."},"options":[{"text":{"en":"one thing pleased me, once and finished","es":"una cosa me agradó, una vez y terminada"}},{"text":{"en":"several things pleased me","es":"varias cosas me agradaron"},"wrong":{"en":"Several things would need the plural: «Me gustaron las películas». Here there is one movie.","es":"Varias cosas necesitarían el plural: «Me gustaron las películas». Aquí hay una sola película."}},{"text":{"en":"present tense: I like it in general","es":"presente: me gusta en general"},"wrong":{"en":"«Me gusta la película» is the present, a general liking; the accent on -ó says it was on that one occasion, finished.","es":"«Me gusta la película» es el presente, un gusto general; la tilde en -ó dice que fue en esa ocasión, terminada."}}],"correctIndex":0},
+    {"id":"i10-cloze-01","kind":"opencloze","trial":true,"text":"Ayer nosotros ___ (ir) al parque. Mi madre ___ (esperar) en casa y mi padre ___ (pasar) por la tienda.","answers":["fuimos","esperó","pasó"],"tr":{"en":"Yesterday we went to the park. My mother waited at home and my father stopped by the store.","es":"Ayer nosotros fuimos (ir) al parque. Mi madre esperó (esperar) en casa y mi padre pasó (pasar) por la tienda."},"why":{"en":"Ir: nosotros fuimos (same as ser). Esperar and pasar are regular: ella esperó, él pasó.","es":"Ir: nosotros fuimos (igual que ser). Esperar y pasar son regulares: ella esperó, él pasó."}},
+    {"id":"i10-cloze-02","kind":"opencloze","trial":true,"text":"El sábado yo ___ (tener) una fiesta. Mis amigos ___ (estar) en mi casa y ___ (mirar) una película.","answers":["tuve","estuvieron","miraron"],"tr":{"en":"On Saturday I had a party. My friends were at my house and watched a movie.","es":"El sábado yo tuve (tener) una fiesta. Mis amigos estuvieron (estar) en mi casa y miraron (mirar) una película."},"why":{"en":"Strong stems: yo tuve, ellos estuvieron (no accents). Mirar is regular: ellos miraron.","es":"Raíces fuertes: yo tuve, ellos estuvieron (sin tilde). Mirar es regular: ellos miraron."}},
+    {"id":"i10-cloze-03","kind":"opencloze","trial":true,"text":"Ayer tú no ___ (poder) venir a la fiesta. Nosotros ___ (esperar) una hora y después ___ (ir) a casa.","answers":["pudiste","esperamos","fuimos"],"tr":{"en":"Yesterday you could not come to the party. We waited an hour and then went home.","es":"Ayer tú no pudiste (poder) venir a la fiesta. Nosotros esperamos (esperar) una hora y después fuimos (ir) a casa."},"why":{"en":"Poder has the stem pud-: tú pudiste. Esperar is regular: nosotros esperamos. Ir: nosotros fuimos.","es":"Poder tiene la raíz pud-: tú pudiste. Esperar es regular: nosotros esperamos. Ir: nosotros fuimos."}},
+    {"id":"i10-cloze-04","kind":"opencloze","trial":true,"text":"Yo ___ (saber) la noticia anoche. Mi hermano ___ (necesitar) ayuda y yo ___ (estar) con él.","answers":["supe","necesitó","estuve"],"tr":{"en":"I found out the news last night. My brother needed help and I was with him.","es":"Yo supe (saber) la noticia anoche. Mi hermano necesitó (necesitar) ayuda y yo estuve (estar) con él."},"why":{"en":"Saber has the stem sup-: yo supe. Necesitar is regular: él necesitó. Estar has the stem estuv-: yo estuve.","es":"Saber tiene la raíz sup-: yo supe. Necesitar es regular: él necesitó. Estar tiene la raíz estuv-: yo estuve."}},
+    {"id":"i10-cloze-05","kind":"opencloze","trial":true,"text":"Ayer a mi madre le ___ (gustar) la película. Mis padres ___ (pasar) una tarde en el cine y yo ___ (estar) en casa.","answers":["gustó","pasaron","estuve"],"tr":{"en":"Yesterday my mother liked the movie. My parents spent an afternoon at the cinema and I was at home.","es":"Ayer a mi madre le gustó (gustar) la película. Mis padres pasaron (pasar) una tarde en el cine y yo estuve (estar) en casa."},"why":{"en":"The verb follows what pleases: la película is one thing, so gustó. Mis padres pasaron (-aron). Yo estuve (strong stem).","es":"El verbo sigue a lo que agrada: la película es una cosa, así que gustó. Mis padres pasaron (-aron). Yo estuve (raíz fuerte)."}},
+    {"id":"i10-fix-01","kind":"fix","trial":true,"es":"Mis padres estuvo en el cine.","wrongIndex":2,"answer":"estuvieron","explain":{"en":"Mis padres is plural, so the ending is -ieron: estuvieron.","es":"Mis padres es plural, así que la terminación es -ieron: estuvieron."},"tr":{"en":"My parents were at the movies.","es":"Mis padres estuvieron en el cine."}},
+    {"id":"i10-fix-02","kind":"fix","trial":true,"es":"Mi madre fueron al mercado.","wrongIndex":2,"answer":"fue","explain":{"en":"Mi madre is one person, so the form is singular: fue.","es":"Mi madre es una persona, así que la forma es singular: fue."},"tr":{"en":"My mother went to the market.","es":"Mi madre fue al mercado."}},
+    {"id":"i10-fix-03","kind":"fix","trial":true,"es":"Mi hermano y yo necesitó dinero.","wrongIndex":4,"answer":"necesitamos","explain":{"en":"Mi hermano y yo means we (nosotros): -amos, necesitamos.","es":"Mi hermano y yo es nosotros: -amos, necesitamos."},"tr":{"en":"My brother and I needed money.","es":"Mi hermano y yo necesitamos dinero."}},
+    {"id":"i10-fix-04","kind":"fix","trial":true,"es":"Mi madre no me espero.","wrongIndex":4,"answer":"esperó","explain":{"en":"Ella needs the written accent: esperó. Without it, espero is the present (yo).","es":"Ella necesita la tilde: esperó. Sin ella, espero es el presente (yo)."},"tr":{"en":"My mother did not wait for me.","es":"Mi madre no me esperó."}},
+    {"id":"i10-fix-05","kind":"fix","trial":true,"es":"Mis amigos no pudo venir.","wrongIndex":3,"answer":"pudieron","explain":{"en":"Mis amigos is plural, so poder takes -ieron: pudieron.","es":"Mis amigos es plural, así que poder lleva -ieron: pudieron."},"tr":{"en":"My friends could not come.","es":"Mis amigos no pudieron venir."}},
+    {"id":"i10-bank-01","kind":"bank","trial":true,"bank":["estar","necesitar","gustar"],"es":"Ayer yo ___ en casa todo el día.","word":"estar","answer":"estuve","tr":{"en":"Yesterday I was at home all day.","es":"Ayer yo estuve en casa todo el día."},"why":{"en":"Estar has the stem estuv-, yo: estuve.","es":"Estar tiene la raíz estuv-, yo: estuve."}},
+    {"id":"i10-bank-02","kind":"bank","trial":true,"bank":["tener","ir","saber"],"es":"Ayer mis amigos ___ un examen difícil.","word":"tener","answer":"tuvieron","tr":{"en":"Yesterday my friends had a difficult exam.","es":"Ayer mis amigos tuvieron un examen difícil."},"why":{"en":"Tener has the stem tuv-, ellos: tuvieron.","es":"Tener tiene la raíz tuv-, ellos: tuvieron."}},
+    {"id":"i10-bank-03","kind":"bank","trial":true,"bank":["poder","mirar","pasar"],"es":"Ayer tú no ___ venir a la fiesta.","word":"poder","answer":"pudiste","tr":{"en":"Yesterday you could not come to the party.","es":"Ayer tú no pudiste venir a la fiesta."},"why":{"en":"Poder has the stem pud-, tú: pudiste.","es":"Poder tiene la raíz pud-, tú: pudiste."}},
+    {"id":"i10-bank-04","kind":"bank","trial":true,"bank":["mirar","ir","poder"],"es":"Anoche ellos ___ la película en el cine.","word":"mirar","answer":"miraron","tr":{"en":"Last night they watched the movie at the cinema.","es":"Anoche ellos miraron la película en el cine."},"why":{"en":"Mirar is regular, ellos: miraron.","es":"Mirar es regular, ellos: miraron."}},
+    {"id":"i10-bank-05","kind":"bank","trial":true,"bank":["gustar","esperar","pasar"],"es":"Ayer a mis padres les ___ el restaurante.","word":"gustar","answer":"gustó","tr":{"en":"Yesterday my parents liked the restaurant.","es":"Ayer a mis padres les gustó el restaurante."},"why":{"en":"The verb follows what pleases: el restaurante is one thing, so gustó.","es":"El verbo sigue a lo que agrada: el restaurante es una cosa, así que gustó."}},
+    {"id":"i10-order-01","kind":"order","trial":true,"prompt":{"en":"My parents were at the park.","es":"Mis padres estuvieron en el parque."},"es":"Mis padres estuvieron en el parque."},
+    {"id":"i10-order-02","kind":"order","trial":true,"prompt":{"en":"Did you have time to wait?","es":"¿Tuviste tiempo para esperar?"},"es":"¿Tuviste tiempo para esperar?"},
+    {"id":"i10-order-03","kind":"order","trial":true,"prompt":{"en":"We stopped by the store.","es":"Pasamos por la tienda."},"es":"Pasamos por la tienda."},
+    {"id":"i10-order-04","kind":"order","trial":true,"prompt":{"en":"We did not know anything.","es":"No supimos nada."},"es":"No supimos nada."},
+    {"id":"i10-order-05","kind":"order","trial":true,"prompt":{"en":"My mother liked the party.","es":"A mi madre le gustó la fiesta."},"es":"A mi madre le gustó la fiesta.","accept":["La fiesta le gustó a mi madre.","Le gustó la fiesta a mi madre."]},
+    {"id":"i10-tr-51","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"es":"El examen es difícil.","en":"The exam is difficult."},"answer":"El examen fue difícil.","wordIds":["610","11","140"],"why":{"en":"A finished state: indefinido. Ser is irregular, él: fue (the same as ir).","es":"Un estado terminado: perfecto simple. Ser es irregular, él: fue (igual que ir)."}},
+    {"id":"i10-tr-52","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"es":"Eres mi amigo.","en":"You are my friend."},"answer":"Fuiste mi amigo.","accept":["Tú fuiste mi amigo."],"wordIds":["11","40"],"why":{"en":"A finished state: indefinido. Ser is irregular, tú: fuiste (the same as ir).","es":"Un estado terminado: perfecto simple. Ser es irregular, tú: fuiste (igual que ir)."}},
+    {"id":"i10-tr-53","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"es":"Es un día largo.","en":"It is a long day."},"answer":"Fue un día largo.","wordIds":["11","53","290"],"why":{"en":"A finished day: indefinido. Ser is irregular, él: fue (the same as ir).","es":"Un día terminado: perfecto simple. Ser es irregular, él: fue (igual que ir)."}},
+    {"id":"i10-tr-54","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"es":"Somos estudiantes.","en":"We are students."},"answer":"Fuimos estudiantes.","accept":["Nosotros fuimos estudiantes."],"wordIds":["11","382"],"why":{"en":"A finished state: indefinido. Ser is irregular, nosotros: fuimos (the same as ir).","es":"Un estado terminado: perfecto simple. Ser es irregular, nosotros: fuimos (igual que ir)."}},
+    {"id":"i10-tr-55","kind":"transform","tense":{"from":"presente","to":"indefinido"},"prompt":{"es":"Son vecinos.","en":"They are neighbors."},"answer":"Fueron vecinos.","accept":["Ellos fueron vecinos.","Ellas fueron vecinos.","Ustedes fueron vecinos."],"wordIds":["11","385"],"why":{"en":"A finished state: indefinido. Ser is irregular, ellos: fueron (the same as ir).","es":"Un estado terminado: perfecto simple. Ser es irregular, ellos: fueron (igual que ir)."}},
+    {"id":"i10-06","sentence":"Anoche la fiesta ___ muy larga.","options":["fue","es","fueron"],"correct":0,"why":{"en":"Anoche is a finished past, and la fiesta is singular: fue (ser).","es":"Anoche es un pasado terminado, y la fiesta es singular: fue (ser)."},"wrong":{"es":{"en":"«Es» is the present tense: it is. Anoche asks for the past: fue.","es":"«Es» es el presente: es. Anoche pide el pasado: fue."},"fueron":{"en":"«Fueron» is plural: the party is one thing, so the form is singular: fue.","es":"«Fueron» es plural: la fiesta es una sola cosa, así que la forma es singular: fue."}},"examples":["Ayer el examen fue muy fácil.","El viaje a Londres fue muy bonito."],"tr":{"en":"Last night the party was very long.","es":"Anoche la fiesta fue muy larga."}},
+    {"id":"i10-form-06","kind":"form","verb":"ser","person":"nosotros","answer":"fuimos","table":"ind10-ser","tense":{"from":"presente","to":"indefinido"},"wrong":{"somos":{"en":"Somos is in the present tense. This task asks for the preterite (indefinido): fuimos.","es":"Somos está en presente. Esta tarea pide pretérito indefinido: fuimos."},"ser":{"en":"The infinitive does not change with the person. Conjugate ser for nosotros: fuimos.","es":"El infinitivo no cambia con la persona. Conjuga ser para nosotros: fuimos."}}},
+    {"kind":"why","id":"i10-why-06","es":"Fue un día largo.","target":"Fue","tr":{"en":"It was a long day.","es":"Fue un día largo."},"options":[{"text":{"en":"present tense: it is","es":"presente: es"},"wrong":{"en":"«Es» is the present: it is. This sentence tells what happened, a finished action.","es":"«Es» es el presente: es. Esta frase cuenta lo que pasó, una acción terminada."}},{"text":{"en":"ser: its preterite is the same as ir","es":"ser: su perfecto simple es igual al de ir"}},{"text":{"en":"regular -AR verb, he: -ó","es":"verbo regular en -AR, él: -ó"},"wrong":{"en":"Ser is irregular: its preterite does not end in -ó. It is the same as that of ir: fue.","es":"Ser es irregular: su perfecto simple no termina en -ó. Es igual al de ir: fue."}}],"correctIndex":1},
+    {"id":"i10-cloze-06","kind":"opencloze","trial":true,"text":"Ayer la clase ___ (ser) larga y nosotros ___ (estar) cansados.","answers":["fue","estuvimos"],"tr":{"en":"Yesterday the class was long and we were tired.","es":"Ayer la clase fue (ser) larga y nosotros estuvimos (estar) cansados."},"why":{"en":"Ser is irregular: la clase fue (as ir). Estar has a strong stem: nosotros estuvimos.","es":"Ser es irregular: la clase fue (igual que ir). Estar tiene raíz fuerte: nosotros estuvimos."}}
+  ]
+}
