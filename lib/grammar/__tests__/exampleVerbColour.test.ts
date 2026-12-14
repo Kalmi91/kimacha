@@ -5,6 +5,8 @@ import type { LessonBlock, LessonV2 } from '@/lib/grammar/lessonTypes';
 import { formColumnsOf } from '../formTable';
 import { markedWord } from '../markedParts';
 import { isConjugationTable, isVerbTable } from '../tableShape';
+import { tableCellsForLesson } from '../tableDeck';
+import type { GrammarTopicData } from '@/lib/games/content';
 
 const lesson = lessonJson as unknown as LessonV2;
 const tableOf = (json: unknown, id: string) =>
@@ -57,6 +59,12 @@ describe('isVerbTable', () => {
   it('also holds for the -igo table with oír in the present', () => {
     const t = tableOf(presenteIrregularJson, 'presente-irregular-igo');
     expect(isVerbTable(t.header, t.rows)).toBe(true);
+    expect(isConjugationTable(t.header, t.rows)).toBe(true);
+  });
+
+  it('puts the -igo table cells, oír included, into the table deck', () => {
+    const answers = tableCellsForLesson(presenteIrregularJson as unknown as GrammarTopicData).map((c) => c.answer);
+    expect(answers).toEqual(expect.arrayContaining(['traigo', 'caigo', 'oigo', 'oyes', 'oímos', 'oyen']));
   });
 
   it('agrees with isConjugationTable on a table of -ar/-er/-ir verbs', () => {
