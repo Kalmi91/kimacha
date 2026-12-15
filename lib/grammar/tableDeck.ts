@@ -13,7 +13,7 @@
 
 import type { GrammarGapItem, GrammarItem, GrammarMarkItem, GrammarTopicData } from '../games/content';
 import { isMatchItem, isWhyItem } from '../games/content';
-import { isConjugationTable, isMeaningTable, isPersonTable } from './tableShape';
+import { isConjugationTable, isInfinitive, isMeaningTable, isPersonTable } from './tableShape';
 import { DEFAULT_AGAIN_DELAY_SEC } from '../pcicSession';
 import type { ExamplePair, LessonV2 } from './lessonTypes';
 import { PCIC_LEVELS, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
@@ -106,7 +106,10 @@ export function tableCellsForLesson(lesson: GrammarTopicData | null | undefined,
     if (block.noTableDeck) continue;
     // a person table (Persona -> ir a + infinitivo, Sujeto -> pronoun)
     // gives cell cards the same way as a conjugation table; the "verb" here is the column header.
-    if (isConjugationTable(block.header, block.rows) || isPersonTable(block.header, block.rows)) {
+    // a word-form table turned around (`formsByRow`: one infinitive per row, the header names the form, e.g. the gerund
+    // table: hablar -> gerundio hablando) gives a cell per infinitive; person = the infinitive, verb = the header.
+    const byInfinitiveRow = !!block.formsByRow && block.rows.length > 0 && block.rows.every((row) => isInfinitive(row[0]));
+    if (isConjugationTable(block.header, block.rows) || isPersonTable(block.header, block.rows) || byInfinitiveRow) {
       const verbHeaders = block.header.slice(1);
       block.rows.forEach((row, ri) => {
         const person = row[0];

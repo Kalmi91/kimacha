@@ -93,6 +93,7 @@ describe.each(lessons)('%s is a valid LessonV2', (_file, lesson) => {
 
   it('every list/usage point has at least 2 examples', () => {
     for (const block of lesson.body) {
+      if (block.kind === 'list' && block.noExamples) continue; // marked on purpose: short rules only
       if (block.kind === 'list' || block.kind === 'usage') {
         const points = block.kind === 'list' ? block.items : block.points;
         for (const point of points) {

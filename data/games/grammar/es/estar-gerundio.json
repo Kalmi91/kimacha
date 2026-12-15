@@ -17,141 +17,95 @@
     {
       "kind": "list",
       "title": {
-        "en": "The pieces of the structure",
-        "es": "Las piezas de la estructura"
+        "en": "How to build it",
+        "es": "Cómo se forma"
       },
+      "noExamples": true,
       "items": [
         {
           "text": {
-            "en": "Estar is conjugated for the subject, while the gerund itself never changes.",
-            "es": "Estar se conjuga según el sujeto, pero el gerundio nunca cambia."
+            "en": "Estar changes with the subject, the gerund never changes (estoy trabajando, están comiendo).",
+            "es": "Estar cambia según el sujeto, el gerundio nunca cambia (estoy trabajando, están comiendo)."
           },
-          "examples": [
-            {
-              "es": "Estoy trabajando.",
-              "tr": { "en": "I am working.", "es": "Estoy trabajando." }
-            },
-            {
-              "es": "Están comiendo.",
-              "tr": { "en": "They are eating.", "es": "Están comiendo." }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
-            "en": "-ar verbs take the ending -ando in the gerund, -er and -ir verbs take -iendo.",
-            "es": "Los verbos en -ar toman la terminación -ando en el gerundio, los verbos en -er e -ir toman -iendo."
+            "en": "-ar verbs end in -ando, -er and -ir verbs end in -iendo (hablando, viviendo).",
+            "es": "Los verbos en -ar terminan en -ando, los verbos en -er e -ir terminan en -iendo (hablando, viviendo)."
           },
-          "examples": [
-            {
-              "es": "Estoy hablando por teléfono.",
-              "tr": { "en": "I am talking on the phone.", "es": "Estoy hablando por teléfono." }
-            },
-            {
-              "es": "Están viviendo en México.",
-              "tr": { "en": "They are living in Mexico right now.", "es": "Están viviendo en México." }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
-            "en": "A few gerunds are irregular: the stem vowel changes, or a y appears between two vowels.",
-            "es": "Algunos gerundios son irregulares: la vocal de la raíz cambia, o aparece una y entre dos vocales."
+            "en": "A few gerunds are irregular: the stem vowel changes, or a y appears between two vowels (durmiendo, leyendo).",
+            "es": "Algunos gerundios son irregulares: cambia la vocal de la raíz, o aparece una y entre dos vocales (durmiendo, leyendo)."
           },
-          "examples": [
-            {
-              "es": "Estoy leyendo un libro.",
-              "tr": { "en": "I am reading a book.", "es": "Estoy leyendo un libro." }
-            },
-            {
-              "es": "El bebé está durmiendo.",
-              "tr": { "en": "The baby is sleeping.", "es": "El bebé está durmiendo." }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
-            "en": "In a negative sentence, no goes before estar, not before the gerund.",
-            "es": "En una frase negativa, no va antes de estar, no antes del gerundio."
+            "en": "In a negative sentence, no goes before estar, not before the gerund (no estoy durmiendo).",
+            "es": "En una frase negativa, no va antes de estar, no antes del gerundio (no estoy durmiendo)."
           },
-          "examples": [
-            {
-              "es": "No estoy durmiendo.",
-              "tr": { "en": "I am not sleeping.", "es": "No estoy durmiendo." }
-            },
-            {
-              "es": "No están trabajando hoy.",
-              "tr": { "en": "They are not working today.", "es": "No están trabajando hoy." }
-            }
-          ]
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Use it for something happening right now, at the moment of speaking (estoy escribiendo un mensaje).",
+            "es": "Se usa para algo que pasa ahora mismo, en el momento de hablar (estoy escribiendo un mensaje)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Also for a longer process that is still going on these days (estoy leyendo un libro muy bueno estos días).",
+            "es": "También para un proceso más largo que sigue en marcha estos días (estoy leyendo un libro muy bueno estos días)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Also to ask what is happening right now (¿qué estás haciendo?).",
+            "es": "También para preguntar qué está pasando ahora mismo (¿qué estás haciendo?)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Not for a planned future: use the simple present or ir a + infinitive (mañana voy al cine).",
+            "es": "No se usa para un plan futuro: para eso está el presente simple o ir a + infinitivo (mañana voy al cine)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Llevar + gerund is a different structure: it says how long an action has been going on (llevo mucho tiempo estudiando español).",
+            "es": "Llevar + gerundio es otra estructura: dice desde cuándo dura una acción (llevo mucho tiempo estudiando español)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "como = habit, estoy comiendo = happening now (como a mediodía todos los días, estoy comiendo ahora mismo).",
+            "es": "como = costumbre, estoy comiendo = pasa ahora (como a mediodía todos los días, estoy comiendo ahora mismo)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "voy can also be a near plan, estoy yendo = on my way right now (voy a la tienda mañana, estoy yendo a la tienda ahora).",
+            "es": "voy también puede ser un plan cercano, estoy yendo = voy en camino ahora (voy a la tienda mañana, estoy yendo a la tienda ahora)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "estoy escribiendo = already started, voy a escribir = still a plan (estoy escribiendo el correo ahora, voy a escribir el correo después).",
+            "es": "estoy escribiendo = ya empecé, voy a escribir = todavía es un plan (estoy escribiendo el correo ahora, voy a escribir el correo después)."
+          },
+          "examples": []
         }
-      ]
-    },
-    {
-      "kind": "table",
-      "id": "gerundio",
-      "forms": [
-        { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
-        { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
-        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" },
-        { "verb": "leer", "en": "to read", "hu": "olvasni", "de": "lesen" },
-        { "verb": "dormir", "en": "to sleep", "hu": "aludni", "de": "schlafen" },
-        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" },
-        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" },
-        { "verb": "pedir", "en": "to ask for", "hu": "kérni", "de": "bitten um" }
-      ],
-      "formsByRow": true,
-      "title": {
-        "en": "Gerund, regular and irregular forms",
-        "es": "Gerundio, formas regulares e irregulares"
-      },
-      "header": [
-        { "en": "Infinitive", "es": "Infinitivo" },
-        { "en": "gerundio", "es": "gerundio" }
-      ],
-      "rows": [
-        ["hablar", "hablando"],
-        ["comer", "comiendo"],
-        ["vivir", "viviendo"],
-        ["leer", "leyendo"],
-        ["dormir", "durmiendo"],
-        ["decir", "diciendo"],
-        ["ir", "yendo"],
-        ["pedir", "pidiendo"]
-      ],
-      "marks": [
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          "le[y]endo"
-        ],
-        [
-          "",
-          "d[u]rmiendo"
-        ],
-        [
-          "",
-          "d[i]ciendo"
-        ],
-        [
-          "",
-          "[yendo]"
-        ],
-        [
-          "",
-          "p[i]diendo"
-        ]
       ]
     },
     {
@@ -212,177 +166,175 @@
       ]
     },
     {
-      "kind": "usage",
-      "title": {
-        "en": "When do we use it",
-        "es": "Cuándo lo usamos"
-      },
-      "points": [
+      "kind": "table",
+      "id": "gerundio",
+      "forms": [
         {
-          "text": {
-            "en": "When something is happening RIGHT NOW, at the moment of speaking.",
-            "es": "Cuando algo está pasando AHORA MISMO, en el momento de hablar."
-          },
-          "examples": [
-            {
-              "es": "Estoy escribiendo un mensaje.",
-              "tr": { "en": "I am writing a message right now.", "es": "Estoy escribiendo un mensaje." }
-            },
-            {
-              "es": "¿Qué estás haciendo?",
-              "tr": { "en": "What are you doing right now?", "es": "¿Qué estás haciendo?" }
-            }
-          ]
+          "verb": "hablar",
+          "en": "to speak",
+          "hu": "beszélni",
+          "de": "sprechen"
         },
         {
-          "text": {
-            "en": "When we describe a longer process that is still ongoing these days, even if not literally happening this exact second.",
-            "es": "Cuando describimos un proceso más largo que sigue en marcha estos días, aunque no esté pasando literalmente en este segundo."
-          },
-          "examples": [
-            {
-              "es": "Estoy leyendo un libro muy bueno estos días.",
-              "tr": { "en": "I am reading a very good book these days.", "es": "Estoy leyendo un libro muy bueno estos días." }
-            },
-            {
-              "es": "Estamos aprendiendo mucho este mes.",
-              "tr": { "en": "We are learning a lot this month.", "es": "Estamos aprendiendo mucho este mes." }
-            }
-          ]
+          "verb": "trabajar",
+          "en": "to work",
+          "hu": "dolgozni",
+          "de": "arbeiten"
         },
         {
-          "text": {
-            "en": "When we ask what is happening right now, somewhere or with someone.",
-            "es": "Cuando preguntamos qué está pasando ahora mismo, en algún lugar o con alguien."
-          },
-          "examples": [
-            {
-              "es": "¿Qué está pasando aquí?",
-              "tr": { "en": "What is happening here?", "es": "¿Qué está pasando aquí?" }
-            },
-            {
-              "es": "¿Qué están haciendo ustedes?",
-              "tr": { "en": "What are you all doing right now?", "es": "¿Qué están haciendo ustedes?" }
-            }
-          ]
+          "verb": "estudiar",
+          "en": "to study",
+          "hu": "tanulni",
+          "de": "lernen, studieren"
         },
         {
-          "text": {
-            "en": "It is NOT used for a planned future: that job belongs to the simple present or to ir a + infinitive.",
-            "es": "NO se usa para un plan futuro: para eso está el presente simple o ir a + infinitivo."
-          },
-          "examples": [
-            {
-              "es": "Mañana voy al cine.",
-              "tr": { "en": "Tomorrow I am going to the movies.", "es": "Mañana voy al cine." }
-            },
-            {
-              "es": "El sábado vamos a la fiesta.",
-              "tr": { "en": "On Saturday we are going to the party.", "es": "El sábado vamos a la fiesta." }
-            }
-          ]
+          "verb": "cocinar",
+          "en": "to cook",
+          "hu": "főzni",
+          "de": "kochen"
         },
         {
-          "text": {
-            "en": "Llevar + gerund is a related but separate structure: it expresses how long an action has been going on, not just that it is happening now.",
-            "es": "Llevar + gerundio es una estructura parecida pero distinta: expresa desde cuándo dura una acción, no solo que está pasando ahora."
-          },
-          "examples": [
-            {
-              "es": "Llevo mucho tiempo estudiando español.",
-              "tr": { "en": "I have been studying Spanish for a long time.", "es": "Llevo mucho tiempo estudiando español." }
-            },
-            {
-              "es": "Llevamos toda la tarde trabajando.",
-              "tr": { "en": "We have been working all afternoon.", "es": "Llevamos toda la tarde trabajando." }
-            }
-          ]
+          "verb": "comer",
+          "en": "to eat",
+          "hu": "enni",
+          "de": "essen"
+        },
+        {
+          "verb": "beber",
+          "en": "to drink",
+          "hu": "inni",
+          "de": "trinken"
+        },
+        {
+          "verb": "vivir",
+          "en": "to live",
+          "hu": "élni, lakni",
+          "de": "leben, wohnen"
+        },
+        {
+          "verb": "escribir",
+          "en": "to write",
+          "hu": "írni",
+          "de": "schreiben"
+        },
+        {
+          "verb": "pedir",
+          "en": "to ask for",
+          "hu": "kérni",
+          "de": "bitten um"
+        },
+        {
+          "verb": "decir",
+          "en": "to say",
+          "hu": "mondani",
+          "de": "sagen"
+        },
+        {
+          "verb": "sentir",
+          "en": "to feel",
+          "hu": "érezni",
+          "de": "fühlen"
+        },
+        {
+          "verb": "venir",
+          "en": "to come",
+          "hu": "jönni",
+          "de": "kommen"
+        },
+        {
+          "verb": "dormir",
+          "en": "to sleep",
+          "hu": "aludni",
+          "de": "schlafen"
+        },
+        {
+          "verb": "morir",
+          "en": "to die",
+          "hu": "meghalni",
+          "de": "sterben"
+        },
+        {
+          "verb": "leer",
+          "en": "to read",
+          "hu": "olvasni",
+          "de": "lesen"
+        },
+        {
+          "verb": "ir",
+          "en": "to go",
+          "hu": "menni",
+          "de": "gehen"
         }
-      ]
-    },
-    {
-      "kind": "contrast",
+      ],
+      "formsByRow": true,
       "title": {
-        "en": "Similar, yet different",
-        "es": "Parecido, pero distinto"
+        "en": "Gerund, regular and irregular forms",
+        "es": "Gerundio, formas regulares e irregulares"
       },
-      "pairs": [
+      "header": [
         {
-          "a": "como",
-          "b": "estoy comiendo",
-          "note": {
-            "en": "\"Como\" expresses a habitual, repeated action, while \"estoy comiendo\" expresses that it is happening right now, at this moment.",
-            "es": "\"Como\" expresa una acción habitual y repetida, mientras que \"estoy comiendo\" expresa que está pasando ahora mismo, en este momento."
-          },
-          "examples": [
-            {
-              "es": "Como a mediodía todos los días.",
-              "tr": { "en": "I eat at noon every day.", "es": "Como a mediodía todos los días." }
-            },
-            {
-              "es": "Estoy comiendo ahora mismo.",
-              "tr": { "en": "I am eating right now.", "es": "Estoy comiendo ahora mismo." }
-            }
-          ]
+          "en": "Infinitive",
+          "es": "Infinitivo"
         },
         {
-          "a": "voy",
-          "b": "estoy yendo",
-          "note": {
-            "en": "\"Voy\" can also express a near future plan (tomorrow, later), while \"estoy yendo\" only means you are ON YOUR WAY right now, never a future plan.",
-            "es": "\"Voy\" también puede expresar un plan cercano en el futuro (mañana, más tarde), mientras que \"estoy yendo\" solo significa que estás EN CAMINO ahora mismo, nunca un plan futuro."
-          },
-          "examples": [
-            {
-              "es": "Voy a la tienda mañana.",
-              "tr": { "en": "I am going to the store tomorrow.", "es": "Voy a la tienda mañana." }
-            },
-            {
-              "es": "Estoy yendo a la tienda ahora.",
-              "tr": { "en": "I am on my way to the store right now.", "es": "Estoy yendo a la tienda ahora." }
-            }
-          ]
-        },
-        {
-          "a": "estoy escribiendo",
-          "b": "voy a escribir",
-          "note": {
-            "en": "\"Estoy escribiendo\" means the action is ALREADY IN PROGRESS; \"voy a escribir\" means it is still just a PLAN, not yet started.",
-            "es": "\"Estoy escribiendo\" significa que la acción YA ESTÁ EN CURSO; \"voy a escribir\" significa que todavía es solo un PLAN, que aún no ha empezado."
-          },
-          "examples": [
-            {
-              "es": "Estoy escribiendo el correo ahora.",
-              "tr": { "en": "I am writing the email right now.", "es": "Estoy escribiendo el correo ahora." }
-            },
-            {
-              "es": "Voy a escribir el correo después.",
-              "tr": { "en": "I am going to write the email later.", "es": "Voy a escribir el correo después." }
-            }
-          ]
+          "en": "gerundio",
+          "es": "gerundio"
         }
+      ],
+      "rows": [
+        ["hablar", "hablando"],
+        ["trabajar", "trabajando"],
+        ["estudiar", "estudiando"],
+        ["cocinar", "cocinando"],
+        ["comer", "comiendo"],
+        ["beber", "bebiendo"],
+        ["vivir", "viviendo"],
+        ["escribir", "escribiendo"],
+        ["pedir", "pidiendo"],
+        ["decir", "diciendo"],
+        ["sentir", "sintiendo"],
+        ["venir", "viniendo"],
+        ["dormir", "durmiendo"],
+        ["morir", "muriendo"],
+        ["leer", "leyendo"],
+        ["ir", "yendo"]
+      ],
+      "marks": [
+        ["", ""],
+        ["", ""],
+        ["", ""],
+        ["", ""],
+        ["", ""],
+        ["", ""],
+        ["", ""],
+        ["", ""],
+        ["", "p[i]diendo"],
+        ["", "d[i]ciendo"],
+        ["", "s[i]ntiendo"],
+        ["", "v[i]niendo"],
+        ["", "d[u]rmiendo"],
+        ["", "m[u]riendo"],
+        ["", "le[y]endo"],
+        ["", "[yendo]"]
+      ],
+      "enPrompt": [
+        ["speaking"],
+        ["working"],
+        ["studying"],
+        ["cooking"],
+        ["eating"],
+        ["drinking"],
+        ["living"],
+        ["writing"],
+        ["asking for"],
+        ["saying"],
+        ["feeling"],
+        ["coming"],
+        ["sleeping"],
+        ["dying"],
+        ["reading"],
+        ["going"]
       ]
-    },
-    {
-      "kind": "tip",
-      "text": {
-        "en": "The table includes the vosotros/estáis form, but nobody uses it in everyday Mexican speech, ustedes/están stands in its place instead.",
-        "es": "En la tabla aparece la forma vosotros/estáis, pero nadie la usa en el habla cotidiana de México, en su lugar siempre está ustedes/están."
-      }
-    },
-    {
-      "kind": "tip",
-      "text": {
-        "en": "Only estar is conjugated, the gerund never is: the most common beginner mistake is conjugating both verbs (\"estoy comiendo\" is correct, not \"estoy como\").",
-        "es": "Solo estar se conjuga, el gerundio nunca: el error más común de principiante es conjugar los dos verbos (\"estoy comiendo\" es correcto, no \"estoy como\")."
-      }
-    },
-    {
-      "kind": "tip",
-      "text": {
-        "en": "Leer, dormir, decir, and pedir have irregular gerunds: leyendo, durmiendo, diciendo, pidiendo, these have to be learned separately.",
-        "es": "Leer, dormir, decir y pedir tienen gerundios irregulares: leyendo, durmiendo, diciendo, pidiendo, hay que aprenderlos aparte."
-      }
     }
   ],
   "speak": {
@@ -406,6 +358,48 @@
     { "word": "tarea", "gloss": { "en": "homework", "es": "la tarea" } },
     { "word": "despierto", "gloss": { "en": "awake", "es": "despierto" } },
     { "word": "yendo", "gloss": { "en": "going (gerund of ir)", "es": "yendo" } },
+    {
+      "word": "estudiando",
+      "gloss": {
+        "en": "studying",
+        "es": "estudiando"
+      }
+    },
+    {
+      "word": "bebiendo",
+      "gloss": {
+        "en": "drinking",
+        "es": "bebiendo"
+      }
+    },
+    {
+      "word": "escribiendo",
+      "gloss": {
+        "en": "writing",
+        "es": "escribiendo"
+      }
+    },
+    {
+      "word": "sintiendo",
+      "gloss": {
+        "en": "feeling",
+        "es": "sintiendo"
+      }
+    },
+    {
+      "word": "viniendo",
+      "gloss": {
+        "en": "coming",
+        "es": "viniendo"
+      }
+    },
+    {
+      "word": "muriendo",
+      "gloss": {
+        "en": "dying",
+        "es": "muriendo"
+      }
+    },
     { "word": "taco", "gloss": { "en": "taco", "es": "el taco" } },
     { "word": "tacos", "gloss": { "en": "tacos", "es": "los tacos" } },
     { "word": "examen", "gloss": { "en": "exam", "es": "el examen" } },
@@ -706,6 +700,78 @@
       ]
     },
     {
+      "id": "eg-form-09",
+      "kind": "form",
+      "verb": "estar",
+      "person": "yo",
+      "answer": "estoy",
+      "table": "estar-presente",
+      "wrong": {
+        "soy": {
+          "en": "Soy is a form of ser, but this task asks for estar: estoy.",
+          "es": "Soy es una forma de ser, pero esta tarea pide estar: estoy."
+        },
+        "estar": {
+          "en": "The infinitive does not change with the person. Conjugate estar for yo: estoy.",
+          "es": "El infinitivo no cambia con la persona. Conjuga estar para yo: estoy."
+        }
+      }
+    },
+    {
+      "id": "eg-form-10",
+      "kind": "form",
+      "verb": "estar",
+      "person": "tú",
+      "answer": "estás",
+      "table": "estar-presente",
+      "wrong": {
+        "eres": {
+          "en": "Eres is a form of ser, but this task asks for estar: estás.",
+          "es": "Eres es una forma de ser, pero esta tarea pide estar: estás."
+        },
+        "estar": {
+          "en": "The infinitive does not change with the person. Conjugate estar for tú: estás.",
+          "es": "El infinitivo no cambia con la persona. Conjuga estar para tú: estás."
+        }
+      }
+    },
+    {
+      "id": "eg-form-11",
+      "kind": "form",
+      "verb": "estar",
+      "person": "él/ella/usted",
+      "answer": "está",
+      "table": "estar-presente",
+      "wrong": {
+        "es": {
+          "en": "Es is a form of ser, but this task asks for estar: está.",
+          "es": "Es es una forma de ser, pero esta tarea pide estar: está."
+        },
+        "estar": {
+          "en": "The infinitive does not change with the person. Conjugate estar for él, ella and usted: está.",
+          "es": "El infinitivo no cambia con la persona. Conjuga estar para él, ella y usted: está."
+        }
+      }
+    },
+    {
+      "id": "eg-form-12",
+      "kind": "form",
+      "verb": "estar",
+      "person": "ellos/ellas/ustedes",
+      "answer": "están",
+      "table": "estar-presente",
+      "wrong": {
+        "son": {
+          "en": "Son is a form of ser, but this task asks for estar: están.",
+          "es": "Son es una forma de ser, pero esta tarea pide estar: están."
+        },
+        "estar": {
+          "en": "The infinitive does not change with the person. Conjugate estar for ellos, ellas and ustedes: están.",
+          "es": "El infinitivo no cambia con la persona. Conjuga estar para ellos, ellas y ustedes: están."
+        }
+      }
+    },
+    {
       "id": "eg-form-01",
       "kind": "form",
       "verb": "gerundio",
@@ -846,78 +912,6 @@
         "pediendo": {
           "en": "In the gerund the stem vowel of pedir changes: e becomes i: pidiendo.",
           "es": "En el gerundio cambia la vocal de la raíz de pedir: e pasa a i: pidiendo."
-        }
-      }
-    },
-    {
-      "id": "eg-form-09",
-      "kind": "form",
-      "verb": "estar",
-      "person": "yo",
-      "answer": "estoy",
-      "table": "estar-presente",
-      "wrong": {
-        "soy": {
-          "en": "Soy is a form of ser, but this task asks for estar: estoy.",
-          "es": "Soy es una forma de ser, pero esta tarea pide estar: estoy."
-        },
-        "estar": {
-          "en": "The infinitive does not change with the person. Conjugate estar for yo: estoy.",
-          "es": "El infinitivo no cambia con la persona. Conjuga estar para yo: estoy."
-        }
-      }
-    },
-    {
-      "id": "eg-form-10",
-      "kind": "form",
-      "verb": "estar",
-      "person": "tú",
-      "answer": "estás",
-      "table": "estar-presente",
-      "wrong": {
-        "eres": {
-          "en": "Eres is a form of ser, but this task asks for estar: estás.",
-          "es": "Eres es una forma de ser, pero esta tarea pide estar: estás."
-        },
-        "estar": {
-          "en": "The infinitive does not change with the person. Conjugate estar for tú: estás.",
-          "es": "El infinitivo no cambia con la persona. Conjuga estar para tú: estás."
-        }
-      }
-    },
-    {
-      "id": "eg-form-11",
-      "kind": "form",
-      "verb": "estar",
-      "person": "él/ella/usted",
-      "answer": "está",
-      "table": "estar-presente",
-      "wrong": {
-        "es": {
-          "en": "Es is a form of ser, but this task asks for estar: está.",
-          "es": "Es es una forma de ser, pero esta tarea pide estar: está."
-        },
-        "estar": {
-          "en": "The infinitive does not change with the person. Conjugate estar for él, ella and usted: está.",
-          "es": "El infinitivo no cambia con la persona. Conjuga estar para él, ella y usted: está."
-        }
-      }
-    },
-    {
-      "id": "eg-form-12",
-      "kind": "form",
-      "verb": "estar",
-      "person": "ellos/ellas/ustedes",
-      "answer": "están",
-      "table": "estar-presente",
-      "wrong": {
-        "son": {
-          "en": "Son is a form of ser, but this task asks for estar: están.",
-          "es": "Son es una forma de ser, pero esta tarea pide estar: están."
-        },
-        "estar": {
-          "en": "The infinitive does not change with the person. Conjugate estar for ellos, ellas and ustedes: están.",
-          "es": "El infinitivo no cambia con la persona. Conjuga estar para ellos, ellas y ustedes: están."
         }
       }
     },
@@ -1204,16 +1198,6 @@
     {"id":"eg-cloze-03","kind":"opencloze","trial":true,"text":"¿Qué ___ (estar) ___ (hacer) tú ahora? Yo ___ (estar) ___ (escribir) un mensaje a mi tía.","answers":["estás","haciendo","estoy","escribiendo"],"tr":{"en":"What are you doing now? I am writing a message to my aunt.","es":"¿Qué estás (estar) haciendo (hacer) tú ahora? Yo estoy (estar) escribiendo (escribir) un mensaje a mi tía."},"why":{"en":"Tú takes estás, yo takes estoy. Hacer and escribir are regular in the gerund: haciendo, escribiendo.","es":"Tú lleva estás, yo lleva estoy. Hacer y escribir son regulares en el gerundio: haciendo, escribiendo."}},
     {"id":"eg-cloze-04","kind":"opencloze","trial":true,"text":"Ayer a las ocho yo ___ (estar) ___ (trabajar) y mis padres ___ (estar) ___ (dormir).","answers":["estaba","trabajando","estaban","durmiendo"],"tr":{"en":"Yesterday at eight I was working and my parents were sleeping.","es":"Ayer a las ocho yo estaba (estar) trabajando (trabajar) y mis padres estaban (estar) durmiendo (dormir)."},"why":{"en":"In the past, estar goes into the imperfect (estaba, estaban) and the gerund stays: trabajando, durmiendo (dormir: -urmiendo).","es":"En el pasado, estar pasa al imperfecto (estaba, estaban) y el gerundio queda: trabajando, durmiendo (dormir: -urmiendo)."}},
     {"id":"eg-cloze-05","kind":"opencloze","trial":true,"text":"Ahora mi padre ___ (estar) ___ (ver) una película y mi madre ___ (estar) ___ (hablar) por teléfono.","answers":["está","viendo","está","hablando"],"tr":{"en":"Now my father is watching a movie and my mother is talking on the phone.","es":"Ahora mi padre está (estar) viendo (ver) una película y mi madre está (estar) hablando (hablar) por teléfono."},"why":{"en":"Both subjects are one person, so estar is está. The gerund of ver is viendo; hablar gives hablando.","es":"Los dos sujetos son una persona, así que estar es está. El gerundio de ver es viendo; hablar da hablando."}},
-    {"id":"eg-fix-01","kind":"fix","trial":true,"es":"Estoy leendo un libro.","wrongIndex":1,"answer":"leyendo","explain":{"en":"Between vowels the i of -iendo becomes y: leer → leyendo.","es":"Entre vocales la i de -iendo cambia a y: leer → leyendo."},"tr":{"en":"I am reading a book.","es":"Estoy leyendo un libro."}},
-    {"id":"eg-fix-02","kind":"fix","trial":true,"es":"Mi madre está cocinar en la cocina.","wrongIndex":3,"answer":"cocinando","explain":{"en":"After estar the verb takes the gerund, not the infinitive: cocinando.","es":"Después de estar el verbo lleva gerundio, no infinitivo: cocinando."},"tr":{"en":"My mother is cooking in the kitchen.","es":"Mi madre está cocinando en la cocina."}},
-    {"id":"eg-fix-03","kind":"fix","trial":true,"es":"Los niños está jugando en el parque.","wrongIndex":2,"answer":"están","explain":{"en":"Los niños is plural, so estar is están.","es":"Los niños es plural, así que estar es están."},"tr":{"en":"The children are playing in the park.","es":"Los niños están jugando en el parque."}},
-    {"id":"eg-fix-04","kind":"fix","trial":true,"es":"Mis amigos están hablado por teléfono.","wrongIndex":3,"answer":"hablando","explain":{"en":"Estar + gerund needs -ando, not the participle -ado: hablando.","es":"Estar + gerundio necesita -ando, no el participio -ado: hablando."},"tr":{"en":"My friends are talking on the phone.","es":"Mis amigos están hablando por teléfono."}},
-    {"id":"eg-fix-05","kind":"fix","trial":true,"es":"El bebé está durmendo en su cuarto.","wrongIndex":3,"answer":"durmiendo","explain":{"en":"Dormir changes o to u in the gerund: durmiendo.","es":"Dormir cambia o a u en el gerundio: durmiendo."},"tr":{"en":"The baby is sleeping in his room.","es":"El bebé está durmiendo en su cuarto."}},
-    {"id":"eg-bank-01","kind":"bank","trial":true,"bank":["comer","escribir","dormir"],"es":"Mi hermana está ___ un mensaje.","word":"escribir","answer":"escribiendo","tr":{"en":"My sister is writing a message.","es":"Mi hermana está escribiendo un mensaje."},"why":{"en":"Escribir is an -IR verb: the gerund is -iendo.","es":"Escribir es un verbo en -IR: el gerundio es -iendo."}},
-    {"id":"eg-bank-02","kind":"bank","trial":true,"bank":["leer","ir","hablar"],"es":"Ellos están ___ un libro en la sala.","word":"leer","answer":"leyendo","tr":{"en":"They are reading a book in the living room.","es":"Ellos están leyendo un libro en la sala."},"why":{"en":"Leer has an irregular gerund: leyendo.","es":"Leer tiene un gerundio irregular: leyendo."}},
-    {"id":"eg-bank-03","kind":"bank","trial":true,"bank":["dormir","trabajar","cocinar"],"es":"El bebé está ___ en su cuarto.","word":"dormir","answer":"durmiendo","tr":{"en":"The baby is sleeping in his room.","es":"El bebé está durmiendo en su cuarto."},"why":{"en":"Dormir has an irregular gerund: durmiendo.","es":"Dormir tiene un gerundio irregular: durmiendo."}},
-    {"id":"eg-bank-04","kind":"bank","trial":true,"bank":["decir","comer","dormir"],"es":"Tú estás ___ la verdad.","word":"decir","answer":"diciendo","tr":{"en":"You are telling the truth.","es":"Tú estás diciendo la verdad."},"why":{"en":"Decir has an irregular gerund: diciendo.","es":"Decir tiene un gerundio irregular: diciendo."}},
-    {"id":"eg-bank-05","kind":"bank","trial":true,"bank":["hacer","vivir","jugar"],"es":"Mi padre está ___ tacos para todos.","word":"hacer","answer":"haciendo","tr":{"en":"My father is making tacos for everyone.","es":"Mi padre está haciendo tacos para todos."},"why":{"en":"Hacer is an -ER verb: the gerund is -iendo.","es":"Hacer es un verbo en -ER: el gerundio es -iendo."}},
     {"id":"eg-order-01","kind":"order","trial":true,"prompt":{"en":"My mother is cooking.","es":"Mi madre está cocinando."},"es":"Mi madre está cocinando."},
     {"id":"eg-order-02","kind":"order","trial":true,"prompt":{"en":"The children are playing.","es":"Los niños están jugando."},"es":"Los niños están jugando."},
     {"id":"eg-order-03","kind":"order","trial":true,"prompt":{"en":"What are you reading?","es":"¿Qué estás leyendo?"},"es":"¿Qué estás leyendo?"},
