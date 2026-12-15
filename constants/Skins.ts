@@ -243,6 +243,8 @@ export const SKINS: Record<SkinId, Skin> = {
         extra: {
           progressTrack: '#334155', progressFill: '#F472B6', progressFill2: '#22D3EE', success: '#34D399', danger: '#F87171', warning: '#FBBF24',
           statusBar: '#0F172A', tabBar: '#172033', feedbackPaper: '#273449',
+          // the changed stem and the ending of a verb form (components/grammar/VerbChipsTable.tsx); other skins use the verb palette
+          formStem: '#F2C99A', formEnding: '#C4B5F4',
         },
       },
     },
