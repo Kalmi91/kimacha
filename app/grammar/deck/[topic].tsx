@@ -97,7 +97,8 @@ export default function TableDeckScreen() {
   const router = useRouter();
   const { persistRow } = useSessionProgress();
   const { topic: topicId, tables: tablesParam } = useLocalSearchParams<{ topic: string; tables?: string }>();
-  const tables = tablesParam ? String(tablesParam).split(',') : undefined;
+  // the group's tables once load found cells for them; unknown ids (a stale URL) fall back to the whole deck and its key.
+  const [tables, setTables] = useState<string[] | undefined>(undefined);
 
   const [loading, setLoading] = useState(true);
   const [learnedLang, setLearnedLang] = useState('es');
@@ -141,8 +142,10 @@ export default function TableDeckScreen() {
     const huSource = sourceFor(target, source) === 'hu';
     const lesson = lessonFor(target, id);
     const lessonCells = askedTableCellsForLesson(lesson, target);
-    const groupTables = tablesParam ? String(tablesParam).split(',') : undefined;
-    const tableCells = groupTables ? tableDrillCells(lessonCells, groupTables) : lessonCells;
+    const askedTables = tablesParam ? String(tablesParam).split(',').filter(Boolean) : [];
+    const groupCells = tableDrillCells(lessonCells, askedTables);
+    const groupTables = groupCells.length > 0 ? askedTables : undefined;
+    const tableCells = groupTables ? groupCells : lessonCells;
     // table cells win where they exist (unchanged behavior); a
     // table-less lesson falls back to its own word-deck.
     const deckMode: DeckMode = tableCells.length > 0 ? 'table' : 'word';
@@ -170,6 +173,7 @@ export default function TableDeckScreen() {
     const saved = rows.find((r) => r.itemId === progressKeyFor(id, groupTables));
     const persisted = saved?.data as DeckState | undefined;
     setLevel((levelData.level as Level) ?? 'A1');
+    setTables(groupTables);
     setMode(deckMode);
     setItems(itemList);
     setDeck(mergeDeckState(itemList, id, persisted));

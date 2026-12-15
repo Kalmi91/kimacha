@@ -17,7 +17,7 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
 }));
 
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database.web';
 import { GRAMMAR_PROGRESS_KEY, lessonFor } from '@/lib/grammar/syllabus';
@@ -30,6 +30,16 @@ const flush = makeFlush(3);
 const lesson = lessonFor('es', 'indefinido-irregular')!;
 const spelling = lesson.body.flatMap((b) => (b.kind === 'tableDrill' ? [b.tables] : [])).pop()!;
 const groupCells = tableDrillCells(askedTableCellsForLesson(lesson), spelling);
+const groupKey = `indefinido-irregular:tabledeck:${spelling.join('+')}`;
+const plainKey = 'indefinido-irregular:tabledeck';
+const rowIds = async () => (await getDb().getGameProgress(GRAMMAR_PROGRESS_KEY)).map((r) => r.itemId);
+const answerOne = async () => {
+  fireEvent.changeText(screen.getByTestId('tabledeck-input'), 'x');
+  fireEvent.press(screen.getByText('✓ Check'));
+  await flush();
+  fireEvent.press(screen.getByText('Next →'));
+  await flush();
+};
 
 describe('table-deck screen: a table group', () => {
   beforeEach(async () => {
@@ -57,6 +67,35 @@ describe('table-deck screen: a table group', () => {
     const view = render(<TableDeckScreen />);
     await flush();
     expect(screen.getByText(new RegExp(`^0 / ${askedTableCellsForLesson(lesson).length}\\b`))).toBeTruthy();
+    view.unmount();
+  });
+
+  it('answering in the group deck writes only the group row, never the plain full-deck row', async () => {
+    mockParams.tables = spelling.join(',');
+    const view = render(<TableDeckScreen />);
+    await flush();
+    await answerOne();
+    const ids = await rowIds();
+    expect(ids).toContain(groupKey);
+    expect(ids).not.toContain(plainKey);
+    view.unmount();
+  });
+
+  it('unknown or empty tables fall back to the full table deck and the plain key', async () => {
+    for (const bad of ['no-such-table', ',']) {
+      mockParams.tables = bad;
+      const view = render(<TableDeckScreen />);
+      await flush();
+      expect(screen.getByText(new RegExp(`^0 / ${askedTableCellsForLesson(lesson).length}\\b`))).toBeTruthy();
+      view.unmount();
+    }
+    mockParams.tables = 'no-such-table';
+    const view = render(<TableDeckScreen />);
+    await flush();
+    await answerOne();
+    const ids = await rowIds();
+    expect(ids).toContain(plainKey);
+    expect(ids.filter((id) => id.startsWith(`${plainKey}:`))).toEqual([groupKey]);
     view.unmount();
   });
 });
