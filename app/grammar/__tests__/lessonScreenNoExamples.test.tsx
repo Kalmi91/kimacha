@@ -1,4 +1,4 @@
-// Kalman, 2026-12-14: the lesson screen has no worked-examples block and no "Words in the exercises" list, in EVERY lesson of
+// 2026-12-14: the lesson screen has no worked-examples block and no "Words in the exercises" list, in EVERY lesson of
 // ALL 4 courses (es, en, hu, de). The words of a task are tapped in the task itself instead (LessonGloss).
 import * as fs from 'fs';
 import * as path from 'path';
