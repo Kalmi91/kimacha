@@ -20,270 +20,91 @@
         "en": "How to build it",
         "es": "Cómo se forma"
       },
+      "noExamples": true,
       "items": [
         {
           "text": {
             "en": "Estar changes with the subject, the gerund never changes (estoy trabajando, están comiendo).",
             "es": "Estar cambia según el sujeto, el gerundio nunca cambia (estoy trabajando, están comiendo)."
           },
-          "examples": [
-            {
-              "es": "Estoy trabajando.",
-              "tr": {
-                "en": "I am working.",
-                "es": "Estoy trabajando."
-              }
-            },
-            {
-              "es": "Están comiendo.",
-              "tr": {
-                "en": "They are eating.",
-                "es": "Están comiendo."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "-ar verbs end in -ando, -er and -ir verbs end in -iendo (hablando, viviendo).",
             "es": "Los verbos en -ar terminan en -ando, los verbos en -er e -ir terminan en -iendo (hablando, viviendo)."
           },
-          "examples": [
-            {
-              "es": "Estoy hablando por teléfono.",
-              "tr": {
-                "en": "I am talking on the phone.",
-                "es": "Estoy hablando por teléfono."
-              }
-            },
-            {
-              "es": "Están viviendo en México.",
-              "tr": {
-                "en": "They are living in Mexico right now.",
-                "es": "Están viviendo en México."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "A few gerunds are irregular: the stem vowel changes, or a y appears between two vowels (durmiendo, leyendo).",
             "es": "Algunos gerundios son irregulares: cambia la vocal de la raíz, o aparece una y entre dos vocales (durmiendo, leyendo)."
           },
-          "examples": [
-            {
-              "es": "Estoy leyendo un libro.",
-              "tr": {
-                "en": "I am reading a book.",
-                "es": "Estoy leyendo un libro."
-              }
-            },
-            {
-              "es": "El bebé está durmiendo.",
-              "tr": {
-                "en": "The baby is sleeping.",
-                "es": "El bebé está durmiendo."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "In a negative sentence, no goes before estar, not before the gerund (no estoy durmiendo).",
             "es": "En una frase negativa, no va antes de estar, no antes del gerundio (no estoy durmiendo)."
           },
-          "examples": [
-            {
-              "es": "No estoy durmiendo.",
-              "tr": {
-                "en": "I am not sleeping.",
-                "es": "No estoy durmiendo."
-              }
-            },
-            {
-              "es": "No están trabajando hoy.",
-              "tr": {
-                "en": "They are not working today.",
-                "es": "No están trabajando hoy."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "Use it for something happening right now, at the moment of speaking (estoy escribiendo un mensaje).",
             "es": "Se usa para algo que pasa ahora mismo, en el momento de hablar (estoy escribiendo un mensaje)."
           },
-          "examples": [
-            {
-              "es": "Estoy escribiendo un mensaje.",
-              "tr": {
-                "en": "I am writing a message right now.",
-                "es": "Estoy escribiendo un mensaje."
-              }
-            },
-            {
-              "es": "¿Qué estás haciendo?",
-              "tr": {
-                "en": "What are you doing right now?",
-                "es": "¿Qué estás haciendo?"
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "Also for a longer process that is still going on these days (estoy leyendo un libro muy bueno estos días).",
             "es": "También para un proceso más largo que sigue en marcha estos días (estoy leyendo un libro muy bueno estos días)."
           },
-          "examples": [
-            {
-              "es": "Estoy leyendo un libro muy bueno estos días.",
-              "tr": {
-                "en": "I am reading a very good book these days.",
-                "es": "Estoy leyendo un libro muy bueno estos días."
-              }
-            },
-            {
-              "es": "Estamos aprendiendo mucho este mes.",
-              "tr": {
-                "en": "We are learning a lot this month.",
-                "es": "Estamos aprendiendo mucho este mes."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "Also to ask what is happening right now (¿qué estás haciendo?).",
             "es": "También para preguntar qué está pasando ahora mismo (¿qué estás haciendo?)."
           },
-          "examples": [
-            {
-              "es": "¿Qué está pasando aquí?",
-              "tr": {
-                "en": "What is happening here?",
-                "es": "¿Qué está pasando aquí?"
-              }
-            },
-            {
-              "es": "¿Qué están haciendo ustedes?",
-              "tr": {
-                "en": "What are you all doing right now?",
-                "es": "¿Qué están haciendo ustedes?"
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "Not for a planned future: use the simple present or ir a + infinitive (mañana voy al cine).",
             "es": "No se usa para un plan futuro: para eso está el presente simple o ir a + infinitivo (mañana voy al cine)."
           },
-          "examples": [
-            {
-              "es": "Mañana voy al cine.",
-              "tr": {
-                "en": "Tomorrow I am going to the movies.",
-                "es": "Mañana voy al cine."
-              }
-            },
-            {
-              "es": "El sábado vamos a la fiesta.",
-              "tr": {
-                "en": "On Saturday we are going to the party.",
-                "es": "El sábado vamos a la fiesta."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "Llevar + gerund is a different structure: it says how long an action has been going on (llevo mucho tiempo estudiando español).",
             "es": "Llevar + gerundio es otra estructura: dice desde cuándo dura una acción (llevo mucho tiempo estudiando español)."
           },
-          "examples": [
-            {
-              "es": "Llevo mucho tiempo estudiando español.",
-              "tr": {
-                "en": "I have been studying Spanish for a long time.",
-                "es": "Llevo mucho tiempo estudiando español."
-              }
-            },
-            {
-              "es": "Llevamos toda la tarde trabajando.",
-              "tr": {
-                "en": "We have been working all afternoon.",
-                "es": "Llevamos toda la tarde trabajando."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "como = habit, estoy comiendo = happening now (como a mediodía todos los días, estoy comiendo ahora mismo).",
             "es": "como = costumbre, estoy comiendo = pasa ahora (como a mediodía todos los días, estoy comiendo ahora mismo)."
           },
-          "examples": [
-            {
-              "es": "Como a mediodía todos los días.",
-              "tr": {
-                "en": "I eat at noon every day.",
-                "es": "Como a mediodía todos los días."
-              }
-            },
-            {
-              "es": "Estoy comiendo ahora mismo.",
-              "tr": {
-                "en": "I am eating right now.",
-                "es": "Estoy comiendo ahora mismo."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "voy can also be a near plan, estoy yendo = on my way right now (voy a la tienda mañana, estoy yendo a la tienda ahora).",
             "es": "voy también puede ser un plan cercano, estoy yendo = voy en camino ahora (voy a la tienda mañana, estoy yendo a la tienda ahora)."
           },
-          "examples": [
-            {
-              "es": "Voy a la tienda mañana.",
-              "tr": {
-                "en": "I am going to the store tomorrow.",
-                "es": "Voy a la tienda mañana."
-              }
-            },
-            {
-              "es": "Estoy yendo a la tienda ahora.",
-              "tr": {
-                "en": "I am on my way to the store right now.",
-                "es": "Estoy yendo a la tienda ahora."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
             "en": "estoy escribiendo = already started, voy a escribir = still a plan (estoy escribiendo el correo ahora, voy a escribir el correo después).",
             "es": "estoy escribiendo = ya empecé, voy a escribir = todavía es un plan (estoy escribiendo el correo ahora, voy a escribir el correo después)."
           },
-          "examples": [
-            {
-              "es": "Estoy escribiendo el correo ahora.",
-              "tr": {
-                "en": "I am writing the email right now.",
-                "es": "Estoy escribiendo el correo ahora."
-              }
-            },
-            {
-              "es": "Voy a escribir el correo después.",
-              "tr": {
-                "en": "I am going to write the email later.",
-                "es": "Voy a escribir el correo después."
-              }
-            }
-          ]
+          "examples": []
         }
       ]
     },

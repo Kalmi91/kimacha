@@ -20,7 +20,9 @@ describe('estar-gerundio pilot lesson', () => {
     expect(list.title?.en).toBe('How to build it');
     // 4 build rules + 5 usage points + 3 contrast pairs
     expect(list.items).toHaveLength(12);
-    // the audit still wants the example data; the explanation itself carries its example in parentheses
+    // no example cards under the points: each line carries its own example in parentheses
+    expect(list.noExamples).toBe(true);
+    expect(list.items.every((i) => i.examples.length === 0)).toBe(true);
     expect(list.items.every((i) => /\([^)]+\)\.$/.test(i.text.en) && /\([^)]+\)\.$/.test(i.text.es))).toBe(true);
   });
 

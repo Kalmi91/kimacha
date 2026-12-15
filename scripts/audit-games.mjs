@@ -614,7 +614,9 @@ function auditLessonBody(topic, path, learned) {
         }
         points.forEach((point, pi) => {
           checkLangs(point?.text, `${blockPath} point[${pi}] text`);
-          auditExamplePairs(point?.examples, `${blockPath} point[${pi}]`, 2);
+          if (block.noExamples) {
+            if (!Array.isArray(point?.examples) || point.examples.length > 0) p1.push({ path: `${blockPath} point[${pi}]`, issue: 'noExamples block: examples must be an empty array' });
+          } else auditExamplePairs(point?.examples, `${blockPath} point[${pi}]`, 2);
         });
         break;
       }

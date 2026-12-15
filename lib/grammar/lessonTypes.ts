@@ -133,7 +133,9 @@ export interface FormColumn {
 
 export type LessonBlock =
   | { kind: 'text'; text: Lang4 }
-  | { kind: 'list'; title?: Lang4; items: { text: Lang4; examples: ExamplePair[] }[] }
+  // `noExamples`: the points are short rules on their own, every `examples` is an empty array on purpose (never missing:
+  // installed apps read the array without a fallback).
+  | { kind: 'list'; title?: Lang4; noExamples?: boolean; items: { text: Lang4; examples: ExamplePair[] }[] }
   | {
       kind: 'table';
       id: string;
