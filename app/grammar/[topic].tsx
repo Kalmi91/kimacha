@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -6,11 +6,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { closeOrCourse } from '@/lib/closeScreen';
-import { normalizeWordToken } from '@/data/words';
-import { cumulativeCorpusWordIds, grammarKindCounts, type GrammarGapItem, type GrammarItem } from '@/lib/games/content';
-import { buildGlossMap } from '@/lib/games/gloss';
-import { exerciseWordCount, exerciseWords, type ExerciseWord } from '@/lib/grammar/exerciseWords';
-import { formGlosses } from '@/lib/grammar/formGlosses';
+import { grammarKindCounts } from '@/lib/games/content';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { syllabusTopic } from '@/lib/grammar/syllabus';
 import { kindPercent, kindProgressFromRows, kindRunKey, runSummary, type KindRun } from '@/lib/grammar/lessonScore';
@@ -20,10 +16,7 @@ import { ARTICLE_ROUND_SIZE, isArticleLesson } from '@/lib/grammar/nounArticles'
 import { LESSON_TEST_PASS_PCT, lessonTestFromRows, lessonTestKey, lessonTestSize, lessonTestUnlocked } from '@/lib/grammar/lessonTest';
 import { KIND_ORDER, useGrammarTopic } from '@/lib/grammar/useGrammarTopic';
 import { getScrollY, setScrollY } from '@/lib/grammar/scrollMemory';
-import { speak } from '@/lib/speech';
-import { speechLang } from '@/lib/languages';
-import GlossText from '@/components/games/GlossText';
-import { LessonGlossProvider, useLessonGloss } from '@/components/grammar/LessonGloss';
+import { LessonGlossProvider } from '@/components/grammar/LessonGloss';
 import GrammarDrill from '@/components/grammar/GrammarDrill';
 import XpChip from '@/components/XpChip';
 import { awardReadingXp, awardXpThen } from '@/lib/xpAward';
@@ -34,7 +27,7 @@ import LessonTest from '@/components/grammar/LessonTest';
 import ScreenFeedback from '@/lib/screenFeedback';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
-import { BrutalBox, Card, Sticker, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
+import { BrutalBox, Sticker, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import { accentColor } from '@/components/grammar/Themed';
 import { DockSlotProvider } from '@/components/learn/DockSlot';
 import { styles } from '@/components/grammar/GrammarTopic.styles';
@@ -42,8 +35,8 @@ import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 
 // One grammar lesson: the rule first, then the practice.
 //
-// The lesson READS (rule, the exceptions block, worked examples you can tap for
-// meaning and hear spoken), and only then drills, because the Game tab's
+// The lesson READS (rule, the exceptions block; the words of a task are tapped in the task itself),
+// and only then drills, because the Game tab's
 // grammar-choice already covers "drill first, explanation after" and the point
 // of the course is the other order: understand, then check.
 
@@ -73,108 +66,6 @@ export default function GrammarLessonScreen() {
           languagePair={`${contentLang}→${learnedLang}`}
           currentCard={`grammar:${topicId}:${feedbackPhase}`}
         />
-      ) : null}
-    </>
-  );
-}
-
-// FB724: the collapsible "Words in the exercises" list, closed by default. Its open state lives here,
-// so a toggle redraws only this section, not the whole lesson page.
-// Groups by letter, mounted one per tick so the first appears at once.
-const ExerciseWordGroup = memo(function ExerciseWordGroup({
-  text,
-  glosses,
-  learnedLang,
-  textColor,
-}: {
-  text: string;
-  glosses: NonNullable<ReturnType<typeof buildGlossMap>>;
-  learnedLang: Parameters<typeof buildGlossMap>[1]['learnedLang'];
-  textColor: string;
-}) {
-  const style = useMemo(() => [styles.exampleText, { color: textColor, marginBottom: 6 }], [textColor]);
-  return (
-    <View testID="grammar-exercise-words-group">
-      <GlossText text={text} glosses={glosses} learnedLang={learnedLang} style={style} />
-    </View>
-  );
-});
-
-const NO_WORDS: readonly ExerciseWord[] = [];
-
-function ExerciseWordsSection({
-  count,
-  getWords,
-  label,
-  accentText,
-  textColor,
-  g,
-  learnedLang,
-  contentLang,
-  knownIds,
-  overrides,
-}: {
-  count: number;
-  getWords: () => readonly ExerciseWord[];
-  label: string;
-  accentText: string;
-  textColor: string;
-  g: ReturnType<typeof useGrammarColors>;
-  learnedLang: Parameters<typeof buildGlossMap>[1]['learnedLang'];
-  contentLang: string;
-  knownIds: Parameters<typeof buildGlossMap>[1]['knownWordIds'];
-  overrides: Parameters<typeof buildGlossMap>[1]['overrides'];
-}) {
-  const lessonGloss = useLessonGloss();
-  const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(1);
-  // Only while open: articulos-genero lists 4K words, and the section starts closed (the list is cached).
-  const words = open ? getWords() : NO_WORDS;
-  const text = useMemo(() => (open ? words.map((w) => w.display).join(', ') : ''), [open, words]);
-  const groups = useMemo(() => {
-    if (!open) return [];
-    const out: string[][] = [];
-    let prev = '';
-    for (const { display: w } of words) {
-      const key = w.normalize('NFD').replace(/\p{M}/gu, '').charAt(0).toLowerCase();
-      if (out.length === 0 || key !== prev) out.push([]);
-      out[out.length - 1].push(w);
-      prev = key;
-    }
-    return out.map((grp) => grp.join(', '));
-  }, [open, words]);
-  const glosses = useMemo(
-    () =>
-      open
-        ? lessonGloss
-          ? lessonGloss.mapFor(text)
-          : buildGlossMap(text, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })
-        : undefined,
-    [open, text, learnedLang, contentLang, knownIds, overrides, lessonGloss],
-  );
-  useEffect(() => {
-    if (!open || shown >= groups.length) return;
-    const id = setTimeout(() => setShown((n) => n + 1), 0);
-    return () => clearTimeout(id);
-  }, [open, shown, groups.length]);
-  return (
-    <>
-      <Pressable testID="grammar-exercise-words-toggle" accessibilityRole="button" onPress={() => {
-          setShown(1);
-          setOpen((o) => !o);
-        }} hitSlop={10}>
-        <Text style={[styles.sectionLabel, { color: accentText }, softCaseStyle(g)]}>
-          {`${label} (${count})`} {open ? '▾' : '▸'}
-        </Text>
-      </Pressable>
-      {open && glosses ? (
-        <Card classicStyle={styles.card}>
-          <View testID="grammar-exercise-words">
-            {groups.slice(0, shown).map((grp) => (
-              <ExerciseWordGroup key={grp} text={grp} glosses={glosses} learnedLang={learnedLang} textColor={textColor} />
-            ))}
-          </View>
-        </Card>
       ) : null}
     </>
   );
@@ -226,7 +117,6 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   const g = useGrammarColors();
   const s = t();
   const router = useRouter();
-  const lessonGloss = useLessonGloss();
 
   const entry = syllabusTopic(String(topicId), learnedLang);
 
@@ -250,12 +140,6 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   // title is Record<en/es,string>-like in both schemas, but
   // LessonV2's Lang4 does not allow an arbitrary string index, hence the cast.
   const lessonTitle = (lesson.title as Record<string, string>)[contentLang] ?? lesson.title.en;
-  const knownIds = cumulativeCorpusWordIds(lesson.level, learnedLang);
-  // the lesson's own glossary wins over the shared per-language form glosses
-  const overrides = {
-    ...formGlosses(learnedLang),
-    ...Object.fromEntries((lesson.glossary ?? []).map((g) => [normalizeWordToken(g.word), g.gloss])),
-  };
   // a button only for the kinds that have items in the lesson
   // (e.g. hay-estar gets no conjugation button, since it has no form item).
   const kindCounts = grammarKindCounts(lesson);
@@ -273,25 +157,6 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   const lessonTestResult = lessonTestFromRows(progressRows, String(topicId));
   const testReady = lessonTestUnlocked(lesson, progressRows, String(topicId));
   const startTest = () => setPhase('test');
-
-  // Two worked examples from the first items, so the lesson SHOWS the rule
-  // before it asks anything.
-  // A mark task's sentence is already complete, with nothing to fill in, so the
-  // worked examples come from the gap items.
-  // Because of the union lesson shape, the `.filter` narrowing only works
-  // correctly when built on a flat `GrammarItem[]` cast, as with rule/more.
-  // LessonV2's items array also holds match/form items,
-  // which have no `sentence`/`options` fields, so here we must narrow
-  // explicitly to (kind missing or 'gap') items, not just exclude mark.
-  const worked = (lesson.items as GrammarItem[])
-    .filter((item): item is GrammarGapItem => item.kind === undefined || item.kind === 'gap')
-    .slice(0, 3)
-    .map((item) => ({
-      filled: item.sentence.replace('___', item.options[item.correct]),
-      why: item.why[contentLang] ?? item.why.en,
-    }));
-  const shownTexts = worked.map((w) => w.filled);
-  const exerciseWordTotal = exerciseWordCount(lesson, learnedLang, shownTexts);
 
   // on the brutalist palette the back button sits in a box, the title is uppercase, the level is a sticker.
   const header = g.brutal ? (
@@ -451,39 +316,6 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           hitSlop={10}
         />
         <LessonBody blocks={lesson.body} contentLang={contentLang as ContentLang} learnedLang={learnedLang} />
-
-        <Text style={[styles.sectionLabel, { color: accentText }, softCaseStyle(g)]}>{s.grammar.examplesLabel}</Text>
-        {worked.map((w, i) => (
-          <Card key={i} classicStyle={styles.card}>
-            <View style={styles.exampleRow}>
-              <GlossText
-                text={w.filled}
-                glosses={lessonGloss ? lessonGloss.mapFor(w.filled) : buildGlossMap(w.filled, { learnedLang, nativeLang: contentLang, knownWordIds: knownIds, overrides })}
-                learnedLang={learnedLang}
-                style={[styles.exampleText, { color: colors.text }]}
-              />
-              <SpeakButton onPress={() => speak(w.filled, speechLang(learnedLang))} iconStyle={styles.speak} hitSlop={10} />
-            </View>
-            <Text style={[styles.exampleWhy, { color: colors.tabIconDefault }]}>{w.why}</Text>
-          </Card>
-        ))}
-
-        {exerciseWordTotal > 0 ? (
-          <>
-            <ExerciseWordsSection
-              count={exerciseWordTotal}
-              getWords={() => exerciseWords(lesson, learnedLang, shownTexts)}
-              label={s.grammar.exerciseWordsLabel}
-              accentText={accentText}
-              textColor={colors.text}
-              g={g}
-              learnedLang={learnedLang}
-              contentLang={contentLang}
-              knownIds={knownIds}
-              overrides={overrides}
-            />
-          </>
-        ) : null}
 
         {/* one button per kind, so that sentences / matching / conjugation can be
             started separately, not the whole lesson at once.
