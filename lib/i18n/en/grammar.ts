@@ -107,6 +107,8 @@ export default {
     // the table-deck button, only on lessons that have a
     // conjugation table (lib/grammar/tableDeck.ts).
     practiceTable: (n: number) => `Practice the table · ${n} cells`,
+    // a table group's button (a tableDrill body block), only that group's cells.
+    practiceTableGroup: (n: number) => `Practice these tables · ${n} cells`,
     // the word-deck button, only on table-less
     // lessons with >= 8 word cards (lib/grammar/tableDeck.ts wordCellsForLesson).
     practiceWords: (n: number) => `Practice the words · ${n} cards`,

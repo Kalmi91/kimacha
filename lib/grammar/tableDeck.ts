@@ -154,6 +154,11 @@ export function askedTableCellsForLesson(lesson: GrammarTopicData | null | undef
   return kept.length < 2 ? cells : kept;
 }
 
+/** The deck cells that come from one of the named tables (a tableDrill block's group); cell ids start with the table id. */
+export function tableDrillCells<C extends { id: string }>(cells: C[], tables: string[]): C[] {
+  return cells.filter((c) => tables.some((t) => c.id.startsWith(`${t}::`)));
+}
+
 /** The typed answer without its leading subject pronoun when that pronoun belongs to the cell's person ("yo mandé" -> "mandé"), else null. */
 export function withoutPersonPronoun(typed: string, person: string, opts: MatchOptions = {}): string | null {
   const words = typed.trim().split(/\s+/);

@@ -95,6 +95,7 @@ const hu: typeof en = {
     accentHint: 'Ékezet nélkül is elfogadjuk, a hiányzó ékezeteket megmutatjuk',
     lessonPercent: (n: number) => `Eddig: ${n}% helyes`,
     practiceTable: (n: number) => `Táblázat gyakorlása · ${n} cella`,
+    practiceTableGroup: (n: number) => `E táblázatok gyakorlása · ${n} cella`,
     practiceWords: (n: number) => `Szavak gyakorlása · ${n} kártya`,
     // the learner's own answer above the correct one for a wrong conjugation (AnswerCompare).
     yourAnswer: 'A válaszod',

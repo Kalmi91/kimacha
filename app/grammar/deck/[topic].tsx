@@ -34,6 +34,7 @@ import {
   resetDeckInOrder,
   resetDeckShuffled,
   askedTableCellsForLesson,
+  tableDrillCells,
   wordCellsWithHu,
   deckAnswerIsRight,
   type DeckState,
@@ -60,7 +61,9 @@ import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 // own words (wordCellsForLesson), not the conjugation table; the scheduler and
 // the screen are the same, only the promptBig text and the chip label differ by mode.
 
-const progressKeyFor = (topicId: string) => `${topicId}:tabledeck`;
+// A table group's deck (the `tables` route param, from a tableDrill block's button) keeps its own
+// ${topic}:tabledeck:${table+table} row, so drilling a group never rewrites the full-lesson deck's progress.
+const progressKeyFor = (topicId: string, tables?: string[]) => (tables ? `${topicId}:tabledeck:${tables.join('+')}` : `${topicId}:tabledeck`);
 
 type DeckMode = 'table' | 'word';
 
@@ -93,7 +96,8 @@ export default function TableDeckScreen() {
   const s = t();
   const router = useRouter();
   const { persistRow } = useSessionProgress();
-  const { topic: topicId } = useLocalSearchParams<{ topic: string }>();
+  const { topic: topicId, tables: tablesParam } = useLocalSearchParams<{ topic: string; tables?: string }>();
+  const tables = tablesParam ? String(tablesParam).split(',') : undefined;
 
   const [loading, setLoading] = useState(true);
   const [learnedLang, setLearnedLang] = useState('es');
@@ -136,7 +140,9 @@ export default function TableDeckScreen() {
     // a Hungarian speaker's word cards ask in Hungarian, where the card has the meaning (else the card's own side).
     const huSource = sourceFor(target, source) === 'hu';
     const lesson = lessonFor(target, id);
-    const tableCells = askedTableCellsForLesson(lesson, target);
+    const lessonCells = askedTableCellsForLesson(lesson, target);
+    const groupTables = tablesParam ? String(tablesParam).split(',') : undefined;
+    const tableCells = groupTables ? tableDrillCells(lessonCells, groupTables) : lessonCells;
     // table cells win where they exist (unchanged behavior); a
     // table-less lesson falls back to its own word-deck.
     const deckMode: DeckMode = tableCells.length > 0 ? 'table' : 'word';
@@ -161,7 +167,7 @@ export default function TableDeckScreen() {
     await refresh(['strictAccents', 'againDelaySec']);
     const levelData = await db.getLevel();
     const rows = await db.getGameProgress(GRAMMAR_PROGRESS_KEY);
-    const saved = rows.find((r) => r.itemId === progressKeyFor(id));
+    const saved = rows.find((r) => r.itemId === progressKeyFor(id, groupTables));
     const persisted = saved?.data as DeckState | undefined;
     setLevel((levelData.level as Level) ?? 'A1');
     setMode(deckMode);
@@ -176,12 +182,12 @@ export default function TableDeckScreen() {
     // below makes it "reactive"; see the identical note
     // in app/(tabs)/index.tsx's own `load`). It is stable, so nothing
     // changes at runtime, but leaving it out counts as broken memoization.
-  }, [topicId, setTyped, refresh]);
+  }, [topicId, tablesParam, setTyped, refresh]);
 
   useLoadOnMount(load);
 
   const persist = (next: DeckState) => {
-    persistRow(GRAMMAR_PROGRESS_KEY, progressKeyFor(String(topicId)), 'progress', next);
+    persistRow(GRAMMAR_PROGRESS_KEY, progressKeyFor(String(topicId), tables), 'progress', next);
   };
 
   const entry = syllabusTopic(String(topicId), learnedLang);

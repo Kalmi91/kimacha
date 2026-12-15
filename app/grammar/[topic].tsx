@@ -10,7 +10,7 @@ import { grammarKindCounts } from '@/lib/games/content';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { syllabusTopic } from '@/lib/grammar/syllabus';
 import { kindPercent, kindProgressFromRows, kindRunKey, runSummary, type KindRun } from '@/lib/grammar/lessonScore';
-import { askedTableCellsForLesson, wordCellsForLesson, WORD_DECK_MIN_CARDS } from '@/lib/grammar/tableDeck';
+import { askedTableCellsForLesson, tableDrillCells, wordCellsForLesson, WORD_DECK_MIN_CARDS } from '@/lib/grammar/tableDeck';
 import { TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
 import { ARTICLE_ROUND_SIZE, isArticleLesson } from '@/lib/grammar/nounArticles';
 import { LESSON_TEST_PASS_PCT, lessonTestFromRows, lessonTestKey, lessonTestSize, lessonTestUnlocked } from '@/lib/grammar/lessonTest';
@@ -416,6 +416,12 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
               ? lessonButton('grammar-start-tabledeck', s.grammar.practiceTable(tableDeckCells.length), () => router.push(`/grammar/deck/${topicId}` as never), true, true)
               : undefined
           }
+          renderTableDrill={(tables, index) => {
+            // a tableDrill block: a group's own deck (only these tables' cells); the bottom button keeps the whole lesson.
+            const n = tableDrillCells(tableDeckCells, tables).length;
+            const open = () => router.push(`/grammar/deck/${topicId}?tables=${tables.join(',')}` as never);
+            return n > 0 ? lessonButton(`grammar-start-tabledrill-${index}`, s.grammar.practiceTableGroup(n), open, false, false) : null;
+          }}
         />
 
         {/* one button per kind, so that sentences / matching / conjugation can be

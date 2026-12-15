@@ -615,6 +615,14 @@
       ]
     },
     {
+      "kind": "tableDrill",
+      "tables": [
+        "indefinido-fuerte-1",
+        "indefinido-fuerte-2",
+        "indefinido-ser-ir-dar"
+      ]
+    },
+    {
       "kind": "usage",
       "title": {
         "en": "When do we use it?",
@@ -1503,6 +1511,14 @@
       ]
     },
     {
+      "kind": "tableDrill",
+      "tables": [
+        "ind-cr-e-i",
+        "ind-cr-e-i-2",
+        "ind-cr-i-y"
+      ]
+    },
+    {
       "kind": "usage",
       "title": {
         "en": "When do we use it",
@@ -2134,6 +2150,16 @@
           "",
           ""
         ]
+      ]
+    },
+    {
+      "kind": "tableDrill",
+      "tables": [
+        "ind-reg-llegar",
+        "ind-reg-empezar",
+        "ind-reg-buscar",
+        "ind-reg-ver",
+        "ind-reg-explicar"
       ]
     },
     {
