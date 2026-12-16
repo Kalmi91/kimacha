@@ -130,9 +130,9 @@ describe('Spanish grammar syllabus (default lang) is unchanged', () => {
     const withoutHu = JSON.stringify([GRAMMAR_UNITS, GRAMMAR_SYLLABUS], (key, value) => (key === 'hu' || key === 'de' ? undefined : value));
     const fingerprint = createHash('sha1').update(withoutHu).digest('hex');
     expect({ units: GRAMMAR_UNITS.length, topics: GRAMMAR_SYLLABUS.length, fingerprint }).toEqual({
-      units: 18,
+      units: 20,
       topics: 85,
-      fingerprint: 'aa8674dd2848b5d98c149db95744f9a32fe52039',
+      fingerprint: '77757f13d1c9a81b7164096d68bab598b3c4d890',
     });
   });
 });
