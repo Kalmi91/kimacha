@@ -61,6 +61,29 @@ describe('grammar small test', () => {
   });
 });
 
+describe('a table group practice', () => {
+  const deck = `/grammar/deck/${lessonId}`;
+
+  it('the saved place keeps the group tables', () => {
+    expect(resumablePath(deck, undefined, 'tabla-1,tabla-2')).toBe(`${deck}?tables=tabla-1,tabla-2`);
+    expect(resumablePath(`${deck}?tables=tabla-1,tabla-2`)).toBe(`${deck}?tables=tabla-1,tabla-2`);
+  });
+
+  it('without tables, or with an unusable value, it is the whole deck', () => {
+    for (const tables of [undefined, '', ',', 'a&level=b1', 'a/b', 'a?b', 'a#b']) expect(resumablePath(deck, undefined, tables)).toBe(deck);
+  });
+
+  it('a tables param on another screen is not saved', () => {
+    expect(resumablePath('/course', undefined, 'tabla-1')).toBe('/course');
+    expect(resumablePath(`/grammar/${lessonId}`, undefined, 'tabla-1')).toBe(`/grammar/${lessonId}`);
+  });
+
+  it('resuming: list, lesson (without the group), the group; a deleted lesson does not navigate', () => {
+    expect(resumeSteps(`${deck}?tables=tabla-1,tabla-2`, 'es')).toEqual(['/(tabs)/course', `/grammar/${lessonId}`, `${deck}?tables=tabla-1,tabla-2`]);
+    expect(resumeSteps('/grammar/deck/nincs-ilyen-lecke?tables=tabla-1', 'es')).toEqual([]);
+  });
+});
+
 describe('save and read back', () => {
   beforeEach(async () => {
     await getDb().resetGameProgress(RESUME_GAME_ID);
