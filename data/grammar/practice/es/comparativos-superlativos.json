@@ -1,0 +1,3297 @@
+{
+ "format": 2,
+ "topic": "comparativos-superlativos",
+ "title": {
+  "en": "Comparatives and superlatives",
+  "hu": "Középfok és felsőfok",
+  "de": "Komparativ und Superlativ"
+ },
+ "sub": {
+  "en": "más caro que = more expensive than",
+  "hu": "más caro que = drágább, mint",
+  "de": "más caro que = teurer als"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "more, less",
+    "hu": "több, kevesebb",
+    "de": "mehr, weniger"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "the same",
+    "hu": "ugyanannyi",
+    "de": "gleich"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "the most",
+    "hu": "a leg-",
+    "de": "der/die/das -ste"
+   },
+   "color": "a"
+  }
+ ],
+ "ask": {
+  "en": "What does the underlined comparison say?",
+  "hu": "Mit mond az aláhúzott összehasonlítás?",
+  "de": "Was sagt der unterstrichene Vergleich aus?"
+ },
+ "askRule": {
+  "en": "Which comparison do you use for this?",
+  "hu": "Melyik összehasonlítást használod ehhez?",
+  "de": "Welchen Vergleich benutzt du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "More, less",
+    "hu": "Több, kevesebb",
+    "de": "Mehr, weniger"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{e más} … {e que}, {e menos} … {e que}",
+     "hu": "{e más} … {e que}, {e menos} … {e que}",
+     "de": "{e más} … {e que}, {e menos} … {e que}"
+    },
+    {
+     "en": "Before a number: {e más de} cien, {e menos de} diez",
+     "hu": "Szám előtt: {e más de} cien, {e menos de} diez",
+     "de": "Vor einer Zahl: {e más de} cien, {e menos de} diez"
+    },
+    {
+     "en": "Irregular: {s mejor}, {s peor}, and for age {s mayor}, {s menor}",
+     "hu": "Rendhagyó: {s mejor}, {s peor}, és korra {s mayor}, {s menor}",
+     "de": "Unregelmäßig: {s mejor}, {s peor}, und beim Alter {s mayor}, {s menor}"
+    },
+    {
+     "en": "Size stays regular: una casa {e más} grande",
+     "hu": "A méret szabályos marad: una casa {e más} grande",
+     "de": "Bei der Größe bleibt es regelmäßig: una casa {e más} grande"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The same",
+    "hu": "Ugyanannyi",
+    "de": "Gleich"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "{b tan} + adjective + {b como}: {b tan} alto {b como} yo",
+     "hu": "{b tan} + melléknév + {b como}: {b tan} alto {b como} yo",
+     "de": "{b tan} + Adjektiv + {b como}: {b tan} alto {b como} yo"
+    },
+    {
+     "en": "{b tanto, tanta, tantos, tantas} + noun + {b como}",
+     "hu": "{b tanto, tanta, tantos, tantas} + főnév + {b como}",
+     "de": "{b tanto, tanta, tantos, tantas} + Nomen + {b como}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The most",
+    "hu": "A leg-",
+    "de": "Der/die/das -ste"
+   },
+   "color": "a",
+   "points": [
+    {
+     "en": "{a el, la, los, las} (+ noun) + {a más} + adjective + {a de}",
+     "hu": "{a el, la, los, las} (+ főnév) + {a más} + melléknév + {a de}",
+     "de": "{a el, la, los, las} (+ Nomen) + {a más} + Adjektiv + {a de}"
+    },
+    {
+     "en": "Very, very: {a -ísimo}: car{a ísimo}, ri{s qu}{a ísimo}, lar{s gu}{a ísimo}",
+     "hu": "Nagyon-nagyon: {a -ísimo}: car{a ísimo}, ri{s qu}{a ísimo}, lar{s gu}{a ísimo}",
+     "de": "Sehr, sehr: {a -ísimo}: car{a ísimo}, ri{s qu}{a ísimo}, lar{s gu}{a ísimo}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "More, less",
+    "hu": "Több, kevesebb",
+    "de": "Mehr, weniger"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "más … que",
+     "gloss": {
+      "en": "more … than",
+      "hu": "több ... mint",
+      "de": "mehr ... als"
+     },
+     "example": "Este carro es {e más} caro {e que} el otro.",
+     "tr": {
+      "en": "This car is more expensive than the other one.",
+      "hu": "Ez az autó drágább, mint a másik.",
+      "de": "Dieses Auto ist teurer als das andere."
+     },
+     "note": {
+      "en": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+     }
+    },
+    {
+     "word": "menos … que",
+     "gloss": {
+      "en": "less … than",
+      "hu": "kevesebb ... mint",
+      "de": "weniger ... als"
+     },
+     "example": "Tengo {e menos} tiempo {e que} ayer.",
+     "tr": {
+      "en": "I have less time than yesterday.",
+      "hu": "Kevesebb időm van, mint tegnap.",
+      "de": "Ich habe weniger Zeit als gestern."
+     }
+    },
+    {
+     "word": "más de",
+     "gloss": {
+      "en": "more than + number",
+      "hu": "több mint + szám",
+      "de": "mehr als + Zahl"
+     },
+     "example": "Hay {e más de} cien estudiantes aquí.",
+     "tr": {
+      "en": "There are more than a hundred students here.",
+      "hu": "Itt több mint száz diák van.",
+      "de": "Hier sind mehr als hundert Studenten."
+     }
+    },
+    {
+     "word": "menos de",
+     "gloss": {
+      "en": "less than + number",
+      "hu": "kevesebb mint + szám",
+      "de": "weniger als + Zahl"
+     },
+     "example": "Tengo {e menos de} diez minutos.",
+     "tr": {
+      "en": "I have less than ten minutes.",
+      "hu": "Kevesebb mint tíz percem van.",
+      "de": "Ich habe weniger als zehn Minuten."
+     }
+    },
+    {
+     "word": "mejor",
+     "gloss": {
+      "en": "better",
+      "hu": "jobb",
+      "de": "besser"
+     },
+     "example": "Este restaurante es {e mejor} que aquel.",
+     "tr": {
+      "en": "This restaurant is better than that one.",
+      "hu": "Ez az étterem jobb, mint az.",
+      "de": "Dieses Restaurant ist besser als jenes."
+     }
+    },
+    {
+     "word": "peor",
+     "gloss": {
+      "en": "worse",
+      "hu": "rosszabb",
+      "de": "schlechter"
+     },
+     "example": "El tiempo hoy es {e peor} que ayer.",
+     "tr": {
+      "en": "The weather today is worse than yesterday.",
+      "hu": "Ma rosszabb az idő, mint tegnap.",
+      "de": "Das Wetter heute ist schlechter als gestern."
+     }
+    },
+    {
+     "word": "mayor",
+     "gloss": {
+      "en": "older",
+      "hu": "idősebb",
+      "de": "älter"
+     },
+     "example": "Mi hermana {e mayor} vive en la ciudad.",
+     "tr": {
+      "en": "My older sister lives in the city.",
+      "hu": "A nővérem a városban lakik.",
+      "de": "Meine ältere Schwester lebt in der Stadt."
+     }
+    },
+    {
+     "word": "menor",
+     "gloss": {
+      "en": "younger",
+      "hu": "fiatalabb",
+      "de": "jünger"
+     },
+     "example": "Mi hermano {e menor} tiene diez años.",
+     "tr": {
+      "en": "My younger brother is ten years old.",
+      "hu": "Az öcsém tíz éves.",
+      "de": "Mein jüngerer Bruder ist zehn Jahre alt."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The same",
+    "hu": "Ugyanannyi",
+    "de": "Gleich"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "tan … como",
+     "gloss": {
+      "en": "as … as",
+      "hu": "olyan ... mint",
+      "de": "so ... wie"
+     },
+     "example": "Mi hermano es {b tan} alto {b como} yo.",
+     "tr": {
+      "en": "My brother is as tall as me.",
+      "hu": "A fivérem ugyanolyan magas, mint én.",
+      "de": "Mein Bruder ist so groß wie ich."
+     }
+    },
+    {
+     "word": "tanta … como",
+     "gloss": {
+      "en": "as much … as",
+      "hu": "annyi ... mint",
+      "de": "so viel ... wie"
+     },
+     "example": "Bebo {b tanta} agua {b como} tú.",
+     "tr": {
+      "en": "I drink as much water as you.",
+      "hu": "Annyi vizet iszom, mint te.",
+      "de": "Ich trinke so viel Wasser wie du."
+     }
+    },
+    {
+     "word": "tantos … como",
+     "gloss": {
+      "en": "as many … as",
+      "hu": "annyi ... mint (darabszám)",
+      "de": "so viele ... wie"
+     },
+     "example": "Tengo {b tantos} libros {b como} tú.",
+     "tr": {
+      "en": "I have as many books as you.",
+      "hu": "Annyi könyvem van, mint neked.",
+      "de": "Ich habe so viele Bücher wie du."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The most",
+    "hu": "A leg-",
+    "de": "Der/die/das -ste"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "el más … de",
+     "gloss": {
+      "en": "the most … in",
+      "hu": "a leg...-bb ... közül",
+      "de": "der/die/das ...ste von"
+     },
+     "example": "Es {a el} restaurante {a más} caro {a de} la ciudad.",
+     "tr": {
+      "en": "It is the most expensive restaurant in the city.",
+      "hu": "Ez a város legdrágább étterme.",
+      "de": "Es ist das teuerste Restaurant der Stadt."
+     }
+    },
+    {
+     "word": "la mejor … de",
+     "gloss": {
+      "en": "the best … in",
+      "hu": "a legjobb ... közül",
+      "de": "der/die/das beste ... von"
+     },
+     "example": "Es {a la mejor} estudiante {a de} la clase.",
+     "tr": {
+      "en": "She is the best student in the class.",
+      "hu": "Ő az osztály legjobb tanulója.",
+      "de": "Sie ist die beste Schülerin der Klasse."
+     }
+    },
+    {
+     "word": "-ísimo",
+     "gloss": {
+      "en": "extremely",
+      "hu": "rendkívül",
+      "de": "extrem"
+     },
+     "example": "Este pastel está {a riquísimo}.",
+     "tr": {
+      "en": "This cake is extremely tasty.",
+      "hu": "Ez a torta rendkívül finom.",
+      "de": "Dieser Kuchen ist überaus lecker."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{e más alto que}",
+    "gloss": {
+     "en": "than someone",
+     "hu": "valakinél",
+     "de": "als jemand"
+    },
+    "example": "Es más alto que su hermano.",
+    "tr": {
+     "en": "He is taller than his brother.",
+     "hu": "Magasabb, mint a fivére.",
+     "de": "Er ist größer als sein Bruder."
+    }
+   },
+   {
+    "word": "{b más de treinta}",
+    "gloss": {
+     "en": "than a number",
+     "hu": "egy számnál",
+     "de": "als eine Zahl"
+    },
+    "example": "Tiene más de treinta años.",
+    "tr": {
+     "en": "He is more than thirty years old.",
+     "hu": "Több mint harminc éves.",
+     "de": "Er ist über dreißig Jahre alt."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e tan alto como}",
+    "gloss": {
+     "en": "adjective",
+     "hu": "melléknév",
+     "de": "Adjektiv"
+    },
+    "example": "Es tan alto como su hermano.",
+    "tr": {
+     "en": "He is as tall as his brother.",
+     "hu": "Ugyanolyan magas, mint a fivére.",
+     "de": "Er ist so groß wie sein Bruder."
+    }
+   },
+   {
+    "word": "{b tanto dinero como}",
+    "gloss": {
+     "en": "noun",
+     "hu": "főnév",
+     "de": "Nomen"
+    },
+    "example": "Tiene tanto dinero como su hermano.",
+    "tr": {
+     "en": "He has as much money as his brother.",
+     "hu": "Annyi pénze van, mint a fivérének.",
+     "de": "Er hat so viel Geld wie sein Bruder."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "un {e coche} más caro {:es}",
+   "latam": "un {e carro} más caro {:mx}{:co}",
+   "meaning": {
+    "en": "a more expensive car",
+    "hu": "egy drágább autó",
+    "de": "ein teureres Auto"
+   },
+   "note": {
+    "en": "Argentina says auto {:ar}. The comparison itself is the same everywhere.",
+    "hu": "Argentínában auto {:ar} mondanak. Maga az összehasonlítás mindenütt ugyanaz.",
+    "de": "In Argentinien sagt man auto {:ar}. Der Vergleich selbst ist überall gleich."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "The colored words are the ones to learn.",
+    "hu": "A színes szavakat kell megtanulni.",
+    "de": "Die farbigen Wörter musst du lernen."
+   },
+   "head": [
+    {
+     "en": ""
+    },
+    {
+     "en": "more",
+     "hu": "több",
+     "de": "mehr"
+    },
+    {
+     "en": "the most",
+     "hu": "a leg-",
+     "de": "der/die/das -ste"
+    },
+    {
+     "en": "extremely",
+     "hu": "rendkívül",
+     "de": "extrem"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "bueno"
+      }
+     },
+     {
+      "form": "{s mejor}"
+     },
+     {
+      "form": "el {s mejor}"
+     },
+     {
+      "form": "buen{a ísimo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "malo"
+      }
+     },
+     {
+      "form": "{s peor}"
+     },
+     {
+      "form": "el {s peor}"
+     },
+     {
+      "form": "mal{a ísimo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "grande (age)",
+       "hu": "grande (kor)",
+       "de": "grande (Alter)"
+      }
+     },
+     {
+      "form": "{s mayor}"
+     },
+     {
+      "form": "el {s mayor}"
+     },
+     {
+      "text": {
+       "en": ""
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "pequeño (age)",
+       "hu": "pequeño (kor)",
+       "de": "pequeño (Alter)"
+      }
+     },
+     {
+      "form": "{s menor}"
+     },
+     {
+      "form": "el {s menor}"
+     },
+     {
+      "text": {
+       "en": ""
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "grande (size)",
+       "hu": "grande (méret)",
+       "de": "grande (Größe)"
+      }
+     },
+     {
+      "form": "{e más} grande"
+     },
+     {
+      "form": "el {a más} grande"
+     },
+     {
+      "form": "grand{a ísimo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "caro"
+      }
+     },
+     {
+      "form": "{e más} caro"
+     },
+     {
+      "form": "el {a más} caro"
+     },
+     {
+      "form": "car{a ísimo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "fácil"
+      }
+     },
+     {
+      "form": "{e más} fácil"
+     },
+     {
+      "form": "el {a más} fácil"
+     },
+     {
+      "form": "facil{a ísimo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "rico"
+      }
+     },
+     {
+      "form": "{e más} rico"
+     },
+     {
+      "form": "el {a más} rico"
+     },
+     {
+      "form": "ri{s qu}{a ísimo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "largo"
+      }
+     },
+     {
+      "form": "{e más} largo"
+     },
+     {
+      "form": "el {a más} largo"
+     },
+     {
+      "form": "lar{s gu}{a ísimo}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "bueno · more",
+      "hu": "bueno · több",
+      "de": "bueno · mehr"
+     },
+     "tr": {
+      "en": "better",
+      "hu": "jobb",
+      "de": "besser"
+     },
+     "verb": "",
+     "accept": [
+      "mejor"
+     ],
+     "form": "{s mejor}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "bueno · the most",
+      "hu": "bueno · a leg-",
+      "de": "bueno · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the best (él)",
+      "hu": "a legjobb (él)",
+      "de": "der beste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el mejor"
+     ],
+     "form": "el {s mejor}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "bueno · extremely",
+      "hu": "bueno · rendkívül",
+      "de": "bueno · extrem"
+     },
+     "tr": {
+      "en": "extremely good",
+      "hu": "rendkívül jó",
+      "de": "extrem gut"
+     },
+     "verb": "",
+     "accept": [
+      "buenísimo"
+     ],
+     "form": "buen{a ísimo}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "malo · more",
+      "hu": "malo · több",
+      "de": "malo · mehr"
+     },
+     "tr": {
+      "en": "worse",
+      "hu": "rosszabb",
+      "de": "schlechter"
+     },
+     "verb": "",
+     "accept": [
+      "peor"
+     ],
+     "form": "{s peor}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "malo · the most",
+      "hu": "malo · a leg-",
+      "de": "malo · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the worst (él)",
+      "hu": "a legrosszabb (él)",
+      "de": "der schlechteste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el peor"
+     ],
+     "form": "el {s peor}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "malo · extremely",
+      "hu": "malo · rendkívül",
+      "de": "malo · extrem"
+     },
+     "tr": {
+      "en": "extremely bad",
+      "hu": "rendkívül rossz",
+      "de": "extrem schlecht"
+     },
+     "verb": "",
+     "accept": [
+      "malísimo"
+     ],
+     "form": "mal{a ísimo}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "grande (age) · more",
+      "hu": "grande (kor) · több",
+      "de": "grande (Alter) · mehr"
+     },
+     "tr": {
+      "en": "older",
+      "hu": "idősebb",
+      "de": "älter"
+     },
+     "verb": "",
+     "accept": [
+      "mayor"
+     ],
+     "form": "{s mayor}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "grande (age) · the most",
+      "hu": "grande (kor) · a leg-",
+      "de": "grande (Alter) · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the oldest (él)",
+      "hu": "a legidősebb (él)",
+      "de": "der älteste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el mayor"
+     ],
+     "form": "el {s mayor}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "pequeño (age) · more",
+      "hu": "pequeño (kor) · több",
+      "de": "pequeño (Alter) · mehr"
+     },
+     "tr": {
+      "en": "younger",
+      "hu": "fiatalabb",
+      "de": "jünger"
+     },
+     "verb": "",
+     "accept": [
+      "menor"
+     ],
+     "form": "{s menor}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "pequeño (age) · the most",
+      "hu": "pequeño (kor) · a leg-",
+      "de": "pequeño (Alter) · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the youngest (él)",
+      "hu": "a legfiatalabb (él)",
+      "de": "der jüngste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el menor"
+     ],
+     "form": "el {s menor}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "grande (size) · more",
+      "hu": "grande (méret) · több",
+      "de": "grande (Größe) · mehr"
+     },
+     "tr": {
+      "en": "bigger",
+      "hu": "nagyobb",
+      "de": "größer"
+     },
+     "verb": "",
+     "accept": [
+      "más grande"
+     ],
+     "form": "{e más} grande"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "grande (size) · the most",
+      "hu": "grande (méret) · a leg-",
+      "de": "grande (Größe) · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the biggest (él)",
+      "hu": "a legnagyobb (él)",
+      "de": "der größte (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el más grande"
+     ],
+     "form": "el {a más} grande"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "grande (size) · extremely",
+      "hu": "grande (méret) · rendkívül",
+      "de": "grande (Größe) · extrem"
+     },
+     "tr": {
+      "en": "extremely big",
+      "hu": "rendkívül nagy",
+      "de": "extrem groß"
+     },
+     "verb": "",
+     "accept": [
+      "grandísimo"
+     ],
+     "form": "grand{a ísimo}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "caro · more",
+      "hu": "caro · több",
+      "de": "caro · mehr"
+     },
+     "tr": {
+      "en": "more expensive",
+      "hu": "drágább",
+      "de": "teurer"
+     },
+     "verb": "",
+     "accept": [
+      "más caro"
+     ],
+     "form": "{e más} caro"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "caro · the most",
+      "hu": "caro · a leg-",
+      "de": "caro · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the most expensive (él)",
+      "hu": "a legdrágább (él)",
+      "de": "der teuerste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el más caro"
+     ],
+     "form": "el {a más} caro"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "caro · extremely",
+      "hu": "caro · rendkívül",
+      "de": "caro · extrem"
+     },
+     "tr": {
+      "en": "extremely expensive",
+      "hu": "rendkívül drága",
+      "de": "extrem teuer"
+     },
+     "verb": "",
+     "accept": [
+      "carísimo"
+     ],
+     "form": "car{a ísimo}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "fácil · more",
+      "hu": "fácil · több",
+      "de": "fácil · mehr"
+     },
+     "tr": {
+      "en": "easier",
+      "hu": "könnyebb",
+      "de": "leichter"
+     },
+     "verb": "",
+     "accept": [
+      "más fácil"
+     ],
+     "form": "{e más} fácil"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "fácil · the most",
+      "hu": "fácil · a leg-",
+      "de": "fácil · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the easiest (él)",
+      "hu": "a legkönnyebb (él)",
+      "de": "der leichteste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el más fácil"
+     ],
+     "form": "el {a más} fácil"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "fácil · extremely",
+      "hu": "fácil · rendkívül",
+      "de": "fácil · extrem"
+     },
+     "tr": {
+      "en": "extremely easy",
+      "hu": "rendkívül könnyű",
+      "de": "extrem leicht"
+     },
+     "verb": "",
+     "accept": [
+      "facilísimo"
+     ],
+     "form": "facil{a ísimo}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "rico · more",
+      "hu": "rico · több",
+      "de": "rico · mehr"
+     },
+     "tr": {
+      "en": "tastier",
+      "hu": "finomabb",
+      "de": "leckerer"
+     },
+     "verb": "",
+     "accept": [
+      "más rico"
+     ],
+     "form": "{e más} rico"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "rico · the most",
+      "hu": "rico · a leg-",
+      "de": "rico · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the tastiest (él)",
+      "hu": "a legfinomabb (él)",
+      "de": "der leckerste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el más rico"
+     ],
+     "form": "el {a más} rico"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "rico · extremely",
+      "hu": "rico · rendkívül",
+      "de": "rico · extrem"
+     },
+     "tr": {
+      "en": "extremely tasty",
+      "hu": "rendkívül finom",
+      "de": "extrem lecker"
+     },
+     "verb": "",
+     "accept": [
+      "riquísimo"
+     ],
+     "form": "ri{s qu}{a ísimo}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "largo · more",
+      "hu": "largo · több",
+      "de": "largo · mehr"
+     },
+     "tr": {
+      "en": "longer",
+      "hu": "hosszabb",
+      "de": "länger"
+     },
+     "verb": "",
+     "accept": [
+      "más largo"
+     ],
+     "form": "{e más} largo"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "largo · the most",
+      "hu": "largo · a leg-",
+      "de": "largo · der/die/das -ste"
+     },
+     "tr": {
+      "en": "the longest (él)",
+      "hu": "a leghosszabb (él)",
+      "de": "der längste (él)"
+     },
+     "verb": "",
+     "accept": [
+      "el más largo"
+     ],
+     "form": "el {a más} largo"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "largo · extremely",
+      "hu": "largo · rendkívül",
+      "de": "largo · extrem"
+     },
+     "tr": {
+      "en": "extremely long",
+      "hu": "rendkívül hosszú",
+      "de": "extrem lang"
+     },
+     "verb": "",
+     "accept": [
+      "larguísimo"
+     ],
+     "form": "lar{s gu}{a ísimo}"
+    }
+   ]
+  },
+  {
+   "id": "table2",
+   "title": {
+    "en": "tanto changes with the noun",
+    "hu": "A tanto a főnévhez igazodik",
+    "de": "Tanto richtet sich nach dem Nomen"
+   },
+   "note": {
+    "en": "Say it before you look.",
+    "hu": "Mondd ki, mielőtt ránézel.",
+    "de": "Sag es, bevor du nachsiehst."
+   },
+   "head": [
+    {
+     "en": "Noun",
+     "hu": "Főnév",
+     "de": "Nomen"
+    },
+    {
+     "en": "as much, as many … as",
+     "hu": "annyi ... mint",
+     "de": "so viel, so viele ... wie"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "dinero"
+      }
+     },
+     {
+      "form": "tant{b o} dinero {b como}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "agua"
+      }
+     },
+     {
+      "form": "tant{b a} agua {b como}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "libros"
+      }
+     },
+     {
+      "form": "tant{b os} libros {b como}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "personas"
+      }
+     },
+     {
+      "form": "tant{b as} personas {b como}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "alto (adjective)",
+       "hu": "alto (melléknév)",
+       "de": "alto (Adjektiv)"
+      }
+     },
+     {
+      "form": "{b tan} alto {b como}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table2-0",
+     "person": {
+      "en": "dinero · as much, as many … as",
+      "hu": "dinero · annyi ... mint",
+      "de": "dinero · so viel, so viele ... wie"
+     },
+     "tr": {
+      "en": "as much money as",
+      "hu": "annyi pénz, mint",
+      "de": "so viel Geld wie"
+     },
+     "verb": "",
+     "accept": [
+      "tanto dinero como"
+     ],
+     "form": "tant{b o} dinero {b como}"
+    },
+    {
+     "id": "table2-1",
+     "person": {
+      "en": "agua · as much, as many … as",
+      "hu": "agua · annyi ... mint",
+      "de": "agua · so viel, so viele ... wie"
+     },
+     "tr": {
+      "en": "as much water as",
+      "hu": "annyi víz, mint",
+      "de": "so viel Wasser wie"
+     },
+     "verb": "",
+     "accept": [
+      "tanta agua como"
+     ],
+     "form": "tant{b a} agua {b como}"
+    },
+    {
+     "id": "table2-2",
+     "person": {
+      "en": "libros · as much, as many … as",
+      "hu": "libros · annyi ... mint",
+      "de": "libros · so viel, so viele ... wie"
+     },
+     "tr": {
+      "en": "as many books as",
+      "hu": "annyi könyv, mint",
+      "de": "so viele Bücher wie"
+     },
+     "verb": "",
+     "accept": [
+      "tantos libros como"
+     ],
+     "form": "tant{b os} libros {b como}"
+    },
+    {
+     "id": "table2-3",
+     "person": {
+      "en": "personas · as much, as many … as",
+      "hu": "personas · annyi ... mint",
+      "de": "personas · so viel, so viele ... wie"
+     },
+     "tr": {
+      "en": "as many people as",
+      "hu": "annyi ember, mint",
+      "de": "so viele Leute wie"
+     },
+     "verb": "",
+     "accept": [
+      "tantas personas como"
+     ],
+     "form": "tant{b as} personas {b como}"
+    },
+    {
+     "id": "table2-4",
+     "person": {
+      "en": "alto (adjective) · as much, as many … as",
+      "hu": "alto (melléknév) · annyi ... mint",
+      "de": "alto (Adjektiv) · so viel, so viele ... wie"
+     },
+     "tr": {
+      "en": "as tall as",
+      "hu": "olyan magas, mint",
+      "de": "so groß wie"
+     },
+     "verb": "",
+     "accept": [
+      "tan alto como"
+     ],
+     "form": "{b tan} alto {b como}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "More, same or most?",
+    "hu": "Több, ugyanannyi vagy a legtöbb?",
+    "de": "Mehr, gleich oder am meisten?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Mi casa es [más grande] *que* la tuya.",
+     "tr": {
+      "en": "My house is bigger than yours.",
+      "hu": "A házam nagyobb, mint a tiéd.",
+      "de": "Mein Haus ist größer als deins."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*que* sets two things against each other.",
+      "hu": "A *que* két dolgot állít szembe egymással.",
+      "de": "*que* stellt zwei Dinge einander gegenüber."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Mi hermano es [tan alto] *como* yo.",
+     "tr": {
+      "en": "My brother is as tall as me.",
+      "hu": "A fivérem ugyanolyan magas, mint én.",
+      "de": "Mein Bruder ist so groß wie ich."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*como* says the two are equal.",
+      "hu": "A *como* azt mondja, hogy a kettő egyenlő.",
+      "de": "*como* sagt, dass die beiden gleich sind."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "Es [el restaurante más caro] *de* la ciudad.",
+     "tr": {
+      "en": "It is the most expensive restaurant in the city.",
+      "hu": "Ez a város legdrágább étterme.",
+      "de": "Es ist das teuerste Restaurant der Stadt."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*de* the whole city: it is the top one.",
+      "hu": "A *de* az egész város: ez az első helyezett.",
+      "de": "*de* die ganze Stadt: es ist die Nummer eins."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "Tengo [menos tiempo] *que* ayer.",
+     "tr": {
+      "en": "I have less time than yesterday.",
+      "hu": "Kevesebb időm van, mint tegnap.",
+      "de": "Ich habe weniger Zeit als gestern."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*que* compares today with yesterday.",
+      "hu": "A *que* a mát hasonlítja a tegnaphoz.",
+      "de": "*que* vergleicht heute mit gestern."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Bebo [tanta agua] *como* tú.",
+     "tr": {
+      "en": "I drink as much water as you.",
+      "hu": "Annyi vizet iszom, mint te.",
+      "de": "Ich trinke so viel Wasser wie du."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*como* says the amounts are equal.",
+      "hu": "A *como* azt mondja, hogy a mennyiségek egyenlők.",
+      "de": "*como* sagt, dass die Mengen gleich sind."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "Este es [el mejor] libro *de* la biblioteca.",
+     "tr": {
+      "en": "This is the best book in the library.",
+      "hu": "Ez a legjobb könyv a könyvtárban.",
+      "de": "Das ist das beste Buch in der Bibliothek."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*de* the whole library: nothing is better.",
+      "hu": "A *de* az egész könyvtár: semmi sem jobb.",
+      "de": "*de* die ganze Bibliothek: nichts ist besser."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Hay [más de] *cien* estudiantes aquí.",
+     "tr": {
+      "en": "There are more than a hundred students here.",
+      "hu": "Itt több mint száz diák van.",
+      "de": "Hier sind mehr als hundert Studenten."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*cien* is a number, so more than.",
+      "hu": "A *cien* szám, ezért több mint.",
+      "de": "*cien* ist eine Zahl, also mehr als."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Tengo [tantos libros] *como* tú.",
+     "tr": {
+      "en": "I have as many books as you.",
+      "hu": "Annyi könyvem van, mint neked.",
+      "de": "Ich habe so viele Bücher wie du."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*como* says the numbers are equal.",
+      "hu": "A *como* azt mondja, hogy a számok egyenlők.",
+      "de": "*como* sagt, dass die Zahlen gleich sind."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "¡*Qué* rico! Está [riquísimo].",
+     "tr": {
+      "en": "How tasty! It is extremely tasty.",
+      "hu": "De finom! Rendkívül finom.",
+      "de": "Wie lecker! Es ist extrem lecker."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*-ísimo* is the top degree.",
+      "hu": "A *-ísimo* a legmagasabb fok.",
+      "de": "*-ísimo* ist die höchste Stufe."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "Hoy el tiempo es [peor] *que* ayer.",
+     "tr": {
+      "en": "Today the weather is worse than yesterday.",
+      "hu": "Ma rosszabb az idő, mint tegnap.",
+      "de": "Heute ist das Wetter schlechter als gestern."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*que* compares two days.",
+      "hu": "A *que* két napot hasonlít össze.",
+      "de": "*que* vergleicht zwei Tage."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "Mi hermana es [la mayor] *de* la familia.",
+     "tr": {
+      "en": "My sister is the oldest in the family.",
+      "hu": "A nővérem a legidősebb a családban.",
+      "de": "Meine Schwester ist die Älteste in der Familie."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*de* the whole family: nobody is older.",
+      "hu": "A *de* az egész család: senki sem idősebb.",
+      "de": "*de* die ganze Familie: niemand ist älter."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "Esta casa no es [tan cara] *como* la otra.",
+     "tr": {
+      "en": "This house is not as expensive as the other one.",
+      "hu": "Ez a ház nem olyan drága, mint a másik.",
+      "de": "Dieses Haus ist nicht so teuer wie das andere."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*como* says the prices are about equal.",
+      "hu": "A *como* azt mondja, hogy az árak nagyjából egyenlők.",
+      "de": "*como* sagt, dass die Preise ungefähr gleich sind."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "Mi hermano es [menor] *que* yo.",
+     "tr": {
+      "en": "My brother is younger than me.",
+      "hu": "A fivérem fiatalabb nálam.",
+      "de": "Mein Bruder ist jünger als ich."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*que* compares two people.",
+      "hu": "A *que* két embert hasonlít össze.",
+      "de": "*que* vergleicht zwei Personen."
+     }
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "One thing has more or less than the other",
+      "hu": "Az egyik dolog több vagy kevesebb, mint a másik",
+      "de": "Eine Sache hat mehr oder weniger als die andere"
+     },
+     "cat": 0,
+     "example": "Mi casa es más grande que la tuya."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "Two things are equal",
+      "hu": "Két dolog egyenlő",
+      "de": "Zwei Dinge sind gleich"
+     },
+     "cat": 1,
+     "example": "Soy tan alto como tú."
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "One thing is above all the others",
+      "hu": "Az egyik dolog mindegyik másik fölött áll",
+      "de": "Eine Sache steht über allen anderen"
+     },
+     "cat": 2,
+     "example": "Es el más alto de la clase."
+    },
+    {
+     "id": "pick-16",
+     "rule": {
+      "en": "A number comes after more or less",
+      "hu": "Szám követi a több vagy kevesebb szót",
+      "de": "Nach mehr oder weniger kommt eine Zahl"
+     },
+     "cat": 0,
+     "example": "Hay menos de diez personas."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "My house is bigger than yours.",
+      "hu": "A házam nagyobb, mint a tiéd.",
+      "de": "Mein Haus ist größer als deins."
+     },
+     "sentence": "Mi casa es ___ la tuya.",
+     "options": [
+      "más grande que",
+      "tan grande que",
+      "más grande como",
+      "más grandes que"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "más … que compares two things.",
+      "hu": "A más … que két dolgot hasonlít össze.",
+      "de": "más … que vergleicht zwei Dinge."
+     },
+     "wrong": [
+      {
+       "en": "Tan goes with como, not que.",
+       "hu": "A tan a como-val megy, nem a que-vel.",
+       "de": "Tan gehört zu como, nicht zu que."
+      },
+      {
+       "en": "After más comes que.",
+       "hu": "A más után que jön.",
+       "de": "Nach más kommt que."
+      },
+      {
+       "en": "The adjective agrees with casa: singular.",
+       "hu": "A melléknév igazodik a casa-hoz: egyes szám.",
+       "de": "Das Adjektiv richtet sich nach casa: Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "I have less time than you.",
+      "hu": "Kevesebb időm van, mint neked.",
+      "de": "Ich habe weniger Zeit als du."
+     },
+     "sentence": "Tengo ___ tú.",
+     "options": [
+      "menos tiempo que",
+      "menos tiempo como",
+      "tanto tiempo que",
+      "menos tiempo de"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "menos … que compares two people.",
+      "hu": "A menos … que két embert hasonlít össze.",
+      "de": "menos … que vergleicht zwei Personen."
+     },
+     "wrong": [
+      {
+       "en": "After menos comes que.",
+       "hu": "A menos után que jön.",
+       "de": "Nach menos kommt que."
+      },
+      {
+       "en": "Tanto goes with como.",
+       "hu": "A tanto a como-val megy.",
+       "de": "Tanto gehört zu como."
+      },
+      {
+       "en": "Between two things use que.",
+       "hu": "Két dolog között que-t használunk.",
+       "de": "Zwischen zwei Dingen benutzt man que."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "My brother is as tall as me.",
+      "hu": "A fivérem ugyanolyan magas, mint én.",
+      "de": "Mein Bruder ist so groß wie ich."
+     },
+     "sentence": "Mi hermano es ___ yo.",
+     "options": [
+      "tan alto como",
+      "tan alto que",
+      "tanto alto como",
+      "más alto como"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tan … como says they are equal.",
+      "hu": "A tan … como azt mondja, hogy egyenlők.",
+      "de": "tan … como sagt, dass sie gleich sind."
+     },
+     "wrong": [
+      {
+       "en": "Tan goes with como.",
+       "hu": "A tan a como-val megy.",
+       "de": "Tan gehört zu como."
+      },
+      {
+       "en": "Tanto goes with nouns, tan with adjectives.",
+       "hu": "A tanto főnévvel megy, a tan melléknévvel.",
+       "de": "Tanto gehört zu Nomen, tan zu Adjektiven."
+      },
+      {
+       "en": "Más goes with que.",
+       "hu": "A más a que-vel megy.",
+       "de": "Más gehört zu que."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "I drink as much water as you.",
+      "hu": "Annyi vizet iszom, mint te.",
+      "de": "Ich trinke so viel Wasser wie du."
+     },
+     "sentence": "Bebo ___ tú.",
+     "options": [
+      "tanta agua como",
+      "tanto agua como",
+      "tan agua como",
+      "tantas agua como"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tanta agrees with agua.",
+      "hu": "A tanta igazodik az agua-hoz.",
+      "de": "tanta richtet sich nach agua."
+     },
+     "wrong": [
+      {
+       "en": "Agua takes tanta.",
+       "hu": "Az agua mellé tanta jön.",
+       "de": "Agua bekommt tanta."
+      },
+      {
+       "en": "Tan is only for adjectives.",
+       "hu": "A tan csak melléknévhez való.",
+       "de": "Tan gibt es nur bei Adjektiven."
+      },
+      {
+       "en": "Agua is not plural.",
+       "hu": "Az agua nem többes szám.",
+       "de": "Agua ist nicht Plural."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "She is the tallest in the class.",
+      "hu": "Ő a legmagasabb az osztályban (egy lányról).",
+      "de": "Sie ist die Größte in der Klasse."
+     },
+     "sentence": "Ella es ___ la clase.",
+     "options": [
+      "la más alta de",
+      "la más alta que",
+      "más alta de",
+      "el más alta de"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "la más … de names the top one.",
+      "hu": "A la más … de a legelsőt nevezi meg.",
+      "de": "la más … de nennt die Nummer eins."
+     },
+     "wrong": [
+      {
+       "en": "After a superlative comes de.",
+       "hu": "Felsőfok után de jön.",
+       "de": "Nach einem Superlativ kommt de."
+      },
+      {
+       "en": "The superlative needs la before más.",
+       "hu": "A felsőfokhoz la kell a más elé.",
+       "de": "Der Superlativ braucht la vor más."
+      },
+      {
+       "en": "Ella needs la, not el.",
+       "hu": "Az ella mellé la kell, nem el.",
+       "de": "Ella braucht la, nicht el."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "This is the best restaurant in the city.",
+      "hu": "Ez a város legjobb étterme.",
+      "de": "Das ist das beste Restaurant der Stadt."
+     },
+     "sentence": "Este es ___ restaurante de la ciudad.",
+     "options": [
+      "el mejor",
+      "el más bueno",
+      "mejor",
+      "el mejores"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "mejor is irregular, with el for the top one.",
+      "hu": "A mejor rendhagyó, a legelsőhöz el kell.",
+      "de": "mejor ist unregelmäßig, mit el für die Nummer eins."
+     },
+     "wrong": [
+      {
+       "en": "Bueno becomes mejor.",
+       "hu": "A bueno mejor lesz.",
+       "de": "Bueno wird zu mejor."
+      },
+      {
+       "en": "The superlative needs el before mejor.",
+       "hu": "A felsőfokhoz el kell a mejor elé.",
+       "de": "Der Superlativ braucht el vor mejor."
+      },
+      {
+       "en": "Restaurante is singular.",
+       "hu": "A restaurante egyes szám.",
+       "de": "Restaurante ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "There are more than a hundred students here.",
+      "hu": "Itt több mint száz diák van.",
+      "de": "Hier sind mehr als hundert Studenten."
+     },
+     "sentence": "Hay ___ cien estudiantes aquí.",
+     "options": [
+      "más de",
+      "más que",
+      "menos de",
+      "más a"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Before a number it is más de.",
+      "hu": "Szám előtt más de áll.",
+      "de": "Vor einer Zahl heißt es más de."
+     },
+     "wrong": [
+      {
+       "en": "With a number use de, not que.",
+       "hu": "Szám előtt de kell, nem que.",
+       "de": "Bei einer Zahl benutzt man de, nicht que."
+      },
+      {
+       "en": "That means fewer than.",
+       "hu": "Ez azt jelenti: kevesebb mint.",
+       "de": "Das bedeutet weniger als."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Today the weather is worse than yesterday.",
+      "hu": "Ma rosszabb az idő, mint tegnap.",
+      "de": "Heute ist das Wetter schlechter als gestern."
+     },
+     "sentence": "Hoy el tiempo es ___ ayer.",
+     "options": [
+      "peor que",
+      "peor como",
+      "peor de",
+      "pior que"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "peor is irregular.",
+      "hu": "A peor rendhagyó.",
+      "de": "peor ist unregelmäßig."
+     },
+     "wrong": [
+      {
+       "en": "After peor comes que.",
+       "hu": "A peor után que jön.",
+       "de": "Nach peor kommt que."
+      },
+      {
+       "en": "Two days are compared with que.",
+       "hu": "Két napot que-vel hasonlítunk össze.",
+       "de": "Zwei Tage vergleicht man mit que."
+      },
+      {
+       "en": "There is no such word, it is peor.",
+       "hu": "Ilyen szó nincs, a helyes alak peor.",
+       "de": "Dieses Wort gibt es nicht, richtig ist peor."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "My brother is younger than me.",
+      "hu": "A fivérem fiatalabb nálam.",
+      "de": "Mein Bruder ist jünger als ich."
+     },
+     "sentence": "Mi hermano es ___ yo.",
+     "options": [
+      "menor que",
+      "más menor que",
+      "menor como",
+      "menores que"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "menor means younger.",
+      "hu": "A menor azt jelenti: fiatalabb.",
+      "de": "menor bedeutet jünger."
+     },
+     "wrong": [
+      {
+       "en": "Menor already means more young.",
+       "hu": "A menor már eleve azt jelenti: fiatalabb.",
+       "de": "Menor heißt schon jünger."
+      },
+      {
+       "en": "After menor comes que.",
+       "hu": "A menor után que jön.",
+       "de": "Nach menor kommt que."
+      },
+      {
+       "en": "Hermano is singular.",
+       "hu": "A hermano egyes szám.",
+       "de": "Hermano ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "This cake is extremely tasty.",
+      "hu": "Ez a torta rendkívül finom.",
+      "de": "Dieser Kuchen ist überaus lecker."
+     },
+     "sentence": "Este pastel está ___.",
+     "options": [
+      "riquísimo",
+      "ricísimo",
+      "riquísima",
+      "muy riquísimo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "-ísimo means extremely.",
+      "hu": "A -ísimo azt jelenti: rendkívül.",
+      "de": "-ísimo bedeutet extrem."
+     },
+     "wrong": [
+      {
+       "en": "The c must become qu to keep the sound.",
+       "hu": "A c-nek qu-vá kell válnia, hogy a hang megmaradjon.",
+       "de": "Das c muss zu qu werden, damit der Laut bleibt."
+      },
+      {
+       "en": "Pastel is masculine: riquísimo.",
+       "hu": "A pastel hímnemű: riquísimo.",
+       "de": "Pastel ist männlich: riquísimo."
+      },
+      {
+       "en": "Muy does not go with -ísimo.",
+       "hu": "A muy nem megy a -ísimo mellé.",
+       "de": "Muy passt nicht zu -ísimo."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "It is the biggest house on the street.",
+      "hu": "Ez a legnagyobb ház az utcában.",
+      "de": "Es ist das größte Haus in der Straße."
+     },
+     "sentence": "Es ___ de la calle.",
+     "options": [
+      "la casa más grande",
+      "el casa más grande",
+      "la casa más grandes",
+      "la casa más grande que"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "la … más … de names the top one.",
+      "hu": "A la … más … de a legelsőt nevezi meg.",
+      "de": "la … más … de nennt die Nummer eins."
+     },
+     "wrong": [
+      {
+       "en": "Casa is feminine: la.",
+       "hu": "A casa nőnemű: la.",
+       "de": "Casa ist weiblich: la."
+      },
+      {
+       "en": "The adjective stays singular.",
+       "hu": "A melléknév egyes számban marad.",
+       "de": "Das Adjektiv bleibt im Singular."
+      },
+      {
+       "en": "After a superlative comes de.",
+       "hu": "Felsőfok után de jön.",
+       "de": "Nach einem Superlativ kommt de."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "The movie is not as long as the book.",
+      "hu": "A film nem olyan hosszú, mint a könyv.",
+      "de": "Der Film ist nicht so lang wie das Buch."
+     },
+     "sentence": "La película no es ___ el libro.",
+     "options": [
+      "tan larga como",
+      "tan largo como",
+      "tanta larga como",
+      "tan larga que"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tan … como says they are equal.",
+      "hu": "A tan … como azt mondja, hogy egyenlők.",
+      "de": "tan … como sagt, dass sie gleich sind."
+     },
+     "wrong": [
+      {
+       "en": "Película is feminine: larga.",
+       "hu": "A película nőnemű: larga.",
+       "de": "Película ist weiblich: larga."
+      },
+      {
+       "en": "Tan never changes.",
+       "hu": "A tan sosem változik.",
+       "de": "Tan ändert sich nie."
+      },
+      {
+       "en": "Tan goes with como.",
+       "hu": "A tan a como-val megy.",
+       "de": "Tan gehört zu como."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Tengo más de treinta años.",
+     "target": "más de treinta",
+     "tr": {
+      "en": "I am more than thirty years old.",
+      "hu": "Több mint harminc éves vagyok.",
+      "de": "Ich bin älter als dreißig Jahre."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       },
+       "wrong": {
+        "en": "There is no noun agreeing with tanto/a in the sentence, but a number after más: más de treinta.",
+        "hu": "A mondatban nincs főnév, amelyhez a tanto/a igazodna, hanem egy szám áll a más után: más de treinta.",
+        "de": "Es gibt kein mit tanto/a übereinstimmendes Nomen im Satz, sondern eine Zahl nach más: más de treinta."
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       },
+       "wrong": {
+        "en": "There is no irregular comparative in the sentence, but a number after más: más de treinta.",
+        "hu": "A mondatban nincs rendhagyó középfok, hanem egy szám áll a más után: más de treinta.",
+        "de": "Es gibt keinen unregelmäßigen Komparativ im Satz, sondern eine Zahl nach más: más de treinta."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Hay tanta gente aquí como allí.",
+     "target": "tanta gente",
+     "tr": {
+      "en": "There are as many people here as there.",
+      "hu": "Itt annyi ember van, mint ott.",
+      "de": "Hier sind so viele Leute wie dort."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       },
+       "wrong": {
+        "en": "There is no number in the sentence, but a noun (gente) agreeing with tanto/a: tanta gente.",
+        "hu": "A mondatban nincs szám, hanem egy főnév (gente) áll, amelyhez a tanto/a igazodik: tanta gente.",
+        "de": "Es gibt keine Zahl im Satz, sondern ein Nomen (gente), das mit tanto/a übereinstimmt: tanta gente."
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       },
+       "wrong": {
+        "en": "There is no irregular comparative in the sentence, tanta simply agrees with the noun gente.",
+        "hu": "A mondatban nincs rendhagyó középfok, a tanta egyszerűen igazodik a gente főnévhez.",
+        "de": "Es gibt keinen unregelmäßigen Komparativ im Satz, tanta stimmt einfach mit dem Nomen gente überein."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Mi hermano mayor vive en la ciudad.",
+     "target": "mayor",
+     "tr": {
+      "en": "My older brother lives in the city.",
+      "hu": "A bátyám a városban lakik.",
+      "de": "Mein älterer Bruder lebt in der Stadt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       },
+       "wrong": {
+        "en": "There is no number in the sentence, but an irregular comparative: mayor (for age).",
+        "hu": "A mondatban nincs szám, hanem egy rendhagyó középfok áll: mayor (életkorra).",
+        "de": "Es gibt keine Zahl im Satz, sondern einen unregelmäßigen Komparativ: mayor (für das Alter)."
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       },
+       "wrong": {
+        "en": "There is no noun agreeing with tanto/a in the sentence, but an irregular comparative: mayor.",
+        "hu": "A mondatban nincs főnév, amelyhez a tanto/a igazodna, hanem egy rendhagyó középfok áll: mayor.",
+        "de": "Es gibt kein mit tanto/a übereinstimmendes Nomen im Satz, sondern einen unregelmäßigen Komparativ: mayor."
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Hay más de cien estudiantes en la clase.",
+     "target": "más de cien",
+     "tr": {
+      "en": "There are more than a hundred students in the class.",
+      "hu": "Az osztályban több mint száz diák van.",
+      "de": "Es gibt mehr als hundert Studenten in der Klasse."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       },
+       "wrong": {
+        "en": "There is no noun agreeing with tanto/a in the sentence, but a number after más: más de cien.",
+        "hu": "A mondatban nincs főnév, amelyhez a tanto/a igazodna, hanem egy szám áll a más után: más de cien.",
+        "de": "Es gibt kein mit tanto/a übereinstimmendes Nomen im Satz, sondern eine Zahl nach más: más de cien."
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       },
+       "wrong": {
+        "en": "There is no irregular comparative in the sentence, but a number after más: más de cien.",
+        "hu": "A mondatban nincs rendhagyó középfok, hanem egy szám áll a más után: más de cien.",
+        "de": "Es gibt keinen unregelmäßigen Komparativ im Satz, sondern eine Zahl nach más: más de cien."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "Tengo tantos libros como tú.",
+     "target": "tantos libros",
+     "tr": {
+      "en": "I have as many books as you.",
+      "hu": "Annyi könyvem van, mint neked.",
+      "de": "Ich habe so viele Bücher wie du."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       },
+       "wrong": {
+        "en": "There is no number in the sentence, but a noun (libros) agreeing with tanto/a: tantos libros.",
+        "hu": "A mondatban nincs szám, hanem egy főnév (libros) áll, amelyhez a tanto/a igazodik: tantos libros.",
+        "de": "Es gibt keine Zahl im Satz, sondern ein Nomen (libros), das mit tanto/a übereinstimmt: tantos libros."
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       },
+       "wrong": {
+        "en": "There is no irregular comparative in the sentence, tantos simply agrees with the noun libros.",
+        "hu": "A mondatban nincs rendhagyó középfok, a tantos egyszerűen igazodik a libros főnévhez.",
+        "de": "Es gibt keinen unregelmäßigen Komparativ im Satz, tantos stimmt einfach mit dem Nomen libros überein."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Este restaurante es peor que el otro.",
+     "target": "peor",
+     "tr": {
+      "en": "This restaurant is worse than the other one.",
+      "hu": "Ez az étterem rosszabb, mint a másik.",
+      "de": "Dieses Restaurant ist schlechter als das andere."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       },
+       "wrong": {
+        "en": "There is no number in the sentence, but an irregular comparative: peor.",
+        "hu": "A mondatban nincs szám, hanem egy rendhagyó középfok áll: peor.",
+        "de": "Es gibt keine Zahl im Satz, sondern einen unregelmäßigen Komparativ: peor."
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       },
+       "wrong": {
+        "en": "There is no noun agreeing with tanto/a in the sentence, but an irregular comparative: peor.",
+        "hu": "A mondatban nincs főnév, amelyhez a tanto/a igazodna, hanem egy rendhagyó középfok áll: peor.",
+        "de": "Es gibt kein mit tanto/a übereinstimmendes Nomen im Satz, sondern einen unregelmäßigen Komparativ: peor."
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Compro más de diez cosas en la tienda.",
+     "target": "más de diez",
+     "tr": {
+      "en": "I buy more than ten things at the store.",
+      "hu": "Több mint tíz dolgot veszek a boltban.",
+      "de": "Ich kaufe mehr als zehn Dinge im Laden."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "comparing with an exact amount",
+        "hu": "összehasonlítás pontos mennyiséggel",
+        "de": "Vergleich mit einer genauen Menge"
+       }
+      },
+      {
+       "text": {
+        "en": "the same quantity of a noun, agreeing with it",
+        "hu": "ugyanannyi egy főnévből, amely egyezik vele",
+        "de": "dieselbe Menge eines Substantivs, das sich nach ihm richtet"
+       },
+       "wrong": {
+        "en": "There is no noun agreeing with tanto/a in the sentence, but a number after más: más de diez.",
+        "hu": "A mondatban nincs főnév, amelyhez a tanto/a igazodna, hanem egy szám áll a más után: más de diez.",
+        "de": "Es gibt kein mit tanto/a übereinstimmendes Nomen im Satz, sondern eine Zahl nach más: más de diez."
+       }
+      },
+      {
+       "text": {
+        "en": "irregular comparative",
+        "hu": "rendhagyó középfok",
+        "de": "unregelmäßiger Komparativ"
+       },
+       "wrong": {
+        "en": "There is no irregular comparative in the sentence, but a number after más: más de diez.",
+        "hu": "A mondatban nincs rendhagyó középfok, hanem egy szám áll a más után: más de diez.",
+        "de": "Es gibt keinen unregelmäßigen Komparativ im Satz, sondern eine Zahl nach más: más de diez."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I am taller than you",
+      "hu": "Magasabb vagyok nálad",
+      "de": "Ich bin größer als du"
+     },
+     "accept": [
+      [
+       "soy",
+       "más",
+       "alto",
+       "que",
+       "tú"
+      ]
+     ],
+     "extra": [
+      "tan",
+      "como",
+      "tanto"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "This is the best book",
+      "hu": "Ez a legjobb könyv",
+      "de": "Das ist das beste Buch"
+     },
+     "accept": [
+      [
+       "este",
+       "es",
+       "el",
+       "mejor",
+       "libro"
+      ],
+      [
+       "este",
+       "libro",
+       "es",
+       "el",
+       "mejor"
+      ]
+     ],
+     "extra": [
+      "más",
+      "bueno",
+      "mejores",
+      "la"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "They have more money",
+      "hu": "Több pénzük van",
+      "de": "Sie haben mehr Geld"
+     },
+     "accept": [
+      [
+       "tienen",
+       "más",
+       "dinero"
+      ]
+     ],
+     "extra": [
+      "menos",
+      "tanto",
+      "tantos"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "I have as many books as you",
+      "hu": "Annyi könyvem van, mint neked",
+      "de": "Ich habe so viele Bücher wie du"
+     },
+     "accept": [
+      [
+       "tengo",
+       "tantos",
+       "libros",
+       "como",
+       "tú"
+      ]
+     ],
+     "extra": [
+      "tantas",
+      "tan",
+      "que"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "My house is bigger",
+      "hu": "A házam nagyobb",
+      "de": "Mein Haus ist größer"
+     },
+     "accept": [
+      [
+       "mi",
+       "casa",
+       "es",
+       "más",
+       "grande"
+      ]
+     ],
+     "extra": [
+      "menos",
+      "tan",
+      "grandes"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "The soup is extremely good",
+      "hu": "A leves rendkívül jó",
+      "de": "Die Suppe ist extrem gut"
+     },
+     "accept": [
+      [
+       "la",
+       "sopa",
+       "está",
+       "buenísima"
+      ]
+     ],
+     "extra": [
+      "buenísimo",
+      "buenísimas",
+      "buenísimos"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "He is the youngest",
+      "hu": "Ő a legfiatalabb (egy fiúról)",
+      "de": "Er ist der Jüngste"
+     },
+     "accept": [
+      [
+       "él",
+       "es",
+       "el",
+       "menor"
+      ]
+     ],
+     "extra": [
+      "la",
+      "menores",
+      "mayor"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "Today is worse than yesterday",
+      "hu": "Ma rosszabb, mint tegnap",
+      "de": "Heute ist es schlechter als gestern"
+     },
+     "accept": [
+      [
+       "hoy",
+       "es",
+       "peor",
+       "que",
+       "ayer"
+      ]
+     ],
+     "extra": [
+      "pior",
+      "como",
+      "mejor"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "I have less than ten",
+      "hu": "Tíznél kevesebbem van",
+      "de": "Ich habe weniger als zehn"
+     },
+     "accept": [
+      [
+       "tengo",
+       "menos",
+       "de",
+       "diez"
+      ]
+     ],
+     "extra": [
+      "más",
+      "que",
+      "como"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "I am as tall as you",
+      "hu": "Olyan magas vagyok, mint te",
+      "de": "Ich bin so groß wie du"
+     },
+     "accept": [
+      [
+       "soy",
+       "tan",
+       "alto",
+       "como",
+       "tú"
+      ]
+     ],
+     "extra": [
+      "tanto",
+      "altos",
+      "que"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He is taller than me.",
+      "hu": "Ő magasabb nálam.",
+      "de": "Er ist größer als ich."
+     },
+     "model": "Él es *más alto que* yo.",
+     "accept": [
+      "Él es más alto que yo.",
+      "es más alto que yo",
+      "él es más alto que yo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "más … que compares two people.",
+      "hu": "A más … que két embert hasonlít össze.",
+      "de": "más … que vergleicht zwei Personen."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am as tall as you.",
+      "hu": "Olyan magas vagyok, mint te. (férfiként)",
+      "de": "Ich bin so groß wie du. (als Mann)"
+     },
+     "model": "*Soy tan alto como* tú.",
+     "accept": [
+      "Soy tan alto como tú.",
+      "soy tan alto como tú",
+      "soy tan alto como usted",
+      "soy tan alto como ustedes",
+      "soy tan alto como vos",
+      "soy tan alto como vosotros",
+      "soy tan alta como tú",
+      "soy tan alta como usted",
+      "soy tan alta como ustedes",
+      "soy tan alta como vos",
+      "soy tan alta como vosotros",
+      "yo soy tan alto como tú",
+      "yo soy tan alto como usted",
+      "yo soy tan alto como ustedes",
+      "yo soy tan alto como vos",
+      "yo soy tan alto como vosotros",
+      "yo soy tan alta como tú",
+      "yo soy tan alta como usted",
+      "yo soy tan alta como ustedes",
+      "yo soy tan alta como vos",
+      "yo soy tan alta como vosotros"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tan … como says they are equal.",
+      "hu": "A tan … como azt mondja, hogy egyenlők.",
+      "de": "tan … como sagt, dass sie gleich sind."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "This is the best cake.",
+      "hu": "Ez a legjobb torta.",
+      "de": "Das ist der beste Kuchen."
+     },
+     "model": "Este es *el mejor* pastel.",
+     "accept": [
+      "Este es el mejor pastel.",
+      "este es el mejor pastel",
+      "este pastel es el mejor",
+      "esta es la mejor torta",
+      "esta es la mejor tarta",
+      "esta torta es la mejor",
+      "esta tarta es la mejor"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "mejor is irregular, with el for the top one.",
+      "hu": "A mejor rendhagyó, a legelsőhöz el kell.",
+      "de": "mejor ist unregelmäßig, mit el für die Nummer eins."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have fewer books than you.",
+      "hu": "Kevesebb könyvem van, mint neked.",
+      "de": "Ich habe weniger Bücher als du."
+     },
+     "model": "Tengo *menos libros que* tú.",
+     "accept": [
+      "Tengo menos libros que tú.",
+      "tengo menos libros que tú",
+      "tengo menos libros que usted",
+      "tengo menos libros que ustedes",
+      "tengo menos libros que vos",
+      "tengo menos libros que vosotros",
+      "yo tengo menos libros que tú",
+      "yo tengo menos libros que usted",
+      "yo tengo menos libros que ustedes",
+      "yo tengo menos libros que vos",
+      "yo tengo menos libros que vosotros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "menos … que compares two people.",
+      "hu": "A menos … que két embert hasonlít össze.",
+      "de": "menos … que vergleicht zwei Personen."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She has as much money as me.",
+      "hu": "Neki annyi pénze van, mint nekem.",
+      "de": "Sie hat so viel Geld wie ich."
+     },
+     "model": "Ella tiene *tanto dinero como* yo.",
+     "accept": [
+      "Ella tiene tanto dinero como yo.",
+      "tiene tanto dinero como yo",
+      "ella tiene tanto dinero como yo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tanto agrees with dinero.",
+      "hu": "A tanto igazodik a dinero-hoz.",
+      "de": "tanto richtet sich nach dinero."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We are the tallest in the class.",
+      "hu": "Mi vagyunk a legmagasabbak az osztályban. (fiúk)",
+      "de": "Wir sind die Größten in der Klasse."
+     },
+     "model": "*Somos los más altos* de la clase.",
+     "accept": [
+      "Somos los más altos de la clase.",
+      "somos los más altos de la clase",
+      "nosotros somos los más altos de la clase",
+      "somos los más altos del salón",
+      "nosotros somos los más altos del salón",
+      "somos las más altas de la clase",
+      "nosotras somos las más altas de la clase",
+      "somos las más altas del salón",
+      "nosotras somos las más altas del salón"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "los más … de names the top ones.",
+      "hu": "A los más … de a legelsőket nevezi meg.",
+      "de": "los más … de nennt die Nummer eins (Plural)."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is extremely expensive.",
+      "hu": "Rendkívül drága.",
+      "de": "Es ist extrem teuer."
+     },
+     "model": "Es *carísimo*.",
+     "accept": [
+      "Es carísimo.",
+      "es carísimo",
+      "es carísima",
+      "está carísimo",
+      "está carísima",
+      "es muy caro",
+      "es muy cara",
+      "es extremadamente caro",
+      "es extremadamente cara",
+      "está muy caro",
+      "está muy cara",
+      "está extremadamente caro",
+      "está extremadamente cara"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "-ísimo means extremely.",
+      "hu": "A -ísimo azt jelenti: rendkívül.",
+      "de": "-ísimo bedeutet extrem."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Today is worse than yesterday.",
+      "hu": "Ma rosszabb, mint tegnap.",
+      "de": "Heute ist es schlechter als gestern."
+     },
+     "model": "Hoy es *peor que* ayer.",
+     "accept": [
+      "Hoy es peor que ayer.",
+      "hoy es peor que ayer",
+      "es peor que ayer hoy",
+      "hoy está peor que ayer",
+      "está peor que ayer hoy"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "peor is irregular.",
+      "hu": "A peor rendhagyó.",
+      "de": "peor ist unregelmäßig."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My sister is older than me.",
+      "hu": "A nővérem idősebb nálam.",
+      "de": "Meine Schwester ist älter als ich."
+     },
+     "model": "Mi hermana es *mayor que* yo.",
+     "accept": [
+      "Mi hermana es mayor que yo.",
+      "mi hermana es mayor que yo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "mayor means older.",
+      "hu": "A mayor azt jelenti: idősebb.",
+      "de": "mayor bedeutet älter."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He is the youngest.",
+      "hu": "Ő a legfiatalabb. (egy fiúról)",
+      "de": "Er ist der Jüngste."
+     },
+     "model": "Él es *el menor*.",
+     "accept": [
+      "Él es el menor.",
+      "es el menor",
+      "él es el menor",
+      "es el más joven",
+      "él es el más joven"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "menor is irregular, with el for the top one.",
+      "hu": "A menor rendhagyó, a legelsőhöz el kell.",
+      "de": "menor ist unregelmäßig, mit el für die Nummer eins."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have as many friends as you.",
+      "hu": "Annyi barátom van, mint neked. (fiú barátok)",
+      "de": "Ich habe so viele Freunde wie du."
+     },
+     "model": "Tengo *tantos amigos como* tú.",
+     "accept": [
+      "Tengo tantos amigos como tú.",
+      "tengo tantos amigos como tú",
+      "tengo tantos amigos como usted",
+      "tengo tantos amigos como ustedes",
+      "tengo tantos amigos como vos",
+      "tengo tantos amigos como vosotros",
+      "yo tengo tantos amigos como tú",
+      "yo tengo tantos amigos como usted",
+      "yo tengo tantos amigos como ustedes",
+      "yo tengo tantos amigos como vos",
+      "yo tengo tantos amigos como vosotros"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tantos agrees with amigos.",
+      "hu": "A tantos igazodik az amigos-hoz.",
+      "de": "tantos richtet sich nach amigos."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The movie is not as long as the book.",
+      "hu": "A film nem olyan hosszú, mint a könyv.",
+      "de": "Der Film ist nicht so lang wie das Buch."
+     },
+     "model": "La película no es *tan larga como* el libro.",
+     "accept": [
+      "La película no es tan larga como el libro.",
+      "la película no es tan larga como el libro",
+      "la peli no es tan larga como el libro"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "tan … como says they are equal.",
+      "hu": "A tan … como azt mondja, hogy egyenlők.",
+      "de": "tan … como sagt, dass sie gleich sind."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "fromEs",
+     "sentence": "Mi hermano es *más alto que* yo.",
+     "model": {
+      "en": "My brother is taller than me.",
+      "hu": "A fivérem magasabb nálam.",
+      "de": "Mein Bruder ist größer als ich."
+     },
+     "accept": {
+      "en": [
+       "My brother is taller than me.",
+       "my brother is taller than me",
+       "my brother is taller than I",
+       "my brother is taller than I am"
+      ],
+      "hu": [
+       "A fivérem magasabb nálam",
+       "A fivérem magasabb, mint én",
+       "Magasabb nálam a fivérem"
+      ],
+      "de": [
+       "Mein Bruder ist größer als ich",
+       "Mein Bruder ist größer, als ich es bin",
+       "Größer als ich ist mein Bruder"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "más … que compares two people.",
+      "hu": "A más … que két embert hasonlít össze.",
+      "de": "más … que vergleicht zwei Personen."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "Este libro es *el mejor* de la lista.",
+     "model": {
+      "en": "This book is the best on the list.",
+      "hu": "Ez a könyv a legjobb a listán.",
+      "de": "Dieses Buch ist das beste auf der Liste."
+     },
+     "accept": {
+      "en": [
+       "This book is the best on the list.",
+       "this book is the best on the list",
+       "this book is the best in the list",
+       "this book is the best of the list",
+       "this is the best book on the list",
+       "this is the best book in the list",
+       "this is the best book of the list"
+      ],
+      "hu": [
+       "Ez a könyv a legjobb a listán",
+       "Ez a legjobb könyv a listán",
+       "Ez a könyv a lista legjobbja"
+      ],
+      "de": [
+       "Dieses Buch ist das beste auf der Liste",
+       "Dieses Buch ist das beste der Liste"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "mejor is irregular, with el for the top one.",
+      "hu": "A mejor rendhagyó, a legelsőhöz el kell.",
+      "de": "mejor ist unregelmäßig, mit el für die Nummer eins."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Tengo *tantas amigas como* tú.",
+     "model": {
+      "en": "I have as many friends as you.",
+      "hu": "Annyi barátnőm van, mint neked.",
+      "de": "Ich habe so viele Freundinnen wie du."
+     },
+     "accept": {
+      "en": [
+       "I have as many friends as you.",
+       "I have as many friends as you do",
+       "I have as many friends as you have",
+       "I have as many female friends as you do",
+       "I have as many female friends as you have"
+      ],
+      "hu": [
+       "Annyi barátnőm van, mint neked",
+       "Ugyanannyi barátnőm van, mint neked"
+      ],
+      "de": [
+       "Ich habe so viele Freundinnen wie du",
+       "Ich habe genauso viele Freundinnen wie du"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "tantas agrees with amigas.",
+      "hu": "A tantas igazodik az amigas-hoz.",
+      "de": "tantas richtet sich nach amigas."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "La sopa está *buenísima*.",
+     "model": {
+      "en": "The soup is extremely good.",
+      "hu": "A leves rendkívül jó.",
+      "de": "Die Suppe ist extrem gut."
+     },
+     "accept": {
+      "en": [
+       "The soup is extremely good.",
+       "the soup is extremely good",
+       "the soup is really good",
+       "the soup is very good",
+       "the soup is so good",
+       "the soup is delicious"
+      ],
+      "hu": [
+       "A leves rendkívül jó",
+       "Rendkívül jó a leves",
+       "A leves nagyon-nagyon jó"
+      ],
+      "de": [
+       "Die Suppe ist extrem gut",
+       "Die Suppe ist unglaublich gut",
+       "Die Suppe ist richtig gut"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "-ísimo means extremely.",
+      "hu": "A -ísimo azt jelenti: rendkívül.",
+      "de": "-ísimo bedeutet extrem."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Hay *menos de* diez personas.",
+     "model": {
+      "en": "There are fewer than ten people.",
+      "hu": "Tíznél kevesebb ember van.",
+      "de": "Es sind weniger als zehn Leute da."
+     },
+     "accept": {
+      "en": [
+       "There are fewer than ten people.",
+       "there are fewer than ten people",
+       "there are less than ten people",
+       "there are less than ten"
+      ],
+      "hu": [
+       "Tíznél kevesebb ember van",
+       "Kevesebb mint tíz ember van",
+       "Kevesebb, mint tíz ember van"
+      ],
+      "de": [
+       "Es sind weniger als zehn Leute da",
+       "Es gibt weniger als zehn Personen",
+       "Es sind weniger als zehn Personen da"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Before a number it is menos de.",
+      "hu": "Szám előtt menos de áll.",
+      "de": "Vor einer Zahl heißt es menos de."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Es *la más rápida* del equipo.",
+     "model": {
+      "en": "She is the fastest on the team.",
+      "hu": "Ő a leggyorsabb a csapatban.",
+      "de": "Sie ist die Schnellste im Team."
+     },
+     "accept": {
+      "en": [
+       "She is the fastest on the team.",
+       "she is the fastest on the team",
+       "she is the fastest in the team",
+       "she is the fastest of the team",
+       "it is the fastest on the team",
+       "it is the fastest in the team",
+       "it is the fastest of the team"
+      ],
+      "hu": [
+       "Ő a leggyorsabb a csapatban",
+       "Ő a csapat leggyorsabbja",
+       "Ő a leggyorsabb a csapatból"
+      ],
+      "de": [
+       "Sie ist die Schnellste im Team",
+       "Sie ist die Schnellste der Mannschaft"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "la más … de names the top one.",
+      "hu": "A la más … de a legelsőt nevezi meg.",
+      "de": "la más … de nennt die Nummer eins."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Mi casa es grande.",
+     "tr": {
+      "en": "My house is big.",
+      "hu": "A házam nagy.",
+      "de": "Mein Haus ist groß."
+     },
+     "to": {
+      "en": "the superlative with -ísimo",
+      "hu": "a -ísimo felsőfok",
+      "de": "der Superlativ mit -ísimo"
+     },
+     "color": "e",
+     "model": "Mi casa es *grandísima*.",
+     "accept": [
+      "Mi casa es grandísima.",
+      "es grandísima",
+      "mi casa es grandísima"
+     ],
+     "why": {
+      "en": "grande → grandísima (drop the e)",
+      "hu": "grande → grandísima (az e elmarad)",
+      "de": "grande → grandísima (das e fällt weg)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Este pastel está rico.",
+     "tr": {
+      "en": "This cake is tasty.",
+      "hu": "Ez a torta finom.",
+      "de": "Dieser Kuchen ist lecker."
+     },
+     "to": {
+      "en": "the superlative with -ísimo",
+      "hu": "a -ísimo felsőfok",
+      "de": "der Superlativ mit -ísimo"
+     },
+     "color": "e",
+     "model": "Este pastel está *riquísimo*.",
+     "accept": [
+      "Este pastel está riquísimo.",
+      "este pastel está riquísimo"
+     ],
+     "why": {
+      "en": "rico → riquísimo (c becomes qu)",
+      "hu": "rico → riquísimo (a c qu lesz)",
+      "de": "rico → riquísimo (c wird zu qu)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "El libro es largo.",
+     "tr": {
+      "en": "The book is long.",
+      "hu": "A könyv hosszú.",
+      "de": "Das Buch ist lang."
+     },
+     "to": {
+      "en": "the superlative with -ísimo",
+      "hu": "a -ísimo felsőfok",
+      "de": "der Superlativ mit -ísimo"
+     },
+     "color": "e",
+     "model": "El libro es *larguísimo*.",
+     "accept": [
+      "El libro es larguísimo.",
+      "el libro es larguísimo"
+     ],
+     "why": {
+      "en": "largo → larguísimo (g becomes gu)",
+      "hu": "largo → larguísimo (a g gu lesz)",
+      "de": "largo → larguísimo (g wird zu gu)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "La sopa está buena.",
+     "tr": {
+      "en": "The soup is good.",
+      "hu": "A leves jó.",
+      "de": "Die Suppe ist gut."
+     },
+     "to": {
+      "en": "the superlative with -ísimo",
+      "hu": "a -ísimo felsőfok",
+      "de": "der Superlativ mit -ísimo"
+     },
+     "color": "e",
+     "model": "La sopa está *buenísima*.",
+     "accept": [
+      "La sopa está buenísima.",
+      "la sopa está buenísima"
+     ],
+     "why": {
+      "en": "buena → buenísima (drop the a)",
+      "hu": "buena → buenísima (az a elmarad)",
+      "de": "buena → buenísima (das a fällt weg)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Mis amigos son altos.",
+     "tr": {
+      "en": "My friends are tall.",
+      "hu": "A barátaim magasak.",
+      "de": "Meine Freunde sind groß."
+     },
+     "to": {
+      "en": "the superlative with -ísimo",
+      "hu": "a -ísimo felsőfok",
+      "de": "der Superlativ mit -ísimo"
+     },
+     "color": "e",
+     "model": "Mis amigos son *altísimos*.",
+     "accept": [
+      "Mis amigos son altísimos.",
+      "mis amigos son altísimos"
+     ],
+     "why": {
+      "en": "altos → altísimos (plural stays)",
+      "hu": "altos → altísimos (a többes szám marad)",
+      "de": "altos → altísimos (der Plural bleibt)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Mi casa es pequeña.",
+     "tr": {
+      "en": "My house is small.",
+      "hu": "A házam kicsi.",
+      "de": "Mein Haus ist klein."
+     },
+     "to": {
+      "en": "the superlative with -ísimo",
+      "hu": "a -ísimo felsőfok",
+      "de": "der Superlativ mit -ísimo"
+     },
+     "color": "e",
+     "model": "Mi casa es *pequeñísima*.",
+     "accept": [
+      "Mi casa es pequeñísima.",
+      "mi casa es pequeñísima"
+     ],
+     "why": {
+      "en": "pequeña → pequeñísima (keep the ñ)",
+      "hu": "pequeña → pequeñísima (az ñ marad)",
+      "de": "pequeña → pequeñísima (das ñ bleibt)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Este libro es bueno.",
+     "tr": {
+      "en": "This book is good.",
+      "hu": "Ez a könyv jó.",
+      "de": "Dieses Buch ist gut."
+     },
+     "to": {
+      "en": "the superlative with el mejor",
+      "hu": "a felsőfok el mejor-ral",
+      "de": "der Superlativ mit el mejor"
+     },
+     "color": "e",
+     "model": "Este libro es *el mejor*.",
+     "accept": [
+      "Este libro es el mejor.",
+      "este libro es el mejor"
+     ],
+     "why": {
+      "en": "bueno → el mejor (irregular)",
+      "hu": "bueno → el mejor (rendhagyó)",
+      "de": "bueno → el mejor (unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Esta película es mala.",
+     "tr": {
+      "en": "This movie is bad.",
+      "hu": "Ez a film rossz.",
+      "de": "Dieser Film ist schlecht."
+     },
+     "to": {
+      "en": "the superlative with la peor",
+      "hu": "a felsőfok la peor-ral",
+      "de": "der Superlativ mit la peor"
+     },
+     "color": "e",
+     "model": "Esta película es *la peor*.",
+     "accept": [
+      "Esta película es la peor.",
+      "esta película es la peor",
+      "esta peli es la peor"
+     ],
+     "why": {
+      "en": "mala → la peor (irregular)",
+      "hu": "mala → la peor (rendhagyó)",
+      "de": "mala → la peor (unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Mi hermano es alto.",
+     "tr": {
+      "en": "My brother is tall.",
+      "hu": "A fivérem magas.",
+      "de": "Mein Bruder ist groß."
+     },
+     "to": {
+      "en": "the superlative with el más",
+      "hu": "a felsőfok el más-szal",
+      "de": "der Superlativ mit el más"
+     },
+     "color": "e",
+     "model": "Mi hermano es *el más alto*.",
+     "accept": [
+      "Mi hermano es el más alto.",
+      "es el más alto",
+      "mi hermano es el más alto"
+     ],
+     "why": {
+      "en": "alto → el más alto (el for a man)",
+      "hu": "alto → el más alto (el: férfinál)",
+      "de": "alto → el más alto (el für einen Mann)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Mi casa es cara.",
+     "tr": {
+      "en": "My house is expensive.",
+      "hu": "A házam drága.",
+      "de": "Mein Haus ist teuer."
+     },
+     "to": {
+      "en": "the superlative with la más",
+      "hu": "a felsőfok la más-szal",
+      "de": "der Superlativ mit la más"
+     },
+     "color": "e",
+     "model": "Mi casa es *la más cara*.",
+     "accept": [
+      "Mi casa es la más cara.",
+      "es la más cara",
+      "mi casa es la más cara"
+     ],
+     "why": {
+      "en": "cara → la más cara (la for a house)",
+      "hu": "cara → la más cara (la: egy házhoz)",
+      "de": "cara → la más cara (la für ein Haus)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -99,8 +99,8 @@ describe('grammar lesson screen: table-deck button', () => {
     view.unmount();
   });
 
-  it('marcadores-temporales (enough table words) keeps the word-deck entry', async () => {
-    mockTopicId = 'marcadores-temporales';
+  it('quien-a-quien (enough table words) keeps the word-deck entry', async () => {
+    mockTopicId = 'quien-a-quien';
     const view = render(<GrammarLessonScreen />);
     await flush();
 

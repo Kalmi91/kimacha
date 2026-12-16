@@ -35,6 +35,10 @@
     "missing": ["read-aloud", "result-box"],
     "reason": "Mock exam sentence transformation: no sound in this task kind and no per-answer result, the paper is scored afterwards (app/mock-exam.tsx)."
   },
+  "components/grammar/practice/A2Views.tsx": {
+    "missing": ["read-aloud", "result-box"],
+    "reason": "the shared Feedback of PracticeViews.tsx shows the result box and its speaker, the round reads the answer aloud"
+  },
   "components/learn/RetypePractice.tsx": {
     "missing": ["read-aloud"],
     "reason": "The retype field itself is silent: the answer is read aloud on reveal by usePcicSession (speakRevealed), and the revealed box above it (RevealedAnswerBody) has the speaker buttons; the result already uses AnswerFeedbackBox."

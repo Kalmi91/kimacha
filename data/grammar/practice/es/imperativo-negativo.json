@@ -1,0 +1,3706 @@
+{
+ "format": 2,
+ "topic": "imperativo-negativo",
+ "title": {
+  "en": "Imperative: negative",
+  "hu": "Felszólító mód: tagadó",
+  "de": "Imperativ: verneint"
+ },
+ "sub": {
+  "en": "no hables = don't speak!",
+  "hu": "no hables = ne beszélj!",
+  "de": "no hables = sprich nicht!"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "a command",
+    "hu": "parancs",
+    "de": "ein Befehl"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "a fact",
+    "hu": "kijelentés",
+    "de": "eine Aussage"
+   },
+   "color": "d"
+  }
+ ],
+ "ask": {
+  "en": "Is the underlined verb a command or a fact?",
+  "hu": "Az aláhúzott ige parancs vagy kijelentés?",
+  "de": "Ist das unterstrichene Verb ein Befehl oder eine Aussage?"
+ },
+ "askRule": {
+  "en": "What kind of sentence is this?",
+  "hu": "Milyen mondat ez?",
+  "de": "Was für ein Satz ist das?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "How to build it",
+    "hu": "Hogyan képezzük",
+    "de": "So bildet man es"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "no + the vowel flips",
+     "hu": "no + a magánhangzó felcserélődik",
+     "de": "no + der Vokal wechselt"
+    },
+    {
+     "en": "-ar: no habl{e es}, no habl{e e}, no habl{e en}",
+     "hu": "-ar: no habl{e es}, no habl{e e}, no habl{e en}",
+     "de": "-ar: no habl{e es}, no habl{e e}, no habl{e en}"
+    },
+    {
+     "en": "-er and -ir: no com{e as}, no com{e a}, no com{e an}",
+     "hu": "-er és -ir: no com{e as}, no com{e a}, no com{e an}",
+     "de": "-er und -ir: no com{e as}, no com{e a}, no com{e an}"
+    },
+    {
+     "en": "Let's not: no habl{e emos}, no {s vay}{e amos}",
+     "hu": "Ne tegyük: no habl{e emos}, no {s vay}{e amos}",
+     "de": "Lass uns nicht: no habl{e emos}, no {s vay}{e amos}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Watch out",
+    "hu": "Vigyázz",
+    "de": "Achtung"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "The short forms are gone: ven, but no ven{s g}{e as}",
+     "hu": "A rövid alakok eltűnnek: ven, de no ven{s g}{e as}",
+     "de": "Die kurzen Formen fallen weg: ven, aber no ven{s g}{e as}"
+    },
+    {
+     "en": "Irregular: no di{s g}{e as}, no ha{s g}{e as}, no {s vay}{e as}, no {s se}{e as}",
+     "hu": "Rendhagyó: no di{s g}{e as}, no ha{s g}{e as}, no {s vay}{e as}, no {s se}{e as}",
+     "de": "Unregelmäßig: no di{s g}{e as}, no ha{s g}{e as}, no {s vay}{e as}, no {s se}{e as}"
+    },
+    {
+     "en": "Spelling: bus{s qu}{e es}, lle{s gu}{e es}, cru{s c}{e es}",
+     "hu": "Helyesírás: bus{s qu}{e es}, lle{s gu}{e es}, cru{s c}{e es}",
+     "de": "Rechtschreibung: bus{s qu}{e es}, lle{s gu}{e es}, cru{s c}{e es}"
+    },
+    {
+     "en": "The pronoun goes before the verb: no {e te} preocupes, no {e lo} comas",
+     "hu": "A névmás az ige elé kerül: no {e te} preocupes, no {e lo} comas",
+     "de": "Das Pronomen steht vor dem Verb: no {e te} preocupes, no {e lo} comas"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Typical warnings (tú)",
+    "hu": "Tipikus figyelmeztetések (tú)",
+    "de": "Typische Warnungen (tú)"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "no te preocupes",
+     "gloss": {
+      "en": "don't worry",
+      "hu": "ne aggódj",
+      "de": "mach dir keine Sorgen"
+     },
+     "example": "No {e te preocupes}, Ana.",
+     "tr": {
+      "en": "Don't worry, Ana.",
+      "hu": "Ne aggódj, Ana.",
+      "de": "Mach dir keine Sorgen, Ana."
+     }
+    },
+    {
+     "word": "no llegues tarde",
+     "gloss": {
+      "en": "don't be late",
+      "hu": "ne késs el",
+      "de": "komm nicht zu spät"
+     },
+     "example": "No {e llegues} tarde, Laura.",
+     "tr": {
+      "en": "Don't be late, Laura.",
+      "hu": "Ne késs el, Laura.",
+      "de": "Komm nicht zu spät, Laura."
+     }
+    },
+    {
+     "word": "no hagas eso",
+     "gloss": {
+      "en": "don't do that",
+      "hu": "ne csináld ezt",
+      "de": "mach das nicht"
+     },
+     "example": "No {e hagas} eso aquí.",
+     "tr": {
+      "en": "Don't do that here.",
+      "hu": "Ezt ne csináld itt.",
+      "de": "Tu das nicht hier."
+     }
+    },
+    {
+     "word": "no vayas",
+     "gloss": {
+      "en": "don't go",
+      "hu": "ne menj",
+      "de": "geh nicht"
+     },
+     "example": "No {e vayas} solo a la fiesta.",
+     "tr": {
+      "en": "Don't go to the party alone.",
+      "hu": "Ne menj egyedül a buliba.",
+      "de": "Geh nicht allein zur Party."
+     }
+    },
+    {
+     "word": "a nadie",
+     "gloss": {
+      "en": "to anyone",
+      "hu": "senkinek",
+      "de": "zu niemandem"
+     },
+     "example": "No {e se lo digas} a nadie.",
+     "tr": {
+      "en": "Don't tell anyone.",
+      "hu": "Ne mondd el senkinek.",
+      "de": "Sag es niemandem."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Formal or a group",
+    "hu": "Udvariasan vagy csoportnak",
+    "de": "Formell oder an eine Gruppe"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "doctor, doctora",
+     "gloss": {
+      "en": "doctor",
+      "hu": "doktor úr, doktornő",
+      "de": "Herr Doktor, Frau Doktor"
+     },
+     "example": "No {e hable} tan rápido, doctor.",
+     "tr": {
+      "en": "Don't talk so fast, doctor.",
+      "hu": "Ne beszéljen olyan gyorsan, doktor úr.",
+      "de": "Sprechen Sie nicht so schnell, Herr Doktor."
+     }
+    },
+    {
+     "word": "niños",
+     "gloss": {
+      "en": "kids",
+      "hu": "gyerekek",
+      "de": "Kinder"
+     },
+     "example": "No {e corran} en la calle, niños.",
+     "tr": {
+      "en": "Don't run in the street, kids.",
+      "hu": "Ne fussatok az utcán, gyerekek.",
+      "de": "Rennt nicht auf der Straße, Kinder."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Let's not",
+    "hu": "Ne tegyük",
+    "de": "Lass uns nicht"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "no hablemos",
+     "gloss": {
+      "en": "let's not talk",
+      "hu": "ne beszéljünk",
+      "de": "reden wir nicht"
+     },
+     "example": "No {e hablemos} de eso ahora.",
+     "tr": {
+      "en": "Let's not talk about that now.",
+      "hu": "Ne beszéljünk erről most.",
+      "de": "Lasst uns jetzt nicht darüber sprechen."
+     }
+    },
+    {
+     "word": "no vayamos",
+     "gloss": {
+      "en": "let's not go",
+      "hu": "ne menjünk",
+      "de": "gehen wir nicht"
+     },
+     "example": "No {e vayamos} tarde a la fiesta.",
+     "tr": {
+      "en": "Let's not go to the party late.",
+      "hu": "Ne menjünk későn a buliba.",
+      "de": "Gehen wir nicht zu spät zur Party."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b habla}",
+    "gloss": {
+     "en": "do it",
+     "hu": "csináld",
+     "de": "mach es"
+    },
+    "example": "Habla más despacio, por favor.",
+    "tr": {
+     "en": "Talk more slowly, please.",
+     "hu": "Beszélj lassabban, kérlek.",
+     "de": "Sprich bitte langsamer."
+    }
+   },
+   {
+    "word": "{e no hables}",
+    "gloss": {
+     "en": "don't",
+     "hu": "ne csináld",
+     "de": "mach es nicht"
+    },
+    "example": "No hables tan rápido.",
+    "tr": {
+     "en": "Don't talk so fast.",
+     "hu": "Ne beszélj olyan gyorsan.",
+     "de": "Sprich nicht so schnell."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b no hablas}",
+    "gloss": {
+     "en": "a fact",
+     "hu": "kijelentés",
+     "de": "eine Aussage"
+    },
+    "example": "Tú no hablas inglés.",
+    "tr": {
+     "en": "You don't speak English.",
+     "hu": "Te nem beszélsz angolul.",
+     "de": "Du sprichst kein Englisch."
+    }
+   },
+   {
+    "word": "{e no hables}",
+    "gloss": {
+     "en": "a command",
+     "hu": "parancs",
+     "de": "ein Befehl"
+    },
+    "example": "No hables inglés aquí.",
+    "tr": {
+     "en": "Don't speak English here.",
+     "hu": "Itt ne beszélj angolul.",
+     "de": "Sprich hier kein Englisch."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "no habl{e éis}, no com{e áis} {:es}",
+   "latam": "no habl{e en}, no com{e an} {:la}",
+   "meaning": {
+    "en": "don't speak, don't eat (a group)",
+    "hu": "ne beszéljetek, ne egyetek (csoport)",
+    "de": "sprecht nicht, esst nicht (Gruppe)"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the command ending.",
+    "hu": "Koppints egy igére. {s Narancssárga} az, ami az igében változik, {e lila} a parancs végződése.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist die Endung des Imperativs."
+   },
+   "verbs": [
+    {
+     "verb": "hablar",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no habl}{e es}",
+       "meaning": {
+        "en": "don't speak! (informal)",
+        "hu": "ne beszélj! (barátnak)",
+        "de": "sprich nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no habl}{e e}",
+       "meaning": {
+        "en": "don't speak! (formal)",
+        "hu": "ne beszéljen! (önözve)",
+        "de": "sprechen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no habl}{e en}",
+       "meaning": {
+        "en": "don't speak! (you all)",
+        "hu": "ne beszéljenek! (csoportnak)",
+        "de": "sprecht nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comer",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no com}{e as}",
+       "meaning": {
+        "en": "don't eat! (informal)",
+        "hu": "ne egyél! (barátnak)",
+        "de": "iss nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no com}{e a}",
+       "meaning": {
+        "en": "don't eat! (formal)",
+        "hu": "ne egyen! (önözve)",
+        "de": "essen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no com}{e an}",
+       "meaning": {
+        "en": "don't eat! (you all)",
+        "hu": "ne egyenek! (csoportnak)",
+        "de": "esst nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "escribir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no escrib}{e as}",
+       "meaning": {
+        "en": "don't write! (informal)",
+        "hu": "ne írj! (barátnak)",
+        "de": "schreib nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no escrib}{e a}",
+       "meaning": {
+        "en": "don't write! (formal)",
+        "hu": "ne írjon! (önözve)",
+        "de": "schreiben Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no escrib}{e an}",
+       "meaning": {
+        "en": "don't write! (you all)",
+        "hu": "ne írjanak! (csoportnak)",
+        "de": "schreibt nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "decir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no d}{s ig}{e as}",
+       "meaning": {
+        "en": "don't say! (informal)",
+        "hu": "ne mondj! (barátnak)",
+        "de": "sag nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no d}{s ig}{e a}",
+       "meaning": {
+        "en": "don't say! (formal)",
+        "hu": "ne mondjon! (önözve)",
+        "de": "sagen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no d}{s ig}{e an}",
+       "meaning": {
+        "en": "don't say! (you all)",
+        "hu": "ne mondjanak! (csoportnak)",
+        "de": "sagt nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "hacer",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no ha}{s g}{e as}",
+       "meaning": {
+        "en": "don't do! (informal)",
+        "hu": "ne csinálj! (barátnak)",
+        "de": "mach nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no ha}{s g}{e a}",
+       "meaning": {
+        "en": "don't do! (formal)",
+        "hu": "ne csináljon! (önözve)",
+        "de": "machen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no ha}{s g}{e an}",
+       "meaning": {
+        "en": "don't do! (you all)",
+        "hu": "ne csináljanak! (csoportnak)",
+        "de": "macht nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no }{s vay}{e as}",
+       "meaning": {
+        "en": "don't go! (informal)",
+        "hu": "ne menj! (barátnak)",
+        "de": "geh nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no }{s vay}{e a}",
+       "meaning": {
+        "en": "don't go! (formal)",
+        "hu": "ne menjen! (önözve)",
+        "de": "gehen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no }{s vay}{e an}",
+       "meaning": {
+        "en": "don't go! (you all)",
+        "hu": "ne menjenek! (csoportnak)",
+        "de": "geht nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "poner",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no pon}{s g}{e as}",
+       "meaning": {
+        "en": "don't put! (informal)",
+        "hu": "ne tegyél! (barátnak)",
+        "de": "leg nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no pon}{s g}{e a}",
+       "meaning": {
+        "en": "don't put! (formal)",
+        "hu": "ne tegyen! (önözve)",
+        "de": "legen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no pon}{s g}{e an}",
+       "meaning": {
+        "en": "don't put! (you all)",
+        "hu": "ne tegyenek! (csoportnak)",
+        "de": "legt nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "salir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no sal}{s g}{e as}",
+       "meaning": {
+        "en": "don't go out! (informal)",
+        "hu": "ne menj ki! (barátnak)",
+        "de": "geh nicht raus! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no sal}{s g}{e a}",
+       "meaning": {
+        "en": "don't go out! (formal)",
+        "hu": "ne menjen ki! (önözve)",
+        "de": "gehen Sie nicht hinaus! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no sal}{s g}{e an}",
+       "meaning": {
+        "en": "don't go out! (you all)",
+        "hu": "ne menjenek ki! (csoportnak)",
+        "de": "geht nicht raus! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ser",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no s}{s e}{e as}",
+       "meaning": {
+        "en": "don't be! (informal)",
+        "hu": "ne légy! (barátnak)",
+        "de": "sei nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no s}{s e}{e a}",
+       "meaning": {
+        "en": "don't be! (formal)",
+        "hu": "ne legyen! (önözve)",
+        "de": "seien Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no s}{s e}{e an}",
+       "meaning": {
+        "en": "don't be! (you all)",
+        "hu": "ne legyenek! (csoportnak)",
+        "de": "seid nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "tener",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no ten}{s g}{e as}",
+       "meaning": {
+        "en": "don't have! (informal)",
+        "hu": "ne tarts! (barátnak)",
+        "de": "hab nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no ten}{s g}{e a}",
+       "meaning": {
+        "en": "don't have! (formal)",
+        "hu": "ne tartson! (önözve)",
+        "de": "haben Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no ten}{s g}{e an}",
+       "meaning": {
+        "en": "don't have! (you all)",
+        "hu": "ne tartsanak! (csoportnak)",
+        "de": "habt nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "venir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t no ven}{s g}{e as}",
+       "meaning": {
+        "en": "don't come! (informal)",
+        "hu": "ne gyere! (barátnak)",
+        "de": "komm nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "{t no ven}{s g}{e a}",
+       "meaning": {
+        "en": "don't come! (formal)",
+        "hu": "ne jöjjön! (önözve)",
+        "de": "kommen Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "{t no ven}{s g}{e an}",
+       "meaning": {
+        "en": "don't come! (you all)",
+        "hu": "ne jöjjenek! (csoportnak)",
+        "de": "kommt nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "buscar",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "no bus{s qu}{e es}",
+       "meaning": {
+        "en": "don't look for it! (informal)",
+        "hu": "ne keresd! (barátnak)",
+        "de": "such es nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "no bus{s qu}{e e}",
+       "meaning": {
+        "en": "don't look for it! (formal)",
+        "hu": "ne keresse! (önözve)",
+        "de": "suchen Sie es nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "no bus{s qu}{e en}",
+       "meaning": {
+        "en": "don't look for it! (you all)",
+        "hu": "ne keressék! (csoportnak)",
+        "de": "sucht es nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "llegar",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "no lle{s gu}{e es}",
+       "meaning": {
+        "en": "don't arrive! (informal)",
+        "hu": "ne érkezz meg! (barátnak)",
+        "de": "komm nicht an! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "no lle{s gu}{e e}",
+       "meaning": {
+        "en": "don't arrive! (formal)",
+        "hu": "ne érkezzen meg! (önözve)",
+        "de": "kommen Sie nicht an! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "no lle{s gu}{e en}",
+       "meaning": {
+        "en": "don't arrive! (you all)",
+        "hu": "ne érkezzenek meg! (csoportnak)",
+        "de": "kommt nicht an! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "cruzar",
+     "rows": [
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "no cru{s c}{e es}",
+       "meaning": {
+        "en": "don't cross! (informal)",
+        "hu": "ne kelj át! (barátnak)",
+        "de": "überquere nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted"
+       },
+       "form": "no cru{s c}{e e}",
+       "meaning": {
+        "en": "don't cross! (formal)",
+        "hu": "ne keljen át! (önözve)",
+        "de": "überqueren Sie nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes"
+       },
+       "form": "no cru{s c}{e en}",
+       "meaning": {
+        "en": "don't cross! (you all)",
+        "hu": "ne keljenek át! (csoportnak)",
+        "de": "überquert nicht! (Gruppe)"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Regular",
+      "hu": "Szabályos",
+      "de": "Regelmäßig"
+     },
+     "verbs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": {
+      "en": "Spelling change",
+      "hu": "Más helyesírás",
+      "de": "Andere Schreibung"
+     },
+     "verbs": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "title": {
+      "en": "Irregular",
+      "hu": "Rendhagyó",
+      "de": "Unregelmäßig"
+     },
+     "verbs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't speak! (informal)",
+      "hu": "ne beszélj! (barátnak)",
+      "de": "sprich nicht! (informell)"
+     },
+     "verb": "hablar",
+     "accept": [
+      "no hables"
+     ],
+     "form": "{t no habl}{e es}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't speak! (formal)",
+      "hu": "ne beszéljen! (önözve)",
+      "de": "sprechen Sie nicht! (formell)"
+     },
+     "verb": "hablar",
+     "accept": [
+      "no hable"
+     ],
+     "form": "{t no habl}{e e}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't speak! (you all)",
+      "hu": "ne beszéljenek! (csoportnak)",
+      "de": "sprecht nicht! (Gruppe)"
+     },
+     "verb": "hablar",
+     "accept": [
+      "no hablen"
+     ],
+     "form": "{t no habl}{e en}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't eat! (informal)",
+      "hu": "ne egyél! (barátnak)",
+      "de": "iss nicht! (informell)"
+     },
+     "verb": "comer",
+     "accept": [
+      "no comas"
+     ],
+     "form": "{t no com}{e as}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't eat! (formal)",
+      "hu": "ne egyen! (önözve)",
+      "de": "essen Sie nicht! (formell)"
+     },
+     "verb": "comer",
+     "accept": [
+      "no coma"
+     ],
+     "form": "{t no com}{e a}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't eat! (you all)",
+      "hu": "ne egyenek! (csoportnak)",
+      "de": "esst nicht! (Gruppe)"
+     },
+     "verb": "comer",
+     "accept": [
+      "no coman"
+     ],
+     "form": "{t no com}{e an}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't write! (informal)",
+      "hu": "ne írj! (barátnak)",
+      "de": "schreib nicht! (informell)"
+     },
+     "verb": "escribir",
+     "accept": [
+      "no escribas"
+     ],
+     "form": "{t no escrib}{e as}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't write! (formal)",
+      "hu": "ne írjon! (önözve)",
+      "de": "schreiben Sie nicht! (formell)"
+     },
+     "verb": "escribir",
+     "accept": [
+      "no escriba"
+     ],
+     "form": "{t no escrib}{e a}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't write! (you all)",
+      "hu": "ne írjanak! (csoportnak)",
+      "de": "schreibt nicht! (Gruppe)"
+     },
+     "verb": "escribir",
+     "accept": [
+      "no escriban"
+     ],
+     "form": "{t no escrib}{e an}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't say! (informal)",
+      "hu": "ne mondj! (barátnak)",
+      "de": "sag nicht! (informell)"
+     },
+     "verb": "decir",
+     "accept": [
+      "no digas"
+     ],
+     "form": "{t no d}{s ig}{e as}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't say! (formal)",
+      "hu": "ne mondjon! (önözve)",
+      "de": "sagen Sie nicht! (formell)"
+     },
+     "verb": "decir",
+     "accept": [
+      "no diga"
+     ],
+     "form": "{t no d}{s ig}{e a}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't say! (you all)",
+      "hu": "ne mondjanak! (csoportnak)",
+      "de": "sagt nicht! (Gruppe)"
+     },
+     "verb": "decir",
+     "accept": [
+      "no digan"
+     ],
+     "form": "{t no d}{s ig}{e an}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't do! (informal)",
+      "hu": "ne csinálj! (barátnak)",
+      "de": "mach nicht! (informell)"
+     },
+     "verb": "hacer",
+     "accept": [
+      "no hagas"
+     ],
+     "form": "{t no ha}{s g}{e as}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't do! (formal)",
+      "hu": "ne csináljon! (önözve)",
+      "de": "machen Sie nicht! (formell)"
+     },
+     "verb": "hacer",
+     "accept": [
+      "no haga"
+     ],
+     "form": "{t no ha}{s g}{e a}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't do! (you all)",
+      "hu": "ne csináljanak! (csoportnak)",
+      "de": "macht nicht! (Gruppe)"
+     },
+     "verb": "hacer",
+     "accept": [
+      "no hagan"
+     ],
+     "form": "{t no ha}{s g}{e an}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't go! (informal)",
+      "hu": "ne menj! (barátnak)",
+      "de": "geh nicht! (informell)"
+     },
+     "verb": "ir",
+     "accept": [
+      "no vayas"
+     ],
+     "form": "{t no }{s vay}{e as}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't go! (formal)",
+      "hu": "ne menjen! (önözve)",
+      "de": "gehen Sie nicht! (formell)"
+     },
+     "verb": "ir",
+     "accept": [
+      "no vaya"
+     ],
+     "form": "{t no }{s vay}{e a}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't go! (you all)",
+      "hu": "ne menjenek! (csoportnak)",
+      "de": "geht nicht! (Gruppe)"
+     },
+     "verb": "ir",
+     "accept": [
+      "no vayan"
+     ],
+     "form": "{t no }{s vay}{e an}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't put! (informal)",
+      "hu": "ne tegyél! (barátnak)",
+      "de": "leg nicht! (informell)"
+     },
+     "verb": "poner",
+     "accept": [
+      "no pongas"
+     ],
+     "form": "{t no pon}{s g}{e as}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't put! (formal)",
+      "hu": "ne tegyen! (önözve)",
+      "de": "legen Sie nicht! (formell)"
+     },
+     "verb": "poner",
+     "accept": [
+      "no ponga"
+     ],
+     "form": "{t no pon}{s g}{e a}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't put! (you all)",
+      "hu": "ne tegyenek! (csoportnak)",
+      "de": "legt nicht! (Gruppe)"
+     },
+     "verb": "poner",
+     "accept": [
+      "no pongan"
+     ],
+     "form": "{t no pon}{s g}{e an}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't go out! (informal)",
+      "hu": "ne menj ki! (barátnak)",
+      "de": "geh nicht raus! (informell)"
+     },
+     "verb": "salir",
+     "accept": [
+      "no salgas"
+     ],
+     "form": "{t no sal}{s g}{e as}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't go out! (formal)",
+      "hu": "ne menjen ki! (önözve)",
+      "de": "gehen Sie nicht hinaus! (formell)"
+     },
+     "verb": "salir",
+     "accept": [
+      "no salga"
+     ],
+     "form": "{t no sal}{s g}{e a}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't go out! (you all)",
+      "hu": "ne menjenek ki! (csoportnak)",
+      "de": "geht nicht raus! (Gruppe)"
+     },
+     "verb": "salir",
+     "accept": [
+      "no salgan"
+     ],
+     "form": "{t no sal}{s g}{e an}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't be! (informal)",
+      "hu": "ne légy! (barátnak)",
+      "de": "sei nicht! (informell)"
+     },
+     "verb": "ser",
+     "accept": [
+      "no seas"
+     ],
+     "form": "{t no s}{s e}{e as}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't be! (formal)",
+      "hu": "ne legyen! (önözve)",
+      "de": "seien Sie nicht! (formell)"
+     },
+     "verb": "ser",
+     "accept": [
+      "no sea"
+     ],
+     "form": "{t no s}{s e}{e a}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't be! (you all)",
+      "hu": "ne legyenek! (csoportnak)",
+      "de": "seid nicht! (Gruppe)"
+     },
+     "verb": "ser",
+     "accept": [
+      "no sean"
+     ],
+     "form": "{t no s}{s e}{e an}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't have! (informal)",
+      "hu": "ne tarts! (barátnak)",
+      "de": "hab nicht! (informell)"
+     },
+     "verb": "tener",
+     "accept": [
+      "no tengas"
+     ],
+     "form": "{t no ten}{s g}{e as}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't have! (formal)",
+      "hu": "ne tartson! (önözve)",
+      "de": "haben Sie nicht! (formell)"
+     },
+     "verb": "tener",
+     "accept": [
+      "no tenga"
+     ],
+     "form": "{t no ten}{s g}{e a}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't have! (you all)",
+      "hu": "ne tartsanak! (csoportnak)",
+      "de": "habt nicht! (Gruppe)"
+     },
+     "verb": "tener",
+     "accept": [
+      "no tengan"
+     ],
+     "form": "{t no ten}{s g}{e an}"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't come! (informal)",
+      "hu": "ne gyere! (barátnak)",
+      "de": "komm nicht! (informell)"
+     },
+     "verb": "venir",
+     "accept": [
+      "no vengas"
+     ],
+     "form": "{t no ven}{s g}{e as}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't come! (formal)",
+      "hu": "ne jöjjön! (önözve)",
+      "de": "kommen Sie nicht! (formell)"
+     },
+     "verb": "venir",
+     "accept": [
+      "no venga"
+     ],
+     "form": "{t no ven}{s g}{e a}"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't come! (you all)",
+      "hu": "ne jöjjenek! (csoportnak)",
+      "de": "kommt nicht! (Gruppe)"
+     },
+     "verb": "venir",
+     "accept": [
+      "no vengan"
+     ],
+     "form": "{t no ven}{s g}{e an}"
+    },
+    {
+     "id": "table1-33",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't look for it! (informal)",
+      "hu": "ne keresd! (barátnak)",
+      "de": "such es nicht! (informell)"
+     },
+     "verb": "buscar",
+     "accept": [
+      "no busques"
+     ],
+     "form": "no bus{s qu}{e es}"
+    },
+    {
+     "id": "table1-34",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't look for it! (formal)",
+      "hu": "ne keresse! (önözve)",
+      "de": "suchen Sie es nicht! (formell)"
+     },
+     "verb": "buscar",
+     "accept": [
+      "no busque"
+     ],
+     "form": "no bus{s qu}{e e}"
+    },
+    {
+     "id": "table1-35",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't look for it! (you all)",
+      "hu": "ne keressék! (csoportnak)",
+      "de": "sucht es nicht! (Gruppe)"
+     },
+     "verb": "buscar",
+     "accept": [
+      "no busquen"
+     ],
+     "form": "no bus{s qu}{e en}"
+    },
+    {
+     "id": "table1-36",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't arrive! (informal)",
+      "hu": "ne érkezz meg! (barátnak)",
+      "de": "komm nicht an! (informell)"
+     },
+     "verb": "llegar",
+     "accept": [
+      "no llegues"
+     ],
+     "form": "no lle{s gu}{e es}"
+    },
+    {
+     "id": "table1-37",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't arrive! (formal)",
+      "hu": "ne érkezzen meg! (önözve)",
+      "de": "kommen Sie nicht an! (formell)"
+     },
+     "verb": "llegar",
+     "accept": [
+      "no llegue"
+     ],
+     "form": "no lle{s gu}{e e}"
+    },
+    {
+     "id": "table1-38",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't arrive! (you all)",
+      "hu": "ne érkezzenek meg! (csoportnak)",
+      "de": "kommt nicht an! (Gruppe)"
+     },
+     "verb": "llegar",
+     "accept": [
+      "no lleguen"
+     ],
+     "form": "no lle{s gu}{e en}"
+    },
+    {
+     "id": "table1-39",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "don't cross! (informal)",
+      "hu": "ne kelj át! (barátnak)",
+      "de": "überquere nicht! (informell)"
+     },
+     "verb": "cruzar",
+     "accept": [
+      "no cruces"
+     ],
+     "form": "no cru{s c}{e es}"
+    },
+    {
+     "id": "table1-40",
+     "person": {
+      "en": "usted"
+     },
+     "tr": {
+      "en": "don't cross! (formal)",
+      "hu": "ne keljen át! (önözve)",
+      "de": "überqueren Sie nicht! (formell)"
+     },
+     "verb": "cruzar",
+     "accept": [
+      "no cruce"
+     ],
+     "form": "no cru{s c}{e e}"
+    },
+    {
+     "id": "table1-41",
+     "person": {
+      "en": "ustedes"
+     },
+     "tr": {
+      "en": "don't cross! (you all)",
+      "hu": "ne keljenek át! (csoportnak)",
+      "de": "überquert nicht! (Gruppe)"
+     },
+     "verb": "cruzar",
+     "accept": [
+      "no crucen"
+     ],
+     "form": "no cru{s c}{e en}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Command or fact?",
+    "hu": "Parancs vagy kijelentés?",
+    "de": "Befehl oder Aussage?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Por favor*, no [hables] tan rápido.",
+     "tr": {
+      "en": "Please, don't talk so fast.",
+      "hu": "Kérlek, ne beszélj olyan gyorsan.",
+      "de": "Bitte sprich nicht so schnell."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*por favor* asks someone to stop: a command.",
+      "hu": "A *por favor* arra kér valakit, hogy ne tegyen valamit: parancs.",
+      "de": "*por favor* bittet jemanden aufzuhören: ein Befehl."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Mi hermano* no [habla] inglés.",
+     "tr": {
+      "en": "My brother does not speak English.",
+      "hu": "A fivérem nem beszél angolul.",
+      "de": "Mein Bruder spricht kein Englisch."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*mi hermano* is the doer: a plain fact.",
+      "hu": "A *mi hermano* a cselekvő: sima kijelentés.",
+      "de": "*mi hermano* ist der, der handelt: eine einfache Aussage."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "No [llegues] tarde, *Laura*.",
+     "tr": {
+      "en": "Don't be late, Laura.",
+      "hu": "Ne késs el, Laura.",
+      "de": "Komm nicht zu spät, Laura."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Laura* is spoken to: an order.",
+      "hu": "*Laura* az, akihez szólnak: ez utasítás.",
+      "de": "Zu *Laura* wird gesprochen: eine Anweisung."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Hoy* no [trabajamos].",
+     "tr": {
+      "en": "We do not work today.",
+      "hu": "Ma nem dolgozunk.",
+      "de": "Heute arbeiten wir nicht."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hoy* tells what happens: a fact.",
+      "hu": "A *hoy* azt mondja meg, mi történik: kijelentés.",
+      "de": "*hoy* sagt, was passiert: eine Aussage."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*Señor*, no [se preocupe].",
+     "tr": {
+      "en": "Sir, don't worry.",
+      "hu": "Uram, ne aggódjon.",
+      "de": "Mein Herr, machen Sie sich keine Sorgen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*señor* is spoken to: the flipped -e.",
+      "hu": "A *señor*-hoz szólnak: a felcserélt -e.",
+      "de": "Zu *señor* wird gesprochen: das gewechselte -e."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Ellos* no [van] a la fiesta.",
+     "tr": {
+      "en": "They are not going to the party.",
+      "hu": "Nem mennek a buliba.",
+      "de": "Sie gehen nicht zur Party."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*ellos* is the doer, so it is a fact.",
+      "hu": "Az *ellos* a cselekvő, ezért kijelentés.",
+      "de": "*ellos* ist der, der handelt, also eine Aussage."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Mejor* no [hablemos] de eso.",
+     "tr": {
+      "en": "Let's not talk about that.",
+      "hu": "Inkább ne beszéljünk erről.",
+      "de": "Reden wir lieber nicht darüber."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mejor no* says what to avoid: a command.",
+      "hu": "A *mejor no* azt mondja meg, mit kerüljünk: parancs.",
+      "de": "*mejor no* sagt, was man vermeiden soll: ein Befehl."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Tú* no [comes] carne.",
+     "tr": {
+      "en": "You do not eat meat.",
+      "hu": "Nem eszel húst.",
+      "de": "Du isst kein Fleisch."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*tú* is the doer: the plain present.",
+      "hu": "A *tú* a cselekvő: sima jelen idő.",
+      "de": "*tú* ist der, der handelt: einfaches Präsens."
+     }
+    },
+    {
+     "id": "pick-8",
+     "rule": {
+      "en": "Telling someone not to do something",
+      "hu": "Valakinek megmondani, hogy ne tegyen valamit",
+      "de": "Jemandem sagen, dass er etwas nicht tun soll"
+     },
+     "cat": 0,
+     "example": "No corras en la calle."
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "Saying let's not do something",
+      "hu": "Azt mondani, hogy ne tegyünk valamit",
+      "de": "Sagen, dass wir etwas nicht tun sollen"
+     },
+     "cat": 0,
+     "example": "No esperemos más."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "Saying what someone does not do",
+      "hu": "Azt mondani, mit nem csinál valaki",
+      "de": "Sagen, was jemand nicht tut"
+     },
+     "cat": 1,
+     "example": "Ana no come carne."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "Saying what is not true",
+      "hu": "Azt mondani, ami nem igaz",
+      "de": "Sagen, was nicht stimmt"
+     },
+     "cat": 1,
+     "example": "No tengo carro.",
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Don't be late, Laura.",
+      "hu": "Ne késs el, Laura.",
+      "de": "Komm nicht zu spät, Laura."
+     },
+     "sentence": "___ tarde, Laura.",
+     "options": [
+      "No llegues",
+      "No llegas",
+      "No lleges",
+      "No llega"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The -ar verb flips to -es.",
+      "hu": "Az -ar ige -es-re cserélődik.",
+      "de": "Das -ar-Verb wechselt zu -es."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The g needs a u: llegues.",
+       "hu": "A g után u kell: llegues.",
+       "de": "Das g braucht ein u: llegues."
+      },
+      {
+       "en": "That is a statement about one person.",
+       "hu": "Ez egy személyről szóló állítás.",
+       "de": "Das ist eine Aussage über eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Don't eat that, Luis.",
+      "hu": "Ne edd ezt, Luis.",
+      "de": "Iss das nicht, Luis."
+     },
+     "sentence": "___ eso, Luis.",
+     "options": [
+      "No comas",
+      "No comes",
+      "No comeas",
+      "No come"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The -er verb flips to -as.",
+      "hu": "Az -er ige -as-ra cserélődik.",
+      "de": "Das -er-Verb wechselt zu -as."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      },
+      {
+       "en": "That is a statement about one person.",
+       "hu": "Ez egy személyről szóló állítás.",
+       "de": "Das ist eine Aussage über eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Don't do that, Pablo.",
+      "hu": "Ne csináld ezt, Pablo.",
+      "de": "Mach das nicht, Pablo."
+     },
+     "sentence": "___ eso, Pablo.",
+     "options": [
+      "No hagas",
+      "No haces",
+      "No hages",
+      "No hace"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hacer becomes hag-, then -as.",
+      "hu": "A hacer hag- lesz, aztán -as.",
+      "de": "hacer wird zu hag-, dann -as."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The form is hagas.",
+       "hu": "A helyes alak: hagas.",
+       "de": "Die richtige Form ist hagas."
+      },
+      {
+       "en": "That is a statement about one person.",
+       "hu": "Ez egy személyről szóló állítás.",
+       "de": "Das ist eine Aussage über eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "Don't go alone, sir.",
+      "hu": "Ne menjen egyedül, uram.",
+      "de": "Gehen Sie nicht allein, mein Herr."
+     },
+     "sentence": "___ solo, señor.",
+     "options": [
+      "No vaya",
+      "No va",
+      "No vayan",
+      "No vaye"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Sir is one person, so usted: -a.",
+      "hu": "Az úr egy személy, tehát usted: -a.",
+      "de": "Der Herr ist eine Person, also usted: -a."
+     },
+     "wrong": [
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That is for a group, sir is one person.",
+       "hu": "Ez csoportnak szól, az úr egy személy.",
+       "de": "Das gilt für eine Gruppe, der Herr ist eine Person."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Let's not talk about that.",
+      "hu": "Inkább ne beszéljünk erről.",
+      "de": "Reden wir lieber nicht darüber."
+     },
+     "sentence": "___ de eso.",
+     "options": [
+      "No hablemos",
+      "No hablo",
+      "No habléis",
+      "No hablen"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Let's not is -emos.",
+      "hu": "A \"ne tegyük\" végződése -emos.",
+      "de": "\"Lass uns nicht\" ist -emos."
+     },
+     "wrong": [
+      {
+       "en": "That is yo, not let's.",
+       "hu": "Ez a yo, nem a \"ne tegyük\".",
+       "de": "Das ist yo, nicht \"lass uns nicht\"."
+      },
+      {
+       "en": "That is for a group of friends, not let's.",
+       "hu": "Ez barátok csoportjának szól, nem a \"ne tegyük\".",
+       "de": "Das gilt für eine Gruppe von Freunden, nicht für \"lass uns nicht\"."
+      },
+      {
+       "en": "That is for a group, not for us.",
+       "hu": "Ez csoportnak szól, nem nekünk.",
+       "de": "Das gilt für eine Gruppe, nicht für uns."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "Don't worry, Ana.",
+      "hu": "Ne aggódj, Ana.",
+      "de": "Mach dir keine Sorgen, Ana."
+     },
+     "sentence": "___, Ana.",
+     "options": [
+      "No te preocupes",
+      "No te preocupas",
+      "Te no preocupes",
+      "No preocupes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The pronoun goes after no.",
+      "hu": "A névmás a no után áll.",
+      "de": "Das Pronomen steht nach no."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The pronoun goes after no, not before it.",
+       "hu": "A névmás a no után áll, nem előtte.",
+       "de": "Das Pronomen steht nach no, nicht davor."
+      },
+      {
+       "en": "The pronoun te is missing.",
+       "hu": "Hiányzik a te névmás.",
+       "de": "Das Pronomen te fehlt."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Don't say anything, Marta.",
+      "hu": "Ne mondj semmit, Marta.",
+      "de": "Sag nichts, Marta."
+     },
+     "sentence": "___ nada, Marta.",
+     "options": [
+      "No digas",
+      "No dices",
+      "No digues",
+      "No di"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "decir becomes dig-, then -as.",
+      "hu": "A decir dig- lesz, aztán -as.",
+      "de": "decir wird zu dig-, dann -as."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The form is digas.",
+       "hu": "A helyes alak: digas.",
+       "de": "Die richtige Form ist digas."
+      },
+      {
+       "en": "The short form is only for do it.",
+       "hu": "A rövid alak csak a \"csináld\" parancshoz való.",
+       "de": "Die kurze Form gibt es nur für den Befehl \"mach es\"."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Don't be afraid, Pedro.",
+      "hu": "Ne félj, Pedro.",
+      "de": "Hab keine Angst, Pedro."
+     },
+     "sentence": "___ miedo, Pedro.",
+     "options": [
+      "No tengas",
+      "No tienes",
+      "No tengues",
+      "No ten"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "tener becomes teng-, then -as.",
+      "hu": "A tener teng- lesz, aztán -as.",
+      "de": "tener wird zu teng-, dann -as."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The form is tengas.",
+       "hu": "A helyes alak: tengas.",
+       "de": "Die richtige Form ist tengas."
+      },
+      {
+       "en": "The short form is only for do it.",
+       "hu": "A rövid alak csak a \"csináld\" parancshoz való.",
+       "de": "Die kurze Form gibt es nur für den Befehl \"mach es\"."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Don't be mean, Tomás.",
+      "hu": "Ne légy gonosz, Tomás.",
+      "de": "Sei nicht gemein, Tomás."
+     },
+     "sentence": "___ malo, Tomás.",
+     "options": [
+      "No seas",
+      "No eres",
+      "No sees",
+      "No sé"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ser has its own form: seas.",
+      "hu": "A ser-nek saját alakja van: seas.",
+      "de": "ser hat seine eigene Form: seas."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      },
+      {
+       "en": "That means I do not know.",
+       "hu": "Ez azt jelenti: nem tudom.",
+       "de": "Das heißt: ich weiß nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "Don't look for your car here, Ana.",
+      "hu": "Ne keresd itt az autódat, Ana.",
+      "de": "Such dein Auto nicht hier, Ana."
+     },
+     "sentence": "___ tu carro aquí, Ana.",
+     "options": [
+      "No busques",
+      "No buscas",
+      "No busces",
+      "No busca"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The c turns into qu to keep the sound.",
+      "hu": "A c qu-vá változik, hogy a hang megmaradjon.",
+      "de": "Das c wird zu qu, damit der Laut bleibt."
+     },
+     "wrong": [
+      {
+       "en": "That is a fact, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The c needs to turn into qu.",
+       "hu": "A c-nek qu-vá kell változnia.",
+       "de": "Das c muss zu qu werden."
+      },
+      {
+       "en": "That is a statement about one person.",
+       "hu": "Ez egy személyről szóló állítás.",
+       "de": "Das ist eine Aussage über eine Person."
+      }
+     ],
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "My brother does not speak English.",
+      "hu": "A fivérem nem beszél angolul.",
+      "de": "Mein Bruder spricht kein Englisch."
+     },
+     "sentence": "Mi hermano ___ inglés.",
+     "options": [
+      "no habla",
+      "No hable",
+      "No hables",
+      "No hablan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A plain fact has no flip.",
+      "hu": "Egy sima kijelentésben nincs csere.",
+      "de": "Eine einfache Aussage hat keinen Wechsel."
+     },
+     "wrong": [
+      {
+       "en": "That is a command for usted.",
+       "hu": "Ez usted-nek szóló parancs.",
+       "de": "Das ist ein Befehl für usted."
+      },
+      {
+       "en": "That is a command for tú.",
+       "hu": "Ez tú-nak szóló parancs.",
+       "de": "Das ist ein Befehl für tú."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "They are not going to the party.",
+      "hu": "Nem mennek a buliba.",
+      "de": "Sie gehen nicht zur Party."
+     },
+     "sentence": "Ellos ___ a la fiesta.",
+     "options": [
+      "no van",
+      "No vayan",
+      "No va",
+      "No vamos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The doer is stated: a fact.",
+      "hu": "A cselekvő meg van nevezve: kijelentés.",
+      "de": "Wer handelt, ist genannt: eine Aussage."
+     },
+     "wrong": [
+      {
+       "en": "That is a command, not a fact.",
+       "hu": "Ez parancs, nem kijelentés.",
+       "de": "Das ist ein Befehl, keine Aussage."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő.",
+       "de": "Das ist er oder sie."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez mi.",
+       "de": "Das ist wir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "No hables tan rápido.",
+     "target": "hables",
+     "tr": {
+      "en": "Don't talk so fast.",
+      "hu": "Ne beszélj olyan gyorsan.",
+      "de": "Sprich nicht so schnell."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "tú, no + the subjunctive form",
+        "hu": "tú, no + a kötőmód alakja",
+        "de": "tú, no + Subjuntivo-Form"
+       }
+      },
+      {
+       "text": {
+        "en": "no + the affirmative form",
+        "hu": "no + az állító alak",
+        "de": "no + die bejahte Form"
+       },
+       "wrong": {
+        "en": "The affirmative form would be \"habla\", but it cannot be used in a prohibition: the sentence has \"hables\", the -a ending became -es.",
+        "hu": "Az állító alak „habla” lenne, de tiltásban nem használható: a mondatban „hables” áll, az -a végződés -es lett.",
+        "de": "Die bejahte Form wäre „habla“, sie ist aber im Verbot nicht möglich: im Satz steht „hables“, aus -a wurde -es."
+       }
+      },
+      {
+       "text": {
+        "en": "present-tense negation",
+        "hu": "jelen idejű tagadás",
+        "de": "Verneinung im Präsens"
+       },
+       "wrong": {
+        "en": "The present form would be \"hablas\" (-as ending); \"hables\" ends in -es, it is the subjunctive, so it is a prohibition.",
+        "hu": "A jelen idejű alak „hablas” lenne (-as végződés); a „hables” -es végű, kötőmód, tehát tiltás.",
+        "de": "Die Präsensform wäre „hablas“ (Endung -as); „hables“ endet auf -es, ist der Subjuntivo und damit ein Verbot."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "No vayas solo a la fiesta.",
+     "target": "vayas",
+     "tr": {
+      "en": "Don't go to the party alone.",
+      "hu": "Ne menj egyedül a buliba.",
+      "de": "Geh nicht allein zur Party."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "no in front of the affirmative form",
+        "hu": "no az állító alak előtt",
+        "de": "no vor der bejahten Form"
+       },
+       "wrong": {
+        "en": "The affirmative form would be \"ve\", but it does not work in a prohibition: \"vayas\" is the subjunctive form.",
+        "hu": "Az állító alak „ve” lenne, de tiltásban nem működik: a „vayas” a kötőmód alakja.",
+        "de": "Die bejahte Form wäre „ve“, sie funktioniert im Verbot aber nicht: „vayas“ ist die Subjuntivo-Form."
+       }
+      },
+      {
+       "text": {
+        "en": "subjunctive form, not the irregular affirmative form",
+        "hu": "kötőmódú alak, nem a szabálytalan állító alak",
+        "de": "Subjuntivo-Form, nicht die unregelmäßige bejahte Form"
+       }
+      },
+      {
+       "text": {
+        "en": "present-tense negation",
+        "hu": "jelen idejű tagadás",
+        "de": "Verneinung im Präsens"
+       },
+       "wrong": {
+        "en": "The present form would be \"vas\" (you are not going); \"vayas\" is the subjunctive, so the sentence forbids, it does not state.",
+        "hu": "A jelen idejű alak „vas” lenne (nem mész); a „vayas” kötőmód, tehát a mondat tilt, nem állít.",
+        "de": "Die Präsensform wäre „vas“ (du gehst nicht); „vayas“ ist der Subjuntivo, der Satz verbietet also, statt etwas festzustellen."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "No se lo digas a nadie.",
+     "target": "se lo",
+     "tr": {
+      "en": "Don't tell anyone.",
+      "hu": "Ne mondd el senkinek.",
+      "de": "Sag es niemandem."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the pronouns stand between no and the verb",
+        "hu": "a névmások a no és az ige között állnak",
+        "de": "die Pronomen stehen zwischen no und dem Verb"
+       }
+      },
+      {
+       "text": {
+        "en": "the pronouns attach to the verb",
+        "hu": "a névmások az igéhez tapadnak",
+        "de": "die Pronomen hängen am Verb"
+       },
+       "wrong": {
+        "en": "Attaching to the verb is for the affirmative (díselo); in a prohibition the pronouns stand before the verb as separate words.",
+        "hu": "Az igéhez tapadás az állítóra jellemző (díselo); tiltásban a névmások az ige előtt állnak, külön szóként.",
+        "de": "Das Anhängen ans Verb gilt für den bejahten Imperativ (díselo); im Verbot stehen die Pronomen als eigene Wörter vor dem Verb."
+       }
+      },
+      {
+       "text": {
+        "en": "the pronouns go before no",
+        "hu": "a névmások a no elé kerülnek",
+        "de": "die Pronomen stehen vor no"
+       },
+       "wrong": {
+        "en": "No stays the first word: no se lo digas; the pronouns stand after no, not before it.",
+        "hu": "A no marad az első szó: no se lo digas; a névmások a no után állnak, nem előtte.",
+        "de": "No bleibt das erste Wort: no se lo digas; die Pronomen stehen nach no, nicht davor."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-3",
+     "sentence": "No hable con él, por favor.",
+     "target": "hable",
+     "tr": {
+      "en": "Don't talk to him, please.",
+      "hu": "Ne beszéljen vele, kérem.",
+      "de": "Sprechen Sie bitte nicht mit ihm."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "tú, no + the subjunctive form",
+        "hu": "tú, no + a kötőmód alakja",
+        "de": "tú, no + Subjuntivo-Form"
+       },
+       "wrong": {
+        "en": "The tú form would be \"hables\" (-es ending); the sentence has \"hable\", which is the usted form: it speaks to someone addressed formally.",
+        "hu": "A tú alak „hables” lenne (-es végződés); a mondatban „hable” áll, ez az usted alak: udvariasan megszólított személyhez szól.",
+        "de": "Die tú-Form wäre „hables“ (Endung -es); im Satz steht „hable“, das ist die usted-Form: Sie richtet sich an eine gesiezte Person."
+       }
+      },
+      {
+       "text": {
+        "en": "usted, no + the subjunctive form",
+        "hu": "usted, no + a kötőmód alakja",
+        "de": "usted, no + Subjuntivo-Form"
+       }
+      },
+      {
+       "text": {
+        "en": "present-tense negation",
+        "hu": "jelen idejű tagadás",
+        "de": "Verneinung im Präsens"
+       },
+       "wrong": {
+        "en": "The present he/she form would be \"habla\" (-a ending); \"hable\" ends in -e, it is the subjunctive, so it is a request, not a statement.",
+        "hu": "Az ő jelen idejű alakja „habla” lenne (-a végződés); a „hable” -e végű, kötőmód, tehát kérés, nem kijelentés.",
+        "de": "Die Präsensform für er/sie wäre „habla“ (Endung -a); „hable“ endet auf -e, ist der Subjuntivo und damit eine Bitte, keine Aussage."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "No vayamos tarde a la fiesta.",
+     "target": "vayamos",
+     "tr": {
+      "en": "Let's not go late to the party.",
+      "hu": "Ne menjünk későn a buliba.",
+      "de": "Lasst uns nicht zu spät zur Party gehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "nosotros, no + the subjunctive form",
+        "hu": "nosotros, no + a kötőmód alakja",
+        "de": "nosotros, no + Subjuntivo-Form"
+       }
+      },
+      {
+       "text": {
+        "en": "present-tense negation",
+        "hu": "jelen idejű tagadás",
+        "de": "Verneinung im Präsens"
+       },
+       "wrong": {
+        "en": "\"No vamos\" would mean we are not going; \"vayamos\" is the subjunctive, so it is a suggestion: let us not go.",
+        "hu": "A „no vamos” azt jelentené, hogy nem megyünk; a „vayamos” kötőmód, tehát javaslat: ne menjünk.",
+        "de": "„No vamos“ würde heißen, dass wir nicht gehen; „vayamos“ ist der Subjuntivo, also ein Vorschlag: gehen wir nicht."
+       }
+      },
+      {
+       "text": {
+        "en": "ustedes, no + the subjunctive form",
+        "hu": "ustedes, no + a kötőmód alakja",
+        "de": "ustedes, no + Subjuntivo-Form"
+       },
+       "wrong": {
+        "en": "The ustedes form would be \"vayan\" (-n ending); \"vayamos\" ends in -mos, so we (nosotros) are included.",
+        "hu": "Az ustedes alak „vayan” lenne (-n végződés); a „vayamos” -mos végű, tehát mi (nosotros) is benne vagyunk.",
+        "de": "Die ustedes-Form wäre „vayan“ (Endung -n); „vayamos“ endet auf -mos, also sind wir (nosotros) gemeint."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-5",
+     "sentence": "Ella no come carne.",
+     "target": "come",
+     "tr": {
+      "en": "She doesn't eat meat.",
+      "hu": "Ő nem eszik húst.",
+      "de": "Sie isst kein Fleisch."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "prohibition: no + the subjunctive tú form",
+        "hu": "tiltás: no + a kötőmód tú alakja",
+        "de": "Verbot: no + Subjuntivo-Form von tú"
+       },
+       "wrong": {
+        "en": "The prohibition tú form would be \"comas\"; here \"come\" stands and the subject is Ella: the sentence states a fact, it does not forbid.",
+        "hu": "A tiltó tú alak „comas” lenne; itt „come” áll, és az alany Ella: a mondat tényt állít, nem tilt.",
+        "de": "Die tú-Form des Verbots wäre „comas“; hier steht „come“ und das Subjekt ist Ella: Der Satz stellt eine Tatsache fest, er verbietet nichts."
+       }
+      },
+      {
+       "text": {
+        "en": "present-tense negation",
+        "hu": "jelen idejű tagadás",
+        "de": "Verneinung im Präsens"
+       }
+      },
+      {
+       "text": {
+        "en": "prohibition: no + the subjunctive usted form",
+        "hu": "tiltás: no + a kötőmód usted alakja",
+        "de": "Verbot: no + Subjuntivo-Form von usted"
+       },
+       "wrong": {
+        "en": "The prohibition usted form would be \"coma\" (-a ending); \"come\" ends in -e, it is the present tense, so the sentence states a fact.",
+        "hu": "A tiltó usted alak „coma” lenne (-a végződés); a „come” -e végű, jelen idő, tehát a mondat tényt állít.",
+        "de": "Die usted-Form des Verbots wäre „coma“ (Endung -a); „come“ endet auf -e, ist Präsens, der Satz stellt also eine Tatsache fest."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-6",
+     "sentence": "No busques en mi bolso.",
+     "target": "busques",
+     "tr": {
+      "en": "Don't look in my bag.",
+      "hu": "Ne kutass a táskámban.",
+      "de": "Such nicht in meiner Tasche."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "spelling change: c → qu so that the sound stays",
+        "hu": "helyesírás-változás: c → qu, hogy a hang megmaradjon",
+        "de": "Schreibweisenänderung: c → qu, damit der Laut gleich bleibt"
+       }
+      },
+      {
+       "text": {
+        "en": "irregular stem, like \"digas\"",
+        "hu": "szabálytalan tő, mint a „digas”",
+        "de": "unregelmäßiger Stamm, wie bei „digas“"
+       },
+       "wrong": {
+        "en": "The stem of buscar is not irregular: only the spelling adapts, because without qu the c before e would sound like s.",
+        "hu": "A buscar töve nem szabálytalan: csak a helyesírás igazodik, mert qu nélkül az e előtti c s-nek hangzana.",
+        "de": "Der Stamm von buscar ist nicht unregelmäßig: Nur die Schreibweise passt sich an, denn ohne qu würde das c vor e wie s klingen."
+       }
+      },
+      {
+       "text": {
+        "en": "no in front of the affirmative form",
+        "hu": "no az állító alak előtt",
+        "de": "no vor der bejahten Form"
+       },
+       "wrong": {
+        "en": "The affirmative form would be \"busca\", but a prohibition needs the subjunctive: \"busques\" turns the -a ending into -es, and c becomes qu.",
+        "hu": "Az állító alak „busca” lenne, de a tiltáshoz kötőmód kell: a „busques” az -a végződést -es-re, a c-t qu-ra cseréli.",
+        "de": "Die bejahte Form wäre „busca“, ein Verbot braucht aber den Subjuntivo: „busques“ macht aus der Endung -a ein -es, und c wird zu qu."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "Don't run, Luis",
+      "hu": "Ne fuss, Luis",
+      "de": "Lauf nicht, Luis"
+     },
+     "accept": [
+      [
+       "no",
+       "corras",
+       "Luis"
+      ],
+      [
+       "Luis",
+       "no",
+       "corras"
+      ]
+     ],
+     "extra": [
+      "corres",
+      "corre",
+      "corrí"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Don't eat that, ma'am",
+      "hu": "Ne egye azt, asszonyom",
+      "de": "Essen Sie das nicht, gnädige Frau"
+     },
+     "accept": [
+      [
+       "no",
+       "coma",
+       "eso",
+       "señora"
+      ],
+      [
+       "señora",
+       "no",
+       "coma",
+       "eso"
+      ]
+     ],
+     "extra": [
+      "comes",
+      "come",
+      "comen"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "Let's not go home",
+      "hu": "Ne menjünk haza",
+      "de": "Gehen wir nicht nach Hause"
+     },
+     "accept": [
+      [
+       "no",
+       "vayamos",
+       "a",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "vamos",
+      "vayan",
+      "fuimos"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "Don't be late, Ana",
+      "hu": "Ne késs el, Ana",
+      "de": "Komm nicht zu spät, Ana"
+     },
+     "accept": [
+      [
+       "no",
+       "llegues",
+       "tarde",
+       "Ana"
+      ],
+      [
+       "Ana",
+       "no",
+       "llegues",
+       "tarde"
+      ]
+     ],
+     "extra": [
+      "llegas",
+      "llega",
+      "llegaste"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "Don't worry, Pedro",
+      "hu": "Ne aggódj, Pedro",
+      "de": "Mach dir keine Sorgen, Pedro"
+     },
+     "accept": [
+      [
+       "no",
+       "te",
+       "preocupes",
+       "Pedro"
+      ],
+      [
+       "Pedro",
+       "no",
+       "te",
+       "preocupes"
+      ]
+     ],
+     "extra": [
+      "preocupas",
+      "me",
+      "se"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Don't say anything, Marta",
+      "hu": "Ne mondj semmit, Marta",
+      "de": "Sag nichts, Marta"
+     },
+     "accept": [
+      [
+       "no",
+       "digas",
+       "nada",
+       "Marta"
+      ],
+      [
+       "Marta",
+       "no",
+       "digas",
+       "nada"
+      ]
+     ],
+     "extra": [
+      "dices",
+      "di",
+      "dice"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "Don't go there, sir",
+      "hu": "Ne menjen oda, uram",
+      "de": "Gehen Sie nicht dorthin, mein Herr"
+     },
+     "accept": [
+      [
+       "no",
+       "vaya",
+       "allí",
+       "señor"
+      ],
+      [
+       "señor",
+       "no",
+       "vaya",
+       "allí"
+      ]
+     ],
+     "extra": [
+      "va",
+      "vayan",
+      "voy"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "My friends do not speak English",
+      "hu": "A barátaim nem beszélnek angolul",
+      "de": "Meine Freunde sprechen kein Englisch"
+     },
+     "accept": [
+      [
+       "mis",
+       "amigos",
+       "no",
+       "hablan",
+       "inglés"
+      ]
+     ],
+     "extra": [
+      "hablen",
+      "hablas",
+      "habla"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Let's not wait here",
+      "hu": "Ne várjunk itt",
+      "de": "Warten wir hier nicht"
+     },
+     "accept": [
+      [
+       "no",
+       "esperemos",
+       "aquí"
+      ],
+      [
+       "aquí",
+       "no",
+       "esperemos"
+      ]
+     ],
+     "extra": [
+      "esperamos",
+      "esperen",
+      "esperáis"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Don't buy it, Tomás",
+      "hu": "Ne vedd meg, Tomás",
+      "de": "Kauf es nicht, Tomás"
+     },
+     "accept": [
+      [
+       "no",
+       "lo",
+       "compres",
+       "Tomás"
+      ],
+      [
+       "Tomás",
+       "no",
+       "lo",
+       "compres"
+      ]
+     ],
+     "extra": [
+      "compras",
+      "compra",
+      "comprado"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "Don't wait for me, Laura",
+      "hu": "Ne várj rám, Laura",
+      "de": "Warte nicht auf mich, Laura"
+     },
+     "accept": [
+      [
+       "no",
+       "me",
+       "esperes",
+       "Laura"
+      ],
+      [
+       "Laura",
+       "no",
+       "me",
+       "esperes"
+      ]
+     ],
+     "extra": [
+      "esperas",
+      "espera",
+      "esperé"
+     ]
+    },
+    {
+     "id": "order-11",
+     "tr": {
+      "en": "We do not eat meat",
+      "hu": "Nem eszünk húst",
+      "de": "Wir essen kein Fleisch"
+     },
+     "accept": [
+      [
+       "no",
+       "comemos",
+       "carne"
+      ]
+     ],
+     "extra": [
+      "comamos",
+      "comen",
+      "como"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't speak so fast.",
+      "hu": "Ne beszélj olyan gyorsan.",
+      "de": "Sprich nicht so schnell."
+     },
+     "model": "No *hables* tan rápido.",
+     "accept": [
+      "No hables tan rápido.",
+      "no hables tan rápido",
+      "no hables tan deprisa",
+      "no hable tan rápido",
+      "no hable tan deprisa",
+      "no hablen tan rápido",
+      "no hablen tan deprisa",
+      "no habléis tan rápido",
+      "no habléis tan deprisa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "-ar verbs flip to -es. {:es} friends: habléis.",
+      "hu": "Az -ar igék -es-re cserélődnek. {:es} barátok között: habléis.",
+      "de": "-ar-Verben wechseln zu -es. {:es} unter Freunden: habléis."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't worry.",
+      "hu": "Ne aggódj.",
+      "de": "Mach dir keine Sorgen."
+     },
+     "model": "No *te preocupes*.",
+     "accept": [
+      "No te preocupes.",
+      "no te preocupes",
+      "no se preocupe",
+      "no se preocupen",
+      "no os preocupéis"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The pronoun stays before the verb.",
+      "hu": "A névmás az ige előtt marad.",
+      "de": "Das Pronomen bleibt vor dem Verb."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't be late.",
+      "hu": "Ne késs el.",
+      "de": "Komm nicht zu spät."
+     },
+     "model": "No *llegues* tarde.",
+     "accept": [
+      "No llegues tarde.",
+      "no llegues tarde",
+      "no llegue tarde",
+      "no lleguen tarde",
+      "no lleguéis tarde"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The g needs a u: llegues.",
+      "hu": "A g után u kell: llegues.",
+      "de": "Das g braucht ein u: llegues."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't do that.",
+      "hu": "Ne csináld ezt.",
+      "de": "Mach das nicht."
+     },
+     "model": "No *hagas* eso.",
+     "accept": [
+      "No hagas eso.",
+      "no hagas eso",
+      "no haga eso",
+      "no hagan eso",
+      "no hagáis eso"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hacer becomes hag-.",
+      "hu": "A hacer hag- lesz.",
+      "de": "hacer wird zu hag-."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't go there.",
+      "hu": "Ne menj oda.",
+      "de": "Geh nicht dorthin."
+     },
+     "model": "No *vayas* allí.",
+     "accept": [
+      "No vayas allí.",
+      "no vayas allí",
+      "no vayas allá",
+      "no vayas ahí",
+      "no vaya allí",
+      "no vaya allá",
+      "no vaya ahí",
+      "no vayan allí",
+      "no vayan allá",
+      "no vayan ahí",
+      "no vayáis allí",
+      "no vayáis allá",
+      "no vayáis ahí"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ir becomes vay-.",
+      "hu": "Az ir vay- lesz.",
+      "de": "ir wird zu vay-."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Let's not wait.",
+      "hu": "Ne várjunk.",
+      "de": "Warten wir nicht."
+     },
+     "model": "No *esperemos*.",
+     "accept": [
+      "No esperemos.",
+      "no esperemos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Let's not is -emos.",
+      "hu": "A \"ne tegyük\" végződése -emos.",
+      "de": "\"Lass uns nicht\" ist -emos."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't come here.",
+      "hu": "Ne gyere ide.",
+      "de": "Komm nicht her."
+     },
+     "model": "No *vengas* aquí.",
+     "accept": [
+      "No vengas aquí.",
+      "no vengas aquí",
+      "no vengas acá",
+      "no venga aquí",
+      "no venga acá",
+      "no vengan aquí",
+      "no vengan acá",
+      "no vengáis aquí",
+      "no vengáis acá"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "venir becomes veng-, not ven.",
+      "hu": "A venir veng- lesz, nem ven.",
+      "de": "venir wird zu veng-, nicht ven."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't say anything.",
+      "hu": "Ne mondj semmit.",
+      "de": "Sag nichts."
+     },
+     "model": "No *digas* nada.",
+     "accept": [
+      "No digas nada.",
+      "no digas nada",
+      "no diga nada",
+      "no digan nada",
+      "no digáis nada"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "decir becomes dig-.",
+      "hu": "A decir dig- lesz.",
+      "de": "decir wird zu dig-."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't be mean.",
+      "hu": "Ne légy gonosz.",
+      "de": "Sei nicht gemein."
+     },
+     "model": "No *seas* malo.",
+     "accept": [
+      "No seas malo.",
+      "no seas malo",
+      "no seas mala",
+      "no seas malos",
+      "no seas malas",
+      "no sea malo",
+      "no sea mala",
+      "no sea malos",
+      "no sea malas",
+      "no sean malo",
+      "no sean mala",
+      "no sean malos",
+      "no sean malas",
+      "no seáis malo",
+      "no seáis mala",
+      "no seáis malos",
+      "no seáis malas"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ser has its own form: seas.",
+      "hu": "A ser-nek saját alakja van: seas.",
+      "de": "ser hat seine eigene Form: seas."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't touch it.",
+      "hu": "Ne nyúlj hozzá.",
+      "de": "Fass es nicht an."
+     },
+     "model": "No *lo toques*.",
+     "accept": [
+      "No lo toques.",
+      "no lo toques",
+      "no lo toque",
+      "no lo toquen",
+      "no lo toquéis",
+      "no la toques",
+      "no la toque",
+      "no la toquen",
+      "no la toquéis"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The c turns into qu.",
+      "hu": "A c qu-vá változik.",
+      "de": "Das c wird zu qu."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't forget me.",
+      "hu": "Ne felejts el.",
+      "de": "Vergiss mich nicht."
+     },
+     "model": "No *me olvides*.",
+     "accept": [
+      "No me olvides.",
+      "no me olvides",
+      "no me olvide",
+      "no me olviden",
+      "no me olvidéis"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The pronoun goes after no.",
+      "hu": "A névmás a no után áll.",
+      "de": "Das Pronomen steht nach no."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "You do not speak English.",
+      "hu": "Nem beszélsz angolul.",
+      "de": "Du sprichst kein Englisch."
+     },
+     "model": "*No hablas* inglés.",
+     "accept": [
+      "No hablas inglés.",
+      "no hablas inglés",
+      "tú no hablas inglés",
+      "usted no habla inglés",
+      "ustedes no hablan inglés",
+      "vosotros no habláis inglés",
+      "vos no hablás inglés"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A plain fact has no flip. {:ar} vos hablás.",
+      "hu": "Egy sima kijelentésben nincs csere. {:ar} vos hablás.",
+      "de": "Eine einfache Aussage hat keinen Wechsel. {:ar} vos hablás."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We do not eat meat.",
+      "hu": "Nem eszünk húst.",
+      "de": "Wir essen kein Fleisch."
+     },
+     "model": "*No comemos* carne.",
+     "accept": [
+      "No comemos carne.",
+      "no comemos carne",
+      "nosotros/nosotras no comemos carne",
+      "nosotros no comemos carne",
+      "nosotras no comemos carne"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The doer is we: a plain fact.",
+      "hu": "A cselekvő mi vagyunk: sima kijelentés.",
+      "de": "Wer handelt, sind wir: eine einfache Aussage."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "No *hables* tan rápido, Ana.",
+     "model": {
+      "en": "Don't talk so fast, Ana.",
+      "hu": "Ana, ne beszélj olyan gyorsan.",
+      "de": "Ana, sprich nicht so schnell."
+     },
+     "accept": {
+      "en": [
+       "Don't talk so fast, Ana.",
+       "Ana do not talk so fast",
+       "Ana do not talk so quickly",
+       "Ana do not speak so fast",
+       "Ana do not speak so quickly",
+       "do not talk so fast Ana",
+       "do not talk so quickly Ana",
+       "do not speak so fast Ana",
+       "do not speak so quickly Ana"
+      ],
+      "hu": [
+       "Ana, ne beszélj olyan gyorsan",
+       "ne beszélj olyan gyorsan, Ana",
+       "Ana, ne beszélj ilyen gyorsan"
+      ],
+      "de": [
+       "Ana, sprich nicht so schnell",
+       "sprich nicht so schnell, Ana",
+       "Ana, red nicht so schnell"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "The -es flip tells Ana to stop.",
+      "hu": "Az -es csere azt mondja Anának, hogy hagyja abba.",
+      "de": "Der Wechsel zu -es sagt Ana, dass sie aufhören soll."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "No *vayamos* solos.",
+     "model": {
+      "en": "Let's not go alone.",
+      "hu": "Ne menjünk egyedül.",
+      "de": "Gehen wir nicht allein."
+     },
+     "accept": {
+      "en": [
+       "Let's not go alone.",
+       "let us not go alone",
+       "let's not go by ourselves"
+      ],
+      "hu": [
+       "Ne menjünk egyedül",
+       "Egyedül ne menjünk"
+      ],
+      "de": [
+       "Gehen wir nicht allein",
+       "Gehen wir nicht alleine",
+       "Lass uns nicht allein gehen",
+       "Lass uns nicht alleine gehen",
+       "Lasst uns nicht allein gehen",
+       "Lasst uns nicht alleine gehen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Let's not is -emos for -ar verbs.",
+      "hu": "A \"ne tegyük\" az -ar igéknél -emos.",
+      "de": "\"Lass uns nicht\" ist bei -ar-Verben -emos."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "No *te preocupes* por mí.",
+     "model": {
+      "en": "Don't worry about me.",
+      "hu": "Ne aggódj miattam.",
+      "de": "Mach dir keine Sorgen um mich."
+     },
+     "accept": {
+      "en": [
+       "Don't worry about me.",
+       "do not worry about me"
+      ],
+      "hu": [
+       "Ne aggódj miattam",
+       "ne aggódj értem",
+       "ne izgulj miattam"
+      ],
+      "de": [
+       "Mach dir keine Sorgen um mich",
+       "sorg dich nicht um mich",
+       "mach dir keine Gedanken um mich"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "The pronoun goes after no.",
+      "hu": "A névmás a no után áll.",
+      "de": "Das Pronomen steht nach no."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Mis padres no *hablan* inglés.",
+     "model": {
+      "en": "My parents do not speak English.",
+      "hu": "A szüleim nem beszélnek angolul.",
+      "de": "Meine Eltern sprechen kein Englisch."
+     },
+     "accept": {
+      "en": [
+       "My parents do not speak English.",
+       "my parents do not speak English",
+       "my parents do not talk English"
+      ],
+      "hu": [
+       "A szüleim nem beszélnek angolul",
+       "a szüleim nem tudnak angolul"
+      ],
+      "de": [
+       "Meine Eltern sprechen kein Englisch",
+       "meine Eltern können kein Englisch"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "A plain fact has no flip.",
+      "hu": "Egy sima kijelentésben nincs csere.",
+      "de": "Eine einfache Aussage hat keinen Wechsel."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "No *hagan* ruido, niños.",
+     "model": {
+      "en": "Don't make noise, kids.",
+      "hu": "Gyerekek, ne csináljatok zajt.",
+      "de": "Kinder, macht keinen Lärm."
+     },
+     "accept": {
+      "en": [
+       "Don't make noise, kids.",
+       "kids do not make noise",
+       "kids do not make a noise",
+       "kids do not make any noise",
+       "do not make noise kids",
+       "do not make a noise kids",
+       "do not make any noise kids",
+       "children do not make noise",
+       "children do not make a noise",
+       "children do not make any noise",
+       "do not make noise children",
+       "do not make a noise children",
+       "do not make any noise children"
+      ],
+      "hu": [
+       "Gyerekek, ne csináljatok zajt",
+       "ne csináljatok zajt, gyerekek",
+       "gyerekek, ne zajongjatok"
+      ],
+      "de": [
+       "Kinder, macht keinen Lärm",
+       "macht keinen Lärm, Kinder",
+       "Kinder, seid nicht so laut"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "-an is for a group. {:es} friends: no hagáis.",
+      "hu": "Az -an csoportnak szól. {:es} barátok között: no hagáis.",
+      "de": "-an gilt für eine Gruppe. {:es} unter Freunden: no hagáis."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Habla más despacio.",
+     "tr": {
+      "en": "Speak more slowly.",
+      "hu": "Beszélj lassabban.",
+      "de": "Sprich langsamer."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *hables* más despacio.",
+     "accept": [
+      "No hables más despacio.",
+      "no hables más despacio"
+     ],
+     "why": {
+      "en": "habla → no hables (-ar flips to -es)",
+      "hu": "habla → no hables (az -ar -es-re cserélődik)",
+      "de": "habla → no hables (-ar wechselt zu -es)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Come la sopa.",
+     "tr": {
+      "en": "Eat the soup.",
+      "hu": "Edd meg a levest.",
+      "de": "Iss die Suppe."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *comas* la sopa.",
+     "accept": [
+      "No comas la sopa.",
+      "no comas la sopa"
+     ],
+     "why": {
+      "en": "come → no comas (-er flips to -as)",
+      "hu": "come → no comas (az -er -as-ra cserélődik)",
+      "de": "come → no comas (-er wechselt zu -as)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Ven aquí.",
+     "tr": {
+      "en": "Come here.",
+      "hu": "Gyere ide.",
+      "de": "Komm her."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *vengas* aquí.",
+     "accept": [
+      "No vengas aquí.",
+      "no vengas aquí",
+      "no vengas acá"
+     ],
+     "why": {
+      "en": "ven → no vengas (the short form is gone)",
+      "hu": "ven → no vengas (a rövid alak eltűnik)",
+      "de": "ven → no vengas (die kurze Form fällt weg)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Haz la tarea.",
+     "tr": {
+      "en": "Do the homework.",
+      "hu": "Csináld meg a házi feladatot.",
+      "de": "Mach die Hausaufgaben."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *hagas* la tarea.",
+     "accept": [
+      "No hagas la tarea.",
+      "no hagas la tarea",
+      "no hagas tu tarea"
+     ],
+     "why": {
+      "en": "haz → no hagas (the short form is gone)",
+      "hu": "haz → no hagas (a rövid alak eltűnik)",
+      "de": "haz → no hagas (die kurze Form fällt weg)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Ve a la tienda.",
+     "tr": {
+      "en": "Go to the store.",
+      "hu": "Menj a boltba.",
+      "de": "Geh zum Laden."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *vayas* a la tienda.",
+     "accept": [
+      "No vayas a la tienda.",
+      "no vayas a la tienda"
+     ],
+     "why": {
+      "en": "ve → no vayas (ir becomes vay-)",
+      "hu": "ve → no vayas (az ir vay- lesz)",
+      "de": "ve → no vayas (ir wird zu vay-)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Di la verdad.",
+     "tr": {
+      "en": "Tell the truth.",
+      "hu": "Mondd az igazat.",
+      "de": "Sag die Wahrheit."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *digas* la verdad.",
+     "accept": [
+      "No digas la verdad.",
+      "no digas la verdad"
+     ],
+     "why": {
+      "en": "di → no digas (the short form is gone)",
+      "hu": "di → no digas (a rövid alak eltűnik)",
+      "de": "di → no digas (die kurze Form fällt weg)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Beba agua, señor.",
+     "tr": {
+      "en": "Drink water, sir.",
+      "hu": "Igyon vizet, uram.",
+      "de": "Trinken Sie Wasser, mein Herr."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *beba* agua, señor.",
+     "accept": [
+      "No beba agua, señor.",
+      "no beba agua señor"
+     ],
+     "why": {
+      "en": "beba → no beba (usted stays the same)",
+      "hu": "beba → no beba (az usted nem változik)",
+      "de": "beba → no beba (usted bleibt gleich)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Hablemos de eso.",
+     "tr": {
+      "en": "Let's talk about that.",
+      "hu": "Beszéljünk erről.",
+      "de": "Reden wir darüber."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *hablemos* de eso.",
+     "accept": [
+      "No hablemos de eso.",
+      "no hablemos de eso"
+     ],
+     "why": {
+      "en": "hablemos → no hablemos (no goes in front)",
+      "hu": "hablemos → no hablemos (a no előre kerül)",
+      "de": "hablemos → no hablemos (no kommt davor)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Busca tu celular, Ana.",
+     "tr": {
+      "en": "Look for your phone, Ana.",
+      "hu": "Keresd meg a telefonodat, Ana.",
+      "de": "Such dein Handy, Ana."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *busques* tu [celular/móvil], Ana.",
+     "accept": [
+      "No busques tu celular/móvil, Ana.",
+      "no busques tu celular Ana",
+      "no busques tu móvil Ana"
+     ],
+     "why": {
+      "en": "busca → no busques (c turns into qu)",
+      "hu": "busca → no busques (a c qu-vá változik)",
+      "de": "busca → no busques (c wird zu qu)"
+     },
+     "region": "{:es} móvil · {:la} celular"
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Cruza la calle aquí.",
+     "tr": {
+      "en": "Cross the street here.",
+      "hu": "Kelj át itt az utcán.",
+      "de": "Überquere hier die Straße."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *cruces* la calle aquí.",
+     "accept": [
+      "No cruces la calle aquí.",
+      "no cruces la calle aquí"
+     ],
+     "why": {
+      "en": "cruza → no cruces (z turns into c)",
+      "hu": "cruza → no cruces (a z c-vé változik)",
+      "de": "cruza → no cruces (z wird zu c)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Pon la mesa.",
+     "tr": {
+      "en": "Set the table.",
+      "hu": "Terítsd meg az asztalt.",
+      "de": "Deck den Tisch."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *pongas* la mesa.",
+     "accept": [
+      "No pongas la mesa.",
+      "no pongas la mesa"
+     ],
+     "why": {
+      "en": "pon → no pongas (the short form is gone)",
+      "hu": "pon → no pongas (a rövid alak eltűnik)",
+      "de": "pon → no pongas (die kurze Form fällt weg)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Llega temprano, Laura.",
+     "tr": {
+      "en": "Arrive early, Laura.",
+      "hu": "Érkezz korán, Laura.",
+      "de": "Komm früh, Laura."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *llegues* temprano, Laura.",
+     "accept": [
+      "No llegues temprano, Laura.",
+      "no llegues temprano Laura"
+     ],
+     "why": {
+      "en": "llega → no llegues (g needs a u)",
+      "hu": "llega → no llegues (a g után u kell)",
+      "de": "llega → no llegues (das g braucht ein u)"
+     }
+    }
+   ]
+  }
+ ]
+}

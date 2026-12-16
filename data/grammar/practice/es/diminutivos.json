@@ -1,0 +1,3183 @@
+{
+ "format": 2,
+ "topic": "diminutivos",
+ "title": {
+  "en": "Diminutives: -ito, -cito, -ecito",
+  "hu": "Kicsinyítő képzők: -ito, -cito, -ecito",
+  "de": "Verkleinerungsformen: -ito, -cito, -ecito"
+ },
+ "sub": {
+  "en": "cafecito = a nice little coffee",
+  "hu": "cafecito = egy jó kis kávé",
+  "de": "cafecito = ein feines Käffchen"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "ends in -o, -a, -l",
+    "hu": "-o, -a, -l végű",
+    "de": "endet auf -o, -a, -l"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "ends in -n, -r, -é",
+    "hu": "-n, -r, -é végű",
+    "de": "endet auf -n, -r, -é"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "one syllable",
+    "hu": "egy szótagú",
+    "de": "einsilbig"
+   },
+   "color": "a"
+  }
+ ],
+ "ask": {
+  "en": "Why does this word end this way?",
+  "hu": "Miért ilyen a szó vége?",
+  "de": "Warum endet dieses Wort so?"
+ },
+ "askRule": {
+  "en": "Which ending do you use for this word?",
+  "hu": "Melyik végződést használod ehhez a szóhoz?",
+  "de": "Welche Endung benutzt du für dieses Wort?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "What it says",
+    "hu": "Mit fejez ki",
+    "de": "Was es ausdrückt"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Small, but also warm, polite or softer",
+     "hu": "Kicsi, de egyben meleg, udvarias vagy lágyabb",
+     "de": "Klein, aber auch warm, höflich oder weicher"
+    },
+    {
+     "en": "un cafecito is not a small cup, it is friendlier",
+     "hu": "Az un cafecito nem kis csésze, hanem barátságosabb",
+     "de": "Un cafecito ist keine kleine Tasse, es ist freundlicher"
+    },
+    {
+     "en": "ahorita: right now, a moment ago or in a moment, the verb tells which",
+     "hu": "ahorita: éppen most, az imént vagy mindjárt, az ige mondja meg, melyik",
+     "de": "ahorita: gerade jetzt, vor einem Moment oder gleich, das Verb sagt, welches"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The end of the word decides",
+    "hu": "A szó vége dönt",
+    "de": "Das Wortende entscheidet"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "One syllable, check this first: {e -ecito, -ecita}: pan{e ecito}, sol{e ecito}, flor{e ecita}",
+     "hu": "Egy szótag, ezt nézd meg először: {e -ecito, -ecita}: pan{e ecito}, sol{e ecito}, flor{e ecita}",
+     "de": "Eine Silbe, prüfe das zuerst: {e -ecito, -ecita}: pan{e ecito}, sol{e ecito}, flor{e ecita}"
+    },
+    {
+     "en": "Longer words in -o, -a: drop it, add {e -ito, -ita}: cas{e ita}",
+     "hu": "Hosszabb -o, -a végű szavak: hagyd el, tedd hozzá: {e -ito, -ita}: cas{e ita}",
+     "de": "Längere Wörter auf -o, -a: weglassen, {e -ito, -ita} anhängen: cas{e ita}"
+    },
+    {
+     "en": "Longer words in -l: add {e -ito, -ita}: papel{e ito}",
+     "hu": "Hosszabb -l végű szavak: tedd hozzá: {e -ito, -ita}: papel{e ito}",
+     "de": "Längere Wörter auf -l: {e -ito, -ita} anhängen: papel{e ito}"
+    },
+    {
+     "en": "Longer words in -n, -r, -é: {e -cito, -cita}: cafe{e cito}, camion{e cito}",
+     "hu": "Hosszabb -n, -r, -é végű szavak: {e -cito, -cita}: cafe{e cito}, camion{e cito}",
+     "de": "Längere Wörter auf -n, -r, -é: {e -cito, -cita}: cafe{e cito}, camion{e cito}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The sound stays, the spelling changes",
+    "hu": "A hang marad, a helyesírás változik",
+    "de": "Der Laut bleibt, die Schreibung ändert sich"
+   },
+   "color": "s",
+   "points": [
+    {
+     "en": "c becomes {s qu}: po{s qu}ito",
+     "hu": "a c {s qu} lesz: po{s qu}ito",
+     "de": "c wird zu {s qu}: po{s qu}ito"
+    },
+    {
+     "en": "g becomes {s gu}: ami{s gu}ito",
+     "hu": "a g {s gu} lesz: ami{s gu}ito",
+     "de": "g wird zu {s gu}: ami{s gu}ito"
+    },
+    {
+     "en": "z becomes {s c}: ta{s c}ita",
+     "hu": "a z {s c} lesz: ta{s c}ita",
+     "de": "z wird zu {s c}: ta{s c}ita"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Softer and warmer",
+    "hu": "Lágyabb és melegebb",
+    "de": "Weicher und wärmer"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "cafecito",
+     "gloss": {
+      "en": "coffee, politely",
+      "hu": "kávé, udvariasan",
+      "de": "Kaffee, höflich"
+     },
+     "example": "¿Me da un {e cafecito}, por favor?",
+     "tr": {
+      "en": "Could I have a coffee, please?",
+      "hu": "Kaphatnék egy kávét, kérem?",
+      "de": "Könnte ich bitte einen Kaffee haben?"
+     }
+    },
+    {
+     "word": "ratito",
+     "gloss": {
+      "en": "a little while",
+      "hu": "egy kis ideig",
+      "de": "Weilchen"
+     },
+     "example": "Espérame un {e ratito}, por favor.",
+     "tr": {
+      "en": "Wait for me a little while, please.",
+      "hu": "Várj rám egy kicsit, kérlek.",
+      "de": "Warte bitte ein Weilchen auf mich."
+     }
+    },
+    {
+     "word": "poquito",
+     "gloss": {
+      "en": "a little bit",
+      "hu": "egy kicsi, egy kevés",
+      "de": "ein bisschen"
+     },
+     "example": "Hablo un {e poquito} de español.",
+     "tr": {
+      "en": "I speak a little Spanish.",
+      "hu": "Beszélek egy kicsit spanyolul.",
+      "de": "Ich spreche ein bisschen Spanisch."
+     }
+    },
+    {
+     "word": "abuelita",
+     "gloss": {
+      "en": "grandma",
+      "hu": "nagyi",
+      "de": "Oma"
+     },
+     "example": "Mi {e abuelita} me llama todos los días.",
+     "tr": {
+      "en": "My grandma calls me every day.",
+      "hu": "A nagyim minden nap felhív.",
+      "de": "Meine Oma ruft mich jeden Tag an."
+     }
+    },
+    {
+     "word": "tacita",
+     "gloss": {
+      "en": "little cup",
+      "hu": "csészécske",
+      "de": "Tässchen"
+     },
+     "example": "Quiero una {e tacita} de té.",
+     "tr": {
+      "en": "I would like a little cup of tea.",
+      "hu": "Kérnék egy kis csésze teát.",
+      "de": "Ich möchte ein Tässchen Tee."
+     }
+    },
+    {
+     "word": "florecita",
+     "gloss": {
+      "en": "little flower",
+      "hu": "virágocska",
+      "de": "Blümchen"
+     },
+     "example": "Compré una {e florecita} para mi mamá.",
+     "tr": {
+      "en": "I bought a little flower for my mom.",
+      "hu": "Vettem egy kis virágot anyukámnak.",
+      "de": "Ich habe ein Blümchen für meine Mama gekauft."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "ahorita",
+    "hu": "ahorita",
+    "de": "ahorita"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "ahorita + present",
+     "label": {
+      "en": "ahorita + present",
+      "hu": "ahorita + jelen idő",
+      "de": "ahorita + Präsens"
+     },
+     "gloss": {
+      "en": "right now",
+      "hu": "éppen most",
+      "de": "gerade jetzt"
+     },
+     "example": "{e Ahorita} no puedo hablar.",
+     "tr": {
+      "en": "I cannot talk right now.",
+      "hu": "Éppen most nem tudok beszélni.",
+      "de": "Ich kann gerade nicht sprechen."
+     }
+    },
+    {
+     "word": "ahorita + past",
+     "label": {
+      "en": "ahorita + past",
+      "hu": "ahorita + múlt idő",
+      "de": "ahorita + Vergangenheit"
+     },
+     "gloss": {
+      "en": "a moment ago",
+      "hu": "az imént",
+      "de": "vor einem Moment"
+     },
+     "example": "{e Ahorita} llegó mi hermano.",
+     "tr": {
+      "en": "My brother just arrived.",
+      "hu": "A fivérem épp most érkezett meg.",
+      "de": "Mein Bruder ist gerade angekommen."
+     }
+    },
+    {
+     "word": "ahorita voy",
+     "gloss": {
+      "en": "in a moment",
+      "hu": "mindjárt",
+      "de": "gleich"
+     },
+     "example": "{e Ahorita} voy, espérame.",
+     "tr": {
+      "en": "I am coming in a moment, wait for me.",
+      "hu": "Mindjárt megyek, várj meg.",
+      "de": "Ich komme gleich, warte auf mich."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b ahora}",
+    "gloss": {
+     "en": "now, neutral",
+     "hu": "most, semleges",
+     "de": "jetzt, neutral"
+    },
+    "example": "Ahora tengo clase.",
+    "tr": {
+     "en": "I have class now.",
+     "hu": "Most órám van.",
+     "de": "Jetzt habe ich Unterricht."
+    }
+   },
+   {
+    "word": "{e ahorita}",
+    "gloss": {
+     "en": "softer, the verb tells when",
+     "hu": "lágyabb, az ige mondja meg, mikor",
+     "de": "weicher, das Verb sagt, wann"
+    },
+    "example": "Ahorita llegó mi hermano.",
+    "tr": {
+     "en": "My brother just arrived.",
+     "hu": "A fivérem épp most érkezett meg.",
+     "de": "Mein Bruder ist gerade angekommen."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b un poco}",
+    "gloss": {
+     "en": "neutral",
+     "hu": "semleges",
+     "de": "neutral"
+    },
+    "example": "Quiero un poco de agua.",
+    "tr": {
+     "en": "I want a little water.",
+     "hu": "Szeretnék egy kis vizet.",
+     "de": "Ich möchte etwas Wasser."
+    }
+   },
+   {
+    "word": "{e un poquito}",
+    "gloss": {
+     "en": "softer",
+     "hu": "lágyabb",
+     "de": "weicher"
+    },
+    "example": "Quiero un poquito de agua.",
+    "tr": {
+     "en": "I would like just a little water.",
+     "hu": "Csak egy picike vizet kérnék.",
+     "de": "Ich hätte gern nur ein bisschen Wasser."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b solito}",
+    "gloss": {
+     "en": "alone (solo)",
+     "hu": "egyedül (solo)",
+     "de": "allein (solo)"
+    },
+    "example": "Mi hijo ya come solito.",
+    "tr": {
+     "en": "My son already eats by himself.",
+     "hu": "A fiam már egyedül eszik.",
+     "de": "Mein Sohn isst schon allein."
+    }
+   },
+   {
+    "word": "{e solecito}",
+    "gloss": {
+     "en": "sunshine (sol)",
+     "hu": "napsütés (sol)",
+     "de": "Sonnenschein (sol)"
+    },
+    "example": "Hoy hay solecito.",
+    "tr": {
+     "en": "It is pleasantly sunny today.",
+     "hu": "Ma kellemesen süt a nap.",
+     "de": "Heute scheint angenehm die Sonne."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "gat{e ito}, rat{e ito} {:es}{:la}",
+   "latam": "gat{e ico}, rat{e ico} {:co}",
+   "meaning": {
+    "en": "little cat, a little while",
+    "hu": "kiscica, egy kis idő",
+    "de": "Kätzchen, ein Weilchen"
+   },
+   "note": {
+    "en": "-ico after a t is regional, you hear it in parts of Colombia.",
+    "hu": "A t utáni -ico regionális, Kolumbia egyes részein hallani.",
+    "de": "-ico nach einem t ist regional, man hört es in Teilen Kolumbiens."
+   }
+  },
+  {
+   "spain": "pan{e ecito}, tren{e ecito} {:es}",
+   "latam": "pan{e cito}, tren{e cito} {:la}",
+   "meaning": {
+    "en": "little bread, little train",
+    "hu": "kis kenyér, kisvonat",
+    "de": "Brötchen, Zügchen"
+   },
+   "note": {
+    "en": "Both are correct.",
+    "hu": "Mindkettő helyes.",
+    "de": "Beides ist richtig."
+   }
+  },
+  {
+   "spain": "{e ahora mismo} {:es}",
+   "latam": "{e ahorita} {:mx}{:co}",
+   "meaning": {
+    "en": "right now",
+    "hu": "éppen most",
+    "de": "gerade jetzt"
+   },
+   "note": {
+    "en": "In Mexico ahorita can also mean a moment ago, or later.",
+    "hu": "Mexikóban az ahorita jelentheti azt is: az imént, vagy később.",
+    "de": "In Mexiko kann ahorita auch vor einem Moment oder später bedeuten."
+   }
+  },
+  {
+   "spain": "zum{e ito} {:es}",
+   "latam": "ju{s gu}{e ito} {:la}",
+   "meaning": {
+    "en": "little juice",
+    "hu": "kis gyümölcslé",
+    "de": "Säftchen"
+   },
+   "note": {
+    "en": "zumo in Spain, jugo in Latin America.",
+    "hu": "Spanyolországban zumo, Latin-Amerikában jugo.",
+    "de": "In Spanien zumo, in Lateinamerika jugo."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a group. Purple is the ending, orange is the changed spelling.",
+    "hu": "Koppints egy csoportra. A lila a végződés, a narancs a megváltozott helyesírás.",
+    "de": "Tippe auf eine Gruppe. Lila ist die Endung, Orange die geänderte Schreibung."
+   },
+   "verbs": [
+    {
+     "verb": "-o, -a, -l",
+     "rows": [
+      {
+       "person": {
+        "en": "casa"
+       },
+       "form": "cas{e ita}",
+       "meaning": {
+        "en": "little house",
+        "hu": "házikó",
+        "de": "Häuschen"
+       }
+      },
+      {
+       "person": {
+        "en": "mesa"
+       },
+       "form": "mes{e ita}",
+       "meaning": {
+        "en": "little table",
+        "hu": "kis asztal",
+        "de": "Tischchen"
+       }
+      },
+      {
+       "person": {
+        "en": "perro"
+       },
+       "form": "perr{e ito}",
+       "meaning": {
+        "en": "little dog",
+        "hu": "kiskutya",
+        "de": "Hündchen"
+       }
+      },
+      {
+       "person": {
+        "en": "gato"
+       },
+       "form": "gat{e ito}",
+       "meaning": {
+        "en": "little cat",
+        "hu": "kiscica",
+        "de": "Kätzchen"
+       }
+      },
+      {
+       "person": {
+        "en": "rato"
+       },
+       "form": "rat{e ito}",
+       "meaning": {
+        "en": "a little while",
+        "hu": "egy kis ideig",
+        "de": "Weilchen"
+       }
+      },
+      {
+       "person": {
+        "en": "abuela"
+       },
+       "form": "abuel{e ita}",
+       "meaning": {
+        "en": "grandma",
+        "hu": "nagyi",
+        "de": "Oma"
+       }
+      },
+      {
+       "person": {
+        "en": "ahora"
+       },
+       "form": "ahor{e ita}",
+       "meaning": {
+        "en": "right now, in a moment",
+        "hu": "éppen most, mindjárt",
+        "de": "gerade jetzt, gleich"
+       }
+      },
+      {
+       "person": {
+        "en": "papel"
+       },
+       "form": "papel{e ito}",
+       "meaning": {
+        "en": "little piece of paper",
+        "hu": "papírdarabka",
+        "de": "Zettelchen"
+       }
+      },
+      {
+       "person": {
+        "en": "pastel"
+       },
+       "form": "pastel{e ito}",
+       "meaning": {
+        "en": "little cake",
+        "hu": "kis sütemény",
+        "de": "Küchlein"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "c, g, z",
+     "rows": [
+      {
+       "person": {
+        "en": "poco"
+       },
+       "form": "po{s qu}{e ito}",
+       "meaning": {
+        "en": "a little bit",
+        "hu": "egy kicsi, egy kevés",
+        "de": "ein bisschen"
+       }
+      },
+      {
+       "person": {
+        "en": "boca"
+       },
+       "form": "bo{s qu}{e ita}",
+       "meaning": {
+        "en": "little mouth",
+        "hu": "szájacska",
+        "de": "Mündchen"
+       }
+      },
+      {
+       "person": {
+        "en": "cerca"
+       },
+       "form": "cer{s qu}{e ita}",
+       "meaning": {
+        "en": "nice and close",
+        "hu": "egészen közel",
+        "de": "schön nah"
+       }
+      },
+      {
+       "person": {
+        "en": "amigo"
+       },
+       "form": "ami{s gu}{e ito}",
+       "meaning": {
+        "en": "little friend",
+        "hu": "kis barát",
+        "de": "kleiner Freund"
+       }
+      },
+      {
+       "person": {
+        "en": "jugo"
+       },
+       "form": "ju{s gu}{e ito}",
+       "meaning": {
+        "en": "little juice",
+        "hu": "kis gyümölcslé",
+        "de": "Säftchen"
+       }
+      },
+      {
+       "person": {
+        "en": "taza"
+       },
+       "form": "ta{s c}{e ita}",
+       "meaning": {
+        "en": "little cup",
+        "hu": "csészécske",
+        "de": "Tässchen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "-n, -r, -é",
+     "rows": [
+      {
+       "person": {
+        "en": "café"
+       },
+       "form": "cafe{e cito}",
+       "meaning": {
+        "en": "a nice coffee",
+        "hu": "egy jó kis kávé",
+        "de": "ein feines Käffchen"
+       }
+      },
+      {
+       "person": {
+        "en": "camión"
+       },
+       "form": "camion{e cito}",
+       "meaning": {
+        "en": "little truck",
+        "hu": "kis teherautó",
+        "de": "kleiner Lastwagen"
+       }
+      },
+      {
+       "person": {
+        "en": "limón"
+       },
+       "form": "limon{e cito}",
+       "meaning": {
+        "en": "little lemon or lime",
+        "hu": "kis citrom vagy lime",
+        "de": "kleine Zitrone oder Limette"
+       }
+      },
+      {
+       "person": {
+        "en": "corazón"
+       },
+       "form": "corazon{e cito}",
+       "meaning": {
+        "en": "little heart, sweetheart",
+        "hu": "szívecske, drágám",
+        "de": "Herzchen, Schatz"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "one syllable",
+     "rows": [
+      {
+       "person": {
+        "en": "pan"
+       },
+       "form": "pan{e ecito}",
+       "meaning": {
+        "en": "little bread roll",
+        "hu": "kis zsemle",
+        "de": "Brötchen"
+       }
+      },
+      {
+       "person": {
+        "en": "sol"
+       },
+       "form": "sol{e ecito}",
+       "meaning": {
+        "en": "pleasant sunshine",
+        "hu": "kellemes napsütés",
+        "de": "angenehmer Sonnenschein"
+       }
+      },
+      {
+       "person": {
+        "en": "tren"
+       },
+       "form": "tren{e ecito}",
+       "meaning": {
+        "en": "little train",
+        "hu": "vonatocska",
+        "de": "kleiner Zug"
+       }
+      },
+      {
+       "person": {
+        "en": "flor"
+       },
+       "form": "flor{e ecita}",
+       "meaning": {
+        "en": "little flower",
+        "hu": "virágocska",
+        "de": "Blümchen"
+       }
+      },
+      {
+       "person": {
+        "en": "luz"
+       },
+       "form": "lu{s c}{e ecita}",
+       "meaning": {
+        "en": "little light",
+        "hu": "kis lámpa, kis fény",
+        "de": "Lämpchen"
+       }
+      },
+      {
+       "person": {
+        "en": "pez"
+       },
+       "form": "pe{s c}{e ecito}",
+       "meaning": {
+        "en": "little fish",
+        "hu": "halacska",
+        "de": "Fischchen"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "verbs": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "casa"
+     },
+     "tr": {
+      "en": "little house",
+      "hu": "házikó",
+      "de": "Häuschen"
+     },
+     "verb": "",
+     "accept": [
+      "casita"
+     ],
+     "form": "cas{e ita}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "mesa"
+     },
+     "tr": {
+      "en": "little table",
+      "hu": "kis asztal",
+      "de": "Tischchen"
+     },
+     "verb": "",
+     "accept": [
+      "mesita"
+     ],
+     "form": "mes{e ita}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "perro"
+     },
+     "tr": {
+      "en": "little dog",
+      "hu": "kiskutya",
+      "de": "Hündchen"
+     },
+     "verb": "",
+     "accept": [
+      "perrito"
+     ],
+     "form": "perr{e ito}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "gato"
+     },
+     "tr": {
+      "en": "little cat",
+      "hu": "kiscica",
+      "de": "Kätzchen"
+     },
+     "verb": "",
+     "accept": [
+      "gatito"
+     ],
+     "form": "gat{e ito}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "rato"
+     },
+     "tr": {
+      "en": "a little while",
+      "hu": "egy kis ideig",
+      "de": "Weilchen"
+     },
+     "verb": "",
+     "accept": [
+      "ratito"
+     ],
+     "form": "rat{e ito}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "abuela"
+     },
+     "tr": {
+      "en": "grandma",
+      "hu": "nagyi",
+      "de": "Oma"
+     },
+     "verb": "",
+     "accept": [
+      "abuelita"
+     ],
+     "form": "abuel{e ita}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "ahora"
+     },
+     "tr": {
+      "en": "right now, in a moment",
+      "hu": "éppen most, mindjárt",
+      "de": "gerade jetzt, gleich"
+     },
+     "verb": "",
+     "accept": [
+      "ahorita"
+     ],
+     "form": "ahor{e ita}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "papel"
+     },
+     "tr": {
+      "en": "little piece of paper",
+      "hu": "papírdarabka",
+      "de": "Zettelchen"
+     },
+     "verb": "",
+     "accept": [
+      "papelito"
+     ],
+     "form": "papel{e ito}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "pastel"
+     },
+     "tr": {
+      "en": "little cake",
+      "hu": "kis sütemény",
+      "de": "Küchlein"
+     },
+     "verb": "",
+     "accept": [
+      "pastelito"
+     ],
+     "form": "pastel{e ito}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "poco"
+     },
+     "tr": {
+      "en": "a little bit",
+      "hu": "egy kicsi, egy kevés",
+      "de": "ein bisschen"
+     },
+     "verb": "",
+     "accept": [
+      "poquito"
+     ],
+     "form": "po{s qu}{e ito}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "boca"
+     },
+     "tr": {
+      "en": "little mouth",
+      "hu": "szájacska",
+      "de": "Mündchen"
+     },
+     "verb": "",
+     "accept": [
+      "boquita"
+     ],
+     "form": "bo{s qu}{e ita}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "cerca"
+     },
+     "tr": {
+      "en": "nice and close",
+      "hu": "egészen közel",
+      "de": "schön nah"
+     },
+     "verb": "",
+     "accept": [
+      "cerquita"
+     ],
+     "form": "cer{s qu}{e ita}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "amigo"
+     },
+     "tr": {
+      "en": "little friend",
+      "hu": "kis barát",
+      "de": "kleiner Freund"
+     },
+     "verb": "",
+     "accept": [
+      "amiguito"
+     ],
+     "form": "ami{s gu}{e ito}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "jugo"
+     },
+     "tr": {
+      "en": "little juice",
+      "hu": "kis gyümölcslé",
+      "de": "Säftchen"
+     },
+     "verb": "",
+     "accept": [
+      "juguito"
+     ],
+     "form": "ju{s gu}{e ito}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "taza"
+     },
+     "tr": {
+      "en": "little cup",
+      "hu": "csészécske",
+      "de": "Tässchen"
+     },
+     "verb": "",
+     "accept": [
+      "tacita"
+     ],
+     "form": "ta{s c}{e ita}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "café"
+     },
+     "tr": {
+      "en": "a nice coffee",
+      "hu": "egy jó kis kávé",
+      "de": "ein feines Käffchen"
+     },
+     "verb": "",
+     "accept": [
+      "cafecito"
+     ],
+     "form": "cafe{e cito}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "camión"
+     },
+     "tr": {
+      "en": "little truck",
+      "hu": "kis teherautó",
+      "de": "kleiner Lastwagen"
+     },
+     "verb": "",
+     "accept": [
+      "camioncito"
+     ],
+     "form": "camion{e cito}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "limón"
+     },
+     "tr": {
+      "en": "little lemon or lime",
+      "hu": "kis citrom vagy lime",
+      "de": "kleine Zitrone oder Limette"
+     },
+     "verb": "",
+     "accept": [
+      "limoncito"
+     ],
+     "form": "limon{e cito}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "corazón"
+     },
+     "tr": {
+      "en": "little heart, sweetheart",
+      "hu": "szívecske, drágám",
+      "de": "Herzchen, Schatz"
+     },
+     "verb": "",
+     "accept": [
+      "corazoncito"
+     ],
+     "form": "corazon{e cito}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "pan"
+     },
+     "tr": {
+      "en": "little bread roll",
+      "hu": "kis zsemle",
+      "de": "Brötchen"
+     },
+     "verb": "",
+     "accept": [
+      "panecito"
+     ],
+     "form": "pan{e ecito}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "sol"
+     },
+     "tr": {
+      "en": "pleasant sunshine",
+      "hu": "kellemes napsütés",
+      "de": "angenehmer Sonnenschein"
+     },
+     "verb": "",
+     "accept": [
+      "solecito"
+     ],
+     "form": "sol{e ecito}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "tren"
+     },
+     "tr": {
+      "en": "little train",
+      "hu": "vonatocska",
+      "de": "kleiner Zug"
+     },
+     "verb": "",
+     "accept": [
+      "trenecito"
+     ],
+     "form": "tren{e ecito}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "flor"
+     },
+     "tr": {
+      "en": "little flower",
+      "hu": "virágocska",
+      "de": "Blümchen"
+     },
+     "verb": "",
+     "accept": [
+      "florecita"
+     ],
+     "form": "flor{e ecita}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "luz"
+     },
+     "tr": {
+      "en": "little light",
+      "hu": "kis lámpa, kis fény",
+      "de": "Lämpchen"
+     },
+     "verb": "",
+     "accept": [
+      "lucecita"
+     ],
+     "form": "lu{s c}{e ecita}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "pez"
+     },
+     "tr": {
+      "en": "little fish",
+      "hu": "halacska",
+      "de": "Fischchen"
+     },
+     "verb": "",
+     "accept": [
+      "pececito"
+     ],
+     "form": "pe{s c}{e ecito}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Why this ending?",
+    "hu": "Miért ez a végződés?",
+    "de": "Warum diese Endung?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Mi [abuelita] vive en Puebla.",
+     "tr": {
+      "en": "My grandma lives in Puebla.",
+      "hu": "A nagyim Pueblában lakik.",
+      "de": "Meine Oma wohnt in Puebla."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*abuela* ends in -a: drop it, add -ita.",
+      "hu": "Az *abuela* -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "*abuela* endet auf -a: weglassen, -ita anhängen."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Tengo un [perrito] muy tranquilo.",
+     "tr": {
+      "en": "I have a very calm little dog.",
+      "hu": "Van egy nagyon nyugodt kiskutyám.",
+      "de": "Ich habe ein sehr ruhiges Hündchen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*perro* ends in -o: drop it, add -ito.",
+      "hu": "A *perro* -o végű: hagyd el, tedd hozzá az -ito végződést.",
+      "de": "*perro* endet auf -o: weglassen, -ito anhängen."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "Pon el libro en la [mesita].",
+     "tr": {
+      "en": "Put the book on the little table.",
+      "hu": "Tedd a könyvet a kisasztalra.",
+      "de": "Leg das Buch auf das Tischchen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mesa* ends in -a: drop it, add -ita.",
+      "hu": "A *mesa* -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "*mesa* endet auf -a: weglassen, -ita anhängen."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "Quiero un [papelito] para escribir.",
+     "tr": {
+      "en": "I want a little piece of paper to write on.",
+      "hu": "Szeretnék egy papírdarabkát, amire írhatok.",
+      "de": "Ich möchte ein Zettelchen zum Schreiben."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*papel* ends in -l: just add -ito.",
+      "hu": "A *papel* -l végű: csak tedd hozzá az -ito végződést.",
+      "de": "*papel* endet auf -l: einfach -ito anhängen."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Tenemos una [casita] en el campo.",
+     "tr": {
+      "en": "We have a little house in the country.",
+      "hu": "Van egy kis házunk vidéken.",
+      "de": "Wir haben ein Häuschen auf dem Land."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*casa* ends in -a: drop it, add -ita.",
+      "hu": "A *casa* -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "*casa* endet auf -a: weglassen, -ita anhängen."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "¿Me das un [cafecito]?",
+     "tr": {
+      "en": "Can I have a little coffee?",
+      "hu": "Adnál egy kis kávét?",
+      "de": "Gibst du mir ein Käffchen?"
+     },
+     "cat": 1,
+     "why": {
+      "en": "*café* ends in -é: add -cito.",
+      "hu": "A *café* -é végű: tedd hozzá a -cito végződést.",
+      "de": "*café* endet auf -é: -cito anhängen."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Hay un [ratoncito] en la cocina.",
+     "tr": {
+      "en": "There is a little mouse in the kitchen.",
+      "hu": "Egy kisegér van a konyhában.",
+      "de": "In der Küche ist ein Mäuschen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*ratón* ends in -n: add -cito.",
+      "hu": "A *ratón* -n végű: tedd hozzá a -cito végződést.",
+      "de": "*ratón* endet auf -n: -cito anhängen."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Ven aquí, [corazoncito].",
+     "tr": {
+      "en": "Come here, sweetheart.",
+      "hu": "Gyere ide, szívecském.",
+      "de": "Komm her, Herzchen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*corazón* ends in -n: add -cito.",
+      "hu": "A *corazón* -n végű: tedd hozzá a -cito végződést.",
+      "de": "*corazón* endet auf -n: -cito anhängen."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Este [lugarcito] es muy bonito.",
+     "tr": {
+      "en": "This little place is very pretty.",
+      "hu": "Ez a kis hely nagyon szép.",
+      "de": "Dieses Plätzchen ist sehr hübsch."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*lugar* ends in -r: add -cito.",
+      "hu": "A *lugar* -r végű: tedd hozzá a -cito végződést.",
+      "de": "*lugar* endet auf -r: -cito anhängen."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "Dame un [panecito], por favor.",
+     "tr": {
+      "en": "Give me a little roll, please.",
+      "hu": "Adj egy kis zsemlét, kérlek.",
+      "de": "Gib mir bitte ein Brötchen."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*pan* has one syllable: add -ecito.",
+      "hu": "A *pan* egy szótagú: tedd hozzá az -ecito végződést.",
+      "de": "*pan* hat eine Silbe: -ecito anhängen."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "Compré una [florecita] para ti.",
+     "tr": {
+      "en": "I bought a little flower for you.",
+      "hu": "Vettem neked egy virágocskát.",
+      "de": "Ich habe dir ein Blümchen gekauft."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*flor* has one syllable: add -ecita.",
+      "hu": "A *flor* egy szótagú: tedd hozzá az -ecita végződést.",
+      "de": "*flor* hat eine Silbe: -ecita anhängen."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "Hoy hay [solecito].",
+     "tr": {
+      "en": "It is pleasantly sunny today.",
+      "hu": "Ma kellemesen süt a nap.",
+      "de": "Heute scheint angenehm die Sonne."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*sol* has one syllable: add -ecito.",
+      "hu": "A *sol* egy szótagú: tedd hozzá az -ecito végződést.",
+      "de": "*sol* hat eine Silbe: -ecito anhängen."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "Mi hijo juega con su [trenecito].",
+     "tr": {
+      "en": "My son plays with his little train.",
+      "hu": "A fiam a kisvonatával játszik.",
+      "de": "Mein Sohn spielt mit seinem Zügchen."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*tren* has one syllable: add -ecito.",
+      "hu": "A *tren* egy szótagú: tedd hozzá az -ecito végződést.",
+      "de": "*tren* hat eine Silbe: -ecito anhängen."
+     }
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "Ends in -o or -a: drop it, add -ito or -ita",
+      "hu": "-o vagy -a végű: hagyd el, tedd hozzá az -ito vagy -ita végződést",
+      "de": "Endet auf -o oder -a: weglassen, -ito oder -ita anhängen"
+     },
+     "cat": 0,
+     "example": "casa → casita"
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "Ends in -l: just add -ito",
+      "hu": "-l végű: csak tedd hozzá az -ito végződést",
+      "de": "Endet auf -l: einfach -ito anhängen"
+     },
+     "cat": 0,
+     "example": "papel → papelito"
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "Ends in -n, -r or -é: add -cito or -cita",
+      "hu": "-n, -r vagy -é végű: tedd hozzá a -cito vagy -cita végződést",
+      "de": "Endet auf -n, -r oder -é: -cito oder -cita anhängen"
+     },
+     "cat": 1,
+     "example": "café → cafecito"
+    },
+    {
+     "id": "pick-16",
+     "rule": {
+      "en": "One syllable: add -ecito or -ecita",
+      "hu": "Egy szótagú: tedd hozzá az -ecito vagy -ecita végződést",
+      "de": "Eine Silbe: -ecito oder -ecita anhängen"
+     },
+     "cat": 2,
+     "example": "pan → panecito"
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "I want a little cup.",
+      "hu": "Szeretnék egy kis csészét.",
+      "de": "Ich möchte ein Tässchen."
+     },
+     "sentence": "Quiero una ___.",
+     "options": [
+      "tacita",
+      "tazita",
+      "tacito",
+      "tazacita"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "taza ends in -a, and z becomes c.",
+      "hu": "A taza -a végű, és a z c lesz.",
+      "de": "taza endet auf -a, und z wird zu c."
+     },
+     "wrong": [
+      {
+       "en": "The z becomes c before i.",
+       "hu": "A z i előtt c lesz.",
+       "de": "Das z wird vor i zu c."
+      },
+      {
+       "en": "Taza is feminine: -ita.",
+       "hu": "A taza nőnemű: -ita.",
+       "de": "Taza ist weiblich: -ita."
+      },
+      {
+       "en": "Drop the a before the ending.",
+       "hu": "A végződés előtt hagyd el az a-t.",
+       "de": "Lass das a vor der Endung weg."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "I want a little bit of sugar.",
+      "hu": "Szeretnék egy kis cukrot.",
+      "de": "Ich möchte ein ganz klein wenig Zucker."
+     },
+     "sentence": "Quiero un ___ de azúcar.",
+     "options": [
+      "poquito",
+      "pocito",
+      "poquita",
+      "poquecito"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "poco ends in -o, and c becomes qu.",
+      "hu": "A poco -o végű, és a c qu lesz.",
+      "de": "poco endet auf -o, und c wird zu qu."
+     },
+     "wrong": [
+      {
+       "en": "The c becomes qu to keep the sound.",
+       "hu": "A c qu lesz, hogy a hang megmaradjon.",
+       "de": "Das c wird zu qu, damit der Laut bleibt."
+      },
+      {
+       "en": "Poco is masculine here: -ito.",
+       "hu": "A poco itt hímnemű: -ito.",
+       "de": "Poco ist hier männlich: -ito."
+      },
+      {
+       "en": "-ecito is only for one syllable.",
+       "hu": "Az -ecito csak egy szótagú szóhoz való.",
+       "de": "-ecito gibt es nur bei einsilbigen Wörtern."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "My little brother plays here.",
+      "hu": "A kisöcsém itt játszik.",
+      "de": "Mein kleiner Bruder spielt hier."
+     },
+     "sentence": "Mi ___ juega aquí.",
+     "options": [
+      "hermanito",
+      "hermanocito",
+      "hermanecito",
+      "hermanita"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hermano ends in -o: drop it, add -ito.",
+      "hu": "A hermano -o végű: hagyd el, tedd hozzá az -ito végződést.",
+      "de": "hermano endet auf -o: weglassen, -ito anhängen."
+     },
+     "wrong": [
+      {
+       "en": "Drop the o before the ending.",
+       "hu": "A végződés előtt hagyd el az o-t.",
+       "de": "Lass das o vor der Endung weg."
+      },
+      {
+       "en": "-ecito is only for one syllable.",
+       "hu": "Az -ecito csak egy szótagú szóhoz való.",
+       "de": "-ecito gibt es nur bei einsilbigen Wörtern."
+      },
+      {
+       "en": "That is little sister.",
+       "hu": "Ez a kishúg.",
+       "de": "Das ist die kleine Schwester."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "I have a little bottle.",
+      "hu": "Van egy kis üvegem.",
+      "de": "Ich habe ein Fläschchen."
+     },
+     "sentence": "Tengo una ___.",
+     "options": [
+      "botellita",
+      "botellacita",
+      "botellito",
+      "botelleita"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "botella ends in -a: drop it, add -ita.",
+      "hu": "A botella -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "botella endet auf -a: weglassen, -ita anhängen."
+     },
+     "wrong": [
+      {
+       "en": "Drop the a before the ending.",
+       "hu": "A végződés előtt hagyd el az a-t.",
+       "de": "Lass das a vor der Endung weg."
+      },
+      {
+       "en": "Botella is feminine: -ita.",
+       "hu": "A botella nőnemű: -ita.",
+       "de": "Botella ist weiblich: -ita."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "There is a little place here.",
+      "hu": "Van itt egy kis hely.",
+      "de": "Hier gibt es ein Plätzchen."
+     },
+     "sentence": "Hay un ___ aquí.",
+     "options": [
+      "lugarcito",
+      "lugarito",
+      "lugarecito",
+      "lugarcita"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "lugar ends in -r: add -cito.",
+      "hu": "A lugar -r végű: tedd hozzá a -cito végződést.",
+      "de": "lugar endet auf -r: -cito anhängen."
+     },
+     "wrong": [
+      {
+       "en": "After -r add -cito.",
+       "hu": "Az -r után -cito jön.",
+       "de": "Nach -r kommt -cito."
+      },
+      {
+       "en": "-ecito is only for one syllable.",
+       "hu": "Az -ecito csak egy szótagú szóhoz való.",
+       "de": "-ecito gibt es nur bei einsilbigen Wörtern."
+      },
+      {
+       "en": "Lugar is masculine: -cito.",
+       "hu": "A lugar hímnemű: -cito.",
+       "de": "Lugar ist männlich: -cito."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "We have a little garden.",
+      "hu": "Van egy kis kertünk.",
+      "de": "Wir haben ein Gärtchen."
+     },
+     "sentence": "Tenemos un ___.",
+     "options": [
+      "jardincito",
+      "jardinito",
+      "jardinecito",
+      "jardincita"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "jardín ends in -n: add -cito.",
+      "hu": "A jardín -n végű: tedd hozzá a -cito végződést.",
+      "de": "jardín endet auf -n: -cito anhängen."
+     },
+     "wrong": [
+      {
+       "en": "After -n add -cito.",
+       "hu": "Az -n után -cito jön.",
+       "de": "Nach -n kommt -cito."
+      },
+      {
+       "en": "-ecito is only for one syllable.",
+       "hu": "Az -ecito csak egy szótagú szóhoz való.",
+       "de": "-ecito gibt es nur bei einsilbigen Wörtern."
+      },
+      {
+       "en": "Jardín is masculine: -cito.",
+       "hu": "A jardín hímnemű: -cito.",
+       "de": "Jardín ist männlich: -cito."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "I want a little melon.",
+      "hu": "Szeretnék egy kis dinnyét.",
+      "de": "Ich möchte eine kleine Melone."
+     },
+     "sentence": "Quiero un ___.",
+     "options": [
+      "meloncito",
+      "melonito",
+      "melonecito",
+      "meloncita"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "melón ends in -n: add -cito.",
+      "hu": "A melón -n végű: tedd hozzá a -cito végződést.",
+      "de": "melón endet auf -n: -cito anhängen."
+     },
+     "wrong": [
+      {
+       "en": "After -n add -cito.",
+       "hu": "Az -n után -cito jön.",
+       "de": "Nach -n kommt -cito."
+      },
+      {
+       "en": "-ecito is only for one syllable.",
+       "hu": "Az -ecito csak egy szótagú szóhoz való.",
+       "de": "-ecito gibt es nur bei einsilbigen Wörtern."
+      },
+      {
+       "en": "Melón is masculine: -cito.",
+       "hu": "A melón hímnemű: -cito.",
+       "de": "Melón ist männlich: -cito."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "I see a little lion.",
+      "hu": "Látok egy kis oroszlánt.",
+      "de": "Ich sehe einen kleinen Löwen."
+     },
+     "sentence": "Veo un ___.",
+     "options": [
+      "leoncito",
+      "leonito",
+      "leonecito",
+      "leoncita"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "león ends in -n: add -cito.",
+      "hu": "A león -n végű: tedd hozzá a -cito végződést.",
+      "de": "león endet auf -n: -cito anhängen."
+     },
+     "wrong": [
+      {
+       "en": "After -n add -cito.",
+       "hu": "Az -n után -cito jön.",
+       "de": "Nach -n kommt -cito."
+      },
+      {
+       "en": "-ecito is only for one syllable.",
+       "hu": "Az -ecito csak egy szótagú szóhoz való.",
+       "de": "-ecito gibt es nur bei einsilbigen Wörtern."
+      },
+      {
+       "en": "León is masculine here: -cito.",
+       "hu": "A león itt hímnemű: -cito.",
+       "de": "León ist hier männlich: -cito."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "I want a little walnut.",
+      "hu": "Szeretnék egy kis diót.",
+      "de": "Ich möchte eine kleine Walnuss."
+     },
+     "sentence": "Quiero una ___.",
+     "options": [
+      "nuececita",
+      "nuezecita",
+      "nuecita",
+      "nuececito"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "nuez has one syllable: -ecita, z becomes c.",
+      "hu": "A nuez egy szótagú: -ecita, a z c lesz.",
+      "de": "nuez hat eine Silbe: -ecita, z wird zu c."
+     },
+     "wrong": [
+      {
+       "en": "The z becomes c before e.",
+       "hu": "A z e előtt c lesz.",
+       "de": "Das z wird vor e zu c."
+      },
+      {
+       "en": "One syllable takes -ecita.",
+       "hu": "Az egy szótagú szó -ecita végződést kap.",
+       "de": "Eine Silbe bekommt -ecita."
+      },
+      {
+       "en": "Nuez is feminine: -ecita.",
+       "hu": "A nuez nőnemű: -ecita.",
+       "de": "Nuez ist weiblich: -ecita."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "I have a little light in my room.",
+      "hu": "Van egy kis fény a szobámban.",
+      "de": "Ich habe ein kleines Licht in meinem Zimmer."
+     },
+     "sentence": "Tengo una ___ en mi cuarto.",
+     "options": [
+      "lucecita",
+      "luzecita",
+      "luceito",
+      "lucecito"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "luz has one syllable: -ecita, z becomes c.",
+      "hu": "A luz egy szótagú: -ecita, a z c lesz.",
+      "de": "luz hat eine Silbe: -ecita, z wird zu c."
+     },
+     "wrong": [
+      {
+       "en": "The z becomes c before e.",
+       "hu": "A z e előtt c lesz.",
+       "de": "Das z wird vor e zu c."
+      },
+      {
+       "en": "That ending does not exist.",
+       "hu": "Ilyen végződés nincs.",
+       "de": "Diese Endung gibt es nicht."
+      },
+      {
+       "en": "Luz is feminine: -ecita.",
+       "hu": "A luz nőnemű: -ecita.",
+       "de": "Luz ist weiblich: -ecita."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "She has a sweet little voice.",
+      "hu": "Édes kis hangja van.",
+      "de": "Sie hat ein süßes Stimmchen."
+     },
+     "sentence": "Ella tiene una ___ dulce.",
+     "options": [
+      "vocecita",
+      "vozecita",
+      "vozcita",
+      "vocecito"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "voz has one syllable: -ecita, z becomes c.",
+      "hu": "A voz egy szótagú: -ecita, a z c lesz.",
+      "de": "voz hat eine Silbe: -ecita, z wird zu c."
+     },
+     "wrong": [
+      {
+       "en": "The z becomes c before e.",
+       "hu": "A z e előtt c lesz.",
+       "de": "Das z wird vor e zu c."
+      },
+      {
+       "en": "One syllable takes -ecita.",
+       "hu": "Az egy szótagú szó -ecita végződést kap.",
+       "de": "Eine Silbe bekommt -ecita."
+      },
+      {
+       "en": "Voz is feminine: -ecita.",
+       "hu": "A voz nőnemű: -ecita.",
+       "de": "Voz ist weiblich: -ecita."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "There is a little fish in the water.",
+      "hu": "Egy kis hal van a vízben.",
+      "de": "Im Wasser ist ein Fischchen."
+     },
+     "sentence": "Hay un ___ en el agua.",
+     "options": [
+      "pececito",
+      "pezecito",
+      "pezcito",
+      "pececita"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "pez has one syllable: -ecito, z becomes c.",
+      "hu": "A pez egy szótagú: -ecito, a z c lesz.",
+      "de": "pez hat eine Silbe: -ecito, z wird zu c."
+     },
+     "wrong": [
+      {
+       "en": "The z becomes c before e.",
+       "hu": "A z e előtt c lesz.",
+       "de": "Das z wird vor e zu c."
+      },
+      {
+       "en": "One syllable takes -ecito.",
+       "hu": "Az egy szótagú szó -ecito végződést kap.",
+       "de": "Eine Silbe bekommt -ecito."
+      },
+      {
+       "en": "Pez is masculine: -ecito.",
+       "hu": "A pez hímnemű: -ecito.",
+       "de": "Pez ist männlich: -ecito."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Mi abuelita me llama todos los días.",
+     "target": "abuelita",
+     "tr": {
+      "en": "My grandma calls me every day.",
+      "hu": "A nagyim minden nap felhív.",
+      "de": "Meine Oma ruft mich jeden Tag an."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "small size or age: the thing really is small",
+        "hu": "kis méret vagy kis kor: a dolog tényleg kicsi",
+        "de": "kleine Größe oder junges Alter: die Sache ist wirklich klein"
+       },
+       "wrong": {
+        "en": "This is not about size: a grandmother is not smaller, the -ita expresses affection.",
+        "hu": "Ez nem a méretről szól: a nagymama nem kisebb, az -ita szeretetet fejez ki.",
+        "de": "Hier geht es nicht um die Größe: Die Oma ist nicht kleiner, die Endung -ita drückt Zuneigung aus."
+       }
+      },
+      {
+       "text": {
+        "en": "a polite, softening tone in a request: size does not matter",
+        "hu": "udvarias, lágyító hangnem kérésben: a méret nem számít",
+        "de": "ein höflicher, weicher Ton bei einer Bitte: die Größe spielt keine Rolle"
+       },
+       "wrong": {
+        "en": "There is no request to soften: the sentence says she calls, and the word carries affection for the grandmother.",
+        "hu": "Itt nincs lágyítandó kérés: a mondat azt mondja, hogy felhív, és a szó a nagymama iránti szeretetet hordozza.",
+        "de": "Es gibt keine Bitte, die man abschwächen müsste: Der Satz sagt, dass sie anruft, und das Wort trägt Zuneigung zur Oma."
+       }
+      },
+      {
+       "text": {
+        "en": "affection toward someone",
+        "hu": "szeretet valaki iránt",
+        "de": "Zuneigung zu jemandem"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-1",
+     "sentence": "¿Me da un cafecito, por favor?",
+     "target": "cafecito",
+     "tr": {
+      "en": "Could I have a coffee, please?",
+      "hu": "Kaphatnék egy kávét, kérem?",
+      "de": "Könnte ich bitte einen Kaffee haben?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "affection toward someone",
+        "hu": "szeretet valaki iránt",
+        "de": "Zuneigung zu jemandem"
+       },
+       "wrong": {
+        "en": "There is no affection for anyone here: this is a request (me da, por favor), and -cito makes the tone friendly.",
+        "hu": "Itt nincs szeretet senki iránt: ez egy kérés (me da, por favor), és a -cito barátságossá teszi a hangot.",
+        "de": "Hier geht es nicht um Zuneigung zu jemandem: Es ist eine Bitte (me da, por favor), und -cito macht den Ton freundlich."
+       }
+      },
+      {
+       "text": {
+        "en": "small size or age: the thing really is small",
+        "hu": "kis méret vagy kis kor: a dolog tényleg kicsi",
+        "de": "kleine Größe oder junges Alter: die Sache ist wirklich klein"
+       },
+       "wrong": {
+        "en": "In this sentence the size of the cup is not the point: -cito makes the request softer and more polite.",
+        "hu": "Ebben a mondatban nem a csésze mérete a lényeg: a -cito lágyabbá és udvariasabbá teszi a kérést.",
+        "de": "In diesem Satz geht es nicht um die Größe der Tasse: -cito macht die Bitte weicher und höflicher."
+       }
+      },
+      {
+       "text": {
+        "en": "a polite, softening tone in a request: size does not matter",
+        "hu": "udvarias, lágyító hangnem kérésben: a méret nem számít",
+        "de": "ein höflicher, weicher Ton bei einer Bitte: die Größe spielt keine Rolle"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-2",
+     "sentence": "Vivimos en una casita: solo tiene un cuarto.",
+     "target": "casita",
+     "tr": {
+      "en": "We live in a little house: it has only one room.",
+      "hu": "Egy kis házban lakunk: csak egy szobája van.",
+      "de": "Wir wohnen in einem Häuschen: Es hat nur ein Zimmer."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a polite, softening tone in a request: size does not matter",
+        "hu": "udvarias, lágyító hangnem kérésben: a méret nem számít",
+        "de": "ein höflicher, weicher Ton bei einer Bitte: die Größe spielt keine Rolle"
+       },
+       "wrong": {
+        "en": "You are not asking for anything that needs softening: the sentence describes the home, and its second half (solo tiene un cuarto) gives the small size.",
+        "hu": "Nem kérsz semmit, amit lágyítani kellene: a mondat az otthont írja le, és a második fele (solo tiene un cuarto) adja meg a kis méretet.",
+        "de": "Du bittest um nichts, was man abschwächen müsste: Der Satz beschreibt die Wohnung, und seine zweite Hälfte (solo tiene un cuarto) nennt die kleine Größe."
+       }
+      },
+      {
+       "text": {
+        "en": "small size or age: the thing really is small",
+        "hu": "kis méret vagy kis kor: a dolog tényleg kicsi",
+        "de": "kleine Größe oder junges Alter: die Sache ist wirklich klein"
+       }
+      },
+      {
+       "text": {
+        "en": "affection toward someone",
+        "hu": "szeretet valaki iránt",
+        "de": "Zuneigung zu jemandem"
+       },
+       "wrong": {
+        "en": "In this sentence the second half (solo tiene un cuarto) gives the size, not affection.",
+        "hu": "Ebben a mondatban a második fele (solo tiene un cuarto) a méretet adja meg, nem a szeretetet.",
+        "de": "In diesem Satz nennt die zweite Hälfte (solo tiene un cuarto) die Größe, nicht Zuneigung."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-3",
+     "sentence": "Ahorita llegó mi hermano.",
+     "target": "Ahorita",
+     "tr": {
+      "en": "My brother just arrived.",
+      "hu": "A fivérem épp most érkezett meg.",
+      "de": "Mein Bruder ist gerade angekommen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "ahorita + a verb in progress: right now",
+        "hu": "ahorita + folyamatban lévő ige: éppen most",
+        "de": "ahorita + ein laufendes Verb: gerade jetzt"
+       },
+       "wrong": {
+        "en": "Right now goes with a verb in progress (Ahorita estoy comiendo). Here llegó is past tense: your brother has already arrived.",
+        "hu": "Az éppen most folyamatban lévő igével jár (Ahorita estoy comiendo). Itt a llegó múlt idő: a fivéred már megérkezett.",
+        "de": "Gerade jetzt steht mit einem laufenden Verb (Ahorita estoy comiendo). Hier ist llegó Vergangenheit: Dein Bruder ist schon angekommen."
+       }
+      },
+      {
+       "text": {
+        "en": "ahorita + past tense: a moment ago",
+        "hu": "ahorita + múlt idő: az előbb",
+        "de": "ahorita + Vergangenheit: soeben"
+       }
+      },
+      {
+       "text": {
+        "en": "ahorita + a verb pointing to the future: in a moment",
+        "hu": "ahorita + jövőre utaló ige: mindjárt",
+        "de": "ahorita + ein Verb mit Zukunftsbezug: gleich"
+       },
+       "wrong": {
+        "en": "In a moment goes with a verb pointing to the future (Ahorita voy). Llegó is past tense: it has already happened.",
+        "hu": "A mindjárt jövőre utaló igével jár (Ahorita voy). A llegó múlt idő: már megtörtént.",
+        "de": "Gleich steht mit einem Verb mit Zukunftsbezug (Ahorita voy). Llegó ist Vergangenheit: Es ist schon passiert."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "Ahorita no puedo hablar, estoy manejando.",
+     "target": "Ahorita",
+     "tr": {
+      "en": "I cannot talk right now, I am driving.",
+      "hu": "Most nem tudok beszélni, vezetek.",
+      "de": "Ich kann gerade nicht sprechen, ich fahre."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "ahorita + a verb pointing to the future: in a moment",
+        "hu": "ahorita + jövőre utaló ige: mindjárt",
+        "de": "ahorita + ein Verb mit Zukunftsbezug: gleich"
+       },
+       "wrong": {
+        "en": "The sentence does not say you can talk later: estoy manejando is happening now, so ahorita here means right now.",
+        "hu": "A mondat nem azt mondja, hogy később tudsz beszélni: az estoy manejando most történik, ezért az ahorita itt éppen most-ot jelent.",
+        "de": "Der Satz sagt nicht, dass du später sprechen kannst: estoy manejando läuft gerade, deshalb heißt ahorita hier gerade jetzt."
+       }
+      },
+      {
+       "text": {
+        "en": "ahorita + a verb in progress: right now",
+        "hu": "ahorita + folyamatban lévő ige: éppen most",
+        "de": "ahorita + ein laufendes Verb: gerade jetzt"
+       }
+      },
+      {
+       "text": {
+        "en": "ahorita + past tense: a moment ago",
+        "hu": "ahorita + múlt idő: az előbb",
+        "de": "ahorita + Vergangenheit: soeben"
+       },
+       "wrong": {
+        "en": "A moment ago goes with a past-tense verb (Ahorita llegó mi hermano). Here no puedo and estoy manejando are present tense.",
+        "hu": "Az előbb múlt idejű igével jár (Ahorita llegó mi hermano). Itt a no puedo és az estoy manejando jelen idő.",
+        "de": "Soeben steht mit einem Verb in der Vergangenheit (Ahorita llegó mi hermano). Hier stehen no puedo und estoy manejando im Präsens."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Mi hijo juega con un camioncito.",
+     "target": "camioncito",
+     "tr": {
+      "en": "My son plays with a little truck.",
+      "hu": "A fiam egy kis teherautóval játszik.",
+      "de": "Mein Sohn spielt mit einem kleinen Lastwagen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "one-syllable word + -ecito: pan → panecito",
+        "hu": "egyszótagú szó + -ecito: pan → panecito",
+        "de": "einsilbiges Wort + -ecito: pan → panecito"
+       },
+       "wrong": {
+        "en": "-ecito comes with one-syllable words like pan or sol. Camión has two syllables and ends in -n, so -cito comes.",
+        "hu": "Az -ecito az egyszótagú szavakkal áll, mint a pan vagy a sol. A camión kétszótagú és -n végű, ezért -cito jön.",
+        "de": "-ecito kommt bei einsilbigen Wörtern wie pan oder sol. Camión hat zwei Silben und endet auf -n, deshalb kommt -cito."
+       }
+      },
+      {
+       "text": {
+        "en": "a word ending in -n takes -cito after the whole word",
+        "hu": "az -n végű szóhoz a teljes szó után járul a -cito",
+        "de": "ein Wort auf -n bekommt -cito nach dem ganzen Wort"
+       }
+      },
+      {
+       "text": {
+        "en": "-o / -a drops + -ito / -ita: casa → casita",
+        "hu": "az -o / -a kiesik + -ito / -ita: casa → casita",
+        "de": "-o / -a fällt weg + -ito / -ita: casa → casita"
+       },
+       "wrong": {
+        "en": "Dropping -o / -a is for words ending in -o and -a (casa → casita). Camión ends in -n, and there -cito comes.",
+        "hu": "Az -o / -a elhagyása az -o és -a végű szavaké (casa → casita). A camión -n végű, ott -cito jön.",
+        "de": "Das Wegfallen von -o / -a gilt für Wörter auf -o und -a (casa → casita). Camión endet auf -n, und dort kommt -cito."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-6",
+     "sentence": "Quiero una tacita de té.",
+     "target": "tacita",
+     "tr": {
+      "en": "I would like a little cup of tea.",
+      "hu": "Kérnék egy kis csésze teát.",
+      "de": "Ich möchte ein Tässchen Tee."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "spelling change c → qu",
+        "hu": "helyesírási változás: c → qu",
+        "de": "Schreibwechsel c → qu"
+       },
+       "wrong": {
+        "en": "The change c → qu is for words with a c (boca → boquita). Taza has a z, not a c.",
+        "hu": "A c → qu változás a c-t tartalmazó szavaké (boca → boquita). A taza-ban z van, nem c.",
+        "de": "Der Wechsel c → qu gilt für Wörter mit c (boca → boquita). Taza hat ein z, kein c."
+       }
+      },
+      {
+       "text": {
+        "en": "spelling change z → c",
+        "hu": "helyesírási változás: z → c",
+        "de": "Schreibwechsel z → c"
+       }
+      },
+      {
+       "text": {
+        "en": "spelling change g → gu",
+        "hu": "helyesírási változás: g → gu",
+        "de": "Schreibwechsel g → gu"
+       },
+       "wrong": {
+        "en": "The change g → gu is for words with a g (amigo → amiguito). Taza has no g, it has a z.",
+        "hu": "A g → gu változás a g-t tartalmazó szavaké (amigo → amiguito). A taza-ban nincs g, hanem z van.",
+        "de": "Der Wechsel g → gu gilt für Wörter mit g (amigo → amiguito). Taza hat kein g, sondern ein z."
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "Give me a little book",
+      "hu": "Adj egy kis könyvet",
+      "de": "Gib mir ein Büchlein"
+     },
+     "accept": [
+      [
+       "dame",
+       "un",
+       "librito"
+      ]
+     ],
+     "extra": [
+      "libreito",
+      "librocito",
+      "librita"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "My little daughter sleeps",
+      "hu": "A kislányom alszik",
+      "de": "Meine kleine Tochter schläft"
+     },
+     "accept": [
+      [
+       "mi",
+       "hijita",
+       "duerme"
+      ],
+      [
+       "duerme",
+       "mi",
+       "hijita"
+      ]
+     ],
+     "extra": [
+      "hijacita",
+      "hijito",
+      "hijaita"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "I buy a little bag",
+      "hu": "Veszek egy kis táskát",
+      "de": "Ich kaufe ein Täschchen"
+     },
+     "accept": [
+      [
+       "compro",
+       "una",
+       "bolsita"
+      ]
+     ],
+     "extra": [
+      "bolsacita",
+      "bolsito",
+      "bolsaita"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "There is a little window",
+      "hu": "Van egy kis ablak",
+      "de": "Es gibt ein kleines Fenster"
+     },
+     "accept": [
+      [
+       "hay",
+       "una",
+       "ventanita"
+      ]
+     ],
+     "extra": [
+      "ventanacita",
+      "ventanito",
+      "ventanaita"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "I want a little soap",
+      "hu": "Szeretnék egy kis szappant",
+      "de": "Ich möchte ein kleines Stück Seife"
+     },
+     "accept": [
+      [
+       "quiero",
+       "un",
+       "jaboncito"
+      ]
+     ],
+     "extra": [
+      "jabonito",
+      "jabonecito",
+      "jaboncita"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Come here sweetheart",
+      "hu": "Gyere ide, szívecském",
+      "de": "Komm her, Herzchen"
+     },
+     "accept": [
+      [
+       "ven",
+       "aquí",
+       "corazoncito"
+      ],
+      [
+       "corazoncito",
+       "ven",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "corazonito",
+      "corazoncita",
+      "corazonecito"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "I have a little glass",
+      "hu": "Van egy kis poharam",
+      "de": "Ich habe ein Gläschen"
+     },
+     "accept": [
+      [
+       "tengo",
+       "un",
+       "vasito"
+      ]
+     ],
+     "extra": [
+      "vasocito",
+      "vasecito",
+      "vasita"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I have a little fish",
+      "hu": "Van egy kis halam",
+      "de": "Ich habe ein Fischchen"
+     },
+     "accept": [
+      [
+       "tengo",
+       "un",
+       "pececito"
+      ]
+     ],
+     "extra": [
+      "pezecito",
+      "pececita",
+      "pezcito"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "It is a little balcony",
+      "hu": "Ez egy kis erkély",
+      "de": "Das ist ein kleiner Balkon"
+     },
+     "accept": [
+      [
+       "es",
+       "un",
+       "balconcito"
+      ]
+     ],
+     "extra": [
+      "balconito",
+      "balconcita",
+      "balconecito"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Give me a little spoon",
+      "hu": "Adj egy kis kanalat",
+      "de": "Gib mir ein Löffelchen"
+     },
+     "accept": [
+      [
+       "dame",
+       "una",
+       "cucharita"
+      ]
+     ],
+     "extra": [
+      "cucharacita",
+      "cucharito",
+      "cucharaita"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "I see a little flower",
+      "hu": "Látok egy kis virágot",
+      "de": "Ich sehe ein Blümchen"
+     },
+     "accept": [
+      [
+       "veo",
+       "una",
+       "florecita"
+      ]
+     ],
+     "extra": [
+      "florcita",
+      "florecito",
+      "florezita"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have a little cat.",
+      "hu": "Van egy kiscicám.",
+      "de": "Ich habe ein Kätzchen."
+     },
+     "model": "Tengo un *gatito*.",
+     "accept": [
+      "Tengo un gatito.",
+      "tengo un gatito",
+      "tengo un gatico",
+      "yo tengo un gatito",
+      "yo tengo un gatico",
+      "tengo una gatita",
+      "tengo una gatica",
+      "yo tengo una gatita",
+      "yo tengo una gatica"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "gato ends in -o: add -ito. {:es}{:la} *gatito*, also *gatico* in parts of {:co}.",
+      "hu": "A gato -o végű: tedd hozzá az -ito végződést. {:es}{:la} *gatito*, Kolumbia egyes részein *gatico* is {:co}.",
+      "de": "Gato endet auf -o: -ito anhängen. {:es}{:la} *gatito*, auch *gatico* in Teilen von {:co}."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have a little corner.",
+      "hu": "Van egy kis zugom.",
+      "de": "Ich habe ein Eckchen."
+     },
+     "model": "Tengo un *rinconcito*.",
+     "accept": [
+      "Tengo un rinconcito.",
+      "tengo un rinconcito",
+      "yo tengo un rinconcito"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "rincón ends in -n: add -cito.",
+      "hu": "A rincón -n végű: tedd hozzá a -cito végződést.",
+      "de": "rincón endet auf -n: -cito anhängen."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My grandpa is here.",
+      "hu": "A nagypapám itt van.",
+      "de": "Mein Opa ist hier."
+     },
+     "model": "Mi *abuelito* está aquí.",
+     "accept": [
+      "Mi abuelito está aquí.",
+      "mi abuelito está aquí",
+      "mi abuelito está acá"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "abuelo ends in -o: drop it, add -ito.",
+      "hu": "Az abuelo -o végű: hagyd el, tedd hozzá az -ito végződést.",
+      "de": "abuelo endet auf -o: weglassen, -ito anhängen."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We have a little chair.",
+      "hu": "Van egy kis székünk.",
+      "de": "Wir haben ein Stühlchen."
+     },
+     "model": "Tenemos una *sillita*.",
+     "accept": [
+      "Tenemos una sillita.",
+      "tenemos una sillita",
+      "nosotros/nosotras tenemos una sillita"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "silla ends in -a: drop it, add -ita.",
+      "hu": "A silla -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "silla endet auf -a: weglassen, -ita anhängen."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I live nearby.",
+      "hu": "Egészen közel lakom.",
+      "de": "Ich wohne ganz in der Nähe."
+     },
+     "model": "Vivo *cerquita*.",
+     "accept": [
+      "Vivo cerquita.",
+      "vivo cerquita",
+      "yo vivo cerquita"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "cerca ends in -a, and c becomes qu.",
+      "hu": "A cerca -a végű, és a c qu lesz.",
+      "de": "cerca endet auf -a, und c wird zu qu."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He gives me a little flower.",
+      "hu": "Ad nekem egy virágocskát.",
+      "de": "Er schenkt mir ein Blümchen."
+     },
+     "model": "Él me da una *florecita*.",
+     "accept": [
+      "Él me da una florecita.",
+      "me da una florecita",
+      "él me da una florecita"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "flor has one syllable: add -ecita.",
+      "hu": "A flor egy szótagú: tedd hozzá az -ecita végződést.",
+      "de": "flor hat eine Silbe: -ecita anhängen."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I buy a little roll.",
+      "hu": "Veszek egy kis zsemlét.",
+      "de": "Ich kaufe ein Brötchen."
+     },
+     "model": "Compro un *panecito*.",
+     "accept": [
+      "Compro un panecito.",
+      "compro un panecito",
+      "compro un pancito",
+      "yo compro un panecito",
+      "yo compro un pancito"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "pan has one syllable: -ecito. Also *pancito*: {:la}.",
+      "hu": "A pan egy szótagú: -ecito. Van *pancito* is: {:la}.",
+      "de": "Pan hat eine Silbe: -ecito. Auch *pancito*: {:la}."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He has a little train.",
+      "hu": "Van egy kisvonata.",
+      "de": "Er hat ein Zügchen."
+     },
+     "model": "Él tiene un *trenecito*.",
+     "accept": [
+      "Él tiene un trenecito.",
+      "tiene un trenecito",
+      "tiene un trencito",
+      "él tiene un trenecito",
+      "él tiene un trencito"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "tren has one syllable: -ecito. Also *trencito*: {:la}.",
+      "hu": "A tren egy szótagú: -ecito. Van *trencito* is: {:la}.",
+      "de": "Tren hat eine Silbe: -ecito. Auch *trencito*: {:la}."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have a little airplane.",
+      "hu": "Van egy kis repülőm.",
+      "de": "Ich habe ein kleines Flugzeug."
+     },
+     "model": "Tengo un *avioncito*.",
+     "accept": [
+      "Tengo un avioncito.",
+      "tengo un avioncito",
+      "yo tengo un avioncito"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "avión ends in -n: add -cito.",
+      "hu": "Az avión -n végű: tedd hozzá a -cito végződést.",
+      "de": "avión endet auf -n: -cito anhängen."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I hear a little voice.",
+      "hu": "Egy kis hangot hallok.",
+      "de": "Ich höre ein Stimmchen."
+     },
+     "model": "Oigo una *vocecita*.",
+     "accept": [
+      "Oigo una vocecita.",
+      "oigo una vocecita",
+      "yo oigo una vocecita"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "voz has one syllable: add -ecita.",
+      "hu": "A voz egy szótagú: tedd hozzá az -ecita végződést.",
+      "de": "voz hat eine Silbe: -ecita anhängen."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I want a little coat.",
+      "hu": "Szeretnék egy kis kabátot.",
+      "de": "Ich möchte ein Mäntelchen."
+     },
+     "model": "Quiero un *abriguito*.",
+     "accept": [
+      "Quiero un abriguito.",
+      "quiero un abriguito",
+      "yo quiero un abriguito"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "abrigo ends in -o, and g becomes gu.",
+      "hu": "Az abrigo -o végű, és a g gu lesz.",
+      "de": "abrigo endet auf -o, und g wird zu gu."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I want a little cap.",
+      "hu": "Szeretnék egy kis sapkát.",
+      "de": "Ich möchte ein Mützchen."
+     },
+     "model": "Quiero un *gorrito*.",
+     "accept": [
+      "Quiero un gorrito.",
+      "quiero un gorrito",
+      "yo quiero un gorrito"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "gorro ends in -o: drop it, add -ito.",
+      "hu": "A gorro -o végű: hagyd el, tedd hozzá az -ito végződést.",
+      "de": "gorro endet auf -o: weglassen, -ito anhängen."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We live in a little house.",
+      "hu": "Egy kis házban lakunk.",
+      "de": "Wir wohnen in einem Häuschen."
+     },
+     "model": "Vivimos en una *casita*.",
+     "accept": [
+      "Vivimos en una casita.",
+      "vivimos en una casita",
+      "nosotros/nosotras vivimos en una casita"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "casa ends in -a: drop it, add -ita.",
+      "hu": "A casa -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "casa endet auf -a: weglassen, -ita anhängen."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have a little brother.",
+      "hu": "Van egy kisöcsém.",
+      "de": "Ich habe einen kleinen Bruder."
+     },
+     "model": "Tengo un *hermanito*.",
+     "accept": [
+      "Tengo un hermanito.",
+      "tengo un hermanito",
+      "yo tengo un hermanito"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hermano ends in -o: drop it, add -ito.",
+      "hu": "A hermano -o végű: hagyd el, tedd hozzá az -ito végződést.",
+      "de": "hermano endet auf -o: weglassen, -ito anhängen."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Es un *leoncito*.",
+     "model": {
+      "en": "It is a little lion.",
+      "hu": "Ez egy kis oroszlán.",
+      "de": "Es ist ein kleiner Löwe."
+     },
+     "accept": {
+      "en": [
+       "It is a little lion.",
+       "it is a little lion",
+       "it is a small lion",
+       "it is a lion cub"
+      ],
+      "hu": [
+       "Ez egy kis oroszlán",
+       "Egy kis oroszlán",
+       "Ez egy kisoroszlán"
+      ],
+      "de": [
+       "Es ist ein kleiner Löwe",
+       "Das ist ein kleiner Löwe"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "león ends in -n: add -cito.",
+      "hu": "A león -n végű: tedd hozzá a -cito végződést.",
+      "de": "león endet auf -n: -cito anhängen."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Mi *hermanita* duerme.",
+     "model": {
+      "en": "My little sister sleeps.",
+      "hu": "A kishúgom alszik.",
+      "de": "Meine kleine Schwester schläft."
+     },
+     "accept": {
+      "en": [
+       "My little sister sleeps.",
+       "my little sister sleeps",
+       "my little sister is sleeping"
+      ],
+      "hu": [
+       "A kishúgom alszik",
+       "Alszik a kishúgom",
+       "A húgocskám alszik"
+      ],
+      "de": [
+       "Meine kleine Schwester schläft",
+       "Mein Schwesterchen schläft"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "hermana ends in -a: drop it, add -ita.",
+      "hu": "A hermana -a végű: hagyd el, tedd hozzá az -ita végződést.",
+      "de": "hermana endet auf -a: weglassen, -ita anhängen."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Dame una *tacita* de té.",
+     "model": {
+      "en": "Give me a little cup of tea.",
+      "hu": "Adj egy kis csésze teát.",
+      "de": "Gib mir ein Tässchen Tee."
+     },
+     "accept": {
+      "en": [
+       "Give me a little cup of tea.",
+       "give me a little cup of tea",
+       "give me a cup of tea"
+      ],
+      "hu": [
+       "Adj egy kis csésze teát",
+       "Adj nekem egy kis csésze teát",
+       "Adj egy csésze teát"
+      ],
+      "de": [
+       "Gib mir ein Tässchen Tee",
+       "Gib mir eine kleine Tasse Tee"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "taza ends in -a, and z becomes c.",
+      "hu": "A taza -a végű, és a z c lesz.",
+      "de": "taza endet auf -a, und z wird zu c."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Es un *lugarcito* tranquilo.",
+     "model": {
+      "en": "It is a quiet little place.",
+      "hu": "Ez egy nyugodt kis hely.",
+      "de": "Es ist ein ruhiges Plätzchen."
+     },
+     "accept": {
+      "en": [
+       "It is a quiet little place.",
+       "it is a quiet little place",
+       "it is a quiet little spot",
+       "it is a quiet small place",
+       "it is a quiet small spot"
+      ],
+      "hu": [
+       "Ez egy nyugodt kis hely",
+       "Egy nyugodt kis hely",
+       "Ez egy csendes kis hely"
+      ],
+      "de": [
+       "Es ist ein ruhiges Plätzchen",
+       "Es ist ein ruhiger kleiner Ort"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "lugar ends in -r: add -cito.",
+      "hu": "A lugar -r végű: tedd hozzá a -cito végződést.",
+      "de": "lugar endet auf -r: -cito anhängen."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "¿Quieres un *juguito*?",
+     "model": {
+      "en": "Do you want a little juice?",
+      "hu": "Kérsz egy kis gyümölcslevet?",
+      "de": "Möchtest du ein bisschen Saft?"
+     },
+     "accept": {
+      "en": [
+       "Do you want a little juice?",
+       "do you want a little juice",
+       "do you want a little drink",
+       "would you like a little juice",
+       "would you like a little drink"
+      ],
+      "hu": [
+       "Kérsz egy kis gyümölcslevet",
+       "Kérsz egy kis levet",
+       "Kérsz egy kicsit gyümölcslevet"
+      ],
+      "de": [
+       "Möchtest du ein bisschen Saft",
+       "Möchtest du ein Säftchen",
+       "Willst du ein bisschen Saft"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "jugo ends in -o, and g becomes gu.",
+      "hu": "A jugo -o végű, és a g gu lesz.",
+      "de": "jugo endet auf -o, und g wird zu gu."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Quiero un café.",
+     "tr": {
+      "en": "I want a coffee.",
+      "hu": "Kérek egy kávét.",
+      "de": "Ich möchte einen Kaffee."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Quiero un *cafecito*.",
+     "accept": [
+      "Quiero un cafecito.",
+      "quiero un cafecito",
+      "yo quiero un cafecito"
+     ],
+     "why": {
+      "en": "café → cafecito (é takes -cito)",
+      "hu": "café → cafecito (az é -cito végződést kap)",
+      "de": "café → cafecito (é bekommt -cito)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Tengo una cama.",
+     "tr": {
+      "en": "I have a bed.",
+      "hu": "Van egy ágyam.",
+      "de": "Ich habe ein Bett."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Tengo una *camita*.",
+     "accept": [
+      "Tengo una camita.",
+      "tengo una camita",
+      "yo tengo una camita"
+     ],
+     "why": {
+      "en": "cama → camita (drop the a)",
+      "hu": "cama → camita (az a elmarad)",
+      "de": "cama → camita (das a fällt weg)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Veo un pájaro.",
+     "tr": {
+      "en": "I see a bird.",
+      "hu": "Látok egy madarat.",
+      "de": "Ich sehe einen Vogel."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Veo un *pajarito*.",
+     "accept": [
+      "Veo un pajarito.",
+      "veo un pajarito",
+      "yo veo un pajarito"
+     ],
+     "why": {
+      "en": "pájaro → pajarito (the accent goes away)",
+      "hu": "pájaro → pajarito (az ékezet elmarad)",
+      "de": "pájaro → pajarito (der Akzent fällt weg)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Tengo un amigo.",
+     "tr": {
+      "en": "I have a friend.",
+      "hu": "Van egy barátom.",
+      "de": "Ich habe einen Freund."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Tengo un *amiguito*.",
+     "accept": [
+      "Tengo un amiguito.",
+      "tengo un amiguito",
+      "yo tengo un amiguito"
+     ],
+     "why": {
+      "en": "amigo → amiguito (g becomes gu)",
+      "hu": "amigo → amiguito (a g gu lesz)",
+      "de": "amigo → amiguito (g wird zu gu)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Hace sol.",
+     "tr": {
+      "en": "It is sunny.",
+      "hu": "Süt a nap.",
+      "de": "Die Sonne scheint."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Hace *solecito*.",
+     "accept": [
+      "Hace solecito.",
+      "hace solecito"
+     ],
+     "why": {
+      "en": "sol → solecito (one syllable)",
+      "hu": "sol → solecito (egy szótag)",
+      "de": "sol → solecito (eine Silbe)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Es un joven.",
+     "tr": {
+      "en": "He is a young man.",
+      "hu": "Ő egy fiatalember.",
+      "de": "Er ist ein junger Mann."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Es un *jovencito*.",
+     "accept": [
+      "Es un jovencito.",
+      "es un jovencito",
+      "él es un jovencito"
+     ],
+     "why": {
+      "en": "joven → jovencito (-n takes -cito)",
+      "hu": "joven → jovencito (az -n -cito végződést kap)",
+      "de": "joven → jovencito (-n bekommt -cito)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Veo un pez.",
+     "tr": {
+      "en": "I see a fish.",
+      "hu": "Látok egy halat.",
+      "de": "Ich sehe einen Fisch."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Veo un *pececito*.",
+     "accept": [
+      "Veo un pececito.",
+      "veo un pececito",
+      "yo veo un pececito"
+     ],
+     "why": {
+      "en": "pez → pececito (z becomes c)",
+      "hu": "pez → pececito (a z c lesz)",
+      "de": "pez → pececito (z wird zu c)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Quiero una taza.",
+     "tr": {
+      "en": "I want a cup.",
+      "hu": "Szeretnék egy csészét.",
+      "de": "Ich möchte eine Tasse."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Quiero una *tacita*.",
+     "accept": [
+      "Quiero una tacita.",
+      "quiero una tacita",
+      "yo quiero una tacita"
+     ],
+     "why": {
+      "en": "taza → tacita (z becomes c)",
+      "hu": "taza → tacita (a z c lesz)",
+      "de": "taza → tacita (z wird zu c)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Hay una luz.",
+     "tr": {
+      "en": "There is a light.",
+      "hu": "Van egy fény.",
+      "de": "Es gibt ein Licht."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Hay una *lucecita*.",
+     "accept": [
+      "Hay una lucecita.",
+      "hay una lucecita"
+     ],
+     "why": {
+      "en": "luz → lucecita (one syllable)",
+      "hu": "luz → lucecita (egy szótag)",
+      "de": "luz → lucecita (eine Silbe)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Quiero un poco de agua.",
+     "tr": {
+      "en": "I want a little water.",
+      "hu": "Szeretnék egy kis vizet.",
+      "de": "Ich möchte etwas Wasser."
+     },
+     "to": {
+      "en": "the diminutive",
+      "hu": "a kicsinyítő alak",
+      "de": "die Verkleinerungsform"
+     },
+     "color": "e",
+     "model": "Quiero un *poquito* de agua.",
+     "accept": [
+      "Quiero un poquito de agua.",
+      "quiero un poquito de agua",
+      "yo quiero un poquito de agua",
+      "quiero un poco de agüita",
+      "yo quiero un poco de agüita",
+      "quiero un poquito de agüita",
+      "yo quiero un poquito de agüita"
+     ],
+     "why": {
+      "en": "poco → poquito (c becomes qu)",
+      "hu": "poco → poquito (a c qu lesz)",
+      "de": "poco → poquito (c wird zu qu)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -5,9 +5,10 @@ import MistypedButton, { mistypedDock } from '@/components/grammar/MistypedButto
 import { Text } from '@/components/KText';
 import { useDockedAction } from '@/components/learn/DockSlot';
 import InlineAction from '@/components/learn/InlineAction';
-import Colors from '@/constants/Colors';
+import Colors, { isDarkTheme } from '@/constants/Colors';
 import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { markColorsFor } from '@/lib/grammar/a2Colors';
 import { type Tense } from '@/lib/grammar/lessonPractice';
 import { splitMarks } from '@/lib/grammar/practiceText';
 import { useTheme } from '@/lib/ThemeContext';
@@ -22,7 +23,9 @@ export function usePracticeColors() {
   const g = useGrammarColors();
   const tense = (x: Tense): string => (x === 0 ? g.a : g.b);
   const onTense = (x: Tense): string => (x === 0 ? g.onA : g.onB);
-  return { g, colors, tense, onTense };
+  // the six mark colours of the A2 lesson texts (lib/grammar/a2Colors.ts)
+  const marks = markColorsFor(g, isDarkTheme(theme));
+  return { g, colors, tense, onTense, marks };
 }
 
 /**

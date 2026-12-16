@@ -23,6 +23,7 @@ import {
   type TransformPracticeItem,
   type WhyPracticeItem,
 } from '../lessonPractice';
+import { A2_TOPICS } from '../a2Practice';
 import { lessonFor } from '../syllabus';
 
 const p = practiceFor('es', PRACTICE_TOPIC) as LessonPractice;
@@ -40,7 +41,7 @@ describe('practiceFor', () => {
   });
 
   it('is null for every other lesson and every other course', () => {
-    for (const id of getGrammarTopicIds('es')) if (id !== PRACTICE_TOPIC) expect(practiceFor('es', id)).toBeNull();
+    for (const id of getGrammarTopicIds('es')) if (id !== PRACTICE_TOPIC && !A2_TOPICS.includes(id)) expect(practiceFor('es', id)).toBeNull();
     for (const lang of ['en', 'hu', 'de']) expect(practiceFor(lang, PRACTICE_TOPIC)).toBeNull();
     expect(practiceFor('es', 'no-such-lesson')).toBeNull();
   });

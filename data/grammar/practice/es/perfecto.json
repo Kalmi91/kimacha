@@ -1,0 +1,4382 @@
+{
+ "format": 2,
+ "topic": "perfecto",
+ "title": {
+  "en": "The present perfect",
+  "hu": "Az összetett múlt (pretérito perfecto)",
+  "de": "Das Perfekt"
+ },
+ "sub": {
+  "en": "he hablado = I have spoken",
+  "hu": "he hablado = beszéltem (eddig)",
+  "de": "he hablado = ich habe gesprochen"
+ },
+ "color": "c",
+ "cats": [
+  {
+   "name": {
+    "en": "present perfect",
+    "hu": "összetett múlt",
+    "de": "Perfekt"
+   },
+   "color": "c"
+  },
+  {
+   "name": {
+    "en": "preterite",
+    "hu": "befejezett múlt",
+    "de": "Indefinido"
+   },
+   "color": "a"
+  }
+ ],
+ "ask": {
+  "en": "Which tense is the underlined verb?",
+  "hu": "Melyik igeidő az aláhúzott ige?",
+  "de": "Welche Zeit ist das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "Which tense do you use for this?",
+  "hu": "Melyik igeidőt használod ehhez?",
+  "de": "Welche Zeit nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "What it says",
+    "hu": "Mit mond",
+    "de": "Was sie aussagt"
+   },
+   "color": "c",
+   "points": [
+    {
+     "en": "Something that runs, or keeps repeating, up to now",
+     "hu": "Ami a mai napig tart vagy ismétlődik",
+     "de": "Etwas, das bis jetzt läuft oder sich wiederholt"
+    },
+    {
+     "en": "What has not happened so far",
+     "hu": "Ami eddig nem történt meg",
+     "de": "Was bisher nicht passiert ist"
+    },
+    {
+     "en": "One finished event today: hoy {c he comido} {:es}, {a hoy comí} {:la}",
+     "hu": "Egy befejezett esemény ma: hoy {c he comido} {:es}, {a hoy comí} {:la}",
+     "de": "Ein abgeschlossenes Ereignis heute: hoy {c he comido} {:es}, {a hoy comí} {:la}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How to build it",
+    "hu": "Hogyan képezzük",
+    "de": "So bildest du sie"
+   },
+   "color": "c",
+   "points": [
+    {
+     "en": "{c he, has, ha, hemos, habéis, han} + participle",
+     "hu": "{c he, has, ha, hemos, habéis, han} + melléknévi igenév",
+     "de": "{c he, has, ha, hemos, habéis, han} + Partizip"
+    },
+    {
+     "en": "-ar: {c -ado}, -er and -ir: {c -ido}",
+     "hu": "-ar: {c -ado}, -er és -ir: {c -ido}",
+     "de": "-ar: {c -ado}, -er und -ir: {c -ido}"
+    },
+    {
+     "en": "Some participles are irregular: {s hecho}, {s visto}, {s dicho}",
+     "hu": "Néhány melléknévi igenév szabálytalan: {s hecho}, {s visto}, {s dicho}",
+     "de": "Manche Partizipien sind unregelmäßig: {s hecho}, {s visto}, {s dicho}"
+    },
+    {
+     "en": "The participle never changes: ellas han llegad{c o}",
+     "hu": "A melléknévi igenév soha nem változik: ellas han llegad{c o}",
+     "de": "Das Partizip ändert sich nie: ellas han llegad{c o}"
+    },
+    {
+     "en": "Nothing goes between the two: no {c he} comido, lo {c he} visto",
+     "hu": "A kettő közé semmi nem kerül: no {c he} comido, lo {c he} visto",
+     "de": "Zwischen den beiden steht nichts: no {c he} comido, lo {c he} visto"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Up to now",
+    "hu": "A mai napig",
+    "de": "Bis jetzt"
+   },
+   "color": "c",
+   "items": [
+    {
+     "word": "últimamente",
+     "gloss": {
+      "en": "lately",
+      "hu": "mostanában",
+      "de": "in letzter Zeit"
+     },
+     "example": "Últimamente {c he dormido} mal.",
+     "tr": {
+      "en": "Lately I have slept badly.",
+      "hu": "Mostanában rosszul aludtam.",
+      "de": "In letzter Zeit habe ich schlecht geschlafen."
+     }
+    },
+    {
+     "word": "siempre",
+     "gloss": {
+      "en": "always",
+      "hu": "mindig",
+      "de": "immer"
+     },
+     "example": "Siempre {c he querido} ir a Japón.",
+     "tr": {
+      "en": "I have always wanted to go to Japan.",
+      "hu": "Mindig el akartam menni Japánba.",
+      "de": "Ich wollte schon immer nach Japan."
+     }
+    },
+    {
+     "word": "hasta ahora",
+     "gloss": {
+      "en": "so far",
+      "hu": "eddig",
+      "de": "bisher"
+     },
+     "example": "Hasta ahora no {c ha llamado}.",
+     "tr": {
+      "en": "So far he has not called.",
+      "hu": "Eddig nem hívott fel.",
+      "de": "Bisher hat er nicht angerufen."
+     }
+    },
+    {
+     "word": "hasta ahorita {:mx}{:co}",
+     "gloss": {
+      "en": "up to right now",
+      "hu": "egészen mostanáig",
+      "de": "bis gerade eben"
+     },
+     "example": "Hasta ahorita no {c he comido} nada.",
+     "tr": {
+      "en": "Up to right now I have not eaten anything.",
+      "hu": "Egészen mostanáig nem ettem semmit.",
+      "de": "Bis gerade eben habe ich nichts gegessen."
+     }
+    },
+    {
+     "word": "en toda mi vida",
+     "gloss": {
+      "en": "in my whole life",
+      "hu": "egész életemben",
+      "de": "in meinem ganzen Leben"
+     },
+     "example": "En toda mi vida {c he tenido} dos carros.",
+     "tr": {
+      "en": "In my whole life I have had two cars.",
+      "hu": "Egész életemben két autóm volt.",
+      "de": "In meinem ganzen Leben hatte ich zwei Autos."
+     },
+     "note": {
+      "en": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+     }
+    },
+    {
+     "word": "toda la semana",
+     "gloss": {
+      "en": "all week",
+      "hu": "egész héten",
+      "de": "die ganze Woche"
+     },
+     "example": "{c Ha llovido} toda la semana.",
+     "tr": {
+      "en": "It has rained all week.",
+      "hu": "Egész héten esett az eső.",
+      "de": "Es hat die ganze Woche geregnet."
+     }
+    },
+    {
+     "word": "desde hace una semana",
+     "gloss": {
+      "en": "for a week",
+      "hu": "egy hete",
+      "de": "seit einer Woche"
+     },
+     "example": "Desde hace una semana no {c he dormido} bien.",
+     "tr": {
+      "en": "I have not slept well for a week.",
+      "hu": "Egy hete nem aludtam jól.",
+      "de": "Seit einer Woche habe ich nicht gut geschlafen."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Two ways, both right",
+    "hu": "Két mód, mindkettő helyes",
+    "de": "Zwei Wege, beide richtig"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "hoy",
+     "gloss": {
+      "en": "today",
+      "hu": "ma",
+      "de": "heute"
+     },
+     "example": "Hoy {a comí} tacos. {:la}\nHoy {c he comido} tacos. {:es}",
+     "tr": {
+      "en": "Today I ate tacos.",
+      "hu": "Ma tacót ettem.",
+      "de": "Heute habe ich Tacos gegessen."
+     }
+    },
+    {
+     "word": "ya",
+     "gloss": {
+      "en": "already, yet",
+      "hu": "már",
+      "de": "schon"
+     },
+     "example": "¿Ya {a comiste}? {:la}\n¿Ya {c has comido}? {:es}",
+     "tr": {
+      "en": "Have you eaten yet?",
+      "hu": "Ettél már?",
+      "de": "Hast du schon gegessen?"
+     }
+    },
+    {
+     "word": "todavía no",
+     "gloss": {
+      "en": "not yet",
+      "hu": "még nem",
+      "de": "noch nicht"
+     },
+     "example": "Todavía no {a terminé}. {:ar}\nTodavía no {c he terminado}. {:es}{:mx}",
+     "tr": {
+      "en": "I have not finished yet.",
+      "hu": "Még nem fejeztem be.",
+      "de": "Ich bin noch nicht fertig."
+     }
+    },
+    {
+     "word": "nunca",
+     "gloss": {
+      "en": "never",
+      "hu": "soha",
+      "de": "nie"
+     },
+     "example": "Nunca {a fui} a Europa. {:la}\nNunca {c he ido} a Europa. {:es} (Latin America uses it too)",
+     "tr": {
+      "en": "I have never been to Europe.",
+      "hu": "Soha nem voltam Európában.",
+      "de": "Ich war noch nie in Europa."
+     }
+    },
+    {
+     "word": "alguna vez",
+     "gloss": {
+      "en": "ever",
+      "hu": "valaha",
+      "de": "jemals"
+     },
+     "example": "¿Alguna vez {a probaste} el mole? {:la}\n¿Alguna vez {c has probado} el mole? {:es} (Latin America uses it too)",
+     "tr": {
+      "en": "Have you ever tried mole?",
+      "hu": "Próbáltál már mole-t?",
+      "de": "Hast du schon einmal Mole probiert?"
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{c he viajado}",
+    "gloss": {
+     "en": "up to now",
+     "hu": "a mai napig",
+     "de": "bis jetzt"
+    },
+    "example": "Últimamente he viajado mucho.",
+    "tr": {
+     "en": "Lately I have traveled a lot.",
+     "hu": "Mostanában sokat utaztam.",
+     "de": "In letzter Zeit bin ich viel gereist."
+    }
+   },
+   {
+    "word": "{a viajé}",
+    "gloss": {
+     "en": "closed time",
+     "hu": "lezárt idő",
+     "de": "abgeschlossene Zeit"
+    },
+    "example": "El año pasado viajé a México.",
+    "tr": {
+     "en": "Last year I traveled to Mexico.",
+     "hu": "Tavaly Mexikóba utaztam.",
+     "de": "Letztes Jahr bin ich nach Mexiko gereist."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{c he comido}",
+    "gloss": {
+     "en": "keeps repeating",
+     "hu": "ismétlődik",
+     "de": "wiederholt sich"
+    },
+    "example": "Últimamente he comido tarde.",
+    "tr": {
+     "en": "Lately I have eaten late.",
+     "hu": "Mostanában későn ettem.",
+     "de": "In letzter Zeit habe ich spät gegessen."
+    }
+   },
+   {
+    "word": "{a comí}",
+    "gloss": {
+     "en": "once, closed",
+     "hu": "egyszer, lezárt",
+     "de": "einmal, abgeschlossen"
+    },
+    "example": "Ayer comí tarde.",
+    "tr": {
+     "en": "Yesterday I ate late.",
+     "hu": "Tegnap későn ettem.",
+     "de": "Gestern habe ich spät gegessen."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "Hoy {c he comido} tacos. {:es}",
+   "latam": "Hoy {a comí} tacos. {:la}",
+   "meaning": {
+    "en": "Today I ate tacos.",
+    "hu": "Ma tacót ettem.",
+    "de": "Heute habe ich Tacos gegessen."
+   },
+   "note": {
+    "en": "The same with esta mañana, esta semana.",
+    "hu": "Ugyanez az esta mañana, esta semana esetén.",
+    "de": "Dasselbe gilt für esta mañana, esta semana."
+   }
+  },
+  {
+   "spain": "¿Ya {c has comido}? {:es}",
+   "latam": "¿Ya {a comiste}? {:la}",
+   "meaning": {
+    "en": "Have you eaten yet?",
+    "hu": "Ettél már?",
+    "de": "Hast du schon gegessen?"
+   }
+  },
+  {
+   "spain": "Nunca {c he ido} a Europa. {:es}",
+   "latam": "Nunca {a fui} a Europa. {:la}",
+   "meaning": {
+    "en": "I have never been to Europe.",
+    "hu": "Soha nem voltam Európában.",
+    "de": "Ich war noch nie in Europa."
+   },
+   "note": {
+    "en": "With nunca and alguna vez Latin America also accepts the perfect.",
+    "hu": "A nunca és az alguna vez mellett Latin-Amerika is elfogadja az összetett múltat.",
+    "de": "Bei nunca und alguna vez akzeptiert auch Lateinamerika das Perfekt."
+   }
+  },
+  {
+   "spain": "Todavía no {c he terminado}. {:es}{:mx}",
+   "latam": "Todavía no {a terminé}. {:ar}",
+   "meaning": {
+    "en": "I have not finished yet.",
+    "hu": "Még nem fejeztem be.",
+    "de": "Ich bin noch nicht fertig."
+   },
+   "note": {
+    "en": "It can still happen, so Mexico uses the perfect here, like Spain.",
+    "hu": "Még megtörténhet, ezért Mexikó itt az összetett múltat használja, mint Spanyolország.",
+    "de": "Es kann noch passieren, deshalb benutzt Mexiko hier das Perfekt, wie Spanien."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {c Green} is he, has, ha… and the regular ending, {s orange} is an irregular participle.",
+    "hu": "Koppints egy igére. A {c zöld} a he, has, ha… és a szabályos végződés, a {s narancssárga} egy szabálytalan melléknévi igenév.",
+    "de": "Tippe auf ein Verb. {c Grün} ist he, has, ha… und die regelmäßige Endung, {s Orange} ist ein unregelmäßiges Partizip."
+   },
+   "verbs": [
+    {
+     "verb": "hablar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {t habl}{c ado}",
+       "meaning": {
+        "en": "I have spoken",
+        "hu": "én beszéltem",
+        "de": "ich habe gesprochen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {t habl}{c ado}",
+       "meaning": {
+        "en": "you have spoken",
+        "hu": "te beszéltél",
+        "de": "du hast gesprochen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {t habl}{c ado}",
+       "meaning": {
+        "en": "she has spoken",
+        "hu": "ő beszélt",
+        "de": "er/sie hat gesprochen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {t habl}{c ado}",
+       "meaning": {
+        "en": "we have spoken",
+        "hu": "mi beszéltünk",
+        "de": "wir haben gesprochen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {t habl}{c ado}",
+       "meaning": {
+        "en": "you all have spoken",
+        "hu": "ti beszéltetek",
+        "de": "ihr habt gesprochen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {t habl}{c ado}",
+       "meaning": {
+        "en": "they have spoken",
+        "hu": "ők beszéltek",
+        "de": "sie haben gesprochen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {t com}{c ido}",
+       "meaning": {
+        "en": "I have eaten",
+        "hu": "én ettem",
+        "de": "ich habe gegessen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {t com}{c ido}",
+       "meaning": {
+        "en": "you have eaten",
+        "hu": "te ettél",
+        "de": "du hast gegessen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {t com}{c ido}",
+       "meaning": {
+        "en": "he has eaten",
+        "hu": "ő evett",
+        "de": "er/sie hat gegessen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {t com}{c ido}",
+       "meaning": {
+        "en": "we have eaten",
+        "hu": "mi ettünk",
+        "de": "wir haben gegessen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {t com}{c ido}",
+       "meaning": {
+        "en": "you all have eaten",
+        "hu": "ti ettetek",
+        "de": "ihr habt gegessen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {t com}{c ido}",
+       "meaning": {
+        "en": "they have eaten",
+        "hu": "ők ettek",
+        "de": "sie haben gegessen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "vivir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {t viv}{c ido}",
+       "meaning": {
+        "en": "I have lived",
+        "hu": "én éltem",
+        "de": "ich habe gelebt"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {t viv}{c ido}",
+       "meaning": {
+        "en": "you have lived",
+        "hu": "te éltél",
+        "de": "du hast gelebt"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {t viv}{c ido}",
+       "meaning": {
+        "en": "she has lived",
+        "hu": "ő élt",
+        "de": "er/sie hat gelebt"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {t viv}{c ido}",
+       "meaning": {
+        "en": "we have lived",
+        "hu": "mi éltünk",
+        "de": "wir haben gelebt"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {t viv}{c ido}",
+       "meaning": {
+        "en": "you all have lived",
+        "hu": "ti éltetek",
+        "de": "ihr habt gelebt"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {t viv}{c ido}",
+       "meaning": {
+        "en": "they have lived",
+        "hu": "ők éltek",
+        "de": "sie haben gelebt"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "hacer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {s hecho}",
+       "meaning": {
+        "en": "I have done",
+        "hu": "én csináltam",
+        "de": "ich habe gemacht"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {s hecho}",
+       "meaning": {
+        "en": "you have done",
+        "hu": "te csináltál",
+        "de": "du hast gemacht"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {s hecho}",
+       "meaning": {
+        "en": "he has done",
+        "hu": "ő csinált",
+        "de": "er/sie hat gemacht"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {s hecho}",
+       "meaning": {
+        "en": "we have done",
+        "hu": "mi csináltunk",
+        "de": "wir haben gemacht"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {s hecho}",
+       "meaning": {
+        "en": "you all have done",
+        "hu": "ti csináltatok",
+        "de": "ihr habt gemacht"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {s hecho}",
+       "meaning": {
+        "en": "they have done",
+        "hu": "ők csináltak",
+        "de": "sie haben gemacht"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ver",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {s visto}",
+       "meaning": {
+        "en": "I have seen",
+        "hu": "én láttam",
+        "de": "ich habe gesehen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {s visto}",
+       "meaning": {
+        "en": "you have seen",
+        "hu": "te láttál",
+        "de": "du hast gesehen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {s visto}",
+       "meaning": {
+        "en": "she has seen",
+        "hu": "ő látott",
+        "de": "er/sie hat gesehen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {s visto}",
+       "meaning": {
+        "en": "we have seen",
+        "hu": "mi láttunk",
+        "de": "wir haben gesehen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {s visto}",
+       "meaning": {
+        "en": "you all have seen",
+        "hu": "ti láttatok",
+        "de": "ihr habt gesehen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {s visto}",
+       "meaning": {
+        "en": "they have seen",
+        "hu": "ők láttak",
+        "de": "sie haben gesehen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "decir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {s dicho}",
+       "meaning": {
+        "en": "I have said",
+        "hu": "én mondtam",
+        "de": "ich habe gesagt"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {s dicho}",
+       "meaning": {
+        "en": "you have said",
+        "hu": "te mondtál",
+        "de": "du hast gesagt"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {s dicho}",
+       "meaning": {
+        "en": "he has said",
+        "hu": "ő mondott",
+        "de": "er/sie hat gesagt"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {s dicho}",
+       "meaning": {
+        "en": "we have said",
+        "hu": "mi mondtunk",
+        "de": "wir haben gesagt"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {s dicho}",
+       "meaning": {
+        "en": "you all have said",
+        "hu": "ti mondtatok",
+        "de": "ihr habt gesagt"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {s dicho}",
+       "meaning": {
+        "en": "they have said",
+        "hu": "ők mondtak",
+        "de": "sie haben gesagt"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "escribir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {s escrito}",
+       "meaning": {
+        "en": "I have written",
+        "hu": "én írtam",
+        "de": "ich habe geschrieben"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {s escrito}",
+       "meaning": {
+        "en": "you have written",
+        "hu": "te írtál",
+        "de": "du hast geschrieben"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {s escrito}",
+       "meaning": {
+        "en": "she has written",
+        "hu": "ő írt",
+        "de": "er/sie hat geschrieben"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {s escrito}",
+       "meaning": {
+        "en": "we have written",
+        "hu": "mi írtunk",
+        "de": "wir haben geschrieben"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {s escrito}",
+       "meaning": {
+        "en": "you all have written",
+        "hu": "ti írtatok",
+        "de": "ihr habt geschrieben"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {s escrito}",
+       "meaning": {
+        "en": "they have written",
+        "hu": "ők írtak",
+        "de": "sie haben geschrieben"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "volver",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{c he} {s vuelto}",
+       "meaning": {
+        "en": "I have returned",
+        "hu": "én visszatértem",
+        "de": "ich bin zurückgekommen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{c has} {s vuelto}",
+       "meaning": {
+        "en": "you have returned",
+        "hu": "te visszatértél",
+        "de": "du bist zurückgekommen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{c ha} {s vuelto}",
+       "meaning": {
+        "en": "he has returned",
+        "hu": "ő visszatért",
+        "de": "er/sie ist zurückgekommen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{c hemos} {s vuelto}",
+       "meaning": {
+        "en": "we have returned",
+        "hu": "mi visszatértünk",
+        "de": "wir sind zurückgekommen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{c habéis} {s vuelto}",
+       "meaning": {
+        "en": "you all have returned",
+        "hu": "ti visszatértetek",
+        "de": "ihr seid zurückgekommen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{c han} {s vuelto}",
+       "meaning": {
+        "en": "they have returned",
+        "hu": "ők visszatértek",
+        "de": "sie sind zurückgekommen"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Regular",
+      "hu": "Szabályos",
+      "de": "Regelmäßig"
+     },
+     "verbs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": {
+      "en": "Irregular participle",
+      "hu": "Rendhagyó melléknévi igenév",
+      "de": "Unregelmäßiges Partizip"
+     },
+     "verbs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have spoken",
+      "hu": "én beszéltem",
+      "de": "ich habe gesprochen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "he hablado"
+     ],
+     "form": "{c he} {t habl}{c ado}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have spoken",
+      "hu": "te beszéltél",
+      "de": "du hast gesprochen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "has hablado"
+     ],
+     "form": "{c has} {t habl}{c ado}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she has spoken",
+      "hu": "ő beszélt",
+      "de": "er/sie hat gesprochen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "ha hablado"
+     ],
+     "form": "{c ha} {t habl}{c ado}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have spoken",
+      "hu": "mi beszéltünk",
+      "de": "wir haben gesprochen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hemos hablado"
+     ],
+     "form": "{c hemos} {t habl}{c ado}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have spoken",
+      "hu": "ti beszéltetek",
+      "de": "ihr habt gesprochen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "habéis hablado"
+     ],
+     "form": "{c habéis} {t habl}{c ado}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have spoken",
+      "hu": "ők beszéltek",
+      "de": "sie haben gesprochen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "han hablado"
+     ],
+     "form": "{c han} {t habl}{c ado}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have eaten",
+      "hu": "én ettem",
+      "de": "ich habe gegessen"
+     },
+     "verb": "comer",
+     "accept": [
+      "he comido"
+     ],
+     "form": "{c he} {t com}{c ido}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have eaten",
+      "hu": "te ettél",
+      "de": "du hast gegessen"
+     },
+     "verb": "comer",
+     "accept": [
+      "has comido"
+     ],
+     "form": "{c has} {t com}{c ido}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he has eaten",
+      "hu": "ő evett",
+      "de": "er/sie hat gegessen"
+     },
+     "verb": "comer",
+     "accept": [
+      "ha comido"
+     ],
+     "form": "{c ha} {t com}{c ido}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have eaten",
+      "hu": "mi ettünk",
+      "de": "wir haben gegessen"
+     },
+     "verb": "comer",
+     "accept": [
+      "hemos comido"
+     ],
+     "form": "{c hemos} {t com}{c ido}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have eaten",
+      "hu": "ti ettetek",
+      "de": "ihr habt gegessen"
+     },
+     "verb": "comer",
+     "accept": [
+      "habéis comido"
+     ],
+     "form": "{c habéis} {t com}{c ido}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have eaten",
+      "hu": "ők ettek",
+      "de": "sie haben gegessen"
+     },
+     "verb": "comer",
+     "accept": [
+      "han comido"
+     ],
+     "form": "{c han} {t com}{c ido}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have lived",
+      "hu": "én éltem",
+      "de": "ich habe gelebt"
+     },
+     "verb": "vivir",
+     "accept": [
+      "he vivido"
+     ],
+     "form": "{c he} {t viv}{c ido}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have lived",
+      "hu": "te éltél",
+      "de": "du hast gelebt"
+     },
+     "verb": "vivir",
+     "accept": [
+      "has vivido"
+     ],
+     "form": "{c has} {t viv}{c ido}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she has lived",
+      "hu": "ő élt",
+      "de": "er/sie hat gelebt"
+     },
+     "verb": "vivir",
+     "accept": [
+      "ha vivido"
+     ],
+     "form": "{c ha} {t viv}{c ido}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have lived",
+      "hu": "mi éltünk",
+      "de": "wir haben gelebt"
+     },
+     "verb": "vivir",
+     "accept": [
+      "hemos vivido"
+     ],
+     "form": "{c hemos} {t viv}{c ido}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have lived",
+      "hu": "ti éltetek",
+      "de": "ihr habt gelebt"
+     },
+     "verb": "vivir",
+     "accept": [
+      "habéis vivido"
+     ],
+     "form": "{c habéis} {t viv}{c ido}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have lived",
+      "hu": "ők éltek",
+      "de": "sie haben gelebt"
+     },
+     "verb": "vivir",
+     "accept": [
+      "han vivido"
+     ],
+     "form": "{c han} {t viv}{c ido}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have done",
+      "hu": "én csináltam",
+      "de": "ich habe gemacht"
+     },
+     "verb": "hacer",
+     "accept": [
+      "he hecho"
+     ],
+     "form": "{c he} {s hecho}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have done",
+      "hu": "te csináltál",
+      "de": "du hast gemacht"
+     },
+     "verb": "hacer",
+     "accept": [
+      "has hecho"
+     ],
+     "form": "{c has} {s hecho}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he has done",
+      "hu": "ő csinált",
+      "de": "er/sie hat gemacht"
+     },
+     "verb": "hacer",
+     "accept": [
+      "ha hecho"
+     ],
+     "form": "{c ha} {s hecho}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have done",
+      "hu": "mi csináltunk",
+      "de": "wir haben gemacht"
+     },
+     "verb": "hacer",
+     "accept": [
+      "hemos hecho"
+     ],
+     "form": "{c hemos} {s hecho}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have done",
+      "hu": "ti csináltatok",
+      "de": "ihr habt gemacht"
+     },
+     "verb": "hacer",
+     "accept": [
+      "habéis hecho"
+     ],
+     "form": "{c habéis} {s hecho}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have done",
+      "hu": "ők csináltak",
+      "de": "sie haben gemacht"
+     },
+     "verb": "hacer",
+     "accept": [
+      "han hecho"
+     ],
+     "form": "{c han} {s hecho}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have seen",
+      "hu": "én láttam",
+      "de": "ich habe gesehen"
+     },
+     "verb": "ver",
+     "accept": [
+      "he visto"
+     ],
+     "form": "{c he} {s visto}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have seen",
+      "hu": "te láttál",
+      "de": "du hast gesehen"
+     },
+     "verb": "ver",
+     "accept": [
+      "has visto"
+     ],
+     "form": "{c has} {s visto}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she has seen",
+      "hu": "ő látott",
+      "de": "er/sie hat gesehen"
+     },
+     "verb": "ver",
+     "accept": [
+      "ha visto"
+     ],
+     "form": "{c ha} {s visto}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have seen",
+      "hu": "mi láttunk",
+      "de": "wir haben gesehen"
+     },
+     "verb": "ver",
+     "accept": [
+      "hemos visto"
+     ],
+     "form": "{c hemos} {s visto}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have seen",
+      "hu": "ti láttatok",
+      "de": "ihr habt gesehen"
+     },
+     "verb": "ver",
+     "accept": [
+      "habéis visto"
+     ],
+     "form": "{c habéis} {s visto}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have seen",
+      "hu": "ők láttak",
+      "de": "sie haben gesehen"
+     },
+     "verb": "ver",
+     "accept": [
+      "han visto"
+     ],
+     "form": "{c han} {s visto}"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have said",
+      "hu": "én mondtam",
+      "de": "ich habe gesagt"
+     },
+     "verb": "decir",
+     "accept": [
+      "he dicho"
+     ],
+     "form": "{c he} {s dicho}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have said",
+      "hu": "te mondtál",
+      "de": "du hast gesagt"
+     },
+     "verb": "decir",
+     "accept": [
+      "has dicho"
+     ],
+     "form": "{c has} {s dicho}"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he has said",
+      "hu": "ő mondott",
+      "de": "er/sie hat gesagt"
+     },
+     "verb": "decir",
+     "accept": [
+      "ha dicho"
+     ],
+     "form": "{c ha} {s dicho}"
+    },
+    {
+     "id": "table1-33",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have said",
+      "hu": "mi mondtunk",
+      "de": "wir haben gesagt"
+     },
+     "verb": "decir",
+     "accept": [
+      "hemos dicho"
+     ],
+     "form": "{c hemos} {s dicho}"
+    },
+    {
+     "id": "table1-34",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have said",
+      "hu": "ti mondtatok",
+      "de": "ihr habt gesagt"
+     },
+     "verb": "decir",
+     "accept": [
+      "habéis dicho"
+     ],
+     "form": "{c habéis} {s dicho}"
+    },
+    {
+     "id": "table1-35",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have said",
+      "hu": "ők mondtak",
+      "de": "sie haben gesagt"
+     },
+     "verb": "decir",
+     "accept": [
+      "han dicho"
+     ],
+     "form": "{c han} {s dicho}"
+    },
+    {
+     "id": "table1-36",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have written",
+      "hu": "én írtam",
+      "de": "ich habe geschrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "he escrito"
+     ],
+     "form": "{c he} {s escrito}"
+    },
+    {
+     "id": "table1-37",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have written",
+      "hu": "te írtál",
+      "de": "du hast geschrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "has escrito"
+     ],
+     "form": "{c has} {s escrito}"
+    },
+    {
+     "id": "table1-38",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she has written",
+      "hu": "ő írt",
+      "de": "er/sie hat geschrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "ha escrito"
+     ],
+     "form": "{c ha} {s escrito}"
+    },
+    {
+     "id": "table1-39",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have written",
+      "hu": "mi írtunk",
+      "de": "wir haben geschrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "hemos escrito"
+     ],
+     "form": "{c hemos} {s escrito}"
+    },
+    {
+     "id": "table1-40",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have written",
+      "hu": "ti írtatok",
+      "de": "ihr habt geschrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "habéis escrito"
+     ],
+     "form": "{c habéis} {s escrito}"
+    },
+    {
+     "id": "table1-41",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have written",
+      "hu": "ők írtak",
+      "de": "sie haben geschrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "han escrito"
+     ],
+     "form": "{c han} {s escrito}"
+    },
+    {
+     "id": "table1-42",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I have returned",
+      "hu": "én visszatértem",
+      "de": "ich bin zurückgekommen"
+     },
+     "verb": "volver",
+     "accept": [
+      "he vuelto"
+     ],
+     "form": "{c he} {s vuelto}"
+    },
+    {
+     "id": "table1-43",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you have returned",
+      "hu": "te visszatértél",
+      "de": "du bist zurückgekommen"
+     },
+     "verb": "volver",
+     "accept": [
+      "has vuelto"
+     ],
+     "form": "{c has} {s vuelto}"
+    },
+    {
+     "id": "table1-44",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he has returned",
+      "hu": "ő visszatért",
+      "de": "er/sie ist zurückgekommen"
+     },
+     "verb": "volver",
+     "accept": [
+      "ha vuelto"
+     ],
+     "form": "{c ha} {s vuelto}"
+    },
+    {
+     "id": "table1-45",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we have returned",
+      "hu": "mi visszatértünk",
+      "de": "wir sind zurückgekommen"
+     },
+     "verb": "volver",
+     "accept": [
+      "hemos vuelto"
+     ],
+     "form": "{c hemos} {s vuelto}"
+    },
+    {
+     "id": "table1-46",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all have returned",
+      "hu": "ti visszatértetek",
+      "de": "ihr seid zurückgekommen"
+     },
+     "verb": "volver",
+     "accept": [
+      "habéis vuelto"
+     ],
+     "form": "{c habéis} {s vuelto}"
+    },
+    {
+     "id": "table1-47",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they have returned",
+      "hu": "ők visszatértek",
+      "de": "sie sind zurückgekommen"
+     },
+     "verb": "volver",
+     "accept": [
+      "han vuelto"
+     ],
+     "form": "{c han} {s vuelto}"
+    }
+   ]
+  },
+  {
+   "id": "table2",
+   "title": {
+    "en": "Irregular participles",
+    "hu": "Szabálytalan melléknévi igenevek",
+    "de": "Unregelmäßige Partizipien"
+   },
+   "note": {
+    "en": "Say it before you look.",
+    "hu": "Mondd ki, mielőtt ránézel.",
+    "de": "Sag es, bevor du hinschaust."
+   },
+   "head": [
+    {
+     "en": "Verb",
+     "hu": "Ige",
+     "de": "Verb"
+    },
+    {
+     "en": "Participle",
+     "hu": "Melléknévi igenév",
+     "de": "Partizip"
+    },
+    {
+     "en": "Meaning",
+     "hu": "Jelentés",
+     "de": "Bedeutung"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "hacer",
+       "hu": "hacer",
+       "de": "hacer"
+      }
+     },
+     {
+      "form": "{s hecho}"
+     },
+     {
+      "text": {
+       "en": "done, made",
+       "hu": "megcsinált",
+       "de": "gemacht"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "ver",
+       "hu": "ver",
+       "de": "ver"
+      }
+     },
+     {
+      "form": "{s visto}"
+     },
+     {
+      "text": {
+       "en": "seen",
+       "hu": "látott",
+       "de": "gesehen"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "decir",
+       "hu": "decir",
+       "de": "decir"
+      }
+     },
+     {
+      "form": "{s dicho}"
+     },
+     {
+      "text": {
+       "en": "said",
+       "hu": "mondott",
+       "de": "gesagt"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "escribir",
+       "hu": "escribir",
+       "de": "escribir"
+      }
+     },
+     {
+      "form": "{s escrito}"
+     },
+     {
+      "text": {
+       "en": "written",
+       "hu": "megírt",
+       "de": "geschrieben"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "poner"
+      }
+     },
+     {
+      "form": "{s puesto}"
+     },
+     {
+      "text": {
+       "en": "put",
+       "hu": "letett",
+       "de": "gelegt"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "volver",
+       "hu": "volver",
+       "de": "volver"
+      }
+     },
+     {
+      "form": "{s vuelto}"
+     },
+     {
+      "text": {
+       "en": "returned",
+       "hu": "visszatért",
+       "de": "zurückgekehrt"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "abrir"
+      }
+     },
+     {
+      "form": "{s abierto}"
+     },
+     {
+      "text": {
+       "en": "opened",
+       "hu": "kinyitott",
+       "de": "geöffnet"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "romper"
+      }
+     },
+     {
+      "form": "{s roto}"
+     },
+     {
+      "text": {
+       "en": "broken",
+       "hu": "eltört",
+       "de": "zerbrochen"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "morir"
+      }
+     },
+     {
+      "form": "{s muerto}"
+     },
+     {
+      "text": {
+       "en": "died",
+       "hu": "meghalt",
+       "de": "gestorben"
+      }
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "cubrir"
+      }
+     },
+     {
+      "form": "{s cubierto}"
+     },
+     {
+      "text": {
+       "en": "covered",
+       "hu": "befedett",
+       "de": "bedeckt"
+      }
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table2-0",
+     "person": {
+      "en": "hacer · Participle",
+      "hu": "hacer · Melléknévi igenév",
+      "de": "hacer · Partizip"
+     },
+     "tr": {
+      "en": "done, made",
+      "hu": "megcsinált",
+      "de": "gemacht"
+     },
+     "verb": "",
+     "accept": [
+      "hecho"
+     ],
+     "form": "{s hecho}"
+    },
+    {
+     "id": "table2-1",
+     "person": {
+      "en": "ver · Participle",
+      "hu": "ver · Melléknévi igenév",
+      "de": "ver · Partizip"
+     },
+     "tr": {
+      "en": "seen",
+      "hu": "látott",
+      "de": "gesehen"
+     },
+     "verb": "",
+     "accept": [
+      "visto"
+     ],
+     "form": "{s visto}"
+    },
+    {
+     "id": "table2-2",
+     "person": {
+      "en": "decir · Participle",
+      "hu": "decir · Melléknévi igenév",
+      "de": "decir · Partizip"
+     },
+     "tr": {
+      "en": "said",
+      "hu": "mondott",
+      "de": "gesagt"
+     },
+     "verb": "",
+     "accept": [
+      "dicho"
+     ],
+     "form": "{s dicho}"
+    },
+    {
+     "id": "table2-3",
+     "person": {
+      "en": "escribir · Participle",
+      "hu": "escribir · Melléknévi igenév",
+      "de": "escribir · Partizip"
+     },
+     "tr": {
+      "en": "written",
+      "hu": "megírt",
+      "de": "geschrieben"
+     },
+     "verb": "",
+     "accept": [
+      "escrito"
+     ],
+     "form": "{s escrito}"
+    },
+    {
+     "id": "table2-4",
+     "person": {
+      "en": "poner · Participle",
+      "hu": "poner · Melléknévi igenév",
+      "de": "poner · Partizip"
+     },
+     "tr": {
+      "en": "put",
+      "hu": "letett",
+      "de": "gelegt"
+     },
+     "verb": "",
+     "accept": [
+      "puesto"
+     ],
+     "form": "{s puesto}"
+    },
+    {
+     "id": "table2-5",
+     "person": {
+      "en": "volver · Participle",
+      "hu": "volver · Melléknévi igenév",
+      "de": "volver · Partizip"
+     },
+     "tr": {
+      "en": "returned",
+      "hu": "visszatért",
+      "de": "zurückgekehrt"
+     },
+     "verb": "",
+     "accept": [
+      "vuelto"
+     ],
+     "form": "{s vuelto}"
+    },
+    {
+     "id": "table2-6",
+     "person": {
+      "en": "abrir · Participle",
+      "hu": "abrir · Melléknévi igenév",
+      "de": "abrir · Partizip"
+     },
+     "tr": {
+      "en": "opened",
+      "hu": "kinyitott",
+      "de": "geöffnet"
+     },
+     "verb": "",
+     "accept": [
+      "abierto"
+     ],
+     "form": "{s abierto}"
+    },
+    {
+     "id": "table2-7",
+     "person": {
+      "en": "romper · Participle",
+      "hu": "romper · Melléknévi igenév",
+      "de": "romper · Partizip"
+     },
+     "tr": {
+      "en": "broken",
+      "hu": "eltört",
+      "de": "zerbrochen"
+     },
+     "verb": "",
+     "accept": [
+      "roto"
+     ],
+     "form": "{s roto}"
+    },
+    {
+     "id": "table2-8",
+     "person": {
+      "en": "morir · Participle",
+      "hu": "morir · Melléknévi igenév",
+      "de": "morir · Partizip"
+     },
+     "tr": {
+      "en": "died",
+      "hu": "meghalt",
+      "de": "gestorben"
+     },
+     "verb": "",
+     "accept": [
+      "muerto"
+     ],
+     "form": "{s muerto}"
+    },
+    {
+     "id": "table2-9",
+     "person": {
+      "en": "cubrir · Participle",
+      "hu": "cubrir · Melléknévi igenév",
+      "de": "cubrir · Partizip"
+     },
+     "tr": {
+      "en": "covered",
+      "hu": "befedett",
+      "de": "bedeckt"
+     },
+     "verb": "",
+     "accept": [
+      "cubierto"
+     ],
+     "form": "{s cubierto}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Perfect or preterite?",
+    "hu": "Összetett múlt vagy befejezett múlt?",
+    "de": "Perfekt oder Indefinido?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Ayer* [vi] a Luis.",
+     "tr": {
+      "en": "Yesterday I saw Luis.",
+      "hu": "Tegnap láttam Luist.",
+      "de": "Gestern habe ich Luis gesehen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*ayer* is a closed day.",
+      "hu": "Az *ayer* lezárt nap.",
+      "de": "*ayer* ist ein abgeschlossener Tag."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Últimamente* [he visto] mucho a Luis.",
+     "tr": {
+      "en": "Lately I have seen Luis a lot.",
+      "hu": "Mostanában sokat láttam Luist.",
+      "de": "In letzter Zeit habe ich Luis oft gesehen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*últimamente* runs up to now.",
+      "hu": "Az *últimamente* a mai napig tart.",
+      "de": "*últimamente* reicht bis jetzt."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Anoche* [dormí] mal.",
+     "tr": {
+      "en": "Last night I slept badly.",
+      "hu": "Tegnap éjjel rosszul aludtam.",
+      "de": "Letzte Nacht habe ich schlecht geschlafen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*anoche* is over.",
+      "hu": "Az *anoche* már elmúlt.",
+      "de": "*anoche* ist vorbei."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Hasta ahora* [he leído] dos libros.",
+     "tr": {
+      "en": "So far I have read two books.",
+      "hu": "Eddig két könyvet olvastam el.",
+      "de": "Bisher habe ich zwei Bücher gelesen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*hasta ahora* is still open.",
+      "hu": "A *hasta ahora* még nyitott.",
+      "de": "*hasta ahora* ist noch offen."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*El año pasado* [viajamos] a Cali.",
+     "tr": {
+      "en": "Last year we traveled to Cali.",
+      "hu": "Tavaly Caliba utaztunk.",
+      "de": "Letztes Jahr sind wir nach Cali gereist."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*el año pasado* is a closed year.",
+      "hu": "Az *el año pasado* lezárt év.",
+      "de": "*el año pasado* ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Toda la semana* [ha llovido].",
+     "tr": {
+      "en": "It has rained all week.",
+      "hu": "Egész héten esett az eső.",
+      "de": "Es hat die ganze Woche geregnet."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*toda la semana* goes up to now.",
+      "hu": "A *toda la semana* a mai napig tart.",
+      "de": "*toda la semana* reicht bis jetzt."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Hace tres días* [llegaron] mis tíos.",
+     "tr": {
+      "en": "Three days ago my aunt and uncle arrived.",
+      "hu": "Három napja megérkezett a nagynéném és a nagybátyám.",
+      "de": "Vor drei Tagen sind meine Tante und mein Onkel angekommen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hace tres días* is one point in the past.",
+      "hu": "A *hace tres días* egy pont a múltban.",
+      "de": "*hace tres días* ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Desde hace una semana* no [he comido] bien.",
+     "tr": {
+      "en": "I have not eaten well for a week.",
+      "hu": "Egy hete nem ettem jól.",
+      "de": "Seit einer Woche habe ich nicht gut gegessen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*desde hace una semana* goes on now.",
+      "hu": "A *desde hace una semana* még tart.",
+      "de": "*desde hace una semana* dauert noch an."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "*En 2018* [vivieron] en Perú.",
+     "tr": {
+      "en": "In 2018 they lived in Peru.",
+      "hu": "2018-ban Peruban éltek.",
+      "de": "2018 haben sie in Peru gewohnt."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*en 2018* is a closed year.",
+      "hu": "Az *en 2018* lezárt év.",
+      "de": "*en 2018* ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "{:es} *Hoy* [he comido] poco.",
+     "tr": {
+      "en": "Today I have eaten little.",
+      "hu": "Ma keveset ettem.",
+      "de": "Heute habe ich wenig gegessen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*hoy* is not over yet, so Spain uses he comido.",
+      "hu": "A *hoy* még nem ért véget, ezért Spanyolország a he comido alakot használja.",
+      "de": "*hoy* ist noch nicht vorbei, deshalb benutzt Spanien he comido."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "{:la} *Hoy* [comí] poco.",
+     "tr": {
+      "en": "Today I ate little.",
+      "hu": "Ma keveset ettem.",
+      "de": "Heute aß ich wenig."
+     },
+     "cat": 1,
+     "why": {
+      "en": "The meal is done, so Latin America uses comí, even with *hoy*.",
+      "hu": "Az étkezés megvolt, ezért Latin-Amerika a comí alakot használja, még a *hoy* mellett is.",
+      "de": "Das Essen ist vorbei, deshalb benutzt Lateinamerika comí, auch mit *hoy*."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "{:es}{:mx} *Todavía no* [ha llegado].",
+     "tr": {
+      "en": "She has not arrived yet.",
+      "hu": "Még nem érkezett meg.",
+      "de": "Sie ist noch nicht angekommen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "It can still happen, so these countries use ha llegado.",
+      "hu": "Még megtörténhet, ezért ezek az országok a ha llegado alakot használják.",
+      "de": "Es kann noch passieren, deshalb benutzen diese Länder ha llegado."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "{:ar} *Todavía no* [llegó].",
+     "tr": {
+      "en": "She has not arrived yet.",
+      "hu": "Még nem érkezett meg.",
+      "de": "Sie ist noch nicht angekommen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "Argentina uses the preterite even for what can still happen.",
+      "hu": "Argentína a befejezett múltat használja akkor is, ha még megtörténhet.",
+      "de": "Argentinien benutzt den Indefinido auch für das, was noch passieren kann."
+     }
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "It runs, or keeps repeating, up to now",
+      "hu": "A mai napig tart vagy ismétlődik",
+      "de": "Es läuft oder wiederholt sich bis jetzt"
+     },
+     "cat": 0,
+     "example": "Últimamente hemos viajado mucho."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "One finished event, closed time",
+      "hu": "Egy befejezett esemény, lezárt idő",
+      "de": "Ein abgeschlossenes Ereignis, abgeschlossene Zeit"
+     },
+     "cat": 1,
+     "example": "El lunes llegó mi tía."
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "What has not happened so far",
+      "hu": "Ami eddig nem történt meg",
+      "de": "Was bisher nicht passiert ist"
+     },
+     "cat": 0,
+     "example": "Hasta ahora no ha llamado nadie."
+    },
+    {
+     "id": "pick-16",
+     "rule": {
+      "en": "A closed year or date",
+      "hu": "Lezárt év vagy dátum",
+      "de": "Ein abgeschlossenes Jahr oder Datum"
+     },
+     "cat": 1,
+     "example": "En 2018 vivimos en Perú."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Yesterday I wrote a letter.",
+      "hu": "Tegnap írtam egy levelet.",
+      "de": "Gestern schrieb ich einen Brief."
+     },
+     "sentence": "Ayer ___ una carta.",
+     "options": [
+      "escribí",
+      "he escrito",
+      "escribió",
+      "escribo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with ayer.",
+       "hu": "Az összetett múlt nem megy az ayer mellé.",
+       "de": "Das Perfekt passt nicht zu ayer."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Last night Luis called me.",
+      "hu": "Tegnap este Luis felhívott.",
+      "de": "Gestern Abend rief mich Luis an."
+     },
+     "sentence": "Anoche Luis me ___.",
+     "options": [
+      "llamó",
+      "ha llamado",
+      "llamé",
+      "llama"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with anoche.",
+       "hu": "Az összetett múlt nem megy az anoche mellé.",
+       "de": "Das Perfekt passt nicht zu anoche."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "In 2018 we lived in Peru.",
+      "hu": "2018-ban Peruban éltünk.",
+      "de": "2018 lebten wir in Peru."
+     },
+     "sentence": "En 2018 ___ en Perú.",
+     "options": [
+      "vivimos",
+      "hemos vivido",
+      "vivieron",
+      "vivo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "2018 is a closed year.",
+      "hu": "A 2018 lezárt év.",
+      "de": "2018 ist ein abgeschlossenes Jahr."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with a closed year.",
+       "hu": "Az összetett múlt nem megy lezárt év mellé.",
+       "de": "Das Perfekt passt nicht zu einem abgeschlossenen Jahr."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I, in the present.",
+       "hu": "Ez az én, jelen időben.",
+       "de": "Das ist ich, im Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "Three days ago my aunt and uncle arrived.",
+      "hu": "Három napja megérkezett a nagynéném és a nagybátyám.",
+      "de": "Vor drei Tagen sind meine Tante und mein Onkel angekommen."
+     },
+     "sentence": "Hace tres días ___ mis tíos.",
+     "options": [
+      "llegaron",
+      "han llegado",
+      "llegó",
+      "llegamos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "One finished event.",
+      "hu": "Egy befejezett esemény.",
+      "de": "Ein abgeschlossenes Ereignis."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with hace tres días.",
+       "hu": "Az összetett múlt nem megy a hace tres días mellé.",
+       "de": "Das Perfekt passt nicht zu hace tres días."
+      },
+      {
+       "en": "Tíos is plural: llegaron.",
+       "hu": "A tíos többes szám: llegaron.",
+       "de": "Tíos ist Plural: llegaron."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Last year I traveled to Cali.",
+      "hu": "Tavaly Caliba utaztam.",
+      "de": "Letztes Jahr reiste ich nach Cali."
+     },
+     "sentence": "El año pasado ___ a Cali.",
+     "options": [
+      "viajé",
+      "he viajado",
+      "viajó",
+      "viajaré"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "el año pasado is closed.",
+      "hu": "Az el año pasado lezárt.",
+      "de": "el año pasado ist abgeschlossen."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with a closed year.",
+       "hu": "Az összetett múlt nem megy lezárt év mellé.",
+       "de": "Das Perfekt passt nicht zu einem abgeschlossenen Jahr."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "On Friday she came back home.",
+      "hu": "Pénteken hazajött.",
+      "de": "Am Freitag kam sie nach Hause zurück."
+     },
+     "sentence": "El viernes ___ a casa.",
+     "options": [
+      "volvió",
+      "ha vuelto",
+      "volví",
+      "vuelve"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "el viernes is a closed day.",
+      "hu": "Az el viernes lezárt nap.",
+      "de": "el viernes ist ein abgeschlossener Tag."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with a closed day.",
+       "hu": "Az összetett múlt nem megy lezárt nap mellé.",
+       "de": "Das Perfekt passt nicht zu einem abgeschlossenen Tag."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Lately she has slept little.",
+      "hu": "Mostanában keveset aludt.",
+      "de": "In letzter Zeit hat sie wenig geschlafen."
+     },
+     "sentence": "Últimamente ___ poco.",
+     "options": [
+      "ha dormido",
+      "he dormido",
+      "ha dormiendo",
+      "duerme"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "The participle is dormido.",
+       "hu": "A melléknévi igenév dormido.",
+       "de": "Das Partizip ist dormido."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "So far I have not done anything.",
+      "hu": "Eddig nem csináltam semmit.",
+      "de": "Bisher habe ich nichts gemacht."
+     },
+     "sentence": "Hasta ahora no ___ nada.",
+     "options": [
+      "he hecho",
+      "ha hecho",
+      "he hacido",
+      "hago"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hasta ahora is still open.",
+      "hu": "A hasta ahora még nyitott.",
+      "de": "hasta ahora ist noch offen."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "The participle of hacer is hecho.",
+       "hu": "A hacer melléknévi igeneve hecho.",
+       "de": "Das Partizip von hacer ist hecho."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "It has rained all week.",
+      "hu": "Egész héten esett az eső.",
+      "de": "Es hat die ganze Woche geregnet."
+     },
+     "sentence": "Toda la semana ___.",
+     "options": [
+      "ha llovido",
+      "han llovido",
+      "ha llovida",
+      "llueve"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "toda la semana reaches now.",
+      "hu": "A toda la semana a mostanáig ér.",
+      "de": "toda la semana reicht bis jetzt."
+     },
+     "wrong": [
+      {
+       "en": "Llover only has ha.",
+       "hu": "A llover-nek csak ha alakja van.",
+       "de": "Llover hat nur ha."
+      },
+      {
+       "en": "The participle never changes.",
+       "hu": "A melléknévi igenév soha nem változik.",
+       "de": "Das Partizip ändert sich nie."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "I have not eaten well for a week.",
+      "hu": "Egy hete nem ettem jól.",
+      "de": "Seit einer Woche habe ich nicht gut gegessen."
+     },
+     "sentence": "Desde hace una semana no ___ bien.",
+     "options": [
+      "he comido",
+      "ha comido",
+      "he comer",
+      "comeré"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "It still goes on.",
+      "hu": "Még tart.",
+      "de": "Es dauert noch an."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "After haber the participle is comido.",
+       "hu": "A haber után a melléknévi igenév comido.",
+       "de": "Nach haber ist das Partizip comido."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "My friends have always worked here.",
+      "hu": "A barátaim mindig itt dolgoztak. (mostanáig is)",
+      "de": "Meine Freunde haben schon immer hier gearbeitet."
+     },
+     "sentence": "Mis amigos siempre ___ aquí.",
+     "options": [
+      "han trabajado",
+      "ha trabajado",
+      "he trabajado",
+      "trabajarán"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "It is true up to now.",
+      "hu": "Mostanáig igaz.",
+      "de": "Es gilt bis jetzt."
+     },
+     "wrong": [
+      {
+       "en": "Amigos is plural: han.",
+       "hu": "Az amigos többes szám: han.",
+       "de": "Amigos ist Plural: han."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "Lately we have read a lot.",
+      "hu": "Mostanában sokat olvastunk.",
+      "de": "In letzter Zeit haben wir viel gelesen."
+     },
+     "sentence": "Últimamente ___ mucho.",
+     "options": [
+      "hemos leído",
+      "han leído",
+      "hemos leyendo",
+      "leeremos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "-yendo does not go with haber.",
+       "hu": "A -yendo nem megy a haber mellé.",
+       "de": "-yendo passt nicht zu haber."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Últimamente he dormido mal.",
+     "target": "Últimamente",
+     "tr": {
+      "en": "Lately I have slept badly.",
+      "hu": "Mostanában rosszul aludtam.",
+      "de": "In letzter Zeit habe ich schlecht geschlafen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a situation up to now → perfecto",
+        "hu": "mostanáig tartó helyzet → perfecto",
+        "de": "eine Situation bis jetzt → perfecto"
+       }
+      },
+      {
+       "text": {
+        "en": "a closed, single event → indefinido",
+        "hu": "lezárt, egyszeri esemény → indefinido",
+        "de": "ein abgeschlossenes, einmaliges Ereignis → indefinido"
+       },
+       "wrong": {
+        "en": "This would be the rule for a closed event (ayer dormí mal), but últimamente runs up to now.",
+        "hu": "Ez a lezárt esemény szabálya volna (ayer dormí mal), de az últimamente mostanáig tart.",
+        "de": "Das wäre die Regel für ein abgeschlossenes Ereignis (ayer dormí mal), últimamente reicht aber bis jetzt."
+       }
+      },
+      {
+       "text": {
+        "en": "a habit or background in the past → imperfecto",
+        "hu": "múltbeli szokás vagy háttér → imperfecto",
+        "de": "Gewohnheit oder Hintergrund in der Vergangenheit → imperfecto"
+       },
+       "wrong": {
+        "en": "This would be the rule for a habit (dormía mal), but here the situation runs up to now, and that decides the tense.",
+        "hu": "Ez a szokás szabálya volna (dormía mal), de itt a helyzet mostanáig tart, és ez dönti el az időt.",
+        "de": "Das wäre die Regel für eine Gewohnheit (dormía mal), hier reicht die Situation aber bis jetzt, und das entscheidet über die Zeitform."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Siempre he vivido aquí.",
+     "target": "Siempre",
+     "tr": {
+      "en": "I have always lived here.",
+      "hu": "Mindig itt laktam.",
+      "de": "Ich habe immer hier gewohnt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a closed, single event → indefinido",
+        "hu": "lezárt, egyszeri esemény → indefinido",
+        "de": "ein abgeschlossenes, einmaliges Ereignis → indefinido"
+       },
+       "wrong": {
+        "en": "This would be a closed point in time (el año pasado viví aquí), but siempre looks at the time up to now.",
+        "hu": "Ez lezárt időpont volna (el año pasado viví aquí), de a siempre a mostanáig tartó időt nézi.",
+        "de": "Das wäre ein abgeschlossener Zeitpunkt (el año pasado viví aquí), siempre blickt aber auf die Zeit bis jetzt."
+       }
+      },
+      {
+       "text": {
+        "en": "a situation up to now → perfecto",
+        "hu": "mostanáig tartó helyzet → perfecto",
+        "de": "eine Situation bis jetzt → perfecto"
+       }
+      },
+      {
+       "text": {
+        "en": "a habit or background in the past → imperfecto",
+        "hu": "múltbeli szokás vagy háttér → imperfecto",
+        "de": "Gewohnheit oder Hintergrund in der Vergangenheit → imperfecto"
+       },
+       "wrong": {
+        "en": "This would be the rule for a habit (siempre vivía aquí, but no longer), but here the situation runs up to now.",
+        "hu": "Ez a szokás szabálya volna (siempre vivía aquí, de már nem), de itt a helyzet mostanáig tart.",
+        "de": "Das wäre die Regel für eine Gewohnheit (siempre vivía aquí, aber nicht mehr), hier reicht die Situation aber bis jetzt."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Hasta ahora no ha llamado.",
+     "target": "Hasta ahora",
+     "tr": {
+      "en": "So far he has not called.",
+      "hu": "Eddig nem hívott fel.",
+      "de": "Bisher hat er nicht angerufen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a closed, single event → indefinido",
+        "hu": "lezárt, egyszeri esemény → indefinido",
+        "de": "ein abgeschlossenes, einmaliges Ereignis → indefinido"
+       },
+       "wrong": {
+        "en": "This would be a closed point (ayer no llamó), while hasta ahora leaves the time open.",
+        "hu": "Ez lezárt időpont volna (ayer no llamó), míg a hasta ahora nyitva hagyja az időt.",
+        "de": "Das wäre ein abgeschlossener Zeitpunkt (ayer no llamó), hasta ahora lässt die Zeit aber offen."
+       }
+      },
+      {
+       "text": {
+        "en": "a habit or background in the past → imperfecto",
+        "hu": "múltbeli szokás vagy háttér → imperfecto",
+        "de": "Gewohnheit oder Hintergrund in der Vergangenheit → imperfecto"
+       },
+       "wrong": {
+        "en": "This would be a habit (no llamaba), but here it is something that has not happened so far.",
+        "hu": "Ez szokás volna (no llamaba), de itt olyasmiről van szó, ami eddig nem történt meg.",
+        "de": "Das wäre eine Gewohnheit (no llamaba), hier ist es aber etwas, das bisher nicht geschehen ist."
+       }
+      },
+      {
+       "text": {
+        "en": "a negation that reaches the present moment → perfecto",
+        "hu": "a mostani pillanatig tartó tagadás → perfecto",
+        "de": "eine Verneinung, die bis zum jetzigen Moment reicht → perfecto"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Ayer comí con mi familia.",
+     "target": "Ayer",
+     "tr": {
+      "en": "Yesterday I ate with my family.",
+      "hu": "Tegnap a családommal ettem.",
+      "de": "Gestern habe ich mit meiner Familie gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a situation up to now → perfecto",
+        "hu": "mostanáig tartó helyzet → perfecto",
+        "de": "eine Situation bis jetzt → perfecto"
+       },
+       "wrong": {
+        "en": "This would mean a situation up to now (últimamente he comido con mi familia), but ayer is a closed day.",
+        "hu": "Ez mostanáig tartó helyzetet jelentene (últimamente he comido con mi familia), de az ayer lezárt nap.",
+        "de": "Das hieße eine Situation bis jetzt (últimamente he comido con mi familia), ayer ist aber ein abgeschlossener Tag."
+       }
+      },
+      {
+       "text": {
+        "en": "a closed, single event → indefinido",
+        "hu": "lezárt, egyszeri esemény → indefinido",
+        "de": "ein abgeschlossenes, einmaliges Ereignis → indefinido"
+       }
+      },
+      {
+       "text": {
+        "en": "a habit or background in the past → imperfecto",
+        "hu": "múltbeli szokás vagy háttér → imperfecto",
+        "de": "Gewohnheit oder Hintergrund in der Vergangenheit → imperfecto"
+       },
+       "wrong": {
+        "en": "This would mean a habit (comía con mi familia), but here there is one specific day.",
+        "hu": "Ez szokást jelentene (comía con mi familia), de itt egy konkrét napról van szó.",
+        "de": "Das hieße eine Gewohnheit (comía con mi familia), hier ist es aber ein bestimmter Tag."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "Últimamente las chicas han llegado tarde.",
+     "target": "han llegado",
+     "tr": {
+      "en": "Lately the girls have arrived late.",
+      "hu": "Mostanában későn érkeztek a lányok.",
+      "de": "In letzter Zeit sind die Mädchen zu spät angekommen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the participle does not agree",
+        "hu": "a melléknévi igenév nem egyezik",
+        "de": "das Partizip wird nicht angeglichen"
+       }
+      },
+      {
+       "text": {
+        "en": "the participle agrees with the subject",
+        "hu": "a melléknévi igenév egyezik az alannyal",
+        "de": "das Partizip stimmt mit dem Subjekt überein"
+       },
+       "wrong": {
+        "en": "That is a mistake: the participle after haber takes no ending, not «llegadas».",
+        "hu": "Ez hiba: a haber utáni melléknévi igenév nem kap végződést, nem «llegadas».",
+        "de": "Das ist ein Fehler: das Partizip nach haber bekommt keine Endung, nicht «llegadas»."
+       }
+      },
+      {
+       "text": {
+        "en": "the participle goes before haber",
+        "hu": "a melléknévi igenév a haber előtt áll",
+        "de": "das Partizip steht vor haber"
+       },
+       "wrong": {
+        "en": "That would be the reverse order («llegado han»), but haber comes first.",
+        "hu": "Ez a fordított sorrend volna («llegado han»), de a haber áll elöl.",
+        "de": "Das wäre die umgekehrte Reihenfolge («llegado han»), haber steht aber vorn."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-5",
+     "sentence": "Hasta ahora no lo he visto.",
+     "target": "lo he visto",
+     "tr": {
+      "en": "So far I have not seen it.",
+      "hu": "Eddig nem láttam.",
+      "de": "Bisher habe ich es nicht gesehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the pronoun goes after the participle",
+        "hu": "a névmás a melléknévi igenév után áll",
+        "de": "das Pronomen steht nach dem Partizip"
+       },
+       "wrong": {
+        "en": "That would be «no he visto lo», which does not exist: the pronoun does not follow the participle.",
+        "hu": "Ez «no he visto lo» volna, ami nem létezik: a névmás nem követi a melléknévi igenevet.",
+        "de": "Das wäre «no he visto lo», das gibt es nicht: das Pronomen folgt nicht dem Partizip."
+       }
+      },
+      {
+       "text": {
+        "en": "the pronoun goes between haber and the participle",
+        "hu": "a névmás a haber és a melléknévi igenév között áll",
+        "de": "das Pronomen steht zwischen haber und Partizip"
+       },
+       "wrong": {
+        "en": "That would be «no he lo visto», which does not exist: the two parts never split.",
+        "hu": "Ez «no he lo visto» volna, ami nem létezik: a két rész sosem válik szét.",
+        "de": "Das wäre «no he lo visto», das gibt es nicht: die zwei Teile trennen sich nie."
+       }
+      },
+      {
+       "text": {
+        "en": "the pronoun goes before haber",
+        "hu": "a névmás a haber előtt áll",
+        "de": "das Pronomen steht vor haber"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Hoy comí tarde.",
+     "target": "comí",
+     "tr": {
+      "en": "I ate late today.",
+      "hu": "Ma későn ettem.",
+      "de": "Heute habe ich spät gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "one finished event today: {:la}",
+        "hu": "egy befejezett esemény ma: {:la}",
+        "de": "ein abgeschlossenes Ereignis heute: {:la}"
+       }
+      },
+      {
+       "text": {
+        "en": "hoy always takes the perfect",
+        "hu": "a hoy mindig összetett múltat kap",
+        "de": "hoy steht immer mit dem Perfekt"
+       },
+       "wrong": {
+        "en": "Only in Spain {:es}: hoy he comido tarde.",
+        "hu": "Csak Spanyolországban {:es}: hoy he comido tarde.",
+        "de": "Nur in Spanien {:es}: hoy he comido tarde."
+       }
+      },
+      {
+       "text": {
+        "en": "a habit in the past",
+        "hu": "múltbeli szokás",
+        "de": "eine Gewohnheit in der Vergangenheit"
+       },
+       "wrong": {
+        "en": "That would be the imperfect, but this is one finished event.",
+        "hu": "Az a folyamatos múlt lenne, de ez egy befejezett esemény.",
+        "de": "Das wäre der Imperfecto, aber das ist ein abgeschlossenes Ereignis."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I have always lived here",
+      "hu": "Mindig itt éltem.",
+      "de": "Ich habe schon immer hier gewohnt."
+     },
+     "accept": [
+      [
+       "siempre",
+       "he",
+       "vivido",
+       "aquí"
+      ],
+      [
+       "he",
+       "vivido",
+       "siempre",
+       "aquí"
+      ],
+      [
+       "he",
+       "vivido",
+       "aquí",
+       "siempre"
+      ],
+      [
+       "aquí",
+       "he",
+       "vivido",
+       "siempre"
+      ],
+      [
+       "aquí",
+       "siempre",
+       "he",
+       "vivido"
+      ]
+     ],
+     "extra": [
+      "ha",
+      "hemos",
+      "vivo"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "I wrote yesterday",
+      "hu": "Tegnap írtam.",
+      "de": "Gestern schrieb ich."
+     },
+     "accept": [
+      [
+       "ayer",
+       "escribí"
+      ],
+      [
+       "escribí",
+       "ayer"
+      ]
+     ],
+     "extra": [
+      "he",
+      "escrito",
+      "escribió",
+      "escribo"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "So far she has not called",
+      "hu": "Eddig nem hívott fel.",
+      "de": "Bisher hat sie nicht angerufen."
+     },
+     "accept": [
+      [
+       "hasta",
+       "ahora",
+       "no",
+       "ha",
+       "llamado"
+      ],
+      [
+       "no",
+       "ha",
+       "llamado",
+       "hasta",
+       "ahora"
+      ]
+     ],
+     "extra": [
+      "he",
+      "llamó",
+      "llamando"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "Lately we have done a lot",
+      "hu": "Mostanában sokat csináltunk.",
+      "de": "In letzter Zeit haben wir viel gemacht."
+     },
+     "accept": [
+      [
+       "últimamente",
+       "hemos",
+       "hecho",
+       "mucho"
+      ],
+      [
+       "hemos",
+       "hecho",
+       "mucho",
+       "últimamente"
+      ]
+     ],
+     "extra": [
+      "han",
+      "hacemos",
+      "hago"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "He opened the door last night",
+      "hu": "Tegnap este kinyitotta az ajtót.",
+      "de": "Gestern Abend öffnete er die Tür."
+     },
+     "accept": [
+      [
+       "anoche",
+       "abrió",
+       "la",
+       "puerta"
+      ],
+      [
+       "abrió",
+       "la",
+       "puerta",
+       "anoche"
+      ]
+     ],
+     "extra": [
+      "ha",
+      "abierto",
+      "abrí"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Last year I traveled",
+      "hu": "Tavaly utaztam.",
+      "de": "Letztes Jahr reiste ich."
+     },
+     "accept": [
+      [
+       "el",
+       "año",
+       "pasado",
+       "viajé"
+      ],
+      [
+       "viajé",
+       "el",
+       "año",
+       "pasado"
+      ]
+     ],
+     "extra": [
+      "he",
+      "viajado",
+      "viajó"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "They have broken the window",
+      "hu": "Eltörték az ablakot.",
+      "de": "Sie haben das Fenster zerbrochen."
+     },
+     "accept": [
+      [
+       "han",
+       "roto",
+       "la",
+       "ventana"
+      ]
+     ],
+     "extra": [
+      "he",
+      "rompido",
+      "hemos"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "She has said everything",
+      "hu": "Mindent elmondott.",
+      "de": "Sie hat alles gesagt."
+     },
+     "accept": [
+      [
+       "ha",
+       "dicho",
+       "todo"
+      ]
+     ],
+     "extra": [
+      "he",
+      "decido",
+      "dijo"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Two days ago he left",
+      "hu": "Két napja elment.",
+      "de": "Vor zwei Tagen ging er weg."
+     },
+     "accept": [
+      [
+       "hace",
+       "dos",
+       "días",
+       "salió"
+      ],
+      [
+       "salió",
+       "hace",
+       "dos",
+       "días"
+      ]
+     ],
+     "extra": [
+      "ha",
+      "salido",
+      "salí"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Lately I have slept well",
+      "hu": "Mostanában jól aludtam.",
+      "de": "In letzter Zeit habe ich gut geschlafen."
+     },
+     "accept": [
+      [
+       "últimamente",
+       "he",
+       "dormido",
+       "bien"
+      ],
+      [
+       "he",
+       "dormido",
+       "bien",
+       "últimamente"
+      ]
+     ],
+     "extra": [
+      "ha",
+      "dormiendo",
+      "durmió"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "We went to Cali on Friday",
+      "hu": "Pénteken Caliba mentünk.",
+      "de": "Am Freitag fuhren wir nach Cali."
+     },
+     "accept": [
+      [
+       "el",
+       "viernes",
+       "fuimos",
+       "a",
+       "Cali"
+      ],
+      [
+       "fuimos",
+       "a",
+       "Cali",
+       "el",
+       "viernes"
+      ]
+     ],
+     "extra": [
+      "hemos",
+      "ido",
+      "fueron"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Yesterday I saw Luis.",
+      "hu": "Tegnap láttam Luist.",
+      "de": "Gestern habe ich Luis gesehen."
+     },
+     "model": "Ayer *vi* a Luis.",
+     "accept": [
+      "Ayer vi a Luis.",
+      "ayer vi a Luis",
+      "ayer yo vi a Luis",
+      "vi a Luis ayer",
+      "yo vi a Luis ayer"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Lately he has traveled a lot.",
+      "hu": "Mostanában sokat utazott.",
+      "de": "In letzter Zeit ist er viel gereist."
+     },
+     "model": "Últimamente *ha viajado* mucho.",
+     "accept": [
+      "Últimamente ha viajado mucho.",
+      "últimamente ha viajado mucho",
+      "últimamente él ha viajado mucho",
+      "ha viajado mucho últimamente",
+      "él ha viajado mucho últimamente"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Last night I slept badly.",
+      "hu": "Tegnap éjjel rosszul aludtam.",
+      "de": "Letzte Nacht habe ich schlecht geschlafen."
+     },
+     "model": "Anoche *dormí* mal.",
+     "accept": [
+      "Anoche dormí mal.",
+      "anoche dormí mal",
+      "anoche yo dormí mal",
+      "dormí mal anoche",
+      "yo dormí mal anoche"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "So far I have read two books.",
+      "hu": "Eddig két könyvet olvastam el.",
+      "de": "Bisher habe ich zwei Bücher gelesen."
+     },
+     "model": "Hasta ahora *he leído* dos libros.",
+     "accept": [
+      "Hasta ahora he leído dos libros.",
+      "hasta ahora he leído dos libros",
+      "hasta ahora yo he leído dos libros",
+      "he leído dos libros hasta ahora",
+      "yo he leído dos libros hasta ahora"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hasta ahora is still open.",
+      "hu": "A hasta ahora még nyitott.",
+      "de": "hasta ahora ist noch offen."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We traveled to Cali last year.",
+      "hu": "Tavaly Caliba utaztunk.",
+      "de": "Letztes Jahr sind wir nach Cali gereist."
+     },
+     "model": "El año pasado *viajamos* a Cali.",
+     "accept": [
+      "El año pasado viajamos a Cali.",
+      "el año pasado viajamos a Cali",
+      "el año pasado nosotros/nosotras viajamos a Cali",
+      "viajamos a Cali el año pasado",
+      "nosotros/nosotras viajamos a Cali el año pasado"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "el año pasado is closed.",
+      "hu": "Az el año pasado lezárt.",
+      "de": "el año pasado ist abgeschlossen."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It has rained all week.",
+      "hu": "Egész héten esett az eső.",
+      "de": "Es hat die ganze Woche geregnet."
+     },
+     "model": "*Ha llovido* toda la semana.",
+     "accept": [
+      "Ha llovido toda la semana.",
+      "ha llovido toda la semana",
+      "toda la semana ha llovido"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "It goes on up to now.",
+      "hu": "A mai napig tart.",
+      "de": "Es dauert bis jetzt an."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Two days ago my uncle arrived.",
+      "hu": "Két napja megérkezett a nagybátyám.",
+      "de": "Vor zwei Tagen ist mein Onkel angekommen."
+     },
+     "model": "Hace dos días *llegó* mi tío.",
+     "accept": [
+      "Hace dos días llegó mi tío.",
+      "hace dos días llegó mi tío",
+      "llegó mi tío hace dos días",
+      "hace dos días mi tío llegó",
+      "mi tío llegó hace dos días"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "hace dos días is one point in the past.",
+      "hu": "A hace dos días egy pont a múltban.",
+      "de": "hace dos días ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have not eaten well for a week.",
+      "hu": "Egy hete nem ettem jól.",
+      "de": "Seit einer Woche habe ich nicht gut gegessen."
+     },
+     "model": "Desde hace una semana no *he comido* bien.",
+     "accept": [
+      "Desde hace una semana no he comido bien.",
+      "desde hace una semana no he comido bien",
+      "desde hace una semana yo no he comido bien",
+      "no he comido bien desde hace una semana",
+      "yo no he comido bien desde hace una semana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "It still goes on.",
+      "hu": "Még tart.",
+      "de": "Es dauert noch an."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "In 2018 they lived in Peru.",
+      "hu": "2018-ban Peruban éltek.",
+      "de": "2018 haben sie in Peru gewohnt."
+     },
+     "model": "En 2018 *vivieron* en Perú.",
+     "accept": [
+      "En 2018 vivieron en Perú.",
+      "en 2018 vivieron en Perú",
+      "en 2018 ellos/ellas vivieron en Perú",
+      "vivieron en Perú en 2018",
+      "ellos/ellas vivieron en Perú en 2018"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "2018 is a closed year.",
+      "hu": "A 2018 lezárt év.",
+      "de": "2018 ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "So far they have broken two windows.",
+      "hu": "Eddig két ablakot törtek el.",
+      "de": "Bisher haben sie zwei Fenster zerbrochen."
+     },
+     "model": "Hasta ahora *han roto* dos ventanas.",
+     "accept": [
+      "Hasta ahora han roto dos ventanas.",
+      "hasta ahora han roto dos ventanas",
+      "hasta ahora ellos/ellas han roto dos ventanas",
+      "han roto dos ventanas hasta ahora",
+      "ellos/ellas han roto dos ventanas hasta ahora"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hasta ahora is still open.",
+      "hu": "A hasta ahora még nyitott.",
+      "de": "hasta ahora ist noch offen."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I worked a lot today.",
+      "hu": "Ma sokat dolgoztam.",
+      "de": "Heute habe ich viel gearbeitet."
+     },
+     "model": "Hoy *trabajé* mucho.",
+     "accept": [
+      "Hoy trabajé mucho.",
+      "hoy he trabajado mucho",
+      "hoy trabajé mucho",
+      "hoy yo he trabajado mucho",
+      "hoy yo trabajé mucho",
+      "he trabajado mucho hoy",
+      "trabajé mucho hoy",
+      "yo he trabajado mucho hoy",
+      "yo trabajé mucho hoy"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:la} hoy *trabajé*, {:es} hoy *he trabajado*.",
+      "hu": "{:la} hoy *trabajé*, {:es} hoy *he trabajado*.",
+      "de": "{:la} hoy *trabajé*, {:es} hoy *he trabajado*."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She has not arrived yet.",
+      "hu": "Még nem érkezett meg.",
+      "de": "Sie ist noch nicht angekommen."
+     },
+     "model": "Todavía no *ha llegado*.",
+     "accept": [
+      "Todavía no ha llegado.",
+      "todavía no ha llegado",
+      "todavía no llegó",
+      "todavía ella no ha llegado",
+      "todavía ella no llegó",
+      "no ha llegado todavía",
+      "no llegó todavía",
+      "ella no ha llegado todavía",
+      "ella no llegó todavía",
+      "aún no ha llegado",
+      "aún no llegó",
+      "aún ella no ha llegado",
+      "aún ella no llegó",
+      "no ha llegado aún",
+      "no llegó aún",
+      "ella no ha llegado aún",
+      "ella no llegó aún"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:es}{:mx} *ha llegado*, {:ar} *llegó*.",
+      "hu": "{:es}{:mx} *ha llegado*, {:ar} *llegó*.",
+      "de": "{:es}{:mx} *ha llegado*, {:ar} *llegó*."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He has never been to Peru.",
+      "hu": "Soha nem járt Peruban.",
+      "de": "Er war noch nie in Peru."
+     },
+     "model": "Nunca *ha ido* a Perú.",
+     "accept": [
+      "Nunca ha ido a Perú.",
+      "nunca ha ido a Perú",
+      "nunca fue a Perú",
+      "él nunca ha ido a Perú",
+      "él nunca fue a Perú",
+      "no ha ido nunca a Perú",
+      "no fue nunca a Perú",
+      "él no ha ido nunca a Perú",
+      "él no fue nunca a Perú",
+      "nunca ha estado en Perú",
+      "nunca estuvo en Perú",
+      "él nunca ha estado en Perú",
+      "él nunca estuvo en Perú",
+      "jamás ha ido a Perú",
+      "jamás fue a Perú",
+      "él jamás ha ido a Perú",
+      "él jamás fue a Perú"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:es} nunca *ha ido*, {:la} also nunca *fue*.",
+      "hu": "{:es} nunca *ha ido*, {:la} szintén nunca *fue*.",
+      "de": "{:es} nunca *ha ido*, {:la} auch nunca *fue*."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "Anoche *comimos* tacos.",
+     "model": {
+      "en": "Last night we ate tacos.",
+      "hu": "Tegnap este tacót ettünk.",
+      "de": "Gestern Abend haben wir Tacos gegessen."
+     },
+     "accept": {
+      "en": [
+       "Last night we ate tacos.",
+       "last night we ate tacos",
+       "last night we had tacos",
+       "we ate tacos last night",
+       "we had tacos last night"
+      ],
+      "hu": [
+       "Tegnap este tacót ettünk",
+       "Tegnap este tacókat ettünk",
+       "Tacót ettünk tegnap este"
+      ],
+      "de": [
+       "Gestern Abend haben wir Tacos gegessen",
+       "Wir haben gestern Abend Tacos gegessen",
+       "Gestern Abend aßen wir Tacos"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Últimamente *he comido* mal.",
+     "model": {
+      "en": "Lately I have eaten badly.",
+      "hu": "Mostanában rosszul ettem.",
+      "de": "In letzter Zeit habe ich schlecht gegessen."
+     },
+     "accept": {
+      "en": [
+       "Lately I have eaten badly.",
+       "lately I have eaten badly",
+       "lately I have eaten poorly",
+       "lately I have been eating badly",
+       "lately I have been eating poorly",
+       "I have eaten badly lately",
+       "I have eaten poorly lately",
+       "I have been eating badly lately",
+       "I have been eating poorly lately",
+       "recently I have eaten badly",
+       "recently I have eaten poorly",
+       "recently I have been eating badly",
+       "recently I have been eating poorly",
+       "I have eaten badly recently",
+       "I have eaten poorly recently",
+       "I have been eating badly recently",
+       "I have been eating poorly recently"
+      ],
+      "hu": [
+       "Mostanában rosszul ettem",
+       "Mostanában rosszul étkeztem",
+       "Rosszul ettem mostanában"
+      ],
+      "de": [
+       "In letzter Zeit habe ich schlecht gegessen",
+       "Ich habe in letzter Zeit schlecht gegessen",
+       "Zuletzt habe ich schlecht gegessen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Hasta ahora no *han llamado*.",
+     "model": {
+      "en": "So far they have not called.",
+      "hu": "Eddig nem hívtak.",
+      "de": "Bisher haben sie nicht angerufen."
+     },
+     "accept": {
+      "en": [
+       "So far they have not called.",
+       "so far they have not called",
+       "so far they have not phoned",
+       "they have not called so far",
+       "they have not phoned so far",
+       "so far they haven't called",
+       "so far they haven't phoned",
+       "they haven't called so far",
+       "they haven't phoned so far"
+      ],
+      "hu": [
+       "Eddig nem hívtak",
+       "Eddig nem telefonáltak",
+       "Még nem hívtak fel"
+      ],
+      "de": [
+       "Bisher haben sie nicht angerufen",
+       "Sie haben bisher nicht angerufen",
+       "Bis jetzt haben sie nicht angerufen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "hasta ahora is still open.",
+      "hu": "A hasta ahora még nyitott.",
+      "de": "hasta ahora ist noch offen."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Hace dos años *llegué* a Cali.",
+     "model": {
+      "en": "Two years ago I arrived in Cali.",
+      "hu": "Két éve érkeztem Caliba.",
+      "de": "Vor zwei Jahren bin ich in Cali angekommen."
+     },
+     "accept": {
+      "en": [
+       "Two years ago I arrived in Cali.",
+       "two years ago I arrived in Cali",
+       "two years ago I came to Cali",
+       "two years ago I got to Cali",
+       "I arrived in Cali two years ago",
+       "I came to Cali two years ago",
+       "I got to Cali two years ago"
+      ],
+      "hu": [
+       "Két éve érkeztem Caliba",
+       "Két éve megérkeztem Caliba",
+       "Caliba két éve érkeztem"
+      ],
+      "de": [
+       "Vor zwei Jahren bin ich in Cali angekommen",
+       "Vor zwei Jahren kam ich in Cali an",
+       "Ich bin vor zwei Jahren in Cali angekommen"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "hace dos años is one point in the past.",
+      "hu": "A hace dos años egy pont a múltban.",
+      "de": "hace dos años ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Desde hace un mes *hemos viajado* mucho.",
+     "model": {
+      "en": "We have traveled a lot for a month.",
+      "hu": "Egy hónapja sokat utazunk.",
+      "de": "Seit einem Monat sind wir viel gereist."
+     },
+     "accept": {
+      "en": [
+       "We have traveled a lot for a month.",
+       "for a month we have traveled a lot",
+       "for a month we have travelled a lot",
+       "we have traveled a lot for a month",
+       "we have travelled a lot for a month",
+       "for a month we have been traveling a lot",
+       "for a month we have been travelling a lot",
+       "we have been traveling a lot for a month",
+       "we have been travelling a lot for a month"
+      ],
+      "hu": [
+       "Egy hónapja sokat utazunk",
+       "Egy hónapja sokat utaztunk",
+       "Egy hónapja nagyon sokat utaztunk"
+      ],
+      "de": [
+       "Seit einem Monat sind wir viel gereist",
+       "Seit einem Monat reisen wir viel",
+       "Wir sind seit einem Monat viel gereist"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "It goes on up to now.",
+      "hu": "A mai napig tart.",
+      "de": "Es dauert bis jetzt an."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Escribo una carta.",
+     "tr": {
+      "en": "I write a letter.",
+      "hu": "Levelet írok.",
+      "de": "Ich schreibe einen Brief."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*He escrito* una carta.",
+     "accept": [
+      "He escrito una carta.",
+      "he escrito una carta",
+      "yo he escrito una carta"
+     ],
+     "why": {
+      "en": "escribo → he escrito (irregular participle)",
+      "hu": "escribo → he escrito (szabálytalan melléknévi igenév)",
+      "de": "escribo → he escrito (unregelmäßiges Partizip)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Comemos tacos.",
+     "tr": {
+      "en": "We eat tacos.",
+      "hu": "Tacót eszünk.",
+      "de": "Wir essen Tacos."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*Hemos comido* tacos.",
+     "accept": [
+      "Hemos comido tacos.",
+      "hemos comido tacos",
+      "nosotros/nosotras hemos comido tacos"
+     ],
+     "why": {
+      "en": "comemos → hemos comido (-ido participle)",
+      "hu": "comemos → hemos comido (-ido melléknévi igenév)",
+      "de": "comemos → hemos comido (-ido-Partizip)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Ve la película.",
+     "tr": {
+      "en": "She watches the movie.",
+      "hu": "Nézi a filmet.",
+      "de": "Sie schaut den Film."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*Ha visto* la película.",
+     "accept": [
+      "Ha visto la película.",
+      "ella ha visto la película"
+     ],
+     "why": {
+      "en": "ve → ha visto (irregular participle)",
+      "hu": "ve → ha visto (szabálytalan melléknévi igenév)",
+      "de": "ve → ha visto (unregelmäßiges Partizip)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Hacen la tarea.",
+     "tr": {
+      "en": "They do the homework.",
+      "hu": "Megcsinálják a leckét.",
+      "de": "Sie machen die Hausaufgaben."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Hicieron* la tarea.",
+     "accept": [
+      "Hicieron la tarea.",
+      "hicieron la tarea",
+      "ellos/ellas hicieron la tarea"
+     ],
+     "why": {
+      "en": "hacen → hicieron (new stem hic-)",
+      "hu": "hacen → hicieron (új tő: hic-)",
+      "de": "hacen → hicieron (neuer Stamm hic-)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Vive en Perú.",
+     "tr": {
+      "en": "She lives in Peru.",
+      "hu": "Peruban él.",
+      "de": "Sie lebt in Peru."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*Ha vivido* en Perú.",
+     "accept": [
+      "Ha vivido en Perú.",
+      "ella ha vivido en Perú"
+     ],
+     "why": {
+      "en": "vive → ha vivido (-ido participle)",
+      "hu": "vive → ha vivido (-ido melléknévi igenév)",
+      "de": "vive → ha vivido (-ido-Partizip)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Hemos viajado mucho.",
+     "tr": {
+      "en": "We have traveled a lot.",
+      "hu": "Sokat utaztunk.",
+      "de": "Wir sind viel gereist."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Viajamos* mucho.",
+     "accept": [
+      "Viajamos mucho.",
+      "viajamos mucho",
+      "nosotros/nosotras viajamos mucho"
+     ],
+     "why": {
+      "en": "hemos viajado → viajamos (one word)",
+      "hu": "hemos viajado → viajamos (egy szó)",
+      "de": "hemos viajado → viajamos (ein Wort)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "He abierto la puerta.",
+     "tr": {
+      "en": "I have opened the door.",
+      "hu": "Kinyitottam az ajtót.",
+      "de": "Ich habe die Tür geöffnet."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Abrí* la puerta.",
+     "accept": [
+      "Abrí la puerta.",
+      "abrí la puerta",
+      "yo abrí la puerta"
+     ],
+     "why": {
+      "en": "he abierto → abrí (accent on í)",
+      "hu": "he abierto → abrí (ékezet az í-n)",
+      "de": "he abierto → abrí (Akzent auf í)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Han dicho la verdad.",
+     "tr": {
+      "en": "They have told the truth.",
+      "hu": "Igazat mondtak.",
+      "de": "Sie haben die Wahrheit gesagt."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Dijeron* la verdad.",
+     "accept": [
+      "Dijeron la verdad.",
+      "dijeron la verdad",
+      "ellos/ellas dijeron la verdad"
+     ],
+     "why": {
+      "en": "han dicho → dijeron (stem dij-, -eron)",
+      "hu": "han dicho → dijeron (tő: dij-, -eron)",
+      "de": "han dicho → dijeron (Stamm dij-, -eron)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Has puesto la mesa.",
+     "tr": {
+      "en": "You have set the table.",
+      "hu": "Megterítetted az asztalt.",
+      "de": "Du hast den Tisch gedeckt."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Pusiste* la mesa.",
+     "accept": [
+      "Pusiste la mesa.",
+      "pusiste la mesa",
+      "tú pusiste la mesa"
+     ],
+     "why": {
+      "en": "has puesto → pusiste (new stem pus-)",
+      "hu": "has puesto → pusiste (új tő: pus-)",
+      "de": "has puesto → pusiste (neuer Stamm pus-)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Ha llamado Ana.",
+     "tr": {
+      "en": "Ana has called.",
+      "hu": "Ana telefonált.",
+      "de": "Ana hat angerufen."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Llamó* Ana.",
+     "accept": [
+      "Llamó Ana.",
+      "Ana llamó"
+     ],
+     "why": {
+      "en": "ha llamado → llamó (accent on ó)",
+      "hu": "ha llamado → llamó (ékezet az ó-n)",
+      "de": "ha llamado → llamó (Akzent auf ó)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Compro pan.",
+     "tr": {
+      "en": "I buy bread.",
+      "hu": "Kenyeret veszek.",
+      "de": "Ich kaufe Brot."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*He comprado* pan.",
+     "accept": [
+      "He comprado pan.",
+      "he comprado pan",
+      "yo he comprado pan"
+     ],
+     "why": {
+      "en": "compro → he comprado (he + -ado)",
+      "hu": "compro → he comprado (he + -ado)",
+      "de": "compro → he comprado (he + -ado)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Trabajó mucho.",
+     "tr": {
+      "en": "He worked a lot.",
+      "hu": "Sokat dolgozott.",
+      "de": "Er hat viel gearbeitet."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*Ha trabajado* mucho.",
+     "accept": [
+      "Ha trabajado mucho.",
+      "ha trabajado mucho",
+      "él ha trabajado mucho",
+      "ella ha trabajado mucho",
+      "usted ha trabajado mucho"
+     ],
+     "why": {
+      "en": "trabajó → ha trabajado (ha + -ado)",
+      "hu": "trabajó → ha trabajado (ha + -ado)",
+      "de": "trabajó → ha trabajado (ha + -ado)"
+     }
+    }
+   ]
+  }
+ ]
+}

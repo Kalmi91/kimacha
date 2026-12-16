@@ -1,0 +1,3033 @@
+{
+ "format": 2,
+ "topic": "verbos-reflexivos",
+ "title": {
+  "en": "Reflexive verbs: doing it to yourself",
+  "hu": "Visszaható igék: magaddal teszed",
+  "de": "Reflexive Verben: Du tust es dir selbst"
+ },
+ "sub": {
+  "en": "me levanto = I get up",
+  "hu": "me levanto = felkelek",
+  "de": "me levanto = ich stehe auf"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "to yourself",
+    "hu": "saját magára",
+    "de": "auf sich selbst"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "each other",
+    "hu": "egymást",
+    "de": "einander"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "not reflexive",
+    "hu": "nem visszaható",
+    "de": "nicht reflexiv"
+   },
+   "color": "d"
+  }
+ ],
+ "ask": {
+  "en": "Who gets the action of the underlined verb?",
+  "hu": "Kire irányul az aláhúzott ige cselekvése?",
+  "de": "Wen betrifft die Handlung des unterstrichenen Verbs?"
+ },
+ "askRule": {
+  "en": "Who gets the action here?",
+  "hu": "Kire irányul itt a cselekvés?",
+  "de": "Wen betrifft die Handlung hier?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "What it says",
+    "hu": "Mit fejez ki",
+    "de": "Was es sagt"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "You do it to yourself: {e me} ducho",
+     "hu": "Saját magaddal csinálod: {e me} ducho",
+     "de": "Du tust es dir selbst an: {e me} ducho"
+    },
+    {
+     "en": "Two people do it to each other: {e nos} vemos",
+     "hu": "Ketten egymással csinálják: {e nos} vemos",
+     "de": "Zwei Personen tun es einander: {e nos} vemos"
+    },
+    {
+     "en": "You become something, or stay: {e se} pone contento, {e me} quedo",
+     "hu": "Valamivé válsz, vagy valahol maradsz: {e se} pone contento, {e me} quedo",
+     "de": "Du wirst etwas oder bleibst: {e se} pone contento, {e me} quedo"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How to build it",
+    "hu": "Hogyan képezzük",
+    "de": "So bildet man es"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{e me, te, se, nos, os, se} + the normal verb form",
+     "hu": "{e me, te, se, nos, os, se} + a normál igealak",
+     "de": "{e me, te, se, nos, os, se} + die normale Verbform"
+    },
+    {
+     "en": "The pronoun goes before the verb: {e me} levanto",
+     "hu": "A névmás az ige előtt áll: {e me} levanto",
+     "de": "Das Pronomen steht vor dem Verb: {e me} levanto"
+    },
+    {
+     "en": "Or at the end of an infinitive or -ando, -iendo form: voy a levantar{e me}",
+     "hu": "Vagy a főnévi igenév, illetve az -ando, -iendo alak végén: voy a levantar{e me}",
+     "de": "Oder am Ende eines Infinitivs oder einer -ando, -iendo-Form: voy a levantar{e me}"
+    },
+    {
+     "en": "A group: vosotros {e os} levantáis {:es}, ustedes {e se} levantan {:la}",
+     "hu": "Csoport: vosotros {e os} levantáis {:es}, ustedes {e se} levantan {:la}",
+     "de": "Eine Gruppe: vosotros {e os} levantáis {:es}, ustedes {e se} levantan {:la}"
+    },
+    {
+     "en": "acostarse changes o to {s ue}: me ac{s ue}sto",
+     "hu": "Az acostarse az o-t {s ue}-re cseréli: me ac{s ue}sto",
+     "de": "acostarse wechselt o zu {s ue}: me ac{s ue}sto"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "To yourself",
+    "hu": "Saját magára",
+    "de": "An sich selbst"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "levantarse",
+     "gloss": {
+      "en": "to get up",
+      "hu": "felkelni",
+      "de": "aufstehen"
+     },
+     "example": "{e Me levanto} a las siete.",
+     "tr": {
+      "en": "I get up at seven.",
+      "hu": "Hétkor kelek fel.",
+      "de": "Ich stehe um sieben auf."
+     }
+    },
+    {
+     "word": "ducharse",
+     "gloss": {
+      "en": "to shower",
+      "hu": "zuhanyozni",
+      "de": "duschen"
+     },
+     "example": "{e Se ducha} antes de desayunar.",
+     "tr": {
+      "en": "He showers before breakfast.",
+      "hu": "Reggeli előtt zuhanyozik.",
+      "de": "Er duscht vor dem Frühstück."
+     }
+    },
+    {
+     "word": "vestirse",
+     "gloss": {
+      "en": "to get dressed",
+      "hu": "felöltözni",
+      "de": "sich anziehen"
+     },
+     "example": "{e Me visto} rápido por la mañana.",
+     "tr": {
+      "en": "I get dressed quickly in the morning.",
+      "hu": "Reggel gyorsan felöltözöm.",
+      "de": "Ich ziehe mich morgens schnell an."
+     }
+    },
+    {
+     "word": "acostarse",
+     "gloss": {
+      "en": "to go to bed",
+      "hu": "lefeküdni",
+      "de": "sich hinlegen"
+     },
+     "example": "{e Me acuesto} a las once.",
+     "tr": {
+      "en": "I go to bed at eleven.",
+      "hu": "Tizenegykor lefekszem.",
+      "de": "Ich gehe um elf ins Bett."
+     }
+    },
+    {
+     "word": "lavarse",
+     "gloss": {
+      "en": "to wash up",
+      "hu": "megmosakodni",
+      "de": "sich waschen"
+     },
+     "example": "{e Nos lavamos} antes de comer.",
+     "tr": {
+      "en": "We wash up before eating.",
+      "hu": "Evés előtt megmosakodunk.",
+      "de": "Wir waschen uns vor dem Essen."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Each other",
+    "hu": "Egymást",
+    "de": "Einander"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "quererse",
+     "gloss": {
+      "en": "to love each other",
+      "hu": "szeretni egymást",
+      "de": "sich lieben"
+     },
+     "example": "Mis padres {e se quieren} mucho.",
+     "tr": {
+      "en": "My parents love each other a lot.",
+      "hu": "A szüleim nagyon szeretik egymást.",
+      "de": "Meine Eltern lieben sich sehr."
+     }
+    },
+    {
+     "word": "verse",
+     "gloss": {
+      "en": "to see each other",
+      "hu": "látni egymást",
+      "de": "sich sehen"
+     },
+     "example": "{e Nos vemos} todos los días.",
+     "tr": {
+      "en": "We see each other every day.",
+      "hu": "Minden nap látjuk egymást.",
+      "de": "Wir sehen uns jeden Tag."
+     }
+    },
+    {
+     "word": "escribirse",
+     "gloss": {
+      "en": "to write to each other",
+      "hu": "írni egymásnak",
+      "de": "sich schreiben"
+     },
+     "example": "{e Se escriben} cada semana.",
+     "tr": {
+      "en": "They write to each other every week.",
+      "hu": "Minden héten írnak egymásnak.",
+      "de": "Sie schreiben sich jede Woche."
+     }
+    },
+    {
+     "word": "ayudarse",
+     "gloss": {
+      "en": "to help each other",
+      "hu": "segíteni egymásnak",
+      "de": "sich helfen"
+     },
+     "example": "{e Nos ayudamos} siempre.",
+     "tr": {
+      "en": "We always help each other.",
+      "hu": "Mindig segítjük egymást.",
+      "de": "Wir helfen uns immer."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Become, stay",
+    "hu": "Valamivé válni, maradni",
+    "de": "Werden, bleiben"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "ponerse",
+     "gloss": {
+      "en": "to become, to get",
+      "hu": "valamivé válni, lenni",
+      "de": "werden"
+     },
+     "example": "{e Se pone} nervioso antes del examen.",
+     "tr": {
+      "en": "He gets nervous before the exam.",
+      "hu": "A vizsga előtt ideges lesz.",
+      "de": "Er wird vor der Prüfung nervös."
+     }
+    },
+    {
+     "word": "quedarse",
+     "gloss": {
+      "en": "to stay",
+      "hu": "maradni",
+      "de": "bleiben"
+     },
+     "example": "{e Me quedo} en casa esta noche.",
+     "tr": {
+      "en": "I am staying home tonight.",
+      "hu": "Ma este otthon maradok.",
+      "de": "Ich bleibe heute Abend zu Hause."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pronoun at the end",
+    "hu": "A névmás a végén",
+    "de": "Das Pronomen am Ende"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "voy a…",
+     "gloss": {
+      "en": "I am going to…",
+      "hu": "fogok…",
+      "de": "ich werde…"
+     },
+     "example": "Voy a {e ducharme} ahora.",
+     "tr": {
+      "en": "I am going to shower now.",
+      "hu": "Mindjárt lezuhanyozom.",
+      "de": "Ich werde jetzt duschen."
+     }
+    },
+    {
+     "word": "está …-ndo",
+     "gloss": {
+      "en": "is …-ing",
+      "hu": "éppen …",
+      "de": "gerade …"
+     },
+     "example": "Está {e vistiéndose} para la fiesta.",
+     "tr": {
+      "en": "She is getting dressed for the party.",
+      "hu": "Épp öltözik a buliba.",
+      "de": "Sie zieht sich gerade für die Party an."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b dormir}",
+    "gloss": {
+     "en": "to sleep",
+     "hu": "aludni",
+     "de": "schlafen"
+    },
+    "example": "Duermo ocho horas cada noche.",
+    "tr": {
+     "en": "I sleep eight hours every night.",
+     "hu": "Minden éjjel nyolc órát alszom.",
+     "de": "Ich schlafe jede Nacht acht Stunden."
+    }
+   },
+   {
+    "word": "{e dormirse}",
+    "gloss": {
+     "en": "to fall asleep",
+     "hu": "elaludni",
+     "de": "einschlafen"
+    },
+    "example": "Me duermo viendo la tele.",
+    "tr": {
+     "en": "I fall asleep while watching TV.",
+     "hu": "Tévézés közben elalszom.",
+     "de": "Ich schlafe beim Fernsehen ein."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b ir}",
+    "gloss": {
+     "en": "to go somewhere",
+     "hu": "menni valahová",
+     "de": "irgendwohin gehen"
+    },
+    "example": "Voy a la escuela todos los días.",
+    "tr": {
+     "en": "I go to school every day.",
+     "hu": "Minden nap iskolába megyek.",
+     "de": "Ich gehe jeden Tag zur Schule."
+    }
+   },
+   {
+    "word": "{e irse}",
+    "gloss": {
+     "en": "to leave",
+     "hu": "elmenni",
+     "de": "weggehen"
+    },
+    "example": "Me voy ahora, hasta luego.",
+    "tr": {
+     "en": "I am leaving now, see you later.",
+     "hu": "Most elmegyek, később találkozunk.",
+     "de": "Ich gehe jetzt, bis später."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b quedar}",
+    "gloss": {
+     "en": "to arrange to meet",
+     "hu": "találkozót megbeszélni",
+     "de": "sich verabreden"
+    },
+    "example": "Quedamos en el parque a las cinco.",
+    "tr": {
+     "en": "We are meeting at the park at five.",
+     "hu": "Ötkor találkozunk a parkban.",
+     "de": "Wir treffen uns um fünf im Park."
+    }
+   },
+   {
+    "word": "{e quedarse}",
+    "gloss": {
+     "en": "to stay",
+     "hu": "maradni",
+     "de": "bleiben"
+    },
+    "example": "Me quedo en casa esta noche.",
+    "tr": {
+     "en": "I am staying home tonight.",
+     "hu": "Ma este otthon maradok.",
+     "de": "Ich bleibe heute Abend zu Hause."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros {e os} levantáis {:es}",
+   "latam": "ustedes {e se} levantan {:la}",
+   "meaning": {
+    "en": "you all get up",
+    "hu": "ti felkeltek",
+    "de": "ihr steht auf"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "tú {e te} levantas {:es}{:mx}{:co}",
+   "latam": "vos {e te} levantás {:ar}",
+   "meaning": {
+    "en": "you get up",
+    "hu": "te felkelsz",
+    "de": "du stehst auf"
+   },
+   "note": {
+    "en": "Argentina says vos for tú. So do parts of Colombia.",
+    "hu": "Argentína a tú helyett vos-t mond. Kolumbia egyes részei is.",
+    "de": "Argentinien sagt vos für tú. Teile Kolumbiens auch."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the pronoun and the ending.",
+    "hu": "Koppints egy igére. {s Narancssárga} az, ami az igében változik, {e lila} a névmás és a végződés.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist das Pronomen und die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "levantarse",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{e me }{t levant}{e o}",
+       "meaning": {
+        "en": "I get up",
+        "hu": "felkelek",
+        "de": "ich stehe auf"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{e te }{t levant}{e as}",
+       "meaning": {
+        "en": "you get up",
+        "hu": "te felkelsz",
+        "de": "du stehst auf"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{e se }{t levant}{e a}",
+       "meaning": {
+        "en": "she gets up",
+        "hu": "ő felkel",
+        "de": "sie steht auf"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{e nos }{t levant}{e amos}",
+       "meaning": {
+        "en": "we get up",
+        "hu": "felkelünk",
+        "de": "wir stehen auf"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{e os }{t levant}{e áis}",
+       "meaning": {
+        "en": "you all get up",
+        "hu": "ti felkeltek",
+        "de": "ihr steht auf"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{e se }{t levant}{e an}",
+       "meaning": {
+        "en": "they get up",
+        "hu": "ők felkelnek",
+        "de": "sie stehen auf"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ducharse",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{e me }{t duch}{e o}",
+       "meaning": {
+        "en": "I take a shower",
+        "hu": "zuhanyozom",
+        "de": "ich dusche"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{e te }{t duch}{e as}",
+       "meaning": {
+        "en": "you take a shower",
+        "hu": "zuhanyozol",
+        "de": "du duschst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{e se }{t duch}{e a}",
+       "meaning": {
+        "en": "he takes a shower",
+        "hu": "ő zuhanyozik",
+        "de": "er duscht"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{e nos }{t duch}{e amos}",
+       "meaning": {
+        "en": "we take a shower",
+        "hu": "zuhanyozunk",
+        "de": "wir duschen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{e os }{t duch}{e áis}",
+       "meaning": {
+        "en": "you all take a shower",
+        "hu": "ti zuhanyoztok",
+        "de": "ihr duscht"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{e se }{t duch}{e an}",
+       "meaning": {
+        "en": "they take a shower",
+        "hu": "ők zuhanyoznak",
+        "de": "sie duschen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "acostarse",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{e me }{t ac}{s ue}{t st}{e o}",
+       "meaning": {
+        "en": "I go to bed",
+        "hu": "lefekszem",
+        "de": "ich lege mich hin"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{e te }{t ac}{s ue}{t st}{e as}",
+       "meaning": {
+        "en": "you go to bed",
+        "hu": "lefekszel",
+        "de": "du gehst ins Bett"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{e se }{t ac}{s ue}{t st}{e a}",
+       "meaning": {
+        "en": "she goes to bed",
+        "hu": "ő lefekszik",
+        "de": "sie geht ins Bett"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{e nos }{t acost}{e amos}",
+       "meaning": {
+        "en": "we go to bed",
+        "hu": "lefekszünk",
+        "de": "wir gehen ins Bett"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{e os }{t acost}{e áis}",
+       "meaning": {
+        "en": "you all go to bed",
+        "hu": "ti lefeküdtök",
+        "de": "ihr geht ins Bett"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{e se }{t ac}{s ue}{t st}{e an}",
+       "meaning": {
+        "en": "they go to bed",
+        "hu": "lefekszenek",
+        "de": "sie legen sich hin"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "verbs": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I get up",
+      "hu": "felkelek",
+      "de": "ich stehe auf"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "me levanto"
+     ],
+     "form": "{e me }{t levant}{e o}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you get up",
+      "hu": "te felkelsz",
+      "de": "du stehst auf"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "te levantas"
+     ],
+     "form": "{e te }{t levant}{e as}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she gets up",
+      "hu": "ő felkel",
+      "de": "sie steht auf"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "se levanta"
+     ],
+     "form": "{e se }{t levant}{e a}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we get up",
+      "hu": "felkelünk",
+      "de": "wir stehen auf"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "nos levantamos"
+     ],
+     "form": "{e nos }{t levant}{e amos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all get up",
+      "hu": "ti felkeltek",
+      "de": "ihr steht auf"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "os levantáis"
+     ],
+     "form": "{e os }{t levant}{e áis}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they get up",
+      "hu": "ők felkelnek",
+      "de": "sie stehen auf"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "se levantan"
+     ],
+     "form": "{e se }{t levant}{e an}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I take a shower",
+      "hu": "zuhanyozom",
+      "de": "ich dusche"
+     },
+     "verb": "ducharse",
+     "accept": [
+      "me ducho"
+     ],
+     "form": "{e me }{t duch}{e o}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you take a shower",
+      "hu": "zuhanyozol",
+      "de": "du duschst"
+     },
+     "verb": "ducharse",
+     "accept": [
+      "te duchas"
+     ],
+     "form": "{e te }{t duch}{e as}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he takes a shower",
+      "hu": "ő zuhanyozik",
+      "de": "er duscht"
+     },
+     "verb": "ducharse",
+     "accept": [
+      "se ducha"
+     ],
+     "form": "{e se }{t duch}{e a}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we take a shower",
+      "hu": "zuhanyozunk",
+      "de": "wir duschen"
+     },
+     "verb": "ducharse",
+     "accept": [
+      "nos duchamos"
+     ],
+     "form": "{e nos }{t duch}{e amos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all take a shower",
+      "hu": "ti zuhanyoztok",
+      "de": "ihr duscht"
+     },
+     "verb": "ducharse",
+     "accept": [
+      "os ducháis"
+     ],
+     "form": "{e os }{t duch}{e áis}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they take a shower",
+      "hu": "ők zuhanyoznak",
+      "de": "sie duschen"
+     },
+     "verb": "ducharse",
+     "accept": [
+      "se duchan"
+     ],
+     "form": "{e se }{t duch}{e an}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I go to bed",
+      "hu": "lefekszem",
+      "de": "ich lege mich hin"
+     },
+     "verb": "acostarse",
+     "accept": [
+      "me acuesto"
+     ],
+     "form": "{e me }{t ac}{s ue}{t st}{e o}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you go to bed",
+      "hu": "lefekszel",
+      "de": "du gehst ins Bett"
+     },
+     "verb": "acostarse",
+     "accept": [
+      "te acuestas"
+     ],
+     "form": "{e te }{t ac}{s ue}{t st}{e as}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she goes to bed",
+      "hu": "ő lefekszik",
+      "de": "sie geht ins Bett"
+     },
+     "verb": "acostarse",
+     "accept": [
+      "se acuesta"
+     ],
+     "form": "{e se }{t ac}{s ue}{t st}{e a}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we go to bed",
+      "hu": "lefekszünk",
+      "de": "wir gehen ins Bett"
+     },
+     "verb": "acostarse",
+     "accept": [
+      "nos acostamos"
+     ],
+     "form": "{e nos }{t acost}{e amos}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all go to bed",
+      "hu": "ti lefeküdtök",
+      "de": "ihr geht ins Bett"
+     },
+     "verb": "acostarse",
+     "accept": [
+      "os acostáis"
+     ],
+     "form": "{e os }{t acost}{e áis}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they go to bed",
+      "hu": "lefekszenek",
+      "de": "sie legen sich hin"
+     },
+     "verb": "acostarse",
+     "accept": [
+      "se acuestan"
+     ],
+     "form": "{e se }{t ac}{s ue}{t st}{e an}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Who gets the action?",
+    "hu": "Kire irányul a cselekvés?",
+    "de": "Wen betrifft die Handlung?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "[Me lavo] *las manos* antes de comer.",
+     "tr": {
+      "en": "I wash my hands before eating.",
+      "hu": "Evés előtt megmosom a kezem.",
+      "de": "Vor dem Essen wasche ich mir die Hände."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*las manos* are mine: I wash myself.",
+      "hu": "A *las manos* az enyémek: magamat mosom.",
+      "de": "*las manos* sind meine: ich wasche mich."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Mi hermano [se baña] *antes de desayunar*.",
+     "tr": {
+      "en": "My brother takes a bath before breakfast.",
+      "hu": "A bátyám reggeli előtt megfürdik.",
+      "de": "Mein Bruder badet vor dem Frühstück."
+     },
+     "cat": 0,
+     "why": {
+      "en": "He bathes himself, so se goes in.",
+      "hu": "Önmagát fürdeti, ezért kell a se.",
+      "de": "Er badet sich selbst, darum kommt se hinein."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "[Me visto] *rápido* por la mañana.",
+     "tr": {
+      "en": "I get dressed quickly in the morning.",
+      "hu": "Reggel gyorsan felöltözöm.",
+      "de": "Ich ziehe mich morgens schnell an."
+     },
+     "cat": 0,
+     "why": {
+      "en": "I dress myself, so me.",
+      "hu": "Magamat öltöztetem, ezért me.",
+      "de": "Ich ziehe mich an, darum me."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Mis padres* [se quieren] mucho.",
+     "tr": {
+      "en": "My parents love each other a lot.",
+      "hu": "A szüleim nagyon szeretik egymást.",
+      "de": "Meine Eltern lieben sich sehr."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*mis padres* are two people, one loves the other.",
+      "hu": "A *mis padres* két ember, kölcsönösen szeretik egymást.",
+      "de": "*mis padres* sind zwei Personen, sie lieben einander."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "[Nos vemos] *todos los días*.",
+     "tr": {
+      "en": "We see each other every day.",
+      "hu": "Minden nap látjuk egymást.",
+      "de": "Wir sehen uns jeden Tag."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*todos los días* we meet: nos is each other.",
+      "hu": "A *todos los días* találkozunk: a nos azt jelenti, hogy egymást.",
+      "de": "*todos los días* sehen wir uns: nos heißt einander."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Ana y Luis* [se escriben] cada semana.",
+     "tr": {
+      "en": "Ana and Luis write to each other every week.",
+      "hu": "Ana és Luis minden héten ír egymásnak.",
+      "de": "Ana und Luis schreiben sich jede Woche."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*Ana y Luis* write one to the other.",
+      "hu": "*Ana y Luis* egyik a másiknak ír.",
+      "de": "*Ana y Luis* schreiben einander."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "[Lavo] *el carro* los sábados.",
+     "tr": {
+      "en": "I wash the car on Saturdays.",
+      "hu": "Szombatonként megmosom az autót.",
+      "de": "Samstags wasche ich das Auto."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*el carro* gets washed, not me.",
+      "hu": "Az *el carro* kap mosást, nem én.",
+      "de": "*el carro* wird gewaschen, nicht ich."
+     },
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "pick-7",
+     "sentence": "[Veo] *a mi madre* los domingos.",
+     "tr": {
+      "en": "I see my mother on Sundays.",
+      "hu": "Vasárnaponként látom az anyukámat.",
+      "de": "Sonntags sehe ich meine Mutter."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*a mi madre* is someone else: no pronoun.",
+      "hu": "Az *a mi madre* valaki más: nincs névmás.",
+      "de": "*a mi madre* ist jemand anderes: kein Pronomen."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Mi hermana [baña] *al bebé*.",
+     "tr": {
+      "en": "My sister bathes the baby.",
+      "hu": "A nővérem megfürdeti a babát.",
+      "de": "Meine Schwester badet das Baby."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*al bebé* gets the bath, not her.",
+      "hu": "Az *al bebé* kapja a fürdetést, nem ő.",
+      "de": "*al bebé* wird gebadet, nicht sie."
+     }
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "I do it to myself",
+      "hu": "Magammal csinálom",
+      "de": "Ich tue es mir selbst an"
+     },
+     "cat": 0,
+     "example": "Me levanto a las siete."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "Two people do it to each other",
+      "hu": "Ketten egymással csinálják",
+      "de": "Zwei Personen tun es einander an"
+     },
+     "cat": 1,
+     "example": "Nos ayudamos siempre."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "Someone else gets the action",
+      "hu": "Valaki más kapja a cselekvést",
+      "de": "Jemand anderes bekommt die Handlung"
+     },
+     "cat": 2,
+     "example": "Ayudo a mi abuela."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "I get up at seven.",
+      "hu": "Hétkor kelek fel.",
+      "de": "Ich stehe um sieben auf."
+     },
+     "sentence": "___ a las siete.",
+     "options": [
+      "Me levanto",
+      "Te levanto",
+      "Se levanto",
+      "Me levantas"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "yo goes with me.",
+      "hu": "A yo a me-vel megy.",
+      "de": "yo passt zu me."
+     },
+     "wrong": [
+      {
+       "en": "That means I get you up.",
+       "hu": "Ez azt jelenti: felkeltelek téged.",
+       "de": "Das heißt: ich wecke dich."
+      },
+      {
+       "en": "se does not go with levanto.",
+       "hu": "A se nem illik a levanto-hoz.",
+       "de": "se passt nicht zu levanto."
+      },
+      {
+       "en": "The verb must be levanto.",
+       "hu": "Az igének levanto-nak kell lennie.",
+       "de": "Das Verb muss levanto sein."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "He showers before breakfast.",
+      "hu": "Reggeli előtt zuhanyozik.",
+      "de": "Er duscht vor dem Frühstück."
+     },
+     "sentence": "___ antes de desayunar.",
+     "options": [
+      "Se ducha",
+      "Me ducha",
+      "Se duchan",
+      "Se ducho"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "él goes with se.",
+      "hu": "Az él a se-vel megy.",
+      "de": "él passt zu se."
+     },
+     "wrong": [
+      {
+       "en": "That means he showers me.",
+       "hu": "Ez azt jelenti: ő lezuhanyoztat engem.",
+       "de": "Das heißt: er duscht mich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "The verb must be ducha.",
+       "hu": "Az igének ducha-nak kell lennie.",
+       "de": "Das Verb muss ducha sein."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "We wash up before eating.",
+      "hu": "Evés előtt megmosakodunk.",
+      "de": "Wir waschen uns vor dem Essen."
+     },
+     "sentence": "___ antes de comer.",
+     "options": [
+      "Nos lavamos",
+      "Me lavamos",
+      "Se lavamos",
+      "Nos lavan"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nosotros goes with nos.",
+      "hu": "A nosotros a nos-szal megy.",
+      "de": "nosotros passt zu nos."
+     },
+     "wrong": [
+      {
+       "en": "me does not go with lavamos.",
+       "hu": "A me nem illik a lavamos-hoz.",
+       "de": "me passt nicht zu lavamos."
+      },
+      {
+       "en": "se does not go with lavamos.",
+       "hu": "A se nem illik a lavamos-hoz.",
+       "de": "se passt nicht zu lavamos."
+      },
+      {
+       "en": "That means they wash us.",
+       "hu": "Ez azt jelenti: ők megmosnak minket.",
+       "de": "Das heißt: sie waschen uns."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "They love each other a lot.",
+      "hu": "Nagyon szeretik egymást.",
+      "de": "Sie lieben sich sehr."
+     },
+     "sentence": "___ mucho.",
+     "options": [
+      "Se quieren",
+      "Se quiere",
+      "Nos quieren",
+      "Me quieren"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Two people: se plus they.",
+      "hu": "Két ember: se plusz ők.",
+      "de": "Zwei Personen: se plus sie (Plural)."
+     },
+     "wrong": [
+      {
+       "en": "The verb must be they: quieren.",
+       "hu": "Az igének az ők alakjának kell lennie: quieren.",
+       "de": "Das Verb muss die Form für sie (Plural) sein: quieren."
+      },
+      {
+       "en": "That means they love us.",
+       "hu": "Ez azt jelenti: ők szeretnek minket.",
+       "de": "Das heißt: sie lieben uns."
+      },
+      {
+       "en": "That means they love me.",
+       "hu": "Ez azt jelenti: ők szeretnek engem.",
+       "de": "Das heißt: sie lieben mich."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "We see each other every day.",
+      "hu": "Minden nap látjuk egymást.",
+      "de": "Wir sehen uns jeden Tag."
+     },
+     "sentence": "___ todos los días.",
+     "options": [
+      "Nos vemos",
+      "Nos ve",
+      "Me vemos",
+      "Se vemos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "nos for each other.",
+      "hu": "A nos azt jelenti: egymást.",
+      "de": "nos heißt: einander."
+     },
+     "wrong": [
+      {
+       "en": "The verb must be we: vemos.",
+       "hu": "Az igének a mi alakunknak kell lennie: vemos.",
+       "de": "Das Verb muss die Form für wir sein: vemos."
+      },
+      {
+       "en": "me does not go with vemos.",
+       "hu": "A me nem illik a vemos-hoz.",
+       "de": "me passt nicht zu vemos."
+      },
+      {
+       "en": "se does not go with vemos.",
+       "hu": "A se nem illik a vemos-hoz.",
+       "de": "se passt nicht zu vemos."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "They write to each other every week.",
+      "hu": "Minden héten írnak egymásnak.",
+      "de": "Sie schreiben sich jede Woche."
+     },
+     "sentence": "___ cada semana.",
+     "options": [
+      "Se escriben",
+      "Se escribe",
+      "Nos escriben",
+      "Me escriben"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "se plus they.",
+      "hu": "se plusz ők.",
+      "de": "se plus sie (Plural)."
+     },
+     "wrong": [
+      {
+       "en": "The verb must be they.",
+       "hu": "Az igének az ők alakjának kell lennie.",
+       "de": "Das Verb muss die Form für sie (Plural) sein."
+      },
+      {
+       "en": "That means they write to us.",
+       "hu": "Ez azt jelenti: ők írnak nekünk.",
+       "de": "Das heißt: sie schreiben uns."
+      },
+      {
+       "en": "That means they write to me.",
+       "hu": "Ez azt jelenti: ők írnak nekem.",
+       "de": "Das heißt: sie schreiben mir."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "I go to bed at eleven.",
+      "hu": "Tizenegykor lefekszem.",
+      "de": "Ich gehe um elf ins Bett."
+     },
+     "sentence": "___ a las once.",
+     "options": [
+      "Me acuesto",
+      "Me acosto",
+      "Se acuesto",
+      "Te acuesto"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "acostarse changes o to ue.",
+      "hu": "Az acostarse az o-t ue-re cseréli.",
+      "de": "acostarse wechselt o zu ue."
+     },
+     "wrong": [
+      {
+       "en": "o changes to ue: acuesto.",
+       "hu": "Az o ue-re változik: acuesto.",
+       "de": "o wird zu ue: acuesto."
+      },
+      {
+       "en": "se does not go with acuesto.",
+       "hu": "A se nem illik az acuesto-hoz.",
+       "de": "se passt nicht zu acuesto."
+      },
+      {
+       "en": "That means I put you to bed.",
+       "hu": "Ez azt jelenti: lefektetlek téged.",
+       "de": "Das heißt: ich bringe dich ins Bett."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "My brother gets dressed quickly.",
+      "hu": "A bátyám gyorsan felöltözik.",
+      "de": "Mein Bruder zieht sich schnell an."
+     },
+     "sentence": "Mi hermano ___ rápido.",
+     "options": [
+      "se viste",
+      "se veste",
+      "me viste",
+      "se visten"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "vestirse changes e to i.",
+      "hu": "A vestirse az e-t i-re cseréli.",
+      "de": "vestirse wechselt e zu i."
+     },
+     "wrong": [
+      {
+       "en": "e changes to i: viste.",
+       "hu": "Az e i-re változik: viste.",
+       "de": "e wird zu i: viste."
+      },
+      {
+       "en": "That means he dresses me.",
+       "hu": "Ez azt jelenti: ő felöltöztet engem.",
+       "de": "Das heißt: er zieht mich an."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Ana stays home tonight.",
+      "hu": "Ana ma este otthon marad.",
+      "de": "Ana bleibt heute Abend zu Hause."
+     },
+     "sentence": "Ana ___ en casa esta noche.",
+     "options": [
+      "se queda",
+      "Me quedo",
+      "Se quedan",
+      "Se quedó"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "quedarse takes the pronoun.",
+      "hu": "A quedarse a névmást veszi.",
+      "de": "quedarse nimmt das Pronomen."
+     },
+     "wrong": [
+      {
+       "en": "That is yo, not Ana.",
+       "hu": "Ez a yo, nem Ana.",
+       "de": "Das ist yo, nicht Ana."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "My sister bathes the baby.",
+      "hu": "A nővérem megfürdeti a babát.",
+      "de": "Meine Schwester badet das Baby."
+     },
+     "sentence": "Mi hermana ___ al bebé.",
+     "options": [
+      "baña",
+      "se baña",
+      "me baña",
+      "bañan"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "The baby gets the bath.",
+      "hu": "A baba kapja a fürdetést.",
+      "de": "Das Baby wird gebadet."
+     },
+     "wrong": [
+      {
+       "en": "That means she bathes herself.",
+       "hu": "Ez azt jelenti: megfürdeti magát.",
+       "de": "Das heißt: sie badet sich selbst."
+      },
+      {
+       "en": "That means she bathes me.",
+       "hu": "Ez azt jelenti: megfürdet engem.",
+       "de": "Das heißt: sie badet mich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "I see my mother on Sundays.",
+      "hu": "Vasárnaponként látom az anyukámat.",
+      "de": "Sonntags sehe ich meine Mutter."
+     },
+     "sentence": "___ a mi madre los domingos.",
+     "options": [
+      "Veo",
+      "Me veo",
+      "Nos veo",
+      "Se veo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Another person, so no pronoun.",
+      "hu": "Másik személy, ezért nincs névmás.",
+      "de": "Eine andere Person, also kein Pronomen."
+     },
+     "wrong": [
+      {
+       "en": "That means I see myself.",
+       "hu": "Ez azt jelenti: látom magamat.",
+       "de": "Das heißt: ich sehe mich selbst."
+      },
+      {
+       "en": "nos does not go with veo.",
+       "hu": "A nos nem illik a veo-hoz.",
+       "de": "nos passt nicht zu veo."
+      },
+      {
+       "en": "se does not go with veo.",
+       "hu": "A se nem illik a veo-hoz.",
+       "de": "se passt nicht zu veo."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "I help my grandmother.",
+      "hu": "Segítek a nagymamámnak.",
+      "de": "Ich helfe meiner Oma."
+     },
+     "sentence": "___ a mi abuela.",
+     "options": [
+      "Ayudo",
+      "Me ayudo",
+      "Nos ayudamos",
+      "Se ayuda"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "The grandmother gets the help.",
+      "hu": "A nagymama kapja a segítséget.",
+      "de": "Die Oma bekommt die Hilfe."
+     },
+     "wrong": [
+      {
+       "en": "That means I help myself.",
+       "hu": "Ez azt jelenti: magamnak segítek.",
+       "de": "Das heißt: ich helfe mir selbst."
+      },
+      {
+       "en": "That means we help each other.",
+       "hu": "Ez azt jelenti: egymásnak segítünk.",
+       "de": "Das heißt: wir helfen einander."
+      },
+      {
+       "en": "That means he helps himself.",
+       "hu": "Ez azt jelenti: ő magának segít.",
+       "de": "Das heißt: er hilft sich selbst."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "Ana gets nervous before the exam.",
+      "hu": "Ana ideges lesz a vizsga előtt.",
+      "de": "Ana wird vor der Prüfung nervös."
+     },
+     "sentence": "Ana ___ nerviosa antes del examen.",
+     "options": [
+      "se pone",
+      "Me pone",
+      "Se pongo",
+      "Se ponen"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "ponerse means to become.",
+      "hu": "A ponerse azt jelenti: valamivé válni.",
+      "de": "ponerse heißt: werden."
+     },
+     "wrong": [
+      {
+       "en": "That means she makes me.",
+       "hu": "Ez azt jelenti: ő engem tesz valamivé.",
+       "de": "Das heißt: sie macht mich zu etwas."
+      },
+      {
+       "en": "The verb must be pone.",
+       "hu": "Az igének pone-nak kell lennie.",
+       "de": "Das Verb muss pone sein."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Me levanto a las siete.",
+     "target": "Me",
+     "tr": {
+      "en": "I get up at seven.",
+      "hu": "Hétkor kelek fel.",
+      "de": "Ich stehe um sieben auf."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       }
+      },
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       },
+       "wrong": {
+        "en": "If the subject were you, it would say 'Te levantas a las siete', meaning YOU get up at seven, not me.",
+        "hu": "Ha az alany te lenne, azt mondaná: 'Te levantas a las siete', vagyis TE kelsz hétkor, nem én.",
+        "de": "Wäre das Subjekt du, hieße es 'Te levantas a las siete', also stehst DU um sieben auf, nicht ich."
+       }
+      },
+      {
+       "text": {
+        "en": "third person singular: he, she or formal you",
+        "hu": "harmadik személy, egyes szám: ő vagy önöző forma",
+        "de": "dritte Person Singular: er, sie oder höfliches Sie"
+       },
+       "wrong": {
+        "en": "If the subject were he or she, it would say 'Se levanta a las siete', meaning HE/SHE gets up at seven, not me.",
+        "hu": "Ha az alany ő lenne, azt mondaná: 'Se levanta a las siete', vagyis Ő kel hétkor, nem én.",
+        "de": "Wäre das Subjekt er oder sie, hieße es 'Se levanta a las siete', also steht ER/SIE um sieben auf, nicht ich."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Se ducha antes de desayunar.",
+     "target": "Se",
+     "tr": {
+      "en": "He showers before breakfast.",
+      "hu": "Reggeli előtt zuhanyozik.",
+      "de": "Er duscht vor dem Frühstück."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       },
+       "wrong": {
+        "en": "If the subject were they, it would say 'Se duchan antes de desayunar', with a PLURAL ending; here 'ducha' is a singular form, so it is one person.",
+        "hu": "Ha az alany ők lennének, azt mondaná: 'Se duchan antes de desayunar', TÖBBES számú végződéssel; itt a 'ducha' egyes számú alak, vagyis egy személyről van szó.",
+        "de": "Wäre das Subjekt sie (Plural), hieße es 'Se duchan antes de desayunar', mit einer PLURAL-Endung; hier ist 'ducha' eine Singularform, also geht es um eine einzelne Person."
+       }
+      },
+      {
+       "text": {
+        "en": "third person singular: he, she or formal you",
+        "hu": "harmadik személy, egyes szám: ő vagy önöző forma",
+        "de": "dritte Person Singular: er, sie oder höfliches Sie"
+       }
+      },
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       },
+       "wrong": {
+        "en": "If the subject were I, it would say 'Me ducho antes de desayunar', meaning I shower, not him.",
+        "hu": "Ha az alany én lennék, azt mondaná: 'Me ducho antes de desayunar', vagyis ÉN zuhanyozom, nem ő.",
+        "de": "Wäre das Subjekt ich, hieße es 'Me ducho antes de desayunar', also dusche ICH, nicht er."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Nos vemos todos los días.",
+     "target": "Nos",
+     "tr": {
+      "en": "We see each other every day.",
+      "hu": "Minden nap látjuk egymást.",
+      "de": "Wir sehen uns jeden Tag."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       }
+      },
+      {
+       "text": {
+        "en": "third person singular: he, she or formal you",
+        "hu": "harmadik személy, egyes szám: ő vagy önöző forma",
+        "de": "dritte Person Singular: er, sie oder höfliches Sie"
+       },
+       "wrong": {
+        "en": "If the subject were he or she, it would say 'Se ve todos los días', meaning HE/SHE sees himself/herself, which does not even fit here; the reciprocal 'we see each other' needs nos, because it is US, two people.",
+        "hu": "Ha az alany ő lenne, azt mondaná: 'Se ve todos los días', vagyis Ő látja önmagát, ami itt egyáltalán nem illik; a kölcsönös «látjuk egymást» a nos-t kéri, mert MI vagyunk, ketten.",
+        "de": "Wäre das Subjekt er oder sie, hieße es 'Se ve todos los días', also sieht ER/SIE sich selbst, was hier gar nicht passt; das Wechselseitige «wir sehen uns» braucht nos, weil es um UNS geht, zwei Personen."
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       },
+       "wrong": {
+        "en": "With third-person plural, the verb form would be 'Se ven todos los días', meaning they see each other. Since the verb here is 'vemos' (first-person plural), the correct pronoun is 'nos'.",
+        "hu": "Többes szám harmadik személyben az igealak 'Se ven todos los días' lenne, vagyis ők látják egymást. Mivel itt az ige 'vemos' (többes szám első személy), a helyes névmás a 'nos'.",
+        "de": "In der 3. Person Plural hieße es 'Se ven todos los días', also sehen sie sich gegenseitig. Da das Verb hier 'vemos' ist (1. Person Plural), ist das richtige Pronomen 'nos'."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-3",
+     "sentence": "Se acuestan tarde los fines de semana.",
+     "target": "Se",
+     "tr": {
+      "en": "They go to bed late on weekends.",
+      "hu": "Hétvégén későn fekszenek le.",
+      "de": "Am Wochenende gehen sie spät ins Bett."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "third person singular: he, she or formal you",
+        "hu": "harmadik személy, egyes szám: ő vagy önöző forma",
+        "de": "dritte Person Singular: er, sie oder höfliches Sie"
+       },
+       "wrong": {
+        "en": "If the subject were he or she, it would say 'Se acuesta tarde los fines de semana', with a SINGULAR ending; here 'acuestan' is a plural form, so it is SEVERAL people.",
+        "hu": "Ha az alany ő lenne, azt mondaná: 'Se acuesta tarde los fines de semana', EGYES számú végződéssel; itt az 'acuestan' többes számú alak, vagyis TÖBB személyről van szó.",
+        "de": "Wäre das Subjekt er oder sie, hieße es 'Se acuesta tarde los fines de semana', mit einer SINGULAR-Endung; hier ist 'acuestan' eine Pluralform, also geht es um MEHRERE Personen."
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       }
+      },
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       },
+       "wrong": {
+        "en": "If the subject were we, it would say 'Nos acostamos tarde los fines de semana', meaning WE go to bed late, including the speaker, not them, seen from outside.",
+        "hu": "Ha az alany mi lennénk, azt mondaná: 'Nos acostamos tarde los fines de semana', vagyis MI fekszünk le későn, a beszélővel együtt, nem ők, kívülről nézve.",
+        "de": "Wäre das Subjekt wir, hieße es 'Nos acostamos tarde los fines de semana', also gehen WIR spät schlafen, mit dem Sprecher, nicht sie, von außen gesehen."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "Te duchas muy rápido.",
+     "target": "Te",
+     "tr": {
+      "en": "You shower very fast.",
+      "hu": "Nagyon gyorsan zuhanyozol.",
+      "de": "Du duschst sehr schnell."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       },
+       "wrong": {
+        "en": "If the subject were I, it would say 'Me ducho muy rápido', meaning I shower fast, not you.",
+        "hu": "Ha az alany én lennék, azt mondaná: 'Me ducho muy rápido', vagyis ÉN zuhanyozom gyorsan, nem te.",
+        "de": "Wäre das Subjekt ich, hieße es 'Me ducho muy rápido', also dusche ICH schnell, nicht du."
+       }
+      },
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       }
+      },
+      {
+       "text": {
+        "en": "third person singular: he, she or formal you",
+        "hu": "harmadik személy, egyes szám: ő vagy önöző forma",
+        "de": "dritte Person Singular: er, sie oder höfliches Sie"
+       },
+       "wrong": {
+        "en": "If the subject were he or she, it would say 'Se ducha muy rápido', meaning HE/SHE showers fast, not you.",
+        "hu": "Ha az alany ő lenne, azt mondaná: 'Se ducha muy rápido', vagyis Ő zuhanyozik gyorsan, nem te.",
+        "de": "Wäre das Subjekt er oder sie, hieße es 'Se ducha muy rápido', also duscht ER/SIE schnell, nicht du."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Me quedo en casa esta noche.",
+     "target": "Me",
+     "tr": {
+      "en": "I am staying home tonight.",
+      "hu": "Ma este otthon maradok.",
+      "de": "Ich bleibe heute Abend zu Hause."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       }
+      },
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       },
+       "wrong": {
+        "en": "If the subject were you, it would say 'Te quedas en casa esta noche', meaning YOU are staying home, not me.",
+        "hu": "Ha az alany te lenne, azt mondaná: 'Te quedas en casa esta noche', vagyis TE maradsz otthon ma este, nem én.",
+        "de": "Wäre das Subjekt du, hieße es 'Te quedas en casa esta noche', also bleibst DU heute Abend zu Hause, nicht ich."
+       }
+      },
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       },
+       "wrong": {
+        "en": "If the subject were we, it would say 'Nos quedamos en casa esta noche', meaning WE are staying home, not just me.",
+        "hu": "Ha az alany mi lennénk, azt mondaná: 'Nos quedamos en casa esta noche', vagyis MI maradunk otthon ma este, nem csak én.",
+        "de": "Wäre das Subjekt wir, hieße es 'Nos quedamos en casa esta noche', also bleiben WIR heute Abend zu Hause, nicht nur ich."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I get up early",
+      "hu": "Korán felkelek",
+      "de": "Ich stehe früh auf"
+     },
+     "accept": [
+      [
+       "me",
+       "levanto",
+       "temprano"
+      ],
+      [
+       "temprano",
+       "me",
+       "levanto"
+      ]
+     ],
+     "extra": [
+      "se",
+      "te",
+      "levantas"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "We see each other",
+      "hu": "Látjuk egymást",
+      "de": "Wir sehen uns"
+     },
+     "accept": [
+      [
+       "nos",
+       "vemos"
+      ]
+     ],
+     "extra": [
+      "me",
+      "se",
+      "ve"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "They love each other",
+      "hu": "Szeretik egymást",
+      "de": "Sie lieben sich"
+     },
+     "accept": [
+      [
+       "se",
+       "quieren"
+      ]
+     ],
+     "extra": [
+      "me",
+      "nos",
+      "quiere"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "He goes to bed early",
+      "hu": "Korán lefekszik",
+      "de": "Er geht früh ins Bett"
+     },
+     "accept": [
+      [
+       "se",
+       "acuesta",
+       "temprano"
+      ],
+      [
+       "temprano",
+       "se",
+       "acuesta"
+      ]
+     ],
+     "extra": [
+      "me",
+      "acuesto",
+      "nos"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "I wash my hands",
+      "hu": "Megmosom a kezem",
+      "de": "Ich wasche mir die Hände"
+     },
+     "accept": [
+      [
+       "me",
+       "lavo",
+       "las",
+       "manos"
+      ]
+     ],
+     "extra": [
+      "se",
+      "nos",
+      "lavas"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "We get dressed quickly",
+      "hu": "Gyorsan felöltözünk",
+      "de": "Wir ziehen uns schnell an"
+     },
+     "accept": [
+      [
+       "nos",
+       "vestimos",
+       "rápido"
+      ],
+      [
+       "rápido",
+       "nos",
+       "vestimos"
+      ]
+     ],
+     "extra": [
+      "me",
+      "visto",
+      "se"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "My sister showers",
+      "hu": "A nővérem zuhanyozik",
+      "de": "Meine Schwester duscht"
+     },
+     "accept": [
+      [
+       "mi",
+       "hermana",
+       "se",
+       "ducha"
+      ],
+      [
+       "se",
+       "ducha",
+       "mi",
+       "hermana"
+      ]
+     ],
+     "extra": [
+      "me",
+      "duchas",
+      "duchan"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "They write to each other",
+      "hu": "Írnak egymásnak",
+      "de": "Sie schreiben sich"
+     },
+     "accept": [
+      [
+       "se",
+       "escriben"
+      ]
+     ],
+     "extra": [
+      "nos",
+      "escribe",
+      "me"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "I see my mother",
+      "hu": "Látom az anyukámat",
+      "de": "Ich sehe meine Mutter"
+     },
+     "accept": [
+      [
+       "veo",
+       "a",
+       "mi",
+       "madre"
+      ]
+     ],
+     "extra": [
+      "me",
+      "nos",
+      "se"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "We stay home",
+      "hu": "Otthon maradunk",
+      "de": "Wir bleiben zu Hause"
+     },
+     "accept": [
+      [
+       "nos",
+       "quedamos",
+       "en",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "me",
+      "quedo",
+      "se"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "She gets nervous",
+      "hu": "Ideges lesz",
+      "de": "Sie wird nervös"
+     },
+     "accept": [
+      [
+       "se",
+       "pone",
+       "nerviosa"
+      ]
+     ],
+     "extra": [
+      "me",
+      "pongo",
+      "pones"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I get up at seven.",
+      "hu": "Hétkor kelek fel.",
+      "de": "Ich stehe um sieben auf."
+     },
+     "model": "*Me levanto* a las siete.",
+     "accept": [
+      "Me levanto a las siete.",
+      "me levanto a las siete",
+      "yo me levanto a las siete",
+      "a las siete me levanto",
+      "a las siete yo me levanto"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "yo goes with me.",
+      "hu": "A yo a me-vel megy.",
+      "de": "yo passt zu me."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He showers before breakfast.",
+      "hu": "Reggeli előtt zuhanyozik.",
+      "de": "Er duscht vor dem Frühstück."
+     },
+     "model": "*Se ducha* antes de desayunar.",
+     "accept": [
+      "Se ducha antes de desayunar.",
+      "se ducha antes de desayunar",
+      "él se ducha antes de desayunar",
+      "se ducha antes del desayuno",
+      "él se ducha antes del desayuno",
+      "antes de desayunar se ducha",
+      "antes de desayunar él se ducha"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "él goes with se.",
+      "hu": "Az él a se-vel megy.",
+      "de": "él passt zu se."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We see each other every day.",
+      "hu": "Minden nap látjuk egymást.",
+      "de": "Wir sehen uns jeden Tag."
+     },
+     "model": "*Nos vemos* todos los días.",
+     "accept": [
+      "Nos vemos todos los días.",
+      "nos vemos todos los días",
+      "nosotros/nosotras nos vemos todos los días",
+      "todos los días nos vemos",
+      "todos los días nosotros/nosotras nos vemos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "nos is each other.",
+      "hu": "A nos azt jelenti: egymást.",
+      "de": "nos heißt: einander."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They love each other a lot.",
+      "hu": "Nagyon szeretik egymást.",
+      "de": "Sie lieben sich sehr."
+     },
+     "model": "*Se quieren* mucho.",
+     "accept": [
+      "Se quieren mucho.",
+      "se quieren mucho",
+      "ellos/ellas se quieren mucho"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "se plus they means each other.",
+      "hu": "A se plusz ők azt jelenti: egymást.",
+      "de": "se plus sie (Plural) heißt: einander."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I wash my hands.",
+      "hu": "Megmosom a kezem.",
+      "de": "Ich wasche mir die Hände."
+     },
+     "model": "*Me lavo* las manos.",
+     "accept": [
+      "Me lavo las manos.",
+      "me lavo las manos",
+      "yo me lavo las manos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "I do it to myself: me.",
+      "hu": "Magammal csinálom: me.",
+      "de": "Ich tue es mir selbst an: me."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We get dressed quickly.",
+      "hu": "Gyorsan felöltözünk.",
+      "de": "Wir ziehen uns schnell an."
+     },
+     "model": "*Nos vestimos* rápido.",
+     "accept": [
+      "Nos vestimos rápido.",
+      "nos vestimos rápido",
+      "nos vestimos rápidamente",
+      "nos vestimos deprisa",
+      "nos vestimos de prisa",
+      "nosotros/nosotras nos vestimos rápido",
+      "nosotros/nosotras nos vestimos rápidamente",
+      "nosotros/nosotras nos vestimos deprisa",
+      "nosotros/nosotras nos vestimos de prisa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nosotros goes with nos.",
+      "hu": "A nosotros a nos-szal megy.",
+      "de": "nosotros passt zu nos."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I go to bed at eleven.",
+      "hu": "Tizenegykor lefekszem.",
+      "de": "Ich gehe um elf ins Bett."
+     },
+     "model": "*Me acuesto* a las once.",
+     "accept": [
+      "Me acuesto a las once.",
+      "me acuesto a las once",
+      "yo me acuesto a las once",
+      "a las once me acuesto",
+      "a las once yo me acuesto"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "acostarse changes o to ue.",
+      "hu": "Az acostarse az o-t ue-re cseréli.",
+      "de": "acostarse wechselt o zu ue."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My parents write to each other every week.",
+      "hu": "A szüleim minden héten írnak egymásnak.",
+      "de": "Meine Eltern schreiben sich jede Woche."
+     },
+     "model": "Mis padres *se escriben* cada semana.",
+     "accept": [
+      "Mis padres se escriben cada semana.",
+      "mis padres se escriben cada semana",
+      "cada semana mis padres se escriben",
+      "se escriben mis padres cada semana"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "se plus they means each other.",
+      "hu": "A se plusz ők azt jelenti: egymást.",
+      "de": "se plus sie (Plural) heißt: einander."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am staying home tonight.",
+      "hu": "Ma este otthon maradok.",
+      "de": "Ich bleibe heute Abend zu Hause."
+     },
+     "model": "*Me quedo* en casa esta noche.",
+     "accept": [
+      "Me quedo en casa esta noche.",
+      "me quedo en casa esta noche",
+      "me quedo en casa hoy",
+      "yo me quedo en casa esta noche",
+      "yo me quedo en casa hoy",
+      "esta noche me quedo en casa",
+      "esta noche yo me quedo en casa"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "quedarse takes the pronoun.",
+      "hu": "A quedarse a névmást veszi.",
+      "de": "quedarse nimmt das Pronomen."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She gets nervous before the exam.",
+      "hu": "Ideges lesz a vizsga előtt.",
+      "de": "Sie wird vor der Prüfung nervös."
+     },
+     "model": "*Se pone* nerviosa antes del examen.",
+     "accept": [
+      "Se pone nerviosa antes del examen.",
+      "se pone nerviosa antes del examen",
+      "ella se pone nerviosa antes del examen",
+      "antes del examen se pone nerviosa",
+      "antes del examen ella se pone nerviosa"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "ponerse means to become.",
+      "hu": "A ponerse azt jelenti: valamivé válni.",
+      "de": "ponerse heißt: werden."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I see my mother on Sundays.",
+      "hu": "Vasárnaponként látom az anyukámat.",
+      "de": "Sonntags sehe ich meine Mutter."
+     },
+     "model": "*Veo* a mi madre los domingos.",
+     "accept": [
+      "Veo a mi madre los domingos.",
+      "veo a mi madre los domingos",
+      "veo a mi mamá los domingos",
+      "yo veo a mi madre los domingos",
+      "yo veo a mi mamá los domingos",
+      "los domingos veo a mi madre",
+      "los domingos veo a mi mamá",
+      "los domingos yo veo a mi madre",
+      "los domingos yo veo a mi mamá"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Another person gets it: no pronoun.",
+      "hu": "Másvalaki kapja: nincs névmás.",
+      "de": "Jemand anderes bekommt es: kein Pronomen."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My sister bathes the baby.",
+      "hu": "A nővérem megfürdeti a babát.",
+      "de": "Meine Schwester badet das Baby."
+     },
+     "model": "Mi hermana *baña* al bebé.",
+     "accept": [
+      "Mi hermana baña al bebé.",
+      "mi hermana baña al bebé",
+      "mi hermana baña al bebe"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "The baby gets the bath.",
+      "hu": "A baba kapja a fürdetést.",
+      "de": "Das Baby wird gebadet."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We stay home.",
+      "hu": "Otthon maradunk.",
+      "de": "Wir bleiben zu Hause."
+     },
+     "model": "*Nos quedamos* en casa.",
+     "accept": [
+      "Nos quedamos en casa.",
+      "nos quedamos en casa",
+      "nos quedamos en la casa",
+      "nosotros/nosotras nos quedamos en casa",
+      "nosotros/nosotras nos quedamos en la casa"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "nosotros goes with nos.",
+      "hu": "A nosotros a nos-szal megy.",
+      "de": "nosotros passt zu nos."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He gets dressed quickly.",
+      "hu": "Gyorsan felöltözik.",
+      "de": "Er zieht sich schnell an."
+     },
+     "model": "*Se viste* rápido.",
+     "accept": [
+      "Se viste rápido.",
+      "se viste rápido",
+      "se viste rápidamente",
+      "se viste deprisa",
+      "se viste de prisa",
+      "él se viste rápido",
+      "él se viste rápidamente",
+      "él se viste deprisa",
+      "él se viste de prisa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "vestirse changes e to i.",
+      "hu": "A vestirse az e-t i-re cseréli.",
+      "de": "vestirse wechselt e zu i."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "*Me ducho* por la mañana.",
+     "model": {
+      "en": "I shower in the morning.",
+      "hu": "Reggel zuhanyozom.",
+      "de": "Ich dusche morgens."
+     },
+     "accept": {
+      "en": [
+       "I shower in the morning.",
+       "i shower in the morning",
+       "i take a shower in the morning",
+       "in the morning i shower",
+       "in the morning i take a shower"
+      ],
+      "hu": [
+       "Reggel zuhanyozom",
+       "zuhanyozom reggel",
+       "reggelente zuhanyozom"
+      ],
+      "de": [
+       "Ich dusche morgens",
+       "morgens dusche ich",
+       "ich dusche am Morgen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "yo goes with me.",
+      "hu": "A yo a me-vel megy.",
+      "de": "yo passt zu me."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "*Nos ayudamos* siempre.",
+     "model": {
+      "en": "We always help each other.",
+      "hu": "Mindig segítünk egymásnak.",
+      "de": "Wir helfen uns immer."
+     },
+     "accept": {
+      "en": [
+       "We always help each other.",
+       "we always help each other",
+       "we help each other always"
+      ],
+      "hu": [
+       "Mindig segítünk egymásnak",
+       "mindig segítjük egymást",
+       "egymásnak mindig segítünk"
+      ],
+      "de": [
+       "Wir helfen uns immer",
+       "wir helfen einander immer",
+       "immer helfen wir uns"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "nos is each other.",
+      "hu": "A nos azt jelenti: egymást.",
+      "de": "nos heißt: einander."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Mis amigos *se quedan* aquí.",
+     "model": {
+      "en": "My friends stay here.",
+      "hu": "A barátaim itt maradnak.",
+      "de": "Meine Freunde bleiben hier."
+     },
+     "accept": {
+      "en": [
+       "My friends stay here.",
+       "my friends stay here",
+       "my friends are staying here"
+      ],
+      "hu": [
+       "A barátaim itt maradnak",
+       "itt maradnak a barátaim"
+      ],
+      "de": [
+       "Meine Freunde bleiben hier",
+       "hier bleiben meine Freunde",
+       "meine Freunde bleiben da"
+      ]
+     },
+     "cat": -1,
+     "why": {
+      "en": "quedarse takes the pronoun.",
+      "hu": "A quedarse a névmást veszi.",
+      "de": "quedarse nimmt das Pronomen."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Ana *se levanta* temprano.",
+     "model": {
+      "en": "Ana gets up early.",
+      "hu": "Ana korán felkel.",
+      "de": "Ana steht früh auf."
+     },
+     "accept": {
+      "en": [
+       "Ana gets up early.",
+       "ana gets up early",
+       "ana is getting up early",
+       "early ana gets up",
+       "early ana is getting up"
+      ],
+      "hu": [
+       "Ana korán felkel",
+       "Ana korán kel fel",
+       "korán felkel Ana"
+      ],
+      "de": [
+       "Ana steht früh auf",
+       "früh steht Ana auf",
+       "Ana steht zeitig auf"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "él or ella goes with se.",
+      "hu": "Az él vagy ella a se-vel megy.",
+      "de": "él oder ella passt zu se."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "*Lavo* a mi perro los sábados.",
+     "model": {
+      "en": "I wash my dog on Saturdays.",
+      "hu": "Szombatonként megmosom a kutyámat.",
+      "de": "Ich wasche meinen Hund samstags."
+     },
+     "accept": {
+      "en": [
+       "I wash my dog on Saturdays.",
+       "i wash my dog on saturdays",
+       "i wash my dog every saturday",
+       "on saturdays i wash my dog",
+       "every saturday i wash my dog"
+      ],
+      "hu": [
+       "Szombatonként megmosom a kutyámat",
+       "a kutyámat szombatonként megmosom",
+       "szombaton megmosom a kutyámat"
+      ],
+      "de": [
+       "Ich wasche meinen Hund samstags",
+       "samstags wasche ich meinen Hund",
+       "ich wasche meinen Hund am Samstag"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "The dog gets washed, not me.",
+      "hu": "A kutyát mossák meg, nem engem.",
+      "de": "Der Hund wird gewaschen, nicht ich."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Me levanto temprano.",
+     "tr": {
+      "en": "I get up early.",
+      "hu": "Korán felkelek.",
+      "de": "Ich stehe früh auf."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos levantamos* temprano.",
+     "accept": [
+      "Nos levantamos temprano.",
+      "nos levantamos temprano",
+      "nosotros/nosotras nos levantamos temprano",
+      "temprano nos levantamos"
+     ],
+     "why": {
+      "en": "me levanto → nos levantamos (nos goes with we)",
+      "hu": "me levanto → nos levantamos (a nos a \"mi\"-hez tartozik)",
+      "de": "me levanto → nos levantamos (nos passt zu \"wir\")"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Me ducho antes de desayunar.",
+     "tr": {
+      "en": "I shower before breakfast.",
+      "hu": "Reggeli előtt zuhanyozom.",
+      "de": "Ich dusche vor dem Frühstück."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos duchamos* antes de desayunar.",
+     "accept": [
+      "Nos duchamos antes de desayunar.",
+      "nos duchamos antes de desayunar",
+      "nosotros/nosotras nos duchamos antes de desayunar",
+      "nos duchamos antes del desayuno"
+     ],
+     "why": {
+      "en": "me ducho → nos duchamos (nos goes with we)",
+      "hu": "me ducho → nos duchamos (a nos a \"mi\"-hez tartozik)",
+      "de": "me ducho → nos duchamos (nos passt zu \"wir\")"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Me acuesto a las once.",
+     "tr": {
+      "en": "I go to bed at eleven.",
+      "hu": "Tizenegykor lefekszem.",
+      "de": "Ich gehe um elf ins Bett."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos acostamos* a las once.",
+     "accept": [
+      "Nos acostamos a las once.",
+      "nos acostamos a las once",
+      "nosotros/nosotras nos acostamos a las once"
+     ],
+     "why": {
+      "en": "me acuesto → nos acostamos (the ue goes away)",
+      "hu": "me acuesto → nos acostamos (az ue eltűnik)",
+      "de": "me acuesto → nos acostamos (das ue fällt weg)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Me visto rápido.",
+     "tr": {
+      "en": "I get dressed quickly.",
+      "hu": "Gyorsan felöltözöm.",
+      "de": "Ich ziehe mich schnell an."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos vestimos* rápido.",
+     "accept": [
+      "Nos vestimos rápido.",
+      "nos vestimos rápido",
+      "nosotros/nosotras nos vestimos rápido",
+      "nos vestimos rápidamente",
+      "nos vestimos deprisa",
+      "nos vestimos de prisa"
+     ],
+     "why": {
+      "en": "me visto → nos vestimos (the i goes back to e)",
+      "hu": "me visto → nos vestimos (az i visszaváltozik e-re)",
+      "de": "me visto → nos vestimos (das i wird wieder zu e)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Me lavo las manos.",
+     "tr": {
+      "en": "I wash my hands.",
+      "hu": "Megmosom a kezem.",
+      "de": "Ich wasche mir die Hände."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos lavamos* las manos.",
+     "accept": [
+      "Nos lavamos las manos.",
+      "nos lavamos las manos",
+      "nosotros/nosotras nos lavamos las manos"
+     ],
+     "why": {
+      "en": "me lavo → nos lavamos (nos goes with we)",
+      "hu": "me lavo → nos lavamos (a nos a \"mi\"-hez tartozik)",
+      "de": "me lavo → nos lavamos (nos passt zu \"wir\")"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Me quedo en casa.",
+     "tr": {
+      "en": "I stay home.",
+      "hu": "Otthon maradok.",
+      "de": "Ich bleibe zu Hause."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos quedamos* en casa.",
+     "accept": [
+      "Nos quedamos en casa.",
+      "nos quedamos en casa",
+      "nosotros/nosotras nos quedamos en casa"
+     ],
+     "why": {
+      "en": "me quedo → nos quedamos (nos goes with we)",
+      "hu": "me quedo → nos quedamos (a nos a \"mi\"-hez tartozik)",
+      "de": "me quedo → nos quedamos (nos passt zu \"wir\")"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Me pongo nervioso.",
+     "tr": {
+      "en": "I get nervous.",
+      "hu": "Ideges leszek.",
+      "de": "Ich werde nervös."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos ponemos* nerviosos.",
+     "accept": [
+      "Nos ponemos nerviosos.",
+      "nos ponemos nerviosos",
+      "nosotros nos ponemos nerviosos",
+      "nosotras nos ponemos nerviosas",
+      "nos ponemos nerviosas"
+     ],
+     "why": {
+      "en": "me pongo → nos ponemos (the g goes away)",
+      "hu": "me pongo → nos ponemos (a g eltűnik)",
+      "de": "me pongo → nos ponemos (das g fällt weg)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Se baña antes de comer.",
+     "tr": {
+      "en": "He bathes before eating.",
+      "hu": "Evés előtt megfürdik.",
+      "de": "Er badet vor dem Essen."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Me baño* antes de comer.",
+     "accept": [
+      "Me baño antes de comer.",
+      "me baño antes de comer",
+      "yo me baño antes de comer"
+     ],
+     "why": {
+      "en": "se baña → me baño (me goes with yo)",
+      "hu": "se baña → me baño (a me a yo-hoz tartozik)",
+      "de": "se baña → me baño (me passt zu yo)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Se sienta aquí.",
+     "tr": {
+      "en": "He sits down here.",
+      "hu": "Itt leül.",
+      "de": "Er setzt sich hierher."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos sentamos* aquí.",
+     "accept": [
+      "Nos sentamos aquí.",
+      "nos sentamos aquí",
+      "nos sentamos acá",
+      "nosotros/nosotras nos sentamos aquí",
+      "nosotros/nosotras nos sentamos acá"
+     ],
+     "why": {
+      "en": "se sienta → nos sentamos (the ie goes away)",
+      "hu": "se sienta → nos sentamos (az ie eltűnik)",
+      "de": "se sienta → nos sentamos (das ie fällt weg)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Me despierto a las seis.",
+     "tr": {
+      "en": "I wake up at six.",
+      "hu": "Hatkor ébredek.",
+      "de": "Ich wache um sechs auf."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos despertamos* a las seis.",
+     "accept": [
+      "Nos despertamos a las seis.",
+      "nos despertamos a las seis",
+      "nosotros/nosotras nos despertamos a las seis"
+     ],
+     "why": {
+      "en": "me despierto → nos despertamos (the ie goes away)",
+      "hu": "me despierto → nos despertamos (az ie eltűnik)",
+      "de": "me despierto → nos despertamos (das ie fällt weg)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Se levanta a las siete.",
+     "tr": {
+      "en": "He gets up at seven.",
+      "hu": "Hétkor felkel.",
+      "de": "Er steht um sieben auf."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Me levanto* a las siete.",
+     "accept": [
+      "Me levanto a las siete.",
+      "me levanto a las siete",
+      "yo me levanto a las siete"
+     ],
+     "why": {
+      "en": "se levanta → me levanto (me goes with yo)",
+      "hu": "se levanta → me levanto (a me a yo-hoz tartozik)",
+      "de": "se levanta → me levanto (me passt zu yo)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Se divierte mucho.",
+     "tr": {
+      "en": "He has a lot of fun.",
+      "hu": "Nagyon jól érzi magát.",
+      "de": "Er amüsiert sich sehr."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Nos divertimos* mucho.",
+     "accept": [
+      "Nos divertimos mucho.",
+      "nos divertimos mucho",
+      "nosotros/nosotras nos divertimos mucho"
+     ],
+     "why": {
+      "en": "se divierte → nos divertimos (the ie goes away)",
+      "hu": "se divierte → nos divertimos (az ie eltűnik)",
+      "de": "se divierte → nos divertimos (das ie fällt weg)"
+     }
+    }
+   ]
+  }
+ ]
+}

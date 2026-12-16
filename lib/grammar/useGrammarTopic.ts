@@ -9,7 +9,7 @@ import { useLearner } from '@/lib/learner';
 import type { Level } from '@/data/words';
 import { grammarKindCounts, type GrammarKind, type GrammarTopicData } from '@/lib/games/content';
 import { GRAMMAR_PROGRESS_KEY, lessonFor, scoredKinds } from '@/lib/grammar/syllabus';
-import { EXERCISE_IDS, practiceFor, type ExerciseId } from '@/lib/grammar/lessonPractice';
+import { EXERCISE_IDS, exerciseIdsOf, practiceFor, type RoundKind } from '@/lib/grammar/lessonPractice';
 import { betterBest, kindBestKey, kindProgressFromRows, kindRunKey, lessonScore } from '@/lib/grammar/lessonScore';
 import { speakSequence, stopSpeaking } from '@/lib/speech';
 import { lessonSpeechSegments } from '@/lib/mixedSpeech';
@@ -47,8 +47,8 @@ export function useGrammarTopic() {
   // which kind the learner started (by its button); this goes into
   // GrammarDrill's `kinds` prop and into the progress-row key.
   const [drillKind, setDrillKind] = useState<GrammarKind>('choice');
-  // the same for a lesson with its own practice: the exercise the learner started
-  const [practiceId, setPracticeId] = useState<ExerciseId>('pick');
+  // the same for a lesson with its own practice: the exercise, table round or lesson test the learner started
+  const [practiceId, setPracticeId] = useState<RoundKind>('pick');
   // id of the visible drill item, for the feedback context.
   const [drillItemId, setDrillItemId] = useState<string | undefined>(undefined);
   // Card-level resume: true once the saved practice has been read back (nothing is saved before that).
@@ -96,8 +96,10 @@ export function useGrammarTopic() {
       const counts = grammarKindCounts(loadedLesson);
       // A lesson with its own practice (lib/grammar/lessonPractice.ts) resumes in one of its exercises.
       const resume = await loadDrillResume(db);
-      if (practiceFor(target, String(topicId))) {
-        const resumeId = drillToResume(resume, String(topicId), localDateString(), EXERCISE_IDS);
+      const own = practiceFor(target, String(topicId));
+      if (own) {
+        const kinds: readonly RoundKind[] = own.a2 ? [...exerciseIdsOf(own), ...own.a2.tables.map((tb) => tb.id as RoundKind)] : EXERCISE_IDS;
+        const resumeId = drillToResume(resume, String(topicId), localDateString(), kinds);
         if (resumeId) {
           setPracticeId(resumeId);
           setPhase('drill');

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
@@ -25,6 +26,8 @@ type Props = {
   /** A second line under the label. */
   hint?: string;
   hintTestID?: string;
+  /** Drawn under the label (the flags of a country the option holds for). */
+  after?: ReactNode;
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
@@ -41,6 +44,7 @@ export default function OptionTile({
   letter,
   hint,
   hintTestID,
+  after,
   accessibilityLabel,
   style,
   textStyle,
@@ -87,6 +91,7 @@ export default function OptionTile({
           {mark}
           {label}
         </Text>
+        {after}
         {hint ? (
           <Text testID={hintTestID} style={[styles.hint, { color: hintInk }]}>
             {hint}
@@ -102,7 +107,7 @@ export default function OptionTile({
         testID={testID}
         fill={BRUTAL_FILL[state]}
         style={style}
-        boxStyle={[styles.tile, state === 'right' ? { backgroundColor: colors.successFill } : null]}
+        boxStyle={[styles.tile, styles.fillShell, state === 'right' ? { backgroundColor: colors.successFill } : null]}
         onPress={onPress}
         disabled={disabled}
         accessibilityLabel={accessibilityLabel}
@@ -137,6 +142,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   edge: { borderRadius: radius.md, borderWidth: 1 },
+  // beside a taller tile the box fills its shell, else the shadow shows as a dark block under it
+  fillShell: { flexGrow: 1 },
   body: { flex: 1, justifyContent: 'center' },
   letter: { fontSize: fontSize.md, fontWeight: fontWeight.bold, width: spacing.lg },
   text: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, lineHeight: lineHeight.md },

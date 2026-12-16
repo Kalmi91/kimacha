@@ -1,0 +1,6662 @@
+{
+ "format": 2,
+ "topic": "indefinido-regular",
+ "title": {
+  "en": "Preterite: regular verbs",
+  "hu": "Befejezett múlt: szabályos igék",
+  "de": "Indefinido: regelmäßige Verben"
+ },
+ "sub": {
+  "en": "hablé = I spoke",
+  "hu": "hablé = beszéltem",
+  "de": "hablé = ich sprach"
+ },
+ "color": "a",
+ "cats": [
+  {
+   "name": {
+    "en": "preterite",
+    "hu": "befejezett múlt",
+    "de": "Indefinido"
+   },
+   "color": "a"
+  },
+  {
+   "name": {
+    "en": "present",
+    "hu": "jelen idő",
+    "de": "Präsens"
+   },
+   "color": "d"
+  }
+ ],
+ "ask": {
+  "en": "Which tense is the underlined verb?",
+  "hu": "Melyik igeidő az aláhúzott ige?",
+  "de": "Welche Zeit ist das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "Which tense do you use for this?",
+  "hu": "Melyik igeidőt használod ehhez?",
+  "de": "Welche Zeit nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "What it says",
+    "hu": "Mit mond",
+    "de": "Was sie aussagt"
+   },
+   "color": "a",
+   "points": [
+    {
+     "en": "One finished action, now over",
+     "hu": "Egy befejezett cselekvés, ami már véget ért",
+     "de": "Eine abgeschlossene Handlung, jetzt vorbei"
+    },
+    {
+     "en": "Steps of a story, one after the other",
+     "hu": "Egy történet lépései egymás után",
+     "de": "Die Schritte einer Geschichte, nacheinander"
+    },
+    {
+     "en": "It happened at a closed time: yesterday, in 2019",
+     "hu": "Lezárt időpontban történt: tegnap, 2019-ben",
+     "de": "Es geschah zu einer abgeschlossenen Zeit: gestern, 2019"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How to build it",
+    "hu": "Hogyan képezzük",
+    "de": "So bildest du sie"
+   },
+   "color": "a",
+   "points": [
+    {
+     "en": "-ar: drop -ar, add {a -é, -aste, -ó, -amos, -asteis, -aron}",
+     "hu": "-ar: hagyd le az -ar végződést, és add hozzá: {a -é, -aste, -ó, -amos, -asteis, -aron}",
+     "de": "-ar: lass -ar weg und hänge an: {a -é, -aste, -ó, -amos, -asteis, -aron}"
+    },
+    {
+     "en": "-er and -ir: drop it, add {a -í, -iste, -ió, -imos, -isteis, -ieron}",
+     "hu": "-er és -ir: hagyd le, és add hozzá: {a -í, -iste, -ió, -imos, -isteis, -ieron}",
+     "de": "-er und -ir: lass es weg und hänge an: {a -í, -iste, -ió, -imos, -isteis, -ieron}"
+    },
+    {
+     "en": "Only yo and él/ella carry an accent: habl{a é}, habl{a ó}",
+     "hu": "Csak a yo és az él/ella kap ékezetet: habl{a é}, habl{a ó}",
+     "de": "Nur yo und él/ella tragen einen Akzent: habl{a é}, habl{a ó}"
+    },
+    {
+     "en": "nosotros looks like the present in -ar and -ir: hablamos, vivimos",
+     "hu": "A nosotros az -ar és -ir igéknél úgy néz ki, mint a jelen idő: hablamos, vivimos",
+     "de": "nosotros sieht bei -ar und -ir aus wie das Präsens: hablamos, vivimos"
+    },
+    {
+     "en": "-er is different: comemos now, com{a imos} back then",
+     "hu": "Az -er igéknél más: comemos most, com{a imos} akkor",
+     "de": "Bei -er ist es anders: comemos jetzt, com{a imos} damals"
+    },
+    {
+     "en": "A group: vosotros habl{a asteis} {:es}, ustedes habl{a aron} {:la}",
+     "hu": "Egy csoport: vosotros habl{a asteis} {:es}, ustedes habl{a aron} {:la}",
+     "de": "Eine Gruppe: vosotros habl{a asteis} {:es}, ustedes habl{a aron} {:la}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "A closed time",
+    "hu": "Lezárt idő",
+    "de": "Eine abgeschlossene Zeit"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "ayer",
+     "gloss": {
+      "en": "yesterday",
+      "hu": "tegnap",
+      "de": "gestern"
+     },
+     "example": "Ayer {a hablé} con mi madre.",
+     "tr": {
+      "en": "Yesterday I talked to my mother.",
+      "hu": "Tegnap beszéltem az anyámmal.",
+      "de": "Gestern sprach ich mit meiner Mutter."
+     }
+    },
+    {
+     "word": "anoche",
+     "gloss": {
+      "en": "last night",
+      "hu": "tegnap este",
+      "de": "gestern Abend"
+     },
+     "example": "Anoche {a cenamos} en casa.",
+     "tr": {
+      "en": "Last night we had dinner at home.",
+      "hu": "Tegnap este otthon vacsoráztunk.",
+      "de": "Gestern Abend haben wir zu Hause zu Abend gegessen."
+     }
+    },
+    {
+     "word": "el lunes",
+     "gloss": {
+      "en": "on Monday",
+      "hu": "hétfőn",
+      "de": "am Montag"
+     },
+     "example": "El lunes {a trabajé} en casa.",
+     "tr": {
+      "en": "On Monday I worked at home.",
+      "hu": "Hétfőn otthon dolgoztam.",
+      "de": "Am Montag habe ich zu Hause gearbeitet."
+     }
+    },
+    {
+     "word": "el año pasado",
+     "gloss": {
+      "en": "last year",
+      "hu": "tavaly",
+      "de": "letztes Jahr"
+     },
+     "example": "El año pasado {a viví} en Puebla.",
+     "tr": {
+      "en": "Last year I lived in Puebla.",
+      "hu": "Tavaly Pueblában laktam.",
+      "de": "Letztes Jahr lebte ich in Puebla."
+     }
+    },
+    {
+     "word": "en 2019",
+     "gloss": {
+      "en": "in 2019",
+      "hu": "2019-ben",
+      "de": "2019"
+     },
+     "example": "Ana {a vivió} en Puebla en 2019.",
+     "tr": {
+      "en": "Ana lived in Puebla in 2019.",
+      "hu": "Ana 2019-ben Pueblában lakott.",
+      "de": "Ana hat 2019 in Puebla gewohnt."
+     }
+    },
+    {
+     "word": "hace dos días",
+     "gloss": {
+      "en": "two days ago",
+      "hu": "két napja",
+      "de": "vor zwei Tagen"
+     },
+     "example": "Hace dos días {a compré} un libro.",
+     "tr": {
+      "en": "Two days ago I bought a book.",
+      "hu": "Két napja vettem egy könyvet.",
+      "de": "Vor zwei Tagen habe ich ein Buch gekauft."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Steps of a story",
+    "hu": "Egy történet lépései",
+    "de": "Die Schritte einer Geschichte"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "primero",
+     "gloss": {
+      "en": "first",
+      "hu": "először",
+      "de": "zuerst"
+     },
+     "example": "Primero {a abrí} la ventana.",
+     "tr": {
+      "en": "First I opened the window.",
+      "hu": "Először kinyitottam az ablakot.",
+      "de": "Zuerst habe ich das Fenster geöffnet."
+     }
+    },
+    {
+     "word": "después",
+     "gloss": {
+      "en": "then, afterwards",
+      "hu": "aztán, utána",
+      "de": "danach"
+     },
+     "example": "Después {a comimos} juntos.",
+     "tr": {
+      "en": "Then we ate together.",
+      "hu": "Utána együtt ettünk.",
+      "de": "Danach haben wir zusammen gegessen."
+     }
+    },
+    {
+     "word": "luego",
+     "gloss": {
+      "en": "then",
+      "hu": "aztán",
+      "de": "dann"
+     },
+     "example": "Luego {a salió} de casa.",
+     "tr": {
+      "en": "Then he left the house.",
+      "hu": "Aztán elment otthonról.",
+      "de": "Dann hat er das Haus verlassen."
+     }
+    },
+    {
+     "word": "al final",
+     "gloss": {
+      "en": "in the end",
+      "hu": "végül",
+      "de": "am Ende"
+     },
+     "example": "Al final {a vendieron} el carro.",
+     "tr": {
+      "en": "In the end they sold the car.",
+      "hu": "Végül eladták az autót.",
+      "de": "Am Ende haben sie das Auto verkauft."
+     },
+     "note": {
+      "en": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{d hablo}",
+    "gloss": {
+     "en": "I speak (now)",
+     "hu": "beszélek (most)",
+     "de": "ich spreche (jetzt)"
+    },
+    "example": "Hablo español todos los días.",
+    "tr": {
+     "en": "I speak Spanish every day.",
+     "hu": "Minden nap spanyolul beszélek.",
+     "de": "Ich spreche jeden Tag Spanisch."
+    }
+   },
+   {
+    "word": "{a hablé}",
+    "gloss": {
+     "en": "I spoke (finished)",
+     "hu": "beszéltem (befejezett)",
+     "de": "ich sprach (abgeschlossen)"
+    },
+    "example": "Hablé con mi madre ayer.",
+    "tr": {
+     "en": "I talked to my mother yesterday.",
+     "hu": "Tegnap beszéltem az anyámmal.",
+     "de": "Ich habe gestern mit meiner Mutter gesprochen."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{d come}",
+    "gloss": {
+     "en": "she eats",
+     "hu": "ő eszik",
+     "de": "sie isst"
+    },
+    "example": "Ella come mucho normalmente.",
+    "tr": {
+     "en": "She usually eats a lot.",
+     "hu": "Általában sokat eszik.",
+     "de": "Sie isst normalerweise viel."
+    }
+   },
+   {
+    "word": "{a comió}",
+    "gloss": {
+     "en": "she ate",
+     "hu": "ő evett",
+     "de": "sie aß"
+    },
+    "example": "Ella comió mucho ayer.",
+    "tr": {
+     "en": "She ate a lot yesterday.",
+     "hu": "Tegnap sokat evett.",
+     "de": "Sie hat gestern viel gegessen."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{d vive}",
+    "gloss": {
+     "en": "she lives",
+     "hu": "ő él",
+     "de": "sie lebt"
+    },
+    "example": "Ana vive en Puebla ahora.",
+    "tr": {
+     "en": "Ana lives in Puebla now.",
+     "hu": "Ana most Pueblában lakik.",
+     "de": "Ana wohnt jetzt in Puebla."
+    }
+   },
+   {
+    "word": "{a vivió}",
+    "gloss": {
+     "en": "she lived",
+     "hu": "ő élt",
+     "de": "sie lebte"
+    },
+    "example": "Ana vivió en Puebla en 2019.",
+    "tr": {
+     "en": "Ana lived in Puebla in 2019.",
+     "hu": "Ana 2019-ben Pueblában lakott.",
+     "de": "Ana hat 2019 in Puebla gewohnt."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros habl{a asteis} {:es}",
+   "latam": "ustedes habl{a aron} {:la}",
+   "meaning": {
+    "en": "you all spoke",
+    "hu": "ti beszéltetek / önök beszéltek",
+    "de": "ihr spracht"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak a barátok között használatos Spanyolországban. Latin-Amerikában minden csoport ustedes.",
+    "de": "vosotros gibt es nur unter Freunden in Spanien. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {a Pink} is the ending.",
+    "hu": "Koppints egy igére. A {a rózsaszín} rész a végződés.",
+    "de": "Tippe auf ein Verb. {a Rosa} ist die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "hablar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t habl}{a é}",
+       "meaning": {
+        "en": "I spoke",
+        "hu": "én beszéltem",
+        "de": "ich sprach"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t habl}{a aste}",
+       "meaning": {
+        "en": "you spoke",
+        "hu": "te beszéltél",
+        "de": "du sprachst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t habl}{a ó}",
+       "meaning": {
+        "en": "she spoke",
+        "hu": "ő beszélt",
+        "de": "er/sie sprach"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t habl}{a amos}",
+       "meaning": {
+        "en": "we spoke",
+        "hu": "mi beszéltünk",
+        "de": "wir sprachen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t habl}{a asteis}",
+       "meaning": {
+        "en": "you all spoke",
+        "hu": "ti beszéltetek / önök beszéltek",
+        "de": "ihr spracht"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t habl}{a aron}",
+       "meaning": {
+        "en": "they spoke",
+        "hu": "ők beszéltek",
+        "de": "sie sprachen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t com}{a í}",
+       "meaning": {
+        "en": "I ate",
+        "hu": "én ettem",
+        "de": "ich aß"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t com}{a iste}",
+       "meaning": {
+        "en": "you ate",
+        "hu": "te ettél",
+        "de": "du aßt"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t com}{a ió}",
+       "meaning": {
+        "en": "he ate",
+        "hu": "ő evett",
+        "de": "er/sie aß"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t com}{a imos}",
+       "meaning": {
+        "en": "we ate",
+        "hu": "mi ettünk",
+        "de": "wir aßen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t com}{a isteis}",
+       "meaning": {
+        "en": "you all ate",
+        "hu": "ti ettetek",
+        "de": "ihr aßt"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t com}{a ieron}",
+       "meaning": {
+        "en": "they ate",
+        "hu": "ők ettek",
+        "de": "sie aßen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "vivir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t viv}{a í}",
+       "meaning": {
+        "en": "I lived",
+        "hu": "én éltem",
+        "de": "ich lebte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t viv}{a iste}",
+       "meaning": {
+        "en": "you lived",
+        "hu": "te éltél",
+        "de": "du lebtest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t viv}{a ió}",
+       "meaning": {
+        "en": "she lived",
+        "hu": "ő élt",
+        "de": "sie lebte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t viv}{a imos}",
+       "meaning": {
+        "en": "we lived",
+        "hu": "mi éltünk",
+        "de": "wir lebten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t viv}{a isteis}",
+       "meaning": {
+        "en": "you all lived",
+        "hu": "ti éltetek",
+        "de": "ihr lebtet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t viv}{a ieron}",
+       "meaning": {
+        "en": "they lived",
+        "hu": "ők éltek",
+        "de": "sie lebten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "trabajar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t trabaj}{a é}",
+       "meaning": {
+        "en": "I worked",
+        "hu": "én dolgoztam",
+        "de": "ich arbeitete"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t trabaj}{a aste}",
+       "meaning": {
+        "en": "you worked",
+        "hu": "te dolgoztál",
+        "de": "du arbeitetest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t trabaj}{a ó}",
+       "meaning": {
+        "en": "she worked",
+        "hu": "ő dolgozott",
+        "de": "er/sie arbeitete"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t trabaj}{a amos}",
+       "meaning": {
+        "en": "we worked",
+        "hu": "mi dolgoztunk",
+        "de": "wir arbeiteten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t trabaj}{a asteis}",
+       "meaning": {
+        "en": "you all worked",
+        "hu": "ti dolgoztatok",
+        "de": "ihr arbeitetet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t trabaj}{a aron}",
+       "meaning": {
+        "en": "they worked",
+        "hu": "ők dolgoztak",
+        "de": "sie arbeiteten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "aprender",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t aprend}{a í}",
+       "meaning": {
+        "en": "I learned",
+        "hu": "én tanultam",
+        "de": "ich lernte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t aprend}{a iste}",
+       "meaning": {
+        "en": "you learned",
+        "hu": "te tanultál",
+        "de": "du lerntest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t aprend}{a ió}",
+       "meaning": {
+        "en": "he learned",
+        "hu": "ő tanult",
+        "de": "er/sie lernte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t aprend}{a imos}",
+       "meaning": {
+        "en": "we learned",
+        "hu": "mi tanultunk",
+        "de": "wir lernten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t aprend}{a isteis}",
+       "meaning": {
+        "en": "you all learned",
+        "hu": "ti tanultatok",
+        "de": "ihr lerntet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t aprend}{a ieron}",
+       "meaning": {
+        "en": "they learned",
+        "hu": "ők tanultak",
+        "de": "sie lernten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "escribir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t escrib}{a í}",
+       "meaning": {
+        "en": "I wrote",
+        "hu": "én írtam",
+        "de": "ich schrieb"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t escrib}{a iste}",
+       "meaning": {
+        "en": "you wrote",
+        "hu": "te írtál",
+        "de": "du schriebst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t escrib}{a ió}",
+       "meaning": {
+        "en": "she wrote",
+        "hu": "ő írt",
+        "de": "er/sie schrieb"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t escrib}{a imos}",
+       "meaning": {
+        "en": "we wrote",
+        "hu": "mi írtunk",
+        "de": "wir schrieben"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t escrib}{a isteis}",
+       "meaning": {
+        "en": "you all wrote",
+        "hu": "ti írtatok",
+        "de": "ihr schriebt"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t escrib}{a ieron}",
+       "meaning": {
+        "en": "they wrote",
+        "hu": "ők írtak",
+        "de": "sie schrieben"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "salir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t sal}{a í}",
+       "meaning": {
+        "en": "I left",
+        "hu": "én elmentem",
+        "de": "ich ging weg"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t sal}{a iste}",
+       "meaning": {
+        "en": "you left",
+        "hu": "te elmentél",
+        "de": "du gingst weg"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t sal}{a ió}",
+       "meaning": {
+        "en": "she left",
+        "hu": "ő elment",
+        "de": "er/sie ging weg"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t sal}{a imos}",
+       "meaning": {
+        "en": "we left",
+        "hu": "mi elmentünk",
+        "de": "wir gingen weg"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t sal}{a isteis}",
+       "meaning": {
+        "en": "you all left",
+        "hu": "ti elmentetek",
+        "de": "ihr gingt weg"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t sal}{a ieron}",
+       "meaning": {
+        "en": "they left",
+        "hu": "ők elmentek",
+        "de": "sie gingen weg"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "cenar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t cen}{a é}",
+       "meaning": {
+        "en": "I had dinner",
+        "hu": "én vacsoráztam",
+        "de": "ich aß zu Abend"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t cen}{a aste}",
+       "meaning": {
+        "en": "you had dinner",
+        "hu": "te vacsoráztál",
+        "de": "du aßt zu Abend"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t cen}{a ó}",
+       "meaning": {
+        "en": "she had dinner",
+        "hu": "ő vacsorázott",
+        "de": "er/sie aß zu Abend"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t cen}{a amos}",
+       "meaning": {
+        "en": "we had dinner",
+        "hu": "mi vacsoráztunk",
+        "de": "wir aßen zu Abend"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t cen}{a asteis}",
+       "meaning": {
+        "en": "you all had dinner",
+        "hu": "ti vacsoráztatok",
+        "de": "ihr aßt zu Abend"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t cen}{a aron}",
+       "meaning": {
+        "en": "they had dinner",
+        "hu": "ők vacsoráztak",
+        "de": "sie aßen zu Abend"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comprar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t compr}{a é}",
+       "meaning": {
+        "en": "I bought",
+        "hu": "én vettem",
+        "de": "ich kaufte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t compr}{a aste}",
+       "meaning": {
+        "en": "you bought",
+        "hu": "te vettél",
+        "de": "du kauftest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t compr}{a ó}",
+       "meaning": {
+        "en": "she bought",
+        "hu": "ő vett",
+        "de": "er/sie kaufte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t compr}{a amos}",
+       "meaning": {
+        "en": "we bought",
+        "hu": "mi vettünk",
+        "de": "wir kauften"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t compr}{a asteis}",
+       "meaning": {
+        "en": "you all bought",
+        "hu": "ti vettetek",
+        "de": "ihr kauftet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t compr}{a aron}",
+       "meaning": {
+        "en": "they bought",
+        "hu": "ők vettek",
+        "de": "sie kauften"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "recibir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t recib}{a í}",
+       "meaning": {
+        "en": "I received",
+        "hu": "én kaptam",
+        "de": "ich erhielt"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t recib}{a iste}",
+       "meaning": {
+        "en": "you received",
+        "hu": "te kaptál",
+        "de": "du erhieltest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t recib}{a ió}",
+       "meaning": {
+        "en": "she received",
+        "hu": "ő kapott",
+        "de": "er/sie erhielt"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t recib}{a imos}",
+       "meaning": {
+        "en": "we received",
+        "hu": "mi kaptunk",
+        "de": "wir erhielten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t recib}{a isteis}",
+       "meaning": {
+        "en": "you all received",
+        "hu": "ti kaptatok",
+        "de": "ihr erhieltet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t recib}{a ieron}",
+       "meaning": {
+        "en": "they received",
+        "hu": "ők kaptak",
+        "de": "sie erhielten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "cambiar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t cambi}{a é}",
+       "meaning": {
+        "en": "I changed",
+        "hu": "én váltottam",
+        "de": "ich wechselte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t cambi}{a aste}",
+       "meaning": {
+        "en": "you changed",
+        "hu": "te váltottál",
+        "de": "du wechseltest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t cambi}{a ó}",
+       "meaning": {
+        "en": "she changed",
+        "hu": "ő váltott",
+        "de": "er/sie wechselte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t cambi}{a amos}",
+       "meaning": {
+        "en": "we changed",
+        "hu": "mi váltottunk",
+        "de": "wir wechselten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t cambi}{a asteis}",
+       "meaning": {
+        "en": "you all changed",
+        "hu": "ti váltottatok",
+        "de": "ihr wechseltet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t cambi}{a aron}",
+       "meaning": {
+        "en": "they changed",
+        "hu": "ők váltottak",
+        "de": "sie wechselten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "terminar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t termin}{a é}",
+       "meaning": {
+        "en": "I finished",
+        "hu": "én befejeztem",
+        "de": "ich beendete"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t termin}{a aste}",
+       "meaning": {
+        "en": "you finished",
+        "hu": "te befejeztél",
+        "de": "du beendetest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t termin}{a ó}",
+       "meaning": {
+        "en": "she finished",
+        "hu": "ő befejezett",
+        "de": "er/sie beendete"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t termin}{a amos}",
+       "meaning": {
+        "en": "we finished",
+        "hu": "mi befejeztünk",
+        "de": "wir beendeten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t termin}{a asteis}",
+       "meaning": {
+        "en": "you all finished",
+        "hu": "ti befejeztetek",
+        "de": "ihr beendetet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t termin}{a aron}",
+       "meaning": {
+        "en": "they finished",
+        "hu": "ők befejeztek",
+        "de": "sie beendeten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "vender",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t vend}{a í}",
+       "meaning": {
+        "en": "I sold",
+        "hu": "én eladtam",
+        "de": "ich verkaufte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t vend}{a iste}",
+       "meaning": {
+        "en": "you sold",
+        "hu": "te eladtál",
+        "de": "du verkauftest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t vend}{a ió}",
+       "meaning": {
+        "en": "she sold",
+        "hu": "ő eladott",
+        "de": "er/sie verkaufte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t vend}{a imos}",
+       "meaning": {
+        "en": "we sold",
+        "hu": "mi eladtunk",
+        "de": "wir verkauften"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t vend}{a isteis}",
+       "meaning": {
+        "en": "you all sold",
+        "hu": "ti eladtatok",
+        "de": "ihr verkauftet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t vend}{a ieron}",
+       "meaning": {
+        "en": "they sold",
+        "hu": "ők eladtak",
+        "de": "sie verkauften"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "beber",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t beb}{a í}",
+       "meaning": {
+        "en": "I drank",
+        "hu": "én ittam",
+        "de": "ich trank"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t beb}{a iste}",
+       "meaning": {
+        "en": "you drank",
+        "hu": "te ittál",
+        "de": "du trankst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t beb}{a ió}",
+       "meaning": {
+        "en": "she drank",
+        "hu": "ő ivott",
+        "de": "er/sie trank"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t beb}{a imos}",
+       "meaning": {
+        "en": "we drank",
+        "hu": "mi ittunk",
+        "de": "wir tranken"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t beb}{a isteis}",
+       "meaning": {
+        "en": "you all drank",
+        "hu": "ti ittatok",
+        "de": "ihr trankt"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t beb}{a ieron}",
+       "meaning": {
+        "en": "they drank",
+        "hu": "ők ittak",
+        "de": "sie tranken"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "cerrar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t cerr}{a é}",
+       "meaning": {
+        "en": "I closed",
+        "hu": "én bezártam",
+        "de": "ich schloss"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t cerr}{a aste}",
+       "meaning": {
+        "en": "you closed",
+        "hu": "te bezártál",
+        "de": "du schlossest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t cerr}{a ó}",
+       "meaning": {
+        "en": "she closed",
+        "hu": "ő bezárt",
+        "de": "er/sie schloss"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t cerr}{a amos}",
+       "meaning": {
+        "en": "we closed",
+        "hu": "mi bezártunk",
+        "de": "wir schlossen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t cerr}{a asteis}",
+       "meaning": {
+        "en": "you all closed",
+        "hu": "ti bezártatok",
+        "de": "ihr schlosst"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t cerr}{a aron}",
+       "meaning": {
+        "en": "they closed",
+        "hu": "ők bezártak",
+        "de": "sie schlossen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "romper",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t romp}{a í}",
+       "meaning": {
+        "en": "I broke",
+        "hu": "én eltörtem",
+        "de": "ich zerbrach"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t romp}{a iste}",
+       "meaning": {
+        "en": "you broke",
+        "hu": "te eltörted",
+        "de": "du zerbrachst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t romp}{a ió}",
+       "meaning": {
+        "en": "she broke",
+        "hu": "ő eltörte",
+        "de": "er/sie zerbrach"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t romp}{a imos}",
+       "meaning": {
+        "en": "we broke",
+        "hu": "mi eltörtük",
+        "de": "wir zerbrachen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t romp}{a isteis}",
+       "meaning": {
+        "en": "you all broke",
+        "hu": "ti eltörtétek",
+        "de": "ihr zerbracht"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t romp}{a ieron}",
+       "meaning": {
+        "en": "they broke",
+        "hu": "ők eltörték",
+        "de": "sie zerbrachen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "mandar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t mand}{a é}",
+       "meaning": {
+        "en": "I sent",
+        "hu": "elküldtem",
+        "de": "ich schickte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t mand}{a aste}",
+       "meaning": {
+        "en": "you sent",
+        "hu": "te küldtél",
+        "de": "du schicktest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t mand}{a ó}",
+       "meaning": {
+        "en": "she sent",
+        "hu": "ő küldött",
+        "de": "er/sie schickte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t mand}{a amos}",
+       "meaning": {
+        "en": "we sent",
+        "hu": "mi küldtünk",
+        "de": "wir schickten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t mand}{a asteis}",
+       "meaning": {
+        "en": "you all sent",
+        "hu": "ti küldtetek",
+        "de": "ihr schicktet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t mand}{a aron}",
+       "meaning": {
+        "en": "they sent",
+        "hu": "ők küldtek",
+        "de": "sie schickten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "viajar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t viaj}{a é}",
+       "meaning": {
+        "en": "I traveled",
+        "hu": "én utaztam",
+        "de": "ich reiste"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t viaj}{a aste}",
+       "meaning": {
+        "en": "you traveled",
+        "hu": "te utaztál",
+        "de": "du reistest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t viaj}{a ó}",
+       "meaning": {
+        "en": "she traveled",
+        "hu": "ő utazott",
+        "de": "er/sie reiste"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t viaj}{a amos}",
+       "meaning": {
+        "en": "we traveled",
+        "hu": "mi utaztunk",
+        "de": "wir reisten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t viaj}{a asteis}",
+       "meaning": {
+        "en": "you all traveled",
+        "hu": "ti utaztatok",
+        "de": "ihr reistet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t viaj}{a aron}",
+       "meaning": {
+        "en": "they traveled",
+        "hu": "ők utaztak",
+        "de": "sie reisten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "abrir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t abr}{a í}",
+       "meaning": {
+        "en": "I opened",
+        "hu": "én kinyitottam",
+        "de": "ich öffnete"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t abr}{a iste}",
+       "meaning": {
+        "en": "you opened",
+        "hu": "te kinyitottál",
+        "de": "du öffnetest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t abr}{a ió}",
+       "meaning": {
+        "en": "she opened",
+        "hu": "ő kinyitott",
+        "de": "er/sie öffnete"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t abr}{a imos}",
+       "meaning": {
+        "en": "we opened",
+        "hu": "mi kinyitottunk",
+        "de": "wir öffneten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t abr}{a isteis}",
+       "meaning": {
+        "en": "you all opened",
+        "hu": "ti kinyitottatok",
+        "de": "ihr öffnetet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t abr}{a ieron}",
+       "meaning": {
+        "en": "they opened",
+        "hu": "ők kinyitottak",
+        "de": "sie öffneten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "esperar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t esper}{a é}",
+       "meaning": {
+        "en": "I waited",
+        "hu": "én vártam",
+        "de": "ich wartete"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t esper}{a aste}",
+       "meaning": {
+        "en": "you waited",
+        "hu": "te vártál",
+        "de": "du wartetest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t esper}{a ó}",
+       "meaning": {
+        "en": "she waited",
+        "hu": "ő várt",
+        "de": "er/sie wartete"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t esper}{a amos}",
+       "meaning": {
+        "en": "we waited",
+        "hu": "mi vártunk",
+        "de": "wir warteten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t esper}{a asteis}",
+       "meaning": {
+        "en": "you all waited",
+        "hu": "ti vártatok",
+        "de": "ihr wartetet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t esper}{a aron}",
+       "meaning": {
+        "en": "they waited",
+        "hu": "ők vártak",
+        "de": "sie warteten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "visitar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t visit}{a é}",
+       "meaning": {
+        "en": "I visited",
+        "hu": "én meglátogattam",
+        "de": "ich besuchte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t visit}{a aste}",
+       "meaning": {
+        "en": "you visited",
+        "hu": "te meglátogattál",
+        "de": "du besuchtest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t visit}{a ó}",
+       "meaning": {
+        "en": "she visited",
+        "hu": "ő meglátogatott",
+        "de": "er/sie besuchte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t visit}{a amos}",
+       "meaning": {
+        "en": "we visited",
+        "hu": "mi meglátogattunk",
+        "de": "wir besuchten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t visit}{a asteis}",
+       "meaning": {
+        "en": "you all visited",
+        "hu": "ti meglátogattatok",
+        "de": "ihr besuchtet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t visit}{a aron}",
+       "meaning": {
+        "en": "they visited",
+        "hu": "ők meglátogattak",
+        "de": "sie besuchten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "mirar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t mir}{a é}",
+       "meaning": {
+        "en": "I looked",
+        "hu": "én néztem",
+        "de": "ich schaute"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t mir}{a aste}",
+       "meaning": {
+        "en": "you looked",
+        "hu": "te néztél",
+        "de": "du schautest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t mir}{a ó}",
+       "meaning": {
+        "en": "she looked",
+        "hu": "ő nézett",
+        "de": "er/sie schaute"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t mir}{a amos}",
+       "meaning": {
+        "en": "we looked",
+        "hu": "mi néztünk",
+        "de": "wir schauten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t mir}{a asteis}",
+       "meaning": {
+        "en": "you all looked",
+        "hu": "ti néztetek",
+        "de": "ihr schautet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t mir}{a aron}",
+       "meaning": {
+        "en": "they looked",
+        "hu": "ők néztek",
+        "de": "sie schauten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "pasar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t pas}{a é}",
+       "meaning": {
+        "en": "I passed",
+        "hu": "én elhaladtam",
+        "de": "ich ging vorbei"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t pas}{a aste}",
+       "meaning": {
+        "en": "you passed",
+        "hu": "te elhaladtál",
+        "de": "du gingst vorbei"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t pas}{a ó}",
+       "meaning": {
+        "en": "she passed",
+        "hu": "ő elhaladt",
+        "de": "er/sie ging vorbei"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t pas}{a amos}",
+       "meaning": {
+        "en": "we passed",
+        "hu": "mi elhaladtunk",
+        "de": "wir gingen vorbei"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t pas}{a asteis}",
+       "meaning": {
+        "en": "you all passed",
+        "hu": "ti elhaladtatok",
+        "de": "ihr gingt vorbei"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t pas}{a aron}",
+       "meaning": {
+        "en": "they passed",
+        "hu": "ők elhaladtak",
+        "de": "sie gingen vorbei"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "necesitar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t necesit}{a é}",
+       "meaning": {
+        "en": "I needed",
+        "hu": "nekem szükségem volt",
+        "de": "ich brauchte"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t necesit}{a aste}",
+       "meaning": {
+        "en": "you needed",
+        "hu": "neked szükséged volt",
+        "de": "du brauchtest"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t necesit}{a ó}",
+       "meaning": {
+        "en": "she needed",
+        "hu": "neki szüksége volt",
+        "de": "er/sie brauchte"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t necesit}{a amos}",
+       "meaning": {
+        "en": "we needed",
+        "hu": "nekünk szükségünk volt",
+        "de": "wir brauchten"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t necesit}{a asteis}",
+       "meaning": {
+        "en": "you all needed",
+        "hu": "nektek szükségetek volt",
+        "de": "ihr brauchtet"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t necesit}{a aron}",
+       "meaning": {
+        "en": "they needed",
+        "hu": "nekik szükségük volt",
+        "de": "sie brauchten"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "gustar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t gust}{a é}",
+       "meaning": {
+        "en": "I was liked",
+        "hu": "én tetszettem",
+        "de": "ich gefiel"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t gust}{a aste}",
+       "meaning": {
+        "en": "you were liked",
+        "hu": "te tetszettél",
+        "de": "du gefielst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t gust}{a ó}",
+       "meaning": {
+        "en": "she was liked",
+        "hu": "ő tetszett",
+        "de": "er/sie gefiel"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t gust}{a amos}",
+       "meaning": {
+        "en": "we were liked",
+        "hu": "mi tetszettünk",
+        "de": "wir gefielen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t gust}{a asteis}",
+       "meaning": {
+        "en": "you all were liked",
+        "hu": "ti tetszettetek",
+        "de": "ihr gefielt"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t gust}{a aron}",
+       "meaning": {
+        "en": "they were liked",
+        "hu": "ők tetszettek",
+        "de": "sie gefielen"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "-ar verbs",
+      "hu": "-ar végű igék",
+      "de": "Verben auf -ar"
+     },
+     "verbs": [
+      0,
+      3,
+      7,
+      8,
+      10,
+      11,
+      14,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "title": {
+      "en": "-er and -ir verbs",
+      "hu": "-er és -ir végű igék",
+      "de": "Verben auf -er und -ir"
+     },
+     "verbs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      9,
+      12,
+      13,
+      15,
+      18
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I spoke",
+      "hu": "én beszéltem",
+      "de": "ich sprach"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablé"
+     ],
+     "form": "{t habl}{a é}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you spoke",
+      "hu": "te beszéltél",
+      "de": "du sprachst"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaste"
+     ],
+     "form": "{t habl}{a aste}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she spoke",
+      "hu": "ő beszélt",
+      "de": "er/sie sprach"
+     },
+     "verb": "hablar",
+     "accept": [
+      "habló"
+     ],
+     "form": "{t habl}{a ó}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we spoke",
+      "hu": "mi beszéltünk",
+      "de": "wir sprachen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablamos"
+     ],
+     "form": "{t habl}{a amos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all spoke",
+      "hu": "ti beszéltetek / önök beszéltek",
+      "de": "ihr spracht"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablasteis"
+     ],
+     "form": "{t habl}{a asteis}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they spoke",
+      "hu": "ők beszéltek",
+      "de": "sie sprachen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaron"
+     ],
+     "form": "{t habl}{a aron}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I ate",
+      "hu": "én ettem",
+      "de": "ich aß"
+     },
+     "verb": "comer",
+     "accept": [
+      "comí"
+     ],
+     "form": "{t com}{a í}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you ate",
+      "hu": "te ettél",
+      "de": "du aßt"
+     },
+     "verb": "comer",
+     "accept": [
+      "comiste"
+     ],
+     "form": "{t com}{a iste}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he ate",
+      "hu": "ő evett",
+      "de": "er/sie aß"
+     },
+     "verb": "comer",
+     "accept": [
+      "comió"
+     ],
+     "form": "{t com}{a ió}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we ate",
+      "hu": "mi ettünk",
+      "de": "wir aßen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comimos"
+     ],
+     "form": "{t com}{a imos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all ate",
+      "hu": "ti ettetek",
+      "de": "ihr aßt"
+     },
+     "verb": "comer",
+     "accept": [
+      "comisteis"
+     ],
+     "form": "{t com}{a isteis}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they ate",
+      "hu": "ők ettek",
+      "de": "sie aßen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comieron"
+     ],
+     "form": "{t com}{a ieron}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I lived",
+      "hu": "én éltem",
+      "de": "ich lebte"
+     },
+     "verb": "vivir",
+     "accept": [
+      "viví"
+     ],
+     "form": "{t viv}{a í}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you lived",
+      "hu": "te éltél",
+      "de": "du lebtest"
+     },
+     "verb": "vivir",
+     "accept": [
+      "viviste"
+     ],
+     "form": "{t viv}{a iste}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she lived",
+      "hu": "ő élt",
+      "de": "sie lebte"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivió"
+     ],
+     "form": "{t viv}{a ió}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we lived",
+      "hu": "mi éltünk",
+      "de": "wir lebten"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivimos"
+     ],
+     "form": "{t viv}{a imos}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all lived",
+      "hu": "ti éltetek",
+      "de": "ihr lebtet"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivisteis"
+     ],
+     "form": "{t viv}{a isteis}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they lived",
+      "hu": "ők éltek",
+      "de": "sie lebten"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivieron"
+     ],
+     "form": "{t viv}{a ieron}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I worked",
+      "hu": "én dolgoztam",
+      "de": "ich arbeitete"
+     },
+     "verb": "trabajar",
+     "accept": [
+      "trabajé"
+     ],
+     "form": "{t trabaj}{a é}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you worked",
+      "hu": "te dolgoztál",
+      "de": "du arbeitetest"
+     },
+     "verb": "trabajar",
+     "accept": [
+      "trabajaste"
+     ],
+     "form": "{t trabaj}{a aste}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she worked",
+      "hu": "ő dolgozott",
+      "de": "er/sie arbeitete"
+     },
+     "verb": "trabajar",
+     "accept": [
+      "trabajó"
+     ],
+     "form": "{t trabaj}{a ó}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we worked",
+      "hu": "mi dolgoztunk",
+      "de": "wir arbeiteten"
+     },
+     "verb": "trabajar",
+     "accept": [
+      "trabajamos"
+     ],
+     "form": "{t trabaj}{a amos}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all worked",
+      "hu": "ti dolgoztatok",
+      "de": "ihr arbeitetet"
+     },
+     "verb": "trabajar",
+     "accept": [
+      "trabajasteis"
+     ],
+     "form": "{t trabaj}{a asteis}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they worked",
+      "hu": "ők dolgoztak",
+      "de": "sie arbeiteten"
+     },
+     "verb": "trabajar",
+     "accept": [
+      "trabajaron"
+     ],
+     "form": "{t trabaj}{a aron}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I learned",
+      "hu": "én tanultam",
+      "de": "ich lernte"
+     },
+     "verb": "aprender",
+     "accept": [
+      "aprendí"
+     ],
+     "form": "{t aprend}{a í}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you learned",
+      "hu": "te tanultál",
+      "de": "du lerntest"
+     },
+     "verb": "aprender",
+     "accept": [
+      "aprendiste"
+     ],
+     "form": "{t aprend}{a iste}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he learned",
+      "hu": "ő tanult",
+      "de": "er/sie lernte"
+     },
+     "verb": "aprender",
+     "accept": [
+      "aprendió"
+     ],
+     "form": "{t aprend}{a ió}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we learned",
+      "hu": "mi tanultunk",
+      "de": "wir lernten"
+     },
+     "verb": "aprender",
+     "accept": [
+      "aprendimos"
+     ],
+     "form": "{t aprend}{a imos}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all learned",
+      "hu": "ti tanultatok",
+      "de": "ihr lerntet"
+     },
+     "verb": "aprender",
+     "accept": [
+      "aprendisteis"
+     ],
+     "form": "{t aprend}{a isteis}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they learned",
+      "hu": "ők tanultak",
+      "de": "sie lernten"
+     },
+     "verb": "aprender",
+     "accept": [
+      "aprendieron"
+     ],
+     "form": "{t aprend}{a ieron}"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I wrote",
+      "hu": "én írtam",
+      "de": "ich schrieb"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribí"
+     ],
+     "form": "{t escrib}{a í}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you wrote",
+      "hu": "te írtál",
+      "de": "du schriebst"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribiste"
+     ],
+     "form": "{t escrib}{a iste}"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she wrote",
+      "hu": "ő írt",
+      "de": "er/sie schrieb"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribió"
+     ],
+     "form": "{t escrib}{a ió}"
+    },
+    {
+     "id": "table1-33",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we wrote",
+      "hu": "mi írtunk",
+      "de": "wir schrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribimos"
+     ],
+     "form": "{t escrib}{a imos}"
+    },
+    {
+     "id": "table1-34",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all wrote",
+      "hu": "ti írtatok",
+      "de": "ihr schriebt"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribisteis"
+     ],
+     "form": "{t escrib}{a isteis}"
+    },
+    {
+     "id": "table1-35",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they wrote",
+      "hu": "ők írtak",
+      "de": "sie schrieben"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribieron"
+     ],
+     "form": "{t escrib}{a ieron}"
+    },
+    {
+     "id": "table1-36",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I left",
+      "hu": "én elmentem",
+      "de": "ich ging weg"
+     },
+     "verb": "salir",
+     "accept": [
+      "salí"
+     ],
+     "form": "{t sal}{a í}"
+    },
+    {
+     "id": "table1-37",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you left",
+      "hu": "te elmentél",
+      "de": "du gingst weg"
+     },
+     "verb": "salir",
+     "accept": [
+      "saliste"
+     ],
+     "form": "{t sal}{a iste}"
+    },
+    {
+     "id": "table1-38",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she left",
+      "hu": "ő elment",
+      "de": "er/sie ging weg"
+     },
+     "verb": "salir",
+     "accept": [
+      "salió"
+     ],
+     "form": "{t sal}{a ió}"
+    },
+    {
+     "id": "table1-39",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we left",
+      "hu": "mi elmentünk",
+      "de": "wir gingen weg"
+     },
+     "verb": "salir",
+     "accept": [
+      "salimos"
+     ],
+     "form": "{t sal}{a imos}"
+    },
+    {
+     "id": "table1-40",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all left",
+      "hu": "ti elmentetek",
+      "de": "ihr gingt weg"
+     },
+     "verb": "salir",
+     "accept": [
+      "salisteis"
+     ],
+     "form": "{t sal}{a isteis}"
+    },
+    {
+     "id": "table1-41",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they left",
+      "hu": "ők elmentek",
+      "de": "sie gingen weg"
+     },
+     "verb": "salir",
+     "accept": [
+      "salieron"
+     ],
+     "form": "{t sal}{a ieron}"
+    },
+    {
+     "id": "table1-42",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I had dinner",
+      "hu": "én vacsoráztam",
+      "de": "ich aß zu Abend"
+     },
+     "verb": "cenar",
+     "accept": [
+      "cené"
+     ],
+     "form": "{t cen}{a é}"
+    },
+    {
+     "id": "table1-43",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you had dinner",
+      "hu": "te vacsoráztál",
+      "de": "du aßt zu Abend"
+     },
+     "verb": "cenar",
+     "accept": [
+      "cenaste"
+     ],
+     "form": "{t cen}{a aste}"
+    },
+    {
+     "id": "table1-44",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she had dinner",
+      "hu": "ő vacsorázott",
+      "de": "er/sie aß zu Abend"
+     },
+     "verb": "cenar",
+     "accept": [
+      "cenó"
+     ],
+     "form": "{t cen}{a ó}"
+    },
+    {
+     "id": "table1-45",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we had dinner",
+      "hu": "mi vacsoráztunk",
+      "de": "wir aßen zu Abend"
+     },
+     "verb": "cenar",
+     "accept": [
+      "cenamos"
+     ],
+     "form": "{t cen}{a amos}"
+    },
+    {
+     "id": "table1-46",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all had dinner",
+      "hu": "ti vacsoráztatok",
+      "de": "ihr aßt zu Abend"
+     },
+     "verb": "cenar",
+     "accept": [
+      "cenasteis"
+     ],
+     "form": "{t cen}{a asteis}"
+    },
+    {
+     "id": "table1-47",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they had dinner",
+      "hu": "ők vacsoráztak",
+      "de": "sie aßen zu Abend"
+     },
+     "verb": "cenar",
+     "accept": [
+      "cenaron"
+     ],
+     "form": "{t cen}{a aron}"
+    },
+    {
+     "id": "table1-48",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I bought",
+      "hu": "én vettem",
+      "de": "ich kaufte"
+     },
+     "verb": "comprar",
+     "accept": [
+      "compré"
+     ],
+     "form": "{t compr}{a é}"
+    },
+    {
+     "id": "table1-49",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you bought",
+      "hu": "te vettél",
+      "de": "du kauftest"
+     },
+     "verb": "comprar",
+     "accept": [
+      "compraste"
+     ],
+     "form": "{t compr}{a aste}"
+    },
+    {
+     "id": "table1-50",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she bought",
+      "hu": "ő vett",
+      "de": "er/sie kaufte"
+     },
+     "verb": "comprar",
+     "accept": [
+      "compró"
+     ],
+     "form": "{t compr}{a ó}"
+    },
+    {
+     "id": "table1-51",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we bought",
+      "hu": "mi vettünk",
+      "de": "wir kauften"
+     },
+     "verb": "comprar",
+     "accept": [
+      "compramos"
+     ],
+     "form": "{t compr}{a amos}"
+    },
+    {
+     "id": "table1-52",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all bought",
+      "hu": "ti vettetek",
+      "de": "ihr kauftet"
+     },
+     "verb": "comprar",
+     "accept": [
+      "comprasteis"
+     ],
+     "form": "{t compr}{a asteis}"
+    },
+    {
+     "id": "table1-53",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they bought",
+      "hu": "ők vettek",
+      "de": "sie kauften"
+     },
+     "verb": "comprar",
+     "accept": [
+      "compraron"
+     ],
+     "form": "{t compr}{a aron}"
+    },
+    {
+     "id": "table1-54",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I received",
+      "hu": "én kaptam",
+      "de": "ich erhielt"
+     },
+     "verb": "recibir",
+     "accept": [
+      "recibí"
+     ],
+     "form": "{t recib}{a í}"
+    },
+    {
+     "id": "table1-55",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you received",
+      "hu": "te kaptál",
+      "de": "du erhieltest"
+     },
+     "verb": "recibir",
+     "accept": [
+      "recibiste"
+     ],
+     "form": "{t recib}{a iste}"
+    },
+    {
+     "id": "table1-56",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she received",
+      "hu": "ő kapott",
+      "de": "er/sie erhielt"
+     },
+     "verb": "recibir",
+     "accept": [
+      "recibió"
+     ],
+     "form": "{t recib}{a ió}"
+    },
+    {
+     "id": "table1-57",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we received",
+      "hu": "mi kaptunk",
+      "de": "wir erhielten"
+     },
+     "verb": "recibir",
+     "accept": [
+      "recibimos"
+     ],
+     "form": "{t recib}{a imos}"
+    },
+    {
+     "id": "table1-58",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all received",
+      "hu": "ti kaptatok",
+      "de": "ihr erhieltet"
+     },
+     "verb": "recibir",
+     "accept": [
+      "recibisteis"
+     ],
+     "form": "{t recib}{a isteis}"
+    },
+    {
+     "id": "table1-59",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they received",
+      "hu": "ők kaptak",
+      "de": "sie erhielten"
+     },
+     "verb": "recibir",
+     "accept": [
+      "recibieron"
+     ],
+     "form": "{t recib}{a ieron}"
+    },
+    {
+     "id": "table1-60",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I changed",
+      "hu": "én váltottam",
+      "de": "ich wechselte"
+     },
+     "verb": "cambiar",
+     "accept": [
+      "cambié"
+     ],
+     "form": "{t cambi}{a é}"
+    },
+    {
+     "id": "table1-61",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you changed",
+      "hu": "te váltottál",
+      "de": "du wechseltest"
+     },
+     "verb": "cambiar",
+     "accept": [
+      "cambiaste"
+     ],
+     "form": "{t cambi}{a aste}"
+    },
+    {
+     "id": "table1-62",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she changed",
+      "hu": "ő váltott",
+      "de": "er/sie wechselte"
+     },
+     "verb": "cambiar",
+     "accept": [
+      "cambió"
+     ],
+     "form": "{t cambi}{a ó}"
+    },
+    {
+     "id": "table1-63",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we changed",
+      "hu": "mi váltottunk",
+      "de": "wir wechselten"
+     },
+     "verb": "cambiar",
+     "accept": [
+      "cambiamos"
+     ],
+     "form": "{t cambi}{a amos}"
+    },
+    {
+     "id": "table1-64",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all changed",
+      "hu": "ti váltottatok",
+      "de": "ihr wechseltet"
+     },
+     "verb": "cambiar",
+     "accept": [
+      "cambiasteis"
+     ],
+     "form": "{t cambi}{a asteis}"
+    },
+    {
+     "id": "table1-65",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they changed",
+      "hu": "ők váltottak",
+      "de": "sie wechselten"
+     },
+     "verb": "cambiar",
+     "accept": [
+      "cambiaron"
+     ],
+     "form": "{t cambi}{a aron}"
+    },
+    {
+     "id": "table1-66",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I finished",
+      "hu": "én befejeztem",
+      "de": "ich beendete"
+     },
+     "verb": "terminar",
+     "accept": [
+      "terminé"
+     ],
+     "form": "{t termin}{a é}"
+    },
+    {
+     "id": "table1-67",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you finished",
+      "hu": "te befejeztél",
+      "de": "du beendetest"
+     },
+     "verb": "terminar",
+     "accept": [
+      "terminaste"
+     ],
+     "form": "{t termin}{a aste}"
+    },
+    {
+     "id": "table1-68",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she finished",
+      "hu": "ő befejezett",
+      "de": "er/sie beendete"
+     },
+     "verb": "terminar",
+     "accept": [
+      "terminó"
+     ],
+     "form": "{t termin}{a ó}"
+    },
+    {
+     "id": "table1-69",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we finished",
+      "hu": "mi befejeztünk",
+      "de": "wir beendeten"
+     },
+     "verb": "terminar",
+     "accept": [
+      "terminamos"
+     ],
+     "form": "{t termin}{a amos}"
+    },
+    {
+     "id": "table1-70",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all finished",
+      "hu": "ti befejeztetek",
+      "de": "ihr beendetet"
+     },
+     "verb": "terminar",
+     "accept": [
+      "terminasteis"
+     ],
+     "form": "{t termin}{a asteis}"
+    },
+    {
+     "id": "table1-71",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they finished",
+      "hu": "ők befejeztek",
+      "de": "sie beendeten"
+     },
+     "verb": "terminar",
+     "accept": [
+      "terminaron"
+     ],
+     "form": "{t termin}{a aron}"
+    },
+    {
+     "id": "table1-72",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I sold",
+      "hu": "én eladtam",
+      "de": "ich verkaufte"
+     },
+     "verb": "vender",
+     "accept": [
+      "vendí"
+     ],
+     "form": "{t vend}{a í}"
+    },
+    {
+     "id": "table1-73",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you sold",
+      "hu": "te eladtál",
+      "de": "du verkauftest"
+     },
+     "verb": "vender",
+     "accept": [
+      "vendiste"
+     ],
+     "form": "{t vend}{a iste}"
+    },
+    {
+     "id": "table1-74",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she sold",
+      "hu": "ő eladott",
+      "de": "er/sie verkaufte"
+     },
+     "verb": "vender",
+     "accept": [
+      "vendió"
+     ],
+     "form": "{t vend}{a ió}"
+    },
+    {
+     "id": "table1-75",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we sold",
+      "hu": "mi eladtunk",
+      "de": "wir verkauften"
+     },
+     "verb": "vender",
+     "accept": [
+      "vendimos"
+     ],
+     "form": "{t vend}{a imos}"
+    },
+    {
+     "id": "table1-76",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all sold",
+      "hu": "ti eladtatok",
+      "de": "ihr verkauftet"
+     },
+     "verb": "vender",
+     "accept": [
+      "vendisteis"
+     ],
+     "form": "{t vend}{a isteis}"
+    },
+    {
+     "id": "table1-77",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they sold",
+      "hu": "ők eladtak",
+      "de": "sie verkauften"
+     },
+     "verb": "vender",
+     "accept": [
+      "vendieron"
+     ],
+     "form": "{t vend}{a ieron}"
+    },
+    {
+     "id": "table1-78",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I drank",
+      "hu": "én ittam",
+      "de": "ich trank"
+     },
+     "verb": "beber",
+     "accept": [
+      "bebí"
+     ],
+     "form": "{t beb}{a í}"
+    },
+    {
+     "id": "table1-79",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you drank",
+      "hu": "te ittál",
+      "de": "du trankst"
+     },
+     "verb": "beber",
+     "accept": [
+      "bebiste"
+     ],
+     "form": "{t beb}{a iste}"
+    },
+    {
+     "id": "table1-80",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she drank",
+      "hu": "ő ivott",
+      "de": "er/sie trank"
+     },
+     "verb": "beber",
+     "accept": [
+      "bebió"
+     ],
+     "form": "{t beb}{a ió}"
+    },
+    {
+     "id": "table1-81",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we drank",
+      "hu": "mi ittunk",
+      "de": "wir tranken"
+     },
+     "verb": "beber",
+     "accept": [
+      "bebimos"
+     ],
+     "form": "{t beb}{a imos}"
+    },
+    {
+     "id": "table1-82",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all drank",
+      "hu": "ti ittatok",
+      "de": "ihr trankt"
+     },
+     "verb": "beber",
+     "accept": [
+      "bebisteis"
+     ],
+     "form": "{t beb}{a isteis}"
+    },
+    {
+     "id": "table1-83",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they drank",
+      "hu": "ők ittak",
+      "de": "sie tranken"
+     },
+     "verb": "beber",
+     "accept": [
+      "bebieron"
+     ],
+     "form": "{t beb}{a ieron}"
+    },
+    {
+     "id": "table1-84",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I closed",
+      "hu": "én bezártam",
+      "de": "ich schloss"
+     },
+     "verb": "cerrar",
+     "accept": [
+      "cerré"
+     ],
+     "form": "{t cerr}{a é}"
+    },
+    {
+     "id": "table1-85",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you closed",
+      "hu": "te bezártál",
+      "de": "du schlossest"
+     },
+     "verb": "cerrar",
+     "accept": [
+      "cerraste"
+     ],
+     "form": "{t cerr}{a aste}"
+    },
+    {
+     "id": "table1-86",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she closed",
+      "hu": "ő bezárt",
+      "de": "er/sie schloss"
+     },
+     "verb": "cerrar",
+     "accept": [
+      "cerró"
+     ],
+     "form": "{t cerr}{a ó}"
+    },
+    {
+     "id": "table1-87",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we closed",
+      "hu": "mi bezártunk",
+      "de": "wir schlossen"
+     },
+     "verb": "cerrar",
+     "accept": [
+      "cerramos"
+     ],
+     "form": "{t cerr}{a amos}"
+    },
+    {
+     "id": "table1-88",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all closed",
+      "hu": "ti bezártatok",
+      "de": "ihr schlosst"
+     },
+     "verb": "cerrar",
+     "accept": [
+      "cerrasteis"
+     ],
+     "form": "{t cerr}{a asteis}"
+    },
+    {
+     "id": "table1-89",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they closed",
+      "hu": "ők bezártak",
+      "de": "sie schlossen"
+     },
+     "verb": "cerrar",
+     "accept": [
+      "cerraron"
+     ],
+     "form": "{t cerr}{a aron}"
+    },
+    {
+     "id": "table1-90",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I broke",
+      "hu": "én eltörtem",
+      "de": "ich zerbrach"
+     },
+     "verb": "romper",
+     "accept": [
+      "rompí"
+     ],
+     "form": "{t romp}{a í}"
+    },
+    {
+     "id": "table1-91",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you broke",
+      "hu": "te eltörted",
+      "de": "du zerbrachst"
+     },
+     "verb": "romper",
+     "accept": [
+      "rompiste"
+     ],
+     "form": "{t romp}{a iste}"
+    },
+    {
+     "id": "table1-92",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she broke",
+      "hu": "ő eltörte",
+      "de": "er/sie zerbrach"
+     },
+     "verb": "romper",
+     "accept": [
+      "rompió"
+     ],
+     "form": "{t romp}{a ió}"
+    },
+    {
+     "id": "table1-93",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we broke",
+      "hu": "mi eltörtük",
+      "de": "wir zerbrachen"
+     },
+     "verb": "romper",
+     "accept": [
+      "rompimos"
+     ],
+     "form": "{t romp}{a imos}"
+    },
+    {
+     "id": "table1-94",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all broke",
+      "hu": "ti eltörtétek",
+      "de": "ihr zerbracht"
+     },
+     "verb": "romper",
+     "accept": [
+      "rompisteis"
+     ],
+     "form": "{t romp}{a isteis}"
+    },
+    {
+     "id": "table1-95",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they broke",
+      "hu": "ők eltörték",
+      "de": "sie zerbrachen"
+     },
+     "verb": "romper",
+     "accept": [
+      "rompieron"
+     ],
+     "form": "{t romp}{a ieron}"
+    },
+    {
+     "id": "table1-96",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I sent",
+      "hu": "elküldtem",
+      "de": "ich schickte"
+     },
+     "verb": "mandar",
+     "accept": [
+      "mandé"
+     ],
+     "form": "{t mand}{a é}"
+    },
+    {
+     "id": "table1-97",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you sent",
+      "hu": "te küldtél",
+      "de": "du schicktest"
+     },
+     "verb": "mandar",
+     "accept": [
+      "mandaste"
+     ],
+     "form": "{t mand}{a aste}"
+    },
+    {
+     "id": "table1-98",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she sent",
+      "hu": "ő küldött",
+      "de": "er/sie schickte"
+     },
+     "verb": "mandar",
+     "accept": [
+      "mandó"
+     ],
+     "form": "{t mand}{a ó}"
+    },
+    {
+     "id": "table1-99",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we sent",
+      "hu": "mi küldtünk",
+      "de": "wir schickten"
+     },
+     "verb": "mandar",
+     "accept": [
+      "mandamos"
+     ],
+     "form": "{t mand}{a amos}"
+    },
+    {
+     "id": "table1-100",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all sent",
+      "hu": "ti küldtetek",
+      "de": "ihr schicktet"
+     },
+     "verb": "mandar",
+     "accept": [
+      "mandasteis"
+     ],
+     "form": "{t mand}{a asteis}"
+    },
+    {
+     "id": "table1-101",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they sent",
+      "hu": "ők küldtek",
+      "de": "sie schickten"
+     },
+     "verb": "mandar",
+     "accept": [
+      "mandaron"
+     ],
+     "form": "{t mand}{a aron}"
+    },
+    {
+     "id": "table1-102",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I traveled",
+      "hu": "én utaztam",
+      "de": "ich reiste"
+     },
+     "verb": "viajar",
+     "accept": [
+      "viajé"
+     ],
+     "form": "{t viaj}{a é}"
+    },
+    {
+     "id": "table1-103",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you traveled",
+      "hu": "te utaztál",
+      "de": "du reistest"
+     },
+     "verb": "viajar",
+     "accept": [
+      "viajaste"
+     ],
+     "form": "{t viaj}{a aste}"
+    },
+    {
+     "id": "table1-104",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she traveled",
+      "hu": "ő utazott",
+      "de": "er/sie reiste"
+     },
+     "verb": "viajar",
+     "accept": [
+      "viajó"
+     ],
+     "form": "{t viaj}{a ó}"
+    },
+    {
+     "id": "table1-105",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we traveled",
+      "hu": "mi utaztunk",
+      "de": "wir reisten"
+     },
+     "verb": "viajar",
+     "accept": [
+      "viajamos"
+     ],
+     "form": "{t viaj}{a amos}"
+    },
+    {
+     "id": "table1-106",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all traveled",
+      "hu": "ti utaztatok",
+      "de": "ihr reistet"
+     },
+     "verb": "viajar",
+     "accept": [
+      "viajasteis"
+     ],
+     "form": "{t viaj}{a asteis}"
+    },
+    {
+     "id": "table1-107",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they traveled",
+      "hu": "ők utaztak",
+      "de": "sie reisten"
+     },
+     "verb": "viajar",
+     "accept": [
+      "viajaron"
+     ],
+     "form": "{t viaj}{a aron}"
+    },
+    {
+     "id": "table1-108",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I opened",
+      "hu": "én kinyitottam",
+      "de": "ich öffnete"
+     },
+     "verb": "abrir",
+     "accept": [
+      "abrí"
+     ],
+     "form": "{t abr}{a í}"
+    },
+    {
+     "id": "table1-109",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you opened",
+      "hu": "te kinyitottál",
+      "de": "du öffnetest"
+     },
+     "verb": "abrir",
+     "accept": [
+      "abriste"
+     ],
+     "form": "{t abr}{a iste}"
+    },
+    {
+     "id": "table1-110",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she opened",
+      "hu": "ő kinyitott",
+      "de": "er/sie öffnete"
+     },
+     "verb": "abrir",
+     "accept": [
+      "abrió"
+     ],
+     "form": "{t abr}{a ió}"
+    },
+    {
+     "id": "table1-111",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we opened",
+      "hu": "mi kinyitottunk",
+      "de": "wir öffneten"
+     },
+     "verb": "abrir",
+     "accept": [
+      "abrimos"
+     ],
+     "form": "{t abr}{a imos}"
+    },
+    {
+     "id": "table1-112",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all opened",
+      "hu": "ti kinyitottatok",
+      "de": "ihr öffnetet"
+     },
+     "verb": "abrir",
+     "accept": [
+      "abristeis"
+     ],
+     "form": "{t abr}{a isteis}"
+    },
+    {
+     "id": "table1-113",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they opened",
+      "hu": "ők kinyitottak",
+      "de": "sie öffneten"
+     },
+     "verb": "abrir",
+     "accept": [
+      "abrieron"
+     ],
+     "form": "{t abr}{a ieron}"
+    },
+    {
+     "id": "table1-114",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I waited",
+      "hu": "én vártam",
+      "de": "ich wartete"
+     },
+     "verb": "esperar",
+     "accept": [
+      "esperé"
+     ],
+     "form": "{t esper}{a é}"
+    },
+    {
+     "id": "table1-115",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you waited",
+      "hu": "te vártál",
+      "de": "du wartetest"
+     },
+     "verb": "esperar",
+     "accept": [
+      "esperaste"
+     ],
+     "form": "{t esper}{a aste}"
+    },
+    {
+     "id": "table1-116",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she waited",
+      "hu": "ő várt",
+      "de": "er/sie wartete"
+     },
+     "verb": "esperar",
+     "accept": [
+      "esperó"
+     ],
+     "form": "{t esper}{a ó}"
+    },
+    {
+     "id": "table1-117",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we waited",
+      "hu": "mi vártunk",
+      "de": "wir warteten"
+     },
+     "verb": "esperar",
+     "accept": [
+      "esperamos"
+     ],
+     "form": "{t esper}{a amos}"
+    },
+    {
+     "id": "table1-118",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all waited",
+      "hu": "ti vártatok",
+      "de": "ihr wartetet"
+     },
+     "verb": "esperar",
+     "accept": [
+      "esperasteis"
+     ],
+     "form": "{t esper}{a asteis}"
+    },
+    {
+     "id": "table1-119",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they waited",
+      "hu": "ők vártak",
+      "de": "sie warteten"
+     },
+     "verb": "esperar",
+     "accept": [
+      "esperaron"
+     ],
+     "form": "{t esper}{a aron}"
+    },
+    {
+     "id": "table1-120",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I visited",
+      "hu": "én meglátogattam",
+      "de": "ich besuchte"
+     },
+     "verb": "visitar",
+     "accept": [
+      "visité"
+     ],
+     "form": "{t visit}{a é}"
+    },
+    {
+     "id": "table1-121",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you visited",
+      "hu": "te meglátogattál",
+      "de": "du besuchtest"
+     },
+     "verb": "visitar",
+     "accept": [
+      "visitaste"
+     ],
+     "form": "{t visit}{a aste}"
+    },
+    {
+     "id": "table1-122",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she visited",
+      "hu": "ő meglátogatott",
+      "de": "er/sie besuchte"
+     },
+     "verb": "visitar",
+     "accept": [
+      "visitó"
+     ],
+     "form": "{t visit}{a ó}"
+    },
+    {
+     "id": "table1-123",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we visited",
+      "hu": "mi meglátogattunk",
+      "de": "wir besuchten"
+     },
+     "verb": "visitar",
+     "accept": [
+      "visitamos"
+     ],
+     "form": "{t visit}{a amos}"
+    },
+    {
+     "id": "table1-124",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all visited",
+      "hu": "ti meglátogattatok",
+      "de": "ihr besuchtet"
+     },
+     "verb": "visitar",
+     "accept": [
+      "visitasteis"
+     ],
+     "form": "{t visit}{a asteis}"
+    },
+    {
+     "id": "table1-125",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they visited",
+      "hu": "ők meglátogattak",
+      "de": "sie besuchten"
+     },
+     "verb": "visitar",
+     "accept": [
+      "visitaron"
+     ],
+     "form": "{t visit}{a aron}"
+    },
+    {
+     "id": "table1-126",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I looked",
+      "hu": "én néztem",
+      "de": "ich schaute"
+     },
+     "verb": "mirar",
+     "accept": [
+      "miré"
+     ],
+     "form": "{t mir}{a é}"
+    },
+    {
+     "id": "table1-127",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you looked",
+      "hu": "te néztél",
+      "de": "du schautest"
+     },
+     "verb": "mirar",
+     "accept": [
+      "miraste"
+     ],
+     "form": "{t mir}{a aste}"
+    },
+    {
+     "id": "table1-128",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she looked",
+      "hu": "ő nézett",
+      "de": "er/sie schaute"
+     },
+     "verb": "mirar",
+     "accept": [
+      "miró"
+     ],
+     "form": "{t mir}{a ó}"
+    },
+    {
+     "id": "table1-129",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we looked",
+      "hu": "mi néztünk",
+      "de": "wir schauten"
+     },
+     "verb": "mirar",
+     "accept": [
+      "miramos"
+     ],
+     "form": "{t mir}{a amos}"
+    },
+    {
+     "id": "table1-130",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all looked",
+      "hu": "ti néztetek",
+      "de": "ihr schautet"
+     },
+     "verb": "mirar",
+     "accept": [
+      "mirasteis"
+     ],
+     "form": "{t mir}{a asteis}"
+    },
+    {
+     "id": "table1-131",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they looked",
+      "hu": "ők néztek",
+      "de": "sie schauten"
+     },
+     "verb": "mirar",
+     "accept": [
+      "miraron"
+     ],
+     "form": "{t mir}{a aron}"
+    },
+    {
+     "id": "table1-132",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I passed",
+      "hu": "én elhaladtam",
+      "de": "ich ging vorbei"
+     },
+     "verb": "pasar",
+     "accept": [
+      "pasé"
+     ],
+     "form": "{t pas}{a é}"
+    },
+    {
+     "id": "table1-133",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you passed",
+      "hu": "te elhaladtál",
+      "de": "du gingst vorbei"
+     },
+     "verb": "pasar",
+     "accept": [
+      "pasaste"
+     ],
+     "form": "{t pas}{a aste}"
+    },
+    {
+     "id": "table1-134",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she passed",
+      "hu": "ő elhaladt",
+      "de": "er/sie ging vorbei"
+     },
+     "verb": "pasar",
+     "accept": [
+      "pasó"
+     ],
+     "form": "{t pas}{a ó}"
+    },
+    {
+     "id": "table1-135",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we passed",
+      "hu": "mi elhaladtunk",
+      "de": "wir gingen vorbei"
+     },
+     "verb": "pasar",
+     "accept": [
+      "pasamos"
+     ],
+     "form": "{t pas}{a amos}"
+    },
+    {
+     "id": "table1-136",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all passed",
+      "hu": "ti elhaladtatok",
+      "de": "ihr gingt vorbei"
+     },
+     "verb": "pasar",
+     "accept": [
+      "pasasteis"
+     ],
+     "form": "{t pas}{a asteis}"
+    },
+    {
+     "id": "table1-137",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they passed",
+      "hu": "ők elhaladtak",
+      "de": "sie gingen vorbei"
+     },
+     "verb": "pasar",
+     "accept": [
+      "pasaron"
+     ],
+     "form": "{t pas}{a aron}"
+    },
+    {
+     "id": "table1-138",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I needed",
+      "hu": "nekem szükségem volt",
+      "de": "ich brauchte"
+     },
+     "verb": "necesitar",
+     "accept": [
+      "necesité"
+     ],
+     "form": "{t necesit}{a é}"
+    },
+    {
+     "id": "table1-139",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you needed",
+      "hu": "neked szükséged volt",
+      "de": "du brauchtest"
+     },
+     "verb": "necesitar",
+     "accept": [
+      "necesitaste"
+     ],
+     "form": "{t necesit}{a aste}"
+    },
+    {
+     "id": "table1-140",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she needed",
+      "hu": "neki szüksége volt",
+      "de": "er/sie brauchte"
+     },
+     "verb": "necesitar",
+     "accept": [
+      "necesitó"
+     ],
+     "form": "{t necesit}{a ó}"
+    },
+    {
+     "id": "table1-141",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we needed",
+      "hu": "nekünk szükségünk volt",
+      "de": "wir brauchten"
+     },
+     "verb": "necesitar",
+     "accept": [
+      "necesitamos"
+     ],
+     "form": "{t necesit}{a amos}"
+    },
+    {
+     "id": "table1-142",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all needed",
+      "hu": "nektek szükségetek volt",
+      "de": "ihr brauchtet"
+     },
+     "verb": "necesitar",
+     "accept": [
+      "necesitasteis"
+     ],
+     "form": "{t necesit}{a asteis}"
+    },
+    {
+     "id": "table1-143",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they needed",
+      "hu": "nekik szükségük volt",
+      "de": "sie brauchten"
+     },
+     "verb": "necesitar",
+     "accept": [
+      "necesitaron"
+     ],
+     "form": "{t necesit}{a aron}"
+    },
+    {
+     "id": "table1-144",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I was liked",
+      "hu": "én tetszettem",
+      "de": "ich gefiel"
+     },
+     "verb": "gustar",
+     "accept": [
+      "gusté"
+     ],
+     "form": "{t gust}{a é}"
+    },
+    {
+     "id": "table1-145",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you were liked",
+      "hu": "te tetszettél",
+      "de": "du gefielst"
+     },
+     "verb": "gustar",
+     "accept": [
+      "gustaste"
+     ],
+     "form": "{t gust}{a aste}"
+    },
+    {
+     "id": "table1-146",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she was liked",
+      "hu": "ő tetszett",
+      "de": "er/sie gefiel"
+     },
+     "verb": "gustar",
+     "accept": [
+      "gustó"
+     ],
+     "form": "{t gust}{a ó}"
+    },
+    {
+     "id": "table1-147",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we were liked",
+      "hu": "mi tetszettünk",
+      "de": "wir gefielen"
+     },
+     "verb": "gustar",
+     "accept": [
+      "gustamos"
+     ],
+     "form": "{t gust}{a amos}"
+    },
+    {
+     "id": "table1-148",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all were liked",
+      "hu": "ti tetszettetek",
+      "de": "ihr gefielt"
+     },
+     "verb": "gustar",
+     "accept": [
+      "gustasteis"
+     ],
+     "form": "{t gust}{a asteis}"
+    },
+    {
+     "id": "table1-149",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they were liked",
+      "hu": "ők tetszettek",
+      "de": "sie gefielen"
+     },
+     "verb": "gustar",
+     "accept": [
+      "gustaron"
+     ],
+     "form": "{t gust}{a aron}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Preterite or present?",
+    "hu": "Befejezett múlt vagy jelen idő?",
+    "de": "Indefinido oder Präsens?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Ayer* [hablé] con mi madre.",
+     "tr": {
+      "en": "Yesterday I talked to my mother.",
+      "hu": "Tegnap beszéltem az anyámmal.",
+      "de": "Gestern sprach ich mit meiner Mutter."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*ayer* is a closed day.",
+      "hu": "Az *ayer* lezárt nap.",
+      "de": "*ayer* ist ein abgeschlossener Tag."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Normalmente* [trabajo] en casa.",
+     "tr": {
+      "en": "I normally work at home.",
+      "hu": "Általában otthon dolgozom.",
+      "de": "Normalerweise arbeite ich zu Hause."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*normalmente* is a usual thing now.",
+      "hu": "A *normalmente* valami mostani, szokásos dolgot jelent.",
+      "de": "*normalmente* meint etwas, das jetzt üblich ist."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Anoche* [cenamos] en casa.",
+     "tr": {
+      "en": "Last night we had dinner at home.",
+      "hu": "Tegnap este otthon vacsoráztunk.",
+      "de": "Gestern Abend haben wir zu Hause zu Abend gegessen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*anoche* is over.",
+      "hu": "Az *anoche* már elmúlt.",
+      "de": "*anoche* ist vorbei."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Todos los días* [camino] al trabajo.",
+     "tr": {
+      "en": "I walk to work every day.",
+      "hu": "Minden nap gyalog megyek dolgozni.",
+      "de": "Ich gehe jeden Tag zu Fuß zur Arbeit."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*todos los días* is a habit now.",
+      "hu": "A *todos los días* mostani szokás.",
+      "de": "*todos los días* ist eine Gewohnheit von jetzt."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*El año pasado* [viví] en Puebla.",
+     "tr": {
+      "en": "Last year I lived in Puebla.",
+      "hu": "Tavaly Pueblában laktam.",
+      "de": "Letztes Jahr lebte ich in Puebla."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el año pasado* is a closed year.",
+      "hu": "Az *el año pasado* lezárt év.",
+      "de": "*el año pasado* ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Ahora* [vivo] en Puebla.",
+     "tr": {
+      "en": "Now I live in Puebla.",
+      "hu": "Most Pueblában lakom.",
+      "de": "Jetzt wohne ich in Puebla."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*ahora* is the present moment.",
+      "hu": "Az *ahora* a jelen pillanat.",
+      "de": "*ahora* ist der Moment jetzt."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Hace dos días* [compré] un libro.",
+     "tr": {
+      "en": "Two days ago I bought a book.",
+      "hu": "Két napja vettem egy könyvet.",
+      "de": "Vor zwei Tagen habe ich ein Buch gekauft."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*hace dos días* is one point in the past.",
+      "hu": "A *hace dos días* egy pont a múltban.",
+      "de": "*hace dos días* ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Los lunes* [trabajo] en casa.",
+     "tr": {
+      "en": "On Mondays I work at home.",
+      "hu": "Hétfőnként otthon dolgozom.",
+      "de": "Montags arbeite ich zu Hause."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*los lunes* is a routine that goes on.",
+      "hu": "A *los lunes* egy folytatódó rutin.",
+      "de": "*los lunes* ist eine Routine, die weitergeht."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Ana [vivió] en Cali *en 2019*.",
+     "tr": {
+      "en": "Ana lived in Cali in 2019.",
+      "hu": "Ana 2019-ben Caliban élt.",
+      "de": "Ana lebte 2019 in Cali."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*en 2019* is a closed year.",
+      "hu": "Az *en 2019* lezárt év.",
+      "de": "*en 2019* ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "*Hoy en día* [leo] muy poco.",
+     "tr": {
+      "en": "Nowadays I read very little.",
+      "hu": "Manapság nagyon keveset olvasok.",
+      "de": "Heutzutage lese ich sehr wenig."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hoy en día* means the present.",
+      "hu": "A *hoy en día* a jelent jelenti.",
+      "de": "*hoy en día* bedeutet die Gegenwart."
+     }
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "One finished action, now over",
+      "hu": "Egy befejezett cselekvés, ami már véget ért",
+      "de": "Eine abgeschlossene Handlung, jetzt vorbei"
+     },
+     "cat": 0,
+     "example": "Abrí la ventana anoche."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "Steps of a story, one after the other",
+      "hu": "Egy történet lépései egymás után",
+      "de": "Die Schritte einer Geschichte, nacheinander"
+     },
+     "cat": 0,
+     "example": "Primero comimos y luego salimos."
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "Something true or usual now",
+      "hu": "Valami, ami most igaz vagy szokásos",
+      "de": "Etwas, das jetzt gilt oder üblich ist"
+     },
+     "cat": 1,
+     "example": "Los domingos como con mi abuela."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "An accent on the last vowel: yo and él/ella",
+      "hu": "Ékezet az utolsó magánhangzón: yo és él/ella",
+      "de": "Ein Akzent auf dem letzten Vokal: yo und él/ella"
+     },
+     "cat": 0,
+     "example": "Hablé con ella y ella habló conmigo."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Yesterday I talked to my mother.",
+      "hu": "Tegnap beszéltem az anyámmal.",
+      "de": "Gestern sprach ich mit meiner Mutter."
+     },
+     "sentence": "Ayer ___ con mi madre.",
+     "options": [
+      "hablé",
+      "hablo",
+      "habló",
+      "hablaré"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Last night we ate at home.",
+      "hu": "Tegnap este otthon ettünk.",
+      "de": "Gestern Abend haben wir zu Hause gegessen."
+     },
+     "sentence": "Anoche ___ en casa.",
+     "options": [
+      "comimos",
+      "comemos",
+      "comieron",
+      "comí"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Ana lived in Puebla in 2019.",
+      "hu": "Ana 2019-ben Pueblában lakott.",
+      "de": "Ana hat 2019 in Puebla gewohnt."
+     },
+     "sentence": "En 2019 Ana ___ en Puebla.",
+     "options": [
+      "vivió",
+      "vivo",
+      "viví",
+      "vivieron"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "2019 is a closed year.",
+      "hu": "A 2019 lezárt év.",
+      "de": "2019 ist ein abgeschlossenes Jahr."
+     },
+     "wrong": [
+      {
+       "en": "That is I, in the present.",
+       "hu": "Ez az én, jelen időben.",
+       "de": "Das ist ich, im Präsens."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "They sold the car last year.",
+      "hu": "Tavaly eladták az autót.",
+      "de": "Letztes Jahr haben sie das Auto verkauft."
+     },
+     "sentence": "El año pasado ___ el carro.",
+     "options": [
+      "vendieron",
+      "vendió",
+      "vendimos",
+      "venden"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "last year is closed.",
+      "hu": "A tavaly lezárt idő.",
+      "de": "Letztes Jahr ist abgeschlossen."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ],
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "I bought a book two days ago.",
+      "hu": "Két napja vettem egy könyvet.",
+      "de": "Vor zwei Tagen habe ich ein Buch gekauft."
+     },
+     "sentence": "Hace dos días ___ un libro.",
+     "options": [
+      "compré",
+      "compro",
+      "compró",
+      "compraste"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished event.",
+      "hu": "Egy befejezett esemény.",
+      "de": "Ein abgeschlossenes Ereignis."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "First we opened the window.",
+      "hu": "Először kinyitottuk az ablakot.",
+      "de": "Zuerst haben wir das Fenster geöffnet."
+     },
+     "sentence": "Primero ___ la ventana.",
+     "options": [
+      "abrimos",
+      "abrió",
+      "abrieron",
+      "abrí"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "primero starts a story in the past.",
+      "hu": "A primero egy múltbeli történetet kezd.",
+      "de": "primero beginnt eine Geschichte in der Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Then Luis left the house.",
+      "hu": "Aztán Luis elment otthonról.",
+      "de": "Dann hat Luis das Haus verlassen."
+     },
+     "sentence": "Luego Luis ___ de casa.",
+     "options": [
+      "salió",
+      "salí",
+      "salieron",
+      "sale"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished step.",
+      "hu": "Egy befejezett lépés.",
+      "de": "Ein abgeschlossener Schritt."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "In the end she wrote a letter.",
+      "hu": "Végül levelet írt.",
+      "de": "Am Ende hat sie einen Brief geschrieben."
+     },
+     "sentence": "Al final ___ una carta.",
+     "options": [
+      "escribió",
+      "escribí",
+      "escribe",
+      "escribieron"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "al final closes the story.",
+      "hu": "Az al final lezárja a történetet.",
+      "de": "al final beendet die Geschichte."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Yesterday the kids drank juice.",
+      "hu": "Tegnap a gyerekek gyümölcslevet ittak.",
+      "de": "Gestern haben die Kinder Saft getrunken."
+     },
+     "sentence": "Ayer los niños ___ jugo.",
+     "options": [
+      "bebieron",
+      "bebió",
+      "bebí",
+      "beben"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     },
+     "wrong": [
+      {
+       "en": "Niños is plural: -ieron.",
+       "hu": "A niños többes szám: -ieron.",
+       "de": "Niños ist Plural: -ieron."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ],
+     "region": "{:es} zumo · {:la} jugo"
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "On Monday I worked at home.",
+      "hu": "Hétfőn otthon dolgoztam.",
+      "de": "Am Montag habe ich zu Hause gearbeitet."
+     },
+     "sentence": "El lunes ___ en casa.",
+     "options": [
+      "trabajé",
+      "trabajo",
+      "trabajó",
+      "trabajaste"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el lunes is a closed day.",
+      "hu": "Az el lunes lezárt nap.",
+      "de": "el lunes ist ein abgeschlossener Tag."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "I work at home on Mondays.",
+      "hu": "Hétfőnként otthon dolgozom.",
+      "de": "Montags arbeite ich zu Hause."
+     },
+     "sentence": "Los lunes ___ en casa.",
+     "options": [
+      "trabajo",
+      "trabajé",
+      "trabaja",
+      "trabajaré"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "los lunes is a routine now.",
+      "hu": "A los lunes mostani rutin.",
+      "de": "los lunes ist eine Routine von jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "We eat together every day.",
+      "hu": "Minden nap együtt eszünk.",
+      "de": "Wir essen jeden Tag zusammen."
+     },
+     "sentence": "Todos los días ___ juntos.",
+     "options": [
+      "comemos",
+      "comimos",
+      "comen",
+      "comes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "todos los días is a habit now.",
+      "hu": "A todos los días mostani szokás.",
+      "de": "todos los días ist eine Gewohnheit von jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "She lives in Puebla now.",
+      "hu": "Most ő Pueblában lakik.",
+      "de": "Jetzt wohnt sie in Puebla."
+     },
+     "sentence": "Ahora ella ___ en Puebla.",
+     "options": [
+      "vive",
+      "vivió",
+      "viven",
+      "vivo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ahora is the present moment.",
+      "hu": "Az ahora a jelen pillanat.",
+      "de": "ahora ist der Moment jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Hablé con mi madre ayer.",
+     "target": "Hablé",
+     "tr": {
+      "en": "I talked to my mother yesterday.",
+      "hu": "Tegnap beszéltem az anyámmal.",
+      "de": "Ich habe gestern mit meiner Mutter gesprochen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "-AR verb, yo: -é",
+        "hu": "-AR végű ige, yo: -é",
+        "de": "-AR-Verb, yo: -é"
+       }
+      },
+      {
+       "text": {
+        "en": "-ER/-IR verb, yo: -í",
+        "hu": "-ER/-IR végű ige, yo: -í",
+        "de": "-ER/-IR-Verb, yo: -í"
+       },
+       "wrong": {
+        "en": "-í is the yo ending of -er/-ir verbs (comí, viví); hablar is an -ar verb, so yo takes -é.",
+        "hu": "A -í az -er/-ir igék yo végződése (comí, viví); a hablar -ar végű ige, ezért a yo alak -é.",
+        "de": "-í ist die yo-Endung der -er/-ir-Verben (comí, viví); hablar ist ein -ar-Verb, also hat yo -é."
+       }
+      },
+      {
+       "text": {
+        "en": "present tense, yo: -o",
+        "hu": "jelen idő, yo: -o",
+        "de": "Präsens, yo: -o"
+       },
+       "wrong": {
+        "en": "-o is the present (hablo: what I usually do or do now); the accented -é marks one finished action.",
+        "hu": "A -o a jelen idő (hablo: amit általában vagy most csinálok); az ékezetes -é egyetlen befejezett cselekvést jelöl.",
+        "de": "-o ist das Präsens (hablo: was ich meistens oder jetzt tue); das betonte -é zeigt eine abgeschlossene Handlung."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Mi tía comió en casa.",
+     "target": "comió",
+     "tr": {
+      "en": "My aunt ate at home.",
+      "hu": "A nagynéném otthon evett.",
+      "de": "Meine Tante hat zu Hause gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "-AR verb, ella: -ó",
+        "hu": "-AR végű ige, ella: -ó",
+        "de": "-AR-Verb, ella: -ó"
+       },
+       "wrong": {
+        "en": "-ó alone is the ending of -ar verbs (habló); comer is an -er verb, so it takes -ió.",
+        "hu": "A sima -ó az -ar igék végződése (habló); a comer -er végű ige, ezért -ió kell.",
+        "de": "-ó allein ist die Endung der -ar-Verben (habló); comer ist ein -er-Verb, also hat es -ió."
+       }
+      },
+      {
+       "text": {
+        "en": "-ER/-IR verb, ella: -ió",
+        "hu": "-ER/-IR végű ige, ella: -ió",
+        "de": "-ER/-IR-Verb, ella: -ió"
+       }
+      },
+      {
+       "text": {
+        "en": "present tense, ella: -e",
+        "hu": "jelen idő, ella: -e",
+        "de": "Präsens, ella: -e"
+       },
+       "wrong": {
+        "en": "-e is the present of an -er verb (come: she usually eats); the accented -ió marks one finished action.",
+        "hu": "A -e az -er ige jelen ideje (come: általában eszik); az ékezetes -ió egyetlen befejezett cselekvést jelöl.",
+        "de": "-e ist das Präsens eines -er-Verbs (come: sie isst meistens); das betonte -ió zeigt eine abgeschlossene Handlung."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Ayer hablamos con el profesor.",
+     "target": "hablamos",
+     "tr": {
+      "en": "Yesterday we talked to the teacher.",
+      "hu": "Tegnap beszéltünk a tanárral.",
+      "de": "Gestern haben wir mit dem Lehrer gesprochen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "present: a habit",
+        "hu": "jelen idő: megszokott cselekvés",
+        "de": "Präsens: eine Gewohnheit"
+       },
+       "wrong": {
+        "en": "A habit would need a word like «siempre» or «todos los días»; ayer points to ONE finished action.",
+        "hu": "A megszokott cselekvéshez olyan szó kellene, mint a «siempre» vagy a «todos los días»; az ayer EGYETLEN befejezett cselekvésre utal.",
+        "de": "Eine Gewohnheit bräuchte ein Wort wie «siempre» oder «todos los días»; ayer zeigt EINE abgeschlossene Handlung."
+       }
+      },
+      {
+       "text": {
+        "en": "present: happening now",
+        "hu": "jelen idő: éppen most történik",
+        "de": "Präsens: passiert gerade jetzt"
+       },
+       "wrong": {
+        "en": "Ayer means yesterday: the action is over, so it cannot be happening now.",
+        "hu": "Az ayer tegnapot jelent: a cselekvés véget ért, tehát nem történhet éppen most.",
+        "de": "Ayer heißt gestern: die Handlung ist vorbei, also kann sie nicht gerade jetzt passieren."
+       }
+      },
+      {
+       "text": {
+        "en": "preterite: the time word marks a finished action",
+        "hu": "befejezett múlt: az időhatározó befejezett cselekvést jelöl",
+        "de": "Preterito: das Zeitwort zeigt eine abgeschlossene Handlung"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Los niños comieron pizza.",
+     "target": "comieron",
+     "tr": {
+      "en": "The children ate pizza.",
+      "hu": "A gyerekek pizzát ettek.",
+      "de": "Die Kinder haben Pizza gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "-AR verb, ellos: -aron",
+        "hu": "-AR végű ige, ellos: -aron",
+        "de": "-AR-Verb, ellos: -aron"
+       },
+       "wrong": {
+        "en": "-aron is for -ar verbs (hablaron); comer is an -er verb, so ellos takes -ieron.",
+        "hu": "Az -aron az -ar igékre való (hablaron); a comer -er végű ige, ezért az ellos alak -ieron.",
+        "de": "-aron gilt für -ar-Verben (hablaron); comer ist ein -er-Verb, also hat ellos -ieron."
+       }
+      },
+      {
+       "text": {
+        "en": "present tense, ellos: -en",
+        "hu": "jelen idő, ellos: -en",
+        "de": "Präsens, ellos: -en"
+       },
+       "wrong": {
+        "en": "-en is the present (comen: they usually eat); -ieron marks one finished past action.",
+        "hu": "Az -en a jelen idő (comen: általában esznek); az -ieron egyetlen befejezett múltbeli cselekvést jelöl.",
+        "de": "-en ist das Präsens (comen: sie essen meistens); -ieron zeigt eine abgeschlossene Handlung in der Vergangenheit."
+       }
+      },
+      {
+       "text": {
+        "en": "-ER/-IR verb, ellos: -ieron",
+        "hu": "-ER/-IR végű ige, ellos: -ieron",
+        "de": "-ER/-IR-Verb, ellos: -ieron"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-4",
+     "sentence": "Tú escribiste una carta.",
+     "target": "escribiste",
+     "tr": {
+      "en": "You wrote a letter.",
+      "hu": "Írtál egy levelet.",
+      "de": "Du hast einen Brief geschrieben."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "-AR verb, tú: -aste",
+        "hu": "-AR végű ige, tú: -aste",
+        "de": "-AR-Verb, tú: -aste"
+       },
+       "wrong": {
+        "en": "-aste is for -ar verbs (hablaste); escribir is an -ir verb, so tú takes -iste.",
+        "hu": "Az -aste az -ar igékre való (hablaste); az escribir -ir végű ige, ezért a tú alak -iste.",
+        "de": "-aste gilt für -ar-Verben (hablaste); escribir ist ein -ir-Verb, also hat tú -iste."
+       }
+      },
+      {
+       "text": {
+        "en": "-ER/-IR verb, tú: -iste",
+        "hu": "-ER/-IR végű ige, tú: -iste",
+        "de": "-ER/-IR-Verb, tú: -iste"
+       }
+      },
+      {
+       "text": {
+        "en": "present tense, tú: -es",
+        "hu": "jelen idő, tú: -es",
+        "de": "Präsens, tú: -es"
+       },
+       "wrong": {
+        "en": "-es is the present (escribes: you usually write); -iste marks one finished action.",
+        "hu": "Az -es a jelen idő (escribes: általában írsz); az -iste egyetlen befejezett cselekvést jelöl.",
+        "de": "-es ist das Präsens (escribes: du schreibst meistens); -iste zeigt eine abgeschlossene Handlung."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Me gustó la película.",
+     "target": "gustó",
+     "tr": {
+      "en": "I liked the movie.",
+      "hu": "Tetszett a film.",
+      "de": "Der Film hat mir gefallen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "one thing pleased me, once and finished",
+        "hu": "egy dolog tetszett nekem, egyszer és befejezetten",
+        "de": "eine Sache hat mir gefallen, einmal und abgeschlossen"
+       }
+      },
+      {
+       "text": {
+        "en": "several things pleased me",
+        "hu": "több dolog tetszett nekem",
+        "de": "mehrere Dinge haben mir gefallen"
+       },
+       "wrong": {
+        "en": "Several things would need the plural: «Me gustaron las películas». Here there is one movie.",
+        "hu": "Több dologhoz többes szám kellene: «Me gustaron las películas». Itt egy film van.",
+        "de": "Für mehrere Dinge bräuchte man den Plural: «Me gustaron las películas». Hier ist es ein Film."
+       }
+      },
+      {
+       "text": {
+        "en": "present tense: I like it in general",
+        "hu": "jelen idő: általában tetszik",
+        "de": "Präsens: ich mag ihn allgemein"
+       },
+       "wrong": {
+        "en": "«Me gusta la película» is the present, a general liking; the accent on -ó says it was on that one occasion, finished.",
+        "hu": "A «Me gusta la película» jelen idő, általános tetszés; az -ó ékezete azt mondja, hogy ez az az egy alkalom volt, befejezve.",
+        "de": "«Me gusta la película» ist das Präsens, ein allgemeines Mögen; der Akzent auf -ó sagt, dass es bei diesem einen Mal war, abgeschlossen."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I talked to Ana",
+      "hu": "Beszéltem Anával.",
+      "de": "Ich habe mit Ana gesprochen."
+     },
+     "accept": [
+      [
+       "hablé",
+       "con",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "habló",
+      "hablo",
+      "hablaré"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Yesterday we ate",
+      "hu": "Tegnap ettünk.",
+      "de": "Gestern haben wir gegessen."
+     },
+     "accept": [
+      [
+       "ayer",
+       "comimos"
+      ],
+      [
+       "comimos",
+       "ayer"
+      ]
+     ],
+     "extra": [
+      "comemos",
+      "comieron",
+      "comí"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "She worked last night",
+      "hu": "Tegnap este dolgozott.",
+      "de": "Sie hat gestern Abend gearbeitet."
+     },
+     "accept": [
+      [
+       "anoche",
+       "trabajó"
+      ],
+      [
+       "trabajó",
+       "anoche"
+      ]
+     ],
+     "extra": [
+      "trabajé",
+      "trabajo",
+      "trabajan"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "They lived in Cali",
+      "hu": "Caliban éltek.",
+      "de": "Sie haben in Cali gewohnt."
+     },
+     "accept": [
+      [
+       "vivieron",
+       "en",
+       "Cali"
+      ]
+     ],
+     "extra": [
+      "vivió",
+      "viven",
+      "vivimos"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "I opened the door",
+      "hu": "Kinyitottam az ajtót.",
+      "de": "Ich habe die Tür geöffnet."
+     },
+     "accept": [
+      [
+       "abrí",
+       "la",
+       "puerta"
+      ]
+     ],
+     "extra": [
+      "abrió",
+      "abro",
+      "abrimos"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Luis bought bread",
+      "hu": "Luis kenyeret vett.",
+      "de": "Luis hat Brot gekauft."
+     },
+     "accept": [
+      [
+       "Luis",
+       "compró",
+       "pan"
+      ]
+     ],
+     "extra": [
+      "compré",
+      "compra",
+      "compraron"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "We sold the car",
+      "hu": "Eladtuk az autót.",
+      "de": "Wir haben das Auto verkauft."
+     },
+     "accept": [
+      [
+       "vendimos",
+       "el",
+       "carro"
+      ]
+     ],
+     "extra": [
+      "vendí",
+      "vendemos",
+      "vendieron"
+     ],
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I wrote a letter",
+      "hu": "Írtam egy levelet.",
+      "de": "Ich habe einen Brief geschrieben."
+     },
+     "accept": [
+      [
+       "escribí",
+       "una",
+       "carta"
+      ]
+     ],
+     "extra": [
+      "escribió",
+      "escribo",
+      "escribe"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "The kids ate fruit",
+      "hu": "A gyerekek gyümölcsöt ettek.",
+      "de": "Die Kinder haben Obst gegessen."
+     },
+     "accept": [
+      [
+       "los",
+       "niños",
+       "comieron",
+       "fruta"
+      ]
+     ],
+     "extra": [
+      "comió",
+      "comen",
+      "comimos"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Ana left the house",
+      "hu": "Ana elment otthonról.",
+      "de": "Ana hat das Haus verlassen."
+     },
+     "accept": [
+      [
+       "Ana",
+       "salió",
+       "de",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "salí",
+      "sale",
+      "salieron"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "Then I called Ana",
+      "hu": "Aztán felhívtam Anát.",
+      "de": "Dann habe ich Ana angerufen."
+     },
+     "accept": [
+      [
+       "luego",
+       "llamé",
+       "a",
+       "Ana"
+      ],
+      [
+       "llamé",
+       "a",
+       "Ana",
+       "luego"
+      ]
+     ],
+     "extra": [
+      "llamó",
+      "llamo",
+      "llamaron"
+     ]
+    },
+    {
+     "id": "order-11",
+     "tr": {
+      "en": "He bought a book yesterday",
+      "hu": "Tegnap vett egy könyvet.",
+      "de": "Gestern hat er ein Buch gekauft."
+     },
+     "accept": [
+      [
+       "ayer",
+       "compró",
+       "un",
+       "libro"
+      ],
+      [
+       "compró",
+       "un",
+       "libro",
+       "ayer"
+      ],
+      [
+       "compró",
+       "ayer",
+       "un",
+       "libro"
+      ]
+     ],
+     "extra": [
+      "compré",
+      "compra",
+      "compraron"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Yesterday I called my mother.",
+      "hu": "Tegnap felhívtam az anyámat.",
+      "de": "Gestern habe ich meine Mutter angerufen."
+     },
+     "model": "Ayer *llamé* a mi madre.",
+     "accept": [
+      "Ayer llamé a mi madre.",
+      "ayer llamé a mi madre",
+      "ayer llamé a mi mamá",
+      "ayer yo llamé a mi madre",
+      "ayer yo llamé a mi mamá",
+      "llamé a mi madre ayer",
+      "llamé a mi mamá ayer",
+      "yo llamé a mi madre ayer",
+      "yo llamé a mi mamá ayer"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Last night we had dinner.",
+      "hu": "Tegnap este vacsoráztunk.",
+      "de": "Gestern Abend haben wir zu Abend gegessen."
+     },
+     "model": "Anoche *cenamos*.",
+     "accept": [
+      "Anoche cenamos.",
+      "anoche cenamos",
+      "anoche nosotros/nosotras cenamos",
+      "cenamos anoche",
+      "nosotros/nosotras cenamos anoche"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Ana worked on Monday.",
+      "hu": "Ana hétfőn dolgozott.",
+      "de": "Ana hat am Montag gearbeitet."
+     },
+     "model": "Ana *trabajó* el lunes.",
+     "accept": [
+      "Ana trabajó el lunes.",
+      "el lunes Ana trabajó",
+      "el lunes ella trabajó",
+      "Ana trabajó el lunes",
+      "ella trabajó el lunes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el lunes is a closed day.",
+      "hu": "Az el lunes lezárt nap.",
+      "de": "el lunes ist ein abgeschlossener Tag."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They sold the car.",
+      "hu": "Eladták az autót.",
+      "de": "Sie haben das Auto verkauft."
+     },
+     "model": "*Vendieron* el carro.",
+     "accept": [
+      "Vendieron el carro.",
+      "vendieron el carro",
+      "ellos/ellas vendieron el carro"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished event.",
+      "hu": "Egy befejezett esemény.",
+      "de": "Ein abgeschlossenes Ereignis."
+     },
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I lived in Puebla in 2019.",
+      "hu": "2019-ben Pueblában éltem.",
+      "de": "Im Jahr 2019 habe ich in Puebla gewohnt."
+     },
+     "model": "En 2019 *viví* en Puebla.",
+     "accept": [
+      "En 2019 viví en Puebla.",
+      "en 2019 viví en Puebla",
+      "en 2019 yo viví en Puebla",
+      "viví en Puebla en 2019",
+      "yo viví en Puebla en 2019"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "2019 is a closed year.",
+      "hu": "A 2019 lezárt év.",
+      "de": "2019 ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We opened the window.",
+      "hu": "Kinyitottuk az ablakot.",
+      "de": "Wir haben das Fenster geöffnet."
+     },
+     "model": "*Abrimos* la ventana.",
+     "accept": [
+      "Abrimos la ventana.",
+      "abrimos la ventana",
+      "nosotros/nosotras abrimos la ventana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished action.",
+      "hu": "Egy befejezett cselekvés.",
+      "de": "Eine abgeschlossene Handlung."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He wrote a letter.",
+      "hu": "Ő írt egy levelet.",
+      "de": "Er hat einen Brief geschrieben."
+     },
+     "model": "Él *escribió* una carta.",
+     "accept": [
+      "Él escribió una carta.",
+      "escribió una carta",
+      "él escribió una carta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished action.",
+      "hu": "Egy befejezett cselekvés.",
+      "de": "Eine abgeschlossene Handlung."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I bought a book two days ago.",
+      "hu": "Két napja vettem egy könyvet.",
+      "de": "Vor zwei Tagen habe ich ein Buch gekauft."
+     },
+     "model": "Hace dos días *compré* un libro.",
+     "accept": [
+      "Hace dos días compré un libro.",
+      "hace dos días compré un libro",
+      "hace dos días yo compré un libro",
+      "compré un libro hace dos días",
+      "yo compré un libro hace dos días"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hace dos días is one point in the past.",
+      "hu": "A hace dos días egy pont a múltban.",
+      "de": "hace dos días ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The kids ate the fruit.",
+      "hu": "A gyerekek megették a gyümölcsöt.",
+      "de": "Die Kinder haben das Obst gegessen."
+     },
+     "model": "Los niños *comieron* la fruta.",
+     "accept": [
+      "Los niños comieron la fruta.",
+      "los niños comieron la fruta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished action.",
+      "hu": "Egy befejezett cselekvés.",
+      "de": "Eine abgeschlossene Handlung."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "In the end she left.",
+      "hu": "Végül elment.",
+      "de": "Am Ende ist sie gegangen."
+     },
+     "model": "Al final *salió*.",
+     "accept": [
+      "Al final salió.",
+      "al final salió",
+      "al final se fue",
+      "al final ella salió",
+      "al final ella se fue",
+      "salió al final",
+      "se fue al final",
+      "ella salió al final",
+      "ella se fue al final"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "al final closes the story.",
+      "hu": "Az al final lezárja a történetet.",
+      "de": "al final beendet die Geschichte."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Last year we lived in Cali.",
+      "hu": "Tavaly Caliban éltünk.",
+      "de": "Letztes Jahr haben wir in Cali gewohnt."
+     },
+     "model": "El año pasado *vivimos* en Cali.",
+     "accept": [
+      "El año pasado vivimos en Cali.",
+      "el año pasado vivimos en Cali",
+      "el año pasado nosotros/nosotras vivimos en Cali",
+      "vivimos en Cali el año pasado",
+      "nosotros/nosotras vivimos en Cali el año pasado"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el año pasado is a closed year.",
+      "hu": "Az el año pasado lezárt év.",
+      "de": "el año pasado ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I work at home on Mondays.",
+      "hu": "Hétfőnként otthon dolgozom.",
+      "de": "Montags arbeite ich zu Hause."
+     },
+     "model": "Los lunes *trabajo* en casa.",
+     "accept": [
+      "Los lunes trabajo en casa.",
+      "los lunes trabajo en casa",
+      "los lunes yo trabajo en casa",
+      "trabajo en casa los lunes",
+      "yo trabajo en casa los lunes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "los lunes is a routine now.",
+      "hu": "A los lunes mostani rutin.",
+      "de": "los lunes ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We eat together every day.",
+      "hu": "Minden nap együtt eszünk.",
+      "de": "Wir essen jeden Tag zusammen."
+     },
+     "model": "Todos los días *comemos* juntos.",
+     "accept": [
+      "Todos los días comemos juntos.",
+      "todos los días comemos juntos",
+      "todos los días nosotros/nosotras comemos juntos",
+      "comemos juntos todos los días",
+      "nosotros/nosotras comemos juntos todos los días"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "todos los días is a habit now.",
+      "hu": "A todos los días mostani szokás.",
+      "de": "todos los días ist eine Gewohnheit von jetzt."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Hablé* con mi jefe ayer.",
+     "model": {
+      "en": "I talked to my boss yesterday.",
+      "hu": "Tegnap beszéltem a főnökömmel.",
+      "de": "Ich habe gestern mit meinem Chef gesprochen."
+     },
+     "accept": {
+      "en": [
+       "I talked to my boss yesterday.",
+       "yesterday I talked to my boss",
+       "yesterday I talked with my boss",
+       "yesterday I spoke to my boss",
+       "yesterday I spoke with my boss",
+       "I talked to my boss yesterday",
+       "I talked with my boss yesterday",
+       "I spoke to my boss yesterday",
+       "I spoke with my boss yesterday"
+      ],
+      "hu": [
+       "Tegnap beszéltem a főnökömmel",
+       "Beszéltem a főnökömmel tegnap"
+      ],
+      "de": [
+       "Ich habe gestern mit meinem Chef gesprochen",
+       "Gestern habe ich mit meinem Chef gesprochen",
+       "Ich sprach gestern mit meinem Chef"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Ana *vivió* en Cali en 2019.",
+     "model": {
+      "en": "Ana lived in Cali in 2019.",
+      "hu": "Ana 2019-ben Caliban élt.",
+      "de": "Ana hat 2019 in Cali gewohnt."
+     },
+     "accept": {
+      "en": [
+       "Ana lived in Cali in 2019.",
+       "in 2019 Ana lived in Cali",
+       "Ana lived in Cali in 2019"
+      ],
+      "hu": [
+       "Ana 2019-ben Caliban élt",
+       "Ana Caliban élt 2019-ben",
+       "Ana 2019-ben Caliban lakott"
+      ],
+      "de": [
+       "Ana hat 2019 in Cali gewohnt",
+       "Ana wohnte 2019 in Cali",
+       "Ana hat 2019 in Cali gelebt",
+       "Ana lebte 2019 in Cali"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "2019 is a closed year.",
+      "hu": "A 2019 lezárt év.",
+      "de": "2019 ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Anoche *comimos* tacos.",
+     "model": {
+      "en": "Last night we ate tacos.",
+      "hu": "Tegnap este tacót ettünk.",
+      "de": "Gestern Abend haben wir Tacos gegessen."
+     },
+     "accept": {
+      "en": [
+       "Last night we ate tacos.",
+       "last night we ate tacos",
+       "last night we had tacos",
+       "we ate tacos last night",
+       "we had tacos last night"
+      ],
+      "hu": [
+       "Tegnap este tacót ettünk",
+       "Tegnap este tacókat ettünk",
+       "Tacót ettünk tegnap este"
+      ],
+      "de": [
+       "Gestern Abend haben wir Tacos gegessen",
+       "Wir haben gestern Abend Tacos gegessen",
+       "Gestern Abend aßen wir Tacos"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Los lunes *trabajo* en casa.",
+     "model": {
+      "en": "On Mondays I work at home.",
+      "hu": "Hétfőnként otthon dolgozom.",
+      "de": "Montags arbeite ich zu Hause."
+     },
+     "accept": {
+      "en": [
+       "On Mondays I work at home.",
+       "on Mondays I work at home",
+       "on Mondays I work from home",
+       "I work at home on Mondays",
+       "I work from home on Mondays"
+      ],
+      "hu": [
+       "Hétfőnként otthon dolgozom",
+       "Otthon dolgozom hétfőnként",
+       "Hétfőn otthon dolgozom"
+      ],
+      "de": [
+       "Montags arbeite ich zu Hause",
+       "Ich arbeite montags zu Hause",
+       "Am Montag arbeite ich zu Hause"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "los lunes is a routine now.",
+      "hu": "A los lunes mostani rutin.",
+      "de": "los lunes ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Luego *salió* de casa.",
+     "model": {
+      "en": "Then he left the house.",
+      "hu": "Aztán elment otthonról.",
+      "de": "Dann hat er das Haus verlassen."
+     },
+     "accept": {
+      "en": [
+       "Then he left the house.",
+       "then he left the house",
+       "then he left home",
+       "then she left the house",
+       "then she left home",
+       "he left the house then",
+       "he left home then",
+       "she left the house then",
+       "she left home then"
+      ],
+      "hu": [
+       "Aztán elment otthonról",
+       "Aztán elhagyta a házat",
+       "Utána elment otthonról",
+       "Aztán kiment a házból"
+      ],
+      "de": [
+       "Dann hat er das Haus verlassen",
+       "Danach hat er das Haus verlassen",
+       "Dann verließ er das Haus",
+       "Dann ist er aus dem Haus gegangen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "One finished step.",
+      "hu": "Egy befejezett lépés.",
+      "de": "Ein abgeschlossener Schritt."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Hablo con mi madre.",
+     "tr": {
+      "en": "I talk to my mother.",
+      "hu": "Beszélek az anyámmal.",
+      "de": "Ich spreche mit meiner Mutter."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Hablé* con mi madre.",
+     "accept": [
+      "Hablé con mi madre.",
+      "hablé con mi madre",
+      "yo hablé con mi madre"
+     ],
+     "why": {
+      "en": "hablo → hablé (accent on é)",
+      "hu": "hablo → hablé (ékezet az é-n)",
+      "de": "hablo → hablé (Akzent auf é)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Ana vive en Puebla.",
+     "tr": {
+      "en": "Ana lives in Puebla.",
+      "hu": "Ana Pueblában lakik.",
+      "de": "Ana wohnt in Puebla."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "Ana *vivió* en Puebla.",
+     "accept": [
+      "Ana vivió en Puebla.",
+      "ella vivió en Puebla"
+     ],
+     "why": {
+      "en": "vive → vivió (-ió for él and ella)",
+      "hu": "vive → vivió (-ió az él és ella alakban)",
+      "de": "vive → vivió (-ió für él und ella)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Comemos en casa.",
+     "tr": {
+      "en": "We eat at home.",
+      "hu": "Otthon eszünk.",
+      "de": "Wir essen zu Hause."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Comimos* en casa.",
+     "accept": [
+      "Comimos en casa.",
+      "comimos en casa",
+      "nosotros/nosotras comimos en casa"
+     ],
+     "why": {
+      "en": "comemos → comimos (the e becomes i)",
+      "hu": "comemos → comimos (az e i-re változik)",
+      "de": "comemos → comimos (aus e wird i)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Mis padres venden el carro.",
+     "tr": {
+      "en": "My parents sell the car.",
+      "hu": "A szüleim eladják az autót.",
+      "de": "Meine Eltern verkaufen das Auto."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "Mis padres *vendieron* el carro.",
+     "accept": [
+      "Mis padres vendieron el carro.",
+      "mis padres vendieron el carro"
+     ],
+     "why": {
+      "en": "venden → vendieron (-ieron for they)",
+      "hu": "venden → vendieron (-ieron az ők alakban)",
+      "de": "venden → vendieron (-ieron für sie im Plural)"
+     },
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Abres la ventana.",
+     "tr": {
+      "en": "You open the window.",
+      "hu": "Kinyitod az ablakot.",
+      "de": "Du öffnest das Fenster."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Abriste* la ventana.",
+     "accept": [
+      "Abriste la ventana.",
+      "abriste la ventana",
+      "tú abriste la ventana"
+     ],
+     "why": {
+      "en": "abres → abriste (-iste for tú)",
+      "hu": "abres → abriste (-iste a te (tú) alakban)",
+      "de": "abres → abriste (-iste für du (tú))"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Luis sale de casa.",
+     "tr": {
+      "en": "Luis leaves the house.",
+      "hu": "Luis elmegy otthonról.",
+      "de": "Luis verlässt das Haus."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "Luis *salió* de casa.",
+     "accept": [
+      "Luis salió de casa.",
+      "él salió de casa"
+     ],
+     "why": {
+      "en": "sale → salió (accent on ó)",
+      "hu": "sale → salió (ékezet az ó-n)",
+      "de": "sale → salió (Akzent auf ó)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Compré pan.",
+     "tr": {
+      "en": "I bought bread.",
+      "hu": "Vettem kenyeret.",
+      "de": "Ich habe Brot gekauft."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Compro* pan.",
+     "accept": [
+      "Compro pan.",
+      "compro pan",
+      "yo compro pan"
+     ],
+     "why": {
+      "en": "compré → compro (no accent)",
+      "hu": "compré → compro (nincs ékezet)",
+      "de": "compré → compro (kein Akzent)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Ellos caminaron mucho.",
+     "tr": {
+      "en": "They walked a lot.",
+      "hu": "Sokat gyalogoltak.",
+      "de": "Sie sind viel gelaufen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "Ellos *caminan* mucho.",
+     "accept": [
+      "Ellos caminan mucho.",
+      "caminan mucho",
+      "ellos/ellas caminan mucho"
+     ],
+     "why": {
+      "en": "caminaron → caminan (-aron goes away)",
+      "hu": "caminaron → caminan (az -aron eltűnik)",
+      "de": "caminaron → caminan (-aron fällt weg)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Escribió una carta.",
+     "tr": {
+      "en": "She wrote a letter.",
+      "hu": "Levelet írt.",
+      "de": "Sie hat einen Brief geschrieben."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Escribe* una carta.",
+     "accept": [
+      "Escribe una carta.",
+      "ella escribe una carta"
+     ],
+     "why": {
+      "en": "escribió → escribe (no accent)",
+      "hu": "escribió → escribe (nincs ékezet)",
+      "de": "escribió → escribe (kein Akzent)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Los niños comieron fruta.",
+     "tr": {
+      "en": "The kids ate fruit.",
+      "hu": "A gyerekek gyümölcsöt ettek.",
+      "de": "Die Kinder haben Obst gegessen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "Los niños *comen* fruta.",
+     "accept": [
+      "Los niños comen fruta.",
+      "los niños comen fruta"
+     ],
+     "why": {
+      "en": "comieron → comen (-ieron becomes -en)",
+      "hu": "comieron → comen (az -ieron -en lesz)",
+      "de": "comieron → comen (-ieron wird zu -en)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Trabajé en casa.",
+     "tr": {
+      "en": "I worked at home.",
+      "hu": "Otthon dolgoztam.",
+      "de": "Ich habe zu Hause gearbeitet."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Trabajo* en casa.",
+     "accept": [
+      "Trabajo en casa.",
+      "trabajo en casa",
+      "yo trabajo en casa"
+     ],
+     "why": {
+      "en": "trabajé → trabajo (é becomes o)",
+      "hu": "trabajé → trabajo (az é o lesz)",
+      "de": "trabajé → trabajo (aus é wird o)"
+     }
+    }
+   ]
+  }
+ ]
+}

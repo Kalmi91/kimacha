@@ -5,20 +5,27 @@ import { useRouter } from 'expo-router';
 import ExamButton from '@/components/exam/ExamButton';
 import { themedDockPad } from '@/components/grammar/Brutal';
 import GrammarResult from '@/components/grammar/GrammarResult';
+import { A2ExerciseView } from '@/components/grammar/practice/A2Views';
 import { ExerciseView } from '@/components/grammar/practice/PracticeViews';
 import type { ViewCtx } from '@/components/grammar/practice/viewKit';
 import { usePracticeColors } from '@/components/grammar/practice/parts';
 import { Text } from '@/components/KText';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import RoundHeader from '@/components/RoundHeader';
 import { closeOrCourse } from '@/lib/closeScreen';
 import { t } from '@/lib/i18n';
+import { examPassed } from '@/lib/exam/score';
 import { useLearner } from '@/lib/learner';
 import { speechLang } from '@/lib/languages';
+import { drawTestRound, legacyKindsOf } from '@/lib/grammar/a2Practice';
+import { LESSON_TEST_PASS_PCT, lessonTestFromRows, lessonTestKey, mergeLessonTestResult } from '@/lib/grammar/lessonTest';
+import { localDateString } from '@/lib/usageStats';
 import {
   answerRound,
   currentId,
   drawRound,
-  exerciseOf,
+  finRow,
+  isTableKind,
   legacyRowsAtRoundEnd,
   lessonPracticePercent,
   progressFromRows,
@@ -27,11 +34,13 @@ import {
   roundFinished,
   roundFromRows,
   roundRow,
+  roundEntries,
   roundScore,
   type ChoiceItem,
   type ExerciseId,
   type LessonPractice,
   type PracticeItem,
+  type RoundKind,
   type PracticeRound as Round,
   xpItemId,
 } from '@/lib/grammar/lessonPractice';
@@ -47,7 +56,8 @@ import { awardXpThen } from '@/lib/xpAward';
 
 interface Props {
   practice: LessonPractice;
-  exerciseId: ExerciseId;
+  /** An exercise, a table of the A2 lessons (`table1` ...) or their lesson test (`test`). */
+  exerciseId: RoundKind;
   topicId: string;
   contentLang: ContentLang;
   progressRows: ProgressRow[];
@@ -68,18 +78,22 @@ interface Shown {
   before: Round;
 }
 
+/** A new round: the lesson test draws from every exercise, any other round from its own items (unseen first). */
+const freshRound = (practice: LessonPractice, kind: RoundKind, ids: string[], right: ReadonlySet<string>): Round =>
+  kind === 'test' ? drawTestRound(practice, Date.now() % 2147483647) : drawRound(kind, ids, right, Date.now() % 2147483647);
+
 export default function PracticeRound({ practice, exerciseId, topicId, contentLang, progressRows, saveRow, onClose, endHeader, feedback }: Props) {
   const { g, colors } = usePracticeColors();
   const s = t();
   const router = useRouter();
   const scrollRef = useRef<ScrollView>(null);
-  const ex = exerciseOf(practice, exerciseId);
-  const byId = useMemo(() => new Map<string, PracticeItem>(ex.items.map((i) => [i.id, i as PracticeItem])), [ex]);
-  const ids = useMemo(() => ex.items.map((i) => i.id), [ex]);
+  const byId = useMemo(() => roundEntries(practice, exerciseId), [practice, exerciseId]);
+  const ids = useMemo(() => [...byId.keys()], [byId]);
+  const isTest = exerciseId === 'test';
   // the right items of the exercise, grown in place at every right answer
   const [right] = useState(() => rightFromRows(progressRows, topicId, exerciseId, new Set(ids)));
   const [round, setRound] = useState<Round>(
-    () => roundFromRows(progressRows, topicId, exerciseId, new Set(ids)) ?? drawRound(exerciseId, ids, right, Date.now() % 2147483647),
+    () => (isTest ? null : roundFromRows(progressRows, topicId, exerciseId, new Set(ids))) ?? freshRound(practice, exerciseId, ids, right),
   );
   const [shown, setShown] = useState<Shown | null>(null);
   const { strictAccents, refresh } = useLearner();
@@ -90,6 +104,15 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
   }, [refresh]);
 
   const persist = (next: Round, id: string, ok: boolean) => {
+    if (isTest) {
+      // the lesson test of an A2 lesson: only the result row (as the lesson test of the other lessons), no coverage and no resume
+      if (roundFinished(next)) {
+        const { correct, total } = roundScore(next);
+        const merged = mergeLessonTestResult(lessonTestFromRows(progressRows, topicId), correct, total, localDateString(), next.bad);
+        saveRow(lessonTestKey(topicId), merged.passed ? 'passed' : 'failed', merged);
+      }
+      return;
+    }
     if (ok) {
       right.add(id);
       const row = rightRow(topicId, exerciseId, right, [id]);
@@ -99,7 +122,14 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
       const cleared = roundRow(topicId, exerciseId, null);
       saveRow(cleared.itemId, cleared.state, cleared.data);
       const { correct, total } = roundScore(next);
-      for (const row of legacyRowsAtRoundEnd(progressRows, topicId, exerciseId, correct, total)) saveRow(row.itemId, row.state, row.data);
+      if (!isTableKind(exerciseId)) {
+        const kinds = practice.a2 ? legacyKindsOf(exerciseId, practice.legacyKinds ?? []) : undefined;
+        for (const row of legacyRowsAtRoundEnd(progressRows, topicId, exerciseId, correct, total, kinds)) saveRow(row.itemId, row.state, row.data);
+        if (practice.a2) {
+          const fin = finRow(topicId, exerciseId);
+          saveRow(fin.itemId, fin.state, fin.data);
+        }
+      }
     } else {
       const row = roundRow(topicId, exerciseId, next);
       saveRow(row.itemId, row.state, row.data);
@@ -133,28 +163,51 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
   if (!shown && roundFinished(round)) {
     const { correct, total } = roundScore(round);
     const pct = lessonPracticePercent(practice, progressFromRows(progressRows, practice));
+    if (isTest) {
+      const passed = examPassed(correct, total);
+      return (
+        <GrammarResult
+          correct={correct}
+          total={total}
+          scoreTestID="lesson-test-score"
+          misses={round.misses}
+          header={endHeader}
+          onRetake={() => setRound(freshRound(practice, exerciseId, ids, right))}
+          onBack={() => closeOrCourse(router)}
+          retakeTestID="lesson-test-retry"
+          backTestID="lesson-test-back-syllabus"
+          middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
+        >
+          <AnswerFeedbackBox correct={passed} badgeTestID="lesson-test-verdict" badgeLabel={passed ? s.lessonTest.verdictPassed : s.exam.notYet} />
+          {passed ? null : <Text style={[styles.note, { color: g.mu }]}>{s.exam.needPass(LESSON_TEST_PASS_PCT)}</Text>}
+        </GrammarResult>
+      );
+    }
     return (
       <GrammarResult
         correct={correct}
         total={total}
         misses={round.misses}
         header={endHeader}
-        onRetake={() => setRound(drawRound(exerciseId, ids, right, Date.now() % 2147483647))}
+        onRetake={() => setRound(freshRound(practice, exerciseId, ids, right))}
         onBack={() => closeOrCourse(router)}
         middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
       >
         <Text style={[styles.note, { color: g.mu }]}>{correct / total >= 0.8 ? s.grammar.doneGood : s.grammar.doneAgain}</Text>
-        <Text testID="grammar-lesson-percent" style={[styles.note, { color: g.mu }]}>
-          {s.grammar.lessonPercent(pct)}
-        </Text>
+        {isTableKind(exerciseId) ? null : (
+          <Text testID="grammar-lesson-percent" style={[styles.note, { color: g.mu }]}>
+            {s.grammar.lessonPercent(pct)}
+          </Text>
+        )}
       </GrammarResult>
     );
   }
 
   const view = shown?.before ?? round;
   const id = shown ? shown.id : currentId(round);
-  const item = id ? byId.get(id) : undefined;
-  if (!id || !item) return null;
+  const entry = id ? byId.get(id) : undefined;
+  if (!id || !entry) return null;
+  const item = entry.item;
   const again = view.bad.includes(id);
   const ctx: ViewCtx = { practice, contentLang, strict: strictAccents, seed: round.seed, report, next, mistyped };
   return (
@@ -179,7 +232,11 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
         {again ? <Text testID="practice-again" style={styles.bold}>{` · ${s.grammar.practice.again}`}</Text> : null}
         {!again && (item as ChoiceItem).isNew ? <Text testID="practice-new" style={styles.bold}>{` · ${s.grammar.practice.newItem}`}</Text> : null}
       </Text>
-      <ExerciseView key={shown?.key ?? `${id}@${round.n}`} exercise={exerciseId} item={item} ctx={ctx} />
+      {practice.a2 ? (
+        <A2ExerciseView key={shown?.key ?? `${id}@${round.n}`} view={entry.view} item={item} ctx={ctx} />
+      ) : (
+        <ExerciseView key={shown?.key ?? `${id}@${round.n}`} exercise={entry.view as ExerciseId} item={item as PracticeItem} ctx={ctx} />
+      )}
     </ScrollView>
   );
 }

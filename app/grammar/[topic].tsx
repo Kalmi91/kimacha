@@ -24,9 +24,11 @@ import { onActiveMinute } from '@/lib/usageTimer';
 import GrammarRoundEnd from '@/components/grammar/GrammarRoundEnd';
 import LessonBody from '@/components/grammar/LessonBody';
 import LessonTest from '@/components/grammar/LessonTest';
+import A2Lesson from '@/components/grammar/practice/A2Lesson';
 import PracticeLesson from '@/components/grammar/practice/PracticeLesson';
 import PracticeRound from '@/components/grammar/practice/PracticeRound';
-import { practiceFor } from '@/lib/grammar/lessonPractice';
+import { A2_TEST_SIZE } from '@/lib/grammar/a2Practice';
+import { exercisesFinished, practiceFor } from '@/lib/grammar/lessonPractice';
 import ScreenFeedback from '@/lib/screenFeedback';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
@@ -162,10 +164,15 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   const wordDeckCells = tableDeckCells.length === 0 ? wordCellsForLesson(lesson, learnedLang) : [];
   // the end-of-lesson test's own row, not part of the lesson %.
   const lessonTestResult = lessonTestFromRows(progressRows, String(topicId));
-  const testReady = lessonTestUnlocked(lesson, progressRows, String(topicId));
-  const startTest = () => setPhase('test');
   // a lesson with its own practice (lib/grammar/lessonPractice.ts) has its own lesson page and rounds
   const practice = practiceFor(learnedLang, String(topicId));
+  // an A2 lesson's test is also open once each of its 6 exercises has been finished (its own rule, as its exercises replace the old kinds)
+  const testReady = lessonTestUnlocked(lesson, progressRows, String(topicId)) || (!!practice?.a2 && exercisesFinished(progressRows, practice));
+  const testSize = practice?.a2 ? A2_TEST_SIZE : lessonTestSize(lesson, learnedLang, contentLang);
+  const startTest = () => {
+    if (practice?.a2) setPracticeId('test');
+    setPhase('test');
+  };
 
   // on the brutalist palette the back button sits in a box, the title is uppercase, the level is a sticker.
   const header = g.brutal ? (
@@ -239,18 +246,18 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           ✓ {s.lessonTest.passedBest(lessonTestResult.best)}
         </Text>
       ) : null}
-      {lessonTestSize(lesson, learnedLang, contentLang) > 0 ? (
+      {testSize > 0 ? (
         <>
           {lessonButton('grammar-lesson-start-lessontest', s.lessonTest.take, startTest, testReady, true, !testReady)}
           <Text testID="grammar-lessontest-note" style={[styles.lessonTestNote, { color: g.brutal ? g.mu : colors.tabIconDefault }]}>
-            {testReady ? s.lessonTest.rules(lessonTestSize(lesson, learnedLang, contentLang), LESSON_TEST_PASS_PCT) : s.lessonTest.finishFirst}
+            {testReady ? s.lessonTest.rules(testSize, LESSON_TEST_PASS_PCT) : s.lessonTest.finishFirst}
           </Text>
         </>
       ) : null}
     </>
   );
 
-  if (phase === 'test') {
+  if (phase === 'test' && !practice?.a2) {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <LessonTest
@@ -268,7 +275,8 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     );
   }
 
-  if (phase === 'drill') {
+  // an A2 lesson's test is a round of its own practice (PracticeRound, exercise `test`)
+  if (phase === 'drill' || (phase === 'test' && practice?.a2)) {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <DockSlotProvider host={dock}>
@@ -327,6 +335,26 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         lessonScoreOf={lessonScoreOf}
         setPhase={setPhase}
         setScore={setScore}
+      />
+    );
+  }
+
+  if (practice?.a2) {
+    return (
+      <A2Lesson
+        practice={practice}
+        topicId={String(topicId)}
+        contentLang={contentLang as ContentLang}
+        header={header}
+        progressRows={progressRows}
+        speaking={speaking}
+        onToggleSpeech={toggleLessonSpeech}
+        scrollRef={scrollRef}
+        testBlock={testBlock}
+        onStart={(kind) => {
+          setPracticeId(kind);
+          setPhase('drill');
+        }}
       />
     );
   }

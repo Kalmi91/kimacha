@@ -1,0 +1,2739 @@
+{
+ "format": 2,
+ "topic": "pedir-preguntar",
+ "title": {
+  "en": "Pedir or preguntar?",
+  "hu": "Pedir vagy preguntar?",
+  "de": "Pedir oder preguntar?"
+ },
+ "sub": {
+  "en": "pido un café, pregunto dónde está",
+  "hu": "pido un café, pregunto dónde está",
+  "de": "pido un café, pregunto dónde está"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "pedir",
+    "hu": "pedir",
+    "de": "pedir"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "preguntar",
+    "hu": "preguntar",
+    "de": "preguntar"
+   },
+   "color": "b"
+  }
+ ],
+ "ask": {
+  "en": "Which verb is the underlined form?",
+  "hu": "Melyik ige az aláhúzott alak?",
+  "de": "Welches Verb ist die unterstrichene Form?"
+ },
+ "askRule": {
+  "en": "Which verb do you use for this?",
+  "hu": "Melyik igét használod ehhez?",
+  "de": "Welches Verb verwendest du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "pedir: you want to get it",
+    "hu": "pedir: meg akarod kapni",
+    "de": "pedir: du willst es bekommen"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "A thing, help, permission, the bill: {e pido} la cuenta",
+     "hu": "Egy dolog, segítség, engedély, a számla: {e pido} la cuenta",
+     "de": "Eine Sache, Hilfe, Erlaubnis, die Rechnung: {e pido} la cuenta"
+    },
+    {
+     "en": "e changes to {s i}, except nosotros and vosotros: p{s i}do, pedimos",
+     "hu": "Az e {s i}-re változik, kivéve nosotros és vosotros: p{s i}do, pedimos",
+     "de": "Das e wird zu {s i}, außer bei nosotros und vosotros: p{s i}do, pedimos"
+    },
+    {
+     "en": "Set phrases: {e pedir} un favor, {e pedir} permiso, {e pedir} perdón",
+     "hu": "Állandó kifejezések: {e pedir} un favor, {e pedir} permiso, {e pedir} perdón",
+     "de": "Feste Wendungen: {e pedir} un favor, {e pedir} permiso, {e pedir} perdón"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "preguntar: you want to know it",
+    "hu": "preguntar: tudni akarod",
+    "de": "preguntar: du willst es wissen"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "Before dónde, cuándo, cuánto, si: {b pregunto} dónde está",
+     "hu": "dónde, cuándo, cuánto, si előtt: {b pregunto} dónde está",
+     "de": "Vor dónde, cuándo, cuánto, si: {b pregunto} dónde está"
+    },
+    {
+     "en": "{b preguntar} por = ask about, ask for a person",
+     "hu": "{b preguntar} por = valaki felől érdeklődni, valakiről kérdezni",
+     "de": "{b preguntar} por = nach jemandem fragen, sich nach jemandem erkundigen"
+    },
+    {
+     "en": "Fully regular",
+     "hu": "Teljesen szabályos",
+     "de": "Ganz regelmäßig"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Both",
+    "hu": "Mindkettő",
+    "de": "Beide"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "The person takes le + a: {e le pido} ayuda a mi vecino",
+     "hu": "A személy le + a szerkezetet kap: {e le pido} ayuda a mi vecino",
+     "de": "Die Person steht mit le + a: {e le pido} ayuda a mi vecino"
+    },
+    {
+     "en": "With the noun pregunta use hacer: hacer una pregunta",
+     "hu": "A pregunta főnévvel a hacer igét használd: hacer una pregunta",
+     "de": "Mit dem Nomen pregunta benutzt man hacer: hacer una pregunta"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "pedir",
+    "hu": "pedir",
+    "de": "pedir"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "la cuenta",
+     "gloss": {
+      "en": "the bill",
+      "hu": "a számla",
+      "de": "die Rechnung"
+     },
+     "example": "{e Pedimos} la cuenta.",
+     "tr": {
+      "en": "We ask for the bill.",
+      "hu": "Kérjük a számlát.",
+      "de": "Wir bitten um die Rechnung."
+     }
+    },
+    {
+     "word": "ayuda",
+     "gloss": {
+      "en": "help",
+      "hu": "segítség",
+      "de": "Hilfe"
+     },
+     "example": "Le {e pido} ayuda a mi vecino.",
+     "tr": {
+      "en": "I ask my neighbor for help.",
+      "hu": "Segítséget kérek a szomszédomtól.",
+      "de": "Ich bitte meinen Nachbarn um Hilfe."
+     }
+    },
+    {
+     "word": "permiso",
+     "gloss": {
+      "en": "permission",
+      "hu": "engedély",
+      "de": "Erlaubnis"
+     },
+     "example": "Mi hijo {e pide} permiso para ir al parque.",
+     "tr": {
+      "en": "My son asks for permission to go to the park.",
+      "hu": "A fiam engedélyt kér, hogy elmehessen a parkba.",
+      "de": "Mein Sohn bittet um Erlaubnis, in den Park zu gehen."
+     }
+    },
+    {
+     "word": "perdón",
+     "gloss": {
+      "en": "forgiveness",
+      "hu": "bocsánat",
+      "de": "Verzeihung"
+     },
+     "example": "Mi hijo le {e pide} perdón a su madre.",
+     "tr": {
+      "en": "My son asks his mother for forgiveness.",
+      "hu": "A fiam bocsánatot kér az anyjától.",
+      "de": "Mein Sohn bittet seine Mutter um Verzeihung."
+     }
+    },
+    {
+     "word": "food and drink",
+     "label": {
+      "en": "food and drink",
+      "hu": "étel és ital",
+      "de": "Essen und Trinken"
+     },
+     "gloss": {
+      "en": "to order",
+      "hu": "rendelni",
+      "de": "bestellen"
+     },
+     "example": "Mis amigos {e piden} pizza.",
+     "tr": {
+      "en": "My friends order pizza.",
+      "hu": "A barátaim pizzát rendelnek.",
+      "de": "Meine Freunde bestellen Pizza."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "preguntar",
+    "hu": "preguntar",
+    "de": "preguntar"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "dónde",
+     "gloss": {
+      "en": "where",
+      "hu": "hol",
+      "de": "wo"
+     },
+     "example": "{b Pregunto} dónde está el baño.",
+     "tr": {
+      "en": "I ask where the bathroom is.",
+      "hu": "Megkérdezem, hol van a mosdó.",
+      "de": "Ich frage, wo die Toilette ist."
+     }
+    },
+    {
+     "word": "si",
+     "gloss": {
+      "en": "whether",
+      "hu": "hogy ...-e",
+      "de": "ob"
+     },
+     "example": "{b Preguntamos} si hay mesa.",
+     "tr": {
+      "en": "We ask whether there is a table.",
+      "hu": "Megkérdezzük, van-e asztal.",
+      "de": "Wir fragen, ob es einen Tisch gibt."
+     }
+    },
+    {
+     "word": "cuánto",
+     "gloss": {
+      "en": "how much",
+      "hu": "mennyi",
+      "de": "wie viel"
+     },
+     "example": "{b Pregunto} cuánto es.",
+     "tr": {
+      "en": "I ask how much it is.",
+      "hu": "Megkérdezem, mennyi.",
+      "de": "Ich frage, wie viel es kostet."
+     }
+    },
+    {
+     "word": "por",
+     "gloss": {
+      "en": "about",
+      "hu": "valaki felől",
+      "de": "nach"
+     },
+     "example": "Mi madre {b pregunta} por ti.",
+     "tr": {
+      "en": "My mother is asking about you.",
+      "hu": "Anyám érdeklődik utánad.",
+      "de": "Meine Mutter fragt nach dir."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "hacer",
+    "hu": "hacer",
+    "de": "hacer"
+   },
+   "color": "c",
+   "items": [
+    {
+     "word": "una pregunta",
+     "gloss": {
+      "en": "a question",
+      "hu": "egy kérdés",
+      "de": "eine Frage"
+     },
+     "example": "Quiero {c hacer} una pregunta.",
+     "tr": {
+      "en": "I want to ask a question.",
+      "hu": "Szeretnék feltenni egy kérdést.",
+      "de": "Ich möchte eine Frage stellen."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{e pido}",
+    "gloss": {
+     "en": "I want to get it",
+     "hu": "meg akarom kapni",
+     "de": "ich will es bekommen"
+    },
+    "example": "Pido ayuda en la tienda.",
+    "tr": {
+     "en": "I ask for help in the shop.",
+     "hu": "Segítséget kérek a boltban.",
+     "de": "Ich bitte im Laden um Hilfe."
+    }
+   },
+   {
+    "word": "{b pregunto}",
+    "gloss": {
+     "en": "I want to know it",
+     "hu": "tudni akarom",
+     "de": "ich will es wissen"
+    },
+    "example": "Pregunto dónde está el baño.",
+    "tr": {
+     "en": "I ask where the bathroom is.",
+     "hu": "Megkérdezem, hol van a mosdó.",
+     "de": "Ich frage, wo die Toilette ist."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e preguntar}",
+    "gloss": {
+     "en": "the question follows",
+     "hu": "kérdés következik",
+     "de": "eine Frage folgt"
+    },
+    "example": "Le pregunto a mi madre si viene.",
+    "tr": {
+     "en": "I ask my mother whether she is coming.",
+     "hu": "Megkérdezem anyámat, jön-e.",
+     "de": "Ich frage meine Mutter, ob sie kommt."
+    }
+   },
+   {
+    "word": "{b hacer una pregunta}",
+    "gloss": {
+     "en": "the noun follows",
+     "hu": "főnév következik",
+     "de": "ein Nomen folgt"
+    },
+    "example": "Quiero hacer una pregunta.",
+    "tr": {
+     "en": "I want to ask a question.",
+     "hu": "Szeretnék feltenni egy kérdést.",
+     "de": "Ich möchte eine Frage stellen."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros ped{e ís} {:es}",
+   "latam": "ustedes p{s i}d{e en} {:la}",
+   "meaning": {
+    "en": "you all ask for",
+    "hu": "ti kértek / önök kérnek",
+    "de": "ihr bittet um / Sie (Plural) bitten um"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban van, barátokra. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, für Freunde. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "tú p{s i}d{e es} {:es}{:mx}{:co}",
+   "latam": "vos ped{e ís} {:ar}",
+   "meaning": {
+    "en": "you ask for",
+    "hu": "te kérsz",
+    "de": "du bittest um"
+   },
+   "note": {
+    "en": "Argentina says vos for tú, and the e stays.",
+    "hu": "Argentínában a tú helyett vos-t mondanak, és az e marad.",
+    "de": "In Argentinien sagt man vos statt tú, und das e bleibt."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the ending.",
+    "hu": "Koppints egy igére. {s Narancssárga}: ami az igében változik, {e lila}: a végződés.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "pedir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "p{s i}d{e o}",
+       "meaning": {
+        "en": "I ask for (a thing)",
+        "hu": "én kérek (valamit)",
+        "de": "ich bitte um (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "p{s i}d{e es}",
+       "meaning": {
+        "en": "you ask for (a thing)",
+        "hu": "te kérsz (valamit)",
+        "de": "du bittest um (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "p{s i}d{e e}",
+       "meaning": {
+        "en": "she asks for (a thing)",
+        "hu": "ő kér (valamit)",
+        "de": "sie bittet um (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "ped{e imos}",
+       "meaning": {
+        "en": "we ask for (a thing)",
+        "hu": "mi kérünk (valamit)",
+        "de": "wir bitten um (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "ped{e ís}",
+       "meaning": {
+        "en": "you all ask for (a thing)",
+        "hu": "ti kértek (valamit)",
+        "de": "ihr bittet um (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "p{s i}d{e en}",
+       "meaning": {
+        "en": "they ask for (a thing)",
+        "hu": "ők kérnek (valamit)",
+        "de": "sie (mehrere) bitten um (etwas)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "preguntar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "pregunt{e o}",
+       "meaning": {
+        "en": "I ask (a question)",
+        "hu": "én kérdezek (valamit)",
+        "de": "ich frage (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "pregunt{e as}",
+       "meaning": {
+        "en": "you ask (a question)",
+        "hu": "te kérdezel (valamit)",
+        "de": "du fragst (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "pregunt{e a}",
+       "meaning": {
+        "en": "she asks (a question)",
+        "hu": "ő kérdez (valamit)",
+        "de": "sie fragt (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "pregunt{e amos}",
+       "meaning": {
+        "en": "we ask (a question)",
+        "hu": "mi kérdezünk (valamit)",
+        "de": "wir fragen (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "pregunt{e áis}",
+       "meaning": {
+        "en": "you all ask (a question)",
+        "hu": "ti kérdeztek (valamit)",
+        "de": "ihr fragt (etwas)"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "pregunt{e an}",
+       "meaning": {
+        "en": "they ask (a question)",
+        "hu": "ők kérdeznek (valamit)",
+        "de": "sie (mehrere) fragen (etwas)"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "verbs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I ask for (a thing)",
+      "hu": "én kérek (valamit)",
+      "de": "ich bitte um (etwas)"
+     },
+     "verb": "pedir",
+     "accept": [
+      "pido"
+     ],
+     "form": "p{s i}d{e o}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you ask for (a thing)",
+      "hu": "te kérsz (valamit)",
+      "de": "du bittest um (etwas)"
+     },
+     "verb": "pedir",
+     "accept": [
+      "pides"
+     ],
+     "form": "p{s i}d{e es}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she asks for (a thing)",
+      "hu": "ő kér (valamit)",
+      "de": "sie bittet um (etwas)"
+     },
+     "verb": "pedir",
+     "accept": [
+      "pide"
+     ],
+     "form": "p{s i}d{e e}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we ask for (a thing)",
+      "hu": "mi kérünk (valamit)",
+      "de": "wir bitten um (etwas)"
+     },
+     "verb": "pedir",
+     "accept": [
+      "pedimos"
+     ],
+     "form": "ped{e imos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all ask for (a thing)",
+      "hu": "ti kértek (valamit)",
+      "de": "ihr bittet um (etwas)"
+     },
+     "verb": "pedir",
+     "accept": [
+      "pedís"
+     ],
+     "form": "ped{e ís}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they ask for (a thing)",
+      "hu": "ők kérnek (valamit)",
+      "de": "sie (mehrere) bitten um (etwas)"
+     },
+     "verb": "pedir",
+     "accept": [
+      "piden"
+     ],
+     "form": "p{s i}d{e en}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I ask (a question)",
+      "hu": "én kérdezek (valamit)",
+      "de": "ich frage (etwas)"
+     },
+     "verb": "preguntar",
+     "accept": [
+      "pregunto"
+     ],
+     "form": "pregunt{e o}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you ask (a question)",
+      "hu": "te kérdezel (valamit)",
+      "de": "du fragst (etwas)"
+     },
+     "verb": "preguntar",
+     "accept": [
+      "preguntas"
+     ],
+     "form": "pregunt{e as}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she asks (a question)",
+      "hu": "ő kérdez (valamit)",
+      "de": "sie fragt (etwas)"
+     },
+     "verb": "preguntar",
+     "accept": [
+      "pregunta"
+     ],
+     "form": "pregunt{e a}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we ask (a question)",
+      "hu": "mi kérdezünk (valamit)",
+      "de": "wir fragen (etwas)"
+     },
+     "verb": "preguntar",
+     "accept": [
+      "preguntamos"
+     ],
+     "form": "pregunt{e amos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all ask (a question)",
+      "hu": "ti kérdeztek (valamit)",
+      "de": "ihr fragt (etwas)"
+     },
+     "verb": "preguntar",
+     "accept": [
+      "preguntáis"
+     ],
+     "form": "pregunt{e áis}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they ask (a question)",
+      "hu": "ők kérdeznek (valamit)",
+      "de": "sie (mehrere) fragen (etwas)"
+     },
+     "verb": "preguntar",
+     "accept": [
+      "preguntan"
+     ],
+     "form": "pregunt{e an}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "pedir or preguntar?",
+    "hu": "pedir vagy preguntar?",
+    "de": "pedir oder preguntar?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "[Pido] *la cuenta*.",
+     "tr": {
+      "en": "I ask for the bill.",
+      "hu": "Kérem a számlát.",
+      "de": "Ich bitte um die Rechnung."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*la cuenta* is something you want to get: pedir.",
+      "hu": "*la cuenta* olyasmi, amit meg akarsz kapni: pedir.",
+      "de": "*la cuenta* ist etwas, das du bekommen willst: pedir."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Mis amigos [piden] *pizza*.",
+     "tr": {
+      "en": "My friends order pizza.",
+      "hu": "A barátaim pizzát rendelnek.",
+      "de": "Meine Freunde bestellen Pizza."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*pizza* is something you order: pedir.",
+      "hu": "*pizza* olyasmi, amit rendelsz: pedir.",
+      "de": "*pizza* bestellt man: pedir."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "Le [pido] *ayuda* a mi vecino.",
+     "tr": {
+      "en": "I ask my neighbor for help.",
+      "hu": "Segítséget kérek a szomszédomtól.",
+      "de": "Ich bitte meinen Nachbarn um Hilfe."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*ayuda* is something you want: pedir.",
+      "hu": "*ayuda* olyasmi, amit szeretnél kapni: pedir.",
+      "de": "*ayuda* ist etwas, das du haben willst: pedir."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "Mi hijo [pide] *permiso* para ir al parque.",
+     "tr": {
+      "en": "My son asks for permission to go to the park.",
+      "hu": "A fiam engedélyt kér, hogy elmehessen a parkba.",
+      "de": "Mein Sohn bittet um Erlaubnis, in den Park zu gehen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*permiso* is something you want: pedir.",
+      "hu": "*permiso* olyasmi, amit szeretnél kapni: pedir.",
+      "de": "*permiso* ist etwas, das du haben willst: pedir."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "[Pregunto] *dónde* está el baño.",
+     "tr": {
+      "en": "I ask where the bathroom is.",
+      "hu": "Megkérdezem, hol van a mosdó.",
+      "de": "Ich frage, wo die Toilette ist."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*dónde* starts a question: preguntar.",
+      "hu": "A *dónde* kérdést vezet be: preguntar.",
+      "de": "*dónde* leitet eine Frage ein: preguntar."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "[Preguntamos] *si* hay mesa.",
+     "tr": {
+      "en": "We ask whether there is a table.",
+      "hu": "Megkérdezzük, van-e asztal.",
+      "de": "Wir fragen, ob es einen Tisch gibt."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*si* starts a question: preguntar.",
+      "hu": "A *si* kérdést vezet be: preguntar.",
+      "de": "*si* leitet eine Frage ein: preguntar."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "[Pregunto] *cuánto* es.",
+     "tr": {
+      "en": "I ask how much it is.",
+      "hu": "Megkérdezem, mennyi.",
+      "de": "Ich frage, wie viel es kostet."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*cuánto* starts a question: preguntar.",
+      "hu": "A *cuánto* kérdést vezet be: preguntar.",
+      "de": "*cuánto* leitet eine Frage ein: preguntar."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Mi madre [pregunta] *por* ti.",
+     "tr": {
+      "en": "My mother is asking about you.",
+      "hu": "Anyám érdeklődik utánad.",
+      "de": "Meine Mutter fragt nach dir."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*por* plus a person: preguntar.",
+      "hu": "*por* + személy: preguntar.",
+      "de": "*por* plus Person: preguntar."
+     }
+    },
+    {
+     "id": "pick-8",
+     "rule": {
+      "en": "You want to get a thing, help or permission",
+      "hu": "Valamit, segítséget vagy engedélyt akarsz kapni",
+      "de": "Du willst eine Sache, Hilfe oder Erlaubnis bekommen"
+     },
+     "cat": 0,
+     "example": "Pido ayuda en la tienda."
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "You order food or drink",
+      "hu": "Ételt vagy italt rendelsz",
+      "de": "Du bestellst Essen oder ein Getränk"
+     },
+     "cat": 0,
+     "example": "Mis amigos piden pizza."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "You want to know something",
+      "hu": "Tudni akarsz valamit",
+      "de": "Du willst etwas wissen"
+     },
+     "cat": 1,
+     "example": "Pregunto qué hora es."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "You ask about a person",
+      "hu": "Valakiről érdeklődsz",
+      "de": "Du fragst nach einer Person"
+     },
+     "cat": 1,
+     "example": "Mi madre pregunta por ti."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "I ask for the bill.",
+      "hu": "Kérem a számlát.",
+      "de": "Ich bitte um die Rechnung."
+     },
+     "sentence": "___ la cuenta.",
+     "options": [
+      "Pido",
+      "Pedes",
+      "Pregunto",
+      "Pides"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pedir: the e changes to i.",
+      "hu": "pedir: az e i-re változik.",
+      "de": "pedir: das e wird zu i."
+     },
+     "wrong": [
+      {
+       "en": "The e must change to i, and that is the tú ending.",
+       "hu": "Az e-nek i-re kell változnia, és ez a tú végződése.",
+       "de": "Das e muss zu i werden, und das ist die tú-Endung."
+      },
+      {
+       "en": "Preguntar is for questions, not for things.",
+       "hu": "A preguntar kérdésekhez való, nem dolgokhoz.",
+       "de": "Preguntar ist für Fragen, nicht für Sachen."
+      },
+      {
+       "en": "That is tú, not I.",
+       "hu": "Ez tú, nem én.",
+       "de": "Das ist tú, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "I ask where the bathroom is.",
+      "hu": "Megkérdezem, hol van a mosdó.",
+      "de": "Ich frage, wo die Toilette ist."
+     },
+     "sentence": "___ dónde está el baño.",
+     "options": [
+      "Pregunto",
+      "Pido",
+      "Preguntas",
+      "Pregunta"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before dónde: preguntar.",
+      "hu": "dónde előtt: preguntar.",
+      "de": "Vor dónde: preguntar."
+     },
+     "wrong": [
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "That is tú, not I.",
+       "hu": "Ez tú, nem én.",
+       "de": "Das ist tú, nicht ich."
+      },
+      {
+       "en": "That is he or she, not I.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "We ask for the bill.",
+      "hu": "Kérjük a számlát.",
+      "de": "Wir bitten um die Rechnung."
+     },
+     "sentence": "___ la cuenta.",
+     "options": [
+      "Pedimos",
+      "Pidimos",
+      "Pedemos",
+      "Preguntamos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "With nosotros the e stays.",
+      "hu": "Nosotros-nál az e marad.",
+      "de": "Bei nosotros bleibt das e."
+     },
+     "wrong": [
+      {
+       "en": "With nosotros the e stays: pedimos.",
+       "hu": "Nosotros-nál az e marad: pedimos.",
+       "de": "Bei nosotros bleibt das e: pedimos."
+      },
+      {
+       "en": "The ending is -imos: pedimos.",
+       "hu": "A végződés -imos: pedimos.",
+       "de": "Die Endung ist -imos: pedimos."
+      },
+      {
+       "en": "Preguntar is for questions, not for things.",
+       "hu": "A preguntar kérdésekhez való, nem dolgokhoz.",
+       "de": "Preguntar ist für Fragen, nicht für Sachen."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "We ask whether there is a table.",
+      "hu": "Megkérdezzük, van-e asztal.",
+      "de": "Wir fragen, ob es einen Tisch gibt."
+     },
+     "sentence": "___ si hay mesa.",
+     "options": [
+      "Preguntamos",
+      "Pedimos",
+      "Preguntan",
+      "Preguntáis"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before si: preguntar.",
+      "hu": "si előtt: preguntar.",
+      "de": "Vor si: preguntar."
+     },
+     "wrong": [
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "That is they, not we.",
+       "hu": "Ez ők, nem mi.",
+       "de": "Das ist sie (Plural), nicht wir."
+      },
+      {
+       "en": "That is vosotros, not we.",
+       "hu": "Ez vosotros, nem mi.",
+       "de": "Das ist vosotros, nicht wir."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "My friends order pizza.",
+      "hu": "A barátaim pizzát rendelnek.",
+      "de": "Meine Freunde bestellen Pizza."
+     },
+     "sentence": "Mis amigos ___ pizza.",
+     "options": [
+      "piden",
+      "Peden",
+      "Preguntan",
+      "Pide"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pedir: the e changes to i.",
+      "hu": "pedir: az e i-re változik.",
+      "de": "pedir: das e wird zu i."
+     },
+     "wrong": [
+      {
+       "en": "The e changes to i: piden.",
+       "hu": "Az e i-re változik: piden.",
+       "de": "Das e wird zu i: piden."
+      },
+      {
+       "en": "Preguntar is for questions, not for things.",
+       "hu": "A preguntar kérdésekhez való, nem dolgokhoz.",
+       "de": "Preguntar ist für Fragen, nicht für Sachen."
+      },
+      {
+       "en": "That is he or she, not they.",
+       "hu": "Ez ő, nem ők.",
+       "de": "Das ist er oder sie, nicht sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "My mother asks whether I am coming.",
+      "hu": "Anyukám megkérdezi, hogy jövök-e.",
+      "de": "Meine Mutter fragt, ob ich komme."
+     },
+     "sentence": "Mi madre ___ si vengo.",
+     "options": [
+      "pregunta",
+      "Pide",
+      "Preguntan",
+      "Pregunto"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before si: preguntar.",
+      "hu": "si előtt: preguntar.",
+      "de": "Vor si: preguntar."
+     },
+     "wrong": [
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "That is they, not my mother.",
+       "hu": "Ez ők, nem az anyukám.",
+       "de": "Das ist sie (Plural), nicht meine Mutter."
+      },
+      {
+       "en": "That is yo, not my mother.",
+       "hu": "Ez yo (én), nem az anyukám.",
+       "de": "Das ist yo (ich), nicht meine Mutter."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "I ask my neighbor for help.",
+      "hu": "Segítséget kérek a szomszédomtól.",
+      "de": "Ich bitte meinen Nachbarn um Hilfe."
+     },
+     "sentence": "Le ___ ayuda a mi vecino.",
+     "options": [
+      "pido",
+      "Pregunto",
+      "Pedes",
+      "Pide"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Help is something you want: pedir.",
+      "hu": "A segítség olyasmi, amit szeretnél kapni: pedir.",
+      "de": "Hilfe ist etwas, das du haben willst: pedir."
+     },
+     "wrong": [
+      {
+       "en": "Preguntar is for questions, not for things.",
+       "hu": "A preguntar kérdésekhez való, nem dolgokhoz.",
+       "de": "Preguntar ist für Fragen, nicht für Sachen."
+      },
+      {
+       "en": "The e must change to i, and that is the tú ending.",
+       "hu": "Az e-nek i-re kell változnia, és ez a tú végződése.",
+       "de": "Das e muss zu i werden, und das ist die tú-Endung."
+      },
+      {
+       "en": "That is he or she, not I.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "I ask how much it is.",
+      "hu": "Megkérdezem, mennyi.",
+      "de": "Ich frage, wie viel es kostet."
+     },
+     "sentence": "___ cuánto es.",
+     "options": [
+      "Pregunto",
+      "Pido",
+      "Preguntamos",
+      "Preguntó"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before cuánto: preguntar.",
+      "hu": "cuánto előtt: preguntar.",
+      "de": "Vor cuánto: preguntar."
+     },
+     "wrong": [
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "That is we, not I.",
+       "hu": "Ez mi, nem én.",
+       "de": "Das ist wir, nicht ich."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "My son asks for permission.",
+      "hu": "A fiam engedélyt kér.",
+      "de": "Mein Sohn bittet um Erlaubnis."
+     },
+     "sentence": "Mi hijo ___ permiso.",
+     "options": [
+      "pide",
+      "Pregunta",
+      "Pido",
+      "Pede"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Permission is something you want: pedir.",
+      "hu": "Az engedély olyasmi, amit szeretnél kapni: pedir.",
+      "de": "Erlaubnis ist etwas, das du haben willst: pedir."
+     },
+     "wrong": [
+      {
+       "en": "Preguntar is for questions, not for things.",
+       "hu": "A preguntar kérdésekhez való, nem dolgokhoz.",
+       "de": "Preguntar ist für Fragen, nicht für Sachen."
+      },
+      {
+       "en": "That is yo, not my son.",
+       "hu": "Ez yo (én), nem a fiam.",
+       "de": "Das ist yo (ich), nicht mein Sohn."
+      },
+      {
+       "en": "The e changes to i: pide.",
+       "hu": "Az e i-re változik: pide.",
+       "de": "Das e wird zu i: pide."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "She asks what time it is.",
+      "hu": "Ő megkérdezi, hány óra van.",
+      "de": "Sie fragt, wie spät es ist."
+     },
+     "sentence": "___ qué hora es.",
+     "options": [
+      "Pregunta",
+      "Pide",
+      "Pregunto",
+      "Preguntan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before qué: preguntar.",
+      "hu": "qué előtt: preguntar.",
+      "de": "Vor qué: preguntar."
+     },
+     "wrong": [
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "That is yo, not she.",
+       "hu": "Ez yo (én), nem ő.",
+       "de": "Das ist yo (ich), nicht sie."
+      },
+      {
+       "en": "That is they, not she.",
+       "hu": "Ez ők, nem ő.",
+       "de": "Das ist sie (Plural), nicht sie (eine Person)."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "They ask me where I live.",
+      "hu": "Megkérdezik tőlem, hol lakom.",
+      "de": "Sie fragen mich, wo ich wohne."
+     },
+     "sentence": "Me ___ dónde vivo.",
+     "options": [
+      "preguntan",
+      "Piden",
+      "Pregunta",
+      "Preguntamos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before dónde: preguntar.",
+      "hu": "dónde előtt: preguntar.",
+      "de": "Vor dónde: preguntar."
+     },
+     "wrong": [
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "That is he or she, not they.",
+       "hu": "Ez ő, nem ők.",
+       "de": "Das ist er oder sie, nicht sie (Plural)."
+      },
+      {
+       "en": "That is we, not they.",
+       "hu": "Ez mi, nem ők.",
+       "de": "Das ist wir, nicht sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "I want to ask a question.",
+      "hu": "Szeretnék feltenni egy kérdést.",
+      "de": "Ich möchte eine Frage stellen."
+     },
+     "sentence": "Quiero ___ una pregunta.",
+     "options": [
+      "hacer",
+      "Preguntar",
+      "Pedir",
+      "Dar"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "With the noun pregunta use hacer.",
+      "hu": "A pregunta főnévvel a hacer igét használd.",
+      "de": "Mit dem Nomen pregunta benutzt man hacer."
+     },
+     "wrong": [
+      {
+       "en": "With the noun pregunta use hacer.",
+       "hu": "A pregunta főnévvel a hacer igét használd.",
+       "de": "Mit dem Nomen pregunta benutzt man hacer."
+      },
+      {
+       "en": "Pedir is for getting a thing.",
+       "hu": "A pedir arra való, hogy valamit megkapj.",
+       "de": "Pedir benutzt man, um etwas zu bekommen."
+      },
+      {
+       "en": "Dar does not go with pregunta.",
+       "hu": "A dar nem illik a pregunta mellé.",
+       "de": "Dar passt nicht zu pregunta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Pido la cuenta, por favor.",
+     "target": "Pido",
+     "tr": {
+      "en": "I would like the bill, please.",
+      "hu": "Kérném a számlát, legyen szíves.",
+      "de": "Die Rechnung, bitte."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       }
+      },
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       },
+       "wrong": {
+        "en": "Preguntar would ask a question (for example: how much is the bill?), but here I ask for the bill, I am not asking anything.",
+        "hu": "A preguntar kérdést tenne fel (például: mennyi a számla?), de itt a számlát kérem, nem kérdezek semmit.",
+        "de": "Preguntar würde eine Frage stellen (zum Beispiel: Wie viel ist die Rechnung?), aber hier bitte ich um die Rechnung, ich frage nichts."
+       }
+      },
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       },
+       "wrong": {
+        "en": "Preguntar por would be asking about someone; there is no person to ask about in this sentence, I am asking for the bill.",
+        "hu": "A preguntar por valaki után való érdeklődés lenne; ebben a mondatban nincs személy, akiről érdeklődnék, a számlát kérem.",
+        "de": "Preguntar por würde heißen, sich nach jemandem zu erkundigen; im Satz gibt es keine Person, nach der ich frage, ich bitte um die Rechnung."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Le pregunto dónde vive.",
+     "target": "pregunto",
+     "tr": {
+      "en": "I ask him where he lives.",
+      "hu": "Megkérdezem tőle, hol lakik.",
+      "de": "Ich frage ihn, wo er wohnt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       },
+       "wrong": {
+        "en": "Pedir would ask him for a thing (for example money); here I want to know his address, that is, I ask for information.",
+        "hu": "A pedir egy dolgot kérne tőle (például pénzt); itt a címét akarom tudni, vagyis információt kérdezek.",
+        "de": "Pedir würde ihn um eine Sache bitten (zum Beispiel Geld); hier will ich seine Adresse wissen, also frage ich nach einer Information."
+       }
+      },
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       }
+      },
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       },
+       "wrong": {
+        "en": "Preguntar por would ask about someone; here the content of the question is dónde vive, not a person's name after por.",
+        "hu": "A preguntar por valaki után érdeklődne; itt a kérdés tartalma a dónde vive, nem egy személy neve a por után.",
+        "de": "Preguntar por würde heißen, sich nach jemandem zu erkundigen; hier ist der Inhalt der Frage dónde vive, nicht der Name einer Person nach por."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Mi madre pregunta por ti.",
+     "target": "pregunta por",
+     "tr": {
+      "en": "My mother is asking about you.",
+      "hu": "Anyám érdeklődik utánad.",
+      "de": "Meine Mutter fragt nach dir."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       },
+       "wrong": {
+        "en": "Pedir would ask for something (for example the bill); here she asks after a person, she does not ask for anything.",
+        "hu": "A pedir valamit kérne (például a számlát); itt egy személy után érdeklődik, nem kér semmit.",
+        "de": "Pedir würde um etwas bitten (zum Beispiel um die Rechnung); hier erkundigt sie sich nach einer Person, sie bittet um nichts."
+       }
+      },
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       },
+       "wrong": {
+        "en": "Plain preguntar would want a question word or si (preguntar dónde, preguntar si); here a person follows por.",
+        "hu": "A sima preguntar kérdőszót vagy si-t kívánna (preguntar dónde, preguntar si); itt a por után személy áll.",
+        "de": "Preguntar allein verlangt ein Fragewort oder si (preguntar dónde, preguntar si); hier folgt nach por eine Person."
+       }
+      },
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Le pido ayuda a mi vecino.",
+     "target": "pido",
+     "tr": {
+      "en": "I ask my neighbor for help.",
+      "hu": "Segítséget kérek a szomszédomtól.",
+      "de": "Ich bitte meinen Nachbarn um Hilfe."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       },
+       "wrong": {
+        "en": "Preguntar por would ask about the neighbor; but here I ask him for something, I am not asking about him.",
+        "hu": "A preguntar por a szomszéd után érdeklődne; itt tőle kérek valamit, nem róla kérdezek.",
+        "de": "Preguntar por würde heißen, sich nach dem Nachbarn zu erkundigen; hier bitte ich ihn aber um etwas, ich frage nicht nach ihm."
+       }
+      },
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       },
+       "wrong": {
+        "en": "Preguntar would ask a question; here help is the thing I ask for, not a question.",
+        "hu": "A preguntar kérdést tenne fel; itt a segítség az, amit kérek, nem kérdés.",
+        "de": "Preguntar würde eine Frage stellen; hier ist die Hilfe das, worum ich bitte, keine Frage."
+       }
+      },
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-4",
+     "sentence": "Mis hijos preguntan si hay pizza.",
+     "target": "preguntan",
+     "tr": {
+      "en": "My children ask whether there is pizza.",
+      "hu": "A gyerekeim megkérdezik, van-e pizza.",
+      "de": "Meine Kinder fragen, ob es Pizza gibt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       },
+       "wrong": {
+        "en": "Pedir would ask for pizza (piden pizza); here si hay pizza is a question waiting for an answer.",
+        "hu": "A pedir pizzát kérne (piden pizza); itt a si hay pizza választ váró kérdés.",
+        "de": "Pedir würde um Pizza bitten (piden pizza); hier ist si hay pizza eine Frage, die eine Antwort erwartet."
+       }
+      },
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       },
+       "wrong": {
+        "en": "After preguntar por would come the name of a person or thing; here a question with si follows, not a name after por.",
+        "hu": "A preguntar por után személy vagy dolog neve állna; itt si-s kérdés követi, nem név a por után.",
+        "de": "Nach preguntar por würde der Name einer Person oder Sache stehen; hier folgt eine Frage mit si, kein Name nach por."
+       }
+      },
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-5",
+     "sentence": "En la oficina pregunto por el jefe.",
+     "target": "pregunto por",
+     "tr": {
+      "en": "At the office I ask for the boss.",
+      "hu": "Az irodában a főnököt keresem.",
+      "de": "Im Büro frage ich nach dem Chef."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       }
+      },
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       },
+       "wrong": {
+        "en": "Pedir would ask the boss for something; here the boss comes after por, I am looking for him, I am not asking him for anything.",
+        "hu": "A pedir a főnöktől kérne valamit; itt a főnök a por után áll, őt keresem, nem kérek tőle semmit.",
+        "de": "Pedir würde den Chef um etwas bitten; hier steht der Chef nach por, ich suche ihn, ich bitte ihn um nichts."
+       }
+      },
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       },
+       "wrong": {
+        "en": "A person follows por, not a question word or si, so this is not plain preguntar.",
+        "hu": "A por után személy áll, nem kérdőszó vagy si, ezért ez nem sima preguntar.",
+        "de": "Nach por steht eine Person, kein Fragewort und kein si, also ist es nicht das einfache preguntar."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-6",
+     "sentence": "Mi hijo pide permiso para ir al cine.",
+     "target": "pide",
+     "tr": {
+      "en": "My son asks for permission to go to the cinema.",
+      "hu": "A fiam engedélyt kér, hogy moziba mehessen.",
+      "de": "Mein Sohn bittet um Erlaubnis, ins Kino zu gehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "asking someone for information or clarification",
+        "hu": "információt vagy tisztázást kérni valakitől",
+        "de": "jemanden um eine Auskunft oder Klärung bitten"
+       },
+       "wrong": {
+        "en": "Preguntar would ask a question (pregunta si puede ir); but permission is asked for, not asked.",
+        "hu": "A preguntar kérdést tenne fel (pregunta si puede ir); az engedélyt viszont kérni kell, nem kérdezni.",
+        "de": "Preguntar würde eine Frage stellen (pregunta si puede ir); die Erlaubnis erbittet man aber, man fragt sie nicht."
+       }
+      },
+      {
+       "text": {
+        "en": "requesting something, a request",
+        "hu": "valamit kérni, kérés",
+        "de": "etwas verlangen, eine Bitte"
+       }
+      },
+      {
+       "text": {
+        "en": "showing interest in someone or something, asking how they are",
+        "hu": "érdeklődést mutatni valaki vagy valami iránt, rákérdezni a hogylétére",
+        "de": "Interesse an jemandem oder etwas zeigen, sich nach ihm erkundigen"
+       },
+       "wrong": {
+        "en": "Preguntar por would ask about someone; here he asks about nobody, he asks for permission.",
+        "hu": "A preguntar por valaki után érdeklődne; itt senki után nem érdeklődik, engedélyt kér.",
+        "de": "Preguntar por würde heißen, sich nach jemandem zu erkundigen; hier fragt er nach niemandem, er bittet um Erlaubnis."
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I ask for the bill",
+      "hu": "Kérem a számlát",
+      "de": "Ich bitte um die Rechnung"
+     },
+     "accept": [
+      [
+       "pido",
+       "la",
+       "cuenta"
+      ]
+     ],
+     "extra": [
+      "pidas",
+      "pregunto",
+      "pides"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "We ask for the bill",
+      "hu": "Kérjük a számlát",
+      "de": "Wir bitten um die Rechnung"
+     },
+     "accept": [
+      [
+       "pedimos",
+       "la",
+       "cuenta"
+      ]
+     ],
+     "extra": [
+      "pidimos",
+      "preguntamos",
+      "pedemos"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "I ask where it is",
+      "hu": "Megkérdezem, hol van",
+      "de": "Ich frage, wo es ist"
+     },
+     "accept": [
+      [
+       "pregunto",
+       "dónde",
+       "está"
+      ]
+     ],
+     "extra": [
+      "pido",
+      "preguntas",
+      "pide"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "We ask how much it is",
+      "hu": "Megkérdezzük, mennyi",
+      "de": "Wir fragen, wie viel es kostet"
+     },
+     "accept": [
+      [
+       "preguntamos",
+       "cuánto",
+       "es"
+      ]
+     ],
+     "extra": [
+      "pedimos",
+      "preguntan",
+      "pregunto"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "My friends order pizza",
+      "hu": "A barátaim pizzát rendelnek",
+      "de": "Meine Freunde bestellen Pizza"
+     },
+     "accept": [
+      [
+       "mis",
+       "amigos",
+       "piden",
+       "pizza"
+      ],
+      [
+       "piden",
+       "pizza",
+       "mis",
+       "amigos"
+      ]
+     ],
+     "extra": [
+      "pedimos",
+      "pide",
+      "pedir"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "She asks if I am coming",
+      "hu": "Ő megkérdezi, hogy jövök-e",
+      "de": "Sie fragt, ob ich komme"
+     },
+     "accept": [
+      [
+       "pregunta",
+       "si",
+       "vengo"
+      ]
+     ],
+     "extra": [
+      "pide",
+      "pido",
+      "preguntas"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "My son asks for permission",
+      "hu": "A fiam engedélyt kér",
+      "de": "Mein Sohn bittet um Erlaubnis"
+     },
+     "accept": [
+      [
+       "mi",
+       "hijo",
+       "pide",
+       "permiso"
+      ],
+      [
+       "pide",
+       "permiso",
+       "mi",
+       "hijo"
+      ]
+     ],
+     "extra": [
+      "pregunta",
+      "pido",
+      "preguntan"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I ask him for help",
+      "hu": "Segítséget kérek tőle",
+      "de": "Ich bitte ihn um Hilfe"
+     },
+     "accept": [
+      [
+       "le",
+       "pido",
+       "ayuda"
+      ]
+     ],
+     "extra": [
+      "pregunto",
+      "pides",
+      "pidas"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "I want to ask a question",
+      "hu": "Fel akarok tenni egy kérdést",
+      "de": "Ich will eine Frage stellen"
+     },
+     "accept": [
+      [
+       "quiero",
+       "hacer",
+       "una",
+       "pregunta"
+      ]
+     ],
+     "extra": [
+      "pedir",
+      "dar",
+      "hacemos"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "They order coffee",
+      "hu": "Kávét rendelnek",
+      "de": "Sie bestellen Kaffee"
+     },
+     "accept": [
+      [
+       "piden",
+       "café"
+      ]
+     ],
+     "extra": [
+      "pide",
+      "pedimos",
+      "pregunta"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "He asks what time it is",
+      "hu": "Ő megkérdezi, hány óra van",
+      "de": "Er fragt, wie spät es ist"
+     },
+     "accept": [
+      [
+       "pregunta",
+       "qué",
+       "hora",
+       "es"
+      ]
+     ],
+     "extra": [
+      "pide",
+      "preguntan",
+      "pido"
+     ]
+    },
+    {
+     "id": "order-11",
+     "tr": {
+      "en": "We ask for help",
+      "hu": "Segítséget kérünk",
+      "de": "Wir bitten um Hilfe"
+     },
+     "accept": [
+      [
+       "pedimos",
+       "ayuda"
+      ]
+     ],
+     "extra": [
+      "pidimos",
+      "preguntamos",
+      "pedemos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I ask for the bill.",
+      "hu": "Kérem a számlát.",
+      "de": "Ich bitte um die Rechnung."
+     },
+     "model": "*Pido* la cuenta.",
+     "accept": [
+      "Pido la cuenta.",
+      "pido la cuenta",
+      "yo pido la cuenta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pedir: the e changes to i.",
+      "hu": "pedir: az e i-re változik.",
+      "de": "pedir: das e wird zu i."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We ask for the bill.",
+      "hu": "Kérjük a számlát.",
+      "de": "Wir bitten um die Rechnung."
+     },
+     "model": "*Pedimos* la cuenta.",
+     "accept": [
+      "Pedimos la cuenta.",
+      "pedimos la cuenta",
+      "nosotros/nosotras pedimos la cuenta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "With nosotros the e stays.",
+      "hu": "Nosotros-nál az e marad.",
+      "de": "Bei nosotros bleibt das e."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I ask where the bathroom is.",
+      "hu": "Megkérdezem, hol van a mosdó.",
+      "de": "Ich frage, wo die Toilette ist."
+     },
+     "model": "*Pregunto* dónde está el baño.",
+     "accept": [
+      "Pregunto dónde está el baño.",
+      "pregunto dónde está el baño",
+      "pregunto dónde está el aseo",
+      "pregunto dónde está el servicio",
+      "yo pregunto dónde está el baño",
+      "yo pregunto dónde está el aseo",
+      "yo pregunto dónde está el servicio"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before dónde: preguntar.",
+      "hu": "dónde előtt: preguntar.",
+      "de": "Vor dónde: preguntar."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We ask whether there is a table.",
+      "hu": "Megkérdezzük, van-e asztal.",
+      "de": "Wir fragen, ob es einen Tisch gibt."
+     },
+     "model": "*Preguntamos* si hay mesa.",
+     "accept": [
+      "Preguntamos si hay mesa.",
+      "preguntamos si hay mesa",
+      "preguntamos si hay una mesa",
+      "nosotros/nosotras preguntamos si hay mesa",
+      "nosotros/nosotras preguntamos si hay una mesa"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before si: preguntar.",
+      "hu": "si előtt: preguntar.",
+      "de": "Vor si: preguntar."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My friends order pizza.",
+      "hu": "A barátaim pizzát rendelnek.",
+      "de": "Meine Freunde bestellen Pizza."
+     },
+     "model": "Mis amigos *piden* pizza.",
+     "accept": [
+      "Mis amigos piden pizza.",
+      "mis amigos piden pizza",
+      "mis amigos piden una pizza",
+      "piden pizza mis amigos",
+      "piden una pizza mis amigos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pedir: the e changes to i.",
+      "hu": "pedir: az e i-re változik.",
+      "de": "pedir: das e wird zu i."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I ask my neighbor for help.",
+      "hu": "Segítséget kérek a szomszédomtól.",
+      "de": "Ich bitte meinen Nachbarn um Hilfe."
+     },
+     "model": "Le *pido* ayuda a mi vecino.",
+     "accept": [
+      "Le pido ayuda a mi vecino.",
+      "le pido ayuda a mi vecino",
+      "le pido ayuda a mi vecina",
+      "yo le pido ayuda a mi vecino",
+      "yo le pido ayuda a mi vecina",
+      "pido ayuda a mi vecino",
+      "pido ayuda a mi vecina",
+      "yo pido ayuda a mi vecino",
+      "yo pido ayuda a mi vecina"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Help is something you want: pedir.",
+      "hu": "A segítség olyasmi, amit szeretnél kapni: pedir.",
+      "de": "Hilfe ist etwas, das du haben willst: pedir."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I ask how much it is.",
+      "hu": "Megkérdezem, mennyi.",
+      "de": "Ich frage, wie viel es kostet."
+     },
+     "model": "*Pregunto* cuánto es.",
+     "accept": [
+      "Pregunto cuánto es.",
+      "pregunto cuánto es",
+      "pregunto cuánto cuesta",
+      "yo pregunto cuánto es",
+      "yo pregunto cuánto cuesta"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before cuánto: preguntar.",
+      "hu": "cuánto előtt: preguntar.",
+      "de": "Vor cuánto: preguntar."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I want to ask a question.",
+      "hu": "Szeretnék feltenni egy kérdést.",
+      "de": "Ich möchte eine Frage stellen."
+     },
+     "model": "Quiero *hacer* una pregunta.",
+     "accept": [
+      "Quiero hacer una pregunta.",
+      "quiero hacer una pregunta",
+      "yo quiero hacer una pregunta"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "With the noun pregunta use hacer.",
+      "hu": "A pregunta főnévvel a hacer igét használd.",
+      "de": "Mit dem Nomen pregunta benutzt man hacer."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My son asks for permission.",
+      "hu": "A fiam engedélyt kér.",
+      "de": "Mein Sohn bittet um Erlaubnis."
+     },
+     "model": "Mi hijo *pide* permiso.",
+     "accept": [
+      "Mi hijo pide permiso.",
+      "mi hijo pide permiso",
+      "pide permiso mi hijo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Permission is something you want: pedir.",
+      "hu": "Az engedély olyasmi, amit szeretnél kapni: pedir.",
+      "de": "Erlaubnis ist etwas, das du haben willst: pedir."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She asks what time it is.",
+      "hu": "Ő megkérdezi, hány óra van.",
+      "de": "Sie fragt, wie spät es ist."
+     },
+     "model": "*Pregunta* qué hora es.",
+     "accept": [
+      "Pregunta qué hora es.",
+      "pregunta qué hora es",
+      "ella pregunta qué hora es"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before qué: preguntar.",
+      "hu": "qué előtt: preguntar.",
+      "de": "Vor qué: preguntar."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They ask for two coffees.",
+      "hu": "Két kávét kérnek.",
+      "de": "Sie bestellen zwei Kaffee."
+     },
+     "model": "*Piden* dos cafés.",
+     "accept": [
+      "Piden dos cafés.",
+      "piden dos cafés",
+      "ellos/ellas piden dos cafés"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pedir: the e changes to i.",
+      "hu": "pedir: az e i-re változik.",
+      "de": "pedir: das e wird zu i."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We ask where it is.",
+      "hu": "Megkérdezzük, hol van.",
+      "de": "Wir fragen, wo es ist."
+     },
+     "model": "*Preguntamos* dónde está.",
+     "accept": [
+      "Preguntamos dónde está.",
+      "preguntamos dónde está",
+      "nosotros/nosotras preguntamos dónde está"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before dónde: preguntar.",
+      "hu": "dónde előtt: preguntar.",
+      "de": "Vor dónde: preguntar."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "fromEs",
+     "sentence": "*Pedimos* ayuda.",
+     "model": {
+      "en": "We ask for help.",
+      "hu": "Segítséget kérünk.",
+      "de": "Wir bitten um Hilfe."
+     },
+     "accept": {
+      "en": [
+       "We ask for help.",
+       "we ask for help",
+       "we are asking for help"
+      ],
+      "hu": [
+       "Segítséget kérünk",
+       "Kérünk segítséget"
+      ],
+      "de": [
+       "Wir bitten um Hilfe",
+       "Wir erbitten Hilfe"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Help is something you want: pedir.",
+      "hu": "A segítség olyasmi, amit szeretnél kapni: pedir.",
+      "de": "Hilfe ist etwas, das du haben willst: pedir."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Pido* un café.",
+     "model": {
+      "en": "I order a coffee.",
+      "hu": "Rendelek egy kávét.",
+      "de": "Ich bestelle einen Kaffee."
+     },
+     "accept": {
+      "en": [
+       "I order a coffee.",
+       "i order a coffee",
+       "i am ordering a coffee",
+       "i ask for a coffee"
+      ],
+      "hu": [
+       "Rendelek egy kávét",
+       "Egy kávét rendelek",
+       "Kérek egy kávét"
+      ],
+      "de": [
+       "Ich bestelle einen Kaffee",
+       "Ich bestelle mir einen Kaffee",
+       "Ich bitte um einen Kaffee"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "A drink you order: pedir.",
+      "hu": "Italt rendelsz: pedir.",
+      "de": "Ein Getränk bestellt man: pedir."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Mi madre *pregunta* por ti.",
+     "model": {
+      "en": "My mother is asking about you.",
+      "hu": "Anyukám érdeklődik utánad.",
+      "de": "Meine Mutter fragt nach dir."
+     },
+     "accept": {
+      "en": [
+       "My mother is asking about you.",
+       "my mother is asking about you",
+       "my mother is asking after you",
+       "my mother asks about you",
+       "my mother asks after you",
+       "my mom is asking about you",
+       "my mom is asking after you",
+       "my mom asks about you",
+       "my mom asks after you",
+       "my mother is asking for you",
+       "my mother asks for you",
+       "my mom is asking for you",
+       "my mom asks for you"
+      ],
+      "hu": [
+       "Anyukám érdeklődik utánad",
+       "Anyukám rólad kérdezősködik",
+       "Anyám érdeklődik utánad"
+      ],
+      "de": [
+       "Meine Mutter fragt nach dir",
+       "Meine Mutter erkundigt sich nach dir"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "por plus a person: preguntar.",
+      "hu": "por + személy: preguntar.",
+      "de": "por plus Person: preguntar."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "*Pregunto* si viene Ana.",
+     "model": {
+      "en": "I ask whether Ana is coming.",
+      "hu": "Megkérdezem, hogy jön-e Ana.",
+      "de": "Ich frage, ob Ana kommt."
+     },
+     "accept": {
+      "en": [
+       "I ask whether Ana is coming.",
+       "i ask whether ana is coming",
+       "i ask if ana is coming",
+       "i am asking whether ana is coming",
+       "i am asking if ana is coming"
+      ],
+      "hu": [
+       "Megkérdezem, hogy jön-e Ana",
+       "Megkérdezem, jön-e Ana",
+       "Rákérdezek, hogy jön-e Ana"
+      ],
+      "de": [
+       "Ich frage, ob Ana kommt",
+       "Ich frage nach, ob Ana kommt"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "Before si: preguntar.",
+      "hu": "si előtt: preguntar.",
+      "de": "Vor si: preguntar."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Mis hijos *piden* perdón.",
+     "model": {
+      "en": "My kids ask for forgiveness.",
+      "hu": "A gyerekeim bocsánatot kérnek.",
+      "de": "Meine Kinder bitten um Verzeihung."
+     },
+     "accept": {
+      "en": [
+       "My kids ask for forgiveness.",
+       "my kids ask for forgiveness",
+       "my children ask for forgiveness",
+       "my kids apologize",
+       "my kids apologise",
+       "my children apologize",
+       "my children apologise"
+      ],
+      "hu": [
+       "A gyerekeim bocsánatot kérnek",
+       "Bocsánatot kérnek a gyerekeim",
+       "A fiaim bocsánatot kérnek"
+      ],
+      "de": [
+       "Meine Kinder bitten um Verzeihung",
+       "Meine Kinder bitten um Entschuldigung"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Forgiveness is something you want: pedir.",
+      "hu": "A bocsánat olyasmi, amit szeretnél kapni: pedir.",
+      "de": "Verzeihung ist etwas, das du haben willst: pedir."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Ella pide ayuda.",
+     "tr": {
+      "en": "She asks for help.",
+      "hu": "Ő segítséget kér.",
+      "de": "Sie bittet um Hilfe."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Pedimos* ayuda.",
+     "accept": [
+      "Pedimos ayuda.",
+      "pedimos ayuda",
+      "nosotros/nosotras pedimos ayuda"
+     ],
+     "why": {
+      "en": "pide → pedimos (the i goes back to e)",
+      "hu": "pide → pedimos (az i visszaváltozik e-re)",
+      "de": "pide → pedimos (das i wird wieder zu e)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Ella pregunta si hay mesa.",
+     "tr": {
+      "en": "She asks whether there is a table.",
+      "hu": "Ő megkérdezi, van-e asztal.",
+      "de": "Sie fragt, ob es einen Tisch gibt."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Pregunto* si hay mesa.",
+     "accept": [
+      "Pregunto si hay mesa.",
+      "pregunto si hay mesa",
+      "yo pregunto si hay mesa"
+     ],
+     "why": {
+      "en": "pregunta → pregunto (regular)",
+      "hu": "pregunta → pregunto (szabályos)",
+      "de": "pregunta → pregunto (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Ellos piden pizza.",
+     "tr": {
+      "en": "They order pizza.",
+      "hu": "Pizzát rendelnek.",
+      "de": "Sie bestellen Pizza."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Pido* pizza.",
+     "accept": [
+      "Pido pizza.",
+      "pido pizza",
+      "yo pido pizza",
+      "pido una pizza",
+      "yo pido una pizza"
+     ],
+     "why": {
+      "en": "piden → pido (the i stays, the ending is -o)",
+      "hu": "piden → pido (az i marad, a végződés -o)",
+      "de": "piden → pido (das i bleibt, die Endung ist -o)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Él pregunta cuánto es.",
+     "tr": {
+      "en": "He asks how much it is.",
+      "hu": "Ő megkérdezi, mennyi.",
+      "de": "Er fragt, wie viel es kostet."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Preguntamos* cuánto es.",
+     "accept": [
+      "Preguntamos cuánto es.",
+      "preguntamos cuánto es",
+      "nosotros/nosotras preguntamos cuánto es"
+     ],
+     "why": {
+      "en": "pregunta → preguntamos (regular)",
+      "hu": "pregunta → preguntamos (szabályos)",
+      "de": "pregunta → preguntamos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Ustedes piden permiso.",
+     "tr": {
+      "en": "You all ask for permission.",
+      "hu": "Ti engedélyt kértek.",
+      "de": "Ihr bittet um Erlaubnis."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Pedimos* permiso.",
+     "accept": [
+      "Pedimos permiso.",
+      "pedimos permiso",
+      "nosotros/nosotras pedimos permiso"
+     ],
+     "why": {
+      "en": "piden → pedimos (the i goes back to e)",
+      "hu": "piden → pedimos (az i visszaváltozik e-re)",
+      "de": "piden → pedimos (das i wird wieder zu e)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Ellos preguntan dónde está.",
+     "tr": {
+      "en": "They ask where it is.",
+      "hu": "Megkérdezik, hol van.",
+      "de": "Sie fragen, wo es ist."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Preguntamos* dónde está.",
+     "accept": [
+      "Preguntamos dónde está.",
+      "preguntamos dónde está",
+      "nosotros/nosotras preguntamos dónde está"
+     ],
+     "why": {
+      "en": "preguntan → preguntamos (regular)",
+      "hu": "preguntan → preguntamos (szabályos)",
+      "de": "preguntan → preguntamos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Él pide perdón.",
+     "tr": {
+      "en": "He asks for forgiveness.",
+      "hu": "Ő bocsánatot kér.",
+      "de": "Er bittet um Verzeihung."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Pido* perdón.",
+     "accept": [
+      "Pido perdón.",
+      "pido perdón",
+      "yo pido perdón"
+     ],
+     "why": {
+      "en": "pide → pido (the i stays, the ending is -o)",
+      "hu": "pide → pido (az i marad, a végződés -o)",
+      "de": "pide → pido (das i bleibt, die Endung ist -o)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Ella pide la cuenta.",
+     "tr": {
+      "en": "She asks for the bill.",
+      "hu": "Ő kéri a számlát.",
+      "de": "Sie bittet um die Rechnung."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Pido* la cuenta.",
+     "accept": [
+      "Pido la cuenta.",
+      "pido la cuenta",
+      "yo pido la cuenta"
+     ],
+     "why": {
+      "en": "pide → pido (the i stays, the ending is -o)",
+      "hu": "pide → pido (az i marad, a végződés -o)",
+      "de": "pide → pido (das i bleibt, die Endung ist -o)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Ellas piden dos cafés.",
+     "tr": {
+      "en": "They order two coffees.",
+      "hu": "Két kávét rendelnek.",
+      "de": "Sie bestellen zwei Kaffee."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Pedimos* dos cafés.",
+     "accept": [
+      "Pedimos dos cafés.",
+      "pedimos dos cafés",
+      "nosotros/nosotras pedimos dos cafés"
+     ],
+     "why": {
+      "en": "piden → pedimos (the i goes back to e)",
+      "hu": "piden → pedimos (az i visszaváltozik e-re)",
+      "de": "piden → pedimos (das i wird wieder zu e)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Él pregunta por ti.",
+     "tr": {
+      "en": "He asks about you.",
+      "hu": "Ő érdeklődik utánad.",
+      "de": "Er fragt nach dir."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Pregunto* por ti.",
+     "accept": [
+      "Pregunto por ti.",
+      "pregunto por ti",
+      "yo pregunto por ti"
+     ],
+     "why": {
+      "en": "pregunta → pregunto (regular)",
+      "hu": "pregunta → pregunto (szabályos)",
+      "de": "pregunta → pregunto (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Ustedes preguntan si viene Ana.",
+     "tr": {
+      "en": "You all ask whether Ana is coming.",
+      "hu": "Ti megkérdezitek, hogy jön-e Ana.",
+      "de": "Ihr fragt, ob Ana kommt."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Pregunto* si viene Ana.",
+     "accept": [
+      "Pregunto si viene Ana.",
+      "pregunto si viene Ana",
+      "yo pregunto si viene Ana"
+     ],
+     "why": {
+      "en": "preguntan → pregunto (regular)",
+      "hu": "preguntan → pregunto (szabályos)",
+      "de": "preguntan → pregunto (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Ella pide una pizza.",
+     "tr": {
+      "en": "She orders a pizza.",
+      "hu": "Ő rendel egy pizzát.",
+      "de": "Sie bestellt eine Pizza."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Pedimos* una pizza.",
+     "accept": [
+      "Pedimos una pizza.",
+      "pedimos una pizza",
+      "nosotros/nosotras pedimos una pizza"
+     ],
+     "why": {
+      "en": "pide → pedimos (the i goes back to e)",
+      "hu": "pide → pedimos (az i visszaváltozik e-re)",
+      "de": "pide → pedimos (das i wird wieder zu e)"
+     }
+    }
+   ]
+  }
+ ]
+}

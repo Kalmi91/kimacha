@@ -15,7 +15,7 @@ export function SectionTitle({ children }: { children: ReactNode }) {
   return <Text style={[styles.h2, { color: g.text }]}>{children}</Text>;
 }
 
-function Card({ children, stripe }: { children: ReactNode; stripe?: string }) {
+export function Card({ children, stripe }: { children: ReactNode; stripe?: string }) {
   const { g, colors } = usePracticeColors();
   return (
     <View style={[styles.card, { backgroundColor: g.paper, borderColor: colors.border }, stripe ? { borderLeftColor: stripe, borderLeftWidth: 5 } : null]}>
@@ -24,7 +24,7 @@ function Card({ children, stripe }: { children: ReactNode; stripe?: string }) {
   );
 }
 
-function Chips({ labels, sel, onSel, color, onColor, id }: { labels: string[]; sel: number; onSel: (i: number) => void; color: string; onColor: string; id: string }) {
+export function Chips({ labels, sel, onSel, color, onColor, id }: { labels: string[]; sel: number; onSel: (i: number) => void; color: string; onColor: string; id: string }) {
   const { g, colors } = usePracticeColors();
   return (
     <View style={styles.chips}>

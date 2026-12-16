@@ -1,0 +1,3665 @@
+{
+ "format": 2,
+ "topic": "imperativo-afirmativo",
+ "title": {
+  "en": "Imperative: affirmative",
+  "hu": "Felszólító mód: állító",
+  "de": "Imperativ: bejaht"
+ },
+ "sub": {
+  "en": "habla = speak!",
+  "hu": "habla = beszélj!",
+  "de": "habla = sprich!"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "tú",
+    "hu": "tú",
+    "de": "tú"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "usted",
+    "hu": "usted",
+    "de": "usted"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "ustedes",
+    "hu": "ustedes",
+    "de": "ustedes"
+   },
+   "color": "c"
+  }
+ ],
+ "ask": {
+  "en": "Who is the underlined command for?",
+  "hu": "Kinek szól az aláhúzott felszólítás?",
+  "de": "Für wen ist der unterstrichene Imperativ?"
+ },
+ "askRule": {
+  "en": "Which command form do you use for this?",
+  "hu": "Melyik felszólító alakot használod ehhez?",
+  "de": "Welche Imperativform nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "tú: a friend",
+    "hu": "tú: egy barát",
+    "de": "tú: ein Freund"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Same as the él/ella present: habl{e a}, com{e e}, escrib{e e}",
+     "hu": "Ugyanaz, mint az él/ella jelen idő: habl{e a}, com{e e}, escrib{e e}",
+     "de": "Wie das Präsens von él/ella: habl{e a}, com{e e}, escrib{e e}"
+    },
+    {
+     "en": "Eight short ones to learn: {s di, haz, ve, pon, sal, sé, ten, ven}",
+     "hu": "Nyolc rövid alakot kell megtanulni: {s di, haz, ve, pon, sal, sé, ten, ven}",
+     "de": "Acht kurze Formen musst du lernen: {s di, haz, ve, pon, sal, sé, ten, ven}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "usted, ustedes: formal, or a group",
+    "hu": "usted, ustedes: udvarias forma, vagy egy csoport",
+    "de": "usted, ustedes: formell, oder eine Gruppe"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "The vowel flips. -ar: habl{e e}, habl{e en}; -er/-ir: com{e a}, com{e an}",
+     "hu": "A magánhangzó felcserélődik. -ar: habl{e e}, habl{e en}; -er/-ir: com{e a}, com{e an}",
+     "de": "Der Vokal wechselt. -ar: habl{e e}, habl{e en}; -er/-ir: com{e a}, com{e an}"
+    },
+    {
+     "en": "Irregular: di{s g}{e a}, ha{s g}{e a}, {s vay}{e a}, pon{s g}{e a}, sal{s g}{e a}, {s se}{e a}, ten{s g}{e a}, ven{s g}{e a}",
+     "hu": "Rendhagyó: di{s g}{e a}, ha{s g}{e a}, {s vay}{e a}, pon{s g}{e a}, sal{s g}{e a}, {s se}{e a}, ten{s g}{e a}, ven{s g}{e a}",
+     "de": "Unregelmäßig: di{s g}{e a}, ha{s g}{e a}, {s vay}{e a}, pon{s g}{e a}, sal{s g}{e a}, {s se}{e a}, ten{s g}{e a}, ven{s g}{e a}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Let's, and pronouns",
+    "hu": "Tegyük, és a névmások",
+    "de": "Lass uns, und die Pronomen"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "nosotros: habl{e emos}, com{e amos}, but ir is {e vamos}",
+     "hu": "nosotros: habl{e emos}, com{e amos}, de az ir alakja {e vamos}",
+     "de": "nosotros: habl{e emos}, com{e amos}, aber ir heißt {e vamos}"
+    },
+    {
+     "en": "Pronouns stick to the end: di{e me}, siénta{e te}",
+     "hu": "A névmások a végére tapadnak: di{e me}, siénta{e te}",
+     "de": "Die Pronomen hängen sich hinten an: di{e me}, siénta{e te}"
+    },
+    {
+     "en": "A group of friends: habla{e d} {:es}, habl{e en} {:la}",
+     "hu": "Barátok csoportja: habla{e d} {:es}, habl{e en} {:la}",
+     "de": "Eine Gruppe von Freunden: habla{e d} {:es}, habl{e en} {:la}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "To a friend (tú)",
+    "hu": "Barátnak (tú)",
+    "de": "Zu einem Freund (tú)"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "por favor",
+     "gloss": {
+      "en": "please",
+      "hu": "kérlek, kérem",
+      "de": "bitte"
+     },
+     "example": "{e Pon} la mesa, por favor.",
+     "tr": {
+      "en": "Set the table, please.",
+      "hu": "Teríts meg, kérlek.",
+      "de": "Deck den Tisch, bitte."
+     }
+    },
+    {
+     "word": "ahora",
+     "gloss": {
+      "en": "now",
+      "hu": "most",
+      "de": "jetzt"
+     },
+     "example": "{e Haz} la tarea ahora.",
+     "tr": {
+      "en": "Do your homework now.",
+      "hu": "Csináld meg most a házi feladatot.",
+      "de": "Mach jetzt die Hausaufgabe."
+     }
+    },
+    {
+     "word": "más despacio",
+     "gloss": {
+      "en": "more slowly",
+      "hu": "lassabban",
+      "de": "langsamer"
+     },
+     "example": "{e Habla} más despacio.",
+     "tr": {
+      "en": "Speak more slowly.",
+      "hu": "Beszélj lassabban.",
+      "de": "Sprich langsamer."
+     }
+    },
+    {
+     "word": "aquí",
+     "gloss": {
+      "en": "here",
+      "hu": "itt",
+      "de": "hier"
+     },
+     "example": "{e Ven} aquí, Carlos.",
+     "tr": {
+      "en": "Come here, Carlos.",
+      "hu": "Gyere ide, Carlos.",
+      "de": "Komm her, Carlos."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Formal or a group",
+    "hu": "Udvariasan vagy csoportnak",
+    "de": "Formell oder an eine Gruppe"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "señor, señora",
+     "gloss": {
+      "en": "sir, ma'am",
+      "hu": "uram, asszonyom",
+      "de": "mein Herr, meine Dame"
+     },
+     "example": "{e Hable} conmigo, señor.",
+     "tr": {
+      "en": "Talk to me, sir.",
+      "hu": "Beszéljen velem, uram.",
+      "de": "Sprechen Sie mit mir, mein Herr."
+     }
+    },
+    {
+     "word": "doctor, doctora",
+     "gloss": {
+      "en": "doctor",
+      "hu": "doktor úr, doktornő",
+      "de": "Herr Doktor, Frau Doktor"
+     },
+     "example": "{e Diga} la verdad, doctor.",
+     "tr": {
+      "en": "Tell the truth, doctor.",
+      "hu": "Mondja az igazat, doktor úr.",
+      "de": "Sagen Sie die Wahrheit, Herr Doktor."
+     }
+    },
+    {
+     "word": "niños",
+     "gloss": {
+      "en": "kids",
+      "hu": "gyerekek",
+      "de": "Kinder"
+     },
+     "example": "Niños, {e coman} la fruta.",
+     "tr": {
+      "en": "Kids, eat the fruit.",
+      "hu": "Gyerekek, egyétek meg a gyümölcsöt.",
+      "de": "Kinder, esst das Obst."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Let's…",
+    "hu": "Tegyük…",
+    "de": "Lass uns…"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "vamos",
+     "gloss": {
+      "en": "let's go",
+      "hu": "menjünk",
+      "de": "gehen wir"
+     },
+     "example": "{e Vamos} a la playa este fin de semana.",
+     "tr": {
+      "en": "Let's go to the beach this weekend.",
+      "hu": "Menjünk a tengerpartra a hétvégén.",
+      "de": "Lass uns dieses Wochenende an den Strand gehen."
+     }
+    },
+    {
+     "word": "hablemos",
+     "gloss": {
+      "en": "let's talk",
+      "hu": "beszéljünk",
+      "de": "reden wir"
+     },
+     "example": "{e Hablemos} de esto mañana.",
+     "tr": {
+      "en": "Let's talk about this tomorrow.",
+      "hu": "Beszéljünk erről holnap.",
+      "de": "Lass uns morgen darüber sprechen."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b habla}",
+    "gloss": {
+     "en": "to a friend (tú)",
+     "hu": "barátnak (tú)",
+     "de": "zu einem Freund (tú)"
+    },
+    "example": "Habla conmigo, Carlos.",
+    "tr": {
+     "en": "Talk to me, Carlos.",
+     "hu": "Beszélj velem, Carlos.",
+     "de": "Sprich mit mir, Carlos."
+    }
+   },
+   {
+    "word": "{e hable}",
+    "gloss": {
+     "en": "formal (usted)",
+     "hu": "udvariasan (usted)",
+     "de": "formell (usted)"
+    },
+    "example": "Hable conmigo, señor.",
+    "tr": {
+     "en": "Talk to me, sir.",
+     "hu": "Beszéljen velem, uram.",
+     "de": "Sprechen Sie mit mir, mein Herr."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b ¡come!}",
+    "gloss": {
+     "en": "a command",
+     "hu": "egy parancs",
+     "de": "ein Befehl"
+    },
+    "example": "¡Come la fruta!",
+    "tr": {
+     "en": "Eat the fruit!",
+     "hu": "Edd meg a gyümölcsöt!",
+     "de": "Iss das Obst!"
+    }
+   },
+   {
+    "word": "{e ella come}",
+    "gloss": {
+     "en": "a fact",
+     "hu": "egy kijelentés",
+     "de": "eine Aussage"
+    },
+    "example": "Ella come fruta cada día.",
+    "tr": {
+     "en": "She eats fruit every day.",
+     "hu": "Ő minden nap eszik gyümölcsöt.",
+     "de": "Sie isst jeden Tag Obst."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "habl{e ad}, com{e ed}, {s id} {:es}",
+   "latam": "habl{e en}, com{e an}, {s vay}{e an} {:la}",
+   "meaning": {
+    "en": "speak, eat, go (a group)",
+    "hu": "beszéljetek, egyetek, menjetek (csoport)",
+    "de": "sprecht, esst, geht (Gruppe)"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "hab{e la}, co{e me}, {s ven} {:es}{:mx}{:co}",
+   "latam": "habl{e á}, com{e é}, ven{e í} {:ar}",
+   "meaning": {
+    "en": "speak, eat, come",
+    "hu": "beszélj, egyél, gyere",
+    "de": "sprich, iss, komm"
+   },
+   "note": {
+    "en": "Argentina says vos for tú: the infinitive without -r, with an accent.",
+    "hu": "Argentína a tú helyett vos-t mond: a főnévi igenév -r nélkül, ékezettel.",
+    "de": "Argentinien sagt vos statt tú: der Infinitiv ohne -r, mit Akzent."
+   }
+  },
+  {
+   "spain": "{s di}, {s haz}, {s pon}, {s ten} {:es}{:mx}{:co}",
+   "latam": "dec{e í}, hac{e é}, pon{e é}, ten{e é} {:ar}",
+   "meaning": {
+    "en": "say, do, put, have",
+    "hu": "mondj, csinálj, tegyél, tarts",
+    "de": "sag, mach, leg, hab"
+   },
+   "note": {
+    "en": "The short forms are regular with vos.",
+    "hu": "A rövid alakok vos-nál szabályosak.",
+    "de": "Die kurzen Formen sind bei vos regelmäßig."
+   }
+  },
+  {
+   "spain": "{s ve} {:es}{:mx}{:co}",
+   "latam": "and{e á} {:ar}",
+   "meaning": {
+    "en": "go",
+    "hu": "menj",
+    "de": "geh"
+   },
+   "note": {
+    "en": "The vos form of ir comes from andar.",
+    "hu": "Az ir vos alakja az andar igéből jön.",
+    "de": "Die vos-Form von ir kommt von andar."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the command ending.",
+    "hu": "Koppints egy igére. {s Narancssárga} az, ami az igében változik, {e lila} a parancs végződése.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist die Endung des Imperativs."
+   },
+   "verbs": [
+    {
+     "verb": "hablar",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t habl}{e a}",
+       "meaning": {
+        "en": "speak! (informal)",
+        "hu": "beszélj! (barátnak)",
+        "de": "sprich! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t habl}{e e}",
+       "meaning": {
+        "en": "speak! (formal)",
+        "hu": "beszéljen! (önözve)",
+        "de": "sprechen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t habl}{e en}",
+       "meaning": {
+        "en": "speak! (you all)",
+        "hu": "beszéljenek! (csoportnak)",
+        "de": "sprecht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comer",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t com}{e e}",
+       "meaning": {
+        "en": "eat! (informal)",
+        "hu": "egyél! (barátnak)",
+        "de": "iss! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t com}{e a}",
+       "meaning": {
+        "en": "eat! (formal)",
+        "hu": "egyen! (önözve)",
+        "de": "essen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t com}{e an}",
+       "meaning": {
+        "en": "eat! (you all)",
+        "hu": "egyenek! (csoportnak)",
+        "de": "esst! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "escribir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t escrib}{e e}",
+       "meaning": {
+        "en": "write! (informal)",
+        "hu": "írj! (barátnak)",
+        "de": "schreib! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t escrib}{e a}",
+       "meaning": {
+        "en": "write! (formal)",
+        "hu": "írjon! (önözve)",
+        "de": "schreiben Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t escrib}{e an}",
+       "meaning": {
+        "en": "write! (you all)",
+        "hu": "írjanak! (csoportnak)",
+        "de": "schreibt! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "decir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t d}{s i}",
+       "meaning": {
+        "en": "say! (informal)",
+        "hu": "mondj! (barátnak)",
+        "de": "sag! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t d}{s ig}{e a}",
+       "meaning": {
+        "en": "say! (formal)",
+        "hu": "mondjon! (önözve)",
+        "de": "sagen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t d}{s ig}{e an}",
+       "meaning": {
+        "en": "say! (you all)",
+        "hu": "mondjanak! (csoportnak)",
+        "de": "sagt! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "hacer",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t ha}{s z}",
+       "meaning": {
+        "en": "do! (informal)",
+        "hu": "csinálj! (barátnak)",
+        "de": "mach! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t ha}{s g}{e a}",
+       "meaning": {
+        "en": "do! (formal)",
+        "hu": "csináljon! (önözve)",
+        "de": "machen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t ha}{s g}{e an}",
+       "meaning": {
+        "en": "do! (you all)",
+        "hu": "csináljanak! (csoportnak)",
+        "de": "macht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{s ve}",
+       "meaning": {
+        "en": "go! (informal)",
+        "hu": "menj! (barátnak)",
+        "de": "geh! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{s vay}{e a}",
+       "meaning": {
+        "en": "go! (formal)",
+        "hu": "menjen! (önözve)",
+        "de": "gehen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{s vay}{e an}",
+       "meaning": {
+        "en": "go! (you all)",
+        "hu": "menjenek! (csoportnak)",
+        "de": "geht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "poner",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t pon}",
+       "meaning": {
+        "en": "put! (informal)",
+        "hu": "tegyél! (barátnak)",
+        "de": "leg! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t pon}{s g}{e a}",
+       "meaning": {
+        "en": "put! (formal)",
+        "hu": "tegyen! (önözve)",
+        "de": "legen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t pon}{s g}{e an}",
+       "meaning": {
+        "en": "put! (you all)",
+        "hu": "tegyenek! (csoportnak)",
+        "de": "legt! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "salir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t sal}",
+       "meaning": {
+        "en": "go out! (informal)",
+        "hu": "menj ki! (barátnak)",
+        "de": "geh raus! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t sal}{s g}{e a}",
+       "meaning": {
+        "en": "go out! (formal)",
+        "hu": "menjen ki! (önözve)",
+        "de": "gehen Sie hinaus! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t sal}{s g}{e an}",
+       "meaning": {
+        "en": "go out! (you all)",
+        "hu": "menjenek ki! (csoportnak)",
+        "de": "geht raus! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ser",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{s sé}",
+       "meaning": {
+        "en": "be! (informal)",
+        "hu": "légy! (barátnak)",
+        "de": "sei! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t s}{s e}{e a}",
+       "meaning": {
+        "en": "be! (formal)",
+        "hu": "legyen! (önözve)",
+        "de": "seien Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t s}{s e}{e an}",
+       "meaning": {
+        "en": "be! (you all)",
+        "hu": "legyenek! (csoportnak)",
+        "de": "seid! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "tener",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t ten}",
+       "meaning": {
+        "en": "have! (informal)",
+        "hu": "tarts! (barátnak)",
+        "de": "hab! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t ten}{s g}{e a}",
+       "meaning": {
+        "en": "have! (formal)",
+        "hu": "tartson! (önözve)",
+        "de": "haben Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t ten}{s g}{e an}",
+       "meaning": {
+        "en": "have! (you all)",
+        "hu": "tartsanak! (csoportnak)",
+        "de": "habt! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "venir",
+     "rows": [
+      {
+       "person": {
+        "en": "tú",
+        "hu": "tú",
+        "de": "tú"
+       },
+       "form": "{t ven}",
+       "meaning": {
+        "en": "come! (informal)",
+        "hu": "gyere! (barátnak)",
+        "de": "komm! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted",
+        "hu": "usted",
+        "de": "usted"
+       },
+       "form": "{t ven}{s g}{e a}",
+       "meaning": {
+        "en": "come! (formal)",
+        "hu": "jöjjön! (önözve)",
+        "de": "kommen Sie! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes",
+        "hu": "ustedes",
+        "de": "ustedes"
+       },
+       "form": "{t ven}{s g}{e an}",
+       "meaning": {
+        "en": "come! (you all)",
+        "hu": "jöjjenek! (csoportnak)",
+        "de": "kommt! (Gruppe)"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Regular",
+      "hu": "Szabályos",
+      "de": "Regelmäßig"
+     },
+     "verbs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": {
+      "en": "Irregular",
+      "hu": "Rendhagyó",
+      "de": "Unregelmäßig"
+     },
+     "verbs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "speak! (informal)",
+      "hu": "beszélj! (barátnak)",
+      "de": "sprich! (informell)"
+     },
+     "verb": "hablar",
+     "accept": [
+      "habla"
+     ],
+     "form": "{t habl}{e a}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "speak! (formal)",
+      "hu": "beszéljen! (önözve)",
+      "de": "sprechen Sie! (formell)"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hable"
+     ],
+     "form": "{t habl}{e e}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "speak! (you all)",
+      "hu": "beszéljenek! (csoportnak)",
+      "de": "sprecht! (Gruppe)"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablen"
+     ],
+     "form": "{t habl}{e en}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "eat! (informal)",
+      "hu": "egyél! (barátnak)",
+      "de": "iss! (informell)"
+     },
+     "verb": "comer",
+     "accept": [
+      "come"
+     ],
+     "form": "{t com}{e e}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "eat! (formal)",
+      "hu": "egyen! (önözve)",
+      "de": "essen Sie! (formell)"
+     },
+     "verb": "comer",
+     "accept": [
+      "coma"
+     ],
+     "form": "{t com}{e a}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "eat! (you all)",
+      "hu": "egyenek! (csoportnak)",
+      "de": "esst! (Gruppe)"
+     },
+     "verb": "comer",
+     "accept": [
+      "coman"
+     ],
+     "form": "{t com}{e an}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "write! (informal)",
+      "hu": "írj! (barátnak)",
+      "de": "schreib! (informell)"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escribe"
+     ],
+     "form": "{t escrib}{e e}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "write! (formal)",
+      "hu": "írjon! (önözve)",
+      "de": "schreiben Sie! (formell)"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escriba"
+     ],
+     "form": "{t escrib}{e a}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "write! (you all)",
+      "hu": "írjanak! (csoportnak)",
+      "de": "schreibt! (Gruppe)"
+     },
+     "verb": "escribir",
+     "accept": [
+      "escriban"
+     ],
+     "form": "{t escrib}{e an}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "say! (informal)",
+      "hu": "mondj! (barátnak)",
+      "de": "sag! (informell)"
+     },
+     "verb": "decir",
+     "accept": [
+      "di"
+     ],
+     "form": "{t d}{s i}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "say! (formal)",
+      "hu": "mondjon! (önözve)",
+      "de": "sagen Sie! (formell)"
+     },
+     "verb": "decir",
+     "accept": [
+      "diga"
+     ],
+     "form": "{t d}{s ig}{e a}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "say! (you all)",
+      "hu": "mondjanak! (csoportnak)",
+      "de": "sagt! (Gruppe)"
+     },
+     "verb": "decir",
+     "accept": [
+      "digan"
+     ],
+     "form": "{t d}{s ig}{e an}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "do! (informal)",
+      "hu": "csinálj! (barátnak)",
+      "de": "mach! (informell)"
+     },
+     "verb": "hacer",
+     "accept": [
+      "haz"
+     ],
+     "form": "{t ha}{s z}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "do! (formal)",
+      "hu": "csináljon! (önözve)",
+      "de": "machen Sie! (formell)"
+     },
+     "verb": "hacer",
+     "accept": [
+      "haga"
+     ],
+     "form": "{t ha}{s g}{e a}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "do! (you all)",
+      "hu": "csináljanak! (csoportnak)",
+      "de": "macht! (Gruppe)"
+     },
+     "verb": "hacer",
+     "accept": [
+      "hagan"
+     ],
+     "form": "{t ha}{s g}{e an}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "go! (informal)",
+      "hu": "menj! (barátnak)",
+      "de": "geh! (informell)"
+     },
+     "verb": "ir",
+     "accept": [
+      "ve"
+     ],
+     "form": "{s ve}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "go! (formal)",
+      "hu": "menjen! (önözve)",
+      "de": "gehen Sie! (formell)"
+     },
+     "verb": "ir",
+     "accept": [
+      "vaya"
+     ],
+     "form": "{s vay}{e a}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "go! (you all)",
+      "hu": "menjenek! (csoportnak)",
+      "de": "geht! (Gruppe)"
+     },
+     "verb": "ir",
+     "accept": [
+      "vayan"
+     ],
+     "form": "{s vay}{e an}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "put! (informal)",
+      "hu": "tegyél! (barátnak)",
+      "de": "leg! (informell)"
+     },
+     "verb": "poner",
+     "accept": [
+      "pon"
+     ],
+     "form": "{t pon}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "put! (formal)",
+      "hu": "tegyen! (önözve)",
+      "de": "legen Sie! (formell)"
+     },
+     "verb": "poner",
+     "accept": [
+      "ponga"
+     ],
+     "form": "{t pon}{s g}{e a}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "put! (you all)",
+      "hu": "tegyenek! (csoportnak)",
+      "de": "legt! (Gruppe)"
+     },
+     "verb": "poner",
+     "accept": [
+      "pongan"
+     ],
+     "form": "{t pon}{s g}{e an}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "go out! (informal)",
+      "hu": "menj ki! (barátnak)",
+      "de": "geh raus! (informell)"
+     },
+     "verb": "salir",
+     "accept": [
+      "sal"
+     ],
+     "form": "{t sal}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "go out! (formal)",
+      "hu": "menjen ki! (önözve)",
+      "de": "gehen Sie hinaus! (formell)"
+     },
+     "verb": "salir",
+     "accept": [
+      "salga"
+     ],
+     "form": "{t sal}{s g}{e a}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "go out! (you all)",
+      "hu": "menjenek ki! (csoportnak)",
+      "de": "geht raus! (Gruppe)"
+     },
+     "verb": "salir",
+     "accept": [
+      "salgan"
+     ],
+     "form": "{t sal}{s g}{e an}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "be! (informal)",
+      "hu": "légy! (barátnak)",
+      "de": "sei! (informell)"
+     },
+     "verb": "ser",
+     "accept": [
+      "sé"
+     ],
+     "form": "{s sé}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "be! (formal)",
+      "hu": "legyen! (önözve)",
+      "de": "seien Sie! (formell)"
+     },
+     "verb": "ser",
+     "accept": [
+      "sea"
+     ],
+     "form": "{t s}{s e}{e a}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "be! (you all)",
+      "hu": "legyenek! (csoportnak)",
+      "de": "seid! (Gruppe)"
+     },
+     "verb": "ser",
+     "accept": [
+      "sean"
+     ],
+     "form": "{t s}{s e}{e an}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "have! (informal)",
+      "hu": "tarts! (barátnak)",
+      "de": "hab! (informell)"
+     },
+     "verb": "tener",
+     "accept": [
+      "ten"
+     ],
+     "form": "{t ten}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "have! (formal)",
+      "hu": "tartson! (önözve)",
+      "de": "haben Sie! (formell)"
+     },
+     "verb": "tener",
+     "accept": [
+      "tenga"
+     ],
+     "form": "{t ten}{s g}{e a}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "have! (you all)",
+      "hu": "tartsanak! (csoportnak)",
+      "de": "habt! (Gruppe)"
+     },
+     "verb": "tener",
+     "accept": [
+      "tengan"
+     ],
+     "form": "{t ten}{s g}{e an}"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "tú",
+      "hu": "tú",
+      "de": "tú"
+     },
+     "tr": {
+      "en": "come! (informal)",
+      "hu": "gyere! (barátnak)",
+      "de": "komm! (informell)"
+     },
+     "verb": "venir",
+     "accept": [
+      "ven"
+     ],
+     "form": "{t ven}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "usted",
+      "hu": "usted",
+      "de": "usted"
+     },
+     "tr": {
+      "en": "come! (formal)",
+      "hu": "jöjjön! (önözve)",
+      "de": "kommen Sie! (formell)"
+     },
+     "verb": "venir",
+     "accept": [
+      "venga"
+     ],
+     "form": "{t ven}{s g}{e a}"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "ustedes",
+      "hu": "ustedes",
+      "de": "ustedes"
+     },
+     "tr": {
+      "en": "come! (you all)",
+      "hu": "jöjjenek! (csoportnak)",
+      "de": "kommt! (Gruppe)"
+     },
+     "verb": "venir",
+     "accept": [
+      "vengan"
+     ],
+     "form": "{t ven}{s g}{e an}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Tú, usted or ustedes?",
+    "hu": "Tú, usted vagy ustedes?",
+    "de": "Tú, usted oder ustedes?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Carlos*, [habla] más despacio, por favor.",
+     "tr": {
+      "en": "Carlos, speak more slowly, please.",
+      "hu": "Carlos, beszélj lassabban, kérlek.",
+      "de": "Carlos, sprich bitte langsamer."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Carlos* is a friend: tú.",
+      "hu": "*Carlos* egy barát: tú.",
+      "de": "*Carlos* ist ein Freund: tú."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Doctor*, [diga] la verdad.",
+     "tr": {
+      "en": "Doctor, tell the truth.",
+      "hu": "Doktor úr, mondja az igazat.",
+      "de": "Herr Doktor, sagen Sie die Wahrheit."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*doctor* is formal: usted.",
+      "hu": "A *doctor* udvarias megszólítás: usted.",
+      "de": "*doctor* ist formell: usted."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Señores*, [pasen] por aquí.",
+     "tr": {
+      "en": "Gentlemen, come this way.",
+      "hu": "Uraim, erre jöjjenek.",
+      "de": "Meine Herren, kommen Sie hier entlang."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*señores* is a formal group.",
+      "hu": "A *señores* udvarias csoport.",
+      "de": "*señores* ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Ana*, [pon] la mesa, por favor.",
+     "tr": {
+      "en": "Ana, set the table, please.",
+      "hu": "Ana, terítsd meg az asztalt, kérlek.",
+      "de": "Ana, deck bitte den Tisch."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Ana* is a friend: tú.",
+      "hu": "*Ana* egy barát: tú.",
+      "de": "*Ana* ist eine Freundin: tú."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*Señora*, [espere] un momento.",
+     "tr": {
+      "en": "Ma'am, wait a moment.",
+      "hu": "Asszonyom, várjon egy pillanatot.",
+      "de": "Gnädige Frau, warten Sie einen Moment."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*señora* is formal: usted.",
+      "hu": "A *señora* udvarias megszólítás: usted.",
+      "de": "*señora* ist formell: usted."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Señoras*, [escriban] su nombre aquí.",
+     "tr": {
+      "en": "Ladies, write your name here.",
+      "hu": "Hölgyeim, írják ide a nevüket.",
+      "de": "Meine Damen, schreiben Sie Ihren Namen hierhin."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*señoras* is a formal group.",
+      "hu": "A *señoras* udvarias csoport.",
+      "de": "*señoras* ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Luis*, [ven] aquí.",
+     "tr": {
+      "en": "Luis, come here.",
+      "hu": "Luis, gyere ide.",
+      "de": "Luis, komm her."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Luis* is a friend: tú.",
+      "hu": "*Luis* egy barát: tú.",
+      "de": "*Luis* ist ein Freund: tú."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Señor López*, [tenga] cuidado.",
+     "tr": {
+      "en": "Mr. López, be careful.",
+      "hu": "López úr, legyen óvatos.",
+      "de": "Herr López, seien Sie vorsichtig."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*señor* is formal: usted.",
+      "hu": "A *señor* udvarias megszólítás: usted.",
+      "de": "*señor* ist formell: usted."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "*Doctores*, [digan] la verdad.",
+     "tr": {
+      "en": "Doctors, tell the truth.",
+      "hu": "Doktor urak, mondják az igazat.",
+      "de": "Meine Herren Doktoren, sagen Sie die Wahrheit."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*doctores* is a formal group.",
+      "hu": "A *doctores* udvarias csoport.",
+      "de": "*doctores* ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "*Sara*, [sal] de casa ahora.",
+     "tr": {
+      "en": "Sara, leave the house now.",
+      "hu": "Sara, menj ki most a házból.",
+      "de": "Sara, geh jetzt aus dem Haus."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Sara* is a friend: tú.",
+      "hu": "*Sara* egy barát: tú.",
+      "de": "*Sara* ist eine Freundin: tú."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "*Señor*, [vaya] al banco.",
+     "tr": {
+      "en": "Sir, go to the bank.",
+      "hu": "Uram, menjen a bankba.",
+      "de": "Mein Herr, gehen Sie zur Bank."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*señor* is formal: usted.",
+      "hu": "A *señor* udvarias megszólítás: usted.",
+      "de": "*señor* ist formell: usted."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "*Ustedes*, [salgan] primero.",
+     "tr": {
+      "en": "You all, go out first.",
+      "hu": "Önök menjenek ki először.",
+      "de": "Sie alle, gehen Sie zuerst hinaus."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*ustedes* is a group.",
+      "hu": "Az *ustedes* egy csoport.",
+      "de": "*ustedes* ist eine Gruppe."
+     }
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "A friend: the same as the él/ella present",
+      "hu": "Egy barát: ugyanaz, mint az él/ella jelen idő",
+      "de": "Ein Freund: dasselbe wie das Präsens von él/ella"
+     },
+     "cat": 0,
+     "example": "Come la fruta, Ana."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "One formal person: the vowel flips",
+      "hu": "Egy udvarias személy: a magánhangzó felcserélődik",
+      "de": "Eine formelle Person: der Vokal wechselt"
+     },
+     "cat": 1,
+     "example": "Coma la fruta, señor."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "A formal group: usted plus n",
+      "hu": "Udvarias csoport: usted plusz n",
+      "de": "Eine formelle Gruppe: usted plus n"
+     },
+     "cat": 2,
+     "example": "Coman la fruta, señores."
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "The eight short tú forms: di, haz, ve, pon, sal, sé, ten, ven",
+      "hu": "A nyolc rövid tú alak: di, haz, ve, pon, sal, sé, ten, ven",
+      "de": "Die acht kurzen tú-Formen: di, haz, ve, pon, sal, sé, ten, ven"
+     },
+     "cat": 0,
+     "example": "Ven aquí, Carlos."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Carlos, speak more slowly. (to a friend)",
+      "hu": "Carlos, beszélj lassabban. (barátnak)",
+      "de": "Carlos, sprich langsamer. (zu einem Freund)"
+     },
+     "sentence": "Carlos, ___ más despacio.",
+     "options": [
+      "habla",
+      "hable",
+      "hablas",
+      "hablen"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Carlos is a friend: tú.",
+      "hu": "Carlos egy barát: tú.",
+      "de": "Carlos ist ein Freund: tú."
+     },
+     "wrong": [
+      {
+       "en": "That is usted, formal.",
+       "hu": "Ez az usted, az udvarias alak.",
+       "de": "Das ist usted, formell."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Doctor, tell the truth. (formal)",
+      "hu": "Doktor úr, mondja az igazat. (önözve)",
+      "de": "Herr Doktor, sagen Sie die Wahrheit. (formell)"
+     },
+     "sentence": "Doctor, ___ la verdad.",
+     "options": [
+      "diga",
+      "di",
+      "digan",
+      "dice"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "doctor is formal: usted.",
+      "hu": "A doctor udvarias megszólítás: usted.",
+      "de": "doctor ist formell: usted."
+     },
+     "wrong": [
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Gentlemen, come this way. (formal group)",
+      "hu": "Uraim, erre jöjjenek. (önözve, csoport)",
+      "de": "Meine Herren, kommen Sie hier entlang. (formell, mehrere)"
+     },
+     "sentence": "Señores, ___ por aquí.",
+     "options": [
+      "pasen",
+      "pase",
+      "pasa",
+      "pasan"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "señores is a formal group.",
+      "hu": "A señores udvarias csoport.",
+      "de": "señores ist eine formelle Gruppe."
+     },
+     "wrong": [
+      {
+       "en": "Señores is plural: -en.",
+       "hu": "A Señores többes szám: -en.",
+       "de": "Señores ist Plural: -en."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "Ana, set the table, please. (to a friend)",
+      "hu": "Ana, terítsd meg az asztalt, kérlek. (barátnak)",
+      "de": "Ana, deck bitte den Tisch. (zu einer Freundin)"
+     },
+     "sentence": "Ana, ___ la mesa, por favor.",
+     "options": [
+      "pon",
+      "ponga",
+      "pones",
+      "poner"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pon is the short tú form.",
+      "hu": "A pon a rövid tú alak.",
+      "de": "pon ist die kurze tú-Form."
+     },
+     "wrong": [
+      {
+       "en": "That is usted, formal.",
+       "hu": "Ez az usted, az udvarias alak.",
+       "de": "Das ist usted, formell."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That is the infinitive.",
+       "hu": "Ez a főnévi igenév.",
+       "de": "Das ist der Infinitiv."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Ma'am, wait a moment. (formal)",
+      "hu": "Asszonyom, várjon egy pillanatot. (önözve)",
+      "de": "Gnädige Frau, warten Sie einen Moment. (formell)"
+     },
+     "sentence": "Señora, ___ un momento.",
+     "options": [
+      "espere",
+      "espera",
+      "esperen",
+      "esperas"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "señora is formal: usted.",
+      "hu": "A señora udvarias megszólítás: usted.",
+      "de": "señora ist formell: usted."
+     },
+     "wrong": [
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "Ladies, write your name here. (formal group)",
+      "hu": "Hölgyeim, írják ide a nevüket. (önözve, csoport)",
+      "de": "Meine Damen, schreiben Sie Ihren Namen hierhin. (formell, mehrere)"
+     },
+     "sentence": "Señoras, ___ su nombre aquí.",
+     "options": [
+      "escriban",
+      "escriba",
+      "escribe",
+      "escribir"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "señoras is a formal group.",
+      "hu": "A señoras udvarias csoport.",
+      "de": "señoras ist eine formelle Gruppe."
+     },
+     "wrong": [
+      {
+       "en": "Señoras is plural: -an.",
+       "hu": "A Señoras többes szám: -an.",
+       "de": "Señoras ist Plural: -an."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is the infinitive.",
+       "hu": "Ez a főnévi igenév.",
+       "de": "Das ist der Infinitiv."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Luis, come here. (to a friend)",
+      "hu": "Luis, gyere ide. (barátnak)",
+      "de": "Luis, komm her. (zu einem Freund)"
+     },
+     "sentence": "Luis, ___ aquí.",
+     "options": [
+      "ven",
+      "venga",
+      "vienes",
+      "vengan"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ven is the short tú form.",
+      "hu": "A ven a rövid tú alak.",
+      "de": "ven ist die kurze tú-Form."
+     },
+     "wrong": [
+      {
+       "en": "That is usted, formal.",
+       "hu": "Ez az usted, az udvarias alak.",
+       "de": "Das ist usted, formell."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Mr. López, be careful. (formal)",
+      "hu": "López úr, legyen óvatos. (önözve)",
+      "de": "Herr López, seien Sie vorsichtig. (formell)"
+     },
+     "sentence": "Señor López, ___ cuidado.",
+     "options": [
+      "tenga",
+      "ten",
+      "tengan",
+      "tienes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "señor is formal: usted.",
+      "hu": "A señor udvarias megszólítás: usted.",
+      "de": "señor ist formell: usted."
+     },
+     "wrong": [
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Sara, leave the house now. (to a friend)",
+      "hu": "Sara, menj ki most a házból. (barátnak)",
+      "de": "Sara, geh jetzt aus dem Haus. (zu einer Freundin)"
+     },
+     "sentence": "Sara, ___ de casa ahora.",
+     "options": [
+      "sal",
+      "salga",
+      "sales",
+      "salgan"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "sal is the short tú form.",
+      "hu": "A sal a rövid tú alak.",
+      "de": "sal ist die kurze tú-Form."
+     },
+     "wrong": [
+      {
+       "en": "That is usted, formal.",
+       "hu": "Ez az usted, az udvarias alak.",
+       "de": "Das ist usted, formell."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "Doctors, tell the truth. (formal group)",
+      "hu": "Doktor urak, mondják az igazat. (önözve, csoport)",
+      "de": "Doktoren, sagen Sie die Wahrheit. (formell, mehrere)"
+     },
+     "sentence": "Doctores, ___ la verdad.",
+     "options": [
+      "digan",
+      "diga",
+      "di",
+      "dicen"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "doctores is a formal group.",
+      "hu": "A doctores udvarias csoport.",
+      "de": "doctores ist eine formelle Gruppe."
+     },
+     "wrong": [
+      {
+       "en": "Doctores is plural: -an.",
+       "hu": "A Doctores többes szám: -an.",
+       "de": "Doctores ist Plural: -an."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Sir, go to the bank. (formal)",
+      "hu": "Uram, menjen a bankba. (önözve)",
+      "de": "Mein Herr, gehen Sie zur Bank. (formell)"
+     },
+     "sentence": "Señor, ___ al banco.",
+     "options": [
+      "vaya",
+      "ve",
+      "vayan",
+      "va"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "vaya is the usted form of ir.",
+      "hu": "A vaya az ir usted alakja.",
+      "de": "vaya ist die usted-Form von ir."
+     },
+     "wrong": [
+      {
+       "en": "That is tú.",
+       "hu": "Ez a tú.",
+       "de": "Das ist tú."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "Pedro, eat the fruit. (to a friend)",
+      "hu": "Pedro, edd meg a gyümölcsöt. (barátnak)",
+      "de": "Pedro, iss das Obst. (zu einem Freund)"
+     },
+     "sentence": "Pedro, ___ la fruta.",
+     "options": [
+      "come",
+      "coma",
+      "coman",
+      "comes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "tú: the same as él/ella.",
+      "hu": "tú: ugyanaz, mint az él/ella.",
+      "de": "tú: dasselbe wie él/ella."
+     },
+     "wrong": [
+      {
+       "en": "That is usted, formal.",
+       "hu": "Ez az usted, az udvarias alak.",
+       "de": "Das ist usted, formell."
+      },
+      {
+       "en": "That is ustedes.",
+       "hu": "Ez az ustedes.",
+       "de": "Das ist ustedes."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Ven aquí, por favor.",
+     "target": "Ven",
+     "tr": {
+      "en": "Come here, please.",
+      "hu": "Gyere ide, kérlek.",
+      "de": "Komm her, bitte."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "tú, an irregular one-syllable form",
+        "hu": "tú, szabálytalan egy szótagú alak",
+        "de": "tú, unregelmäßige einsilbige Form"
+       }
+      },
+      {
+       "text": {
+        "en": "usted, a form from the subjunctive",
+        "hu": "usted, a kötőmódból eredő alak",
+        "de": "usted, eine Form vom Subjuntivo"
+       },
+       "wrong": {
+        "en": "There is no subjunctive form in the sentence, but venir's irregular tú form: ven.",
+        "hu": "A mondatban nincs kötőmódú alak, hanem a venir szabálytalan tú alakja van: ven.",
+        "de": "Es gibt keine Subjuntivo-Form im Satz, sondern die unregelmäßige tú-Form von venir: ven."
+       }
+      },
+      {
+       "text": {
+        "en": "nosotros, imperative form",
+        "hu": "nosotros, felszólító alak",
+        "de": "nosotros, Imperativform"
+       },
+       "wrong": {
+        "en": "There is no nosotros form in the sentence; the nosotros form would be \"vengamos\", whereas \"ven\" is for tú.",
+        "hu": "A mondatban nincs nosotros alak; a nosotros alak a „vengamos” lenne, a „ven” viszont a tú alakja.",
+        "de": "Es steht keine nosotros-Form im Satz; für nosotros hieße es „vengamos“, während „ven“ an tú gerichtet ist."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Hable con el doctor, por favor.",
+     "target": "Hable",
+     "tr": {
+      "en": "Speak with the doctor, please.",
+      "hu": "Beszéljen az orvossal, kérem.",
+      "de": "Sprechen Sie mit dem Arzt, bitte."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "tú, regular form",
+        "hu": "tú, szabályos alak",
+        "de": "tú, regelmäßige Form"
+       },
+       "wrong": {
+        "en": "There is no tú form in the sentence, but usted's subjunctive form: hable.",
+        "hu": "A mondatban nincs tú alak, hanem az usted kötőmódú alakja van: hable.",
+        "de": "Es gibt keine tú-Form im Satz, sondern die Subjuntivo-Form von usted: hable."
+       }
+      },
+      {
+       "text": {
+        "en": "usted, a form from the subjunctive",
+        "hu": "usted, a kötőmódból eredő alak",
+        "de": "usted, eine Form vom Subjuntivo"
+       }
+      },
+      {
+       "text": {
+        "en": "nosotros, a subjunctive form, \"let's do\"",
+        "hu": "nosotros, kötőmódú alak, „csináljuk”",
+        "de": "nosotros, eine Subjuntivo-Form, „lass uns tun“"
+       },
+       "wrong": {
+        "en": "There is no nosotros form in the sentence, \"hable\" addresses one person, not \"we\".",
+        "hu": "A mondatban nincs nosotros alak, a „hable” egy személyhez szól, nem a „mi”-hez.",
+        "de": "Es gibt keine nosotros-Form im Satz, „hable“ richtet sich an eine Person, nicht an „wir“."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Hagan la tarea juntos.",
+     "target": "Hagan",
+     "tr": {
+      "en": "Do the homework together.",
+      "hu": "Csináljátok meg együtt a házi feladatot.",
+      "de": "Macht die Hausaufgabe zusammen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "ustedes, an irregular subjunctive form, plural",
+        "hu": "ustedes, szabálytalan kötőmódú alak, többes szám",
+        "de": "ustedes, eine unregelmäßige Subjuntivo-Form, Plural"
+       }
+      },
+      {
+       "text": {
+        "en": "tú, an irregular one-syllable form",
+        "hu": "tú, szabálytalan egy szótagú alak",
+        "de": "tú, unregelmäßige einsilbige Form"
+       },
+       "wrong": {
+        "en": "There is no tú form in the sentence, \"hagan\" addresses several people, not one.",
+        "hu": "A mondatban nincs tú alak, a „hagan” több személyhez szól, nem egyhez.",
+        "de": "Es gibt keine tú-Form im Satz, „hagan“ richtet sich an mehrere Personen, nicht an eine."
+       }
+      },
+      {
+       "text": {
+        "en": "nosotros, plural imperative form",
+        "hu": "nosotros, többes számú felszólító alak",
+        "de": "nosotros, Pluralform des Imperativs"
+       },
+       "wrong": {
+        "en": "There is no nosotros form in the sentence, but ustedes; the nosotros form would be \"hagamos\".",
+        "hu": "A mondatban nincs nosotros alak, hanem ustedes; a nosotros alak a „hagamos” lenne.",
+        "de": "Im Satz steht keine nosotros-Form, sondern ustedes; für nosotros würde die Form „hagamos“ lauten."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-3",
+     "sentence": "Vamos a la playa este fin de semana.",
+     "target": "Vamos",
+     "tr": {
+      "en": "Let's go to the beach this weekend.",
+      "hu": "Menjünk a tengerpartra a hétvégén.",
+      "de": "Lass uns dieses Wochenende an den Strand gehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "nosotros: the verb ir is an exception and keeps the present form",
+        "hu": "nosotros: az ir ige kivétel, és megtartja a jelen idejű alakot",
+        "de": "nosotros: das Verb ir ist eine Ausnahme und behält die Präsensform"
+       }
+      },
+      {
+       "text": {
+        "en": "usted, a form from the subjunctive",
+        "hu": "usted, a kötőmódból eredő alak",
+        "de": "usted, eine Form vom Subjuntivo"
+       },
+       "wrong": {
+        "en": "There is no usted form in the sentence, \"vamos\" addresses we, not you (formal).",
+        "hu": "A mondatban nincs usted alak, a „vamos” a „mi” alakja, nem az udvarias „ön”-é.",
+        "de": "Es gibt keine usted-Form im Satz, „vamos“ richtet sich an uns, nicht an Sie."
+       }
+      },
+      {
+       "text": {
+        "en": "tú, an irregular one-syllable form",
+        "hu": "tú, szabálytalan egy szótagú alak",
+        "de": "tú, unregelmäßige einsilbige Form"
+       },
+       "wrong": {
+        "en": "There is no tú form in the sentence, \"vamos\" addresses several people together, not one.",
+        "hu": "A mondatban nincs tú alak, a „vamos” több embert foglal magába együtt, nem egyet.",
+        "de": "Es gibt keine tú-Form im Satz, „vamos“ schließt mehrere Personen ein, nicht eine."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "Hablen más alto, por favor.",
+     "target": "Hablen",
+     "tr": {
+      "en": "Speak louder, please.",
+      "hu": "Beszéljetek hangosabban, kérlek.",
+      "de": "Sprecht lauter, bitte."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "usted, singular subjunctive form",
+        "hu": "usted, egyes számú kötőmódú alak",
+        "de": "usted, Singularform des Subjuntivo"
+       },
+       "wrong": {
+        "en": "The sentence does not use singular usted, but plural ustedes; with usted the form would be \"hable\".",
+        "hu": "A mondatban nem egyes számú usted van, hanem többes számú ustedes; usted esetén az alak „hable” lenne.",
+        "de": "Im Satz steht nicht der Singular usted, sondern der Plural ustedes; für usted würde die Form „hable“ lauten."
+       }
+      },
+      {
+       "text": {
+        "en": "ustedes, a form from the subjunctive",
+        "hu": "ustedes, a kötőmódból eredő alak",
+        "de": "ustedes, eine Form vom Subjuntivo"
+       }
+      },
+      {
+       "text": {
+        "en": "tú, regular form",
+        "hu": "tú, szabályos alak",
+        "de": "tú, regelmäßige Form"
+       },
+       "wrong": {
+        "en": "There is no tú form in the sentence, the tú form would be \"habla\", not \"hablen\".",
+        "hu": "A mondatban nincs tú alak, a tú alak „habla” lenne, nem „hablen”.",
+        "de": "Es gibt keine tú-Form im Satz, die tú-Form wäre „habla“, nicht „hablen“."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Siéntate aquí conmigo.",
+     "target": "Siéntate",
+     "tr": {
+      "en": "Sit down here with me.",
+      "hu": "Ülj le ide mellém.",
+      "de": "Setz dich hier zu mir."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "reflexive tú form, pronoun at the end, -te",
+        "hu": "visszaható tú alak, a névmás a végén, -te",
+        "de": "reflexive tú-Form, Pronomen am Ende, -te"
+       }
+      },
+      {
+       "text": {
+        "en": "reflexive nosotros form, pronoun at the end, -nos",
+        "hu": "visszaható nosotros alak, a névmás a végén, -nos",
+        "de": "reflexive nosotros-Form, Pronomen am Ende, -nos"
+       },
+       "wrong": {
+        "en": "There is no nosotros form in the sentence, \"siéntate\" addresses one person, the nosotros form would be \"sentémonos\".",
+        "hu": "A mondatban nincs nosotros alak, a „siéntate” egy személyhez szól, a nosotros alak „sentémonos” lenne.",
+        "de": "Es gibt keine nosotros-Form im Satz, „siéntate“ richtet sich an eine Person, die nosotros-Form wäre „sentémonos“."
+       }
+      },
+      {
+       "text": {
+        "en": "usted, a form from the subjunctive",
+        "hu": "usted, a kötőmódból eredő alak",
+        "de": "usted, eine Form vom Subjuntivo"
+       },
+       "wrong": {
+        "en": "There is no usted form in the sentence, formally it would be \"siéntese\", not \"siéntate\".",
+        "hu": "A mondatban nincs usted alak, udvariasan „siéntese” lenne, nem „siéntate”.",
+        "de": "Es gibt keine usted-Form im Satz, formell wäre es „siéntese“, nicht „siéntate“."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-6",
+     "sentence": "Dímelo ahora, por favor.",
+     "target": "Dímelo",
+     "tr": {
+      "en": "Tell it to me now, please.",
+      "hu": "Mondd el nekem most, kérlek.",
+      "de": "Sag es mir jetzt, bitte."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "irregular tú form, pronouns at the end, one word",
+        "hu": "szabálytalan tú alak, a névmások a végén, egy szóban",
+        "de": "unregelmäßige tú-Form, Pronomen am Ende, ein Wort"
+       }
+      },
+      {
+       "text": {
+        "en": "ustedes, a form from the subjunctive",
+        "hu": "ustedes, a kötőmódból eredő alak",
+        "de": "ustedes, eine Form vom Subjuntivo"
+       },
+       "wrong": {
+        "en": "There is no ustedes form in the sentence, \"dímelo\" addresses one person, decir's tú form.",
+        "hu": "A mondatban nincs ustedes alak, a „dímelo” egy személyhez szól, a decir tú alakja.",
+        "de": "Es gibt keine ustedes-Form im Satz, „dímelo“ richtet sich an eine Person, die tú-Form von decir."
+       }
+      },
+      {
+       "text": {
+        "en": "usted formal imperative form",
+        "hu": "usted, udvarias felszólító alak",
+        "de": "usted, höfliche Imperativform"
+       },
+       "wrong": {
+        "en": "The imperative form for usted would be \"Dígamelo\", whereas \"Dímelo\" is the informal tú form.",
+        "hu": "Az usted felszólító alakja „Dígamelo” lenne, a „Dímelo” viszont a bizalmas tú alak.",
+        "de": "Die Imperativform für usted wäre „Dígamelo“, wohingegen „Dímelo“ die tú-Form ist."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "Carlos, speak more slowly (to a friend)",
+      "hu": "Carlos, beszélj lassabban (barátnak)",
+      "de": "Carlos, sprich langsamer (zu einem Freund)"
+     },
+     "accept": [
+      [
+       "Carlos",
+       "habla",
+       "más",
+       "despacio"
+      ],
+      [
+       "habla",
+       "más",
+       "despacio",
+       "Carlos"
+      ]
+     ],
+     "extra": [
+      "hable",
+      "hablas",
+      "hablen"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Doctor, tell the truth (formal)",
+      "hu": "Doktor úr, mondja az igazat (önözve)",
+      "de": "Herr Doktor, sagen Sie die Wahrheit (formell)"
+     },
+     "accept": [
+      [
+       "doctor",
+       "diga",
+       "la",
+       "verdad"
+      ],
+      [
+       "diga",
+       "la",
+       "verdad",
+       "doctor"
+      ]
+     ],
+     "extra": [
+      "di",
+      "digan",
+      "dice"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "Gentlemen, come in (formal group)",
+      "hu": "Uraim, jöjjenek be (önözve, csoport)",
+      "de": "Meine Herren, kommen Sie herein (formell, mehrere)"
+     },
+     "accept": [
+      [
+       "señores",
+       "pasen"
+      ],
+      [
+       "pasen",
+       "señores"
+      ]
+     ],
+     "extra": [
+      "pase",
+      "pasa",
+      "pasan"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "Ana, set the table (to a friend)",
+      "hu": "Ana, terítsd meg az asztalt (barátnak)",
+      "de": "Ana, deck den Tisch (zu einer Freundin)"
+     },
+     "accept": [
+      [
+       "Ana",
+       "pon",
+       "la",
+       "mesa"
+      ],
+      [
+       "pon",
+       "la",
+       "mesa",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "ponga",
+      "pones",
+      "pongan"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "Ma'am, wait here (formal)",
+      "hu": "Asszonyom, várjon itt (önözve)",
+      "de": "Gnädige Frau, warten Sie hier (formell)"
+     },
+     "accept": [
+      [
+       "señora",
+       "espere",
+       "aquí"
+      ],
+      [
+       "espere",
+       "aquí",
+       "señora"
+      ],
+      [
+       "espere",
+       "señora",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "espera",
+      "esperen",
+      "esperas"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Luis, come here (to a friend)",
+      "hu": "Luis, gyere ide (barátnak)",
+      "de": "Luis, komm her (zu einem Freund)"
+     },
+     "accept": [
+      [
+       "Luis",
+       "ven",
+       "aquí"
+      ],
+      [
+       "ven",
+       "aquí",
+       "Luis"
+      ],
+      [
+       "ven",
+       "Luis",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "venga",
+      "vienes",
+      "vengan"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "Sir, be careful (formal)",
+      "hu": "Uram, legyen óvatos (önözve)",
+      "de": "Mein Herr, seien Sie vorsichtig (formell)"
+     },
+     "accept": [
+      [
+       "señor",
+       "tenga",
+       "cuidado"
+      ],
+      [
+       "tenga",
+       "cuidado",
+       "señor"
+      ]
+     ],
+     "extra": [
+      "ten",
+      "tengan",
+      "tienes"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "Ladies, write your name (formal group)",
+      "hu": "Hölgyeim, írják le a nevüket (önözve, csoport)",
+      "de": "Meine Damen, schreiben Sie Ihren Namen auf (formell, mehrere)"
+     },
+     "accept": [
+      [
+       "señoras",
+       "escriban",
+       "su",
+       "nombre"
+      ],
+      [
+       "escriban",
+       "su",
+       "nombre",
+       "señoras"
+      ]
+     ],
+     "extra": [
+      "escriba",
+      "escribe",
+      "escribes"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Sara, leave now (to a friend)",
+      "hu": "Sara, menj ki most (barátnak)",
+      "de": "Sara, geh jetzt raus (zu einer Freundin)"
+     },
+     "accept": [
+      [
+       "Sara",
+       "sal",
+       "ahora"
+      ],
+      [
+       "sal",
+       "ahora",
+       "Sara"
+      ],
+      [
+       "sal",
+       "Sara",
+       "ahora"
+      ]
+     ],
+     "extra": [
+      "salga",
+      "sales",
+      "salgan"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Pedro, do the homework (to a friend)",
+      "hu": "Pedro, csináld meg a házi feladatot (barátnak)",
+      "de": "Pedro, mach die Hausaufgaben (zu einem Freund)"
+     },
+     "accept": [
+      [
+       "Pedro",
+       "haz",
+       "la",
+       "tarea"
+      ],
+      [
+       "haz",
+       "la",
+       "tarea",
+       "Pedro"
+      ]
+     ],
+     "extra": [
+      "haga",
+      "haces",
+      "hagan"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "Mr. López, go to the bank (formal)",
+      "hu": "López úr, menjen a bankba (önözve)",
+      "de": "Herr López, gehen Sie zur Bank (formell)"
+     },
+     "accept": [
+      [
+       "señor",
+       "López",
+       "vaya",
+       "al",
+       "banco"
+      ],
+      [
+       "vaya",
+       "al",
+       "banco",
+       "señor",
+       "López"
+      ]
+     ],
+     "extra": [
+      "ve",
+      "vayan",
+      "va"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Carlos, speak more slowly. (to a friend)",
+      "hu": "Carlos, beszélj lassabban. (barátnak)",
+      "de": "Carlos, sprich langsamer. (zu einem Freund)"
+     },
+     "model": "Carlos, *habla* más despacio.",
+     "accept": [
+      "Carlos, habla más despacio.",
+      "Carlos habla más despacio",
+      "habla más despacio Carlos",
+      "Carlos hablá más despacio",
+      "hablá más despacio Carlos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Carlos is a friend: tú. {:ar} hablá.",
+      "hu": "Carlos egy barát: tú. {:ar} hablá.",
+      "de": "Carlos ist ein Freund: tú. {:ar} hablá."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Doctor, tell the truth. (formal)",
+      "hu": "Doktor úr, mondja az igazat. (önözve)",
+      "de": "Herr Doktor, sagen Sie die Wahrheit. (formell)"
+     },
+     "model": "Doctor, *diga* la verdad.",
+     "accept": [
+      "Doctor, diga la verdad.",
+      "doctor diga la verdad",
+      "diga la verdad doctor",
+      "doctora diga la verdad",
+      "diga la verdad doctora"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "doctor is formal: usted.",
+      "hu": "A doctor udvarias megszólítás: usted.",
+      "de": "doctor ist formell: usted."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Gentlemen, come this way. (formal group)",
+      "hu": "Uraim, erre jöjjenek. (önözve, csoport)",
+      "de": "Meine Herren, kommen Sie hier entlang. (formell, mehrere)"
+     },
+     "model": "Señores, *pasen* por aquí.",
+     "accept": [
+      "Señores, pasen por aquí.",
+      "señores pasen por aquí",
+      "pasen por aquí señores"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "señores is a formal group.",
+      "hu": "A señores udvarias csoport.",
+      "de": "señores ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Ana, set the table, please. (to a friend)",
+      "hu": "Ana, terítsd meg az asztalt, kérlek. (barátnak)",
+      "de": "Ana, deck bitte den Tisch. (zu einer Freundin)"
+     },
+     "model": "Ana, *pon* la mesa, por favor.",
+     "accept": [
+      "Ana, pon la mesa, por favor.",
+      "Ana pon la mesa por favor",
+      "pon la mesa por favor Ana",
+      "Ana poné la mesa por favor",
+      "poné la mesa por favor Ana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Ana is a friend: tú. {:ar} poné.",
+      "hu": "Ana egy barát: tú. {:ar} poné.",
+      "de": "Ana ist eine Freundin: tú. {:ar} poné."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Ma'am, wait a moment. (formal)",
+      "hu": "Asszonyom, várjon egy pillanatot. (önözve)",
+      "de": "Gnädige Frau, warten Sie einen Moment. (formell)"
+     },
+     "model": "Señora, *espere* un momento.",
+     "accept": [
+      "Señora, espere un momento.",
+      "señora espere un momento",
+      "espere un momento señora"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "señora is formal: usted.",
+      "hu": "A señora udvarias megszólítás: usted.",
+      "de": "señora ist formell: usted."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Luis, come here. (to a friend)",
+      "hu": "Luis, gyere ide. (barátnak)",
+      "de": "Luis, komm her. (zu einem Freund)"
+     },
+     "model": "Luis, *ven* aquí.",
+     "accept": [
+      "Luis, ven aquí.",
+      "Luis ven aquí",
+      "ven aquí Luis",
+      "Luis vení aquí",
+      "vení aquí Luis"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ven is the short tú form. {:ar} vení.",
+      "hu": "A ven a rövid tú alak. {:ar} vení.",
+      "de": "ven ist die kurze tú-Form. {:ar} vení."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Mr. López, be careful. (formal)",
+      "hu": "López úr, legyen óvatos. (önözve)",
+      "de": "Herr López, seien Sie vorsichtig. (formell)"
+     },
+     "model": "Señor López, *tenga* cuidado.",
+     "accept": [
+      "Señor López, tenga cuidado.",
+      "señor López tenga cuidado",
+      "tenga cuidado señor López"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "señor is formal: usted.",
+      "hu": "A señor udvarias megszólítás: usted.",
+      "de": "señor ist formell: usted."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Ladies, write your name here. (formal group)",
+      "hu": "Hölgyeim, írják ide a nevüket. (önözve, csoport)",
+      "de": "Meine Damen, schreiben Sie Ihren Namen hierhin. (formell, mehrere)"
+     },
+     "model": "Señoras, *escriban* su nombre aquí.",
+     "accept": [
+      "Señoras, escriban su nombre aquí.",
+      "señoras escriban su nombre aquí",
+      "escriban su nombre aquí señoras"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "señoras is a formal group.",
+      "hu": "A señoras udvarias csoport.",
+      "de": "señoras ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Sara, leave the house now. (to a friend)",
+      "hu": "Sara, menj ki most a házból. (barátnak)",
+      "de": "Sara, geh jetzt aus dem Haus. (zu einer Freundin)"
+     },
+     "model": "Sara, *sal* de casa ahora.",
+     "accept": [
+      "Sara, sal de casa ahora.",
+      "Sara sal de casa ahora",
+      "sal de casa ahora Sara",
+      "Sara salí de casa ahora",
+      "salí de casa ahora Sara"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "sal is the short tú form. {:ar} salí.",
+      "hu": "A sal a rövid tú alak. {:ar} salí.",
+      "de": "sal ist die kurze tú-Form. {:ar} salí."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Sir, go to the bank. (formal)",
+      "hu": "Uram, menjen a bankba. (önözve)",
+      "de": "Mein Herr, gehen Sie zur Bank. (formell)"
+     },
+     "model": "Señor, *vaya* al banco.",
+     "accept": [
+      "Señor, vaya al banco.",
+      "señor vaya al banco",
+      "vaya al banco señor"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "vaya is the usted form of ir.",
+      "hu": "A vaya az ir usted alakja.",
+      "de": "vaya ist die usted-Form von ir."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Doctors, tell the truth. (formal group)",
+      "hu": "Doktor urak, mondják az igazat. (önözve, csoport)",
+      "de": "Doktoren, sagen Sie die Wahrheit. (formell, mehrere)"
+     },
+     "model": "Doctores, *digan* la verdad.",
+     "accept": [
+      "Doctores, digan la verdad.",
+      "doctores digan la verdad",
+      "digan la verdad doctores"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "doctores is a formal group.",
+      "hu": "A doctores udvarias csoport.",
+      "de": "doctores ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Pedro, do the homework. (to a friend)",
+      "hu": "Pedro, csináld meg a házi feladatot. (barátnak)",
+      "de": "Pedro, mach die Hausaufgaben. (zu einem Freund)"
+     },
+     "model": "Pedro, *haz* la tarea.",
+     "accept": [
+      "Pedro, haz la tarea.",
+      "Pedro haz la tarea",
+      "haz la tarea Pedro",
+      "Pedro hacé la tarea",
+      "hacé la tarea Pedro"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "haz is the short tú form. {:ar} hacé.",
+      "hu": "A haz a rövid tú alak. {:ar} hacé.",
+      "de": "haz ist die kurze tú-Form. {:ar} hacé."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Kids, eat the fruit. (a group)",
+      "hu": "Gyerekek, egyétek meg a gyümölcsöt. (csoport)",
+      "de": "Kinder, esst das Obst. (Gruppe)"
+     },
+     "model": "Niños, *coman* la fruta.",
+     "accept": [
+      "Niños, coman la fruta.",
+      "niños coman la fruta",
+      "coman la fruta niños",
+      "niños comed la fruta",
+      "comed la fruta niños"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:la} *coman*, {:es} friends say *comed*.",
+      "hu": "{:la} *coman*, {:es} barátok között *comed*.",
+      "de": "{:la} *coman*, {:es} unter Freunden *comed*."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "Ana, *habla* más despacio.",
+     "model": {
+      "en": "Ana, speak more slowly.",
+      "hu": "Ana, beszélj lassabban.",
+      "de": "Ana, sprich langsamer."
+     },
+     "accept": {
+      "en": [
+       "Ana, speak more slowly.",
+       "Ana speak more slowly",
+       "Ana speak slower",
+       "speak more slowly Ana",
+       "speak slower Ana"
+      ],
+      "hu": [
+       "Ana, beszélj lassabban",
+       "beszélj lassabban, Ana",
+       "Ana, lassabban beszélj"
+      ],
+      "de": [
+       "Ana, sprich langsamer",
+       "sprich langsamer, Ana"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Ana is a friend: tú.",
+      "hu": "Ana egy barát: tú.",
+      "de": "Ana ist eine Freundin: tú."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Señor, *pase* por aquí.",
+     "model": {
+      "en": "Sir, come this way.",
+      "hu": "Uram, erre jöjjön.",
+      "de": "Mein Herr, kommen Sie hier entlang."
+     },
+     "accept": {
+      "en": [
+       "Sir, come this way.",
+       "sir come this way",
+       "sir come through here",
+       "come this way sir",
+       "come through here sir"
+      ],
+      "hu": [
+       "Uram, erre jöjjön",
+       "erre jöjjön, uram",
+       "uram, jöjjön erre"
+      ],
+      "de": [
+       "Mein Herr, kommen Sie hier entlang",
+       "kommen Sie hier entlang, mein Herr",
+       "mein Herr, gehen Sie hier durch"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "señor is formal: usted.",
+      "hu": "A señor udvarias megszólítás: usted.",
+      "de": "señor ist formell: usted."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Sara, *pon* la mesa.",
+     "model": {
+      "en": "Sara, set the table.",
+      "hu": "Sara, terítsd meg az asztalt.",
+      "de": "Sara, deck den Tisch."
+     },
+     "accept": {
+      "en": [
+       "Sara, set the table.",
+       "Sara set the table",
+       "set the table Sara"
+      ],
+      "hu": [
+       "Sara, terítsd meg az asztalt",
+       "terítsd meg az asztalt, Sara",
+       "Sara, teríts meg"
+      ],
+      "de": [
+       "Sara, deck den Tisch",
+       "deck den Tisch, Sara",
+       "Sara, decke den Tisch"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "pon is the short tú form.",
+      "hu": "A pon a rövid tú alak.",
+      "de": "pon ist die kurze tú-Form."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Señoras, *coman* algo.",
+     "model": {
+      "en": "Ladies, eat something.",
+      "hu": "Hölgyeim, egyenek valamit.",
+      "de": "Meine Damen, essen Sie etwas."
+     },
+     "accept": {
+      "en": [
+       "Ladies, eat something.",
+       "ladies eat something",
+       "eat something ladies"
+      ],
+      "hu": [
+       "Hölgyeim, egyenek valamit",
+       "egyenek valamit, hölgyeim",
+       "hölgyeim, egyenek valami",
+       "hölgyeim, egyenek"
+      ],
+      "de": [
+       "Meine Damen, essen Sie etwas",
+       "essen Sie etwas, meine Damen",
+       "meine Damen, essen Sie was"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "señoras is a formal group.",
+      "hu": "A señoras udvarias csoport.",
+      "de": "señoras ist eine formelle Gruppe."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Doctora, *tenga* cuidado.",
+     "model": {
+      "en": "Doctor, be careful.",
+      "hu": "Doktornő, legyen óvatos.",
+      "de": "Frau Doktor, seien Sie vorsichtig."
+     },
+     "accept": {
+      "en": [
+       "Doctor, be careful.",
+       "doctor be careful",
+       "be careful doctor"
+      ],
+      "hu": [
+       "Doktornő, legyen óvatos",
+       "legyen óvatos, doktornő"
+      ],
+      "de": [
+       "Frau Doktor, seien Sie vorsichtig",
+       "seien Sie vorsichtig, Frau Doktor",
+       "Frau Doktor, passen Sie auf"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "doctora is formal: usted.",
+      "hu": "A doctora udvarias megszólítás: usted.",
+      "de": "doctora ist formell: usted."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "Carlos, *di* la verdad.",
+     "model": {
+      "en": "Carlos, tell the truth.",
+      "hu": "Carlos, mondd az igazat.",
+      "de": "Carlos, sag die Wahrheit."
+     },
+     "accept": {
+      "en": [
+       "Carlos, tell the truth.",
+       "Carlos tell the truth",
+       "tell the truth Carlos"
+      ],
+      "hu": [
+       "Carlos, mondd az igazat",
+       "mondd az igazat, Carlos",
+       "Carlos, mondd meg az igazat"
+      ],
+      "de": [
+       "Carlos, sag die Wahrheit",
+       "sag die Wahrheit, Carlos"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "di is the short tú form.",
+      "hu": "A di a rövid tú alak.",
+      "de": "di ist die kurze tú-Form."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Hablas más despacio.",
+     "tr": {
+      "en": "You speak more slowly.",
+      "hu": "Lassabban beszélsz.",
+      "de": "Du sprichst langsamer."
+     },
+     "to": {
+      "en": "the tú command",
+      "hu": "a tú felszólítás",
+      "de": "den Imperativ für tú"
+     },
+     "color": "e",
+     "model": "*Habla* más despacio.",
+     "accept": [
+      "Habla más despacio.",
+      "habla más despacio",
+      "hablá más despacio"
+     ],
+     "why": {
+      "en": "hablas → habla (drop the s)",
+      "hu": "hablas → habla (az s elmarad)",
+      "de": "hablas → habla (das s fällt weg)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Comes la fruta.",
+     "tr": {
+      "en": "You eat the fruit.",
+      "hu": "Megeszed a gyümölcsöt.",
+      "de": "Du isst das Obst."
+     },
+     "to": {
+      "en": "the tú command",
+      "hu": "a tú felszólítás",
+      "de": "den Imperativ für tú"
+     },
+     "color": "e",
+     "model": "*Come* la fruta.",
+     "accept": [
+      "Come la fruta.",
+      "come la fruta",
+      "comé la fruta"
+     ],
+     "why": {
+      "en": "comes → come (drop the s)",
+      "hu": "comes → come (az s elmarad)",
+      "de": "comes → come (das s fällt weg)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Ponen la mesa.",
+     "tr": {
+      "en": "They set the table.",
+      "hu": "Megterítik az asztalt.",
+      "de": "Sie decken den Tisch."
+     },
+     "to": {
+      "en": "the ustedes command",
+      "hu": "az ustedes felszólítás",
+      "de": "den Imperativ für ustedes"
+     },
+     "color": "e",
+     "model": "*Pongan* la mesa.",
+     "accept": [
+      "Pongan la mesa.",
+      "pongan la mesa",
+      "pongan ustedes la mesa"
+     ],
+     "why": {
+      "en": "ponen → pongan (the g is added)",
+      "hu": "ponen → pongan (a g bekerül)",
+      "de": "ponen → pongan (das g kommt dazu)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Hace la tarea.",
+     "tr": {
+      "en": "He does the homework.",
+      "hu": "Megcsinálja a házi feladatot.",
+      "de": "Er macht die Hausaufgaben."
+     },
+     "to": {
+      "en": "the usted command",
+      "hu": "az usted felszólítás",
+      "de": "den Imperativ für usted"
+     },
+     "color": "e",
+     "model": "*Haga* la tarea.",
+     "accept": [
+      "Haga la tarea.",
+      "haga la tarea",
+      "haga usted la tarea"
+     ],
+     "why": {
+      "en": "hace → haga (irregular)",
+      "hu": "hace → haga (rendhagyó)",
+      "de": "hace → haga (unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Usted habla despacio.",
+     "tr": {
+      "en": "You speak slowly.",
+      "hu": "Ön lassan beszél.",
+      "de": "Sie sprechen langsam."
+     },
+     "to": {
+      "en": "the usted command",
+      "hu": "az usted felszólítás",
+      "de": "den Imperativ für usted"
+     },
+     "color": "e",
+     "model": "*Hable* despacio.",
+     "accept": [
+      "Hable despacio.",
+      "hable despacio",
+      "hable usted despacio"
+     ],
+     "why": {
+      "en": "habla → hable (the vowel flips)",
+      "hu": "habla → hable (a magánhangzó felcserélődik)",
+      "de": "habla → hable (der Vokal wechselt)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Ustedes comen algo.",
+     "tr": {
+      "en": "You all eat something.",
+      "hu": "Önök esznek valamit.",
+      "de": "Ihr esst etwas."
+     },
+     "to": {
+      "en": "the ustedes command",
+      "hu": "az ustedes felszólítás",
+      "de": "den Imperativ für ustedes"
+     },
+     "color": "e",
+     "model": "*Coman* algo.",
+     "accept": [
+      "Coman algo.",
+      "coman algo",
+      "coman ustedes algo"
+     ],
+     "why": {
+      "en": "comen → coman (the vowel flips)",
+      "hu": "comen → coman (a magánhangzó felcserélődik)",
+      "de": "comen → coman (der Vokal wechselt)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Vienes aquí.",
+     "tr": {
+      "en": "You come here.",
+      "hu": "Idejössz.",
+      "de": "Du kommst hierher."
+     },
+     "to": {
+      "en": "the tú command",
+      "hu": "a tú felszólítás",
+      "de": "den Imperativ für tú"
+     },
+     "color": "e",
+     "model": "*Ven* aquí.",
+     "accept": [
+      "Ven aquí.",
+      "ven aquí",
+      "vení aquí"
+     ],
+     "why": {
+      "en": "vienes → ven (short irregular form)",
+      "hu": "vienes → ven (rövid rendhagyó alak)",
+      "de": "vienes → ven (kurze unregelmäßige Form)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Sale de casa.",
+     "tr": {
+      "en": "He leaves the house.",
+      "hu": "Elhagyja a házat.",
+      "de": "Er verlässt das Haus."
+     },
+     "to": {
+      "en": "the usted command",
+      "hu": "az usted felszólítás",
+      "de": "den Imperativ für usted"
+     },
+     "color": "e",
+     "model": "*Salga* de casa.",
+     "accept": [
+      "Salga de casa.",
+      "salga de casa",
+      "salga usted de casa"
+     ],
+     "why": {
+      "en": "sale → salga (the g is added)",
+      "hu": "sale → salga (a g bekerül)",
+      "de": "sale → salga (das g kommt dazu)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Tienen cuidado.",
+     "tr": {
+      "en": "They are careful.",
+      "hu": "Vigyáznak.",
+      "de": "Sie passen auf."
+     },
+     "to": {
+      "en": "the ustedes command",
+      "hu": "az ustedes felszólítás",
+      "de": "den Imperativ für ustedes"
+     },
+     "color": "e",
+     "model": "*Tengan* cuidado.",
+     "accept": [
+      "Tengan cuidado.",
+      "tengan cuidado",
+      "tengan ustedes cuidado"
+     ],
+     "why": {
+      "en": "tienen → tengan (the g is added)",
+      "hu": "tienen → tengan (a g bekerül)",
+      "de": "tienen → tengan (das g kommt dazu)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Vas al banco.",
+     "tr": {
+      "en": "You go to the bank.",
+      "hu": "Elmész a bankba.",
+      "de": "Du gehst zur Bank."
+     },
+     "to": {
+      "en": "the tú command",
+      "hu": "a tú felszólítás",
+      "de": "den Imperativ für tú"
+     },
+     "color": "e",
+     "model": "*Ve* al banco.",
+     "accept": [
+      "Ve al banco.",
+      "ve al banco",
+      "andá al banco"
+     ],
+     "why": {
+      "en": "vas → ve (short irregular form)",
+      "hu": "vas → ve (rövid rendhagyó alak)",
+      "de": "vas → ve (kurze unregelmäßige Form)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Dice la verdad.",
+     "tr": {
+      "en": "She tells the truth.",
+      "hu": "Igazat mond.",
+      "de": "Sie sagt die Wahrheit."
+     },
+     "to": {
+      "en": "the usted command",
+      "hu": "az usted felszólítás",
+      "de": "den Imperativ für usted"
+     },
+     "color": "e",
+     "model": "*Diga* la verdad.",
+     "accept": [
+      "Diga la verdad.",
+      "diga la verdad",
+      "diga usted la verdad"
+     ],
+     "why": {
+      "en": "dice → diga (the g is added)",
+      "hu": "dice → diga (a g bekerül)",
+      "de": "dice → diga (das g kommt dazu)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Eres amable.",
+     "tr": {
+      "en": "You are nice.",
+      "hu": "Kedves vagy.",
+      "de": "Du bist nett."
+     },
+     "to": {
+      "en": "the tú command",
+      "hu": "a tú felszólítás",
+      "de": "den Imperativ für tú"
+     },
+     "color": "e",
+     "model": "*Sé* amable.",
+     "accept": [
+      "Sé amable.",
+      "sé amable"
+     ],
+     "why": {
+      "en": "eres → sé (short irregular form)",
+      "hu": "eres → sé (rövid rendhagyó alak)",
+      "de": "eres → sé (kurze unregelmäßige Form)"
+     }
+    }
+   ]
+  }
+ ]
+}

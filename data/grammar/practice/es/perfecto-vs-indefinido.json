@@ -1,0 +1,3002 @@
+{
+ "format": 2,
+ "topic": "perfecto-vs-indefinido",
+ "title": {
+  "en": "Present perfect or preterite?",
+  "hu": "Perfecto vagy indefinido?",
+  "de": "Perfekt oder Indefinido?"
+ },
+ "sub": {
+  "en": "comí = I ate, he comido = I have eaten",
+  "hu": "comí = ettem (tegnap), he comido = ettem (eddig)",
+  "de": "comí = ich aß, he comido = ich habe gegessen"
+ },
+ "color": "c",
+ "cats": [
+  {
+   "name": {
+    "en": "preterite",
+    "hu": "befejezett múlt",
+    "de": "Indefinido"
+   },
+   "color": "a"
+  },
+  {
+   "name": {
+    "en": "present perfect",
+    "hu": "összetett múlt",
+    "de": "Perfekt"
+   },
+   "color": "c"
+  }
+ ],
+ "ask": {
+  "en": "Which tense is the underlined verb?",
+  "hu": "Melyik igeidő az aláhúzott ige?",
+  "de": "Welche Zeit ist das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "Which tense do you use for this?",
+  "hu": "Melyik igeidőt használod ehhez?",
+  "de": "Welche Zeit nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "Preterite: closed",
+    "hu": "Befejezett múlt: lezárt",
+    "de": "Indefinido: abgeschlossen"
+   },
+   "color": "a",
+   "points": [
+    {
+     "en": "One finished event: ayer {a comí}",
+     "hu": "Egy befejezett esemény: ayer {a comí}",
+     "de": "Ein abgeschlossenes Ereignis: ayer {a comí}"
+    },
+    {
+     "en": "With hoy, ya, nunca, alguna vez too: {:la}",
+     "hu": "A hoy, ya, nunca, alguna vez mellett is: {:la}",
+     "de": "Auch mit hoy, ya, nunca, alguna vez: {:la}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Present perfect: up to now",
+    "hu": "Összetett múlt: a mai napig",
+    "de": "Perfekt: bis jetzt"
+   },
+   "color": "c",
+   "points": [
+    {
+     "en": "It lasts, or keeps repeating, until now",
+     "hu": "Tart vagy ismétlődik a mai napig",
+     "de": "Es dauert an oder wiederholt sich bis jetzt"
+    },
+    {
+     "en": "hasta ahora {c he comido} en casa",
+     "hu": "hasta ahora {c he comido} en casa",
+     "de": "hasta ahora {c he comido} en casa"
+    },
+    {
+     "en": "With hoy, ya, nunca, alguna vez too: {:es}",
+     "hu": "A hoy, ya, nunca, alguna vez mellett is: {:es}",
+     "de": "Auch mit hoy, ya, nunca, alguna vez: {:es}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "todavía no",
+    "hu": "todavía no",
+    "de": "todavía no"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "It can still happen: todavía no {c he terminado} {:es}{:mx}",
+     "hu": "Még megtörténhet: todavía no {c he terminado} {:es}{:mx}",
+     "de": "Es kann noch passieren: todavía no {c he terminado} {:es}{:mx}"
+    },
+    {
+     "en": "Argentina: todavía no {a terminé} {:ar}",
+     "hu": "Argentína: todavía no {a terminé} {:ar}",
+     "de": "Argentinien: todavía no {a terminé} {:ar}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Preterite",
+    "hu": "Befejezett múlt",
+    "de": "Indefinido"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "ayer",
+     "gloss": {
+      "en": "yesterday",
+      "hu": "tegnap",
+      "de": "gestern"
+     },
+     "example": "Ayer {a comí} en casa de mi madre.",
+     "tr": {
+      "en": "Yesterday I ate at my mother's house.",
+      "hu": "Tegnap anyámnál ettem.",
+      "de": "Gestern habe ich bei meiner Mutter gegessen."
+     }
+    },
+    {
+     "word": "anoche",
+     "gloss": {
+      "en": "last night",
+      "hu": "tegnap este",
+      "de": "gestern Abend"
+     },
+     "example": "Anoche {a vi} esa película en el cine.",
+     "tr": {
+      "en": "Last night I saw that movie at the theater.",
+      "hu": "Tegnap este láttam azt a filmet a moziban.",
+      "de": "Gestern Abend habe ich den Film im Kino gesehen."
+     }
+    },
+    {
+     "word": "hace dos días",
+     "gloss": {
+      "en": "two days ago",
+      "hu": "két napja",
+      "de": "vor zwei Tagen"
+     },
+     "example": "Hace dos días {a hablé} con mi jefe.",
+     "tr": {
+      "en": "Two days ago I talked to my boss.",
+      "hu": "Két napja beszéltem a főnökömmel.",
+      "de": "Vor zwei Tagen habe ich mit meinem Chef gesprochen."
+     }
+    },
+    {
+     "word": "en 2020",
+     "gloss": {
+      "en": "in 2020",
+      "hu": "2020-ban",
+      "de": "2020"
+     },
+     "example": "En 2020 {a viajamos} a Perú.",
+     "tr": {
+      "en": "In 2020 we traveled to Peru.",
+      "hu": "2020-ban Peruba utaztunk.",
+      "de": "2020 sind wir nach Peru gereist."
+     }
+    },
+    {
+     "word": "el lunes",
+     "gloss": {
+      "en": "on Monday",
+      "hu": "hétfőn",
+      "de": "am Montag"
+     },
+     "example": "El lunes {a fuimos} al cine.",
+     "tr": {
+      "en": "On Monday we went to the movies.",
+      "hu": "Hétfőn moziba mentünk.",
+      "de": "Am Montag sind wir ins Kino gegangen."
+     }
+    },
+    {
+     "word": "el año pasado",
+     "gloss": {
+      "en": "last year",
+      "hu": "tavaly",
+      "de": "letztes Jahr"
+     },
+     "example": "El año pasado {a viajé} a la playa.",
+     "tr": {
+      "en": "Last year I traveled to the beach.",
+      "hu": "Tavaly a tengerpartra utaztam.",
+      "de": "Letztes Jahr bin ich an den Strand gefahren."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Two ways, both right",
+    "hu": "Két mód, mindkettő helyes",
+    "de": "Zwei Wege, beide richtig"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "hoy",
+     "gloss": {
+      "en": "today",
+      "hu": "ma",
+      "de": "heute"
+     },
+     "example": "Hoy {a trabajé} en la oficina. {:la}\nHoy {c he trabajado} en la oficina. {:es}",
+     "tr": {
+      "en": "Today I worked at the office.",
+      "hu": "Ma az irodában dolgoztam.",
+      "de": "Heute habe ich im Büro gearbeitet."
+     }
+    },
+    {
+     "word": "esta semana",
+     "gloss": {
+      "en": "this week",
+      "hu": "ezen a héten",
+      "de": "diese Woche"
+     },
+     "example": "Esta semana {a trabajamos} en casa. {:la}\nEsta semana {c hemos trabajado} en casa. {:es}",
+     "tr": {
+      "en": "This week we worked at home.",
+      "hu": "Ezen a héten otthon dolgoztunk.",
+      "de": "Diese Woche haben wir zu Hause gearbeitet."
+     }
+    },
+    {
+     "word": "ya",
+     "gloss": {
+      "en": "already",
+      "hu": "már",
+      "de": "schon"
+     },
+     "example": "Ya {a escribí} la carta. {:la}\nYa {c he escrito} la carta. {:es}",
+     "tr": {
+      "en": "I have already written the letter.",
+      "hu": "Már megírtam a levelet.",
+      "de": "Ich habe den Brief schon geschrieben."
+     }
+    },
+    {
+     "word": "todavía no",
+     "gloss": {
+      "en": "not yet",
+      "hu": "még nem",
+      "de": "noch nicht"
+     },
+     "example": "Todavía no {a comí}. {:ar}\nTodavía no {c he comido}. {:es}{:mx}",
+     "tr": {
+      "en": "I have not eaten yet.",
+      "hu": "Még nem ettem.",
+      "de": "Ich habe noch nicht gegessen."
+     }
+    },
+    {
+     "word": "nunca",
+     "gloss": {
+      "en": "never",
+      "hu": "soha",
+      "de": "nie"
+     },
+     "example": "Nunca {a vi} el mar. {:la}\nNunca {c he visto} el mar. {:es} (Latin America uses it too)",
+     "tr": {
+      "en": "I have never seen the sea.",
+      "hu": "Soha nem láttam a tengert.",
+      "de": "Ich habe nie das Meer gesehen."
+     }
+    },
+    {
+     "word": "alguna vez",
+     "gloss": {
+      "en": "ever",
+      "hu": "valaha",
+      "de": "jemals"
+     },
+     "example": "¿Alguna vez {a fuiste} al campo? {:la}\n¿Alguna vez {c has ido} al campo? {:es} (Latin America uses it too)",
+     "tr": {
+      "en": "Did you ever go to the countryside?",
+      "hu": "Voltál valaha vidéken?",
+      "de": "Warst du schon einmal auf dem Land?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Present perfect",
+    "hu": "Összetett múlt",
+    "de": "Perfekt"
+   },
+   "color": "c",
+   "items": [
+    {
+     "word": "hasta ahora",
+     "gloss": {
+      "en": "so far",
+      "hu": "eddig",
+      "de": "bisher"
+     },
+     "example": "Hasta ahora {c he trabajado} mucho.",
+     "tr": {
+      "en": "So far I have worked a lot.",
+      "hu": "Eddig sokat dolgoztam.",
+      "de": "Bis jetzt habe ich viel gearbeitet."
+     }
+    },
+    {
+     "word": "hasta ahorita {:mx}{:co}",
+     "gloss": {
+      "en": "up to right now",
+      "hu": "egészen mostanáig",
+      "de": "bis gerade eben"
+     },
+     "example": "Hasta ahorita no {c he visto} nada.",
+     "tr": {
+      "en": "Up to right now I have not seen anything.",
+      "hu": "Egészen mostanáig nem láttam semmit.",
+      "de": "Bis gerade eben habe ich nichts gesehen."
+     }
+    },
+    {
+     "word": "últimamente",
+     "gloss": {
+      "en": "lately",
+      "hu": "mostanában",
+      "de": "in letzter Zeit"
+     },
+     "example": "Últimamente {c hemos viajado} mucho.",
+     "tr": {
+      "en": "Lately we have traveled a lot.",
+      "hu": "Mostanában sokat utaztunk.",
+      "de": "In letzter Zeit sind wir viel gereist."
+     }
+    },
+    {
+     "word": "siempre … hasta hoy",
+     "gloss": {
+      "en": "always … until today",
+      "hu": "mindig … a mai napig",
+      "de": "immer … bis heute"
+     },
+     "example": "Siempre {c he vivido} aquí, hasta hoy.",
+     "tr": {
+      "en": "I have always lived here, until today.",
+      "hu": "Mindig itt éltem, a mai napig.",
+      "de": "Ich habe bis heute immer hier gewohnt."
+     }
+    },
+    {
+     "word": "desde hace un mes",
+     "gloss": {
+      "en": "for a month",
+      "hu": "egy hónapja",
+      "de": "seit einem Monat"
+     },
+     "example": "Desde hace un mes no {c he comido} en casa.",
+     "tr": {
+      "en": "I have not eaten at home for a month.",
+      "hu": "Egy hónapja nem ettem otthon.",
+      "de": "Seit einem Monat habe ich nicht zu Hause gegessen."
+     }
+    },
+    {
+     "word": "toda la semana",
+     "gloss": {
+      "en": "all week",
+      "hu": "egész héten",
+      "de": "die ganze Woche"
+     },
+     "example": "{c Ha llovido} toda la semana.",
+     "tr": {
+      "en": "It has rained all week.",
+      "hu": "Egész héten esett.",
+      "de": "Es hat die ganze Woche geregnet."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{a viajé}",
+    "gloss": {
+     "en": "closed year",
+     "hu": "lezárt év",
+     "de": "abgeschlossenes Jahr"
+    },
+    "example": "El año pasado viajé a la playa.",
+    "tr": {
+     "en": "Last year I traveled to the beach.",
+     "hu": "Tavaly a tengerpartra utaztam.",
+     "de": "Letztes Jahr bin ich an den Strand gefahren."
+    }
+   },
+   {
+    "word": "{c he viajado}",
+    "gloss": {
+     "en": "up to now",
+     "hu": "a mai napig",
+     "de": "bis jetzt"
+    },
+    "example": "Hasta ahora he viajado mucho.",
+    "tr": {
+     "en": "So far I have traveled a lot.",
+     "hu": "Eddig sokat utaztam.",
+     "de": "Bisher bin ich viel gereist."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{a vi}",
+    "gloss": {
+     "en": "one night",
+     "hu": "egy éjszaka",
+     "de": "eine Nacht"
+    },
+    "example": "Anoche vi esa película.",
+    "tr": {
+     "en": "Last night I saw that movie.",
+     "hu": "Tegnap este láttam azt a filmet.",
+     "de": "Gestern Abend habe ich den Film gesehen."
+    }
+   },
+   {
+    "word": "{c he visto}",
+    "gloss": {
+     "en": "the time up to now",
+     "hu": "az idő a mai napig",
+     "de": "die Zeit bis jetzt"
+    },
+    "example": "Últimamente he visto muchas películas.",
+    "tr": {
+     "en": "Lately I have seen a lot of movies.",
+     "hu": "Mostanában sok filmet láttam.",
+     "de": "In letzter Zeit habe ich viele Filme gesehen."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{a no comí}",
+    "gloss": {
+     "en": "yesterday only",
+     "hu": "csak tegnap",
+     "de": "nur gestern"
+    },
+    "example": "Ayer no comí en casa.",
+    "tr": {
+     "en": "Yesterday I did not eat at home.",
+     "hu": "Tegnap nem ettem otthon.",
+     "de": "Gestern habe ich nicht zu Hause gegessen."
+    }
+   },
+   {
+    "word": "{c no he comido}",
+    "gloss": {
+     "en": "still true now",
+     "hu": "most is igaz",
+     "de": "gilt auch jetzt noch"
+    },
+    "example": "Desde hace un mes no he comido en casa.",
+    "tr": {
+     "en": "I have not eaten at home for a month.",
+     "hu": "Egy hónapja nem ettem otthon.",
+     "de": "Seit einem Monat habe ich nicht zu Hause gegessen."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "Hoy {c he comido} tacos. {:es}",
+   "latam": "Hoy {a comí} tacos. {:la}",
+   "meaning": {
+    "en": "Today I ate tacos.",
+    "hu": "Ma tacót ettem.",
+    "de": "Heute habe ich Tacos gegessen."
+   },
+   "note": {
+    "en": "The same with esta mañana, esta semana.",
+    "hu": "Ugyanez az esta mañana, esta semana esetén.",
+    "de": "Dasselbe gilt für esta mañana, esta semana."
+   }
+  },
+  {
+   "spain": "¿Ya {c has comido}? {:es}",
+   "latam": "¿Ya {a comiste}? {:la}",
+   "meaning": {
+    "en": "Have you eaten yet?",
+    "hu": "Ettél már?",
+    "de": "Hast du schon gegessen?"
+   }
+  },
+  {
+   "spain": "Nunca {c he ido} a Europa. {:es}",
+   "latam": "Nunca {a fui} a Europa. {:la}",
+   "meaning": {
+    "en": "I have never been to Europe.",
+    "hu": "Soha nem voltam Európában.",
+    "de": "Ich war noch nie in Europa."
+   },
+   "note": {
+    "en": "With nunca and alguna vez Latin America also accepts the perfect.",
+    "hu": "A nunca és az alguna vez mellett Latin-Amerika is elfogadja az összetett múltat.",
+    "de": "Bei nunca und alguna vez akzeptiert auch Lateinamerika das Perfekt."
+   }
+  },
+  {
+   "spain": "Todavía no {c he terminado}. {:es}{:mx}",
+   "latam": "Todavía no {a terminé}. {:ar}",
+   "meaning": {
+    "en": "I have not finished yet.",
+    "hu": "Még nem fejeztem be.",
+    "de": "Ich bin noch nicht fertig."
+   },
+   "note": {
+    "en": "It can still happen, so Mexico uses the perfect here, like Spain.",
+    "hu": "Még megtörténhet, ezért Mexikó itt az összetett múltat használja, mint Spanyolország.",
+    "de": "Es kann noch passieren, deshalb benutzt Mexiko hier das Perfekt, wie Spanien."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "The same verb, yo, in both tenses.",
+    "hu": "Ugyanaz az ige, yo, mindkét igeidőben.",
+    "de": "Dasselbe Verb, yo, in beiden Zeiten."
+   },
+   "head": [
+    {
+     "en": "Verb",
+     "hu": "Ige",
+     "de": "Verb"
+    },
+    {
+     "en": "Ayer…",
+     "hu": "Tegnap…",
+     "de": "Gestern…"
+    },
+    {
+     "en": "Hasta ahora…",
+     "hu": "Eddig…",
+     "de": "Bisher…"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "comer"
+      }
+     },
+     {
+      "form": "com{a í}"
+     },
+     {
+      "form": "{c he} com{c ido}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "hablar"
+      }
+     },
+     {
+      "form": "habl{a é}"
+     },
+     {
+      "form": "{c he} habl{c ado}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "trabajar"
+      }
+     },
+     {
+      "form": "trabaj{a é}"
+     },
+     {
+      "form": "{c he} trabaj{c ado}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "viajar"
+      }
+     },
+     {
+      "form": "viaj{a é}"
+     },
+     {
+      "form": "{c he} viaj{c ado}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "dormir"
+      }
+     },
+     {
+      "form": "dorm{a í}"
+     },
+     {
+      "form": "{c he} dorm{c ido}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "ir"
+      }
+     },
+     {
+      "form": "{s fui}"
+     },
+     {
+      "form": "{c he ido}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "estar"
+      }
+     },
+     {
+      "form": "{s estuv}{a e}"
+     },
+     {
+      "form": "{c he} est{c ado}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "hacer"
+      }
+     },
+     {
+      "form": "{s hic}{a e}"
+     },
+     {
+      "form": "{c he} {s hecho}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "ver"
+      }
+     },
+     {
+      "form": "v{a i}"
+     },
+     {
+      "form": "{c he} {s visto}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "escribir"
+      }
+     },
+     {
+      "form": "escrib{a í}"
+     },
+     {
+      "form": "{c he} {s escrito}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "comer · Ayer…",
+      "hu": "comer · Tegnap…",
+      "de": "comer · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I ate",
+      "hu": "tegnap ettem",
+      "de": "gestern aß ich"
+     },
+     "verb": "",
+     "accept": [
+      "comí"
+     ],
+     "form": "com{a í}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "comer · Hasta ahora…",
+      "hu": "comer · Eddig…",
+      "de": "comer · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have eaten",
+      "hu": "eddig ettem",
+      "de": "bisher habe ich gegessen"
+     },
+     "verb": "",
+     "accept": [
+      "he comido"
+     ],
+     "form": "{c he} com{c ido}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "hablar · Ayer…",
+      "hu": "hablar · Tegnap…",
+      "de": "hablar · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I spoke",
+      "hu": "tegnap beszéltem",
+      "de": "gestern sprach ich"
+     },
+     "verb": "",
+     "accept": [
+      "hablé"
+     ],
+     "form": "habl{a é}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "hablar · Hasta ahora…",
+      "hu": "hablar · Eddig…",
+      "de": "hablar · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have spoken",
+      "hu": "eddig beszéltem",
+      "de": "bisher habe ich gesprochen"
+     },
+     "verb": "",
+     "accept": [
+      "he hablado"
+     ],
+     "form": "{c he} habl{c ado}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "trabajar · Ayer…",
+      "hu": "trabajar · Tegnap…",
+      "de": "trabajar · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I worked",
+      "hu": "tegnap dolgoztam",
+      "de": "gestern arbeitete ich"
+     },
+     "verb": "",
+     "accept": [
+      "trabajé"
+     ],
+     "form": "trabaj{a é}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "trabajar · Hasta ahora…",
+      "hu": "trabajar · Eddig…",
+      "de": "trabajar · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have worked",
+      "hu": "eddig dolgoztam",
+      "de": "bisher habe ich gearbeitet"
+     },
+     "verb": "",
+     "accept": [
+      "he trabajado"
+     ],
+     "form": "{c he} trabaj{c ado}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "viajar · Ayer…",
+      "hu": "viajar · Tegnap…",
+      "de": "viajar · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I traveled",
+      "hu": "tegnap utaztam",
+      "de": "gestern reiste ich"
+     },
+     "verb": "",
+     "accept": [
+      "viajé"
+     ],
+     "form": "viaj{a é}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "viajar · Hasta ahora…",
+      "hu": "viajar · Eddig…",
+      "de": "viajar · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have traveled",
+      "hu": "eddig utaztam",
+      "de": "bisher bin ich gereist"
+     },
+     "verb": "",
+     "accept": [
+      "he viajado"
+     ],
+     "form": "{c he} viaj{c ado}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "dormir · Ayer…",
+      "hu": "dormir · Tegnap…",
+      "de": "dormir · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I slept",
+      "hu": "tegnap aludtam",
+      "de": "gestern schlief ich"
+     },
+     "verb": "",
+     "accept": [
+      "dormí"
+     ],
+     "form": "dorm{a í}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "dormir · Hasta ahora…",
+      "hu": "dormir · Eddig…",
+      "de": "dormir · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have slept",
+      "hu": "eddig aludtam",
+      "de": "bisher habe ich geschlafen"
+     },
+     "verb": "",
+     "accept": [
+      "he dormido"
+     ],
+     "form": "{c he} dorm{c ido}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "ir · Ayer…",
+      "hu": "ir · Tegnap…",
+      "de": "ir · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I went",
+      "hu": "tegnap mentem",
+      "de": "gestern ging ich"
+     },
+     "verb": "",
+     "accept": [
+      "fui"
+     ],
+     "form": "{s fui}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ir · Hasta ahora…",
+      "hu": "ir · Eddig…",
+      "de": "ir · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have gone",
+      "hu": "eddig mentem",
+      "de": "bisher bin ich gegangen"
+     },
+     "verb": "",
+     "accept": [
+      "he ido"
+     ],
+     "form": "{c he ido}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "estar · Ayer…",
+      "hu": "estar · Tegnap…",
+      "de": "estar · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I was (estar)",
+      "hu": "tegnap voltam (estar)",
+      "de": "gestern war ich (estar)"
+     },
+     "verb": "",
+     "accept": [
+      "estuve"
+     ],
+     "form": "{s estuv}{a e}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "estar · Hasta ahora…",
+      "hu": "estar · Eddig…",
+      "de": "estar · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have been",
+      "hu": "eddig voltam",
+      "de": "bisher war ich"
+     },
+     "verb": "",
+     "accept": [
+      "he estado"
+     ],
+     "form": "{c he} est{c ado}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "hacer · Ayer…",
+      "hu": "hacer · Tegnap…",
+      "de": "hacer · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I did",
+      "hu": "tegnap csináltam",
+      "de": "gestern machte ich"
+     },
+     "verb": "",
+     "accept": [
+      "hice"
+     ],
+     "form": "{s hic}{a e}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "hacer · Hasta ahora…",
+      "hu": "hacer · Eddig…",
+      "de": "hacer · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have done",
+      "hu": "eddig csináltam",
+      "de": "bisher habe ich gemacht"
+     },
+     "verb": "",
+     "accept": [
+      "he hecho"
+     ],
+     "form": "{c he} {s hecho}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "ver · Ayer…",
+      "hu": "ver · Tegnap…",
+      "de": "ver · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I saw",
+      "hu": "tegnap láttam",
+      "de": "gestern sah ich"
+     },
+     "verb": "",
+     "accept": [
+      "vi"
+     ],
+     "form": "v{a i}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ver · Hasta ahora…",
+      "hu": "ver · Eddig…",
+      "de": "ver · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have seen",
+      "hu": "eddig láttam",
+      "de": "bisher habe ich gesehen"
+     },
+     "verb": "",
+     "accept": [
+      "he visto"
+     ],
+     "form": "{c he} {s visto}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "escribir · Ayer…",
+      "hu": "escribir · Tegnap…",
+      "de": "escribir · Gestern…"
+     },
+     "tr": {
+      "en": "yesterday I wrote",
+      "hu": "tegnap írtam",
+      "de": "gestern schrieb ich"
+     },
+     "verb": "",
+     "accept": [
+      "escribí"
+     ],
+     "form": "escrib{a í}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "escribir · Hasta ahora…",
+      "hu": "escribir · Eddig…",
+      "de": "escribir · Bisher…"
+     },
+     "tr": {
+      "en": "so far I have written",
+      "hu": "eddig írtam",
+      "de": "bisher habe ich geschrieben"
+     },
+     "verb": "",
+     "accept": [
+      "he escrito"
+     ],
+     "form": "{c he} {s escrito}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Preterite or perfect?",
+    "hu": "Befejezett múlt vagy összetett múlt?",
+    "de": "Indefinido oder Perfekt?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Ayer* [comí] con mi jefe.",
+     "tr": {
+      "en": "Yesterday I ate with my boss.",
+      "hu": "Tegnap a főnökömmel ettem.",
+      "de": "Gestern habe ich mit meinem Chef gegessen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*ayer* is a closed day.",
+      "hu": "Az *ayer* lezárt nap.",
+      "de": "*ayer* ist ein abgeschlossener Tag."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Últimamente* [he comido] muy bien.",
+     "tr": {
+      "en": "Lately I have eaten very well.",
+      "hu": "Mostanában nagyon jól ettem.",
+      "de": "In letzter Zeit habe ich sehr gut gegessen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*últimamente* runs up to now.",
+      "hu": "Az *últimamente* a mai napig tart.",
+      "de": "*últimamente* reicht bis jetzt."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Anoche* [vimos] una película.",
+     "tr": {
+      "en": "Last night we watched a movie.",
+      "hu": "Tegnap este megnéztünk egy filmet.",
+      "de": "Gestern Abend haben wir einen Film gesehen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*anoche* is over.",
+      "hu": "Az *anoche* már elmúlt.",
+      "de": "*anoche* ist vorbei."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Hasta ahora* no [ha llamado] nadie.",
+     "tr": {
+      "en": "So far no one has called.",
+      "hu": "Eddig senki nem hívott.",
+      "de": "Bisher hat niemand angerufen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hasta ahora* is still open.",
+      "hu": "A *hasta ahora* még nyitott.",
+      "de": "*hasta ahora* ist noch offen."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*En 2020* [viajaron] a Perú.",
+     "tr": {
+      "en": "In 2020 they traveled to Peru.",
+      "hu": "2020-ban Peruba utaztak.",
+      "de": "2020 sind sie nach Peru gereist."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*en 2020* is a closed year.",
+      "hu": "Az *en 2020* lezárt év.",
+      "de": "*en 2020* ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "Siempre [hemos vivido] aquí, *hasta hoy*.",
+     "tr": {
+      "en": "We have always lived here, until today.",
+      "hu": "Mindig itt éltünk, a mai napig.",
+      "de": "Wir haben bis heute immer hier gewohnt."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hasta hoy* reaches the present.",
+      "hu": "A *hasta hoy* a jelenig ér.",
+      "de": "*hasta hoy* reicht bis in die Gegenwart."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Hace dos días* [hablé] con Ana.",
+     "tr": {
+      "en": "Two days ago I talked to Ana.",
+      "hu": "Két napja beszéltem Anával.",
+      "de": "Vor zwei Tagen habe ich mit Ana gesprochen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*hace dos días* is one point in the past.",
+      "hu": "A *hace dos días* egy pont a múltban.",
+      "de": "*hace dos días* ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Desde hace un mes* [ha dormido] mal.",
+     "tr": {
+      "en": "He has slept badly for a month.",
+      "hu": "Egy hónapja rosszul alszik.",
+      "de": "Seit einem Monat schläft er schlecht."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*desde hace un mes* goes on now.",
+      "hu": "A *desde hace un mes* most is tart.",
+      "de": "*desde hace un mes* dauert jetzt noch an."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "{:es} *Hoy* [he trabajado] mucho.",
+     "tr": {
+      "en": "Today I have worked a lot.",
+      "hu": "Ma sokat dolgoztam.",
+      "de": "Heute habe ich viel gearbeitet."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hoy* is not over yet, so Spain uses he trabajado.",
+      "hu": "A *hoy* még nem ért véget, ezért Spanyolország a he trabajado alakot használja.",
+      "de": "*hoy* ist noch nicht vorbei, deshalb benutzt Spanien he trabajado."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "{:la} *Hoy* [trabajé] mucho.",
+     "tr": {
+      "en": "Today I worked a lot.",
+      "hu": "Ma sokat dolgoztam.",
+      "de": "Heute arbeitete ich viel."
+     },
+     "cat": 0,
+     "why": {
+      "en": "The work is done, so Latin America uses trabajé, even with *hoy*.",
+      "hu": "A munka megvan, ezért Latin-Amerika a trabajé alakot használja, még a *hoy* mellett is.",
+      "de": "Die Arbeit ist getan, deshalb benutzt Lateinamerika trabajé, auch mit *hoy*."
+     }
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "One finished event, last week",
+      "hu": "Egy befejezett esemény, múlt héten",
+      "de": "Ein abgeschlossenes Ereignis, letzte Woche"
+     },
+     "cat": 0,
+     "example": "La semana pasada fui al cine."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "Something that keeps repeating up to now",
+      "hu": "Valami, ami a mai napig ismétlődik",
+      "de": "Etwas, das sich bis jetzt wiederholt"
+     },
+     "cat": 1,
+     "example": "Últimamente he viajado mucho."
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "It started a month ago and still goes on",
+      "hu": "Egy hónapja kezdődött, és még tart",
+      "de": "Es hat vor einem Monat begonnen und dauert noch an"
+     },
+     "cat": 1,
+     "example": "Desde hace un mes he estudiado español."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "A date in the past",
+      "hu": "Egy múltbeli dátum",
+      "de": "Ein Datum in der Vergangenheit"
+     },
+     "cat": 0,
+     "example": "El 5 de mayo llegó mi tía."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Yesterday I wrote a letter.",
+      "hu": "Tegnap írtam egy levelet.",
+      "de": "Gestern schrieb ich einen Brief."
+     },
+     "sentence": "Ayer ___ una carta.",
+     "options": [
+      "escribí",
+      "he escrito",
+      "escribió",
+      "escribo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with ayer.",
+       "hu": "Az összetett múlt nem megy az ayer mellé.",
+       "de": "Das Perfekt passt nicht zu ayer."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Lately we have worked a lot.",
+      "hu": "Mostanában sokat dolgoztunk.",
+      "de": "In letzter Zeit haben wir viel gearbeitet."
+     },
+     "sentence": "Últimamente ___ mucho.",
+     "options": [
+      "hemos trabajado",
+      "han trabajado",
+      "hemos trabajando",
+      "trabajaremos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "-ando does not go with haber.",
+       "hu": "Az -ando nem megy a haber mellé.",
+       "de": "-ando passt nicht zu haber."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "They saw Ana last night.",
+      "hu": "Tegnap este látták Anát.",
+      "de": "Gestern Abend sahen sie Ana."
+     },
+     "sentence": "Anoche ___ a Ana.",
+     "options": [
+      "vieron",
+      "han visto",
+      "vio",
+      "verán"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with anoche.",
+       "hu": "Az összetett múlt nem megy az anoche mellé.",
+       "de": "Das Perfekt passt nicht zu anoche."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "So far he has not said anything.",
+      "hu": "Eddig nem mondott semmit.",
+      "de": "Bisher hat er nichts gesagt."
+     },
+     "sentence": "Hasta ahora no ___ nada.",
+     "options": [
+      "ha dicho",
+      "ha decido",
+      "he dicho",
+      "han dicho"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "hasta ahora is still open.",
+      "hu": "A hasta ahora még nyitott.",
+      "de": "hasta ahora ist noch offen."
+     },
+     "wrong": [
+      {
+       "en": "The participle of decir is dicho.",
+       "hu": "A decir melléknévi igeneve dicho.",
+       "de": "Das Partizip von decir ist dicho."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Ana traveled to Cuba in 2019.",
+      "hu": "2019-ben Ana Kubába utazott.",
+      "de": "2019 reiste Ana nach Kuba."
+     },
+     "sentence": "En 2019 Ana ___ a Cuba.",
+     "options": [
+      "viajó",
+      "viajaste",
+      "ha viajado",
+      "viaja"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "2019 is a closed year.",
+      "hu": "A 2019 lezárt év.",
+      "de": "2019 ist ein abgeschlossenes Jahr."
+     },
+     "wrong": [
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      },
+      {
+       "en": "The perfect does not go with a closed year.",
+       "hu": "Az összetett múlt nem megy lezárt év mellé.",
+       "de": "Das Perfekt passt nicht zu einem abgeschlossenen Jahr."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "I have not slept well for a week.",
+      "hu": "Egy hete nem aludtam jól.",
+      "de": "Seit einer Woche habe ich nicht gut geschlafen."
+     },
+     "sentence": "Desde hace una semana no ___ bien.",
+     "options": [
+      "he dormido",
+      "ha dormido",
+      "he dormiendo",
+      "dormiré"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "It still goes on.",
+      "hu": "Még tart.",
+      "de": "Es dauert noch an."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "The participle is dormido.",
+       "hu": "A melléknévi igenév dormido.",
+       "de": "Das Partizip ist dormido."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "On Monday we went to the movies.",
+      "hu": "Hétfőn moziba mentünk.",
+      "de": "Am Montag sind wir ins Kino gegangen."
+     },
+     "sentence": "El lunes ___ al cine.",
+     "options": [
+      "fuimos",
+      "fueron",
+      "hemos ido",
+      "iremos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el lunes is a closed day.",
+      "hu": "Az el lunes lezárt nap.",
+      "de": "el lunes ist ein abgeschlossener Tag."
+     },
+     "wrong": [
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "The perfect does not go with a closed day.",
+       "hu": "Az összetett múlt nem megy lezárt nap mellé.",
+       "de": "Das Perfekt passt nicht zu einem abgeschlossenen Tag."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "My parents have always lived here.",
+      "hu": "A szüleim mindig itt éltek. (mostanáig is)",
+      "de": "Meine Eltern haben schon immer hier gewohnt."
+     },
+     "sentence": "Mis padres siempre ___ aquí.",
+     "options": [
+      "han vivido",
+      "ha vivido",
+      "han vividos",
+      "vivirán"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "It is true up to today.",
+      "hu": "A mai napig igaz.",
+      "de": "Es gilt bis heute."
+     },
+     "wrong": [
+      {
+       "en": "Padres are two people: han.",
+       "hu": "A padres két ember: han.",
+       "de": "Padres sind zwei Personen: han."
+      },
+      {
+       "en": "The participle never changes.",
+       "hu": "A melléknévi igenév soha nem változik.",
+       "de": "Das Partizip ändert sich nie."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Two days ago he did the shopping.",
+      "hu": "Két napja bevásárolt.",
+      "de": "Vor zwei Tagen machte er die Einkäufe."
+     },
+     "sentence": "Hace dos días ___ las compras.",
+     "options": [
+      "hizo",
+      "ha hecho",
+      "hice",
+      "hació"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished event.",
+      "hu": "Egy befejezett esemény.",
+      "de": "Ein abgeschlossenes Ereignis."
+     },
+     "wrong": [
+      {
+       "en": "The perfect does not go with hace dos días.",
+       "hu": "Az összetett múlt nem megy a hace dos días mellé.",
+       "de": "Das Perfekt passt nicht zu hace dos días."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "I have seen many movies lately.",
+      "hu": "Mostanában sok filmet láttam.",
+      "de": "In letzter Zeit habe ich viele Filme gesehen."
+     },
+     "sentence": "Últimamente ___ muchas películas.",
+     "options": [
+      "he visto",
+      "he vido",
+      "han visto",
+      "veré"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "It keeps repeating up to now.",
+      "hu": "A mai napig ismétlődik.",
+      "de": "Es wiederholt sich bis jetzt."
+     },
+     "wrong": [
+      {
+       "en": "The participle of ver is visto.",
+       "hu": "A ver melléknévi igeneve visto.",
+       "de": "Das Partizip von ver ist visto."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Ayer comí en casa.",
+     "target": "Ayer",
+     "tr": {
+      "en": "Yesterday I ate at home.",
+      "hu": "Tegnap otthon ettem.",
+      "de": "Gestern habe ich zu Hause gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a past habit or background → imperfect",
+        "hu": "múltbeli szokás vagy háttér → folyamatos múlt",
+        "de": "eine Gewohnheit oder ein Hintergrund in der Vergangenheit → Imperfekt"
+       },
+       "wrong": {
+        "en": "this would be a habit or a background, but «ayer» (yesterday) marks one closed occasion",
+        "hu": "ez szokás vagy háttér volna, de az «ayer» (tegnap) egy lezárt alkalmat jelöl",
+        "de": "das wäre eine Gewohnheit oder ein Hintergrund, aber «ayer» (gestern) markiert einen abgeschlossenen Einzelfall"
+       }
+      },
+      {
+       "text": {
+        "en": "a closed, one-time event in the past → preterite",
+        "hu": "lezárt, egyszeri múltbeli esemény → befejezett múlt",
+        "de": "ein abgeschlossenes, einmaliges Ereignis in der Vergangenheit → Indefinido"
+       }
+      },
+      {
+       "text": {
+        "en": "a situation that lasts or repeats up to the present moment → present perfect",
+        "hu": "olyan helyzet, amely a mostani pillanatig tart vagy ismétlődik → befejezett jelen",
+        "de": "eine Situation, die bis jetzt andauert oder sich wiederholt → Perfekt"
+       },
+       "wrong": {
+        "en": "this would mark time tied to now, but «ayer» (yesterday) is a closed point in time",
+        "hu": "ez a mához kötött időt jelölné, de az «ayer» (tegnap) lezárt időpont",
+        "de": "das würde eine mit dem Jetzt verbundene Zeit markieren, aber «ayer» (gestern) ist ein abgeschlossener Zeitpunkt"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-1",
+     "sentence": "Hasta ahora he trabajado mucho.",
+     "target": "Hasta ahora",
+     "tr": {
+      "en": "So far I have worked a lot.",
+      "hu": "Eddig sokat dolgoztam.",
+      "de": "Bis jetzt habe ich viel gearbeitet."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a situation that lasts or repeats up to the present moment → present perfect",
+        "hu": "olyan helyzet, amely a mostani pillanatig tart vagy ismétlődik → befejezett jelen",
+        "de": "eine Situation, die bis jetzt andauert oder sich wiederholt → Perfekt"
+       }
+      },
+      {
+       "text": {
+        "en": "a past habit or background → imperfect",
+        "hu": "múltbeli szokás vagy háttér → folyamatos múlt",
+        "de": "eine Gewohnheit oder ein Hintergrund in der Vergangenheit → Imperfekt"
+       },
+       "wrong": {
+        "en": "this would be a past habit or background, but «hasta ahora» (so far) looks at the time up to now",
+        "hu": "ez múltbeli szokás vagy háttér volna, de a «hasta ahora» (eddig) a mostanáig tartó időt nézi",
+        "de": "das wäre eine vergangene Gewohnheit oder ein Hintergrund, aber «hasta ahora» (bis jetzt) blickt auf die Zeit bis jetzt"
+       }
+      },
+      {
+       "text": {
+        "en": "a closed, one-time event in the past → preterite",
+        "hu": "lezárt, egyszeri múltbeli esemény → befejezett múlt",
+        "de": "ein abgeschlossenes, einmaliges Ereignis in der Vergangenheit → Indefinido"
+       },
+       "wrong": {
+        "en": "this would mark a closed moment, but «hasta ahora» (so far) looks at the time up to now",
+        "hu": "ez lezárt pillanatot jelölne, de a «hasta ahora» (eddig) a mostanáig tartó időt nézi",
+        "de": "das würde einen abgeschlossenen Zeitpunkt markieren, aber «hasta ahora» (bis jetzt) blickt auf die Zeit bis jetzt"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-2",
+     "sentence": "¿Alguna vez fuiste a Perú?",
+     "target": "fuiste",
+     "tr": {
+      "en": "Have you ever been to Peru?",
+      "hu": "Jártál már valaha Peruban?",
+      "de": "Warst du schon mal in Peru?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "alguna vez with the preterite: {:la}",
+        "hu": "alguna vez befejezett múlttal: {:la}",
+        "de": "alguna vez mit dem Indefinido: {:la}"
+       }
+      },
+      {
+       "text": {
+        "en": "a habit in the past",
+        "hu": "múltbeli szokás",
+        "de": "eine Gewohnheit in der Vergangenheit"
+       },
+       "wrong": {
+        "en": "That would be the imperfect: ibas a Perú cada año.",
+        "hu": "Az a folyamatos múlt lenne: ibas a Perú cada año.",
+        "de": "Das wäre der Imperfecto: ibas a Perú cada año."
+       }
+      },
+      {
+       "text": {
+        "en": "Spain says it this way",
+        "hu": "Spanyolországban így mondják",
+        "de": "So sagt man es in Spanien"
+       },
+       "wrong": {
+        "en": "Spain prefers the perfect: ¿has ido alguna vez a Perú?",
+        "hu": "Spanyolország az összetett múltat részesíti előnyben: ¿has ido alguna vez a Perú?",
+        "de": "Spanien bevorzugt das Perfekt: ¿has ido alguna vez a Perú?"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-3",
+     "sentence": "En 2020 fuimos a la playa.",
+     "target": "En 2020",
+     "tr": {
+      "en": "In 2020 we went to the beach.",
+      "hu": "2020-ban a tengerparton voltunk.",
+      "de": "2020 sind wir an den Strand gegangen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a situation that lasts or repeats up to the present moment → present perfect",
+        "hu": "olyan helyzet, amely a mostani pillanatig tart vagy ismétlődik → befejezett jelen",
+        "de": "eine Situation, die bis jetzt andauert oder sich wiederholt → Perfekt"
+       },
+       "wrong": {
+        "en": "this would mark time tied to now, but «en 2020» (in 2020) is a closed point in time",
+        "hu": "ez a mához kötött időt jelölné, de az «en 2020» (2020-ban) lezárt időpont",
+        "de": "das würde eine mit dem Jetzt verbundene Zeit markieren, aber «en 2020» (im Jahr 2020) ist ein abgeschlossener Zeitpunkt"
+       }
+      },
+      {
+       "text": {
+        "en": "a past habit or background → imperfect",
+        "hu": "múltbeli szokás vagy háttér → folyamatos múlt",
+        "de": "eine Gewohnheit oder ein Hintergrund in der Vergangenheit → Imperfekt"
+       },
+       "wrong": {
+        "en": "this would be a habit or a background, but «en 2020» (in 2020) marks one closed occasion",
+        "hu": "ez szokás vagy háttér volna, de az «en 2020» (2020-ban) egy lezárt alkalmat jelöl",
+        "de": "das wäre eine Gewohnheit oder ein Hintergrund, aber «en 2020» (im Jahr 2020) markiert einen abgeschlossenen Einzelfall"
+       }
+      },
+      {
+       "text": {
+        "en": "a closed, one-time event in the past → preterite",
+        "hu": "lezárt, egyszeri múltbeli esemény → befejezett múlt",
+        "de": "ein abgeschlossenes, einmaliges Ereignis in der Vergangenheit → Indefinido"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-4",
+     "sentence": "Todavía no he comido.",
+     "target": "he comido",
+     "tr": {
+      "en": "I have not eaten yet.",
+      "hu": "Még nem ettem.",
+      "de": "Ich habe noch nicht gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "still open, it can happen: {:es}{:mx}",
+        "hu": "még nyitott, megtörténhet: {:es}{:mx}",
+        "de": "noch offen, es kann passieren: {:es}{:mx}"
+       }
+      },
+      {
+       "text": {
+        "en": "the meal is over",
+        "hu": "az étkezés véget ért",
+        "de": "das Essen ist vorbei"
+       },
+       "wrong": {
+        "en": "Then it would be a closed event: ayer no comí.",
+        "hu": "Akkor lezárt esemény lenne: ayer no comí.",
+        "de": "Dann wäre es ein abgeschlossenes Ereignis: ayer no comí."
+       }
+      },
+      {
+       "text": {
+        "en": "a habit in the past",
+        "hu": "múltbeli szokás",
+        "de": "eine Gewohnheit in der Vergangenheit"
+       },
+       "wrong": {
+        "en": "That would be the imperfect: antes no comía.",
+        "hu": "Az a folyamatos múlt lenne: antes no comía.",
+        "de": "Das wäre der Imperfecto: antes no comía."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-5",
+     "sentence": "Anoche vi una película.",
+     "target": "Anoche",
+     "tr": {
+      "en": "Last night I saw a film.",
+      "hu": "Tegnap este láttam egy filmet.",
+      "de": "Gestern Abend habe ich einen Film gesehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a closed, one-time event in the past → preterite",
+        "hu": "lezárt, egyszeri múltbeli esemény → befejezett múlt",
+        "de": "ein abgeschlossenes, einmaliges Ereignis in der Vergangenheit → Indefinido"
+       }
+      },
+      {
+       "text": {
+        "en": "a situation that lasts or repeats up to the present moment → present perfect",
+        "hu": "olyan helyzet, amely a mostani pillanatig tart vagy ismétlődik → befejezett jelen",
+        "de": "eine Situation, die bis jetzt andauert oder sich wiederholt → Perfekt"
+       },
+       "wrong": {
+        "en": "this would mark time tied to now, but «anoche» (last night) is a closed point in time",
+        "hu": "ez a mához kötött időt jelölné, de az «anoche» (tegnap este) lezárt időpont",
+        "de": "das würde eine mit dem Jetzt verbundene Zeit markieren, aber «anoche» (gestern Abend) ist ein abgeschlossener Zeitpunkt"
+       }
+      },
+      {
+       "text": {
+        "en": "a past habit or background → imperfect",
+        "hu": "múltbeli szokás vagy háttér → folyamatos múlt",
+        "de": "eine Gewohnheit oder ein Hintergrund in der Vergangenheit → Imperfekt"
+       },
+       "wrong": {
+        "en": "this would be a habit or a background, but «anoche» (last night) marks one closed occasion",
+        "hu": "ez szokás vagy háttér volna, de az «anoche» (tegnap este) egy lezárt alkalmat jelöl",
+        "de": "das wäre eine Gewohnheit oder ein Hintergrund, aber «anoche» (gestern Abend) markiert einen abgeschlossenen Einzelfall"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-6",
+     "sentence": "Últimamente he comido bien.",
+     "target": "Últimamente",
+     "tr": {
+      "en": "Lately I have eaten well.",
+      "hu": "Mostanában jól ettem.",
+      "de": "In letzter Zeit habe ich gut gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a closed, one-time event in the past → preterite",
+        "hu": "lezárt, egyszeri múltbeli esemény → befejezett múlt",
+        "de": "ein abgeschlossenes, einmaliges Ereignis in der Vergangenheit → Indefinido"
+       },
+       "wrong": {
+        "en": "this would mark a closed moment, but «últimamente» (lately) looks at the time up to now",
+        "hu": "ez lezárt pillanatot jelölne, de az «últimamente» (mostanában) a mostanáig tartó időt nézi",
+        "de": "das würde einen abgeschlossenen Zeitpunkt markieren, aber «últimamente» (in letzter Zeit) blickt auf die Zeit bis jetzt"
+       }
+      },
+      {
+       "text": {
+        "en": "a past habit or background → imperfect",
+        "hu": "múltbeli szokás vagy háttér → folyamatos múlt",
+        "de": "eine Gewohnheit oder ein Hintergrund in der Vergangenheit → Imperfekt"
+       },
+       "wrong": {
+        "en": "this would be a past habit or background, but «últimamente» (lately) looks at the time up to now",
+        "hu": "ez múltbeli szokás vagy háttér volna, de az «últimamente» (mostanában) a mostanáig tartó időt nézi",
+        "de": "das wäre eine vergangene Gewohnheit oder ein Hintergrund, aber «últimamente» (in letzter Zeit) blickt auf die Zeit bis jetzt"
+       }
+      },
+      {
+       "text": {
+        "en": "a situation that lasts or repeats up to the present moment → present perfect",
+        "hu": "olyan helyzet, amely a mostani pillanatig tart vagy ismétlődik → befejezett jelen",
+        "de": "eine Situation, die bis jetzt andauert oder sich wiederholt → Perfekt"
+       }
+      }
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I ate yesterday",
+      "hu": "Tegnap ettem.",
+      "de": "Gestern aß ich."
+     },
+     "accept": [
+      [
+       "ayer",
+       "comí"
+      ],
+      [
+       "comí",
+       "ayer"
+      ]
+     ],
+     "extra": [
+      "comió",
+      "he",
+      "comido"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Lately I have slept badly",
+      "hu": "Mostanában rosszul aludtam.",
+      "de": "In letzter Zeit habe ich schlecht geschlafen."
+     },
+     "accept": [
+      [
+       "últimamente",
+       "he",
+       "dormido",
+       "mal"
+      ],
+      [
+       "he",
+       "dormido",
+       "mal",
+       "últimamente"
+      ]
+     ],
+     "extra": [
+      "dormí",
+      "durmió",
+      "ha"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "We went to Peru",
+      "hu": "Peruba mentünk.",
+      "de": "Wir sind nach Peru gefahren."
+     },
+     "accept": [
+      [
+       "fuimos",
+       "a",
+       "Perú"
+      ]
+     ],
+     "extra": [
+      "fueron",
+      "vamos",
+      "en"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "So far I have worked",
+      "hu": "Eddig dolgoztam.",
+      "de": "Bisher habe ich gearbeitet."
+     },
+     "accept": [
+      [
+       "hasta",
+       "ahora",
+       "he",
+       "trabajado"
+      ],
+      [
+       "he",
+       "trabajado",
+       "hasta",
+       "ahora"
+      ]
+     ],
+     "extra": [
+      "trabajo",
+      "ha",
+      "trabajó"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "She saw Luis last night",
+      "hu": "Tegnap este látta Luist.",
+      "de": "Gestern Abend sah sie Luis."
+     },
+     "accept": [
+      [
+       "anoche",
+       "vio",
+       "a",
+       "Luis"
+      ],
+      [
+       "vio",
+       "a",
+       "Luis",
+       "anoche"
+      ]
+     ],
+     "extra": [
+      "vi",
+      "ha",
+      "visto"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "They have always lived here",
+      "hu": "Mindig itt éltek. (mostanáig is)",
+      "de": "Sie haben schon immer hier gewohnt."
+     },
+     "accept": [
+      [
+       "siempre",
+       "han",
+       "vivido",
+       "aquí"
+      ],
+      [
+       "han",
+       "vivido",
+       "siempre",
+       "aquí"
+      ],
+      [
+       "han",
+       "vivido",
+       "aquí",
+       "siempre"
+      ],
+      [
+       "aquí",
+       "han",
+       "vivido",
+       "siempre"
+      ],
+      [
+       "aquí",
+       "siempre",
+       "han",
+       "vivido"
+      ]
+     ],
+     "extra": [
+      "ha",
+      "vividos",
+      "vivieron"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "I talked to Ana yesterday",
+      "hu": "Tegnap beszéltem Anával.",
+      "de": "Gestern sprach ich mit Ana."
+     },
+     "accept": [
+      [
+       "ayer",
+       "hablé",
+       "con",
+       "Ana"
+      ],
+      [
+       "hablé",
+       "con",
+       "Ana",
+       "ayer"
+      ],
+      [
+       "hablé",
+       "ayer",
+       "con",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "habló",
+      "he",
+      "hablado"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "He has not called",
+      "hu": "Még nem hívott.",
+      "de": "Er hat noch nicht angerufen."
+     },
+     "accept": [
+      [
+       "no",
+       "ha",
+       "llamado"
+      ]
+     ],
+     "extra": [
+      "he",
+      "llamó",
+      "llamando"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Lately we have traveled",
+      "hu": "Mostanában utaztunk.",
+      "de": "In letzter Zeit sind wir gereist."
+     },
+     "accept": [
+      [
+       "últimamente",
+       "hemos",
+       "viajado"
+      ],
+      [
+       "hemos",
+       "viajado",
+       "últimamente"
+      ]
+     ],
+     "extra": [
+      "han",
+      "viajamos",
+      "viajar"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "They did the homework",
+      "hu": "Megcsinálták a leckét.",
+      "de": "Sie machten die Hausaufgaben."
+     },
+     "accept": [
+      [
+       "hicieron",
+       "la",
+       "tarea"
+      ]
+     ],
+     "extra": [
+      "hacieron",
+      "han",
+      "hizo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Yesterday I ate at home.",
+      "hu": "Tegnap otthon ettem.",
+      "de": "Gestern habe ich zu Hause gegessen."
+     },
+     "model": "Ayer *comí* en casa.",
+     "accept": [
+      "Ayer comí en casa.",
+      "ayer comí en casa",
+      "ayer comí en mi casa",
+      "ayer yo comí en casa",
+      "ayer yo comí en mi casa",
+      "comí en casa ayer",
+      "comí en mi casa ayer",
+      "yo comí en casa ayer",
+      "yo comí en mi casa ayer"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ayer is closed.",
+      "hu": "Az ayer lezárt.",
+      "de": "ayer ist abgeschlossen."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Lately I have slept badly.",
+      "hu": "Mostanában rosszul aludtam.",
+      "de": "In letzter Zeit habe ich schlecht geschlafen."
+     },
+     "model": "Últimamente *he dormido* mal.",
+     "accept": [
+      "Últimamente he dormido mal.",
+      "últimamente he dormido mal",
+      "últimamente yo he dormido mal",
+      "he dormido mal últimamente",
+      "yo he dormido mal últimamente"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Last night we watched a movie.",
+      "hu": "Tegnap este megnéztünk egy filmet.",
+      "de": "Gestern Abend haben wir einen Film gesehen."
+     },
+     "model": "Anoche *vimos* una película.",
+     "accept": [
+      "Anoche vimos una película.",
+      "anoche vimos una película",
+      "anoche vimos una peli",
+      "anoche nosotros/nosotras vimos una película",
+      "anoche nosotros/nosotras vimos una peli",
+      "vimos una película anoche",
+      "vimos una peli anoche",
+      "nosotros/nosotras vimos una película anoche",
+      "nosotros/nosotras vimos una peli anoche",
+      "anoche nosotros vimos una película",
+      "anoche nosotros vimos una peli",
+      "nosotros vimos una película anoche",
+      "nosotros vimos una peli anoche",
+      "anoche nosotras vimos una película",
+      "anoche nosotras vimos una peli",
+      "nosotras vimos una película anoche",
+      "nosotras vimos una peli anoche"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "So far he has not called.",
+      "hu": "Eddig nem hívott.",
+      "de": "Bisher hat er nicht angerufen."
+     },
+     "model": "Hasta ahora no *ha llamado*.",
+     "accept": [
+      "Hasta ahora no ha llamado.",
+      "hasta ahora no ha llamado",
+      "hasta ahora él no ha llamado",
+      "no ha llamado hasta ahora",
+      "él no ha llamado hasta ahora"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "hasta ahora is still open.",
+      "hu": "A hasta ahora még nyitott.",
+      "de": "hasta ahora ist noch offen."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I talked to Ana yesterday.",
+      "hu": "Tegnap beszéltem Anával.",
+      "de": "Gestern habe ich mit Ana gesprochen."
+     },
+     "model": "*Hablé* con Ana ayer.",
+     "accept": [
+      "Hablé con Ana ayer.",
+      "ayer hablé con Ana",
+      "ayer yo hablé con Ana",
+      "hablé con Ana ayer",
+      "yo hablé con Ana ayer",
+      "hablé ayer con Ana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One finished event.",
+      "hu": "Egy befejezett esemény.",
+      "de": "Ein abgeschlossenes Ereignis."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They traveled to Peru in 2020.",
+      "hu": "2020-ban Peruba utaztak.",
+      "de": "2020 sind sie nach Peru gereist."
+     },
+     "model": "*Viajaron* a Perú en 2020.",
+     "accept": [
+      "Viajaron a Perú en 2020.",
+      "en 2020 viajaron a Perú",
+      "en 2020 viajaron al Perú",
+      "en 2020 ellos viajaron a Perú",
+      "en 2020 ellos viajaron al Perú",
+      "viajaron a Perú en 2020",
+      "viajaron al Perú en 2020",
+      "ellos viajaron a Perú en 2020",
+      "ellos viajaron al Perú en 2020",
+      "en 2020 ellas viajaron a Perú",
+      "en 2020 ellas viajaron al Perú",
+      "ellas viajaron a Perú en 2020",
+      "ellas viajaron al Perú en 2020"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "2020 is a closed year.",
+      "hu": "A 2020 lezárt év.",
+      "de": "2020 ist ein abgeschlossenes Jahr."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We have worked a lot lately.",
+      "hu": "Mostanában sokat dolgoztunk.",
+      "de": "In letzter Zeit haben wir viel gearbeitet."
+     },
+     "model": "Últimamente *hemos trabajado* mucho.",
+     "accept": [
+      "Últimamente hemos trabajado mucho.",
+      "últimamente hemos trabajado mucho",
+      "últimamente nosotros hemos trabajado mucho",
+      "hemos trabajado mucho últimamente",
+      "nosotros hemos trabajado mucho últimamente",
+      "últimamente nosotras hemos trabajado mucho",
+      "nosotras hemos trabajado mucho últimamente"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "It keeps repeating up to now.",
+      "hu": "A mai napig ismétlődik.",
+      "de": "Es wiederholt sich bis jetzt."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have never been to Europe.",
+      "hu": "Soha nem voltam Európában.",
+      "de": "Ich war noch nie in Europa."
+     },
+     "model": "Nunca *he ido* a Europa.",
+     "accept": [
+      "Nunca he ido a Europa.",
+      "nunca he ido a Europa",
+      "nunca fui a Europa",
+      "yo nunca he ido a Europa",
+      "yo nunca fui a Europa",
+      "no he ido nunca a Europa",
+      "no fui nunca a Europa",
+      "yo no he ido nunca a Europa",
+      "yo no fui nunca a Europa",
+      "nunca he estado en Europa",
+      "nunca estuve en Europa",
+      "yo nunca he estado en Europa",
+      "yo nunca estuve en Europa",
+      "no he estado nunca en Europa",
+      "no estuve nunca en Europa",
+      "yo no he estado nunca en Europa",
+      "yo no estuve nunca en Europa",
+      "jamás he ido a Europa",
+      "jamás fui a Europa",
+      "yo jamás he ido a Europa",
+      "yo jamás fui a Europa"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:es} nunca *he ido*, {:la} also nunca *fui*.",
+      "hu": "{:es} nunca *he ido*, {:la} szintén nunca *fui*.",
+      "de": "{:es} nunca *he ido*, {:la} auch nunca *fui*."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have not finished yet.",
+      "hu": "Még nem fejeztem be.",
+      "de": "Ich bin noch nicht fertig."
+     },
+     "model": "Todavía no *he terminado*.",
+     "accept": [
+      "Todavía no he terminado.",
+      "todavía no he terminado",
+      "todavía no terminé",
+      "todavía yo no he terminado",
+      "todavía yo no terminé",
+      "no he terminado todavía",
+      "no terminé todavía",
+      "yo no he terminado todavía",
+      "yo no terminé todavía",
+      "aún no he terminado",
+      "aún no terminé",
+      "aún yo no he terminado",
+      "aún yo no terminé",
+      "no he terminado aún",
+      "no terminé aún",
+      "yo no he terminado aún",
+      "yo no terminé aún",
+      "todavía no he acabado",
+      "todavía no acabé",
+      "todavía yo no he acabado",
+      "todavía yo no acabé",
+      "no he acabado todavía",
+      "no acabé todavía",
+      "yo no he acabado todavía",
+      "yo no acabé todavía",
+      "aún no he acabado",
+      "aún no acabé",
+      "aún yo no he acabado",
+      "aún yo no acabé",
+      "no he acabado aún",
+      "no acabé aún",
+      "yo no he acabado aún",
+      "yo no acabé aún"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:es}{:mx} *he terminado*, {:ar} *terminé*.",
+      "hu": "{:es}{:mx} *he terminado*, {:ar} *terminé*.",
+      "de": "{:es}{:mx} *he terminado*, {:ar} *terminé*."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Have you eaten yet?",
+      "hu": "Ettél már?",
+      "de": "Hast du schon gegessen?"
+     },
+     "model": "¿Ya *comiste*?",
+     "accept": [
+      "¿Ya comiste?",
+      "ya comiste",
+      "ya has comido",
+      "tú ya comiste",
+      "tú ya has comido",
+      "comiste ya",
+      "has comido ya",
+      "ya comió",
+      "ya comió usted",
+      "ya ha comido",
+      "ya ha comido usted",
+      "usted ya comió",
+      "usted ya ha comido",
+      "ya comieron",
+      "ya comieron ustedes",
+      "ya han comido",
+      "ya han comido ustedes",
+      "ustedes ya comieron",
+      "ustedes ya han comido",
+      "ya habéis comido"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:la} ¿ya *comiste*?, {:es} ¿ya *has comido*?",
+      "hu": "{:la} ¿ya *comiste*?, {:es} ¿ya *has comido*?",
+      "de": "{:la} ¿ya *comiste*?, {:es} ¿ya *has comido*?"
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "fromEs",
+     "sentence": "*Hice* la tarea anoche.",
+     "model": {
+      "en": "I did the homework last night.",
+      "hu": "Tegnap este megcsináltam a leckét.",
+      "de": "Ich habe die Hausaufgaben gestern Abend gemacht."
+     },
+     "accept": {
+      "en": [
+       "I did the homework last night.",
+       "last night I did the homework",
+       "last night I did my homework",
+       "I did the homework last night",
+       "I did my homework last night"
+      ],
+      "hu": [
+       "Tegnap este megcsináltam a leckét",
+       "Megcsináltam a leckét tegnap este",
+       "Tegnap este elkészítettem a házi feladatot"
+      ],
+      "de": [
+       "Ich habe die Hausaufgaben gestern Abend gemacht",
+       "Gestern Abend habe ich die Hausaufgaben gemacht",
+       "Ich machte die Hausaufgaben gestern Abend"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "anoche is over.",
+      "hu": "Az anoche elmúlt.",
+      "de": "anoche ist vorbei."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "fromEs",
+     "sentence": "Últimamente *he viajado* mucho.",
+     "model": {
+      "en": "Lately I have traveled a lot.",
+      "hu": "Mostanában sokat utaztam.",
+      "de": "In letzter Zeit bin ich viel gereist."
+     },
+     "accept": {
+      "en": [
+       "Lately I have traveled a lot.",
+       "lately I have traveled a lot",
+       "lately I have travelled a lot",
+       "I have traveled a lot lately",
+       "I have travelled a lot lately",
+       "recently I have traveled a lot",
+       "recently I have travelled a lot",
+       "I have traveled a lot recently",
+       "I have travelled a lot recently",
+       "lately I have been traveling a lot",
+       "lately I have been travelling a lot",
+       "I have been traveling a lot lately",
+       "I have been travelling a lot lately",
+       "recently I have been traveling a lot",
+       "recently I have been travelling a lot",
+       "I have been traveling a lot recently",
+       "I have been travelling a lot recently"
+      ],
+      "hu": [
+       "Mostanában sokat utaztam",
+       "Sokat utaztam mostanában",
+       "Mostanában nagyon sokat utaztam"
+      ],
+      "de": [
+       "In letzter Zeit bin ich viel gereist",
+       "Ich bin in letzter Zeit viel gereist",
+       "Ich bin in der letzten Zeit viel gereist"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "últimamente runs up to now.",
+      "hu": "Az últimamente a mai napig tart.",
+      "de": "últimamente reicht bis jetzt."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "fromEs",
+     "sentence": "El lunes *fuimos* al cine.",
+     "model": {
+      "en": "On Monday we went to the movies.",
+      "hu": "Hétfőn moziba mentünk.",
+      "de": "Am Montag sind wir ins Kino gegangen."
+     },
+     "accept": {
+      "en": [
+       "On Monday we went to the movies.",
+       "on Monday we went to the movies",
+       "on Monday we went to the cinema",
+       "on Monday we went to the movie theater",
+       "we went to the movies on Monday",
+       "we went to the cinema on Monday",
+       "we went to the movie theater on Monday",
+       "Monday we went to the movies",
+       "Monday we went to the cinema",
+       "Monday we went to the movie theater",
+       "we went to the movies Monday",
+       "we went to the cinema Monday",
+       "we went to the movie theater Monday"
+      ],
+      "hu": [
+       "Hétfőn moziba mentünk",
+       "Hétfőn elmentünk moziba",
+       "Moziba mentünk hétfőn"
+      ],
+      "de": [
+       "Am Montag sind wir ins Kino gegangen",
+       "Am Montag gingen wir ins Kino",
+       "Wir sind am Montag ins Kino gegangen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "el lunes is closed.",
+      "hu": "Az el lunes lezárt.",
+      "de": "el lunes ist abgeschlossen."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "Siempre *hemos vivido* aquí.",
+     "model": {
+      "en": "We have always lived here.",
+      "hu": "Mindig itt éltünk.",
+      "de": "Wir haben schon immer hier gewohnt."
+     },
+     "accept": {
+      "en": [
+       "We have always lived here.",
+       "we have always lived here",
+       "we have always been living here"
+      ],
+      "hu": [
+       "Mindig itt éltünk",
+       "Mindig itt laktunk",
+       "Eddig mindig itt éltünk"
+      ],
+      "de": [
+       "Wir haben schon immer hier gewohnt",
+       "Wir haben immer hier gelebt",
+       "Wir haben immer hier gewohnt"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "It is true up to now.",
+      "hu": "A mai napig igaz.",
+      "de": "Es gilt bis jetzt."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Como con mi jefe.",
+     "tr": {
+      "en": "I eat with my boss.",
+      "hu": "A főnökömmel eszem.",
+      "de": "Ich esse mit meinem Chef."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Comí* con mi jefe.",
+     "accept": [
+      "Comí con mi jefe.",
+      "comí con mi jefe",
+      "yo comí con mi jefe"
+     ],
+     "why": {
+      "en": "como → comí (finished)",
+      "hu": "como → comí (befejezett)",
+      "de": "como → comí (abgeschlossen)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Trabajamos mucho.",
+     "tr": {
+      "en": "We work a lot.",
+      "hu": "Sokat dolgozunk.",
+      "de": "Wir arbeiten viel."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*Hemos trabajado* mucho.",
+     "accept": [
+      "Hemos trabajado mucho.",
+      "hemos trabajado mucho",
+      "nosotros hemos trabajado mucho",
+      "nosotras hemos trabajado mucho"
+     ],
+     "why": {
+      "en": "trabajamos → hemos trabajado (up to now)",
+      "hu": "trabajamos → hemos trabajado (a mai napig)",
+      "de": "trabajamos → hemos trabajado (bis jetzt)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Ana ve la película.",
+     "tr": {
+      "en": "Ana watches the movie.",
+      "hu": "Ana nézi a filmet.",
+      "de": "Ana schaut den Film."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "Ana *vio* la película.",
+     "accept": [
+      "Ana vio la película.",
+      "Ana vio la película",
+      "vio Ana la película"
+     ],
+     "why": {
+      "en": "ve → vio (no accent)",
+      "hu": "ve → vio (nincs ékezet)",
+      "de": "ve → vio (kein Akzent)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "No duermo bien.",
+     "tr": {
+      "en": "I do not sleep well.",
+      "hu": "Nem alszom jól.",
+      "de": "Ich schlafe nicht gut."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "No *he dormido* bien.",
+     "accept": [
+      "No he dormido bien.",
+      "no he dormido bien",
+      "yo no he dormido bien"
+     ],
+     "why": {
+      "en": "duermo → he dormido (the ue goes away)",
+      "hu": "duermo → he dormido (az ue eltűnik)",
+      "de": "duermo → he dormido (das ue fällt weg)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Van a la playa.",
+     "tr": {
+      "en": "They go to the beach.",
+      "hu": "A tengerpartra mennek.",
+      "de": "Sie gehen an den Strand."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Fueron* a la playa.",
+     "accept": [
+      "Fueron a la playa.",
+      "fueron a la playa",
+      "ellos fueron a la playa",
+      "ellas fueron a la playa",
+      "ustedes fueron a la playa"
+     ],
+     "why": {
+      "en": "van → fueron (ir is irregular)",
+      "hu": "van → fueron (az ir szabálytalan)",
+      "de": "van → fueron (ir ist unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Escribes muchas cartas.",
+     "tr": {
+      "en": "You write many letters.",
+      "hu": "Sok levelet írsz.",
+      "de": "Du schreibst viele Briefe."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "*Has escrito* muchas cartas.",
+     "accept": [
+      "Has escrito muchas cartas.",
+      "has escrito muchas cartas",
+      "tú has escrito muchas cartas"
+     ],
+     "why": {
+      "en": "escribes → has escrito (irregular participle)",
+      "hu": "escribes → has escrito (szabálytalan melléknévi igenév)",
+      "de": "escribes → has escrito (unregelmäßiges Partizip)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Luis hace la cena.",
+     "tr": {
+      "en": "Luis makes dinner.",
+      "hu": "Luis elkészíti a vacsorát.",
+      "de": "Luis macht das Abendessen."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "Luis *hizo* la cena.",
+     "accept": [
+      "Luis hizo la cena.",
+      "Luis hizo la cena"
+     ],
+     "why": {
+      "en": "hace → hizo (z before o)",
+      "hu": "hace → hizo (z az o előtt)",
+      "de": "hace → hizo (z vor o)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Mis padres viajan mucho.",
+     "tr": {
+      "en": "My parents travel a lot.",
+      "hu": "A szüleim sokat utaznak.",
+      "de": "Meine Eltern reisen viel."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "Mis padres *han viajado* mucho.",
+     "accept": [
+      "Mis padres han viajado mucho.",
+      "mis padres han viajado mucho"
+     ],
+     "why": {
+      "en": "viajan → han viajado (they: han)",
+      "hu": "viajan → han viajado (ők: han)",
+      "de": "viajan → han viajado (sie: han)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Estudio español.",
+     "tr": {
+      "en": "I study Spanish.",
+      "hu": "Spanyolul tanulok.",
+      "de": "Ich lerne Spanisch."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Estudié* español.",
+     "accept": [
+      "Estudié español.",
+      "estudié español",
+      "yo estudié español"
+     ],
+     "why": {
+      "en": "estudio → estudié (accent on é)",
+      "hu": "estudio → estudié (ékezet az é-n)",
+      "de": "estudio → estudié (Akzent auf é)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "No digo nada.",
+     "tr": {
+      "en": "I do not say anything.",
+      "hu": "Nem mondok semmit.",
+      "de": "Ich sage nichts."
+     },
+     "to": {
+      "en": "the present perfect",
+      "hu": "összetett múlt",
+      "de": "Perfekt"
+     },
+     "color": "c",
+     "model": "No *he dicho* nada.",
+     "accept": [
+      "No he dicho nada.",
+      "no he dicho nada",
+      "yo no he dicho nada"
+     ],
+     "why": {
+      "en": "digo → he dicho (irregular participle)",
+      "hu": "digo → he dicho (szabálytalan melléknévi igenév)",
+      "de": "digo → he dicho (unregelmäßiges Partizip)"
+     }
+    }
+   ]
+  }
+ ]
+}
