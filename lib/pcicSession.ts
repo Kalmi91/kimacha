@@ -48,6 +48,19 @@ export function skipReplacement(queue: QueuedSm2Card[], cards: Sm2Card[], order:
     .find((c) => c.state === 'new' && !inQueue.has(c.itemId) && !opts.parked?.includes(c.itemId)) ?? null;
 }
 
+/**
+ * A queue rebuilt from the saved cards: a card missed today keeps the return time stored with its grade and waits at the
+ * end of the queue (as requeueAfterGrade left it); a time from an earlier day is dropped.
+ */
+export function restoreReturnTimers(cards: Sm2Card[], day: string): QueuedSm2Card[] {
+  const timed = (c: Sm2Card) => c.returnAt !== undefined && c.lastReview === day;
+  const strip = (c: Sm2Card): QueuedSm2Card => {
+    const { returnAt: _stale, ...bare } = c;
+    return bare;
+  };
+  return [...cards.filter((c) => !timed(c)).map(strip), ...cards.filter(timed)];
+}
+
 export const DEFAULT_AGAIN_DELAY_SEC = 60;
 export const MIN_AGAIN_DELAY_SEC = 15;
 export const MAX_AGAIN_DELAY_SEC = 300;

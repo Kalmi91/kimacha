@@ -48,6 +48,9 @@ export function applyLearnResume(queue: QueuedSm2Card[], saved: LearnResume | nu
   for (const id of saved.order) {
     const card = rest.get(id);
     if (!card) continue;
+    // A stored return time the snapshot does not know, or a later one than it knows (missed again): the grade was written
+    // after the snapshot, so the snapshot is stale for this card.
+    if (card.returnAt !== undefined && card.returnAt > (saved.returns[id] ?? -Infinity)) continue;
     rest.delete(id);
     head.push(saved.returns[id] !== undefined ? { ...card, returnAt: saved.returns[id] } : card);
   }

@@ -154,6 +154,8 @@ export const TABLE_COLUMNS: Record<BackupTable, Record<string, ColumnSpec>> = {
     // practice-tab counters; a backup from before the Practice tab has neither (= 0)
     half_steps: { type: 'number', nullable: true },
     wrong_streak: { type: 'number', nullable: true },
+    // same-day "again" timer; the export leaves it out, typed here for a file that has it
+    return_at: { type: 'number', nullable: true },
   },
   mistake_batches: {
     batch_id: { type: 'string', nullable: false },

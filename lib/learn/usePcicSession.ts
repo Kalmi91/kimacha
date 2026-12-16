@@ -20,7 +20,7 @@ import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker'
 import { sm2Review, sm2MarkKnown, sm2MarkLearned, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import { introSides, introSpokenWord, shouldIntro } from '@/lib/learn/introCard';
 import { FLOW_GAME_ID, buildMatchWindow, liveFlowRows, matchRows, matchWindowDue, missingTypeCards, nextRecall, readFlowRows, recallDueDay, stagedIds, typeGraduates, withStage, withoutRow, withoutStaged, type FlowRow } from '@/lib/learn/a1Flow';
-import { pickLearnSession, continueLearnSession, skipReplacement, type LearnSessionOptions } from '@/lib/pcicSession';
+import { pickLearnSession, continueLearnSession, skipReplacement, restoreReturnTimers, type LearnSessionOptions } from '@/lib/pcicSession';
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
 import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
 import { cardsForLevel } from '@/lib/pcicLevels';
@@ -295,7 +295,8 @@ export function usePcicSession() {
     const resumeOrder = staleTired ? { ...resume, order: resume.order.slice(0, 1) } : resume;
     const pickedBase = pickLearnSession(cards, flowOrder(newOrder, stagedRef.current), { srsDay: reviewDay, calendarDay: day, noPileUp, parked, newLimit: pcicSessionNewLimit({ limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }) });
     // The typing cards of the flow (a recall answered "knew it" earlier today) are rebuilt from their rows after a reload.
-    const picked = [...pickedBase, ...missingTypeCards(pickedBase, cards, flow).filter((c) => !parked.includes(c.itemId))];
+    // A card missed today keeps the return time stored with its grade (restoreReturnTimers): the queue is rebuilt without the snapshot too.
+    const picked = restoreReturnTimers([...pickedBase, ...missingTypeCards(pickedBase, cards, flow).filter((c) => !parked.includes(c.itemId))], day);
     const prevReviewIds = reviewIdsRef.current;
     reviewIdsRef.current = new Set(picked.filter((c) => isFatigueReview(c, day)).map((c) => c.itemId));
     // The card that was on screen when the learner left stays first even if a lowered daily limit dropped it (C52).
@@ -637,7 +638,10 @@ export function usePcicSession() {
     // a wrong one is a plain miss (it comes back after the again-delay, the stage stays).
     const graduates = typeGraduates(flowRowsRef.current.find((r) => r.itemId === current.itemId)?.stage, g);
     const next = graduates ? { ...sm2MarkLearned(current, gradeSrsDay, day), reps: current.reps + 1 } : sm2Review(current, g, gradeSrsDay, day);
-    await getDb().upsertPcicCard(next);
+    // The "again" return time goes into the same write as the grade: if the process dies before the card-order snapshot
+    // is saved, the rebuilt queue still knows the card was just missed (restoreReturnTimers).
+    const { returnAt: _carried, ...bare } = next;
+    await getDb().upsertPcicCard(g === 'again' ? { ...bare, returnAt: answeredAt + againDelaySec * 1000 } : bare);
     if (graduates) {
       await getDb().setGameProgress(FLOW_GAME_ID, current.itemId, 'done');
       setFlowRows((prev) => withoutRow(prev, current.itemId));
