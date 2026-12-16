@@ -11,6 +11,14 @@ const es: typeof en = {
       complete: 'Has practicado todas las formas que te faltaban.',
       startAgain: 'Iniciar una nueva prueba',
     },
+    practice: {
+      again: 'OTRA VEZ',
+      newItem: 'NUEVO',
+      putIn: 'Pasa esto al {tense}',
+      why: (x: string) => `Razón de «${x}»`,
+      so: (tense: string) => `Entonces: ${tense}.`,
+      progressLabel: 'Progreso en esta lección',
+    },
     mistyped: 'Me equivoqué al escribir',
     coverage: (done: number, written: number, planned: number) =>
       `${done} lecciones terminadas · ${written} de ${planned} escritas`,
