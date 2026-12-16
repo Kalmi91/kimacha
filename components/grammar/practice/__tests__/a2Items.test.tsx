@@ -57,6 +57,8 @@ function play(topic: string, lang: Lang, view: string, item: unknown, ok: boolea
   }
   const first = report.mock.calls[0];
   out.unmount();
+  // the call logs of the mocks keep every closed screen in memory: without this the file runs out of memory on CI
+  jest.clearAllMocks();
   return first ? (first[0] as boolean) : null;
 }
 
