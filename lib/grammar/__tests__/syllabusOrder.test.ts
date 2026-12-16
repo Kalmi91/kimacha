@@ -51,13 +51,13 @@ describe('Spanish course order: a lesson comes after what it builds on', () => {
     ['imperfecto', 'haber-impersonal-tiempos'], // había
     ['imperfecto', 'indefinido-imperfecto'],
     ['indefinido-irregular', 'indefinido-imperfecto'],
-    ['imperfecto', 'estar-gerundio'], // estaba trabajando
-    ['indefinido-regular', 'hace-desde-hace'], // llegué hace un año
     ['indefinido-regular', 'perfecto-vs-indefinido'],
     ['perfecto', 'perfecto-vs-indefinido'],
     ['futuro-simple', 'marcadores-temporales'],
     ['perfecto', 'marcadores-temporales'],
     ['imperfecto', 'marcadores-temporales'],
+    ['imperfecto', 'estar-gerundio'], // estaba trabajando
+    ['indefinido-regular', 'hace-desde-hace'], // llegué hace un año
     ['imperativo-afirmativo', 'imperativo-negativo'],
     ['imperativo-negativo', 'imperativo-pronombres'],
     ['combinacion-pronombres', 'imperativo-pronombres'], // dímelo
@@ -247,11 +247,9 @@ describe('Spanish course order: the agreed sequence', () => {
     'a1-pronombres': ['tu-usted', 'pronombres-od', 'posesivos', 'pronombres-oi', 'demostrativos', 'quien-a-quien'],
     'a1-frase': ['interrogativos', 'negacion', 'conectores-basicos', 'gustar'],
     'a1-cantidad': ['ir-a-infinitivo', 'muy-mucho', 'numeros-hora-fecha', 'preposiciones-basicas', 'lugar-direcciones'],
-    'a2-pasado': ['indefinido-regular', 'indefinido-irregular'],
+    'a2-pasado': ['indefinido-regular', 'indefinido-irregular', 'imperfecto', 'haber-impersonal-tiempos', 'indefinido-imperfecto', 'perfecto', 'perfecto-vs-indefinido'],
     'a2-verbos': ['saber-conocer', 'pedir-preguntar', 'llevar-traer-ir-venir'],
-    'a2-imperfecto': ['imperfecto', 'haber-impersonal-tiempos', 'indefinido-imperfecto'],
     'a2-presente': ['estar-gerundio', 'hace-desde-hace'],
-    'a2-perfecto': ['perfecto', 'perfecto-vs-indefinido'],
     'a2-futuro': ['futuro-simple', 'imperativo-afirmativo', 'imperativo-negativo', 'marcadores-temporales'],
     'a2-pronombres': ['pronombres-preposicion', 'verbos-como-gustar', 'verbos-reflexivos', 'combinacion-pronombres', 'imperativo-pronombres'],
     'a2-comparar': ['diminutivos', 'comparativos-superlativos', 'indefinidos', 'por-para', 'cuantificadores', 'numerales-ordinales'],
@@ -271,16 +269,9 @@ describe('Spanish course order: the agreed sequence', () => {
     expect(topicsForUnit(unit).map((t) => t.id)).toEqual(AGREED[unit]);
   });
 
-  it('the new units have a title in every course language', () => {
-    for (const id of ['a2-imperfecto', 'a2-presente', 'a2-perfecto']) {
-      const unit = getGrammarUnits().find((u) => u.id === id)!;
-      for (const lang of ['en', 'es', 'hu', 'de'] as const) expect(unit.title[lang]?.trim()).toBeTruthy();
-    }
-  });
-
   it('A2 follows the agreed unit order', () => {
     expect(unitsForLevel('A2').map((u) => u.id)).toEqual([
-      'a2-pasado', 'a2-verbos', 'a2-imperfecto', 'a2-presente', 'a2-perfecto', 'a2-futuro', 'a2-pronombres', 'a2-comparar',
+      'a2-pasado', 'a2-verbos', 'a2-presente', 'a2-futuro', 'a2-pronombres', 'a2-comparar',
     ]);
   });
 

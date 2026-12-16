@@ -7,6 +7,8 @@ jest.mock('expo-speech', () => ({
   getAvailableVoicesAsync: jest.fn(async () => []),
 }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
+// this lesson has a new practice page (data/grammar/practice), which draws no body: here it is shown as a lesson without one
+jest.mock('@/lib/grammar/lessonPractice', () => ({ ...jest.requireActual('@/lib/grammar/lessonPractice'), practiceFor: () => undefined }));
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
