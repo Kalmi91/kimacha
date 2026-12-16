@@ -97,7 +97,8 @@ describe.each(lessons)('%s is a valid LessonV2', (_file, lesson) => {
       if (block.kind === 'list' || block.kind === 'usage') {
         const points = block.kind === 'list' ? block.items : block.points;
         for (const point of points) {
-          expect(point.examples.length).toBeGreaterThanOrEqual(2);
+          // a `tap` usage point shows its one sentence under its chip
+          expect(point.examples.length).toBeGreaterThanOrEqual(block.kind === 'usage' && block.tap ? 1 : 2);
         }
       }
     }

@@ -156,12 +156,24 @@ export type LessonBlock =
       enPrompt?: string[][];
       // the table stays in the lesson reference and the word deck, but gives no table-deck cards (FB518-519).
       noTableDeck?: boolean;
+      // consecutive `verbChips` tables are ONE card, their verbs are chips (components/grammar/VerbChipsTable.tsx); an older app ignores it and draws the plain tables.
+      verbChips?: boolean;
     }
-  | { kind: 'usage'; title?: Lang4; points: { text: Lang4; examples: ExamplePair[] }[] }
+  | {
+      kind: 'usage';
+      title?: Lang4;
+      // the points are tappable chips of one card (components/grammar/TapUsage.tsx); an older app ignores it and draws the list.
+      tap?: boolean;
+      // `word` = the chip text of a point (the signal word), used with `tap`.
+      points: { text: Lang4; word?: string; examples: ExamplePair[] }[];
+    }
   | {
       kind: 'contrast';
       title?: Lang4;
-      pairs: { a: string; b: string; note: Lang4; examples: ExamplePair[] }[];
+      // the pairs are tappable chips of one card (components/grammar/TapUsage.tsx); an older app ignores it and draws the list.
+      tap?: boolean;
+      // `aText` / `bText` = what `a` / `b` means, shown under the form in the tapped view.
+      pairs: { a: string; b: string; aText?: Lang4; bText?: Lang4; note: Lang4; examples: ExamplePair[] }[];
       confusables?: string;
     }
   | { kind: 'tip'; text: Lang4 };

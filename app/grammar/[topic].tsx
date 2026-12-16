@@ -148,6 +148,8 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   // has a conjugation table (lib/grammar/tableDeck.ts already excludes the
   // reference GridTables and vosotros rows).
   const tableDeckCells = askedTableCellsForLesson(lesson, learnedLang);
+  // a lesson with `verbChips` tables shows the deck button directly under that card (filled), not at the bottom
+  const chipsButton = tableDeckCells.length > 0 && lesson.body.some((b) => b.kind === 'table' && b.verbChips);
   // a table-less lesson gets a word-deck
   // instead, built from its own vocabulary; only shown at >= 8 cards, and
   // never alongside the table-deck button (no two buttons).
@@ -315,7 +317,16 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           onPress={toggleLessonSpeech}
           hitSlop={10}
         />
-        <LessonBody blocks={lesson.body} contentLang={contentLang as ContentLang} learnedLang={learnedLang} />
+        <LessonBody
+          blocks={lesson.body}
+          contentLang={contentLang as ContentLang}
+          learnedLang={learnedLang}
+          afterChips={
+            chipsButton
+              ? lessonButton('grammar-start-tabledeck', s.grammar.practiceTable(tableDeckCells.length), () => router.push(`/grammar/deck/${topicId}` as never), true, true)
+              : undefined
+          }
+        />
 
         {/* one button per kind, so that sentences / matching / conjugation can be
             started separately, not the whole lesson at once.
@@ -392,7 +403,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         {/* the deck button only where the lesson has
             a conjugation table; outlined, to read as an optional extra next
             to the per-kind drill buttons above. */}
-        {tableDeckCells.length > 0 ? (
+        {chipsButton ? null : tableDeckCells.length > 0 ? (
           lessonButton(
             'grammar-start-tabledeck',
             s.grammar.practiceTable(tableDeckCells.length),

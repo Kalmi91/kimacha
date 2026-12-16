@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
@@ -17,6 +17,9 @@ import { speechLang } from '@/lib/languages';
 import type { ContentLang, ExamplePair, Lang4, LessonBlock } from '@/lib/grammar/lessonTypes';
 import { isVerbTable, planGridTable } from '@/lib/grammar/tableShape';
 import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
+import { chipRunAt, isChipFollower } from '@/lib/grammar/chipGroups';
+import VerbChipsTable from '@/components/grammar/VerbChipsTable';
+import TapUsage from '@/components/grammar/TapUsage';
 
 // the short explanatory line under a table of several verbs (not lesson data, so it lives here,
 // not in a JSON body block).
@@ -35,6 +38,8 @@ interface Props {
   blocks: LessonBlock[];
   contentLang: ContentLang;
   learnedLang: string;
+  // drawn directly under the `verbChips` card (the lesson screen puts its table-practice button there)
+  afterChips?: ReactNode;
 }
 
 // A hand-marked text ("S[i]guió el camino."): the unchanged letters in `plainColor`, the changed letters
@@ -240,7 +245,7 @@ function TableTabs({ tables, contentLang, learnedLang, colors, titleColor }: {
   );
 }
 
-export default function LessonBody({ blocks, contentLang, learnedLang }: Props) {
+export default function LessonBody({ blocks, contentLang, learnedLang, afterChips }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const isDark = isDarkTheme(theme);
@@ -257,9 +262,10 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
     return columnColor((word === undefined ? undefined : formColumns.get(word)) ?? 0, isDark, colors.card);
   };
 
+  const entries = groupTableRuns(blocks);
   return (
     <View style={styles.body}>
-      {groupTableRuns(blocks).map((entry) => {
+      {entries.map((entry, k) => {
         if (entry.kind === 'tabs') {
           return (
             <TableTabs
@@ -274,6 +280,21 @@ export default function LessonBody({ blocks, contentLang, learnedLang }: Props) 
         }
         const block = entry.block;
         const i = entry.index;
+        if (isChipFollower(entries, k)) return null;
+        const chipTables = chipRunAt(entries, k);
+        if (chipTables.length > 0) {
+          return <VerbChipsTable key={i} tables={chipTables} contentLang={contentLang} learnedLang={learnedLang} footer={afterChips} />;
+        }
+        if ((block.kind === 'usage' || block.kind === 'contrast') && block.tap) {
+          return (
+            <TapUsage
+              key={i}
+              block={block}
+              contentLang={contentLang}
+              renderExample={(ex) => <ExampleRow ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={exampleMarkColor(ex)} />}
+            />
+          );
+        }
         if (block.kind === 'text') {
           return (
             <Text key={i} style={[styles.text, { color: colors.text }]}>

@@ -148,7 +148,9 @@ export function askedTableCellsForLesson(lesson: GrammarTopicData | null | undef
   const cells = tableCellsForLesson(lesson, learnedLang);
   if (!lesson) return cells;
   const asked = askedText(lesson);
-  const kept = cells.filter((c) => c.answer.split(' / ').some((form) => occursAsWord(asked, form)));
+  // a `verbChips` table is the lesson's own table practice: every cell of it stays
+  const chipTables = new Set(lesson.body.flatMap((b) => (b.kind === 'table' && b.verbChips ? [b.id] : [])));
+  const kept = cells.filter((c) => chipTables.has(c.id.split('::')[0]) || c.answer.split(' / ').some((form) => occursAsWord(asked, form)));
   return kept.length < 2 ? cells : kept;
 }
 

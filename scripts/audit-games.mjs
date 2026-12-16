@@ -616,7 +616,7 @@ function auditLessonBody(topic, path, learned) {
           checkLangs(point?.text, `${blockPath} point[${pi}] text`);
           if (block.noExamples) {
             if (!Array.isArray(point?.examples) || point.examples.length > 0) p1.push({ path: `${blockPath} point[${pi}]`, issue: 'noExamples block: examples must be an empty array' });
-          } else auditExamplePairs(point?.examples, `${blockPath} point[${pi}]`, 2);
+          } else auditExamplePairs(point?.examples, `${blockPath} point[${pi}]`, block.tap ? 1 : 2); // a `tap` point shows its one sentence under its chip
         });
         break;
       }

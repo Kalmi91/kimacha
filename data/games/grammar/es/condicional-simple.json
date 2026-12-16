@@ -3,89 +3,90 @@
   "topic": "condicional-simple",
   "level": "B1",
   "title": {
-    "en": "Condicional simple: the Spanish \"would / should\"",
-    "es": "Condicional simple: el „haría, debería, podría” del español"
+    "en": "The conditional",
+    "es": "El condicional simple"
   },
   "body": [
     {
       "kind": "text",
       "text": {
-        "en": "The condicional simple expresses what you would do under a condition, or something said in a soft, polite form: a request, advice, a hypothesis. All three conjugations (-ar/-er/-ir) take the same endings, attached to the whole infinitive.",
-        "es": "El condicional simple expresa lo que harías bajo una condición, o algo dicho de forma suave y cortés: una petición, un consejo, una hipótesis. Las tres conjugaciones (-ar/-er/-ir) llevan las mismas terminaciones, pegadas al infinitivo completo."
+        "en": "hablaría = I would speak",
+        "es": "hablaría = lo que haría si pudiera"
       }
     },
     {
       "kind": "list",
       "title": {
-        "en": "Two groups: regular verbs and short-stem verbs",
-        "es": "Dos grupos: verbos regulares y de raíz corta"
+        "en": "What it says",
+        "es": "Qué dice"
       },
+      "noExamples": true,
       "items": [
         {
           "text": {
-            "en": "Most verbs are regular: -ía/-ías/-ía/-íamos/-íais/-ían is added to the whole infinitive, the same for all three conjugations.",
-            "es": "La mayoría de los verbos son regulares: se añade -ía/-ías/-ía/-íamos/-íais/-ían al infinitivo completo, igual en las tres conjugaciones."
+            "en": "What would happen, only imagined",
+            "es": "Lo que pasaría, solo imaginado"
           },
-          "examples": [
-            {
-              "es": "Hablaría contigo si tuviera tiempo.",
-              "tr": {
-                "en": "I would talk to you if I had time.",
-                "es": "Hablaría contigo si tuviera tiempo."
-              }
-            },
-            {
-              "es": "Viviríamos más cerca del centro.",
-              "tr": {
-                "en": "We would live closer to downtown.",
-                "es": "Viviríamos más cerca del centro."
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
-            "en": "A few verbs take a shorter, irregular stem (tener → tendr-, poder → podr-, hacer → har-, decir → dir-), but the same six endings still follow.",
-            "es": "Algunos verbos usan una raíz más corta e irregular (tener → tendr-, poder → podr-, hacer → har-, decir → dir-), pero llevan las mismas seis terminaciones."
+            "en": "A softer way to ask or give advice",
+            "es": "Una forma más suave de pedir o aconsejar"
           },
-          "examples": [
-            {
-              "es": "Tendría más tiempo libre en ese trabajo.",
-              "tr": {
-                "en": "I would have more free time in that job.",
-                "es": "Tendría más tiempo libre en ese trabajo."
-              }
-            },
-            {
-              "es": "¿Qué dirías tú en mi lugar?",
-              "tr": {
-                "en": "What would you say in my place?",
-                "es": "¿Qué dirías tú en mi lugar?"
-              }
-            }
-          ]
+          "examples": []
         },
         {
           "text": {
-            "en": "The same shortened stem shows up in other verbs too: poder → podr-, querer → querr-, saber → sabr-, haber → habr-, salir → saldr-, venir → vendr-, poner → pondr-.",
-            "es": "La misma raíz corta aparece también en otros verbos: poder → podr-, querer → querr-, saber → sabr-, haber → habr-, salir → saldr-, venir → vendr-, poner → pondr-."
+            "en": "What someone said would happen later",
+            "es": "Lo que alguien dijo que pasaría después"
           },
-          "examples": [
-            {
-              "es": "Ellos vendrían si los invitas.",
-              "tr": {
-                "en": "They would come if you invite them.",
-                "es": "Ellos vendrían si los invitas."
-              }
-            },
-            {
-              "es": "Con más dinero, saldríamos más.",
-              "tr": {
-                "en": "With more money, we would go out more.",
-                "es": "Con más dinero, saldríamos más."
-              }
-            }
-          ]
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to build it",
+        "es": "Cómo se forma"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "Whole infinitive + -ía, -ías, -ía, -íamos, -íais, -ían",
+            "es": "Infinitivo completo + -ía, -ías, -ía, -íamos, -íais, -ían"
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Same endings for -ar, -er and -ir",
+            "es": "Las mismas terminaciones para -ar, -er e -ir"
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Ten common verbs change their stem, never the ending",
+            "es": "Diez verbos comunes cambian la raíz, nunca la terminación"
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "The í always has its accent",
+            "es": "La í siempre lleva tilde"
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "With si (if), it goes in the result half: si tuviera tiempo, iría",
+            "es": "Con si, va en la mitad del resultado: si tuviera tiempo, iría"
+          },
+          "examples": []
         }
       ]
     },
@@ -95,11 +96,13 @@
       "forms": [
         { "verb": "hablar", "en": "to speak", "hu": "beszélni", "de": "sprechen" },
         { "verb": "comer", "en": "to eat", "hu": "enni", "de": "essen" },
-        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" }
+        { "verb": "vivir", "en": "to live", "hu": "élni, lakni", "de": "leben, wohnen" },
+        { "verb": "ser", "en": "to be", "hu": "lenni", "de": "sein" },
+        { "verb": "ir", "en": "to go", "hu": "menni", "de": "gehen" }
       ],
       "title": {
-        "en": "Condicional simple, regular verbs",
-        "es": "Condicional simple, verbos regulares"
+        "en": "Regular",
+        "es": "Regulares"
       },
       "header": [
         {
@@ -117,6 +120,14 @@
         {
           "en": "vivir",
           "es": "vivir"
+        },
+        {
+          "en": "ser",
+          "es": "ser"
+        },
+        {
+          "en": "ir",
+          "es": "ir"
         }
       ],
       "rows": [
@@ -124,47 +135,96 @@
           "yo",
           "hablaría",
           "comería",
-          "viviría"
+          "viviría",
+          "sería",
+          "iría"
         ],
         [
           "tú",
           "hablarías",
           "comerías",
-          "vivirías"
+          "vivirías",
+          "serías",
+          "irías"
         ],
         [
           "él/ella/usted",
           "hablaría",
           "comería",
-          "viviría"
+          "viviría",
+          "sería",
+          "iría"
         ],
         [
           "nosotros",
           "hablaríamos",
           "comeríamos",
-          "viviríamos"
+          "viviríamos",
+          "seríamos",
+          "iríamos"
         ],
         [
           "vosotros",
           "hablaríais",
           "comeríais",
-          "viviríais"
+          "viviríais",
+          "seríais",
+          "iríais"
         ],
         [
           "ellos/ellas/ustedes",
           "hablarían",
           "comerían",
-          "vivirían"
+          "vivirían",
+          "serían",
+          "irían"
         ]
       ],
       "enPrompt": [
-        ["I would speak", "I would eat", "I would live"],
-        ["you would speak", "you would eat", "you would live"],
-        ["she would speak", "he would eat", "she would live"],
-        ["we would speak", "we would eat", "we would live"],
-        ["you all would speak", "you all would eat", "you all would live"],
-        ["they would speak", "they would eat", "they would live"]
-      ]
+        [
+          "I would speak",
+          "I would eat",
+          "I would live",
+          "I would be",
+          "I would go"
+        ],
+        [
+          "you would speak",
+          "you would eat",
+          "you would live",
+          "you would be",
+          "you would go"
+        ],
+        [
+          "she would speak",
+          "he would eat",
+          "she would live",
+          "she would be",
+          "she would go"
+        ],
+        [
+          "we would speak",
+          "we would eat",
+          "we would live",
+          "we would be",
+          "we would go"
+        ],
+        [
+          "you all would speak",
+          "you all would eat",
+          "you all would live",
+          "you all would be",
+          "you all would go"
+        ],
+        [
+          "they would speak",
+          "they would eat",
+          "they would live",
+          "they would be",
+          "they would go"
+        ]
+      ],
+      "verbChips": true
     },
     {
       "kind": "table",
@@ -173,11 +233,17 @@
         { "verb": "tener", "en": "to have", "hu": "birtokolni (van neki)", "de": "haben" },
         { "verb": "poder", "en": "to be able", "hu": "tudni, -hat/-het", "de": "können" },
         { "verb": "hacer", "en": "to do, make", "hu": "csinálni", "de": "machen, tun" },
-        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" }
+        { "verb": "decir", "en": "to say", "hu": "mondani", "de": "sagen" },
+        { "verb": "querer", "en": "to want", "hu": "akarni", "de": "wollen" },
+        { "verb": "saber", "en": "to know (a fact)", "hu": "tudni (valamit)", "de": "wissen" },
+        { "verb": "haber", "en": "to have (done)", "hu": "van (segédige)", "de": "haben (Hilfsverb)" },
+        { "verb": "salir", "en": "to go out, leave", "hu": "kimenni, elmenni", "de": "ausgehen, weggehen" },
+        { "verb": "venir", "en": "to come", "hu": "jönni", "de": "kommen" },
+        { "verb": "poner", "en": "to put", "hu": "tenni, helyezni", "de": "setzen, legen, stellen" }
       ],
       "title": {
-        "en": "Condicional simple, irregular-stem verbs",
-        "es": "Condicional simple, verbos de raíz irregular"
+        "en": "Stem changes",
+        "es": "Cambia la raíz"
       },
       "header": [
         {
@@ -199,6 +265,30 @@
         {
           "en": "decir",
           "es": "decir"
+        },
+        {
+          "en": "querer",
+          "es": "querer"
+        },
+        {
+          "en": "saber",
+          "es": "saber"
+        },
+        {
+          "en": "haber",
+          "es": "haber"
+        },
+        {
+          "en": "salir",
+          "es": "salir"
+        },
+        {
+          "en": "venir",
+          "es": "venir"
+        },
+        {
+          "en": "poner",
+          "es": "poner"
         }
       ],
       "rows": [
@@ -207,42 +297,78 @@
           "tendría",
           "podría",
           "haría",
-          "diría"
+          "diría",
+          "querría",
+          "sabría",
+          "habría",
+          "saldría",
+          "vendría",
+          "pondría"
         ],
         [
           "tú",
           "tendrías",
           "podrías",
           "harías",
-          "dirías"
+          "dirías",
+          "querrías",
+          "sabrías",
+          "habrías",
+          "saldrías",
+          "vendrías",
+          "pondrías"
         ],
         [
           "él/ella/usted",
           "tendría",
           "podría",
           "haría",
-          "diría"
+          "diría",
+          "querría",
+          "sabría",
+          "habría",
+          "saldría",
+          "vendría",
+          "pondría"
         ],
         [
           "nosotros",
           "tendríamos",
           "podríamos",
           "haríamos",
-          "diríamos"
+          "diríamos",
+          "querríamos",
+          "sabríamos",
+          "habríamos",
+          "saldríamos",
+          "vendríamos",
+          "pondríamos"
         ],
         [
           "vosotros",
           "tendríais",
           "podríais",
           "haríais",
-          "diríais"
+          "diríais",
+          "querríais",
+          "sabríais",
+          "habríais",
+          "saldríais",
+          "vendríais",
+          "pondríais"
         ],
         [
           "ellos/ellas/ustedes",
           "tendrían",
           "podrían",
           "harían",
-          "dirían"
+          "dirían",
+          "querrían",
+          "sabrían",
+          "habrían",
+          "saldrían",
+          "vendrían",
+          "pondrían"
         ]
       ],
       "marks": [
@@ -251,167 +377,497 @@
           "[tendr]ía",
           "[podr]ía",
           "[har]ía",
-          "[dir]ía"
+          "[dir]ía",
+          "[querr]ía",
+          "[sabr]ía",
+          "[habr]ía",
+          "[saldr]ía",
+          "[vendr]ía",
+          "[pondr]ía"
         ],
         [
           "",
           "[tendr]ías",
           "[podr]ías",
           "[har]ías",
-          "[dir]ías"
+          "[dir]ías",
+          "[querr]ías",
+          "[sabr]ías",
+          "[habr]ías",
+          "[saldr]ías",
+          "[vendr]ías",
+          "[pondr]ías"
         ],
         [
           "",
           "[tendr]ía",
           "[podr]ía",
           "[har]ía",
-          "[dir]ía"
+          "[dir]ía",
+          "[querr]ía",
+          "[sabr]ía",
+          "[habr]ía",
+          "[saldr]ía",
+          "[vendr]ía",
+          "[pondr]ía"
         ],
         [
           "",
           "[tendr]íamos",
           "[podr]íamos",
           "[har]íamos",
-          "[dir]íamos"
+          "[dir]íamos",
+          "[querr]íamos",
+          "[sabr]íamos",
+          "[habr]íamos",
+          "[saldr]íamos",
+          "[vendr]íamos",
+          "[pondr]íamos"
         ],
         [
           "",
           "[tendr]íais",
           "[podr]íais",
           "[har]íais",
-          "[dir]íais"
+          "[dir]íais",
+          "[querr]íais",
+          "[sabr]íais",
+          "[habr]íais",
+          "[saldr]íais",
+          "[vendr]íais",
+          "[pondr]íais"
         ],
         [
           "",
           "[tendr]ían",
           "[podr]ían",
           "[har]ían",
-          "[dir]ían"
+          "[dir]ían",
+          "[querr]ían",
+          "[sabr]ían",
+          "[habr]ían",
+          "[saldr]ían",
+          "[vendr]ían",
+          "[pondr]ían"
         ]
       ],
       "enPrompt": [
-        ["I would have", "I could", "I would do", "I would say"],
-        ["you would have", "you could", "you would do", "you would say"],
-        ["she would have", "he could", "she would do", "he would say"],
-        ["we would have", "we could", "we would do", "we would say"],
-        ["you all would have", "you all could", "you all would do", "you all would say"],
-        ["they would have", "they could", "they would do", "they would say"]
-      ]
+        [
+          "I would have",
+          "I could",
+          "I would do",
+          "I would say",
+          "I would want",
+          "I would know",
+          "I would have (done)",
+          "I would go out",
+          "I would come",
+          "I would put"
+        ],
+        [
+          "you would have",
+          "you could",
+          "you would do",
+          "you would say",
+          "you would want",
+          "you would know",
+          "you would have (done)",
+          "you would go out",
+          "you would come",
+          "you would put"
+        ],
+        [
+          "she would have",
+          "he could",
+          "she would do",
+          "he would say",
+          "she would want",
+          "she would know",
+          "she would have (done)",
+          "she would go out",
+          "she would come",
+          "she would put"
+        ],
+        [
+          "we would have",
+          "we could",
+          "we would do",
+          "we would say",
+          "we would want",
+          "we would know",
+          "we would have (done)",
+          "we would go out",
+          "we would come",
+          "we would put"
+        ],
+        [
+          "you all would have",
+          "you all could",
+          "you all would do",
+          "you all would say",
+          "you all would want",
+          "you all would know",
+          "you all would have (done)",
+          "you all would go out",
+          "you all would come",
+          "you all would put"
+        ],
+        [
+          "they would have",
+          "they could",
+          "they would do",
+          "they would say",
+          "they would want",
+          "they would know",
+          "they would have (done)",
+          "they would go out",
+          "they would come",
+          "they would put"
+        ]
+      ],
+      "verbChips": true
     },
     {
       "kind": "usage",
       "title": {
-        "en": "When do we use the condicional simple?",
-        "es": "¿Cuándo usamos el condicional simple?"
+        "en": "Asking politely",
+        "es": "Pedir con cortesía"
       },
+      "tap": true,
       "points": [
         {
           "text": {
-            "en": "For a polite request, when you want to ask for something more softly, less bluntly, especially in shops and offices.",
-            "es": "Para una petición cortés, cuando quieres pedir algo de forma más suave, menos directa, sobre todo en tiendas y oficinas."
+            "en": "¿me podría…? = could you…? (usted)",
+            "es": "¿me podría…? = pedir con cortesía (usted)"
           },
+          "word": "¿me podría…?",
           "examples": [
             {
               "es": "¿Me podría decir la hora?",
               "tr": {
                 "en": "Could you tell me the time?",
                 "es": "¿Me podría decir la hora?"
-              }
-            },
+              },
+              "mark": "¿Me [podría] decir la hora?"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "¿podrías…? = could you…? (tú)",
+            "es": "¿podrías…? = pedir con cortesía (tú)"
+          },
+          "word": "¿podrías…?",
+          "examples": [
             {
               "es": "¿Podrías cerrar la ventana?",
               "tr": {
                 "en": "Could you close the window?",
                 "es": "¿Podrías cerrar la ventana?"
-              }
+              },
+              "mark": "¿[Podrías] cerrar la ventana?"
             }
           ]
         },
         {
           "text": {
-            "en": "For soft advice: \"deberías\" is much gentler than \"tienes que\" (obligation); \"yo que tú\" + the conditional is a common way to give advice, meaning: in your place.",
-            "es": "Para un consejo suave: «deberías» es mucho más leve que «tienes que» (obligación); «yo que tú» + condicional es una forma habitual de aconsejar, significa: en tu lugar."
+            "en": "me gustaría = I would like",
+            "es": "me gustaría = quiero, dicho con cortesía"
           },
-          "examples": [
-            {
-              "es": "Deberías descansar más.",
-              "tr": {
-                "en": "You should rest more.",
-                "es": "Deberías descansar más."
-              }
-            },
-            {
-              "es": "Yo que tú, hablaría con ella.",
-              "tr": {
-                "en": "In your place, I would talk to her.",
-                "es": "Yo que tú, hablaría con ella."
-              }
-            }
-          ]
-        },
-        {
-          "text": {
-            "en": "For a hypothesis, something not yet real that depends on an imagined circumstance, even when the \"if\" part is left unsaid.",
-            "es": "Para una hipótesis, algo aún no real que depende de una circunstancia imaginada, incluso si la parte del «si» no se dice."
-          },
-          "examples": [
-            {
-              "es": "Sería buena idea invitar a Ana.",
-              "tr": {
-                "en": "It would be a good idea to invite Ana.",
-                "es": "Sería buena idea invitar a Ana."
-              }
-            },
-            {
-              "es": "Sin su ayuda, no podríamos terminar.",
-              "tr": {
-                "en": "Without her help, we could not finish.",
-                "es": "Sin su ayuda, no podríamos terminar."
-              }
-            }
-          ]
-        },
-        {
-          "text": {
-            "en": "For the future as seen from the past, when reporting what someone said about their own future: the conditional replaces the future tense inside the reported clause.",
-            "es": "Para el futuro visto desde el pasado, cuando contamos lo que alguien dijo sobre su propio futuro: el condicional sustituye al futuro dentro de la frase relatada."
-          },
-          "examples": [
-            {
-              "es": "Dijo que vendría a la fiesta.",
-              "tr": {
-                "en": "He said he would come to the party.",
-                "es": "Dijo que vendría a la fiesta."
-              }
-            },
-            {
-              "es": "Pensé que sería más fácil.",
-              "tr": {
-                "en": "I thought it would be easier.",
-                "es": "Pensé que sería más fácil."
-              }
-            }
-          ]
-        },
-        {
-          "text": {
-            "en": "For a soft wish with gustar-type verbs: \"me gustaría\" is much more polite than \"me gusta\" when you want something, not just talking about what you like.",
-            "es": "Para un deseo suave con verbos tipo gustar: «me gustaría» es mucho más cortés que «me gusta» cuando quieres algo, no solo hablas de lo que te gusta."
-          },
+          "word": "me gustaría",
           "examples": [
             {
               "es": "Me gustaría un café, por favor.",
               "tr": {
                 "en": "I would like a coffee, please.",
                 "es": "Me gustaría un café, por favor."
-              }
-            },
+              },
+              "mark": "Me [gustaría] un café, por favor."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "¿te importaría…? = would you mind…?",
+            "es": "¿te importaría…? = ¿te molestaría…?"
+          },
+          "word": "¿te importaría…?",
+          "examples": [
             {
-              "es": "Nos gustaría visitar Oaxaca.",
+              "es": "¿Te importaría esperar un momento?",
               "tr": {
-                "en": "We would like to visit Oaxaca.",
-                "es": "Nos gustaría visitar Oaxaca."
-              }
+                "en": "Would you mind waiting a moment?",
+                "es": "¿Te importaría esperar un momento?"
+              },
+              "mark": "¿Te [importaría] esperar un momento?"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "¿sería posible…? = would it be possible…?",
+            "es": "¿sería posible…? = ¿se podría…?"
+          },
+          "word": "¿sería posible…?",
+          "examples": [
+            {
+              "es": "¿Sería posible cambiar la cita?",
+              "tr": {
+                "en": "Would it be possible to change the appointment?",
+                "es": "¿Sería posible cambiar la cita?"
+              },
+              "mark": "¿[Sería] posible cambiar la cita?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Giving advice",
+        "es": "Dar consejos"
+      },
+      "tap": true,
+      "points": [
+        {
+          "text": {
+            "en": "deberías = you should",
+            "es": "deberías = es un consejo para ti"
+          },
+          "word": "deberías",
+          "examples": [
+            {
+              "es": "Deberías descansar más.",
+              "tr": {
+                "en": "You should rest more.",
+                "es": "Deberías descansar más."
+              },
+              "mark": "[Deberías] descansar más."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "yo que tú = if I were you",
+            "es": "yo que tú = si yo estuviera en tu lugar"
+          },
+          "word": "yo que tú",
+          "examples": [
+            {
+              "es": "Yo que tú, hablaría con ella.",
+              "tr": {
+                "en": "If I were you, I would talk to her.",
+                "es": "Yo que tú, hablaría con ella."
+              },
+              "mark": "Yo que tú, [hablaría] con ella."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "en tu lugar = in your place",
+            "es": "en tu lugar = en tu situación"
+          },
+          "word": "en tu lugar",
+          "examples": [
+            {
+              "es": "En tu lugar, buscaría otro trabajo.",
+              "tr": {
+                "en": "In your place, I would look for another job.",
+                "es": "En tu lugar, buscaría otro trabajo."
+              },
+              "mark": "En tu lugar, [buscaría] otro trabajo."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "sería mejor = it would be better",
+            "es": "sería mejor = es mejor, dicho con suavidad"
+          },
+          "word": "sería mejor",
+          "examples": [
+            {
+              "es": "Sería mejor salir temprano.",
+              "tr": {
+                "en": "It would be better to leave early.",
+                "es": "Sería mejor salir temprano."
+              },
+              "mark": "[Sería] mejor salir temprano."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Imagining",
+        "es": "Imaginar"
+      },
+      "tap": true,
+      "points": [
+        {
+          "text": {
+            "en": "si tuviera = if I had",
+            "es": "si tuviera = si yo tuviera, solo imaginado"
+          },
+          "word": "si tuviera",
+          "examples": [
+            {
+              "es": "Si tuviera tiempo, viajaría más.",
+              "tr": {
+                "en": "If I had time, I would travel more.",
+                "es": "Si tuviera tiempo, viajaría más."
+              },
+              "mark": "Si tuviera tiempo, [viajaría] más."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "con más… = with more…",
+            "es": "con más… = si hubiera más…"
+          },
+          "word": "con más…",
+          "examples": [
+            {
+              "es": "Con más dinero, saldríamos más.",
+              "tr": {
+                "en": "With more money, we would go out more.",
+                "es": "Con más dinero, saldríamos más."
+              },
+              "mark": "Con más dinero, [saldríamos] más."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "sin… = without…",
+            "es": "sin… = si no hubiera…"
+          },
+          "word": "sin…",
+          "examples": [
+            {
+              "es": "Sin su ayuda, no podríamos terminar.",
+              "tr": {
+                "en": "Without her help, we could not finish.",
+                "es": "Sin su ayuda, no podríamos terminar."
+              },
+              "mark": "Sin su ayuda, no [podríamos] terminar."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "…, pero = …, but",
+            "es": "…, pero = …, pero hay un obstáculo"
+          },
+          "word": "…, pero",
+          "examples": [
+            {
+              "es": "Lo haría, pero no tengo tiempo.",
+              "tr": {
+                "en": "I would do it, but I don't have time.",
+                "es": "Lo haría, pero no tengo tiempo."
+              },
+              "mark": "Lo [haría], pero no tengo tiempo."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "si los invitaras = if you invited them",
+            "es": "si los invitaras = si tú los invitaras"
+          },
+          "word": "si los invitaras",
+          "examples": [
+            {
+              "es": "Ellos vendrían si los invitaras.",
+              "tr": {
+                "en": "They would come if you invited them.",
+                "es": "Ellos vendrían si los invitaras."
+              },
+              "mark": "Ellos [vendrían] si los invitaras."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "The future, told in the past",
+        "es": "El futuro, contado en pasado"
+      },
+      "tap": true,
+      "points": [
+        {
+          "text": {
+            "en": "dijo que = he said that",
+            "es": "dijo que = él dijo que, mirando hacia delante"
+          },
+          "word": "dijo que",
+          "examples": [
+            {
+              "es": "Dijo que vendría a la fiesta.",
+              "tr": {
+                "en": "He said he would come to the party.",
+                "es": "Dijo que vendría a la fiesta."
+              },
+              "mark": "Dijo que [vendría] a la fiesta."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "pensé que = I thought that",
+            "es": "pensé que = yo pensaba que pasaría"
+          },
+          "word": "pensé que",
+          "examples": [
+            {
+              "es": "Pensé que sería más fácil.",
+              "tr": {
+                "en": "I thought it would be easier.",
+                "es": "Pensé que sería más fácil."
+              },
+              "mark": "Pensé que [sería] más fácil."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "prometió que = she promised that",
+            "es": "prometió que = ella dio su palabra"
+          },
+          "word": "prometió que",
+          "examples": [
+            {
+              "es": "Prometió que me llamaría.",
+              "tr": {
+                "en": "She promised she would call me.",
+                "es": "Prometió que me llamaría."
+              },
+              "mark": "Prometió que me [llamaría]."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "sabía que = I knew that",
+            "es": "sabía que = yo estaba seguro de que"
+          },
+          "word": "sabía que",
+          "examples": [
+            {
+              "es": "Sabía que dirías eso.",
+              "tr": {
+                "en": "I knew you would say that.",
+                "es": "Sabía que dirías eso."
+              },
+              "mark": "Sabía que [dirías] eso."
             }
           ]
         }
@@ -420,64 +876,25 @@
     {
       "kind": "contrast",
       "title": {
-        "en": "Similar shape, different meaning: conditional and imperfect",
-        "es": "Forma parecida, significado distinto: condicional e imperfecto"
+        "en": "One letter away from the imperfect",
+        "es": "A una letra del imperfecto"
       },
+      "tap": true,
       "pairs": [
-        {
-          "a": "debía",
-          "b": "debería",
-          "note": {
-            "en": "\"Debía\" describes a past obligation (should have, back then), \"debería\" is today's soft advice, still valid now.",
-            "es": "«Debía» describe una obligación pasada (debía entonces), «debería» es un consejo suave de ahora, todavía válido."
-          },
-          "examples": [
-            {
-              "es": "De niño, debía acostarme temprano.",
-              "tr": {
-                "en": "As a child, I had to go to bed early.",
-                "es": "De niño, debía acostarme temprano."
-              }
-            },
-            {
-              "es": "Deberías acostarte temprano hoy.",
-              "tr": {
-                "en": "You should go to bed early today.",
-                "es": "Deberías acostarte temprano hoy."
-              }
-            }
-          ]
-        },
-        {
-          "a": "podía",
-          "b": "podría",
-          "note": {
-            "en": "\"Podía\" means someone WAS ABLE to do something in the past (an actual past ability), \"podría\" expresses a polite request or a hypothetical possibility.",
-            "es": "«Podía» significa que alguien PODÍA hacer algo antes (una capacidad real en el pasado), «podría» expresa una petición cortés o una posibilidad hipotética."
-          },
-          "examples": [
-            {
-              "es": "De joven, podía correr diez kilómetros.",
-              "tr": {
-                "en": "When I was young, I could run ten kilometers.",
-                "es": "De joven, podía correr diez kilómetros."
-              }
-            },
-            {
-              "es": "¿Podrías ayudarme con esto?",
-              "tr": {
-                "en": "Could you help me with this?",
-                "es": "¿Podrías ayudarme con esto?"
-              }
-            }
-          ]
-        },
         {
           "a": "hacía",
           "b": "haría",
+          "aText": {
+            "en": "I used to do",
+            "es": "yo solía hacer"
+          },
+          "bText": {
+            "en": "I would do",
+            "es": "yo haría"
+          },
           "note": {
-            "en": "\"Hacía\" describes an old, repeated action, \"haría\" describes a hypothetical action that does not actually happen, or that would happen under a given condition.",
-            "es": "«Hacía» describe una acción antigua y repetida, «haría» describe una acción hipotética que no ocurre en realidad, o que ocurriría bajo cierta condición."
+            "en": "Hacía is a past habit, haría is what you would do.",
+            "es": "Hacía es un hábito del pasado, haría es lo que harías."
           },
           "examples": [
             {
@@ -485,37 +902,93 @@
               "tr": {
                 "en": "I used to exercise every morning.",
                 "es": "Antes hacía ejercicio cada mañana."
-              }
+              },
+              "mark": "Antes [hacía] ejercicio cada mañana."
             },
             {
-              "es": "Yo haría eso por ti, pero no tengo tiempo.",
+              "es": "Yo haría lo mismo.",
               "tr": {
-                "en": "I would do that for you, but I do not have time.",
-                "es": "Yo haría eso por ti, pero no tengo tiempo."
-              }
+                "en": "I would do the same.",
+                "es": "Yo haría lo mismo."
+              },
+              "mark": "Yo [haría] lo mismo."
+            }
+          ]
+        },
+        {
+          "a": "podía",
+          "b": "podría",
+          "aText": {
+            "en": "I was able to",
+            "es": "yo era capaz"
+          },
+          "bText": {
+            "en": "I could, I would be able to",
+            "es": "yo podría, sería capaz"
+          },
+          "note": {
+            "en": "Podía was an ability you had, podría is a possibility or a polite request.",
+            "es": "Podía era una capacidad que tenías, podría es una posibilidad o una petición cortés."
+          },
+          "examples": [
+            {
+              "es": "De joven podía correr diez kilómetros.",
+              "tr": {
+                "en": "When I was young, I could run ten kilometers.",
+                "es": "De joven podía correr diez kilómetros."
+              },
+              "mark": "De joven [podía] correr diez kilómetros."
+            },
+            {
+              "es": "Podría ayudarte mañana.",
+              "tr": {
+                "en": "I could help you tomorrow.",
+                "es": "Podría ayudarte mañana."
+              },
+              "mark": "[Podría] ayudarte mañana."
+            }
+          ]
+        },
+        {
+          "a": "debía",
+          "b": "debería",
+          "aText": {
+            "en": "I had to",
+            "es": "yo tenía que"
+          },
+          "bText": {
+            "en": "I should",
+            "es": "yo debería"
+          },
+          "note": {
+            "en": "Debía was an obligation back then, debería is advice for now.",
+            "es": "Debía era una obligación de entonces, debería es un consejo de ahora."
+          },
+          "examples": [
+            {
+              "es": "De niño debía acostarme temprano.",
+              "tr": {
+                "en": "As a child, I had to go to bed early.",
+                "es": "De niño debía acostarme temprano."
+              },
+              "mark": "De niño [debía] acostarme temprano."
+            },
+            {
+              "es": "Debería acostarme temprano hoy.",
+              "tr": {
+                "en": "I should go to bed early today.",
+                "es": "Debería acostarme temprano hoy."
+              },
+              "mark": "[Debería] acostarme temprano hoy."
             }
           ]
         }
       ]
-    },
-    {
-      "kind": "tip",
-      "text": {
-        "en": "In Latin America, Mexico included, ustedes replaces vosotros: ustedes hablarían, tendrían, not hablaríais, tendríais.",
-        "es": "En Latinoamérica, también en México, ustedes sustituye a vosotros: ustedes hablarían, tendrían, no hablaríais, tendríais."
-      }
-    },
-    {
-      "kind": "tip",
-      "text": {
-        "en": "Every person carries a written accent on the í (hablaría, tendrías, comeríamos), it never disappears, not even for the short-stem verbs.",
-        "es": "Toda persona lleva tilde sobre la í (hablaría, tendrías, comeríamos), nunca desaparece, ni siquiera en los verbos de raíz corta."
-      }
     }
   ],
   "speak": {
-    "en": "The conditional says what you would do under a condition, or something said in a soft, polite way. For most verbs the same six endings attach to the whole infinitive. A few verbs use a shorter stem, but the endings stay the same. It is used for a polite request, for soft advice, and for a wish, which sounds much more polite than the plain present. In Mexico the form for you all is always the third person plural, never the form used in Spain.",
-    "es": "El condicional dice lo que harías bajo una condición, o algo que se expresa de manera suave y cortés. En la mayoría de los verbos las mismas seis terminaciones se añaden al infinitivo completo. Unos pocos verbos usan una raíz más corta, pero las terminaciones son las mismas. Se usa para una petición cortés, para un consejo suave y para un deseo, que suena mucho más cortés que el presente simple. En México, la forma para ustedes es siempre la tercera persona del plural, nunca la que se usa en España."
+    "en": "The conditional says what you would do under a condition, or something said in a soft, polite way. For most verbs the same six endings attach to the whole infinitive. A few verbs use a shorter stem, but the endings stay the same. It is used for a polite request, for soft advice, and for a wish, which sounds much more polite than the plain present. It also imagines things that are not real, and it tells the future from the past: he said he would come. In Mexico the form for you all is always the third person plural, never the form used in Spain.",
+    "es": "El condicional dice lo que harías bajo una condición, o algo que se expresa de manera suave y cortés. En la mayoría de los verbos las mismas seis terminaciones se añaden al infinitivo completo. Unos pocos verbos usan una raíz más corta, pero las terminaciones son las mismas. Se usa para una petición cortés, para un consejo suave y para un deseo, que suena mucho más cortés que el presente simple. También imagina cosas que no son reales y cuenta el futuro desde el pasado: dijo que vendría. En México, la forma para ustedes es siempre la tercera persona del plural, nunca la que se usa en España."
   },
   "glossary": [
     {
@@ -684,7 +1157,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "It's not an order, but you should rest more.", "es": "No es una orden, pero tú Deberías descansar más." }
+      "tr": {
+        "en": "It's not an order, but you should rest more.",
+        "es": "No es una orden, pero tú Deberías descansar más."
+      }
     },
     {
       "id": "cd-02",
@@ -717,7 +1193,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "Could you help me with this, please?", "es": "¿Podrías ayudarme con esto, por favor?" }
+      "tr": {
+        "en": "Could you help me with this, please?",
+        "es": "¿Podrías ayudarme con esto, por favor?"
+      }
     },
     {
       "id": "cd-03",
@@ -750,7 +1229,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "I would like a coffee, please.", "es": "Me gustaría un café, por favor." }
+      "tr": {
+        "en": "I would like a coffee, please.",
+        "es": "Me gustaría un café, por favor."
+      }
     },
     {
       "id": "cd-04",
@@ -783,7 +1265,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "In your place, it would be a good idea to invite Ana.", "es": "En tu lugar, Sería buena idea invitar a Ana." }
+      "tr": {
+        "en": "In your place, it would be a good idea to invite Ana.",
+        "es": "En tu lugar, Sería buena idea invitar a Ana."
+      }
     },
     {
       "id": "cd-05",
@@ -816,7 +1301,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "With more time, we would leave tomorrow.", "es": "Con más tiempo, nosotros saldríamos mañana." }
+      "tr": {
+        "en": "With more time, we would leave tomorrow.",
+        "es": "Con más tiempo, nosotros saldríamos mañana."
+      }
     },
     {
       "id": "cd-06",
@@ -849,7 +1337,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "I would do that, but I don't have time.", "es": "Yo haría eso, pero no tengo tiempo." }
+      "tr": {
+        "en": "I would do that, but I don't have time.",
+        "es": "Yo haría eso, pero no tengo tiempo."
+      }
     },
     {
       "id": "cd-07",
@@ -882,7 +1373,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "They would come to the party if you invited them.", "es": "Ellos vendrían a la fiesta si los invitaras." }
+      "tr": {
+        "en": "They would come to the party if you invited them.",
+        "es": "Ellos vendrían a la fiesta si los invitaras."
+      }
     },
     {
       "id": "cd-08",
@@ -915,7 +1409,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "What would you do in my place?", "es": "¿Qué harías tú en mi lugar?" }
+      "tr": {
+        "en": "What would you do in my place?",
+        "es": "¿Qué harías tú en mi lugar?"
+      }
     },
     {
       "id": "cd-09",
@@ -948,7 +1445,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "She would have a lot of money from that job if she worked more.", "es": "Ella tendría mucho dinero con ese trabajo si trabajara más." }
+      "tr": {
+        "en": "She would have a lot of money from that job if she worked more.",
+        "es": "Ella tendría mucho dinero con ese trabajo si trabajara más."
+      }
     },
     {
       "id": "cd-10",
@@ -981,7 +1481,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "My brother should study more, but he doesn't have to.", "es": "Mi hermano debería estudiar más, pero no tiene que hacerlo." }
+      "tr": {
+        "en": "My brother should study more, but he doesn't have to.",
+        "es": "Mi hermano debería estudiar más, pero no tiene que hacerlo."
+      }
     },
     {
       "id": "cd-11",
@@ -1014,7 +1517,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "If no one helped us, we wouldn't be able to do that.", "es": "Si nadie nos ayudara, nosotros no podríamos hacer eso." }
+      "tr": {
+        "en": "If no one helped us, we wouldn't be able to do that.",
+        "es": "Si nadie nos ayudara, nosotros no podríamos hacer eso."
+      }
     },
     {
       "id": "cd-12",
@@ -1047,7 +1553,10 @@
         "from": "presente",
         "to": "condicional"
       },
-      "tr": { "en": "Could you tell me the time, please?", "es": "¿Me podría decir la hora, por favor?" }
+      "tr": {
+        "en": "Could you tell me the time, please?",
+        "es": "¿Me podría decir la hora, por favor?"
+      }
     },
     {
       "id": "cd-match-01",
