@@ -476,7 +476,7 @@ export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
   { id: 'olvasas', skins: ['senior', 'konnyu', 'diszlexia'] },
 ];
 
-export const ONBOARDING_SKINS: SkinId[] = ['brutal', 'gamer', 'popart', 'retro95', 'csillampony'];
+export const ONBOARDING_SKINS: SkinId[] = ['brutal', 'gamer', 'popart', 'retro95', 'csillampony', 'night'];
 
 export const DEFAULT_SKIN: SkinId = 'brutal';
 

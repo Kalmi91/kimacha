@@ -121,9 +121,9 @@ describe('theme list', () => {
     expect(all).not.toMatch(/[¿¡]/);
   });
 
-  it('the onboarding offer is 5 valid themes, the default is brutal', () => {
-    expect(ONBOARDING_SKINS).toEqual(['brutal', 'gamer', 'popart', 'retro95', 'csillampony']);
-    expect(ONBOARDING_SKINS).toHaveLength(5);
+  it('the onboarding offer is 6 valid themes, the default is brutal', () => {
+    expect(ONBOARDING_SKINS).toEqual(['brutal', 'gamer', 'popart', 'retro95', 'csillampony', 'night']);
+    expect(ONBOARDING_SKINS).toHaveLength(6);
     for (const id of ONBOARDING_SKINS) expect(SKINS[id]).toBeDefined();
     expect(DEFAULT_SKIN).toBe('brutal');
   });

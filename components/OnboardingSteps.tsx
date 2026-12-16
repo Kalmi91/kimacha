@@ -13,7 +13,7 @@ import { themeKeyFor } from '@/lib/skinTheme';
 import { useSkin } from '@/lib/useSkin';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The two new onboarding steps, the intro ("How it works") and the 5-theme picker.
+// The two new onboarding steps, the intro ("How it works") and the theme picker.
 // In the style of today's onboarding: centred content, the title is welcomeStyle (given by the caller),
 // BrutalButton on the brutalist palette, today's round button on classic.
 
@@ -128,7 +128,7 @@ function ThemeSampleRow({ id, selected, onPress }: { id: SkinId; selected: boole
   );
 }
 
-// The theme step: the 5 recommended themes; tapping applies one at once, "Continue" moves on.
+// The theme step: the recommended themes (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
 export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleProp<TextStyle>; onNext: () => void }) {
   const { theme, setSkin } = useTheme();
   const g = useGrammarColors();

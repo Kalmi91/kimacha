@@ -88,7 +88,7 @@ export default function OnboardingScreen() {
     );
   }
 
-  // after the welcome comes the intro, then the 5-theme picker, only then the level.
+  // after the welcome comes the intro, then the theme picker, only then the level.
   if (step === 'intro') {
     return <OnboardingIntro titleStyle={welcomeStyle} onStart={() => setStep('theme')} />;
   }

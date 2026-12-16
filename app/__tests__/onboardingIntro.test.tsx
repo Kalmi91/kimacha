@@ -1,5 +1,5 @@
 // The new steps of the onboarding. Order: language -> welcome -> intro ("How it works")
-// -> theme (5 recommended) -> level. The intro has no Skip button, the first (encouraging) point and the closing line are visible.
+// -> theme (6 recommended) -> level. The intro has no Skip button, the first (encouraging) point and the closing line are visible.
 
 jest.mock('expo-router', () => ({
   router: { replace: jest.fn() },
@@ -81,13 +81,13 @@ describe('Onboarding: intro + theme step', () => {
     expect(screen.getByText('Later you can pick from 25 in Settings.')).toBeTruthy();
   });
 
-  it('the theme step shows exactly the 5 recommended rows, with the sample word and the "I know" pill', async () => {
+  it('the theme step shows exactly the 6 recommended rows, with the sample word and the "I know" pill', async () => {
     await toIntro();
     fireEvent.press(screen.getByText("Let's start"));
     for (const id of ONBOARDING_SKINS) expect(screen.getByTestId(`onboarding-theme-${id}`)).toBeTruthy();
     expect(screen.queryByTestId('onboarding-theme-kawaii')).toBeNull();
-    expect(screen.getAllByText('el carro')).toHaveLength(5);
-    expect(screen.getAllByText('I know')).toHaveLength(5);
+    expect(screen.getAllByText('el carro')).toHaveLength(6);
+    expect(screen.getAllByText('I know')).toHaveLength(6);
   });
 
   it('every theme row also shows the theme name under the sample word', async () => {
@@ -101,8 +101,8 @@ describe('Onboarding: intro + theme step', () => {
   it('on the Spanish UI the sample word is "the car", the pill is "Lo sé"', async () => {
     await toIntro('Español');
     fireEvent.press(screen.getByText('Empecemos'));
-    expect(screen.getAllByText('the car')).toHaveLength(5);
-    expect(screen.getAllByText('Lo sé')).toHaveLength(5);
+    expect(screen.getAllByText('the car')).toHaveLength(6);
+    expect(screen.getAllByText('Lo sé')).toHaveLength(6);
     expect(screen.getByText('Después puedes elegir entre 25 en Ajustes.')).toBeTruthy();
   });
 
@@ -114,7 +114,7 @@ describe('Onboarding: intro + theme step', () => {
       fireEvent.press(view.getByText(learn));
       fireEvent.press(view.getByTestId('onboarding-start'));
       fireEvent.press(view.getByTestId('onboarding-intro-start'));
-      expect(view.getAllByText(word)).toHaveLength(5);
+      expect(view.getAllByText(word)).toHaveLength(6);
       view.unmount();
     }
   });
@@ -123,9 +123,9 @@ describe('Onboarding: intro + theme step', () => {
     await toIntro();
     fireEvent.press(screen.getByText("Let's start"));
     const fonts = screen.getAllByText('el carro').map((n) => RN.StyleSheet.flatten(n.props.style).fontFamily);
-    // ONBOARDING_SKINS order: brutal, gamer, popart, retro95, csillampony
-    // the brutal row's word font is null = today's system font, so there is no fontFamily
-    expect(fonts).toEqual([undefined, 'Orbitron-Bold', 'Bangers', 'VT323', 'Fredoka-Medium']);
+    // ONBOARDING_SKINS order: brutal, gamer, popart, retro95, csillampony, night
+    // the brutal and night rows' word font is null = today's system font, so there is no fontFamily
+    expect(fonts).toEqual([undefined, 'Orbitron-Bold', 'Bangers', 'VT323', 'Fredoka-Medium', undefined]);
   });
 
   it('on tap the theme is saved immediately (setSkin), the selected row is marked', async () => {
