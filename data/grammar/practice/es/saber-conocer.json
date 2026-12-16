@@ -1,0 +1,2808 @@
+{
+ "format": 2,
+ "topic": "saber-conocer",
+ "title": {
+  "en": "Saber or conocer?",
+  "hu": "Saber vagy conocer?",
+  "de": "Saber oder conocer?"
+ },
+ "sub": {
+  "en": "sé dónde vives, conozco a tu madre",
+  "hu": "sé dónde vives, conozco a tu madre",
+  "de": "sé dónde vives, conozco a tu madre"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "saber",
+    "hu": "saber",
+    "de": "saber"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "conocer",
+    "hu": "conocer",
+    "de": "conocer"
+   },
+   "color": "b"
+  }
+ ],
+ "ask": {
+  "en": "Which verb is the underlined form?",
+  "hu": "Melyik ige az aláhúzott alak?",
+  "de": "Welches Verb ist die unterstrichene Form?"
+ },
+ "askRule": {
+  "en": "Which verb do you use for this?",
+  "hu": "Melyik igét használod ehhez?",
+  "de": "Welches Verb nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "saber",
+    "hu": "saber",
+    "de": "saber"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{e saber} = a fact, something you learned",
+     "hu": "{e saber} = egy tény, amit megtanultál",
+     "de": "{e saber} = eine Tatsache, etwas, das du gelernt hast"
+    },
+    {
+     "en": "Before dónde, cuándo, qué, si, que: {e sé} dónde vives",
+     "hu": "A dónde, cuándo, qué, si, que előtt: {e sé} dónde vives",
+     "de": "Vor dónde, cuándo, qué, si, que: {e sé} dónde vives"
+    },
+    {
+     "en": "{e saber} + infinitive = can, know how to: {e sé} nadar",
+     "hu": "{e saber} + főnévi igenév = tud valamit csinálni: {e sé} nadar",
+     "de": "{e saber} + Infinitiv = können, wissen, wie man etwas macht: {e sé} nadar"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "conocer",
+    "hu": "conocer",
+    "de": "conocer"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "{b conocer} = you have met the person or been to the place",
+     "hu": "{b conocer} = találkoztál a személlyel, vagy jártál a helyen",
+     "de": "{b conocer} = du hast die Person getroffen oder warst an dem Ort"
+    },
+    {
+     "en": "A person needs a: {b conozco} a tu madre",
+     "hu": "Személy előtt kell az a: {b conozco} a tu madre",
+     "de": "Vor einer Person braucht man a: {b conozco} a tu madre"
+    },
+    {
+     "en": "A place does not: {b conozco} Oaxaca",
+     "hu": "Hely előtt nem: {b conozco} Oaxaca",
+     "de": "Vor einem Ort nicht: {b conozco} Oaxaca"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Only yo is irregular",
+    "hu": "Csak a yo rendhagyó",
+    "de": "Nur yo ist unregelmäßig"
+   },
+   "color": "s",
+   "points": [
+    {
+     "en": "saber: {s sé}, conocer: cono{s zc}o",
+     "hu": "saber: {s sé}, conocer: cono{s zc}o",
+     "de": "saber: {s sé}, conocer: cono{s zc}o"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "saber",
+    "hu": "saber",
+    "de": "saber"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "dónde",
+     "gloss": {
+      "en": "where",
+      "hu": "hol",
+      "de": "wo"
+     },
+     "example": "{e Sé} dónde vives.",
+     "tr": {
+      "en": "I know where you live.",
+      "hu": "Tudom, hol laksz.",
+      "de": "Ich weiß, wo du wohnst."
+     }
+    },
+    {
+     "word": "qué",
+     "gloss": {
+      "en": "what",
+      "hu": "mi, mit",
+      "de": "was"
+     },
+     "example": "¿{e Sabes} qué hora es?",
+     "tr": {
+      "en": "Do you know what time it is?",
+      "hu": "Tudod, mennyi az idő?",
+      "de": "Weißt du, wie spät es ist?"
+     }
+    },
+    {
+     "word": "cuándo",
+     "gloss": {
+      "en": "when",
+      "hu": "mikor",
+      "de": "wann"
+     },
+     "example": "No {e sé} cuándo llega el tren.",
+     "tr": {
+      "en": "I do not know when the train arrives.",
+      "hu": "Nem tudom, mikor érkezik a vonat.",
+      "de": "Ich weiß nicht, wann der Zug ankommt."
+     }
+    },
+    {
+     "word": "si",
+     "gloss": {
+      "en": "whether",
+      "hu": "vajon, -e",
+      "de": "ob"
+     },
+     "example": "No {e sé} si viene Ana.",
+     "tr": {
+      "en": "I do not know whether Ana is coming.",
+      "hu": "Nem tudom, jön-e Ana.",
+      "de": "Ich weiß nicht, ob Ana kommt."
+     }
+    },
+    {
+     "word": "+ infinitive",
+     "label": {
+      "en": "+ infinitive",
+      "hu": "+ főnévi igenév",
+      "de": "+ Infinitiv"
+     },
+     "gloss": {
+      "en": "know how to",
+      "hu": "tud valamit csinálni",
+      "de": "können, wissen, wie man etwas macht"
+     },
+     "example": "Mi hermano {e sabe} tocar la guitarra.",
+     "tr": {
+      "en": "My brother can play the guitar.",
+      "hu": "A bátyám tud gitározni.",
+      "de": "Mein Bruder kann Gitarre spielen."
+     }
+    },
+    {
+     "word": "la respuesta",
+     "gloss": {
+      "en": "the answer",
+      "hu": "a válasz",
+      "de": "die Antwort"
+     },
+     "example": "{e Sé} la respuesta.",
+     "tr": {
+      "en": "I know the answer.",
+      "hu": "Tudom a választ.",
+      "de": "Ich weiß die Antwort."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "conocer",
+    "hu": "conocer",
+    "de": "conocer"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "a + person",
+     "label": {
+      "en": "a + person",
+      "hu": "a + személy",
+      "de": "a + Person"
+     },
+     "gloss": {
+      "en": "someone",
+      "hu": "valaki",
+      "de": "jemand"
+     },
+     "example": "{b Conozco} a tu madre.",
+     "tr": {
+      "en": "I know your mother.",
+      "hu": "Ismerem az édesanyádat.",
+      "de": "Ich kenne deine Mutter."
+     }
+    },
+    {
+     "word": "a city",
+     "label": {
+      "en": "a city",
+      "hu": "egy város",
+      "de": "eine Stadt"
+     },
+     "gloss": {
+      "en": "you have been there",
+      "hu": "jártál ott",
+      "de": "du warst dort"
+     },
+     "example": "{b Conozco} Oaxaca muy bien.",
+     "tr": {
+      "en": "I know Oaxaca very well.",
+      "hu": "Nagyon jól ismerem Oaxacát.",
+      "de": "Ich kenne Oaxaca sehr gut."
+     }
+    },
+    {
+     "word": "a place",
+     "label": {
+      "en": "a place",
+      "hu": "egy hely",
+      "de": "ein Ort"
+     },
+     "gloss": {
+      "en": "you have been there",
+      "hu": "jártál ott",
+      "de": "du warst dort"
+     },
+     "example": "Mis amigos {b conocen} este restaurante.",
+     "tr": {
+      "en": "My friends know this restaurant.",
+      "hu": "A barátaim ismerik ezt az éttermet.",
+      "de": "Meine Freunde kennen dieses Restaurant."
+     }
+    },
+    {
+     "word": "quiero conocer a",
+     "gloss": {
+      "en": "I want to meet",
+      "hu": "meg szeretném ismerni",
+      "de": "ich möchte kennenlernen"
+     },
+     "example": "Quiero {b conocer} a tu familia.",
+     "tr": {
+      "en": "I want to meet your family.",
+      "hu": "Meg akarom ismerni a családodat.",
+      "de": "Ich möchte deine Familie kennenlernen."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{e sé dónde está}",
+    "gloss": {
+     "en": "a fact",
+     "hu": "egy tény",
+     "de": "eine Tatsache"
+    },
+    "example": "Sé dónde está el museo.",
+    "tr": {
+     "en": "I know where the museum is.",
+     "hu": "Tudom, hol van a múzeum.",
+     "de": "Ich weiß, wo das Museum ist."
+    }
+   },
+   {
+    "word": "{b conozco}",
+    "gloss": {
+     "en": "I have been inside",
+     "hu": "bent jártam",
+     "de": "ich war drin"
+    },
+    "example": "Conozco el museo.",
+    "tr": {
+     "en": "I know the museum.",
+     "hu": "Ismerem a múzeumot.",
+     "de": "Ich kenne das Museum."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e sabe cocinar}",
+    "gloss": {
+     "en": "a skill",
+     "hu": "egy képesség",
+     "de": "eine Fähigkeit"
+    },
+    "example": "Ana sabe cocinar muy bien.",
+    "tr": {
+     "en": "Ana can cook very well.",
+     "hu": "Ana nagyon jól tud főzni.",
+     "de": "Ana kann sehr gut kochen."
+    }
+   },
+   {
+    "word": "{b conozco a Ana}",
+    "gloss": {
+     "en": "a person",
+     "hu": "egy személy",
+     "de": "eine Person"
+    },
+    "example": "Conozco a Ana, es mi vecina.",
+    "tr": {
+     "en": "I know Ana, she is my neighbor.",
+     "hu": "Ismerem Anát, a szomszédom.",
+     "de": "Ich kenne Ana, sie ist meine Nachbarin."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros sab{e éis}, conoc{e éis} {:es}",
+   "latam": "ustedes sab{e en}, conoc{e en} {:la}",
+   "meaning": {
+    "en": "you all know",
+    "hu": "ti tudjátok, ismeritek",
+    "de": "ihr wisst, kennt"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "tú sab{e es}, conoc{e es} {:es}{:mx}{:co}",
+   "latam": "vos sab{e és}, conoc{e és} {:ar}",
+   "meaning": {
+    "en": "you know",
+    "hu": "te tudod, ismered",
+    "de": "du weißt, kennst"
+   },
+   "note": {
+    "en": "Argentina says vos for tú. So do parts of Colombia.",
+    "hu": "Argentína a tú helyett vos-t mond. Kolumbia egyes részei is.",
+    "de": "Argentinien sagt vos für tú. Teile Kolumbiens auch."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the ending.",
+    "hu": "Koppints egy igére. {s Narancssárga} az, ami az igében változik, {e lila} a végződés.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "saber",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{s sé}",
+       "meaning": {
+        "en": "I know (a fact)",
+        "hu": "tudom (tény)",
+        "de": "ich weiß (Tatsache)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "sab{e es}",
+       "meaning": {
+        "en": "you know (a fact)",
+        "hu": "tudod (tény)",
+        "de": "du weißt (Tatsache)"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "sab{e e}",
+       "meaning": {
+        "en": "she knows (a fact)",
+        "hu": "ő tudja (tény)",
+        "de": "sie weiß (Tatsache)"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "sab{e emos}",
+       "meaning": {
+        "en": "we know (a fact)",
+        "hu": "tudjuk (tény)",
+        "de": "wir wissen (Tatsache)"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "sab{e éis}",
+       "meaning": {
+        "en": "you all know (a fact)",
+        "hu": "ti tudjátok (tény)",
+        "de": "ihr wisst (Tatsache)"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "sab{e en}",
+       "meaning": {
+        "en": "they know (a fact)",
+        "hu": "ők tudják (tény)",
+        "de": "sie wissen (Tatsache)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "conocer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "cono{s zc}{e o}",
+       "meaning": {
+        "en": "I know (a person, a place)",
+        "hu": "ismerem (személyt, helyet)",
+        "de": "ich kenne"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "conoc{e es}",
+       "meaning": {
+        "en": "you know (a person, a place)",
+        "hu": "ismered (személy, hely)",
+        "de": "du kennst (Person, Ort)"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "conoc{e e}",
+       "meaning": {
+        "en": "she knows (a person, a place)",
+        "hu": "ő ismeri (személy, hely)",
+        "de": "sie kennt (Person, Ort)"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "conoc{e emos}",
+       "meaning": {
+        "en": "we know (a person, a place)",
+        "hu": "ismerjük (személy, hely)",
+        "de": "wir kennen (Person, Ort)"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "conoc{e éis}",
+       "meaning": {
+        "en": "you all know (a person, a place)",
+        "hu": "ti ismeritek (személy, hely)",
+        "de": "ihr kennt (Person, Ort)"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "conoc{e en}",
+       "meaning": {
+        "en": "they know (a person, a place)",
+        "hu": "ők ismerik (személy, hely)",
+        "de": "sie kennen (Person, Ort)"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "verbs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I know (a fact)",
+      "hu": "tudom (tény)",
+      "de": "ich weiß (Tatsache)"
+     },
+     "verb": "saber",
+     "accept": [
+      "sé"
+     ],
+     "form": "{s sé}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you know (a fact)",
+      "hu": "tudod (tény)",
+      "de": "du weißt (Tatsache)"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabes"
+     ],
+     "form": "sab{e es}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she knows (a fact)",
+      "hu": "ő tudja (tény)",
+      "de": "sie weiß (Tatsache)"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabe"
+     ],
+     "form": "sab{e e}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we know (a fact)",
+      "hu": "tudjuk (tény)",
+      "de": "wir wissen (Tatsache)"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabemos"
+     ],
+     "form": "sab{e emos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all know (a fact)",
+      "hu": "ti tudjátok (tény)",
+      "de": "ihr wisst (Tatsache)"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabéis"
+     ],
+     "form": "sab{e éis}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they know (a fact)",
+      "hu": "ők tudják (tény)",
+      "de": "sie wissen (Tatsache)"
+     },
+     "verb": "saber",
+     "accept": [
+      "saben"
+     ],
+     "form": "sab{e en}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I know (a person, a place)",
+      "hu": "ismerem (személyt, helyet)",
+      "de": "ich kenne"
+     },
+     "verb": "conocer",
+     "accept": [
+      "conozco"
+     ],
+     "form": "cono{s zc}{e o}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you know (a person, a place)",
+      "hu": "ismered (személy, hely)",
+      "de": "du kennst (Person, Ort)"
+     },
+     "verb": "conocer",
+     "accept": [
+      "conoces"
+     ],
+     "form": "conoc{e es}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she knows (a person, a place)",
+      "hu": "ő ismeri (személy, hely)",
+      "de": "sie kennt (Person, Ort)"
+     },
+     "verb": "conocer",
+     "accept": [
+      "conoce"
+     ],
+     "form": "conoc{e e}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we know (a person, a place)",
+      "hu": "ismerjük (személy, hely)",
+      "de": "wir kennen (Person, Ort)"
+     },
+     "verb": "conocer",
+     "accept": [
+      "conocemos"
+     ],
+     "form": "conoc{e emos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all know (a person, a place)",
+      "hu": "ti ismeritek (személy, hely)",
+      "de": "ihr kennt (Person, Ort)"
+     },
+     "verb": "conocer",
+     "accept": [
+      "conocéis"
+     ],
+     "form": "conoc{e éis}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they know (a person, a place)",
+      "hu": "ők ismerik (személy, hely)",
+      "de": "sie kennen (Person, Ort)"
+     },
+     "verb": "conocer",
+     "accept": [
+      "conocen"
+     ],
+     "form": "conoc{e en}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "saber or conocer?",
+    "hu": "saber vagy conocer?",
+    "de": "saber oder conocer?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "[Sé] *dónde* vive Ana.",
+     "tr": {
+      "en": "I know where Ana lives.",
+      "hu": "Tudom, hol lakik Ana.",
+      "de": "Ich weiß, wo Ana wohnt."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*dónde* starts a fact: saber.",
+      "hu": "A *dónde* tényt vezet be: saber.",
+      "de": "*dónde* leitet eine Tatsache ein: saber."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Mi hermano [sabe] *nadar*.",
+     "tr": {
+      "en": "My brother knows how to swim.",
+      "hu": "A bátyám tud úszni.",
+      "de": "Mein Bruder kann schwimmen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*nadar* is a skill: saber plus infinitive.",
+      "hu": "A *nadar* egy képesség: saber plusz főnévi igenév.",
+      "de": "*nadar* ist eine Fähigkeit: saber plus Infinitiv."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "¿[Sabes] *qué hora es*?",
+     "tr": {
+      "en": "Do you know what time it is?",
+      "hu": "Tudod, mennyi az idő?",
+      "de": "Weißt du, wie spät es ist?"
+     },
+     "cat": 0,
+     "why": {
+      "en": "*qué hora es* is a fact: saber.",
+      "hu": "A *qué hora es* tény: saber.",
+      "de": "*qué hora es* ist eine Tatsache: saber."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "No [sé] *si* viene Ana.",
+     "tr": {
+      "en": "I do not know whether Ana is coming.",
+      "hu": "Nem tudom, jön-e Ana.",
+      "de": "Ich weiß nicht, ob Ana kommt."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*si* starts a fact: saber.",
+      "hu": "A *si* tényt vezet be: saber.",
+      "de": "*si* leitet eine Tatsache ein: saber."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "[Conozco] *a* tu madre.",
+     "tr": {
+      "en": "I know your mother.",
+      "hu": "Ismerem az édesanyádat.",
+      "de": "Ich kenne deine Mutter."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a* plus a person you have met: conocer.",
+      "hu": "Az *a* plusz egy személy, akivel találkoztál: conocer.",
+      "de": "*a* plus eine Person, die du getroffen hast: conocer."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "[Conozco] *Oaxaca* muy bien.",
+     "tr": {
+      "en": "I know Oaxaca very well.",
+      "hu": "Nagyon jól ismerem Oaxacát.",
+      "de": "Ich kenne Oaxaca sehr gut."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*Oaxaca* is a place you have been: conocer.",
+      "hu": "Az *Oaxaca* egy hely, ahol jártál: conocer.",
+      "de": "*Oaxaca* ist ein Ort, an dem du warst: conocer."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Mis amigos [conocen] *este restaurante*.",
+     "tr": {
+      "en": "My friends know this restaurant.",
+      "hu": "A barátaim ismerik ezt az éttermet.",
+      "de": "Meine Freunde kennen dieses Restaurant."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*este restaurante* is a place they have been: conocer.",
+      "hu": "Az *este restaurante* egy hely, ahol ők jártak: conocer.",
+      "de": "*este restaurante* ist ein Ort, an dem sie waren: conocer."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Quiero [conocer] *a* tu familia.",
+     "tr": {
+      "en": "I want to meet your family.",
+      "hu": "Meg akarom ismerni a családodat.",
+      "de": "Ich möchte deine Familie kennenlernen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a* plus people you want to meet: conocer.",
+      "hu": "Az *a* plusz emberek, akiket meg akarsz ismerni: conocer.",
+      "de": "*a* plus Leute, die du kennenlernen willst: conocer."
+     }
+    },
+    {
+     "id": "pick-8",
+     "rule": {
+      "en": "A fact, or knowing how to do something",
+      "hu": "Egy tény, vagy hogy tudsz-e valamit csinálni",
+      "de": "Eine Tatsache, oder wissen, wie man etwas macht"
+     },
+     "cat": 0,
+     "example": "Sé la respuesta."
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "Knowing why, when, where or if",
+      "hu": "Tudni, miért, mikor, hol, vagy hogy igaz-e",
+      "de": "Wissen, warum, wann, wo oder ob"
+     },
+     "cat": 0,
+     "example": "No sé cuándo llega."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "A person you have met",
+      "hu": "Egy személy, akit ismersz",
+      "de": "Eine Person, die du kennst"
+     },
+     "cat": 1,
+     "example": "Conozco a Ana."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "A place you have been",
+      "hu": "Egy hely, ahol jártál",
+      "de": "Ein Ort, an dem du warst"
+     },
+     "cat": 1,
+     "example": "Conocemos Lima."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "I know where the museum is.",
+      "hu": "Tudom, hol van a múzeum.",
+      "de": "Ich weiß, wo das Museum ist."
+     },
+     "sentence": "___ dónde está el museo.",
+     "options": [
+      "Sé",
+      "Sabo",
+      "Conozco",
+      "Sabes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber, and yo is sé.",
+      "hu": "Egy tény: saber, és a yo alak sé.",
+      "de": "Eine Tatsache: saber, und yo ist sé."
+     },
+     "wrong": [
+      {
+       "en": "The yo form is irregular: sé.",
+       "hu": "A yo alak rendhagyó: sé.",
+       "de": "Die yo-Form ist unregelmäßig: sé."
+      },
+      {
+       "en": "Conocer is for people and places.",
+       "hu": "A Conocer személyekre és helyekre való.",
+       "de": "Conocer ist für Personen und Orte."
+      },
+      {
+       "en": "That is tú, not I.",
+       "hu": "Ez a tú, nem én.",
+       "de": "Das ist tú, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "I know your mother.",
+      "hu": "Ismerem az édesanyádat.",
+      "de": "Ich kenne deine Mutter."
+     },
+     "sentence": "___ a tu madre.",
+     "options": [
+      "Conozco",
+      "Sé",
+      "Conozo",
+      "Conoces"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A person you have met: conocer.",
+      "hu": "Egy személy, akivel találkoztál: conocer.",
+      "de": "Eine Person, die du getroffen hast: conocer."
+     },
+     "wrong": [
+      {
+       "en": "Saber is for facts, not for people.",
+       "hu": "A Saber tényekre való, nem személyekre.",
+       "de": "Saber ist für Tatsachen, nicht für Personen."
+      },
+      {
+       "en": "The yo form has zc: conozco.",
+       "hu": "A yo alakban zc van: conozco.",
+       "de": "Die yo-Form hat zc: conozco."
+      },
+      {
+       "en": "That is tú, not I.",
+       "hu": "Ez a tú, nem én.",
+       "de": "Das ist tú, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Ana knows how to cook very well.",
+      "hu": "Ana nagyon jól tud főzni.",
+      "de": "Ana kann sehr gut kochen."
+     },
+     "sentence": "Ana ___ cocinar muy bien.",
+     "options": [
+      "sabe",
+      "Conoce",
+      "Saben",
+      "Sabes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "saber plus infinitive: know how to.",
+      "hu": "saber plusz főnévi igenév: tud valamit csinálni.",
+      "de": "saber plus Infinitiv: können."
+     },
+     "wrong": [
+      {
+       "en": "Conocer is for people and places.",
+       "hu": "A Conocer személyekre és helyekre való.",
+       "de": "Conocer ist für Personen und Orte."
+      },
+      {
+       "en": "That is they, not Ana.",
+       "hu": "Ez az ők, nem Ana.",
+       "de": "Das ist sie (Plural), nicht Ana."
+      },
+      {
+       "en": "That is tú, not Ana.",
+       "hu": "Ez a tú, nem Ana.",
+       "de": "Das ist tú, nicht Ana."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "We know the answer.",
+      "hu": "Tudjuk a választ.",
+      "de": "Wir wissen die Antwort."
+     },
+     "sentence": "___ la respuesta.",
+     "options": [
+      "Sabemos",
+      "Sabe",
+      "Sabéis",
+      "Sabimos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber.",
+      "hu": "Egy tény: saber.",
+      "de": "Eine Tatsache: saber."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she, not we.",
+       "hu": "Ez ő, nem mi.",
+       "de": "Das ist er oder sie, nicht wir."
+      },
+      {
+       "en": "That is vosotros, not we.",
+       "hu": "Ez a vosotros, nem mi.",
+       "de": "Das ist vosotros, nicht wir."
+      },
+      {
+       "en": "The ending is -emos: sabemos.",
+       "hu": "A végződés -emos: sabemos.",
+       "de": "Die Endung ist -emos: sabemos."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "We know Oaxaca very well.",
+      "hu": "Nagyon jól ismerjük Oaxacát.",
+      "de": "Wir kennen Oaxaca sehr gut."
+     },
+     "sentence": "___ Oaxaca muy bien.",
+     "options": [
+      "Conocemos",
+      "Sabemos",
+      "Conocen",
+      "Conocéis"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A place you have been: conocer.",
+      "hu": "Egy hely, ahol jártál: conocer.",
+      "de": "Ein Ort, an dem du warst: conocer."
+     },
+     "wrong": [
+      {
+       "en": "Saber is for facts, not for places.",
+       "hu": "A Saber tényekre való, nem helyekre.",
+       "de": "Saber ist für Tatsachen, nicht für Orte."
+      },
+      {
+       "en": "That is they, not we.",
+       "hu": "Ez az ők, nem mi.",
+       "de": "Das ist sie (Plural), nicht wir."
+      },
+      {
+       "en": "That is vosotros, not we.",
+       "hu": "Ez a vosotros, nem mi.",
+       "de": "Das ist vosotros, nicht wir."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "My friends know this restaurant.",
+      "hu": "A barátaim ismerik ezt az éttermet.",
+      "de": "Meine Freunde kennen dieses Restaurant."
+     },
+     "sentence": "Mis amigos ___ este restaurante.",
+     "options": [
+      "conocen",
+      "Saben",
+      "Conoce",
+      "Conocemos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A place they have been: conocer.",
+      "hu": "Egy hely, ahol ők jártak: conocer.",
+      "de": "Ein Ort, an dem sie waren: conocer."
+     },
+     "wrong": [
+      {
+       "en": "Saber is for facts, not for places.",
+       "hu": "A Saber tényekre való, nem helyekre.",
+       "de": "Saber ist für Tatsachen, nicht für Orte."
+      },
+      {
+       "en": "That is he or she, not they.",
+       "hu": "Ez ő, nem ők.",
+       "de": "Das ist er oder sie, nicht sie (Plural)."
+      },
+      {
+       "en": "That is we, not they.",
+       "hu": "Ez a mi, nem ők.",
+       "de": "Das ist wir, nicht sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "I do not know when the train arrives.",
+      "hu": "Nem tudom, mikor érkezik a vonat.",
+      "de": "Ich weiß nicht, wann der Zug ankommt."
+     },
+     "sentence": "No ___ cuándo llega el tren.",
+     "options": [
+      "sé",
+      "No conozco",
+      "No sabo",
+      "No sabe"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Before cuándo: saber.",
+      "hu": "A cuándo előtt: saber.",
+      "de": "Vor cuándo: saber."
+     },
+     "wrong": [
+      {
+       "en": "Conocer is for people and places.",
+       "hu": "A Conocer személyekre és helyekre való.",
+       "de": "Conocer ist für Personen und Orte."
+      },
+      {
+       "en": "The yo form is irregular: sé.",
+       "hu": "A yo alak rendhagyó: sé.",
+       "de": "Die yo-Form ist unregelmäßig: sé."
+      },
+      {
+       "en": "That is he or she, not I.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "He does not know whether Ana is coming.",
+      "hu": "Nem tudja, jön-e Ana.",
+      "de": "Er weiß nicht, ob Ana kommt."
+     },
+     "sentence": "No ___ si viene Ana.",
+     "options": [
+      "sabe",
+      "No conoce",
+      "No sé",
+      "No saben"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Before si: saber.",
+      "hu": "A si előtt: saber.",
+      "de": "Vor si: saber."
+     },
+     "wrong": [
+      {
+       "en": "Conocer is for people and places.",
+       "hu": "A Conocer személyekre és helyekre való.",
+       "de": "Conocer ist für Personen und Orte."
+      },
+      {
+       "en": "That is yo, not he.",
+       "hu": "Ez a yo, nem ő.",
+       "de": "Das ist yo, nicht er."
+      },
+      {
+       "en": "That is they, not he.",
+       "hu": "Ez az ők, nem ő.",
+       "de": "Das ist sie (Plural), nicht er."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "I want to meet your family.",
+      "hu": "Meg akarom ismerni a családodat.",
+      "de": "Ich möchte deine Familie kennenlernen."
+     },
+     "sentence": "Quiero ___ a tu familia.",
+     "options": [
+      "conocer",
+      "Saber",
+      "Conozco",
+      "Conoce"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "conocer also means to meet.",
+      "hu": "A conocer azt is jelenti: megismerni.",
+      "de": "conocer heißt auch: kennenlernen."
+     },
+     "wrong": [
+      {
+       "en": "Saber is for facts, not for people.",
+       "hu": "A Saber tényekre való, nem személyekre.",
+       "de": "Saber ist für Tatsachen, nicht für Personen."
+      },
+      {
+       "en": "After quiero the verb ends in -r.",
+       "hu": "A quiero után az ige -r-re végződik.",
+       "de": "Nach quiero endet das Verb auf -r."
+      },
+      {
+       "en": "After quiero the verb ends in -r.",
+       "hu": "A quiero után az ige -r-re végződik.",
+       "de": "Nach quiero endet das Verb auf -r."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "They know my sister.",
+      "hu": "Ismerik a nővéremet.",
+      "de": "Sie kennen meine Schwester."
+     },
+     "sentence": "___ a mi hermana.",
+     "options": [
+      "Conocen",
+      "Saben",
+      "Conoce",
+      "Conozco"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A person they have met: conocer.",
+      "hu": "Egy személy, akivel találkoztak: conocer.",
+      "de": "Eine Person, die sie getroffen haben: conocer."
+     },
+     "wrong": [
+      {
+       "en": "Saber is for facts, not for people.",
+       "hu": "A Saber tényekre való, nem személyekre.",
+       "de": "Saber ist für Tatsachen, nicht für Personen."
+      },
+      {
+       "en": "That is he or she, not they.",
+       "hu": "Ez ő, nem ők.",
+       "de": "Das ist er oder sie, nicht sie (Plural)."
+      },
+      {
+       "en": "That is yo, not they.",
+       "hu": "Ez a yo, nem ők.",
+       "de": "Das ist yo, nicht sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "I know the answer.",
+      "hu": "Tudom a választ.",
+      "de": "Ich weiß die Antwort."
+     },
+     "sentence": "___ la respuesta.",
+     "options": [
+      "Sé",
+      "Sabes",
+      "Sabo",
+      "Sabe"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber, and yo is sé.",
+      "hu": "Egy tény: saber, és a yo alak sé.",
+      "de": "Eine Tatsache: saber, und yo ist sé."
+     },
+     "wrong": [
+      {
+       "en": "That is tú, not I.",
+       "hu": "Ez a tú, nem én.",
+       "de": "Das ist tú, nicht ich."
+      },
+      {
+       "en": "The yo form is irregular: sé.",
+       "hu": "A yo alak rendhagyó: sé.",
+       "de": "Die yo-Form ist unregelmäßig: sé."
+      },
+      {
+       "en": "That is he or she, not I.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "She knows my boss.",
+      "hu": "Ismeri a főnökömet.",
+      "de": "Sie kennt meinen Chef."
+     },
+     "sentence": "___ a mi jefe.",
+     "options": [
+      "Conoce",
+      "Sabe",
+      "Conoces",
+      "Conocen"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A person she has met: conocer.",
+      "hu": "Egy személy, akivel ő találkozott: conocer.",
+      "de": "Eine Person, die sie getroffen hat: conocer."
+     },
+     "wrong": [
+      {
+       "en": "Saber is for facts, not for people.",
+       "hu": "A Saber tényekre való, nem személyekre.",
+       "de": "Saber ist für Tatsachen, nicht für Personen."
+      },
+      {
+       "en": "That is tú, not she.",
+       "hu": "Ez a tú, nem ő.",
+       "de": "Das ist tú, nicht sie."
+      },
+      {
+       "en": "That is they, not she.",
+       "hu": "Ez az ők, nem ő.",
+       "de": "Das ist sie (Plural), nicht sie."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "No sé dónde vives.",
+     "target": "sé",
+     "tr": {
+      "en": "I don't know where you live.",
+      "hu": "Nem tudom, hol laksz.",
+      "de": "Ich weiß nicht, wo du wohnst."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       }
+      },
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       },
+       "wrong": {
+        "en": "Saber plus an infinitive would be a skill (sé nadar), but there is no infinitive here: where you live is a fact.",
+        "hu": "A saber + főnévi igenév készség lenne (sé nadar), de itt nincs főnévi igenév: az, hogy hol laksz, tény.",
+        "de": "Saber plus Infinitiv wäre eine Fähigkeit (sé nadar), aber hier gibt es keinen Infinitiv: wo du wohnst, ist eine Tatsache."
+       }
+      },
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       },
+       "wrong": {
+        "en": "Conocer would be knowing a person or a place; here I am not acquainted with anything, I lack a fact: where you live.",
+        "hu": "A conocer személy vagy hely ismerését jelentené; itt nem ismerek semmit, egy tény hiányzik nekem: hol laksz.",
+        "de": "Conocer wäre das Kennen einer Person oder eines Ortes; hier kenne ich nichts, mir fehlt eine Tatsache: wo du wohnst."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Ana sabe cocinar muy bien.",
+     "target": "sabe cocinar",
+     "tr": {
+      "en": "Ana can cook very well.",
+      "hu": "Ana nagyon jól tud főzni.",
+      "de": "Ana kann sehr gut kochen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       },
+       "wrong": {
+        "en": "Saber for a fact is followed by a question word or que (sé dónde…); here an infinitive follows, and that means a skill.",
+        "hu": "A saber tény előtt kérdőszó vagy que áll (sé dónde…); itt főnévi igenév követi, az pedig készséget jelent.",
+        "de": "Saber für eine Tatsache wird von einem Fragewort oder que gefolgt (sé dónde…); hier folgt ein Infinitiv, und das ist eine Fähigkeit."
+       }
+      },
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       }
+      },
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       },
+       "wrong": {
+        "en": "Conocer is for a person or a place and does not take an infinitive: here it is about Ana's skill.",
+        "hu": "A conocer személyre vagy helyre való, és nem vesz maga mellé főnévi igenevet: itt Ana készségéről van szó.",
+        "de": "Conocer steht für eine Person oder einen Ort und nimmt keinen Infinitiv: hier geht es um Anas Fähigkeit."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Conozco a tu madre.",
+     "target": "Conozco",
+     "tr": {
+      "en": "I know your mother.",
+      "hu": "Ismerem az édesanyádat.",
+      "de": "Ich kenne deine Mutter."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       },
+       "wrong": {
+        "en": "Saber would be a fact; here the personal a shows that I know a person.",
+        "hu": "A saber tényt jelentene; itt a személyes a azt mutatja, hogy egy személyt ismerek.",
+        "de": "Saber wäre eine Tatsache; hier zeigt das persönliche a, dass ich eine Person kenne."
+       }
+      },
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       },
+       "wrong": {
+        "en": "There is no infinitive in the sentence, and conozco is not a form of saber: your mother is a person I know.",
+        "hu": "A mondatban nincs főnévi igenév, és a conozco nem a saber alakja: az édesanyád olyan személy, akit ismerek.",
+        "de": "Im Satz gibt es keinen Infinitiv, und conozco ist keine Form von saber: deine Mutter ist eine Person, die ich kenne."
+       }
+      },
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Mis amigos conocen este restaurante.",
+     "target": "conocen",
+     "tr": {
+      "en": "My friends know this restaurant.",
+      "hu": "A barátaim ismerik ezt az éttermet.",
+      "de": "Meine Freunde kennen dieses Restaurant."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       },
+       "wrong": {
+        "en": "Saber plus an infinitive would be a skill, but there is no infinitive: the restaurant is a place they know.",
+        "hu": "A saber + főnévi igenév készség lenne, de nincs főnévi igenév: az étterem olyan hely, amit ismernek.",
+        "de": "Saber plus Infinitiv wäre eine Fähigkeit, aber es gibt keinen Infinitiv: das Restaurant ist ein Ort, den sie kennen."
+       }
+      },
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       }
+      },
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       },
+       "wrong": {
+        "en": "Saber would be a fact (dónde, qué, si); the restaurant is not a fact but a place they have been to.",
+        "hu": "A saber tény lenne (dónde, qué, si); az étterem nem tény, hanem olyan hely, ahol jártak.",
+        "de": "Saber wäre eine Tatsache (dónde, qué, si); das Restaurant ist keine Tatsache, sondern ein Ort, an dem sie waren."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "¿Sabes qué hora es?",
+     "target": "Sabes",
+     "tr": {
+      "en": "Do you know what time it is?",
+      "hu": "Tudod, mennyi az idő?",
+      "de": "Weißt du, wie spät es ist?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       },
+       "wrong": {
+        "en": "Conocer is for a person or a place; the time is neither, it is information you can know.",
+        "hu": "A conocer személyre vagy helyre való; az idő egyik sem, az olyan információ, amit tudhatsz.",
+        "de": "Conocer steht für eine Person oder einen Ort; die Uhrzeit ist keines von beiden, sondern eine Information, die man wissen kann."
+       }
+      },
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       }
+      },
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       },
+       "wrong": {
+        "en": "Saber plus an infinitive would be a skill, but here a question follows (qué hora es): a fact, not a skill.",
+        "hu": "A saber + főnévi igenév készség lenne, de itt kérdés követi (qué hora es): tény, nem készség.",
+        "de": "Saber plus Infinitiv wäre eine Fähigkeit, aber hier folgt eine Frage (qué hora es): eine Tatsache, keine Fähigkeit."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "No sabemos nadar.",
+     "target": "sabemos nadar",
+     "tr": {
+      "en": "We cannot swim.",
+      "hu": "Nem tudunk úszni.",
+      "de": "Wir können nicht schwimmen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       }
+      },
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       },
+       "wrong": {
+        "en": "Conocer does not take an infinitive; being able to swim is a learned skill, not an acquaintance.",
+        "hu": "A conocer nem vesz maga mellé főnévi igenevet; az úszni tudás megtanult készség, nem ismeretség.",
+        "de": "Conocer nimmt keinen Infinitiv; schwimmen zu können ist eine gelernte Fähigkeit, keine Bekanntschaft."
+       }
+      },
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       },
+       "wrong": {
+        "en": "Saber for a fact is followed by a question word or que; here an infinitive follows, so it is a skill.",
+        "hu": "A saber tény előtt kérdőszó vagy que áll; itt főnévi igenév követi, tehát készség.",
+        "de": "Saber für eine Tatsache wird von einem Fragewort oder que gefolgt; hier folgt ein Infinitiv, also ist es eine Fähigkeit."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-6",
+     "sentence": "Quiero conocer a tu familia.",
+     "target": "conocer",
+     "tr": {
+      "en": "I want to meet your family.",
+      "hu": "Meg akarom ismerni a családodat.",
+      "de": "Ich möchte deine Familie kennenlernen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "having a piece of data or information",
+        "hu": "egy adatot vagy információt tudni",
+        "de": "eine Angabe oder Information haben"
+       },
+       "wrong": {
+        "en": "Saber would be a fact; a family is a group of people, and the personal a stands before it: meeting them is conocer.",
+        "hu": "A saber tényt jelentene; a család emberek csoportja, előtte személyes a áll: megismerésük conocer.",
+        "de": "Saber wäre eine Tatsache; eine Familie ist eine Gruppe von Personen, und davor steht das persönliche a: sie kennenzulernen ist conocer."
+       }
+      },
+      {
+       "text": {
+        "en": "a learned skill, followed by an infinitive",
+        "hu": "megtanult készség, főnévi igenévvel",
+        "de": "eine erlernte Fähigkeit, gefolgt von einem Infinitiv"
+       },
+       "wrong": {
+        "en": "Saber plus an infinitive would be a skill; an infinitive does follow quiero, but it is not a skill here, it is meeting someone.",
+        "hu": "A saber + főnévi igenév készség lenne; a quiero után valóban főnévi igenév áll, de itt nem készség, hanem valakinek a megismerése.",
+        "de": "Saber plus Infinitiv wäre eine Fähigkeit; nach quiero folgt zwar ein Infinitiv, aber hier ist es keine Fähigkeit, sondern das Kennenlernen."
+       }
+      },
+      {
+       "text": {
+        "en": "being familiar with a person or a place",
+        "hu": "ismerni egy személyt vagy egy helyet",
+        "de": "mit einer Person oder einem Ort vertraut sein"
+       }
+      }
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I know where he lives",
+      "hu": "Tudom, hol lakik",
+      "de": "Ich weiß, wo er wohnt"
+     },
+     "accept": [
+      [
+       "sé",
+       "dónde",
+       "vive"
+      ]
+     ],
+     "extra": [
+      "conozco",
+      "sabo",
+      "vives"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "I know your mother",
+      "hu": "Ismerem az anyádat",
+      "de": "Ich kenne deine Mutter"
+     },
+     "accept": [
+      [
+       "conozco",
+       "a",
+       "tu",
+       "madre"
+      ]
+     ],
+     "extra": [
+      "sé",
+      "conoce",
+      "conoces"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "We know Oaxaca very well",
+      "hu": "Nagyon jól ismerjük Oaxacát",
+      "de": "Wir kennen Oaxaca sehr gut"
+     },
+     "accept": [
+      [
+       "conocemos",
+       "Oaxaca",
+       "muy",
+       "bien"
+      ],
+      [
+       "conocemos",
+       "muy",
+       "bien",
+       "Oaxaca"
+      ]
+     ],
+     "extra": [
+      "sabemos",
+      "conocen"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "My brother knows how to swim",
+      "hu": "A bátyám tud úszni",
+      "de": "Mein Bruder kann schwimmen"
+     },
+     "accept": [
+      [
+       "mi",
+       "hermano",
+       "sabe",
+       "nadar"
+      ],
+      [
+       "sabe",
+       "nadar",
+       "mi",
+       "hermano"
+      ]
+     ],
+     "extra": [
+      "conoce",
+      "sé",
+      "sabes"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "They know my boss",
+      "hu": "Ismerik a főnökömet",
+      "de": "Sie kennen meinen Chef"
+     },
+     "accept": [
+      [
+       "conocen",
+       "a",
+       "mi",
+       "jefe"
+      ]
+     ],
+     "extra": [
+      "saben",
+      "conoce",
+      "conozco"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "I do not know when it arrives",
+      "hu": "Nem tudom, mikor érkezik",
+      "de": "Ich weiß nicht, wann er ankommt"
+     },
+     "accept": [
+      [
+       "no",
+       "sé",
+       "cuándo",
+       "llega"
+      ]
+     ],
+     "extra": [
+      "conozco",
+      "sabe",
+      "sabes"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "We know the answer",
+      "hu": "Tudjuk a választ",
+      "de": "Wir wissen die Antwort"
+     },
+     "accept": [
+      [
+       "sabemos",
+       "la",
+       "respuesta"
+      ]
+     ],
+     "extra": [
+      "sé",
+      "sabéis",
+      "sabe"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I want to meet your family",
+      "hu": "Meg szeretném ismerni a családodat",
+      "de": "Ich möchte deine Familie kennenlernen"
+     },
+     "accept": [
+      [
+       "quiero",
+       "conocer",
+       "a",
+       "tu",
+       "familia"
+      ]
+     ],
+     "extra": [
+      "saber",
+      "conozco",
+      "sé"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "My friends know this restaurant",
+      "hu": "A barátaim ismerik ezt az éttermet",
+      "de": "Meine Freunde kennen dieses Restaurant"
+     },
+     "accept": [
+      [
+       "mis",
+       "amigos",
+       "conocen",
+       "este",
+       "restaurante"
+      ]
+     ],
+     "extra": [
+      "saben",
+      "conoce",
+      "sabe"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "I know how to cook",
+      "hu": "Tudok főzni",
+      "de": "Ich kann kochen"
+     },
+     "accept": [
+      [
+       "sé",
+       "cocinar"
+      ]
+     ],
+     "extra": [
+      "conozco",
+      "sabo",
+      "sabes"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "She knows Ana",
+      "hu": "Ismeri Anát",
+      "de": "Sie kennt Ana"
+     },
+     "accept": [
+      [
+       "conoce",
+       "a",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "sabe",
+      "conozco",
+      "sé"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I know where he lives.",
+      "hu": "Tudom, hol lakik.",
+      "de": "Ich weiß, wo er wohnt."
+     },
+     "model": "*Sé* dónde vive.",
+     "accept": [
+      "Sé dónde vive.",
+      "sé dónde vive",
+      "sé dónde vive él",
+      "yo sé dónde vive",
+      "yo sé dónde vive él"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber, and yo is sé.",
+      "hu": "Egy tény: saber, és a yo alak sé.",
+      "de": "Eine Tatsache: saber, und yo ist sé."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I know your mother.",
+      "hu": "Ismerem az édesanyádat.",
+      "de": "Ich kenne deine Mutter."
+     },
+     "model": "*Conozco* a tu madre.",
+     "accept": [
+      "Conozco a tu madre.",
+      "conozco a tu madre",
+      "conozco a tu mamá",
+      "conozco a su madre",
+      "conozco a su mamá",
+      "yo conozco a tu madre",
+      "yo conozco a tu mamá",
+      "yo conozco a su madre",
+      "yo conozco a su mamá"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A person you have met: conocer.",
+      "hu": "Egy személy, akivel találkoztál: conocer.",
+      "de": "Eine Person, die du getroffen hast: conocer."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We know the answer.",
+      "hu": "Tudjuk a választ.",
+      "de": "Wir wissen die Antwort."
+     },
+     "model": "*Sabemos* la respuesta.",
+     "accept": [
+      "Sabemos la respuesta.",
+      "sabemos la respuesta",
+      "nosotros/nosotras sabemos la respuesta",
+      "conocemos la respuesta",
+      "nosotros/nosotras conocemos la respuesta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber.",
+      "hu": "Egy tény: saber.",
+      "de": "Eine Tatsache: saber."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We know Oaxaca very well.",
+      "hu": "Nagyon jól ismerjük Oaxacát.",
+      "de": "Wir kennen Oaxaca sehr gut."
+     },
+     "model": "*Conocemos* Oaxaca muy bien.",
+     "accept": [
+      "Conocemos Oaxaca muy bien.",
+      "conocemos Oaxaca muy bien",
+      "nosotros/nosotras conocemos Oaxaca muy bien",
+      "conocemos muy bien Oaxaca",
+      "nosotros/nosotras conocemos muy bien Oaxaca"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A place you have been: conocer.",
+      "hu": "Egy hely, ahol jártál: conocer.",
+      "de": "Ein Ort, an dem du warst: conocer."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He knows how to swim.",
+      "hu": "Tud úszni.",
+      "de": "Er kann schwimmen."
+     },
+     "model": "*Sabe* nadar.",
+     "accept": [
+      "Sabe nadar.",
+      "sabe nadar",
+      "él sabe nadar"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "saber plus infinitive: know how to.",
+      "hu": "saber plusz főnévi igenév: tud valamit csinálni.",
+      "de": "saber plus Infinitiv: können."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My friends know this restaurant.",
+      "hu": "A barátaim ismerik ezt az éttermet.",
+      "de": "Meine Freunde kennen dieses Restaurant."
+     },
+     "model": "Mis amigos *conocen* este restaurante.",
+     "accept": [
+      "Mis amigos conocen este restaurante.",
+      "mis amigos conocen este restaurante"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A place they have been: conocer.",
+      "hu": "Egy hely, ahol ők jártak: conocer.",
+      "de": "Ein Ort, an dem sie waren: conocer."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not know when the train arrives.",
+      "hu": "Nem tudom, mikor érkezik a vonat.",
+      "de": "Ich weiß nicht, wann der Zug ankommt."
+     },
+     "model": "No *sé* cuándo llega el tren.",
+     "accept": [
+      "No sé cuándo llega el tren.",
+      "no sé cuándo llega el tren",
+      "yo no sé cuándo llega el tren"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Before cuándo: saber.",
+      "hu": "A cuándo előtt: saber.",
+      "de": "Vor cuándo: saber."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I want to meet your family.",
+      "hu": "Meg akarom ismerni a családodat.",
+      "de": "Ich möchte deine Familie kennenlernen."
+     },
+     "model": "Quiero *conocer* a tu familia.",
+     "accept": [
+      "Quiero conocer a tu familia.",
+      "quiero conocer a tu familia",
+      "quiero conocer a su familia",
+      "yo quiero conocer a tu familia",
+      "yo quiero conocer a su familia"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "conocer also means to meet.",
+      "hu": "A conocer azt is jelenti: megismerni.",
+      "de": "conocer heißt auch: kennenlernen."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Do you know where the bathroom is?",
+      "hu": "Tudod, hol van a vécé?",
+      "de": "Weißt du, wo die Toilette ist?"
+     },
+     "model": "¿*Sabes* dónde está el baño?",
+     "accept": [
+      "¿Sabes dónde está el baño?",
+      "sabes dónde está el baño",
+      "sabes dónde está el aseo",
+      "sabes dónde está el servicio",
+      "sabes dónde está el servicios",
+      "sabe dónde está el baño",
+      "sabe dónde está el aseo",
+      "sabe dónde está el servicio",
+      "sabe dónde está el servicios",
+      "saben dónde está el baño",
+      "saben dónde está el aseo",
+      "saben dónde está el servicio",
+      "saben dónde está el servicios",
+      "sabéis dónde está el baño",
+      "sabéis dónde está el aseo",
+      "sabéis dónde está el servicio",
+      "sabéis dónde está el servicios",
+      "sabés dónde está el baño",
+      "sabés dónde está el aseo",
+      "sabés dónde está el servicio",
+      "sabés dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabes dónde está el baño",
+      "tú/usted/ustedes/vosotros/vos sabes dónde está el aseo",
+      "tú/usted/ustedes/vosotros/vos sabes dónde está el servicio",
+      "tú/usted/ustedes/vosotros/vos sabes dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabe dónde está el baño",
+      "tú/usted/ustedes/vosotros/vos sabe dónde está el aseo",
+      "tú/usted/ustedes/vosotros/vos sabe dónde está el servicio",
+      "tú/usted/ustedes/vosotros/vos sabe dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos saben dónde está el baño",
+      "tú/usted/ustedes/vosotros/vos saben dónde está el aseo",
+      "tú/usted/ustedes/vosotros/vos saben dónde está el servicio",
+      "tú/usted/ustedes/vosotros/vos saben dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabéis dónde está el baño",
+      "tú/usted/ustedes/vosotros/vos sabéis dónde está el aseo",
+      "tú/usted/ustedes/vosotros/vos sabéis dónde está el servicio",
+      "tú/usted/ustedes/vosotros/vos sabéis dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabés dónde está el baño",
+      "tú/usted/ustedes/vosotros/vos sabés dónde está el aseo",
+      "tú/usted/ustedes/vosotros/vos sabés dónde está el servicio",
+      "tú/usted/ustedes/vosotros/vos sabés dónde está el servicios",
+      "dónde está el baño sabes",
+      "dónde está el baño sabe",
+      "dónde está el baño saben",
+      "dónde está el baño sabéis",
+      "dónde está el baño sabés",
+      "dónde está el baño tú/usted/ustedes/vosotros/vos sabes",
+      "dónde está el baño tú/usted/ustedes/vosotros/vos sabe",
+      "dónde está el baño tú/usted/ustedes/vosotros/vos saben",
+      "dónde está el baño tú/usted/ustedes/vosotros/vos sabéis",
+      "dónde está el baño tú/usted/ustedes/vosotros/vos sabés",
+      "dónde está el aseo sabes",
+      "dónde está el aseo sabe",
+      "dónde está el aseo saben",
+      "dónde está el aseo sabéis",
+      "dónde está el aseo sabés",
+      "dónde está el aseo tú/usted/ustedes/vosotros/vos sabes",
+      "dónde está el aseo tú/usted/ustedes/vosotros/vos sabe",
+      "dónde está el aseo tú/usted/ustedes/vosotros/vos saben",
+      "dónde está el aseo tú/usted/ustedes/vosotros/vos sabéis",
+      "dónde está el aseo tú/usted/ustedes/vosotros/vos sabés",
+      "dónde está el servicio sabes",
+      "dónde está el servicio sabe",
+      "dónde está el servicio saben",
+      "dónde está el servicio sabéis",
+      "dónde está el servicio sabés",
+      "dónde está el servicio tú/usted/ustedes/vosotros/vos sabes",
+      "dónde está el servicio tú/usted/ustedes/vosotros/vos sabe",
+      "dónde está el servicio tú/usted/ustedes/vosotros/vos saben",
+      "dónde está el servicio tú/usted/ustedes/vosotros/vos sabéis",
+      "dónde está el servicio tú/usted/ustedes/vosotros/vos sabés",
+      "dónde está el servicios sabes",
+      "dónde está el servicios sabe",
+      "dónde está el servicios saben",
+      "dónde está el servicios sabéis",
+      "dónde está el servicios sabés",
+      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabes",
+      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabe",
+      "dónde está el servicios tú/usted/ustedes/vosotros/vos saben",
+      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabéis",
+      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabés"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Before dónde: saber. {:ar} sabés.",
+      "hu": "A dónde előtt: saber. {:ar} sabés.",
+      "de": "Vor dónde: saber. {:ar} sabés."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She knows how to cook well.",
+      "hu": "Jól tud főzni.",
+      "de": "Sie kann gut kochen."
+     },
+     "model": "*Sabe* cocinar bien.",
+     "accept": [
+      "Sabe cocinar bien.",
+      "sabe cocinar bien",
+      "sabe cocinar muy bien",
+      "ella sabe cocinar bien",
+      "ella sabe cocinar muy bien"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "saber plus infinitive: know how to.",
+      "hu": "saber plusz főnévi igenév: tud valamit csinálni.",
+      "de": "saber plus Infinitiv: können."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not know Lima.",
+      "hu": "Nem ismerem Limát.",
+      "de": "Ich kenne Lima nicht."
+     },
+     "model": "No *conozco* Lima.",
+     "accept": [
+      "No conozco Lima.",
+      "no conozco Lima",
+      "yo no conozco Lima"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A place you have been: conocer.",
+      "hu": "Egy hely, ahol jártál: conocer.",
+      "de": "Ein Ort, an dem du warst: conocer."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They know the truth.",
+      "hu": "Tudják az igazat.",
+      "de": "Sie wissen die Wahrheit."
+     },
+     "model": "*Saben* la verdad.",
+     "accept": [
+      "Saben la verdad.",
+      "saben la verdad",
+      "ellos/ellas saben la verdad",
+      "conocen la verdad",
+      "ellos/ellas conocen la verdad"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber.",
+      "hu": "Egy tény: saber.",
+      "de": "Eine Tatsache: saber."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We know her boss.",
+      "hu": "Ismerjük a főnökét.",
+      "de": "Wir kennen ihren Chef."
+     },
+     "model": "*Conocemos* a su jefe.",
+     "accept": [
+      "Conocemos a su jefe.",
+      "conocemos a su jefe",
+      "conocemos a su jefa",
+      "nosotros/nosotras conocemos a su jefe",
+      "nosotros/nosotras conocemos a su jefa"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A person we have met: conocer.",
+      "hu": "Egy személy, akivel találkoztunk: conocer.",
+      "de": "Eine Person, die wir getroffen haben: conocer."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Sé* nadar.",
+     "model": {
+      "en": "I know how to swim.",
+      "hu": "Tudok úszni.",
+      "de": "Ich kann schwimmen."
+     },
+     "accept": {
+      "en": [
+       "I know how to swim.",
+       "i know how to swim",
+       "i can swim"
+      ],
+      "hu": [
+       "Tudok úszni",
+       "úszni tudok",
+       "én tudok úszni"
+      ],
+      "de": [
+       "Ich kann schwimmen",
+       "schwimmen kann ich",
+       "ich weiß, wie man schwimmt"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "saber plus infinitive: know how to.",
+      "hu": "saber plusz főnévi igenév: tud valamit csinálni.",
+      "de": "saber plus Infinitiv: können."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "*Conozco* a Ana.",
+     "model": {
+      "en": "I know Ana.",
+      "hu": "Ismerem Anát.",
+      "de": "Ich kenne Ana."
+     },
+     "accept": {
+      "en": [
+       "I know Ana.",
+       "i know ana"
+      ],
+      "hu": [
+       "Ismerem Anát",
+       "Anát ismerem",
+       "én ismerem Anát"
+      ],
+      "de": [
+       "Ich kenne Ana",
+       "Ana kenne ich"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "A person you have met: conocer.",
+      "hu": "Egy személy, akivel találkoztál: conocer.",
+      "de": "Eine Person, die du getroffen hast: conocer."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Mis padres *conocen* Cancún.",
+     "model": {
+      "en": "My parents know Cancún.",
+      "hu": "A szüleim ismerik Cancúnt.",
+      "de": "Meine Eltern kennen Cancún."
+     },
+     "accept": {
+      "en": [
+       "My parents know Cancún.",
+       "my parents know cancun",
+       "my parents have been to cancun"
+      ],
+      "hu": [
+       "A szüleim ismerik Cancúnt",
+       "Cancúnt ismerik a szüleim"
+      ],
+      "de": [
+       "Meine Eltern kennen Cancún",
+       "Cancún kennen meine Eltern"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "A place they have been: conocer.",
+      "hu": "Egy hely, ahol ők jártak: conocer.",
+      "de": "Ein Ort, an dem sie waren: conocer."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "No *sabemos* dónde está.",
+     "model": {
+      "en": "We do not know where it is.",
+      "hu": "Nem tudjuk, hol van.",
+      "de": "Wir wissen nicht, wo es ist."
+     },
+     "accept": {
+      "en": [
+       "We do not know where it is.",
+       "we do not know where it is",
+       "we do not know where he is",
+       "we do not know where she is"
+      ],
+      "hu": [
+       "Nem tudjuk, hol van",
+       "nem tudjuk, hogy hol van",
+       "nem tudjuk, hol található"
+      ],
+      "de": [
+       "Wir wissen nicht, wo es ist",
+       "wir wissen nicht, wo das ist"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Before dónde: saber.",
+      "hu": "A dónde előtt: saber.",
+      "de": "Vor dónde: saber."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Ana *sabe* la respuesta.",
+     "model": {
+      "en": "Ana knows the answer.",
+      "hu": "Ana tudja a választ.",
+      "de": "Ana weiß die Antwort."
+     },
+     "accept": {
+      "en": [
+       "Ana knows the answer.",
+       "ana knows the answer"
+      ],
+      "hu": [
+       "Ana tudja a választ",
+       "a választ Ana tudja",
+       "Ana tisztában van a válasszal"
+      ],
+      "de": [
+       "Ana weiß die Antwort",
+       "die Antwort weiß Ana",
+       "Ana kennt die Antwort"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "A fact: saber.",
+      "hu": "Egy tény: saber.",
+      "de": "Eine Tatsache: saber."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Ana sabe la respuesta.",
+     "tr": {
+      "en": "Ana knows the answer.",
+      "hu": "Ana tudja a választ.",
+      "de": "Ana weiß die Antwort."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Sé* la respuesta.",
+     "accept": [
+      "Sé la respuesta.",
+      "sé la respuesta",
+      "yo sé la respuesta"
+     ],
+     "why": {
+      "en": "sabe → sé (yo is irregular)",
+      "hu": "sabe → sé (a yo rendhagyó)",
+      "de": "sabe → sé (yo ist unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Ana conoce a Luis.",
+     "tr": {
+      "en": "Ana knows Luis.",
+      "hu": "Ana ismeri Luist.",
+      "de": "Ana kennt Luis."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Conozco* a Luis.",
+     "accept": [
+      "Conozco a Luis.",
+      "conozco a Luis",
+      "yo conozco a Luis"
+     ],
+     "why": {
+      "en": "conoce → conozco (zc before o)",
+      "hu": "conoce → conozco (zc az o előtt)",
+      "de": "conoce → conozco (zc vor o)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Pedro sabe nadar.",
+     "tr": {
+      "en": "Pedro knows how to swim.",
+      "hu": "Pedro tud úszni.",
+      "de": "Pedro kann schwimmen."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Sabemos* nadar.",
+     "accept": [
+      "Sabemos nadar.",
+      "sabemos nadar",
+      "nosotros/nosotras sabemos nadar"
+     ],
+     "why": {
+      "en": "sabe → sabemos (regular)",
+      "hu": "sabe → sabemos (szabályos)",
+      "de": "sabe → sabemos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Ana conoce Oaxaca.",
+     "tr": {
+      "en": "Ana knows Oaxaca.",
+      "hu": "Ana ismeri Oaxacát.",
+      "de": "Ana kennt Oaxaca."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Conocemos* Oaxaca.",
+     "accept": [
+      "Conocemos Oaxaca.",
+      "conocemos Oaxaca",
+      "nosotros/nosotras conocemos Oaxaca"
+     ],
+     "why": {
+      "en": "conoce → conocemos (regular)",
+      "hu": "conoce → conocemos (szabályos)",
+      "de": "conoce → conocemos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Ella sabe cocinar.",
+     "tr": {
+      "en": "She knows how to cook.",
+      "hu": "Ő tud főzni.",
+      "de": "Sie kann kochen."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Sé* cocinar.",
+     "accept": [
+      "Sé cocinar.",
+      "sé cocinar",
+      "yo sé cocinar"
+     ],
+     "why": {
+      "en": "sabe → sé (yo is irregular)",
+      "hu": "sabe → sé (a yo rendhagyó)",
+      "de": "sabe → sé (yo ist unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Pedro conoce a Ana.",
+     "tr": {
+      "en": "Pedro knows Ana.",
+      "hu": "Pedro ismeri Anát.",
+      "de": "Pedro kennt Ana."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Conocemos* a Ana.",
+     "accept": [
+      "Conocemos a Ana.",
+      "conocemos a Ana",
+      "nosotros/nosotras conocemos a Ana"
+     ],
+     "why": {
+      "en": "conoce → conocemos (regular)",
+      "hu": "conoce → conocemos (szabályos)",
+      "de": "conoce → conocemos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Él sabe dónde está el museo.",
+     "tr": {
+      "en": "He knows where the museum is.",
+      "hu": "Ő tudja, hol van a múzeum.",
+      "de": "Er weiß, wo das Museum ist."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Sé* dónde está el museo.",
+     "accept": [
+      "Sé dónde está el museo.",
+      "sé dónde está el museo",
+      "yo sé dónde está el museo"
+     ],
+     "why": {
+      "en": "sabe → sé (yo is irregular)",
+      "hu": "sabe → sé (a yo rendhagyó)",
+      "de": "sabe → sé (yo ist unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Mi tío conoce a mi jefe.",
+     "tr": {
+      "en": "My uncle knows my boss.",
+      "hu": "A nagybátyám ismeri a főnökömet.",
+      "de": "Mein Onkel kennt meinen Chef."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Conozco* a mi jefe.",
+     "accept": [
+      "Conozco a mi jefe.",
+      "conozco a mi jefe",
+      "yo conozco a mi jefe"
+     ],
+     "why": {
+      "en": "conoce → conozco (zc before o)",
+      "hu": "conoce → conozco (zc az o előtt)",
+      "de": "conoce → conozco (zc vor o)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Ellos saben la verdad.",
+     "tr": {
+      "en": "They know the truth.",
+      "hu": "Tudják az igazat.",
+      "de": "Sie wissen die Wahrheit."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Sabemos* la verdad.",
+     "accept": [
+      "Sabemos la verdad.",
+      "sabemos la verdad",
+      "nosotros/nosotras sabemos la verdad"
+     ],
+     "why": {
+      "en": "saben → sabemos (regular)",
+      "hu": "saben → sabemos (szabályos)",
+      "de": "saben → sabemos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Ellos conocen Lima.",
+     "tr": {
+      "en": "They know Lima.",
+      "hu": "Ők ismerik Limát.",
+      "de": "Sie kennen Lima."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Conocemos* Lima.",
+     "accept": [
+      "Conocemos Lima.",
+      "conocemos Lima",
+      "nosotros/nosotras conocemos Lima"
+     ],
+     "why": {
+      "en": "conocen → conocemos (regular)",
+      "hu": "conocen → conocemos (szabályos)",
+      "de": "conocen → conocemos (regelmäßig)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Conozco a Ana.",
+     "tr": {
+      "en": "I know Ana.",
+      "hu": "Ismerem Anát.",
+      "de": "Ich kenne Ana."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "den Indefinido"
+     },
+     "color": "e",
+     "model": "*Conocí* a Ana.",
+     "accept": [
+      "Conocí a Ana.",
+      "conocí a Ana",
+      "yo conocí a Ana"
+     ],
+     "why": {
+      "en": "conozco → conocí (met, no zc)",
+      "hu": "conozco → conocí (megismertem, nincs zc)",
+      "de": "conozco → conocí (kennengelernt, kein zc)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Conoce a mi madre.",
+     "tr": {
+      "en": "He knows my mother.",
+      "hu": "Ismeri az anyámat.",
+      "de": "Er kennt meine Mutter."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "den Indefinido"
+     },
+     "color": "e",
+     "model": "*Conoció* a mi madre.",
+     "accept": [
+      "Conoció a mi madre.",
+      "conoció a mi madre",
+      "él/ella conoció a mi madre",
+      "conoció a mi mamá"
+     ],
+     "why": {
+      "en": "conoce → conoció (met, accent on ó)",
+      "hu": "conoce → conoció (megismerte, ékezet az ó-n)",
+      "de": "conoce → conoció (kennengelernt, Akzent auf dem ó)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -40,11 +40,11 @@ import { hashString } from '@/lib/shuffle';
 // view reports the answer once (`report`), shows its feedback, and `next` / `mistyped` hand control back to the round.
 
 /** The feedback box with its text lines, and a replay of the right sentence. */
-function Feedback({ ok, spoken, children }: { ok: boolean; spoken: string; children: ReactNode }) {
+export function Feedback({ ok, spoken, children }: { ok: boolean; spoken: string; children: ReactNode }) {
   return (
     <AnswerFeedbackBox testID="practice-feedback" correct={ok}>
       {children}
-      <SpeakButton testID="practice-replay" accessibilityLabel={t().grammar.readAloud} onPress={() => say(spoken, 'es')} />
+      <SpeakButton testID="practice-replay" brutalStyle={{ alignSelf: 'flex-start' }} accessibilityLabel={t().grammar.readAloud} onPress={() => say(spoken, 'es')} />
     </AnswerFeedbackBox>
   );
 }

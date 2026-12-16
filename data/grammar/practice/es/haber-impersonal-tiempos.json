@@ -1,0 +1,2582 @@
+{
+ "format": 2,
+ "topic": "haber-impersonal-tiempos",
+ "title": {
+  "en": "There is, there was: hay, había, hubo",
+  "hu": "Van, volt: hay, había, hubo",
+  "de": "Es gibt, es gab: hay, había, hubo"
+ },
+ "sub": {
+  "en": "había = there was, there used to be",
+  "hu": "había = volt, régen volt",
+  "de": "había = es gab, früher gab es"
+ },
+ "color": "b",
+ "cats": [
+  {
+   "name": {
+    "en": "present",
+    "hu": "jelen idő",
+    "de": "Präsens"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "imperfect",
+    "hu": "folyamatos múlt",
+    "de": "Imperfecto"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "preterite",
+    "hu": "befejezett múlt",
+    "de": "Indefinido"
+   },
+   "color": "a"
+  }
+ ],
+ "ask": {
+  "en": "Which tense is the underlined verb?",
+  "hu": "Melyik igeidő az aláhúzott ige?",
+  "de": "Welche Zeit ist das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "Which tense do you use for this?",
+  "hu": "Melyik igeidőt használod ehhez?",
+  "de": "Welche Zeit nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "Three forms",
+    "hu": "Három alak",
+    "de": "Drei Formen"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{e hay} = there is, there are, now",
+     "hu": "{e hay} = van, vannak, most",
+     "de": "{e hay} = es gibt, jetzt"
+    },
+    {
+     "en": "{b había} = there was: the scene, how it used to be",
+     "hu": "{b había} = volt: a háttér, hogy régen milyen volt",
+     "de": "{b había} = es gab: die Szene, wie es früher war"
+    },
+    {
+     "en": "{a hubo} = there was: it happened and ended",
+     "hu": "{a hubo} = volt: megtörtént és véget ért",
+     "de": "{a hubo} = es gab: es geschah und endete"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Always singular",
+    "hu": "Mindig egyes szám",
+    "de": "Immer Singular"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "There was, there were: never habían or hubieron",
+     "hu": "Volt, voltak: sosem habían vagy hubieron",
+     "de": "Es gab (ein oder mehrere): nie habían oder hubieron"
+    },
+    {
+     "en": "One thing or many: {b había} dos niños, {a hubo} muchas personas",
+     "hu": "Egy dolog vagy sok: {b había} dos niños, {a hubo} muchas personas",
+     "de": "Eine Sache oder viele: {b había} dos niños, {a hubo} muchas personas"
+    },
+    {
+     "en": "With que + infinitive it means \"one has to\": {e hay que}, {b había que}, {a hubo que}",
+     "hu": "A que + főnévi igenévvel azt jelenti: kell: {e hay que}, {b había que}, {a hubo que}",
+     "de": "Mit que + Infinitiv heißt es „man muss“: {e hay que}, {b había que}, {a hubo que}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "hay",
+    "hu": "hay",
+    "de": "hay"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "ahora",
+     "gloss": {
+      "en": "now",
+      "hu": "most",
+      "de": "jetzt"
+     },
+     "example": "Ahora {e hay} mucha gente.",
+     "tr": {
+      "en": "Now there are a lot of people.",
+      "hu": "Most sok ember van.",
+      "de": "Jetzt sind viele Leute da."
+     }
+    },
+    {
+     "word": "hoy",
+     "gloss": {
+      "en": "today",
+      "hu": "ma",
+      "de": "heute"
+     },
+     "example": "Hoy {e hay} poca gente en mi calle.",
+     "tr": {
+      "en": "Today there are few people on my street.",
+      "hu": "Ma kevés ember van az utcámban.",
+      "de": "Heute sind wenige Leute in meiner Straße."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "había",
+    "hu": "había",
+    "de": "había"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "antes",
+     "gloss": {
+      "en": "before, in the past",
+      "hu": "régen, a múltban",
+      "de": "früher, in der Vergangenheit"
+     },
+     "example": "Antes {b había} un mercado aquí.",
+     "tr": {
+      "en": "There used to be a market here.",
+      "hu": "Régen itt volt egy piac.",
+      "de": "Früher gab es hier einen Markt."
+     }
+    },
+    {
+     "word": "siempre",
+     "gloss": {
+      "en": "always",
+      "hu": "mindig",
+      "de": "immer"
+     },
+     "example": "Siempre {b había} mucha gente en la plaza.",
+     "tr": {
+      "en": "There were always a lot of people in the square.",
+      "hu": "Mindig sok ember volt a téren.",
+      "de": "Auf dem Platz gab es immer viele Leute."
+     }
+    },
+    {
+     "word": "cuando era niño",
+     "gloss": {
+      "en": "when I was a child",
+      "hu": "amikor gyerek voltam",
+      "de": "als ich ein Kind war"
+     },
+     "example": "Cuando era niño, {b había} muchos árboles.",
+     "tr": {
+      "en": "When I was a child, there were many trees.",
+      "hu": "Amikor gyerek voltam, sok fa volt.",
+      "de": "Als ich ein Kind war, gab es viele Bäume."
+     }
+    },
+    {
+     "word": "cuando llegué",
+     "gloss": {
+      "en": "when I arrived",
+      "hu": "amikor megérkeztem",
+      "de": "als ich ankam"
+     },
+     "example": "Cuando llegué, {b había} dos niños en la puerta.",
+     "tr": {
+      "en": "When I arrived, there were two children at the door.",
+      "hu": "Amikor megérkeztem, két gyerek volt az ajtóban.",
+      "de": "Als ich ankam, standen zwei Kinder an der Tür."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "hubo",
+    "hu": "hubo",
+    "de": "hubo"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "ayer",
+     "gloss": {
+      "en": "yesterday",
+      "hu": "tegnap",
+      "de": "gestern"
+     },
+     "example": "Ayer {a hubo} una reunión en la oficina.",
+     "tr": {
+      "en": "Yesterday there was a meeting in the office.",
+      "hu": "Tegnap értekezlet volt az irodában.",
+      "de": "Gestern gab es im Büro eine Besprechung."
+     }
+    },
+    {
+     "word": "anoche",
+     "gloss": {
+      "en": "last night",
+      "hu": "tegnap este",
+      "de": "gestern Abend"
+     },
+     "example": "Anoche {a hubo} una fiesta.",
+     "tr": {
+      "en": "Last night there was a party.",
+      "hu": "Tegnap este buli volt.",
+      "de": "Gestern Abend gab es eine Party."
+     }
+    },
+    {
+     "word": "hace un año",
+     "gloss": {
+      "en": "a year ago",
+      "hu": "egy éve",
+      "de": "vor einem Jahr"
+     },
+     "example": "Hace un año {a hubo} un temblor en la ciudad.",
+     "tr": {
+      "en": "A year ago there was a tremor in the city.",
+      "hu": "Egy éve földrengés volt a városban.",
+      "de": "Vor einem Jahr gab es in der Stadt ein Beben."
+     }
+    },
+    {
+     "word": "de repente",
+     "gloss": {
+      "en": "suddenly",
+      "hu": "hirtelen",
+      "de": "plötzlich"
+     },
+     "example": "De repente {a hubo} un ruido.",
+     "tr": {
+      "en": "Suddenly there was a noise.",
+      "hu": "Hirtelen zaj volt.",
+      "de": "Plötzlich gab es ein Geräusch."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b había}",
+    "gloss": {
+     "en": "the scene",
+     "hu": "a háttér",
+     "de": "die Szene"
+    },
+    "example": "Había mucha gente en la calle.",
+    "tr": {
+     "en": "There were a lot of people in the street.",
+     "hu": "Sok ember volt az utcán.",
+     "de": "Auf der Straße waren viele Leute."
+    }
+   },
+   {
+    "word": "{a hubo}",
+    "gloss": {
+     "en": "it happened",
+     "hu": "megtörtént",
+     "de": "es geschah"
+    },
+    "example": "Hubo un accidente en la calle.",
+    "tr": {
+     "en": "There was an accident in the street.",
+     "hu": "Baleset volt az utcán.",
+     "de": "Auf der Straße gab es einen Unfall."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b había que}",
+    "gloss": {
+     "en": "the usual rule",
+     "hu": "a megszokott szabály",
+     "de": "die übliche Regel"
+    },
+    "example": "Había que esperar una hora.",
+    "tr": {
+     "en": "We had to wait an hour.",
+     "hu": "Egy órát kellett várni.",
+     "de": "Wir mussten eine Stunde warten."
+    }
+   },
+   {
+    "word": "{a hubo que}",
+    "gloss": {
+     "en": "that one time",
+     "hu": "az az egy alkalom",
+     "de": "dieses eine Mal"
+    },
+    "example": "Hubo que cambiar el plan.",
+    "tr": {
+     "en": "We had to change the plan.",
+     "hu": "Meg kellett változtatni a tervet.",
+     "de": "Wir mussten den Plan ändern."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "Hoy {c ha habido} una fiesta. {:es}",
+   "latam": "Hoy {a hubo} una fiesta. {:la}",
+   "meaning": {
+    "en": "There was a party today.",
+    "hu": "Ma buli volt.",
+    "de": "Heute gab es eine Party."
+   },
+   "note": {
+    "en": "With ayer everyone says hubo.",
+    "hu": "Az ayer mellett mindenki a hubo-t mondja.",
+    "de": "Mit ayer sagen alle hubo."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "The colored words are the ones to learn.",
+    "hu": "A színes szavakat kell megtanulni.",
+    "de": "Die farbigen Wörter musst du lernen."
+   },
+   "head": [
+    {
+     "en": "When",
+     "hu": "Mikor",
+     "de": "Wann"
+    },
+    {
+     "en": "there is / was",
+     "hu": "van / volt",
+     "de": "es gibt / gab"
+    },
+    {
+     "en": "one has to / had to",
+     "hu": "kell / kellett",
+     "de": "man muss / musste"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "now",
+       "hu": "most",
+       "de": "jetzt"
+      }
+     },
+     {
+      "form": "{e hay}"
+     },
+     {
+      "form": "{e hay que}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "the scene, a habit",
+       "hu": "a háttér, szokás",
+       "de": "der Hintergrund, eine Gewohnheit"
+      }
+     },
+     {
+      "form": "{b había}"
+     },
+     {
+      "form": "{b había que}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "one event",
+       "hu": "egy esemény",
+       "de": "ein Ereignis"
+      }
+     },
+     {
+      "form": "{a hubo}"
+     },
+     {
+      "form": "{a hubo que}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "now · there is / was",
+      "hu": "most · van / volt",
+      "de": "jetzt · es gibt / gab"
+     },
+     "tr": {
+      "en": "there is, there are",
+      "hu": "van, vannak (most)",
+      "de": "es gibt (jetzt)"
+     },
+     "verb": "",
+     "accept": [
+      "hay"
+     ],
+     "form": "{e hay}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "now · one has to / had to",
+      "hu": "most · kell / kellett",
+      "de": "jetzt · man muss / musste"
+     },
+     "tr": {
+      "en": "one has to",
+      "hu": "kell (most)",
+      "de": "man muss (jetzt)"
+     },
+     "verb": "",
+     "accept": [
+      "hay que"
+     ],
+     "form": "{e hay que}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "the scene, a habit · there is / was",
+      "hu": "a háttér, szokás · van / volt",
+      "de": "der Hintergrund, eine Gewohnheit · es gibt / gab"
+     },
+     "tr": {
+      "en": "there was (the scene)",
+      "hu": "volt (a háttér)",
+      "de": "es gab (die Szene)"
+     },
+     "verb": "",
+     "accept": [
+      "había"
+     ],
+     "form": "{b había}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "the scene, a habit · one has to / had to",
+      "hu": "a háttér, szokás · kell / kellett",
+      "de": "der Hintergrund, eine Gewohnheit · man muss / musste"
+     },
+     "tr": {
+      "en": "one had to (back then, usually)",
+      "hu": "kellett (régen, általában)",
+      "de": "man musste (damals, normalerweise)"
+     },
+     "verb": "",
+     "accept": [
+      "había que"
+     ],
+     "form": "{b había que}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "one event · there is / was",
+      "hu": "egy esemény · van / volt",
+      "de": "ein Ereignis · es gibt / gab"
+     },
+     "tr": {
+      "en": "there was (it happened)",
+      "hu": "volt (megtörtént)",
+      "de": "es gab (es geschah)"
+     },
+     "verb": "",
+     "accept": [
+      "hubo"
+     ],
+     "form": "{a hubo}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "one event · one has to / had to",
+      "hu": "egy esemény · kell / kellett",
+      "de": "ein Ereignis · man muss / musste"
+     },
+     "tr": {
+      "en": "one had to (that one time)",
+      "hu": "kellett (az az egy alkalom)",
+      "de": "man musste (dieses eine Mal)"
+     },
+     "verb": "",
+     "accept": [
+      "hubo que"
+     ],
+     "form": "{a hubo que}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Hay, había or hubo?",
+    "hu": "Hay, había vagy hubo?",
+    "de": "Hay, había oder hubo?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Ahora* [hay] mucha gente.",
+     "tr": {
+      "en": "Now there are a lot of people.",
+      "hu": "Most sok ember van.",
+      "de": "Jetzt sind viele Leute da."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*ahora* is the present moment.",
+      "hu": "Az *ahora* a jelen pillanat.",
+      "de": "*ahora* ist der Moment jetzt."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Antes* [había] un mercado aquí.",
+     "tr": {
+      "en": "There used to be a market here.",
+      "hu": "Régen itt volt egy piac.",
+      "de": "Früher gab es hier einen Markt."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*antes* is how it used to be.",
+      "hu": "Az *antes* azt mutatja, hogy régen milyen volt.",
+      "de": "*antes* zeigt, wie es früher war."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Ayer* [hubo] una reunión en la oficina.",
+     "tr": {
+      "en": "Yesterday there was a meeting in the office.",
+      "hu": "Tegnap értekezlet volt az irodában.",
+      "de": "Gestern gab es im Büro eine Besprechung."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*ayer* is one event, now over.",
+      "hu": "Az *ayer* egy esemény, ami már véget ért.",
+      "de": "*ayer* ist ein Ereignis, jetzt vorbei."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Hoy* [hay] poca gente en mi calle.",
+     "tr": {
+      "en": "Today there are few people on my street.",
+      "hu": "Ma kevés ember van az utcámban.",
+      "de": "Heute sind wenige Leute in meiner Straße."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*hoy* talks about now.",
+      "hu": "A *hoy* a mostról szól.",
+      "de": "*hoy* spricht über jetzt."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*Siempre* [había] mucha gente en la plaza.",
+     "tr": {
+      "en": "There were always a lot of people in the square.",
+      "hu": "Mindig sok ember volt a téren.",
+      "de": "Auf dem Platz gab es immer viele Leute."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*siempre* is a scene that repeats.",
+      "hu": "A *siempre* ismétlődő háttér.",
+      "de": "*siempre* ist eine Szene, die sich wiederholt."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Anoche* [hubo] una fiesta.",
+     "tr": {
+      "en": "Last night there was a party.",
+      "hu": "Tegnap este buli volt.",
+      "de": "Gestern Abend gab es eine Party."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*anoche* is one event, over.",
+      "hu": "Az *anoche* egy esemény, vége.",
+      "de": "*anoche* ist ein Ereignis, vorbei."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Esta semana* [hay] una feria en la plaza.",
+     "tr": {
+      "en": "This week there is a fair in the square.",
+      "hu": "Ezen a héten vásár van a téren.",
+      "de": "Diese Woche gibt es einen Jahrmarkt auf dem Platz."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*esta semana* is still going on.",
+      "hu": "Az *esta semana* még tart.",
+      "de": "*esta semana* läuft noch."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Cuando era niño*, [había] muchos árboles.",
+     "tr": {
+      "en": "When I was a child, there were many trees.",
+      "hu": "Amikor gyerek voltam, sok fa volt.",
+      "de": "Als ich ein Kind war, gab es viele Bäume."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*cuando era niño* sets the scene.",
+      "hu": "A *cuando era niño* a hátteret adja meg.",
+      "de": "*cuando era niño* gibt den Rahmen vor."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "*Hace un año* [hubo] un temblor en la ciudad.",
+     "tr": {
+      "en": "A year ago there was a tremor in the city.",
+      "hu": "Egy éve földrengés volt a városban.",
+      "de": "Vor einem Jahr gab es in der Stadt ein Beben."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*hace un año* is one point in the past.",
+      "hu": "A *hace un año* egy pont a múltban.",
+      "de": "*hace un año* ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "*Cuando llegué*, [había] dos niños en la puerta.",
+     "tr": {
+      "en": "When I arrived, there were two kids at the door.",
+      "hu": "Amikor megérkeztem, két gyerek volt az ajtóban.",
+      "de": "Als ich ankam, standen zwei Kinder an der Tür."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*cuando llegué* gives the scene.",
+      "hu": "A *cuando llegué* megadja a hátteret.",
+      "de": "*cuando llegué* gibt die Szene vor."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "*De repente* [hubo] un ruido.",
+     "tr": {
+      "en": "Suddenly there was a noise.",
+      "hu": "Hirtelen zaj volt.",
+      "de": "Plötzlich gab es ein Geräusch."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*de repente* is a sudden event.",
+      "hu": "A *de repente* hirtelen esemény.",
+      "de": "*de repente* ist ein plötzliches Ereignis."
+     }
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "There is, there are, now",
+      "hu": "Van, vannak, most",
+      "de": "Es gibt, jetzt"
+     },
+     "cat": 0,
+     "example": "Hay un parque cerca."
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "The scene, how it used to be",
+      "hu": "A háttér, ahogy régen volt",
+      "de": "Die Szene, wie es früher war"
+     },
+     "cat": 1,
+     "example": "Había mucha gente en la calle."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "It happened and ended",
+      "hu": "Megtörtént és véget ért",
+      "de": "Es geschah und endete"
+     },
+     "cat": 2,
+     "example": "Hubo un accidente en la calle."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "One has to, now: hay que",
+      "hu": "Kell, most: hay que",
+      "de": "Man muss, jetzt: hay que"
+     },
+     "cat": 0,
+     "example": "Hay que estudiar."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "There were always a lot of people in the square.",
+      "hu": "Mindig sok ember volt a téren.",
+      "de": "Auf dem Platz gab es immer viele Leute."
+     },
+     "sentence": "Siempre ___ mucha gente en la plaza.",
+     "options": [
+      "había",
+      "habían",
+      "hay",
+      "hubo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "siempre is a scene that repeats.",
+      "hu": "A siempre ismétlődő háttér.",
+      "de": "siempre ist eine Szene, die sich wiederholt."
+     },
+     "wrong": [
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is one event, not always.",
+       "hu": "Ez egy esemény, nem mindig.",
+       "de": "Das ist ein Ereignis, nicht immer."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Yesterday there was a meeting in the office.",
+      "hu": "Tegnap értekezlet volt az irodában.",
+      "de": "Gestern gab es im Büro eine Besprechung."
+     },
+     "sentence": "Ayer ___ una reunión en la oficina.",
+     "options": [
+      "hubo",
+      "hay",
+      "hubieron",
+      "huvo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "ayer is one event.",
+      "hu": "Az ayer egy esemény.",
+      "de": "ayer ist ein Ereignis."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "Hubo is spelled with b.",
+       "hu": "A hubo b-vel íródik.",
+       "de": "Hubo schreibt man mit b."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Last night there was a party.",
+      "hu": "Tegnap este buli volt.",
+      "de": "Gestern Abend gab es eine Party."
+     },
+     "sentence": "Anoche ___ una fiesta.",
+     "options": [
+      "hubo",
+      "hay",
+      "hubieron",
+      "huvo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "anoche is one event.",
+      "hu": "Az anoche egy esemény.",
+      "de": "anoche ist ein Ereignis."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "Hubo is spelled with b.",
+       "hu": "A hubo b-vel íródik.",
+       "de": "Hubo schreibt man mit b."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "A year ago there was a tremor in the city.",
+      "hu": "Egy éve földrengés volt a városban.",
+      "de": "Vor einem Jahr gab es in der Stadt ein Beben."
+     },
+     "sentence": "Hace un año ___ un temblor en la ciudad.",
+     "options": [
+      "hubo",
+      "hay",
+      "hubieron",
+      "han"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "one event in the past.",
+      "hu": "Egy esemény a múltban.",
+      "de": "Ein Ereignis in der Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "That is the perfect helper, not \"there was\".",
+       "hu": "Ez az összetett múlt segédigéje, nem azt jelenti: volt.",
+       "de": "Das ist das Hilfsverb des Perfekts, nicht „es gab“."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Suddenly there was a noise.",
+      "hu": "Hirtelen zaj volt.",
+      "de": "Plötzlich gab es ein Geräusch."
+     },
+     "sentence": "De repente ___ un ruido.",
+     "options": [
+      "hubo",
+      "hay",
+      "habían",
+      "huvo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "de repente is one sudden event.",
+      "hu": "A de repente egy hirtelen esemény.",
+      "de": "de repente ist ein plötzliches Ereignis."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "Hubo is spelled with b.",
+       "hu": "A hubo b-vel íródik.",
+       "de": "Hubo schreibt man mit b."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "There used to be many trees.",
+      "hu": "Régen sok fa volt.",
+      "de": "Früher gab es viele Bäume."
+     },
+     "sentence": "Antes ___ muchos árboles.",
+     "options": [
+      "había",
+      "habían",
+      "hay",
+      "hubo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "antes is a scene.",
+      "hu": "Az antes háttér.",
+      "de": "antes ist eine Szene."
+     },
+     "wrong": [
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is for one event that ended.",
+       "hu": "Ez egy véget ért eseményre való.",
+       "de": "Das ist für ein Ereignis, das endete."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "When I arrived, there were two kids at the door.",
+      "hu": "Amikor megérkeztem, két gyerek volt az ajtóban.",
+      "de": "Als ich ankam, standen zwei Kinder an der Tür."
+     },
+     "sentence": "Cuando llegué, ___ dos niños en la puerta.",
+     "options": [
+      "había",
+      "habían",
+      "hay",
+      "hubo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "cuando llegué gives the scene.",
+      "hu": "A cuando llegué megadja a hátteret.",
+      "de": "cuando llegué gibt die Szene vor."
+     },
+     "wrong": [
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is for one event that ended.",
+       "hu": "Ez egy véget ért eseményre való.",
+       "de": "Das ist für ein Ereignis, das endete."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Now there are a lot of people.",
+      "hu": "Most sok ember van.",
+      "de": "Jetzt sind viele Leute da."
+     },
+     "sentence": "Ahora ___ mucha gente.",
+     "options": [
+      "hay",
+      "había",
+      "hubo",
+      "están"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ahora is now.",
+      "hu": "Az ahora: most.",
+      "de": "ahora heißt: jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is the past, one event.",
+       "hu": "Ez a múlt, egy esemény.",
+       "de": "Das ist die Vergangenheit, ein Ereignis."
+      },
+      {
+       "en": "Estar says where, hay says it exists.",
+       "hu": "Az estar azt mondja, hol van valami, a hay azt, hogy létezik.",
+       "de": "Estar sagt, wo etwas ist, hay sagt, dass es etwas gibt."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Now we have to wait an hour.",
+      "hu": "Most egy órát kell várnunk.",
+      "de": "Jetzt müssen wir eine Stunde warten."
+     },
+     "sentence": "Ahora ___ esperar una hora.",
+     "options": [
+      "hay que",
+      "había que",
+      "hubo que",
+      "habrá que"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ahora is now.",
+      "hu": "Az ahora: most.",
+      "de": "ahora heißt: jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is the past, one time.",
+       "hu": "Ez a múlt, egy alkalom.",
+       "de": "Das ist die Vergangenheit, ein einziges Mal."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "We used to have to wait an hour.",
+      "hu": "Régen egy órát kellett várni. (régen, szokás)",
+      "de": "Früher musste man eine Stunde warten. (früher, Gewohnheit)"
+     },
+     "sentence": "Antes ___ esperar una hora.",
+     "options": [
+      "había que",
+      "hay que",
+      "hubo que",
+      "habían que"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "antes is how it used to be.",
+      "hu": "Az antes azt mutatja, hogy régen milyen volt.",
+      "de": "antes zeigt, wie es früher war."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is for one time only.",
+       "hu": "Ez csak egy alkalomra való.",
+       "de": "Das gilt nur für ein einziges Mal."
+      },
+      {
+       "en": "Haber stays singular here too.",
+       "hu": "A haber itt is egyes számban marad.",
+       "de": "Haber bleibt auch hier im Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Yesterday we had to change the plan.",
+      "hu": "Tegnap meg kellett változtatnunk a tervet.",
+      "de": "Gestern mussten wir den Plan ändern."
+     },
+     "sentence": "Ayer ___ cambiar el plan.",
+     "options": [
+      "hubo que",
+      "hay que",
+      "hubieron que",
+      "habrá que"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "ayer is one time.",
+      "hu": "Az ayer egy alkalom.",
+      "de": "ayer ist ein einziges Mal."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "Haber stays singular here too.",
+       "hu": "A haber itt is egyes számban marad.",
+       "de": "Haber bleibt auch hier im Singular."
+      },
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "There are few people on my street today.",
+      "hu": "Ma kevés ember van az utcámban.",
+      "de": "Heute sind wenige Leute in meiner Straße."
+     },
+     "sentence": "Hoy ___ poca gente en mi calle.",
+     "options": [
+      "hay",
+      "hubo",
+      "había",
+      "habían"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hoy is now.",
+      "hu": "A hoy a mostot jelenti.",
+      "de": "hoy heißt: jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "With there was / were, haber stays singular.",
+       "hu": "Ha azt jelenti: volt, voltak, a haber egyes számban marad.",
+       "de": "Wenn es „es gab“ heißt, bleibt haber im Singular."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Siempre había mucha gente aquí.",
+     "target": "había",
+     "tr": {
+      "en": "There were always a lot of people here.",
+      "hu": "Mindig sok ember volt itt.",
+      "de": "Hier waren immer viele Leute."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "Scene or habit in the past",
+        "hu": "Jelenet vagy szokás a múltban",
+        "de": "Szene oder Gewohnheit in der Vergangenheit"
+       }
+      },
+      {
+       "text": {
+        "en": "One event that happened",
+        "hu": "Egy megtörtént esemény",
+        "de": "Ein Ereignis, das geschah"
+       },
+       "wrong": {
+        "en": "Not one event: siempre says it was usual, so the verb paints a scene, not a single happening.",
+        "hu": "Nem egyetlen esemény: a siempre azt mondja, hogy megszokott volt, így az ige jelenetet fest, nem egyetlen történést.",
+        "de": "Kein einzelnes Ereignis: siempre sagt, dass es üblich war, das Verb malt also eine Szene und kein einzelnes Geschehen."
+       }
+      },
+      {
+       "text": {
+        "en": "The future: what will happen",
+        "hu": "A jövő: ami lesz",
+        "de": "Die Zukunft: was geschehen wird"
+       },
+       "wrong": {
+        "en": "The verb form is a past form (había), so this is not about the future.",
+        "hu": "Az igealak múlt idejű (había), így nem a jövőről szól.",
+        "de": "Die Verbform ist eine Vergangenheitsform (había), es geht also nicht um die Zukunft."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Anoche hubo un accidente en mi calle.",
+     "target": "hubo",
+     "tr": {
+      "en": "Last night there was an accident on my street.",
+      "hu": "Tegnap este baleset volt az utcámban.",
+      "de": "Letzte Nacht gab es in meiner Straße einen Unfall."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "Scene or habit in the past",
+        "hu": "Jelenet vagy szokás a múltban",
+        "de": "Szene oder Gewohnheit in der Vergangenheit"
+       },
+       "wrong": {
+        "en": "An accident is not a scene or a habit; it happened once, so hubo and not había.",
+        "hu": "A baleset nem jelenet és nem szokás; egyszer történt meg, ezért hubo és nem había.",
+        "de": "Ein Unfall ist keine Szene und keine Gewohnheit; er geschah einmal, also hubo und nicht había."
+       }
+      },
+      {
+       "text": {
+        "en": "One event that happened",
+        "hu": "Egy megtörtént esemény",
+        "de": "Ein Ereignis, das geschah"
+       }
+      },
+      {
+       "text": {
+        "en": "An imagined situation",
+        "hu": "Elképzelt helyzet",
+        "de": "Eine vorgestellte Situation"
+       },
+       "wrong": {
+        "en": "Anoche is a real moment in the past, not an imagined situation.",
+        "hu": "Az anoche valós múltbeli időpont, nem elképzelt helyzet.",
+        "de": "Anoche ist ein echter Moment in der Vergangenheit, keine vorgestellte Situation."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Había dos niños en la puerta.",
+     "target": "Había",
+     "tr": {
+      "en": "There were two children at the door.",
+      "hu": "Két gyerek volt az ajtóban.",
+      "de": "Da waren zwei Kinder an der Tür."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "An imagined situation",
+        "hu": "Elképzelt helyzet",
+        "de": "Eine vorgestellte Situation"
+       },
+       "wrong": {
+        "en": "The form is not conditional; the point here is why it stays singular with dos niños.",
+        "hu": "Az alak nem feltételes mód; itt az a lényeg, miért marad egyes számban a dos niños mellett.",
+        "de": "Die Form ist kein Konditional; hier geht es darum, warum sie bei dos niños im Singular bleibt."
+       }
+      },
+      {
+       "text": {
+        "en": "Always singular, even before plurals",
+        "hu": "Mindig egyes szám, többes számú főnév előtt is",
+        "de": "Immer im Singular, auch vor dem Plural"
+       }
+      },
+      {
+       "text": {
+        "en": "One event that happened",
+        "hu": "Egy megtörtént esemény",
+        "de": "Ein Ereignis, das geschah"
+       },
+       "wrong": {
+        "en": "Not one event that ended: the point here is why the verb stays singular with dos niños.",
+        "hu": "Nem egy véget ért esemény: itt az a lényeg, miért marad egyes számban az ige a dos niños mellett.",
+        "de": "Kein Ereignis, das endete: hier geht es darum, warum das Verb bei dos niños im Singular bleibt."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-3",
+     "sentence": "Antes no había internet en el pueblo.",
+     "target": "había",
+     "tr": {
+      "en": "There used to be no internet in the village.",
+      "hu": "Régen nem volt internet a faluban.",
+      "de": "Früher gab es im Dorf kein Internet."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "An imagined situation",
+        "hu": "Elképzelt helyzet",
+        "de": "Eine vorgestellte Situation"
+       },
+       "wrong": {
+        "en": "It is not imagined: antes refers to something that really was the case.",
+        "hu": "Nem elképzelt: az antes valamire utal, ami tényleg így volt.",
+        "de": "Es ist nicht vorgestellt: antes bezieht sich auf etwas, das wirklich so war."
+       }
+      },
+      {
+       "text": {
+        "en": "One event that happened",
+        "hu": "Egy megtörtént esemény",
+        "de": "Ein Ereignis, das geschah"
+       },
+       "wrong": {
+        "en": "Not a single event: antes describes a lasting situation, so había and not hubo.",
+        "hu": "Nem egyetlen esemény: az antes tartós helyzetet ír le, ezért había és nem hubo.",
+        "de": "Kein einzelnes Ereignis: antes beschreibt eine dauerhafte Situation, also había und nicht hubo."
+       }
+      },
+      {
+       "text": {
+        "en": "Scene or habit in the past",
+        "hu": "Jelenet vagy szokás a múltban",
+        "de": "Szene oder Gewohnheit in der Vergangenheit"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-4",
+     "sentence": "Ayer hubo una reunión en la oficina.",
+     "target": "hubo",
+     "tr": {
+      "en": "Yesterday there was a meeting in the office.",
+      "hu": "Tegnap értekezlet volt az irodában.",
+      "de": "Gestern gab es im Büro eine Besprechung."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "Scene or habit in the past",
+        "hu": "Jelenet vagy szokás a múltban",
+        "de": "Szene oder Gewohnheit in der Vergangenheit"
+       },
+       "wrong": {
+        "en": "Not a scene or a habit: ayer marks one meeting that took place and ended.",
+        "hu": "Nem háttér vagy szokás: az ayer egy megtartott és véget ért megbeszélést jelöl.",
+        "de": "Keine Szene und keine Gewohnheit: ayer bezeichnet eine einzelne Besprechung, die stattfand und endete."
+       }
+      },
+      {
+       "text": {
+        "en": "One event that happened",
+        "hu": "Egy megtörtént esemény",
+        "de": "Ein Ereignis, das geschah"
+       }
+      },
+      {
+       "text": {
+        "en": "Always singular, even before plurals",
+        "hu": "Mindig egyes szám, többes számú főnév előtt is",
+        "de": "Immer im Singular, auch vor dem Plural"
+       },
+       "wrong": {
+        "en": "It is singular, but the question is why hubo and not había: a single event.",
+        "hu": "Egyes szám, de a kérdés az, miért hubo és nem había: egyetlen esemény.",
+        "de": "Es ist Singular, aber die Frage ist, warum hubo und nicht había: ein einzelnes Ereignis."
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "There was a party last night",
+      "hu": "Tegnap este buli volt.",
+      "de": "Gestern Abend gab es eine Party."
+     },
+     "accept": [
+      [
+       "anoche",
+       "hubo",
+       "una",
+       "fiesta"
+      ],
+      [
+       "hubo",
+       "una",
+       "fiesta",
+       "anoche"
+      ],
+      [
+       "hubo",
+       "anoche",
+       "una",
+       "fiesta"
+      ]
+     ],
+     "extra": [
+      "hay",
+      "habían",
+      "hubieron"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "There are two kids here",
+      "hu": "Két gyerek van itt.",
+      "de": "Hier sind zwei Kinder."
+     },
+     "accept": [
+      [
+       "hay",
+       "dos",
+       "niños",
+       "aquí"
+      ],
+      [
+       "aquí",
+       "hay",
+       "dos",
+       "niños"
+      ],
+      [
+       "hay",
+       "aquí",
+       "dos",
+       "niños"
+      ]
+     ],
+     "extra": [
+      "había",
+      "hubo",
+      "habían"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "There were always many people",
+      "hu": "Mindig sok ember volt.",
+      "de": "Es gab immer viele Leute."
+     },
+     "accept": [
+      [
+       "siempre",
+       "había",
+       "mucha",
+       "gente"
+      ],
+      [
+       "había",
+       "mucha",
+       "gente",
+       "siempre"
+      ],
+      [
+       "había",
+       "siempre",
+       "mucha",
+       "gente"
+      ]
+     ],
+     "extra": [
+      "hubo",
+      "hay",
+      "habían"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "There used to be a market",
+      "hu": "Régen volt egy piac.",
+      "de": "Früher gab es einen Markt."
+     },
+     "accept": [
+      [
+       "antes",
+       "había",
+       "un",
+       "mercado"
+      ],
+      [
+       "había",
+       "un",
+       "mercado",
+       "antes"
+      ],
+      [
+       "había",
+       "antes",
+       "un",
+       "mercado"
+      ]
+     ],
+     "extra": [
+      "hubo",
+      "hay",
+      "habían"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "One has to study",
+      "hu": "Tanulni kell.",
+      "de": "Man muss lernen."
+     },
+     "accept": [
+      [
+       "hay",
+       "que",
+       "estudiar"
+      ]
+     ],
+     "extra": [
+      "había",
+      "hubo",
+      "habrá"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "We always had to wait",
+      "hu": "Mindig várni kellett.",
+      "de": "Man musste immer warten."
+     },
+     "accept": [
+      [
+       "siempre",
+       "había",
+       "que",
+       "esperar"
+      ],
+      [
+       "había",
+       "que",
+       "esperar",
+       "siempre"
+      ]
+     ],
+     "extra": [
+      "hubo",
+      "hay",
+      "habían"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "There was an accident yesterday",
+      "hu": "Tegnap baleset volt.",
+      "de": "Gestern gab es einen Unfall."
+     },
+     "accept": [
+      [
+       "ayer",
+       "hubo",
+       "un",
+       "accidente"
+      ],
+      [
+       "hubo",
+       "un",
+       "accidente",
+       "ayer"
+      ]
+     ],
+     "extra": [
+      "hay",
+      "habían",
+      "hubieron"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "Suddenly there was a noise",
+      "hu": "Hirtelen zaj volt.",
+      "de": "Plötzlich gab es ein Geräusch."
+     },
+     "accept": [
+      [
+       "de",
+       "repente",
+       "hubo",
+       "un",
+       "ruido"
+      ],
+      [
+       "hubo",
+       "un",
+       "ruido",
+       "de",
+       "repente"
+      ]
+     ],
+     "extra": [
+      "hay",
+      "habían",
+      "hubieron"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "There is a bank nearby",
+      "hu": "Közel van egy bank.",
+      "de": "In der Nähe gibt es eine Bank."
+     },
+     "accept": [
+      [
+       "hay",
+       "un",
+       "banco",
+       "cerca"
+      ],
+      [
+       "cerca",
+       "hay",
+       "un",
+       "banco"
+      ]
+     ],
+     "extra": [
+      "había",
+      "hubo",
+      "habían"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Now there are few people",
+      "hu": "Most kevés ember van.",
+      "de": "Jetzt sind wenige Leute da."
+     },
+     "accept": [
+      [
+       "ahora",
+       "hay",
+       "poca",
+       "gente"
+      ],
+      [
+       "hay",
+       "poca",
+       "gente",
+       "ahora"
+      ]
+     ],
+     "extra": [
+      "había",
+      "hubo",
+      "habían"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "When I arrived there were two kids",
+      "hu": "Amikor megérkeztem, két gyerek volt ott.",
+      "de": "Als ich ankam, waren zwei Kinder da."
+     },
+     "accept": [
+      [
+       "cuando",
+       "llegué",
+       "había",
+       "dos",
+       "niños"
+      ],
+      [
+       "había",
+       "dos",
+       "niños",
+       "cuando",
+       "llegué"
+      ]
+     ],
+     "extra": [
+      "hubo",
+      "hay",
+      "habían"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Now there are a lot of people.",
+      "hu": "Most sok ember van.",
+      "de": "Jetzt sind viele Leute da."
+     },
+     "model": "Ahora *hay* mucha gente.",
+     "accept": [
+      "Ahora hay mucha gente.",
+      "ahora hay mucha gente",
+      "hay mucha gente ahora"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "ahora is now.",
+      "hu": "Az ahora: most.",
+      "de": "ahora heißt: jetzt."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "There is a bank nearby.",
+      "hu": "Közel van egy bank.",
+      "de": "In der Nähe gibt es eine Bank."
+     },
+     "model": "*Hay* un banco cerca.",
+     "accept": [
+      "Hay un banco cerca.",
+      "hay un banco cerca",
+      "hay un banco aquí cerca",
+      "hay un banco por aquí",
+      "cerca hay un banco"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hay says it exists now.",
+      "hu": "A hay azt mondja, hogy valami most létezik.",
+      "de": "hay sagt, dass es etwas jetzt gibt."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "One has to study.",
+      "hu": "Tanulni kell.",
+      "de": "Man muss lernen."
+     },
+     "model": "*Hay que* estudiar.",
+     "accept": [
+      "Hay que estudiar.",
+      "hay que estudiar"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hay que is one has to, now.",
+      "hu": "A hay que azt jelenti: kell, most.",
+      "de": "hay que heißt: man muss, jetzt."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "There used to be a market here.",
+      "hu": "Régen itt volt egy piac.",
+      "de": "Früher gab es hier einen Markt."
+     },
+     "model": "Antes *había* un mercado aquí.",
+     "accept": [
+      "Antes había un mercado aquí.",
+      "antes había un mercado aquí",
+      "antes había un mercado acá",
+      "había un mercado aquí antes",
+      "había un mercado acá antes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "antes is how it used to be.",
+      "hu": "Az antes azt mutatja, hogy régen milyen volt.",
+      "de": "antes zeigt, wie es früher war."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "There were always a lot of people.",
+      "hu": "Mindig sok ember volt.",
+      "de": "Es gab immer viele Leute."
+     },
+     "model": "Siempre *había* mucha gente.",
+     "accept": [
+      "Siempre había mucha gente.",
+      "siempre había mucha gente",
+      "había mucha gente siempre"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "siempre is a scene that repeats.",
+      "hu": "A siempre ismétlődő háttér.",
+      "de": "siempre ist eine Szene, die sich wiederholt."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "When I was a child, there were many trees.",
+      "hu": "Amikor gyerek voltam, sok fa volt.",
+      "de": "Als ich ein Kind war, gab es viele Bäume."
+     },
+     "model": "Cuando era niño, *había* muchos árboles.",
+     "accept": [
+      "Cuando era niño, había muchos árboles.",
+      "cuando era niño había muchos árboles",
+      "cuando era niña había muchos árboles",
+      "había muchos árboles cuando era niño",
+      "había muchos árboles cuando era niña"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "cuando era niño sets the scene.",
+      "hu": "A cuando era niño a hátteret adja meg.",
+      "de": "cuando era niño gibt den Rahmen vor."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Yesterday there was a meeting.",
+      "hu": "Tegnap megbeszélés volt.",
+      "de": "Gestern gab es eine Besprechung."
+     },
+     "model": "Ayer *hubo* una reunión.",
+     "accept": [
+      "Ayer hubo una reunión.",
+      "ayer hubo una reunión",
+      "hubo una reunión ayer"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "ayer is one event.",
+      "hu": "Az ayer egy esemény.",
+      "de": "ayer ist ein Ereignis."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Last night there was a party.",
+      "hu": "Tegnap este buli volt.",
+      "de": "Gestern Abend gab es eine Party."
+     },
+     "model": "Anoche *hubo* una fiesta.",
+     "accept": [
+      "Anoche hubo una fiesta.",
+      "anoche hubo una fiesta",
+      "hubo una fiesta anoche"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "anoche is one event.",
+      "hu": "Az anoche egy esemény.",
+      "de": "anoche ist ein Ereignis."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Suddenly there was a noise.",
+      "hu": "Hirtelen zaj volt.",
+      "de": "Plötzlich gab es ein Geräusch."
+     },
+     "model": "De repente *hubo* un ruido.",
+     "accept": [
+      "De repente hubo un ruido.",
+      "de repente hubo un ruido",
+      "hubo un ruido de repente",
+      "de pronto hubo un ruido",
+      "hubo un ruido de pronto"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "de repente is a sudden event.",
+      "hu": "A de repente egy hirtelen esemény.",
+      "de": "de repente ist ein plötzliches Ereignis."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "A year ago there was a tremor.",
+      "hu": "Egy éve földrengés volt.",
+      "de": "Vor einem Jahr gab es ein Erdbeben."
+     },
+     "model": "Hace un año *hubo* un temblor.",
+     "accept": [
+      "Hace un año hubo un temblor.",
+      "hace un año hubo un temblor",
+      "hace un año hubo un terremoto",
+      "hace un año hubo un sismo",
+      "hubo un temblor hace un año",
+      "hubo un terremoto hace un año",
+      "hubo un sismo hace un año"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "hace un año is one point in the past.",
+      "hu": "A hace un año egy pont a múltban.",
+      "de": "hace un año ist ein Zeitpunkt in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Yesterday we had to change the plan.",
+      "hu": "Tegnap meg kellett változtatnunk a tervet.",
+      "de": "Gestern mussten wir den Plan ändern."
+     },
+     "model": "Ayer *hubo que* cambiar el plan.",
+     "accept": [
+      "Ayer hubo que cambiar el plan.",
+      "ayer hubo que cambiar el plan",
+      "hubo que cambiar el plan ayer"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "ayer is one time.",
+      "hu": "Az ayer egy alkalom.",
+      "de": "ayer ist ein einziges Mal."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "There are few people on my street today.",
+      "hu": "Ma kevés ember van az utcámban.",
+      "de": "Heute sind wenige Leute in meiner Straße."
+     },
+     "model": "Hoy *hay* poca gente en mi calle.",
+     "accept": [
+      "Hoy hay poca gente en mi calle.",
+      "hoy hay poca gente en mi calle",
+      "hay poca gente en mi calle hoy"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "hoy is now.",
+      "hu": "A hoy a mostot jelenti.",
+      "de": "hoy heißt: jetzt."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We used to have to wait an hour.",
+      "hu": "Régen egy órát kellett várni. (régen, szokás)",
+      "de": "Früher musste man eine Stunde warten. (früher, Gewohnheit)"
+     },
+     "model": "Antes *había que* esperar una hora.",
+     "accept": [
+      "Antes había que esperar una hora.",
+      "antes había que esperar una hora",
+      "había que esperar una hora antes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "antes is how it used to be.",
+      "hu": "Az antes azt mutatja, hogy régen milyen volt.",
+      "de": "antes zeigt, wie es früher war."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "When I arrived, there were two kids at the door.",
+      "hu": "Amikor megérkeztem, két gyerek volt az ajtóban.",
+      "de": "Als ich ankam, standen zwei Kinder an der Tür."
+     },
+     "model": "Cuando llegué, *había* dos niños en la puerta.",
+     "accept": [
+      "Cuando llegué, había dos niños en la puerta.",
+      "cuando llegué había dos niños en la puerta",
+      "había dos niños en la puerta cuando llegué"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "cuando llegué gives the scene.",
+      "hu": "A cuando llegué megadja a hátteret.",
+      "de": "cuando llegué gibt die Szene vor."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Ayer *hubo* un accidente.",
+     "model": {
+      "en": "There was an accident yesterday.",
+      "hu": "Tegnap baleset volt.",
+      "de": "Gestern gab es einen Unfall."
+     },
+     "accept": {
+      "en": [
+       "There was an accident yesterday.",
+       "yesterday there was an accident",
+       "there was an accident yesterday"
+      ],
+      "hu": [
+       "Tegnap baleset volt",
+       "Tegnap történt egy baleset",
+       "Volt egy baleset tegnap"
+      ],
+      "de": [
+       "Gestern gab es einen Unfall",
+       "Gestern ist ein Unfall passiert",
+       "Es gab gestern einen Unfall"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "ayer is one event.",
+      "hu": "Az ayer egy esemény.",
+      "de": "ayer ist ein Ereignis."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "*Hay* poca gente hoy.",
+     "model": {
+      "en": "There are few people today.",
+      "hu": "Ma kevés ember van.",
+      "de": "Heute sind wenige Leute da."
+     },
+     "accept": {
+      "en": [
+       "There are few people today.",
+       "today there are few people",
+       "today there are not many people",
+       "there are few people today",
+       "there are not many people today"
+      ],
+      "hu": [
+       "Ma kevés ember van",
+       "Ma kevesen vannak",
+       "Kevés ember van ma"
+      ],
+      "de": [
+       "Heute sind wenige Leute da",
+       "Heute gibt es wenige Leute",
+       "Es sind heute wenige Leute da"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "hoy is now.",
+      "hu": "A hoy a mostot jelenti.",
+      "de": "hoy heißt: jetzt."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Antes *había* muchos árboles.",
+     "model": {
+      "en": "There used to be many trees.",
+      "hu": "Régen sok fa volt.",
+      "de": "Früher gab es viele Bäume."
+     },
+     "accept": {
+      "en": [
+       "There used to be many trees.",
+       "before there used to be many trees",
+       "before there were many trees",
+       "there used to be many trees before",
+       "there were many trees before"
+      ],
+      "hu": [
+       "Régen sok fa volt",
+       "Régebben sok fa volt",
+       "Sok fa volt régen"
+      ],
+      "de": [
+       "Früher gab es viele Bäume",
+       "Es gab früher viele Bäume"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "antes is how it used to be.",
+      "hu": "Az antes azt mutatja, hogy régen milyen volt.",
+      "de": "antes zeigt, wie es früher war."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Siempre *había que* esperar.",
+     "model": {
+      "en": "We always had to wait.",
+      "hu": "Mindig várni kellett.",
+      "de": "Man musste immer warten."
+     },
+     "accept": {
+      "en": [
+       "We always had to wait.",
+       "always we had to wait",
+       "always you had to wait",
+       "always one had to wait",
+       "always people had to wait",
+       "we had to wait always",
+       "you had to wait always",
+       "one had to wait always",
+       "people had to wait always"
+      ],
+      "hu": [
+       "Mindig várni kellett",
+       "Mindig kellett várni",
+       "Mindig várnunk kellett"
+      ],
+      "de": [
+       "Man musste immer warten",
+       "Wir mussten immer warten",
+       "Es musste immer gewartet werden"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "siempre is a habit.",
+      "hu": "A siempre szokás.",
+      "de": "siempre ist eine Gewohnheit."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "*Hay que* comer algo.",
+     "model": {
+      "en": "We have to eat something.",
+      "hu": "Enni kell valamit.",
+      "de": "Man muss etwas essen."
+     },
+     "accept": {
+      "en": [
+       "We have to eat something.",
+       "we have to eat something",
+       "we has to eat something",
+       "you have to eat something",
+       "you has to eat something",
+       "one have to eat something",
+       "one has to eat something",
+       "we need to eat something",
+       "one must eat something"
+      ],
+      "hu": [
+       "Enni kell valamit",
+       "Kell enni valamit",
+       "Valamit enni kell"
+      ],
+      "de": [
+       "Man muss etwas essen",
+       "Wir müssen etwas essen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "hay que is one has to, now.",
+      "hu": "A hay que azt jelenti: kell, most.",
+      "de": "hay que heißt: man muss, jetzt."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Hay una fiesta.",
+     "tr": {
+      "en": "There is a party.",
+      "hu": "Van egy buli.",
+      "de": "Es gibt eine Party."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Hubo* una fiesta.",
+     "accept": [
+      "Hubo una fiesta.",
+      "hubo una fiesta"
+     ],
+     "why": {
+      "en": "hay → hubo (it happened and ended)",
+      "hu": "hay → hubo (megtörtént és véget ért)",
+      "de": "hay → hubo (es geschah und endete)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Hay mucha gente.",
+     "tr": {
+      "en": "There are a lot of people.",
+      "hu": "Sok ember van.",
+      "de": "Es gibt viele Leute."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Había* mucha gente.",
+     "accept": [
+      "Había mucha gente.",
+      "había mucha gente"
+     ],
+     "why": {
+      "en": "hay → había (the scene)",
+      "hu": "hay → había (a háttér)",
+      "de": "hay → había (die Szene)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Hubo un accidente.",
+     "tr": {
+      "en": "There was an accident.",
+      "hu": "Baleset volt.",
+      "de": "Es gab einen Unfall."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "e",
+     "model": "*Hay* un accidente.",
+     "accept": [
+      "Hay un accidente.",
+      "hay un accidente"
+     ],
+     "why": {
+      "en": "hubo → hay (now)",
+      "hu": "hubo → hay (most)",
+      "de": "hubo → hay (jetzt)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Había un banco cerca.",
+     "tr": {
+      "en": "There was a bank nearby.",
+      "hu": "Közel volt egy bank.",
+      "de": "In der Nähe gab es eine Bank."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "e",
+     "model": "*Hay* un banco cerca.",
+     "accept": [
+      "Hay un banco cerca.",
+      "hay un banco cerca"
+     ],
+     "why": {
+      "en": "había → hay (now)",
+      "hu": "había → hay (most)",
+      "de": "había → hay (jetzt)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Hay que esperar.",
+     "tr": {
+      "en": "One has to wait.",
+      "hu": "Várni kell.",
+      "de": "Man muss warten."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Había que* esperar.",
+     "accept": [
+      "Había que esperar.",
+      "había que esperar"
+     ],
+     "why": {
+      "en": "hay que → había que (the usual rule)",
+      "hu": "hay que → había que (a megszokott szabály)",
+      "de": "hay que → había que (die übliche Regel)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Hay que cambiar el plan.",
+     "tr": {
+      "en": "We have to change the plan.",
+      "hu": "Meg kell változtatni a tervet.",
+      "de": "Wir müssen den Plan ändern."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Hubo que* cambiar el plan.",
+     "accept": [
+      "Hubo que cambiar el plan.",
+      "hubo que cambiar el plan"
+     ],
+     "why": {
+      "en": "hay que → hubo que (one time)",
+      "hu": "hay que → hubo que (egy alkalom)",
+      "de": "hay que → hubo que (ein einziges Mal)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Hay dos niños en la puerta.",
+     "tr": {
+      "en": "There are two kids at the door.",
+      "hu": "Két gyerek van az ajtóban.",
+      "de": "Zwei Kinder stehen an der Tür."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Había* dos niños en la puerta.",
+     "accept": [
+      "Había dos niños en la puerta.",
+      "había dos niños en la puerta"
+     ],
+     "why": {
+      "en": "hay → había (the scene)",
+      "hu": "hay → había (a háttér)",
+      "de": "hay → había (die Szene)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Hubo un temblor.",
+     "tr": {
+      "en": "There was a tremor.",
+      "hu": "Földrengés volt.",
+      "de": "Es gab ein Erdbeben."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "e",
+     "model": "*Hay* un temblor.",
+     "accept": [
+      "Hay un temblor.",
+      "hay un temblor"
+     ],
+     "why": {
+      "en": "hubo → hay (now)",
+      "hu": "hubo → hay (most)",
+      "de": "hubo → hay (jetzt)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Había mucho ruido.",
+     "tr": {
+      "en": "There was a lot of noise.",
+      "hu": "Nagy zaj volt.",
+      "de": "Es gab viel Lärm."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Hubo* mucho ruido.",
+     "accept": [
+      "Hubo mucho ruido.",
+      "hubo mucho ruido"
+     ],
+     "why": {
+      "en": "había → hubo (it happened and ended)",
+      "hu": "había → hubo (megtörtént és véget ért)",
+      "de": "había → hubo (es geschah und endete)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Hubo una reunión.",
+     "tr": {
+      "en": "There was a meeting.",
+      "hu": "Megbeszélés volt.",
+      "de": "Es gab eine Besprechung."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Había* una reunión.",
+     "accept": [
+      "Había una reunión.",
+      "había una reunión"
+     ],
+     "why": {
+      "en": "hubo → había (the scene)",
+      "hu": "hubo → había (a háttér)",
+      "de": "hubo → había (die Szene)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Hay muchos árboles.",
+     "tr": {
+      "en": "There are many trees.",
+      "hu": "Sok fa van.",
+      "de": "Es gibt viele Bäume."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Había* muchos árboles.",
+     "accept": [
+      "Había muchos árboles.",
+      "había muchos árboles"
+     ],
+     "why": {
+      "en": "hay → había (how it used to be)",
+      "hu": "hay → había (ahogy régen volt)",
+      "de": "hay → había (wie es früher war)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Había que esperar una hora.",
+     "tr": {
+      "en": "We had to wait an hour.",
+      "hu": "Egy órát kellett várni.",
+      "de": "Wir mussten eine Stunde warten."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "a",
+     "model": "*Hubo que* esperar una hora.",
+     "accept": [
+      "Hubo que esperar una hora.",
+      "hubo que esperar una hora"
+     ],
+     "why": {
+      "en": "había que → hubo que (one time)",
+      "hu": "había que → hubo que (egy alkalom)",
+      "de": "había que → hubo que (ein einziges Mal)"
+     }
+    }
+   ]
+  }
+ ]
+}

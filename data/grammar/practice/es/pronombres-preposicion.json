@@ -1,0 +1,3137 @@
+{
+ "format": 2,
+ "topic": "pronombres-preposicion",
+ "title": {
+  "en": "Pronouns after prepositions: para mí, contigo",
+  "hu": "Névmások elöljárószó után: para mí, contigo",
+  "de": "Pronomen nach Präposition: para mí, contigo"
+ },
+ "sub": {
+  "en": "para mí = for me",
+  "hu": "para mí = nekem",
+  "de": "para mí = für mich"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "mí, ti",
+    "hu": "mí, ti",
+    "de": "mí, ti"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "conmigo, contigo",
+    "hu": "conmigo, contigo",
+    "de": "conmigo, contigo"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "yo, tú",
+    "hu": "yo, tú",
+    "de": "yo, tú"
+   },
+   "color": "s"
+  }
+ ],
+ "ask": {
+  "en": "Which form is the underlined word?",
+  "hu": "Melyik alak az aláhúzott szó?",
+  "de": "Welche Form ist das unterstrichene Wort?"
+ },
+ "askRule": {
+  "en": "Which form do you use for this?",
+  "hu": "Melyik alakot használod ehhez?",
+  "de": "Welche Form nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "Only yo and tú change",
+    "hu": "Csak a yo és a tú változik",
+    "de": "Nur yo und tú ändern sich"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "After para, sin, de, a, en: {e mí}, {e ti}",
+     "hu": "para, sin, de, a, en után: {e mí}, {e ti}",
+     "de": "Nach para, sin, de, a, en: {e mí}, {e ti}"
+    },
+    {
+     "en": "After con, one word: {e conmigo}, {e contigo}",
+     "hu": "con után egy szó: {e conmigo}, {e contigo}",
+     "de": "Nach con ein Wort: {e conmigo}, {e contigo}"
+    },
+    {
+     "en": "After entre, según, excepto, salvo: {s yo}, {s tú}",
+     "hu": "entre, según, excepto, salvo után: {s yo}, {s tú}",
+     "de": "Nach entre, según, excepto, salvo: {s yo}, {s tú}"
+    },
+    {
+     "en": "Everyone else stays the same: para él, con ella, sin ustedes",
+     "hu": "Mindenki más ugyanaz marad: para él, con ella, sin ustedes",
+     "de": "Alle anderen bleiben gleich: para él, con ella, sin ustedes"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Watch out",
+    "hu": "Vigyázz",
+    "de": "Achtung"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "m{e í} has an accent, ti does not",
+     "hu": "A m{e í}-nek ékezete van, a ti-nek nincs",
+     "de": "m{e í} hat einen Akzent, ti nicht"
+    },
+    {
+     "en": "mi without an accent = my: para mi hermano",
+     "hu": "Az ékezet nélküli mi azt jelenti: az én: para mi hermano",
+     "de": "mi ohne Akzent heißt mein: para mi hermano"
+    },
+    {
+     "en": "a mí, a ti only add weight, the short word stays: a {e mí} me gusta",
+     "hu": "Az a mí, a ti csak nyomatékot ad, a rövid szó marad: a {e mí} me gusta",
+     "de": "a mí, a ti geben nur Nachdruck, das kurze Wort bleibt: a {e mí} me gusta"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "mí, ti",
+    "hu": "mí, ti",
+    "de": "mí, ti"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "para",
+     "gloss": {
+      "en": "for",
+      "hu": "számára",
+      "de": "für"
+     },
+     "example": "Este regalo es para {e ti}.",
+     "tr": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     }
+    },
+    {
+     "word": "sin",
+     "gloss": {
+      "en": "without",
+      "hu": "nélkül",
+      "de": "ohne"
+     },
+     "example": "No quiero vivir sin {e ti}.",
+     "tr": {
+      "en": "I do not want to live without you.",
+      "hu": "Nem akarok nélküled élni.",
+      "de": "Ich will nicht ohne dich leben."
+     }
+    },
+    {
+     "word": "de",
+     "gloss": {
+      "en": "of, about",
+      "hu": "-ról, -ről",
+      "de": "von, über"
+     },
+     "example": "Quiero hablar de {e ti}.",
+     "tr": {
+      "en": "I want to talk about you.",
+      "hu": "Szeretnék rólad beszélni.",
+      "de": "Ich möchte über dich sprechen."
+     }
+    },
+    {
+     "word": "cerca de",
+     "gloss": {
+      "en": "near",
+      "hu": "közel",
+      "de": "in der Nähe von"
+     },
+     "example": "Vivo cerca de {e ella}.",
+     "tr": {
+      "en": "I live near her.",
+      "hu": "Közel lakom hozzá.",
+      "de": "Ich wohne in ihrer Nähe."
+     }
+    },
+    {
+     "word": "para mí",
+     "gloss": {
+      "en": "in my opinion",
+      "hu": "szerintem",
+      "de": "meiner Meinung nach"
+     },
+     "example": "Para {e mí}, el español es muy fácil.",
+     "tr": {
+      "en": "For me, Spanish is very easy.",
+      "hu": "Nekem a spanyol nagyon könnyű.",
+      "de": "Für mich ist Spanisch sehr leicht."
+     }
+    },
+    {
+     "word": "a mí",
+     "gloss": {
+      "en": "me, with weight",
+      "hu": "én, nyomatékkal",
+      "de": "ich, mit Nachdruck"
+     },
+     "example": "A {e mí} me gusta el café, ¿y a ti?",
+     "tr": {
+      "en": "I like coffee, and you?",
+      "hu": "Én szeretem a kávét, és te?",
+      "de": "Mir schmeckt Kaffee, und dir?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "conmigo, contigo",
+    "hu": "conmigo, contigo",
+    "de": "conmigo, contigo"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "conmigo",
+     "gloss": {
+      "en": "with me",
+      "hu": "velem",
+      "de": "mit mir"
+     },
+     "example": "¿Quieres ir al cine {e conmigo}?",
+     "tr": {
+      "en": "Do you want to go to the movies with me?",
+      "hu": "Eljössz velem moziba?",
+      "de": "Willst du mit mir ins Kino gehen?"
+     }
+    },
+    {
+     "word": "contigo",
+     "gloss": {
+      "en": "with you",
+      "hu": "veled",
+      "de": "mit dir"
+     },
+     "example": "Quiero hablar {e contigo}.",
+     "tr": {
+      "en": "I want to talk to you.",
+      "hu": "Beszélni szeretnék veled.",
+      "de": "Ich will mit dir sprechen."
+     }
+    },
+    {
+     "word": "con nosotros",
+     "gloss": {
+      "en": "with us",
+      "hu": "velünk",
+      "de": "mit uns"
+     },
+     "example": "Mi hermano vive {e con nosotros}.",
+     "tr": {
+      "en": "My brother lives with us.",
+      "hu": "A bátyám velünk lakik.",
+      "de": "Mein Bruder wohnt bei uns."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "yo, tú",
+    "hu": "yo, tú",
+    "de": "yo, tú"
+   },
+   "color": "s",
+   "items": [
+    {
+     "word": "entre",
+     "gloss": {
+      "en": "between",
+      "hu": "között",
+      "de": "zwischen"
+     },
+     "example": "Es un secreto entre {s tú} y {s yo}.",
+     "tr": {
+      "en": "It is a secret between you and me.",
+      "hu": "Ez titok közted és köztem.",
+      "de": "Das ist ein Geheimnis zwischen dir und mir."
+     }
+    },
+    {
+     "word": "según",
+     "gloss": {
+      "en": "according to",
+      "hu": "szerint",
+      "de": "laut"
+     },
+     "example": "Según {s tú}, el examen es difícil.",
+     "tr": {
+      "en": "According to you, the exam is difficult.",
+      "hu": "Szerinted a vizsga nehéz.",
+      "de": "Laut dir ist die Prüfung schwer."
+     }
+    },
+    {
+     "word": "excepto",
+     "gloss": {
+      "en": "except",
+      "hu": "kivéve",
+      "de": "außer"
+     },
+     "example": "Todos vienen, excepto {s yo}.",
+     "tr": {
+      "en": "Everyone is coming, except me.",
+      "hu": "Mindenki jön, kivéve engem.",
+      "de": "Alle kommen, außer mir."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b para mí}",
+    "gloss": {
+     "en": "for me",
+     "hu": "nekem",
+     "de": "für mich"
+    },
+    "example": "Este regalo es para mí.",
+    "tr": {
+     "en": "This gift is for me.",
+     "hu": "Ez az ajándék nekem van.",
+     "de": "Dieses Geschenk ist für mich."
+    }
+   },
+   {
+    "word": "{e para mi…}",
+    "gloss": {
+     "en": "for my…",
+     "hu": "az én … számára",
+     "de": "für mein …"
+    },
+    "example": "Este regalo es para mi hermano.",
+    "tr": {
+     "en": "This gift is for my brother.",
+     "hu": "Ez az ajándék a bátyámnak van.",
+     "de": "Dieses Geschenk ist für meinen Bruder."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b me gusta}",
+    "gloss": {
+     "en": "neutral",
+     "hu": "semleges",
+     "de": "neutral"
+    },
+    "example": "Me gusta bailar.",
+    "tr": {
+     "en": "I like dancing.",
+     "hu": "Szeretek táncolni.",
+     "de": "Ich tanze gern."
+    }
+   },
+   {
+    "word": "{e a mí me gusta}",
+    "gloss": {
+     "en": "with weight",
+     "hu": "nyomatékkal",
+     "de": "mit Nachdruck"
+    },
+    "example": "A mí me gusta bailar, a ti no.",
+    "tr": {
+     "en": "I like dancing, you do not.",
+     "hu": "Én szeretek táncolni, te nem.",
+     "de": "Ich tanze gern, du nicht."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b para ti y para mí}",
+    "gloss": {
+     "en": "after para",
+     "hu": "para után",
+     "de": "nach para"
+    },
+    "example": "El regalo es para ti y para mí.",
+    "tr": {
+     "en": "The gift is for you and for me.",
+     "hu": "Az ajándék neked és nekem van.",
+     "de": "Das Geschenk ist für dich und für mich."
+    }
+   },
+   {
+    "word": "{e entre tú y yo}",
+    "gloss": {
+     "en": "after entre",
+     "hu": "entre után",
+     "de": "nach entre"
+    },
+    "example": "Entre tú y yo no hay problemas.",
+    "tr": {
+     "en": "There are no problems between you and me.",
+     "hu": "Nincsenek problémák közted és köztem.",
+     "de": "Zwischen dir und mir gibt es keine Probleme."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "para {e ti} {:es}{:mx}{:co}",
+   "latam": "para {e vos} {:ar}",
+   "meaning": {
+    "en": "for you",
+    "hu": "neked",
+    "de": "für dich"
+   },
+   "note": {
+    "en": "Argentina says vos for tú. So do parts of Colombia.",
+    "hu": "Argentína a tú helyett vos-t mond. Kolumbia egyes részei is.",
+    "de": "Argentinien sagt vos für tú. Teile Kolumbiens auch."
+   }
+  },
+  {
+   "spain": "{e contigo} {:es}{:mx}{:co}",
+   "latam": "con {e vos} {:ar}",
+   "meaning": {
+    "en": "with you",
+    "hu": "veled",
+    "de": "mit dir"
+   },
+   "note": {
+    "en": "Argentina says vos for tú. So do parts of Colombia.",
+    "hu": "Argentína a tú helyett vos-t mond. Kolumbia egyes részei is.",
+    "de": "Argentinien sagt vos für tú. Teile Kolumbiens auch."
+   }
+  },
+  {
+   "spain": "para {e vosotros} {:es}",
+   "latam": "para {e ustedes} {:la}",
+   "meaning": {
+    "en": "for you all",
+    "hu": "nektek",
+    "de": "für euch"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Purple and orange are the forms to learn, the rest stays the same.",
+    "hu": "A lila és a narancssárga az, amit meg kell tanulni, a többi ugyanaz marad.",
+    "de": "Lila und Orange sind die Formen zum Lernen, der Rest bleibt gleich."
+   },
+   "head": [
+    {
+     "en": ""
+    },
+    {
+     "en": "para, sin, de…",
+     "hu": "para, sin, de…",
+     "de": "para, sin, de…"
+    },
+    {
+     "en": "con",
+     "hu": "con",
+     "de": "con"
+    },
+    {
+     "en": "entre, según, excepto",
+     "hu": "entre, según, excepto",
+     "de": "entre, según, excepto"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "yo"
+      }
+     },
+     {
+      "form": "{e mí}"
+     },
+     {
+      "form": "{e conmigo}"
+     },
+     {
+      "form": "{s yo}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "tú"
+      }
+     },
+     {
+      "form": "{e ti}"
+     },
+     {
+      "form": "{e contigo}"
+     },
+     {
+      "form": "{s tú}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "él"
+      }
+     },
+     {
+      "form": "él"
+     },
+     {
+      "form": "con él"
+     },
+     {
+      "form": "él"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "ella"
+      }
+     },
+     {
+      "form": "ella"
+     },
+     {
+      "form": "con ella"
+     },
+     {
+      "form": "ella"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "usted"
+      }
+     },
+     {
+      "form": "usted"
+     },
+     {
+      "form": "con usted"
+     },
+     {
+      "form": "usted"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "nosotros"
+      }
+     },
+     {
+      "form": "nosotros"
+     },
+     {
+      "form": "con nosotros"
+     },
+     {
+      "form": "nosotros"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "ellos"
+      }
+     },
+     {
+      "form": "ellos"
+     },
+     {
+      "form": "con ellos"
+     },
+     {
+      "form": "ellos"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "ustedes"
+      }
+     },
+     {
+      "form": "ustedes"
+     },
+     {
+      "form": "con ustedes"
+     },
+     {
+      "form": "ustedes"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo · para, sin, de…",
+      "hu": "yo · para, sin, de…",
+      "de": "yo · para, sin, de…"
+     },
+     "tr": {
+      "en": "for me: para ___",
+      "hu": "nekem: para …",
+      "de": "für mich: para …"
+     },
+     "verb": "",
+     "accept": [
+      "mí"
+     ],
+     "form": "{e mí}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "yo · con",
+      "hu": "yo · con",
+      "de": "yo · con"
+     },
+     "tr": {
+      "en": "with me",
+      "hu": "velem",
+      "de": "mit mir"
+     },
+     "verb": "",
+     "accept": [
+      "conmigo"
+     ],
+     "form": "{e conmigo}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "yo · entre, según, excepto",
+      "hu": "yo · entre, según, excepto",
+      "de": "yo · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except me: excepto ___",
+      "hu": "kivéve engem: excepto …",
+      "de": "außer mir: excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "yo"
+     ],
+     "form": "{s yo}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "tú · para, sin, de…",
+      "hu": "tú · para, sin, de…",
+      "de": "tú · para, sin, de…"
+     },
+     "tr": {
+      "en": "for you (tú): para ___",
+      "hu": "neked (tú): para …",
+      "de": "für dich (tú): para …"
+     },
+     "verb": "",
+     "accept": [
+      "ti"
+     ],
+     "form": "{e ti}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "tú · con",
+      "hu": "tú · con",
+      "de": "tú · con"
+     },
+     "tr": {
+      "en": "with you (tú)",
+      "hu": "veled (tú)",
+      "de": "mit dir (tú)"
+     },
+     "verb": "",
+     "accept": [
+      "contigo"
+     ],
+     "form": "{e contigo}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "tú · entre, según, excepto",
+      "hu": "tú · entre, según, excepto",
+      "de": "tú · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except you (tú): excepto ___",
+      "hu": "kivéve téged (tú): excepto …",
+      "de": "außer dir (tú): excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "tú"
+     ],
+     "form": "{s tú}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "él · para, sin, de…",
+      "hu": "él · para, sin, de…",
+      "de": "él · para, sin, de…"
+     },
+     "tr": {
+      "en": "for him: para ___",
+      "hu": "neki (férfinak): para …",
+      "de": "für ihn: para …"
+     },
+     "verb": "",
+     "accept": [
+      "él"
+     ],
+     "form": "él"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "él · con",
+      "hu": "él · con",
+      "de": "él · con"
+     },
+     "tr": {
+      "en": "with him",
+      "hu": "vele (férfival)",
+      "de": "mit ihm"
+     },
+     "verb": "",
+     "accept": [
+      "con él"
+     ],
+     "form": "con él"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él · entre, según, excepto",
+      "hu": "él · entre, según, excepto",
+      "de": "él · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except him: excepto ___",
+      "hu": "kivéve őt (férfit): excepto …",
+      "de": "außer ihm: excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "él"
+     ],
+     "form": "él"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "ella · para, sin, de…",
+      "hu": "ella · para, sin, de…",
+      "de": "ella · para, sin, de…"
+     },
+     "tr": {
+      "en": "for her: para ___",
+      "hu": "neki (nőnek): para …",
+      "de": "für sie (eine Frau): para …"
+     },
+     "verb": "",
+     "accept": [
+      "ella"
+     ],
+     "form": "ella"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "ella · con",
+      "hu": "ella · con",
+      "de": "ella · con"
+     },
+     "tr": {
+      "en": "with her",
+      "hu": "vele (nővel)",
+      "de": "mit ihr"
+     },
+     "verb": "",
+     "accept": [
+      "con ella"
+     ],
+     "form": "con ella"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ella · entre, según, excepto",
+      "hu": "ella · entre, según, excepto",
+      "de": "ella · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except her: excepto ___",
+      "hu": "kivéve őt (nőt): excepto …",
+      "de": "außer ihr: excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "ella"
+     ],
+     "form": "ella"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "usted · para, sin, de…",
+      "hu": "usted · para, sin, de…",
+      "de": "usted · para, sin, de…"
+     },
+     "tr": {
+      "en": "for you (formal): para ___",
+      "hu": "önnek (usted): para …",
+      "de": "für Sie (formell): para …"
+     },
+     "verb": "",
+     "accept": [
+      "usted"
+     ],
+     "form": "usted"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "usted · con",
+      "hu": "usted · con",
+      "de": "usted · con"
+     },
+     "tr": {
+      "en": "with you (formal)",
+      "hu": "önnel (usted)",
+      "de": "mit Ihnen (formell)"
+     },
+     "verb": "",
+     "accept": [
+      "con usted"
+     ],
+     "form": "con usted"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "usted · entre, según, excepto",
+      "hu": "usted · entre, según, excepto",
+      "de": "usted · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except you (formal): excepto ___",
+      "hu": "kivéve önt (usted): excepto …",
+      "de": "außer Ihnen (formell): excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "usted"
+     ],
+     "form": "usted"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros · para, sin, de…",
+      "hu": "nosotros · para, sin, de…",
+      "de": "nosotros · para, sin, de…"
+     },
+     "tr": {
+      "en": "for us: para ___",
+      "hu": "nekünk: para …",
+      "de": "für uns: para …"
+     },
+     "verb": "",
+     "accept": [
+      "nosotros"
+     ],
+     "form": "nosotros"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "nosotros · con",
+      "hu": "nosotros · con",
+      "de": "nosotros · con"
+     },
+     "tr": {
+      "en": "with us",
+      "hu": "velünk",
+      "de": "mit uns"
+     },
+     "verb": "",
+     "accept": [
+      "con nosotros"
+     ],
+     "form": "con nosotros"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "nosotros · entre, según, excepto",
+      "hu": "nosotros · entre, según, excepto",
+      "de": "nosotros · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except us: excepto ___",
+      "hu": "kivéve minket: excepto …",
+      "de": "außer uns: excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "nosotros"
+     ],
+     "form": "nosotros"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "ellos · para, sin, de…",
+      "hu": "ellos · para, sin, de…",
+      "de": "ellos · para, sin, de…"
+     },
+     "tr": {
+      "en": "for them: para ___",
+      "hu": "nekik: para …",
+      "de": "für sie (mehrere): para …"
+     },
+     "verb": "",
+     "accept": [
+      "ellos"
+     ],
+     "form": "ellos"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "ellos · con",
+      "hu": "ellos · con",
+      "de": "ellos · con"
+     },
+     "tr": {
+      "en": "with them",
+      "hu": "velük",
+      "de": "mit ihnen"
+     },
+     "verb": "",
+     "accept": [
+      "con ellos"
+     ],
+     "form": "con ellos"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "ellos · entre, según, excepto",
+      "hu": "ellos · entre, según, excepto",
+      "de": "ellos · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except them: excepto ___",
+      "hu": "kivéve őket: excepto …",
+      "de": "außer ihnen: excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "ellos"
+     ],
+     "form": "ellos"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "ustedes · para, sin, de…",
+      "hu": "ustedes · para, sin, de…",
+      "de": "ustedes · para, sin, de…"
+     },
+     "tr": {
+      "en": "for you all: para ___",
+      "hu": "nektek (csoport): para …",
+      "de": "für euch (Gruppe): para …"
+     },
+     "verb": "",
+     "accept": [
+      "ustedes"
+     ],
+     "form": "ustedes"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "ustedes · con",
+      "hu": "ustedes · con",
+      "de": "ustedes · con"
+     },
+     "tr": {
+      "en": "with you all",
+      "hu": "veletek (csoport)",
+      "de": "mit euch (Gruppe)"
+     },
+     "verb": "",
+     "accept": [
+      "con ustedes"
+     ],
+     "form": "con ustedes"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ustedes · entre, según, excepto",
+      "hu": "ustedes · entre, según, excepto",
+      "de": "ustedes · entre, según, excepto"
+     },
+     "tr": {
+      "en": "except you all: excepto ___",
+      "hu": "kivéve titeket (csoport): excepto …",
+      "de": "außer euch (Gruppe): excepto …"
+     },
+     "verb": "",
+     "accept": [
+      "ustedes"
+     ],
+     "form": "ustedes"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "mí, conmigo or yo?",
+    "hu": "mí, conmigo vagy yo?",
+    "de": "mí, conmigo oder yo?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Este regalo es *para* [ti].",
+     "tr": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*para* takes ti.",
+      "hu": "A *para* után ti jön.",
+      "de": "Nach *para* kommt ti."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Hablan *de* [mí] todo el día.",
+     "tr": {
+      "en": "They talk about me all day.",
+      "hu": "Egész nap rólam beszélnek.",
+      "de": "Sie reden den ganzen Tag über mich."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*de* takes mí.",
+      "hu": "A *de* után mí jön.",
+      "de": "Nach *de* kommt mí."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "No puedo vivir *sin* [ti].",
+     "tr": {
+      "en": "I cannot live without you.",
+      "hu": "Nem tudok nélküled élni.",
+      "de": "Ich kann nicht ohne dich leben."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*sin* takes ti.",
+      "hu": "A *sin* után ti jön.",
+      "de": "Nach *sin* kommt ti."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "¿Quieres bailar [conmigo] *toda la noche*?",
+     "tr": {
+      "en": "Do you want to dance with me all night?",
+      "hu": "Táncolsz velem egész éjjel?",
+      "de": "Willst du die ganze Nacht mit mir tanzen?"
+     },
+     "cat": 1,
+     "why": {
+      "en": "*con* plus mí is one word: conmigo.",
+      "hu": "A *con* plusz mí egy szó: conmigo.",
+      "de": "*con* plus mí ist ein Wort: conmigo."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Quiero hablar [contigo] *hoy*.",
+     "tr": {
+      "en": "I want to talk with you today.",
+      "hu": "Ma szeretnék veled beszélni.",
+      "de": "Ich möchte heute mit dir sprechen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*con* plus ti is one word: contigo.",
+      "hu": "A *con* plusz ti egy szó: contigo.",
+      "de": "*con* plus ti ist ein Wort: contigo."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "Mi hermana *viaja* [conmigo] a Perú.",
+     "tr": {
+      "en": "My sister travels with me to Peru.",
+      "hu": "A nővérem velem utazik Peruba.",
+      "de": "Meine Schwester reist mit mir nach Peru."
+     },
+     "cat": 1,
+     "why": {
+      "en": "with me is one word, not con mí.",
+      "hu": "A \"velem\" egy szó, nem con mí.",
+      "de": "\"mit mir\" ist ein Wort, nicht con mí."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Entre* [tú] y yo no hay secretos.",
+     "tr": {
+      "en": "Between you and me there are no secrets.",
+      "hu": "Közted és köztem nincsenek titkok.",
+      "de": "Zwischen dir und mir gibt es keine Geheimnisse."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*entre* takes tú, not ti.",
+      "hu": "Az *entre* után tú jön, nem ti.",
+      "de": "Nach *entre* kommt tú, nicht ti."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Según* [tú], el examen es difícil.",
+     "tr": {
+      "en": "According to you, the exam is hard.",
+      "hu": "Szerinted a vizsga nehéz.",
+      "de": "Laut dir ist die Prüfung schwer."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*según* takes tú, not ti.",
+      "hu": "A *según* után tú jön, nem ti.",
+      "de": "Nach *según* kommt tú, nicht ti."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Todos vienen, *excepto* [yo].",
+     "tr": {
+      "en": "Everyone is coming, except me.",
+      "hu": "Mindenki jön, kivéve engem.",
+      "de": "Alle kommen, außer mir."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*excepto* takes yo, not mí.",
+      "hu": "Az *excepto* után yo jön, nem mí.",
+      "de": "Nach *excepto* kommt yo, nicht mí."
+     }
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "After para, sin, de, a, en: me and you",
+      "hu": "para, sin, de, a, en után: me és te",
+      "de": "Nach para, sin, de, a, en: mich und dich"
+     },
+     "cat": 0,
+     "example": "Es para mí."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "With me or with you, in one word",
+      "hu": "Velem vagy veled, egy szóban",
+      "de": "Mit mir oder mit dir, in einem Wort"
+     },
+     "cat": 1,
+     "example": "¿Vienes conmigo?"
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "After entre, según, excepto: I and you",
+      "hu": "entre, según, excepto után: én és te",
+      "de": "Nach entre, según, excepto: ich und du"
+     },
+     "cat": 2,
+     "example": "Según yo, no hay problema."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "This gift is for me.",
+      "hu": "Ez az ajándék nekem van.",
+      "de": "Dieses Geschenk ist für mich."
+     },
+     "sentence": "Este regalo es para ___.",
+     "options": [
+      "mí",
+      "para yo",
+      "para me",
+      "para mío"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After para, me is mí.",
+      "hu": "A para után az \"engem\" mí.",
+      "de": "Nach para ist \"mich\" mí."
+     },
+     "wrong": [
+      {
+       "en": "After para, it is mí, not yo.",
+       "hu": "A para után mí jön, nem yo.",
+       "de": "Nach para kommt mí, nicht yo."
+      },
+      {
+       "en": "The small word me does not follow para.",
+       "hu": "A kis me szó nem jön a para után.",
+       "de": "Das kleine Wort me steht nicht nach para."
+      },
+      {
+       "en": "That does not exist after para: mí.",
+       "hu": "Ez nem létezik a para után, a helyes: mí.",
+       "de": "Das gibt es nach para nicht: mí."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Do you want to go with me?",
+      "hu": "Eljössz velem?",
+      "de": "Willst du mit mir gehen?"
+     },
+     "sentence": "¿Quieres ir ___?",
+     "options": [
+      "conmigo",
+      "con mí",
+      "con yo",
+      "consigo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "con plus mí is one word.",
+      "hu": "A con plusz mí egy szó.",
+      "de": "con plus mí ist ein Wort."
+     },
+     "wrong": [
+      {
+       "en": "With me is one word: conmigo.",
+       "hu": "A \"velem\" egy szó: conmigo.",
+       "de": "\"Mit mir\" ist ein Wort: conmigo."
+      },
+      {
+       "en": "With me is one word: conmigo.",
+       "hu": "A \"velem\" egy szó: conmigo.",
+       "de": "\"Mit mir\" ist ein Wort: conmigo."
+      },
+      {
+       "en": "That means with himself or herself.",
+       "hu": "Ez azt jelenti: önmagával.",
+       "de": "Das heißt: mit sich selbst."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "I think about you every day.",
+      "hu": "Minden nap rád gondolok.",
+      "de": "Ich denke jeden Tag an dich."
+     },
+     "sentence": "Pienso en ___ todos los días.",
+     "options": [
+      "ti",
+      "en tú",
+      "en te",
+      "en tuyo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After en, you is ti.",
+      "hu": "Az en után a \"te\" ti.",
+      "de": "Nach en ist \"du\" ti."
+     },
+     "wrong": [
+      {
+       "en": "After en, it is ti, not tú.",
+       "hu": "Az en után ti jön, nem tú.",
+       "de": "Nach en kommt ti, nicht tú."
+      },
+      {
+       "en": "The small word te does not follow en.",
+       "hu": "A kis te szó nem jön az en után.",
+       "de": "Das kleine Wort te steht nicht nach en."
+      },
+      {
+       "en": "That does not exist after en: ti.",
+       "hu": "Ez nem létezik az en után, a helyes: ti.",
+       "de": "Das gibt es nach en nicht: ti."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "Between you and me there are no secrets.",
+      "hu": "Közted és köztem nincsenek titkok.",
+      "de": "Zwischen dir und mir gibt es keine Geheimnisse."
+     },
+     "sentence": "Entre ___ no hay secretos.",
+     "options": [
+      "tú y yo",
+      "ti y mí",
+      "tú y mí",
+      "ti y yo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "entre takes tú and yo.",
+      "hu": "Az entre tú-t és yo-t vesz.",
+      "de": "entre nimmt tú und yo."
+     },
+     "wrong": [
+      {
+       "en": "After entre, it is tú and yo.",
+       "hu": "Az entre után tú és yo jön.",
+       "de": "Nach entre kommen tú und yo."
+      },
+      {
+       "en": "After entre, both are tú and yo.",
+       "hu": "Az entre után mindkettő tú és yo.",
+       "de": "Nach entre sind beide tú und yo."
+      },
+      {
+       "en": "After entre, both are tú and yo.",
+       "hu": "Az entre után mindkettő tú és yo.",
+       "de": "Nach entre sind beide tú und yo."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Everyone is coming except me.",
+      "hu": "Mindenki jön, kivéve engem.",
+      "de": "Alle kommen außer mir."
+     },
+     "sentence": "Todos vienen, excepto ___.",
+     "options": [
+      "yo",
+      "me",
+      "tú",
+      "él"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "excepto takes yo.",
+      "hu": "Az excepto yo-t vesz.",
+      "de": "excepto nimmt yo."
+     },
+     "wrong": [
+      {
+       "en": "The small word me does not follow excepto.",
+       "hu": "A kis me szó nem jön az excepto után.",
+       "de": "Das kleine Wort me steht nicht nach excepto."
+      },
+      {
+       "en": "That means you, not me.",
+       "hu": "Ez azt jelenti: te, nem én.",
+       "de": "Das heißt: du, nicht ich."
+      },
+      {
+       "en": "That means him, not me.",
+       "hu": "Ez azt jelenti: ő, nem én.",
+       "de": "Das heißt: er, nicht ich."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "According to you, the exam is hard.",
+      "hu": "Szerinted a vizsga nehéz.",
+      "de": "Laut dir ist die Prüfung schwer."
+     },
+     "sentence": "Según ___, el examen es difícil.",
+     "options": [
+      "tú",
+      "ti",
+      "te",
+      "yo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "según takes tú.",
+      "hu": "A según tú-t vesz.",
+      "de": "según nimmt tú."
+     },
+     "wrong": [
+      {
+       "en": "After según, it is tú, not ti.",
+       "hu": "A según után tú jön, nem ti.",
+       "de": "Nach según kommt tú, nicht ti."
+      },
+      {
+       "en": "The small word te does not follow según.",
+       "hu": "A kis te szó nem jön a según után.",
+       "de": "Das kleine Wort te steht nicht nach según."
+      },
+      {
+       "en": "That means I, not you.",
+       "hu": "Ez azt jelenti: én, nem te.",
+       "de": "Das heißt: ich, nicht du."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "I cannot live without you.",
+      "hu": "Nem tudok nélküled élni.",
+      "de": "Ich kann nicht ohne dich leben."
+     },
+     "sentence": "No puedo vivir sin ___.",
+     "options": [
+      "ti",
+      "sin tú",
+      "sin te",
+      "sin tuyo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After sin, you is ti.",
+      "hu": "A sin után a \"te\" ti.",
+      "de": "Nach sin ist \"du\" ti."
+     },
+     "wrong": [
+      {
+       "en": "After sin, it is ti, not tú.",
+       "hu": "A sin után ti jön, nem tú.",
+       "de": "Nach sin kommt ti, nicht tú."
+      },
+      {
+       "en": "The small word te does not follow sin.",
+       "hu": "A kis te szó nem jön a sin után.",
+       "de": "Das kleine Wort te steht nicht nach sin."
+      },
+      {
+       "en": "That does not exist after sin: ti.",
+       "hu": "Ez nem létezik a sin után, a helyes: ti.",
+       "de": "Das gibt es nach sin nicht: ti."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "I want to talk with you.",
+      "hu": "Beszélni akarok veled.",
+      "de": "Ich möchte mit dir sprechen."
+     },
+     "sentence": "Quiero hablar ___.",
+     "options": [
+      "contigo",
+      "con ti",
+      "con tú",
+      "consigo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "con plus ti is one word.",
+      "hu": "A con plusz ti egy szó.",
+      "de": "con plus ti ist ein Wort."
+     },
+     "wrong": [
+      {
+       "en": "With you is one word: contigo.",
+       "hu": "A \"veled\" egy szó: contigo.",
+       "de": "\"Mit dir\" ist ein Wort: contigo."
+      },
+      {
+       "en": "With you is one word: contigo.",
+       "hu": "A \"veled\" egy szó: contigo.",
+       "de": "\"Mit dir\" ist ein Wort: contigo."
+      },
+      {
+       "en": "That means with himself or herself.",
+       "hu": "Ez azt jelenti: önmagával.",
+       "de": "Das heißt: mit sich selbst."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "My brother lives with us.",
+      "hu": "A bátyám velünk lakik.",
+      "de": "Mein Bruder wohnt bei uns."
+     },
+     "sentence": "Mi hermano vive ___.",
+     "options": [
+      "con nosotros",
+      "conmigo",
+      "contigo",
+      "con ustedes"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "Only yo and tú change after con.",
+      "hu": "A con után csak a yo és a tú változik.",
+      "de": "Nach con ändern sich nur yo und tú."
+     },
+     "wrong": [
+      {
+       "en": "That means with me.",
+       "hu": "Ez azt jelenti: velem.",
+       "de": "Das heißt: mit mir."
+      },
+      {
+       "en": "That means with you.",
+       "hu": "Ez azt jelenti: veled.",
+       "de": "Das heißt: mit dir."
+      },
+      {
+       "en": "That means with you all.",
+       "hu": "Ez azt jelenti: veletek.",
+       "de": "Das heißt: mit euch."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "This letter is for her.",
+      "hu": "Ez a levél neki szól. (egy nőnek)",
+      "de": "Dieser Brief ist für sie. (für eine Frau)"
+     },
+     "sentence": "Esta carta es para ___.",
+     "options": [
+      "ella",
+      "para ellas",
+      "para él",
+      "para se"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "Only yo and tú change.",
+      "hu": "Csak a yo és a tú változik.",
+      "de": "Nur yo und tú ändern sich."
+     },
+     "wrong": [
+      {
+       "en": "That is for them.",
+       "hu": "Ez nekik szól.",
+       "de": "Das ist für sie (mehrere)."
+      },
+      {
+       "en": "That is for him.",
+       "hu": "Ez neki szól (férfinak).",
+       "de": "Das ist für ihn."
+      },
+      {
+       "en": "The small word se does not follow para.",
+       "hu": "A kis se szó nem jön a para után.",
+       "de": "Das kleine Wort se steht nicht nach para."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Ana travels with him.",
+      "hu": "Ana vele utazik. (egy férfival)",
+      "de": "Ana reist mit ihm."
+     },
+     "sentence": "Ana viaja ___.",
+     "options": [
+      "con él",
+      "con ella",
+      "con el",
+      "conmigo"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "él stays the same after con.",
+      "hu": "Az él a con után változatlan marad.",
+      "de": "él bleibt nach con gleich."
+     },
+     "wrong": [
+      {
+       "en": "That means with her.",
+       "hu": "Ez azt jelenti: vele (nővel).",
+       "de": "Das heißt: mit ihr."
+      },
+      {
+       "en": "El without an accent is the.",
+       "hu": "Az ékezet nélküli el azt jelenti: a, az.",
+       "de": "el ohne Akzent heißt: der, das."
+      },
+      {
+       "en": "That means with me.",
+       "hu": "Ez azt jelenti: velem.",
+       "de": "Das heißt: mit mir."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "This gift is for my brother.",
+      "hu": "Ez az ajándék a bátyámnak van.",
+      "de": "Dieses Geschenk ist für meinen Bruder."
+     },
+     "sentence": "Este regalo es para ___ hermano.",
+     "options": [
+      "mi",
+      "mí",
+      "yo",
+      "ti"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "mi without an accent means my.",
+      "hu": "Az ékezet nélküli mi azt jelenti: az én.",
+      "de": "mi ohne Akzent heißt: mein."
+     },
+     "wrong": [
+      {
+       "en": "With an accent it means me, not my.",
+       "hu": "Ékezettel azt jelenti: engem, nem az enyém.",
+       "de": "Mit Akzent heißt es: mich, nicht mein."
+      },
+      {
+       "en": "That means I, not my.",
+       "hu": "Ez azt jelenti: én, nem az enyém.",
+       "de": "Das heißt: ich, nicht mein."
+      },
+      {
+       "en": "That means you, not my.",
+       "hu": "Ez azt jelenti: te, nem az enyém.",
+       "de": "Das heißt: du, nicht mein."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "I live near you.",
+      "hu": "Közel lakom hozzád.",
+      "de": "Ich wohne in deiner Nähe."
+     },
+     "sentence": "Vivo cerca de ___.",
+     "options": [
+      "ti",
+      "de tú",
+      "de te",
+      "de tuyo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After de, you is ti.",
+      "hu": "A de után a \"te\" ti.",
+      "de": "Nach de ist \"du\" ti."
+     },
+     "wrong": [
+      {
+       "en": "After de, it is ti, not tú.",
+       "hu": "A de után ti jön, nem tú.",
+       "de": "Nach de kommt ti, nicht tú."
+      },
+      {
+       "en": "The small word te does not follow de.",
+       "hu": "A kis te szó nem jön a de után.",
+       "de": "Das kleine Wort te steht nicht nach de."
+      },
+      {
+       "en": "That does not exist after de: ti.",
+       "hu": "Ez nem létezik a de után, a helyes: ti.",
+       "de": "Das gibt es nach de nicht: ti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Este regalo es para ti.",
+     "target": "ti",
+     "tr": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "after the preposition of company, the first and second persons fuse into a single word",
+        "hu": "a társas viszonyt kifejező elöljárószó után az első és a második személy egyetlen szóvá olvad össze",
+        "de": "nach der Präposition der Begleitung verschmelzen die erste und die zweite Person zu einem einzigen Wort"
+       },
+       "wrong": {
+        "en": "this holds after con (conmigo, contigo), but there is no con in the sentence: after para it is simply ti",
+        "hu": "ez a con után igaz (conmigo, contigo), de a mondatban nincs con: a para után egyszerűen ti",
+        "de": "das gilt nach con (conmigo, contigo), aber im Satz steht kein con: nach para steht einfach ti"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of purpose, lack, belonging and place: the first and second persons have their own form, the others do not change",
+        "hu": "a cél, a hiány, a tartozás és a hely elöljárószói után: az első és a második személynek saját alakja van, a többi nem változik",
+        "de": "nach Präpositionen des Zwecks, des Mangels, der Zugehörigkeit und des Ortes: die erste und die zweite Person haben eine eigene Form, die anderen ändern sich nicht"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of position between, accordance and exception: the subject form is used",
+        "hu": "a köztes helyzet, a megfelelés és a kivétel elöljárószói után: az alanyi alakot használjuk",
+        "de": "nach Präpositionen der Mittelstellung, der Übereinstimmung und der Ausnahme: man benutzt die Subjektform"
+       },
+       "wrong": {
+        "en": "after entre, según, excepto it is yo, tú; here it is para, so ti, not tú",
+        "hu": "az entre, según, excepto után yo, tú áll; itt para van, ezért ti, nem tú",
+        "de": "nach entre, según, excepto steht yo, tú; hier steht para, deshalb ti und nicht tú"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-1",
+     "sentence": "¿Quieres venir conmigo?",
+     "target": "conmigo",
+     "tr": {
+      "en": "Do you want to come with me?",
+      "hu": "Eljössz velem?",
+      "de": "Willst du mit mir kommen?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "after prepositions of purpose, lack, belonging and place: the first and second persons have their own form, the others do not change",
+        "hu": "a cél, a hiány, a tartozás és a hely elöljárószói után: az első és a második személynek saját alakja van, a többi nem változik",
+        "de": "nach Präpositionen des Zwecks, des Mangels, der Zugehörigkeit und des Ortes: die erste und die zweite Person haben eine eigene Form, die anderen ändern sich nicht"
+       },
+       "wrong": {
+        "en": "this holds after para, sin, de, en (para mí, sin ti), but con gives its own word: conmigo, not con mí",
+        "hu": "ez a para, sin, de, en után igaz (para mí, sin ti), de a con külön szót ad: conmigo, nem con mí",
+        "de": "das gilt nach para, sin, de, en (para mí, sin ti), aber con bildet ein eigenes Wort: conmigo, nicht con mí"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of position between, accordance and exception: the subject form is used",
+        "hu": "a köztes helyzet, a megfelelés és a kivétel elöljárószói után: az alanyi alakot használjuk",
+        "de": "nach Präpositionen der Mittelstellung, der Übereinstimmung und der Ausnahme: man benutzt die Subjektform"
+       },
+       "wrong": {
+        "en": "after entre, según, excepto it is yo, tú; here it is con, and the form for I is conmigo",
+        "hu": "az entre, según, excepto után yo, tú áll; itt con van, és az \"én\" alakja conmigo",
+        "de": "nach entre, según, excepto steht yo, tú; hier steht con, und die Form für ich ist conmigo"
+       }
+      },
+      {
+       "text": {
+        "en": "after the preposition of company, the first and second persons fuse into a single word",
+        "hu": "a társas viszonyt kifejező elöljárószó után az első és a második személy egyetlen szóvá olvad össze",
+        "de": "nach der Präposition der Begleitung verschmelzen die erste und die zweite Person zu einem einzigen Wort"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-2",
+     "sentence": "Es un secreto entre tú y yo.",
+     "target": "tú",
+     "tr": {
+      "en": "It is a secret between you and me.",
+      "hu": "Ez titok közted és köztem.",
+      "de": "Das ist ein Geheimnis zwischen dir und mir."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "after prepositions of purpose, lack, belonging and place: the first and second persons have their own form, the others do not change",
+        "hu": "a cél, a hiány, a tartozás és a hely elöljárószói után: az első és a második személynek saját alakja van, a többi nem változik",
+        "de": "nach Präpositionen des Zwecks, des Mangels, der Zugehörigkeit und des Ortes: die erste und die zweite Person haben eine eigene Form, die anderen ändern sich nicht"
+       },
+       "wrong": {
+        "en": "this holds after para, sin, de, en (para ti), but after entre the subject form is used: tú, not ti",
+        "hu": "ez a para, sin, de, en után igaz (para ti), de az entre után az alanyi alak áll: tú, nem ti",
+        "de": "das gilt nach para, sin, de, en (para ti), aber nach entre steht die Subjektform: tú, nicht ti"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of position between, accordance and exception: the subject form is used",
+        "hu": "a köztes helyzet, a megfelelés és a kivétel elöljárószói után: az alanyi alakot használjuk",
+        "de": "nach Präpositionen der Mittelstellung, der Übereinstimmung und der Ausnahme: man benutzt die Subjektform"
+       }
+      },
+      {
+       "text": {
+        "en": "after the preposition of company, the first and second persons fuse into a single word",
+        "hu": "a társas viszonyt kifejező elöljárószó után az első és a második személy egyetlen szóvá olvad össze",
+        "de": "nach der Präposition der Begleitung verschmelzen die erste und die zweite Person zu einem einzigen Wort"
+       },
+       "wrong": {
+        "en": "the pronoun merges into one word after con (contigo); there is no con here, it is entre, and tú follows",
+        "hu": "a névmás a con után egy szóvá olvad (contigo); itt nincs con, hanem entre van, és utána tú jön",
+        "de": "das Pronomen verschmilzt nach con zu einem Wort (contigo); hier steht kein con, sondern entre, und tú folgt"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-3",
+     "sentence": "A mí me gusta el café.",
+     "target": "me",
+     "tr": {
+      "en": "I like coffee.",
+      "hu": "Szeretem a kávét.",
+      "de": "Mir schmeckt Kaffee."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "emphasis: the short unstressed pronoun is still needed",
+        "hu": "nyomatékosítás: a rövid, hangsúlytalan névmásra továbbra is szükség van",
+        "de": "Betonung: das kurze unbetonte Pronomen wird trotzdem gebraucht"
+       }
+      },
+      {
+       "text": {
+        "en": "after the preposition of company, the first and second persons fuse into a single word",
+        "hu": "a társas viszonyt kifejező elöljárószó után az első és a második személy egyetlen szóvá olvad össze",
+        "de": "nach der Präposition der Begleitung verschmelzen die erste und die zweite Person zu einem einzigen Wort"
+       },
+       "wrong": {
+        "en": "this is about con (conmigo); there is no con here, the me is the pronoun of gustar",
+        "hu": "ez a con-ra vonatkozik (conmigo); itt nincs con, a me a gustar névmása",
+        "de": "das betrifft con (conmigo); hier steht kein con, das me ist das Pronomen von gustar"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of position between, accordance and exception: the subject form is used",
+        "hu": "a köztes helyzet, a megfelelés és a kivétel elöljárószói után: az alanyi alakot használjuk",
+        "de": "nach Präpositionen der Mittelstellung, der Übereinstimmung und der Ausnahme: man benutzt die Subjektform"
+       },
+       "wrong": {
+        "en": "after entre, según, excepto the subject form comes; here it is a, and me is the pronoun of gustar",
+        "hu": "az entre, según, excepto után az alanyi alak jön; itt a van, és a me a gustar névmása",
+        "de": "nach entre, según, excepto steht die Subjektform; hier steht aber a, und me ist das Pronomen von gustar"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "Esta carta es para mi hermano.",
+     "target": "mi",
+     "tr": {
+      "en": "This letter is for my brother.",
+      "hu": "Ez a levél a bátyámnak szól.",
+      "de": "Dieser Brief ist für meinen Bruder."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "after prepositions of purpose, lack, belonging and place: the first and second persons have their own form, the others do not change",
+        "hu": "a cél, a hiány, a tartozás és a hely elöljárószói után: az első és a második személynek saját alakja van, a többi nem változik",
+        "de": "nach Präpositionen des Zwecks, des Mangels, der Zugehörigkeit und des Ortes: die erste und die zweite Person haben eine eigene Form, die anderen ändern sich nicht"
+       },
+       "wrong": {
+        "en": "this holds for the pronoun (para mí), but here the noun hermano follows para, and a possessive word is needed before it: mi",
+        "hu": "ez a névmásra igaz (para mí), de itt a hermano főnév követi a para-t, és előtte birtokos szó kell: mi",
+        "de": "das gilt für das Pronomen (para mí), aber hier folgt auf para das Nomen hermano, und davor braucht man ein Possessivwort: mi"
+       }
+      },
+      {
+       "text": {
+        "en": "the pronoun carries an accent mark; the possessive has none and comes before a noun",
+        "hu": "a névmás ékezetet kap; a birtokos névmás nem, és főnév előtt áll",
+        "de": "das Pronomen trägt einen Akzent; das Possessivum hat keinen und steht vor einem Substantiv"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of position between, accordance and exception: the subject form is used",
+        "hu": "a köztes helyzet, a megfelelés és a kivétel elöljárószói után: az alanyi alakot használjuk",
+        "de": "nach Präpositionen der Mittelstellung, der Übereinstimmung und der Ausnahme: man benutzt die Subjektform"
+       },
+       "wrong": {
+        "en": "after entre, según, excepto it is yo, tú; here it is para, and mi is the possessive of hermano",
+        "hu": "az entre, según, excepto után yo, tú áll; itt para van, és a mi a hermano birtokos szava",
+        "de": "nach entre, según, excepto steht yo, tú; hier steht para, und mi ist das Possessivwort von hermano"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "No voy sin ella.",
+     "target": "ella",
+     "tr": {
+      "en": "I am not going without her.",
+      "hu": "Nélküle nem megyek.",
+      "de": "Ohne sie gehe ich nicht."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "after the preposition of company, the first and second persons fuse into a single word",
+        "hu": "a társas viszonyt kifejező elöljárószó után az első és a második személy egyetlen szóvá olvad össze",
+        "de": "nach der Präposition der Begleitung verschmelzen die erste und die zweite Person zu einem einzigen Wort"
+       },
+       "wrong": {
+        "en": "after con, the forms for I and you merge into one word (conmigo, contigo); here it is sin, and ella does not change",
+        "hu": "a con után az \"én\" és a \"te\" névmás egy szóvá olvad (conmigo, contigo); itt sin van, és az ella nem változik",
+        "de": "nach con verschmelzen die Formen für ich und du zu einem Wort (conmigo, contigo); hier steht sin, und ella ändert sich nicht"
+       }
+      },
+      {
+       "text": {
+        "en": "emphasis: the short unstressed pronoun is still needed",
+        "hu": "nyomatékosítás: a rövid, hangsúlytalan névmásra továbbra is szükség van",
+        "de": "Betonung: das kurze unbetonte Pronomen wird trotzdem gebraucht"
+       },
+       "wrong": {
+        "en": "a mí, a ti add emphasis, and me, te is still needed next to them; there is no a mí here, and ella needs no other pronoun",
+        "hu": "az a mí, a ti nyomatékot ad, mellette a me, te is kell; itt nincs a mí, és az ella mellé nem kell másik névmás",
+        "de": "a mí, a ti betonen, und daneben braucht man me, te; hier steht kein a mí, und ella braucht kein weiteres Pronomen"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of purpose, lack, belonging and place: the first and second persons have their own form, the others do not change",
+        "hu": "a cél, a hiány, a tartozás és a hely elöljárószói után: az első és a második személynek saját alakja van, a többi nem változik",
+        "de": "nach Präpositionen des Zwecks, des Mangels, der Zugehörigkeit und des Ortes: die erste und die zweite Person haben eine eigene Form, die anderen ändern sich nicht"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Todos trabajan hoy, salvo yo.",
+     "target": "yo",
+     "tr": {
+      "en": "Everyone is working today, except me.",
+      "hu": "Ma mindenki dolgozik, kivéve engem.",
+      "de": "Heute arbeiten alle, außer mir."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "after prepositions of position between, accordance and exception: the subject form is used",
+        "hu": "a köztes helyzet, a megfelelés és a kivétel elöljárószói után: az alanyi alakot használjuk",
+        "de": "nach Präpositionen der Mittelstellung, der Übereinstimmung und der Ausnahme: man benutzt die Subjektform"
+       }
+      },
+      {
+       "text": {
+        "en": "after prepositions of purpose, lack, belonging and place: the first and second persons have their own form, the others do not change",
+        "hu": "a cél, a hiány, a tartozás és a hely elöljárószói után: az első és a második személynek saját alakja van, a többi nem változik",
+        "de": "nach Präpositionen des Zwecks, des Mangels, der Zugehörigkeit und des Ortes: die erste und die zweite Person haben eine eigene Form, die anderen ändern sich nicht"
+       },
+       "wrong": {
+        "en": "this holds after para, sin, de, en (para mí), but after salvo the subject form is used: yo, not mí",
+        "hu": "ez a para, sin, de, en után igaz (para mí), de a salvo után az alanyi alak áll: yo, nem mí",
+        "de": "das gilt nach para, sin, de, en (para mí), aber nach salvo steht die Subjektform: yo, nicht mí"
+       }
+      },
+      {
+       "text": {
+        "en": "emphasis: the short unstressed pronoun is still needed",
+        "hu": "nyomatékosítás: a rövid, hangsúlytalan névmásra továbbra is szükség van",
+        "de": "Betonung: das kurze unbetonte Pronomen wird trotzdem gebraucht"
+       },
+       "wrong": {
+        "en": "a mí adds emphasis, and me is still needed next to it; there is no a mí here, and after salvo comes yo",
+        "hu": "az a mí nyomatékot ad, mellette a me is kell; itt nincs a mí, és a salvo után yo jön",
+        "de": "a mí betont, und daneben braucht man me; hier steht kein a mí, und nach salvo kommt yo"
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "This gift is for you",
+      "hu": "Ez az ajándék neked szól",
+      "de": "Dieses Geschenk ist für dich"
+     },
+     "accept": [
+      [
+       "este",
+       "regalo",
+       "es",
+       "para",
+       "ti"
+      ]
+     ],
+     "extra": [
+      "tú",
+      "te",
+      "mi"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Do you want to go with me",
+      "hu": "Velem akarsz jönni",
+      "de": "Willst du mit mir kommen"
+     },
+     "accept": [
+      [
+       "quieres",
+       "ir",
+       "conmigo"
+      ]
+     ],
+     "extra": [
+      "contigo",
+      "yo",
+      "mí"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "Between you and me",
+      "hu": "Közted és köztem",
+      "de": "Zwischen dir und mir"
+     },
+     "accept": [
+      [
+       "entre",
+       "tú",
+       "y",
+       "yo"
+      ]
+     ],
+     "extra": [
+      "te",
+      "me",
+      "conmigo"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "Everyone is coming except me",
+      "hu": "Mindenki jön, kivéve engem",
+      "de": "Alle kommen außer mir"
+     },
+     "accept": [
+      [
+       "todos",
+       "vienen",
+       "excepto",
+       "yo"
+      ],
+      [
+       "excepto",
+       "yo",
+       "todos",
+       "vienen"
+      ]
+     ],
+     "extra": [
+      "me",
+      "mi",
+      "venimos"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "This gift is for me",
+      "hu": "Ez az ajándék nekem szól",
+      "de": "Dieses Geschenk ist für mich"
+     },
+     "accept": [
+      [
+       "este",
+       "regalo",
+       "es",
+       "para",
+       "mí"
+      ]
+     ],
+     "extra": [
+      "yo",
+      "me",
+      "con"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "I live with you",
+      "hu": "Veled lakom",
+      "de": "Ich wohne mit dir zusammen"
+     },
+     "accept": [
+      [
+       "vivo",
+       "contigo"
+      ]
+     ],
+     "extra": [
+      "conmigo",
+      "con",
+      "ti"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "According to you it is easy",
+      "hu": "Szerinted ez könnyű",
+      "de": "Laut dir ist es leicht"
+     },
+     "accept": [
+      [
+       "según",
+       "tú",
+       "es",
+       "fácil"
+      ],
+      [
+       "es",
+       "fácil",
+       "según",
+       "tú"
+      ]
+     ],
+     "extra": [
+      "ti",
+      "te",
+      "yo"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "We talk about you",
+      "hu": "Rólad beszélünk",
+      "de": "Wir sprechen über dich"
+     },
+     "accept": [
+      [
+       "hablamos",
+       "de",
+       "ti"
+      ]
+     ],
+     "extra": [
+      "tú",
+      "te",
+      "hablan"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "He works for her",
+      "hu": "Neki dolgozik (egy nőnek)",
+      "de": "Er arbeitet für sie (eine Frau)"
+     },
+     "accept": [
+      [
+       "trabaja",
+       "para",
+       "ella"
+      ],
+      [
+       "para",
+       "ella",
+       "trabaja"
+      ]
+     ],
+     "extra": [
+      "ellas",
+      "la",
+      "le"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "I do not sleep without you",
+      "hu": "Nélküled nem alszom",
+      "de": "Ich schlafe nicht ohne dich"
+     },
+     "accept": [
+      [
+       "no",
+       "duermo",
+       "sin",
+       "ti"
+      ]
+     ],
+     "extra": [
+      "tú",
+      "te",
+      "yo"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "She is going with us",
+      "hu": "Velünk megy",
+      "de": "Sie geht mit uns"
+     },
+     "accept": [
+      [
+       "va",
+       "con",
+       "nosotros"
+      ]
+     ],
+     "extra": [
+      "conmigo",
+      "contigo",
+      "vas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "This gift is for me.",
+      "hu": "Ez az ajándék nekem van.",
+      "de": "Dieses Geschenk ist für mich."
+     },
+     "model": "Este regalo es para *mí*.",
+     "accept": [
+      "Este regalo es para mí.",
+      "este regalo es para mí"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After para, me is mí.",
+      "hu": "A para után az \"engem\" mí.",
+      "de": "Nach para ist \"mich\" mí."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     },
+     "model": "Este regalo es para *ti*.",
+     "accept": [
+      "Este regalo es para ti.",
+      "este regalo es para ti",
+      "este regalo es para vos",
+      "este regalo es para usted",
+      "este regalo es para ustedes",
+      "este regalo es para vosotros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After para, tú becomes ti. {:ar} vos.",
+      "hu": "A para után a tú ti-vé változik. {:ar} vos.",
+      "de": "Nach para wird tú zu ti. {:ar} vos."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Do you want to go with me?",
+      "hu": "Eljössz velem?",
+      "de": "Willst du mit mir gehen?"
+     },
+     "model": "¿Quieres ir *conmigo*?",
+     "accept": [
+      "¿Quieres ir conmigo?",
+      "quieres ir conmigo",
+      "quiere ir conmigo",
+      "quieren ir conmigo",
+      "queréis ir conmigo",
+      "querés ir conmigo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "con plus mí is one word.",
+      "hu": "A con plusz mí egy szó.",
+      "de": "con plus mí ist ein Wort."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I want to talk with you.",
+      "hu": "Beszélni akarok veled.",
+      "de": "Ich möchte mit dir sprechen."
+     },
+     "model": "Quiero hablar *contigo*.",
+     "accept": [
+      "Quiero hablar contigo.",
+      "quiero hablar contigo",
+      "quiero hablar con vos",
+      "quiero hablar con usted",
+      "quiero hablar con ustedes",
+      "quiero hablar con vosotros",
+      "yo quiero hablar contigo",
+      "yo quiero hablar con vos",
+      "yo quiero hablar con usted",
+      "yo quiero hablar con ustedes",
+      "yo quiero hablar con vosotros"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "con plus ti is one word. {:ar} con vos.",
+      "hu": "A con plusz ti egy szó. {:ar} con vos.",
+      "de": "con plus ti ist ein Wort. {:ar} con vos."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Between you and me there are no secrets.",
+      "hu": "Közted és köztem nincsenek titkok.",
+      "de": "Zwischen dir und mir gibt es keine Geheimnisse."
+     },
+     "model": "Entre *tú y yo* no hay secretos.",
+     "accept": [
+      "Entre tú y yo no hay secretos.",
+      "entre tú y yo no hay secretos",
+      "entre vos y yo no hay secretos",
+      "entre usted y yo no hay secretos",
+      "entre ustedes y yo no hay secretos",
+      "entre vosotros y yo no hay secretos",
+      "no hay secretos entre tú y yo",
+      "no hay secretos entre vos y yo",
+      "no hay secretos entre usted y yo",
+      "no hay secretos entre ustedes y yo",
+      "no hay secretos entre vosotros y yo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "After entre, it is tú and yo.",
+      "hu": "Az entre után tú és yo jön.",
+      "de": "Nach entre kommen tú und yo."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Everyone is coming except me.",
+      "hu": "Mindenki jön, kivéve engem.",
+      "de": "Alle kommen außer mir."
+     },
+     "model": "Todos vienen, *excepto yo*.",
+     "accept": [
+      "Todos vienen, excepto yo.",
+      "todos vienen excepto yo",
+      "todos vienen menos yo",
+      "todos vienen salvo yo",
+      "excepto yo todos vienen",
+      "menos yo todos vienen",
+      "salvo yo todos vienen"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "After excepto, it is yo, not mí.",
+      "hu": "Az excepto után yo jön, nem mí.",
+      "de": "Nach excepto kommt yo, nicht mí."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "According to you, the exam is hard.",
+      "hu": "Szerinted a vizsga nehéz.",
+      "de": "Laut dir ist die Prüfung schwer."
+     },
+     "model": "*Según tú*, el examen es difícil.",
+     "accept": [
+      "Según tú, el examen es difícil.",
+      "según tú el examen es difícil",
+      "según tú el examen es duro",
+      "según vos el examen es difícil",
+      "según vos el examen es duro",
+      "según usted el examen es difícil",
+      "según usted el examen es duro",
+      "según ustedes el examen es difícil",
+      "según ustedes el examen es duro",
+      "según vosotros el examen es difícil",
+      "según vosotros el examen es duro",
+      "el examen es difícil según tú",
+      "el examen es difícil según vos",
+      "el examen es difícil según usted",
+      "el examen es difícil según ustedes",
+      "el examen es difícil según vosotros",
+      "el examen es duro según tú",
+      "el examen es duro según vos",
+      "el examen es duro según usted",
+      "el examen es duro según ustedes",
+      "el examen es duro según vosotros"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "After según, it is tú, not ti.",
+      "hu": "A según után tú jön, nem ti.",
+      "de": "Nach según kommt tú, nicht ti."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I live near you.",
+      "hu": "Közel lakom hozzád.",
+      "de": "Ich wohne in deiner Nähe."
+     },
+     "model": "Vivo cerca de *ti*.",
+     "accept": [
+      "Vivo cerca de ti.",
+      "vivo cerca de ti",
+      "vivo cerca de vos",
+      "vivo cerca de usted",
+      "vivo cerca de ustedes",
+      "vivo cerca de vosotros",
+      "yo vivo cerca de ti",
+      "yo vivo cerca de vos",
+      "yo vivo cerca de usted",
+      "yo vivo cerca de ustedes",
+      "yo vivo cerca de vosotros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After de, you is ti. {:ar} vos.",
+      "hu": "A de után a \"te\" ti. {:ar} vos.",
+      "de": "Nach de ist \"du\" ti. {:ar} vos."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We talk about her.",
+      "hu": "Róla beszélünk. (egy nőről)",
+      "de": "Wir sprechen über sie. (über eine Frau)"
+     },
+     "model": "Hablamos de *ella*.",
+     "accept": [
+      "Hablamos de ella.",
+      "hablamos de ella",
+      "hablamos sobre ella",
+      "nosotros/nosotras hablamos de ella",
+      "nosotros/nosotras hablamos sobre ella"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "Only yo and tú change.",
+      "hu": "Csak a yo és a tú változik.",
+      "de": "Nur yo und tú ändern sich."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I cannot live without you.",
+      "hu": "Nem tudok nélküled élni.",
+      "de": "Ich kann nicht ohne dich leben."
+     },
+     "model": "No puedo vivir sin *ti*.",
+     "accept": [
+      "No puedo vivir sin ti.",
+      "no puedo vivir sin ti",
+      "no puedo vivir sin vos",
+      "no puedo vivir sin usted",
+      "no puedo vivir sin ustedes",
+      "no puedo vivir sin vosotros",
+      "yo no puedo vivir sin ti",
+      "yo no puedo vivir sin vos",
+      "yo no puedo vivir sin usted",
+      "yo no puedo vivir sin ustedes",
+      "yo no puedo vivir sin vosotros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After sin, you is ti. {:ar} vos.",
+      "hu": "A sin után a \"te\" ti. {:ar} vos.",
+      "de": "Nach sin ist \"du\" ti. {:ar} vos."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "For me, Spanish is easy.",
+      "hu": "Nekem a spanyol könnyű.",
+      "de": "Für mich ist Spanisch leicht."
+     },
+     "model": "Para *mí*, el español es fácil.",
+     "accept": [
+      "Para mí, el español es fácil.",
+      "para mí el español es fácil",
+      "para mí el español es sencillo",
+      "el español es fácil para mí",
+      "el español es sencillo para mí"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After para, me is mí.",
+      "hu": "A para után az \"engem\" mí.",
+      "de": "Nach para ist \"mich\" mí."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He lives with us.",
+      "hu": "Velünk lakik.",
+      "de": "Er wohnt bei uns."
+     },
+     "model": "Vive *con nosotros*.",
+     "accept": [
+      "Vive con nosotros.",
+      "vive con nosotros",
+      "vive con nosotras",
+      "él vive con nosotros",
+      "él vive con nosotras",
+      "vive con nosotros él",
+      "vive con nosotras él"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "Only yo and tú change after con.",
+      "hu": "A con után csak a yo és a tú változik.",
+      "de": "Nach con ändern sich nur yo und tú."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She is going with me.",
+      "hu": "Ő velem megy.",
+      "de": "Sie geht mit mir."
+     },
+     "model": "Ella va *conmigo*.",
+     "accept": [
+      "Ella va conmigo.",
+      "va conmigo",
+      "ella va conmigo",
+      "va conmigo ella"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "con plus mí is one word.",
+      "hu": "A con plusz mí egy szó.",
+      "de": "con plus mí ist ein Wort."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "Esto es para *mí*.",
+     "model": {
+      "en": "This is for me.",
+      "hu": "Ez nekem szól.",
+      "de": "Das ist für mich."
+     },
+     "accept": {
+      "en": [
+       "This is for me.",
+       "this is for me"
+      ],
+      "hu": [
+       "Ez nekem szól",
+       "Ez nekem való",
+       "Ez nekem van"
+      ],
+      "de": [
+       "Das ist für mich",
+       "das ist für mich bestimmt"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "After para, me is mí.",
+      "hu": "A para után az \"engem\" mí.",
+      "de": "Nach para ist \"mich\" mí."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "¿Vienes *conmigo*?",
+     "model": {
+      "en": "Are you coming with me?",
+      "hu": "Eljössz velem?",
+      "de": "Kommst du mit mir?"
+     },
+     "accept": {
+      "en": [
+       "Are you coming with me?",
+       "are you coming with me",
+       "will you come with me"
+      ],
+      "hu": [
+       "Eljössz velem?",
+       "velem jössz?",
+       "velem tartasz?"
+      ],
+      "de": [
+       "Kommst du mit mir?",
+       "Kommst du mit?"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "con plus mí is one word.",
+      "hu": "A con plusz mí egy szó.",
+      "de": "con plus mí ist ein Wort."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Hablamos de *ti*.",
+     "model": {
+      "en": "We talk about you.",
+      "hu": "Rólad beszélünk.",
+      "de": "Wir sprechen über dich."
+     },
+     "accept": {
+      "en": [
+       "We talk about you.",
+       "we talk about you",
+       "we speak about you",
+       "we are talking about you"
+      ],
+      "hu": [
+       "Rólad beszélünk",
+       "beszélünk rólad"
+      ],
+      "de": [
+       "Wir sprechen über dich",
+       "wir reden über dich",
+       "über dich sprechen wir"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "After de, you is ti.",
+      "hu": "A de után a \"te\" ti.",
+      "de": "Nach de ist \"du\" ti."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Todos van, *excepto yo*.",
+     "model": {
+      "en": "Everyone is going except me.",
+      "hu": "Mindenki megy, kivéve engem.",
+      "de": "Alle gehen außer mir."
+     },
+     "accept": {
+      "en": [
+       "Everyone is going except me.",
+       "everyone is going except me",
+       "everyone is going but me",
+       "everyone goes except me",
+       "everyone goes but me",
+       "everybody is going except me",
+       "everybody is going but me",
+       "everybody goes except me",
+       "everybody goes but me"
+      ],
+      "hu": [
+       "Mindenki megy, kivéve engem",
+       "mindenki megy, csak én nem",
+       "kivéve engem mindenki megy"
+      ],
+      "de": [
+       "Alle gehen außer mir",
+       "außer mir gehen alle",
+       "alle gehen, nur ich nicht"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "After excepto, it is yo, not mí.",
+      "hu": "Az excepto után yo jön, nem mí.",
+      "de": "Nach excepto kommt yo, nicht mí."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Vivo *con ella*.",
+     "model": {
+      "en": "I live with her.",
+      "hu": "Vele lakom.",
+      "de": "Ich wohne mit ihr."
+     },
+     "accept": {
+      "en": [
+       "I live with her.",
+       "i live with her",
+       "i am living with her"
+      ],
+      "hu": [
+       "Vele lakom",
+       "együtt lakom vele",
+       "vele élek"
+      ],
+      "de": [
+       "Ich wohne mit ihr",
+       "ich wohne bei ihr",
+       "ich lebe mit ihr zusammen"
+      ]
+     },
+     "cat": -1,
+     "why": {
+      "en": "Only yo and tú change.",
+      "hu": "Csak a yo és a tú változik.",
+      "de": "Nur yo und tú ändern sich."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Este regalo es para Ana.",
+     "tr": {
+      "en": "This gift is for Ana.",
+      "hu": "Ez az ajándék Anának szól.",
+      "de": "Dieses Geschenk ist für Ana."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "Este regalo es para *ti*.",
+     "accept": [
+      "Este regalo es para ti.",
+      "este regalo es para vos"
+     ],
+     "why": {
+      "en": "Ana → ti (after para)",
+      "hu": "Ana → ti (para után)",
+      "de": "Ana → ti (nach para)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Vivo con Ana.",
+     "tr": {
+      "en": "I live with Ana.",
+      "hu": "Anával lakom.",
+      "de": "Ich wohne mit Ana."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "Vivo *contigo*.",
+     "accept": [
+      "Vivo contigo.",
+      "vivo contigo",
+      "yo vivo contigo",
+      "vivo con vos"
+     ],
+     "why": {
+      "en": "con Ana → contigo (one word)",
+      "hu": "con Ana → contigo (egy szó)",
+      "de": "con Ana → contigo (ein Wort)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Hablamos de Pedro.",
+     "tr": {
+      "en": "We talk about Pedro.",
+      "hu": "Pedróról beszélünk.",
+      "de": "Wir sprechen über Pedro."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "Hablamos de *mí*.",
+     "accept": [
+      "Hablamos de mí.",
+      "hablamos de mí",
+      "nosotros/nosotras hablamos de mí"
+     ],
+     "why": {
+      "en": "Pedro → mí (accent on í)",
+      "hu": "Pedro → mí (ékezet az í-n)",
+      "de": "Pedro → mí (Akzent auf dem í)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Ella viaja con Luis.",
+     "tr": {
+      "en": "She travels with Luis.",
+      "hu": "Ő Luisszal utazik.",
+      "de": "Sie reist mit Luis."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "Ella viaja *conmigo*.",
+     "accept": [
+      "Ella viaja conmigo.",
+      "viaja conmigo",
+      "ella viaja conmigo"
+     ],
+     "why": {
+      "en": "con Luis → conmigo (one word)",
+      "hu": "con Luis → conmigo (egy szó)",
+      "de": "con Luis → conmigo (ein Wort)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Todos vienen, excepto Ana.",
+     "tr": {
+      "en": "Everyone is coming, except Ana.",
+      "hu": "Mindenki jön, kivéve Anát.",
+      "de": "Alle kommen außer Ana."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "Todos vienen, *excepto yo*.",
+     "accept": [
+      "Todos vienen, excepto yo.",
+      "todos vienen excepto yo",
+      "todos vienen menos yo",
+      "todos vienen salvo yo",
+      "excepto yo todos vienen"
+     ],
+     "why": {
+      "en": "Ana → yo (not mí after excepto)",
+      "hu": "Ana → yo (az excepto után nem mí)",
+      "de": "Ana → yo (nach excepto nicht mí)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Según Ana, el examen es difícil.",
+     "tr": {
+      "en": "According to Ana, the exam is hard.",
+      "hu": "Ana szerint a vizsga nehéz.",
+      "de": "Laut Ana ist die Prüfung schwer."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "Según *tú*, el examen es difícil.",
+     "accept": [
+      "Según tú, el examen es difícil.",
+      "según tú el examen es difícil",
+      "según vos el examen es difícil",
+      "según tú el examen es duro"
+     ],
+     "why": {
+      "en": "Ana → tú (not ti after según)",
+      "hu": "Ana → tú (a según után nem ti)",
+      "de": "Ana → tú (nach según nicht ti)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "No puedo vivir sin Ana.",
+     "tr": {
+      "en": "I cannot live without Ana.",
+      "hu": "Nem tudok Ana nélkül élni.",
+      "de": "Ich kann nicht ohne Ana leben."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "No puedo vivir sin *ti*.",
+     "accept": [
+      "No puedo vivir sin ti.",
+      "no puedo vivir sin ti",
+      "yo no puedo vivir sin ti",
+      "no puedo vivir sin vos"
+     ],
+     "why": {
+      "en": "Ana → ti (after sin)",
+      "hu": "Ana → ti (a sin után)",
+      "de": "Ana → ti (nach sin)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Piensan mucho en Luis.",
+     "tr": {
+      "en": "They think a lot about Luis.",
+      "hu": "Sokat gondolnak Luisra.",
+      "de": "Sie denken viel an Luis."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "Piensan mucho en *mí*.",
+     "accept": [
+      "Piensan mucho en mí.",
+      "ellos piensan mucho en mí",
+      "ellas piensan mucho en mí",
+      "piensan mucho en mí"
+     ],
+     "why": {
+      "en": "Luis → mí (after en)",
+      "hu": "Luis → mí (az en után)",
+      "de": "Luis → mí (nach en)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Esto es para mis padres.",
+     "tr": {
+      "en": "This is for my parents.",
+      "hu": "Ez a szüleimnek szól.",
+      "de": "Das ist für meine Eltern."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "Esto es para *mí*.",
+     "accept": [
+      "Esto es para mí.",
+      "esto es para mí"
+     ],
+     "why": {
+      "en": "mis padres → mí (accent on í)",
+      "hu": "mis padres → mí (ékezet az í-n)",
+      "de": "mis padres → mí (Akzent auf dem í)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Mi hermana vive cerca de Luis.",
+     "tr": {
+      "en": "My sister lives near Luis.",
+      "hu": "A nővérem Luis közelében lakik.",
+      "de": "Meine Schwester wohnt in der Nähe von Luis."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "Mi hermana vive cerca de *ti*.",
+     "accept": [
+      "Mi hermana vive cerca de ti.",
+      "mi hermana vive cerca de ti",
+      "mi hermana vive cerca de vos"
+     ],
+     "why": {
+      "en": "Luis → ti (after de)",
+      "hu": "Luis → ti (a de után)",
+      "de": "Luis → ti (nach de)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Voy al cine con mi tía.",
+     "tr": {
+      "en": "I go to the movies with my aunt.",
+      "hu": "A nagynénémmel megyek moziba.",
+      "de": "Ich gehe mit meiner Tante ins Kino."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "Voy al cine *contigo*.",
+     "accept": [
+      "Voy al cine contigo.",
+      "voy al cine contigo",
+      "yo voy al cine contigo",
+      "voy al cine con vos"
+     ],
+     "why": {
+      "en": "con mi tía → contigo (one word)",
+      "hu": "con mi tía → contigo (egy szó)",
+      "de": "con mi tía → contigo (ein Wort)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Entre Ana y yo no hay secretos.",
+     "tr": {
+      "en": "Between Ana and me there are no secrets.",
+      "hu": "Ana és köztem nincsenek titkok.",
+      "de": "Zwischen Ana und mir gibt es keine Geheimnisse."
+     },
+     "to": {
+      "en": "the tú form",
+      "hu": "a tú alak",
+      "de": "die tú-Form"
+     },
+     "color": "e",
+     "model": "Entre *tú y yo* no hay secretos.",
+     "accept": [
+      "Entre tú y yo no hay secretos.",
+      "entre tú y yo no hay secretos",
+      "entre vos y yo no hay secretos"
+     ],
+     "why": {
+      "en": "Ana → tú (not ti after entre)",
+      "hu": "Ana → tú (az entre után nem ti)",
+      "de": "Ana → tú (nach entre nicht ti)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -197,7 +197,7 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
       for (const id of ['bank', 'fix', 'tabledeck', 'worddeck', 'form', 'spot', 'write']) expect(screen.queryByTestId(`grammar-start-${id}`)).toBeNull();
       view.unmount();
       await flush();
-      mockTopicId = 'indefinido-regular';
+      mockTopicId = 'presente-regular';
       view = await openLesson();
       expect(screen.getByTestId('grammar-start-choice')).toBeTruthy();
       expect(screen.queryByTestId('grammar-start-pick')).toBeNull();

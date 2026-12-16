@@ -1,0 +1,3691 @@
+{
+ "format": 2,
+ "topic": "imperfecto",
+ "title": {
+  "en": "The imperfect",
+  "hu": "A folyamatos múlt (imperfecto)",
+  "de": "Das Imperfekt"
+ },
+ "sub": {
+  "en": "hablaba = I used to speak",
+  "hu": "hablaba = régen beszéltem",
+  "de": "hablaba = ich sprach früher"
+ },
+ "color": "b",
+ "cats": [
+  {
+   "name": {
+    "en": "imperfect",
+    "hu": "folyamatos múlt",
+    "de": "Imperfecto"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "present",
+    "hu": "jelen idő",
+    "de": "Präsens"
+   },
+   "color": "d"
+  }
+ ],
+ "ask": {
+  "en": "Which tense is the underlined verb?",
+  "hu": "Melyik igeidő az aláhúzott ige?",
+  "de": "Welche Zeit ist das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "Which tense do you use for this?",
+  "hu": "Melyik igeidőt használod ehhez?",
+  "de": "Welche Zeit nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "What it says",
+    "hu": "Mit mond",
+    "de": "Was sie aussagt"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "Habits: what you used to do",
+     "hu": "Szokások: amit régen csináltál",
+     "de": "Gewohnheiten: was du früher gemacht hast"
+    },
+    {
+     "en": "Description: people, places, weather",
+     "hu": "Leírás: emberek, helyek, időjárás",
+     "de": "Beschreibung: Menschen, Orte, Wetter"
+    },
+    {
+     "en": "Age, and telling the time in the past",
+     "hu": "Életkor és az idő megadása a múltban",
+     "de": "Alter und Uhrzeit in der Vergangenheit"
+    },
+    {
+     "en": "What was going on when something else happened",
+     "hu": "Ami zajlott, amikor valami más történt",
+     "de": "Was gerade lief, als etwas anderes passierte"
+    },
+    {
+     "en": "iba a + infinitive: what you were going to do",
+     "hu": "iba a + főnévi igenév: amit tenni akartál",
+     "de": "iba a + Infinitiv: was du vorhattest"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How to build it",
+    "hu": "Hogyan képezzük",
+    "de": "So bildest du sie"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "-ar: {b -aba, -abas, -aba, -ábamos, -abais, -aban}",
+     "hu": "-ar: {b -aba, -abas, -aba, -ábamos, -abais, -aban}",
+     "de": "-ar: {b -aba, -abas, -aba, -ábamos, -abais, -aban}"
+    },
+    {
+     "en": "-er and -ir: {b -ía, -ías, -ía, -íamos, -íais, -ían}",
+     "hu": "-er és -ir: {b -ía, -ías, -ía, -íamos, -íais, -ían}",
+     "de": "-er und -ir: {b -ía, -ías, -ía, -íamos, -íais, -ían}"
+    },
+    {
+     "en": "The í always has its accent; in -ar only -{b á}bamos does",
+     "hu": "Az í mindig ékezetes; az -ar igéknél csak az -{b á}bamos az",
+     "de": "Das í hat immer einen Akzent; bei -ar nur -{b á}bamos"
+    },
+    {
+     "en": "Only three irregular verbs: ser {s era}, ir {s iba}, ver v{s e}{b ía}",
+     "hu": "Csak három szabálytalan ige van: ser {s era}, ir {s iba}, ver v{s e}{b ía}",
+     "de": "Nur drei Verben sind unregelmäßig: ser {s era}, ir {s iba}, ver v{s e}{b ía}"
+    },
+    {
+     "en": "yo and él/ella look the same: habl{b aba}",
+     "hu": "A yo és az él/ella alak egyforma: habl{b aba}",
+     "de": "yo und él/ella sehen gleich aus: habl{b aba}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Habits",
+    "hu": "Szokások",
+    "de": "Gewohnheiten"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "siempre",
+     "gloss": {
+      "en": "always",
+      "hu": "mindig",
+      "de": "immer"
+     },
+     "example": "Siempre {b comía} fruta por la mañana.",
+     "tr": {
+      "en": "I always used to eat fruit in the morning.",
+      "hu": "Reggel mindig gyümölcsöt ettem.",
+      "de": "Morgens habe ich immer Obst gegessen."
+     }
+    },
+    {
+     "word": "todos los días",
+     "gloss": {
+      "en": "every day",
+      "hu": "minden nap",
+      "de": "jeden Tag"
+     },
+     "example": "{b Hablábamos} todos los días.",
+     "tr": {
+      "en": "We used to talk every day.",
+      "hu": "Minden nap beszélgettünk.",
+      "de": "Wir sprachen jeden Tag miteinander."
+     }
+    },
+    {
+     "word": "todos los veranos",
+     "gloss": {
+      "en": "every summer",
+      "hu": "minden nyáron",
+      "de": "jeden Sommer"
+     },
+     "example": "Todos los veranos {b íbamos} al mar.",
+     "tr": {
+      "en": "Every summer we used to go to the sea.",
+      "hu": "Minden nyáron a tengerhez jártunk.",
+      "de": "Jeden Sommer fuhren wir ans Meer."
+     }
+    },
+    {
+     "word": "los domingos",
+     "gloss": {
+      "en": "on Sundays",
+      "hu": "vasárnaponként",
+      "de": "sonntags"
+     },
+     "example": "Los domingos {b comíamos} con mi abuela.",
+     "tr": {
+      "en": "On Sundays we used to eat with my grandmother.",
+      "hu": "Vasárnaponként a nagymamámmal ettünk.",
+      "de": "Sonntags haben wir mit meiner Oma gegessen."
+     }
+    },
+    {
+     "word": "antes",
+     "gloss": {
+      "en": "before, in the past",
+      "hu": "régen, korábban",
+      "de": "früher"
+     },
+     "example": "Antes {b trabajaba} en un banco.",
+     "tr": {
+      "en": "I used to work at a bank.",
+      "hu": "Régen egy bankban dolgoztam.",
+      "de": "Früher habe ich bei einer Bank gearbeitet."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Background",
+    "hu": "Háttér",
+    "de": "Hintergrund"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "de niño / de niña",
+     "gloss": {
+      "en": "as a child",
+      "hu": "gyerekként",
+      "de": "als Kind"
+     },
+     "example": "De niño {b hablaba} solo inglés.",
+     "tr": {
+      "en": "As a child I only spoke English.",
+      "hu": "Gyerekként csak angolul beszéltem.",
+      "de": "Als Kind habe ich nur Englisch gesprochen."
+     }
+    },
+    {
+     "word": "cuando era niño",
+     "gloss": {
+      "en": "when I was a child",
+      "hu": "amikor gyerek voltam",
+      "de": "als ich ein Kind war"
+     },
+     "example": "Cuando era niño, {b vivía} en Puebla.",
+     "tr": {
+      "en": "When I was a child, I lived in Puebla.",
+      "hu": "Amikor gyerek voltam, Pueblában éltem.",
+      "de": "Als ich ein Kind war, habe ich in Puebla gelebt."
+     }
+    },
+    {
+     "word": "mientras",
+     "gloss": {
+      "en": "while",
+      "hu": "amíg, miközben",
+      "de": "während"
+     },
+     "example": "Mientras yo {b cocinaba}, él {b limpiaba}.",
+     "tr": {
+      "en": "While I was cooking, he was cleaning.",
+      "hu": "Amíg én főztem, ő takarított.",
+      "de": "Während ich kochte, putzte er."
+     }
+    },
+    {
+     "word": "… años",
+     "gloss": {
+      "en": "… years old",
+      "hu": "… éves",
+      "de": "… Jahre alt"
+     },
+     "example": "{b Tenía} diez años.",
+     "tr": {
+      "en": "I was ten years old.",
+      "hu": "Tízéves voltam.",
+      "de": "Ich war zehn Jahre alt."
+     }
+    },
+    {
+     "word": "eran las…",
+     "gloss": {
+      "en": "it was … o'clock",
+      "hu": "… óra volt",
+      "de": "es war … Uhr"
+     },
+     "example": "{b Eran} las tres de la tarde.",
+     "tr": {
+      "en": "It was three in the afternoon.",
+      "hu": "Délután három óra volt.",
+      "de": "Es war drei Uhr nachmittags."
+     }
+    },
+    {
+     "word": "iba a…",
+     "gloss": {
+      "en": "I was going to…",
+      "hu": "éppen … akartam",
+      "de": "ich wollte gerade …"
+     },
+     "example": "{b Iba} a llamarte, pero no tenía tu número.",
+     "tr": {
+      "en": "I was going to call you, but I did not have your number.",
+      "hu": "Fel akartalak hívni, de nem volt meg a számod.",
+      "de": "Ich wollte dich anrufen, aber ich hatte deine Nummer nicht."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{d hablo}",
+    "gloss": {
+     "en": "I speak (now)",
+     "hu": "beszélek (most)",
+     "de": "ich spreche (jetzt)"
+    },
+    "example": "Hablo español todos los días.",
+    "tr": {
+     "en": "I speak Spanish every day.",
+     "hu": "Minden nap spanyolul beszélek.",
+     "de": "Ich spreche jeden Tag Spanisch."
+    }
+   },
+   {
+    "word": "{b hablaba}",
+    "gloss": {
+     "en": "I used to speak",
+     "hu": "régen beszéltem",
+     "de": "ich sprach früher"
+    },
+    "example": "De niño hablaba solo inglés.",
+    "tr": {
+     "en": "As a child I only spoke English.",
+     "hu": "Gyerekként csak angolul beszéltem.",
+     "de": "Als Kind habe ich nur Englisch gesprochen."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{d es}",
+    "gloss": {
+     "en": "he is",
+     "hu": "ő van",
+     "de": "er ist"
+    },
+    "example": "Mi jefe es muy estricto.",
+    "tr": {
+     "en": "My boss is very strict.",
+     "hu": "A főnököm nagyon szigorú.",
+     "de": "Mein Chef ist sehr streng."
+    }
+   },
+   {
+    "word": "{b era}",
+    "gloss": {
+     "en": "he was",
+     "hu": "ő volt",
+     "de": "er war"
+    },
+    "example": "Mi antiguo jefe era muy estricto.",
+    "tr": {
+     "en": "My former boss was very strict.",
+     "hu": "A volt főnököm nagyon szigorú volt.",
+     "de": "Mein früherer Chef war sehr streng."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{d vamos}",
+    "gloss": {
+     "en": "we are going",
+     "hu": "megyünk",
+     "de": "wir gehen"
+    },
+    "example": "Vamos a la playa este fin de semana.",
+    "tr": {
+     "en": "We are going to the beach this weekend.",
+     "hu": "Ezen a hétvégén a tengerpartra megyünk.",
+     "de": "Dieses Wochenende fahren wir an den Strand."
+    }
+   },
+   {
+    "word": "{b íbamos}",
+    "gloss": {
+     "en": "we used to go",
+     "hu": "jártunk",
+     "de": "wir gingen (regelmäßig)"
+    },
+    "example": "De niños íbamos a la playa cada verano.",
+    "tr": {
+     "en": "As children we used to go to the beach every summer.",
+     "hu": "Gyerekként minden nyáron a tengerpartra jártunk.",
+     "de": "Als Kinder fuhren wir jeden Sommer an den Strand."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros habl{b abais} {:es}",
+   "latam": "ustedes habl{b aban} {:la}",
+   "meaning": {
+    "en": "you all used to speak",
+    "hu": "ti régen beszéltetek / önök régen beszéltek",
+    "de": "ihr spracht früher"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak a barátok között használatos Spanyolországban. Latin-Amerikában minden csoport ustedes.",
+    "de": "vosotros gibt es nur unter Freunden in Spanien. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {b blue} is the ending.",
+    "hu": "Koppints egy igére. A {s narancssárga} az, ami az igében változik, a {b kék} a végződés.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {b Blau} ist die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "hablar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t habl}{b aba}",
+       "meaning": {
+        "en": "I used to speak",
+        "hu": "régen beszéltem",
+        "de": "ich sprach früher"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t habl}{b abas}",
+       "meaning": {
+        "en": "you used to speak",
+        "hu": "te régen beszéltél",
+        "de": "du sprachst früher"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t habl}{b aba}",
+       "meaning": {
+        "en": "she used to speak",
+        "hu": "ő régen beszélt",
+        "de": "er/sie sprach früher"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t habl}{b ábamos}",
+       "meaning": {
+        "en": "we used to speak",
+        "hu": "mi régen beszéltünk",
+        "de": "wir sprachen früher"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t habl}{b abais}",
+       "meaning": {
+        "en": "you all used to speak",
+        "hu": "ti régen beszéltetek / önök régen beszéltek",
+        "de": "ihr spracht früher"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t habl}{b aban}",
+       "meaning": {
+        "en": "they used to speak",
+        "hu": "ők régen beszéltek",
+        "de": "sie sprachen früher"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t com}{b ía}",
+       "meaning": {
+        "en": "I used to eat",
+        "hu": "én régen ettem",
+        "de": "ich aß früher"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t com}{b ías}",
+       "meaning": {
+        "en": "you used to eat",
+        "hu": "te régen ettél",
+        "de": "du aßt früher"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t com}{b ía}",
+       "meaning": {
+        "en": "he used to eat",
+        "hu": "ő régen evett",
+        "de": "er/sie aß früher"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t com}{b íamos}",
+       "meaning": {
+        "en": "we used to eat",
+        "hu": "mi régen ettünk",
+        "de": "wir aßen früher"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t com}{b íais}",
+       "meaning": {
+        "en": "you all used to eat",
+        "hu": "ti régen ettetek",
+        "de": "ihr aßt früher"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t com}{b ían}",
+       "meaning": {
+        "en": "they used to eat",
+        "hu": "ők régen ettek",
+        "de": "sie aßen früher"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "vivir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t viv}{b ía}",
+       "meaning": {
+        "en": "I used to live",
+        "hu": "én régen éltem",
+        "de": "ich lebte früher"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t viv}{b ías}",
+       "meaning": {
+        "en": "you used to live",
+        "hu": "te régen éltél",
+        "de": "du lebtest früher"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t viv}{b ía}",
+       "meaning": {
+        "en": "she used to live",
+        "hu": "ő régen élt",
+        "de": "er/sie lebte früher"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t viv}{b íamos}",
+       "meaning": {
+        "en": "we used to live",
+        "hu": "mi régen éltünk",
+        "de": "wir lebten früher"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t viv}{b íais}",
+       "meaning": {
+        "en": "you all used to live",
+        "hu": "ti régen éltetek",
+        "de": "ihr lebtet früher"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t viv}{b ían}",
+       "meaning": {
+        "en": "they used to live",
+        "hu": "ők régen éltek",
+        "de": "sie lebten früher"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ser",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{s era}",
+       "meaning": {
+        "en": "I used to be",
+        "hu": "én régen voltam",
+        "de": "ich war früher"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{s eras}",
+       "meaning": {
+        "en": "you used to be",
+        "hu": "te régen voltál",
+        "de": "du warst früher"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{s era}",
+       "meaning": {
+        "en": "she used to be",
+        "hu": "ő régen volt",
+        "de": "er/sie war früher"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{s éramos}",
+       "meaning": {
+        "en": "we used to be",
+        "hu": "mi régen voltunk",
+        "de": "wir waren früher"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{s erais}",
+       "meaning": {
+        "en": "you all used to be",
+        "hu": "ti régen voltatok",
+        "de": "ihr wart früher"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{s eran}",
+       "meaning": {
+        "en": "they used to be",
+        "hu": "ők régen voltak",
+        "de": "sie waren früher"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{s iba}",
+       "meaning": {
+        "en": "I used to go",
+        "hu": "én régen jártam",
+        "de": "ich ging früher"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{s ibas}",
+       "meaning": {
+        "en": "you used to go",
+        "hu": "te régen jártál",
+        "de": "du gingst früher"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{s iba}",
+       "meaning": {
+        "en": "he used to go",
+        "hu": "ő régen járt",
+        "de": "er/sie ging früher"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{s íbamos}",
+       "meaning": {
+        "en": "we used to go",
+        "hu": "jártunk",
+        "de": "wir gingen (regelmäßig)"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{s ibais}",
+       "meaning": {
+        "en": "you all used to go",
+        "hu": "ti régen jártatok",
+        "de": "ihr gingt früher"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{s iban}",
+       "meaning": {
+        "en": "they used to go",
+        "hu": "ők régen jártak",
+        "de": "sie gingen früher"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ver",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t v}{s e}{b ía}",
+       "meaning": {
+        "en": "I used to see",
+        "hu": "én régen láttam",
+        "de": "ich sah früher"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t v}{s e}{b ías}",
+       "meaning": {
+        "en": "you used to see",
+        "hu": "te régen láttál",
+        "de": "du sahst früher"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t v}{s e}{b ía}",
+       "meaning": {
+        "en": "she used to see",
+        "hu": "ő régen látott",
+        "de": "er/sie sah früher"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t v}{s e}{b íamos}",
+       "meaning": {
+        "en": "we used to see",
+        "hu": "mi régen láttunk",
+        "de": "wir sahen früher"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t v}{s e}{b íais}",
+       "meaning": {
+        "en": "you all used to see",
+        "hu": "ti régen láttatok",
+        "de": "ihr saht früher"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t v}{s e}{b ían}",
+       "meaning": {
+        "en": "they used to see",
+        "hu": "ők régen láttak",
+        "de": "sie sahen früher"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Regular",
+      "hu": "Szabályos",
+      "de": "Regelmäßig"
+     },
+     "verbs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": {
+      "en": "The only three irregular",
+      "hu": "Az egyetlen három rendhagyó",
+      "de": "Die einzigen drei unregelmäßigen"
+     },
+     "verbs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I used to speak",
+      "hu": "régen beszéltem",
+      "de": "ich sprach früher"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaba"
+     ],
+     "form": "{t habl}{b aba}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you used to speak",
+      "hu": "te régen beszéltél",
+      "de": "du sprachst früher"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablabas"
+     ],
+     "form": "{t habl}{b abas}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she used to speak",
+      "hu": "ő régen beszélt",
+      "de": "er/sie sprach früher"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaba"
+     ],
+     "form": "{t habl}{b aba}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we used to speak",
+      "hu": "mi régen beszéltünk",
+      "de": "wir sprachen früher"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablábamos"
+     ],
+     "form": "{t habl}{b ábamos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all used to speak",
+      "hu": "ti régen beszéltetek / önök régen beszéltek",
+      "de": "ihr spracht früher"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablabais"
+     ],
+     "form": "{t habl}{b abais}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they used to speak",
+      "hu": "ők régen beszéltek",
+      "de": "sie sprachen früher"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaban"
+     ],
+     "form": "{t habl}{b aban}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I used to eat",
+      "hu": "én régen ettem",
+      "de": "ich aß früher"
+     },
+     "verb": "comer",
+     "accept": [
+      "comía"
+     ],
+     "form": "{t com}{b ía}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you used to eat",
+      "hu": "te régen ettél",
+      "de": "du aßt früher"
+     },
+     "verb": "comer",
+     "accept": [
+      "comías"
+     ],
+     "form": "{t com}{b ías}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he used to eat",
+      "hu": "ő régen evett",
+      "de": "er/sie aß früher"
+     },
+     "verb": "comer",
+     "accept": [
+      "comía"
+     ],
+     "form": "{t com}{b ía}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we used to eat",
+      "hu": "mi régen ettünk",
+      "de": "wir aßen früher"
+     },
+     "verb": "comer",
+     "accept": [
+      "comíamos"
+     ],
+     "form": "{t com}{b íamos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all used to eat",
+      "hu": "ti régen ettetek",
+      "de": "ihr aßt früher"
+     },
+     "verb": "comer",
+     "accept": [
+      "comíais"
+     ],
+     "form": "{t com}{b íais}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they used to eat",
+      "hu": "ők régen ettek",
+      "de": "sie aßen früher"
+     },
+     "verb": "comer",
+     "accept": [
+      "comían"
+     ],
+     "form": "{t com}{b ían}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I used to live",
+      "hu": "én régen éltem",
+      "de": "ich lebte früher"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivía"
+     ],
+     "form": "{t viv}{b ía}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you used to live",
+      "hu": "te régen éltél",
+      "de": "du lebtest früher"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivías"
+     ],
+     "form": "{t viv}{b ías}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she used to live",
+      "hu": "ő régen élt",
+      "de": "er/sie lebte früher"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivía"
+     ],
+     "form": "{t viv}{b ía}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we used to live",
+      "hu": "mi régen éltünk",
+      "de": "wir lebten früher"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivíamos"
+     ],
+     "form": "{t viv}{b íamos}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all used to live",
+      "hu": "ti régen éltetek",
+      "de": "ihr lebtet früher"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivíais"
+     ],
+     "form": "{t viv}{b íais}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they used to live",
+      "hu": "ők régen éltek",
+      "de": "sie lebten früher"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivían"
+     ],
+     "form": "{t viv}{b ían}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I used to be",
+      "hu": "én régen voltam",
+      "de": "ich war früher"
+     },
+     "verb": "ser",
+     "accept": [
+      "era"
+     ],
+     "form": "{s era}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you used to be",
+      "hu": "te régen voltál",
+      "de": "du warst früher"
+     },
+     "verb": "ser",
+     "accept": [
+      "eras"
+     ],
+     "form": "{s eras}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she used to be",
+      "hu": "ő régen volt",
+      "de": "er/sie war früher"
+     },
+     "verb": "ser",
+     "accept": [
+      "era"
+     ],
+     "form": "{s era}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we used to be",
+      "hu": "mi régen voltunk",
+      "de": "wir waren früher"
+     },
+     "verb": "ser",
+     "accept": [
+      "éramos"
+     ],
+     "form": "{s éramos}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all used to be",
+      "hu": "ti régen voltatok",
+      "de": "ihr wart früher"
+     },
+     "verb": "ser",
+     "accept": [
+      "erais"
+     ],
+     "form": "{s erais}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they used to be",
+      "hu": "ők régen voltak",
+      "de": "sie waren früher"
+     },
+     "verb": "ser",
+     "accept": [
+      "eran"
+     ],
+     "form": "{s eran}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I used to go",
+      "hu": "én régen jártam",
+      "de": "ich ging früher"
+     },
+     "verb": "ir",
+     "accept": [
+      "iba"
+     ],
+     "form": "{s iba}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you used to go",
+      "hu": "te régen jártál",
+      "de": "du gingst früher"
+     },
+     "verb": "ir",
+     "accept": [
+      "ibas"
+     ],
+     "form": "{s ibas}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he used to go",
+      "hu": "ő régen járt",
+      "de": "er/sie ging früher"
+     },
+     "verb": "ir",
+     "accept": [
+      "iba"
+     ],
+     "form": "{s iba}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we used to go",
+      "hu": "jártunk",
+      "de": "wir gingen (regelmäßig)"
+     },
+     "verb": "ir",
+     "accept": [
+      "íbamos"
+     ],
+     "form": "{s íbamos}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all used to go",
+      "hu": "ti régen jártatok",
+      "de": "ihr gingt früher"
+     },
+     "verb": "ir",
+     "accept": [
+      "ibais"
+     ],
+     "form": "{s ibais}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they used to go",
+      "hu": "ők régen jártak",
+      "de": "sie gingen früher"
+     },
+     "verb": "ir",
+     "accept": [
+      "iban"
+     ],
+     "form": "{s iban}"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I used to see",
+      "hu": "én régen láttam",
+      "de": "ich sah früher"
+     },
+     "verb": "ver",
+     "accept": [
+      "veía"
+     ],
+     "form": "{t v}{s e}{b ía}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you used to see",
+      "hu": "te régen láttál",
+      "de": "du sahst früher"
+     },
+     "verb": "ver",
+     "accept": [
+      "veías"
+     ],
+     "form": "{t v}{s e}{b ías}"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she used to see",
+      "hu": "ő régen látott",
+      "de": "er/sie sah früher"
+     },
+     "verb": "ver",
+     "accept": [
+      "veía"
+     ],
+     "form": "{t v}{s e}{b ía}"
+    },
+    {
+     "id": "table1-33",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we used to see",
+      "hu": "mi régen láttunk",
+      "de": "wir sahen früher"
+     },
+     "verb": "ver",
+     "accept": [
+      "veíamos"
+     ],
+     "form": "{t v}{s e}{b íamos}"
+    },
+    {
+     "id": "table1-34",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all used to see",
+      "hu": "ti régen láttatok",
+      "de": "ihr saht früher"
+     },
+     "verb": "ver",
+     "accept": [
+      "veíais"
+     ],
+     "form": "{t v}{s e}{b íais}"
+    },
+    {
+     "id": "table1-35",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they used to see",
+      "hu": "ők régen láttak",
+      "de": "sie sahen früher"
+     },
+     "verb": "ver",
+     "accept": [
+      "veían"
+     ],
+     "form": "{t v}{s e}{b ían}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Imperfect or present?",
+    "hu": "Folyamatos múlt vagy jelen idő?",
+    "de": "Imperfecto oder Präsens?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Antes* [trabajaba] en un banco.",
+     "tr": {
+      "en": "I used to work at a bank.",
+      "hu": "Régen egy bankban dolgoztam.",
+      "de": "Früher habe ich bei einer Bank gearbeitet."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*antes* is the past.",
+      "hu": "Az *antes* a múlt.",
+      "de": "*antes* ist die Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Ahora* [trabajo] en una escuela.",
+     "tr": {
+      "en": "Now I work at a school.",
+      "hu": "Most egy iskolában dolgozom.",
+      "de": "Jetzt arbeite ich an einer Schule."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*ahora* is the present moment.",
+      "hu": "Az *ahora* a jelen pillanat.",
+      "de": "*ahora* ist der Moment jetzt."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*De niño* [hablaba] solo inglés.",
+     "tr": {
+      "en": "As a child I only spoke English.",
+      "hu": "Gyerekként csak angolul beszéltem.",
+      "de": "Als Kind habe ich nur Englisch gesprochen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*de niño* sets a past scene.",
+      "hu": "A *de niño* múltbeli hátteret ad.",
+      "de": "*de niño* setzt eine Szene in der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Hoy en día* [leemos] muy poco.",
+     "tr": {
+      "en": "Nowadays we read very little.",
+      "hu": "Manapság nagyon keveset olvasunk.",
+      "de": "Heutzutage lesen wir sehr wenig."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hoy en día* means now.",
+      "hu": "A *hoy en día* azt jelenti: most.",
+      "de": "*hoy en día* heißt: jetzt."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*Cuando era niña*, [vivía] en Puebla.",
+     "tr": {
+      "en": "When I was a child, I lived in Puebla.",
+      "hu": "Amikor gyerek voltam, Pueblában éltem.",
+      "de": "Als ich ein Kind war, habe ich in Puebla gelebt."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*cuando era niña* is a past time with no end.",
+      "hu": "A *cuando era niña* múltbeli idő, aminek nem látszik a vége.",
+      "de": "*cuando era niña* ist eine Zeit in der Vergangenheit, deren Ende nicht im Blick ist."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Normalmente* [salgo] a las siete.",
+     "tr": {
+      "en": "I normally leave at seven.",
+      "hu": "Általában hétkor indulok.",
+      "de": "Normalerweise gehe ich um sieben los."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*normalmente* is a usual thing now.",
+      "hu": "A *normalmente* valami mostani, szokásos dolgot jelent.",
+      "de": "*normalmente* meint etwas, das jetzt üblich ist."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*Mientras* yo [cocinaba], él leía.",
+     "tr": {
+      "en": "While I was cooking, he was reading.",
+      "hu": "Amíg én főztem, ő olvasott.",
+      "de": "Während ich gekocht habe, hat er gelesen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mientras* shows two things going on in the past.",
+      "hu": "A *mientras* két dolgot mutat, ami a múltban egyszerre zajlott.",
+      "de": "*mientras* zeigt zwei Dinge, die in der Vergangenheit gleichzeitig liefen."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Los lunes* [como] con mi jefe.",
+     "tr": {
+      "en": "On Mondays I eat with my boss.",
+      "hu": "Hétfőnként a főnökömmel eszem.",
+      "de": "Montags esse ich mit meinem Chef."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*los lunes* is a routine now.",
+      "hu": "A *los lunes* mostani rutin.",
+      "de": "*los lunes* ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "*En aquella época* [éramos] muy jóvenes.",
+     "tr": {
+      "en": "Back then we were very young.",
+      "hu": "Akkoriban nagyon fiatalok voltunk.",
+      "de": "Damals waren wir sehr jung."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*en aquella época* is a past scene.",
+      "hu": "Az *en aquella época* múltbeli háttér.",
+      "de": "*en aquella época* ist eine Szene in der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "*En este momento* [llueve] mucho.",
+     "tr": {
+      "en": "It is raining a lot right now.",
+      "hu": "Éppen nagyon esik.",
+      "de": "Gerade regnet es stark."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*en este momento* is the present.",
+      "hu": "Az *en este momento* a jelen.",
+      "de": "*en este momento* ist die Gegenwart."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "*De niños*, [íbamos] al mar en verano.",
+     "tr": {
+      "en": "As children we went to the sea in summer.",
+      "hu": "Gyerekként nyáron a tengerhez jártunk.",
+      "de": "Als Kinder sind wir im Sommer ans Meer gefahren."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*de niños* is a past habit.",
+      "hu": "A *de niños* múltbeli szokás.",
+      "de": "*de niños* ist eine Gewohnheit der Vergangenheit."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "*Esta semana* [estoy] en casa.",
+     "tr": {
+      "en": "This week I am at home.",
+      "hu": "Ezen a héten otthon vagyok.",
+      "de": "Diese Woche bin ich zu Hause."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*esta semana* is still going on.",
+      "hu": "Az *esta semana* még tart.",
+      "de": "*esta semana* läuft noch."
+     }
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "A habit in the past",
+      "hu": "Múltbeli szokás",
+      "de": "Eine Gewohnheit in der Vergangenheit"
+     },
+     "cat": 0,
+     "example": "Antes comía fruta cada mañana."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "Describing people or places in the past",
+      "hu": "Emberek vagy helyek leírása a múltban",
+      "de": "Menschen oder Orte in der Vergangenheit beschreiben"
+     },
+     "cat": 0,
+     "example": "La casa era grande."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "What you were going to do: iba a + infinitive",
+      "hu": "Amit tenni akartál: iba a + főnévi igenév",
+      "de": "Was du vorhattest: iba a + Infinitiv"
+     },
+     "cat": 0,
+     "example": "Iba a llamarte."
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "What is true or usual now",
+      "hu": "Ami most igaz vagy szokásos",
+      "de": "Was jetzt gilt oder üblich ist"
+     },
+     "cat": 1,
+     "example": "Hoy en día vivo en Cali."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "As a child I used to play in the street.",
+      "hu": "Gyerekként az utcán játszottam. (régen, szokás)",
+      "de": "Als Kind habe ich auf der Straße gespielt. (früher, Gewohnheit)"
+     },
+     "sentence": "De niño ___ en la calle.",
+     "options": [
+      "jugaba",
+      "juego",
+      "jugaban",
+      "jugar"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "de niño is a habit.",
+      "hu": "A de niño szokás.",
+      "de": "de niño ist eine Gewohnheit."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is the infinitive.",
+       "hu": "Ez a főnévi igenév.",
+       "de": "Das ist der Infinitiv."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Before, we lived in Puebla.",
+      "hu": "Régen Pueblában éltünk.",
+      "de": "Früher haben wir in Puebla gewohnt."
+     },
+     "sentence": "Antes ___ en Puebla.",
+     "options": [
+      "vivíamos",
+      "vivían",
+      "vivía",
+      "vivir"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "antes is the past.",
+      "hu": "Az antes a múlt.",
+      "de": "antes ist die Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I, he or she.",
+       "hu": "Ez az én, vagy az ő alakja.",
+       "de": "Das ist ich, er oder sie."
+      },
+      {
+       "en": "That is the infinitive.",
+       "hu": "Ez a főnévi igenév.",
+       "de": "Das ist der Infinitiv."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Now I live in Cali.",
+      "hu": "Most Caliban lakom.",
+      "de": "Jetzt wohne ich in Cali."
+     },
+     "sentence": "Ahora ___ en Cali.",
+     "options": [
+      "vivo",
+      "vivía",
+      "vive",
+      "vivimos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ahora is now.",
+      "hu": "Az ahora: most.",
+      "de": "ahora heißt: jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "While I was cooking, he was reading.",
+      "hu": "Amíg én főztem, ő olvasott.",
+      "de": "Während ich gekocht habe, hat er gelesen."
+     },
+     "sentence": "Mientras yo cocinaba, él ___.",
+     "options": [
+      "leía",
+      "lee",
+      "leen",
+      "leíamos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "two things at once in the past.",
+      "hu": "Két dolog egyszerre a múltban.",
+      "de": "Zwei Dinge gleichzeitig in der Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Back then Ana was ten years old.",
+      "hu": "Akkoriban Ana tíz éves volt.",
+      "de": "Damals war Ana zehn Jahre alt."
+     },
+     "sentence": "Entonces Ana ___ diez años.",
+     "options": [
+      "tenía",
+      "tiene",
+      "tenían",
+      "tenías"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "entonces is a past scene.",
+      "hu": "Az entonces múltbeli háttér.",
+      "de": "entonces ist eine Szene in der Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "Ana is one person: tenía.",
+       "hu": "Ana egy személy: tenía.",
+       "de": "Ana ist eine Person: tenía."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "It was three in the afternoon.",
+      "hu": "Délután három óra volt.",
+      "de": "Es war drei Uhr nachmittags."
+     },
+     "sentence": "___ las tres de la tarde.",
+     "options": [
+      "Eran",
+      "son",
+      "era",
+      "éramos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "the time in the past.",
+      "hu": "Az idő a múltban.",
+      "de": "Die Uhrzeit in der Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "Las tres is plural: eran.",
+       "hu": "A las tres többes szám: eran.",
+       "de": "Las tres ist Plural: eran."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Every summer we used to go to the beach.",
+      "hu": "Minden nyáron a strandra jártunk. (régen, szokás)",
+      "de": "Jeden Sommer sind wir an den Strand gefahren. (früher, Gewohnheit)"
+     },
+     "sentence": "Todos los veranos ___ a la playa.",
+     "options": [
+      "íbamos",
+      "iremos",
+      "vamos",
+      "iban"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "used to is a habit.",
+      "hu": "Múltbeli szokás (minden nyáron).",
+      "de": "Eine Gewohnheit in der Vergangenheit (jeden Sommer)."
+     },
+     "wrong": [
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      },
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "I was going to call Ana.",
+      "hu": "Fel akartam hívni Anát.",
+      "de": "Ich wollte Ana gerade anrufen."
+     },
+     "sentence": "___ a llamar a Ana.",
+     "options": [
+      "Iba",
+      "voy",
+      "iban",
+      "ibas"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "iba a + infinitive is a plan in the past.",
+      "hu": "Az iba a + főnévi igenév múltbeli terv.",
+      "de": "iba a + Infinitiv ist ein Plan in der Vergangenheit."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "My former boss was very strict.",
+      "hu": "A volt főnököm nagyon szigorú volt.",
+      "de": "Mein früherer Chef war sehr streng."
+     },
+     "sentence": "Mi antiguo jefe ___ muy estricto.",
+     "options": [
+      "era",
+      "es",
+      "eran",
+      "éramos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "antiguo is the past.",
+      "hu": "Az antiguo a múltra utal.",
+      "de": "antiguo weist auf die Vergangenheit hin."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "Jefe is one person: era.",
+       "hu": "A jefe egy személy: era.",
+       "de": "Jefe ist eine Person: era."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "On Sundays they used to eat with their grandmother.",
+      "hu": "Vasárnaponként a nagymamájukkal ettek. (régen, szokás)",
+      "de": "Sonntags haben sie mit ihrer Großmutter gegessen. (früher, Gewohnheit)"
+     },
+     "sentence": "Los domingos ___ con su abuela.",
+     "options": [
+      "comían",
+      "comen",
+      "comía",
+      "comíamos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "used to is a habit.",
+      "hu": "Múltbeli szokás (minden nyáron).",
+      "de": "Eine Gewohnheit in der Vergangenheit (jeden Sommer)."
+     },
+     "wrong": [
+      {
+       "en": "That is the present.",
+       "hu": "Ez a jelen idő.",
+       "de": "Das ist das Präsens."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Nowadays I speak a little French.",
+      "hu": "Manapság beszélek egy kicsit franciául.",
+      "de": "Heutzutage spreche ich ein bisschen Französisch."
+     },
+     "sentence": "Hoy en día ___ un poco de francés.",
+     "options": [
+      "hablo",
+      "hablaba",
+      "hablas",
+      "hablan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "hoy en día is now.",
+      "hu": "A hoy en día: most.",
+      "de": "hoy en día heißt: jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "We normally leave at seven.",
+      "hu": "Általában hétkor indulunk.",
+      "de": "Normalerweise gehen wir um sieben los."
+     },
+     "sentence": "Normalmente ___ a las siete.",
+     "options": [
+      "salimos",
+      "salíamos",
+      "salen",
+      "salgo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "normalmente is the present.",
+      "hu": "A normalmente a jelen.",
+      "de": "normalmente ist die Gegenwart."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "He is at home right now.",
+      "hu": "Éppen otthon van.",
+      "de": "Gerade ist er zu Hause."
+     },
+     "sentence": "En este momento ___ en casa.",
+     "options": [
+      "está",
+      "estaba",
+      "están",
+      "estoy"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "right now is the present.",
+      "hu": "Az éppen most a jelen.",
+      "de": "Gerade jetzt ist die Gegenwart."
+     },
+     "wrong": [
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt idő.",
+       "de": "Das ist die Vergangenheit."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Hablaba español en el trabajo.",
+     "target": "Hablaba",
+     "tr": {
+      "en": "I used to speak Spanish at work.",
+      "hu": "A munkahelyemen spanyolul beszéltem.",
+      "de": "Ich sprach bei der Arbeit Spanisch."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       }
+      },
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       },
+       "wrong": {
+        "en": "If it were tú, it would say 'Hablabas español en el trabajo', meaning YOU used to speak Spanish, not me.",
+        "hu": "Ha tú lenne, ez állna ott: „Hablabas español en el trabajo”, vagyis TE beszéltél spanyolul, nem én.",
+        "de": "Wäre es tú, hieße es 'Hablabas español en el trabajo', also sprachst DU früher Spanisch, nicht ich."
+       }
+      },
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       },
+       "wrong": {
+        "en": "If it were nosotros, it would say 'Hablábamos español en el trabajo', meaning WE used to speak, not just me.",
+        "hu": "Ha nosotros lenne, ez állna ott: „Hablábamos español en el trabajo”, vagyis MI beszéltünk spanyolul, nem csak én.",
+        "de": "Wäre es nosotros, hieße es 'Hablábamos español en el trabajo', also sprachen WIR früher Spanisch, nicht nur ich."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Comías fruta cada mañana.",
+     "target": "Comías",
+     "tr": {
+      "en": "You used to eat fruit every morning.",
+      "hu": "Minden reggel gyümölcsöt ettél.",
+      "de": "Du hast jeden Morgen Obst gegessen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       },
+       "wrong": {
+        "en": "If it were yo, it would say 'Comía fruta cada mañana', meaning I used to eat fruit, not you.",
+        "hu": "Ha yo lenne, ez állna ott: „Comía fruta cada mañana”, vagyis én ettem gyümölcsöt, nem te.",
+        "de": "Wäre es yo, hieße es 'Comía fruta cada mañana', also aß ICH Obst, nicht du."
+       }
+      },
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       },
+       "wrong": {
+        "en": "If it were ellos, it would say 'Comían fruta cada mañana', meaning THEY used to eat fruit, not you.",
+        "hu": "Ha ellos lenne, ez állna ott: „Comían fruta cada mañana”, vagyis ŐK ettek gyümölcsöt, nem te.",
+        "de": "Wäre es ellos, hieße es 'Comían fruta cada mañana', also aßen SIE Obst, nicht du."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Vivía en Puebla.",
+     "target": "Vivía",
+     "tr": {
+      "en": "He/She used to live in Puebla.",
+      "hu": "Ő Pueblában élt.",
+      "de": "Er/sie lebte in Puebla."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       },
+       "wrong": {
+        "en": "If it were tú, it would say 'Vivías en Puebla', meaning YOU used to live in Puebla, not him/her.",
+        "hu": "Ha tú lenne, ez állna ott: „Vivías en Puebla”, vagyis TE éltél Pueblában, nem ő.",
+        "de": "Wäre es tú, hieße es 'Vivías en Puebla', also wohntest DU früher in Puebla, nicht er/sie."
+       }
+      },
+      {
+       "text": {
+        "en": "third person singular: he, she or formal you",
+        "hu": "harmadik személy, egyes szám: ő vagy önöző forma",
+        "de": "dritte Person Singular: er, sie oder höfliches Sie"
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       },
+       "wrong": {
+        "en": "If it were ellos or ustedes, it would say 'Vivían en Puebla' in the plural.",
+        "hu": "Ha ellos vagy ustedes lenne, ez állna ott: „Vivían en Puebla”, többes számban.",
+        "de": "Wäre es ellos oder ustedes, hieße es im Plural 'Vivían en Puebla'."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-3",
+     "sentence": "Hablábamos todos los días.",
+     "target": "Hablábamos",
+     "tr": {
+      "en": "We used to talk every day.",
+      "hu": "Minden nap beszélgettünk.",
+      "de": "Wir sprachen jeden Tag miteinander."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       },
+       "wrong": {
+        "en": "If it were yo, it would say 'Hablaba todos los días', meaning I used to talk every day, not us.",
+        "hu": "Ha yo lenne, ez állna ott: „Hablaba todos los días”, vagyis én beszéltem minden nap, nem mi.",
+        "de": "Wäre es yo, hieße es 'Hablaba todos los días', also sprach ICH jeden Tag, nicht wir."
+       }
+      },
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       },
+       "wrong": {
+        "en": "If it were ellos, it would say 'Hablaban todos los días', meaning THEY used to talk every day, not us.",
+        "hu": "Ha ellos lenne, ez állna ott: „Hablaban todos los días”, vagyis ŐK beszéltek minden nap, nem mi.",
+        "de": "Wäre es ellos, hieße es 'Hablaban todos los días', also sprachen SIE jeden Tag, nicht wir."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "Iban al mar cada verano.",
+     "target": "Iban",
+     "tr": {
+      "en": "They used to go to the sea every summer.",
+      "hu": "Minden nyáron a tengerhez jártak.",
+      "de": "Sie fuhren jeden Sommer ans Meer."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       },
+       "wrong": {
+        "en": "If it were nosotros, it would say 'Íbamos al mar cada verano', meaning WE used to go to the sea, not them.",
+        "hu": "Ha nosotros lenne, ez állna ott: „Íbamos al mar cada verano”, vagyis MI jártunk a tengerhez, nem ők.",
+        "de": "Wäre es nosotros, hieße es 'Íbamos al mar cada verano', also fuhren WIR ans Meer, nicht sie."
+       }
+      },
+      {
+       "text": {
+        "en": "second person singular, informal",
+        "hu": "második személy, egyes szám, tegeződő forma",
+        "de": "zweite Person Singular, vertraulich"
+       },
+       "wrong": {
+        "en": "If it were tú, it would say 'Ibas al mar cada verano', meaning YOU used to go to the sea, not them.",
+        "hu": "Ha tú lenne, ez állna ott: „Ibas al mar cada verano”, vagyis TE jártál a tengerhez, nem ők.",
+        "de": "Wäre es tú, hieße es 'Ibas al mar cada verano', also fuhrst DU ans Meer, nicht sie."
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-5",
+     "sentence": "Veíamos la tele todas las tardes.",
+     "target": "Veíamos",
+     "tr": {
+      "en": "We used to watch TV every afternoon.",
+      "hu": "Minden délután tévét néztünk.",
+      "de": "Wir haben jeden Nachmittag ferngesehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "first person plural",
+        "hu": "első személy, többes szám",
+        "de": "erste Person Plural"
+       }
+      },
+      {
+       "text": {
+        "en": "first person singular",
+        "hu": "első személy, egyes szám",
+        "de": "erste Person Singular"
+       },
+       "wrong": {
+        "en": "If it were yo, it would say 'Veía la tele todas las tardes', meaning I used to watch TV, not us.",
+        "hu": "Ha yo lenne, ez állna ott: „Veía la tele todas las tardes”, vagyis én néztem tévét, nem mi.",
+        "de": "Wäre es yo, hieße es 'Veía la tele todas las tardes', also sah ICH fern, nicht wir."
+       }
+      },
+      {
+       "text": {
+        "en": "third person plural: they or you all",
+        "hu": "harmadik személy, többes szám: ők vagy ti",
+        "de": "dritte Person Plural: sie oder ihr alle"
+       },
+       "wrong": {
+        "en": "If it were ellos, it would say 'Veían la tele todas las tardes', meaning THEY used to watch TV, not us.",
+        "hu": "Ha ellos lenne, ez állna ott: „Veían la tele todas las tardes”, vagyis ŐK néztek tévét, nem mi.",
+        "de": "Wäre es ellos, hieße es 'Veían la tele todas las tardes', also sahen SIE fern, nicht wir."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "As a child I played",
+      "hu": "Gyerekként játszottam.",
+      "de": "Als Kind habe ich gespielt."
+     },
+     "accept": [
+      [
+       "de",
+       "niño",
+       "jugaba"
+      ],
+      [
+       "jugaba",
+       "de",
+       "niño"
+      ]
+     ],
+     "extra": [
+      "juego",
+      "jugaban",
+      "jugábamos"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "We used to live there",
+      "hu": "Régen ott laktunk.",
+      "de": "Früher haben wir dort gewohnt."
+     },
+     "accept": [
+      [
+       "antes",
+       "vivíamos",
+       "allí"
+      ],
+      [
+       "vivíamos",
+       "allí",
+       "antes"
+      ],
+      [
+       "vivíamos",
+       "antes",
+       "allí"
+      ],
+      [
+       "allí",
+       "vivíamos",
+       "antes"
+      ],
+      [
+       "allí",
+       "antes",
+       "vivíamos"
+      ],
+      [
+       "antes",
+       "allí",
+       "vivíamos"
+      ]
+     ],
+     "extra": [
+      "vivimos",
+      "vivían",
+      "vivo"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "I used to eat fruit",
+      "hu": "Régen gyümölcsöt ettem.",
+      "de": "Früher habe ich Obst gegessen."
+     },
+     "accept": [
+      [
+       "antes",
+       "comía",
+       "fruta"
+      ],
+      [
+       "comía",
+       "fruta",
+       "antes"
+      ],
+      [
+       "comía",
+       "antes",
+       "fruta"
+      ]
+     ],
+     "extra": [
+      "como",
+      "comían",
+      "comías"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "They were happy",
+      "hu": "Boldogok voltak.",
+      "de": "Sie waren glücklich."
+     },
+     "accept": [
+      [
+       "eran",
+       "felices"
+      ]
+     ],
+     "extra": [
+      "era",
+      "son",
+      "éramos"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "It was three o'clock",
+      "hu": "Három óra volt.",
+      "de": "Es war drei Uhr."
+     },
+     "accept": [
+      [
+       "eran",
+       "las",
+       "tres"
+      ]
+     ],
+     "extra": [
+      "era",
+      "son",
+      "fueron"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "She was ten years old",
+      "hu": "Akkoriban tíz éves volt.",
+      "de": "Damals war sie zehn Jahre alt."
+     },
+     "accept": [
+      [
+       "tenía",
+       "diez",
+       "años"
+      ]
+     ],
+     "extra": [
+      "tiene",
+      "tenían",
+      "tuvo"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "I was going to call Ana",
+      "hu": "Fel akartam hívni Anát.",
+      "de": "Ich wollte Ana anrufen."
+     },
+     "accept": [
+      [
+       "iba",
+       "a",
+       "llamar",
+       "a",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "voy",
+      "iban",
+      "ibas"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "While we ate, he read",
+      "hu": "Amíg ettünk, ő olvasott.",
+      "de": "Während wir aßen, las er."
+     },
+     "accept": [
+      [
+       "mientras",
+       "comíamos",
+       "él",
+       "leía"
+      ],
+      [
+       "él",
+       "leía",
+       "mientras",
+       "comíamos"
+      ]
+     ],
+     "extra": [
+      "comemos",
+      "leen",
+      "leo"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Now I work here",
+      "hu": "Most itt dolgozom.",
+      "de": "Jetzt arbeite ich hier."
+     },
+     "accept": [
+      [
+       "ahora",
+       "trabajo",
+       "aquí"
+      ],
+      [
+       "trabajo",
+       "aquí",
+       "ahora"
+      ],
+      [
+       "aquí",
+       "trabajo",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "aquí",
+       "trabajo"
+      ],
+      [
+       "trabajo",
+       "ahora",
+       "aquí"
+      ],
+      [
+       "aquí",
+       "ahora",
+       "trabajo"
+      ]
+     ],
+     "extra": [
+      "trabajaba",
+      "trabajan",
+      "trabajas"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Nowadays we read little",
+      "hu": "Manapság keveset olvasunk.",
+      "de": "Heutzutage lesen wir wenig."
+     },
+     "accept": [
+      [
+       "hoy",
+       "en",
+       "día",
+       "leemos",
+       "poco"
+      ],
+      [
+       "leemos",
+       "poco",
+       "hoy",
+       "en",
+       "día"
+      ]
+     ],
+     "extra": [
+      "leíamos",
+      "leen",
+      "leo"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "As a child he lived in Puebla",
+      "hu": "Gyerekként Pueblában élt.",
+      "de": "Als Kind hat er in Puebla gelebt."
+     },
+     "accept": [
+      [
+       "de",
+       "niño",
+       "vivía",
+       "en",
+       "Puebla"
+      ],
+      [
+       "vivía",
+       "en",
+       "Puebla",
+       "de",
+       "niño"
+      ]
+     ],
+     "extra": [
+      "vive",
+      "vivían",
+      "vivo"
+     ]
+    },
+    {
+     "id": "order-11",
+     "tr": {
+      "en": "My boss was strict",
+      "hu": "A főnököm szigorú volt.",
+      "de": "Mein Chef war streng."
+     },
+     "accept": [
+      [
+       "mi",
+       "jefe",
+       "era",
+       "estricto"
+      ]
+     ],
+     "extra": [
+      "es",
+      "eran",
+      "éramos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I used to work at a bank.",
+      "hu": "Régen egy bankban dolgoztam.",
+      "de": "Früher habe ich bei einer Bank gearbeitet."
+     },
+     "model": "Antes *trabajaba* en un banco.",
+     "accept": [
+      "Antes trabajaba en un banco.",
+      "antes trabajaba en un banco",
+      "antes yo trabajaba en un banco",
+      "trabajaba en un banco antes",
+      "yo trabajaba en un banco antes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "antes is the past.",
+      "hu": "Az antes a múlt.",
+      "de": "antes ist die Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "As a child I only spoke English.",
+      "hu": "Gyerekként csak angolul beszéltem.",
+      "de": "Als Kind habe ich nur Englisch gesprochen."
+     },
+     "model": "De niño *hablaba* solo inglés.",
+     "accept": [
+      "De niño hablaba solo inglés.",
+      "de niño hablaba solo inglés",
+      "de niño hablaba solamente inglés",
+      "de niño yo hablaba solo inglés",
+      "de niño yo hablaba solamente inglés",
+      "hablaba solo inglés de niño",
+      "hablaba solamente inglés de niño",
+      "yo hablaba solo inglés de niño",
+      "yo hablaba solamente inglés de niño",
+      "de niña hablaba solo inglés",
+      "de niña hablaba solamente inglés",
+      "de niña yo hablaba solo inglés",
+      "de niña yo hablaba solamente inglés",
+      "hablaba solo inglés de niña",
+      "hablaba solamente inglés de niña",
+      "yo hablaba solo inglés de niña",
+      "yo hablaba solamente inglés de niña",
+      "de niño solo hablaba inglés",
+      "de niño solamente hablaba inglés",
+      "de niño yo solo hablaba inglés",
+      "de niño yo solamente hablaba inglés",
+      "solo hablaba inglés de niño",
+      "solamente hablaba inglés de niño",
+      "yo solo hablaba inglés de niño",
+      "yo solamente hablaba inglés de niño",
+      "de niña solo hablaba inglés",
+      "de niña solamente hablaba inglés",
+      "de niña yo solo hablaba inglés",
+      "de niña yo solamente hablaba inglés",
+      "solo hablaba inglés de niña",
+      "solamente hablaba inglés de niña",
+      "yo solo hablaba inglés de niña",
+      "yo solamente hablaba inglés de niña"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "de niño sets a past scene.",
+      "hu": "A de niño múltbeli hátteret ad.",
+      "de": "de niño setzt eine Szene in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We used to live in Cali.",
+      "hu": "Régen Caliban laktunk.",
+      "de": "Früher haben wir in Cali gewohnt."
+     },
+     "model": "Antes *vivíamos* en Cali.",
+     "accept": [
+      "Antes vivíamos en Cali.",
+      "antes vivíamos en Cali",
+      "antes nosotros/nosotras vivíamos en Cali",
+      "vivíamos en Cali antes",
+      "nosotros/nosotras vivíamos en Cali antes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "antes is the past.",
+      "hu": "Az antes a múlt.",
+      "de": "antes ist die Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "When I was a child, I lived in Puebla.",
+      "hu": "Amikor gyerek voltam, Pueblában éltem.",
+      "de": "Als ich ein Kind war, habe ich in Puebla gelebt."
+     },
+     "model": "Cuando era niño, *vivía* en Puebla.",
+     "accept": [
+      "Cuando era niño, vivía en Puebla.",
+      "cuando era niño vivía en Puebla",
+      "cuando era niño yo vivía en Puebla",
+      "cuando era niña vivía en Puebla",
+      "cuando era niña yo vivía en Puebla",
+      "vivía en Puebla cuando era niño",
+      "vivía en Puebla cuando era niña",
+      "yo vivía en Puebla cuando era niño",
+      "yo vivía en Puebla cuando era niña"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "cuando era niño is a past time with no end.",
+      "hu": "A cuando era niño múltbeli idő, aminek nem látszik a vége.",
+      "de": "cuando era niño ist eine Zeit in der Vergangenheit, deren Ende nicht im Blick ist."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "While I was cooking, he was reading.",
+      "hu": "Amíg én főztem, ő olvasott.",
+      "de": "Während ich gekocht habe, hat er gelesen."
+     },
+     "model": "Mientras yo cocinaba, él *leía*.",
+     "accept": [
+      "Mientras yo cocinaba, él leía.",
+      "mientras cocinaba él leía",
+      "mientras cocinaba él estaba leyendo",
+      "mientras estaba cocinando él leía",
+      "mientras estaba cocinando él estaba leyendo",
+      "mientras yo cocinaba él leía",
+      "mientras yo cocinaba él estaba leyendo",
+      "mientras yo estaba cocinando él leía",
+      "mientras yo estaba cocinando él estaba leyendo",
+      "él leía mientras cocinaba",
+      "él leía mientras estaba cocinando",
+      "él leía mientras yo cocinaba",
+      "él leía mientras yo estaba cocinando",
+      "él estaba leyendo mientras cocinaba",
+      "él estaba leyendo mientras estaba cocinando",
+      "él estaba leyendo mientras yo cocinaba",
+      "él estaba leyendo mientras yo estaba cocinando"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "mientras shows two things going on.",
+      "hu": "A mientras két dolgot mutat, ami egyszerre zajlik.",
+      "de": "mientras zeigt zwei Dinge, die gleichzeitig laufen."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It was three in the afternoon.",
+      "hu": "Délután három óra volt.",
+      "de": "Es war drei Uhr nachmittags."
+     },
+     "model": "*Eran* las tres de la tarde.",
+     "accept": [
+      "Eran las tres de la tarde.",
+      "eran las tres de la tarde",
+      "eran las 3 de la tarde"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "the time in the past.",
+      "hu": "Az idő a múltban.",
+      "de": "Die Uhrzeit in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She was ten years old.",
+      "hu": "Tíz éves volt.",
+      "de": "Sie war zehn Jahre alt."
+     },
+     "model": "*Tenía* diez años.",
+     "accept": [
+      "Tenía diez años.",
+      "tenía diez años",
+      "tenía 10 años",
+      "ella tenía diez años",
+      "ella tenía 10 años"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "age in the past.",
+      "hu": "Életkor a múltban.",
+      "de": "Alter in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Before, they were happy.",
+      "hu": "Régen boldogok voltak.",
+      "de": "Früher waren sie glücklich."
+     },
+     "model": "Antes *eran* felices.",
+     "accept": [
+      "Antes eran felices.",
+      "antes eran felices",
+      "antes estaban felices",
+      "antes ellos/ellas eran felices",
+      "antes ellos/ellas estaban felices",
+      "eran felices antes",
+      "estaban felices antes",
+      "ellos/ellas eran felices antes",
+      "ellos/ellas estaban felices antes"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "antes is the past.",
+      "hu": "Az antes a múlt.",
+      "de": "antes ist die Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The house was big.",
+      "hu": "A ház nagy volt.",
+      "de": "Das Haus war groß."
+     },
+     "model": "La casa *era* grande.",
+     "accept": [
+      "La casa era grande.",
+      "la casa era grande"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "a description in the past.",
+      "hu": "Múltbeli leírás.",
+      "de": "Eine Beschreibung in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Now I work at a school.",
+      "hu": "Most egy iskolában dolgozom.",
+      "de": "Jetzt arbeite ich an einer Schule."
+     },
+     "model": "Ahora *trabajo* en una escuela.",
+     "accept": [
+      "Ahora trabajo en una escuela.",
+      "ahora trabajo en una escuela",
+      "ahora trabajo en una colegio",
+      "ahora estoy trabajando en una escuela",
+      "ahora estoy trabajando en una colegio",
+      "ahora yo trabajo en una escuela",
+      "ahora yo trabajo en una colegio",
+      "ahora yo estoy trabajando en una escuela",
+      "ahora yo estoy trabajando en una colegio",
+      "trabajo en una escuela ahora",
+      "trabajo en una colegio ahora",
+      "estoy trabajando en una escuela ahora",
+      "estoy trabajando en una colegio ahora",
+      "yo trabajo en una escuela ahora",
+      "yo trabajo en una colegio ahora",
+      "yo estoy trabajando en una escuela ahora",
+      "yo estoy trabajando en una colegio ahora"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ahora is the present moment.",
+      "hu": "Az ahora a jelen pillanat.",
+      "de": "ahora ist der Moment jetzt."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Nowadays we read very little.",
+      "hu": "Manapság nagyon keveset olvasunk.",
+      "de": "Heutzutage lesen wir sehr wenig."
+     },
+     "model": "Hoy en día *leemos* muy poco.",
+     "accept": [
+      "Hoy en día leemos muy poco.",
+      "hoy en día leemos muy poco",
+      "hoy en día leemos poco",
+      "hoy en día nosotros/nosotras leemos muy poco",
+      "hoy en día nosotros/nosotras leemos poco",
+      "leemos muy poco hoy en día",
+      "leemos poco hoy en día",
+      "nosotros/nosotras leemos muy poco hoy en día",
+      "nosotros/nosotras leemos poco hoy en día",
+      "actualmente leemos muy poco",
+      "actualmente leemos poco",
+      "actualmente nosotros/nosotras leemos muy poco",
+      "actualmente nosotros/nosotras leemos poco",
+      "leemos muy poco actualmente",
+      "leemos poco actualmente",
+      "nosotros/nosotras leemos muy poco actualmente",
+      "nosotros/nosotras leemos poco actualmente"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "hoy en día means now.",
+      "hu": "A hoy en día azt jelenti: most.",
+      "de": "hoy en día heißt: jetzt."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I normally leave at seven.",
+      "hu": "Általában hétkor indulok.",
+      "de": "Normalerweise gehe ich um sieben los."
+     },
+     "model": "Normalmente *salgo* a las siete.",
+     "accept": [
+      "Normalmente salgo a las siete.",
+      "normalmente salgo a las siete",
+      "normalmente salgo a las 7",
+      "normalmente yo salgo a las siete",
+      "normalmente yo salgo a las 7",
+      "salgo a las siete normalmente",
+      "salgo a las 7 normalmente",
+      "yo salgo a las siete normalmente",
+      "yo salgo a las 7 normalmente",
+      "generalmente salgo a las siete",
+      "generalmente salgo a las 7",
+      "generalmente yo salgo a las siete",
+      "generalmente yo salgo a las 7",
+      "salgo a las siete generalmente",
+      "salgo a las 7 generalmente",
+      "yo salgo a las siete generalmente",
+      "yo salgo a las 7 generalmente"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "normalmente is a usual thing now.",
+      "hu": "A normalmente valami mostani, szokásos dolgot jelent.",
+      "de": "normalmente meint etwas, das jetzt üblich ist."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "On Mondays he works at home.",
+      "hu": "Hétfőnként otthon dolgozik.",
+      "de": "Montags arbeitet er zu Hause."
+     },
+     "model": "Los lunes *trabaja* en casa.",
+     "accept": [
+      "Los lunes trabaja en casa.",
+      "los lunes trabaja en casa",
+      "los lunes él trabaja en casa",
+      "trabaja en casa los lunes",
+      "él trabaja en casa los lunes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "los lunes is a routine now.",
+      "hu": "A los lunes mostani rutin.",
+      "de": "los lunes ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "Antes *comíamos* juntos.",
+     "model": {
+      "en": "Before, we used to eat together.",
+      "hu": "Régen együtt ettünk.",
+      "de": "Früher haben wir zusammen gegessen."
+     },
+     "accept": {
+      "en": [
+       "Before, we used to eat together.",
+       "before we ate together",
+       "before we used to eat together",
+       "we ate together before",
+       "we used to eat together before"
+      ],
+      "hu": [
+       "Régen együtt ettünk",
+       "Régen együtt szoktunk enni",
+       "Együtt ettünk régen"
+      ],
+      "de": [
+       "Früher haben wir zusammen gegessen",
+       "Früher aßen wir zusammen",
+       "Wir haben früher zusammen gegessen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "antes is the past.",
+      "hu": "Az antes a múlt.",
+      "de": "antes ist die Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Hoy en día *vivo* en Cali.",
+     "model": {
+      "en": "Nowadays I live in Cali.",
+      "hu": "Manapság Caliban lakom.",
+      "de": "Heutzutage wohne ich in Cali."
+     },
+     "accept": {
+      "en": [
+       "Nowadays I live in Cali.",
+       "nowadays I live in Cali",
+       "I live in Cali nowadays",
+       "these days I live in Cali",
+       "I live in Cali these days"
+      ],
+      "hu": [
+       "Manapság Caliban lakom",
+       "Manapság Caliban élek",
+       "Most Caliban lakom"
+      ],
+      "de": [
+       "Heutzutage wohne ich in Cali",
+       "Heutzutage lebe ich in Cali",
+       "Ich wohne heutzutage in Cali"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "hoy en día means now.",
+      "hu": "A hoy en día azt jelenti: most.",
+      "de": "hoy en día heißt: jetzt."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "De niña *tenía* un gato.",
+     "model": {
+      "en": "As a child I had a cat.",
+      "hu": "Gyerekként volt egy macskám.",
+      "de": "Als Kind hatte ich eine Katze."
+     },
+     "accept": {
+      "en": [
+       "As a child I had a cat.",
+       "as a child I had a cat",
+       "as a child I used to have a cat",
+       "I had a cat as a child",
+       "I used to have a cat as a child",
+       "as a girl I had a cat",
+       "as a girl I used to have a cat",
+       "I had a cat as a girl",
+       "I used to have a cat as a girl"
+      ],
+      "hu": [
+       "Gyerekként volt egy macskám",
+       "Gyerekkoromban volt egy macskám",
+       "Kislányként volt egy macskám"
+      ],
+      "de": [
+       "Als Kind hatte ich eine Katze",
+       "Als Mädchen hatte ich eine Katze",
+       "Ich hatte als Kind eine Katze"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "de niña sets a past scene.",
+      "hu": "A de niña múltbeli hátteret ad.",
+      "de": "de niña setzt eine Szene in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Mi jefe *era* muy estricto.",
+     "model": {
+      "en": "My boss was very strict.",
+      "hu": "A főnököm nagyon szigorú volt.",
+      "de": "Mein Chef war sehr streng."
+     },
+     "accept": {
+      "en": [
+       "My boss was very strict.",
+       "my boss was very strict"
+      ],
+      "hu": [
+       "A főnököm nagyon szigorú volt",
+       "Nagyon szigorú volt a főnököm"
+      ],
+      "de": [
+       "Mein Chef war sehr streng",
+       "Mein Chef war echt streng"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "a description in the past.",
+      "hu": "Múltbeli leírás.",
+      "de": "Eine Beschreibung in der Vergangenheit."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Normalmente *salimos* a las siete.",
+     "model": {
+      "en": "We normally leave at seven.",
+      "hu": "Általában hétkor indulunk.",
+      "de": "Normalerweise gehen wir um sieben los."
+     },
+     "accept": {
+      "en": [
+       "We normally leave at seven.",
+       "normally we leave at seven",
+       "normally we leave at 7",
+       "we leave at seven normally",
+       "we leave at 7 normally",
+       "usually we leave at seven",
+       "usually we leave at 7",
+       "we leave at seven usually",
+       "we leave at 7 usually"
+      ],
+      "hu": [
+       "Általában hétkor indulunk",
+       "Általában hétkor elindulunk",
+       "Általában hétkor megyünk el"
+      ],
+      "de": [
+       "Normalerweise gehen wir um sieben los",
+       "Normalerweise fahren wir um sieben los",
+       "Wir gehen normalerweise um sieben los"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "normalmente is a usual thing now.",
+      "hu": "A normalmente valami mostani, szokásos dolgot jelent.",
+      "de": "normalmente meint etwas, das jetzt üblich ist."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Trabajo en un banco.",
+     "tr": {
+      "en": "I work at a bank.",
+      "hu": "Egy bankban dolgozom.",
+      "de": "Ich arbeite bei einer Bank."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Trabajaba* en un banco.",
+     "accept": [
+      "Trabajaba en un banco.",
+      "trabajaba en un banco",
+      "yo trabajaba en un banco"
+     ],
+     "why": {
+      "en": "trabajo → trabajaba (-aba ending)",
+      "hu": "trabajo → trabajaba (-aba végződés)",
+      "de": "trabajo → trabajaba (Endung -aba)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Vivimos en Cali.",
+     "tr": {
+      "en": "We live in Cali.",
+      "hu": "Caliban lakunk.",
+      "de": "Wir wohnen in Cali."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Vivíamos* en Cali.",
+     "accept": [
+      "Vivíamos en Cali.",
+      "vivíamos en Cali",
+      "nosotros/nosotras vivíamos en Cali"
+     ],
+     "why": {
+      "en": "vivimos → vivíamos (-íamos with an accent)",
+      "hu": "vivimos → vivíamos (-íamos ékezettel)",
+      "de": "vivimos → vivíamos (-íamos mit Akzent)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Habla solo inglés.",
+     "tr": {
+      "en": "She speaks only English.",
+      "hu": "Csak angolul beszél.",
+      "de": "Sie spricht nur Englisch."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Hablaba* solo inglés.",
+     "accept": [
+      "Hablaba solo inglés.",
+      "hablaba solo inglés",
+      "hablaba solamente inglés",
+      "ella hablaba solo inglés",
+      "ella hablaba solamente inglés",
+      "él hablaba solo inglés",
+      "él hablaba solamente inglés",
+      "solo hablaba inglés",
+      "solamente hablaba inglés",
+      "ella solo hablaba inglés",
+      "ella solamente hablaba inglés",
+      "él solo hablaba inglés",
+      "él solamente hablaba inglés"
+     ],
+     "why": {
+      "en": "habla → hablaba (-aba ending)",
+      "hu": "habla → hablaba (-aba végződés)",
+      "de": "habla → hablaba (Endung -aba)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Mi jefe es estricto.",
+     "tr": {
+      "en": "My boss is strict.",
+      "hu": "A főnököm szigorú.",
+      "de": "Mein Chef ist streng."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "Mi jefe *era* estricto.",
+     "accept": [
+      "Mi jefe era estricto.",
+      "mi jefe era estricto"
+     ],
+     "why": {
+      "en": "es → era (irregular)",
+      "hu": "es → era (szabálytalan)",
+      "de": "es → era (unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Vamos a la playa.",
+     "tr": {
+      "en": "We go to the beach.",
+      "hu": "Megyünk a strandra.",
+      "de": "Wir gehen an den Strand."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Íbamos* a la playa.",
+     "accept": [
+      "Íbamos a la playa.",
+      "íbamos a la playa",
+      "nosotros/nosotras íbamos a la playa"
+     ],
+     "why": {
+      "en": "vamos → íbamos (irregular, with an accent)",
+      "hu": "vamos → íbamos (szabálytalan, ékezettel)",
+      "de": "vamos → íbamos (unregelmäßig, mit Akzent)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Ves mucha tele.",
+     "tr": {
+      "en": "You watch a lot of TV.",
+      "hu": "Sokat nézed a tévét.",
+      "de": "Du schaust viel fern."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Veías* mucha tele.",
+     "accept": [
+      "Veías mucha tele.",
+      "veías mucha tele",
+      "veías mucha televisión",
+      "tú veías mucha tele",
+      "tú veías mucha televisión"
+     ],
+     "why": {
+      "en": "ves → veías (ve- stays, -ías ending)",
+      "hu": "ves → veías (a ve- marad, -ías végződés)",
+      "de": "ves → veías (ve- bleibt, Endung -ías)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Comen con su abuela.",
+     "tr": {
+      "en": "They eat with their grandmother.",
+      "hu": "A nagymamájukkal esznek.",
+      "de": "Sie essen mit ihrer Großmutter."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Comían* con su abuela.",
+     "accept": [
+      "Comían con su abuela.",
+      "comían con su abuela",
+      "ellos/ellas comían con su abuela"
+     ],
+     "why": {
+      "en": "comen → comían (-ían ending)",
+      "hu": "comen → comían (-ían végződés)",
+      "de": "comen → comían (Endung -ían)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Son las tres.",
+     "tr": {
+      "en": "It is three o'clock.",
+      "hu": "Három óra van.",
+      "de": "Es ist drei Uhr."
+     },
+     "to": {
+      "en": "the imperfect",
+      "hu": "folyamatos múlt",
+      "de": "Imperfecto"
+     },
+     "color": "b",
+     "model": "*Eran* las tres.",
+     "accept": [
+      "Eran las tres.",
+      "eran las 3"
+     ],
+     "why": {
+      "en": "son → eran (irregular)",
+      "hu": "son → eran (szabálytalan)",
+      "de": "son → eran (unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Jugaba en la calle.",
+     "tr": {
+      "en": "I used to play in the street.",
+      "hu": "Régen az utcán játszottam.",
+      "de": "Früher habe ich auf der Straße gespielt."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Juego* en la calle.",
+     "accept": [
+      "Juego en la calle.",
+      "juego en la calle",
+      "yo juego en la calle"
+     ],
+     "why": {
+      "en": "jugaba → juego (u becomes ue)",
+      "hu": "jugaba → juego (az u ue lesz)",
+      "de": "jugaba → juego (aus u wird ue)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Leíamos mucho.",
+     "tr": {
+      "en": "We used to read a lot.",
+      "hu": "Régen sokat olvastunk.",
+      "de": "Früher haben wir viel gelesen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Leemos* mucho.",
+     "accept": [
+      "Leemos mucho.",
+      "leemos mucho",
+      "nosotros/nosotras leemos mucho"
+     ],
+     "why": {
+      "en": "leíamos → leemos (no accent)",
+      "hu": "leíamos → leemos (nincs ékezet)",
+      "de": "leíamos → leemos (kein Akzent)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Iban al mercado.",
+     "tr": {
+      "en": "They used to go to the market.",
+      "hu": "Régen a piacra jártak.",
+      "de": "Früher sind sie auf den Markt gegangen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Van* al mercado.",
+     "accept": [
+      "Van al mercado.",
+      "van al mercado",
+      "ellos/ellas van al mercado"
+     ],
+     "why": {
+      "en": "iban → van (irregular)",
+      "hu": "iban → van (szabálytalan)",
+      "de": "iban → van (unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Tenías sueño.",
+     "tr": {
+      "en": "You were sleepy.",
+      "hu": "Álmos voltál.",
+      "de": "Du warst müde."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Tienes* sueño.",
+     "accept": [
+      "Tienes sueño.",
+      "tienes sueño",
+      "tú tienes sueño"
+     ],
+     "why": {
+      "en": "tenías → tienes (e becomes ie)",
+      "hu": "tenías → tienes (az e ie lesz)",
+      "de": "tenías → tienes (aus e wird ie)"
+     }
+    }
+   ]
+  }
+ ]
+}

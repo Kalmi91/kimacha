@@ -1,0 +1,2898 @@
+{
+ "format": 2,
+ "topic": "combinacion-pronombres",
+ "title": {
+  "en": "Two pronouns together: se lo doy",
+  "hu": "Két névmás együtt: se lo doy",
+  "de": "Zwei Pronomen zusammen: se lo doy"
+ },
+ "sub": {
+  "en": "me lo da = he gives it to me",
+  "hu": "me lo da = odaadja nekem",
+  "de": "me lo da = er gibt es mir"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "me, te, nos",
+    "hu": "me, te, nos",
+    "de": "me, te, nos"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "se",
+    "hu": "se",
+    "de": "se"
+   },
+   "color": "s"
+  }
+ ],
+ "ask": {
+  "en": "Which pronoun starts the underlined pair?",
+  "hu": "Melyik névmással kezdődik az aláhúzott pár?",
+  "de": "Mit welchem Pronomen beginnt das unterstrichene Paar?"
+ },
+ "askRule": {
+  "en": "Which pronoun do you use for this?",
+  "hu": "Melyik névmást használod ehhez?",
+  "de": "Welches Pronomen nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "The order",
+    "hu": "A sorrend",
+    "de": "Die Reihenfolge"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Who gets it first, the thing second: {b me} {e lo}, {b te} {e la}, {b nos} {e los}",
+     "hu": "Először az jön, aki kapja, másodszor a dolog: {b me} {e lo}, {b te} {e la}, {b nos} {e los}",
+     "de": "Zuerst kommt, wer es bekommt, dann die Sache: {b me} {e lo}, {b te} {e la}, {b nos} {e los}"
+    },
+    {
+     "en": "le and les become {s se} before lo, la, los, las: {s se} {e lo}",
+     "hu": "A le és a les {s se}-vé változik a lo, la, los, las előtt: {s se} {e lo}",
+     "de": "le und les werden vor lo, la, los, las zu {s se}: {s se} {e lo}"
+    },
+    {
+     "en": "lo, la, los, las match the thing, never the person",
+     "hu": "A lo, la, los, las a dologhoz igazodik, sosem a személyhez",
+     "de": "lo, la, los, las richten sich nach der Sache, nie nach der Person"
+    },
+    {
+     "en": "{s se} can be him, her, them or usted: add a él, a ella, a usted if it is not clear",
+     "hu": "A {s se} jelentheti: neki (férfinak), neki (nőnek), nekik vagy usted; ha nem világos, tedd mellé: a él, a ella, a usted",
+     "de": "{s se} kann ihm, ihr, ihnen oder Ihnen sein: setze a él, a ella, a usted dazu, wenn es nicht klar ist"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Where the pair goes",
+    "hu": "Hová kerül a pár",
+    "de": "Wohin das Paar kommt"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Before the verb: {b me} {e lo} trae",
+     "hu": "Az ige előtt: {b me} {e lo} trae",
+     "de": "Vor dem Verb: {b me} {e lo} trae"
+    },
+    {
+     "en": "no goes before the pair: no {s se} {e lo} vendo",
+     "hu": "A no a pár elé kerül: no {s se} {e lo} vendo",
+     "de": "no steht vor dem Paar: no {s se} {e lo} vendo"
+    },
+    {
+     "en": "Or at the end of an infinitive or -ando, -iendo form, with an accent: comprárt{b e}{e lo}",
+     "hu": "Vagy a főnévi igenév, illetve az -ando, -iendo alak végére, ékezettel: comprárt{b e}{e lo}",
+     "de": "Oder ans Ende eines Infinitivs oder einer -ando, -iendo-Form, mit Akzent: comprárt{b e}{e lo}"
+    },
+    {
+     "en": "Never in the middle: not voy a te lo comprar",
+     "hu": "Sosem középre, így hibás: voy a te lo comprar",
+     "de": "Nie in die Mitte, so ist es falsch: voy a te lo comprar"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Who gets it",
+    "hu": "Ki kapja",
+    "de": "Wer es bekommt"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "me lo",
+     "gloss": {
+      "en": "it to me",
+      "hu": "azt nekem",
+      "de": "es mir"
+     },
+     "example": "Mi hermana {e me lo} trae hoy.",
+     "tr": {
+      "en": "My sister brings it to me today.",
+      "hu": "A nővérem ma elhozza nekem.",
+      "de": "Meine Schwester bringt es mir heute."
+     }
+    },
+    {
+     "word": "te la",
+     "gloss": {
+      "en": "it to you",
+      "hu": "azt neked",
+      "de": "es dir"
+     },
+     "example": "Yo {e te la} llevo mañana.",
+     "tr": {
+      "en": "I will take it to you tomorrow.",
+      "hu": "Holnap elviszem neked.",
+      "de": "Ich bringe es dir morgen."
+     }
+    },
+    {
+     "word": "nos lo",
+     "gloss": {
+      "en": "it to us",
+      "hu": "azt nekünk",
+      "de": "es uns"
+     },
+     "example": "Mi tío {e nos lo} da cada mes.",
+     "tr": {
+      "en": "My uncle gives it to us every month.",
+      "hu": "A nagybátyám minden hónapban odaadja nekünk.",
+      "de": "Mein Onkel gibt es uns jeden Monat."
+     }
+    },
+    {
+     "word": "te las",
+     "gloss": {
+      "en": "them to you",
+      "hu": "azokat neked",
+      "de": "sie dir"
+     },
+     "example": "¿Las llaves? {e Te las} doy hoy.",
+     "tr": {
+      "en": "The keys? I will give them to you today.",
+      "hu": "A kulcsok? Ma odaadom neked.",
+      "de": "Die Schlüssel? Ich gebe sie dir heute."
+     }
+    },
+    {
+     "word": "se lo",
+     "gloss": {
+      "en": "it to him, her, them",
+      "hu": "azt neki, nekik",
+      "de": "es ihm, ihr, ihnen"
+     },
+     "example": "{e Se lo} doy a ella.",
+     "tr": {
+      "en": "I give it to her.",
+      "hu": "Odaadom neki.",
+      "de": "Ich gebe es ihr."
+     }
+    },
+    {
+     "word": "se la",
+     "gloss": {
+      "en": "it to him, her, them",
+      "hu": "azt neki, nekik",
+      "de": "es ihm, ihr, ihnen"
+     },
+     "example": "La carta, {e se la} escribo a mis papás.",
+     "tr": {
+      "en": "The letter, I write it to my parents.",
+      "hu": "A levelet a szüleimnek írom.",
+      "de": "Den Brief schreibe ich meinen Eltern."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Where it goes",
+    "hu": "Hová kerül",
+    "de": "Wohin es kommt"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "no + pair",
+     "label": {
+      "en": "no + pair",
+      "hu": "no + páros",
+      "de": "no + Paar"
+     },
+     "gloss": {
+      "en": "not",
+      "hu": "nem",
+      "de": "nicht"
+     },
+     "example": "No {e se lo} vendo a nadie.",
+     "tr": {
+      "en": "I do not sell it to anyone.",
+      "hu": "Nem adom el senkinek.",
+      "de": "Ich verkaufe es niemandem."
+     }
+    },
+    {
+     "word": "before voy a",
+     "label": {
+      "en": "before voy a",
+      "hu": "a voy a előtt",
+      "de": "vor voy a"
+     },
+     "gloss": {
+      "en": "going to",
+      "hu": "fogok",
+      "de": "werde"
+     },
+     "example": "{e Te lo} voy a llevar mañana.",
+     "tr": {
+      "en": "I am going to take it to you tomorrow.",
+      "hu": "Holnap el fogom vinni neked.",
+      "de": "Ich bringe es dir morgen."
+     }
+    },
+    {
+     "word": "after the infinitive",
+     "label": {
+      "en": "after the infinitive",
+      "hu": "a főnévi igenév után",
+      "de": "nach dem Infinitiv"
+     },
+     "gloss": {
+      "en": "going to",
+      "hu": "fogok",
+      "de": "werde"
+     },
+     "example": "Voy a llevár{e telo} mañana.",
+     "tr": {
+      "en": "I am going to take it to you tomorrow.",
+      "hu": "Holnap el fogom vinni neked.",
+      "de": "Ich bringe es dir morgen."
+     }
+    },
+    {
+     "word": "after -iendo",
+     "gloss": {
+      "en": "right now",
+      "hu": "éppen most",
+      "de": "gerade jetzt"
+     },
+     "example": "Estoy escribiéndo{e sela} a mi jefe.",
+     "tr": {
+      "en": "I am writing it to my boss.",
+      "hu": "Éppen írom a főnökömnek.",
+      "de": "Ich schreibe es gerade meinem Chef."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b te lo doy}",
+    "gloss": {
+     "en": "to you (tú)",
+     "hu": "neked (tú)",
+     "de": "dir (tú)"
+    },
+    "example": "Te lo doy hoy.",
+    "tr": {
+     "en": "I give it to you today.",
+     "hu": "Ma odaadom neked.",
+     "de": "Ich gebe es dir heute."
+    }
+   },
+   {
+    "word": "{e se lo doy}",
+    "gloss": {
+     "en": "to him, her, usted",
+     "hu": "neki, önnek (usted)",
+     "de": "ihm, ihr, Ihnen (usted)"
+    },
+    "example": "Se lo doy a mi jefe.",
+    "tr": {
+     "en": "I give it to my boss.",
+     "hu": "Odaadom a főnökömnek.",
+     "de": "Ich gebe es meinem Chef."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b se lo doy}",
+    "gloss": {
+     "en": "one thing",
+     "hu": "egy dolog",
+     "de": "eine Sache"
+    },
+    "example": "El libro, se lo doy a mis padres.",
+    "tr": {
+     "en": "The book, I give it to my parents.",
+     "hu": "A könyvet odaadom a szüleimnek.",
+     "de": "Das Buch gebe ich meinen Eltern."
+    }
+   },
+   {
+    "word": "{e se los doy}",
+    "gloss": {
+     "en": "several things",
+     "hu": "több dolog",
+     "de": "mehrere Sachen"
+    },
+    "example": "Los libros, se los doy a mi madre.",
+    "tr": {
+     "en": "The books, I give them to my mother.",
+     "hu": "A könyveket odaadom az anyámnak.",
+     "de": "Die Bücher gebe ich meiner Mutter."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b voy a comprártelo}",
+    "gloss": {
+     "en": "at the end",
+     "hu": "a végén",
+     "de": "am Ende"
+    },
+    "example": "Voy a comprártelo hoy.",
+    "tr": {
+     "en": "I am going to buy it for you today.",
+     "hu": "Ma meg fogom venni neked.",
+     "de": "Ich kaufe es dir heute."
+    }
+   },
+   {
+    "word": "{e te lo voy a comprar}",
+    "gloss": {
+     "en": "before, same meaning",
+     "hu": "elöl, ugyanaz a jelentés",
+     "de": "davor, gleiche Bedeutung"
+    },
+    "example": "Te lo voy a comprar hoy.",
+    "tr": {
+     "en": "I am going to buy it for you today.",
+     "hu": "Ma meg fogom venni neked.",
+     "de": "Ich kaufe es dir heute."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "{b os} {e lo} doy {:es}",
+   "latam": "{s se} {e lo} doy {:la}",
+   "meaning": {
+    "en": "I give it to you all",
+    "hu": "odaadom nektek",
+    "de": "ich gebe es euch"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Blue is who gets it, purple is the thing. le and les turn into orange se.",
+    "hu": "A kék az, aki kapja, a lila a dolog. A le és a les narancssárga se-vé változik.",
+    "de": "Blau ist, wer es bekommt, lila ist die Sache. le und les werden zu orangem se."
+   },
+   "head": [
+    {
+     "en": "Who",
+     "hu": "Kinek",
+     "de": "Wem"
+    },
+    {
+     "en": "el libro",
+     "hu": "el libro",
+     "de": "el libro"
+    },
+    {
+     "en": "la carta",
+     "hu": "la carta",
+     "de": "la carta"
+    },
+    {
+     "en": "los libros",
+     "hu": "los libros",
+     "de": "los libros"
+    },
+    {
+     "en": "las llaves",
+     "hu": "las llaves",
+     "de": "las llaves"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "to me",
+       "hu": "nekem",
+       "de": "mir"
+      }
+     },
+     {
+      "form": "{b me} {e lo}"
+     },
+     {
+      "form": "{b me} {e la}"
+     },
+     {
+      "form": "{b me} {e los}"
+     },
+     {
+      "form": "{b me} {e las}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "to you (tú)",
+       "hu": "neked (tú)",
+       "de": "dir (tú)"
+      }
+     },
+     {
+      "form": "{b te} {e lo}"
+     },
+     {
+      "form": "{b te} {e la}"
+     },
+     {
+      "form": "{b te} {e los}"
+     },
+     {
+      "form": "{b te} {e las}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "to him, her, them, usted",
+       "hu": "neki, nekik, önnek",
+       "de": "ihm, ihr, ihnen, Ihnen"
+      }
+     },
+     {
+      "form": "{s se} {e lo}"
+     },
+     {
+      "form": "{s se} {e la}"
+     },
+     {
+      "form": "{s se} {e los}"
+     },
+     {
+      "form": "{s se} {e las}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "to us",
+       "hu": "nekünk",
+       "de": "uns"
+      }
+     },
+     {
+      "form": "{b nos} {e lo}"
+     },
+     {
+      "form": "{b nos} {e la}"
+     },
+     {
+      "form": "{b nos} {e los}"
+     },
+     {
+      "form": "{b nos} {e las}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "to me · el libro",
+      "hu": "nekem · el libro",
+      "de": "mir · el libro"
+     },
+     "tr": {
+      "en": "it to me · el libro",
+      "hu": "azt nekem · el libro",
+      "de": "es mir · el libro"
+     },
+     "verb": "",
+     "accept": [
+      "me lo"
+     ],
+     "form": "{b me} {e lo}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "to me · la carta",
+      "hu": "nekem · la carta",
+      "de": "mir · la carta"
+     },
+     "tr": {
+      "en": "it to me · la carta",
+      "hu": "azt nekem · la carta",
+      "de": "es mir · la carta"
+     },
+     "verb": "",
+     "accept": [
+      "me la"
+     ],
+     "form": "{b me} {e la}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "to me · los libros",
+      "hu": "nekem · los libros",
+      "de": "mir · los libros"
+     },
+     "tr": {
+      "en": "them to me · los libros",
+      "hu": "őket nekem · los libros",
+      "de": "sie mir · los libros"
+     },
+     "verb": "",
+     "accept": [
+      "me los"
+     ],
+     "form": "{b me} {e los}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "to me · las llaves",
+      "hu": "nekem · las llaves",
+      "de": "mir · las llaves"
+     },
+     "tr": {
+      "en": "them to me · las llaves",
+      "hu": "őket nekem · las llaves",
+      "de": "sie mir · las llaves"
+     },
+     "verb": "",
+     "accept": [
+      "me las"
+     ],
+     "form": "{b me} {e las}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "to you (tú) · el libro",
+      "hu": "neked (tú) · el libro",
+      "de": "dir (tú) · el libro"
+     },
+     "tr": {
+      "en": "it to you (tú) · el libro",
+      "hu": "azt neked (tú) · el libro",
+      "de": "es dir (tú) · el libro"
+     },
+     "verb": "",
+     "accept": [
+      "te lo"
+     ],
+     "form": "{b te} {e lo}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "to you (tú) · la carta",
+      "hu": "neked (tú) · la carta",
+      "de": "dir (tú) · la carta"
+     },
+     "tr": {
+      "en": "it to you (tú) · la carta",
+      "hu": "azt neked (tú) · la carta",
+      "de": "es dir (tú) · la carta"
+     },
+     "verb": "",
+     "accept": [
+      "te la"
+     ],
+     "form": "{b te} {e la}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "to you (tú) · los libros",
+      "hu": "neked (tú) · los libros",
+      "de": "dir (tú) · los libros"
+     },
+     "tr": {
+      "en": "them to you (tú) · los libros",
+      "hu": "őket neked (tú) · los libros",
+      "de": "sie dir (tú) · los libros"
+     },
+     "verb": "",
+     "accept": [
+      "te los"
+     ],
+     "form": "{b te} {e los}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "to you (tú) · las llaves",
+      "hu": "neked (tú) · las llaves",
+      "de": "dir (tú) · las llaves"
+     },
+     "tr": {
+      "en": "them to you (tú) · las llaves",
+      "hu": "őket neked (tú) · las llaves",
+      "de": "sie dir (tú) · las llaves"
+     },
+     "verb": "",
+     "accept": [
+      "te las"
+     ],
+     "form": "{b te} {e las}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "to him, her, them, usted · el libro",
+      "hu": "neki, nekik, önnek · el libro",
+      "de": "ihm, ihr, ihnen, Ihnen · el libro"
+     },
+     "tr": {
+      "en": "it to her · el libro",
+      "hu": "azt neki (nőnek) · el libro",
+      "de": "es ihr · el libro"
+     },
+     "verb": "",
+     "accept": [
+      "se lo"
+     ],
+     "form": "{s se} {e lo}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "to him, her, them, usted · la carta",
+      "hu": "neki, nekik, önnek · la carta",
+      "de": "ihm, ihr, ihnen, Ihnen · la carta"
+     },
+     "tr": {
+      "en": "it to her · la carta",
+      "hu": "azt neki (nőnek) · la carta",
+      "de": "es ihr · la carta"
+     },
+     "verb": "",
+     "accept": [
+      "se la"
+     ],
+     "form": "{s se} {e la}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "to him, her, them, usted · los libros",
+      "hu": "neki, nekik, önnek · los libros",
+      "de": "ihm, ihr, ihnen, Ihnen · los libros"
+     },
+     "tr": {
+      "en": "them to her · los libros",
+      "hu": "őket neki (nőnek) · los libros",
+      "de": "sie ihr · los libros"
+     },
+     "verb": "",
+     "accept": [
+      "se los"
+     ],
+     "form": "{s se} {e los}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "to him, her, them, usted · las llaves",
+      "hu": "neki, nekik, önnek · las llaves",
+      "de": "ihm, ihr, ihnen, Ihnen · las llaves"
+     },
+     "tr": {
+      "en": "them to her · las llaves",
+      "hu": "őket neki (nőnek) · las llaves",
+      "de": "sie ihr · las llaves"
+     },
+     "verb": "",
+     "accept": [
+      "se las"
+     ],
+     "form": "{s se} {e las}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "to us · el libro",
+      "hu": "nekünk · el libro",
+      "de": "uns · el libro"
+     },
+     "tr": {
+      "en": "it to us · el libro",
+      "hu": "azt nekünk · el libro",
+      "de": "es uns · el libro"
+     },
+     "verb": "",
+     "accept": [
+      "nos lo"
+     ],
+     "form": "{b nos} {e lo}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "to us · la carta",
+      "hu": "nekünk · la carta",
+      "de": "uns · la carta"
+     },
+     "tr": {
+      "en": "it to us · la carta",
+      "hu": "azt nekünk · la carta",
+      "de": "es uns · la carta"
+     },
+     "verb": "",
+     "accept": [
+      "nos la"
+     ],
+     "form": "{b nos} {e la}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "to us · los libros",
+      "hu": "nekünk · los libros",
+      "de": "uns · los libros"
+     },
+     "tr": {
+      "en": "them to us · los libros",
+      "hu": "őket nekünk · los libros",
+      "de": "sie uns · los libros"
+     },
+     "verb": "",
+     "accept": [
+      "nos los"
+     ],
+     "form": "{b nos} {e los}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "to us · las llaves",
+      "hu": "nekünk · las llaves",
+      "de": "uns · las llaves"
+     },
+     "tr": {
+      "en": "them to us · las llaves",
+      "hu": "őket nekünk · las llaves",
+      "de": "sie uns · las llaves"
+     },
+     "verb": "",
+     "accept": [
+      "nos las"
+     ],
+     "form": "{b nos} {e las}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "me, te, nos or se?",
+    "hu": "me, te, nos vagy se?",
+    "de": "me, te, nos oder se?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*A mí* [me lo] trae mi tío hoy.",
+     "tr": {
+      "en": "My uncle brings it to me today.",
+      "hu": "A nagybátyám ma elhozza nekem.",
+      "de": "Mein Onkel bringt es mir heute."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a mí* is me, so me lo.",
+      "hu": "Az *a mí* én vagyok, tehát me lo.",
+      "de": "*a mí* ist ich, also me lo."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "El libro, [se lo] doy *a mis padres*.",
+     "tr": {
+      "en": "The book, I give it to my parents.",
+      "hu": "A könyvet odaadom a szüleimnek.",
+      "de": "Das Buch gebe ich meinen Eltern."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a mis padres* is not me or you: se lo.",
+      "hu": "Az *a mis padres* nem én és nem te: se lo.",
+      "de": "*a mis padres* ist weder ich noch du: se lo."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*A ti* [te la] llevo mañana.",
+     "tr": {
+      "en": "I will take it to you tomorrow.",
+      "hu": "Holnap elviszem neked.",
+      "de": "Ich bringe es dir morgen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a ti* is you, so te la.",
+      "hu": "Az *a ti* te vagy, tehát te la.",
+      "de": "*a ti* ist du, also te la."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "[Se la] escribo *a mi jefe*.",
+     "tr": {
+      "en": "I write it to my boss.",
+      "hu": "Megírom a főnökömnek.",
+      "de": "Ich schreibe es meinem Chef."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a mi jefe* is him: se la.",
+      "hu": "Az *a mi jefe* ő: se la.",
+      "de": "*a mi jefe* ist er: se la."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*A nosotros* [nos las] manda mi tía.",
+     "tr": {
+      "en": "My aunt sends them to us.",
+      "hu": "A nagynéném elküldi nekünk őket.",
+      "de": "Meine Tante schickt sie uns."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a nosotros* is us, so nos las.",
+      "hu": "Az *a nosotros* mi vagyunk, tehát nos las.",
+      "de": "*a nosotros* ist wir, also nos las."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*A ella* [se las] doy hoy.",
+     "tr": {
+      "en": "I give them to her today.",
+      "hu": "Ma odaadom neki őket.",
+      "de": "Ich gebe sie ihr heute."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a ella* is her: se las.",
+      "hu": "Az *a ella* ő: se las.",
+      "de": "*a ella* ist sie: se las."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*A ti* [te los] mando hoy.",
+     "tr": {
+      "en": "I send them to you today.",
+      "hu": "Ma elküldöm neked őket.",
+      "de": "Ich schicke sie dir heute."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a ti* is you, so te los.",
+      "hu": "Az *a ti* te vagy, tehát te los.",
+      "de": "*a ti* ist du, also te los."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*A usted* [se lo] explico mañana.",
+     "tr": {
+      "en": "I will explain it to you tomorrow, sir.",
+      "hu": "Holnap elmagyarázom önnek, uram.",
+      "de": "Ich erkläre es Ihnen morgen, mein Herr."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a usted* is formal you: se lo.",
+      "hu": "Az *a usted* az udvarias \"te\": se lo.",
+      "de": "*a usted* ist das höfliche \"du\": se lo."
+     }
+    },
+    {
+     "id": "pick-8",
+     "rule": {
+      "en": "Who gets it is me, you or us",
+      "hu": "Aki kapja: én, te vagy mi",
+      "de": "Wer es bekommt: ich, du oder wir"
+     },
+     "cat": 0,
+     "example": "Me lo trae mi tío."
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "Who gets it is him, her, them or usted",
+      "hu": "Aki kapja: ő, ők vagy usted",
+      "de": "Wer es bekommt: er, sie, sie (Plural) oder usted"
+     },
+     "cat": 1,
+     "example": "Se lo doy a mi jefe."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "le or les before lo, la, los, las",
+      "hu": "le vagy les a lo, la, los, las előtt",
+      "de": "le oder les vor lo, la, los, las"
+     },
+     "cat": 1,
+     "example": "Se la escribo a Ana."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "me, te, nos before lo, la, los, las",
+      "hu": "me, te, nos a lo, la, los, las előtt",
+      "de": "me, te, nos vor lo, la, los, las"
+     },
+     "cat": 0,
+     "example": "Te los mando hoy."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "The coffee, my uncle brings it to me.",
+      "hu": "A kávét a nagybátyám nekem hozza.",
+      "de": "Den Kaffee bringt mir mein Onkel."
+     },
+     "sentence": "El café, ___ trae mi tío.",
+     "options": [
+      "me lo",
+      "lo me",
+      "me la",
+      "te lo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "me comes first, lo matches café.",
+      "hu": "A me jön elöl, a lo a café-hoz igazodik.",
+      "de": "me kommt zuerst, lo passt zu café."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first, then lo.",
+       "hu": "Először a személy jön, aztán a lo.",
+       "de": "Zuerst kommt die Person, dann lo."
+      },
+      {
+       "en": "La is feminine, but café is masculine.",
+       "hu": "A La nőnemű, de a café hímnemű.",
+       "de": "La ist weiblich, aber café ist männlich."
+      },
+      {
+       "en": "That is to you, not to me.",
+       "hu": "Ez neked szól, nem nekem.",
+       "de": "Das ist für dich, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "The letter, I write it to my parents.",
+      "hu": "A levelet a szüleimnek írom.",
+      "de": "Den Brief schreibe ich meinen Eltern."
+     },
+     "sentence": "La carta, ___ escribo a mis padres.",
+     "options": [
+      "se la",
+      "le la",
+      "se lo",
+      "te la"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "le becomes se before la.",
+      "hu": "A le se-vé változik a la előtt.",
+      "de": "le wird vor la zu se."
+     },
+     "wrong": [
+      {
+       "en": "le becomes se before lo, la, los, las.",
+       "hu": "A le se-vé változik a lo, la, los, las előtt.",
+       "de": "le wird vor lo, la, los, las zu se."
+      },
+      {
+       "en": "Lo is masculine, but carta is feminine.",
+       "hu": "A Lo hímnemű, de a carta nőnemű.",
+       "de": "Lo ist männlich, aber carta ist weiblich."
+      },
+      {
+       "en": "That is to you, not to them.",
+       "hu": "Ez neked szól, nem nekik.",
+       "de": "Das ist für dich, nicht für sie."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "The keys, my boss gives them to us.",
+      "hu": "A kulcsokat a főnököm nekünk adja.",
+      "de": "Die Schlüssel gibt uns mein Chef."
+     },
+     "sentence": "Las llaves, ___ da mi jefe.",
+     "options": [
+      "nos las",
+      "las nos",
+      "nos los",
+      "me las"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nos comes first, las matches llaves.",
+      "hu": "A nos jön elöl, a las a llaves-hez igazodik.",
+      "de": "nos kommt zuerst, las passt zu llaves."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first, then las.",
+       "hu": "Először a személy jön, aztán a las.",
+       "de": "Zuerst kommt die Person, dann las."
+      },
+      {
+       "en": "Los is masculine, but llaves is feminine.",
+       "hu": "A Los hímnemű, de a llaves nőnemű.",
+       "de": "Los ist männlich, aber llaves ist weiblich."
+      },
+      {
+       "en": "That is to me, not to us.",
+       "hu": "Ez nekem szól, nem nekünk.",
+       "de": "Das ist für mich, nicht für uns."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "The book, I give it to her.",
+      "hu": "A könyvet neki adom oda.",
+      "de": "Das Buch gebe ich ihr."
+     },
+     "sentence": "El libro, ___ doy a ella.",
+     "options": [
+      "se lo",
+      "le lo",
+      "se la",
+      "me lo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "le becomes se before lo.",
+      "hu": "A le se-vé változik a lo előtt.",
+      "de": "le wird vor lo zu se."
+     },
+     "wrong": [
+      {
+       "en": "le becomes se before lo.",
+       "hu": "A le se-vé változik a lo előtt.",
+       "de": "le wird vor lo zu se."
+      },
+      {
+       "en": "La is feminine, but libro is masculine.",
+       "hu": "A La nőnemű, de a libro hímnemű.",
+       "de": "La ist weiblich, aber libro ist männlich."
+      },
+      {
+       "en": "That is to me, not to her.",
+       "hu": "Ez nekem szól, nem neki.",
+       "de": "Das ist für mich, nicht für sie."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "The shoes, my aunt sends them to me.",
+      "hu": "A cipőket a nagynéném nekem küldi.",
+      "de": "Die Schuhe schickt mir meine Tante."
+     },
+     "sentence": "Los zapatos, ___ manda mi tía.",
+     "options": [
+      "me los",
+      "los me",
+      "me las",
+      "nos los"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "me comes first, los matches zapatos.",
+      "hu": "A me jön elöl, a los a zapatos-hoz igazodik.",
+      "de": "me kommt zuerst, los passt zu zapatos."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first, then los.",
+       "hu": "Először a személy jön, aztán a los.",
+       "de": "Zuerst kommt die Person, dann los."
+      },
+      {
+       "en": "Las is feminine, but zapatos is masculine.",
+       "hu": "A Las nőnemű, de a zapatos hímnemű.",
+       "de": "Las ist weiblich, aber zapatos ist männlich."
+      },
+      {
+       "en": "That is to us, not to me.",
+       "hu": "Ez nekünk szól, nem nekem.",
+       "de": "Das ist für uns, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "The letter, my dad reads it to us.",
+      "hu": "A levelet apám nekünk olvassa fel.",
+      "de": "Den Brief liest uns mein Vater vor."
+     },
+     "sentence": "La carta, ___ lee mi papá.",
+     "options": [
+      "nos la",
+      "la nos",
+      "nos lo",
+      "me la"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nos comes first, la matches carta.",
+      "hu": "A nos jön elöl, a la a carta-hoz igazodik.",
+      "de": "nos kommt zuerst, la passt zu carta."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first, then la.",
+       "hu": "Először a személy jön, aztán a la.",
+       "de": "Zuerst kommt die Person, dann la."
+      },
+      {
+       "en": "Lo is masculine, but carta is feminine.",
+       "hu": "A Lo hímnemű, de a carta nőnemű.",
+       "de": "Lo ist männlich, aber carta ist weiblich."
+      },
+      {
+       "en": "That is to me, not to us.",
+       "hu": "Ez nekem szól, nem nekünk.",
+       "de": "Das ist für mich, nicht für uns."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "The car, I do not sell it to my boss.",
+      "hu": "Az autót nem adom el a főnökömnek.",
+      "de": "Das Auto verkaufe ich meinem Chef nicht."
+     },
+     "sentence": "El carro, no ___ vendo a mi jefe.",
+     "options": [
+      "se lo",
+      "le lo",
+      "se la",
+      "lo se"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "le becomes se before lo.",
+      "hu": "A le se-vé változik a lo előtt.",
+      "de": "le wird vor lo zu se."
+     },
+     "wrong": [
+      {
+       "en": "le becomes se before lo.",
+       "hu": "A le se-vé változik a lo előtt.",
+       "de": "le wird vor lo zu se."
+      },
+      {
+       "en": "La is feminine, but carro is masculine.",
+       "hu": "A La nőnemű, de a carro hímnemű.",
+       "de": "La ist weiblich, aber carro ist männlich."
+      },
+      {
+       "en": "The person comes first, then lo.",
+       "hu": "Először a személy jön, aztán a lo.",
+       "de": "Zuerst kommt die Person, dann lo."
+      }
+     ],
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "The photos, she sends them to me.",
+      "hu": "A fotókat ő küldi nekem.",
+      "de": "Die Fotos schickt sie mir."
+     },
+     "sentence": "Las fotos, ___ manda ella.",
+     "options": [
+      "me las",
+      "las me",
+      "me los",
+      "te las"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "me comes first, las matches fotos.",
+      "hu": "A me jön elöl, a las a fotos-hoz igazodik.",
+      "de": "me kommt zuerst, las passt zu fotos."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first, then las.",
+       "hu": "Először a személy jön, aztán a las.",
+       "de": "Zuerst kommt die Person, dann las."
+      },
+      {
+       "en": "Los is masculine, but fotos is feminine.",
+       "hu": "A Los hímnemű, de a fotos nőnemű.",
+       "de": "Los ist männlich, aber fotos ist weiblich."
+      },
+      {
+       "en": "That is to you, not to me.",
+       "hu": "Ez neked szól, nem nekem.",
+       "de": "Das ist für dich, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "The cake, my aunt is going to bring it to me.",
+      "hu": "A süteményt a nagynéném el fogja hozni nekem.",
+      "de": "Den Kuchen wird mir meine Tante bringen."
+     },
+     "sentence": "El pastel, mi tía va a ___.",
+     "options": [
+      "traérmelo",
+      "traérlome",
+      "traer me lo",
+      "traérselo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "At the end of the infinitive, one word with an accent.",
+      "hu": "A főnévi igenév végén, egy szóban, ékezettel.",
+      "de": "Am Ende des Infinitivs, ein Wort, mit Akzent."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first: traérmelo.",
+       "hu": "Először a személy jön: traérmelo.",
+       "de": "Zuerst kommt die Person: traérmelo."
+      },
+      {
+       "en": "The pronouns are joined to the verb.",
+       "hu": "A névmások az igéhez tapadnak.",
+       "de": "Die Pronomen hängen am Verb."
+      },
+      {
+       "en": "That is to him or her, not to me.",
+       "hu": "Ez neki szól, nem nekem.",
+       "de": "Das ist für ihn oder sie, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "The photos, my brother sends them to us.",
+      "hu": "A fotókat a bátyám nekünk küldi.",
+      "de": "Die Fotos schickt uns mein Bruder."
+     },
+     "sentence": "Las fotos, mi hermano ___ manda.",
+     "options": [
+      "nos las",
+      "las nos",
+      "nos los",
+      "me las"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nos comes first, las matches fotos.",
+      "hu": "A nos jön elöl, a las a fotos-hoz igazodik.",
+      "de": "nos kommt zuerst, las passt zu fotos."
+     },
+     "wrong": [
+      {
+       "en": "The person comes first, then las.",
+       "hu": "Először a személy jön, aztán a las.",
+       "de": "Zuerst kommt die Person, dann las."
+      },
+      {
+       "en": "Los is masculine, but fotos is feminine.",
+       "hu": "A Los hímnemű, de a fotos nőnemű.",
+       "de": "Los ist männlich, aber fotos ist weiblich."
+      },
+      {
+       "en": "That is to me, not to us.",
+       "hu": "Ez nekem szól, nem nekünk.",
+       "de": "Das ist für mich, nicht für uns."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "The table, I sell it to them.",
+      "hu": "Az asztalt nekik adom el.",
+      "de": "Den Tisch verkaufe ich ihnen."
+     },
+     "sentence": "La mesa, ___ vendo a ellos.",
+     "options": [
+      "se la",
+      "les la",
+      "se lo",
+      "la se"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "les becomes se before la.",
+      "hu": "A les se-vé változik a la előtt.",
+      "de": "les wird vor la zu se."
+     },
+     "wrong": [
+      {
+       "en": "les becomes se before lo, la, los, las.",
+       "hu": "A les se-vé változik a lo, la, los, las előtt.",
+       "de": "les wird vor lo, la, los, las zu se."
+      },
+      {
+       "en": "Lo is masculine, but mesa is feminine.",
+       "hu": "A Lo hímnemű, de a mesa nőnemű.",
+       "de": "Lo ist männlich, aber mesa ist weiblich."
+      },
+      {
+       "en": "The person comes first, then la.",
+       "hu": "Először a személy jön, aztán a la.",
+       "de": "Zuerst kommt die Person, dann la."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "The gift, we send it to him.",
+      "hu": "Az ajándékot neki küldjük.",
+      "de": "Das Geschenk schicken wir ihm."
+     },
+     "sentence": "El regalo, ___ mandamos a él.",
+     "options": [
+      "se lo",
+      "le lo",
+      "se la",
+      "nos lo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "le becomes se before lo.",
+      "hu": "A le se-vé változik a lo előtt.",
+      "de": "le wird vor lo zu se."
+     },
+     "wrong": [
+      {
+       "en": "le becomes se before lo.",
+       "hu": "A le se-vé változik a lo előtt.",
+       "de": "le wird vor lo zu se."
+      },
+      {
+       "en": "La is feminine, but regalo is masculine.",
+       "hu": "A La nőnemű, de a regalo hímnemű.",
+       "de": "La ist weiblich, aber regalo ist männlich."
+      },
+      {
+       "en": "That is to us, not to him.",
+       "hu": "Ez nekünk szól, nem neki.",
+       "de": "Das ist für uns, nicht für ihn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Mi hermana me lo trae hoy.",
+     "target": "me",
+     "tr": {
+      "en": "My sister brings it to me today.",
+      "hu": "A nővérem ma elhozza nekem.",
+      "de": "Meine Schwester bringt es mir heute."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "le or les before lo, la, los, las changes form",
+        "hu": "a le vagy les a lo, la, los, las előtt alakot változtat",
+        "de": "le oder les vor lo, la, los, las verändert seine Form"
+       },
+       "wrong": {
+        "en": "There is no le or les here: me does not change, only le and les turn into se. Me lo is about the order.",
+        "hu": "Itt nincs le vagy les: a me nem változik, csak a le és a les változik se-re. A me lo a sorrendről szól.",
+        "de": "Hier gibt es kein le oder les: me ändert sich nicht, nur le und les werden zu se. Me lo betrifft die Reihenfolge."
+       }
+      },
+      {
+       "text": {
+        "en": "order: indirect + direct pronoun",
+        "hu": "sorrend: részes esetű + tárgyesetű névmás",
+        "de": "Reihenfolge: indirektes + direktes Pronomen"
+       }
+      },
+      {
+       "text": {
+        "en": "the two pronouns can be placed far apart in the sentence",
+        "hu": "a két névmás távol állhat egymástól a mondatban",
+        "de": "die zwei Pronomen können im Satz weit auseinanderstehen"
+       },
+       "wrong": {
+        "en": "The two pronouns never separate: they stay together as a pair, so this cannot be the reason for the order of me lo.",
+        "hu": "A két névmás sosem válik el: párban maradnak, ezért ez nem lehet a me lo sorrendjének oka.",
+        "de": "Die zwei Pronomen trennen sich nie: sie stehen als Paar zusammen, also kann das nicht der Grund für die Reihenfolge von me lo sein."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-1",
+     "sentence": "Se lo doy a Ana.",
+     "target": "Se",
+     "tr": {
+      "en": "I give it to Ana.",
+      "hu": "Odaadom Anának.",
+      "de": "Ich gebe es Ana."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "le or les before lo, la, los, las changes form",
+        "hu": "a le vagy les a lo, la, los, las előtt alakot változtat",
+        "de": "le oder les vor lo, la, los, las verändert seine Form"
+       }
+      },
+      {
+       "text": {
+        "en": "order: indirect + direct pronoun",
+        "hu": "sorrend: részes esetű + tárgyesetű névmás",
+        "de": "Reihenfolge: indirektes + direktes Pronomen"
+       },
+       "wrong": {
+        "en": "The order (indirect + direct) holds here too, but that does not explain why it is se and not le: two pronouns with l would stand side by side.",
+        "hu": "A sorrend (részes + tárgyesetű) itt is érvényes, de ez nem magyarázza, miért se és nem le: két l-lel kezdődő névmás kerülne egymás mellé.",
+        "de": "Die Reihenfolge (indirekt + direkt) gilt auch hier, erklärt aber nicht, warum es se und nicht le heißt: zwei Pronomen mit l würden nebeneinanderstehen."
+       }
+      },
+      {
+       "text": {
+        "en": "the second pronoun agrees with the thing",
+        "hu": "a második névmás a dologgal egyezik",
+        "de": "das zweite Pronomen richtet sich nach der Sache"
+       },
+       "wrong": {
+        "en": "The marked word, se, does not agree with the thing: lo does that. Se stands in place of le.",
+        "hu": "A jelölt szó, a se, nem a dologgal egyezik: azt a lo teszi. A se a le helyén áll.",
+        "de": "Das markierte Wort se richtet sich nicht nach der Sache: das tut lo. Se steht anstelle von le."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-2",
+     "sentence": "Las llaves, te las llevo hoy.",
+     "target": "las",
+     "tr": {
+      "en": "The keys, I take them to you today.",
+      "hu": "A kulcsokat ma elviszem neked.",
+      "de": "Die Schlüssel bringe ich dir heute."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "order: indirect + direct pronoun",
+        "hu": "sorrend: részes esetű + tárgyesetű névmás",
+        "de": "Reihenfolge: indirektes + direktes Pronomen"
+       },
+       "wrong": {
+        "en": "The order (te + las) is right, but the marked las is las not because of the order but because llaves is feminine plural.",
+        "hu": "A sorrend (te + las) helyes, de a jelölt las nem a sorrend miatt las, hanem mert a llaves nőnemű többes szám.",
+        "de": "Die Reihenfolge (te + las) stimmt, aber das markierte las heißt las nicht wegen der Reihenfolge, sondern weil llaves feminin Plural ist."
+       }
+      },
+      {
+       "text": {
+        "en": "the two pronouns can be placed far apart in the sentence",
+        "hu": "a két névmás távol állhat egymástól a mondatban",
+        "de": "die zwei Pronomen können im Satz weit auseinanderstehen"
+       },
+       "wrong": {
+        "en": "The two pronouns never separate: they stay together as a pair, so this cannot be the reason for the marked pronoun.",
+        "hu": "A két névmás sosem válik el: párban maradnak, ezért ez nem lehet a megjelölt névmás oka.",
+        "de": "Die zwei Pronomen trennen sich nie: sie stehen als Paar zusammen, also kann das nicht der Grund für das markierte Pronomen sein."
+       }
+      },
+      {
+       "text": {
+        "en": "the second pronoun agrees with the thing",
+        "hu": "a második névmás a dologgal egyezik",
+        "de": "das zweite Pronomen richtet sich nach der Sache"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Voy a comprártelo.",
+     "target": "comprártelo",
+     "tr": {
+      "en": "I am going to buy it for you.",
+      "hu": "Meg fogom venni neked.",
+      "de": "Ich kaufe es dir."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "le or les before lo, la, los, las changes form",
+        "hu": "a le vagy les a lo, la, los, las előtt alakot változtat",
+        "de": "le oder les vor lo, la, los, las verändert seine Form"
+       },
+       "wrong": {
+        "en": "There is no le or les here: te does not turn into se. The marked word is written as one word with an accent because the pair attaches to the infinitive.",
+        "hu": "Itt nincs le vagy les: a te nem változik se-re. A jelölt szó azért íródik egybe és ékezettel, mert a pár a főnévi igenévhez tapad.",
+        "de": "Hier gibt es kein le oder les: te wird nicht zu se. Das markierte Wort ist zusammengeschrieben und mit Akzent, weil das Paar am Infinitiv hängt."
+       }
+      },
+      {
+       "text": {
+        "en": "order: indirect + direct pronoun",
+        "hu": "sorrend: részes esetű + tárgyesetű névmás",
+        "de": "Reihenfolge: indirektes + direktes Pronomen"
+       },
+       "wrong": {
+        "en": "The order (te + lo) is right, but what sets the marked word apart is that the pair attaches to the end of the infinitive, with an accent.",
+        "hu": "A sorrend (te + lo) helyes, de a jelölt szót az különbözteti meg, hogy a pár a főnévi igenév végére tapad, ékezettel.",
+        "de": "Die Reihenfolge (te + lo) stimmt, aber das markierte Wort zeichnet aus, dass das Paar am Ende des Infinitivs hängt, mit Akzent."
+       }
+      },
+      {
+       "text": {
+        "en": "the pair stays together: before the verb, or at the end of an infinitive / gerund",
+        "hu": "a pár együtt marad: az ige előtt, vagy a főnévi igenév / gerundium végén",
+        "de": "das Paar bleibt zusammen: vor dem Verb oder am Ende von Infinitiv / Gerundium"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-4",
+     "sentence": "Señor, se la llevo ahora.",
+     "target": "se",
+     "tr": {
+      "en": "Sir, I take it to you now.",
+      "hu": "Uram, most elviszem önnek.",
+      "de": "Mein Herr, ich bringe es Ihnen jetzt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the pair stays together: before the verb, or at the end of an infinitive / gerund",
+        "hu": "a pár együtt marad: az ige előtt, vagy a főnévi igenév / gerundium végén",
+        "de": "das Paar bleibt zusammen: vor dem Verb oder am Ende von Infinitiv / Gerundium"
+       },
+       "wrong": {
+        "en": "The pair stands before the verb, but the question is se: the formal Señor is a third person (le), which turns into se before la.",
+        "hu": "A pár az ige előtt áll, de a kérdés a se: az udvarias Señor harmadik személy (le), amely la előtt se-re változik.",
+        "de": "Das Paar steht vor dem Verb, aber es geht um se: der gesiezte Señor ist eine dritte Person (le), das vor la zu se wird."
+       }
+      },
+      {
+       "text": {
+        "en": "le or les before lo, la, los, las changes form",
+        "hu": "a le vagy les a lo, la, los, las előtt alakot változtat",
+        "de": "le oder les vor lo, la, los, las verändert seine Form"
+       }
+      },
+      {
+       "text": {
+        "en": "the second pronoun agrees with the thing",
+        "hu": "a második névmás a dologgal egyezik",
+        "de": "das zweite Pronomen richtet sich nach der Sache"
+       },
+       "wrong": {
+        "en": "La agrees with the thing (feminine, singular), but the marked part is se, which is the transformed le, not the gender of the thing.",
+        "hu": "A la a dologgal egyezik (nőnemű, egyes szám), de a jelölt rész a se, ami az átalakult le, nem a dolog neme.",
+        "de": "La richtet sich nach der Sache (feminin, Singular), aber der markierte Teil ist se, die Umwandlung von le, nicht das Geschlecht der Sache."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Estoy escribiéndotela.",
+     "target": "escribiéndotela",
+     "tr": {
+      "en": "I am writing it to you right now.",
+      "hu": "Éppen most írom neked.",
+      "de": "Ich schreibe sie dir gerade."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "order: indirect + direct pronoun",
+        "hu": "sorrend: részes esetű + tárgyesetű névmás",
+        "de": "Reihenfolge: indirektes + direktes Pronomen"
+       },
+       "wrong": {
+        "en": "The order (te + la) is right, but what sets the marked word apart is that the pair attaches to the end of the gerund, with an accent.",
+        "hu": "A sorrend (te + la) helyes, de a jelölt szót az különbözteti meg, hogy a pár a gerundium végére tapad, ékezettel.",
+        "de": "Die Reihenfolge (te + la) stimmt, aber das markierte Wort zeichnet aus, dass das Paar am Ende des Gerundiums hängt, mit Akzent."
+       }
+      },
+      {
+       "text": {
+        "en": "the pair stays together: before the verb, or at the end of an infinitive / gerund",
+        "hu": "a pár együtt marad: az ige előtt, vagy a főnévi igenév / gerundium végén",
+        "de": "das Paar bleibt zusammen: vor dem Verb oder am Ende von Infinitiv / Gerundium"
+       }
+      },
+      {
+       "text": {
+        "en": "the second pronoun agrees with the thing",
+        "hu": "a második névmás a dologgal egyezik",
+        "de": "das zweite Pronomen richtet sich nach der Sache"
+       },
+       "wrong": {
+        "en": "La agrees with the thing, but the form of the marked word is decided by the pair attaching to the end of the gerund.",
+        "hu": "A la a dologgal egyezik, de a jelölt szó alakját az dönti el, hogy a pár a gerundium végére tapad.",
+        "de": "La richtet sich nach der Sache, aber die Form des markierten Wortes ergibt sich daraus, dass das Paar am Ende des Gerundiums hängt."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-6",
+     "sentence": "Los pasteles, se los compro a mis papás.",
+     "target": "los",
+     "tr": {
+      "en": "The cakes, I buy them for my parents.",
+      "hu": "A torták? Megveszem a szüleimnek.",
+      "de": "Die Kuchen kaufe ich meinen Eltern."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the second pronoun agrees with the thing",
+        "hu": "a második névmás a dologgal egyezik",
+        "de": "das zweite Pronomen richtet sich nach der Sache"
+       }
+      },
+      {
+       "text": {
+        "en": "le or les before lo, la, los, las changes form",
+        "hu": "a le vagy les a lo, la, los, las előtt alakot változtat",
+        "de": "le oder les vor lo, la, los, las verändert seine Form"
+       },
+       "wrong": {
+        "en": "The change of le/les into se explains se, not the marked los: that agrees with the thing (pasteles), not with papás.",
+        "hu": "A le/les se-re változása a se-t magyarázza, nem a jelölt los-t: az a dologgal (pasteles) egyezik, nem a papás-szal.",
+        "de": "Die Umwandlung von le/les zu se erklärt se, nicht das markierte los: das richtet sich nach der Sache (pasteles), nicht nach papás."
+       }
+      },
+      {
+       "text": {
+        "en": "the pair stays together: before the verb, or at the end of an infinitive / gerund",
+        "hu": "a pár együtt marad: az ige előtt, vagy a főnévi igenév / gerundium végén",
+        "de": "das Paar bleibt zusammen: vor dem Verb oder am Ende von Infinitiv / Gerundium"
+       },
+       "wrong": {
+        "en": "The pair stands before the verb, but that does not explain why it is los and not lo: the pasteles (masculine, plural) decide that.",
+        "hu": "A pár az ige előtt áll, de ez nem magyarázza, miért los és nem lo: a pasteles (hímnemű, többes szám) dönti el.",
+        "de": "Das Paar steht vor dem Verb, aber das erklärt nicht, warum es los und nicht lo heißt: das entscheiden die pasteles (maskulin, Plural)."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "The book, I give it to you",
+      "hu": "A könyvet neked adom",
+      "de": "Das Buch gebe ich dir"
+     },
+     "accept": [
+      [
+       "el",
+       "libro",
+       "te",
+       "lo",
+       "doy"
+      ]
+     ],
+     "extra": [
+      "la",
+      "le",
+      "los"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "I am going to buy it for you",
+      "hu": "Meg fogom venni neked",
+      "de": "Ich werde es dir kaufen"
+     },
+     "accept": [
+      [
+       "te",
+       "lo",
+       "voy",
+       "a",
+       "comprar"
+      ]
+     ],
+     "extra": [
+      "me",
+      "nos",
+      "compré"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "My uncle brings it to us",
+      "hu": "A nagybátyám elhozza nekünk",
+      "de": "Mein Onkel bringt es uns"
+     },
+     "accept": [
+      [
+       "mi",
+       "tío",
+       "nos",
+       "lo",
+       "trae"
+      ],
+      [
+       "nos",
+       "lo",
+       "trae",
+       "mi",
+       "tío"
+      ]
+     ],
+     "extra": [
+      "me",
+      "te",
+      "le"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "I do not sell it to you",
+      "hu": "Nem adom el neked",
+      "de": "Ich verkaufe es dir nicht"
+     },
+     "accept": [
+      [
+       "no",
+       "te",
+       "lo",
+       "vendo"
+      ]
+     ],
+     "extra": [
+      "me",
+      "nos",
+      "vendes"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "She writes it to us",
+      "hu": "Megírja nekünk",
+      "de": "Sie schreibt es uns"
+     },
+     "accept": [
+      [
+       "nos",
+       "lo",
+       "escribe"
+      ]
+     ],
+     "extra": [
+      "me",
+      "te",
+      "escribo"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "The keys, I give them to you",
+      "hu": "A kulcsokat neked adom",
+      "de": "Die Schlüssel gebe ich dir"
+     },
+     "accept": [
+      [
+       "las",
+       "llaves",
+       "te",
+       "las",
+       "doy"
+      ],
+      [
+       "te",
+       "las",
+       "doy",
+       "las",
+       "llaves"
+      ]
+     ],
+     "extra": [
+      "los",
+      "le",
+      "me"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "They bring it to me",
+      "hu": "Elhozzák nekem",
+      "de": "Sie bringen es mir"
+     },
+     "accept": [
+      [
+       "me",
+       "lo",
+       "traen"
+      ]
+     ],
+     "extra": [
+      "te",
+      "nos",
+      "traes"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "We are sending it to you",
+      "hu": "Éppen küldjük neked",
+      "de": "Wir schicken es dir gerade"
+     },
+     "accept": [
+      [
+       "te",
+       "lo",
+       "estamos",
+       "mandando"
+      ]
+     ],
+     "extra": [
+      "me",
+      "nos",
+      "mandado"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Ana buys it for me",
+      "hu": "Ana megveszi nekem",
+      "de": "Ana kauft es für mich"
+     },
+     "accept": [
+      [
+       "Ana",
+       "me",
+       "lo",
+       "compra"
+      ],
+      [
+       "me",
+       "lo",
+       "compra",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "te",
+      "nos",
+      "compro"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "I give it to Ana",
+      "hu": "Odaadom Anának",
+      "de": "Ich gebe es Ana"
+     },
+     "accept": [
+      [
+       "se",
+       "lo",
+       "doy",
+       "a",
+       "Ana"
+      ],
+      [
+       "a",
+       "Ana",
+       "se",
+       "lo",
+       "doy"
+      ]
+     ],
+     "extra": [
+      "le",
+      "me",
+      "dan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I give it to you.",
+      "hu": "Odaadom neked. (barátnak)",
+      "de": "Ich gebe es dir. (zu einem Freund)"
+     },
+     "model": "*Te lo* doy.",
+     "accept": [
+      "Te lo doy.",
+      "te lo doy",
+      "te la doy",
+      "se lo doy",
+      "se la doy",
+      "os lo doy",
+      "os la doy",
+      "yo te lo doy",
+      "yo te la doy",
+      "yo se lo doy",
+      "yo se la doy",
+      "yo os lo doy",
+      "yo os la doy"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "te for tú, se for usted. {:es} friends: os.",
+      "hu": "A te a tú-nak szól, a se az usted-nek. {:es} barátok között: os.",
+      "de": "te ist für tú, se für usted. {:es} unter Freunden: os."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My uncle brings it to me.",
+      "hu": "A nagybátyám elhozza nekem.",
+      "de": "Mein Onkel bringt es mir."
+     },
+     "model": "Mi tío *me lo* trae.",
+     "accept": [
+      "Mi tío me lo trae.",
+      "mi tío me lo trae",
+      "mi tío me la trae",
+      "me lo trae mi tío",
+      "me la trae mi tío"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "me comes first, then lo.",
+      "hu": "A me jön elöl, aztán a lo.",
+      "de": "me kommt zuerst, dann lo."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We give it to her.",
+      "hu": "Odaadjuk neki.",
+      "de": "Wir geben es ihr."
+     },
+     "model": "*Se lo* damos.",
+     "accept": [
+      "Se lo damos.",
+      "se lo damos",
+      "se lo damos a ella",
+      "se la damos",
+      "se la damos a ella",
+      "nosotros/nosotras se lo damos",
+      "nosotros/nosotras se lo damos a ella",
+      "nosotros/nosotras se la damos",
+      "nosotros/nosotras se la damos a ella"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "le becomes se before lo.",
+      "hu": "A le se-vé változik a lo előtt.",
+      "de": "le wird vor lo zu se."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I send them to you.",
+      "hu": "Elküldöm neked őket. (barátnak)",
+      "de": "Ich schicke sie dir. (zu einem Freund)"
+     },
+     "model": "*Te los* mando.",
+     "accept": [
+      "Te los mando.",
+      "te los mando",
+      "te las mando",
+      "se los mando",
+      "se las mando",
+      "os los mando",
+      "os las mando",
+      "yo te los mando",
+      "yo te las mando",
+      "yo se los mando",
+      "yo se las mando",
+      "yo os los mando",
+      "yo os las mando"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "te for tú, se for usted. {:es} friends: os.",
+      "hu": "A te a tú-nak szól, a se az usted-nek. {:es} barátok között: os.",
+      "de": "te ist für tú, se für usted. {:es} unter Freunden: os."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She writes it to us.",
+      "hu": "Megírja nekünk.",
+      "de": "Sie schreibt es uns."
+     },
+     "model": "*Nos lo* escribe.",
+     "accept": [
+      "Nos lo escribe.",
+      "nos lo escribe",
+      "nos la escribe",
+      "ella nos lo escribe",
+      "ella nos la escribe",
+      "nos lo escribe ella",
+      "nos la escribe ella"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nos comes first, then lo.",
+      "hu": "A nos jön elöl, aztán a lo.",
+      "de": "nos kommt zuerst, dann lo."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am going to give it to him.",
+      "hu": "Oda fogom adni neki.",
+      "de": "Ich werde es ihm geben."
+     },
+     "model": "*Se lo* voy a dar.",
+     "accept": [
+      "Se lo voy a dar.",
+      "se lo voy a dar",
+      "se lo voy a dar a él",
+      "se la voy a dar",
+      "se la voy a dar a él",
+      "yo se lo voy a dar",
+      "yo se lo voy a dar a él",
+      "yo se la voy a dar",
+      "yo se la voy a dar a él",
+      "voy a dárselo",
+      "voy a dárselo a él",
+      "voy a dársela",
+      "voy a dársela a él",
+      "yo voy a dárselo",
+      "yo voy a dárselo a él",
+      "yo voy a dársela",
+      "yo voy a dársela a él"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The pair goes before voy a, or ends the infinitive.",
+      "hu": "A pár a voy a elé kerül, vagy a főnévi igenév végére.",
+      "de": "Das Paar steht vor voy a oder am Ende des Infinitivs."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not sell it to you.",
+      "hu": "Nem adom el neked. (barátnak)",
+      "de": "Ich verkaufe es dir nicht. (zu einem Freund)"
+     },
+     "model": "No *te lo* vendo.",
+     "accept": [
+      "No te lo vendo.",
+      "no te lo vendo",
+      "no te la vendo",
+      "no se lo vendo",
+      "no se la vendo",
+      "no os lo vendo",
+      "no os la vendo",
+      "yo no te lo vendo",
+      "yo no te la vendo",
+      "yo no se lo vendo",
+      "yo no se la vendo",
+      "yo no os lo vendo",
+      "yo no os la vendo"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "no goes before the pair. {:es} friends: os.",
+      "hu": "A no a pár elé kerül. {:es} barátok között: os.",
+      "de": "no steht vor dem Paar. {:es} unter Freunden: os."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They bring it to us.",
+      "hu": "Elhozzák nekünk.",
+      "de": "Sie bringen es uns."
+     },
+     "model": "*Nos lo* traen.",
+     "accept": [
+      "Nos lo traen.",
+      "nos lo traen",
+      "nos la traen",
+      "ellos/ellas nos lo traen",
+      "ellos/ellas nos la traen",
+      "nos lo traen ellos/ellas",
+      "nos la traen ellos/ellas"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "nos comes first, then lo.",
+      "hu": "A nos jön elöl, aztán a lo.",
+      "de": "nos kommt zuerst, dann lo."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am buying it for you.",
+      "hu": "Éppen megveszem neked. (barátnak)",
+      "de": "Ich kaufe es dir gerade. (zu einem Freund)"
+     },
+     "model": "*Te lo* estoy comprando.",
+     "accept": [
+      "Te lo estoy comprando.",
+      "te lo estoy comprando",
+      "te la estoy comprando",
+      "se lo estoy comprando",
+      "se la estoy comprando",
+      "os lo estoy comprando",
+      "os la estoy comprando",
+      "yo te lo estoy comprando",
+      "yo te la estoy comprando",
+      "yo se lo estoy comprando",
+      "yo se la estoy comprando",
+      "yo os lo estoy comprando",
+      "yo os la estoy comprando",
+      "estoy comprándotelo",
+      "estoy comprándotela",
+      "estoy comprándoselo",
+      "estoy comprándosela",
+      "estoy comprándooslo",
+      "estoy comprándoosla",
+      "yo estoy comprándotelo",
+      "yo estoy comprándotela",
+      "yo estoy comprándoselo",
+      "yo estoy comprándosela",
+      "yo estoy comprándooslo",
+      "yo estoy comprándoosla"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "The pair goes before estoy, or ends comprando. {:es} friends: os.",
+      "hu": "A pár az estoy elé kerül, vagy a comprando végére. {:es} barátok között: os.",
+      "de": "Das Paar steht vor estoy oder am Ende von comprando. {:es} unter Freunden: os."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Can you bring it to me?",
+      "hu": "Elhoznád nekem?",
+      "de": "Bringst du es mir?"
+     },
+     "model": "¿*Me lo* traes?",
+     "accept": [
+      "¿Me lo traes?",
+      "me lo traes",
+      "me lo trae",
+      "me lo traen",
+      "me lo traéis",
+      "me la traes",
+      "me la trae",
+      "me la traen",
+      "me la traéis",
+      "puedes traérmelo",
+      "puedes traérmela",
+      "puede traérmelo",
+      "puede traérmela",
+      "pueden traérmelo",
+      "pueden traérmela",
+      "podéis traérmelo",
+      "podéis traérmela",
+      "me lo puedes traer",
+      "me lo puede traer",
+      "me lo pueden traer",
+      "me lo podéis traer",
+      "me la puedes traer",
+      "me la puede traer",
+      "me la pueden traer",
+      "me la podéis traer"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "me comes first, then lo.",
+      "hu": "A me jön elöl, aztán a lo.",
+      "de": "me kommt zuerst, dann lo."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I give it to them.",
+      "hu": "Odaadom nekik.",
+      "de": "Ich gebe es ihnen."
+     },
+     "model": "*Se lo* doy.",
+     "accept": [
+      "Se lo doy.",
+      "se lo doy",
+      "se lo doy a ellos/a ellas/a ustedes",
+      "se la doy",
+      "se la doy a ellos/a ellas/a ustedes",
+      "yo se lo doy",
+      "yo se lo doy a ellos/a ellas/a ustedes",
+      "yo se la doy",
+      "yo se la doy a ellos/a ellas/a ustedes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "les becomes se before lo.",
+      "hu": "A les se-vé változik a lo előtt.",
+      "de": "les wird vor lo zu se."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He gives it to me.",
+      "hu": "Odaadja nekem.",
+      "de": "Er gibt es mir."
+     },
+     "model": "*Me lo* da.",
+     "accept": [
+      "Me lo da.",
+      "me lo da",
+      "me la da",
+      "él me lo da",
+      "él me la da",
+      "me lo da él",
+      "me la da él"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "me comes first, then lo.",
+      "hu": "A me jön elöl, aztán a lo.",
+      "de": "me kommt zuerst, dann lo."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "fromEs",
+     "sentence": "¿*Te lo* mando hoy?",
+     "model": {
+      "en": "Should I send it to you today?",
+      "hu": "Elküldjem neked ma?",
+      "de": "Soll ich es dir heute schicken?"
+     },
+     "accept": {
+      "en": [
+       "Should I send it to you today?",
+       "should i send it to you today",
+       "shall i send it to you today",
+       "can i send it to you today",
+       "should i send you it today",
+       "shall i send you it today",
+       "can i send you it today"
+      ],
+      "hu": [
+       "Elküldjem neked ma?",
+       "Ma elküldjem neked?",
+       "Elküldjem ma neked?"
+      ],
+      "de": [
+       "Soll ich es dir heute schicken?",
+       "Soll ich es dir heute senden?",
+       "Soll ich dir es heute schicken?"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "te comes first, then lo.",
+      "hu": "A te jön elöl, aztán a lo.",
+      "de": "te kommt zuerst, dann lo."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Se lo* doy a mi jefe.",
+     "model": {
+      "en": "I give it to my boss.",
+      "hu": "Odaadom a főnökömnek.",
+      "de": "Ich gebe es meinem Chef."
+     },
+     "accept": {
+      "en": [
+       "I give it to my boss.",
+       "i give it to my boss",
+       "i am giving it to my boss"
+      ],
+      "hu": [
+       "Odaadom a főnökömnek",
+       "a főnökömnek adom oda",
+       "Átadom a főnökömnek"
+      ],
+      "de": [
+       "Ich gebe es meinem Chef",
+       "meinem Chef gebe ich es"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "a mi jefe is him: se lo.",
+      "hu": "Az a mi jefe ő: se lo.",
+      "de": "a mi jefe ist er: se lo."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Mi tía *nos la* trae hoy.",
+     "model": {
+      "en": "My aunt brings it to us today.",
+      "hu": "A nagynéném ma elhozza nekünk.",
+      "de": "Meine Tante bringt es uns heute."
+     },
+     "accept": {
+      "en": [
+       "My aunt brings it to us today.",
+       "today my aunt brings it to us",
+       "today my aunt is bringing it to us",
+       "my aunt brings it to us today",
+       "my aunt is bringing it to us today"
+      ],
+      "hu": [
+       "A nagynéném ma elhozza nekünk",
+       "Ma elhozza nekünk a nagynéném",
+       "a nagynéném elhozza nekünk ma"
+      ],
+      "de": [
+       "Meine Tante bringt es uns heute",
+       "Heute bringt es uns meine Tante"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "nos comes first, then la.",
+      "hu": "A nos jön elöl, aztán a la.",
+      "de": "nos kommt zuerst, dann la."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Voy a llevár*telo* mañana.",
+     "model": {
+      "en": "I am going to take it to you tomorrow.",
+      "hu": "Holnap el fogom vinni neked.",
+      "de": "Ich werde es dir morgen bringen."
+     },
+     "accept": {
+      "en": [
+       "I am going to take it to you tomorrow.",
+       "tomorrow i am going to take it to you",
+       "i am going to take it to you tomorrow",
+       "tomorrow i will take it to you",
+       "i will take it to you tomorrow"
+      ],
+      "hu": [
+       "Holnap el fogom vinni neked",
+       "Holnap elviszem neked",
+       "Holnap viszem el neked"
+      ],
+      "de": [
+       "Ich werde es dir morgen bringen",
+       "Ich bringe es dir morgen",
+       "Morgen bringe ich es dir"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "At the end of the infinitive, with an accent.",
+      "hu": "A főnévi igenév végén, ékezettel.",
+      "de": "Am Ende des Infinitivs, mit Akzent."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "No *se lo* vendo a nadie.",
+     "model": {
+      "en": "I do not sell it to anyone.",
+      "hu": "Nem adom el senkinek.",
+      "de": "Ich verkaufe es niemandem."
+     },
+     "accept": {
+      "en": [
+       "I do not sell it to anyone.",
+       "i do not sell it to anyone",
+       "i do not sell it to anybody",
+       "i sell it to nobody",
+       "i sell it to no one"
+      ],
+      "hu": [
+       "Nem adom el senkinek",
+       "senkinek nem adom el"
+      ],
+      "de": [
+       "Ich verkaufe es niemandem",
+       "niemandem verkaufe ich es"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "no goes before the pair.",
+      "hu": "A no a pár elé kerül.",
+      "de": "no steht vor dem Paar."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Le doy el libro a Ana.",
+     "tr": {
+      "en": "I give Ana the book.",
+      "hu": "Odaadom Anának a könyvet.",
+      "de": "Ich gebe Ana das Buch."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Se lo* doy.",
+     "accept": [
+      "Se lo doy.",
+      "se lo doy",
+      "yo se lo doy",
+      "se lo doy a Ana",
+      "yo se lo doy a Ana"
+     ],
+     "why": {
+      "en": "le + lo → se lo (le becomes se)",
+      "hu": "le + lo → se lo (a le se-vé változik)",
+      "de": "le + lo → se lo (le wird zu se)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Me trae el café.",
+     "tr": {
+      "en": "He brings me the coffee.",
+      "hu": "Elhozza nekem a kávét.",
+      "de": "Er bringt mir den Kaffee."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Me lo* trae.",
+     "accept": [
+      "Me lo trae.",
+      "me lo trae",
+      "él/ella/usted me lo trae",
+      "me lo trae él/ella/usted"
+     ],
+     "why": {
+      "en": "me + el café → me lo (lo is the coffee)",
+      "hu": "me + el café → me lo (a lo a kávé)",
+      "de": "me + el café → me lo (lo ist der Kaffee)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Te compro los zapatos.",
+     "tr": {
+      "en": "I buy you the shoes.",
+      "hu": "Megveszem neked a cipőket.",
+      "de": "Ich kaufe dir die Schuhe."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Te los* compro.",
+     "accept": [
+      "Te los compro.",
+      "te los compro",
+      "yo te los compro"
+     ],
+     "why": {
+      "en": "los zapatos → los (it matches the thing)",
+      "hu": "los zapatos → los (a dologhoz igazodik)",
+      "de": "los zapatos → los (richtet sich nach der Sache)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Les mando la carta a mis papás.",
+     "tr": {
+      "en": "I send the letter to my parents.",
+      "hu": "Elküldöm a levelet a szüleimnek.",
+      "de": "Ich schicke meinen Eltern den Brief."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Se la* mando.",
+     "accept": [
+      "Se la mando.",
+      "se la mando",
+      "yo se la mando",
+      "se la mando a mis papás",
+      "se la mando a mis padres",
+      "se la mando a ellos"
+     ],
+     "why": {
+      "en": "les + la → se la (les becomes se)",
+      "hu": "les + la → se la (a les se-vé változik)",
+      "de": "les + la → se la (les wird zu se)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Nos escribe la carta.",
+     "tr": {
+      "en": "He writes us the letter.",
+      "hu": "Megírja nekünk a levelet.",
+      "de": "Er schreibt uns den Brief."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Nos la* escribe.",
+     "accept": [
+      "Nos la escribe.",
+      "nos la escribe",
+      "él/ella/usted nos la escribe",
+      "nos la escribe él/ella/usted"
+     ],
+     "why": {
+      "en": "la carta → la (it matches the thing)",
+      "hu": "la carta → la (a dologhoz igazodik)",
+      "de": "la carta → la (richtet sich nach der Sache)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Le vendo el carro a Pedro.",
+     "tr": {
+      "en": "I sell Pedro the car.",
+      "hu": "Eladom Pedrónak az autót.",
+      "de": "Ich verkaufe Pedro das Auto."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Se lo* vendo.",
+     "accept": [
+      "Se lo vendo.",
+      "se lo vendo",
+      "yo se lo vendo",
+      "se lo vendo a Pedro"
+     ],
+     "why": {
+      "en": "le + lo → se lo (le becomes se)",
+      "hu": "le + lo → se lo (a le se-vé változik)",
+      "de": "le + lo → se lo (le wird zu se)"
+     },
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Te explico la lección.",
+     "tr": {
+      "en": "I explain the lesson to you.",
+      "hu": "Elmagyarázom neked a leckét.",
+      "de": "Ich erkläre dir die Lektion."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Te la* explico.",
+     "accept": [
+      "Te la explico.",
+      "te la explico",
+      "yo te la explico"
+     ],
+     "why": {
+      "en": "la lección → la (te stays first)",
+      "hu": "la lección → la (a te marad elöl)",
+      "de": "la lección → la (te bleibt vorn)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Les doy las llaves a mis hijos.",
+     "tr": {
+      "en": "I give the keys to my kids.",
+      "hu": "Odaadom a kulcsokat a gyerekeimnek.",
+      "de": "Ich gebe meinen Kindern die Schlüssel."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Se las* doy.",
+     "accept": [
+      "Se las doy.",
+      "se las doy",
+      "yo se las doy",
+      "se las doy a mis hijos"
+     ],
+     "why": {
+      "en": "les + las → se las (les becomes se)",
+      "hu": "les + las → se las (a les se-vé változik)",
+      "de": "les + las → se las (les wird zu se)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Voy a darle el regalo a Ana.",
+     "tr": {
+      "en": "I am going to give Ana the gift.",
+      "hu": "Oda fogom adni Anának az ajándékot.",
+      "de": "Ich werde Ana das Geschenk geben."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Se lo* voy a dar.",
+     "accept": [
+      "Se lo voy a dar.",
+      "se lo voy a dar",
+      "yo se lo voy a dar",
+      "voy a dárselo",
+      "yo voy a dárselo",
+      "se lo voy a dar a Ana",
+      "voy a dárselo a Ana"
+     ],
+     "why": {
+      "en": "darle el regalo → se lo voy a dar (or dárselo)",
+      "hu": "darle el regalo → se lo voy a dar (vagy dárselo)",
+      "de": "darle el regalo → se lo voy a dar (oder dárselo)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Estoy escribiéndole la carta a mi jefe.",
+     "tr": {
+      "en": "I am writing my boss the letter.",
+      "hu": "Éppen írom a levelet a főnökömnek.",
+      "de": "Ich schreibe meinem Chef gerade den Brief."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Se la* estoy escribiendo.",
+     "accept": [
+      "Se la estoy escribiendo.",
+      "se la estoy escribiendo",
+      "yo se la estoy escribiendo",
+      "estoy escribiéndosela",
+      "yo estoy escribiéndosela",
+      "se la estoy escribiendo a mi jefe",
+      "estoy escribiéndosela a mi jefe"
+     ],
+     "why": {
+      "en": "escribiéndole la → se la estoy escribiendo (or escribiéndosela)",
+      "hu": "escribiéndole la → se la estoy escribiendo (vagy escribiéndosela)",
+      "de": "escribiéndole la → se la estoy escribiendo (oder escribiéndosela)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Ana me presta el celular.",
+     "tr": {
+      "en": "Ana lends me the phone.",
+      "hu": "Ana kölcsönadja nekem a telefont.",
+      "de": "Ana leiht mir das Handy."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "Ana *me lo* presta.",
+     "accept": [
+      "Ana me lo presta.",
+      "ana me lo presta",
+      "me lo presta ana"
+     ],
+     "why": {
+      "en": "el celular → lo (me stays first)",
+      "hu": "el celular → lo (a me marad elöl)",
+      "de": "el celular → lo (me bleibt vorn)"
+     },
+     "region": "{:es} móvil · {:la} celular"
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Nos mandas las fotos.",
+     "tr": {
+      "en": "You send us the photos.",
+      "hu": "Elküldöd nekünk a fotókat.",
+      "de": "Du schickst uns die Fotos."
+     },
+     "to": {
+      "en": "the short form with pronouns",
+      "hu": "a rövid alak névmásokkal",
+      "de": "die Kurzform mit Pronomen"
+     },
+     "color": "e",
+     "model": "*Nos las* mandas.",
+     "accept": [
+      "Nos las mandas.",
+      "nos las mandas",
+      "tú nos las mandas"
+     ],
+     "why": {
+      "en": "las fotos → las (nos stays first)",
+      "hu": "las fotos → las (a nos marad elöl)",
+      "de": "las fotos → las (nos bleibt vorn)"
+     }
+    }
+   ]
+  }
+ ]
+}

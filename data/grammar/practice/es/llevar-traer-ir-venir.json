@@ -1,0 +1,3028 @@
+{
+ "format": 2,
+ "topic": "llevar-traer-ir-venir",
+ "title": {
+  "en": "Llevar, traer, ir, venir",
+  "hu": "Llevar, traer, ir, venir: visz, hoz, megy, jön",
+  "de": "Llevar, traer, ir, venir"
+ },
+ "sub": {
+  "en": "voy = I go, vengo = I come",
+  "hu": "voy = megyek, vengo = jövök",
+  "de": "voy = ich gehe, vengo = ich komme"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "away from me",
+    "hu": "tőlem el",
+    "de": "weg von mir"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "towards me",
+    "hu": "felém",
+    "de": "auf mich zu"
+   },
+   "color": "b"
+  }
+ ],
+ "ask": {
+  "en": "Does the underlined verb go away from me or towards me?",
+  "hu": "Az aláhúzott ige tőlem távolodik, vagy felém jön?",
+  "de": "Geht das unterstrichene Verb von mir weg oder auf mich zu?"
+ },
+ "askRule": {
+  "en": "Which direction is this?",
+  "hu": "Melyik irány ez?",
+  "de": "Welche Richtung ist das?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "Away from where I am",
+    "hu": "Onnan el, ahol vagyok",
+    "de": "Weg von dort, wo ich bin"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{e ir} = only you move: {e voy} a la oficina",
+     "hu": "{e ir} = csak te mozogsz: {e voy} a la oficina",
+     "de": "{e ir} = nur du bewegst dich: {e voy} a la oficina"
+    },
+    {
+     "en": "{e llevar} = you take something or someone along: {e llevo} un regalo",
+     "hu": "{e llevar} = valamit vagy valakit magaddal viszel: {e llevo} un regalo",
+     "de": "{e llevar} = du nimmst etwas oder jemanden mit: {e llevo} un regalo"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "To where I am",
+    "hu": "Oda, ahol én vagyok",
+    "de": "Dorthin, wo ich bin"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "{b venir} = only you move: ¿{b vienes} a mi casa?",
+     "hu": "{b venir} = csak te mozogsz: ¿{b vienes} a mi casa?",
+     "de": "{b venir} = nur du bewegst dich: ¿{b vienes} a mi casa?"
+    },
+    {
+     "en": "{b traer} = you bring something or someone: ¿me {b traes} agua?",
+     "hu": "{b traer} = valamit vagy valakit hozol: ¿me {b traes} agua?",
+     "de": "{b traer} = du bringst etwas oder jemanden: ¿me {b traes} agua?"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Not like English",
+    "hu": "Nem úgy, mint magyarul",
+    "de": "Anders als im Deutschen"
+   },
+   "color": "s",
+   "points": [
+    {
+     "en": "I'm coming! = ¡Ya {e voy}!",
+     "hu": "Megyek már! = ¡Ya {e voy}!",
+     "de": "Ich komme gleich! = ¡Ya {e voy}!"
+    },
+    {
+     "en": "I'm coming with you = {e voy} contigo",
+     "hu": "Jövök veled = {e voy} contigo",
+     "de": "Ich komme mit dir = {e voy} contigo"
+    },
+    {
+     "en": "A person needs a: {e llevo} a mi hermana",
+     "hu": "Személy előtt a kell: {e llevo} a mi hermana",
+     "de": "Vor einer Person steht a: {e llevo} a mi hermana"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Away: ir, llevar",
+    "hu": "El: ir, llevar",
+    "de": "Weg: ir, llevar"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "a la oficina",
+     "gloss": {
+      "en": "to the office",
+      "hu": "az irodába",
+      "de": "ins Büro"
+     },
+     "example": "Mañana {e voy} a la oficina.",
+     "tr": {
+      "en": "Tomorrow I am going to the office.",
+      "hu": "Holnap az irodába megyek.",
+      "de": "Morgen gehe ich ins Büro."
+     }
+    },
+    {
+     "word": "¡ya voy!",
+     "gloss": {
+      "en": "I'm coming!",
+      "hu": "Megyek már!",
+      "de": "Ich komme gleich!"
+     },
+     "example": "¡Ya {e voy}, mamá!",
+     "tr": {
+      "en": "I'm coming, Mom!",
+      "hu": "Megyek, anya!",
+      "de": "Ich komme schon, Mama!"
+     }
+    },
+    {
+     "word": "contigo",
+     "gloss": {
+      "en": "with you",
+      "hu": "veled",
+      "de": "mit dir"
+     },
+     "example": "Espera, {e voy} contigo.",
+     "tr": {
+      "en": "Wait, I'm coming with you.",
+      "hu": "Várj, veled megyek.",
+      "de": "Warte, ich komme mit dir."
+     }
+    },
+    {
+     "word": "a la fiesta",
+     "gloss": {
+      "en": "to the party",
+      "hu": "a buliba",
+      "de": "zur Party"
+     },
+     "example": "{e Llevo} un regalo a la fiesta de Ana.",
+     "tr": {
+      "en": "I am taking a gift to Ana's party.",
+      "hu": "Ajándékot viszek Ana bulijára.",
+      "de": "Ich nehme ein Geschenk zu Anas Party mit."
+     }
+    },
+    {
+     "word": "a la escuela",
+     "gloss": {
+      "en": "to school",
+      "hu": "iskolába",
+      "de": "zur Schule"
+     },
+     "example": "Mi madre {e lleva} a mi hermano a la escuela.",
+     "tr": {
+      "en": "My mother takes my brother to school.",
+      "hu": "Anyám viszi a fivéremet az iskolába.",
+      "de": "Meine Mutter bringt meinen Bruder zur Schule."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Here: venir, traer",
+    "hu": "Ide: venir, traer",
+    "de": "Hierher: venir, traer"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "aquí",
+     "gloss": {
+      "en": "here",
+      "hu": "ide",
+      "de": "hierher"
+     },
+     "example": "Mi tía {b viene} aquí en junio.",
+     "tr": {
+      "en": "My aunt is coming here in June.",
+      "hu": "A nagynéném júniusban ide jön.",
+      "de": "Meine Tante kommt im Juni hierher."
+     }
+    },
+    {
+     "word": "a mi casa",
+     "gloss": {
+      "en": "to my place",
+      "hu": "hozzám",
+      "de": "zu mir"
+     },
+     "example": "¿{b Vienes} a mi casa el sábado?",
+     "tr": {
+      "en": "Are you coming to my place on Saturday?",
+      "hu": "Szombaton eljössz hozzám?",
+      "de": "Kommst du am Samstag zu mir?"
+     }
+    },
+    {
+     "word": "¿me traes…?",
+     "gloss": {
+      "en": "will you bring me…?",
+      "hu": "hozol nekem...?",
+      "de": "bringst du mir ...?"
+     },
+     "example": "¿Me {b traes} agua, por favor?",
+     "tr": {
+      "en": "Can you bring me water, please?",
+      "hu": "Hoznál nekem vizet, kérlek?",
+      "de": "Bringst du mir bitte Wasser?"
+     }
+    },
+    {
+     "word": "pastel a mi casa",
+     "gloss": {
+      "en": "cake to my house",
+      "hu": "torta hozzám",
+      "de": "Kuchen zu mir nach Hause"
+     },
+     "example": "Mis amigos {b traen} pastel a mi casa.",
+     "tr": {
+      "en": "My friends bring cake to my house.",
+      "hu": "A barátaim tortát hoznak hozzám.",
+      "de": "Meine Freunde bringen Kuchen zu mir nach Hause."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{e voy}",
+    "gloss": {
+     "en": "away from me",
+     "hu": "tőlem el",
+     "de": "weg von mir"
+    },
+    "example": "Hoy voy al mercado.",
+    "tr": {
+     "en": "Today I am going to the market.",
+     "hu": "Ma a piacra megyek.",
+     "de": "Heute gehe ich zum Markt."
+    }
+   },
+   {
+    "word": "{b vienes}",
+    "gloss": {
+     "en": "to me",
+     "hu": "felém",
+     "de": "zu mir hin"
+    },
+    "example": "Hoy vienes a mi casa.",
+    "tr": {
+     "en": "Today you are coming to my place.",
+     "hu": "Ma hozzám jössz.",
+     "de": "Heute kommst du zu mir."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e llevo}",
+    "gloss": {
+     "en": "I take it there",
+     "hu": "oda viszem",
+     "de": "ich bringe es hin"
+    },
+    "example": "Llevo pan a casa de mi tía.",
+    "tr": {
+     "en": "I am taking bread to my aunt's house.",
+     "hu": "Kenyeret viszek a nagynéném házába.",
+     "de": "Ich bringe Brot zum Haus meiner Tante."
+    }
+   },
+   {
+    "word": "{b trae}",
+    "gloss": {
+     "en": "she brings it here",
+     "hu": "ő idehozza",
+     "de": "sie bringt es her"
+    },
+    "example": "Mi tía trae pan a mi casa.",
+    "tr": {
+     "en": "My aunt brings bread to my house.",
+     "hu": "A nagynéném kenyeret hoz hozzám.",
+     "de": "Meine Tante bringt Brot zu mir nach Hause."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e voy}",
+    "gloss": {
+     "en": "only I move",
+     "hu": "csak én megyek",
+     "de": "nur ich bewege mich"
+    },
+    "example": "Voy al parque.",
+    "tr": {
+     "en": "I am going to the park.",
+     "hu": "A parkba megyek.",
+     "de": "Ich gehe in den Park."
+    }
+   },
+   {
+    "word": "{b llevo}",
+    "gloss": {
+     "en": "I take someone along",
+     "hu": "magammal viszek valakit",
+     "de": "ich nehme jemanden mit"
+    },
+    "example": "Llevo a mi amigo al parque.",
+    "tr": {
+     "en": "I am taking my friend to the park.",
+     "hu": "Elviszem a barátomat a parkba.",
+     "de": "Ich nehme meinen Freund mit in den Park."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros ven{e ís} {:es}",
+   "latam": "ustedes v{s ie}n{e en} {:la}",
+   "meaning": {
+    "en": "you all come",
+    "hu": "ti jöttök / önök jönnek",
+    "de": "ihr kommt / Sie (Plural) kommen"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban van, barátokra. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, für Freunde. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "tú v{s ie}n{e es}, tra{e es} {:es}{:mx}{:co}",
+   "latam": "vos ven{e ís}, tra{e és} {:ar}",
+   "meaning": {
+    "en": "you come, you bring",
+    "hu": "te jössz, te hozol",
+    "de": "du kommst, du bringst"
+   },
+   "note": {
+    "en": "Argentina says vos for tú. So do parts of Colombia.",
+    "hu": "Argentína a tú helyett vos-t mond. Kolumbia egyes részei is.",
+    "de": "Argentinien sagt vos statt tú. Teile Kolumbiens auch."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Present tense.",
+    "hu": "Jelen idő.",
+    "de": "Präsens."
+   },
+   "verbs": [
+    {
+     "verb": "ir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{s voy}",
+       "meaning": {
+        "en": "I go",
+        "hu": "én megyek",
+        "de": "ich gehe"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "v{e as}",
+       "meaning": {
+        "en": "you go",
+        "hu": "te mész",
+        "de": "du gehst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "v{e a}",
+       "meaning": {
+        "en": "she goes",
+        "hu": "ő megy",
+        "de": "sie geht"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "v{e amos}",
+       "meaning": {
+        "en": "we go",
+        "hu": "mi megyünk",
+        "de": "wir gehen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "v{e ais}",
+       "meaning": {
+        "en": "you all go",
+        "hu": "ti mentek",
+        "de": "ihr geht"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "v{e an}",
+       "meaning": {
+        "en": "they go",
+        "hu": "ők mennek",
+        "de": "sie (mehrere) gehen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "llevar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "llev{e o}",
+       "meaning": {
+        "en": "I take (along)",
+        "hu": "én viszek (magammal)",
+        "de": "ich nehme mit / bringe hin"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "llev{e as}",
+       "meaning": {
+        "en": "you take (along)",
+        "hu": "te viszel (magaddal)",
+        "de": "du nimmst mit / bringst hin"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "llev{e a}",
+       "meaning": {
+        "en": "she takes (along)",
+        "hu": "ő visz (magával)",
+        "de": "sie nimmt mit / bringt hin"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "llev{e amos}",
+       "meaning": {
+        "en": "we take (along)",
+        "hu": "mi viszünk (magunkkal)",
+        "de": "wir nehmen mit / bringen hin"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "llev{e áis}",
+       "meaning": {
+        "en": "you all take (along)",
+        "hu": "ti visztek (magatokkal)",
+        "de": "ihr nehmt mit / bringt hin"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "llev{e an}",
+       "meaning": {
+        "en": "they take (along)",
+        "hu": "ők visznek (magukkal)",
+        "de": "sie (mehrere) nehmen mit / bringen hin"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "venir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "ven{s g}{e o}",
+       "meaning": {
+        "en": "I come",
+        "hu": "én jövök",
+        "de": "ich komme"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "v{s ie}n{e es}",
+       "meaning": {
+        "en": "you come",
+        "hu": "te jössz",
+        "de": "du kommst"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "v{s ie}n{e e}",
+       "meaning": {
+        "en": "she comes",
+        "hu": "ő jön",
+        "de": "sie kommt"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "ven{e imos}",
+       "meaning": {
+        "en": "we come",
+        "hu": "mi jövünk",
+        "de": "wir kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "ven{e ís}",
+       "meaning": {
+        "en": "you all come",
+        "hu": "ti jöttök / önök jönnek",
+        "de": "ihr kommt / Sie (Plural) kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "v{s ie}n{e en}",
+       "meaning": {
+        "en": "they come",
+        "hu": "ők jönnek",
+        "de": "sie (mehrere) kommen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "traer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "tra{s ig}{e o}",
+       "meaning": {
+        "en": "I bring",
+        "hu": "én hozok",
+        "de": "ich bringe her"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "tra{e es}",
+       "meaning": {
+        "en": "you bring",
+        "hu": "te hozol",
+        "de": "du bringst her"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "tra{e e}",
+       "meaning": {
+        "en": "she brings",
+        "hu": "ő hoz",
+        "de": "sie bringt her"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "tra{e emos}",
+       "meaning": {
+        "en": "we bring",
+        "hu": "mi hozunk",
+        "de": "wir bringen her"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "tra{e éis}",
+       "meaning": {
+        "en": "you all bring",
+        "hu": "ti hoztok",
+        "de": "ihr bringt her"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "tra{e en}",
+       "meaning": {
+        "en": "they bring",
+        "hu": "ők hoznak",
+        "de": "sie (mehrere) bringen her"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Away from me",
+      "hu": "Tőlem el",
+      "de": "Von mir weg"
+     },
+     "verbs": [
+      0,
+      1
+     ]
+    },
+    {
+     "title": {
+      "en": "Towards me",
+      "hu": "Felém",
+      "de": "Zu mir her"
+     },
+     "verbs": [
+      2,
+      3
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I go",
+      "hu": "én megyek",
+      "de": "ich gehe"
+     },
+     "verb": "ir",
+     "accept": [
+      "voy"
+     ],
+     "form": "{s voy}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you go",
+      "hu": "te mész",
+      "de": "du gehst"
+     },
+     "verb": "ir",
+     "accept": [
+      "vas"
+     ],
+     "form": "v{e as}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she goes",
+      "hu": "ő megy",
+      "de": "sie geht"
+     },
+     "verb": "ir",
+     "accept": [
+      "va"
+     ],
+     "form": "v{e a}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we go",
+      "hu": "mi megyünk",
+      "de": "wir gehen"
+     },
+     "verb": "ir",
+     "accept": [
+      "vamos"
+     ],
+     "form": "v{e amos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all go",
+      "hu": "ti mentek",
+      "de": "ihr geht"
+     },
+     "verb": "ir",
+     "accept": [
+      "vais"
+     ],
+     "form": "v{e ais}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they go",
+      "hu": "ők mennek",
+      "de": "sie (mehrere) gehen"
+     },
+     "verb": "ir",
+     "accept": [
+      "van"
+     ],
+     "form": "v{e an}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I take (along)",
+      "hu": "én viszek (magammal)",
+      "de": "ich nehme mit / bringe hin"
+     },
+     "verb": "llevar",
+     "accept": [
+      "llevo"
+     ],
+     "form": "llev{e o}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you take (along)",
+      "hu": "te viszel (magaddal)",
+      "de": "du nimmst mit / bringst hin"
+     },
+     "verb": "llevar",
+     "accept": [
+      "llevas"
+     ],
+     "form": "llev{e as}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she takes (along)",
+      "hu": "ő visz (magával)",
+      "de": "sie nimmt mit / bringt hin"
+     },
+     "verb": "llevar",
+     "accept": [
+      "lleva"
+     ],
+     "form": "llev{e a}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we take (along)",
+      "hu": "mi viszünk (magunkkal)",
+      "de": "wir nehmen mit / bringen hin"
+     },
+     "verb": "llevar",
+     "accept": [
+      "llevamos"
+     ],
+     "form": "llev{e amos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all take (along)",
+      "hu": "ti visztek (magatokkal)",
+      "de": "ihr nehmt mit / bringt hin"
+     },
+     "verb": "llevar",
+     "accept": [
+      "lleváis"
+     ],
+     "form": "llev{e áis}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they take (along)",
+      "hu": "ők visznek (magukkal)",
+      "de": "sie (mehrere) nehmen mit / bringen hin"
+     },
+     "verb": "llevar",
+     "accept": [
+      "llevan"
+     ],
+     "form": "llev{e an}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I come",
+      "hu": "én jövök",
+      "de": "ich komme"
+     },
+     "verb": "venir",
+     "accept": [
+      "vengo"
+     ],
+     "form": "ven{s g}{e o}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you come",
+      "hu": "te jössz",
+      "de": "du kommst"
+     },
+     "verb": "venir",
+     "accept": [
+      "vienes"
+     ],
+     "form": "v{s ie}n{e es}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she comes",
+      "hu": "ő jön",
+      "de": "sie kommt"
+     },
+     "verb": "venir",
+     "accept": [
+      "viene"
+     ],
+     "form": "v{s ie}n{e e}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we come",
+      "hu": "mi jövünk",
+      "de": "wir kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "venimos"
+     ],
+     "form": "ven{e imos}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all come",
+      "hu": "ti jöttök / önök jönnek",
+      "de": "ihr kommt / Sie (Plural) kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "venís"
+     ],
+     "form": "ven{e ís}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they come",
+      "hu": "ők jönnek",
+      "de": "sie (mehrere) kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vienen"
+     ],
+     "form": "v{s ie}n{e en}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I bring",
+      "hu": "én hozok",
+      "de": "ich bringe her"
+     },
+     "verb": "traer",
+     "accept": [
+      "traigo"
+     ],
+     "form": "tra{s ig}{e o}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you bring",
+      "hu": "te hozol",
+      "de": "du bringst her"
+     },
+     "verb": "traer",
+     "accept": [
+      "traes"
+     ],
+     "form": "tra{e es}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she brings",
+      "hu": "ő hoz",
+      "de": "sie bringt her"
+     },
+     "verb": "traer",
+     "accept": [
+      "trae"
+     ],
+     "form": "tra{e e}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we bring",
+      "hu": "mi hozunk",
+      "de": "wir bringen her"
+     },
+     "verb": "traer",
+     "accept": [
+      "traemos"
+     ],
+     "form": "tra{e emos}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all bring",
+      "hu": "ti hoztok",
+      "de": "ihr bringt her"
+     },
+     "verb": "traer",
+     "accept": [
+      "traéis"
+     ],
+     "form": "tra{e éis}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they bring",
+      "hu": "ők hoznak",
+      "de": "sie (mehrere) bringen her"
+     },
+     "verb": "traer",
+     "accept": [
+      "traen"
+     ],
+     "form": "tra{e en}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Away or towards me?",
+    "hu": "Tőlem el vagy felém?",
+    "de": "Weg von mir oder auf mich zu?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Mañana [voy] *a la oficina*.",
+     "tr": {
+      "en": "Tomorrow I am going to the office.",
+      "hu": "Holnap az irodába megyek.",
+      "de": "Morgen gehe ich ins Büro."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a la oficina* is away from where I am.",
+      "hu": "*a la oficina* onnan el van, ahol én vagyok.",
+      "de": "*a la oficina* ist weg von dort, wo ich bin."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Mi tía [viene] *aquí* en junio.",
+     "tr": {
+      "en": "My aunt is coming here in June.",
+      "hu": "A nagynéném júniusban ide jön.",
+      "de": "Meine Tante kommt im Juni hierher."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*aquí* is where I am, so she moves to me.",
+      "hu": "*aquí* ott van, ahol én vagyok, ezért ő hozzám jön.",
+      "de": "*aquí* ist dort, wo ich bin, also kommt sie zu mir."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "[Llevo] un regalo *a la fiesta* de Ana.",
+     "tr": {
+      "en": "I am taking a gift to Ana's party.",
+      "hu": "Ajándékot viszek Ana bulijára.",
+      "de": "Ich nehme ein Geschenk zu Anas Party mit."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a la fiesta* is away from me.",
+      "hu": "*a la fiesta* tőlem el van.",
+      "de": "*a la fiesta* ist weg von mir."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "¿Me [traes] agua, *por favor*?",
+     "tr": {
+      "en": "Can you bring me water, please?",
+      "hu": "Hoznál nekem vizet, kérlek?",
+      "de": "Bringst du mir bitte Wasser?"
+     },
+     "cat": 1,
+     "why": {
+      "en": "*me* is the receiver, the water comes to me.",
+      "hu": "*me* a kapó, a víz hozzám jön.",
+      "de": "*me* ist der Empfänger, das Wasser kommt zu mir."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*¡Ya* [voy], mamá!",
+     "tr": {
+      "en": "I'm coming, Mom!",
+      "hu": "Megyek, anya!",
+      "de": "Ich komme schon, Mama!"
+     },
+     "cat": 0,
+     "why": {
+      "en": "I move to where she is, so it is away from here.",
+      "hu": "Oda megyek, ahol ő van, tehát innen el.",
+      "de": "Ich gehe dorthin, wo sie ist, also weg von hier."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "¿[Vienes] *a mi casa* el sábado?",
+     "tr": {
+      "en": "Are you coming to my place on Saturday?",
+      "hu": "Szombaton eljössz hozzám?",
+      "de": "Kommst du am Samstag zu mir?"
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a mi casa* is where I am.",
+      "hu": "*a mi casa* ott van, ahol én vagyok.",
+      "de": "*a mi casa* ist dort, wo ich bin."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Mi madre [lleva] a mi hermano *a la escuela*.",
+     "tr": {
+      "en": "My mother takes my brother to school.",
+      "hu": "Anyám viszi a fivéremet az iskolába.",
+      "de": "Meine Mutter bringt meinen Bruder zur Schule."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*a la escuela* is away, she takes him along.",
+      "hu": "*a la escuela* nem itt van, ő viszi oda magával.",
+      "de": "*a la escuela* ist weg von hier, sie nimmt ihn mit."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Mis amigos [traen] pastel *a mi casa*.",
+     "tr": {
+      "en": "My friends bring cake to my house.",
+      "hu": "A barátaim tortát hoznak hozzám.",
+      "de": "Meine Freunde bringen Kuchen zu mir nach Hause."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a mi casa* is where I am.",
+      "hu": "*a mi casa* ott van, ahol én vagyok.",
+      "de": "*a mi casa* ist dort, wo ich bin."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Espera, [voy] *contigo*.",
+     "tr": {
+      "en": "Wait, I'm coming with you.",
+      "hu": "Várj, veled megyek.",
+      "de": "Warte, ich komme mit dir."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*contigo*: I move to where you are.",
+      "hu": "*contigo*: oda megyek, ahol te vagy.",
+      "de": "*contigo*: ich gehe dorthin, wo du bist."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "Tu hermano [viene] *a mi fiesta*.",
+     "tr": {
+      "en": "Your brother is coming to my party.",
+      "hu": "A bátyád eljön a bulimra.",
+      "de": "Dein Bruder kommt auf meine Party."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a mi fiesta* is where I am.",
+      "hu": "*a mi fiesta* ott van, ahol én vagyok.",
+      "de": "*a mi fiesta* ist dort, wo ich bin."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "[Llevamos] a los niños *al parque*.",
+     "tr": {
+      "en": "We are taking the kids to the park.",
+      "hu": "Elvisszük a gyerekeket a parkba.",
+      "de": "Wir bringen die Kinder in den Park."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*al parque* is away from here.",
+      "hu": "*al parque* innen el van.",
+      "de": "*al parque* ist weg von hier."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "Ana [trae] su guitarra *aquí*.",
+     "tr": {
+      "en": "Ana is bringing her guitar here.",
+      "hu": "Ana ide hozza a gitárját.",
+      "de": "Ana bringt ihre Gitarre hierher."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*aquí* is where I am.",
+      "hu": "*aquí* ott van, ahol én vagyok.",
+      "de": "*aquí* ist dort, wo ich bin."
+     }
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "Only I move, away from here",
+      "hu": "Csak én megyek, innen el",
+      "de": "Nur ich bewege mich, weg von hier"
+     },
+     "cat": 0,
+     "example": "Voy al mercado."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "I carry something or someone along, away",
+      "hu": "Valamit vagy valakit magammal viszek, el innen",
+      "de": "Ich nehme etwas oder jemanden mit, weg von hier"
+     },
+     "cat": 0,
+     "example": "Llevo a mi amigo al parque."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "Only you move, to where I am",
+      "hu": "Csak te mozogsz, oda, ahol én vagyok",
+      "de": "Nur du bewegst dich, dorthin, wo ich bin"
+     },
+     "cat": 1,
+     "example": "¿Vienes a mi casa?"
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "Someone carries something to where I am",
+      "hu": "Valaki valamit hozzám hoz",
+      "de": "Jemand bringt etwas zu mir"
+     },
+     "cat": 1,
+     "example": "Mi tía trae pan a mi casa."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Tomorrow I am going to the market.",
+      "hu": "Holnap a piacra megyek.",
+      "de": "Morgen gehe ich zum Markt."
+     },
+     "sentence": "Mañana ___ al mercado.",
+     "options": [
+      "voy",
+      "vas",
+      "vamos",
+      "voyo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Only I move, away from here.",
+      "hu": "Csak én megyek, innen el.",
+      "de": "Nur ich bewege mich, weg von hier."
+     },
+     "wrong": [
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez mi.",
+       "de": "Das ist wir."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "My uncle comes here every summer.",
+      "hu": "A nagybátyám minden nyáron idejön.",
+      "de": "Mein Onkel kommt jeden Sommer hierher."
+     },
+     "sentence": "Mi tío ___ aquí cada verano.",
+     "options": [
+      "viene",
+      "vienes",
+      "vienen",
+      "va"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "He moves to where I am.",
+      "hu": "Ő hozzám jön.",
+      "de": "Er kommt zu mir."
+     },
+     "wrong": [
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "Ir goes away, but aquí is where I am.",
+       "hu": "Az ir elmenést jelent, de az aquí ott van, ahol én vagyok.",
+       "de": "Ir geht weg, aber aquí ist dort, wo ich bin."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "I am taking bread to my aunt's house.",
+      "hu": "Kenyeret viszek a nagynéném házába.",
+      "de": "Ich bringe Brot zum Haus meiner Tante."
+     },
+     "sentence": "___ pan a casa de mi tía.",
+     "options": [
+      "Llevo",
+      "llevas",
+      "llevan",
+      "llevé"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "I carry it away from here.",
+      "hu": "Innen el viszem.",
+      "de": "Ich nehme es weg von hier mit."
+     },
+     "wrong": [
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "That is the preterite.",
+       "hu": "Ez a befejezett múlt.",
+       "de": "Das ist der Indefinido."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "My brother brings me water.",
+      "hu": "A fivérem hoz nekem vizet.",
+      "de": "Mein Bruder bringt mir Wasser."
+     },
+     "sentence": "Mi hermano me ___ agua.",
+     "options": [
+      "trae",
+      "traigo",
+      "traes",
+      "traen"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The water comes to me.",
+      "hu": "A víz hozzám jön.",
+      "de": "Das Wasser kommt zu mir."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Is your sister coming to my house on Saturday?",
+      "hu": "A nővéred eljön hozzám szombaton?",
+      "de": "Kommt deine Schwester am Samstag zu mir?"
+     },
+     "sentence": "¿Tu hermana ___ a mi casa el sábado?",
+     "options": [
+      "viene",
+      "vengo",
+      "vienen",
+      "venimos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "She moves to where I am.",
+      "hu": "Ő hozzám jön.",
+      "de": "Sie kommt zu mir."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez mi.",
+       "de": "Das ist wir."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "We are going to the beach on Friday.",
+      "hu": "Pénteken a strandra megyünk.",
+      "de": "Am Freitag gehen wir zum Strand."
+     },
+     "sentence": "El viernes ___ a la playa.",
+     "options": [
+      "vamos",
+      "voy",
+      "van",
+      "vas"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "We move away from here.",
+      "hu": "Mi innen el megyünk.",
+      "de": "Wir gehen weg von hier."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "They take the dog to the vet.",
+      "hu": "Elviszik a kutyát az állatorvoshoz.",
+      "de": "Sie bringen den Hund zum Tierarzt."
+     },
+     "sentence": "___ al perro al veterinario.",
+     "options": [
+      "Llevan",
+      "llevo",
+      "lleva",
+      "llevamos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "They carry him away from here.",
+      "hu": "Ők innen el viszik.",
+      "de": "Sie nehmen ihn weg von hier mit."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő.",
+       "de": "Das ist er oder sie."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez mi.",
+       "de": "Das ist wir."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "My cousins bring a cake here.",
+      "hu": "Az unokatestvéreim hoznak ide egy tortát.",
+      "de": "Meine Cousins bringen einen Kuchen hierher."
+     },
+     "sentence": "Mis primos ___ un pastel aquí.",
+     "options": [
+      "traen",
+      "trae",
+      "traemos",
+      "traigo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The cake comes to where I am.",
+      "hu": "A torta oda jön, ahol én vagyok.",
+      "de": "Der Kuchen kommt dorthin, wo ich bin."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő.",
+       "de": "Das ist er oder sie."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez mi.",
+       "de": "Das ist wir."
+      },
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "She goes to work by bus.",
+      "hu": "Ő busszal megy munkába.",
+      "de": "Sie fährt mit dem Bus zur Arbeit."
+     },
+     "sentence": "Ella ___ al trabajo en autobús.",
+     "options": [
+      "va",
+      "voy",
+      "vas",
+      "van"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "She moves away from here.",
+      "hu": "Ő innen el megy.",
+      "de": "Sie geht weg von hier."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "Does Luis take his dog to the park?",
+      "hu": "Luis elviszi a kutyáját a parkba?",
+      "de": "Nimmt Luis seinen Hund mit in den Park?"
+     },
+     "sentence": "¿Luis ___ a su perro al parque?",
+     "options": [
+      "lleva",
+      "llevo",
+      "llevas",
+      "llevan"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "He takes the dog along, away.",
+      "hu": "Magával viszi a kutyát, el innen.",
+      "de": "Er nimmt den Hund mit, weg von hier."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "We come here every day.",
+      "hu": "Minden nap idejövünk.",
+      "de": "Wir kommen jeden Tag hierher."
+     },
+     "sentence": "___ aquí todos los días.",
+     "options": [
+      "Venimos",
+      "vengo",
+      "vienen",
+      "vienes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "We move to where I am.",
+      "hu": "Mi oda jövünk, ahol én vagyok.",
+      "de": "Wir kommen dorthin, wo ich bin."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez én.",
+       "de": "Das ist ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez ők.",
+       "de": "Das ist sie (Plural)."
+      },
+      {
+       "en": "That is you.",
+       "hu": "Ez te.",
+       "de": "Das ist du."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Mis padres van a Puebla en junio.",
+     "target": "van",
+     "tr": {
+      "en": "My parents are going to Puebla in June.",
+      "hu": "A szüleim júniusban Pueblába mennek.",
+      "de": "Meine Eltern fahren im Juni nach Puebla."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "going away from the speaker",
+        "hu": "eltávolodni a beszélőtől",
+        "de": "sich vom Sprecher entfernen"
+       }
+      },
+      {
+       "text": {
+        "en": "coming toward the speaker",
+        "hu": "közeledni a beszélőhöz",
+        "de": "sich dem Sprecher nähern"
+       },
+       "wrong": {
+        "en": "Venir would go toward the speaker's place; but Puebla is another place, not where I am speaking: van, so ir.",
+        "hu": "A venir a beszélő helye felé irányulna; de Puebla másik hely, nem az, ahol beszélek: van, tehát ir.",
+        "de": "Venir würde auf den Ort des Sprechers zugehen; Puebla ist aber ein anderer Ort, nicht der, an dem ich spreche: van, also ir."
+       }
+      },
+      {
+       "text": {
+        "en": "taking something or someone away from the speaker",
+        "hu": "valamit vagy valakit elvinni a beszélőtől",
+        "de": "etwas oder jemanden vom Sprecher weg mitnehmen"
+       },
+       "wrong": {
+        "en": "Llevar would mean they take something or someone along; there is no object in the sentence, only my parents move: van, so ir.",
+        "hu": "A llevar azt jelentené, hogy valamit vagy valakit magukkal visznek; a mondatban nincs tárgy, csak a szüleim mozognak: van, tehát ir.",
+        "de": "Llevar würde bedeuten, dass sie etwas oder jemanden mitnehmen; im Satz gibt es kein Objekt, nur meine Eltern bewegen sich: van, also ir."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "¿Vienes a mi casa el sábado?",
+     "target": "Vienes",
+     "tr": {
+      "en": "Are you coming to my place on Saturday?",
+      "hu": "Szombaton eljössz hozzám?",
+      "de": "Kommst du am Samstag zu mir?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "going away from the speaker",
+        "hu": "eltávolodni a beszélőtől",
+        "de": "sich vom Sprecher entfernen"
+       },
+       "wrong": {
+        "en": "Ir is movement away from the speaker; but my house is my own place, the movement goes toward me: Vienes, so venir.",
+        "hu": "Az ir a beszélőtől távolodó mozgás; de az én házam a saját helyem, a mozgás felém tart: Vienes, tehát venir.",
+        "de": "Ir ist eine Bewegung vom Sprecher weg; mein Haus ist aber mein eigener Ort, die Bewegung geht auf mich zu: Vienes, also venir."
+       }
+      },
+      {
+       "text": {
+        "en": "coming toward the speaker",
+        "hu": "közeledni a beszélőhöz",
+        "de": "sich dem Sprecher nähern"
+       }
+      },
+      {
+       "text": {
+        "en": "bringing something to where the speaker is",
+        "hu": "valamit oda vinni, ahol a beszélő van",
+        "de": "etwas dorthin bringen, wo der Sprecher ist"
+       },
+       "wrong": {
+        "en": "Traer would mean you bring something; the sentence only asks whether you yourself will come: Vienes, so venir.",
+        "hu": "A traer azt jelentené, hogy valamit hozol; a mondat csak azt kérdezi, hogy te magad eljössz-e: Vienes, tehát venir.",
+        "de": "Traer würde bedeuten, dass du etwas bringst; der Satz fragt nur, ob du selbst kommst: Vienes, also venir."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Llevo a mi hermana al cine.",
+     "target": "Llevo",
+     "tr": {
+      "en": "I am taking my sister to the movies.",
+      "hu": "Elviszem a nővéremet moziba.",
+      "de": "Ich nehme meine Schwester mit ins Kino."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "bringing something to where the speaker is",
+        "hu": "valamit oda vinni, ahol a beszélő van",
+        "de": "etwas dorthin bringen, wo der Sprecher ist"
+       },
+       "wrong": {
+        "en": "Traer would mean I bring my sister here, where I am speaking now; but the cinema is another place: Llevo, so llevar.",
+        "hu": "A traer azt jelentené, hogy a nővéremet ide hozom, ahol most beszélek; de a mozi másik hely: Llevo, tehát llevar.",
+        "de": "Traer würde bedeuten, dass ich meine Schwester hierher bringe, wo ich gerade spreche; das Kino ist aber woanders: Llevo, also llevar."
+       }
+      },
+      {
+       "text": {
+        "en": "going away from the speaker",
+        "hu": "eltávolodni a beszélőtől",
+        "de": "sich vom Sprecher entfernen"
+       },
+       "wrong": {
+        "en": "Ir would only say that I go myself; I also take my sister, so llevar is needed: Llevo.",
+        "hu": "Az ir csak azt mondaná, hogy én magam megyek; a nővéremet is viszem, ezért llevar kell: Llevo.",
+        "de": "Ir würde nur sagen, dass ich selbst gehe; ich nehme meine Schwester auch mit, darum braucht man llevar: Llevo."
+       }
+      },
+      {
+       "text": {
+        "en": "taking something or someone away from the speaker",
+        "hu": "valamit vagy valakit elvinni a beszélőtől",
+        "de": "etwas oder jemanden vom Sprecher weg mitnehmen"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Trae tu libro aquí, por favor.",
+     "target": "Trae",
+     "tr": {
+      "en": "Bring your book here, please.",
+      "hu": "Hozd ide a könyvedet, kérlek.",
+      "de": "Bring bitte dein Buch hierher."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "bringing something to where the speaker is",
+        "hu": "valamit oda vinni, ahol a beszélő van",
+        "de": "etwas dorthin bringen, wo der Sprecher ist"
+       }
+      },
+      {
+       "text": {
+        "en": "taking something or someone away from the speaker",
+        "hu": "valamit vagy valakit elvinni a beszélőtől",
+        "de": "etwas oder jemanden vom Sprecher weg mitnehmen"
+       },
+       "wrong": {
+        "en": "Llevar would mean you take the book somewhere else; but \"aquí\" points here, to the speaker's place: Trae, so traer.",
+        "hu": "A llevar azt jelentené, hogy a könyvet máshová viszed; de az „aquí” ide mutat, a beszélő helyére: Trae, tehát traer.",
+        "de": "Llevar würde bedeuten, dass du das Buch woandershin mitnimmst; „aquí“ zeigt aber hierher, an den Ort des Sprechers: Trae, also traer."
+       }
+      },
+      {
+       "text": {
+        "en": "coming toward the speaker",
+        "hu": "közeledni a beszélőhöz",
+        "de": "sich dem Sprecher nähern"
+       },
+       "wrong": {
+        "en": "Venir would only describe your own movement; the book has to be brought too, so traer is needed: Trae.",
+        "hu": "A venir csak a saját mozgásodat írná le; a könyvet is el kell hozni, ezért traer kell: Trae.",
+        "de": "Venir würde nur deine eigene Bewegung beschreiben; das Buch muss auch gebracht werden, darum braucht man traer: Trae."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "¡Ya voy, mamá!",
+     "target": "voy",
+     "tr": {
+      "en": "I'm coming, Mom!",
+      "hu": "Megyek, anya!",
+      "de": "Ich komme schon, Mama!"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "coming toward the speaker",
+        "hu": "közeledni a beszélőhöz",
+        "de": "sich dem Sprecher nähern"
+       },
+       "wrong": {
+        "en": "Venir would go toward my place right now; but when called I go to where Mom is, so I move away: voy, from ir.",
+        "hu": "A venir a hozzám való mozgást jelentené; de amikor hívnak, odamegyek, ahol anya van, tehát távolodom: voy, az ir igéből.",
+        "de": "Venir würde auf meinen jetzigen Ort zugehen; wenn ich gerufen werde, gehe ich aber dorthin, wo Mama ist, ich entferne mich also: voy, von ir."
+       }
+      },
+      {
+       "text": {
+        "en": "answering a call: the movement goes toward where the caller is",
+        "hu": "hívásra válaszolva: a mozgás oda tart, ahol a hívó van",
+        "de": "auf einen Ruf antworten: die Bewegung geht dorthin, wo der Rufende ist"
+       }
+      },
+      {
+       "text": {
+        "en": "taking something or someone away from the speaker",
+        "hu": "valamit vagy valakit elvinni a beszélőtől",
+        "de": "etwas oder jemanden vom Sprecher weg mitnehmen"
+       },
+       "wrong": {
+        "en": "Llevar would mean I take something; there is no object in the sentence, only my own movement: voy.",
+        "hu": "A llevar azt jelentené, hogy viszek valamit; a mondatban nincs tárgy, csak a saját mozgásom: voy.",
+        "de": "Llevar würde bedeuten, dass ich etwas mitnehme; im Satz gibt es kein Objekt, nur meine eigene Bewegung: voy."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Mi jefe viene aquí a las nueve.",
+     "target": "viene",
+     "tr": {
+      "en": "My boss is coming here at nine.",
+      "hu": "A főnököm kilenckor ide jön.",
+      "de": "Mein Chef kommt um neun Uhr hierher."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "taking something or someone away from the speaker",
+        "hu": "valamit vagy valakit elvinni a beszélőtől",
+        "de": "etwas oder jemanden vom Sprecher weg mitnehmen"
+       },
+       "wrong": {
+        "en": "Llevar would mean my boss takes something or someone; there is no object in the sentence, he arrives himself: viene, so venir.",
+        "hu": "A llevar azt jelentené, hogy a főnököm valamit vagy valakit visz; a mondatban nincs tárgy, ő maga érkezik: viene, tehát venir.",
+        "de": "Llevar würde bedeuten, dass mein Chef etwas oder jemanden mitnimmt; im Satz gibt es kein Objekt, er kommt selbst: viene, also venir."
+       }
+      },
+      {
+       "text": {
+        "en": "going away from the speaker",
+        "hu": "eltávolodni a beszélőtől",
+        "de": "sich vom Sprecher entfernen"
+       },
+       "wrong": {
+        "en": "Ir would lead away from the speaker's place; but \"aquí\" points here, my boss comes to me: viene, so venir.",
+        "hu": "Az ir a beszélő helyétől távolodna; de az „aquí” ide mutat, a főnököm hozzám jön: viene, tehát venir.",
+        "de": "Ir würde sich vom Ort des Sprechers entfernen; „aquí“ zeigt aber hierher, mein Chef kommt zu mir: viene, also venir."
+       }
+      },
+      {
+       "text": {
+        "en": "coming toward the speaker",
+        "hu": "közeledni a beszélőhöz",
+        "de": "sich dem Sprecher nähern"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Vienes a mi casa y traes el postre.",
+     "target": "traes",
+     "tr": {
+      "en": "You come to my house and bring the dessert.",
+      "hu": "Eljössz hozzám, és hozod a desszertet.",
+      "de": "Du kommst zu mir und bringst den Nachtisch mit."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "taking something or someone away from the speaker",
+        "hu": "valamit vagy valakit elvinni a beszélőtől",
+        "de": "etwas oder jemanden vom Sprecher weg mitnehmen"
+       },
+       "wrong": {
+        "en": "Llevar would mean you take the dessert away from me; but you bring it to my house: traes, so traer.",
+        "hu": "A llevar azt jelentené, hogy a desszertet elviszed tőlem; de te hozzám hozod: traes, tehát traer.",
+        "de": "Llevar würde bedeuten, dass du den Nachtisch von mir weg mitnimmst; du bringst ihn aber zu meinem Haus: traes, also traer."
+       }
+      },
+      {
+       "text": {
+        "en": "bringing something to where the speaker is",
+        "hu": "valamit oda vinni, ahol a beszélő van",
+        "de": "etwas dorthin bringen, wo der Sprecher ist"
+       }
+      },
+      {
+       "text": {
+        "en": "going away from the speaker",
+        "hu": "eltávolodni a beszélőtől",
+        "de": "sich vom Sprecher entfernen"
+       },
+       "wrong": {
+        "en": "Ir would only be your own movement, not carrying the dessert; that is why traer is needed: traes.",
+        "hu": "Az ir csak a te mozgásod volna, nem a desszert vitele; ezért kell a traer: traes.",
+        "de": "Ir wäre nur deine eigene Bewegung, nicht das Mitbringen des Nachtischs; darum braucht man traer: traes."
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I go to the park",
+      "hu": "Megyek a parkba",
+      "de": "Ich gehe in den Park"
+     },
+     "accept": [
+      [
+       "voy",
+       "al",
+       "parque"
+      ]
+     ],
+     "extra": [
+      "vengo",
+      "vas",
+      "va"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "She comes here",
+      "hu": "Ő idejön",
+      "de": "Sie kommt hierher"
+     },
+     "accept": [
+      [
+       "viene",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "vienes",
+      "vengo",
+      "vienen"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "We bring bread",
+      "hu": "Kenyeret hozunk (ide)",
+      "de": "Wir bringen Brot (hierher)"
+     },
+     "accept": [
+      [
+       "traemos",
+       "pan"
+      ]
+     ],
+     "extra": [
+      "traigo",
+      "traen",
+      "trae"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "I take my sister",
+      "hu": "Elviszem a nővéremet",
+      "de": "Ich nehme meine Schwester mit"
+     },
+     "accept": [
+      [
+       "llevo",
+       "a",
+       "mi",
+       "hermana"
+      ]
+     ],
+     "extra": [
+      "llevas",
+      "lleva",
+      "llevé"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "They are coming to my house",
+      "hu": "Hozzám jönnek",
+      "de": "Sie kommen zu mir"
+     },
+     "accept": [
+      [
+       "vienen",
+       "a",
+       "mi",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "vengo",
+      "viene",
+      "vamos"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Marta is going to the party",
+      "hu": "Marta megy a buliba",
+      "de": "Marta geht zur Party"
+     },
+     "accept": [
+      [
+       "Marta",
+       "va",
+       "a",
+       "la",
+       "fiesta"
+      ],
+      [
+       "va",
+       "Marta",
+       "a",
+       "la",
+       "fiesta"
+      ]
+     ],
+     "extra": [
+      "voy",
+      "vas",
+      "vamos"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "Ana brings a gift",
+      "hu": "Ana ajándékot hoz (ide)",
+      "de": "Ana bringt ein Geschenk (hierher)"
+     },
+     "accept": [
+      [
+       "Ana",
+       "trae",
+       "un",
+       "regalo"
+      ]
+     ],
+     "extra": [
+      "traigo",
+      "traes",
+      "traen"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I come here every day",
+      "hu": "Minden nap idejövök",
+      "de": "Ich komme jeden Tag hierher"
+     },
+     "accept": [
+      [
+       "vengo",
+       "aquí",
+       "todos",
+       "los",
+       "días"
+      ],
+      [
+       "todos",
+       "los",
+       "días",
+       "vengo",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "vienes",
+      "viene",
+      "venimos"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "We take the kids",
+      "hu": "Elvisszük a gyerekeket",
+      "de": "Wir nehmen die Kinder mit"
+     },
+     "accept": [
+      [
+       "llevamos",
+       "a",
+       "los",
+       "niños"
+      ]
+     ],
+     "extra": [
+      "llevo",
+      "llevan",
+      "llevas"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "I am going now",
+      "hu": "Most megyek",
+      "de": "Ich gehe jetzt"
+     },
+     "accept": [
+      [
+       "ahora",
+       "voy"
+      ],
+      [
+       "voy",
+       "ahora"
+      ]
+     ],
+     "extra": [
+      "vengo",
+      "vas",
+      "va"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am going to the bank.",
+      "hu": "A bankba megyek.",
+      "de": "Ich gehe zur Bank."
+     },
+     "model": "*Voy* al banco.",
+     "accept": [
+      "Voy al banco.",
+      "voy al banco",
+      "yo voy al banco"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Only I move, away from here.",
+      "hu": "Csak én megyek, innen el.",
+      "de": "Nur ich bewege mich, weg von hier."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She is coming here.",
+      "hu": "Ő idejön.",
+      "de": "Sie kommt hierher."
+     },
+     "model": "Ella *viene* aquí.",
+     "accept": [
+      "Ella viene aquí.",
+      "viene aquí",
+      "viene acá",
+      "ella viene aquí",
+      "ella viene acá"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "*aquí* is where I am.",
+      "hu": "*aquí* ott van, ahol én vagyok.",
+      "de": "*aquí* ist dort, wo ich bin."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I take the dog to the vet.",
+      "hu": "Elviszem a kutyát az állatorvoshoz.",
+      "de": "Ich bringe den Hund zum Tierarzt."
+     },
+     "model": "*Llevo* al perro al veterinario.",
+     "accept": [
+      "Llevo al perro al veterinario.",
+      "llevo al perro al veterinario",
+      "llevo a mi perro al veterinario",
+      "yo llevo al perro al veterinario",
+      "yo llevo a mi perro al veterinario"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "I carry him along, away.",
+      "hu": "Magammal viszem, el innen.",
+      "de": "Ich nehme ihn mit, weg von hier."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He brings me water.",
+      "hu": "Ő hoz nekem vizet.",
+      "de": "Er bringt mir Wasser."
+     },
+     "model": "Él me *trae* agua.",
+     "accept": [
+      "Él me trae agua.",
+      "me trae agua",
+      "él me trae agua"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The water comes to me.",
+      "hu": "A víz hozzám jön.",
+      "de": "Das Wasser kommt zu mir."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We are going to the park.",
+      "hu": "A parkba megyünk.",
+      "de": "Wir gehen in den Park."
+     },
+     "model": "*Vamos* al parque.",
+     "accept": [
+      "Vamos al parque.",
+      "vamos al parque",
+      "nosotros/nosotras vamos al parque"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "We move away from here.",
+      "hu": "Mi innen el megyünk.",
+      "de": "Wir gehen weg von hier."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Are you coming to my party?",
+      "hu": "Eljössz a bulimra?",
+      "de": "Kommst du zu meiner Party?"
+     },
+     "model": "¿*Vienes* a mi fiesta?",
+     "accept": [
+      "¿Vienes a mi fiesta?",
+      "vienes a mi fiesta",
+      "tú vienes a mi fiesta",
+      "viene a mi fiesta",
+      "usted viene a mi fiesta",
+      "viene usted a mi fiesta",
+      "vienen a mi fiesta",
+      "ustedes vienen a mi fiesta",
+      "venís a mi fiesta",
+      "vienen ustedes a mi fiesta"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The party is where I am. {:es} vosotros *venís*, {:ar} vos *venís*.",
+      "hu": "A buli ott van, ahol én vagyok. {:es} vosotros *venís*, {:ar} vos *venís*.",
+      "de": "Die Party ist dort, wo ich bin. {:es} vosotros *venís*, {:ar} vos *venís*."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We bring bread here.",
+      "hu": "Kenyeret hozunk ide.",
+      "de": "Wir bringen Brot hierher."
+     },
+     "model": "*Traemos* pan aquí.",
+     "accept": [
+      "Traemos pan aquí.",
+      "traemos pan aquí",
+      "traemos pan acá",
+      "nosotros/nosotras traemos pan aquí",
+      "nosotros/nosotras traemos pan acá",
+      "aquí traemos pan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The bread comes to where I am.",
+      "hu": "A kenyér oda jön, ahol én vagyok.",
+      "de": "Das Brot kommt dorthin, wo ich bin."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am going with you.",
+      "hu": "Megyek veled.",
+      "de": "Ich gehe mit dir."
+     },
+     "model": "*Voy* contigo.",
+     "accept": [
+      "Voy contigo.",
+      "voy contigo",
+      "yo voy contigo",
+      "voy con usted",
+      "yo voy con usted",
+      "voy con ustedes",
+      "yo voy con ustedes",
+      "voy con vos",
+      "yo voy con vos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "I move to where you are.",
+      "hu": "Oda megyek, ahol te vagy.",
+      "de": "Ich gehe dorthin, wo du bist."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They take the kids to school.",
+      "hu": "Iskolába viszik a gyerekeket.",
+      "de": "Sie bringen die Kinder zur Schule."
+     },
+     "model": "*Llevan* a los niños a la escuela.",
+     "accept": [
+      "Llevan a los niños a la escuela.",
+      "llevan a los niños a la escuela",
+      "ellos/ellas llevan a los niños a la escuela",
+      "llevan a los niños al colegio",
+      "ellos/ellas llevan a los niños al colegio"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "They carry the kids away.",
+      "hu": "Elviszik a gyerekeket.",
+      "de": "Sie bringen die Kinder weg."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am coming to your house.",
+      "hu": "Megyek hozzád.",
+      "de": "Ich gehe zu dir."
+     },
+     "model": "*Voy* a tu casa.",
+     "accept": [
+      "Voy a tu casa.",
+      "voy a tu casa",
+      "yo voy a tu casa",
+      "voy a su casa",
+      "yo voy a su casa",
+      "voy a casa de usted",
+      "yo voy a casa de usted"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "English says coming, Spanish says ir.",
+      "hu": "Sokszor mondanál itt \"jövök\"-et, de a spanyol az ir-t használja.",
+      "de": "Im Deutschen sagt man hier oft \"komme\", das Spanische nimmt ir."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "fromEs",
+     "sentence": "*Voy* a la escuela.",
+     "model": {
+      "en": "I am going to school.",
+      "hu": "Iskolába megyek.",
+      "de": "Ich gehe zur Schule."
+     },
+     "accept": {
+      "en": [
+       "I am going to school.",
+       "I go to school",
+       "I am going to school"
+      ],
+      "hu": [
+       "Iskolába megyek",
+       "Megyek iskolába",
+       "Megyek az iskolába"
+      ],
+      "de": [
+       "Ich gehe zur Schule",
+       "Ich gehe in die Schule"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Only I move, away from here.",
+      "hu": "Csak én megyek, innen el.",
+      "de": "Nur ich bewege mich, weg von hier."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "fromEs",
+     "sentence": "Mi tía *viene* aquí.",
+     "model": {
+      "en": "My aunt is coming here.",
+      "hu": "A nagynéném idejön.",
+      "de": "Meine Tante kommt hierher."
+     },
+     "accept": {
+      "en": [
+       "My aunt is coming here.",
+       "my aunt comes here",
+       "my aunt is coming here",
+       "my aunt is coming over here"
+      ],
+      "hu": [
+       "A nagynéném idejön",
+       "Idejön a nagynéném",
+       "A nagynéném ide jön"
+      ],
+      "de": [
+       "Meine Tante kommt hierher",
+       "Meine Tante kommt her"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "*aquí* is where I am.",
+      "hu": "*aquí* ott van, ahol én vagyok.",
+      "de": "*aquí* ist dort, wo ich bin."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "fromEs",
+     "sentence": "¿Me *traes* un café?",
+     "model": {
+      "en": "Can you bring me a coffee?",
+      "hu": "Hozol nekem egy kávét?",
+      "de": "Bringst du mir einen Kaffee?"
+     },
+     "accept": {
+      "en": [
+       "Can you bring me a coffee?",
+       "can you bring me coffee",
+       "can you bring me a coffee",
+       "could you bring me coffee",
+       "could you bring me a coffee",
+       "will you bring me coffee",
+       "will you bring me a coffee",
+       "would you bring me coffee",
+       "would you bring me a coffee"
+      ],
+      "hu": [
+       "Hozol nekem egy kávét",
+       "Hoznál nekem egy kávét",
+       "Tudnál hozni egy kávét"
+      ],
+      "de": [
+       "Bringst du mir einen Kaffee",
+       "Kannst du mir einen Kaffee bringen",
+       "Bringst du mir bitte einen Kaffee"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "The coffee comes to me.",
+      "hu": "A kávé hozzám jön.",
+      "de": "Der Kaffee kommt zu mir."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Llevo* a mi hermano al médico.",
+     "model": {
+      "en": "I am taking my brother to the doctor.",
+      "hu": "Elviszem a fivéremet az orvoshoz.",
+      "de": "Ich bringe meinen Bruder zum Arzt."
+     },
+     "accept": {
+      "en": [
+       "I am taking my brother to the doctor.",
+       "I take my brother to the doctor",
+       "I take my brother to the doctor's",
+       "I take my brother to the doctor's office",
+       "I am taking my brother to the doctor",
+       "I am taking my brother to the doctor's",
+       "I am taking my brother to the doctor's office"
+      ],
+      "hu": [
+       "Elviszem a fivéremet az orvoshoz",
+       "Viszem a fivéremet az orvoshoz"
+      ],
+      "de": [
+       "Ich bringe meinen Bruder zum Arzt",
+       "Ich nehme meinen Bruder zum Arzt mit"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "I take him along, away.",
+      "hu": "Magammal viszem, el innen.",
+      "de": "Ich nehme ihn mit, weg von hier."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "¡*Ya voy*!",
+     "model": {
+      "en": "I am coming!",
+      "hu": "Megyek már!",
+      "de": "Ich komme gleich!"
+     },
+     "accept": {
+      "en": [
+       "I am coming!",
+       "I am coming",
+       "I am coming now",
+       "I am on my way",
+       "I will be right there",
+       "I am going"
+      ],
+      "hu": [
+       "Megyek már",
+       "Megyek",
+       "Megyek máris"
+      ],
+      "de": [
+       "Ich komme gleich",
+       "Ich komme",
+       "Ich komme schon"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "English says coming, Spanish says ir.",
+      "hu": "Sokszor mondanál itt \"jövök\"-et, de a spanyol az ir-t használja.",
+      "de": "Im Deutschen sagt man hier oft \"komme\", das Spanische nimmt ir."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "*Vienen* a mi casa hoy.",
+     "model": {
+      "en": "They are coming to my house today.",
+      "hu": "Ma hozzám jönnek.",
+      "de": "Sie kommen heute zu mir."
+     },
+     "accept": {
+      "en": [
+       "They are coming to my house today.",
+       "today they are coming to my house",
+       "today they are coming to my home",
+       "today they come to my house",
+       "today they come to my home",
+       "they are coming to my house today",
+       "they are coming to my home today",
+       "they come to my house today",
+       "they come to my home today"
+      ],
+      "hu": [
+       "Ma hozzám jönnek",
+       "Ma eljönnek hozzám",
+       "Hozzám jönnek ma"
+      ],
+      "de": [
+       "Sie kommen heute zu mir",
+       "Heute kommen sie zu mir"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a mi casa* is where I am.",
+      "hu": "*a mi casa* ott van, ahol én vagyok.",
+      "de": "*a mi casa* ist dort, wo ich bin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Llevo pan a la fiesta.",
+     "tr": {
+      "en": "I take bread to the party.",
+      "hu": "Kenyeret viszek a buliba.",
+      "de": "Ich nehme Brot mit zur Party."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Llevamos* pan a la fiesta.",
+     "accept": [
+      "Llevamos pan a la fiesta.",
+      "llevamos pan a la fiesta",
+      "nosotros llevamos pan a la fiesta",
+      "nosotras llevamos pan a la fiesta"
+     ],
+     "why": {
+      "en": "llevo → llevamos (regular -amos)",
+      "hu": "llevo → llevamos (szabályos -amos)",
+      "de": "llevo → llevamos (regelmäßig -amos)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Voy al mercado.",
+     "tr": {
+      "en": "I go to the market.",
+      "hu": "A piacra megyek.",
+      "de": "Ich gehe zum Markt."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Vamos* al mercado.",
+     "accept": [
+      "Vamos al mercado.",
+      "vamos al mercado",
+      "nosotros vamos al mercado",
+      "nosotras vamos al mercado"
+     ],
+     "why": {
+      "en": "voy → vamos (ir is irregular)",
+      "hu": "voy → vamos (az ir rendhagyó)",
+      "de": "voy → vamos (ir ist unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Mi tía viene aquí.",
+     "tr": {
+      "en": "My aunt comes here.",
+      "hu": "A nagynéném idejön.",
+      "de": "Meine Tante kommt hierher."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Mis tías *vienen* aquí.",
+     "accept": [
+      "Mis tías vienen aquí.",
+      "mis tías vienen aquí",
+      "mis tías vienen acá"
+     ],
+     "why": {
+      "en": "viene → vienen (they: -en)",
+      "hu": "viene → vienen (ők: -en)",
+      "de": "viene → vienen (sie, Plural: -en)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Traigo agua.",
+     "tr": {
+      "en": "I bring water.",
+      "hu": "Vizet hozok.",
+      "de": "Ich bringe Wasser."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Traemos* agua.",
+     "accept": [
+      "Traemos agua.",
+      "traemos agua",
+      "nosotros traemos agua",
+      "nosotras traemos agua"
+     ],
+     "why": {
+      "en": "traigo → traemos (the g goes away)",
+      "hu": "traigo → traemos (a g eltűnik)",
+      "de": "traigo → traemos (das g fällt weg)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Vienes a mi casa.",
+     "tr": {
+      "en": "You come to my house.",
+      "hu": "Eljössz hozzám.",
+      "de": "Du kommst zu mir."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No vienes* a mi casa.",
+     "accept": [
+      "No vienes a mi casa.",
+      "no vienes a mi casa",
+      "tú no vienes a mi casa"
+     ],
+     "why": {
+      "en": "vienes → no vienes (no goes before the verb)",
+      "hu": "vienes → no vienes (a no az ige elé kerül)",
+      "de": "vienes → no vienes (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Voy contigo.",
+     "tr": {
+      "en": "I go with you.",
+      "hu": "Megyek veled.",
+      "de": "Ich gehe mit dir."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No voy* contigo.",
+     "accept": [
+      "No voy contigo.",
+      "no voy contigo",
+      "yo no voy contigo"
+     ],
+     "why": {
+      "en": "voy → no voy (no goes before the verb)",
+      "hu": "voy → no voy (a no az ige elé kerül)",
+      "de": "voy → no voy (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Ella lleva a su hijo a la escuela.",
+     "tr": {
+      "en": "She takes her son to school.",
+      "hu": "Ő iskolába viszi a fiát.",
+      "de": "Sie bringt ihren Sohn zur Schule."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "*Ellas llevan* a sus hijos a la escuela.",
+     "accept": [
+      "Ellas llevan a sus hijos a la escuela.",
+      "ellas llevan a su hijo a la escuela",
+      "ellas llevan a sus hijos al colegio"
+     ],
+     "why": {
+      "en": "lleva → llevan (they: -an)",
+      "hu": "lleva → llevan (ők: -an)",
+      "de": "lleva → llevan (sie, Plural: -an)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Mi hermano trae pan.",
+     "tr": {
+      "en": "My brother brings bread.",
+      "hu": "A fivérem kenyeret hoz.",
+      "de": "Mein Bruder bringt Brot."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Mis hermanos *traen* pan.",
+     "accept": [
+      "Mis hermanos traen pan.",
+      "mis hermanos traen pan"
+     ],
+     "why": {
+      "en": "trae → traen (they: -en)",
+      "hu": "trae → traen (ők: -en)",
+      "de": "trae → traen (sie, Plural: -en)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Traes café a mi casa.",
+     "tr": {
+      "en": "You bring coffee to my house.",
+      "hu": "Kávét hozol hozzám.",
+      "de": "Du bringst Kaffee zu mir."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No traes* café a mi casa.",
+     "accept": [
+      "No traes café a mi casa.",
+      "no traes café a mi casa",
+      "tú no traes café a mi casa"
+     ],
+     "why": {
+      "en": "traes → no traes (no goes before the verb)",
+      "hu": "traes → no traes (a no az ige elé kerül)",
+      "de": "traes → no traes (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Vamos a la playa.",
+     "tr": {
+      "en": "We go to the beach.",
+      "hu": "A strandra megyünk.",
+      "de": "Wir gehen zum Strand."
+     },
+     "to": {
+      "en": "the yo form",
+      "hu": "a yo alak",
+      "de": "die yo-Form"
+     },
+     "color": "e",
+     "model": "*Voy* a la playa.",
+     "accept": [
+      "Voy a la playa.",
+      "voy a la playa",
+      "yo voy a la playa"
+     ],
+     "why": {
+      "en": "vamos → voy (ir is irregular)",
+      "hu": "vamos → voy (az ir rendhagyó)",
+      "de": "vamos → voy (ir ist unregelmäßig)"
+     }
+    }
+   ]
+  }
+ ]
+}

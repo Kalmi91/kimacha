@@ -11,6 +11,7 @@ import { Text } from '@/components/KText';
 import SpeakButton from '@/components/SpeakButton';
 import XpChip from '@/components/XpChip';
 import { t } from '@/lib/i18n';
+import { meterPair, meterTrack } from '@/lib/grammar/a2Colors';
 import {
   EXERCISE_IDS,
   exerciseOf,
@@ -36,15 +37,16 @@ const hexOr = (c: string | undefined, fallback: string): string => (c && HEX.tes
 /** The gradient colours: the skin's progress pair where it has one, else its two accents. */
 function useMeterColors() {
   const { g, colors } = usePracticeColors();
+  const [from, to] = meterPair(hexOr(g.b, colors.accent), hexOr(g.a, colors.tint));
   return {
-    from: hexOr(g.extra.progressFill, hexOr(g.b, colors.accent)),
-    to: hexOr(g.extra.progressFill2, hexOr(g.a, colors.tint)),
-    track: g.extra.progressTrack ?? colors.border,
+    from: hexOr(g.extra.progressFill, from),
+    to: hexOr(g.extra.progressFill2, to),
+    track: meterTrack(g.extra.progressTrack, colors.border, colors.text),
     ink: g.onB,
   };
 }
 
-function LessonBar({ pct }: { pct: number }) {
+export function LessonBar({ pct }: { pct: number }) {
   const { g } = usePracticeColors();
   const { from, to, track } = useMeterColors();
   return (
@@ -67,7 +69,7 @@ function LessonBar({ pct }: { pct: number }) {
   );
 }
 
-function ExerciseButton({ id, label, share, first, onPress }: { id: ExerciseId; label: string; share: number; first: boolean; onPress: () => void }) {
+export function ExerciseButton({ id, label, share, first, onPress }: { id: ExerciseId; label: string; share: number; first: boolean; onPress: () => void }) {
   const { colors } = usePracticeColors();
   const { from, to, track, ink } = useMeterColors();
   const [w, setW] = useState(0);

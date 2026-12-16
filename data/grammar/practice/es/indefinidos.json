@@ -1,0 +1,2834 @@
+{
+ "format": 2,
+ "topic": "indefinidos",
+ "title": {
+  "en": "Indefinites: algo, alguien, algún",
+  "hu": "Határozatlan névmások: algo, alguien, algún",
+  "de": "Indefinitpronomen: algo, alguien, algún"
+ },
+ "sub": {
+  "en": "algo = something, nada = nothing",
+  "hu": "algo = valami, nada = semmi",
+  "de": "algo = etwas, nada = nichts"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "a thing",
+    "hu": "egy dolog",
+    "de": "eine Sache"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "a person",
+    "hu": "egy személy",
+    "de": "eine Person"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "before a noun",
+    "hu": "főnév előtt",
+    "de": "vor einem Nomen"
+   },
+   "color": "s"
+  },
+  {
+   "name": {
+    "en": "instead of a noun",
+    "hu": "főnév helyett",
+    "de": "anstelle eines Nomens"
+   },
+   "color": "a"
+  }
+ ],
+ "ask": {
+  "en": "What does the underlined word stand for?",
+  "hu": "Mire utal az aláhúzott szó?",
+  "de": "Wofür steht das unterstrichene Wort?"
+ },
+ "askRule": {
+  "en": "What does this word stand for?",
+  "hu": "Mire utal ez a szó?",
+  "de": "Wofür steht dieses Wort?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "Thing or person",
+    "hu": "Dolog vagy személy",
+    "de": "Sache oder Person"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Thing: {e algo}, {a nada}",
+     "hu": "Dolog: {e algo}, {a nada}",
+     "de": "Sache: {e algo}, {a nada}"
+    },
+    {
+     "en": "Person: {e alguien}, {a nadie}, with a when someone does something to them: no veo {e a} nadie",
+     "hu": "Személy: {e alguien}, {a nadie}, a-val, ha valaki tesz velük valamit: no veo {e a} nadie",
+     "de": "Person: {e alguien}, {a nadie}, mit a, wenn jemand etwas mit ihnen tut: no veo {e a} nadie"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "With a noun",
+    "hu": "Főnévvel",
+    "de": "Mit Nomen"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Before a masculine noun, short: {e algún} día, {a ningún} problema",
+     "hu": "Hímnemű főnév előtt, rövid alak: {e algún} día, {a ningún} problema",
+     "de": "Vor einem männlichen Nomen, kurze Form: {e algún} día, {a ningún} problema"
+    },
+    {
+     "en": "Before a feminine noun: {e alguna} pregunta, {a ninguna} mesa",
+     "hu": "Nőnemű főnév előtt: {e alguna} pregunta, {a ninguna} mesa",
+     "de": "Vor einem weiblichen Nomen: {e alguna} pregunta, {a ninguna} mesa"
+    },
+    {
+     "en": "Without the noun, long: no tengo {a ninguno}",
+     "hu": "Főnév nélkül, hosszú alak: no tengo {a ninguno}",
+     "de": "Ohne Nomen, lange Form: no tengo {a ninguno}"
+    },
+    {
+     "en": "ningún and ninguna are normally not used in the plural",
+     "hu": "A ningún és a ninguna többes számban általában nem használatos",
+     "de": "ningún und ninguna werden normalerweise nicht im Plural benutzt"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Two negatives",
+    "hu": "Két tagadás",
+    "de": "Zwei Verneinungen"
+   },
+   "color": "a",
+   "points": [
+    {
+     "en": "After the verb: {a no} quiero {a nada}, {a no} vino {a nadie}",
+     "hu": "Az ige után: {a no} quiero {a nada}, {a no} vino {a nadie}",
+     "de": "Nach dem Verb: {a no} quiero {a nada}, {a no} vino {a nadie}"
+    },
+    {
+     "en": "Before the verb, no disappears: {a nadie} vino",
+     "hu": "Az ige előtt a no elmarad: {a nadie} vino",
+     "de": "Vor dem Verb fällt no weg: {a nadie} vino"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Something, someone, some",
+    "hu": "Valami, valaki, valamilyen",
+    "de": "Etwas, jemand, irgendein"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "algo",
+     "gloss": {
+      "en": "something",
+      "hu": "valami",
+      "de": "etwas"
+     },
+     "example": "¿Quieres {e algo} de beber?",
+     "tr": {
+      "en": "Do you want something to drink?",
+      "hu": "Kérsz valamit inni?",
+      "de": "Möchtest du etwas trinken?"
+     }
+    },
+    {
+     "word": "alguien",
+     "gloss": {
+      "en": "someone",
+      "hu": "valaki",
+      "de": "jemand"
+     },
+     "example": "¿Conoces a {e alguien} en Oaxaca?",
+     "tr": {
+      "en": "Do you know anyone in Oaxaca?",
+      "hu": "Ismersz valakit Oaxacában?",
+      "de": "Kennst du jemanden in Oaxaca?"
+     }
+    },
+    {
+     "word": "algún",
+     "gloss": {
+      "en": "some (m.)",
+      "hu": "valamilyen (hímnem)",
+      "de": "irgendein (m.)"
+     },
+     "example": "Quiero visitar Oaxaca {e algún} día.",
+     "tr": {
+      "en": "I want to visit Oaxaca some day.",
+      "hu": "Egyszer meg akarom látogatni Oaxacát.",
+      "de": "Ich möchte Oaxaca irgendwann besuchen."
+     }
+    },
+    {
+     "word": "alguna",
+     "gloss": {
+      "en": "some (f.)",
+      "hu": "valamilyen (nőnem)",
+      "de": "irgendeine (f.)"
+     },
+     "example": "¿Tienes {e alguna} pregunta?",
+     "tr": {
+      "en": "Do you have any questions?",
+      "hu": "Van valamilyen kérdésed?",
+      "de": "Hast du irgendeine Frage?"
+     }
+    },
+    {
+     "word": "alguno",
+     "gloss": {
+      "en": "one of them",
+      "hu": "egy közülük",
+      "de": "einer von ihnen"
+     },
+     "example": "¿Hay cafés cerca de aquí? Sí, hay {e alguno}.",
+     "tr": {
+      "en": "Are there cafés nearby? Yes, there is one.",
+      "hu": "Vannak kávézók a közelben? Igen, van egy.",
+      "de": "Gibt es Cafés in der Nähe? Ja, es gibt eins."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Nothing, no one, not one",
+    "hu": "Semmi, senki, egy sem",
+    "de": "Nichts, niemand, kein einziger"
+   },
+   "color": "a",
+   "items": [
+    {
+     "word": "nada",
+     "gloss": {
+      "en": "nothing",
+      "hu": "semmi",
+      "de": "nichts"
+     },
+     "example": "{a No} quiero {a nada}, gracias.",
+     "tr": {
+      "en": "I do not want anything, thanks.",
+      "hu": "Nem kérek semmit, köszönöm.",
+      "de": "Ich möchte nichts, danke."
+     }
+    },
+    {
+     "word": "nadie",
+     "gloss": {
+      "en": "no one",
+      "hu": "senki",
+      "de": "niemand"
+     },
+     "example": "{a No} veo a {a nadie} en la calle.",
+     "tr": {
+      "en": "I do not see anyone in the street.",
+      "hu": "Senkit sem látok az utcán.",
+      "de": "Ich sehe niemanden auf der Straße."
+     }
+    },
+    {
+     "word": "ningún",
+     "gloss": {
+      "en": "not one (m.)",
+      "hu": "egy sem (hímnem)",
+      "de": "kein (m.)"
+     },
+     "example": "{a No} tengo {a ningún} problema con eso.",
+     "tr": {
+      "en": "I have no problem with that.",
+      "hu": "Nincs ezzel semmi problémám.",
+      "de": "Damit habe ich kein Problem."
+     }
+    },
+    {
+     "word": "ninguna",
+     "gloss": {
+      "en": "not one (f.)",
+      "hu": "egy sem (nőnem)",
+      "de": "keine (f.)"
+     },
+     "example": "{a No} hay {a ninguna} mesa libre.",
+     "tr": {
+      "en": "There is not a single free table.",
+      "hu": "Egyetlen szabad asztal sincs.",
+      "de": "Es gibt keinen einzigen freien Tisch."
+     }
+    },
+    {
+     "word": "ninguno",
+     "gloss": {
+      "en": "none of them",
+      "hu": "egyik sem",
+      "de": "keiner von ihnen"
+     },
+     "example": "No, {a no} tengo {a ninguno}.",
+     "tr": {
+      "en": "No, I have none.",
+      "hu": "Nem, egy sincs.",
+      "de": "Nein, ich habe keins."
+     }
+    },
+    {
+     "word": "nadie + verb",
+     "label": {
+      "en": "nadie + verb",
+      "hu": "nadie + ige",
+      "de": "nadie + Verb"
+     },
+     "gloss": {
+      "en": "no one, without no",
+      "hu": "senki, no nélkül",
+      "de": "niemand, ohne no"
+     },
+     "example": "{a Nadie} sabe {a nada}.",
+     "tr": {
+      "en": "Nobody knows anything.",
+      "hu": "Senki sem tud semmit.",
+      "de": "Niemand weiß etwas."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b algo}",
+    "gloss": {
+     "en": "a thing",
+     "hu": "egy dolog",
+     "de": "eine Sache"
+    },
+    "example": "¿Ves algo en la mesa?",
+    "tr": {
+     "en": "Do you see anything on the table?",
+     "hu": "Látsz valamit az asztalon?",
+     "de": "Siehst du etwas auf dem Tisch?"
+    }
+   },
+   {
+    "word": "{e a alguien}",
+    "gloss": {
+     "en": "a person",
+     "hu": "egy személy",
+     "de": "eine Person"
+    },
+    "example": "¿Ves a alguien en la calle?",
+    "tr": {
+     "en": "Do you see anyone in the street?",
+     "hu": "Látsz valakit az utcán?",
+     "de": "Siehst du jemanden auf der Straße?"
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b nada}",
+    "gloss": {
+     "en": "a thing",
+     "hu": "egy dolog",
+     "de": "eine Sache"
+    },
+    "example": "No veo nada en la mesa.",
+    "tr": {
+     "en": "I do not see anything on the table.",
+     "hu": "Nem látok semmit az asztalon.",
+     "de": "Ich sehe nichts auf dem Tisch."
+    }
+   },
+   {
+    "word": "{e a nadie}",
+    "gloss": {
+     "en": "a person",
+     "hu": "egy személy",
+     "de": "eine Person"
+    },
+    "example": "No veo a nadie en la calle.",
+    "tr": {
+     "en": "I do not see anyone in the street.",
+     "hu": "Senkit sem látok az utcán.",
+     "de": "Ich sehe niemanden auf der Straße."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b algún libro}",
+    "gloss": {
+     "en": "before the noun",
+     "hu": "főnév előtt",
+     "de": "vor dem Nomen"
+    },
+    "example": "¿Tienes algún libro de cocina?",
+    "tr": {
+     "en": "Do you have a cookbook?",
+     "hu": "Van szakácskönyved?",
+     "de": "Hast du ein Kochbuch?"
+    }
+   },
+   {
+    "word": "{e ninguno}",
+    "gloss": {
+     "en": "without the noun",
+     "hu": "főnév nélkül",
+     "de": "ohne Nomen"
+    },
+    "example": "No, no tengo ninguno.",
+    "tr": {
+     "en": "No, I have none.",
+     "hu": "Nem, egy sincs.",
+     "de": "Nein, ich habe keins."
+    }
+   }
+  ]
+ ],
+ "diff": [],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "The colored words are the ones to learn.",
+    "hu": "A színes szavakat kell megtanulni.",
+    "de": "Die farbigen Wörter musst du lernen."
+   },
+   "head": [
+    {
+     "en": ""
+    },
+    {
+     "en": "+"
+    },
+    {
+     "en": "−"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "a thing",
+       "hu": "egy dolog",
+       "de": "eine Sache"
+      }
+     },
+     {
+      "form": "{e algo}"
+     },
+     {
+      "form": "{a nada}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "a person",
+       "hu": "egy személy",
+       "de": "eine Person"
+      }
+     },
+     {
+      "form": "{e alguien}"
+     },
+     {
+      "form": "{a nadie}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "+ día, problema (m.)"
+      }
+     },
+     {
+      "form": "{e algún}"
+     },
+     {
+      "form": "{a ningún}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "+ pregunta, mesa (f.)"
+      }
+     },
+     {
+      "form": "{e alguna}"
+     },
+     {
+      "form": "{a ninguna}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "no noun (café)",
+       "hu": "főnév nélkül (café)",
+       "de": "ohne Nomen (café)"
+      }
+     },
+     {
+      "form": "{e alguno}"
+     },
+     {
+      "form": "{a ninguno}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "no noun (mesa)",
+       "hu": "főnév nélkül (mesa)",
+       "de": "ohne Nomen (mesa)"
+      }
+     },
+     {
+      "form": "{e alguna}"
+     },
+     {
+      "form": "{a ninguna}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "a thing · +",
+      "hu": "egy dolog · +",
+      "de": "eine Sache · +"
+     },
+     "tr": {
+      "en": "something",
+      "hu": "valami",
+      "de": "etwas"
+     },
+     "verb": "",
+     "accept": [
+      "algo"
+     ],
+     "form": "{e algo}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "a thing · −",
+      "hu": "egy dolog · −",
+      "de": "eine Sache · −"
+     },
+     "tr": {
+      "en": "nothing",
+      "hu": "semmi",
+      "de": "nichts"
+     },
+     "verb": "",
+     "accept": [
+      "nada"
+     ],
+     "form": "{a nada}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "a person · +",
+      "hu": "egy személy · +",
+      "de": "eine Person · +"
+     },
+     "tr": {
+      "en": "someone",
+      "hu": "valaki",
+      "de": "jemand"
+     },
+     "verb": "",
+     "accept": [
+      "alguien"
+     ],
+     "form": "{e alguien}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "a person · −",
+      "hu": "egy személy · −",
+      "de": "eine Person · −"
+     },
+     "tr": {
+      "en": "no one",
+      "hu": "senki",
+      "de": "niemand"
+     },
+     "verb": "",
+     "accept": [
+      "nadie"
+     ],
+     "form": "{a nadie}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "+ día, problema (m.) · +"
+     },
+     "tr": {
+      "en": "some: ___ día",
+      "hu": "valamilyen: … día",
+      "de": "irgendein: … día"
+     },
+     "verb": "",
+     "accept": [
+      "algún"
+     ],
+     "form": "{e algún}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "+ día, problema (m.) · −"
+     },
+     "tr": {
+      "en": "not one: ___ problema",
+      "hu": "egy sem: … problema",
+      "de": "kein: … problema"
+     },
+     "verb": "",
+     "accept": [
+      "ningún"
+     ],
+     "form": "{a ningún}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "+ pregunta, mesa (f.) · +"
+     },
+     "tr": {
+      "en": "some: ___ pregunta",
+      "hu": "valamilyen: … pregunta",
+      "de": "irgendeine: … pregunta"
+     },
+     "verb": "",
+     "accept": [
+      "alguna"
+     ],
+     "form": "{e alguna}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "+ pregunta, mesa (f.) · −"
+     },
+     "tr": {
+      "en": "not one: ___ mesa",
+      "hu": "egy sem: … mesa",
+      "de": "keine: … mesa"
+     },
+     "verb": "",
+     "accept": [
+      "ninguna"
+     ],
+     "form": "{a ninguna}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "no noun (café) · +",
+      "hu": "főnév nélkül (café) · +",
+      "de": "ohne Nomen (café) · +"
+     },
+     "tr": {
+      "en": "one of the cafés: hay ___",
+      "hu": "az egyik kávézó: hay …",
+      "de": "eines der Cafés: hay …"
+     },
+     "verb": "",
+     "accept": [
+      "alguno"
+     ],
+     "form": "{e alguno}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "no noun (café) · −",
+      "hu": "főnév nélkül (café) · −",
+      "de": "ohne Nomen (café) · −"
+     },
+     "tr": {
+      "en": "none of the cafés: no hay ___",
+      "hu": "egyik kávézó sem: no hay …",
+      "de": "keines der Cafés: no hay …"
+     },
+     "verb": "",
+     "accept": [
+      "ninguno"
+     ],
+     "form": "{a ninguno}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "no noun (mesa) · +",
+      "hu": "főnév nélkül (mesa) · +",
+      "de": "ohne Nomen (mesa) · +"
+     },
+     "tr": {
+      "en": "one of the tables: hay ___",
+      "hu": "az egyik asztal: hay …",
+      "de": "einer der Tische: hay …"
+     },
+     "verb": "",
+     "accept": [
+      "alguna"
+     ],
+     "form": "{e alguna}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "no noun (mesa) · −",
+      "hu": "főnév nélkül (mesa) · −",
+      "de": "ohne Nomen (mesa) · −"
+     },
+     "tr": {
+      "en": "none of the tables: no hay ___",
+      "hu": "egyik asztal sem: no hay …",
+      "de": "keiner der Tische: no hay …"
+     },
+     "verb": "",
+     "accept": [
+      "ninguna"
+     ],
+     "form": "{a ninguna}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Thing, person or noun?",
+    "hu": "Dolog, személy vagy főnév?",
+    "de": "Sache, Person oder Nomen?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "¿Quieres [algo] *de beber*?",
+     "tr": {
+      "en": "Do you want something to drink?",
+      "hu": "Kérsz valamit inni?",
+      "de": "Möchtest du etwas trinken?"
+     },
+     "cat": 0,
+     "why": {
+      "en": "*de beber* is a thing to drink.",
+      "hu": "A *de beber* valami, amit inni lehet.",
+      "de": "*de beber* ist etwas zum Trinken."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*No* quiero [nada], gracias.",
+     "tr": {
+      "en": "I do not want anything, thanks.",
+      "hu": "Nem kérek semmit, köszönöm.",
+      "de": "Ich möchte nichts, danke."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*no* … nada: a thing after no.",
+      "hu": "*no* … nada: dolog a no után.",
+      "de": "*no* … nada: eine Sache nach no."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "¿Conoces *a* [alguien] en Oaxaca?",
+     "tr": {
+      "en": "Do you know anyone in Oaxaca?",
+      "hu": "Ismersz valakit Oaxacában?",
+      "de": "Kennst du jemanden in Oaxaca?"
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a* marks a person.",
+      "hu": "Az *a* személyt jelöl.",
+      "de": "*a* zeigt eine Person an."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*No* veo *a* [nadie] en la calle.",
+     "tr": {
+      "en": "I do not see anyone in the street.",
+      "hu": "Senkit sem látok az utcán.",
+      "de": "Ich sehe niemanden auf der Straße."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*a* marks a person.",
+      "hu": "Az *a* személyt jelöl.",
+      "de": "*a* zeigt eine Person an."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Quiero visitar Oaxaca [algún] *día*.",
+     "tr": {
+      "en": "I want to visit Oaxaca some day.",
+      "hu": "Egyszer meg akarom látogatni Oaxacát.",
+      "de": "Ich möchte Oaxaca irgendwann besuchen."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*día* is the noun right after it.",
+      "hu": "A *día* a főnév közvetlenül utána.",
+      "de": "*día* ist das Nomen direkt danach."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "¿Tienes [alguna] *pregunta*?",
+     "tr": {
+      "en": "Do you have any questions?",
+      "hu": "Van valamilyen kérdésed?",
+      "de": "Hast du irgendeine Frage?"
+     },
+     "cat": 2,
+     "why": {
+      "en": "*pregunta* is the noun right after it.",
+      "hu": "A *pregunta* a főnév közvetlenül utána.",
+      "de": "*pregunta* ist das Nomen direkt danach."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*No* tengo [ningún] *problema* con eso.",
+     "tr": {
+      "en": "I have no problem with that.",
+      "hu": "Nincs ezzel semmi problémám.",
+      "de": "Damit habe ich kein Problem."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*problema* is the noun right after it.",
+      "hu": "A *problema* a főnév közvetlenül utána.",
+      "de": "*problema* ist das Nomen direkt danach."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*No* hay [ninguna] *mesa* libre.",
+     "tr": {
+      "en": "There is not a single free table.",
+      "hu": "Egyetlen szabad asztal sincs.",
+      "de": "Es gibt keinen einzigen freien Tisch."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*mesa* is the noun right after it.",
+      "hu": "A *mesa* a főnév közvetlenül utána.",
+      "de": "*mesa* ist das Nomen direkt danach."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "¿Hay cafés cerca? *Sí*, hay [alguno].",
+     "tr": {
+      "en": "Are there cafés nearby? Yes, there is one.",
+      "hu": "Vannak kávézók a közelben? Igen, van egy.",
+      "de": "Gibt es Cafés in der Nähe? Ja, es gibt eins."
+     },
+     "cat": 3,
+     "why": {
+      "en": "*sí*, and no noun follows: café is understood.",
+      "hu": "*sí*, és nem követ főnév: a café magától értetődik.",
+      "de": "*sí*, und kein Nomen folgt: café ist gemeint."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "*No*, no tengo [ninguno].",
+     "tr": {
+      "en": "No, I have none.",
+      "hu": "Nem, egy sincs.",
+      "de": "Nein, ich habe keins."
+     },
+     "cat": 3,
+     "why": {
+      "en": "no noun follows, the item is understood.",
+      "hu": "Nem követ főnév, a dolog magától értetődik.",
+      "de": "Kein Nomen folgt, die Sache ist gemeint."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "[Nadie] *vino* a la fiesta.",
+     "tr": {
+      "en": "Nobody came to the party.",
+      "hu": "Senki sem jött el a buliba.",
+      "de": "Niemand kam zur Party."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*vino*: nobody did it, so it is a person.",
+      "hu": "*vino*: senki sem tette, tehát személy.",
+      "de": "*vino*: niemand hat es getan, also eine Person."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "¿Ves [algo] *en la mesa*?",
+     "tr": {
+      "en": "Do you see anything on the table?",
+      "hu": "Látsz valamit az asztalon?",
+      "de": "Siehst du etwas auf dem Tisch?"
+     },
+     "cat": 0,
+     "why": {
+      "en": "*en la mesa* is a thing.",
+      "hu": "Az *en la mesa* dologra utal.",
+      "de": "*en la mesa*: es geht um eine Sache."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "¿Hay [alguien] *en la casa*?",
+     "tr": {
+      "en": "Is anyone in the house?",
+      "hu": "Van valaki a házban?",
+      "de": "Ist jemand im Haus?"
+     },
+     "cat": 1,
+     "why": {
+      "en": "*en la casa*: it asks about a person.",
+      "hu": "*en la casa*: személyről kérdez.",
+      "de": "*en la casa*: es wird nach einer Person gefragt."
+     }
+    },
+    {
+     "id": "pick-13",
+     "sentence": "No pasa [nada] *aquí*.",
+     "tr": {
+      "en": "Nothing happens here.",
+      "hu": "Itt nem történik semmi.",
+      "de": "Hier passiert nichts."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*aquí*: a thing that does not happen.",
+      "hu": "*aquí*: egy dolog, ami nem történik meg.",
+      "de": "*aquí*: eine Sache, die nicht passiert."
+     }
+    },
+    {
+     "id": "pick-14",
+     "sentence": "¿Hay mesas libres? *Sí*, hay [alguna].",
+     "tr": {
+      "en": "Are there free tables? Yes, there is one.",
+      "hu": "Vannak szabad asztalok? Igen, van egy.",
+      "de": "Gibt es freie Tische? Ja, es gibt einen."
+     },
+     "cat": 3,
+     "why": {
+      "en": "*sí*, and the table is understood.",
+      "hu": "*sí*, és az asztal magától értetődik.",
+      "de": "*sí*, und der Tisch ist gemeint."
+     }
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "A thing: something, nothing",
+      "hu": "Dolog: valami, semmi",
+      "de": "Sache: etwas, nichts"
+     },
+     "cat": 0,
+     "example": "No veo nada."
+    },
+    {
+     "id": "pick-16",
+     "rule": {
+      "en": "A person: someone, no one",
+      "hu": "Személy: valaki, senki",
+      "de": "Person: jemand, niemand"
+     },
+     "cat": 1,
+     "example": "No conozco a nadie."
+    },
+    {
+     "id": "pick-17",
+     "rule": {
+      "en": "The noun comes right after, short or feminine",
+      "hu": "A főnév közvetlenül utána jön, rövid vagy nőnemű alak",
+      "de": "Das Nomen kommt direkt danach, kurze oder weibliche Form"
+     },
+     "cat": 2,
+     "example": "No hay ninguna mesa."
+    },
+    {
+     "id": "pick-18",
+     "rule": {
+      "en": "No noun follows, long form",
+      "hu": "Nem követ főnév, hosszú alak",
+      "de": "Kein Nomen folgt, lange Form"
+     },
+     "cat": 3,
+     "example": "No tengo ninguno."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Do you want something to drink?",
+      "hu": "Kérsz valamit inni?",
+      "de": "Möchtest du etwas trinken?"
+     },
+     "sentence": "¿Quieres ___ de beber?",
+     "options": [
+      "algo",
+      "alguien",
+      "nada",
+      "algún"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "algo is a thing.",
+      "hu": "Az algo dolog.",
+      "de": "Algo ist eine Sache."
+     },
+     "wrong": [
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      },
+      {
+       "en": "Nada is negative, it needs no.",
+       "hu": "A nada tagadó, no kell mellé.",
+       "de": "Nada ist verneinend, es braucht no."
+      },
+      {
+       "en": "Algún needs a noun right after it.",
+       "hu": "Az algún után közvetlenül főnév kell.",
+       "de": "Algún braucht direkt danach ein Nomen."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "I do not want anything.",
+      "hu": "Nem akarok semmit.",
+      "de": "Ich will nichts."
+     },
+     "sentence": "No quiero ___.",
+     "options": [
+      "nada",
+      "algo",
+      "nadie",
+      "alguien"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After no comes nada.",
+      "hu": "A no után nada jön.",
+      "de": "Nach no kommt nada."
+     },
+     "wrong": [
+      {
+       "en": "After no, use nada.",
+       "hu": "A no után nada kell.",
+       "de": "Nach no benutzt man nada."
+      },
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      },
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Nobody lives here.",
+      "hu": "Itt senki sem lakik.",
+      "de": "Hier wohnt niemand."
+     },
+     "sentence": "___ vive aquí.",
+     "options": [
+      "Nadie",
+      "No nadie",
+      "Alguien",
+      "Nada"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before the verb, nadie takes no extra no.",
+      "hu": "Az ige előtt a nadie mellé nem kell további no.",
+      "de": "Vor dem Verb braucht nadie kein zusätzliches no."
+     },
+     "wrong": [
+      {
+       "en": "Before the verb, no disappears.",
+       "hu": "Az ige előtt a no elmarad.",
+       "de": "Vor dem Verb fällt no weg."
+      },
+      {
+       "en": "That means someone.",
+       "hu": "Ez azt jelenti: valaki.",
+       "de": "Das bedeutet jemand."
+      },
+      {
+       "en": "That is a thing, not a person.",
+       "hu": "Ez dolog, nem személy.",
+       "de": "Das ist eine Sache, keine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "I do not see anyone.",
+      "hu": "Nem látok senkit.",
+      "de": "Ich sehe niemanden."
+     },
+     "sentence": "No veo a ___.",
+     "options": [
+      "nadie",
+      "nada",
+      "alguien",
+      "nadien"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "A person after a: nadie.",
+      "hu": "Az a után személy jön: nadie.",
+      "de": "Nach a kommt eine Person: nadie."
+     },
+     "wrong": [
+      {
+       "en": "That is a thing.",
+       "hu": "Ez dolog.",
+       "de": "Das ist eine Sache."
+      },
+      {
+       "en": "After no, use nadie.",
+       "hu": "A no után nadie kell.",
+       "de": "Nach no benutzt man nadie."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Do you have a question?",
+      "hu": "Van kérdésed?",
+      "de": "Hast du eine Frage?"
+     },
+     "sentence": "¿Tienes ___ pregunta?",
+     "options": [
+      "alguna",
+      "algún",
+      "alguno",
+      "alguien"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Pregunta is feminine: alguna.",
+      "hu": "A pregunta nőnemű: alguna.",
+      "de": "Pregunta ist weiblich: alguna."
+     },
+     "wrong": [
+      {
+       "en": "Pregunta is feminine: alguna.",
+       "hu": "A pregunta nőnemű: alguna.",
+       "de": "Pregunta ist weiblich: alguna."
+      },
+      {
+       "en": "Alguno is for when no noun follows.",
+       "hu": "Az alguno akkor kell, ha nem követ főnév.",
+       "de": "Alguno benutzt man, wenn kein Nomen folgt."
+      },
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "I have no problem.",
+      "hu": "Nincs problémám.",
+      "de": "Ich habe kein Problem."
+     },
+     "sentence": "No tengo ___ problema.",
+     "options": [
+      "ningún",
+      "ninguno",
+      "ninguna",
+      "nadie"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Problema is masculine: ningún.",
+      "hu": "A problema hímnemű: ningún.",
+      "de": "Problema ist männlich: ningún."
+     },
+     "wrong": [
+      {
+       "en": "Ninguno is for when no noun follows.",
+       "hu": "A ninguno akkor kell, ha nem követ főnév.",
+       "de": "Ninguno benutzt man, wenn kein Nomen folgt."
+      },
+      {
+       "en": "Problema is masculine.",
+       "hu": "A problema hímnemű.",
+       "de": "Problema ist männlich."
+      },
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "There is not a single free table.",
+      "hu": "Egyetlen szabad asztal sincs.",
+      "de": "Es gibt keinen einzigen freien Tisch."
+     },
+     "sentence": "No hay ___ mesa libre.",
+     "options": [
+      "ninguna",
+      "ningún",
+      "ninguno",
+      "nada"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Mesa is feminine: ninguna.",
+      "hu": "A mesa nőnemű: ninguna.",
+      "de": "Mesa ist weiblich: ninguna."
+     },
+     "wrong": [
+      {
+       "en": "Mesa is feminine: ninguna.",
+       "hu": "A mesa nőnemű: ninguna.",
+       "de": "Mesa ist weiblich: ninguna."
+      },
+      {
+       "en": "Ninguno is for when no noun follows.",
+       "hu": "A ninguno akkor kell, ha nem követ főnév.",
+       "de": "Ninguno benutzt man, wenn kein Nomen folgt."
+      },
+      {
+       "en": "That is a thing.",
+       "hu": "Ez dolog.",
+       "de": "Das ist eine Sache."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Are there free tables? Yes, there is one.",
+      "hu": "Vannak szabad asztalok? Igen, van egy.",
+      "de": "Gibt es freie Tische? Ja, es gibt einen."
+     },
+     "sentence": "¿Hay mesas libres? Sí, hay ___.",
+     "options": [
+      "alguna",
+      "algún",
+      "alguno",
+      "alguien"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "No noun follows and mesas is feminine.",
+      "hu": "Nem követ főnév, és a mesas nőnemű.",
+      "de": "Kein Nomen folgt, und mesas ist weiblich."
+     },
+     "wrong": [
+      {
+       "en": "Algún needs a noun right after it.",
+       "hu": "Az algún után közvetlenül főnév kell.",
+       "de": "Algún braucht direkt danach ein Nomen."
+      },
+      {
+       "en": "Mesas is feminine: alguna.",
+       "hu": "A mesas nőnemű: alguna.",
+       "de": "Mesas ist weiblich: alguna."
+      },
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Do you have a pen? No, I have none.",
+      "hu": "Van tolled? Nem, egy sincs.",
+      "de": "Hast du einen Kugelschreiber? Nein, ich habe keinen."
+     },
+     "sentence": "¿Tienes un bolígrafo? No, no tengo ___.",
+     "options": [
+      "ninguno",
+      "ningún",
+      "ninguna",
+      "nada"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "No noun follows, bolígrafo is masculine.",
+      "hu": "Nem követ főnév, a bolígrafo hímnemű.",
+      "de": "Kein Nomen folgt, bolígrafo ist männlich."
+     },
+     "wrong": [
+      {
+       "en": "Ningún needs a noun right after it.",
+       "hu": "A ningún után közvetlenül főnév kell.",
+       "de": "Ningún braucht direkt danach ein Nomen."
+      },
+      {
+       "en": "Bolígrafo is masculine: ninguno.",
+       "hu": "A bolígrafo hímnemű: ninguno.",
+       "de": "Bolígrafo ist männlich: ninguno."
+      },
+      {
+       "en": "That is a thing, not one of the pens.",
+       "hu": "Ez dolog, nem egy a tollak közül.",
+       "de": "Das ist eine Sache, nicht einer der Stifte."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "Someone is at the door.",
+      "hu": "Valaki van az ajtónál.",
+      "de": "Jemand ist an der Tür."
+     },
+     "sentence": "___ está en la puerta.",
+     "options": [
+      "Alguien",
+      "algo",
+      "nadie",
+      "algún"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Alguien is a person.",
+      "hu": "Az alguien személy.",
+      "de": "Alguien ist eine Person."
+     },
+     "wrong": [
+      {
+       "en": "That is a thing.",
+       "hu": "Ez dolog.",
+       "de": "Das ist eine Sache."
+      },
+      {
+       "en": "That means no one.",
+       "hu": "Ez azt jelenti: senki.",
+       "de": "Das bedeutet niemand."
+      },
+      {
+       "en": "Algún needs a noun right after it.",
+       "hu": "Az algún után közvetlenül főnév kell.",
+       "de": "Algún braucht direkt danach ein Nomen."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Does he have any friends here?",
+      "hu": "Van neki itt barátja?",
+      "de": "Hat er hier irgendeinen Freund?"
+     },
+     "sentence": "¿Tiene ___ amigo aquí?",
+     "options": [
+      "algún",
+      "alguna",
+      "alguno",
+      "algo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Amigo is masculine: algún.",
+      "hu": "Az amigo hímnemű: algún.",
+      "de": "Amigo ist männlich: algún."
+     },
+     "wrong": [
+      {
+       "en": "Amigo is masculine.",
+       "hu": "Az amigo hímnemű.",
+       "de": "Amigo ist männlich."
+      },
+      {
+       "en": "Alguno is for when no noun follows.",
+       "hu": "Az alguno akkor kell, ha nem követ főnév.",
+       "de": "Alguno benutzt man, wenn kein Nomen folgt."
+      },
+      {
+       "en": "That is a thing.",
+       "hu": "Ez dolog.",
+       "de": "Das ist eine Sache."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "She wants something to eat.",
+      "hu": "Valami ennivalót szeretne.",
+      "de": "Sie möchte etwas zu essen."
+     },
+     "sentence": "Ella quiere ___ de comer.",
+     "options": [
+      "algo",
+      "alguien",
+      "nada",
+      "alguno"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Algo is a thing.",
+      "hu": "Az algo dolog.",
+      "de": "Algo ist eine Sache."
+     },
+     "wrong": [
+      {
+       "en": "That is a person.",
+       "hu": "Ez személy.",
+       "de": "Das ist eine Person."
+      },
+      {
+       "en": "Nada is negative, it needs no.",
+       "hu": "A nada tagadó, no kell mellé.",
+       "de": "Nada ist verneinend, es braucht no."
+      },
+      {
+       "en": "Alguno stands for a noun already named.",
+       "hu": "Az alguno már megnevezett főnév helyett áll.",
+       "de": "Alguno steht für ein Nomen, das schon genannt wurde."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "¿Quieres algo de beber?",
+     "target": "algo",
+     "tr": {
+      "en": "Do you want something to drink?",
+      "hu": "Kérsz valamit inni?",
+      "de": "Möchtest du etwas trinken?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "pronouns that stand for a thing",
+        "hu": "névmások, amelyek egy dolgot helyettesítenek",
+        "de": "Pronomen, die für eine Sache stehen"
+       }
+      },
+      {
+       "text": {
+        "en": "pronouns that stand for a person",
+        "hu": "névmások, amelyek egy személyt helyettesítenek",
+        "de": "Pronomen, die für eine Person stehen"
+       },
+       "wrong": {
+        "en": "Alguien stands for people; the sentence asks about a drink, which is a thing: algo.",
+        "hu": "Az alguien személyeket helyettesít; a mondat egy italra kérdez rá, ami dolog: algo.",
+        "de": "Alguien steht für Personen; der Satz fragt nach einem Getränk, und das ist eine Sache: algo."
+       }
+      },
+      {
+       "text": {
+        "en": "forms used before a masculine noun",
+        "hu": "hímnemű főnév előtt álló alakok",
+        "de": "Formen, die vor einem männlichen Substantiv stehen"
+       },
+       "wrong": {
+        "en": "Algún stands before a noun (algún día); there is no noun here, the sentence asks about a thing: algo.",
+        "hu": "Az algún főnév előtt áll (algún día); itt nincs főnév, a mondat egy dologra kérdez: algo.",
+        "de": "Algún steht vor einem Nomen (algún día); hier gibt es kein Nomen, der Satz fragt nach einer Sache: algo."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "No veo a nadie en la calle.",
+     "target": "nadie",
+     "tr": {
+      "en": "I don't see anyone in the street.",
+      "hu": "Nem látok senkit az utcán.",
+      "de": "Ich sehe niemanden auf der Straße."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "pronouns that stand for a thing",
+        "hu": "névmások, amelyek egy dolgot helyettesítenek",
+        "de": "Pronomen, die für eine Sache stehen"
+       },
+       "wrong": {
+        "en": "Nada stands for things; a person follows the a, here we see no one: nadie.",
+        "hu": "A nada dolgokat helyettesít; személy az a után áll, itt senkit nem látunk: nadie.",
+        "de": "Nada steht für Sachen; nach dem a folgt eine Person, hier sehen wir niemanden: nadie."
+       }
+      },
+      {
+       "text": {
+        "en": "pronouns that stand for a person",
+        "hu": "névmások, amelyek egy személyt helyettesítenek",
+        "de": "Pronomen, die für eine Person stehen"
+       }
+      },
+      {
+       "text": {
+        "en": "forms used without a noun",
+        "hu": "főnév nélkül használt alakok",
+        "de": "Formen, die ohne Substantiv stehen"
+       },
+       "wrong": {
+        "en": "Alguno / ninguno refer back to a noun; there is no noun here, it is about a person: nadie.",
+        "hu": "Az alguno / ninguno egy korábbi főnévre utal vissza; itt nincs főnév, személyről van szó: nadie.",
+        "de": "Alguno / ninguno verweisen auf ein Nomen; hier gibt es keins, es geht um eine Person: nadie."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "No tengo ningún problema.",
+     "target": "ningún",
+     "tr": {
+      "en": "I have no problem.",
+      "hu": "Nincs problémám.",
+      "de": "Ich habe kein Problem."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "alguna / ninguna = before a feminine noun",
+        "hu": "alguna / ninguna = nőnemű főnév előtt",
+        "de": "alguna / ninguna = vor einem femininen Nomen"
+       },
+       "wrong": {
+        "en": "Problema is masculine (el problema), so the short form is needed; ninguna belongs before a feminine noun.",
+        "hu": "A problema hímnemű (el problema), ezért a rövid alak kell; a ninguna nőnemű főnév elé való.",
+        "de": "Problema ist maskulin (el problema), deshalb braucht man die Kurzform; ninguna steht vor einem femininen Nomen."
+       }
+      },
+      {
+       "text": {
+        "en": "alguno / ninguno = without a noun",
+        "hu": "alguno / ninguno = főnév nélkül",
+        "de": "alguno / ninguno = ohne Nomen"
+       },
+       "wrong": {
+        "en": "Ninguno stands without a noun; here the noun problema follows: ningún.",
+        "hu": "A ninguno főnév nélkül áll; itt a problema főnév követi: ningún.",
+        "de": "Ninguno steht ohne Nomen; hier folgt das Nomen problema: ningún."
+       }
+      },
+      {
+       "text": {
+        "en": "algún / ningún = before a masculine noun",
+        "hu": "algún / ningún = hímnemű főnév előtt",
+        "de": "algún / ningún = vor einem maskulinen Nomen"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "¿Hay alguna mesa libre?",
+     "target": "alguna",
+     "tr": {
+      "en": "Is there any free table?",
+      "hu": "Van szabad asztal?",
+      "de": "Gibt es einen freien Tisch?"
+     },
+     "options": [
+      {
+       "text": {
+        "en": "alguna / ninguna = before a feminine noun",
+        "hu": "alguna / ninguna = nőnemű főnév előtt",
+        "de": "alguna / ninguna = vor einem femininen Nomen"
+       }
+      },
+      {
+       "text": {
+        "en": "algún / ningún = before a masculine noun",
+        "hu": "algún / ningún = hímnemű főnév előtt",
+        "de": "algún / ningún = vor einem maskulinen Nomen"
+       },
+       "wrong": {
+        "en": "Algún stands only before a masculine noun; mesa is feminine: alguna.",
+        "hu": "Az algún csak hímnemű főnév előtt áll; a mesa nőnemű: alguna.",
+        "de": "Algún steht nur vor einem maskulinen Nomen; mesa ist feminin: alguna."
+       }
+      },
+      {
+       "text": {
+        "en": "alguno / ninguno = without a noun",
+        "hu": "alguno / ninguno = főnév nélkül",
+        "de": "alguno / ninguno = ohne Nomen"
+       },
+       "wrong": {
+        "en": "Alguno / alguna stand without a noun; here the noun mesa follows, so this is not the rule.",
+        "hu": "Az alguno / alguna főnév nélkül áll; itt a mesa főnév követi, ezért ez nem a megfelelő szabály.",
+        "de": "Alguno / alguna stehen ohne Nomen; hier folgt das Nomen mesa, deshalb ist das nicht die Regel."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "¿Tienes libros? No tengo ninguno.",
+     "target": "ninguno",
+     "tr": {
+      "en": "Do you have books? I have none.",
+      "hu": "Vannak könyveid? Egy sincs.",
+      "de": "Hast du Bücher? Ich habe keins."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "algún / ningún = before a masculine noun",
+        "hu": "algún / ningún = hímnemű főnév előtt",
+        "de": "algún / ningún = vor einem maskulinen Nomen"
+       },
+       "wrong": {
+        "en": "Ningún stands before a noun (ningún libro); here the noun is left out: ninguno.",
+        "hu": "A ningún főnév előtt áll (ningún libro); itt a főnév elmarad: ninguno.",
+        "de": "Ningún steht vor einem Nomen (ningún libro); hier fällt das Nomen weg: ninguno."
+       }
+      },
+      {
+       "text": {
+        "en": "alguno / ninguno = without a noun",
+        "hu": "alguno / ninguno = főnév nélkül",
+        "de": "alguno / ninguno = ohne Nomen"
+       }
+      },
+      {
+       "text": {
+        "en": "alguna / ninguna = before a feminine noun",
+        "hu": "alguna / ninguna = nőnemű főnév előtt",
+        "de": "alguna / ninguna = vor einem femininen Nomen"
+       },
+       "wrong": {
+        "en": "Ninguna refers to a feminine noun; libros is masculine: ninguno.",
+        "hu": "A ninguna nőnemű főnévre utal; a libros hímnemű: ninguno.",
+        "de": "Ninguna verweist auf ein feminines Nomen; libros ist maskulin: ninguno."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "No quiero nada.",
+     "target": "nada",
+     "tr": {
+      "en": "I don't want anything.",
+      "hu": "Nem akarok semmit.",
+      "de": "Ich möchte nichts."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "negative word before the verb: without no",
+        "hu": "tagadószó az ige előtt: no nélkül",
+        "de": "Verneinungswort vor dem Verb: ohne no"
+       },
+       "wrong": {
+        "en": "Here nada comes after the verb, so no is needed before it; a negative word before the verb needs no no.",
+        "hu": "Itt a nada az ige után áll, ezért előtte no kell; az ige előtt álló tagadószó mellé nem kell no.",
+        "de": "Hier steht nada nach dem Verb, deshalb braucht man no davor; ein Verneinungswort vor dem Verb braucht kein no."
+       }
+      },
+      {
+       "text": {
+        "en": "alguien / nadie = a person",
+        "hu": "alguien / nadie = személy",
+        "de": "alguien / nadie = eine Person"
+       },
+       "wrong": {
+        "en": "Alguien / nadie stand for people; nada means a thing.",
+        "hu": "Az alguien / nadie személyeket helyettesít; a nada dolgot jelent.",
+        "de": "Alguien / nadie stehen für Personen; nada bedeutet eine Sache."
+       }
+      },
+      {
+       "text": {
+        "en": "no + verb + negative word",
+        "hu": "no + ige + tagadószó",
+        "de": "no + Verb + Verneinungswort"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Hoy nadie está en casa.",
+     "target": "nadie",
+     "tr": {
+      "en": "Nobody is at home today.",
+      "hu": "Ma senki sincs otthon.",
+      "de": "Heute ist niemand zu Hause."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "negative word before the verb: without no",
+        "hu": "tagadószó az ige előtt: no nélkül",
+        "de": "Verneinungswort vor dem Verb: ohne no"
+       }
+      },
+      {
+       "text": {
+        "en": "no + verb + negative word",
+        "hu": "no + ige + tagadószó",
+        "de": "no + Verb + Verneinungswort"
+       },
+       "wrong": {
+        "en": "This applies to a negative word AFTER the verb (No está nadie en casa); here nadie comes before the verb, so no no.",
+        "hu": "Ez az ige UTÁN álló tagadószóra vonatkozik (No está nadie en casa); itt a nadie az ige előtt áll, ezért nincs no.",
+        "de": "Das gilt für ein verneinendes Wort NACH dem Verb (No está nadie en casa); hier steht nadie vor dem Verb, deshalb ohne no."
+       }
+      },
+      {
+       "text": {
+        "en": "pronouns that stand for a thing",
+        "hu": "névmások, amelyek egy dolgot helyettesítenek",
+        "de": "Pronomen, die für eine Sache stehen"
+       },
+       "wrong": {
+        "en": "Nada stands for things; here it is about people (no one is at home): nadie.",
+        "hu": "A nada dolgokat helyettesít; itt személyekről van szó (senki sincs otthon): nadie.",
+        "de": "Nada steht für Sachen; hier geht es um Personen (niemand ist zu Hause): nadie."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I do not need anything",
+      "hu": "Nincs szükségem semmire",
+      "de": "Ich brauche nichts"
+     },
+     "accept": [
+      [
+       "no",
+       "necesito",
+       "nada"
+      ]
+     ],
+     "extra": [
+      "algo",
+      "nadie",
+      "alguien"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Nobody came",
+      "hu": "Senki sem jött",
+      "de": "Niemand kam"
+     },
+     "accept": [
+      [
+       "nadie",
+       "vino"
+      ]
+     ],
+     "extra": [
+      "algo",
+      "nada",
+      "alguien"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "I see someone",
+      "hu": "Látok valakit",
+      "de": "Ich sehe jemanden"
+     },
+     "accept": [
+      [
+       "veo",
+       "a",
+       "alguien"
+      ]
+     ],
+     "extra": [
+      "nadie",
+      "algo",
+      "algún"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "Do you have a question",
+      "hu": "Van kérdésed",
+      "de": "Hast du eine Frage"
+     },
+     "accept": [
+      [
+       "tienes",
+       "alguna",
+       "pregunta"
+      ]
+     ],
+     "extra": [
+      "algún",
+      "ninguna",
+      "alguno"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "I have none",
+      "hu": "Egy sincs",
+      "de": "Ich habe keinen"
+     },
+     "accept": [
+      [
+       "no",
+       "tengo",
+       "ninguno"
+      ]
+     ],
+     "extra": [
+      "ningún",
+      "alguno",
+      "nadie"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "There is nothing here",
+      "hu": "Itt nincs semmi",
+      "de": "Hier ist nichts"
+     },
+     "accept": [
+      [
+       "no",
+       "hay",
+       "nada",
+       "aquí"
+      ],
+      [
+       "aquí",
+       "no",
+       "hay",
+       "nada"
+      ]
+     ],
+     "extra": [
+      "algo",
+      "alguien",
+      "nadie"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "Is anyone in the house",
+      "hu": "Van valaki a házban",
+      "de": "Ist jemand im Haus"
+     },
+     "accept": [
+      [
+       "hay",
+       "alguien",
+       "en",
+       "la",
+       "casa"
+      ],
+      [
+       "en",
+       "la",
+       "casa",
+       "hay",
+       "alguien"
+      ]
+     ],
+     "extra": [
+      "algo",
+      "nadie",
+      "nada"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "We do not know anyone",
+      "hu": "Nem ismerünk senkit",
+      "de": "Wir kennen niemanden"
+     },
+     "accept": [
+      [
+       "no",
+       "conocemos",
+       "a",
+       "nadie"
+      ]
+     ],
+     "extra": [
+      "alguien",
+      "nada",
+      "algo"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "I want to travel some day",
+      "hu": "Egyszer szeretnék utazni",
+      "de": "Ich will eines Tages reisen"
+     },
+     "accept": [
+      [
+       "quiero",
+       "viajar",
+       "algún",
+       "día"
+      ],
+      [
+       "algún",
+       "día",
+       "quiero",
+       "viajar"
+      ]
+     ],
+     "extra": [
+      "alguno",
+      "alguna",
+      "ningún"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "He has no problem",
+      "hu": "Nincs problémája",
+      "de": "Er hat kein Problem"
+     },
+     "accept": [
+      [
+       "no",
+       "tiene",
+       "ningún",
+       "problema"
+      ]
+     ],
+     "extra": [
+      "ninguno",
+      "ninguna",
+      "nadie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I need something.",
+      "hu": "Szükségem van valamire.",
+      "de": "Ich brauche etwas."
+     },
+     "model": "*Necesito algo*.",
+     "accept": [
+      "Necesito algo.",
+      "necesito algo",
+      "yo necesito algo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "algo is a thing.",
+      "hu": "Az algo dolog.",
+      "de": "Algo ist eine Sache."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not buy anything.",
+      "hu": "Nem veszek semmit.",
+      "de": "Ich kaufe nichts."
+     },
+     "model": "*No compro nada*.",
+     "accept": [
+      "No compro nada.",
+      "no compro nada",
+      "yo no compro nada"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After no comes nada.",
+      "hu": "A no után nada jön.",
+      "de": "Nach no kommt nada."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Do you see anyone?",
+      "hu": "Látsz valakit?",
+      "de": "Siehst du jemanden?"
+     },
+     "model": "¿Ves *a alguien*?",
+     "accept": [
+      "¿Ves a alguien?",
+      "ves a alguien",
+      "tú ves a alguien",
+      "ve a alguien",
+      "usted ve a alguien",
+      "ve usted a alguien",
+      "ven a alguien",
+      "ustedes ven a alguien",
+      "ven ustedes a alguien"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "*a* marks a person.",
+      "hu": "Az *a* személyt jelöl.",
+      "de": "*a* zeigt eine Person an."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not see anyone.",
+      "hu": "Nem látok senkit.",
+      "de": "Ich sehe niemanden."
+     },
+     "model": "*No veo a nadie*.",
+     "accept": [
+      "No veo a nadie.",
+      "no veo a nadie",
+      "yo no veo a nadie"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "After no comes nadie, with a.",
+      "hu": "A no után nadie jön, a-val.",
+      "de": "Nach no kommt nadie, mit a."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Nobody is here.",
+      "hu": "Senki sincs itt.",
+      "de": "Niemand ist hier."
+     },
+     "model": "*Nadie* está aquí.",
+     "accept": [
+      "Nadie está aquí.",
+      "nadie está aquí",
+      "nadie está acá",
+      "no está nadie aquí",
+      "no está nadie acá",
+      "aquí no está nadie",
+      "no hay nadie aquí",
+      "no hay nadie acá",
+      "aquí no hay nadie"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Before the verb, no disappears.",
+      "hu": "Az ige előtt a no elmarad.",
+      "de": "Vor dem Verb fällt no weg."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She has no problem.",
+      "hu": "Neki nincs problémája.",
+      "de": "Sie hat kein Problem."
+     },
+     "model": "Ella no tiene *ningún* problema.",
+     "accept": [
+      "Ella no tiene ningún problema.",
+      "no tiene ningún problema",
+      "ella no tiene ningún problema"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Problema is masculine: ningún.",
+      "hu": "A problema hímnemű: ningún.",
+      "de": "Problema ist männlich: ningún."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Do you have a question?",
+      "hu": "Van kérdésed?",
+      "de": "Hast du eine Frage?"
+     },
+     "model": "¿Tienes *alguna* pregunta?",
+     "accept": [
+      "¿Tienes alguna pregunta?",
+      "tienes alguna pregunta",
+      "tienes una pregunta",
+      "tú tienes alguna pregunta",
+      "tú tienes una pregunta",
+      "tiene alguna pregunta",
+      "tiene una pregunta",
+      "usted tiene alguna pregunta",
+      "usted tiene una pregunta",
+      "tienen alguna pregunta",
+      "tienen una pregunta",
+      "ustedes tienen alguna pregunta",
+      "ustedes tienen una pregunta"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Pregunta is feminine: alguna.",
+      "hu": "A pregunta nőnemű: alguna.",
+      "de": "Pregunta ist weiblich: alguna."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "There is no table.",
+      "hu": "Nincs egyetlen asztal sem.",
+      "de": "Es gibt keinen Tisch."
+     },
+     "model": "No hay *ninguna* mesa.",
+     "accept": [
+      "No hay ninguna mesa.",
+      "no hay mesa",
+      "no hay ninguna mesa"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Mesa is feminine: ninguna.",
+      "hu": "A mesa nőnemű: ninguna.",
+      "de": "Mesa ist weiblich: ninguna."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have none.",
+      "hu": "Egy sincs.",
+      "de": "Ich habe keinen."
+     },
+     "model": "*No tengo ninguno*.",
+     "accept": [
+      "No tengo ninguno.",
+      "no tengo ninguno",
+      "no tengo ninguna",
+      "yo no tengo ninguno",
+      "yo no tengo ninguna"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "No noun follows, so the long form.",
+      "hu": "Nem követ főnév, ezért a hosszú alak.",
+      "de": "Kein Nomen folgt, also die lange Form."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Someone is calling.",
+      "hu": "Valaki hív.",
+      "de": "Jemand ruft."
+     },
+     "model": "*Alguien* llama.",
+     "accept": [
+      "Alguien llama.",
+      "alguien llama",
+      "alguien está llamando"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Alguien is a person.",
+      "hu": "Az alguien személy.",
+      "de": "Alguien ist eine Person."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Nothing happens here.",
+      "hu": "Itt nem történik semmi.",
+      "de": "Hier passiert nichts."
+     },
+     "model": "Aquí *no pasa nada*.",
+     "accept": [
+      "Aquí no pasa nada.",
+      "aquí no pasa nada",
+      "no pasa nada aquí",
+      "no pasa nada acá",
+      "nada pasa aquí",
+      "nada pasa acá",
+      "aquí nada pasa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After no comes nada.",
+      "hu": "A no után nada jön.",
+      "de": "Nach no kommt nada."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Some day I want to visit Peru.",
+      "hu": "Egyszer szeretném meglátogatni Perut.",
+      "de": "Eines Tages möchte ich Peru besuchen."
+     },
+     "model": "*Algún* día quiero visitar Perú.",
+     "accept": [
+      "Algún día quiero visitar Perú.",
+      "algún día quiero visitar Perú",
+      "algún día quiero visitar el Perú",
+      "algún día yo quiero visitar Perú",
+      "algún día yo quiero visitar el Perú",
+      "quiero visitar Perú algún día",
+      "quiero visitar el Perú algún día",
+      "yo quiero visitar Perú algún día",
+      "yo quiero visitar el Perú algún día"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "Día is masculine: algún.",
+      "hu": "A día hímnemű: algún.",
+      "de": "Día ist männlich: algún."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Does anyone know?",
+      "hu": "Tudja valaki?",
+      "de": "Weiß das jemand?"
+     },
+     "model": "¿*Alguien* sabe?",
+     "accept": [
+      "¿Alguien sabe?",
+      "¿alguien sabe?",
+      "¿sabe alguien?"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Alguien is a person.",
+      "hu": "Az alguien személy.",
+      "de": "Alguien ist eine Person."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not know anything.",
+      "hu": "Nem tudok semmit.",
+      "de": "Ich weiß nichts."
+     },
+     "model": "*No sé nada*.",
+     "accept": [
+      "No sé nada.",
+      "no sé nada",
+      "yo no sé nada"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "After no comes nada.",
+      "hu": "A no után nada jön.",
+      "de": "Nach no kommt nada."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Quiero *algo* de comer.",
+     "model": {
+      "en": "I want something to eat.",
+      "hu": "Valamit enni szeretnék.",
+      "de": "Ich möchte etwas essen."
+     },
+     "accept": {
+      "en": [
+       "I want something to eat.",
+       "I want something to eat",
+       "I would like something to eat"
+      ],
+      "hu": [
+       "Valamit enni szeretnék",
+       "Szeretnék valamit enni",
+       "Valami ennivalót szeretnék"
+      ],
+      "de": [
+       "Ich möchte etwas essen",
+       "Ich möchte etwas zu essen",
+       "Ich will etwas essen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Algo is a thing.",
+      "hu": "Az algo dolog.",
+      "de": "Algo ist eine Sache."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "No hay *nadie* aquí.",
+     "model": {
+      "en": "There is no one here.",
+      "hu": "Itt nincs senki.",
+      "de": "Hier ist niemand."
+     },
+     "accept": {
+      "en": [
+       "There is no one here.",
+       "there is nobody here",
+       "there is not anyone here",
+       "nobody is here",
+       "no one is here"
+      ],
+      "hu": [
+       "Itt nincs senki",
+       "Senki sincs itt"
+      ],
+      "de": [
+       "Hier ist niemand",
+       "Es ist niemand hier"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "After no comes nadie.",
+      "hu": "A no után nadie jön.",
+      "de": "Nach no kommt nadie."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "¿Hay *alguno* cerca?",
+     "model": {
+      "en": "Is there one nearby?",
+      "hu": "Van egy a közelben?",
+      "de": "Gibt es einen in der Nähe?"
+     },
+     "accept": {
+      "en": [
+       "Is there one nearby?",
+       "is there one nearby",
+       "is there one near here",
+       "is there one close by",
+       "are there any nearby",
+       "are there any near here",
+       "are there any close by",
+       "is there any nearby",
+       "is there any near here",
+       "is there any close by"
+      ],
+      "hu": [
+       "Van egy a közelben",
+       "Van itt a közelben egy",
+       "Van valamelyik a közelben"
+      ],
+      "de": [
+       "Gibt es einen in der Nähe",
+       "Gibt es hier in der Nähe einen"
+      ]
+     },
+     "cat": 3,
+     "why": {
+      "en": "No noun follows, so the long form.",
+      "hu": "Nem követ főnév, ezért a hosszú alak.",
+      "de": "Kein Nomen folgt, also die lange Form."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "No quiero *ninguna* galleta.",
+     "model": {
+      "en": "I do not want any cookie.",
+      "hu": "Nem kérek egyetlen kekszet sem.",
+      "de": "Ich möchte keinen Keks."
+     },
+     "accept": {
+      "en": [
+       "I do not want any cookie.",
+       "I do not want a cookie",
+       "I do not want any cookie",
+       "I do not want any cookies",
+       "I do not want a single cookie"
+      ],
+      "hu": [
+       "Nem kérek egyetlen kekszet sem",
+       "Egy kekszet sem kérek"
+      ],
+      "de": [
+       "Ich möchte keinen Keks",
+       "Ich will keinen Keks"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "Galleta is feminine: ninguna.",
+      "hu": "A galleta nőnemű: ninguna.",
+      "de": "Galleta ist weiblich: ninguna."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "*Nadie* sabe la respuesta.",
+     "model": {
+      "en": "Nobody knows the answer.",
+      "hu": "Senki sem tudja a választ.",
+      "de": "Niemand kennt die Antwort."
+     },
+     "accept": {
+      "en": [
+       "Nobody knows the answer.",
+       "no one knows the answer"
+      ],
+      "hu": [
+       "Senki sem tudja a választ",
+       "Senki sem ismeri a választ",
+       "A választ senki sem tudja"
+      ],
+      "de": [
+       "Niemand kennt die Antwort",
+       "Niemand weiß die Antwort"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "Before the verb, no disappears.",
+      "hu": "Az ige előtt a no elmarad.",
+      "de": "Vor dem Verb fällt no weg."
+     }
+    },
+    {
+     "id": "trans-19",
+     "dir": "fromEs",
+     "sentence": "No pasa *nada*.",
+     "model": {
+      "en": "Nothing happens.",
+      "hu": "Nem történik semmi.",
+      "de": "Es passiert nichts."
+     },
+     "accept": {
+      "en": [
+       "Nothing happens.",
+       "nothing is happening",
+       "it is okay",
+       "it is fine",
+       "no worries",
+       "it does not matter"
+      ],
+      "hu": [
+       "Nem történik semmi",
+       "Semmi sem történik"
+      ],
+      "de": [
+       "Es passiert nichts",
+       "Nichts passiert"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "After no comes nada.",
+      "hu": "A no után nada jön.",
+      "de": "Nach no kommt nada."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Veo a alguien.",
+     "tr": {
+      "en": "I see someone.",
+      "hu": "Látok valakit.",
+      "de": "Ich sehe jemanden."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No veo a nadie*.",
+     "accept": [
+      "No veo a nadie.",
+      "no veo a nadie",
+      "yo no veo a nadie"
+     ],
+     "why": {
+      "en": "alguien → nadie (no goes before the verb)",
+      "hu": "alguien → nadie (a no az ige elé kerül)",
+      "de": "alguien → nadie (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Quiero algo.",
+     "tr": {
+      "en": "I want something.",
+      "hu": "Valamit akarok.",
+      "de": "Ich will etwas."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No quiero nada*.",
+     "accept": [
+      "No quiero nada.",
+      "no quiero nada",
+      "yo no quiero nada"
+     ],
+     "why": {
+      "en": "algo → nada (no goes before the verb)",
+      "hu": "algo → nada (a no az ige elé kerül)",
+      "de": "algo → nada (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Compro algo para ti.",
+     "tr": {
+      "en": "I buy something for you.",
+      "hu": "Veszek neked valamit.",
+      "de": "Ich kaufe dir etwas."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No compro nada* para ti.",
+     "accept": [
+      "No compro nada para ti.",
+      "no compro nada para ti",
+      "yo no compro nada para ti"
+     ],
+     "why": {
+      "en": "algo → nada (no goes before the verb)",
+      "hu": "algo → nada (a no az ige elé kerül)",
+      "de": "algo → nada (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Pido algo de beber.",
+     "tr": {
+      "en": "I ask for something to drink.",
+      "hu": "Valami innivalót kérek.",
+      "de": "Ich bestelle etwas zu trinken."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No pido nada* de beber.",
+     "accept": [
+      "No pido nada de beber.",
+      "no pido nada de beber",
+      "yo no pido nada de beber"
+     ],
+     "why": {
+      "en": "algo → nada (no goes before the verb)",
+      "hu": "algo → nada (a no az ige elé kerül)",
+      "de": "algo → nada (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Alguien vive aquí.",
+     "tr": {
+      "en": "Someone lives here.",
+      "hu": "Valaki itt lakik.",
+      "de": "Hier wohnt jemand."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*Nadie* vive aquí.",
+     "accept": [
+      "Nadie vive aquí.",
+      "nadie vive aquí",
+      "nadie vive acá",
+      "no vive nadie aquí",
+      "no vive nadie acá",
+      "aquí no vive nadie"
+     ],
+     "why": {
+      "en": "alguien → nadie (before the verb, no no)",
+      "hu": "alguien → nadie (az ige előtt nincs no)",
+      "de": "alguien → nadie (vor dem Verb kein no)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Escucho algo.",
+     "tr": {
+      "en": "I hear something.",
+      "hu": "Hallok valamit.",
+      "de": "Ich höre etwas."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No escucho nada*.",
+     "accept": [
+      "No escucho nada.",
+      "no escucho nada",
+      "yo no escucho nada"
+     ],
+     "why": {
+      "en": "algo → nada (no goes before the verb)",
+      "hu": "algo → nada (a no az ige elé kerül)",
+      "de": "algo → nada (no steht vor dem Verb)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Hay algo en la mesa.",
+     "tr": {
+      "en": "There is something on the table.",
+      "hu": "Van valami az asztalon.",
+      "de": "Auf dem Tisch ist etwas."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No hay nada* en la mesa.",
+     "accept": [
+      "No hay nada en la mesa.",
+      "no hay nada en la mesa"
+     ],
+     "why": {
+      "en": "algo → nada (after no)",
+      "hu": "algo → nada (no után)",
+      "de": "algo → nada (nach no)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Conozco a alguien aquí.",
+     "tr": {
+      "en": "I know someone here.",
+      "hu": "Ismerek itt valakit.",
+      "de": "Ich kenne hier jemanden."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*No conozco a nadie* aquí.",
+     "accept": [
+      "No conozco a nadie aquí.",
+      "no conozco a nadie aquí",
+      "no conozco a nadie acá",
+      "yo no conozco a nadie aquí",
+      "yo no conozco a nadie acá"
+     ],
+     "why": {
+      "en": "alguien → nadie (keep the a)",
+      "hu": "alguien → nadie (az a marad)",
+      "de": "alguien → nadie (das a bleibt)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Alguien canta en la calle.",
+     "tr": {
+      "en": "Someone sings in the street.",
+      "hu": "Valaki énekel az utcán.",
+      "de": "Jemand singt auf der Straße."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*Nadie* canta en la calle.",
+     "accept": [
+      "Nadie canta en la calle.",
+      "nadie canta en la calle",
+      "no canta nadie en la calle"
+     ],
+     "why": {
+      "en": "alguien → nadie (before the verb, no no)",
+      "hu": "alguien → nadie (az ige előtt nincs no)",
+      "de": "alguien → nadie (vor dem Verb kein no)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Alguien toca la puerta.",
+     "tr": {
+      "en": "Someone knocks on the door.",
+      "hu": "Valaki kopog az ajtón.",
+      "de": "Jemand klopft an die Tür."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó alak",
+      "de": "die Verneinung"
+     },
+     "color": "e",
+     "model": "*Nadie* toca la puerta.",
+     "accept": [
+      "Nadie toca la puerta.",
+      "nadie toca la puerta",
+      "no toca la puerta nadie"
+     ],
+     "why": {
+      "en": "alguien → nadie (before the verb, no no)",
+      "hu": "alguien → nadie (az ige előtt nincs no)",
+      "de": "alguien → nadie (vor dem Verb kein no)"
+     }
+    }
+   ]
+  }
+ ]
+}

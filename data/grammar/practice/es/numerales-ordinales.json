@@ -1,0 +1,3240 @@
+{
+ "format": 2,
+ "topic": "numerales-ordinales",
+ "title": {
+  "en": "Ordinal numbers: primero, segundo, tercer",
+  "hu": "A sorszámnevek: primero, segundo, tercer",
+  "de": "Ordnungszahlen: primero, segundo, tercer"
+ },
+ "sub": {
+  "en": "el primer día = the first day",
+  "hu": "el primer día = az első nap",
+  "de": "el primer día = der erste Tag"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "before a masculine noun",
+    "hu": "hímnemű főnév előtt",
+    "de": "vor einem männlichen Nomen"
+   },
+   "color": "s"
+  },
+  {
+   "name": {
+    "en": "before a feminine noun",
+    "hu": "nőnemű főnév előtt",
+    "de": "vor einem weiblichen Nomen"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "no noun",
+    "hu": "főnév nélkül",
+    "de": "ohne Nomen"
+   },
+   "color": "a"
+  },
+  {
+   "name": {
+    "en": "normal number",
+    "hu": "sima számnév",
+    "de": "normale Zahl"
+   },
+   "color": "d"
+  }
+ ],
+ "ask": {
+  "en": "Why does the underlined number look like this?",
+  "hu": "Miért így néz ki az aláhúzott számnév?",
+  "de": "Warum sieht die unterstrichene Zahl so aus?"
+ },
+ "askRule": {
+  "en": "Which form do you use for this?",
+  "hu": "Melyik alakot használod ehhez?",
+  "de": "Welche Form benutzt du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "They agree with the noun",
+    "hu": "Igazodnak a főnévhez",
+    "de": "Sie richten sich nach dem Nomen"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{e -o, -a, -os, -as}: la segund{e a} calle, las primer{e as} semanas",
+     "hu": "{e -o, -a, -os, -as}: la segund{e a} calle, las primer{e as} semanas",
+     "de": "{e -o, -a, -os, -as}: la segund{e a} calle, las primer{e as} semanas"
+    },
+    {
+     "en": "Without a noun too: el segund{e o}, la tercer{e a}",
+     "hu": "Főnév nélkül is: el segund{e o}, la tercer{e a}",
+     "de": "Auch ohne Nomen: el segund{e o}, la tercer{e a}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Two get shorter",
+    "hu": "Kettő rövidebb lesz",
+    "de": "Zwei werden kürzer"
+   },
+   "color": "s",
+   "points": [
+    {
+     "en": "primero, tercero lose the -o right before a masculine noun: el {s primer} día, el {s tercer} piso",
+     "hu": "A primero és a tercero elveszti az -o-t közvetlenül hímnemű főnév előtt: el {s primer} día, el {s tercer} piso",
+     "de": "Primero und tercero verlieren das -o direkt vor einem männlichen Nomen: el {s primer} día, el {s tercer} piso"
+    },
+    {
+     "en": "Not before a feminine noun: la primera vez",
+     "hu": "Nőnemű főnév előtt nem: la primera vez",
+     "de": "Nicht vor einem weiblichen Nomen: la primera vez"
+    },
+    {
+     "en": "Not without a noun: fui el primero",
+     "hu": "Főnév nélkül sem: fui el primero",
+     "de": "Auch nicht ohne Nomen: fui el primero"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Dates and floors",
+    "hu": "Dátumok és emeletek",
+    "de": "Daten und Stockwerke"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Only day one is an ordinal: el {e primero} de junio {:la}, el {e uno} de junio {:es}",
+     "hu": "Csak az első nap sorszámnév: el {e primero} de junio {:la}, el {e uno} de junio {:es}",
+     "de": "Nur der erste Tag ist eine Ordnungszahl: el {e primero} de junio {:la}, el {e uno} de junio {:es}"
+    },
+    {
+     "en": "Ground floor: la planta baja, in Colombia el primer piso {:co}",
+     "hu": "Földszint: la planta baja, Kolumbiában el primer piso {:co}",
+     "de": "Erdgeschoss: la planta baja, in Kolumbien el primer piso {:co}"
+    },
+    {
+     "en": "After ten, the normal number goes behind: el piso {e doce}",
+     "hu": "Tíz után a sima számnév a főnév mögé kerül: el piso {e doce}",
+     "de": "Nach zehn steht die normale Zahl hinter dem Nomen: el piso {e doce}"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "In a row",
+    "hu": "Sorban",
+    "de": "In einer Reihe"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "el primer",
+     "gloss": {
+      "en": "the first (m.)",
+      "hu": "az első (hímnemű)",
+      "de": "der erste (männlich)"
+     },
+     "example": "Es mi {e primer} día de clases.",
+     "tr": {
+      "en": "It is my first day of classes.",
+      "hu": "Ez az első tanítási napom.",
+      "de": "Es ist mein erster Unterrichtstag."
+     }
+    },
+    {
+     "word": "el tercer",
+     "gloss": {
+      "en": "the third (m.)",
+      "hu": "a harmadik (hímnemű)",
+      "de": "der dritte (männlich)"
+     },
+     "example": "Mi tía vive en el {e tercer} piso.",
+     "tr": {
+      "en": "My aunt lives on the third floor.",
+      "hu": "A nagynéném a harmadik emeleten lakik.",
+      "de": "Meine Tante wohnt im dritten Stock."
+     }
+    },
+    {
+     "word": "la segunda",
+     "gloss": {
+      "en": "the second (f.)",
+      "hu": "a második (nőnemű)",
+      "de": "die zweite (weiblich)"
+     },
+     "example": "Es la {e segunda} calle a la derecha.",
+     "tr": {
+      "en": "It is the second street on the right.",
+      "hu": "Ez a második utca jobbra.",
+      "de": "Es ist die zweite Straße rechts."
+     }
+    },
+    {
+     "word": "el primero en",
+     "gloss": {
+      "en": "the first to",
+      "hu": "az első, aki",
+      "de": "der Erste, der"
+     },
+     "example": "Fui el {e primero} en llegar.",
+     "tr": {
+      "en": "I was the first to arrive.",
+      "hu": "Én érkeztem elsőnek.",
+      "de": "Ich war der Erste, der ankam."
+     }
+    },
+    {
+     "word": "por primera vez",
+     "gloss": {
+      "en": "for the first time",
+      "hu": "először",
+      "de": "zum ersten Mal"
+     },
+     "example": "Hoy voy a Oaxaca por {e primera} vez.",
+     "tr": {
+      "en": "Today I am going to Oaxaca for the first time.",
+      "hu": "Ma először megyek Oaxacába.",
+      "de": "Heute fahre ich zum ersten Mal nach Oaxaca."
+     }
+    },
+    {
+     "word": "primero … luego",
+     "gloss": {
+      "en": "first … then",
+      "hu": "először … aztán",
+      "de": "zuerst … dann"
+     },
+     "example": "{e Primero} como y luego salgo.",
+     "tr": {
+      "en": "First I eat and then I leave.",
+      "hu": "Először eszem, aztán elmegyek.",
+      "de": "Zuerst esse ich, dann gehe ich."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Dates and floors",
+    "hu": "Dátumok és emeletek",
+    "de": "Daten und Stockwerke"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "el primero de",
+     "gloss": {
+      "en": "the first of",
+      "hu": "a hónap elseje",
+      "de": "der Erste des Monats"
+     },
+     "example": "El examen es el {e primero} de junio.",
+     "tr": {
+      "en": "The exam is on June first.",
+      "hu": "A vizsga június elsején van.",
+      "de": "Die Prüfung ist am ersten Juni."
+     }
+    },
+    {
+     "word": "el quince de",
+     "gloss": {
+      "en": "the fifteenth of",
+      "hu": "a hónap tizenötödike",
+      "de": "der Fünfzehnte des Monats"
+     },
+     "example": "La fiesta es el {e quince} de mayo.",
+     "tr": {
+      "en": "The party is on May fifteenth.",
+      "hu": "A buli május tizenötödikén van.",
+      "de": "Die Party ist am fünfzehnten Mai."
+     }
+    },
+    {
+     "word": "la planta baja",
+     "gloss": {
+      "en": "the ground floor",
+      "hu": "a földszint",
+      "de": "das Erdgeschoss"
+     },
+     "example": "El baño está en la {e planta baja}.",
+     "tr": {
+      "en": "The bathroom is on the ground floor.",
+      "hu": "A fürdőszoba a földszinten van.",
+      "de": "Das Bad ist im Erdgeschoss."
+     }
+    },
+    {
+     "word": "el piso quince",
+     "gloss": {
+      "en": "the fifteenth floor",
+      "hu": "a tizenötödik emelet",
+      "de": "der fünfzehnte Stock"
+     },
+     "example": "El restaurante está en el piso {e quince}.",
+     "tr": {
+      "en": "The restaurant is on the fifteenth floor.",
+      "hu": "Az étterem a tizenötödik emeleten van.",
+      "de": "Das Restaurant ist im fünfzehnten Stock."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b el tercer piso}",
+    "gloss": {
+     "en": "before a noun",
+     "hu": "főnév előtt",
+     "de": "vor einem Nomen"
+    },
+    "example": "Mi tía vive en el tercer piso.",
+    "tr": {
+     "en": "My aunt lives on the third floor.",
+     "hu": "A nagynéném a harmadik emeleten lakik.",
+     "de": "Meine Tante wohnt im dritten Stock."
+    }
+   },
+   {
+    "word": "{e el tercero}",
+    "gloss": {
+     "en": "no noun",
+     "hu": "főnév nélkül",
+     "de": "ohne Nomen"
+    },
+    "example": "Mi hermano fue el tercero en llegar.",
+    "tr": {
+     "en": "My brother was the third to arrive.",
+     "hu": "A fivérem harmadiknak érkezett.",
+     "de": "Mein Bruder kam als Dritter an."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b el primero de mayo}",
+    "gloss": {
+     "en": "day one",
+     "hu": "az első nap",
+     "de": "der erste Tag"
+    },
+    "example": "Hoy es el primero de mayo.",
+    "tr": {
+     "en": "Today is May first.",
+     "hu": "Ma május elseje van.",
+     "de": "Heute ist der erste Mai."
+    }
+   },
+   {
+    "word": "{e el dos de mayo}",
+    "gloss": {
+     "en": "all other days",
+     "hu": "az összes többi nap",
+     "de": "alle anderen Tage"
+    },
+    "example": "Hoy es el dos de mayo.",
+    "tr": {
+     "en": "Today is May second.",
+     "hu": "Ma május másodika van.",
+     "de": "Heute ist der zweite Mai."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b la primera vez}",
+    "gloss": {
+     "en": "with vez (f.)",
+     "hu": "a vez-zel (nőnemű)",
+     "de": "mit vez (weiblich)"
+    },
+    "example": "Es la primera vez que voy a Puebla.",
+    "tr": {
+     "en": "It is the first time I go to Puebla.",
+     "hu": "Ez az első alkalom, hogy Pueblába megyek.",
+     "de": "Es ist das erste Mal, dass ich nach Puebla fahre."
+    }
+   },
+   {
+    "word": "{e primero}",
+    "gloss": {
+     "en": "first, then",
+     "hu": "először, aztán",
+     "de": "zuerst, dann"
+    },
+    "example": "Primero voy al banco y luego a casa.",
+    "tr": {
+     "en": "First I go to the bank and then home.",
+     "hu": "Először a bankba megyek, aztán haza.",
+     "de": "Zuerst gehe ich zur Bank und dann nach Hause."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "el {e uno} de junio {:es}",
+   "latam": "el {e primero} de junio {:la}",
+   "meaning": {
+    "en": "June first",
+    "hu": "június elseje",
+    "de": "der erste Juni"
+   },
+   "note": {
+    "en": "Both are correct everywhere, this is what people say most.",
+    "hu": "Mindkettő mindenhol helyes, ezt mondják a leggyakrabban.",
+    "de": "Beides ist überall richtig, das hier sagt man am häufigsten."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "The colored words are the ones to learn.",
+    "hu": "A színes szavakat kell megtanulni.",
+    "de": "Die farbigen Wörter musst du lernen."
+   },
+   "head": [
+    {
+     "en": ""
+    },
+    {
+     "en": "el …",
+     "hu": "el …",
+     "de": "el …"
+    },
+    {
+     "en": "la …",
+     "hu": "la …",
+     "de": "la …"
+    },
+    {
+     "en": "el … piso",
+     "hu": "el … piso",
+     "de": "el … piso"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "1.º"
+      }
+     },
+     {
+      "form": "primer{e o}"
+     },
+     {
+      "form": "primer{e a}"
+     },
+     {
+      "form": "{s primer}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "2.º"
+      }
+     },
+     {
+      "form": "segund{e o}"
+     },
+     {
+      "form": "segund{e a}"
+     },
+     {
+      "form": "segund{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "3.º"
+      }
+     },
+     {
+      "form": "tercer{e o}"
+     },
+     {
+      "form": "tercer{e a}"
+     },
+     {
+      "form": "{s tercer}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "4.º"
+      }
+     },
+     {
+      "form": "cuart{e o}"
+     },
+     {
+      "form": "cuart{e a}"
+     },
+     {
+      "form": "cuart{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "5.º"
+      }
+     },
+     {
+      "form": "quint{e o}"
+     },
+     {
+      "form": "quint{e a}"
+     },
+     {
+      "form": "quint{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "6.º"
+      }
+     },
+     {
+      "form": "sext{e o}"
+     },
+     {
+      "form": "sext{e a}"
+     },
+     {
+      "form": "sext{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "7.º"
+      }
+     },
+     {
+      "form": "séptim{e o}"
+     },
+     {
+      "form": "séptim{e a}"
+     },
+     {
+      "form": "séptim{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "8.º"
+      }
+     },
+     {
+      "form": "octav{e o}"
+     },
+     {
+      "form": "octav{e a}"
+     },
+     {
+      "form": "octav{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "9.º"
+      }
+     },
+     {
+      "form": "noven{e o}"
+     },
+     {
+      "form": "noven{e a}"
+     },
+     {
+      "form": "noven{e o}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "10.º"
+      }
+     },
+     {
+      "form": "décim{e o}"
+     },
+     {
+      "form": "décim{e a}"
+     },
+     {
+      "form": "décim{e o}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "1.º · el …",
+      "hu": "1.º · el …",
+      "de": "1.º · el …"
+     },
+     "tr": {
+      "en": "the first one (él): el ___",
+      "hu": "az első (hímnemű): el …",
+      "de": "der erste (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "primero"
+     ],
+     "form": "primer{e o}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "1.º · la …",
+      "hu": "1.º · la …",
+      "de": "1.º · la …"
+     },
+     "tr": {
+      "en": "the first street: la ___ calle",
+      "hu": "az első utca: la … calle",
+      "de": "die erste Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "primera"
+     ],
+     "form": "primer{e a}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "1.º · el … piso",
+      "hu": "1.º · el … piso",
+      "de": "1.º · el … piso"
+     },
+     "tr": {
+      "en": "the first floor: el ___ piso",
+      "hu": "az első emelet: el … piso",
+      "de": "der erste Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "primer"
+     ],
+     "form": "{s primer}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "2.º · el …",
+      "hu": "2.º · el …",
+      "de": "2.º · el …"
+     },
+     "tr": {
+      "en": "the second one (él): el ___",
+      "hu": "a második (hímnemű): el …",
+      "de": "der zweite (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "segundo"
+     ],
+     "form": "segund{e o}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "2.º · la …",
+      "hu": "2.º · la …",
+      "de": "2.º · la …"
+     },
+     "tr": {
+      "en": "the second street: la ___ calle",
+      "hu": "a második utca: la … calle",
+      "de": "die zweite Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "segunda"
+     ],
+     "form": "segund{e a}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "2.º · el … piso",
+      "hu": "2.º · el … piso",
+      "de": "2.º · el … piso"
+     },
+     "tr": {
+      "en": "the second floor: el ___ piso",
+      "hu": "a második emelet: el … piso",
+      "de": "der zweite Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "segundo"
+     ],
+     "form": "segund{e o}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "3.º · el …",
+      "hu": "3.º · el …",
+      "de": "3.º · el …"
+     },
+     "tr": {
+      "en": "the third one (él): el ___",
+      "hu": "a harmadik (hímnemű): el …",
+      "de": "der dritte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "tercero"
+     ],
+     "form": "tercer{e o}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "3.º · la …",
+      "hu": "3.º · la …",
+      "de": "3.º · la …"
+     },
+     "tr": {
+      "en": "the third street: la ___ calle",
+      "hu": "a harmadik utca: la … calle",
+      "de": "die dritte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "tercera"
+     ],
+     "form": "tercer{e a}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "3.º · el … piso",
+      "hu": "3.º · el … piso",
+      "de": "3.º · el … piso"
+     },
+     "tr": {
+      "en": "the third floor: el ___ piso",
+      "hu": "a harmadik emelet: el … piso",
+      "de": "der dritte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "tercer"
+     ],
+     "form": "{s tercer}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "4.º · el …",
+      "hu": "4.º · el …",
+      "de": "4.º · el …"
+     },
+     "tr": {
+      "en": "the fourth one (él): el ___",
+      "hu": "a negyedik (hímnemű): el …",
+      "de": "der vierte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "cuarto"
+     ],
+     "form": "cuart{e o}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "4.º · la …",
+      "hu": "4.º · la …",
+      "de": "4.º · la …"
+     },
+     "tr": {
+      "en": "the fourth street: la ___ calle",
+      "hu": "a negyedik utca: la … calle",
+      "de": "die vierte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "cuarta"
+     ],
+     "form": "cuart{e a}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "4.º · el … piso",
+      "hu": "4.º · el … piso",
+      "de": "4.º · el … piso"
+     },
+     "tr": {
+      "en": "the fourth floor: el ___ piso",
+      "hu": "a negyedik emelet: el … piso",
+      "de": "der vierte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "cuarto"
+     ],
+     "form": "cuart{e o}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "5.º · el …",
+      "hu": "5.º · el …",
+      "de": "5.º · el …"
+     },
+     "tr": {
+      "en": "the fifth one (él): el ___",
+      "hu": "az ötödik (hímnemű): el …",
+      "de": "der fünfte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "quinto"
+     ],
+     "form": "quint{e o}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "5.º · la …",
+      "hu": "5.º · la …",
+      "de": "5.º · la …"
+     },
+     "tr": {
+      "en": "the fifth street: la ___ calle",
+      "hu": "az ötödik utca: la … calle",
+      "de": "die fünfte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "quinta"
+     ],
+     "form": "quint{e a}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "5.º · el … piso",
+      "hu": "5.º · el … piso",
+      "de": "5.º · el … piso"
+     },
+     "tr": {
+      "en": "the fifth floor: el ___ piso",
+      "hu": "az ötödik emelet: el … piso",
+      "de": "der fünfte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "quinto"
+     ],
+     "form": "quint{e o}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "6.º · el …",
+      "hu": "6.º · el …",
+      "de": "6.º · el …"
+     },
+     "tr": {
+      "en": "the sixth one (él): el ___",
+      "hu": "a hatodik (hímnemű): el …",
+      "de": "der sechste (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "sexto"
+     ],
+     "form": "sext{e o}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "6.º · la …",
+      "hu": "6.º · la …",
+      "de": "6.º · la …"
+     },
+     "tr": {
+      "en": "the sixth street: la ___ calle",
+      "hu": "a hatodik utca: la … calle",
+      "de": "die sechste Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "sexta"
+     ],
+     "form": "sext{e a}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "6.º · el … piso",
+      "hu": "6.º · el … piso",
+      "de": "6.º · el … piso"
+     },
+     "tr": {
+      "en": "the sixth floor: el ___ piso",
+      "hu": "a hatodik emelet: el … piso",
+      "de": "der sechste Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "sexto"
+     ],
+     "form": "sext{e o}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "7.º · el …",
+      "hu": "7.º · el …",
+      "de": "7.º · el …"
+     },
+     "tr": {
+      "en": "the seventh one (él): el ___",
+      "hu": "a hetedik (hímnemű): el …",
+      "de": "der siebte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "séptimo"
+     ],
+     "form": "séptim{e o}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "7.º · la …",
+      "hu": "7.º · la …",
+      "de": "7.º · la …"
+     },
+     "tr": {
+      "en": "the seventh street: la ___ calle",
+      "hu": "a hetedik utca: la … calle",
+      "de": "die siebte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "séptima"
+     ],
+     "form": "séptim{e a}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "7.º · el … piso",
+      "hu": "7.º · el … piso",
+      "de": "7.º · el … piso"
+     },
+     "tr": {
+      "en": "the seventh floor: el ___ piso",
+      "hu": "a hetedik emelet: el … piso",
+      "de": "der siebte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "séptimo"
+     ],
+     "form": "séptim{e o}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "8.º · el …",
+      "hu": "8.º · el …",
+      "de": "8.º · el …"
+     },
+     "tr": {
+      "en": "the eighth one (él): el ___",
+      "hu": "a nyolcadik (hímnemű): el …",
+      "de": "der achte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "octavo"
+     ],
+     "form": "octav{e o}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "8.º · la …",
+      "hu": "8.º · la …",
+      "de": "8.º · la …"
+     },
+     "tr": {
+      "en": "the eighth street: la ___ calle",
+      "hu": "a nyolcadik utca: la … calle",
+      "de": "die achte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "octava"
+     ],
+     "form": "octav{e a}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "8.º · el … piso",
+      "hu": "8.º · el … piso",
+      "de": "8.º · el … piso"
+     },
+     "tr": {
+      "en": "the eighth floor: el ___ piso",
+      "hu": "a nyolcadik emelet: el … piso",
+      "de": "der achte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "octavo"
+     ],
+     "form": "octav{e o}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "9.º · el …",
+      "hu": "9.º · el …",
+      "de": "9.º · el …"
+     },
+     "tr": {
+      "en": "the ninth one (él): el ___",
+      "hu": "a kilencedik (hímnemű): el …",
+      "de": "der neunte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "noveno"
+     ],
+     "form": "noven{e o}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "9.º · la …",
+      "hu": "9.º · la …",
+      "de": "9.º · la …"
+     },
+     "tr": {
+      "en": "the ninth street: la ___ calle",
+      "hu": "a kilencedik utca: la … calle",
+      "de": "die neunte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "novena"
+     ],
+     "form": "noven{e a}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "9.º · el … piso",
+      "hu": "9.º · el … piso",
+      "de": "9.º · el … piso"
+     },
+     "tr": {
+      "en": "the ninth floor: el ___ piso",
+      "hu": "a kilencedik emelet: el … piso",
+      "de": "der neunte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "noveno"
+     ],
+     "form": "noven{e o}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "10.º · el …",
+      "hu": "10.º · el …",
+      "de": "10.º · el …"
+     },
+     "tr": {
+      "en": "the tenth one (él): el ___",
+      "hu": "a tizedik (hímnemű): el …",
+      "de": "der zehnte (männlich): el …"
+     },
+     "verb": "",
+     "accept": [
+      "décimo"
+     ],
+     "form": "décim{e o}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "10.º · la …",
+      "hu": "10.º · la …",
+      "de": "10.º · la …"
+     },
+     "tr": {
+      "en": "the tenth street: la ___ calle",
+      "hu": "a tizedik utca: la … calle",
+      "de": "die zehnte Straße: la … calle"
+     },
+     "verb": "",
+     "accept": [
+      "décima"
+     ],
+     "form": "décim{e a}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "10.º · el … piso",
+      "hu": "10.º · el … piso",
+      "de": "10.º · el … piso"
+     },
+     "tr": {
+      "en": "the tenth floor: el ___ piso",
+      "hu": "a tizedik emelet: el … piso",
+      "de": "der zehnte Stock: el … piso"
+     },
+     "verb": "",
+     "accept": [
+      "décimo"
+     ],
+     "form": "décim{e o}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Why this form?",
+    "hu": "Miért ez az alak?",
+    "de": "Warum diese Form?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Es mi [primer] día de clases.",
+     "tr": {
+      "en": "It is my first day of classes.",
+      "hu": "Ez az első tanítási napom.",
+      "de": "Es ist mein erster Unterrichtstag."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*día* is masculine, so primero loses its -o.",
+      "hu": "A *día* hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "*día* ist männlich, also verliert primero sein -o."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Mi tía vive en el [tercer] piso.",
+     "tr": {
+      "en": "My aunt lives on the third floor.",
+      "hu": "A nagynéném a harmadik emeleten lakik.",
+      "de": "Meine Tante wohnt im dritten Stock."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*piso* is masculine, so tercero loses its -o.",
+      "hu": "A *piso* hímnemű, ezért a tercero elveszti az -o-t.",
+      "de": "*piso* ist männlich, also verliert tercero sein -o."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "Es el [primer] libro que leo.",
+     "tr": {
+      "en": "It is the first book I read.",
+      "hu": "Ez az első könyv, amit olvasok.",
+      "de": "Das ist das erste Buch, das ich lese."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*libro* is masculine, so primero loses its -o.",
+      "hu": "A *libro* hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "*libro* ist männlich, also verliert primero sein -o."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "Es mi [tercer] año aquí.",
+     "tr": {
+      "en": "It is my third year here.",
+      "hu": "Ez a harmadik évem itt.",
+      "de": "Das ist mein drittes Jahr hier."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*año* is masculine, so tercero loses its -o.",
+      "hu": "Az *año* hímnemű, ezért a tercero elveszti az -o-t.",
+      "de": "*año* ist männlich, also verliert tercero sein -o."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Es su [primer] trabajo.",
+     "tr": {
+      "en": "It is his first job.",
+      "hu": "Ez az első munkája.",
+      "de": "Das ist sein erster Job."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*trabajo* is masculine, so primero loses its -o.",
+      "hu": "A *trabajo* hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "*trabajo* ist männlich, also verliert primero sein -o."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "Es la [primera] vez que voy a Puebla.",
+     "tr": {
+      "en": "It is the first time I go to Puebla.",
+      "hu": "Ez az első alkalom, hogy Pueblába megyek.",
+      "de": "Es ist das erste Mal, dass ich nach Puebla fahre."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*vez* is feminine, so the -a stays.",
+      "hu": "A *vez* nőnemű, ezért az -a marad.",
+      "de": "*vez* ist weiblich, also bleibt das -a."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Es la [segunda] calle a la derecha.",
+     "tr": {
+      "en": "It is the second street on the right.",
+      "hu": "Ez a második utca jobbra.",
+      "de": "Es ist die zweite Straße rechts."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*calle* is feminine, so the ending is -a.",
+      "hu": "A *calle* nőnemű, ezért a végződés -a.",
+      "de": "*calle* ist weiblich, also ist die Endung -a."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Vivo en la [tercera] casa.",
+     "tr": {
+      "en": "I live in the third house.",
+      "hu": "A harmadik házban lakom.",
+      "de": "Ich wohne im dritten Haus."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*casa* is feminine, so tercera keeps its -a.",
+      "hu": "A *casa* nőnemű, ezért a tercera megtartja az -a-t.",
+      "de": "*casa* ist weiblich, also behält tercera sein -a."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Es la [cuarta] semana del curso.",
+     "tr": {
+      "en": "It is the fourth week of the course.",
+      "hu": "Ez a tanfolyam negyedik hete.",
+      "de": "Das ist die vierte Woche des Kurses."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*semana* is feminine, so the ending is -a.",
+      "hu": "A *semana* nőnemű, ezért a végződés -a.",
+      "de": "*semana* ist weiblich, also ist die Endung -a."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "Fui el [primero] en llegar.",
+     "tr": {
+      "en": "I was the first to arrive.",
+      "hu": "Én érkeztem elsőnek.",
+      "de": "Ich war der Erste, der ankam."
+     },
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, so primero keeps its -o.",
+      "hu": "Nem követ főnév, ezért a primero megtartja az -o-t.",
+      "de": "Es folgt kein Nomen, also behält primero sein -o."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "Mi hermano fue el [tercero].",
+     "tr": {
+      "en": "My brother was the third.",
+      "hu": "A fivérem volt a harmadik.",
+      "de": "Mein Bruder war der Dritte."
+     },
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, so tercero keeps its -o.",
+      "hu": "Nem követ főnév, ezért a tercero megtartja az -o-t.",
+      "de": "Es folgt kein Nomen, also behält tercero sein -o."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "¿Cuál es tu hermano? El [segundo].",
+     "tr": {
+      "en": "Which one is your brother? The second one.",
+      "hu": "Melyik a fivéred? A második.",
+      "de": "Welcher ist dein Bruder? Der zweite."
+     },
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, the brother is understood.",
+      "hu": "Nem követ főnév, a fivér magától értetődik.",
+      "de": "Es folgt kein Nomen, der Bruder ist gemeint."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "¿Qué silla quieres? Quiero la [tercera].",
+     "tr": {
+      "en": "Which chair do you want? I want the third one.",
+      "hu": "Melyik széket kéred? A harmadikat kérem.",
+      "de": "Welchen Stuhl möchtest du? Ich möchte den dritten."
+     },
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, and the chair is feminine.",
+      "hu": "Nem követ főnév, és a szék nőnemű.",
+      "de": "Es folgt kein Nomen, und der Stuhl ist weiblich."
+     }
+    },
+    {
+     "id": "pick-13",
+     "sentence": "El restaurante está en el piso [quince].",
+     "tr": {
+      "en": "The restaurant is on the fifteenth floor.",
+      "hu": "Az étterem a tizenötödik emeleten van.",
+      "de": "Das Restaurant ist im fünfzehnten Stock."
+     },
+     "cat": 3,
+     "why": {
+      "en": "After ten you use the normal number.",
+      "hu": "Tíz után a sima számnevet használod.",
+      "de": "Nach zehn benutzt du die normale Zahl."
+     }
+    },
+    {
+     "id": "pick-14",
+     "sentence": "Mi cumpleaños es el [veinte] de mayo.",
+     "tr": {
+      "en": "My birthday is on May twentieth.",
+      "hu": "A születésnapom május huszadikán van.",
+      "de": "Mein Geburtstag ist am zwanzigsten Mai."
+     },
+     "cat": 3,
+     "why": {
+      "en": "Dates use the normal number.",
+      "hu": "A dátumokban a sima számnevet használjuk.",
+      "de": "Bei Daten benutzt man die normale Zahl."
+     }
+    },
+    {
+     "id": "pick-15",
+     "sentence": "Hoy es el [dos] de junio.",
+     "tr": {
+      "en": "Today is June second.",
+      "hu": "Ma június másodika van.",
+      "de": "Heute ist der zweite Juni."
+     },
+     "cat": 3,
+     "why": {
+      "en": "Only day one is an ordinal.",
+      "hu": "Csak az első nap sorszámnév.",
+      "de": "Nur der erste Tag ist eine Ordnungszahl."
+     }
+    },
+    {
+     "id": "pick-16",
+     "sentence": "La fiesta es el [treinta] de abril.",
+     "tr": {
+      "en": "The party is on April thirtieth.",
+      "hu": "A buli április harmincadikán van.",
+      "de": "Die Party ist am dreißigsten April."
+     },
+     "cat": 3,
+     "why": {
+      "en": "Dates use the normal number.",
+      "hu": "A dátumokban a sima számnevet használjuk.",
+      "de": "Bei Daten benutzt man die normale Zahl."
+     }
+    },
+    {
+     "id": "pick-17",
+     "rule": {
+      "en": "Primero or tercero right before a masculine noun",
+      "hu": "Primero vagy tercero közvetlenül hímnemű főnév előtt",
+      "de": "Primero oder tercero direkt vor einem männlichen Nomen"
+     },
+     "cat": 0,
+     "example": "el primer día"
+    },
+    {
+     "id": "pick-18",
+     "rule": {
+      "en": "The ending agrees with a feminine noun",
+      "hu": "A végződés igazodik a nőnemű főnévhez",
+      "de": "Die Endung richtet sich nach einem weiblichen Nomen"
+     },
+     "cat": 1,
+     "example": "la primera vez"
+    },
+    {
+     "id": "pick-19",
+     "rule": {
+      "en": "No noun follows, full form",
+      "hu": "Nem követ főnév, teljes alak",
+      "de": "Es folgt kein Nomen, volle Form"
+     },
+     "cat": 2,
+     "example": "Fui el primero."
+    },
+    {
+     "id": "pick-20",
+     "rule": {
+      "en": "After ten, and in dates after day one",
+      "hu": "Tíz után, és a dátumokban az első nap után",
+      "de": "Nach zehn, und bei Daten nach dem ersten Tag"
+     },
+     "cat": 3,
+     "example": "el piso doce"
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "It is my first exam.",
+      "hu": "Ez az első vizsgám.",
+      "de": "Das ist meine erste Prüfung."
+     },
+     "sentence": "Es mi ___ examen.",
+     "options": [
+      "primer",
+      "primero",
+      "primera",
+      "primeros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "examen is masculine, so primero loses -o.",
+      "hu": "Az examen hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "examen ist männlich, also verliert primero das -o."
+     },
+     "wrong": [
+      {
+       "en": "Before a noun, primero loses its -o.",
+       "hu": "Főnév előtt a primero elveszti az -o-t.",
+       "de": "Vor einem Nomen verliert primero sein -o."
+      },
+      {
+       "en": "Examen is masculine.",
+       "hu": "Az examen hímnemű.",
+       "de": "Examen ist männlich."
+      },
+      {
+       "en": "Examen is singular.",
+       "hu": "Az examen egyes szám.",
+       "de": "Examen ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "It is the third day.",
+      "hu": "Ez a harmadik nap.",
+      "de": "Das ist der dritte Tag."
+     },
+     "sentence": "Es el ___ día.",
+     "options": [
+      "tercer",
+      "tercero",
+      "tercera",
+      "tres"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "día is masculine, so tercero loses -o.",
+      "hu": "A día hímnemű, ezért a tercero elveszti az -o-t.",
+      "de": "día ist männlich, also verliert tercero das -o."
+     },
+     "wrong": [
+      {
+       "en": "Before a noun, tercero loses its -o.",
+       "hu": "Főnév előtt a tercero elveszti az -o-t.",
+       "de": "Vor einem Nomen verliert tercero sein -o."
+      },
+      {
+       "en": "Día is masculine.",
+       "hu": "A día hímnemű.",
+       "de": "Día ist männlich."
+      },
+      {
+       "en": "Tres is a normal number, not an ordinal.",
+       "hu": "A tres sima számnév, nem sorszámnév.",
+       "de": "Tres ist eine normale Zahl, keine Ordnungszahl."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "It is the first course of the meal.",
+      "hu": "Ez az étkezés első fogása.",
+      "de": "Das ist der erste Gang des Essens."
+     },
+     "sentence": "Es el ___ plato.",
+     "options": [
+      "primer",
+      "primero",
+      "primera",
+      "primeros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "plato is masculine, so primero loses -o.",
+      "hu": "A plato hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "plato ist männlich, also verliert primero das -o."
+     },
+     "wrong": [
+      {
+       "en": "Before a noun, primero loses its -o.",
+       "hu": "Főnév előtt a primero elveszti az -o-t.",
+       "de": "Vor einem Nomen verliert primero sein -o."
+      },
+      {
+       "en": "Plato is masculine.",
+       "hu": "A plato hímnemű.",
+       "de": "Plato ist männlich."
+      },
+      {
+       "en": "Plato is singular.",
+       "hu": "A plato egyes szám.",
+       "de": "Plato ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "It is her first class.",
+      "hu": "Ez az első órája.",
+      "de": "Das ist ihre erste Stunde."
+     },
+     "sentence": "Es su ___ clase.",
+     "options": [
+      "primera",
+      "primer",
+      "primero",
+      "primeras"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "clase is feminine: primera.",
+      "hu": "A clase nőnemű: primera.",
+      "de": "clase ist weiblich: primera."
+     },
+     "wrong": [
+      {
+       "en": "Primer is only for masculine nouns.",
+       "hu": "A primer csak hímnemű főnévhez való.",
+       "de": "Primer gibt es nur bei männlichen Nomen."
+      },
+      {
+       "en": "Clase is feminine.",
+       "hu": "A clase nőnemű.",
+       "de": "Clase ist weiblich."
+      },
+      {
+       "en": "Clase is singular.",
+       "hu": "A clase egyes szám.",
+       "de": "Clase ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "It is the second door.",
+      "hu": "Ez a második ajtó.",
+      "de": "Das ist die zweite Tür."
+     },
+     "sentence": "Es la ___ puerta.",
+     "options": [
+      "segunda",
+      "segundo",
+      "segundas",
+      "secunda"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "puerta is feminine: segunda.",
+      "hu": "A puerta nőnemű: segunda.",
+      "de": "puerta ist weiblich: segunda."
+     },
+     "wrong": [
+      {
+       "en": "Puerta is feminine.",
+       "hu": "A puerta nőnemű.",
+       "de": "Puerta ist weiblich."
+      },
+      {
+       "en": "Puerta is singular.",
+       "hu": "A puerta egyes szám.",
+       "de": "Puerta ist Singular."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "It is the fourth time.",
+      "hu": "Ez a negyedik alkalom.",
+      "de": "Das ist das vierte Mal."
+     },
+     "sentence": "Es la ___ vez.",
+     "options": [
+      "cuarta",
+      "cuarto",
+      "cuartas",
+      "cuatro"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "vez is feminine: cuarta.",
+      "hu": "A vez nőnemű: cuarta.",
+      "de": "vez ist weiblich: cuarta."
+     },
+     "wrong": [
+      {
+       "en": "Vez is feminine.",
+       "hu": "A vez nőnemű.",
+       "de": "Vez ist weiblich."
+      },
+      {
+       "en": "Vez is singular.",
+       "hu": "A vez egyes szám.",
+       "de": "Vez ist Singular."
+      },
+      {
+       "en": "That is the normal number.",
+       "hu": "Ez a sima számnév.",
+       "de": "Das ist die normale Zahl."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Ana was the first.",
+      "hu": "Ana volt az első.",
+      "de": "Ana war die Erste."
+     },
+     "sentence": "Ana fue la ___.",
+     "options": [
+      "primera",
+      "primer",
+      "primero",
+      "primeras"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, and Ana is feminine.",
+      "hu": "Nem követ főnév, és Ana nőnemű.",
+      "de": "Es folgt kein Nomen, und Ana ist weiblich."
+     },
+     "wrong": [
+      {
+       "en": "Primer needs a noun right after it.",
+       "hu": "A primer után közvetlenül főnév kell.",
+       "de": "Primer braucht direkt danach ein Nomen."
+      },
+      {
+       "en": "La needs a feminine form.",
+       "hu": "A la nőnemű alakot kér.",
+       "de": "La braucht eine weibliche Form."
+      },
+      {
+       "en": "Ana is one person.",
+       "hu": "Ana egy személy.",
+       "de": "Ana ist eine Person."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Which book do you want? The second.",
+      "hu": "Melyik könyvet kéred? A másodikat.",
+      "de": "Welches Buch möchtest du? Das zweite."
+     },
+     "sentence": "¿Qué libro quieres? Quiero el ___.",
+     "options": [
+      "segundo",
+      "segunda",
+      "segundos",
+      "secundo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, the book is understood.",
+      "hu": "Nem követ főnév, a könyv magától értetődik.",
+      "de": "Es folgt kein Nomen, das Buch ist gemeint."
+     },
+     "wrong": [
+      {
+       "en": "Libro is masculine.",
+       "hu": "A libro hímnemű.",
+       "de": "Libro ist männlich."
+      },
+      {
+       "en": "You want one book.",
+       "hu": "Egy könyvet kérsz.",
+       "de": "Du willst ein Buch."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Which house? The fourth.",
+      "hu": "Melyik ház? A negyedik.",
+      "de": "Welches Haus? Das vierte."
+     },
+     "sentence": "¿Qué casa? La ___.",
+     "options": [
+      "cuarta",
+      "cuarto",
+      "cuartas",
+      "cuarte"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, and casa is feminine.",
+      "hu": "Nem követ főnév, és a casa nőnemű.",
+      "de": "Es folgt kein Nomen, und casa ist weiblich."
+     },
+     "wrong": [
+      {
+       "en": "Casa is feminine.",
+       "hu": "A casa nőnemű.",
+       "de": "Casa ist weiblich."
+      },
+      {
+       "en": "You mean one house.",
+       "hu": "Egy házra gondolsz.",
+       "de": "Du meinst ein Haus."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "The meeting is on the eleventh floor.",
+      "hu": "A megbeszélés a tizenegyedik emeleten van.",
+      "de": "Die Besprechung ist im elften Stock."
+     },
+     "sentence": "La reunión es en el piso ___.",
+     "options": [
+      "once",
+      "onceavo",
+      "onza",
+      "oncea"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "After ten you use the normal number.",
+      "hu": "Tíz után a sima számnevet használod.",
+      "de": "Nach zehn benutzt du die normale Zahl."
+     },
+     "wrong": [
+      {
+       "en": "That is a fraction, not a floor.",
+       "hu": "Ez egy tört, nem egy emelet.",
+       "de": "Das ist ein Bruchteil, kein Stockwerk."
+      },
+      {
+       "en": "That is another word.",
+       "hu": "Ez egy másik szó.",
+       "de": "Das ist ein anderes Wort."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "The party is on August eighteenth.",
+      "hu": "A buli augusztus tizennyolcadikán van.",
+      "de": "Die Party ist am achtzehnten August."
+     },
+     "sentence": "La fiesta es el ___ de agosto.",
+     "options": [
+      "dieciocho",
+      "decimoctavo",
+      "dieciochoavo",
+      "diecinueve"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "Dates use the normal number.",
+      "hu": "A dátumokban a sima számnevet használjuk.",
+      "de": "Bei Daten benutzt man die normale Zahl."
+     },
+     "wrong": [
+      {
+       "en": "Dates use the normal number.",
+       "hu": "A dátumokban a sima számnevet használjuk.",
+       "de": "Bei Daten benutzt man die normale Zahl."
+      },
+      {
+       "en": "That is a fraction.",
+       "hu": "Ez egy tört.",
+       "de": "Das ist ein Bruchteil."
+      },
+      {
+       "en": "That is nineteen.",
+       "hu": "Ez a tizenkilenc.",
+       "de": "Das ist neunzehn."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "Today is March ninth.",
+      "hu": "Ma március kilencedike van.",
+      "de": "Heute ist der neunte März."
+     },
+     "sentence": "Hoy es el ___ de marzo.",
+     "options": [
+      "nueve",
+      "noveno",
+      "novena",
+      "ocho"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "After day one, dates use the normal number.",
+      "hu": "Az első nap után a dátumokban a sima számnevet használjuk.",
+      "de": "Nach dem ersten Tag benutzt man bei Daten die normale Zahl."
+     },
+     "wrong": [
+      {
+       "en": "Only day one is an ordinal.",
+       "hu": "Csak az első nap sorszámnév.",
+       "de": "Nur der erste Tag ist eine Ordnungszahl."
+      },
+      {
+       "en": "Only day one is an ordinal.",
+       "hu": "Csak az első nap sorszámnév.",
+       "de": "Nur der erste Tag ist eine Ordnungszahl."
+      },
+      {
+       "en": "That is eight.",
+       "hu": "Ez a nyolc.",
+       "de": "Das ist acht."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "It is the first prize.",
+      "hu": "Ez az első díj.",
+      "de": "Das ist der erste Preis."
+     },
+     "sentence": "Es el ___ premio.",
+     "options": [
+      "primer",
+      "primero",
+      "primera",
+      "primeros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "premio is masculine, so primero loses -o.",
+      "hu": "A premio hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "premio ist männlich, also verliert primero das -o."
+     },
+     "wrong": [
+      {
+       "en": "Before a noun, primero loses its -o.",
+       "hu": "Főnév előtt a primero elveszti az -o-t.",
+       "de": "Vor einem Nomen verliert primero sein -o."
+      },
+      {
+       "en": "Premio is masculine.",
+       "hu": "A premio hímnemű.",
+       "de": "Premio ist männlich."
+      },
+      {
+       "en": "Premio is singular.",
+       "hu": "A premio egyes szám.",
+       "de": "Premio ist Singular."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Mi tía vive en el tercer piso.",
+     "target": "tercer",
+     "tr": {
+      "en": "My aunt lives on the third floor.",
+      "hu": "A nagynéném a harmadik emeleten lakik.",
+      "de": "Meine Tante wohnt im dritten Stock."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a feminine or plural form: the ordinal agrees with the noun",
+        "hu": "nőnemű vagy többes számú alak: a sorszámnév egyezik a főnévvel",
+        "de": "feminine oder Pluralform: die Ordnungszahl richtet sich nach dem Nomen"
+       },
+       "wrong": {
+        "en": "Tercer is neither a feminine nor a plural form: it is masculine singular. There is no -a or -s ending here; the short form has another reason.",
+        "hu": "A tercer nem nőnemű és nem többes számú alak: hímnemű egyes szám. Itt nincs sem -a, sem -s végződés; a rövid alaknak más oka van.",
+        "de": "Tercer ist weder eine feminine noch eine Pluralform: Es ist maskulin Singular. Hier gibt es kein -a und kein -s; die Kurzform hat einen anderen Grund."
+       }
+      },
+      {
+       "text": {
+        "en": "some ordinals lose their final -o right before a masculine singular noun",
+        "hu": "néhány sorszámnév elveszti a végső -o-t közvetlenül hímnemű egyes számú főnév előtt",
+        "de": "einige Ordnungszahlen verlieren ihr -o direkt vor einem männlichen Substantiv im Singular"
+       }
+      },
+      {
+       "text": {
+        "en": "above the tenth, an ordinary number goes AFTER the noun",
+        "hu": "a tizedik fölött a tőszám a főnév UTÁN áll",
+        "de": "über dem zehnten steht die Grundzahl NACH dem Nomen"
+       },
+       "wrong": {
+        "en": "The third floor is below the tenth, so the ordinal goes BEFORE the noun. The ordinary number after the noun is for floors above the tenth (el piso doce).",
+        "hu": "A harmadik emelet a tizedik alatt van, ezért a sorszámnév a főnév ELŐTT áll. A főnév után álló tőszám a tizedik feletti emeletekre való (el piso doce).",
+        "de": "Das dritte Stockwerk liegt unter dem zehnten, deshalb steht die Ordnungszahl VOR dem Nomen. Die Grundzahl nach dem Nomen gilt für Stockwerke über dem zehnten (el piso doce)."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-1",
+     "sentence": "Es la segunda calle a la derecha.",
+     "target": "segunda",
+     "tr": {
+      "en": "It is the second street on the right.",
+      "hu": "Ez a második utca jobbra.",
+      "de": "Es ist die zweite Straße rechts."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a feminine or plural form: the ordinal agrees with the noun",
+        "hu": "nőnemű vagy többes számú alak: a sorszámnév egyezik a főnévvel",
+        "de": "feminine oder Pluralform: die Ordnungszahl richtet sich nach dem Nomen"
+       }
+      },
+      {
+       "text": {
+        "en": "some ordinals lose their final -o right before a masculine singular noun",
+        "hu": "néhány sorszámnév elveszti a végső -o-t közvetlenül hímnemű egyes számú főnév előtt",
+        "de": "einige Ordnungszahlen verlieren ihr -o direkt vor einem männlichen Substantiv im Singular"
+       },
+       "wrong": {
+        "en": "The shortening of primero / tercero only happens before a masculine singular noun, and segunda is neither primero nor tercero. Here a feminine noun (calle) follows: segunda.",
+        "hu": "A primero / tercero rövidülése csak hímnemű egyes számú főnév előtt történik, a segunda pedig sem primero, sem tercero. Itt nőnemű főnév (calle) követi: segunda.",
+        "de": "Die Verkürzung von primero / tercero gibt es nur vor einem maskulinen Singular-Nomen, und segunda ist weder primero noch tercero. Hier folgt ein feminines Nomen (calle): segunda."
+       }
+      },
+      {
+       "text": {
+        "en": "without a noun the full form stays",
+        "hu": "főnév nélkül a teljes alak marad",
+        "de": "ohne Nomen bleibt die volle Form"
+       },
+       "wrong": {
+        "en": "A noun follows the ordinal here (calle), so this is not the case without a noun. Segunda is feminine because calle is feminine.",
+        "hu": "Itt főnév követi a sorszámnevet (calle), ezért ez nem a főnév nélküli eset. A segunda nőnemű, mert a calle nőnemű.",
+        "de": "Hier folgt ein Nomen (calle), deshalb ist das nicht der Fall ohne Nomen. Segunda ist feminin, weil calle feminin ist."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-2",
+     "sentence": "El examen es el primero de junio.",
+     "target": "primero de junio",
+     "tr": {
+      "en": "The exam is on June first.",
+      "hu": "A vizsga június elsején van.",
+      "de": "Die Prüfung ist am ersten Juni."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "some ordinals lose their final -o right before a masculine singular noun",
+        "hu": "néhány sorszámnév elveszti a végső -o-t közvetlenül hímnemű egyes számú főnév előtt",
+        "de": "einige Ordnungszahlen verlieren ihr -o direkt vor einem männlichen Substantiv im Singular"
+       },
+       "wrong": {
+        "en": "Primer is the short form before a noun (el primer día). In a date the day stands on its own and de junio comes only after it, so primero stays.",
+        "hu": "A primer a rövid alak főnév előtt (el primer día). A dátumban a nap önmagában áll, és a de junio csak utána jön, ezért marad primero.",
+        "de": "Primer ist die Kurzform vor einem Nomen (el primer día). Im Datum steht der Tag allein und de junio folgt erst danach, deshalb bleibt primero."
+       }
+      },
+      {
+       "text": {
+        "en": "an adverb of order that never changes",
+        "hu": "sorrendet jelölő határozószó, amely soha nem változik",
+        "de": "ein Ordnungsadverb, das sich nie ändert"
+       },
+       "wrong": {
+        "en": "The adverb of order goes before a verb and says first this, then that (Primero como). Here it is a date, not an order of actions.",
+        "hu": "A sorrendet jelölő határozószó ige előtt áll, és azt mondja: először ez, aztán az (Primero como). Itt dátumról van szó, nem cselekvések sorrendjéről.",
+        "de": "Das Adverb der Reihenfolge steht vor einem Verb und sagt erst dies, dann das (Primero como). Hier ist es ein Datum, keine Reihenfolge von Handlungen."
+       }
+      },
+      {
+       "text": {
+        "en": "a date: only day one of the month is ordinal, the other days take a plain number",
+        "hu": "dátum: csak a hónap első napja sorszám, a többi nap sima számot kap",
+        "de": "ein Datum: nur der erste Tag des Monats ist eine Ordnungszahl, die anderen Tage haben eine einfache Zahl"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "El restaurante está en el piso quince.",
+     "target": "piso quince",
+     "tr": {
+      "en": "The restaurant is on the fifteenth floor.",
+      "hu": "Az étterem a tizenötödik emeleten van.",
+      "de": "Das Restaurant ist im fünfzehnten Stock."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "without a noun the full form stays",
+        "hu": "főnév nélkül a teljes alak marad",
+        "de": "ohne Nomen bleibt die volle Form"
+       },
+       "wrong": {
+        "en": "Here quince is an ordinary number, not an ordinal, and the noun (piso) is right next to it. Shortening and the form without a noun concern ordinals.",
+        "hu": "Itt a quince tőszám, nem sorszámnév, és a főnév (piso) közvetlenül mellette áll. A rövidülés és a főnév nélküli alak a sorszámnevekre vonatkozik.",
+        "de": "Hier ist quince eine Grundzahl, keine Ordnungszahl, und das Nomen (piso) steht direkt daneben. Verkürzung und die Form ohne Nomen betreffen Ordnungszahlen."
+       }
+      },
+      {
+       "text": {
+        "en": "above the tenth, an ordinary number goes AFTER the noun",
+        "hu": "a tizedik fölött a tőszám a főnév UTÁN áll",
+        "de": "über dem zehnten steht die Grundzahl NACH dem Nomen"
+       }
+      },
+      {
+       "text": {
+        "en": "a feminine or plural form: the ordinal agrees with the noun",
+        "hu": "nőnemű vagy többes számú alak: a sorszámnév egyezik a főnévvel",
+        "de": "feminine oder Pluralform: die Ordnungszahl richtet sich nach dem Nomen"
+       },
+       "wrong": {
+        "en": "Quince is not an ordinal, so it has no feminine or plural form that agrees with the noun. The number after the noun is the rule for floors above the tenth.",
+        "hu": "A quince nem sorszámnév, ezért nincs nőnemű vagy többes számú alakja, amely egyezne a főnévvel. A főnév utáni szám a tizedik feletti emeletek szabálya.",
+        "de": "Quince ist keine Ordnungszahl, deshalb hat es keine feminine oder Pluralform, die sich nach dem Nomen richtet. Die Grundzahl nach dem Nomen ist die Regel für Stockwerke über dem zehnten."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "Primero como y luego salgo.",
+     "target": "Primero",
+     "tr": {
+      "en": "First I eat and then I leave.",
+      "hu": "Először eszem, aztán elmegyek.",
+      "de": "Zuerst esse ich, dann gehe ich."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "an adverb of order that never changes",
+        "hu": "sorrendet jelölő határozószó, amely soha nem változik",
+        "de": "ein Ordnungsadverb, das sich nie ändert"
+       }
+      },
+      {
+       "text": {
+        "en": "some ordinals lose their final -o right before a masculine singular noun",
+        "hu": "néhány sorszámnév elveszti a végső -o-t közvetlenül hímnemű egyes számú főnév előtt",
+        "de": "einige Ordnungszahlen verlieren ihr -o direkt vor einem männlichen Substantiv im Singular"
+       },
+       "wrong": {
+        "en": "Primer is used directly before a masculine singular noun. Here a verb (como) follows, so primero stays, as an adverb.",
+        "hu": "A primer közvetlenül hímnemű egyes számú főnév előtt áll. Itt ige (como) követi, ezért marad a primero, határozószóként.",
+        "de": "Primer steht direkt vor einem maskulinen Singular-Nomen. Hier folgt ein Verb (como), deshalb bleibt primero, als Adverb."
+       }
+      },
+      {
+       "text": {
+        "en": "a date: only day one of the month is ordinal, the other days take a plain number",
+        "hu": "dátum: csak a hónap első napja sorszám, a többi nap sima számot kap",
+        "de": "ein Datum: nur der erste Tag des Monats ist eine Ordnungszahl, die anderen Tage haben eine einfache Zahl"
+       },
+       "wrong": {
+        "en": "A date names a day (el primero de junio). Here there is no day and month, only the order of two actions.",
+        "hu": "A dátum egy napot nevez meg (el primero de junio). Itt nincs nap és hónap, csak két cselekvés sorrendje.",
+        "de": "Ein Datum nennt einen Tag (el primero de junio). Hier gibt es weder Tag noch Monat, nur die Reihenfolge von zwei Handlungen."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-5",
+     "sentence": "Fui el primero en llegar.",
+     "target": "el primero",
+     "tr": {
+      "en": "I was the first to arrive.",
+      "hu": "Én érkeztem elsőnek.",
+      "de": "Ich war der Erste, der ankam."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "some ordinals lose their final -o right before a masculine singular noun",
+        "hu": "néhány sorszámnév elveszti a végső -o-t közvetlenül hímnemű egyes számú főnév előtt",
+        "de": "einige Ordnungszahlen verlieren ihr -o direkt vor einem männlichen Substantiv im Singular"
+       },
+       "wrong": {
+        "en": "Primer is the short form before a noun (el primer día). Here en llegar follows, which is not a noun, so primero stays in its full form.",
+        "hu": "A primer a rövid alak főnév előtt (el primer día). Itt az en llegar követi, ami nem főnév, ezért a primero teljes alakban marad.",
+        "de": "Primer ist die Kurzform vor einem Nomen (el primer día). Hier folgt en llegar, was kein Nomen ist, deshalb bleibt primero in der vollen Form."
+       }
+      },
+      {
+       "text": {
+        "en": "a date: only day one of the month is ordinal, the other days take a plain number",
+        "hu": "dátum: csak a hónap első napja sorszám, a többi nap sima számot kap",
+        "de": "ein Datum: nur der erste Tag des Monats ist eine Ordnungszahl, die anderen Tage haben eine einfache Zahl"
+       },
+       "wrong": {
+        "en": "A date names a day and a month (el primero de junio). Here nobody gives a date; the sentence says who arrived first.",
+        "hu": "A dátum napot és hónapot nevez meg (el primero de junio). Itt senki nem mond dátumot; a mondat azt mondja, ki érkezett először.",
+        "de": "Ein Datum nennt Tag und Monat (el primero de junio). Hier nennt niemand ein Datum; der Satz sagt, wer als Erster ankam."
+       }
+      },
+      {
+       "text": {
+        "en": "without a noun the full form stays",
+        "hu": "főnév nélkül a teljes alak marad",
+        "de": "ohne Nomen bleibt die volle Form"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Hoy es el dos de junio.",
+     "target": "dos",
+     "tr": {
+      "en": "Today is June second.",
+      "hu": "Ma június másodika van.",
+      "de": "Heute ist der zweite Juni."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "an adverb of order that never changes",
+        "hu": "sorrendet jelölő határozószó, amely soha nem változik",
+        "de": "ein Ordnungsadverb, das sich nie ändert"
+       },
+       "wrong": {
+        "en": "The adverb of order gives the order of actions (primero, luego). Here it is a date, one day of a month.",
+        "hu": "A sorrendet jelző határozószó a cselekvések sorrendjét adja meg (primero, luego). Itt dátum, egy hónap egy napja.",
+        "de": "Das Ordnungsadverb gibt die Reihenfolge von Handlungen an (primero, luego). Hier ist es ein Datum, ein Tag eines Monats."
+       }
+      },
+      {
+       "text": {
+        "en": "a date: only day one of the month is ordinal, the other days take a plain number",
+        "hu": "dátum: csak a hónap első napja sorszám, a többi nap sima számot kap",
+        "de": "ein Datum: nur der erste Tag des Monats ist eine Ordnungszahl, die anderen Tage haben eine einfache Zahl"
+       }
+      },
+      {
+       "text": {
+        "en": "above the tenth, an ordinary number goes AFTER the noun",
+        "hu": "a tizedik fölött a tőszám a főnév UTÁN áll",
+        "de": "über dem zehnten steht die Grundzahl NACH dem Nomen"
+       },
+       "wrong": {
+        "en": "An ordinary number after the noun is for floors above the tenth (el piso doce). Here dos does not mark a floor but the day of the month.",
+        "hu": "A főnév utáni tőszám a tizedik feletti emeletekre való (el piso doce). Itt a dos nem emeletet jelöl, hanem a hónap napját.",
+        "de": "Eine Grundzahl nach dem Nomen gilt für Stockwerke über dem zehnten (el piso doce). Hier bezeichnet dos kein Stockwerk, sondern den Tag des Monats."
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "It is the fourth floor",
+      "hu": "Ez a negyedik emelet",
+      "de": "Das ist der vierte Stock"
+     },
+     "accept": [
+      [
+       "es",
+       "el",
+       "cuarto",
+       "piso"
+      ]
+     ],
+     "extra": [
+      "cuarta",
+      "cuartos",
+      "cuartas"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "It is my first trip",
+      "hu": "Ez az első utam",
+      "de": "Das ist meine erste Reise"
+     },
+     "accept": [
+      [
+       "es",
+       "mi",
+       "primer",
+       "viaje"
+      ]
+     ],
+     "extra": [
+      "primero",
+      "primera",
+      "primeros"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "It is the second chair",
+      "hu": "Ez a második szék",
+      "de": "Das ist der zweite Stuhl"
+     },
+     "accept": [
+      [
+       "es",
+       "la",
+       "segunda",
+       "silla"
+      ]
+     ],
+     "extra": [
+      "segundo",
+      "segundas",
+      "secunda"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "I was the first",
+      "hu": "Én voltam az első (férfiként)",
+      "de": "Ich war der Erste"
+     },
+     "accept": [
+      [
+       "fui",
+       "el",
+       "primero"
+      ]
+     ],
+     "extra": [
+      "primer",
+      "primera",
+      "primeros"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "It is the third time",
+      "hu": "Ez a harmadik alkalom",
+      "de": "Das ist das dritte Mal"
+     },
+     "accept": [
+      [
+       "es",
+       "la",
+       "tercera",
+       "vez"
+      ]
+     ],
+     "extra": [
+      "tercer",
+      "tercero",
+      "terceras"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "I live in the fifth house",
+      "hu": "Az ötödik házban lakom",
+      "de": "Ich wohne im fünften Haus"
+     },
+     "accept": [
+      [
+       "vivo",
+       "en",
+       "la",
+       "quinta",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "quinto",
+      "quintas",
+      "quintos"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "It is April third",
+      "hu": "Április harmadika van",
+      "de": "Es ist der dritte April"
+     },
+     "accept": [
+      [
+       "es",
+       "el",
+       "tres",
+       "de",
+       "abril"
+      ]
+     ],
+     "extra": [
+      "tercero",
+      "tercera",
+      "cuatro"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "It is the sixth day",
+      "hu": "Ez a hatodik nap",
+      "de": "Das ist der sechste Tag"
+     },
+     "accept": [
+      [
+       "es",
+       "el",
+       "sexto",
+       "día"
+      ]
+     ],
+     "extra": [
+      "sexta",
+      "sextos",
+      "sextas"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "He lives on the twelfth floor",
+      "hu": "A tizenkettedik emeleten lakik",
+      "de": "Er wohnt im zwölften Stock"
+     },
+     "accept": [
+      [
+       "vive",
+       "en",
+       "el",
+       "piso",
+       "doce"
+      ]
+     ],
+     "extra": [
+      "doceavo",
+      "docena",
+      "once"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "It is the first chapter",
+      "hu": "Ez az első fejezet",
+      "de": "Das ist das erste Kapitel"
+     },
+     "accept": [
+      [
+       "es",
+       "el",
+       "primer",
+       "capítulo"
+      ]
+     ],
+     "extra": [
+      "primero",
+      "primera",
+      "primeros"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is my first class.",
+      "hu": "Ez az első órám.",
+      "de": "Das ist meine erste Stunde."
+     },
+     "model": "Es mi *primera* clase.",
+     "accept": [
+      "Es mi primera clase.",
+      "es mi primera clase",
+      "esta es mi primera clase"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "clase is feminine: primera.",
+      "hu": "A clase nőnemű: primera.",
+      "de": "clase ist weiblich: primera."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is my first week.",
+      "hu": "Ez az első hetem.",
+      "de": "Das ist meine erste Woche."
+     },
+     "model": "Es mi *primera* semana.",
+     "accept": [
+      "Es mi primera semana.",
+      "es mi primera semana",
+      "esta es mi primera semana"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "semana is feminine: primera.",
+      "hu": "A semana nőnemű: primera.",
+      "de": "semana ist weiblich: primera."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He lives on the second floor.",
+      "hu": "A második emeleten lakik.",
+      "de": "Er wohnt im zweiten Stock."
+     },
+     "model": "Vive en el *segundo* piso.",
+     "accept": [
+      "Vive en el segundo piso.",
+      "vive en el segundo piso",
+      "él vive en el segundo piso"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "piso is masculine, but segundo never shortens.",
+      "hu": "A piso hímnemű, de a segundo sosem rövidül.",
+      "de": "piso ist männlich, aber segundo wird nie kürzer."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am the second.",
+      "hu": "Én vagyok a második. (férfiként)",
+      "de": "Ich bin der Zweite."
+     },
+     "model": "Soy *el segundo*.",
+     "accept": [
+      "Soy el segundo.",
+      "soy el segundo",
+      "yo soy el segundo",
+      "soy la segunda",
+      "yo soy la segunda"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, so the full form.",
+      "hu": "Nem követ főnév, ezért a teljes alak.",
+      "de": "Es folgt kein Nomen, also die volle Form."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is the fourth street.",
+      "hu": "Ez a negyedik utca.",
+      "de": "Das ist die vierte Straße."
+     },
+     "model": "Es la *cuarta* calle.",
+     "accept": [
+      "Es la cuarta calle.",
+      "es la cuarta calle"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "calle is feminine: cuarta.",
+      "hu": "A calle nőnemű: cuarta.",
+      "de": "calle ist weiblich: cuarta."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She was the first to leave.",
+      "hu": "Ő volt az első, aki elment. (egy nő)",
+      "de": "Sie war die Erste, die gegangen ist."
+     },
+     "model": "Ella fue *la primera* en salir.",
+     "accept": [
+      "Ella fue la primera en salir.",
+      "fue la primera en salir",
+      "ella fue la primera en salir"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, so the full form.",
+      "hu": "Nem követ főnév, ezért a teljes alak.",
+      "de": "Es folgt kein Nomen, also die volle Form."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is the fifth time.",
+      "hu": "Ez az ötödik alkalom.",
+      "de": "Das ist das fünfte Mal."
+     },
+     "model": "Es la *quinta* vez.",
+     "accept": [
+      "Es la quinta vez.",
+      "es la quinta vez"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "vez is feminine: quinta.",
+      "hu": "A vez nőnemű: quinta.",
+      "de": "vez ist weiblich: quinta."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Today is June first.",
+      "hu": "Ma június elseje van.",
+      "de": "Heute ist der erste Juni."
+     },
+     "model": "Hoy es el *primero* de junio.",
+     "accept": [
+      "Hoy es el primero de junio.",
+      "hoy es primero de junio",
+      "hoy es uno de junio",
+      "hoy es el primero de junio",
+      "hoy es el uno de junio",
+      "es el primero de junio",
+      "es el uno de junio"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "{:la} *primero*, {:es} *uno*, both are fine.",
+      "hu": "{:la} *primero*, {:es} *uno*, mindkettő jó.",
+      "de": "{:la} *primero*, {:es} *uno*, beides ist in Ordnung."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Today is May third.",
+      "hu": "Ma május harmadika van.",
+      "de": "Heute ist der dritte Mai."
+     },
+     "model": "Hoy es el *tres* de mayo.",
+     "accept": [
+      "Hoy es el tres de mayo.",
+      "hoy es tres de mayo",
+      "hoy es el tres de mayo",
+      "es el tres de mayo"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "After day one, dates use the normal number.",
+      "hu": "Az első nap után a dátumokban a sima számnevet használjuk.",
+      "de": "Nach dem ersten Tag benutzt man bei Daten die normale Zahl."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The restaurant is on the twentieth floor.",
+      "hu": "Az étterem a huszadik emeleten van.",
+      "de": "Das Restaurant ist im zwanzigsten Stock."
+     },
+     "model": "El restaurante está en el piso *veinte*.",
+     "accept": [
+      "El restaurante está en el piso veinte.",
+      "el restaurante está en el piso veinte"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "After ten you use the normal number.",
+      "hu": "Tíz után a sima számnevet használod.",
+      "de": "Nach zehn benutzt du die normale Zahl."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is her second job.",
+      "hu": "Ez a második munkája.",
+      "de": "Das ist ihr zweiter Job."
+     },
+     "model": "Es su *segundo* trabajo.",
+     "accept": [
+      "Es su segundo trabajo.",
+      "es su segundo trabajo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "trabajo is masculine, but segundo never shortens.",
+      "hu": "A trabajo hímnemű, de a segundo sosem rövidül.",
+      "de": "trabajo ist männlich, aber segundo wird nie kürzer."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is the third question.",
+      "hu": "Ez a harmadik kérdés.",
+      "de": "Das ist die dritte Frage."
+     },
+     "model": "Es la *tercera* pregunta.",
+     "accept": [
+      "Es la tercera pregunta.",
+      "es la tercera pregunta"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "pregunta is feminine: tercera.",
+      "hu": "A pregunta nőnemű: tercera.",
+      "de": "pregunta ist weiblich: tercera."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We live in the second house.",
+      "hu": "A második házban lakunk.",
+      "de": "Wir wohnen im zweiten Haus."
+     },
+     "model": "Vivimos en la *segunda* casa.",
+     "accept": [
+      "Vivimos en la segunda casa.",
+      "vivimos en la segunda casa",
+      "nosotros/nosotras vivimos en la segunda casa"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "casa is feminine: segunda.",
+      "hu": "A casa nőnemű: segunda.",
+      "de": "casa ist weiblich: segunda."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "It is the fourth lesson.",
+      "hu": "Ez a negyedik lecke.",
+      "de": "Das ist die vierte Lektion."
+     },
+     "model": "Es la *cuarta* lección.",
+     "accept": [
+      "Es la cuarta lección.",
+      "es la cuarta lección"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "lección is feminine: cuarta.",
+      "hu": "A lección nőnemű: cuarta.",
+      "de": "lección ist weiblich: cuarta."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Es el *primer* paso.",
+     "model": {
+      "en": "It is the first step.",
+      "hu": "Ez az első lépés.",
+      "de": "Das ist der erste Schritt."
+     },
+     "accept": {
+      "en": [
+       "It is the first step.",
+       "it is the first step"
+      ],
+      "hu": [
+       "Ez az első lépés",
+       "Ez a legelső lépés",
+       "Az első lépés"
+      ],
+      "de": [
+       "Das ist der erste Schritt",
+       "Es ist der erste Schritt"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "paso is masculine, so primero loses -o.",
+      "hu": "A paso hímnemű, ezért a primero elveszti az -o-t.",
+      "de": "paso ist männlich, also verliert primero das -o."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Mi hermana fue *la primera*.",
+     "model": {
+      "en": "My sister was the first.",
+      "hu": "A nővérem volt az első.",
+      "de": "Meine Schwester war die Erste."
+     },
+     "accept": {
+      "en": [
+       "My sister was the first.",
+       "my sister was the first one",
+       "my sister was first"
+      ],
+      "hu": [
+       "A nővérem volt az első",
+       "A húgom volt az első"
+      ],
+      "de": [
+       "Meine Schwester war die Erste",
+       "Meine Schwester war die erste"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "No noun follows, so the full form.",
+      "hu": "Nem követ főnév, ezért a teljes alak.",
+      "de": "Es folgt kein Nomen, also die volle Form."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Es el piso *trece*.",
+     "model": {
+      "en": "It is the thirteenth floor.",
+      "hu": "Ez a tizenharmadik emelet.",
+      "de": "Es ist der dreizehnte Stock."
+     },
+     "accept": {
+      "en": [
+       "It is the thirteenth floor.",
+       "it is the thirteenth floor",
+       "it is floor thirteen"
+      ],
+      "hu": [
+       "Ez a tizenharmadik emelet",
+       "A tizenharmadik emelet",
+       "Ez a 13. emelet"
+      ],
+      "de": [
+       "Es ist der dreizehnte Stock",
+       "Das ist der 13. Stock"
+      ]
+     },
+     "cat": 3,
+     "why": {
+      "en": "After ten you use the normal number.",
+      "hu": "Tíz után a sima számnevet használod.",
+      "de": "Nach zehn benutzt du die normale Zahl."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Es la *segunda* ventana.",
+     "model": {
+      "en": "It is the second window.",
+      "hu": "Ez a második ablak.",
+      "de": "Das ist das zweite Fenster."
+     },
+     "accept": {
+      "en": [
+       "It is the second window.",
+       "it is the second window"
+      ],
+      "hu": [
+       "Ez a második ablak",
+       "A második ablak ez"
+      ],
+      "de": [
+       "Das ist das zweite Fenster",
+       "Es ist das zweite Fenster"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "ventana is feminine: segunda.",
+      "hu": "A ventana nőnemű: segunda.",
+      "de": "ventana ist weiblich: segunda."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "Es el *tercer* examen.",
+     "model": {
+      "en": "It is the third exam.",
+      "hu": "Ez a harmadik vizsga.",
+      "de": "Das ist die dritte Prüfung."
+     },
+     "accept": {
+      "en": [
+       "It is the third exam.",
+       "it is the third exam",
+       "it is the third test"
+      ],
+      "hu": [
+       "Ez a harmadik vizsga",
+       "Ez a harmadik dolgozat",
+       "A harmadik vizsga ez"
+      ],
+      "de": [
+       "Das ist die dritte Prüfung",
+       "Es ist die dritte Prüfung"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "examen is masculine, so tercero loses -o.",
+      "hu": "Az examen hímnemű, ezért a tercero elveszti az -o-t.",
+      "de": "examen ist männlich, also verliert tercero das -o."
+     }
+    },
+    {
+     "id": "trans-19",
+     "dir": "fromEs",
+     "sentence": "Hoy es el *cinco* de mayo.",
+     "model": {
+      "en": "Today is May fifth.",
+      "hu": "Ma május ötödike van.",
+      "de": "Heute ist der fünfte Mai."
+     },
+     "accept": {
+      "en": [
+       "Today is May fifth.",
+       "today is May fifth",
+       "today is the fifth of May"
+      ],
+      "hu": [
+       "Ma május ötödike van",
+       "Ma május ötödike",
+       "Május ötödike van ma"
+      ],
+      "de": [
+       "Heute ist der fünfte Mai",
+       "Heute ist der 5. Mai"
+      ]
+     },
+     "cat": 3,
+     "why": {
+      "en": "After day one, dates use the normal number.",
+      "hu": "Az első nap után a dátumokban a sima számnevet használjuk.",
+      "de": "Nach dem ersten Tag benutzt man bei Daten die normale Zahl."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Es el primer libro.",
+     "tr": {
+      "en": "It is the first book.",
+      "hu": "Ez az első könyv.",
+      "de": "Das ist das erste Buch."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son *los primeros* libros.",
+     "accept": [
+      "Son los primeros libros.",
+      "son los primeros libros"
+     ],
+     "why": {
+      "en": "el primer libro → los primeros libros (primer gets its -os back)",
+      "hu": "el primer libro → los primeros libros (a primer visszakapja az -os végződést)",
+      "de": "el primer libro → los primeros libros (primer bekommt -os zurück)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Es la segunda puerta.",
+     "tr": {
+      "en": "It is the second door.",
+      "hu": "Ez a második ajtó.",
+      "de": "Das ist die zweite Tür."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son *las segundas* puertas.",
+     "accept": [
+      "Son las segundas puertas.",
+      "son las segundas puertas"
+     ],
+     "why": {
+      "en": "la segunda puerta → las segundas puertas",
+      "hu": "la segunda puerta → las segundas puertas",
+      "de": "la segunda puerta → las segundas puertas"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Es el tercer plato.",
+     "tr": {
+      "en": "It is the third course.",
+      "hu": "Ez a harmadik fogás.",
+      "de": "Das ist der dritte Gang."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son *los terceros* platos.",
+     "accept": [
+      "Son los terceros platos.",
+      "son los terceros platos"
+     ],
+     "why": {
+      "en": "el tercer plato → los terceros platos",
+      "hu": "el tercer plato → los terceros platos",
+      "de": "el tercer plato → los terceros platos"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Es mi primera clase.",
+     "tr": {
+      "en": "It is my first class.",
+      "hu": "Ez az első órám.",
+      "de": "Das ist meine erste Stunde."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son mis *primeras* clases.",
+     "accept": [
+      "Son mis primeras clases.",
+      "son mis primeras clases"
+     ],
+     "why": {
+      "en": "mi primera clase → mis primeras clases",
+      "hu": "mi primera clase → mis primeras clases",
+      "de": "mi primera clase → mis primeras clases"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Mi amigo fue el segundo.",
+     "tr": {
+      "en": "My friend was the second.",
+      "hu": "A barátom volt a második.",
+      "de": "Mein Freund war der Zweite."
+     },
+     "to": {
+      "en": "the feminine",
+      "hu": "a nőnemű alak",
+      "de": "die weibliche Form"
+     },
+     "color": "e",
+     "model": "Mi *amiga* fue *la segunda*.",
+     "accept": [
+      "Mi amiga fue la segunda.",
+      "mi amiga fue la segunda"
+     ],
+     "why": {
+      "en": "amigo → amiga, el segundo → la segunda",
+      "hu": "amigo → amiga, el segundo → la segunda",
+      "de": "amigo → amiga, el segundo → la segunda"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Fui el primero en salir.",
+     "tr": {
+      "en": "I was the first to leave.",
+      "hu": "Én voltam az első, aki elment.",
+      "de": "Ich war der Erste, der gegangen ist."
+     },
+     "to": {
+      "en": "the feminine",
+      "hu": "a nőnemű alak",
+      "de": "die weibliche Form"
+     },
+     "color": "e",
+     "model": "Fui *la primera* en salir.",
+     "accept": [
+      "Fui la primera en salir.",
+      "fui la primera en salir",
+      "yo fui la primera en salir"
+     ],
+     "why": {
+      "en": "el primero → la primera",
+      "hu": "el primero → la primera",
+      "de": "el primero → la primera"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Es mi primer perro.",
+     "tr": {
+      "en": "It is my first dog.",
+      "hu": "Ez az első kutyám.",
+      "de": "Das ist mein erster Hund."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son mis *primeros* perros.",
+     "accept": [
+      "Son mis primeros perros.",
+      "son mis primeros perros"
+     ],
+     "why": {
+      "en": "mi primer perro → mis primeros perros",
+      "hu": "mi primer perro → mis primeros perros",
+      "de": "mi primer perro → mis primeros perros"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Es su cuarto libro.",
+     "tr": {
+      "en": "It is his fourth book.",
+      "hu": "Ez a negyedik könyve.",
+      "de": "Das ist sein viertes Buch."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son sus *cuartos* libros.",
+     "accept": [
+      "Son sus cuartos libros.",
+      "son sus cuartos libros"
+     ],
+     "why": {
+      "en": "su cuarto libro → sus cuartos libros",
+      "hu": "su cuarto libro → sus cuartos libros",
+      "de": "su cuarto libro → sus cuartos libros"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Es la sexta lección.",
+     "tr": {
+      "en": "It is the sixth lesson.",
+      "hu": "Ez a hatodik lecke.",
+      "de": "Das ist die sechste Lektion."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son las *sextas* lecciones.",
+     "accept": [
+      "Son las sextas lecciones.",
+      "son las sextas lecciones"
+     ],
+     "why": {
+      "en": "la sexta lección → las sextas lecciones (the accent goes away)",
+      "hu": "la sexta lección → las sextas lecciones (az ékezet eltűnik)",
+      "de": "la sexta lección → las sextas lecciones (der Akzent fällt weg)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Es mi primer examen.",
+     "tr": {
+      "en": "It is my first exam.",
+      "hu": "Ez az első vizsgám.",
+      "de": "Das ist meine erste Prüfung."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son mis *primeros* exámenes.",
+     "accept": [
+      "Son mis primeros exámenes.",
+      "son mis primeros exámenes"
+     ],
+     "why": {
+      "en": "mi primer examen → mis primeros exámenes (accent moves)",
+      "hu": "mi primer examen → mis primeros exámenes (az ékezet áthelyeződik)",
+      "de": "mi primer examen → mis primeros exámenes (der Akzent wandert)"
+     }
+    }
+   ]
+  }
+ ]
+}

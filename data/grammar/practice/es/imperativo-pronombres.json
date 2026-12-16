@@ -1,0 +1,4223 @@
+{
+ "format": 2,
+ "topic": "imperativo-pronombres",
+ "title": {
+  "en": "Imperative with pronouns: dímelo, no me lo digas",
+  "hu": "Felszólító mód névmásokkal: dímelo, no me lo digas",
+  "de": "Imperativ mit Pronomen: dímelo, no me lo digas"
+ },
+ "sub": {
+  "en": "dímelo = tell it to me!",
+  "hu": "dímelo = mondd el nekem!",
+  "de": "dímelo = sag es mir!"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "do it",
+    "hu": "csináld",
+    "de": "tu es"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "don't",
+    "hu": "ne csináld",
+    "de": "tu es nicht"
+   },
+   "color": "a"
+  }
+ ],
+ "ask": {
+  "en": "Does the underlined command say do it or don't?",
+  "hu": "Az aláhúzott felszólítás azt mondja, hogy csináld, vagy hogy ne?",
+  "de": "Sagt der unterstrichene Imperativ: tu es oder tu es nicht?"
+ },
+ "askRule": {
+  "en": "Which command is this?",
+  "hu": "Melyik felszólítás ez?",
+  "de": "Welcher Imperativ ist das?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "Do it: one word",
+    "hu": "Csináld: egy szó",
+    "de": "Tu es: ein Wort"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "The pronoun sticks to the end: di{e me}, haz{e lo}",
+     "hu": "A névmás a végére tapad: di{e me}, haz{e lo}",
+     "de": "Das Pronomen hängt sich hinten an: di{e me}, haz{e lo}"
+    },
+    {
+     "en": "Two pronouns: person first, then thing: d{s í}{e melo}",
+     "hu": "Két névmás: előbb a személy, aztán a dolog: d{s í}{e melo}",
+     "de": "Zwei Pronomen: zuerst die Person, dann die Sache: d{s í}{e melo}"
+    },
+    {
+     "en": "le and les become {e se} before lo, la: d{s á}{e selo}",
+     "hu": "A le és a les {e se}-vé változik a lo, la előtt: d{s á}{e selo}",
+     "de": "le und les werden vor lo, la zu {e se}: d{s á}{e selo}"
+    },
+    {
+     "en": "ustedes: siénten{e se}, the -n stays in the verb",
+     "hu": "ustedes: siénten{e se}, az -n az igében marad",
+     "de": "ustedes: siénten{e se}, das -n bleibt im Verb"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Don't: separate words",
+    "hu": "Ne csináld: külön szavak",
+    "de": "Tu es nicht: getrennte Wörter"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "no + pronoun + verb: no {e me lo} digas, no {e te} sientes",
+     "hu": "no + névmás + ige: no {e me lo} digas, no {e te} sientes",
+     "de": "no + Pronomen + Verb: no {e me lo} digas, no {e te} sientes"
+    },
+    {
+     "en": "No accent appears",
+     "hu": "Nem jelenik meg ékezet",
+     "de": "Es erscheint kein Akzent"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "When is there an accent?",
+    "hu": "Mikor van ékezet?",
+    "de": "Wann gibt es einen Akzent?"
+   },
+   "color": "s",
+   "points": [
+    {
+     "en": "The stress stays where it was",
+     "hu": "A hangsúly ott marad, ahol volt",
+     "de": "Die Betonung bleibt, wo sie war"
+    },
+    {
+     "en": "Stressed syllable third from the end or earlier: {s accent}: d{s í}melo, si{s é}ntate",
+     "hu": "Ha a hangsúlyos szótag a végétől a harmadik vagy korábbi, {s ékezetet} kap: d{s í}melo, si{s é}ntate",
+     "de": "Liegt die Betonung auf der drittletzten Silbe oder früher, kommt ein {s Akzent}: d{s í}melo, si{s é}ntate"
+    },
+    {
+     "en": "Second from the end: no accent: dime, hazlo",
+     "hu": "A végétől a második: nincs ékezet: dime, hazlo",
+     "de": "An vorletzter Stelle: kein Akzent: dime, hazlo"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Do it",
+    "hu": "Csináld",
+    "de": "Tu es"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "dime",
+     "gloss": {
+      "en": "tell me",
+      "hu": "mondd nekem",
+      "de": "sag mir"
+     },
+     "example": "{e Dime} la verdad, por favor.",
+     "tr": {
+      "en": "Tell me the truth, please.",
+      "hu": "Mondd meg nekem az igazat, kérlek.",
+      "de": "Sag mir bitte die Wahrheit."
+     }
+    },
+    {
+     "word": "ayúdame",
+     "gloss": {
+      "en": "help me",
+      "hu": "segíts nekem",
+      "de": "hilf mir"
+     },
+     "example": "{e Ayúdame} con la maleta, Luis.",
+     "tr": {
+      "en": "Help me with the suitcase, Luis.",
+      "hu": "Segíts nekem a bőrönddel, Luis.",
+      "de": "Hilf mir mit dem Koffer, Luis."
+     }
+    },
+    {
+     "word": "hazlo",
+     "gloss": {
+      "en": "do it",
+      "hu": "csináld",
+      "de": "tu es"
+     },
+     "example": "{e Hazlo} ahora.",
+     "tr": {
+      "en": "Do it now.",
+      "hu": "Csináld meg most.",
+      "de": "Mach es jetzt."
+     }
+    },
+    {
+     "word": "pásamelo",
+     "gloss": {
+      "en": "pass it to me",
+      "hu": "add ide nekem",
+      "de": "reich es mir"
+     },
+     "example": "{e Pásamelo}, por favor.",
+     "tr": {
+      "en": "Pass it to me, please.",
+      "hu": "Add át nekem, kérlek.",
+      "de": "Gib es mir bitte."
+     }
+    },
+    {
+     "word": "dáselo",
+     "gloss": {
+      "en": "give it to her",
+      "hu": "add oda neki",
+      "de": "gib es ihr"
+     },
+     "example": "{e Dáselo} a tu mamá.",
+     "tr": {
+      "en": "Give it to your mom.",
+      "hu": "Add oda anyukádnak.",
+      "de": "Gib es deiner Mama."
+     }
+    },
+    {
+     "word": "siéntate",
+     "gloss": {
+      "en": "sit down (tú)",
+      "hu": "ülj le (tú)",
+      "de": "setz dich (tú)"
+     },
+     "example": "{e Siéntate} aquí, Laura.",
+     "tr": {
+      "en": "Sit here, Laura.",
+      "hu": "Ülj ide, Laura.",
+      "de": "Setz dich hierher, Laura."
+     }
+    },
+    {
+     "word": "siéntese",
+     "gloss": {
+      "en": "sit down (usted)",
+      "hu": "üljön le (usted)",
+      "de": "setzen Sie sich (usted)"
+     },
+     "example": "{e Siéntese} aquí, señora.",
+     "tr": {
+      "en": "Sit here, ma'am.",
+      "hu": "Üljön ide, asszonyom.",
+      "de": "Setzen Sie sich hierher, Señora."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Don't",
+    "hu": "Ne csináld",
+    "de": "Tu es nicht"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "no me lo digas",
+     "gloss": {
+      "en": "don't tell me",
+      "hu": "ne mondd meg nekem",
+      "de": "sag es mir nicht"
+     },
+     "example": "No {e me lo} digas ahora.",
+     "tr": {
+      "en": "Don't tell it to me now.",
+      "hu": "Ne mondd el nekem most.",
+      "de": "Sag es mir jetzt nicht."
+     }
+    },
+    {
+     "word": "no te preocupes",
+     "gloss": {
+      "en": "don't worry",
+      "hu": "ne aggódj",
+      "de": "mach dir keine Sorgen"
+     },
+     "example": "No {e te} preocupes por mí.",
+     "tr": {
+      "en": "Don't worry about me.",
+      "hu": "Ne aggódj miattam.",
+      "de": "Mach dir keine Sorgen um mich."
+     }
+    },
+    {
+     "word": "no te vayas",
+     "gloss": {
+      "en": "don't leave",
+      "hu": "ne menj el",
+      "de": "geh nicht weg"
+     },
+     "example": "Todavía hay música, no {e te} vayas.",
+     "tr": {
+      "en": "There is still music, don't leave.",
+      "hu": "Még van zene, ne menj el.",
+      "de": "Es gibt noch Musik, geh nicht weg."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b dímelo}",
+    "gloss": {
+     "en": "do it",
+     "hu": "csináld",
+     "de": "tu es"
+    },
+    "example": "Dímelo hoy.",
+    "tr": {
+     "en": "Tell it to me today.",
+     "hu": "Mondd el nekem ma.",
+     "de": "Sag es mir heute."
+    }
+   },
+   {
+    "word": "{e no me lo digas}",
+    "gloss": {
+     "en": "don't",
+     "hu": "ne csináld",
+     "de": "tu es nicht"
+    },
+    "example": "No me lo digas hoy.",
+    "tr": {
+     "en": "Don't tell it to me today.",
+     "hu": "Ne mondd el nekem ma.",
+     "de": "Sag es mir heute nicht."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b dame}",
+    "gloss": {
+     "en": "no accent",
+     "hu": "nincs ékezet",
+     "de": "kein Akzent"
+    },
+    "example": "Dame el libro.",
+    "tr": {
+     "en": "Give me the book.",
+     "hu": "Add ide a könyvet.",
+     "de": "Gib mir das Buch."
+    }
+   },
+   {
+    "word": "{e dámelo}",
+    "gloss": {
+     "en": "accent",
+     "hu": "ékezet",
+     "de": "Akzent"
+    },
+    "example": "Dámelo, por favor.",
+    "tr": {
+     "en": "Give it to me, please.",
+     "hu": "Add ide nekem, kérlek.",
+     "de": "Gib es mir, bitte."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b siéntate}",
+    "gloss": {
+     "en": "do it",
+     "hu": "csináld",
+     "de": "tu es"
+    },
+    "example": "Siéntate aquí.",
+    "tr": {
+     "en": "Sit here.",
+     "hu": "Ülj ide.",
+     "de": "Setz dich hierher."
+    }
+   },
+   {
+    "word": "{e no te sientes}",
+    "gloss": {
+     "en": "don't",
+     "hu": "ne csináld",
+     "de": "tu es nicht"
+    },
+    "example": "No te sientes aquí.",
+    "tr": {
+     "en": "Don't sit here.",
+     "hu": "Ne ülj ide.",
+     "de": "Setz dich nicht hierher."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "decid{e me}, senta{e os} {:es}",
+   "latam": "d{s í}gan{e me}, si{s é}nten{e se} {:la}",
+   "meaning": {
+    "en": "tell me, sit down (a group)",
+    "hu": "mondjátok nekem, üljetek le (csoport)",
+    "de": "sagt mir, setzt euch (Gruppe)"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "di{e me}, haz{e lo} {:es}{:mx}{:co}",
+   "latam": "deci{e me}, hace{e lo} {:ar}",
+   "meaning": {
+    "en": "tell me, do it",
+    "hu": "mondd nekem, csináld meg",
+    "de": "sag mir, mach es"
+   },
+   "note": {
+    "en": "Argentina says vos for tú. So do parts of Colombia.",
+    "hu": "Argentína a tú helyett vos-t mond. Kolumbia egyes részei is.",
+    "de": "Argentinien sagt vos für tú. Teile Kolumbiens auch."
+   }
+  },
+  {
+   "spain": "si{s é}nta{e te} {:es}{:mx}{:co}",
+   "latam": "senta{e te} {:ar}",
+   "meaning": {
+    "en": "sit down",
+    "hu": "ülj le",
+    "de": "setz dich"
+   },
+   "note": {
+    "en": "With vos no accent is needed: the stress is second from the end.",
+    "hu": "Vos-nál nem kell ékezet: a hangsúly a végétől a második.",
+    "de": "Bei vos braucht man keinen Akzent: die Betonung liegt auf der vorletzten Silbe."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Purple is the pronoun, orange is the accent that appears.",
+    "hu": "A lila a névmás, a narancssárga az ékezet, ami megjelenik.",
+    "de": "Lila ist das Pronomen, orange ist der Akzent, der erscheint."
+   },
+   "verbs": [
+    {
+     "verb": "decir + me",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "di{e me}",
+       "meaning": {
+        "en": "tell me! (informal)",
+        "hu": "mondd nekem! (barátnak)",
+        "de": "sag mir! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e me} digas",
+       "meaning": {
+        "en": "don't tell me! (informal)",
+        "hu": "ne mondd meg nekem! (barátnak)",
+        "de": "sag mir nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "d{s í}ga{e me}",
+       "meaning": {
+        "en": "tell me! (formal)",
+        "hu": "mondja nekem! (önözve)",
+        "de": "sagen Sie mir! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e me} diga",
+       "meaning": {
+        "en": "don't tell me! (formal)",
+        "hu": "ne mondja meg nekem! (önözve)",
+        "de": "sagen Sie mir nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "d{s í}gan{e me}",
+       "meaning": {
+        "en": "tell me! (you all)",
+        "hu": "mondják nekem! (csoportnak)",
+        "de": "sagt mir! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e me} digan",
+       "meaning": {
+        "en": "don't tell me! (you all)",
+        "hu": "ne mondják meg nekem! (csoportnak)",
+        "de": "sagt mir nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "ayudar + me",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "ay{s ú}da{e me}",
+       "meaning": {
+        "en": "help me! (informal)",
+        "hu": "segíts nekem! (barátnak)",
+        "de": "hilf mir! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e me} ayudes",
+       "meaning": {
+        "en": "don't help me! (informal)",
+        "hu": "ne segíts nekem! (barátnak)",
+        "de": "hilf mir nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "ay{s ú}de{e me}",
+       "meaning": {
+        "en": "help me! (formal)",
+        "hu": "segítsen nekem! (önözve)",
+        "de": "helfen Sie mir! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e me} ayude",
+       "meaning": {
+        "en": "don't help me! (formal)",
+        "hu": "ne segítsen nekem! (önözve)",
+        "de": "helfen Sie mir nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "ay{s ú}den{e me}",
+       "meaning": {
+        "en": "help me! (you all)",
+        "hu": "segítsenek nekem! (csoportnak)",
+        "de": "helft mir! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e me} ayuden",
+       "meaning": {
+        "en": "don't help me! (you all)",
+        "hu": "ne segítsenek nekem! (csoportnak)",
+        "de": "helft mir nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "hacer + lo",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "haz{e lo}",
+       "meaning": {
+        "en": "do it! (informal)",
+        "hu": "csináld meg! (barátnak)",
+        "de": "mach es! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e lo} hagas",
+       "meaning": {
+        "en": "don't do it! (informal)",
+        "hu": "ne csináld meg! (barátnak)",
+        "de": "mach es nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "h{s á}ga{e lo}",
+       "meaning": {
+        "en": "do it! (formal)",
+        "hu": "csinálja meg! (önözve)",
+        "de": "machen Sie es! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e lo} haga",
+       "meaning": {
+        "en": "don't do it! (formal)",
+        "hu": "ne csinálja meg! (önözve)",
+        "de": "machen Sie es nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "h{s á}gan{e lo}",
+       "meaning": {
+        "en": "do it! (you all)",
+        "hu": "csinálják meg! (csoportnak)",
+        "de": "macht es! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e lo} hagan",
+       "meaning": {
+        "en": "don't do it! (you all)",
+        "hu": "ne csinálják meg! (csoportnak)",
+        "de": "macht es nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comprar + lo",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "c{s ó}mpra{e lo}",
+       "meaning": {
+        "en": "buy it! (informal)",
+        "hu": "vedd meg! (barátnak)",
+        "de": "kauf es! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e lo} compres",
+       "meaning": {
+        "en": "don't buy it! (informal)",
+        "hu": "ne vedd meg! (barátnak)",
+        "de": "kauf es nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "c{s ó}mpre{e lo}",
+       "meaning": {
+        "en": "buy it! (formal)",
+        "hu": "vegye meg! (önözve)",
+        "de": "kaufen Sie es! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e lo} compre",
+       "meaning": {
+        "en": "don't buy it! (formal)",
+        "hu": "ne vegye meg! (önözve)",
+        "de": "kaufen Sie es nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "c{s ó}mpren{e lo}",
+       "meaning": {
+        "en": "buy it! (you all)",
+        "hu": "vegyék meg! (csoportnak)",
+        "de": "kauft es! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e lo} compren",
+       "meaning": {
+        "en": "don't buy it! (you all)",
+        "hu": "ne vegyék meg! (csoportnak)",
+        "de": "kauft es nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "decir + me + lo",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "d{s í}{e melo}",
+       "meaning": {
+        "en": "tell it to me! (informal)",
+        "hu": "mondd el nekem! (barátnak)",
+        "de": "sag es mir! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e me lo} digas",
+       "meaning": {
+        "en": "don't tell it to me! (informal)",
+        "hu": "ne mondd el nekem! (barátnak)",
+        "de": "sag es mir nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "d{s í}ga{e melo}",
+       "meaning": {
+        "en": "tell it to me! (formal)",
+        "hu": "mondja el nekem! (önözve)",
+        "de": "sagen Sie es mir! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e me lo} diga",
+       "meaning": {
+        "en": "don't tell it to me! (formal)",
+        "hu": "ne mondja el nekem! (önözve)",
+        "de": "sagen Sie es mir nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "d{s í}gan{e melo}",
+       "meaning": {
+        "en": "tell it to me! (you all)",
+        "hu": "mondják el nekem! (csoportnak)",
+        "de": "sagt es mir! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e me lo} digan",
+       "meaning": {
+        "en": "don't tell it to me! (you all)",
+        "hu": "ne mondják el nekem! (csoportnak)",
+        "de": "sagt es mir nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "pasar + me + lo",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "p{s á}sa{e melo}",
+       "meaning": {
+        "en": "pass it to me! (informal)",
+        "hu": "add ide nekem! (barátnak)",
+        "de": "reich es mir! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e me lo} pases",
+       "meaning": {
+        "en": "don't pass it to me! (informal)",
+        "hu": "ne add ide nekem! (barátnak)",
+        "de": "reich es mir nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "p{s á}se{e melo}",
+       "meaning": {
+        "en": "pass it to me! (formal)",
+        "hu": "adja ide nekem! (önözve)",
+        "de": "reichen Sie es mir! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e me lo} pase",
+       "meaning": {
+        "en": "don't pass it to me! (formal)",
+        "hu": "ne adja ide nekem! (önözve)",
+        "de": "reichen Sie es mir nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "p{s á}sen{e melo}",
+       "meaning": {
+        "en": "pass it to me! (you all)",
+        "hu": "adják ide nekem! (csoportnak)",
+        "de": "reicht es mir! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e me lo} pasen",
+       "meaning": {
+        "en": "don't pass it to me! (you all)",
+        "hu": "ne adják ide nekem! (csoportnak)",
+        "de": "reicht es mir nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "dar + se + lo",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "d{s á}{e selo}",
+       "meaning": {
+        "en": "give it to her! (informal)",
+        "hu": "add oda neki! (barátnak)",
+        "de": "gib es ihr! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e se lo} des",
+       "meaning": {
+        "en": "don't give it to her! (informal)",
+        "hu": "ne add oda neki! (barátnak)",
+        "de": "gib es ihr nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "dé{e selo}",
+       "meaning": {
+        "en": "give it to her! (formal)",
+        "hu": "adja oda neki! (önözve)",
+        "de": "geben Sie es ihr! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e se lo} dé",
+       "meaning": {
+        "en": "don't give it to her! (formal)",
+        "hu": "ne adja oda neki! (önözve)",
+        "de": "geben Sie es ihr nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "d{s é}n{e selo}",
+       "meaning": {
+        "en": "give it to her! (you all)",
+        "hu": "adják oda neki! (csoportnak)",
+        "de": "gebt es ihr! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e se lo} den",
+       "meaning": {
+        "en": "don't give it to her! (you all)",
+        "hu": "ne adják oda neki! (csoportnak)",
+        "de": "gebt es ihr nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "sentarse",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "si{s é}nta{e te}",
+       "meaning": {
+        "en": "sit down! (informal)",
+        "hu": "ülj le! (barátnak)",
+        "de": "setz dich! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e te} sientes",
+       "meaning": {
+        "en": "don't sit down! (informal)",
+        "hu": "ne ülj le! (barátnak)",
+        "de": "setz dich nicht! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "si{s é}nte{e se}",
+       "meaning": {
+        "en": "sit down! (formal)",
+        "hu": "üljön le! (önözve)",
+        "de": "setzen Sie sich! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e se} siente",
+       "meaning": {
+        "en": "don't sit down! (formal)",
+        "hu": "ne üljön le! (önözve)",
+        "de": "setzen Sie sich nicht! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "si{s é}nten{e se}",
+       "meaning": {
+        "en": "sit down! (you all)",
+        "hu": "üljenek le! (csoportnak)",
+        "de": "setzt euch! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e se} sienten",
+       "meaning": {
+        "en": "don't sit down! (you all)",
+        "hu": "ne üljenek le! (csoportnak)",
+        "de": "setzt euch nicht! (Gruppe)"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "levantarse",
+     "rows": [
+      {
+       "person": {
+        "en": "tú, do",
+        "hu": "tú, kérés",
+        "de": "tú, Bitte"
+       },
+       "form": "lev{s á}nta{e te}",
+       "meaning": {
+        "en": "get up! (informal)",
+        "hu": "kelj fel! (barátnak)",
+        "de": "steh auf! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "tú, don't",
+        "hu": "tú, tiltás",
+        "de": "tú, Verbot"
+       },
+       "form": "no {e te} levantes",
+       "meaning": {
+        "en": "don't get up! (informal)",
+        "hu": "ne kelj fel! (barátnak)",
+        "de": "steh nicht auf! (informell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, do",
+        "hu": "usted, kérés",
+        "de": "usted, Bitte"
+       },
+       "form": "lev{s á}nte{e se}",
+       "meaning": {
+        "en": "get up! (formal)",
+        "hu": "keljen fel! (önözve)",
+        "de": "stehen Sie auf! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "usted, don't",
+        "hu": "usted, tiltás",
+        "de": "usted, Verbot"
+       },
+       "form": "no {e se} levante",
+       "meaning": {
+        "en": "don't get up! (formal)",
+        "hu": "ne keljen fel! (önözve)",
+        "de": "stehen Sie nicht auf! (formell)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, do",
+        "hu": "ustedes, kérés",
+        "de": "ustedes, Bitte"
+       },
+       "form": "lev{s á}nten{e se}",
+       "meaning": {
+        "en": "get up! (you all)",
+        "hu": "keljenek fel! (csoportnak)",
+        "de": "steht auf! (Gruppe)"
+       }
+      },
+      {
+       "person": {
+        "en": "ustedes, don't",
+        "hu": "ustedes, tiltás",
+        "de": "ustedes, Verbot"
+       },
+       "form": "no {e se} levanten",
+       "meaning": {
+        "en": "don't get up! (you all)",
+        "hu": "ne keljenek fel! (csoportnak)",
+        "de": "steht nicht auf! (Gruppe)"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "One pronoun",
+      "hu": "Egy névmás",
+      "de": "Ein Pronomen"
+     },
+     "verbs": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "title": {
+      "en": "Two pronouns",
+      "hu": "Két névmás",
+      "de": "Zwei Pronomen"
+     },
+     "verbs": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "title": {
+      "en": "Reflexive",
+      "hu": "Visszaható",
+      "de": "Reflexiv"
+     },
+     "verbs": [
+      7,
+      8
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "tell me! (informal)",
+      "hu": "mondd nekem! (barátnak)",
+      "de": "sag mir! (informell)"
+     },
+     "verb": "decir + me",
+     "accept": [
+      "dime"
+     ],
+     "form": "di{e me}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't tell me! (informal)",
+      "hu": "ne mondd meg nekem! (barátnak)",
+      "de": "sag mir nicht! (informell)"
+     },
+     "verb": "decir + me",
+     "accept": [
+      "no me digas"
+     ],
+     "form": "no {e me} digas"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "tell me! (formal)",
+      "hu": "mondja nekem! (önözve)",
+      "de": "sagen Sie mir! (formell)"
+     },
+     "verb": "decir + me",
+     "accept": [
+      "dígame"
+     ],
+     "form": "d{s í}ga{e me}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't tell me! (formal)",
+      "hu": "ne mondja meg nekem! (önözve)",
+      "de": "sagen Sie mir nicht! (formell)"
+     },
+     "verb": "decir + me",
+     "accept": [
+      "no me diga"
+     ],
+     "form": "no {e me} diga"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "tell me! (you all)",
+      "hu": "mondják nekem! (csoportnak)",
+      "de": "sagt mir! (Gruppe)"
+     },
+     "verb": "decir + me",
+     "accept": [
+      "díganme"
+     ],
+     "form": "d{s í}gan{e me}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't tell me! (you all)",
+      "hu": "ne mondják meg nekem! (csoportnak)",
+      "de": "sagt mir nicht! (Gruppe)"
+     },
+     "verb": "decir + me",
+     "accept": [
+      "no me digan"
+     ],
+     "form": "no {e me} digan"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "help me! (informal)",
+      "hu": "segíts nekem! (barátnak)",
+      "de": "hilf mir! (informell)"
+     },
+     "verb": "ayudar + me",
+     "accept": [
+      "ayúdame"
+     ],
+     "form": "ay{s ú}da{e me}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't help me! (informal)",
+      "hu": "ne segíts nekem! (barátnak)",
+      "de": "hilf mir nicht! (informell)"
+     },
+     "verb": "ayudar + me",
+     "accept": [
+      "no me ayudes"
+     ],
+     "form": "no {e me} ayudes"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "help me! (formal)",
+      "hu": "segítsen nekem! (önözve)",
+      "de": "helfen Sie mir! (formell)"
+     },
+     "verb": "ayudar + me",
+     "accept": [
+      "ayúdeme"
+     ],
+     "form": "ay{s ú}de{e me}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't help me! (formal)",
+      "hu": "ne segítsen nekem! (önözve)",
+      "de": "helfen Sie mir nicht! (formell)"
+     },
+     "verb": "ayudar + me",
+     "accept": [
+      "no me ayude"
+     ],
+     "form": "no {e me} ayude"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "help me! (you all)",
+      "hu": "segítsenek nekem! (csoportnak)",
+      "de": "helft mir! (Gruppe)"
+     },
+     "verb": "ayudar + me",
+     "accept": [
+      "ayúdenme"
+     ],
+     "form": "ay{s ú}den{e me}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't help me! (you all)",
+      "hu": "ne segítsenek nekem! (csoportnak)",
+      "de": "helft mir nicht! (Gruppe)"
+     },
+     "verb": "ayudar + me",
+     "accept": [
+      "no me ayuden"
+     ],
+     "form": "no {e me} ayuden"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "do it! (informal)",
+      "hu": "csináld meg! (barátnak)",
+      "de": "mach es! (informell)"
+     },
+     "verb": "hacer + lo",
+     "accept": [
+      "hazlo"
+     ],
+     "form": "haz{e lo}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't do it! (informal)",
+      "hu": "ne csináld meg! (barátnak)",
+      "de": "mach es nicht! (informell)"
+     },
+     "verb": "hacer + lo",
+     "accept": [
+      "no lo hagas"
+     ],
+     "form": "no {e lo} hagas"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "do it! (formal)",
+      "hu": "csinálja meg! (önözve)",
+      "de": "machen Sie es! (formell)"
+     },
+     "verb": "hacer + lo",
+     "accept": [
+      "hágalo"
+     ],
+     "form": "h{s á}ga{e lo}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't do it! (formal)",
+      "hu": "ne csinálja meg! (önözve)",
+      "de": "machen Sie es nicht! (formell)"
+     },
+     "verb": "hacer + lo",
+     "accept": [
+      "no lo haga"
+     ],
+     "form": "no {e lo} haga"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "do it! (you all)",
+      "hu": "csinálják meg! (csoportnak)",
+      "de": "macht es! (Gruppe)"
+     },
+     "verb": "hacer + lo",
+     "accept": [
+      "háganlo"
+     ],
+     "form": "h{s á}gan{e lo}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't do it! (you all)",
+      "hu": "ne csinálják meg! (csoportnak)",
+      "de": "macht es nicht! (Gruppe)"
+     },
+     "verb": "hacer + lo",
+     "accept": [
+      "no lo hagan"
+     ],
+     "form": "no {e lo} hagan"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "buy it! (informal)",
+      "hu": "vedd meg! (barátnak)",
+      "de": "kauf es! (informell)"
+     },
+     "verb": "comprar + lo",
+     "accept": [
+      "cómpralo"
+     ],
+     "form": "c{s ó}mpra{e lo}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't buy it! (informal)",
+      "hu": "ne vedd meg! (barátnak)",
+      "de": "kauf es nicht! (informell)"
+     },
+     "verb": "comprar + lo",
+     "accept": [
+      "no lo compres"
+     ],
+     "form": "no {e lo} compres"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "buy it! (formal)",
+      "hu": "vegye meg! (önözve)",
+      "de": "kaufen Sie es! (formell)"
+     },
+     "verb": "comprar + lo",
+     "accept": [
+      "cómprelo"
+     ],
+     "form": "c{s ó}mpre{e lo}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't buy it! (formal)",
+      "hu": "ne vegye meg! (önözve)",
+      "de": "kaufen Sie es nicht! (formell)"
+     },
+     "verb": "comprar + lo",
+     "accept": [
+      "no lo compre"
+     ],
+     "form": "no {e lo} compre"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "buy it! (you all)",
+      "hu": "vegyék meg! (csoportnak)",
+      "de": "kauft es! (Gruppe)"
+     },
+     "verb": "comprar + lo",
+     "accept": [
+      "cómprenlo"
+     ],
+     "form": "c{s ó}mpren{e lo}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't buy it! (you all)",
+      "hu": "ne vegyék meg! (csoportnak)",
+      "de": "kauft es nicht! (Gruppe)"
+     },
+     "verb": "comprar + lo",
+     "accept": [
+      "no lo compren"
+     ],
+     "form": "no {e lo} compren"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "tell it to me! (informal)",
+      "hu": "mondd el nekem! (barátnak)",
+      "de": "sag es mir! (informell)"
+     },
+     "verb": "decir + me + lo",
+     "accept": [
+      "dímelo"
+     ],
+     "form": "d{s í}{e melo}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't tell it to me! (informal)",
+      "hu": "ne mondd el nekem! (barátnak)",
+      "de": "sag es mir nicht! (informell)"
+     },
+     "verb": "decir + me + lo",
+     "accept": [
+      "no me lo digas"
+     ],
+     "form": "no {e me lo} digas"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "tell it to me! (formal)",
+      "hu": "mondja el nekem! (önözve)",
+      "de": "sagen Sie es mir! (formell)"
+     },
+     "verb": "decir + me + lo",
+     "accept": [
+      "dígamelo"
+     ],
+     "form": "d{s í}ga{e melo}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't tell it to me! (formal)",
+      "hu": "ne mondja el nekem! (önözve)",
+      "de": "sagen Sie es mir nicht! (formell)"
+     },
+     "verb": "decir + me + lo",
+     "accept": [
+      "no me lo diga"
+     ],
+     "form": "no {e me lo} diga"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "tell it to me! (you all)",
+      "hu": "mondják el nekem! (csoportnak)",
+      "de": "sagt es mir! (Gruppe)"
+     },
+     "verb": "decir + me + lo",
+     "accept": [
+      "díganmelo"
+     ],
+     "form": "d{s í}gan{e melo}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't tell it to me! (you all)",
+      "hu": "ne mondják el nekem! (csoportnak)",
+      "de": "sagt es mir nicht! (Gruppe)"
+     },
+     "verb": "decir + me + lo",
+     "accept": [
+      "no me lo digan"
+     ],
+     "form": "no {e me lo} digan"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "pass it to me! (informal)",
+      "hu": "add ide nekem! (barátnak)",
+      "de": "reich es mir! (informell)"
+     },
+     "verb": "pasar + me + lo",
+     "accept": [
+      "pásamelo"
+     ],
+     "form": "p{s á}sa{e melo}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't pass it to me! (informal)",
+      "hu": "ne add ide nekem! (barátnak)",
+      "de": "reich es mir nicht! (informell)"
+     },
+     "verb": "pasar + me + lo",
+     "accept": [
+      "no me lo pases"
+     ],
+     "form": "no {e me lo} pases"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "pass it to me! (formal)",
+      "hu": "adja ide nekem! (önözve)",
+      "de": "reichen Sie es mir! (formell)"
+     },
+     "verb": "pasar + me + lo",
+     "accept": [
+      "pásemelo"
+     ],
+     "form": "p{s á}se{e melo}"
+    },
+    {
+     "id": "table1-33",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't pass it to me! (formal)",
+      "hu": "ne adja ide nekem! (önözve)",
+      "de": "reichen Sie es mir nicht! (formell)"
+     },
+     "verb": "pasar + me + lo",
+     "accept": [
+      "no me lo pase"
+     ],
+     "form": "no {e me lo} pase"
+    },
+    {
+     "id": "table1-34",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "pass it to me! (you all)",
+      "hu": "adják ide nekem! (csoportnak)",
+      "de": "reicht es mir! (Gruppe)"
+     },
+     "verb": "pasar + me + lo",
+     "accept": [
+      "pásenmelo"
+     ],
+     "form": "p{s á}sen{e melo}"
+    },
+    {
+     "id": "table1-35",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't pass it to me! (you all)",
+      "hu": "ne adják ide nekem! (csoportnak)",
+      "de": "reicht es mir nicht! (Gruppe)"
+     },
+     "verb": "pasar + me + lo",
+     "accept": [
+      "no me lo pasen"
+     ],
+     "form": "no {e me lo} pasen"
+    },
+    {
+     "id": "table1-36",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "give it to her! (informal)",
+      "hu": "add oda neki! (barátnak)",
+      "de": "gib es ihr! (informell)"
+     },
+     "verb": "dar + se + lo",
+     "accept": [
+      "dáselo"
+     ],
+     "form": "d{s á}{e selo}"
+    },
+    {
+     "id": "table1-37",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't give it to her! (informal)",
+      "hu": "ne add oda neki! (barátnak)",
+      "de": "gib es ihr nicht! (informell)"
+     },
+     "verb": "dar + se + lo",
+     "accept": [
+      "no se lo des"
+     ],
+     "form": "no {e se lo} des"
+    },
+    {
+     "id": "table1-38",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "give it to her! (formal)",
+      "hu": "adja oda neki! (önözve)",
+      "de": "geben Sie es ihr! (formell)"
+     },
+     "verb": "dar + se + lo",
+     "accept": [
+      "déselo"
+     ],
+     "form": "dé{e selo}"
+    },
+    {
+     "id": "table1-39",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't give it to her! (formal)",
+      "hu": "ne adja oda neki! (önözve)",
+      "de": "geben Sie es ihr nicht! (formell)"
+     },
+     "verb": "dar + se + lo",
+     "accept": [
+      "no se lo dé"
+     ],
+     "form": "no {e se lo} dé"
+    },
+    {
+     "id": "table1-40",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "give it to her! (you all)",
+      "hu": "adják oda neki! (csoportnak)",
+      "de": "gebt es ihr! (Gruppe)"
+     },
+     "verb": "dar + se + lo",
+     "accept": [
+      "dénselo"
+     ],
+     "form": "d{s é}n{e selo}"
+    },
+    {
+     "id": "table1-41",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't give it to her! (you all)",
+      "hu": "ne adják oda neki! (csoportnak)",
+      "de": "gebt es ihr nicht! (Gruppe)"
+     },
+     "verb": "dar + se + lo",
+     "accept": [
+      "no se lo den"
+     ],
+     "form": "no {e se lo} den"
+    },
+    {
+     "id": "table1-42",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "sit down! (informal)",
+      "hu": "ülj le! (barátnak)",
+      "de": "setz dich! (informell)"
+     },
+     "verb": "sentarse",
+     "accept": [
+      "siéntate"
+     ],
+     "form": "si{s é}nta{e te}"
+    },
+    {
+     "id": "table1-43",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't sit down! (informal)",
+      "hu": "ne ülj le! (barátnak)",
+      "de": "setz dich nicht! (informell)"
+     },
+     "verb": "sentarse",
+     "accept": [
+      "no te sientes"
+     ],
+     "form": "no {e te} sientes"
+    },
+    {
+     "id": "table1-44",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "sit down! (formal)",
+      "hu": "üljön le! (önözve)",
+      "de": "setzen Sie sich! (formell)"
+     },
+     "verb": "sentarse",
+     "accept": [
+      "siéntese"
+     ],
+     "form": "si{s é}nte{e se}"
+    },
+    {
+     "id": "table1-45",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't sit down! (formal)",
+      "hu": "ne üljön le! (önözve)",
+      "de": "setzen Sie sich nicht! (formell)"
+     },
+     "verb": "sentarse",
+     "accept": [
+      "no se siente"
+     ],
+     "form": "no {e se} siente"
+    },
+    {
+     "id": "table1-46",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "sit down! (you all)",
+      "hu": "üljenek le! (csoportnak)",
+      "de": "setzt euch! (Gruppe)"
+     },
+     "verb": "sentarse",
+     "accept": [
+      "siéntense"
+     ],
+     "form": "si{s é}nten{e se}"
+    },
+    {
+     "id": "table1-47",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't sit down! (you all)",
+      "hu": "ne üljenek le! (csoportnak)",
+      "de": "setzt euch nicht! (Gruppe)"
+     },
+     "verb": "sentarse",
+     "accept": [
+      "no se sienten"
+     ],
+     "form": "no {e se} sienten"
+    },
+    {
+     "id": "table1-48",
+     "person": {
+      "en": "tú, do",
+      "hu": "tú, kérés",
+      "de": "tú, Bitte"
+     },
+     "tr": {
+      "en": "get up! (informal)",
+      "hu": "kelj fel! (barátnak)",
+      "de": "steh auf! (informell)"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "levántate"
+     ],
+     "form": "lev{s á}nta{e te}"
+    },
+    {
+     "id": "table1-49",
+     "person": {
+      "en": "tú, don't",
+      "hu": "tú, tiltás",
+      "de": "tú, Verbot"
+     },
+     "tr": {
+      "en": "don't get up! (informal)",
+      "hu": "ne kelj fel! (barátnak)",
+      "de": "steh nicht auf! (informell)"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "no te levantes"
+     ],
+     "form": "no {e te} levantes"
+    },
+    {
+     "id": "table1-50",
+     "person": {
+      "en": "usted, do",
+      "hu": "usted, kérés",
+      "de": "usted, Bitte"
+     },
+     "tr": {
+      "en": "get up! (formal)",
+      "hu": "keljen fel! (önözve)",
+      "de": "stehen Sie auf! (formell)"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "levántese"
+     ],
+     "form": "lev{s á}nte{e se}"
+    },
+    {
+     "id": "table1-51",
+     "person": {
+      "en": "usted, don't",
+      "hu": "usted, tiltás",
+      "de": "usted, Verbot"
+     },
+     "tr": {
+      "en": "don't get up! (formal)",
+      "hu": "ne keljen fel! (önözve)",
+      "de": "stehen Sie nicht auf! (formell)"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "no se levante"
+     ],
+     "form": "no {e se} levante"
+    },
+    {
+     "id": "table1-52",
+     "person": {
+      "en": "ustedes, do",
+      "hu": "ustedes, kérés",
+      "de": "ustedes, Bitte"
+     },
+     "tr": {
+      "en": "get up! (you all)",
+      "hu": "keljenek fel! (csoportnak)",
+      "de": "steht auf! (Gruppe)"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "levántense"
+     ],
+     "form": "lev{s á}nten{e se}"
+    },
+    {
+     "id": "table1-53",
+     "person": {
+      "en": "ustedes, don't",
+      "hu": "ustedes, tiltás",
+      "de": "ustedes, Verbot"
+     },
+     "tr": {
+      "en": "don't get up! (you all)",
+      "hu": "ne keljenek fel! (csoportnak)",
+      "de": "steht nicht auf! (Gruppe)"
+     },
+     "verb": "levantarse",
+     "accept": [
+      "no se levanten"
+     ],
+     "form": "no {e se} levanten"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Do it or don't?",
+    "hu": "Csináld vagy ne?",
+    "de": "Tu es oder nicht?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "[Dímelo], *por favor*.",
+     "tr": {
+      "en": "Tell it to me, please.",
+      "hu": "Mondd el nekem, kérlek.",
+      "de": "Sag es mir bitte."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*por favor* asks for it: pronouns at the end.",
+      "hu": "A *por favor* kérést jelent: a névmások a végén állnak.",
+      "de": "*por favor* ist eine Bitte: die Pronomen stehen am Ende."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "[Siéntate] *aquí*, Laura.",
+     "tr": {
+      "en": "Sit here, Laura.",
+      "hu": "Ülj ide, Laura.",
+      "de": "Setz dich hierher, Laura."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*aquí* says where to do it: te sticks to the end.",
+      "hu": "Az *aquí* megmondja, hol: a te a végére tapad.",
+      "de": "*aquí* sagt, wo: te hängt sich hinten an."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Ahora* [hazlo], Pedro.",
+     "tr": {
+      "en": "Now do it, Pedro.",
+      "hu": "Csináld meg most, Pedro.",
+      "de": "Mach es jetzt, Pedro."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*ahora* says do it: lo sticks to the end.",
+      "hu": "Az *ahora* azt mondja: csináld: a lo a végére tapad.",
+      "de": "*ahora* sagt: tu es: lo hängt sich hinten an."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "[Ayúdame] *con la maleta*, Luis.",
+     "tr": {
+      "en": "Help me with the suitcase, Luis.",
+      "hu": "Segíts nekem a bőrönddel, Luis.",
+      "de": "Hilf mir mit dem Koffer, Luis."
+     },
+     "cat": 0,
+     "why": {
+      "en": "Do it: me sticks to the end.",
+      "hu": "Csináld: a me a végére tapad.",
+      "de": "Tu es: me hängt sich hinten an."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*No* [me lo digas] ahora.",
+     "tr": {
+      "en": "Don't tell it to me now.",
+      "hu": "Ne mondd el nekem most.",
+      "de": "Sag es mir jetzt nicht."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*no* sends the pronouns before the verb.",
+      "hu": "A *no* a névmásokat az ige elé küldi.",
+      "de": "*no* schickt die Pronomen vor das Verb."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*No* [te sientes] aquí.",
+     "tr": {
+      "en": "Don't sit here.",
+      "hu": "Ne ülj ide.",
+      "de": "Setz dich nicht hierher."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*no* sends te before the verb.",
+      "hu": "A *no* a te-t az ige elé küldi.",
+      "de": "*no* schickt te vor das Verb."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*No* [te vayas], por favor.",
+     "tr": {
+      "en": "Don't leave, please.",
+      "hu": "Ne menj el, kérlek.",
+      "de": "Geh bitte nicht weg."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*no* sends te before the verb.",
+      "hu": "A *no* a te-t az ige elé küldi.",
+      "de": "*no* schickt te vor das Verb."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*No* [me ayudes] con eso.",
+     "tr": {
+      "en": "Don't help me with that.",
+      "hu": "Ne segíts nekem ebben.",
+      "de": "Hilf mir dabei nicht."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*no* sends me before the verb.",
+      "hu": "A *no* a me-t az ige elé küldi.",
+      "de": "*no* schickt me vor das Verb."
+     }
+    },
+    {
+     "id": "pick-8",
+     "rule": {
+      "en": "Do it: the pronoun sticks to the end",
+      "hu": "Csináld: a névmás a végére tapad",
+      "de": "Tu es: das Pronomen hängt sich hinten an"
+     },
+     "cat": 0,
+     "example": "Dime la verdad."
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "Do it with two pronouns: person first, then thing",
+      "hu": "Csináld két névmással: előbb a személy, aztán a dolog",
+      "de": "Tu es mit zwei Pronomen: zuerst die Person, dann die Sache"
+     },
+     "cat": 0,
+     "example": "Pásamelo, por favor."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "Don't: the pronouns go before the verb",
+      "hu": "Ne csináld: a névmások az ige elé kerülnek",
+      "de": "Tu es nicht: die Pronomen stehen vor dem Verb"
+     },
+     "cat": 1,
+     "example": "No me lo digas."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "Don't, with a verb like sentarse",
+      "hu": "Ne csináld, egy sentarse-féle igével",
+      "de": "Tu es nicht, mit einem Verb wie sentarse"
+     },
+     "cat": 1,
+     "example": "No te sientes aquí."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Tell me the truth, Luis.",
+      "hu": "Mondd meg nekem az igazat, Luis.",
+      "de": "Sag mir die Wahrheit, Luis."
+     },
+     "sentence": "___ la verdad, Luis.",
+     "options": [
+      "Dime",
+      "Díme",
+      "Me di",
+      "Diga me"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Do it: me sticks to the end.",
+      "hu": "Csináld: a me a végére tapad.",
+      "de": "Tu es: me hängt sich hinten an."
+     },
+     "wrong": [
+      {
+       "en": "No accent: the stress is second from the end.",
+       "hu": "Nincs ékezet: a hangsúly a végétől a második.",
+       "de": "Kein Akzent: die Betonung liegt auf der vorletzten Silbe."
+      },
+      {
+       "en": "In a do-it command the pronoun sticks to the end.",
+       "hu": "A csináld-parancsban a névmás a végére tapad.",
+       "de": "Beim Befehl \"tu es\" hängt sich das Pronomen hinten an."
+      },
+      {
+       "en": "The pronoun is joined to the verb.",
+       "hu": "A névmás az igéhez tapad.",
+       "de": "Das Pronomen ist mit dem Verb verbunden."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Do it now, Pedro.",
+      "hu": "Csináld meg most, Pedro.",
+      "de": "Mach es jetzt, Pedro."
+     },
+     "sentence": "___ ahora, Pedro.",
+     "options": [
+      "Hazlo",
+      "Házlo",
+      "Lo haz",
+      "Hazelo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "haz stays short, lo sticks to it.",
+      "hu": "A haz rövid marad, a lo hozzátapad.",
+      "de": "haz bleibt kurz, lo hängt sich an."
+     },
+     "wrong": [
+      {
+       "en": "No accent: the stress is second from the end.",
+       "hu": "Nincs ékezet: a hangsúly a végétől a második.",
+       "de": "Kein Akzent: die Betonung liegt auf der vorletzten Silbe."
+      },
+      {
+       "en": "In a do-it command the pronoun sticks to the end.",
+       "hu": "A csináld-parancsban a névmás a végére tapad.",
+       "de": "Beim Befehl \"tu es\" hängt sich das Pronomen hinten an."
+      },
+      {
+       "en": "That form does not exist.",
+       "hu": "Ilyen alak nincs.",
+       "de": "Diese Form gibt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Pass it to me, please, Ana.",
+      "hu": "Add ide nekem, kérlek, Ana.",
+      "de": "Reich es mir bitte, Ana."
+     },
+     "sentence": "___, por favor, Ana.",
+     "options": [
+      "Pásamelo",
+      "Pasamelo",
+      "Pásalome",
+      "Pásame lo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Two pronouns: me first, then lo, with an accent.",
+      "hu": "Két névmás: előbb me, aztán lo, ékezettel.",
+      "de": "Zwei Pronomen: zuerst me, dann lo, mit Akzent."
+     },
+     "wrong": [
+      {
+       "en": "It needs an accent on á.",
+       "hu": "Kell az ékezet az á-ra.",
+       "de": "Es braucht einen Akzent auf dem á."
+      },
+      {
+       "en": "The person comes first: me, then lo.",
+       "hu": "Előbb a személy jön: me, aztán lo.",
+       "de": "Zuerst kommt die Person: me, dann lo."
+      },
+      {
+       "en": "Both pronouns are joined into one word.",
+       "hu": "Mindkét névmás egy szóba kerül.",
+       "de": "Beide Pronomen werden zu einem Wort verbunden."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "Sit down here, Laura.",
+      "hu": "Ülj le ide, Laura.",
+      "de": "Setz dich hierhin, Laura."
+     },
+     "sentence": "___ aquí, Laura.",
+     "options": [
+      "Siéntate",
+      "Sientate",
+      "Te sienta",
+      "Siéntete"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "te sticks to the end, the accent stays on ié.",
+      "hu": "A te a végére tapad, az ékezet az ié-n marad.",
+      "de": "te hängt sich hinten an, der Akzent bleibt auf dem ié."
+     },
+     "wrong": [
+      {
+       "en": "It needs an accent on é.",
+       "hu": "Kell az ékezet az é-re.",
+       "de": "Es braucht einen Akzent auf dem é."
+      },
+      {
+       "en": "That means it suits you.",
+       "hu": "Ez azt jelenti: jól áll neked.",
+       "de": "Das heißt: es steht dir."
+      },
+      {
+       "en": "That is the other ending: -a, not -e.",
+       "hu": "Ez a másik végződés: -a, nem -e.",
+       "de": "Das ist die andere Endung: -a, nicht -e."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Help me with the suitcase, Luis.",
+      "hu": "Segíts nekem a bőrönddel, Luis.",
+      "de": "Hilf mir mit dem Koffer, Luis."
+     },
+     "sentence": "___ con la maleta, Luis.",
+     "options": [
+      "Ayúdame",
+      "Ayudame",
+      "Ayudáme",
+      "Ayuda me"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The accent stays on the stressed syllable.",
+      "hu": "Az ékezet a hangsúlyos szótagon marad.",
+      "de": "Der Akzent bleibt auf der betonten Silbe."
+     },
+     "wrong": [
+      {
+       "en": "It needs an accent on ú.",
+       "hu": "Kell az ékezet az ú-ra.",
+       "de": "Es braucht einen Akzent auf dem ú."
+      },
+      {
+       "en": "The accent goes on ú, not á.",
+       "hu": "Az ékezet az ú-ra kerül, nem az á-ra.",
+       "de": "Der Akzent kommt auf das ú, nicht auf das á."
+      },
+      {
+       "en": "The pronoun is joined to the verb.",
+       "hu": "A névmás az igéhez tapad.",
+       "de": "Das Pronomen ist mit dem Verb verbunden."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "Give it to her, Pedro.",
+      "hu": "Add oda neki, Pedro.",
+      "de": "Gib es ihr, Pedro."
+     },
+     "sentence": "___ a ella, Pedro.",
+     "options": [
+      "Dáselo",
+      "Dálelo",
+      "Daselo",
+      "Se lo da"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "le becomes se before lo, with an accent.",
+      "hu": "A le se-vé változik a lo előtt, ékezettel.",
+      "de": "le wird vor lo zu se, mit Akzent."
+     },
+     "wrong": [
+      {
+       "en": "le becomes se before lo.",
+       "hu": "A le se-vé változik a lo előtt.",
+       "de": "le wird vor lo zu se."
+      },
+      {
+       "en": "It needs an accent on á.",
+       "hu": "Kell az ékezet az á-ra.",
+       "de": "Es braucht einen Akzent auf dem á."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "Tell it to me, Laura.",
+      "hu": "Mondd el nekem, Laura.",
+      "de": "Sag es mir, Laura."
+     },
+     "sentence": "___, Laura.",
+     "options": [
+      "Dímelo",
+      "Dimelo",
+      "Dílome",
+      "Díselo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Two pronouns: me first, then lo, with an accent.",
+      "hu": "Két névmás: előbb me, aztán lo, ékezettel.",
+      "de": "Zwei Pronomen: zuerst me, dann lo, mit Akzent."
+     },
+     "wrong": [
+      {
+       "en": "It needs an accent on í.",
+       "hu": "Kell az ékezet az í-re.",
+       "de": "Es braucht einen Akzent auf dem í."
+      },
+      {
+       "en": "The person comes first: me, then lo.",
+       "hu": "Előbb a személy jön: me, aztán lo.",
+       "de": "Zuerst kommt die Person: me, dann lo."
+      },
+      {
+       "en": "That is to him or her, not to me.",
+       "hu": "Ez neki szól, nem nekem.",
+       "de": "Das ist für ihn oder sie, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Don't tell it to me now, Ana.",
+      "hu": "Ne mondd el nekem most, Ana.",
+      "de": "Sag es mir jetzt nicht, Ana."
+     },
+     "sentence": "No ___ ahora, Ana.",
+     "options": [
+      "me lo digas",
+      "No digasmelo",
+      "No me lo dices",
+      "No lo me digas"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "After no, the pronouns go before the verb.",
+      "hu": "A no után a névmások az ige elé kerülnek.",
+      "de": "Nach no stehen die Pronomen vor dem Verb."
+     },
+     "wrong": [
+      {
+       "en": "After no, the pronouns go before the verb.",
+       "hu": "A no után a névmások az ige elé kerülnek.",
+       "de": "Nach no stehen die Pronomen vor dem Verb."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "The person comes first: me lo.",
+       "hu": "Előbb a személy jön: me lo.",
+       "de": "Zuerst kommt die Person: me lo."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Don't sit here, Luis.",
+      "hu": "Ne ülj ide, Luis.",
+      "de": "Setz dich nicht hierhin, Luis."
+     },
+     "sentence": "No ___ aquí, Luis.",
+     "options": [
+      "te sientes",
+      "No siéntate",
+      "No te sientas",
+      "No te sentes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "te goes before the verb, and -ar flips to -es.",
+      "hu": "A te az ige elé kerül, és az -ar -es-re cserélődik.",
+      "de": "te steht vor dem Verb, und -ar wechselt zu -es."
+     },
+     "wrong": [
+      {
+       "en": "After no, the pronoun goes before the verb.",
+       "hu": "A no után a névmás az ige elé kerül.",
+       "de": "Nach no steht das Pronomen vor dem Verb."
+      },
+      {
+       "en": "The ending is -es, not -as.",
+       "hu": "A végződés -es, nem -as.",
+       "de": "Die Endung ist -es, nicht -as."
+      },
+      {
+       "en": "The stem is sient-: sientes.",
+       "hu": "A tő sient-: sientes.",
+       "de": "Der Stamm ist sient-: sientes."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "Don't leave, please, Marta.",
+      "hu": "Ne menj el, kérlek, Marta.",
+      "de": "Geh bitte nicht weg, Marta."
+     },
+     "sentence": "No ___, por favor, Marta.",
+     "options": [
+      "te vayas",
+      "No te vas",
+      "No vayate",
+      "No te vayes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "irse: vayas, and te goes before it.",
+      "hu": "Az irse: vayas, és a te előtte áll.",
+      "de": "irse: vayas, und te steht davor."
+     },
+     "wrong": [
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "After no, the pronoun goes before the verb.",
+       "hu": "A no után a névmás az ige elé kerül.",
+       "de": "Nach no steht das Pronomen vor dem Verb."
+      },
+      {
+       "en": "ir becomes vay-, then -as.",
+       "hu": "Az ir vay- lesz, aztán -as.",
+       "de": "ir wird zu vay-, dann -as."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Don't help me with that, Pedro.",
+      "hu": "Ne segíts nekem ebben, Pedro.",
+      "de": "Hilf mir dabei nicht, Pedro."
+     },
+     "sentence": "No ___ con eso, Pedro.",
+     "options": [
+      "me ayudes",
+      "No ayúdame",
+      "No me ayudas",
+      "No me ayuda"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "After no, me goes before the verb.",
+      "hu": "A no után a me az ige elé kerül.",
+      "de": "Nach no steht me vor dem Verb."
+     },
+     "wrong": [
+      {
+       "en": "After no, the pronoun goes before the verb.",
+       "hu": "A no után a névmás az ige elé kerül.",
+       "de": "Nach no steht das Pronomen vor dem Verb."
+      },
+      {
+       "en": "That is a statement, not a command.",
+       "hu": "Ez kijelentés, nem parancs.",
+       "de": "Das ist eine Aussage, kein Befehl."
+      },
+      {
+       "en": "That is he, she or usted.",
+       "hu": "Ez ő vagy usted.",
+       "de": "Das ist er, sie oder usted."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "Don't give it to him, Luis.",
+      "hu": "Ne add oda neki, Luis.",
+      "de": "Gib es ihm nicht, Luis."
+     },
+     "sentence": "No ___ a él, Luis.",
+     "options": [
+      "se lo des",
+      "No se lo dés",
+      "No des selo",
+      "No le lo des"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "le becomes se, and the pair goes before des.",
+      "hu": "A le se-vé változik, és a pár a des elé kerül.",
+      "de": "le wird zu se, und das Paar steht vor des."
+     },
+     "wrong": [
+      {
+       "en": "des takes no accent.",
+       "hu": "A des-nek nincs ékezete.",
+       "de": "des hat keinen Akzent."
+      },
+      {
+       "en": "After no, the pronouns go before the verb.",
+       "hu": "A no után a névmások az ige elé kerülnek.",
+       "de": "Nach no stehen die Pronomen vor dem Verb."
+      },
+      {
+       "en": "le becomes se before lo.",
+       "hu": "A le se-vé változik a lo előtt.",
+       "de": "le wird vor lo zu se."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Dímelo ahora.",
+     "target": "Dímelo",
+     "tr": {
+      "en": "Tell it to me now.",
+      "hu": "Mondd el nekem most.",
+      "de": "Sag es mir jetzt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "negative command: the pronouns go before the verb",
+        "hu": "tagadó felszólítás: a névmások az ige előtt állnak",
+        "de": "verneinter Imperativ: die Pronomen stehen vor dem Verb"
+       },
+       "wrong": {
+        "en": "That is the rule for the negative command (no me lo digas). Dímelo is affirmative, so the pronouns attach to the verb: di + me + lo, as one word.",
+        "hu": "Ez a tagadó felszólítás szabálya (no me lo digas). A dímelo állító, ezért a névmások az igéhez tapadnak: di + me + lo, egy szóként.",
+        "de": "Das ist die Regel für den verneinten Imperativ (no me lo digas). Dímelo ist bejaht, deshalb hängen die Pronomen am Verb: di + me + lo, als ein Wort."
+       }
+      },
+      {
+       "text": {
+        "en": "affirmative command: the pronouns attach to the end of the verb",
+        "hu": "állító felszólítás: a névmások az ige végéhez tapadnak",
+        "de": "bejahter Imperativ: die Pronomen hängen am Ende des Verbs"
+       }
+      },
+      {
+       "text": {
+        "en": "with an infinitive: the pronoun attaches, or goes before the auxiliary verb",
+        "hu": "főnévi igenévvel: a névmás hozzátapad, vagy a segédige elé kerül",
+        "de": "beim Infinitiv: das Pronomen hängt an oder steht vor dem Hilfsverb"
+       },
+       "wrong": {
+        "en": "That applies to the infinitive (voy a comprártelo, te lo voy a comprar). Dímelo is not an infinitive but a command form: di + me + lo.",
+        "hu": "Ez a főnévi igenévre vonatkozik (voy a comprártelo, te lo voy a comprar). A dímelo nem főnévi igenév, hanem felszólító alak: di + me + lo.",
+        "de": "Das gilt für den Infinitiv (voy a comprártelo, te lo voy a comprar). Dímelo ist kein Infinitiv, sondern eine Befehlsform: di + me + lo."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-1",
+     "sentence": "No me lo digas.",
+     "target": "No me lo digas",
+     "tr": {
+      "en": "Don't tell it to me.",
+      "hu": "Ne mondd el nekem.",
+      "de": "Sag es mir nicht."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "negative command: the pronouns go after no, before the verb",
+        "hu": "tagadó felszólítás: a névmások a no után, az ige előtt állnak",
+        "de": "verneinter Imperativ: die Pronomen stehen nach no, vor dem Verb"
+       }
+      },
+      {
+       "text": {
+        "en": "affirmative command: the pronouns attach to the end of the verb",
+        "hu": "állító felszólítás: a névmások az ige végéhez tapadnak",
+        "de": "bejahter Imperativ: die Pronomen hängen am Ende des Verbs"
+       },
+       "wrong": {
+        "en": "In the affirmative they attach (dímelo), but no makes the command negative. Then the pronouns stand as separate words between no and the verb: no me lo digas.",
+        "hu": "Az állítóban hozzátapadnak (dímelo), de a no tagadóvá teszi a felszólítást. Ilyenkor a névmások külön szavak a no és az ige között: no me lo digas.",
+        "de": "Bejaht hängen sie an (dímelo), aber no macht den Befehl verneint. Dann stehen die Pronomen als eigene Wörter zwischen no und dem Verb: no me lo digas."
+       }
+      },
+      {
+       "text": {
+        "en": "indicative: the pronouns stand before the conjugated verb",
+        "hu": "kijelentő mód: a névmások a ragozott ige előtt állnak",
+        "de": "Indikativ: die Pronomen stehen vor dem konjugierten Verb"
+       },
+       "wrong": {
+        "en": "The pronouns stand before the conjugated verb in the indicative too (no me lo dices), but digas is a subjunctive form: it expresses a prohibition, not a statement.",
+        "hu": "A névmások kijelentő módban is a ragozott ige előtt állnak (no me lo dices), de a digas kötőmód alak: tiltást fejez ki, nem kijelentést.",
+        "de": "Die Pronomen stehen auch im Indikativ vor dem konjugierten Verb (no me lo dices), aber digas ist eine Form des Subjuntivo: Sie drückt ein Verbot aus, keine Aussage."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-2",
+     "sentence": "Cómpralo ahora.",
+     "target": "Cómpralo",
+     "tr": {
+      "en": "Buy it now.",
+      "hu": "Vedd meg most.",
+      "de": "Kauf es jetzt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the accent tells two identical words apart",
+        "hu": "az ékezet megkülönböztet két egyforma szót",
+        "de": "der Akzent unterscheidet zwei gleichlautende Wörter"
+       },
+       "wrong": {
+        "en": "This is not a distinguishing accent (like dé and de). The accent in cómpralo marks the stress: after the pronoun attaches, the stressed syllable is the third from the end.",
+        "hu": "Ez nem megkülönböztető ékezet (mint a dé és a de között). A cómpralo ékezete a hangsúlyt jelöli: a névmás hozzátapadása után a hangsúlyos szótag hátulról a harmadik.",
+        "de": "Das ist kein Unterscheidungsakzent (wie bei dé und de). Der Akzent in cómpralo markiert die Betonung: Nach dem Anhängen des Pronomens ist die betonte Silbe die drittletzte."
+       }
+      },
+      {
+       "text": {
+        "en": "the accent marks the subjunctive",
+        "hu": "az ékezet a kötőmódot jelöli",
+        "de": "der Akzent kennzeichnet den Subjuntivo"
+       },
+       "wrong": {
+        "en": "The accent does not mark the mood. Cómpralo is an affirmative command (compra + lo), and the mark shows where the stress is: after attaching, the stressed syllable is the third from the end.",
+        "hu": "Az ékezet nem a módot jelöli. A cómpralo állító felszólítás (compra + lo), és a jel a hangsúly helyét mutatja: a hozzátapadás után a hangsúlyos szótag hátulról a harmadik.",
+        "de": "Der Akzent kennzeichnet nicht den Modus. Cómpralo ist ein bejahter Imperativ (compra + lo), und das Zeichen zeigt, wo die Betonung liegt: Nach dem Anhängen ist die betonte Silbe die drittletzte."
+       }
+      },
+      {
+       "text": {
+        "en": "after attaching, the stress falls on the third syllable from the end: an accent is needed",
+        "hu": "hozzátapadás után a hangsúly hátulról a harmadik szótagra esik: ékezet kell",
+        "de": "nach dem Anhängen liegt die Betonung auf der drittletzten Silbe: ein Akzent ist nötig"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Dime la verdad.",
+     "target": "Dime",
+     "tr": {
+      "en": "Tell me the truth.",
+      "hu": "Mondd meg nekem az igazat.",
+      "de": "Sag mir die Wahrheit."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "attaching a pronoun always needs an accent",
+        "hu": "névmás hozzátapadásához mindig kell ékezet",
+        "de": "das Anhängen eines Pronomens braucht immer einen Akzent"
+       },
+       "wrong": {
+        "en": "Not always. Dime has two syllables (di-me) with the stress on the second-to-last, the normal pattern for a word ending in a vowel, so there is no accent. Dímelo already has three syllables, and there it is needed.",
+        "hu": "Nem mindig. A dime kétszótagú (di-me), a hangsúly az utolsó előtti szótagon van, ami magánhangzóra végződő szónál a megszokott minta, ezért nincs ékezet. A dímelo már háromszótagú, ott kell.",
+        "de": "Nicht immer. Dime hat zwei Silben (di-me) mit der Betonung auf der vorletzten, dem Normalfall bei einem Wort auf Vokal, deshalb gibt es keinen Akzent. Dímelo hat schon drei Silben, und dort ist er nötig."
+       }
+      },
+      {
+       "text": {
+        "en": "two syllables, the stress on the second-to-last: no accent",
+        "hu": "két szótag, a hangsúly az utolsó előtti szótagon: nincs ékezet",
+        "de": "zwei Silben, die Betonung auf der vorletzten: kein Akzent"
+       }
+      },
+      {
+       "text": {
+        "en": "one-syllable verbs always get an accent",
+        "hu": "az egy szótagú igék mindig kapnak ékezetet",
+        "de": "einsilbige Verben bekommen immer einen Akzent"
+       },
+       "wrong": {
+        "en": "A one-syllable verb with one pronoun gets no accent: dime, hazlo, ponte. It is needed only after a second pronoun: dímelo.",
+        "hu": "Az egy szótagú ige egy névmással nem kap ékezetet: dime, hazlo, ponte. Csak a második névmás után kell: dímelo.",
+        "de": "Ein einsilbiges Verb mit einem Pronomen bekommt keinen Akzent: dime, hazlo, ponte. Er ist erst mit einem zweiten Pronomen nötig: dímelo."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "Dáselo a Ana.",
+     "target": "Dáselo",
+     "tr": {
+      "en": "Give it to Ana.",
+      "hu": "Add oda Anának.",
+      "de": "Gib es Ana."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "reflexive pronoun: the doer does it to themselves",
+        "hu": "visszaható névmás: a cselekvő magával csinálja",
+        "de": "Reflexivpronomen: der Handelnde tut es sich selbst"
+       },
+       "wrong": {
+        "en": "The se here is not reflexive: Ana gets the thing, not the doer. This se stands in for le, because le and lo both start with l and cannot stand side by side.",
+        "hu": "A se itt nem visszaható: Ana kapja a dolgot, nem a cselekvő. Ez a se a le helyett áll, mert a le és a lo is l-lel kezdődik, és nem állhat egymás mellett.",
+        "de": "Das se ist hier nicht reflexiv: Ana bekommt die Sache, nicht der Handelnde selbst. Dieses se steht für le, weil le und lo beide mit l beginnen und nicht nebeneinander stehen können."
+       }
+      },
+      {
+       "text": {
+        "en": "usted form: se is the pronoun for usted",
+        "hu": "usted alak: a se az usted névmása",
+        "de": "usted-Form: se ist das Pronomen für usted"
+       },
+       "wrong": {
+        "en": "The se here does not mark usted. Dáselo is a tú form (da), and se stands in for le before lo: dáselo instead of da + le + lo.",
+        "hu": "A se itt nem az usted jele. A dáselo tú alak (da), a se pedig a le helyett áll a lo előtt: dáselo a da + le + lo helyett.",
+        "de": "Das se markiert hier nicht usted. Dáselo ist eine tú-Form (da), und se steht vor lo für le: dáselo statt da + le + lo."
+       }
+      },
+      {
+       "text": {
+        "en": "le + lo = se lo: se replaces two pronouns that start with l",
+        "hu": "le + lo = se lo: a se két l-lel kezdődő névmást helyettesít",
+        "de": "le + lo = se lo: se ersetzt zwei Pronomen, die mit l beginnen"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-5",
+     "sentence": "Siéntese aquí, señora.",
+     "target": "Siéntese",
+     "tr": {
+      "en": "Sit down here, ma'am.",
+      "hu": "Üljön le itt, asszonyom.",
+      "de": "Setzen Sie sich hierher, Señora."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "usted form: reflexive se, attached to the end of the verb",
+        "hu": "usted alak: visszaható se, az ige végéhez tapadva",
+        "de": "usted-Form: reflexives se, am Ende des Verbs angehängt"
+       }
+      },
+      {
+       "text": {
+        "en": "tú form: reflexive te, attached to the end of the verb",
+        "hu": "tú alak: visszaható te, az ige végéhez tapadva",
+        "de": "tú-Form: reflexives te, am Ende des Verbs angehängt"
+       },
+       "wrong": {
+        "en": "Te is the pronoun for tú. A señora is addressed as usted, so se is used and the verb form is different too: siéntese, not siéntate.",
+        "hu": "A te a tú névmása. A señorát usted-del szólítjuk meg, ezért se áll, és az igealak is más: siéntese, nem siéntate.",
+        "de": "Te ist das Pronomen für tú. Eine señora wird gesiezt, deshalb steht se, und auch die Verbform ist eine andere: siéntese, nicht siéntate."
+       }
+      },
+      {
+       "text": {
+        "en": "ustedes form: the -n stays on the verb, se comes after it",
+        "hu": "ustedes alak: az -n az igén marad, a se utána következik",
+        "de": "ustedes-Form: das -n bleibt am Verb, se kommt danach"
+       },
+       "wrong": {
+        "en": "The ustedes form means a plural (siéntense). A señora is one person, so siéntese is the singular usted form.",
+        "hu": "Az ustedes alak többes számot jelent (siéntense). A señora egy személy, ezért a siéntese az egyes számú usted alak.",
+        "de": "Die ustedes-Form bedeutet Plural (siéntense). Eine señora ist eine einzelne Person, deshalb ist siéntese die usted-Form im Singular."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-6",
+     "sentence": "No te vayas todavía.",
+     "target": "No te vayas",
+     "tr": {
+      "en": "Don't leave yet.",
+      "hu": "Még ne menj el.",
+      "de": "Geh noch nicht weg."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "affirmative command: the pronoun attaches to the end of the verb",
+        "hu": "állító felszólítás: a névmás az ige végéhez tapad",
+        "de": "bejahter Imperativ: das Pronomen hängt am Ende des Verbs"
+       },
+       "wrong": {
+        "en": "The affirmative form is vete (ve + te), one word. No makes the command negative, so the pronoun goes before the verb as a separate word and a subjunctive form is needed: no te vayas.",
+        "hu": "Az állító alak a vete (ve + te), egy szó. A no tagadóvá teszi a felszólítást, ezért a névmás külön szóként az ige elé kerül, és kötőmód alak kell: no te vayas.",
+        "de": "Die bejahte Form ist vete (ve + te), ein Wort. No macht den Befehl verneint, deshalb steht das Pronomen als eigenes Wort vor dem Verb, und eine Form des Subjuntivo ist nötig: no te vayas."
+       }
+      },
+      {
+       "text": {
+        "en": "negative command: no + pronoun + subjunctive form",
+        "hu": "tagadó felszólítás: no + névmás + kötőmód alak",
+        "de": "verneinter Imperativ: no + Pronomen + Form des Subjuntivo"
+       }
+      },
+      {
+       "text": {
+        "en": "indicative: te vas is a present tense form",
+        "hu": "kijelentő mód: a te vas jelen idejű alak",
+        "de": "Indikativ: te vas ist eine Präsensform"
+       },
+       "wrong": {
+        "en": "Vayas is a subjunctive form, so no te vayas is a prohibition, not a statement. The statement would be no te vas: you are not leaving.",
+        "hu": "A vayas kötőmód alak, ezért a no te vayas tiltás, nem kijelentés. A kijelentés a no te vas lenne: nem mész el.",
+        "de": "Vayas ist eine Form des Subjuntivo, deshalb ist no te vayas ein Verbot, keine Aussage. Die Aussage wäre no te vas: Du gehst nicht weg."
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "Tell it to me, Luis",
+      "hu": "Mondd el nekem, Luis",
+      "de": "Sag es mir, Luis"
+     },
+     "accept": [
+      [
+       "dímelo",
+       "Luis"
+      ],
+      [
+       "Luis",
+       "dímelo"
+      ]
+     ],
+     "extra": [
+      "dime",
+      "díselo",
+      "digas"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Don't tell it to me, Luis",
+      "hu": "Ne mondd el nekem, Luis",
+      "de": "Sag es mir nicht, Luis"
+     },
+     "accept": [
+      [
+       "no",
+       "me",
+       "lo",
+       "digas",
+       "Luis"
+      ],
+      [
+       "Luis",
+       "no",
+       "me",
+       "lo",
+       "digas"
+      ]
+     ],
+     "extra": [
+      "dímelo",
+      "dices",
+      "te"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "Sit down here, Laura",
+      "hu": "Ülj le ide, Laura",
+      "de": "Setz dich hierhin, Laura"
+     },
+     "accept": [
+      [
+       "siéntate",
+       "aquí",
+       "Laura"
+      ],
+      [
+       "Laura",
+       "siéntate",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "sientas",
+      "sienta",
+      "te"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "Don't sit here, Laura",
+      "hu": "Ne ülj ide, Laura",
+      "de": "Setz dich nicht hierhin, Laura"
+     },
+     "accept": [
+      [
+       "no",
+       "te",
+       "sientes",
+       "aquí",
+       "Laura"
+      ],
+      [
+       "Laura",
+       "no",
+       "te",
+       "sientes",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "siéntate",
+      "sientas",
+      "sienta"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "Do it now, Pedro",
+      "hu": "Csináld meg most, Pedro",
+      "de": "Mach es jetzt, Pedro"
+     },
+     "accept": [
+      [
+       "hazlo",
+       "ahora",
+       "Pedro"
+      ],
+      [
+       "Pedro",
+       "hazlo",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "hazlo",
+       "Pedro"
+      ]
+     ],
+     "extra": [
+      "haz",
+      "lo",
+      "haga"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Don't go, Marta",
+      "hu": "Ne menj el, Marta",
+      "de": "Geh nicht weg, Marta"
+     },
+     "accept": [
+      [
+       "no",
+       "te",
+       "vayas",
+       "Marta"
+      ],
+      [
+       "Marta",
+       "no",
+       "te",
+       "vayas"
+      ]
+     ],
+     "extra": [
+      "vete",
+      "vas"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "Help me, Luis",
+      "hu": "Segíts nekem, Luis",
+      "de": "Hilf mir, Luis"
+     },
+     "accept": [
+      [
+       "ayúdame",
+       "Luis"
+      ],
+      [
+       "Luis",
+       "ayúdame"
+      ]
+     ],
+     "extra": [
+      "ayudas",
+      "ayúdate"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "Give it to him, Pedro",
+      "hu": "Add oda neki, Pedro",
+      "de": "Gib es ihm, Pedro"
+     },
+     "accept": [
+      [
+       "dáselo",
+       "Pedro"
+      ],
+      [
+       "Pedro",
+       "dáselo"
+      ]
+     ],
+     "extra": [
+      "dálelo",
+      "dale",
+      "dámelo"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "Don't give it to me, Ana",
+      "hu": "Ne add nekem, Ana",
+      "de": "Gib es mir nicht, Ana"
+     },
+     "accept": [
+      [
+       "no",
+       "me",
+       "lo",
+       "des",
+       "Ana"
+      ],
+      [
+       "Ana",
+       "no",
+       "me",
+       "lo",
+       "des"
+      ]
+     ],
+     "extra": [
+      "dámelo",
+      "dame",
+      "dices"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Pass it to me, Laura",
+      "hu": "Add ide nekem, Laura",
+      "de": "Reich es mir, Laura"
+     },
+     "accept": [
+      [
+       "pásamelo",
+       "Laura"
+      ],
+      [
+       "Laura",
+       "pásamelo"
+      ]
+     ],
+     "extra": [
+      "pásalo",
+      "pase",
+      "pásame"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Tell it to me, Laura.",
+      "hu": "Mondd el nekem, Laura.",
+      "de": "Sag es mir, Laura."
+     },
+     "model": "*Dímelo*, Laura.",
+     "accept": [
+      "Dímelo, Laura.",
+      "dímelo Laura",
+      "decímelo Laura",
+      "Laura dímelo",
+      "Laura decímelo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Do it: the pronouns stick to the end. {:ar} decímelo.",
+      "hu": "Csináld: a névmások a végére tapadnak. {:ar} decímelo.",
+      "de": "Tu es: die Pronomen hängen sich hinten an. {:ar} decímelo."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't tell it to me, Laura.",
+      "hu": "Ne mondd el nekem, Laura.",
+      "de": "Sag es mir nicht, Laura."
+     },
+     "model": "No *me lo digas*, Laura.",
+     "accept": [
+      "No me lo digas, Laura.",
+      "no me lo digas Laura",
+      "Laura no me lo digas"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "After no, the pronouns go before the verb.",
+      "hu": "A no után a névmások az ige elé kerülnek.",
+      "de": "Nach no stehen die Pronomen vor dem Verb."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Sit down here, Laura.",
+      "hu": "Ülj le ide, Laura.",
+      "de": "Setz dich hierhin, Laura."
+     },
+     "model": "*Siéntate* aquí, Laura.",
+     "accept": [
+      "Siéntate aquí, Laura.",
+      "siéntate aquí Laura",
+      "siéntate acá Laura",
+      "sentate aquí Laura",
+      "sentate acá Laura",
+      "Laura siéntate aquí",
+      "Laura siéntate acá",
+      "Laura sentate aquí",
+      "Laura sentate acá"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "te sticks to the end. {:ar} sentate.",
+      "hu": "A te a végére tapad. {:ar} sentate.",
+      "de": "te hängt sich hinten an. {:ar} sentate."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't sit here, Laura.",
+      "hu": "Ne ülj ide, Laura.",
+      "de": "Setz dich nicht hierhin, Laura."
+     },
+     "model": "No *te sientes* aquí, Laura.",
+     "accept": [
+      "No te sientes aquí, Laura.",
+      "no te sientes aquí Laura",
+      "no te sientes acá Laura",
+      "Laura no te sientes aquí",
+      "Laura no te sientes acá"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "te goes before the verb after no.",
+      "hu": "A no után a te az ige elé kerül.",
+      "de": "Nach no steht te vor dem Verb."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Help me, Luis.",
+      "hu": "Segíts nekem, Luis.",
+      "de": "Hilf mir, Luis."
+     },
+     "model": "*Ayúdame*, Luis.",
+     "accept": [
+      "Ayúdame, Luis.",
+      "ayúdame Luis",
+      "Luis ayúdame"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Do it: me sticks to the end. {:ar} ayudame.",
+      "hu": "Csináld: a me a végére tapad. {:ar} ayudame.",
+      "de": "Tu es: me hängt sich hinten an. {:ar} ayudame."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't help me, Luis.",
+      "hu": "Ne segíts nekem, Luis.",
+      "de": "Hilf mir nicht, Luis."
+     },
+     "model": "No *me ayudes*, Luis.",
+     "accept": [
+      "No me ayudes, Luis.",
+      "no me ayudes Luis",
+      "Luis no me ayudes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "After no, me goes before the verb.",
+      "hu": "A no után a me az ige elé kerül.",
+      "de": "Nach no steht me vor dem Verb."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Do it now, Pedro.",
+      "hu": "Csináld meg most, Pedro.",
+      "de": "Mach es jetzt, Pedro."
+     },
+     "model": "*Hazlo* ahora, Pedro.",
+     "accept": [
+      "Hazlo ahora, Pedro.",
+      "hazlo ahora Pedro",
+      "hacelo ahora Pedro",
+      "ahora hazlo Pedro",
+      "ahora hacelo Pedro",
+      "Pedro hazlo ahora",
+      "Pedro hacelo ahora"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Do it: lo sticks to haz. {:ar} hacelo.",
+      "hu": "Csináld: a lo a haz-hoz tapad. {:ar} hacelo.",
+      "de": "Tu es: lo hängt sich an haz. {:ar} hacelo."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't do it now, Pedro.",
+      "hu": "Ne csináld meg most, Pedro.",
+      "de": "Mach es jetzt nicht, Pedro."
+     },
+     "model": "No *lo hagas* ahora, Pedro.",
+     "accept": [
+      "No lo hagas ahora, Pedro.",
+      "no lo hagas ahora Pedro",
+      "no la hagas ahora Pedro",
+      "Pedro no lo hagas ahora",
+      "Pedro no la hagas ahora",
+      "ahora no lo hagas Pedro",
+      "ahora no la hagas Pedro"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "haz becomes hagas, and lo goes before.",
+      "hu": "A haz hagas lesz, és a lo elé kerül.",
+      "de": "haz wird zu hagas, und lo steht davor."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Give it to her, Pedro.",
+      "hu": "Add oda neki, Pedro.",
+      "de": "Gib es ihr, Pedro."
+     },
+     "model": "*Dáselo*, Pedro.",
+     "accept": [
+      "Dáselo, Pedro.",
+      "dáselo Pedro",
+      "dáselo a ella Pedro",
+      "dásela Pedro",
+      "dásela a ella Pedro",
+      "Pedro dáselo",
+      "Pedro dáselo a ella",
+      "Pedro dásela",
+      "Pedro dásela a ella"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "le becomes se before lo.",
+      "hu": "A le se-vé változik a lo előtt.",
+      "de": "le wird vor lo zu se."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Pass it to me, Ana.",
+      "hu": "Add ide nekem, Ana.",
+      "de": "Reich es mir, Ana."
+     },
+     "model": "*Pásamelo*, Ana.",
+     "accept": [
+      "Pásamelo, Ana.",
+      "pásamelo Ana",
+      "pásamela Ana",
+      "Ana pásamelo",
+      "Ana pásamela"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Me first, then lo. {:ar} pasámelo.",
+      "hu": "Előbb a me, aztán a lo. {:ar} pasámelo.",
+      "de": "Zuerst me, dann lo. {:ar} pasámelo."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't leave, Marta.",
+      "hu": "Ne menj el, Marta.",
+      "de": "Geh nicht weg, Marta."
+     },
+     "model": "No *te vayas*, Marta.",
+     "accept": [
+      "No te vayas, Marta.",
+      "no te vayas Marta",
+      "Marta no te vayas"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "te goes before vayas after no.",
+      "hu": "A no után a te a vayas elé kerül.",
+      "de": "Nach no steht te vor vayas."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Wake up, Laura.",
+      "hu": "Ébredj fel, Laura.",
+      "de": "Wach auf, Laura."
+     },
+     "model": "*Despiértate*, Laura.",
+     "accept": [
+      "Despiértate, Laura.",
+      "despiértate Laura",
+      "despertate Laura",
+      "Laura despiértate",
+      "Laura despertate"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "te sticks to the end. {:ar} despertate.",
+      "hu": "A te a végére tapad. {:ar} despertate.",
+      "de": "te hängt sich hinten an. {:ar} despertate."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Don't get up, Luis.",
+      "hu": "Ne kelj fel, Luis.",
+      "de": "Steh nicht auf, Luis."
+     },
+     "model": "No *te levantes*, Luis.",
+     "accept": [
+      "No te levantes, Luis.",
+      "no te levantes Luis",
+      "Luis no te levantes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "te goes before the verb after no.",
+      "hu": "A no után a te az ige elé kerül.",
+      "de": "Nach no steht te vor dem Verb."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Dime* la verdad, Luis.",
+     "model": {
+      "en": "Tell me the truth, Luis.",
+      "hu": "Mondd meg nekem az igazat, Luis.",
+      "de": "Sag mir die Wahrheit, Luis."
+     },
+     "accept": {
+      "en": [
+       "Tell me the truth, Luis.",
+       "Luis tell me the truth",
+       "tell me the truth Luis"
+      ],
+      "hu": [
+       "Mondd meg nekem az igazat, Luis",
+       "Luis, mondd meg nekem az igazat",
+       "mondd nekem az igazat, Luis"
+      ],
+      "de": [
+       "Sag mir die Wahrheit, Luis",
+       "Luis, sag mir die Wahrheit",
+       "sag mir die Wahrheit"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Do it: me sticks to the end.",
+      "hu": "Csináld: a me a végére tapad.",
+      "de": "Tu es: me hängt sich hinten an."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "No *me lo digas* ahora.",
+     "model": {
+      "en": "Don't tell it to me now.",
+      "hu": "Ne mondd el nekem most.",
+      "de": "Sag es mir jetzt nicht."
+     },
+     "accept": {
+      "en": [
+       "Don't tell it to me now.",
+       "now do not tell it to me",
+       "now do not tell me it",
+       "now do not tell me that",
+       "do not tell it to me now",
+       "do not tell me it now",
+       "do not tell me that now"
+      ],
+      "hu": [
+       "Ne mondd el nekem most",
+       "most ne mondd el nekem",
+       "ne mondd nekem most"
+      ],
+      "de": [
+       "Sag es mir jetzt nicht",
+       "jetzt sag es mir nicht",
+       "sag es mir nicht jetzt"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "After no, the pronouns go before the verb.",
+      "hu": "A no után a névmások az ige elé kerülnek.",
+      "de": "Nach no stehen die Pronomen vor dem Verb."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "*Siéntese* aquí, señora.",
+     "model": {
+      "en": "Sit here, ma'am.",
+      "hu": "Üljön ide, asszonyom.",
+      "de": "Setzen Sie sich hierhin, gnädige Frau."
+     },
+     "accept": {
+      "en": [
+       "Sit here, ma'am.",
+       "ma'am sit here",
+       "ma'am sit down here",
+       "sit here ma'am",
+       "sit down here ma'am",
+       "madam sit here",
+       "madam sit down here",
+       "sit here madam",
+       "sit down here madam"
+      ],
+      "hu": [
+       "Üljön ide, asszonyom",
+       "asszonyom, üljön ide",
+       "foglaljon helyet itt, asszonyom"
+      ],
+      "de": [
+       "Setzen Sie sich hierhin, gnädige Frau",
+       "gnädige Frau, setzen Sie sich hierhin",
+       "nehmen Sie hier Platz, gnädige Frau"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "usted: se sticks to the end.",
+      "hu": "Az usted: a se a végére tapad.",
+      "de": "usted: se hängt sich hinten an."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "No *te vayas*, por favor.",
+     "model": {
+      "en": "Don't leave, please.",
+      "hu": "Ne menj el, kérlek.",
+      "de": "Geh bitte nicht weg."
+     },
+     "accept": {
+      "en": [
+       "Don't leave, please.",
+       "please do not leave",
+       "please do not go",
+       "do not leave please",
+       "do not go please"
+      ],
+      "hu": [
+       "Ne menj el, kérlek",
+       "kérlek, ne menj el",
+       "ne menj el kérlek"
+      ],
+      "de": [
+       "Geh bitte nicht weg",
+       "bitte geh nicht weg",
+       "geh nicht weg, bitte"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "te goes before vayas after no.",
+      "hu": "A no után a te a vayas elé kerül.",
+      "de": "Nach no steht te vor vayas."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "*Dáselo* a tu mamá.",
+     "model": {
+      "en": "Give it to your mom.",
+      "hu": "Add oda az anyukádnak.",
+      "de": "Gib es deiner Mama."
+     },
+     "accept": {
+      "en": [
+       "Give it to your mom.",
+       "give it to your mom",
+       "give it to your mother",
+       "give it to your mum"
+      ],
+      "hu": [
+       "Add oda az anyukádnak",
+       "add oda anyádnak",
+       "add át az anyukádnak"
+      ],
+      "de": [
+       "Gib es deiner Mama",
+       "gib es deiner Mutter",
+       "gib deiner Mama das"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "le becomes se before lo.",
+      "hu": "A le se-vé változik a lo előtt.",
+      "de": "le wird vor lo zu se."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Dímelo.",
+     "tr": {
+      "en": "Tell it to me.",
+      "hu": "Mondd el nekem.",
+      "de": "Sag es mir."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *me lo digas*.",
+     "accept": [
+      "No me lo digas.",
+      "no me lo digas"
+     ],
+     "why": {
+      "en": "dímelo → no me lo digas (the pronouns go before)",
+      "hu": "dímelo → no me lo digas (a névmások elé kerülnek)",
+      "de": "dímelo → no me lo digas (die Pronomen stehen davor)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Siéntate aquí.",
+     "tr": {
+      "en": "Sit down here.",
+      "hu": "Ülj le ide.",
+      "de": "Setz dich hierhin."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *te sientes* aquí.",
+     "accept": [
+      "No te sientes aquí.",
+      "no te sientes aquí",
+      "no te sientes acá"
+     ],
+     "why": {
+      "en": "siéntate → no te sientes (-ar flips to -es)",
+      "hu": "siéntate → no te sientes (az -ar -es-re cserélődik)",
+      "de": "siéntate → no te sientes (-ar wechselt zu -es)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Ayúdame con la maleta.",
+     "tr": {
+      "en": "Help me with the suitcase.",
+      "hu": "Segíts nekem a bőrönddel.",
+      "de": "Hilf mir mit dem Koffer."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *me ayudes* con la maleta.",
+     "accept": [
+      "No me ayudes con la maleta.",
+      "no me ayudes con la maleta"
+     ],
+     "why": {
+      "en": "ayúdame → no me ayudes (the accent goes away)",
+      "hu": "ayúdame → no me ayudes (az ékezet eltűnik)",
+      "de": "ayúdame → no me ayudes (der Akzent fällt weg)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Hazlo ahora.",
+     "tr": {
+      "en": "Do it now.",
+      "hu": "Csináld meg most.",
+      "de": "Mach es jetzt."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *lo hagas* ahora.",
+     "accept": [
+      "No lo hagas ahora.",
+      "no lo hagas ahora",
+      "no la hagas ahora",
+      "ahora no lo hagas",
+      "ahora no la hagas"
+     ],
+     "why": {
+      "en": "hazlo → no lo hagas (haz becomes hagas)",
+      "hu": "hazlo → no lo hagas (a haz hagas lesz)",
+      "de": "hazlo → no lo hagas (haz wird zu hagas)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Dáselo a tu mamá.",
+     "tr": {
+      "en": "Give it to your mom.",
+      "hu": "Add oda anyukádnak.",
+      "de": "Gib es deiner Mama."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *se lo des* a tu mamá.",
+     "accept": [
+      "No se lo des a tu mamá.",
+      "no se lo des a tu mamá",
+      "no se lo des a tu madre"
+     ],
+     "why": {
+      "en": "dáselo → no se lo des (the accent goes away)",
+      "hu": "dáselo → no se lo des (az ékezet eltűnik)",
+      "de": "dáselo → no se lo des (der Akzent fällt weg)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Pásamelo, por favor.",
+     "tr": {
+      "en": "Pass it to me, please.",
+      "hu": "Add át nekem, kérlek.",
+      "de": "Gib es mir bitte."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *me lo pases*, por favor.",
+     "accept": [
+      "No me lo pases, por favor.",
+      "no me lo pases por favor",
+      "por favor no me lo pases"
+     ],
+     "why": {
+      "en": "pásamelo → no me lo pases (the pair goes before)",
+      "hu": "pásamelo → no me lo pases (a pár elé kerül)",
+      "de": "pásamelo → no me lo pases (das Paar steht davor)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Levántate temprano.",
+     "tr": {
+      "en": "Get up early.",
+      "hu": "Kelj fel korán.",
+      "de": "Steh früh auf."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *te levantes* temprano.",
+     "accept": [
+      "No te levantes temprano.",
+      "no te levantes temprano"
+     ],
+     "why": {
+      "en": "levántate → no te levantes (the accent goes away)",
+      "hu": "levántate → no te levantes (az ékezet eltűnik)",
+      "de": "levántate → no te levantes (der Akzent fällt weg)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Cómpramelo hoy.",
+     "tr": {
+      "en": "Buy it for me today.",
+      "hu": "Vedd meg nekem ma.",
+      "de": "Kauf es mir heute."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *me lo compres* hoy.",
+     "accept": [
+      "No me lo compres hoy.",
+      "no me lo compres hoy",
+      "hoy no me lo compres"
+     ],
+     "why": {
+      "en": "cómpramelo → no me lo compres (the pair goes before)",
+      "hu": "cómpramelo → no me lo compres (a pár elé kerül)",
+      "de": "cómpramelo → no me lo compres (das Paar steht davor)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Vete ahora.",
+     "tr": {
+      "en": "Leave now.",
+      "hu": "Menj el most.",
+      "de": "Geh jetzt weg."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *te vayas* ahora.",
+     "accept": [
+      "No te vayas ahora.",
+      "no te vayas ahora"
+     ],
+     "why": {
+      "en": "vete → no te vayas (ir becomes vay-)",
+      "hu": "vete → no te vayas (az ir vay- lesz)",
+      "de": "vete → no te vayas (ir wird zu vay-)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Dime la verdad.",
+     "tr": {
+      "en": "Tell me the truth.",
+      "hu": "Mondd meg nekem az igazat.",
+      "de": "Sag mir die Wahrheit."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *me digas* la verdad.",
+     "accept": [
+      "No me digas la verdad.",
+      "no me digas la verdad"
+     ],
+     "why": {
+      "en": "dime → no me digas (decir becomes dig-)",
+      "hu": "dime → no me digas (a decir dig- lesz)",
+      "de": "dime → no me digas (decir wird zu dig-)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Cómpralo aquí.",
+     "tr": {
+      "en": "Buy it here.",
+      "hu": "Vedd meg itt.",
+      "de": "Kauf es hier."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *lo compres* aquí.",
+     "accept": [
+      "No lo compres aquí.",
+      "no lo compres aquí",
+      "no lo compres acá",
+      "no la compres aquí",
+      "no la compres acá"
+     ],
+     "why": {
+      "en": "cómpralo → no lo compres (lo goes before)",
+      "hu": "cómpralo → no lo compres (a lo elé kerül)",
+      "de": "cómpralo → no lo compres (lo steht davor)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Ponte el abrigo.",
+     "tr": {
+      "en": "Put on your coat.",
+      "hu": "Vedd fel a kabátodat.",
+      "de": "Zieh deinen Mantel an."
+     },
+     "to": {
+      "en": "the negative",
+      "hu": "a tagadó felszólítás",
+      "de": "den verneinten Imperativ"
+     },
+     "color": "e",
+     "model": "No *te pongas* el abrigo.",
+     "accept": [
+      "No te pongas el abrigo.",
+      "no te pongas el abrigo"
+     ],
+     "why": {
+      "en": "ponte → no te pongas (poner becomes pong-)",
+      "hu": "ponte → no te pongas (a poner pong- lesz)",
+      "de": "ponte → no te pongas (poner wird zu pong-)"
+     }
+    }
+   ]
+  }
+ ]
+}

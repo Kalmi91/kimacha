@@ -1,0 +1,4792 @@
+{
+ "format": 2,
+ "topic": "futuro-simple",
+ "title": {
+  "en": "The simple future",
+  "hu": "Az egyszerű jövő idő",
+  "de": "Das einfache Futur"
+ },
+ "sub": {
+  "en": "hablaré = I will speak",
+  "hu": "hablaré = beszélni fogok",
+  "de": "hablaré = ich werde sprechen"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "future",
+    "hu": "egyszerű jövő idő",
+    "de": "Futur I"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "present",
+    "hu": "jelen idő",
+    "de": "Präsens"
+   },
+   "color": "d"
+  }
+ ],
+ "ask": {
+  "en": "Which tense is the underlined verb?",
+  "hu": "Melyik igeidő az aláhúzott ige?",
+  "de": "Welche Zeit ist das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "Which tense do you use for this?",
+  "hu": "Melyik igeidőt használod ehhez?",
+  "de": "Welche Zeit nimmst du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "What it says",
+    "hu": "Mit mond",
+    "de": "Was sie aussagt"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "A promise",
+     "hu": "Ígéret",
+     "de": "Ein Versprechen"
+    },
+    {
+     "en": "A prediction or a far-off plan",
+     "hu": "Jóslat vagy távoli terv",
+     "de": "Eine Vorhersage oder ein ferner Plan"
+    },
+    {
+     "en": "A guess about now: {e estará} en casa = she must be home",
+     "hu": "Találgatás a jelenről: {e estará} en casa = valószínűleg otthon van",
+     "de": "Eine Vermutung über jetzt: {e estará} en casa = sie ist wohl zu Hause"
+    },
+    {
+     "en": "With si (if) + present, it goes in the other half: si estudias, {e aprobarás}",
+     "hu": "A si (ha) + jelen idő mellett a másik felében áll: si estudias, {e aprobarás}",
+     "de": "Mit si (wenn) + Präsens steht es in der anderen Hälfte: si estudias, {e aprobarás}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How to build it",
+    "hu": "Hogyan képezzük",
+    "de": "So bildest du sie"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Whole infinitive + {e -é, -ás, -á, -emos, -éis, -án}",
+     "hu": "Teljes főnévi igenév + {e -é, -ás, -á, -emos, -éis, -án}",
+     "de": "Ganzer Infinitiv + {e -é, -ás, -á, -emos, -éis, -án}"
+    },
+    {
+     "en": "Same endings for -ar, -er and -ir",
+     "hu": "Ugyanazok a végződések az -ar, -er és -ir igéknél",
+     "de": "Dieselben Endungen für -ar, -er und -ir"
+    },
+    {
+     "en": "Every form has an accent, except nosotros: hablar{e emos}",
+     "hu": "Minden alak ékezetes, kivéve a nosotros-t: hablar{e emos}",
+     "de": "Jede Form hat einen Akzent, außer nosotros: hablar{e emos}"
+    },
+    {
+     "en": "Some common verbs change their {s stem}, never the ending",
+     "hu": "Néhány gyakori ige {s töve} változik, a végződés soha",
+     "de": "Manche häufigen Verben ändern ihren {s Stamm}, nie die Endung"
+    },
+    {
+     "en": "hay becomes ha{s br}{e á}: one form for one thing or many",
+     "hu": "A hay ha{s br}{e á} lesz: egy alak egy vagy sok dologhoz",
+     "de": "hay wird zu ha{s br}{e á}: eine Form für eine oder viele Sachen"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Promises",
+    "hu": "Ígéretek",
+    "de": "Versprechen"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "te prometo que",
+     "gloss": {
+      "en": "I promise you that",
+      "hu": "ígérem neked, hogy",
+      "de": "ich verspreche dir, dass"
+     },
+     "example": "Te prometo que no {e diré} nada.",
+     "tr": {
+      "en": "I promise you I will not say anything.",
+      "hu": "Megígérem, hogy nem szólok semmit.",
+      "de": "Ich verspreche dir, dass ich nichts sagen werde."
+     }
+    },
+    {
+     "word": "te lo prometo",
+     "gloss": {
+      "en": "I promise",
+      "hu": "megígérem",
+      "de": "ich verspreche es"
+     },
+     "example": "Te lo prometo: {e tendré} más cuidado.",
+     "tr": {
+      "en": "I promise: I will be more careful.",
+      "hu": "Megígérem: jobban fogok vigyázni.",
+      "de": "Ich verspreche es: Ich werde besser aufpassen."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Later",
+    "hu": "Később",
+    "de": "Später"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "mañana",
+     "gloss": {
+      "en": "tomorrow",
+      "hu": "holnap",
+      "de": "morgen"
+     },
+     "example": "{e Hablaré} con ella mañana.",
+     "tr": {
+      "en": "I will talk to her tomorrow.",
+      "hu": "Holnap beszélek vele.",
+      "de": "Ich werde morgen mit ihr sprechen."
+     }
+    },
+    {
+     "word": "pronto",
+     "gloss": {
+      "en": "soon",
+      "hu": "hamarosan",
+      "de": "bald"
+     },
+     "example": "{e Viajarás} con tus amigos pronto.",
+     "tr": {
+      "en": "You will travel with your friends soon.",
+      "hu": "Hamarosan a barátaiddal fogsz utazni.",
+      "de": "Du wirst bald mit deinen Freunden reisen."
+     }
+    },
+    {
+     "word": "el sábado",
+     "gloss": {
+      "en": "on Saturday",
+      "hu": "szombaton",
+      "de": "am Samstag"
+     },
+     "example": "El sábado {e habrá} mucha gente.",
+     "tr": {
+      "en": "On Saturday there will be a lot of people.",
+      "hu": "Szombaton sok ember lesz.",
+      "de": "Am Samstag wird es viele Leute geben."
+     }
+    },
+    {
+     "word": "el año que viene",
+     "gloss": {
+      "en": "next year",
+      "hu": "jövőre",
+      "de": "nächstes Jahr"
+     },
+     "example": "El año que viene {e viviremos} en otra ciudad.",
+     "tr": {
+      "en": "Next year we will live in another city.",
+      "hu": "Jövőre egy másik városban fogunk lakni.",
+      "de": "Nächstes Jahr werden wir in einer anderen Stadt leben."
+     }
+    },
+    {
+     "word": "en el futuro",
+     "gloss": {
+      "en": "in the future",
+      "hu": "a jövőben",
+      "de": "in der Zukunft"
+     },
+     "example": "{e Trabajaré} menos en el futuro.",
+     "tr": {
+      "en": "I will work less in the future.",
+      "hu": "A jövőben kevesebbet fogok dolgozni.",
+      "de": "In Zukunft werde ich weniger arbeiten."
+     }
+    },
+    {
+     "word": "si…",
+     "gloss": {
+      "en": "if…",
+      "hu": "ha…",
+      "de": "wenn…"
+     },
+     "example": "Si terminas la tarea, {e saldremos} a cenar.",
+     "tr": {
+      "en": "If you finish the homework, we will go out for dinner.",
+      "hu": "Ha befejezed a házi feladatot, elmegyünk vacsorázni.",
+      "de": "Wenn du die Hausaufgabe beendest, gehen wir zum Abendessen aus."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Guessing about now",
+    "hu": "Találgatás a jelenről",
+    "de": "Vermutungen über jetzt"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "¿dónde está…?",
+     "gloss": {
+      "en": "where is…?",
+      "hu": "hol van…?",
+      "de": "wo ist…?"
+     },
+     "example": "¿Dónde está Luis? {e Estará} en el trabajo.",
+     "tr": {
+      "en": "Where is Luis? He must be at work.",
+      "hu": "Hol van Luis? Biztosan a munkahelyén van.",
+      "de": "Wo ist Luis? Er ist wohl bei der Arbeit."
+     }
+    },
+    {
+     "word": "unos … años",
+     "gloss": {
+      "en": "about … years",
+      "hu": "körülbelül … éves",
+      "de": "etwa … Jahre"
+     },
+     "example": "{e Tendrá} unos treinta años.",
+     "tr": {
+      "en": "He must be about thirty.",
+      "hu": "Úgy harminc éves lehet.",
+      "de": "Er ist wohl um die dreißig."
+     }
+    },
+    {
+     "word": "¿qué hora es?",
+     "gloss": {
+      "en": "what time is it?",
+      "hu": "mennyi az idő?",
+      "de": "wie spät ist es?"
+     },
+     "example": "¿Qué hora es? {e Serán} las tres.",
+     "tr": {
+      "en": "What time is it? It must be three.",
+      "hu": "Mennyi az idő? Úgy három óra lehet.",
+      "de": "Wie spät ist es? Es ist wohl drei Uhr."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{e trabajaré}",
+    "gloss": {
+     "en": "prediction, promise",
+     "hu": "jóslat, ígéret",
+     "de": "Vorhersage, Versprechen"
+    },
+    "example": "Trabajaré mucho en el futuro.",
+    "tr": {
+     "en": "I will work a lot in the future.",
+     "hu": "A jövőben sokat fogok dolgozni.",
+     "de": "Ich werde in Zukunft viel arbeiten."
+    }
+   },
+   {
+    "word": "{d voy a trabajar}",
+    "gloss": {
+     "en": "decided plan",
+     "hu": "eldöntött terv",
+     "de": "beschlossener Plan"
+    },
+    "example": "Voy a trabajar mañana, ya es un plan.",
+    "tr": {
+     "en": "I am going to work tomorrow, it is already a plan.",
+     "hu": "Holnap dolgozni fogok, az már egy terv.",
+     "de": "Ich werde morgen arbeiten, das ist schon ein Plan."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e estará en casa}",
+    "gloss": {
+     "en": "a guess",
+     "hu": "találgatás",
+     "de": "eine Vermutung"
+    },
+    "example": "No contesta, estará en casa todavía.",
+    "tr": {
+     "en": "She is not answering, she must still be home.",
+     "hu": "Nem válaszol, valószínűleg még otthon van.",
+     "de": "Sie geht nicht ran, sie ist wohl noch zu Hause."
+    }
+   },
+   {
+    "word": "{d está en casa}",
+    "gloss": {
+     "en": "a fact",
+     "hu": "tény",
+     "de": "eine Tatsache"
+    },
+    "example": "Sé que está en casa ahora mismo.",
+    "tr": {
+     "en": "I know that she is home right now.",
+     "hu": "Tudom, hogy most otthon van.",
+     "de": "Ich weiß, dass sie gerade jetzt zu Hause ist."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "vosotros hablar{e éis} {:es}",
+   "latam": "ustedes hablar{e án} {:la}",
+   "meaning": {
+    "en": "you all will speak",
+    "hu": "ti beszélni fogtok / önök beszélni fognak",
+    "de": "ihr werdet sprechen"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak a barátok között használatos Spanyolországban. Latin-Amerikában minden csoport ustedes.",
+    "de": "vosotros gibt es nur unter Freunden in Spanien. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the ending.",
+    "hu": "Koppints egy igére. A {s narancssárga} az, ami az igében változik, a {e lila} a végződés.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "hablar",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t hablar}{e é}",
+       "meaning": {
+        "en": "I will speak",
+        "hu": "beszélni fogok",
+        "de": "ich werde sprechen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t hablar}{e ás}",
+       "meaning": {
+        "en": "you will speak",
+        "hu": "beszélni fogsz",
+        "de": "du wirst sprechen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t hablar}{e á}",
+       "meaning": {
+        "en": "she will speak",
+        "hu": "beszélni fog",
+        "de": "er/sie wird sprechen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t hablar}{e emos}",
+       "meaning": {
+        "en": "we will speak",
+        "hu": "beszélni fogunk",
+        "de": "wir werden sprechen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t hablar}{e éis}",
+       "meaning": {
+        "en": "you all will speak",
+        "hu": "ti beszélni fogtok / önök beszélni fognak",
+        "de": "ihr werdet sprechen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t hablar}{e án}",
+       "meaning": {
+        "en": "they will speak",
+        "hu": "beszélni fognak",
+        "de": "sie werden sprechen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "comer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t comer}{e é}",
+       "meaning": {
+        "en": "I will eat",
+        "hu": "enni fogok",
+        "de": "ich werde essen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t comer}{e ás}",
+       "meaning": {
+        "en": "you will eat",
+        "hu": "enni fogsz",
+        "de": "du wirst essen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t comer}{e á}",
+       "meaning": {
+        "en": "he will eat",
+        "hu": "enni fog",
+        "de": "er/sie wird essen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t comer}{e emos}",
+       "meaning": {
+        "en": "we will eat",
+        "hu": "enni fogunk",
+        "de": "wir werden essen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t comer}{e éis}",
+       "meaning": {
+        "en": "you all will eat",
+        "hu": "enni fogtok",
+        "de": "ihr werdet essen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t comer}{e án}",
+       "meaning": {
+        "en": "they will eat",
+        "hu": "enni fognak",
+        "de": "sie werden essen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "vivir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t vivir}{e é}",
+       "meaning": {
+        "en": "I will live",
+        "hu": "élni fogok",
+        "de": "ich werde leben"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t vivir}{e ás}",
+       "meaning": {
+        "en": "you will live",
+        "hu": "élni fogsz",
+        "de": "du wirst leben"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t vivir}{e á}",
+       "meaning": {
+        "en": "she will live",
+        "hu": "élni fog",
+        "de": "er/sie wird leben"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t vivir}{e emos}",
+       "meaning": {
+        "en": "we will live",
+        "hu": "élni fogunk",
+        "de": "wir werden leben"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t vivir}{e éis}",
+       "meaning": {
+        "en": "you all will live",
+        "hu": "élni fogtok",
+        "de": "ihr werdet leben"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t vivir}{e án}",
+       "meaning": {
+        "en": "they will live",
+        "hu": "élni fognak",
+        "de": "sie werden leben"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "tener",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t ten}{s dr}{e é}",
+       "meaning": {
+        "en": "I will have",
+        "hu": "(nekem) lesz",
+        "de": "ich werde haben"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t ten}{s dr}{e ás}",
+       "meaning": {
+        "en": "you will have",
+        "hu": "neked lesz",
+        "de": "du wirst haben"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t ten}{s dr}{e á}",
+       "meaning": {
+        "en": "she will have",
+        "hu": "neki lesz",
+        "de": "er/sie wird haben"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t ten}{s dr}{e emos}",
+       "meaning": {
+        "en": "we will have",
+        "hu": "nekünk lesz",
+        "de": "wir werden haben"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t ten}{s dr}{e éis}",
+       "meaning": {
+        "en": "you all will have",
+        "hu": "nektek lesz",
+        "de": "ihr werdet haben"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t ten}{s dr}{e án}",
+       "meaning": {
+        "en": "they will have",
+        "hu": "nekik lesz",
+        "de": "sie werden haben"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "poder",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t pod}{s r}{e é}",
+       "meaning": {
+        "en": "I will be able to",
+        "hu": "képes leszek rá",
+        "de": "ich werde können"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t pod}{s r}{e ás}",
+       "meaning": {
+        "en": "you will be able to",
+        "hu": "tudni fogsz",
+        "de": "du wirst können"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t pod}{s r}{e á}",
+       "meaning": {
+        "en": "he will be able to",
+        "hu": "képes lesz rá",
+        "de": "er/sie wird können"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t pod}{s r}{e emos}",
+       "meaning": {
+        "en": "we will be able to",
+        "hu": "képesek leszünk rá",
+        "de": "wir werden können"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t pod}{s r}{e éis}",
+       "meaning": {
+        "en": "you all will be able to",
+        "hu": "képesek lesztek rá",
+        "de": "ihr werdet können"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t pod}{s r}{e án}",
+       "meaning": {
+        "en": "they will be able to",
+        "hu": "képesek lesznek rá",
+        "de": "sie werden können"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "hacer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t ha}{s r}{e é}",
+       "meaning": {
+        "en": "I will do",
+        "hu": "csinálni fogok",
+        "de": "ich werde machen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t ha}{s r}{e ás}",
+       "meaning": {
+        "en": "you will do",
+        "hu": "csinálni fogsz",
+        "de": "du wirst machen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t ha}{s r}{e á}",
+       "meaning": {
+        "en": "she will do",
+        "hu": "csinálni fog",
+        "de": "er/sie wird machen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t ha}{s r}{e emos}",
+       "meaning": {
+        "en": "we will do",
+        "hu": "csinálni fogunk",
+        "de": "wir werden machen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t ha}{s r}{e éis}",
+       "meaning": {
+        "en": "you all will do",
+        "hu": "csinálni fogtok",
+        "de": "ihr werdet machen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t ha}{s r}{e án}",
+       "meaning": {
+        "en": "they will do",
+        "hu": "csinálni fognak",
+        "de": "sie werden machen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "salir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t sal}{s dr}{e é}",
+       "meaning": {
+        "en": "I will go out",
+        "hu": "kimenni fogok",
+        "de": "ich werde ausgehen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t sal}{s dr}{e ás}",
+       "meaning": {
+        "en": "you will go out",
+        "hu": "kimenni fogsz",
+        "de": "du wirst ausgehen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t sal}{s dr}{e á}",
+       "meaning": {
+        "en": "he will go out",
+        "hu": "kimenni fog",
+        "de": "er/sie wird ausgehen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t sal}{s dr}{e emos}",
+       "meaning": {
+        "en": "we will go out",
+        "hu": "kimenni fogunk",
+        "de": "wir werden ausgehen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t sal}{s dr}{e éis}",
+       "meaning": {
+        "en": "you all will go out",
+        "hu": "kimenni fogtok",
+        "de": "ihr werdet ausgehen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t sal}{s dr}{e án}",
+       "meaning": {
+        "en": "they will go out",
+        "hu": "kimenni fognak",
+        "de": "sie werden ausgehen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "decir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t d}{s ir}{e é}",
+       "meaning": {
+        "en": "I will say",
+        "hu": "mondani fogok",
+        "de": "ich werde sagen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t d}{s ir}{e ás}",
+       "meaning": {
+        "en": "you will say",
+        "hu": "mondani fogsz",
+        "de": "du wirst sagen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t d}{s ir}{e á}",
+       "meaning": {
+        "en": "she will say",
+        "hu": "mondani fog",
+        "de": "er/sie wird sagen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t d}{s ir}{e emos}",
+       "meaning": {
+        "en": "we will say",
+        "hu": "mondani fogunk",
+        "de": "wir werden sagen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t d}{s ir}{e éis}",
+       "meaning": {
+        "en": "you all will say",
+        "hu": "mondani fogtok",
+        "de": "ihr werdet sagen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t d}{s ir}{e án}",
+       "meaning": {
+        "en": "they will say",
+        "hu": "mondani fognak",
+        "de": "sie werden sagen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "saber",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t sab}{s r}{e é}",
+       "meaning": {
+        "en": "I will know",
+        "hu": "tudni fogok",
+        "de": "ich werde wissen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t sab}{s r}{e ás}",
+       "meaning": {
+        "en": "you will know",
+        "hu": "tudni fogsz",
+        "de": "du wirst wissen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t sab}{s r}{e á}",
+       "meaning": {
+        "en": "she will know",
+        "hu": "tudni fog",
+        "de": "er/sie wird wissen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t sab}{s r}{e emos}",
+       "meaning": {
+        "en": "we will know",
+        "hu": "tudni fogunk",
+        "de": "wir werden wissen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t sab}{s r}{e éis}",
+       "meaning": {
+        "en": "you all will know",
+        "hu": "tudni fogtok",
+        "de": "ihr werdet wissen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t sab}{s r}{e án}",
+       "meaning": {
+        "en": "they will know",
+        "hu": "tudni fognak",
+        "de": "sie werden wissen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "poner",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t pon}{s dr}{e é}",
+       "meaning": {
+        "en": "I will put",
+        "hu": "tenni fogok",
+        "de": "ich werde legen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t pon}{s dr}{e ás}",
+       "meaning": {
+        "en": "you will put",
+        "hu": "tenni fogsz",
+        "de": "du wirst legen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t pon}{s dr}{e á}",
+       "meaning": {
+        "en": "she will put",
+        "hu": "tenni fog",
+        "de": "er/sie wird legen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t pon}{s dr}{e emos}",
+       "meaning": {
+        "en": "we will put",
+        "hu": "tenni fogunk",
+        "de": "wir werden legen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t pon}{s dr}{e éis}",
+       "meaning": {
+        "en": "you all will put",
+        "hu": "tenni fogtok",
+        "de": "ihr werdet legen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t pon}{s dr}{e án}",
+       "meaning": {
+        "en": "they will put",
+        "hu": "tenni fognak",
+        "de": "sie werden legen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "venir",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t ven}{s dr}{e é}",
+       "meaning": {
+        "en": "I will come",
+        "hu": "jönni fogok",
+        "de": "ich werde kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t ven}{s dr}{e ás}",
+       "meaning": {
+        "en": "you will come",
+        "hu": "jönni fogsz",
+        "de": "du wirst kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t ven}{s dr}{e á}",
+       "meaning": {
+        "en": "she will come",
+        "hu": "jönni fog",
+        "de": "er/sie wird kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t ven}{s dr}{e emos}",
+       "meaning": {
+        "en": "we will come",
+        "hu": "jönni fogunk",
+        "de": "wir werden kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t ven}{s dr}{e éis}",
+       "meaning": {
+        "en": "you all will come",
+        "hu": "jönni fogtok",
+        "de": "ihr werdet kommen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t ven}{s dr}{e án}",
+       "meaning": {
+        "en": "they will come",
+        "hu": "jönni fognak",
+        "de": "sie werden kommen"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "querer",
+     "rows": [
+      {
+       "person": {
+        "en": "yo"
+       },
+       "form": "{t quer}{s r}{e é}",
+       "meaning": {
+        "en": "I will want",
+        "hu": "akarni fogok",
+        "de": "ich werde wollen"
+       }
+      },
+      {
+       "person": {
+        "en": "tú"
+       },
+       "form": "{t quer}{s r}{e ás}",
+       "meaning": {
+        "en": "you will want",
+        "hu": "akarni fogsz",
+        "de": "du wirst wollen"
+       }
+      },
+      {
+       "person": {
+        "en": "él/ella/usted"
+       },
+       "form": "{t quer}{s r}{e á}",
+       "meaning": {
+        "en": "she will want",
+        "hu": "akarni fog",
+        "de": "er/sie wird wollen"
+       }
+      },
+      {
+       "person": {
+        "en": "nosotros"
+       },
+       "form": "{t quer}{s r}{e emos}",
+       "meaning": {
+        "en": "we will want",
+        "hu": "akarni fogunk",
+        "de": "wir werden wollen"
+       }
+      },
+      {
+       "person": {
+        "en": "vosotros {:es}"
+       },
+       "form": "{t quer}{s r}{e éis}",
+       "meaning": {
+        "en": "you all will want",
+        "hu": "akarni fogtok",
+        "de": "ihr werdet wollen"
+       }
+      },
+      {
+       "person": {
+        "en": "ellos/ellas/ustedes"
+       },
+       "form": "{t quer}{s r}{e án}",
+       "meaning": {
+        "en": "they will want",
+        "hu": "akarni fognak",
+        "de": "sie werden wollen"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Regular",
+      "hu": "Szabályos",
+      "de": "Regelmäßig"
+     },
+     "verbs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": {
+      "en": "Stem changes",
+      "hu": "Változó tő",
+      "de": "Der Stamm ändert sich"
+     },
+     "verbs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will speak",
+      "hu": "beszélni fogok",
+      "de": "ich werde sprechen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaré"
+     ],
+     "form": "{t hablar}{e é}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will speak",
+      "hu": "beszélni fogsz",
+      "de": "du wirst sprechen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablarás"
+     ],
+     "form": "{t hablar}{e ás}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will speak",
+      "hu": "beszélni fog",
+      "de": "er/sie wird sprechen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablará"
+     ],
+     "form": "{t hablar}{e á}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will speak",
+      "hu": "beszélni fogunk",
+      "de": "wir werden sprechen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaremos"
+     ],
+     "form": "{t hablar}{e emos}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will speak",
+      "hu": "ti beszélni fogtok / önök beszélni fognak",
+      "de": "ihr werdet sprechen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablaréis"
+     ],
+     "form": "{t hablar}{e éis}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will speak",
+      "hu": "beszélni fognak",
+      "de": "sie werden sprechen"
+     },
+     "verb": "hablar",
+     "accept": [
+      "hablarán"
+     ],
+     "form": "{t hablar}{e án}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will eat",
+      "hu": "enni fogok",
+      "de": "ich werde essen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comeré"
+     ],
+     "form": "{t comer}{e é}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will eat",
+      "hu": "enni fogsz",
+      "de": "du wirst essen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comerás"
+     ],
+     "form": "{t comer}{e ás}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he will eat",
+      "hu": "enni fog",
+      "de": "er/sie wird essen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comerá"
+     ],
+     "form": "{t comer}{e á}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will eat",
+      "hu": "enni fogunk",
+      "de": "wir werden essen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comeremos"
+     ],
+     "form": "{t comer}{e emos}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will eat",
+      "hu": "enni fogtok",
+      "de": "ihr werdet essen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comeréis"
+     ],
+     "form": "{t comer}{e éis}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will eat",
+      "hu": "enni fognak",
+      "de": "sie werden essen"
+     },
+     "verb": "comer",
+     "accept": [
+      "comerán"
+     ],
+     "form": "{t comer}{e án}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will live",
+      "hu": "élni fogok",
+      "de": "ich werde leben"
+     },
+     "verb": "vivir",
+     "accept": [
+      "viviré"
+     ],
+     "form": "{t vivir}{e é}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will live",
+      "hu": "élni fogsz",
+      "de": "du wirst leben"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivirás"
+     ],
+     "form": "{t vivir}{e ás}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will live",
+      "hu": "élni fog",
+      "de": "er/sie wird leben"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivirá"
+     ],
+     "form": "{t vivir}{e á}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will live",
+      "hu": "élni fogunk",
+      "de": "wir werden leben"
+     },
+     "verb": "vivir",
+     "accept": [
+      "viviremos"
+     ],
+     "form": "{t vivir}{e emos}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will live",
+      "hu": "élni fogtok",
+      "de": "ihr werdet leben"
+     },
+     "verb": "vivir",
+     "accept": [
+      "viviréis"
+     ],
+     "form": "{t vivir}{e éis}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will live",
+      "hu": "élni fognak",
+      "de": "sie werden leben"
+     },
+     "verb": "vivir",
+     "accept": [
+      "vivirán"
+     ],
+     "form": "{t vivir}{e án}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will have",
+      "hu": "(nekem) lesz",
+      "de": "ich werde haben"
+     },
+     "verb": "tener",
+     "accept": [
+      "tendré"
+     ],
+     "form": "{t ten}{s dr}{e é}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will have",
+      "hu": "neked lesz",
+      "de": "du wirst haben"
+     },
+     "verb": "tener",
+     "accept": [
+      "tendrás"
+     ],
+     "form": "{t ten}{s dr}{e ás}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will have",
+      "hu": "neki lesz",
+      "de": "er/sie wird haben"
+     },
+     "verb": "tener",
+     "accept": [
+      "tendrá"
+     ],
+     "form": "{t ten}{s dr}{e á}"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will have",
+      "hu": "nekünk lesz",
+      "de": "wir werden haben"
+     },
+     "verb": "tener",
+     "accept": [
+      "tendremos"
+     ],
+     "form": "{t ten}{s dr}{e emos}"
+    },
+    {
+     "id": "table1-22",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will have",
+      "hu": "nektek lesz",
+      "de": "ihr werdet haben"
+     },
+     "verb": "tener",
+     "accept": [
+      "tendréis"
+     ],
+     "form": "{t ten}{s dr}{e éis}"
+    },
+    {
+     "id": "table1-23",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will have",
+      "hu": "nekik lesz",
+      "de": "sie werden haben"
+     },
+     "verb": "tener",
+     "accept": [
+      "tendrán"
+     ],
+     "form": "{t ten}{s dr}{e án}"
+    },
+    {
+     "id": "table1-24",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will be able to",
+      "hu": "képes leszek rá",
+      "de": "ich werde können"
+     },
+     "verb": "poder",
+     "accept": [
+      "podré"
+     ],
+     "form": "{t pod}{s r}{e é}"
+    },
+    {
+     "id": "table1-25",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will be able to",
+      "hu": "tudni fogsz",
+      "de": "du wirst können"
+     },
+     "verb": "poder",
+     "accept": [
+      "podrás"
+     ],
+     "form": "{t pod}{s r}{e ás}"
+    },
+    {
+     "id": "table1-26",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he will be able to",
+      "hu": "képes lesz rá",
+      "de": "er/sie wird können"
+     },
+     "verb": "poder",
+     "accept": [
+      "podrá"
+     ],
+     "form": "{t pod}{s r}{e á}"
+    },
+    {
+     "id": "table1-27",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will be able to",
+      "hu": "képesek leszünk rá",
+      "de": "wir werden können"
+     },
+     "verb": "poder",
+     "accept": [
+      "podremos"
+     ],
+     "form": "{t pod}{s r}{e emos}"
+    },
+    {
+     "id": "table1-28",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will be able to",
+      "hu": "képesek lesztek rá",
+      "de": "ihr werdet können"
+     },
+     "verb": "poder",
+     "accept": [
+      "podréis"
+     ],
+     "form": "{t pod}{s r}{e éis}"
+    },
+    {
+     "id": "table1-29",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will be able to",
+      "hu": "képesek lesznek rá",
+      "de": "sie werden können"
+     },
+     "verb": "poder",
+     "accept": [
+      "podrán"
+     ],
+     "form": "{t pod}{s r}{e án}"
+    },
+    {
+     "id": "table1-30",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will do",
+      "hu": "csinálni fogok",
+      "de": "ich werde machen"
+     },
+     "verb": "hacer",
+     "accept": [
+      "haré"
+     ],
+     "form": "{t ha}{s r}{e é}"
+    },
+    {
+     "id": "table1-31",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will do",
+      "hu": "csinálni fogsz",
+      "de": "du wirst machen"
+     },
+     "verb": "hacer",
+     "accept": [
+      "harás"
+     ],
+     "form": "{t ha}{s r}{e ás}"
+    },
+    {
+     "id": "table1-32",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will do",
+      "hu": "csinálni fog",
+      "de": "er/sie wird machen"
+     },
+     "verb": "hacer",
+     "accept": [
+      "hará"
+     ],
+     "form": "{t ha}{s r}{e á}"
+    },
+    {
+     "id": "table1-33",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will do",
+      "hu": "csinálni fogunk",
+      "de": "wir werden machen"
+     },
+     "verb": "hacer",
+     "accept": [
+      "haremos"
+     ],
+     "form": "{t ha}{s r}{e emos}"
+    },
+    {
+     "id": "table1-34",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will do",
+      "hu": "csinálni fogtok",
+      "de": "ihr werdet machen"
+     },
+     "verb": "hacer",
+     "accept": [
+      "haréis"
+     ],
+     "form": "{t ha}{s r}{e éis}"
+    },
+    {
+     "id": "table1-35",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will do",
+      "hu": "csinálni fognak",
+      "de": "sie werden machen"
+     },
+     "verb": "hacer",
+     "accept": [
+      "harán"
+     ],
+     "form": "{t ha}{s r}{e án}"
+    },
+    {
+     "id": "table1-36",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will go out",
+      "hu": "kimenni fogok",
+      "de": "ich werde ausgehen"
+     },
+     "verb": "salir",
+     "accept": [
+      "saldré"
+     ],
+     "form": "{t sal}{s dr}{e é}"
+    },
+    {
+     "id": "table1-37",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will go out",
+      "hu": "kimenni fogsz",
+      "de": "du wirst ausgehen"
+     },
+     "verb": "salir",
+     "accept": [
+      "saldrás"
+     ],
+     "form": "{t sal}{s dr}{e ás}"
+    },
+    {
+     "id": "table1-38",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "he will go out",
+      "hu": "kimenni fog",
+      "de": "er/sie wird ausgehen"
+     },
+     "verb": "salir",
+     "accept": [
+      "saldrá"
+     ],
+     "form": "{t sal}{s dr}{e á}"
+    },
+    {
+     "id": "table1-39",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will go out",
+      "hu": "kimenni fogunk",
+      "de": "wir werden ausgehen"
+     },
+     "verb": "salir",
+     "accept": [
+      "saldremos"
+     ],
+     "form": "{t sal}{s dr}{e emos}"
+    },
+    {
+     "id": "table1-40",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will go out",
+      "hu": "kimenni fogtok",
+      "de": "ihr werdet ausgehen"
+     },
+     "verb": "salir",
+     "accept": [
+      "saldréis"
+     ],
+     "form": "{t sal}{s dr}{e éis}"
+    },
+    {
+     "id": "table1-41",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will go out",
+      "hu": "kimenni fognak",
+      "de": "sie werden ausgehen"
+     },
+     "verb": "salir",
+     "accept": [
+      "saldrán"
+     ],
+     "form": "{t sal}{s dr}{e án}"
+    },
+    {
+     "id": "table1-42",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will say",
+      "hu": "mondani fogok",
+      "de": "ich werde sagen"
+     },
+     "verb": "decir",
+     "accept": [
+      "diré"
+     ],
+     "form": "{t d}{s ir}{e é}"
+    },
+    {
+     "id": "table1-43",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will say",
+      "hu": "mondani fogsz",
+      "de": "du wirst sagen"
+     },
+     "verb": "decir",
+     "accept": [
+      "dirás"
+     ],
+     "form": "{t d}{s ir}{e ás}"
+    },
+    {
+     "id": "table1-44",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will say",
+      "hu": "mondani fog",
+      "de": "er/sie wird sagen"
+     },
+     "verb": "decir",
+     "accept": [
+      "dirá"
+     ],
+     "form": "{t d}{s ir}{e á}"
+    },
+    {
+     "id": "table1-45",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will say",
+      "hu": "mondani fogunk",
+      "de": "wir werden sagen"
+     },
+     "verb": "decir",
+     "accept": [
+      "diremos"
+     ],
+     "form": "{t d}{s ir}{e emos}"
+    },
+    {
+     "id": "table1-46",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will say",
+      "hu": "mondani fogtok",
+      "de": "ihr werdet sagen"
+     },
+     "verb": "decir",
+     "accept": [
+      "diréis"
+     ],
+     "form": "{t d}{s ir}{e éis}"
+    },
+    {
+     "id": "table1-47",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will say",
+      "hu": "mondani fognak",
+      "de": "sie werden sagen"
+     },
+     "verb": "decir",
+     "accept": [
+      "dirán"
+     ],
+     "form": "{t d}{s ir}{e án}"
+    },
+    {
+     "id": "table1-48",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will know",
+      "hu": "tudni fogok",
+      "de": "ich werde wissen"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabré"
+     ],
+     "form": "{t sab}{s r}{e é}"
+    },
+    {
+     "id": "table1-49",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will know",
+      "hu": "tudni fogsz",
+      "de": "du wirst wissen"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabrás"
+     ],
+     "form": "{t sab}{s r}{e ás}"
+    },
+    {
+     "id": "table1-50",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will know",
+      "hu": "tudni fog",
+      "de": "er/sie wird wissen"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabrá"
+     ],
+     "form": "{t sab}{s r}{e á}"
+    },
+    {
+     "id": "table1-51",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will know",
+      "hu": "tudni fogunk",
+      "de": "wir werden wissen"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabremos"
+     ],
+     "form": "{t sab}{s r}{e emos}"
+    },
+    {
+     "id": "table1-52",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will know",
+      "hu": "tudni fogtok",
+      "de": "ihr werdet wissen"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabréis"
+     ],
+     "form": "{t sab}{s r}{e éis}"
+    },
+    {
+     "id": "table1-53",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will know",
+      "hu": "tudni fognak",
+      "de": "sie werden wissen"
+     },
+     "verb": "saber",
+     "accept": [
+      "sabrán"
+     ],
+     "form": "{t sab}{s r}{e án}"
+    },
+    {
+     "id": "table1-54",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will put",
+      "hu": "tenni fogok",
+      "de": "ich werde legen"
+     },
+     "verb": "poner",
+     "accept": [
+      "pondré"
+     ],
+     "form": "{t pon}{s dr}{e é}"
+    },
+    {
+     "id": "table1-55",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will put",
+      "hu": "tenni fogsz",
+      "de": "du wirst legen"
+     },
+     "verb": "poner",
+     "accept": [
+      "pondrás"
+     ],
+     "form": "{t pon}{s dr}{e ás}"
+    },
+    {
+     "id": "table1-56",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will put",
+      "hu": "tenni fog",
+      "de": "er/sie wird legen"
+     },
+     "verb": "poner",
+     "accept": [
+      "pondrá"
+     ],
+     "form": "{t pon}{s dr}{e á}"
+    },
+    {
+     "id": "table1-57",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will put",
+      "hu": "tenni fogunk",
+      "de": "wir werden legen"
+     },
+     "verb": "poner",
+     "accept": [
+      "pondremos"
+     ],
+     "form": "{t pon}{s dr}{e emos}"
+    },
+    {
+     "id": "table1-58",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will put",
+      "hu": "tenni fogtok",
+      "de": "ihr werdet legen"
+     },
+     "verb": "poner",
+     "accept": [
+      "pondréis"
+     ],
+     "form": "{t pon}{s dr}{e éis}"
+    },
+    {
+     "id": "table1-59",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will put",
+      "hu": "tenni fognak",
+      "de": "sie werden legen"
+     },
+     "verb": "poner",
+     "accept": [
+      "pondrán"
+     ],
+     "form": "{t pon}{s dr}{e án}"
+    },
+    {
+     "id": "table1-60",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will come",
+      "hu": "jönni fogok",
+      "de": "ich werde kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vendré"
+     ],
+     "form": "{t ven}{s dr}{e é}"
+    },
+    {
+     "id": "table1-61",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will come",
+      "hu": "jönni fogsz",
+      "de": "du wirst kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vendrás"
+     ],
+     "form": "{t ven}{s dr}{e ás}"
+    },
+    {
+     "id": "table1-62",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will come",
+      "hu": "jönni fog",
+      "de": "er/sie wird kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vendrá"
+     ],
+     "form": "{t ven}{s dr}{e á}"
+    },
+    {
+     "id": "table1-63",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will come",
+      "hu": "jönni fogunk",
+      "de": "wir werden kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vendremos"
+     ],
+     "form": "{t ven}{s dr}{e emos}"
+    },
+    {
+     "id": "table1-64",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will come",
+      "hu": "jönni fogtok",
+      "de": "ihr werdet kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vendréis"
+     ],
+     "form": "{t ven}{s dr}{e éis}"
+    },
+    {
+     "id": "table1-65",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will come",
+      "hu": "jönni fognak",
+      "de": "sie werden kommen"
+     },
+     "verb": "venir",
+     "accept": [
+      "vendrán"
+     ],
+     "form": "{t ven}{s dr}{e án}"
+    },
+    {
+     "id": "table1-66",
+     "person": {
+      "en": "yo"
+     },
+     "tr": {
+      "en": "I will want",
+      "hu": "akarni fogok",
+      "de": "ich werde wollen"
+     },
+     "verb": "querer",
+     "accept": [
+      "querré"
+     ],
+     "form": "{t quer}{s r}{e é}"
+    },
+    {
+     "id": "table1-67",
+     "person": {
+      "en": "tú"
+     },
+     "tr": {
+      "en": "you will want",
+      "hu": "akarni fogsz",
+      "de": "du wirst wollen"
+     },
+     "verb": "querer",
+     "accept": [
+      "querrás"
+     ],
+     "form": "{t quer}{s r}{e ás}"
+    },
+    {
+     "id": "table1-68",
+     "person": {
+      "en": "él/ella/usted"
+     },
+     "tr": {
+      "en": "she will want",
+      "hu": "akarni fog",
+      "de": "er/sie wird wollen"
+     },
+     "verb": "querer",
+     "accept": [
+      "querrá"
+     ],
+     "form": "{t quer}{s r}{e á}"
+    },
+    {
+     "id": "table1-69",
+     "person": {
+      "en": "nosotros"
+     },
+     "tr": {
+      "en": "we will want",
+      "hu": "akarni fogunk",
+      "de": "wir werden wollen"
+     },
+     "verb": "querer",
+     "accept": [
+      "querremos"
+     ],
+     "form": "{t quer}{s r}{e emos}"
+    },
+    {
+     "id": "table1-70",
+     "person": {
+      "en": "vosotros {:es}"
+     },
+     "tr": {
+      "en": "you all will want",
+      "hu": "akarni fogtok",
+      "de": "ihr werdet wollen"
+     },
+     "verb": "querer",
+     "accept": [
+      "querréis"
+     ],
+     "form": "{t quer}{s r}{e éis}"
+    },
+    {
+     "id": "table1-71",
+     "person": {
+      "en": "ellos/ellas/ustedes"
+     },
+     "tr": {
+      "en": "they will want",
+      "hu": "akarni fognak",
+      "de": "sie werden wollen"
+     },
+     "verb": "querer",
+     "accept": [
+      "querrán"
+     ],
+     "form": "{t quer}{s r}{e án}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Future or present?",
+    "hu": "Egyszerű jövő idő vagy jelen idő?",
+    "de": "Futur I oder Präsens?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Mañana* [hablaré] con ella.",
+     "tr": {
+      "en": "Tomorrow I will talk to her.",
+      "hu": "Holnap beszélni fogok vele.",
+      "de": "Morgen werde ich mit ihr sprechen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mañana* is later.",
+      "hu": "A *mañana* később van.",
+      "de": "*mañana* ist später."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "*Normalmente* [hablo] con ella.",
+     "tr": {
+      "en": "I normally talk to her.",
+      "hu": "Általában beszélek vele.",
+      "de": "Normalerweise spreche ich mit ihr."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*normalmente* is a usual thing now.",
+      "hu": "A *normalmente* valami mostani, szokásos dolgot jelent.",
+      "de": "*normalmente* meint etwas, das jetzt üblich ist."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "*Pronto* [viajarás] con tus amigos.",
+     "tr": {
+      "en": "Soon you will travel with your friends.",
+      "hu": "Hamarosan a barátaiddal fogsz utazni.",
+      "de": "Bald wirst du mit deinen Freunden reisen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*pronto* looks ahead.",
+      "hu": "A *pronto* előre néz.",
+      "de": "*pronto* schaut nach vorn."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "*Ahora* [estudio] en la biblioteca.",
+     "tr": {
+      "en": "Now I study at the library.",
+      "hu": "Most a könyvtárban tanulok.",
+      "de": "Jetzt lerne ich in der Bibliothek."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*ahora* is the present moment.",
+      "hu": "Az *ahora* a jelen pillanat.",
+      "de": "*ahora* ist der Moment jetzt."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "*El sábado* [habrá] mucha gente.",
+     "tr": {
+      "en": "On Saturday there will be a lot of people.",
+      "hu": "Szombaton sok ember lesz.",
+      "de": "Am Samstag wird es viele Leute geben."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el sábado* is still to come.",
+      "hu": "Az *el sábado* még előttünk áll.",
+      "de": "*el sábado* kommt noch."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "*Todos los días* [salgo] a las siete.",
+     "tr": {
+      "en": "I leave at seven every day.",
+      "hu": "Minden nap hétkor indulok.",
+      "de": "Ich gehe jeden Tag um sieben los."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*todos los días* is a routine now.",
+      "hu": "A *todos los días* mostani rutin.",
+      "de": "*todos los días* ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "*El año que viene* [viviremos] en otra ciudad.",
+     "tr": {
+      "en": "Next year we will live in another city.",
+      "hu": "Jövőre egy másik városban fogunk lakni.",
+      "de": "Nächstes Jahr werden wir in einer anderen Stadt leben."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el año que viene* is later.",
+      "hu": "Az *el año que viene* később van.",
+      "de": "*el año que viene* ist später."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "*Hoy en día* [trabajo] menos.",
+     "tr": {
+      "en": "Nowadays I work less.",
+      "hu": "Manapság kevesebbet dolgozom.",
+      "de": "Heutzutage arbeite ich weniger."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*hoy en día* means now.",
+      "hu": "A *hoy en día* azt jelenti: most.",
+      "de": "*hoy en día* heißt: jetzt."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "*Te prometo que* no [diré] nada.",
+     "tr": {
+      "en": "I promise you I will not say anything.",
+      "hu": "Megígérem, hogy nem szólok semmit.",
+      "de": "Ich verspreche dir, dass ich nichts sagen werde."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*te prometo que* is a promise.",
+      "hu": "A *te prometo que* ígéret.",
+      "de": "*te prometo que* ist ein Versprechen."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "*Los lunes* [como] en casa.",
+     "tr": {
+      "en": "On Mondays I eat at home.",
+      "hu": "Hétfőnként otthon eszem.",
+      "de": "Montags esse ich zu Hause."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*los lunes* is a routine now.",
+      "hu": "A *los lunes* mostani rutin.",
+      "de": "*los lunes* ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "*Dentro de dos días* [llegarán] a Guadalajara.",
+     "tr": {
+      "en": "In two days they will arrive in Guadalajara.",
+      "hu": "Két nap múlva meg fognak érkezni Guadalajarába.",
+      "de": "In zwei Tagen werden sie in Guadalajara ankommen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*dentro de dos días* is later.",
+      "hu": "A *dentro de dos días* később van.",
+      "de": "*dentro de dos días* ist später."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "*En este momento* [tengo] mucho trabajo.",
+     "tr": {
+      "en": "Right now I have a lot of work.",
+      "hu": "Éppen most sok munkám van.",
+      "de": "Gerade jetzt habe ich viel Arbeit."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*en este momento* is the present.",
+      "hu": "Az *en este momento* a jelen.",
+      "de": "*en este momento* ist die Gegenwart."
+     }
+    },
+    {
+     "id": "pick-12",
+     "rule": {
+      "en": "A promise, a prediction, a far-off plan",
+      "hu": "Ígéret, jóslat, távoli terv",
+      "de": "Ein Versprechen, eine Vorhersage, ein ferner Plan"
+     },
+     "cat": 0,
+     "example": "Te prometo que llegaré a tiempo."
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "A guess about now: he must be",
+      "hu": "Találgatás a jelenről: valószínűleg így van",
+      "de": "Eine Vermutung über jetzt: er ist wohl so"
+     },
+     "cat": 0,
+     "example": "Luis no contesta: estará en casa."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "A usual or present thing",
+      "hu": "Szokásos vagy jelenlegi dolog",
+      "de": "Etwas Übliches oder Gegenwärtiges"
+     },
+     "cat": 1,
+     "example": "Normalmente salgo a las siete."
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "With si + present, the other half",
+      "hu": "A si + jelen idő mellett a másik fele",
+      "de": "Mit si + Präsens die andere Hälfte"
+     },
+     "cat": 0,
+     "example": "Si estudias, aprobarás."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "Tomorrow I will talk to her.",
+      "hu": "Holnap beszélni fogok vele.",
+      "de": "Morgen werde ich mit ihr sprechen."
+     },
+     "sentence": "Mañana ___ con ella.",
+     "options": [
+      "hablaré",
+      "hablará",
+      "hablarás",
+      "hablaba"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "mañana is later.",
+      "hu": "A mañana később van.",
+      "de": "mañana ist später."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "Soon Ana will travel with her friends.",
+      "hu": "Hamarosan Ana a barátaival fog utazni.",
+      "de": "Bald wird Ana mit ihren Freunden reisen."
+     },
+     "sentence": "Pronto Ana ___ con sus amigos.",
+     "options": [
+      "viajará",
+      "viajaré",
+      "viajarán",
+      "viajó"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pronto looks ahead.",
+      "hu": "A pronto előre néz.",
+      "de": "pronto schaut nach vorn."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "Ana is one person: viajará.",
+       "hu": "Ana egy személy: viajará.",
+       "de": "Ana ist eine Person: viajará."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "On Saturday there will be a lot of people.",
+      "hu": "Szombaton sok ember lesz.",
+      "de": "Am Samstag wird es viele Leute geben."
+     },
+     "sentence": "El sábado ___ mucha gente.",
+     "options": [
+      "habrá",
+      "habrán",
+      "haberá",
+      "había"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el sábado is still to come.",
+      "hu": "Az el sábado még előttünk áll.",
+      "de": "el sábado kommt noch."
+     },
+     "wrong": [
+      {
+       "en": "Haber stays singular: habrá.",
+       "hu": "A haber egyes számban marad: habrá.",
+       "de": "Haber bleibt im Singular: habrá."
+      },
+      {
+       "en": "The stem of haber is habr-.",
+       "hu": "A haber töve habr-.",
+       "de": "Der Stamm von haber ist habr-."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "Next year we will live in another city.",
+      "hu": "Jövőre egy másik városban fogunk lakni.",
+      "de": "Nächstes Jahr werden wir in einer anderen Stadt leben."
+     },
+     "sentence": "El año que viene ___ en otra ciudad.",
+     "options": [
+      "viviremos",
+      "viviré",
+      "vivirán",
+      "vivíamos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el año que viene is later.",
+      "hu": "Az el año que viene később van.",
+      "de": "el año que viene ist später."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "I promise I will not say anything.",
+      "hu": "Megígérem, hogy nem fogok semmit mondani.",
+      "de": "Ich verspreche, dass ich nichts sagen werde."
+     },
+     "sentence": "Te prometo que no ___ nada.",
+     "options": [
+      "diré",
+      "dirá",
+      "decirá",
+      "dije"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "te prometo que is a promise.",
+      "hu": "A te prometo que ígéret.",
+      "de": "te prometo que ist ein Versprechen."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "The stem of decir is dir-.",
+       "hu": "A decir töve dir-.",
+       "de": "Der Stamm von decir ist dir-."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "In two days they will arrive in Guadalajara.",
+      "hu": "Két nap múlva meg fognak érkezni Guadalajarába.",
+      "de": "In zwei Tagen werden sie in Guadalajara ankommen."
+     },
+     "sentence": "Dentro de dos días ___ a Guadalajara.",
+     "options": [
+      "llegarán",
+      "llegará",
+      "llegaremos",
+      "llegaron"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "dentro de dos días is later.",
+      "hu": "A dentro de dos días később van.",
+      "de": "dentro de dos días ist später."
+     },
+     "wrong": [
+      {
+       "en": "That is he or she.",
+       "hu": "Ez ő, nem én.",
+       "de": "Das ist er oder sie, nicht ich."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "If you finish the homework, we will go out for dinner.",
+      "hu": "Ha befejezed a házi feladatot, elmegyünk vacsorázni.",
+      "de": "Wenn du die Hausaufgabe beendest, gehen wir zum Abendessen aus."
+     },
+     "sentence": "Si terminas la tarea, ___ a cenar.",
+     "options": [
+      "saldremos",
+      "saldrán",
+      "saliremos",
+      "salíamos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "the other half of si + present.",
+      "hu": "A si + jelen idő másik fele.",
+      "de": "die andere Hälfte von si + Präsens."
+     },
+     "wrong": [
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "The stem of salir is saldr-.",
+       "hu": "A salir töve saldr-.",
+       "de": "Der Stamm von salir ist saldr-."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "I will have more time soon.",
+      "hu": "Hamarosan több időm lesz.",
+      "de": "Bald werde ich mehr Zeit haben."
+     },
+     "sentence": "Pronto ___ más tiempo.",
+     "options": [
+      "tendré",
+      "tendrás",
+      "tenderé",
+      "tuve"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pronto looks ahead.",
+      "hu": "A pronto előre néz.",
+      "de": "pronto schaut nach vorn."
+     },
+     "wrong": [
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      },
+      {
+       "en": "The stem of tener is tendr-.",
+       "hu": "A tener töve tendr-.",
+       "de": "Der Stamm von tener ist tendr-."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "Tomorrow Luis will know the answer.",
+      "hu": "Holnap Luis tudni fogja a választ.",
+      "de": "Morgen wird Luis die Antwort wissen."
+     },
+     "sentence": "Mañana Luis ___ la respuesta.",
+     "options": [
+      "sabrá",
+      "sabrán",
+      "saberá",
+      "supo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "mañana is later.",
+      "hu": "A mañana később van.",
+      "de": "mañana ist später."
+     },
+     "wrong": [
+      {
+       "en": "Luis is one person: sabrá.",
+       "hu": "Luis egy személy: sabrá.",
+       "de": "Luis ist eine Person: sabrá."
+      },
+      {
+       "en": "The stem of saber is sabr-.",
+       "hu": "A saber töve sabr-.",
+       "de": "Der Stamm von saber ist sabr-."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "Luis is not answering, he must be at work.",
+      "hu": "Luis nem válaszol: valószínűleg a munkahelyén van. (feltevés)",
+      "de": "Luis antwortet nicht: Er ist wohl bei der Arbeit. (Vermutung)"
+     },
+     "sentence": "Luis no contesta: ___ en el trabajo.",
+     "options": [
+      "estará",
+      "estaré",
+      "estarán",
+      "estuvo"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "the future can guess about now.",
+      "hu": "Az egyszerű jövő idő a jelenről is találgathat.",
+      "de": "Das Futur kann auch über jetzt vermuten."
+     },
+     "wrong": [
+      {
+       "en": "That is I.",
+       "hu": "Ez az én alakja.",
+       "de": "Das ist die Form für ich."
+      },
+      {
+       "en": "Luis is one person: estará.",
+       "hu": "Luis egy személy: estará.",
+       "de": "Luis ist eine Person: estará."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "I normally leave at seven.",
+      "hu": "Általában hétkor indulok.",
+      "de": "Normalerweise gehe ich um sieben los."
+     },
+     "sentence": "Normalmente ___ a las siete.",
+     "options": [
+      "salgo",
+      "saldré",
+      "sales",
+      "salimos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "normalmente is a usual thing now.",
+      "hu": "A normalmente valami mostani, szokásos dolgot jelent.",
+      "de": "normalmente meint etwas, das jetzt üblich ist."
+     },
+     "wrong": [
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      },
+      {
+       "en": "That is tú.",
+       "hu": "Ez a te (tú) alakod.",
+       "de": "Das ist die Form für du (tú)."
+      },
+      {
+       "en": "That is we.",
+       "hu": "Ez a mi alakunk.",
+       "de": "Das ist die Form für wir."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "Now we study at the library.",
+      "hu": "Most a könyvtárban tanulunk.",
+      "de": "Jetzt lernen wir in der Bibliothek."
+     },
+     "sentence": "Ahora ___ en la biblioteca.",
+     "options": [
+      "estudiamos",
+      "estudiaremos",
+      "estudian",
+      "estudié"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ahora is now.",
+      "hu": "Az ahora: most.",
+      "de": "ahora heißt: jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is I, in the past.",
+       "hu": "Ez az én, múlt időben.",
+       "de": "Das ist ich, in der Vergangenheit."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "On Mondays she works at home.",
+      "hu": "Hétfőnként otthon dolgozik.",
+      "de": "Montags arbeitet sie zu Hause."
+     },
+     "sentence": "Los lunes ___ en casa.",
+     "options": [
+      "trabaja",
+      "trabajará",
+      "trabajan",
+      "trabajó"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "los lunes is a routine now.",
+      "hu": "A los lunes mostani rutin.",
+      "de": "los lunes ist eine Routine von jetzt."
+     },
+     "wrong": [
+      {
+       "en": "That is the future.",
+       "hu": "Ez a jövő idő.",
+       "de": "Das ist das Futur."
+      },
+      {
+       "en": "That is they.",
+       "hu": "Ez az ők alakja.",
+       "de": "Das ist sie im Plural."
+      },
+      {
+       "en": "That is the past.",
+       "hu": "Ez a múlt.",
+       "de": "Das ist die Vergangenheit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Te lo prometo: tendré más cuidado.",
+     "target": "prometo",
+     "tr": {
+      "en": "I promise you: I will be more careful.",
+      "hu": "Ígérem: óvatosabb leszek.",
+      "de": "Ich verspreche es dir: Ich werde vorsichtiger sein."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "something the speaker commits to doing",
+        "hu": "valami, amire a beszélő kötelezettséget vállal",
+        "de": "etwas, wozu sich der Sprecher verpflichtet"
+       }
+      },
+      {
+       "text": {
+        "en": "a prediction or a plan for the more distant future",
+        "hu": "jóslat vagy terv a távolabbi jövőre",
+        "de": "eine Vorhersage oder ein Plan für die fernere Zukunft"
+       },
+       "wrong": {
+        "en": "this would be a prediction or a distant plan, but here prometo introduces a concrete promise, not a guess about the future",
+        "hu": "ez jóslat vagy távoli terv volna, de itt a prometo konkrét ígéretet vezet be, nem tippet a jövőről",
+        "de": "das wäre eine Vorhersage oder ein ferner Plan, aber hier leitet prometo ein konkretes Versprechen ein, keine Vermutung über die Zukunft"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       },
+       "wrong": {
+        "en": "this would be a guess about the present, but prometo is a promise about future behavior, not about the present state",
+        "hu": "ez tipp volna a jelenről, de a prometo a jövőbeli viselkedésre tett ígéret, nem a jelenlegi állapotról szól",
+        "de": "das wäre eine Vermutung über die Gegenwart, aber prometo ist ein Versprechen über zukünftiges Verhalten, nicht über den gegenwärtigen Zustand"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "Creo que mañana lloverá.",
+     "target": "mañana",
+     "tr": {
+      "en": "I think it will rain tomorrow.",
+      "hu": "Szerintem holnap esni fog.",
+      "de": "Ich glaube, es wird morgen regnen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a promise, a commitment",
+        "hu": "ígéret, kötelezettségvállalás",
+        "de": "ein Versprechen, eine Zusage"
+       },
+       "wrong": {
+        "en": "this would be a promise, but rain has no will, nobody is committing to anything here",
+        "hu": "ez ígéret volna, de az esőnek nincs akarata, itt senki sem vállal el semmit",
+        "de": "das wäre ein Versprechen, aber der Regen hat keinen Willen, hier verpflichtet sich niemand zu etwas"
+       }
+      },
+      {
+       "text": {
+        "en": "a prediction or a plan for the more distant future",
+        "hu": "jóslat vagy terv a távolabbi jövőre",
+        "de": "eine Vorhersage oder ein Plan für die fernere Zukunft"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       },
+       "wrong": {
+        "en": "this would be a guess about the present, but mañana clearly points to tomorrow, a future moment, not the current state",
+        "hu": "ez tipp volna a jelenről, de a mañana egyértelműen a holnapra, egy jövőbeli pillanatra utal, nem a jelenlegi állapotra",
+        "de": "das wäre eine Vermutung über die Gegenwart, aber mañana zeigt eindeutig auf den zukünftigen Moment morgen, nicht auf den jetzigen Zustand"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "¿Dónde está Ana? Estará en casa.",
+     "target": "Estará",
+     "tr": {
+      "en": "Where is Ana? She must be at home.",
+      "hu": "Hol van Ana? Valószínűleg otthon van.",
+      "de": "Wo ist Ana? Sie ist bestimmt zu Hause."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a promise, a commitment",
+        "hu": "ígéret, kötelezettségvállalás",
+        "de": "ein Versprechen, eine Zusage"
+       },
+       "wrong": {
+        "en": "this would be a promise, but nobody is committing to anything here, it is just a guess about where Ana might be",
+        "hu": "ez ígéret volna, de itt senki sem vállal el semmit, csak tipp arról, hol lehet Ana",
+        "de": "das wäre ein Versprechen, aber hier verpflichtet sich niemand zu etwas, es ist nur eine Vermutung, wo Ana sein könnte"
+       }
+      },
+      {
+       "text": {
+        "en": "a prediction or a plan for the more distant future",
+        "hu": "jóslat vagy terv a távolabbi jövőre",
+        "de": "eine Vorhersage oder ein Plan für die fernere Zukunft"
+       },
+       "wrong": {
+        "en": "this would be a prediction about the more distant future, but the question is about Ana's CURRENT location, not a future event",
+        "hu": "ez a távolabbi jövőre szóló jóslat volna, de a kérdés Ana JELENLEGI tartózkodási helyére vonatkozik, nem egy jövőbeli eseményre",
+        "de": "das wäre eine Vorhersage über die fernere Zukunft, aber die Frage betrifft Anas JETZIGEN Aufenthaltsort, kein zukünftiges Ereignis"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Te prometo que no diré nada.",
+     "target": "prometo",
+     "tr": {
+      "en": "I promise you I will not say anything.",
+      "hu": "Megígérem, hogy nem szólok semmit.",
+      "de": "Ich verspreche dir, dass ich nichts sagen werde."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "something the speaker commits to doing",
+        "hu": "valami, amire a beszélő kötelezettséget vállal",
+        "de": "etwas, wozu sich der Sprecher verpflichtet"
+       }
+      },
+      {
+       "text": {
+        "en": "a prediction or a plan for the more distant future",
+        "hu": "jóslat vagy terv a távolabbi jövőre",
+        "de": "eine Vorhersage oder ein Plan für die fernere Zukunft"
+       },
+       "wrong": {
+        "en": "this would be a more distant prediction, but prometo again introduces a concrete promise, not an uncertain guess",
+        "hu": "ez egy távolabbi jóslat volna, de a prometo itt is konkrét ígéretet vezet be, nem bizonytalan tippet",
+        "de": "das wäre eine fernere Vorhersage, aber prometo leitet auch hier ein konkretes Versprechen ein, keine unsichere Vermutung"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       },
+       "wrong": {
+        "en": "this would be a guess about the present, but the speaker is promising their own future silence, not guessing about the present state",
+        "hu": "ez tipp volna a jelenről, de a beszélő a saját jövőbeli hallgatását ígéri, nem a jelenlegi állapotról tippel",
+        "de": "das wäre eine Vermutung über die Gegenwart, aber der Sprecher verspricht sein eigenes zukünftiges Schweigen, er vermutet nicht über den gegenwärtigen Zustand"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "El año que viene viviremos en otra ciudad.",
+     "target": "El año que viene",
+     "tr": {
+      "en": "Next year we will live in another city.",
+      "hu": "Jövőre egy másik városban fogunk lakni.",
+      "de": "Nächstes Jahr werden wir in einer anderen Stadt leben."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a promise, a commitment",
+        "hu": "ígéret, kötelezettségvállalás",
+        "de": "ein Versprechen, eine Zusage"
+       },
+       "wrong": {
+        "en": "this would be a promise, but the sentence has no word (like prometo) signaling a concrete commitment, just the statement of a future plan",
+        "hu": "ez ígéret volna, de a mondatban nincs olyan szó (mint a prometo), ami konkrét kötelezettségvállalást jelezne, csak egy jövőbeli terv közlése",
+        "de": "das wäre ein Versprechen, aber der Satz enthält kein Wort (wie prometo), das eine konkrete Verpflichtung anzeigt, nur die Aussage eines zukünftigen Plans"
+       }
+      },
+      {
+       "text": {
+        "en": "a prediction or a plan for the more distant future",
+        "hu": "jóslat vagy terv a távolabbi jövőre",
+        "de": "eine Vorhersage oder ein Plan für die fernere Zukunft"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       },
+       "wrong": {
+        "en": "this would be a guess about the present, but el año que viene clearly points to a more distant future moment, not the current state",
+        "hu": "ez tipp volna a jelenről, de az el año que viene egyértelműen egy távolabbi jövőbeli időpontra utal, nem a jelenlegi állapotra",
+        "de": "das wäre eine Vermutung über die Gegenwart, aber el año que viene zeigt eindeutig auf einen ferneren zukünftigen Zeitpunkt, nicht auf den jetzigen Zustand"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Tendrá unos treinta años.",
+     "target": "Tendrá",
+     "tr": {
+      "en": "He must be about thirty years old.",
+      "hu": "Úgy harminc éves lehet.",
+      "de": "Er dürfte etwa dreißig Jahre alt sein."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a promise, a commitment",
+        "hu": "ígéret, kötelezettségvállalás",
+        "de": "ein Versprechen, eine Zusage"
+       },
+       "wrong": {
+        "en": "this would be a promise, but nobody can promise someone's age, it is only a guess",
+        "hu": "ez ígéret volna, de senki sem ígérheti meg valaki életkorát, ez csak tipp",
+        "de": "das wäre ein Versprechen, aber niemand kann jemandes Alter versprechen, das ist nur eine Vermutung"
+       }
+      },
+      {
+       "text": {
+        "en": "a prediction or a plan for the more distant future",
+        "hu": "jóslat vagy terv a távolabbi jövőre",
+        "de": "eine Vorhersage oder ein Plan für die fernere Zukunft"
+       },
+       "wrong": {
+        "en": "this would be a prediction about the more distant future, but the sentence guesses about the person's CURRENT age, not a future event",
+        "hu": "ez a távolabbi jövőre szóló jóslat volna, de a mondat a személy JELENLEGI korára tippel, nem egy jövőbeli eseményre",
+        "de": "das wäre eine Vorhersage über die fernere Zukunft, aber der Satz vermutet über das JETZIGE Alter der Person, kein zukünftiges Ereignis"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "Si terminas la tarea, saldremos a cenar.",
+     "target": "saldremos",
+     "tr": {
+      "en": "If you finish the homework, we will go out for dinner.",
+      "hu": "Ha befejezed a házi feladatot, elmegyünk vacsorázni.",
+      "de": "Wenn du die Hausaufgabe beendest, gehen wir zum Abendessen aus."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "a promise, a commitment",
+        "hu": "ígéret, kötelezettségvállalás",
+        "de": "ein Versprechen, eine Zusage"
+       },
+       "wrong": {
+        "en": "this would be a promise, but this is a plan tied to a condition (si plus the present), not a standalone commitment",
+        "hu": "ez ígéret volna, de ez egy feltételhez kötött terv (si + jelen idő), nem önálló kötelezettségvállalás",
+        "de": "das wäre ein Versprechen, aber es handelt sich um einen an eine Bedingung geknüpften Plan (si plus Präsens), keine eigenständige Verpflichtung"
+       }
+      },
+      {
+       "text": {
+        "en": "a real condition: si plus present, future in the other half",
+        "hu": "valós feltétel: si + jelen idő, a másik részben jövő idő",
+        "de": "eine reale Bedingung: si plus Präsens, im anderen Teil Futur"
+       }
+      },
+      {
+       "text": {
+        "en": "probability, a guess about the present",
+        "hu": "valószínűség, tipp a jelenről",
+        "de": "Wahrscheinlichkeit, eine Vermutung über die Gegenwart"
+       },
+       "wrong": {
+        "en": "this would be a guess about the present, but the sentence is about a future event depending on a condition, not the current state",
+        "hu": "ez tipp volna a jelenről, de a mondat egy feltételtől függő jövőbeli eseményről szól, nem a jelenlegi állapotról",
+        "de": "das wäre eine Vermutung über die Gegenwart, aber der Satz handelt von einem zukünftigen, von einer Bedingung abhängigen Ereignis, nicht vom jetzigen Zustand"
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "I will talk to her tomorrow",
+      "hu": "Holnap beszélni fogok vele.",
+      "de": "Morgen werde ich mit ihr sprechen."
+     },
+     "accept": [
+      [
+       "mañana",
+       "hablaré",
+       "con",
+       "ella"
+      ],
+      [
+       "hablaré",
+       "con",
+       "ella",
+       "mañana"
+      ],
+      [
+       "hablaré",
+       "mañana",
+       "con",
+       "ella"
+      ]
+     ],
+     "extra": [
+      "hablará",
+      "hablaba",
+      "hablé"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "We will live here",
+      "hu": "Itt fogunk élni.",
+      "de": "Wir werden hier wohnen."
+     },
+     "accept": [
+      [
+       "viviremos",
+       "aquí"
+      ]
+     ],
+     "extra": [
+      "viviré",
+      "vivirán",
+      "vivíamos"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "They will arrive soon",
+      "hu": "Hamarosan meg fognak érkezni.",
+      "de": "Sie werden bald ankommen."
+     },
+     "accept": [
+      [
+       "pronto",
+       "llegarán"
+      ],
+      [
+       "llegarán",
+       "pronto"
+      ]
+     ],
+     "extra": [
+      "llegará",
+      "llegaron",
+      "llegábamos"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "There will be a party",
+      "hu": "Buli lesz.",
+      "de": "Es wird eine Party geben."
+     },
+     "accept": [
+      [
+       "habrá",
+       "una",
+       "fiesta"
+      ]
+     ],
+     "extra": [
+      "habrán",
+      "había",
+      "hubo"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "She will have more time",
+      "hu": "Neki több ideje lesz.",
+      "de": "Sie wird mehr Zeit haben."
+     },
+     "accept": [
+      [
+       "tendrá",
+       "más",
+       "tiempo"
+      ]
+     ],
+     "extra": [
+      "tendrán",
+      "tenía",
+      "tuvo"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "I will not say anything",
+      "hu": "Nem fogok semmit mondani.",
+      "de": "Ich werde nichts sagen."
+     },
+     "accept": [
+      [
+       "no",
+       "diré",
+       "nada"
+      ]
+     ],
+     "extra": [
+      "dirá",
+      "decirá",
+      "dije"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "Next year we will travel",
+      "hu": "Jövőre utazni fogunk.",
+      "de": "Nächstes Jahr werden wir reisen."
+     },
+     "accept": [
+      [
+       "el",
+       "año",
+       "que",
+       "viene",
+       "viajaremos"
+      ],
+      [
+       "viajaremos",
+       "el",
+       "año",
+       "que",
+       "viene"
+      ]
+     ],
+     "extra": [
+      "viajaré",
+      "viajarán",
+      "viajaba"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "He will know the answer",
+      "hu": "Tudni fogja a választ.",
+      "de": "Er wird die Antwort wissen."
+     },
+     "accept": [
+      [
+       "sabrá",
+       "la",
+       "respuesta"
+      ]
+     ],
+     "extra": [
+      "sabrán",
+      "sabía",
+      "supo"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "We will go out on Saturday",
+      "hu": "Szombaton ki fogunk menni.",
+      "de": "Am Samstag werden wir ausgehen."
+     },
+     "accept": [
+      [
+       "el",
+       "sábado",
+       "saldremos"
+      ],
+      [
+       "saldremos",
+       "el",
+       "sábado"
+      ]
+     ],
+     "extra": [
+      "saldrán",
+      "saldré",
+      "salíamos"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "She will come tomorrow",
+      "hu": "Holnap el fog jönni.",
+      "de": "Morgen wird sie kommen."
+     },
+     "accept": [
+      [
+       "mañana",
+       "vendrá"
+      ],
+      [
+       "vendrá",
+       "mañana"
+      ]
+     ],
+     "extra": [
+      "vendrán",
+      "venía",
+      "vino"
+     ]
+    },
+    {
+     "id": "order-10",
+     "tr": {
+      "en": "I normally leave at seven",
+      "hu": "Általában hétkor indulok.",
+      "de": "Normalerweise gehe ich um sieben los."
+     },
+     "accept": [
+      [
+       "normalmente",
+       "salgo",
+       "a",
+       "las",
+       "siete"
+      ],
+      [
+       "salgo",
+       "a",
+       "las",
+       "siete",
+       "normalmente"
+      ]
+     ],
+     "extra": [
+      "saldré",
+      "sales",
+      "salía"
+     ]
+    },
+    {
+     "id": "order-11",
+     "tr": {
+      "en": "Now I study here",
+      "hu": "Most itt tanulok.",
+      "de": "Jetzt lerne ich hier."
+     },
+     "accept": [
+      [
+       "ahora",
+       "estudio",
+       "aquí"
+      ],
+      [
+       "estudio",
+       "aquí",
+       "ahora"
+      ],
+      [
+       "aquí",
+       "estudio",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "aquí",
+       "estudio"
+      ],
+      [
+       "estudio",
+       "ahora",
+       "aquí"
+      ],
+      [
+       "aquí",
+       "ahora",
+       "estudio"
+      ]
+     ],
+     "extra": [
+      "estudiaré",
+      "estudias",
+      "estudié"
+     ]
+    },
+    {
+     "id": "order-12",
+     "tr": {
+      "en": "Luis must be at home",
+      "hu": "Luis valószínűleg otthon van. (feltevés)",
+      "de": "Luis ist wohl zu Hause. (Vermutung)"
+     },
+     "accept": [
+      [
+       "Luis",
+       "estará",
+       "en",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "está",
+      "estarán",
+      "estuvo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Tomorrow I will talk to her.",
+      "hu": "Holnap beszélni fogok vele.",
+      "de": "Morgen werde ich mit ihr sprechen."
+     },
+     "model": "Mañana *hablaré* con ella.",
+     "accept": [
+      "Mañana hablaré con ella.",
+      "mañana hablaré con ella",
+      "mañana voy a hablar con ella",
+      "mañana yo hablaré con ella",
+      "mañana yo voy a hablar con ella",
+      "hablaré con ella mañana",
+      "voy a hablar con ella mañana",
+      "yo hablaré con ella mañana",
+      "yo voy a hablar con ella mañana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "mañana is later.",
+      "hu": "A mañana később van.",
+      "de": "mañana ist später."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Soon Ana will travel with her friends.",
+      "hu": "Hamarosan Ana a barátaival fog utazni.",
+      "de": "Bald wird Ana mit ihren Freunden reisen."
+     },
+     "model": "Pronto Ana *viajará* con sus amigos.",
+     "accept": [
+      "Pronto Ana viajará con sus amigos.",
+      "pronto Ana viajará con sus amigos",
+      "pronto Ana va a viajar con sus amigos",
+      "pronto ella viajará con sus amigos",
+      "pronto ella va a viajar con sus amigos",
+      "Ana viajará con sus amigos pronto",
+      "Ana va a viajar con sus amigos pronto",
+      "ella viajará con sus amigos pronto",
+      "ella va a viajar con sus amigos pronto"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pronto looks ahead.",
+      "hu": "A pronto előre néz.",
+      "de": "pronto schaut nach vorn."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "On Saturday there will be a lot of people.",
+      "hu": "Szombaton sok ember lesz.",
+      "de": "Am Samstag wird es viele Leute geben."
+     },
+     "model": "El sábado *habrá* mucha gente.",
+     "accept": [
+      "El sábado habrá mucha gente.",
+      "el sábado habrá mucha gente",
+      "el sábado va a haber mucha gente",
+      "habrá mucha gente el sábado",
+      "va a haber mucha gente el sábado"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el sábado is still to come.",
+      "hu": "Az el sábado még előttünk áll.",
+      "de": "el sábado kommt noch."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Next year we will live in another city.",
+      "hu": "Jövőre egy másik városban fogunk lakni.",
+      "de": "Nächstes Jahr werden wir in einer anderen Stadt leben."
+     },
+     "model": "El año que viene *viviremos* en otra ciudad.",
+     "accept": [
+      "El año que viene viviremos en otra ciudad.",
+      "el año que viene viviremos en otra ciudad",
+      "el año que viene vamos a vivir en otra ciudad",
+      "el año que viene nosotros/nosotras viviremos en otra ciudad",
+      "el año que viene nosotros/nosotras vamos a vivir en otra ciudad",
+      "viviremos en otra ciudad el año que viene",
+      "vamos a vivir en otra ciudad el año que viene",
+      "nosotros/nosotras viviremos en otra ciudad el año que viene",
+      "nosotros/nosotras vamos a vivir en otra ciudad el año que viene"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "el año que viene is later.",
+      "hu": "Az el año que viene később van.",
+      "de": "el año que viene ist später."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I promise I will not say anything.",
+      "hu": "Megígérem, hogy nem fogok semmit mondani.",
+      "de": "Ich verspreche, dass ich nichts sagen werde."
+     },
+     "model": "Te prometo que no *diré* nada.",
+     "accept": [
+      "Te prometo que no diré nada.",
+      "prometo que no diré nada",
+      "prometo que no voy a decir nada",
+      "prometo que yo no diré nada",
+      "prometo que yo no voy a decir nada",
+      "te/le/les prometo que no diré nada",
+      "te/le/les prometo que no voy a decir nada",
+      "te/le/les prometo que yo no diré nada",
+      "te/le/les prometo que yo no voy a decir nada"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "a promise looks ahead.",
+      "hu": "Az ígéret előre néz.",
+      "de": "Ein Versprechen schaut nach vorn."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "In two days they will arrive in Guadalajara.",
+      "hu": "Két nap múlva meg fognak érkezni Guadalajarába.",
+      "de": "In zwei Tagen werden sie in Guadalajara ankommen."
+     },
+     "model": "Dentro de dos días *llegarán* a Guadalajara.",
+     "accept": [
+      "Dentro de dos días llegarán a Guadalajara.",
+      "dentro de dos días llegarán a Guadalajara",
+      "dentro de dos días van a llegar a Guadalajara",
+      "dentro de dos días ellos/ellas llegarán a Guadalajara",
+      "dentro de dos días ellos/ellas van a llegar a Guadalajara",
+      "llegarán a Guadalajara dentro de dos días",
+      "van a llegar a Guadalajara dentro de dos días",
+      "ellos/ellas llegarán a Guadalajara dentro de dos días",
+      "ellos/ellas van a llegar a Guadalajara dentro de dos días",
+      "en dos días llegarán a Guadalajara",
+      "en dos días van a llegar a Guadalajara",
+      "en dos días ellos/ellas llegarán a Guadalajara",
+      "en dos días ellos/ellas van a llegar a Guadalajara",
+      "llegarán a Guadalajara en dos días",
+      "van a llegar a Guadalajara en dos días",
+      "ellos/ellas llegarán a Guadalajara en dos días",
+      "ellos/ellas van a llegar a Guadalajara en dos días"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "dentro de dos días is later.",
+      "hu": "A dentro de dos días később van.",
+      "de": "dentro de dos días ist später."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "If Ana finishes the homework, we will go out for dinner.",
+      "hu": "Ha Ana befejezi a leckét, el fogunk menni vacsorázni.",
+      "de": "Wenn Ana die Hausaufgaben fertig hat, werden wir zum Abendessen ausgehen."
+     },
+     "model": "Si Ana termina la tarea, *saldremos* a cenar.",
+     "accept": [
+      "Si Ana termina la tarea, saldremos a cenar.",
+      "si Ana termina la tarea saldremos a cenar",
+      "si Ana termina la tarea vamos a salir a cenar",
+      "si Ana termina la tarea nosotros/nosotras saldremos a cenar",
+      "si Ana termina la tarea nosotros/nosotras vamos a salir a cenar",
+      "saldremos a cenar si Ana termina la tarea",
+      "vamos a salir a cenar si Ana termina la tarea",
+      "nosotros/nosotras saldremos a cenar si Ana termina la tarea",
+      "nosotros/nosotras vamos a salir a cenar si Ana termina la tarea"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "the other half of si + present.",
+      "hu": "A si + jelen idő másik fele.",
+      "de": "die andere Hälfte von si + Präsens."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Luis must be at work.",
+      "hu": "Luis valószínűleg a munkahelyén van. (feltevés)",
+      "de": "Luis ist wohl bei der Arbeit. (Vermutung)"
+     },
+     "model": "Luis *estará* en el trabajo.",
+     "accept": [
+      "Luis estará en el trabajo.",
+      "Luis estará en el trabajo",
+      "Luis estará trabajando",
+      "Luis debe estar en el trabajo",
+      "Luis debe estar trabajando",
+      "Luis debe de estar en el trabajo",
+      "Luis debe de estar trabajando",
+      "Luis tiene que estar en el trabajo",
+      "Luis tiene que estar trabajando"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "the future can guess about now.",
+      "hu": "Az egyszerű jövő idő a jelenről is találgathat.",
+      "de": "Das Futur kann auch über jetzt vermuten."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I will have more time soon.",
+      "hu": "Hamarosan több időm lesz.",
+      "de": "Bald werde ich mehr Zeit haben."
+     },
+     "model": "Pronto *tendré* más tiempo.",
+     "accept": [
+      "Pronto tendré más tiempo.",
+      "pronto tendré más tiempo",
+      "pronto voy a tener más tiempo",
+      "pronto yo tendré más tiempo",
+      "pronto yo voy a tener más tiempo",
+      "tendré más tiempo pronto",
+      "voy a tener más tiempo pronto",
+      "yo tendré más tiempo pronto",
+      "yo voy a tener más tiempo pronto"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "pronto looks ahead.",
+      "hu": "A pronto előre néz.",
+      "de": "pronto schaut nach vorn."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Tomorrow she will know the answer.",
+      "hu": "Holnap tudni fogja a választ.",
+      "de": "Morgen wird sie die Antwort wissen."
+     },
+     "model": "Mañana *sabrá* la respuesta.",
+     "accept": [
+      "Mañana sabrá la respuesta.",
+      "mañana sabrá la respuesta",
+      "mañana va a saber la respuesta",
+      "mañana ella sabrá la respuesta",
+      "mañana ella va a saber la respuesta",
+      "sabrá la respuesta mañana",
+      "va a saber la respuesta mañana",
+      "ella sabrá la respuesta mañana",
+      "ella va a saber la respuesta mañana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "mañana is later.",
+      "hu": "A mañana később van.",
+      "de": "mañana ist später."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I normally leave at seven.",
+      "hu": "Általában hétkor indulok.",
+      "de": "Normalerweise gehe ich um sieben los."
+     },
+     "model": "Normalmente *salgo* a las siete.",
+     "accept": [
+      "Normalmente salgo a las siete.",
+      "normalmente salgo a las siete",
+      "normalmente salgo a las 7",
+      "normalmente yo salgo a las siete",
+      "normalmente yo salgo a las 7",
+      "salgo a las siete normalmente",
+      "salgo a las 7 normalmente",
+      "yo salgo a las siete normalmente",
+      "yo salgo a las 7 normalmente"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "normalmente is a usual thing now.",
+      "hu": "A normalmente valami mostani, szokásos dolgot jelent.",
+      "de": "normalmente meint etwas, das jetzt üblich ist."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Now we study at the library.",
+      "hu": "Most a könyvtárban tanulunk.",
+      "de": "Jetzt lernen wir in der Bibliothek."
+     },
+     "model": "Ahora *estudiamos* en la biblioteca.",
+     "accept": [
+      "Ahora estudiamos en la biblioteca.",
+      "ahora estudiamos en la biblioteca",
+      "ahora estamos estudiando en la biblioteca",
+      "ahora nosotros/nosotras estudiamos en la biblioteca",
+      "ahora nosotros/nosotras estamos estudiando en la biblioteca",
+      "estudiamos en la biblioteca ahora",
+      "estamos estudiando en la biblioteca ahora",
+      "nosotros/nosotras estudiamos en la biblioteca ahora",
+      "nosotros/nosotras estamos estudiando en la biblioteca ahora"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "ahora is the present moment.",
+      "hu": "Az ahora a jelen pillanat.",
+      "de": "ahora ist der Moment jetzt."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "On Mondays she works at home.",
+      "hu": "Hétfőnként otthon dolgozik.",
+      "de": "Montags arbeitet sie zu Hause."
+     },
+     "model": "Los lunes *trabaja* en casa.",
+     "accept": [
+      "Los lunes trabaja en casa.",
+      "los lunes trabaja en casa",
+      "los lunes ella trabaja en casa",
+      "trabaja en casa los lunes",
+      "ella trabaja en casa los lunes"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "los lunes is a routine now.",
+      "hu": "A los lunes mostani rutin.",
+      "de": "los lunes ist eine Routine von jetzt."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Right now I have a lot of work.",
+      "hu": "Éppen most sok munkám van.",
+      "de": "Gerade jetzt habe ich viel Arbeit."
+     },
+     "model": "En este momento *tengo* mucho trabajo.",
+     "accept": [
+      "En este momento tengo mucho trabajo.",
+      "en este momento tengo mucho trabajo",
+      "en este momento yo tengo mucho trabajo",
+      "tengo mucho trabajo en este momento",
+      "yo tengo mucho trabajo en este momento",
+      "ahora tengo mucho trabajo",
+      "ahora yo tengo mucho trabajo",
+      "tengo mucho trabajo ahora",
+      "yo tengo mucho trabajo ahora"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "en este momento is the present.",
+      "hu": "Az en este momento a jelen.",
+      "de": "en este momento ist die Gegenwart."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Mañana *comeremos* juntos.",
+     "model": {
+      "en": "Tomorrow we will eat together.",
+      "hu": "Holnap együtt fogunk enni.",
+      "de": "Morgen werden wir zusammen essen."
+     },
+     "accept": {
+      "en": [
+       "Tomorrow we will eat together.",
+       "tomorrow we will eat together",
+       "we will eat together tomorrow",
+       "tomorrow we are going to eat together",
+       "we are going to eat together tomorrow",
+       "tomorrow we will have lunch together",
+       "we will have lunch together tomorrow"
+      ],
+      "hu": [
+       "Holnap együtt fogunk enni",
+       "Holnap együtt eszünk",
+       "Együtt fogunk enni holnap"
+      ],
+      "de": [
+       "Morgen werden wir zusammen essen",
+       "Morgen essen wir zusammen",
+       "Wir werden morgen zusammen essen"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "mañana is later.",
+      "hu": "A mañana később van.",
+      "de": "mañana ist später."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "El sábado *habrá* una fiesta.",
+     "model": {
+      "en": "On Saturday there will be a party.",
+      "hu": "Szombaton buli lesz.",
+      "de": "Am Samstag wird es eine Party geben."
+     },
+     "accept": {
+      "en": [
+       "On Saturday there will be a party.",
+       "on Saturday there will be a party",
+       "on Saturday there is going to be a party",
+       "there will be a party on Saturday",
+       "there is going to be a party on Saturday",
+       "Saturday there will be a party",
+       "Saturday there is going to be a party",
+       "there will be a party Saturday",
+       "there is going to be a party Saturday"
+      ],
+      "hu": [
+       "Szombaton buli lesz",
+       "Szombaton lesz egy buli",
+       "Lesz egy buli szombaton"
+      ],
+      "de": [
+       "Am Samstag wird es eine Party geben",
+       "Am Samstag gibt es eine Party",
+       "Es wird am Samstag eine Party geben"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "el sábado is still to come.",
+      "hu": "Az el sábado még előttünk áll.",
+      "de": "el sábado kommt noch."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "*Será* difícil.",
+     "model": {
+      "en": "It will be hard.",
+      "hu": "Nehéz lesz.",
+      "de": "Es wird schwierig sein."
+     },
+     "accept": {
+      "en": [
+       "It will be hard.",
+       "it will be hard",
+       "it will be difficult",
+       "it is going to be hard",
+       "it is going to be difficult"
+      ],
+      "hu": [
+       "Nehéz lesz",
+       "Nehéz fog lenni"
+      ],
+      "de": [
+       "Es wird schwierig sein",
+       "Es wird schwer sein",
+       "Es wird schwierig"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "a prediction looks ahead.",
+      "hu": "A jóslat előre néz.",
+      "de": "Eine Vorhersage schaut nach vorn."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Te prometo que *vendré*.",
+     "model": {
+      "en": "I promise I will come.",
+      "hu": "Megígérem, hogy jönni fogok.",
+      "de": "Ich verspreche, dass ich kommen werde."
+     },
+     "accept": {
+      "en": [
+       "I promise I will come.",
+       "I promise I will come",
+       "I promise I am going to come",
+       "I promise that I will come",
+       "I promise that I am going to come",
+       "I promise you I will come",
+       "I promise you I am going to come",
+       "I promise you that I will come",
+       "I promise you that I am going to come"
+      ],
+      "hu": [
+       "Megígérem, hogy jönni fogok",
+       "Megígérem, hogy eljövök",
+       "Ígérem, hogy jövök"
+      ],
+      "de": [
+       "Ich verspreche, dass ich kommen werde",
+       "Ich verspreche dir, dass ich komme",
+       "Ich verspreche, dass ich komme"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "a promise looks ahead.",
+      "hu": "Az ígéret előre néz.",
+      "de": "Ein Versprechen schaut nach vorn."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "Si estudias, *aprobarás*.",
+     "model": {
+      "en": "If you study, you will pass.",
+      "hu": "Ha tanulsz, átmész.",
+      "de": "Wenn du lernst, wirst du bestehen."
+     },
+     "accept": {
+      "en": [
+       "If you study, you will pass.",
+       "if you study you will pass",
+       "if you study you are going to pass"
+      ],
+      "hu": [
+       "Ha tanulsz, átmész",
+       "Ha tanulsz, sikeres leszel",
+       "Ha tanulsz, átmész a vizsgán"
+      ],
+      "de": [
+       "Wenn du lernst, wirst du bestehen",
+       "Wenn du lernst, bestehst du"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "the other half of si + present.",
+      "hu": "A si + jelen idő másik fele.",
+      "de": "die andere Hälfte von si + Präsens."
+     }
+    },
+    {
+     "id": "trans-19",
+     "dir": "fromEs",
+     "sentence": "Normalmente *como* en casa.",
+     "model": {
+      "en": "I normally eat at home.",
+      "hu": "Általában otthon eszem.",
+      "de": "Normalerweise esse ich zu Hause."
+     },
+     "accept": {
+      "en": [
+       "I normally eat at home.",
+       "normally I eat at home",
+       "I eat at home normally",
+       "usually I eat at home",
+       "I eat at home usually"
+      ],
+      "hu": [
+       "Általában otthon eszem",
+       "Általában otthon étkezem",
+       "Otthon szoktam enni"
+      ],
+      "de": [
+       "Normalerweise esse ich zu Hause",
+       "Ich esse normalerweise zu Hause",
+       "Gewöhnlich esse ich zu Hause"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "normalmente is a usual thing now.",
+      "hu": "A normalmente valami mostani, szokásos dolgot jelent.",
+      "de": "normalmente meint etwas, das jetzt üblich ist."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Hablo con ella.",
+     "tr": {
+      "en": "I talk to her.",
+      "hu": "Beszélek vele.",
+      "de": "Ich spreche mit ihr."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Hablaré* con ella.",
+     "accept": [
+      "Hablaré con ella.",
+      "hablaré con ella",
+      "yo hablaré con ella"
+     ],
+     "why": {
+      "en": "hablo → hablaré (whole infinitive + é)",
+      "hu": "hablo → hablaré (teljes főnévi igenév + é)",
+      "de": "hablo → hablaré (ganzer Infinitiv + é)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Vivimos aquí.",
+     "tr": {
+      "en": "We live here.",
+      "hu": "Itt élünk.",
+      "de": "Wir wohnen hier."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Viviremos* aquí.",
+     "accept": [
+      "Viviremos aquí.",
+      "viviremos aquí",
+      "nosotros/nosotras viviremos aquí"
+     ],
+     "why": {
+      "en": "vivimos → viviremos (infinitive + emos)",
+      "hu": "vivimos → viviremos (főnévi igenév + emos)",
+      "de": "vivimos → viviremos (Infinitiv + emos)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Tengo tiempo.",
+     "tr": {
+      "en": "I have time.",
+      "hu": "Van időm.",
+      "de": "Ich habe Zeit."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Tendré* tiempo.",
+     "accept": [
+      "Tendré tiempo.",
+      "tendré tiempo",
+      "yo tendré tiempo"
+     ],
+     "why": {
+      "en": "tengo → tendré (stem tendr-)",
+      "hu": "tengo → tendré (tő: tendr-)",
+      "de": "tengo → tendré (Stamm tendr-)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Salen a las siete.",
+     "tr": {
+      "en": "They leave at seven.",
+      "hu": "Hétkor indulnak.",
+      "de": "Sie gehen um sieben los."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Saldrán* a las siete.",
+     "accept": [
+      "Saldrán a las siete.",
+      "saldrán a las siete",
+      "saldrán a las 7",
+      "ellos/ellas saldrán a las siete",
+      "ellos/ellas saldrán a las 7"
+     ],
+     "why": {
+      "en": "salen → saldrán (stem saldr-)",
+      "hu": "salen → saldrán (tő: saldr-)",
+      "de": "salen → saldrán (Stamm saldr-)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Hay mucha gente.",
+     "tr": {
+      "en": "There are a lot of people.",
+      "hu": "Sok ember van.",
+      "de": "Es gibt viele Leute."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Habrá* mucha gente.",
+     "accept": [
+      "Habrá mucha gente.",
+      "habrá mucha gente"
+     ],
+     "why": {
+      "en": "hay → habrá (stem habr-)",
+      "hu": "hay → habrá (tő: habr-)",
+      "de": "hay → habrá (Stamm habr-)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Dices la verdad.",
+     "tr": {
+      "en": "You tell the truth.",
+      "hu": "Igazat mondasz.",
+      "de": "Du sagst die Wahrheit."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Dirás* la verdad.",
+     "accept": [
+      "Dirás la verdad.",
+      "dirás la verdad",
+      "tú dirás la verdad"
+     ],
+     "why": {
+      "en": "dices → dirás (stem dir-)",
+      "hu": "dices → dirás (tő: dir-)",
+      "de": "dices → dirás (Stamm dir-)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Ana viene.",
+     "tr": {
+      "en": "Ana comes.",
+      "hu": "Ana jön.",
+      "de": "Ana kommt."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "Ana *vendrá*.",
+     "accept": [
+      "Ana vendrá.",
+      "ella vendrá"
+     ],
+     "why": {
+      "en": "viene → vendrá (stem vendr-)",
+      "hu": "viene → vendrá (tő: vendr-)",
+      "de": "viene → vendrá (Stamm vendr-)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Pongo la mesa.",
+     "tr": {
+      "en": "I set the table.",
+      "hu": "Megterítem az asztalt.",
+      "de": "Ich decke den Tisch."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Pondré* la mesa.",
+     "accept": [
+      "Pondré la mesa.",
+      "pondré la mesa",
+      "yo pondré la mesa"
+     ],
+     "why": {
+      "en": "pongo → pondré (stem pondr-)",
+      "hu": "pongo → pondré (tő: pondr-)",
+      "de": "pongo → pondré (Stamm pondr-)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Haces la cena.",
+     "tr": {
+      "en": "You make dinner.",
+      "hu": "Te csinálod a vacsorát.",
+      "de": "Du machst das Abendessen."
+     },
+     "to": {
+      "en": "the future in one word",
+      "hu": "egyszerű jövő idő (egy szóval)",
+      "de": "Futur I in einem Wort"
+     },
+     "color": "e",
+     "model": "*Harás* la cena.",
+     "accept": [
+      "Harás la cena.",
+      "harás la cena",
+      "tú harás la cena"
+     ],
+     "why": {
+      "en": "haces → harás (stem har-)",
+      "hu": "haces → harás (tő: har-)",
+      "de": "haces → harás (Stamm har-)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Estudiaré más.",
+     "tr": {
+      "en": "I will study more.",
+      "hu": "Többet fogok tanulni.",
+      "de": "Ich werde mehr lernen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Estudio* más.",
+     "accept": [
+      "Estudio más.",
+      "estudio más",
+      "yo estudio más"
+     ],
+     "why": {
+      "en": "estudiaré → estudio (the é ending goes away)",
+      "hu": "estudiaré → estudio (az é végződés eltűnik)",
+      "de": "estudiaré → estudio (die Endung é fällt weg)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Comeremos en casa.",
+     "tr": {
+      "en": "We will eat at home.",
+      "hu": "Otthon fogunk enni.",
+      "de": "Wir werden zu Hause essen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Comemos* en casa.",
+     "accept": [
+      "Comemos en casa.",
+      "comemos en casa",
+      "nosotros/nosotras comemos en casa"
+     ],
+     "why": {
+      "en": "comeremos → comemos (no -er-)",
+      "hu": "comeremos → comemos (nincs -er-)",
+      "de": "comeremos → comemos (ohne -er-)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Luis irá al banco.",
+     "tr": {
+      "en": "Luis will go to the bank.",
+      "hu": "Luis a bankba fog menni.",
+      "de": "Luis wird zur Bank gehen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "Luis *va* al banco.",
+     "accept": [
+      "Luis va al banco.",
+      "Luis va al banco"
+     ],
+     "why": {
+      "en": "irá → va (ir is irregular)",
+      "hu": "irá → va (az ir szabálytalan)",
+      "de": "irá → va (ir ist unregelmäßig)"
+     }
+    },
+    {
+     "id": "transform-12",
+     "sentence": "Sabrán la respuesta.",
+     "tr": {
+      "en": "They will know the answer.",
+      "hu": "Tudni fogják a választ.",
+      "de": "Sie werden die Antwort wissen."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Saben* la respuesta.",
+     "accept": [
+      "Saben la respuesta.",
+      "saben la respuesta",
+      "ellos/ellas saben la respuesta"
+     ],
+     "why": {
+      "en": "sabrán → saben (the stem is back to sab-)",
+      "hu": "sabrán → saben (a tő újra sab-)",
+      "de": "sabrán → saben (der Stamm ist wieder sab-)"
+     }
+    },
+    {
+     "id": "transform-13",
+     "sentence": "Trabajarás mucho.",
+     "tr": {
+      "en": "You will work a lot.",
+      "hu": "Sokat fogsz dolgozni.",
+      "de": "Du wirst viel arbeiten."
+     },
+     "to": {
+      "en": "the present",
+      "hu": "jelen idő",
+      "de": "Präsens"
+     },
+     "color": "d",
+     "model": "*Trabajas* mucho.",
+     "accept": [
+      "Trabajas mucho.",
+      "trabajas mucho",
+      "tú trabajas mucho"
+     ],
+     "why": {
+      "en": "trabajarás → trabajas (back to the short stem)",
+      "hu": "trabajarás → trabajas (vissza a rövid tőre)",
+      "de": "trabajarás → trabajas (zurück zum kurzen Stamm)"
+     }
+    }
+   ]
+  }
+ ]
+}

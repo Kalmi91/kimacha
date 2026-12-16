@@ -9,6 +9,9 @@ jest.mock('expo-speech', () => ({
 }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
+// por-para has its own A2 practice page now; this file plays the old write kind, so it runs on the old lesson page
+jest.mock('@/lib/grammar/lessonPractice', () => ({ ...jest.requireActual('@/lib/grammar/lessonPractice'), practiceFor: () => null }));
+
 let mockTopicId = 'por-para';
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn() }),

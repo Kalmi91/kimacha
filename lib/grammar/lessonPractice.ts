@@ -13,8 +13,9 @@
 // the sync ever gets a rule for these rows; until then nothing in the row shape can prevent the loss.
 
 import { sentenceBuildMatch } from '@/lib/answerMatch';
-import type { GrammarGapItem } from '@/lib/games/content';
+import type { GrammarGapItem, GrammarKind } from '@/lib/games/content';
 import { shuffleArray } from '@/lib/shuffle';
+import { isA2Topic, resolveA2, type A2Cell, type A2Lesson } from './a2Practice';
 import { betterBest, kindBestKey, kindRunKey, kindProgressFromRows } from './lessonScore';
 import type { ClozeItem, ContentLang, WhyItem } from './lessonTypes';
 import { lessonFor } from './syllabus';
@@ -49,6 +50,13 @@ export const ROUND_SIZE: Readonly<Record<ExerciseId, number>> = {
   opencloze: 10,
   transform: 5,
 };
+
+/** A table round (`table1` ...) of the A2 lessons, and their lesson test: rounds that are not one of the exercises. */
+export type RoundKind = ExerciseId | `table${number}` | 'test';
+export const TABLE_ROUND_SIZE = 10;
+export const TEST_ROUND_SIZE = 10;
+export const isTableKind = (k: string): k is `table${number}` => /^table\d+$/.test(k);
+const roundSizeOf = (k: RoundKind): number => (isTableKind(k) ? TABLE_ROUND_SIZE : k === 'test' ? TEST_ROUND_SIZE : ROUND_SIZE[k]);
 
 export const PRACTICE_TOPIC = 'indefinido-imperfecto';
 const PRACTICE_LANG = 'es';
@@ -190,6 +198,9 @@ export interface LessonPractice {
   topic: string;
   page: PracticePage;
   exercises: PracticeExercise[];
+  /** The A2 lessons only (lib/grammar/a2Practice.ts): the lesson page data, and the old kinds their rounds also score. */
+  a2?: A2Lesson;
+  legacyKinds?: GrammarKind[];
 }
 
 // ---- loading
@@ -248,10 +259,17 @@ function resolve(): LessonPractice | null {
 }
 
 let cached: LessonPractice | null | undefined;
+const a2Cached = new Map<string, LessonPractice | null>();
 
-/** The practice of a lesson: only for the Spanish course lesson `indefinido-imperfecto`, `null` for every other one. */
+/** The practice of a lesson: the Spanish course lesson `indefinido-imperfecto` and the 24 A2 lessons (a2Practice.ts), `null` for every other one. */
 export function practiceFor(learnedLang: string, topicId: string): LessonPractice | null {
-  if (learnedLang !== PRACTICE_LANG || topicId !== PRACTICE_TOPIC) return null;
+  if (learnedLang !== PRACTICE_LANG) return null;
+  if (topicId !== PRACTICE_TOPIC) {
+    if (!isA2Topic(topicId)) return null;
+    // a file is read when its lesson is opened for the first time
+    if (!a2Cached.has(topicId)) a2Cached.set(topicId, resolveA2(topicId));
+    return a2Cached.get(topicId) ?? null;
+  }
   if (cached === undefined) cached = resolve();
   return cached;
 }
@@ -261,6 +279,29 @@ export function exerciseOf<K extends ExerciseId>(p: LessonPractice, id: K): Prac
   if (!e) throw new Error(`practice: no exercise ${id}`);
   return e as unknown as PracticeExerciseOf<K>;
 }
+
+export type RoundView = ExerciseId | 'cell';
+export interface RoundEntry {
+  view: RoundView;
+  item: PracticeItem | A2Cell;
+}
+
+/** What a round draws from: the items of one exercise, the cells of one table, or (the A2 lesson test) the items of every exercise. */
+export function roundEntries(p: LessonPractice, kind: RoundKind): Map<string, RoundEntry> {
+  const out = new Map<string, RoundEntry>();
+  if (isTableKind(kind)) {
+    for (const c of p.a2?.tables.find((t) => t.id === kind)?.cells ?? []) out.set(c.id, { view: 'cell', item: c });
+    return out;
+  }
+  for (const e of p.exercises) {
+    if (kind !== 'test' && e.id !== kind) continue;
+    for (const item of e.items) out.set(item.id, { view: e.id, item: item as PracticeItem });
+  }
+  return out;
+}
+
+/** The exercises of a lesson in the order of its page. */
+export const exerciseIdsOf = (p: LessonPractice): ExerciseId[] => p.exercises.map((e) => e.id);
 
 /** A seeded order of 0..n-1 (the options of a question are shown in it). */
 export function shuffledIndexes(n: number, seed: number): number[] {
@@ -293,8 +334,8 @@ export interface PracticeRound {
  * A new round: unseen items (not answered right yet) first, random among them, then the seen ones to fill up; the drawn
  * items are shuffled again so a round does not start with all the unseen ones in a fixed order.
  */
-export function drawRound(exercise: ExerciseId, itemIds: readonly string[], right: ReadonlySet<string>, seed: number): PracticeRound {
-  const size = Math.min(ROUND_SIZE[exercise], itemIds.length);
+export function drawRound(exercise: RoundKind, itemIds: readonly string[], right: ReadonlySet<string>, seed: number): PracticeRound {
+  const size = Math.min(roundSizeOf(exercise), itemIds.length);
   const unseen = shuffleArray(
     itemIds.filter((id) => !right.has(id)),
     seed,
@@ -343,10 +384,10 @@ export function exerciseShare(items: readonly { id: string }[], right: ReadonlyS
   return Math.min(1, n / items.length);
 }
 
-/** The lesson bar: the average of the shares of the 8 exercises, whole percent (rounded down). */
+/** The lesson bar: the average of the shares of the lesson's exercises (8, or 6 in the A2 lessons), whole percent (rounded down). */
 export function lessonPracticePercent(p: LessonPractice, progress: Partial<Record<ExerciseId, ReadonlySet<string>>>): number {
-  const shares = EXERCISE_IDS.map((id) => exerciseShare(exerciseOf(p, id).items, progress[id] ?? new Set()));
-  return Math.floor((shares.reduce((a, b) => a + b, 0) / EXERCISE_IDS.length) * 100 + 1e-6);
+  const shares = p.exercises.map((e) => exerciseShare(e.items, progress[e.id] ?? new Set()));
+  return Math.floor((shares.reduce((a, b) => a + b, 0) / shares.length) * 100 + 1e-6);
 }
 
 // ---- stored rows
@@ -357,20 +398,20 @@ export interface PracticeRow {
   data: unknown;
 }
 
-export const rightKey = (topicId: string, exercise: ExerciseId): string => `${topicId}:practice:${exercise}`;
-export const roundKey = (topicId: string, exercise: ExerciseId): string => `${rightKey(topicId, exercise)}:round`;
+export const rightKey = (topicId: string, exercise: RoundKind): string => `${topicId}:practice:${exercise}`;
+export const roundKey = (topicId: string, exercise: RoundKind): string => `${rightKey(topicId, exercise)}:round`;
 
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isInt = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
 
 /** The row that stores the right items; `rightIds` is merged with what the row had, so it never shrinks. */
-export function rightRow(topicId: string, exercise: ExerciseId, before: ReadonlySet<string>, rightIds: readonly string[]): PracticeRow {
+export function rightRow(topicId: string, exercise: RoundKind, before: ReadonlySet<string>, rightIds: readonly string[]): PracticeRow {
   const all = new Set([...before, ...rightIds]);
   return { itemId: rightKey(topicId, exercise), state: PRACTICE_STATE, data: { v: 1, right: [...all].sort() } };
 }
 
 /** The right items of an exercise from the stored rows; a missing, broken or old-shaped row gives none, unknown ids are dropped. */
-export function rightFromRows(rows: readonly PracticeRow[], topicId: string, exercise: ExerciseId, validIds: ReadonlySet<string>): Set<string> {
+export function rightFromRows(rows: readonly PracticeRow[], topicId: string, exercise: RoundKind, validIds: ReadonlySet<string>): Set<string> {
   const key = rightKey(topicId, exercise);
   const row = rows.find((r) => r.itemId === key && r.state === PRACTICE_STATE);
   const d = row?.data as { v?: unknown; right?: unknown } | null | undefined;
@@ -379,7 +420,7 @@ export function rightFromRows(rows: readonly PracticeRow[], topicId: string, exe
 }
 
 /** The row that stores the unfinished round (`null` clears it). */
-export function roundRow(topicId: string, exercise: ExerciseId, round: PracticeRound | null): PracticeRow {
+export function roundRow(topicId: string, exercise: RoundKind, round: PracticeRound | null): PracticeRow {
   return { itemId: roundKey(topicId, exercise), state: ROUND_STATE, data: round === null ? null : { v: 1, ...round } };
 }
 
@@ -389,14 +430,14 @@ const isMiss = (m: unknown): m is PracticeMiss => {
 };
 
 /** The unfinished round from the stored rows, or null when there is none, it is finished, it is broken or it holds an unknown item. */
-export function roundFromRows(rows: readonly PracticeRow[], topicId: string, exercise: ExerciseId, validIds: ReadonlySet<string>): PracticeRound | null {
+export function roundFromRows(rows: readonly PracticeRow[], topicId: string, exercise: RoundKind, validIds: ReadonlySet<string>): PracticeRound | null {
   const key = roundKey(topicId, exercise);
   const row = rows.find((r) => r.itemId === key && r.state === ROUND_STATE);
   const d = row?.data as (Partial<PracticeRound> & { v?: unknown }) | null | undefined;
   if (!d || d.v !== 1) return null;
   const { seed, size, ids, n, ok, bad, misses } = d;
   if (typeof seed !== 'number' || !Number.isFinite(seed)) return null;
-  if (!isInt(size, 1, ROUND_SIZE[exercise]) || !isStrings(ids) || !isStrings(bad) || !Array.isArray(misses) || !misses.every(isMiss)) return null;
+  if (!isInt(size, 1, roundSizeOf(exercise)) || !isStrings(ids) || !isStrings(bad) || !Array.isArray(misses) || !misses.every(isMiss)) return null;
   if (!isInt(ok, 0, size - 1) || !isInt(n, 0, ids.length - 1)) return null;
   if (ids.length < size || !ids.every((id) => validIds.has(id)) || !bad.every((id) => ids.includes(id))) return null;
   return { seed, size, ids, n, ok, bad, misses };
@@ -406,10 +447,17 @@ export function roundFromRows(rows: readonly PracticeRow[], topicId: string, exe
 export function progressFromRows(rows: readonly PracticeRow[], p: LessonPractice): PracticeProgress {
   const out = {} as Record<ExerciseId, ReadonlySet<string>>;
   for (const id of EXERCISE_IDS) {
-    out[id] = rightFromRows(rows, p.topic, id, new Set(exerciseOf(p, id).items.map((i) => i.id)));
+    const own = p.exercises.find((e) => e.id === id);
+    out[id] = rightFromRows(rows, p.topic, id, new Set(own ? own.items.map((i) => i.id) : []));
   }
   return out;
 }
+
+/** A round of an exercise finished once (the A2 lesson test unlocks when all 6 have): the exercise's own `:fin` row. */
+export const finKey = (topicId: string, exercise: ExerciseId): string => `${rightKey(topicId, exercise)}:fin`;
+export const finRow = (topicId: string, exercise: ExerciseId): PracticeRow => ({ itemId: finKey(topicId, exercise), state: 'fin', data: { v: 1 } });
+export const exercisesFinished = (rows: readonly PracticeRow[], p: LessonPractice): boolean =>
+  p.exercises.length > 0 && p.exercises.every((e) => rows.some((r) => r.itemId === finKey(p.topic, e.id) && r.state === 'fin'));
 
 /** The exercise whose old kind the round also scores (the new `pick` and `trans` have no old kind). */
 const LEGACY_KIND: Partial<Record<ExerciseId, 'choice' | 'match' | 'why' | 'order' | 'opencloze' | 'transform'>> = {
@@ -426,14 +474,26 @@ const LEGACY_KIND: Partial<Record<ExerciseId, 'choice' | 'match' | 'why' | 'orde
  * test unlock work as before: the best round of the kind (a weaker one does not lower it) and, from 80%, the done row.
  * The old abandoned `:run` row of the kind is cleared, as the old finish() did (a stale high run would keep the course percent too high).
  */
-export function legacyRowsAtRoundEnd(rows: readonly PracticeRow[], topicId: string, exercise: ExerciseId, correct: number, total: number): PracticeRow[] {
-  const kind = LEGACY_KIND[exercise];
-  if (!kind) return [];
-  const prev = kindProgressFromRows([...rows], topicId, kind).best;
-  const out: PracticeRow[] = [{ itemId: kindBestKey(topicId, kind), state: 'best', data: betterBest(prev, { correct, total }) }];
-  if (total > 0 && Math.round((correct / total) * 100) >= 80) out.push({ itemId: `${topicId}:${kind}`, state: 'done', data: { correct, total } });
-  out.push({ itemId: kindRunKey(topicId, kind), state: 'run', data: null });
-  return out;
+export function legacyRowsAtRoundEnd(
+  rows: readonly PracticeRow[],
+  topicId: string,
+  exercise: ExerciseId,
+  correct: number,
+  total: number,
+  /** The A2 lessons: the old kinds of the lesson this exercise scores (lib/grammar/a2Practice.ts legacyKindsOf). */
+  kinds?: readonly GrammarKind[],
+): PracticeRow[] {
+  const own = LEGACY_KIND[exercise];
+  return (kinds ?? (own ? [own] : [])).flatMap((kind) => {
+    const was = kindProgressFromRows([...rows], topicId, kind);
+    // an A2 lesson may have old results that are not a best row (an unfinished old round, the old counters): they count too
+    const prev = kinds ? [was.run, was.best || was.run ? null : was.legacy].reduce((b, r) => (r && r.total > 0 ? betterBest(b, { correct: r.correct, total: r.total }) : b), was.best) : was.best;
+    const wasDone = !!kinds && rows.some((r) => r.itemId === `${topicId}:${kind}` && r.state === 'done');
+    const out: PracticeRow[] = [{ itemId: kindBestKey(topicId, kind), state: 'best', data: betterBest(prev, { correct, total }) }];
+    if (!wasDone && total > 0 && Math.round((correct / total) * 100) >= 80) out.push({ itemId: `${topicId}:${kind}`, state: 'done', data: { correct, total } });
+    out.push({ itemId: kindRunKey(topicId, kind), state: 'run', data: null });
+    return out;
+  });
 }
 
 // ---- answer checking
@@ -481,7 +541,8 @@ export function orderAnswerRight(item: OrderItem, placed: readonly string[]): bo
  * ids, so XP earned for them elsewhere is shared; the exercise's own items (pick-1, match-1, trans-1 ...) get the lesson's name
  * in front, so another lesson on the same engine cannot collide with them.
  */
-export function xpItemId(topicId: string, exercise: ExerciseId, id: string): string {
+export function xpItemId(topicId: string, exercise: RoundKind, id: string): string {
+  if (topicId !== PRACTICE_TOPIC) return `${topicId}:${id}`;
   const own = FILE.exercises.find((e) => e.id === exercise)?.items.find((i) => i.id === id)?.own === true;
   return own ? id : `${topicId}:${id}`;
 }

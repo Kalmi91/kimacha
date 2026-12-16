@@ -1,0 +1,3206 @@
+{
+ "format": 2,
+ "topic": "cuantificadores",
+ "title": {
+  "en": "Quantity: todo, cada, otro, mismo, demasiado, bastante",
+  "hu": "Mennyiség: todo, cada, otro, mismo, demasiado, bastante",
+  "de": "Menge: todo, cada, otro, mismo, demasiado, bastante"
+ },
+ "sub": {
+  "en": "todos los días = every day",
+  "hu": "todos los días = minden nap",
+  "de": "todos los días = jeden Tag"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "the whole",
+    "hu": "az egész",
+    "de": "das Ganze"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "every, each",
+    "hu": "minden, mindegyik",
+    "de": "jeder, jede"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "other, same",
+    "hu": "másik, ugyanaz",
+    "de": "anderer, derselbe"
+   },
+   "color": "a"
+  },
+  {
+   "name": {
+    "en": "too much, enough",
+    "hu": "túl sok, elég",
+    "de": "zu viel, genug"
+   },
+   "color": "s"
+  }
+ ],
+ "ask": {
+  "en": "What does the underlined word say?",
+  "hu": "Mit mond az aláhúzott szó?",
+  "de": "Was sagt das unterstrichene Wort?"
+ },
+ "askRule": {
+  "en": "Which word do you use for this?",
+  "hu": "Melyik szót használod ehhez?",
+  "de": "Welches Wort benutzt du dafür?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "They agree with the noun",
+    "hu": "Igazodnak a főnévhez",
+    "de": "Sie richten sich nach dem Nomen"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "tod{e o}, otr{e o}, mism{e o}, demasiad{e o} change like adjectives: {e -o, -a, -os, -as}",
+     "hu": "tod{e o}, otr{e o}, mism{e o}, demasiad{e o} úgy változnak, mint a melléknevek: {e -o, -a, -os, -as}",
+     "de": "tod{e o}, otr{e o}, mism{e o}, demasiad{e o} verändern sich wie Adjektive: {e -o, -a, -os, -as}"
+    },
+    {
+     "en": "bastante only adds {e -s}: bastant{e es} amigos",
+     "hu": "A bastante csak {e -s}-t kap: bastant{e es} amigos",
+     "de": "Bastante bekommt nur {e -s}: bastant{e es} amigos"
+    },
+    {
+     "en": "cada never changes: cada niño, cada casa",
+     "hu": "A cada sosem változik: cada niño, cada casa",
+     "de": "Cada ändert sich nie: cada niño, cada casa"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "With or without el, la",
+    "hu": "El, la-val vagy anélkül",
+    "de": "Mit oder ohne el, la"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "todo + {e el}: todo {e el} día = all day, todos {e los} días = every day",
+     "hu": "todo + {e el}: todo {e el} día = egész nap, todos {e los} días = minden nap",
+     "de": "todo + {e el}: todo {e el} día = den ganzen Tag, todos {e los} días = jeden Tag"
+    },
+    {
+     "en": "{e el} + mismo: {e el} mismo libro",
+     "hu": "{e el} + mismo: {e el} mismo libro",
+     "de": "{e el} + mismo: {e el} mismo libro"
+    },
+    {
+     "en": "otro without un: otro café, not un otro café",
+     "hu": "otro un nélkül: otro café, nem un otro café",
+     "de": "otro ohne un: otro café, nicht un otro café"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Before an adjective, no change",
+    "hu": "Melléknév előtt nem változik",
+    "de": "Vor einem Adjektiv ändert es sich nicht"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "demasiado caro, bastante barata",
+     "hu": "demasiado caro, bastante barata",
+     "de": "demasiado caro, bastante barata"
+    },
+    {
+     "en": "gente is singular: demasiad{e a} gente",
+     "hu": "A gente egyes szám: demasiad{e a} gente",
+     "de": "Gente ist Singular: demasiad{e a} gente"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "All, each",
+    "hu": "Mind, minden egyes",
+    "de": "Alle, jeder"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "todo el día",
+     "gloss": {
+      "en": "all day",
+      "hu": "egész nap",
+      "de": "den ganzen Tag"
+     },
+     "example": "Trabajo {e todo el} día.",
+     "tr": {
+      "en": "I work all day long.",
+      "hu": "Egész nap dolgozom.",
+      "de": "Ich arbeite den ganzen Tag."
+     }
+    },
+    {
+     "word": "todos los días",
+     "gloss": {
+      "en": "every day",
+      "hu": "minden nap",
+      "de": "jeden Tag"
+     },
+     "example": "{e Todos los} días tomo café.",
+     "tr": {
+      "en": "I drink coffee every day.",
+      "hu": "Minden nap kávét iszom.",
+      "de": "Ich trinke jeden Tag Kaffee."
+     }
+    },
+    {
+     "word": "toda la semana",
+     "gloss": {
+      "en": "all week",
+      "hu": "egész héten",
+      "de": "die ganze Woche"
+     },
+     "example": "Estudio {e toda la} semana.",
+     "tr": {
+      "en": "I study the whole week.",
+      "hu": "Egész héten tanulok.",
+      "de": "Ich lerne die ganze Woche."
+     }
+    },
+    {
+     "word": "cada",
+     "gloss": {
+      "en": "each, every",
+      "hu": "minden egyes",
+      "de": "jeder, jede"
+     },
+     "example": "{e Cada} niño tiene un libro.",
+     "tr": {
+      "en": "Each child has a book.",
+      "hu": "Minden gyereknek van egy könyve.",
+      "de": "Jedes Kind hat ein Buch."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Other, same",
+    "hu": "Másik, ugyanaz",
+    "de": "Anderer, derselbe"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "otro",
+     "gloss": {
+      "en": "another",
+      "hu": "másik / még egy",
+      "de": "ein anderer"
+     },
+     "example": "Quiero {e otro} café.",
+     "tr": {
+      "en": "I want another coffee.",
+      "hu": "Kérek még egy kávét.",
+      "de": "Ich möchte noch einen Kaffee."
+     }
+    },
+    {
+     "word": "el otro",
+     "gloss": {
+      "en": "the other one",
+      "hu": "a másik",
+      "de": "der andere"
+     },
+     "example": "{e El otro} libro es más caro.",
+     "tr": {
+      "en": "The other book is more expensive.",
+      "hu": "A másik könyv drágább.",
+      "de": "Das andere Buch ist teurer."
+     }
+    },
+    {
+     "word": "la misma",
+     "gloss": {
+      "en": "the same",
+      "hu": "ugyanaz",
+      "de": "dieselbe"
+     },
+     "example": "Vivimos en {e la misma} casa.",
+     "tr": {
+      "en": "We live in the same house.",
+      "hu": "Ugyanabban a házban lakunk.",
+      "de": "Wir wohnen im selben Haus."
+     }
+    },
+    {
+     "word": "ahora mismo",
+     "gloss": {
+      "en": "right now",
+      "hu": "éppen most",
+      "de": "jetzt gleich"
+     },
+     "example": "Voy {e ahora mismo}.",
+     "tr": {
+      "en": "I am going right now.",
+      "hu": "Éppen most megyek.",
+      "de": "Ich gehe jetzt gleich."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How much",
+    "hu": "Mennyi",
+    "de": "Wie viel"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "demasiada",
+     "gloss": {
+      "en": "too many, too much",
+      "hu": "túl sok",
+      "de": "zu viel, zu viele"
+     },
+     "example": "Hay {e demasiada} gente aquí.",
+     "tr": {
+      "en": "There are too many people here.",
+      "hu": "Túl sok ember van itt.",
+      "de": "Hier sind zu viele Leute."
+     }
+    },
+    {
+     "word": "demasiado + adjective",
+     "label": {
+      "en": "demasiado + adjective",
+      "hu": "demasiado + melléknév",
+      "de": "demasiado + Adjektiv"
+     },
+     "gloss": {
+      "en": "too",
+      "hu": "túl",
+      "de": "zu"
+     },
+     "example": "Este libro es {e demasiado} caro.",
+     "tr": {
+      "en": "This book is too expensive.",
+      "hu": "Ez a könyv túl drága.",
+      "de": "Dieses Buch ist zu teuer."
+     }
+    },
+    {
+     "word": "bastantes",
+     "gloss": {
+      "en": "quite a few",
+      "hu": "elég sok",
+      "de": "ziemlich viele"
+     },
+     "example": "Tiene {e bastantes} amigos.",
+     "tr": {
+      "en": "He has quite a few friends.",
+      "hu": "Elég sok barátja van.",
+      "de": "Er hat ziemlich viele Freunde."
+     }
+    },
+    {
+     "word": "bastante + adjective",
+     "label": {
+      "en": "bastante + adjective",
+      "hu": "bastante + melléknév",
+      "de": "bastante + Adjektiv"
+     },
+     "gloss": {
+      "en": "fairly",
+      "hu": "elég",
+      "de": "ziemlich"
+     },
+     "example": "El restaurante es {e bastante} barato.",
+     "tr": {
+      "en": "The restaurant is fairly cheap.",
+      "hu": "Az étterem elég olcsó.",
+      "de": "Das Restaurant ist ziemlich günstig."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b todo el día}",
+    "gloss": {
+     "en": "one whole day",
+     "hu": "egy egész nap",
+     "de": "ein ganzer Tag"
+    },
+    "example": "Estudio todo el día.",
+    "tr": {
+     "en": "I study all day long.",
+     "hu": "Egész nap tanulok.",
+     "de": "Ich lerne den ganzen Tag."
+    }
+   },
+   {
+    "word": "{e todos los días}",
+    "gloss": {
+     "en": "every day",
+     "hu": "minden nap",
+     "de": "jeden Tag"
+    },
+    "example": "Estudio todos los días.",
+    "tr": {
+     "en": "I study every day.",
+     "hu": "Minden nap tanulok.",
+     "de": "Ich lerne jeden Tag."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b cada día}",
+    "gloss": {
+     "en": "singular, no los",
+     "hu": "egyes szám, nincs los",
+     "de": "Singular, kein los"
+    },
+    "example": "Cada día camino un poco.",
+    "tr": {
+     "en": "I walk a little every day.",
+     "hu": "Minden nap sétálok egy kicsit.",
+     "de": "Ich gehe jeden Tag ein Stück zu Fuß."
+    }
+   },
+   {
+    "word": "{e todos los días}",
+    "gloss": {
+     "en": "same meaning",
+     "hu": "ugyanaz a jelentés",
+     "de": "gleiche Bedeutung"
+    },
+    "example": "Todos los días camino un poco.",
+    "tr": {
+     "en": "I walk a little every day.",
+     "hu": "Minden nap sétálok egy kicsit.",
+     "de": "Ich gehe jeden Tag ein Stück zu Fuß."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b otro libro}",
+    "gloss": {
+     "en": "any other",
+     "hu": "bármelyik másik",
+     "de": "irgendein anderer"
+    },
+    "example": "Necesito otro libro.",
+    "tr": {
+     "en": "I need another book.",
+     "hu": "Kell még egy könyv.",
+     "de": "Ich brauche noch ein Buch."
+    }
+   },
+   {
+    "word": "{e el otro libro}",
+    "gloss": {
+     "en": "the one we know",
+     "hu": "az, amelyiket ismerjük",
+     "de": "der, den wir kennen"
+    },
+    "example": "Necesito el otro libro.",
+    "tr": {
+     "en": "I need the other book.",
+     "hu": "Kell a másik könyv.",
+     "de": "Ich brauche das andere Buch."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b mucha gente}",
+    "gloss": {
+     "en": "a lot",
+     "hu": "sok",
+     "de": "viele"
+    },
+    "example": "Hay mucha gente en el metro.",
+    "tr": {
+     "en": "There are a lot of people on the metro.",
+     "hu": "Sok ember van a metrón.",
+     "de": "In der U-Bahn sind viele Leute."
+    }
+   },
+   {
+    "word": "{e demasiada gente}",
+    "gloss": {
+     "en": "more than you want",
+     "hu": "több, mint amennyit szeretnél",
+     "de": "mehr, als man will"
+    },
+    "example": "Hay demasiada gente en el metro.",
+    "tr": {
+     "en": "There are too many people on the metro.",
+     "hu": "Túl sok ember van a metrón.",
+     "de": "In der U-Bahn sind zu viele Leute."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b bastante cara}",
+    "gloss": {
+     "en": "you can still pay",
+     "hu": "még kifizethető",
+     "de": "man kann es noch bezahlen"
+    },
+    "example": "Esta casa es bastante cara.",
+    "tr": {
+     "en": "This house is fairly expensive.",
+     "hu": "Ez a ház elég drága.",
+     "de": "Dieses Haus ist ziemlich teuer."
+    }
+   },
+   {
+    "word": "{e demasiado cara}",
+    "gloss": {
+     "en": "you cannot pay",
+     "hu": "nem fizethető ki",
+     "de": "man kann es nicht bezahlen"
+    },
+    "example": "Esta casa es demasiado cara.",
+    "tr": {
+     "en": "This house is too expensive.",
+     "hu": "Ez a ház túl drága.",
+     "de": "Dieses Haus ist zu teuer."
+    }
+   }
+  ]
+ ],
+ "diff": [],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "m. = masculine, f. = feminine",
+    "hu": "m. = hímnem, f. = nőnem",
+    "de": "m. = männlich, f. = weiblich"
+   },
+   "head": [
+    {
+     "en": ""
+    },
+    {
+     "en": "m.",
+     "hu": "m.",
+     "de": "m."
+    },
+    {
+     "en": "f.",
+     "hu": "f.",
+     "de": "f."
+    },
+    {
+     "en": "m. plural",
+     "hu": "m. többes szám",
+     "de": "m. Plural"
+    },
+    {
+     "en": "f. plural",
+     "hu": "f. többes szám",
+     "de": "f. Plural"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "all, every",
+       "hu": "minden, összes",
+       "de": "alle, jeder"
+      }
+     },
+     {
+      "form": "tod{e o}"
+     },
+     {
+      "form": "tod{e a}"
+     },
+     {
+      "form": "tod{e os}"
+     },
+     {
+      "form": "tod{e as}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "other",
+       "hu": "másik, más",
+       "de": "anderer"
+      }
+     },
+     {
+      "form": "otr{e o}"
+     },
+     {
+      "form": "otr{e a}"
+     },
+     {
+      "form": "otr{e os}"
+     },
+     {
+      "form": "otr{e as}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "same",
+       "hu": "ugyanaz",
+       "de": "derselbe"
+      }
+     },
+     {
+      "form": "mism{e o}"
+     },
+     {
+      "form": "mism{e a}"
+     },
+     {
+      "form": "mism{e os}"
+     },
+     {
+      "form": "mism{e as}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "too much",
+       "hu": "túl sok",
+       "de": "zu viel"
+      }
+     },
+     {
+      "form": "demasiad{e o}"
+     },
+     {
+      "form": "demasiad{e a}"
+     },
+     {
+      "form": "demasiad{e os}"
+     },
+     {
+      "form": "demasiad{e as}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "quite a lot",
+       "hu": "elég sok",
+       "de": "ziemlich viel"
+      }
+     },
+     {
+      "form": "bastant{e e}"
+     },
+     {
+      "form": "bastant{e e}"
+     },
+     {
+      "form": "bastant{e es}"
+     },
+     {
+      "form": "bastant{e es}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "each",
+       "hu": "mindegyik",
+       "de": "jeder einzelne"
+      }
+     },
+     {
+      "form": "cada"
+     },
+     {
+      "form": "cada"
+     },
+     {
+      "text": {
+       "en": ""
+      }
+     },
+     {
+      "text": {
+       "en": ""
+      }
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "all, every · m.",
+      "hu": "minden, összes · m.",
+      "de": "alle, jeder · m."
+     },
+     "tr": {
+      "en": "all day: ___ el día",
+      "hu": "egész nap: … el día",
+      "de": "den ganzen Tag: … el día"
+     },
+     "verb": "",
+     "accept": [
+      "todo"
+     ],
+     "form": "tod{e o}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "all, every · f.",
+      "hu": "minden, összes · f.",
+      "de": "alle, jeder · f."
+     },
+     "tr": {
+      "en": "all week: ___ la semana",
+      "hu": "egész héten: … la semana",
+      "de": "die ganze Woche: … la semana"
+     },
+     "verb": "",
+     "accept": [
+      "toda"
+     ],
+     "form": "tod{e a}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "all, every · m. plural",
+      "hu": "minden, összes · m. többes szám",
+      "de": "alle, jeder · m. Plural"
+     },
+     "tr": {
+      "en": "every day: ___ los días",
+      "hu": "minden nap: … los días",
+      "de": "jeden Tag: … los días"
+     },
+     "verb": "",
+     "accept": [
+      "todos"
+     ],
+     "form": "tod{e os}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "all, every · f. plural",
+      "hu": "minden, összes · f. többes szám",
+      "de": "alle, jeder · f. Plural"
+     },
+     "tr": {
+      "en": "every night: ___ las noches",
+      "hu": "minden este: … las noches",
+      "de": "jede Nacht: … las noches"
+     },
+     "verb": "",
+     "accept": [
+      "todas"
+     ],
+     "form": "tod{e as}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "other · m.",
+      "hu": "másik, más · m.",
+      "de": "anderer · m."
+     },
+     "tr": {
+      "en": "another coffee: ___ café",
+      "hu": "még egy kávé: … café",
+      "de": "noch ein Kaffee: … café"
+     },
+     "verb": "",
+     "accept": [
+      "otro"
+     ],
+     "form": "otr{e o}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "other · f.",
+      "hu": "másik, más · f.",
+      "de": "anderer · f."
+     },
+     "tr": {
+      "en": "another question: ___ pregunta",
+      "hu": "még egy kérdés: … pregunta",
+      "de": "noch eine Frage: … pregunta"
+     },
+     "verb": "",
+     "accept": [
+      "otra"
+     ],
+     "form": "otr{e a}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "other · m. plural",
+      "hu": "másik, más · m. többes szám",
+      "de": "anderer · m. Plural"
+     },
+     "tr": {
+      "en": "other books: ___ libros",
+      "hu": "más könyvek: … libros",
+      "de": "andere Bücher: … libros"
+     },
+     "verb": "",
+     "accept": [
+      "otros"
+     ],
+     "form": "otr{e os}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "other · f. plural",
+      "hu": "másik, más · f. többes szám",
+      "de": "anderer · f. Plural"
+     },
+     "tr": {
+      "en": "other houses: ___ casas",
+      "hu": "más házak: … casas",
+      "de": "andere Häuser: … casas"
+     },
+     "verb": "",
+     "accept": [
+      "otras"
+     ],
+     "form": "otr{e as}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "same · m.",
+      "hu": "ugyanaz · m.",
+      "de": "derselbe · m."
+     },
+     "tr": {
+      "en": "the same job: el ___ trabajo",
+      "hu": "ugyanaz a munka: el … trabajo",
+      "de": "dieselbe Arbeit: el … trabajo"
+     },
+     "verb": "",
+     "accept": [
+      "mismo"
+     ],
+     "form": "mism{e o}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "same · f.",
+      "hu": "ugyanaz · f.",
+      "de": "derselbe · f."
+     },
+     "tr": {
+      "en": "the same house: la ___ casa",
+      "hu": "ugyanaz a ház: la … casa",
+      "de": "dasselbe Haus: la … casa"
+     },
+     "verb": "",
+     "accept": [
+      "misma"
+     ],
+     "form": "mism{e a}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "same · m. plural",
+      "hu": "ugyanaz · m. többes szám",
+      "de": "derselbe · m. Plural"
+     },
+     "tr": {
+      "en": "the same books: los ___ libros",
+      "hu": "ugyanazok a könyvek: los … libros",
+      "de": "dieselben Bücher: los … libros"
+     },
+     "verb": "",
+     "accept": [
+      "mismos"
+     ],
+     "form": "mism{e os}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "same · f. plural",
+      "hu": "ugyanaz · f. többes szám",
+      "de": "derselbe · f. Plural"
+     },
+     "tr": {
+      "en": "the same things: las ___ cosas",
+      "hu": "ugyanazok a dolgok: las … cosas",
+      "de": "dieselben Dinge: las … cosas"
+     },
+     "verb": "",
+     "accept": [
+      "mismas"
+     ],
+     "form": "mism{e as}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "too much · m.",
+      "hu": "túl sok · m.",
+      "de": "zu viel · m."
+     },
+     "tr": {
+      "en": "too much noise: ___ ruido",
+      "hu": "túl sok zaj: … ruido",
+      "de": "zu viel Lärm: … ruido"
+     },
+     "verb": "",
+     "accept": [
+      "demasiado"
+     ],
+     "form": "demasiad{e o}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "too much · f.",
+      "hu": "túl sok · f.",
+      "de": "zu viel · f."
+     },
+     "tr": {
+      "en": "too many people: ___ gente",
+      "hu": "túl sok ember: … gente",
+      "de": "zu viele Leute: … gente"
+     },
+     "verb": "",
+     "accept": [
+      "demasiada"
+     ],
+     "form": "demasiad{e a}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "too much · m. plural",
+      "hu": "túl sok · m. többes szám",
+      "de": "zu viel · m. Plural"
+     },
+     "tr": {
+      "en": "too many books: ___ libros",
+      "hu": "túl sok könyv: … libros",
+      "de": "zu viele Bücher: … libros"
+     },
+     "verb": "",
+     "accept": [
+      "demasiados"
+     ],
+     "form": "demasiad{e os}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "too much · f. plural",
+      "hu": "túl sok · f. többes szám",
+      "de": "zu viel · f. Plural"
+     },
+     "tr": {
+      "en": "too many things: ___ cosas",
+      "hu": "túl sok dolog: … cosas",
+      "de": "zu viele Dinge: … cosas"
+     },
+     "verb": "",
+     "accept": [
+      "demasiadas"
+     ],
+     "form": "demasiad{e as}"
+    },
+    {
+     "id": "table1-16",
+     "person": {
+      "en": "quite a lot · m.",
+      "hu": "elég sok · m.",
+      "de": "ziemlich viel · m."
+     },
+     "tr": {
+      "en": "quite a lot of time: ___ tiempo",
+      "hu": "elég sok idő: … tiempo",
+      "de": "ziemlich viel Zeit: … tiempo"
+     },
+     "verb": "",
+     "accept": [
+      "bastante"
+     ],
+     "form": "bastant{e e}"
+    },
+    {
+     "id": "table1-17",
+     "person": {
+      "en": "quite a lot · f.",
+      "hu": "elég sok · f.",
+      "de": "ziemlich viel · f."
+     },
+     "tr": {
+      "en": "quite a lot of water: ___ agua",
+      "hu": "elég sok víz: … agua",
+      "de": "ziemlich viel Wasser: … agua"
+     },
+     "verb": "",
+     "accept": [
+      "bastante"
+     ],
+     "form": "bastant{e e}"
+    },
+    {
+     "id": "table1-18",
+     "person": {
+      "en": "quite a lot · m. plural",
+      "hu": "elég sok · m. többes szám",
+      "de": "ziemlich viel · m. Plural"
+     },
+     "tr": {
+      "en": "quite a few friends: ___ amigos",
+      "hu": "elég sok barát: … amigos",
+      "de": "ziemlich viele Freunde: … amigos"
+     },
+     "verb": "",
+     "accept": [
+      "bastantes"
+     ],
+     "form": "bastant{e es}"
+    },
+    {
+     "id": "table1-19",
+     "person": {
+      "en": "quite a lot · f. plural",
+      "hu": "elég sok · f. többes szám",
+      "de": "ziemlich viel · f. Plural"
+     },
+     "tr": {
+      "en": "quite a few things: ___ cosas",
+      "hu": "elég sok dolog: … cosas",
+      "de": "ziemlich viele Dinge: … cosas"
+     },
+     "verb": "",
+     "accept": [
+      "bastantes"
+     ],
+     "form": "bastant{e es}"
+    },
+    {
+     "id": "table1-20",
+     "person": {
+      "en": "each · m.",
+      "hu": "mindegyik · m.",
+      "de": "jeder einzelne · m."
+     },
+     "tr": {
+      "en": "each child: ___ niño",
+      "hu": "minden egyes gyerek: … niño",
+      "de": "jedes Kind: … niño"
+     },
+     "verb": "",
+     "accept": [
+      "cada"
+     ],
+     "form": "cada"
+    },
+    {
+     "id": "table1-21",
+     "person": {
+      "en": "each · f.",
+      "hu": "mindegyik · f.",
+      "de": "jeder einzelne · f."
+     },
+     "tr": {
+      "en": "each house: ___ casa",
+      "hu": "minden egyes ház: … casa",
+      "de": "jedes Haus: … casa"
+     },
+     "verb": "",
+     "accept": [
+      "cada"
+     ],
+     "form": "cada"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Whole, every, other or amount?",
+    "hu": "Egész, minden, másik vagy mennyiség?",
+    "de": "Ganz, jeder, anderer oder Menge?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "*Hoy* trabajo [todo el día].",
+     "tr": {
+      "en": "Today I work all day.",
+      "hu": "Ma egész nap dolgozom.",
+      "de": "Heute arbeite ich den ganzen Tag."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*todo el* + one day is the whole of it.",
+      "hu": "A *todo el* + egy nap: az egész nap.",
+      "de": "*todo el* + ein Tag: der ganze Tag."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Estudio [toda la] *semana*.",
+     "tr": {
+      "en": "I study the whole week.",
+      "hu": "Egész héten tanulok.",
+      "de": "Ich lerne die ganze Woche."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*semana* in the singular: the whole week.",
+      "hu": "A *semana* egyes számban: az egész hét.",
+      "de": "*semana* im Singular: die ganze Woche."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "Limpio [toda la] *casa*.",
+     "tr": {
+      "en": "I clean the whole house.",
+      "hu": "Kitakarítom az egész házat.",
+      "de": "Ich putze das ganze Haus."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*casa* in the singular: all of it.",
+      "hu": "A *casa* egyes számban: az egész.",
+      "de": "*casa* im Singular: das Ganze."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "[Todos los] *días* tomo café.",
+     "tr": {
+      "en": "I drink coffee every day.",
+      "hu": "Minden nap kávét iszom.",
+      "de": "Ich trinke jeden Tag Kaffee."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*días* in the plural: every single one.",
+      "hu": "A *días* többes számban: mindegyik egyes nap.",
+      "de": "*días* im Plural: jeder einzelne."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "[Cada] *niño* tiene un libro.",
+     "tr": {
+      "en": "Each child has a book.",
+      "hu": "Minden gyereknek van egy könyve.",
+      "de": "Jedes Kind hat ein Buch."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*niño* in the singular: one by one.",
+      "hu": "A *niño* egyes számban: egyenként.",
+      "de": "*niño* im Singular: einer nach dem anderen."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "[Todas las] *noches* leo un poco.",
+     "tr": {
+      "en": "I read a little every night.",
+      "hu": "Minden este olvasok egy kicsit.",
+      "de": "Jeden Abend lese ich ein bisschen."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*noches* in the plural: every night.",
+      "hu": "A *noches* többes számban: minden este.",
+      "de": "*noches* im Plural: jede Nacht."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "[Cada] *casa* tiene un jardín.",
+     "tr": {
+      "en": "Each house has a garden.",
+      "hu": "Minden egyes háznak van kertje.",
+      "de": "Jedes Haus hat einen Garten."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*casa* in the singular: one by one.",
+      "hu": "A *casa* egyes számban: egyenként.",
+      "de": "*casa* im Singular: eins nach dem anderen."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Quiero [otro] *café*.",
+     "tr": {
+      "en": "I want another coffee.",
+      "hu": "Kérek még egy kávét.",
+      "de": "Ich möchte noch einen Kaffee."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*café* without un: one more.",
+      "hu": "A *café* un nélkül: még egy.",
+      "de": "*café* ohne un: noch eins."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Vivimos en [la misma] *casa*.",
+     "tr": {
+      "en": "We live in the same house.",
+      "hu": "Ugyanabban a házban lakunk.",
+      "de": "Wir wohnen im selben Haus."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*casa* is the one we already have.",
+      "hu": "A *casa* az, ami nekünk már megvan.",
+      "de": "*casa* ist das, das wir schon haben."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "[El otro] *libro* es más caro.",
+     "tr": {
+      "en": "The other book is more expensive.",
+      "hu": "A másik könyv drágább.",
+      "de": "Das andere Buch ist teurer."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*libro* is the second one, known.",
+      "hu": "A *libro* a második, ismert könyv.",
+      "de": "*libro* ist das zweite, bekannte."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "Tiene [los mismos] *libros* que yo.",
+     "tr": {
+      "en": "He has the same books as me.",
+      "hu": "Ugyanazok a könyvei vannak, mint nekem.",
+      "de": "Er hat dieselben Bücher wie ich."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*libros* are the identical ones.",
+      "hu": "A *libros* azonosak.",
+      "de": "*libros* sind dieselben."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "Hay [demasiada] *gente* aquí.",
+     "tr": {
+      "en": "There are too many people here.",
+      "hu": "Túl sok ember van itt.",
+      "de": "Hier sind zu viele Leute."
+     },
+     "cat": 3,
+     "why": {
+      "en": "*gente* is more than you want.",
+      "hu": "A *gente* több, mint amennyit szeretnél.",
+      "de": "*gente* ist mehr, als man will."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "Este libro es [demasiado] *caro*.",
+     "tr": {
+      "en": "This book is too expensive.",
+      "hu": "Ez a könyv túl drága.",
+      "de": "Dieses Buch ist zu teuer."
+     },
+     "cat": 3,
+     "why": {
+      "en": "*caro* is more than you want.",
+      "hu": "A *caro* több, mint amennyit szeretnél.",
+      "de": "*caro* ist mehr, als man will."
+     }
+    },
+    {
+     "id": "pick-13",
+     "sentence": "Tiene [bastantes] *amigos*.",
+     "tr": {
+      "en": "He has quite a few friends.",
+      "hu": "Elég sok barátja van.",
+      "de": "Er hat ziemlich viele Freunde."
+     },
+     "cat": 3,
+     "why": {
+      "en": "*amigos* are enough.",
+      "hu": "Az *amigos* elegendő.",
+      "de": "*amigos* sind genug."
+     }
+    },
+    {
+     "id": "pick-14",
+     "sentence": "El restaurante es [bastante] *barato*.",
+     "tr": {
+      "en": "The restaurant is fairly cheap.",
+      "hu": "Az étterem elég olcsó.",
+      "de": "Das Restaurant ist ziemlich günstig."
+     },
+     "cat": 3,
+     "why": {
+      "en": "*barato* is cheap enough.",
+      "hu": "A *barato* elég olcsó.",
+      "de": "*barato* ist billig genug."
+     }
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "All of one thing, with el or la",
+      "hu": "Egy dolog egésze, el vagy la-val",
+      "de": "Alles von einer Sache, mit el oder la"
+     },
+     "cat": 0,
+     "example": "Leo toda la noche."
+    },
+    {
+     "id": "pick-16",
+     "rule": {
+      "en": "Each one of many, one after the other",
+      "hu": "Sok közül mindegyik, egymás után",
+      "de": "Jedes von vielen, eins nach dem anderen"
+     },
+     "cat": 1,
+     "example": "Cada día camino un poco."
+    },
+    {
+     "id": "pick-17",
+     "rule": {
+      "en": "One more, or the same one",
+      "hu": "Még egy, vagy ugyanaz",
+      "de": "Noch eins, oder dasselbe"
+     },
+     "cat": 2,
+     "example": "Quiero otro café."
+    },
+    {
+     "id": "pick-18",
+     "rule": {
+      "en": "Too much, or enough",
+      "hu": "Túl sok, vagy elég",
+      "de": "Zu viel, oder genug"
+     },
+     "cat": 3,
+     "example": "Hay bastante comida."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "I work all day.",
+      "hu": "Egész nap dolgozom.",
+      "de": "Ich arbeite den ganzen Tag."
+     },
+     "sentence": "Trabajo ___.",
+     "options": [
+      "todo el día",
+      "todos los días",
+      "toda el día",
+      "todo día"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "todo el means the whole of one day.",
+      "hu": "A todo el az egész napot jelenti.",
+      "de": "todo el bedeutet den ganzen Tag."
+     },
+     "wrong": [
+      {
+       "en": "That means every day.",
+       "hu": "Ez azt jelenti: minden nap.",
+       "de": "Das bedeutet jeden Tag."
+      },
+      {
+       "en": "Día is masculine: todo.",
+       "hu": "A día hímnemű: todo.",
+       "de": "Día ist männlich: todo."
+      },
+      {
+       "en": "It needs el: todo el día.",
+       "hu": "El kell hozzá: todo el día.",
+       "de": "Es braucht el: todo el día."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "My sister walks every morning.",
+      "hu": "A nővérem minden reggel sétál.",
+      "de": "Meine Schwester geht jeden Morgen spazieren."
+     },
+     "sentence": "Mi hermana camina ___ mañanas.",
+     "options": [
+      "todas las",
+      "todos las",
+      "toda la",
+      "todas mañanas"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "todas las means every morning.",
+      "hu": "A todas las azt jelenti: minden reggel.",
+      "de": "todas las bedeutet jeden Morgen."
+     },
+     "wrong": [
+      {
+       "en": "Mañanas is feminine: todas.",
+       "hu": "A mañanas nőnemű: todas.",
+       "de": "Mañanas ist weiblich: todas."
+      },
+      {
+       "en": "That means the whole morning.",
+       "hu": "Ez azt jelenti: az egész reggel.",
+       "de": "Das bedeutet den ganzen Morgen."
+      },
+      {
+       "en": "It needs las: todas las.",
+       "hu": "Las kell hozzá: todas las.",
+       "de": "Es braucht las: todas las."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "Ana wants another chair.",
+      "hu": "Ana még egy széket szeretne.",
+      "de": "Ana möchte noch einen Stuhl."
+     },
+     "sentence": "Ana quiere ___ silla.",
+     "options": [
+      "otra",
+      "otro",
+      "una otra",
+      "otras"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "otra agrees with silla, no una.",
+      "hu": "Az otra igazodik a silla-hoz, una nélkül.",
+      "de": "otra richtet sich nach silla, ohne una."
+     },
+     "wrong": [
+      {
+       "en": "Silla is feminine: otra.",
+       "hu": "A silla nőnemű: otra.",
+       "de": "Silla ist weiblich: otra."
+      },
+      {
+       "en": "Otra never takes una.",
+       "hu": "Az otra mellé sosem jön una.",
+       "de": "Otra bekommt nie una."
+      },
+      {
+       "en": "Silla is singular.",
+       "hu": "A silla egyes szám.",
+       "de": "Silla ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "We have the same house.",
+      "hu": "Ugyanaz a házunk.",
+      "de": "Wir haben dasselbe Haus."
+     },
+     "sentence": "Tenemos ___ casa.",
+     "options": [
+      "la misma",
+      "el mismo",
+      "la mismo",
+      "las mismas"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "misma agrees with casa.",
+      "hu": "A misma igazodik a casa-hoz.",
+      "de": "misma richtet sich nach casa."
+     },
+     "wrong": [
+      {
+       "en": "Casa is feminine: la misma.",
+       "hu": "A casa nőnemű: la misma.",
+       "de": "Casa ist weiblich: la misma."
+      },
+      {
+       "en": "Mismo must be feminine: misma.",
+       "hu": "A mismo-nak nőneműnek kell lennie: misma.",
+       "de": "Mismo muss weiblich sein: misma."
+      },
+      {
+       "en": "Casa is singular.",
+       "hu": "A casa egyes szám.",
+       "de": "Casa ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "There are too many problems.",
+      "hu": "Túl sok probléma van.",
+      "de": "Es gibt zu viele Probleme."
+     },
+     "sentence": "Hay ___ problemas.",
+     "options": [
+      "demasiados",
+      "demasiado",
+      "demasiada",
+      "demasiadas"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "demasiados agrees with problemas.",
+      "hu": "A demasiados igazodik a problemas-hoz.",
+      "de": "demasiados richtet sich nach problemas."
+     },
+     "wrong": [
+      {
+       "en": "Problemas is plural.",
+       "hu": "A problemas többes szám.",
+       "de": "Problemas ist Plural."
+      },
+      {
+       "en": "Problemas is masculine.",
+       "hu": "A problemas hímnemű.",
+       "de": "Problemas ist männlich."
+      },
+      {
+       "en": "Problemas is masculine.",
+       "hu": "A problemas hímnemű.",
+       "de": "Problemas ist männlich."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "This house is too expensive.",
+      "hu": "Ez a ház túl drága.",
+      "de": "Dieses Haus ist zu teuer."
+     },
+     "sentence": "Esta casa es ___ cara.",
+     "options": [
+      "demasiado",
+      "demasiada",
+      "demasiadas",
+      "demasiados"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "Before an adjective it never changes.",
+      "hu": "Melléknév előtt sosem változik.",
+      "de": "Vor einem Adjektiv ändert es sich nie."
+     },
+     "wrong": [
+      {
+       "en": "Before an adjective it stays demasiado.",
+       "hu": "Melléknév előtt demasiado marad.",
+       "de": "Vor einem Adjektiv bleibt es demasiado."
+      },
+      {
+       "en": "Before an adjective it never agrees.",
+       "hu": "Melléknév előtt sosem igazodik.",
+       "de": "Vor einem Adjektiv richtet es sich nie nach dem Nomen."
+      },
+      {
+       "en": "Before an adjective it never agrees.",
+       "hu": "Melléknév előtt sosem igazodik.",
+       "de": "Vor einem Adjektiv richtet es sich nie nach dem Nomen."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "We have quite a few problems.",
+      "hu": "Elég sok problémánk van.",
+      "de": "Wir haben ziemlich viele Probleme."
+     },
+     "sentence": "Tenemos ___ problemas.",
+     "options": [
+      "bastantes",
+      "bastante",
+      "bastantas",
+      "bastantos"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "bastante only adds -s.",
+      "hu": "A bastante csak -s-t kap.",
+      "de": "bastante bekommt nur -s."
+     },
+     "wrong": [
+      {
+       "en": "Problemas is plural.",
+       "hu": "A problemas többes szám.",
+       "de": "Problemas ist Plural."
+      },
+      {
+       "en": "Bastante never ends in -a.",
+       "hu": "A bastante sosem végződik -a-ra.",
+       "de": "Bastante endet nie auf -a."
+      },
+      {
+       "en": "Bastante never ends in -o.",
+       "hu": "A bastante sosem végződik -o-ra.",
+       "de": "Bastante endet nie auf -o."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "Each student has a pen.",
+      "hu": "Minden egyes diáknak van egy tolla.",
+      "de": "Jeder Schüler hat einen Kugelschreiber."
+     },
+     "sentence": "___ estudiante tiene un bolígrafo.",
+     "options": [
+      "Cada",
+      "cadas",
+      "todos los",
+      "todo el"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "cada never changes.",
+      "hu": "A cada sosem változik.",
+      "de": "cada ändert sich nie."
+     },
+     "wrong": [
+      {
+       "en": "Cada never takes -s.",
+       "hu": "A cada sosem kap -s-t.",
+       "de": "Cada bekommt nie -s."
+      },
+      {
+       "en": "That is plural, but estudiante is singular.",
+       "hu": "Ez többes szám, de az estudiante egyes szám.",
+       "de": "Das ist Plural, aber estudiante ist Singular."
+      },
+      {
+       "en": "That means the whole student.",
+       "hu": "Ez azt jelenti: az egész diák.",
+       "de": "Das bedeutet den ganzen Schüler."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "She has the same books as me.",
+      "hu": "Ugyanazok a könyvei vannak, mint nekem.",
+      "de": "Sie hat dieselben Bücher wie ich."
+     },
+     "sentence": "Tiene ___ libros que yo.",
+     "options": [
+      "los mismos",
+      "los mismas",
+      "el mismo",
+      "las mismas"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "mismos agrees with libros.",
+      "hu": "A mismos igazodik a libros-hoz.",
+      "de": "mismos richtet sich nach libros."
+     },
+     "wrong": [
+      {
+       "en": "Libros is masculine: mismos.",
+       "hu": "A libros hímnemű: mismos.",
+       "de": "Libros ist männlich: mismos."
+      },
+      {
+       "en": "Libros is plural.",
+       "hu": "A libros többes szám.",
+       "de": "Libros ist Plural."
+      },
+      {
+       "en": "Libros is masculine.",
+       "hu": "A libros hímnemű.",
+       "de": "Libros ist männlich."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "I read the whole book.",
+      "hu": "Olvasom az egész könyvet.",
+      "de": "Ich lese das ganze Buch."
+     },
+     "sentence": "Leo ___ libro.",
+     "options": [
+      "todo el",
+      "toda la",
+      "todos los",
+      "todo la"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "libro is masculine and singular.",
+      "hu": "A libro hímnemű és egyes szám.",
+      "de": "libro ist männlich und Singular."
+     },
+     "wrong": [
+      {
+       "en": "Libro is masculine.",
+       "hu": "A libro hímnemű.",
+       "de": "Libro ist männlich."
+      },
+      {
+       "en": "That means all the books.",
+       "hu": "Ez azt jelenti: az összes könyv.",
+       "de": "Das bedeutet alle Bücher."
+      },
+      {
+       "en": "All and the article must agree.",
+       "hu": "A todo-nak és a névelőnek egyeznie kell.",
+       "de": "Todo und der Artikel müssen zusammenpassen."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "I need another book.",
+      "hu": "Kell még egy könyv.",
+      "de": "Ich brauche noch ein Buch."
+     },
+     "sentence": "Necesito ___ libro.",
+     "options": [
+      "otro",
+      "un otro",
+      "otra",
+      "otros"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "otro never takes un.",
+      "hu": "Az otro mellé sosem jön un.",
+      "de": "otro bekommt nie un."
+     },
+     "wrong": [
+      {
+       "en": "Otro does not take un.",
+       "hu": "Az otro mellé nem jön un.",
+       "de": "Otro bekommt kein un."
+      },
+      {
+       "en": "Libro is masculine: otro.",
+       "hu": "A libro hímnemű: otro.",
+       "de": "Libro ist männlich: otro."
+      },
+      {
+       "en": "Libro is singular.",
+       "hu": "A libro egyes szám.",
+       "de": "Libro ist Singular."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "The soup is fairly hot.",
+      "hu": "A leves elég forró.",
+      "de": "Die Suppe ist ziemlich heiß."
+     },
+     "sentence": "La sopa está ___ caliente.",
+     "options": [
+      "bastante",
+      "bastantes",
+      "bastanta",
+      "bastantos"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "Before an adjective it never changes.",
+      "hu": "Melléknév előtt sosem változik.",
+      "de": "Vor einem Adjektiv ändert es sich nie."
+     },
+     "wrong": [
+      {
+       "en": "Before an adjective, no -s.",
+       "hu": "Melléknév előtt nincs -s.",
+       "de": "Vor einem Adjektiv kein -s."
+      },
+      {
+       "en": "Bastante never changes.",
+       "hu": "A bastante sosem változik.",
+       "de": "Bastante ändert sich nie."
+      },
+      {
+       "en": "Bastante never changes.",
+       "hu": "A bastante sosem változik.",
+       "de": "Bastante ändert sich nie."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "I call Ana every night.",
+      "hu": "Minden este felhívom Anát.",
+      "de": "Jeden Abend rufe ich Ana an."
+     },
+     "sentence": "___ noches llamo a Ana.",
+     "options": [
+      "Todas las",
+      "todos las",
+      "toda la",
+      "todas noches"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "todas las means every night.",
+      "hu": "A todas las azt jelenti: minden este.",
+      "de": "todas las bedeutet jede Nacht."
+     },
+     "wrong": [
+      {
+       "en": "Noches is feminine: todas.",
+       "hu": "A noches nőnemű: todas.",
+       "de": "Noches ist weiblich: todas."
+      },
+      {
+       "en": "That means the whole night.",
+       "hu": "Ez azt jelenti: az egész éjszaka.",
+       "de": "Das bedeutet die ganze Nacht."
+      },
+      {
+       "en": "It needs las: todas las.",
+       "hu": "Las kell hozzá: todas las.",
+       "de": "Es braucht las: todas las."
+      }
+     ]
+    },
+    {
+     "id": "match-13",
+     "tr": {
+      "en": "I clean the whole house.",
+      "hu": "Kitakarítom az egész házat.",
+      "de": "Ich putze das ganze Haus."
+     },
+     "sentence": "Limpio ___ casa.",
+     "options": [
+      "toda la",
+      "todo la",
+      "todas las",
+      "todo el"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "casa is feminine and singular.",
+      "hu": "A casa nőnemű és egyes szám.",
+      "de": "casa ist weiblich und Singular."
+     },
+     "wrong": [
+      {
+       "en": "Casa is feminine: toda.",
+       "hu": "A casa nőnemű: toda.",
+       "de": "Casa ist weiblich: toda."
+      },
+      {
+       "en": "That means every house.",
+       "hu": "Ez azt jelenti: minden ház.",
+       "de": "Das bedeutet jedes Haus."
+      },
+      {
+       "en": "Casa is feminine.",
+       "hu": "A casa nőnemű.",
+       "de": "Casa ist weiblich."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Trabajamos toda la noche.",
+     "target": "toda",
+     "tr": {
+      "en": "We work the whole night.",
+      "hu": "Egész éjjel dolgozunk.",
+      "de": "Wir arbeiten die ganze Nacht."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "all of them taken together, in the plural",
+        "hu": "mindegyik együtt, többes számban",
+        "de": "alle zusammengenommen, im Plural"
+       },
+       "wrong": {
+        "en": "«Todas las noches» would mean every night. Here «toda la noche» is one single night, from start to end.",
+        "hu": "A «todas las noches» azt jelentené: minden éjjel. Itt a «toda la noche» egyetlen éjszaka, az elejétől a végéig.",
+        "de": "«Todas las noches» würde jede Nacht bedeuten. Hier ist «toda la noche» eine einzelne Nacht, von Anfang bis Ende."
+       }
+      },
+      {
+       "text": {
+        "en": "one item at a time, always singular",
+        "hu": "egyesével, mindig egyes számban",
+        "de": "jeweils eines für sich, immer im Singular"
+       },
+       "wrong": {
+        "en": "«Cada noche» would mean each night, again and again. «Toda la noche» is one night, all of it.",
+        "hu": "A «cada noche» azt jelentené: minden éjjel, újra és újra. A «toda la noche» egyetlen éjszaka, egészében.",
+        "de": "«Cada noche» würde jede Nacht bedeuten, immer wieder. «Toda la noche» ist eine Nacht, ganz."
+       }
+      },
+      {
+       "text": {
+        "en": "The whole of one thing",
+        "hu": "Egy dolog egésze",
+        "de": "Das Ganze einer Sache"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-1",
+     "sentence": "Cada semana vas al mercado.",
+     "target": "Cada",
+     "tr": {
+      "en": "Every week you go to the market.",
+      "hu": "Minden héten a piacra mész.",
+      "de": "Jede Woche gehst du auf den Markt."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "The whole of one thing",
+        "hu": "Egy dolog egésze",
+        "de": "Das Ganze einer Sache"
+       },
+       "wrong": {
+        "en": "«Toda la semana» would be the whole week. «Cada» takes one week at a time, again and again.",
+        "hu": "A «toda la semana» az egész hét lenne. A «cada» egyszerre egy hetet vesz, újra és újra.",
+        "de": "«Toda la semana» wäre die ganze Woche. «Cada» nimmt jeweils eine Woche, immer wieder."
+       }
+      },
+      {
+       "text": {
+        "en": "one item at a time, always singular",
+        "hu": "egyesével, mindig egyes számban",
+        "de": "jeweils eines für sich, immer im Singular"
+       }
+      },
+      {
+       "text": {
+        "en": "all of them taken together, in the plural",
+        "hu": "mindegyik együtt, többes számban",
+        "de": "alle zusammengenommen, im Plural"
+       },
+       "wrong": {
+        "en": "«Todas las semanas» is plural and has «las». «Cada» takes a singular noun with no article.",
+        "hu": "A «todas las semanas» többes szám, és «las» van benne. A «cada» egyes számú főnévvel áll, névelő nélkül.",
+        "de": "«Todas las semanas» ist Plural und hat «las». «Cada» steht mit einem Nomen im Singular ohne Artikel."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Necesitan otro libro para la clase.",
+     "target": "otro",
+     "tr": {
+      "en": "They need another book for class.",
+      "hu": "Egy másik könyvre van szükségük az órához.",
+      "de": "Sie brauchen ein anderes Buch für den Unterricht."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "The other one we know",
+        "hu": "A másik, amelyiket ismerünk",
+        "de": "Das andere, das wir kennen"
+       },
+       "wrong": {
+        "en": "«El otro libro» would be a book we already know. Without the article, «otro libro» is any other one.",
+        "hu": "Az «el otro libro» egy könyv lenne, amelyet már ismerünk. Névelő nélkül az «otro libro» bármelyik másik.",
+        "de": "«El otro libro» wäre ein Buch, das wir schon kennen. Ohne Artikel ist «otro libro» irgendein anderes."
+       }
+      },
+      {
+       "text": {
+        "en": "The same, not different",
+        "hu": "Ugyanaz, nem más",
+        "de": "Dasselbe, nicht ein anderes"
+       },
+       "wrong": {
+        "en": "The same book would be «el mismo libro». «Otro» means a different or an extra one.",
+        "hu": "Ugyanaz a könyv «el mismo libro» lenne. Az «otro» másik vagy még egy könyvet jelent.",
+        "de": "Dasselbe Buch wäre «el mismo libro». «Otro» bedeutet ein anderes oder ein zusätzliches."
+       }
+      },
+      {
+       "text": {
+        "en": "One more, any other",
+        "hu": "Még egy, bármelyik másik",
+        "de": "Noch eins, irgendein anderes"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Compramos el mismo libro.",
+     "target": "el mismo",
+     "tr": {
+      "en": "We buy the same book.",
+      "hu": "Ugyanazt a könyvet vesszük meg.",
+      "de": "Wir kaufen dasselbe Buch."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "The same, not different",
+        "hu": "Ugyanaz, nem más",
+        "de": "Dasselbe, nicht ein anderes"
+       }
+      },
+      {
+       "text": {
+        "en": "One more, any other",
+        "hu": "Még egy, bármelyik másik",
+        "de": "Noch eins, irgendein anderes"
+       },
+       "wrong": {
+        "en": "«Otro libro» would be a different book, not the same one.",
+        "hu": "Az «otro libro» egy másik könyv lenne, nem ugyanaz.",
+        "de": "«Otro libro» wäre ein anderes Buch, nicht dasselbe."
+       }
+      },
+      {
+       "text": {
+        "en": "The other one we know",
+        "hu": "A másik, amelyiket ismerünk",
+        "de": "Das andere, das wir kennen"
+       },
+       "wrong": {
+        "en": "«El otro libro» is the other of two. «El mismo» says it is the identical one.",
+        "hu": "Az «el otro libro» a kettő közül a másik. Az «el mismo» azt mondja: ugyanaz a könyv.",
+        "de": "«El otro libro» ist das andere von zwei. «El mismo» sagt, dass es genau dasselbe ist."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "Hay demasiado ruido aquí.",
+     "target": "demasiado",
+     "tr": {
+      "en": "There is too much noise here.",
+      "hu": "Túl nagy a zaj itt.",
+      "de": "Hier ist zu viel Lärm."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "A good amount, not too much",
+        "hu": "Jókora mennyiség, de nem túl sok",
+        "de": "Eine ordentliche Menge, nicht zu viel"
+       },
+       "wrong": {
+        "en": "«Bastante ruido» would be quite a lot of noise, but not a problem. «Demasiado» says it is more than you want.",
+        "hu": "A «bastante ruido» elég sok zaj lenne, de nem gond. A «demasiado» azt mondja: több, mint amennyit szeretnél.",
+        "de": "«Bastante ruido» wäre ziemlich viel Lärm, aber kein Problem. «Demasiado» sagt, dass es mehr ist, als du willst."
+       }
+      },
+      {
+       "text": {
+        "en": "More than you want",
+        "hu": "Több, mint amennyit akarsz",
+        "de": "Mehr, als du willst"
+       }
+      },
+      {
+       "text": {
+        "en": "one item at a time, always singular",
+        "hu": "egyesével, mindig egyes számban",
+        "de": "jeweils eines für sich, immer im Singular"
+       },
+       "wrong": {
+        "en": "«Cada ruido» would mean each noise, one by one. «Demasiado ruido» is about the amount.",
+        "hu": "A «cada ruido» azt jelentené: minden zaj, egyenként. A «demasiado ruido» a mennyiségről szól.",
+        "de": "«Cada ruido» würde jedes Geräusch bedeuten, einzeln. «Demasiado ruido» geht um die Menge."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Tengo bastante tiempo hoy.",
+     "target": "bastante",
+     "tr": {
+      "en": "I have quite a lot of time today.",
+      "hu": "Ma elég sok időm van.",
+      "de": "Ich habe heute ziemlich viel Zeit."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "More than you want",
+        "hu": "Több, mint amennyit akarsz",
+        "de": "Mehr, als du willst"
+       },
+       "wrong": {
+        "en": "«Demasiado tiempo» would be too much time, more than I want. «Bastante» is a good amount.",
+        "hu": "A «demasiado tiempo» túl sok idő lenne, több, mint amennyit akarok. A «bastante» jó mennyiség.",
+        "de": "«Demasiado tiempo» wäre zu viel Zeit, mehr, als ich will. «Bastante» ist eine ordentliche Menge."
+       }
+      },
+      {
+       "text": {
+        "en": "A good amount, not too much",
+        "hu": "Jókora mennyiség, de nem túl sok",
+        "de": "Eine ordentliche Menge, nicht zu viel"
+       }
+      },
+      {
+       "text": {
+        "en": "The whole of one thing",
+        "hu": "Egy dolog egésze",
+        "de": "Das Ganze einer Sache"
+       },
+       "wrong": {
+        "en": "«Todo el tiempo» would be all the time. «Bastante» is a large part, not the whole.",
+        "hu": "A «todo el tiempo» az egész idő lenne. A «bastante» nagy rész, de nem az egész.",
+        "de": "«Todo el tiempo» wäre die ganze Zeit. «Bastante» ist ein großer Teil, nicht das Ganze."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-6",
+     "sentence": "Quiero ver la otra casa.",
+     "target": "la otra",
+     "tr": {
+      "en": "I want to see the other house.",
+      "hu": "Meg akarom nézni a másik házat.",
+      "de": "Ich möchte das andere Haus sehen."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "The other one we know",
+        "hu": "A másik, amelyiket ismerünk",
+        "de": "Das andere, das wir kennen"
+       }
+      },
+      {
+       "text": {
+        "en": "One more, any other",
+        "hu": "Még egy, bármelyik másik",
+        "de": "Noch eins, irgendein anderes"
+       },
+       "wrong": {
+        "en": "«Otra casa» (no article) would be any other house. With «la» it is the other one we both know.",
+        "hu": "Az «otra casa» (névelő nélkül) bármelyik másik ház lenne. A «la»-val a másik, amelyiket mindketten ismerünk.",
+        "de": "«Otra casa» (ohne Artikel) wäre irgendein anderes Haus. Mit «la» ist es das andere, das wir beide kennen."
+       }
+      },
+      {
+       "text": {
+        "en": "The same, not different",
+        "hu": "Ugyanaz, nem más",
+        "de": "Dasselbe, nicht ein anderes"
+       },
+       "wrong": {
+        "en": "«La misma casa» would be the identical house, not a different one.",
+        "hu": "A «la misma casa» ugyanaz a ház lenne, nem egy másik.",
+        "de": "«La misma casa» wäre genau dasselbe Haus, nicht ein anderes."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "He sleeps all day",
+      "hu": "Egész nap alszik",
+      "de": "Er schläft den ganzen Tag"
+     },
+     "accept": [
+      [
+       "duerme",
+       "todo",
+       "el",
+       "día"
+      ],
+      [
+       "todo",
+       "el",
+       "día",
+       "duerme"
+      ]
+     ],
+     "extra": [
+      "toda",
+      "todos",
+      "cada"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "I want another apple",
+      "hu": "Még egy almát szeretnék",
+      "de": "Ich möchte noch einen Apfel"
+     },
+     "accept": [
+      [
+       "quiero",
+       "otra",
+       "manzana"
+      ]
+     ],
+     "extra": [
+      "un",
+      "otro",
+      "otras"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "We have the same answer",
+      "hu": "Ugyanaz a válaszunk",
+      "de": "Wir haben dieselbe Antwort"
+     },
+     "accept": [
+      [
+       "tenemos",
+       "la",
+       "misma",
+       "respuesta"
+      ]
+     ],
+     "extra": [
+      "el",
+      "mismo",
+      "mismas"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "There are too many problems",
+      "hu": "Túl sok probléma van",
+      "de": "Es gibt zu viele Probleme"
+     },
+     "accept": [
+      [
+       "hay",
+       "demasiados",
+       "problemas"
+      ]
+     ],
+     "extra": [
+      "demasiado",
+      "demasiada",
+      "demasiadas"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "Each student has a pencil",
+      "hu": "Minden egyes tanulónak van ceruzája",
+      "de": "Jeder Schüler hat einen Bleistift"
+     },
+     "accept": [
+      [
+       "cada",
+       "alumno",
+       "tiene",
+       "un",
+       "lápiz"
+      ]
+     ],
+     "extra": [
+      "cadas",
+      "todo",
+      "todos"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "I have enough time",
+      "hu": "Van elég időm",
+      "de": "Ich habe genug Zeit"
+     },
+     "accept": [
+      [
+       "tengo",
+       "bastante",
+       "tiempo"
+      ]
+     ],
+     "extra": [
+      "bastantes",
+      "bastantas",
+      "tiempos"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "I eat all the pizza",
+      "hu": "Megeszem az egész pizzát",
+      "de": "Ich esse die ganze Pizza"
+     },
+     "accept": [
+      [
+       "como",
+       "toda",
+       "la",
+       "pizza"
+      ]
+     ],
+     "extra": [
+      "todo",
+      "el",
+      "todas"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "The other book is expensive",
+      "hu": "A másik könyv drága",
+      "de": "Das andere Buch ist teuer"
+     },
+     "accept": [
+      [
+       "el",
+       "otro",
+       "libro",
+       "es",
+       "caro"
+      ],
+      [
+       "es",
+       "caro",
+       "el",
+       "otro",
+       "libro"
+      ]
+     ],
+     "extra": [
+      "la",
+      "otra",
+      "otros"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "I walk every day",
+      "hu": "Minden nap gyalogolok",
+      "de": "Ich gehe jeden Tag zu Fuß"
+     },
+     "accept": [
+      [
+       "camino",
+       "todos",
+       "los",
+       "días"
+      ],
+      [
+       "todos",
+       "los",
+       "días",
+       "camino"
+      ]
+     ],
+     "extra": [
+      "todo",
+      "cada",
+      "todas"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "These shoes are too expensive",
+      "hu": "Ezek a cipők túl drágák",
+      "de": "Diese Schuhe sind zu teuer"
+     },
+     "accept": [
+      [
+       "estos",
+       "zapatos",
+       "son",
+       "demasiado",
+       "caros"
+      ]
+     ],
+     "extra": [
+      "demasiados",
+      "demasiada",
+      "demasiadas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We eat all day.",
+      "hu": "Egész nap eszünk.",
+      "de": "Wir essen den ganzen Tag."
+     },
+     "model": "*Comemos todo el día*.",
+     "accept": [
+      "Comemos todo el día.",
+      "comemos todo el día",
+      "nosotros/nosotras comemos todo el día",
+      "todo el día comemos"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "todo el means the whole day.",
+      "hu": "A todo el az egész napot jelenti.",
+      "de": "todo el bedeutet den ganzen Tag."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I call my mom every day.",
+      "hu": "Minden nap felhívom anyukámat.",
+      "de": "Ich rufe meine Mama jeden Tag an."
+     },
+     "model": "*Todos los días* llamo a mi mamá.",
+     "accept": [
+      "Todos los días llamo a mi mamá.",
+      "llamo a mi mamá todos los días",
+      "llamo a mi madre todos los días",
+      "yo llamo a mi mamá todos los días",
+      "yo llamo a mi madre todos los días",
+      "llamo a mi mamá cada día",
+      "llamo a mi madre cada día",
+      "cada día llamo a mi mamá",
+      "cada día llamo a mi madre"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "todos los días means every day.",
+      "hu": "A todos los días azt jelenti: minden nap.",
+      "de": "todos los días bedeutet jeden Tag."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I need another pen.",
+      "hu": "Szükségem van még egy tollra.",
+      "de": "Ich brauche noch einen Kugelschreiber."
+     },
+     "model": "Necesito *otro* bolígrafo.",
+     "accept": [
+      "Necesito otro bolígrafo.",
+      "necesito otro bolígrafo",
+      "yo necesito otro bolígrafo"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "otro never takes un.",
+      "hu": "Az otro mellé sosem jön un.",
+      "de": "otro bekommt nie un."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We study at the same school.",
+      "hu": "Ugyanabban az iskolában tanulunk.",
+      "de": "Wir lernen in derselben Schule."
+     },
+     "model": "Estudiamos en *la misma* escuela.",
+     "accept": [
+      "Estudiamos en la misma escuela.",
+      "estudiamos en la misma escuela",
+      "nosotros/nosotras estudiamos en la misma escuela",
+      "estudiamos en el mismo colegio",
+      "nosotros/nosotras estudiamos en el mismo colegio",
+      "en la misma escuela estudiamos"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "misma agrees with escuela.",
+      "hu": "A misma igazodik az escuela-hoz.",
+      "de": "misma richtet sich nach escuela."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have too many shoes.",
+      "hu": "Túl sok cipőm van.",
+      "de": "Ich habe zu viele Schuhe."
+     },
+     "model": "Tengo *demasiados* zapatos.",
+     "accept": [
+      "Tengo demasiados zapatos.",
+      "tengo demasiados zapatos",
+      "yo tengo demasiados zapatos"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "demasiados agrees with zapatos.",
+      "hu": "A demasiados igazodik a zapatos-hoz.",
+      "de": "demasiados richtet sich nach zapatos."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have enough money.",
+      "hu": "Van elég pénzem.",
+      "de": "Ich habe genug Geld."
+     },
+     "model": "Tengo *bastante* dinero.",
+     "accept": [
+      "Tengo bastante dinero.",
+      "tengo bastante dinero",
+      "tengo suficiente dinero",
+      "yo tengo bastante dinero",
+      "yo tengo suficiente dinero"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "bastante is enough, dinero is singular.",
+      "hu": "A bastante azt jelenti: elég, a dinero egyes szám.",
+      "de": "bastante bedeutet genug, dinero ist Singular."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Each friend brings a gift.",
+      "hu": "Minden egyes barát hoz egy ajándékot.",
+      "de": "Jeder Freund bringt ein Geschenk mit."
+     },
+     "model": "*Cada* amigo trae un regalo.",
+     "accept": [
+      "Cada amigo trae un regalo.",
+      "cada amigo trae un regalo",
+      "cada amigo trae su regalo",
+      "cada amiga trae un regalo",
+      "cada amiga trae su regalo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "cada never changes.",
+      "hu": "A cada sosem változik.",
+      "de": "cada ändert sich nie."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The soup is fairly hot.",
+      "hu": "A leves elég forró.",
+      "de": "Die Suppe ist ziemlich heiß."
+     },
+     "model": "La sopa está *bastante* caliente.",
+     "accept": [
+      "La sopa está bastante caliente.",
+      "la sopa está bastante caliente"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "Before an adjective it never changes.",
+      "hu": "Melléknév előtt sosem változik.",
+      "de": "Vor einem Adjektiv ändert es sich nie."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "He reads the whole book.",
+      "hu": "Elolvassa az egész könyvet.",
+      "de": "Er liest das ganze Buch."
+     },
+     "model": "Él lee *todo el* libro.",
+     "accept": [
+      "Él lee todo el libro.",
+      "lee todo el libro",
+      "él lee todo el libro"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "libro is masculine and singular.",
+      "hu": "A libro hímnemű és egyes szám.",
+      "de": "libro ist männlich und Singular."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The coffee is too hot.",
+      "hu": "A kávé túl forró.",
+      "de": "Der Kaffee ist zu heiß."
+     },
+     "model": "El café está *demasiado* caliente.",
+     "accept": [
+      "El café está demasiado caliente.",
+      "el café está demasiado caliente",
+      "el café es demasiado caliente"
+     ],
+     "cat": 3,
+     "why": {
+      "en": "Before an adjective it never changes.",
+      "hu": "Melléknév előtt sosem változik.",
+      "de": "Vor einem Adjektiv ändert es sich nie."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I need the other book.",
+      "hu": "Kell a másik könyv.",
+      "de": "Ich brauche das andere Buch."
+     },
+     "model": "Necesito *el otro* libro.",
+     "accept": [
+      "Necesito el otro libro.",
+      "necesito el otro libro",
+      "yo necesito el otro libro"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "el otro is the second one, known.",
+      "hu": "Az el otro a második, ismert.",
+      "de": "el otro ist das zweite, bekannte."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I have the same phone.",
+      "hu": "Ugyanolyan telefonom van.",
+      "de": "Ich habe dasselbe Handy."
+     },
+     "model": "Tengo *el mismo* celular.",
+     "accept": [
+      "Tengo el mismo celular.",
+      "tengo el mismo celular",
+      "yo tengo el mismo celular"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "mismo agrees with celular.",
+      "hu": "A mismo igazodik a celular-hoz.",
+      "de": "mismo richtet sich nach celular."
+     },
+     "region": "{:es} móvil · {:la} celular"
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I run every night.",
+      "hu": "Minden este futok.",
+      "de": "Ich laufe jeden Abend."
+     },
+     "model": "*Todas las* noches corro.",
+     "accept": [
+      "Todas las noches corro.",
+      "corro todas las noches",
+      "yo corro todas las noches",
+      "cada noche corro",
+      "corro cada noche"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "todas las means every night.",
+      "hu": "A todas las azt jelenti: minden este.",
+      "de": "todas las bedeutet jede Nacht."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Todo el* día llueve.",
+     "model": {
+      "en": "It rains all day.",
+      "hu": "Egész nap esik.",
+      "de": "Es regnet den ganzen Tag."
+     },
+     "accept": {
+      "en": [
+       "It rains all day.",
+       "it rains all day",
+       "it is raining all day",
+       "it rains the whole day",
+       "it is raining the whole day"
+      ],
+      "hu": [
+       "Egész nap esik",
+       "Egész nap esik az eső",
+       "Esik az eső egész nap"
+      ],
+      "de": [
+       "Es regnet den ganzen Tag",
+       "Den ganzen Tag regnet es"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "todo el means the whole day.",
+      "hu": "A todo el az egész napot jelenti.",
+      "de": "todo el bedeutet den ganzen Tag."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "*Cada* persona tiene un teléfono.",
+     "model": {
+      "en": "Each person has a phone.",
+      "hu": "Minden embernek van telefonja.",
+      "de": "Jeder hat ein Telefon."
+     },
+     "accept": {
+      "en": [
+       "Each person has a phone.",
+       "every person has a phone",
+       "every person has a telephone",
+       "each person has a phone",
+       "each person has a telephone"
+      ],
+      "hu": [
+       "Minden embernek van telefonja",
+       "Mindenkinek van telefonja",
+       "Minden személynek van telefonja"
+      ],
+      "de": [
+       "Jeder hat ein Telefon",
+       "Jede Person hat ein Telefon",
+       "Jeder Mensch hat ein Handy"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "cada never changes.",
+      "hu": "A cada sosem változik.",
+      "de": "cada ändert sich nie."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Quiero *otro* pastel.",
+     "model": {
+      "en": "I want another cake.",
+      "hu": "Még egy süteményt szeretnék.",
+      "de": "Ich möchte noch einen Kuchen."
+     },
+     "accept": {
+      "en": [
+       "I want another cake.",
+       "I want another cake",
+       "I want another pie",
+       "I would like another cake",
+       "I would like another pie"
+      ],
+      "hu": [
+       "Még egy süteményt szeretnék",
+       "Még egy tortát szeretnék",
+       "Szeretnék még egy tortát"
+      ],
+      "de": [
+       "Ich möchte noch einen Kuchen",
+       "Ich will noch einen Kuchen",
+       "Noch einen Kuchen möchte ich"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "otro never takes un.",
+      "hu": "Az otro mellé sosem jön un.",
+      "de": "otro bekommt nie un."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Es *demasiado* tarde.",
+     "model": {
+      "en": "It is too late.",
+      "hu": "Túl késő van.",
+      "de": "Es ist zu spät."
+     },
+     "accept": {
+      "en": [
+       "It is too late.",
+       "it is too late"
+      ],
+      "hu": [
+       "Túl késő van",
+       "Túl késő",
+       "Már túl késő"
+      ],
+      "de": [
+       "Es ist zu spät",
+       "Es ist viel zu spät"
+      ]
+     },
+     "cat": 3,
+     "why": {
+      "en": "Before an adjective it never changes.",
+      "hu": "Melléknév előtt sosem változik.",
+      "de": "Vor einem Adjektiv ändert es sich nie."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Tiene *bastante* tiempo.",
+     "model": {
+      "en": "He has enough time.",
+      "hu": "Elég ideje van.",
+      "de": "Er hat genug Zeit."
+     },
+     "accept": {
+      "en": [
+       "He has enough time.",
+       "he has enough time",
+       "he has plenty of time",
+       "he has a lot of time",
+       "he has quite a bit of time",
+       "she has enough time",
+       "she has plenty of time",
+       "she has a lot of time",
+       "she has quite a bit of time"
+      ],
+      "hu": [
+       "Elég ideje van",
+       "Van elég ideje",
+       "Neki van elég ideje"
+      ],
+      "de": [
+       "Er hat genug Zeit",
+       "Er hat genügend Zeit"
+      ]
+     },
+     "cat": 3,
+     "why": {
+      "en": "bastante is enough, tiempo is singular.",
+      "hu": "A bastante azt jelenti: elég, a tiempo egyes szám.",
+      "de": "bastante bedeutet genug, tiempo ist Singular."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "Vivimos en *la misma* ciudad.",
+     "model": {
+      "en": "We live in the same city.",
+      "hu": "Ugyanabban a városban lakunk.",
+      "de": "Wir wohnen in derselben Stadt."
+     },
+     "accept": {
+      "en": [
+       "We live in the same city.",
+       "we live in the same city"
+      ],
+      "hu": [
+       "Ugyanabban a városban lakunk",
+       "Ugyanabban a városban élünk"
+      ],
+      "de": [
+       "Wir wohnen in derselben Stadt",
+       "Wir leben in derselben Stadt"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "misma agrees with ciudad.",
+      "hu": "A misma igazodik a ciudad-hoz.",
+      "de": "misma richtet sich nach ciudad."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Leo otro libro.",
+     "tr": {
+      "en": "I read another book.",
+      "hu": "Még egy könyvet olvasok.",
+      "de": "Ich lese noch ein Buch."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Leo *otros* libros.",
+     "accept": [
+      "Leo otros libros.",
+      "leo otros libros",
+      "yo leo otros libros"
+     ],
+     "why": {
+      "en": "otro libro → otros libros",
+      "hu": "otro libro → otros libros",
+      "de": "otro libro → otros libros"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Tengo el mismo libro.",
+     "tr": {
+      "en": "I have the same book.",
+      "hu": "Ugyanaz a könyvem.",
+      "de": "Ich habe dasselbe Buch."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Tengo *los mismos* libros.",
+     "accept": [
+      "Tengo los mismos libros.",
+      "tengo los mismos libros",
+      "yo tengo los mismos libros"
+     ],
+     "why": {
+      "en": "el mismo libro → los mismos libros",
+      "hu": "el mismo libro → los mismos libros",
+      "de": "el mismo libro → los mismos libros"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Tengo demasiada tarea.",
+     "tr": {
+      "en": "I have too much homework.",
+      "hu": "Túl sok házi feladatom van.",
+      "de": "Ich habe zu viele Hausaufgaben."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Tengo *demasiadas* tareas.",
+     "accept": [
+      "Tengo demasiadas tareas.",
+      "tengo demasiadas tareas",
+      "yo tengo demasiadas tareas"
+     ],
+     "why": {
+      "en": "demasiada tarea → demasiadas tareas",
+      "hu": "demasiada tarea → demasiadas tareas",
+      "de": "demasiada tarea → demasiadas tareas"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Quiero otra casa.",
+     "tr": {
+      "en": "I want another house.",
+      "hu": "Még egy házat szeretnék.",
+      "de": "Ich möchte noch ein Haus."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Quiero *otras* casas.",
+     "accept": [
+      "Quiero otras casas.",
+      "quiero otras casas",
+      "yo quiero otras casas"
+     ],
+     "why": {
+      "en": "otra casa → otras casas",
+      "hu": "otra casa → otras casas",
+      "de": "otra casa → otras casas"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Es el mismo problema.",
+     "tr": {
+      "en": "It is the same problem.",
+      "hu": "Ugyanaz a probléma.",
+      "de": "Es ist dasselbe Problem."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Son *los mismos* problemas.",
+     "accept": [
+      "Son los mismos problemas.",
+      "son los mismos problemas"
+     ],
+     "why": {
+      "en": "es el mismo → son los mismos (the verb changes too)",
+      "hu": "es el mismo → son los mismos (az ige is változik)",
+      "de": "es el mismo → son los mismos (das Verb ändert sich auch)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Cada niño come.",
+     "tr": {
+      "en": "Each child eats.",
+      "hu": "Minden egyes gyerek eszik.",
+      "de": "Jedes Kind isst."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "*Todos los* niños comen.",
+     "accept": [
+      "Todos los niños comen.",
+      "todos los niños comen",
+      "los niños comen"
+     ],
+     "why": {
+      "en": "cada niño → todos los niños (cada has no plural)",
+      "hu": "cada niño → todos los niños (a cadának nincs többes száma)",
+      "de": "cada niño → todos los niños (cada hat keinen Plural)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Corro toda la mañana.",
+     "tr": {
+      "en": "I run the whole morning.",
+      "hu": "Egész délelőtt futok.",
+      "de": "Ich laufe den ganzen Vormittag."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Corro *todas las* mañanas.",
+     "accept": [
+      "Corro todas las mañanas.",
+      "corro todas las mañanas",
+      "yo corro todas las mañanas"
+     ],
+     "why": {
+      "en": "toda la mañana → todas las mañanas (now: every morning)",
+      "hu": "toda la mañana → todas las mañanas (most: minden délelőtt)",
+      "de": "toda la mañana → todas las mañanas (jetzt: jeden Vormittag)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Tengo bastante tarea.",
+     "tr": {
+      "en": "I have enough homework.",
+      "hu": "Elég házi feladatom van.",
+      "de": "Ich habe genug Hausaufgaben."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Tengo *bastantes* tareas.",
+     "accept": [
+      "Tengo bastantes tareas.",
+      "tengo bastantes tareas",
+      "yo tengo bastantes tareas"
+     ],
+     "why": {
+      "en": "bastante tarea → bastantes tareas (only adds -s)",
+      "hu": "bastante tarea → bastantes tareas (csak -s-t kap)",
+      "de": "bastante tarea → bastantes tareas (nur -s kommt dazu)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Descanso toda la tarde.",
+     "tr": {
+      "en": "I rest the whole afternoon.",
+      "hu": "Egész délután pihenek.",
+      "de": "Ich ruhe mich den ganzen Nachmittag aus."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Descanso *todas las* tardes.",
+     "accept": [
+      "Descanso todas las tardes.",
+      "descanso todas las tardes",
+      "yo descanso todas las tardes"
+     ],
+     "why": {
+      "en": "toda la tarde → todas las tardes (now: every afternoon)",
+      "hu": "toda la tarde → todas las tardes (most: minden délután)",
+      "de": "toda la tarde → todas las tardes (jetzt: jeden Nachmittag)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Necesito otra silla.",
+     "tr": {
+      "en": "I need another chair.",
+      "hu": "Kell még egy szék.",
+      "de": "Ich brauche noch einen Stuhl."
+     },
+     "to": {
+      "en": "the plural",
+      "hu": "a többes szám",
+      "de": "der Plural"
+     },
+     "color": "e",
+     "model": "Necesito *otras* sillas.",
+     "accept": [
+      "Necesito otras sillas.",
+      "necesito otras sillas",
+      "yo necesito otras sillas"
+     ],
+     "why": {
+      "en": "otra silla → otras sillas",
+      "hu": "otra silla → otras sillas",
+      "de": "otra silla → otras sillas"
+     }
+    }
+   ]
+  }
+ ]
+}

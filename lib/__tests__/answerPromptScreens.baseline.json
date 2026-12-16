@@ -16,6 +16,7 @@
   "components/grammar/TypedKinds.tsx": "grammar typed tasks (open cloze, error correction, word bank, noun form): sentence tasks, not a word card",
   "components/grammar/drill/MatchFormItems.tsx": "grammar form drill: asks a verb form for a person, not a word card",
   "components/grammar/drill/WhyTransformItems.tsx": "grammar drill: sentence transformation, not a word card",
+  "components/grammar/practice/A2Views.tsx": "grammar practice of the 24 A2 lessons: typed sentences and table cells, not a word card",
   "components/grammar/practice/PracticeViews.tsx": "grammar practice of the preterite or imperfect lesson: typed sentences and gaps, not a word card",
   "components/learn/RetypePractice.tsx": "retype field under the Learn card: the question is the card above it, it only asks to type the shown answer again",
   "components/practice/DictationGame.tsx": "dictation: the word is only heard (with its article), there is no written prompt to show",

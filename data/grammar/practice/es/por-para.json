@@ -1,0 +1,2943 @@
+{
+ "format": 2,
+ "topic": "por-para",
+ "title": {
+  "en": "Por or para?",
+  "hu": "Por vagy para?",
+  "de": "Por oder para?"
+ },
+ "sub": {
+  "en": "por = why, how · para = what for, for whom",
+  "hu": "por = miért, hogyan · para = mire, kinek",
+  "de": "por = warum, wie · para = wofür, für wen"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "goal, receiver, deadline",
+    "hu": "cél, kedvezményezett, határidő",
+    "de": "Ziel, Empfänger, Frist"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "cause",
+    "hu": "ok",
+    "de": "Grund"
+   },
+   "color": "b"
+  },
+  {
+   "name": {
+    "en": "through, means, price, time",
+    "hu": "át, eszköz, ár, idő",
+    "de": "durch, Mittel, Preis, Zeit"
+   },
+   "color": "c"
+  }
+ ],
+ "ask": {
+  "en": "Why this word?",
+  "hu": "Miért ez a szó?",
+  "de": "Warum dieses Wort?"
+ },
+ "askRule": {
+  "en": "Why do you use por or para here?",
+  "hu": "Miért por vagy para áll itt?",
+  "de": "Warum benutzt du hier por oder para?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "para looks forward",
+    "hu": "A para előre néz",
+    "de": "para schaut nach vorn"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "Goal: estudio {e para} hablar español",
+     "hu": "Cél: estudio {e para} hablar español",
+     "de": "Ziel: estudio {e para} hablar español"
+    },
+    {
+     "en": "For whom, for what: {e para} ti, {e para} el café",
+     "hu": "Kinek, mire: {e para} ti, {e para} el café",
+     "de": "Für wen, wofür: {e para} ti, {e para} el café"
+    },
+    {
+     "en": "Deadline: {e para} el lunes",
+     "hu": "Határidő: {e para} el lunes",
+     "de": "Frist: {e para} el lunes"
+    },
+    {
+     "en": "Destination: salgo {e para} México",
+     "hu": "Úticél: salgo {e para} México",
+     "de": "Reiseziel: salgo {e para} México"
+    },
+    {
+     "en": "Opinion: {e para} mí",
+     "hu": "Vélemény: {e para} mí",
+     "de": "Meinung: {e para} mí"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "por looks back or through",
+    "hu": "A por visszanéz vagy átmegy",
+    "de": "por schaut zurück oder geht durch"
+   },
+   "color": "b",
+   "points": [
+    {
+     "en": "Cause: {b por} la lluvia",
+     "hu": "Ok: {b por} la lluvia",
+     "de": "Grund: {b por} la lluvia"
+    },
+    {
+     "en": "Means: {b por} teléfono",
+     "hu": "Eszköz: {b por} teléfono",
+     "de": "Mittel: {b por} teléfono"
+    },
+    {
+     "en": "Through a place: {b por} el parque",
+     "hu": "Egy helyen át: {b por} el parque",
+     "de": "Durch einen Ort: {b por} el parque"
+    },
+    {
+     "en": "Price, exchange: {b por} cien pesos",
+     "hu": "Ár, csere: {b por} cien pesos",
+     "de": "Preis, Tausch: {b por} cien pesos"
+    },
+    {
+     "en": "How long: {b por} un año",
+     "hu": "Mennyi ideig: {b por} un año",
+     "de": "Wie lange: {b por} un año"
+    },
+    {
+     "en": "Part of the day: {b por} la mañana, also {b en} la mañana {:mx}{:co}",
+     "hu": "A nap egy része: {b por} la mañana, {b en} la mañana is {:mx}{:co}",
+     "de": "Tageszeit: {b por} la mañana, auch {b en} la mañana {:mx}{:co}"
+    },
+    {
+     "en": "Who did it: escrito {b por} Cervantes",
+     "hu": "Ki csinálta: escrito {b por} Cervantes",
+     "de": "Wer es getan hat: escrito {b por} Cervantes"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "para",
+    "hu": "para",
+    "de": "para"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "goal",
+     "gloss": {
+      "en": "in order to",
+      "hu": "azért, hogy",
+      "de": "um zu"
+     },
+     "example": "Estudio {e para} hablar español.",
+     "tr": {
+      "en": "I study in order to speak Spanish.",
+      "hu": "Tanulok, hogy beszéljek spanyolul.",
+      "de": "Ich lerne, um Spanisch zu sprechen."
+     }
+    },
+    {
+     "word": "for whom",
+     "label": {
+      "en": "for whom",
+      "hu": "kinek",
+      "de": "für wen"
+     },
+     "gloss": {
+      "en": "the person who gets it",
+      "hu": "aki kapja",
+      "de": "die Person, die es bekommt"
+     },
+     "example": "Este regalo es {e para} ti.",
+     "tr": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     }
+    },
+    {
+     "word": "use",
+     "gloss": {
+      "en": "what it is for",
+      "hu": "mire való",
+      "de": "wofür es da ist"
+     },
+     "example": "Necesito una taza {e para} el café.",
+     "tr": {
+      "en": "I need a cup for the coffee.",
+      "hu": "Kell egy csésze a kávéhoz.",
+      "de": "Ich brauche eine Tasse für den Kaffee."
+     }
+    },
+    {
+     "word": "deadline",
+     "gloss": {
+      "en": "by when",
+      "hu": "mikorra",
+      "de": "bis wann"
+     },
+     "example": "El trabajo es {e para} el lunes.",
+     "tr": {
+      "en": "The work is due on Monday.",
+      "hu": "A munkát hétfőre kell leadni.",
+      "de": "Die Arbeit ist bis Montag fällig."
+     }
+    },
+    {
+     "word": "destination",
+     "gloss": {
+      "en": "where to",
+      "hu": "hová",
+      "de": "wohin"
+     },
+     "example": "Salgo {e para} México mañana.",
+     "tr": {
+      "en": "I am leaving for Mexico tomorrow.",
+      "hu": "Holnap Mexikóba indulok.",
+      "de": "Morgen fahre ich nach Mexiko ab."
+     }
+    },
+    {
+     "word": "opinion",
+     "gloss": {
+      "en": "in my view",
+      "hu": "szerintem",
+      "de": "meiner Meinung nach"
+     },
+     "example": "{e Para} mí, el español es fácil.",
+     "tr": {
+      "en": "For me, Spanish is easy.",
+      "hu": "Nekem a spanyol könnyű.",
+      "de": "Für mich ist Spanisch einfach."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "por",
+    "hu": "por",
+    "de": "por"
+   },
+   "color": "b",
+   "items": [
+    {
+     "word": "cause",
+     "gloss": {
+      "en": "because of",
+      "hu": "miatt",
+      "de": "wegen"
+     },
+     "example": "No trabajo hoy {b por} la lluvia.",
+     "tr": {
+      "en": "I am not working today because of the rain.",
+      "hu": "Ma nem dolgozom az eső miatt.",
+      "de": "Wegen des Regens arbeite ich heute nicht."
+     }
+    },
+    {
+     "word": "thanks",
+     "gloss": {
+      "en": "thanks for",
+      "hu": "köszönöm valamiért",
+      "de": "danke für"
+     },
+     "example": "Gracias {b por} tu ayuda.",
+     "tr": {
+      "en": "Thanks for your help.",
+      "hu": "Köszönöm a segítségedet.",
+      "de": "Danke für deine Hilfe."
+     }
+    },
+    {
+     "word": "means",
+     "gloss": {
+      "en": "by, on",
+      "hu": "-n, -val (eszköz)",
+      "de": "per, am (Telefon)"
+     },
+     "example": "Hablamos {b por} teléfono.",
+     "tr": {
+      "en": "We talk on the phone.",
+      "hu": "Telefonon beszélünk.",
+      "de": "Wir sprechen am Telefon."
+     }
+    },
+    {
+     "word": "through",
+     "gloss": {
+      "en": "through a place",
+      "hu": "egy helyen át",
+      "de": "durch einen Ort"
+     },
+     "example": "Caminamos {b por} el parque.",
+     "tr": {
+      "en": "We walk through the park.",
+      "hu": "A parkon át sétálunk.",
+      "de": "Wir gehen durch den Park."
+     }
+    },
+    {
+     "word": "price",
+     "gloss": {
+      "en": "in exchange for",
+      "hu": "valamiért cserébe",
+      "de": "im Tausch für"
+     },
+     "example": "Compro esta camisa {b por} cien pesos.",
+     "tr": {
+      "en": "I am buying this shirt for a hundred pesos.",
+      "hu": "Száz pesóért veszem ezt az inget.",
+      "de": "Ich kaufe dieses Hemd für hundert Pesos."
+     }
+    },
+    {
+     "word": "part of the day",
+     "label": {
+      "en": "part of the day",
+      "hu": "napszak",
+      "de": "Tageszeit"
+     },
+     "gloss": {
+      "en": "in the morning",
+      "hu": "reggel",
+      "de": "am Morgen"
+     },
+     "example": "Trabajo {b por} la mañana.",
+     "tr": {
+      "en": "I work in the morning.",
+      "hu": "Délelőtt dolgozom.",
+      "de": "Ich arbeite vormittags."
+     }
+    },
+    {
+     "word": "how long",
+     "gloss": {
+      "en": "for",
+      "hu": "ideig",
+      "de": "lang"
+     },
+     "example": "Voy a México {b por} dos semanas.",
+     "tr": {
+      "en": "I am going to Mexico for two weeks.",
+      "hu": "Két hétre megyek Mexikóba.",
+      "de": "Ich fahre für zwei Wochen nach Mexiko."
+     }
+    },
+    {
+     "word": "who did it",
+     "gloss": {
+      "en": "by",
+      "hu": "által",
+      "de": "von"
+     },
+     "example": "El libro fue escrito {b por} Cervantes.",
+     "tr": {
+      "en": "The book was written by Cervantes.",
+      "hu": "A könyvet Cervantes írta.",
+      "de": "Das Buch wurde von Cervantes geschrieben."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{e para ti}",
+    "gloss": {
+     "en": "you get it",
+     "hu": "te kapod",
+     "de": "du bekommst es"
+    },
+    "example": "Lo hago para ti, para que estés feliz.",
+    "tr": {
+     "en": "I am doing it for you, so that you are happy.",
+     "hu": "Neked csinálom, hogy boldog legyél.",
+     "de": "Ich tue es für dich, damit du glücklich bist."
+    }
+   },
+   {
+    "word": "{b por ti}",
+    "gloss": {
+     "en": "because of you, in your place",
+     "hu": "miattad, helyetted",
+     "de": "deinetwegen, an deiner Stelle"
+    },
+    "example": "Lo hago por ti, porque tú estás enfermo.",
+    "tr": {
+     "en": "I am doing it for you, because you are sick.",
+     "hu": "Miattad csinálom, mert beteg vagy.",
+     "de": "Ich tue es deinetwegen, weil du krank bist."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{e para Monterrey}",
+    "gloss": {
+     "en": "destination",
+     "hu": "úticél",
+     "de": "Reiseziel"
+    },
+    "example": "Salgo para Monterrey mañana.",
+    "tr": {
+     "en": "I am leaving for Monterrey tomorrow.",
+     "hu": "Holnap Monterreybe indulok.",
+     "de": "Morgen fahre ich nach Monterrey ab."
+    }
+   },
+   {
+    "word": "{b por la puerta}",
+    "gloss": {
+     "en": "through",
+     "hu": "át",
+     "de": "durch"
+    },
+    "example": "Salgo por la puerta principal.",
+    "tr": {
+     "en": "I am going out through the main door.",
+     "hu": "A főbejáraton megyek ki.",
+     "de": "Ich gehe durch die Haupttür hinaus."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "{b por} la mañana {:es}",
+   "latam": "{b en} la mañana {:mx}{:co}",
+   "meaning": {
+    "en": "in the morning",
+    "hu": "reggel",
+    "de": "am Morgen"
+   },
+   "note": {
+    "en": "por la mañana is understood everywhere. Argentina also says a la mañana {:ar}.",
+    "hu": "A por la mañana mindenhol érthető. Argentínában a la mañana {:ar} is mondják.",
+    "de": "Por la mañana versteht man überall. In Argentinien sagt man auch a la mañana {:ar}."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "title": {
+    "en": "Fixed expressions",
+    "hu": "Állandó kifejezések",
+    "de": "Feste Ausdrücke"
+   },
+   "note": {
+    "en": "Say it before you look.",
+    "hu": "Mondd ki, mielőtt ránézel.",
+    "de": "Sag es, bevor du nachsiehst."
+   },
+   "head": [
+    {
+     "en": "Expression",
+     "hu": "Kifejezés",
+     "de": "Ausdruck"
+    },
+    {
+     "en": "Meaning",
+     "hu": "Jelentés",
+     "de": "Bedeutung"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "form": "{b por} favor"
+     },
+     {
+      "text": {
+       "en": "please",
+       "hu": "kérlek",
+       "de": "bitte"
+      }
+     }
+    ],
+    [
+     {
+      "form": "¿{b por} qué?"
+     },
+     {
+      "text": {
+       "en": "why?",
+       "hu": "miért?",
+       "de": "warum?"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} eso"
+     },
+     {
+      "text": {
+       "en": "that is why",
+       "hu": "ezért",
+       "de": "deshalb"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} supuesto"
+     },
+     {
+      "text": {
+       "en": "of course",
+       "hu": "persze",
+       "de": "natürlich"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} fin"
+     },
+     {
+      "text": {
+       "en": "finally",
+       "hu": "végre",
+       "de": "endlich"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} cierto"
+     },
+     {
+      "text": {
+       "en": "by the way",
+       "hu": "egyébként",
+       "de": "übrigens"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} ejemplo"
+     },
+     {
+      "text": {
+       "en": "for example",
+       "hu": "például",
+       "de": "zum Beispiel"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} teléfono"
+     },
+     {
+      "text": {
+       "en": "by phone",
+       "hu": "telefonon",
+       "de": "per Telefon"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{b por} la mañana"
+     },
+     {
+      "text": {
+       "en": "in the morning",
+       "hu": "reggel",
+       "de": "am Morgen"
+      }
+     }
+    ],
+    [
+     {
+      "form": "¿{e para} qué?"
+     },
+     {
+      "text": {
+       "en": "what for?",
+       "hu": "mi célból?",
+       "de": "wozu?"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{e para} siempre"
+     },
+     {
+      "text": {
+       "en": "forever",
+       "hu": "örökre",
+       "de": "für immer"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{e para} mañana"
+     },
+     {
+      "text": {
+       "en": "for tomorrow, by tomorrow",
+       "hu": "holnapra",
+       "de": "für morgen, bis morgen"
+      }
+     }
+    ],
+    [
+     {
+      "form": "{e para} mí"
+     },
+     {
+      "text": {
+       "en": "in my opinion",
+       "hu": "szerintem",
+       "de": "meiner Meinung nach"
+      }
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "please",
+      "hu": "kérlek",
+      "de": "bitte"
+     },
+     "verb": "",
+     "accept": [
+      "por favor"
+     ],
+     "form": "{b por} favor"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "why?",
+      "hu": "miért?",
+      "de": "warum?"
+     },
+     "verb": "",
+     "accept": [
+      "¿por qué?"
+     ],
+     "form": "¿{b por} qué?"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "that is why",
+      "hu": "ezért",
+      "de": "deshalb"
+     },
+     "verb": "",
+     "accept": [
+      "por eso"
+     ],
+     "form": "{b por} eso"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "of course",
+      "hu": "persze",
+      "de": "natürlich"
+     },
+     "verb": "",
+     "accept": [
+      "por supuesto"
+     ],
+     "form": "{b por} supuesto"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "finally",
+      "hu": "végre",
+      "de": "endlich"
+     },
+     "verb": "",
+     "accept": [
+      "por fin"
+     ],
+     "form": "{b por} fin"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "by the way",
+      "hu": "egyébként",
+      "de": "übrigens"
+     },
+     "verb": "",
+     "accept": [
+      "por cierto"
+     ],
+     "form": "{b por} cierto"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "for example",
+      "hu": "például",
+      "de": "zum Beispiel"
+     },
+     "verb": "",
+     "accept": [
+      "por ejemplo"
+     ],
+     "form": "{b por} ejemplo"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "by phone",
+      "hu": "telefonon",
+      "de": "per Telefon"
+     },
+     "verb": "",
+     "accept": [
+      "por teléfono"
+     ],
+     "form": "{b por} teléfono"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "in the morning",
+      "hu": "reggel",
+      "de": "am Morgen"
+     },
+     "verb": "",
+     "accept": [
+      "por la mañana"
+     ],
+     "form": "{b por} la mañana"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "what for?",
+      "hu": "mi célból?",
+      "de": "wozu?"
+     },
+     "verb": "",
+     "accept": [
+      "¿para qué?"
+     ],
+     "form": "¿{e para} qué?"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "forever",
+      "hu": "örökre",
+      "de": "für immer"
+     },
+     "verb": "",
+     "accept": [
+      "para siempre"
+     ],
+     "form": "{e para} siempre"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "for tomorrow, by tomorrow",
+      "hu": "holnapra",
+      "de": "für morgen, bis morgen"
+     },
+     "verb": "",
+     "accept": [
+      "para mañana"
+     ],
+     "form": "{e para} mañana"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "Expression",
+      "hu": "Kifejezés",
+      "de": "Ausdruck"
+     },
+     "tr": {
+      "en": "in my opinion",
+      "hu": "szerintem",
+      "de": "meiner Meinung nach"
+     },
+     "verb": "",
+     "accept": [
+      "para mí"
+     ],
+     "form": "{e para} mí"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "Why por, why para?",
+    "hu": "Miért por, miért para?",
+    "de": "Warum por, warum para?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Estudio [para] *hablar* español.",
+     "tr": {
+      "en": "I study in order to speak Spanish.",
+      "hu": "Tanulok, hogy beszéljek spanyolul.",
+      "de": "Ich lerne, um Spanisch zu sprechen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*hablar* is the goal of studying.",
+      "hu": "A *hablar* a tanulás célja.",
+      "de": "*hablar* ist das Ziel des Lernens."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "Este regalo es [para] *ti*.",
+     "tr": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*ti* is the person who gets it.",
+      "hu": "A *ti* az, aki kapja.",
+      "de": "*ti* ist die Person, die es bekommt."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "El trabajo es [para] *el lunes*.",
+     "tr": {
+      "en": "The work is due on Monday.",
+      "hu": "A munkát hétfőre kell leadni.",
+      "de": "Die Arbeit ist bis Montag fällig."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el lunes* is the deadline.",
+      "hu": "Az *el lunes* a határidő.",
+      "de": "*el lunes* ist die Frist."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "Salgo [para] *México* mañana.",
+     "tr": {
+      "en": "I am leaving for Mexico tomorrow.",
+      "hu": "Holnap Mexikóba indulok.",
+      "de": "Morgen fahre ich nach Mexiko ab."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*México* is where I am heading.",
+      "hu": "A *México* az, amerre tartok.",
+      "de": "*México* ist das, wohin ich fahre."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Necesito una taza [para] *el café*.",
+     "tr": {
+      "en": "I need a cup for the coffee.",
+      "hu": "Kell egy csésze a kávéhoz.",
+      "de": "Ich brauche eine Tasse für den Kaffee."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el café* is what the cup is for.",
+      "hu": "Az *el café* az, amire a csésze való.",
+      "de": "*el café* ist das, wofür die Tasse da ist."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "Hoy no trabajo [por] *la lluvia*.",
+     "tr": {
+      "en": "Today I am not working because of the rain.",
+      "hu": "Ma nem dolgozom az eső miatt.",
+      "de": "Heute arbeite ich wegen des Regens nicht."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*la lluvia* is the reason.",
+      "hu": "A *la lluvia* az ok.",
+      "de": "*la lluvia* ist der Grund."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Gracias [por] *tu ayuda*.",
+     "tr": {
+      "en": "Thanks for your help.",
+      "hu": "Köszönöm a segítségedet.",
+      "de": "Danke für deine Hilfe."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*tu ayuda* is the reason for the thanks.",
+      "hu": "A *tu ayuda* a köszönet oka.",
+      "de": "*tu ayuda* ist der Grund für den Dank."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Llego tarde [por] *el tráfico*.",
+     "tr": {
+      "en": "I am late because of the traffic.",
+      "hu": "A forgalom miatt késem.",
+      "de": "Ich komme wegen des Verkehrs zu spät."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*el tráfico* is the reason.",
+      "hu": "Az *el tráfico* az ok.",
+      "de": "*el tráfico* ist der Grund."
+     }
+    },
+    {
+     "id": "pick-8",
+     "sentence": "Hoy no salgo [por] *la nieve*.",
+     "tr": {
+      "en": "Today I am not going out because of the snow.",
+      "hu": "Ma a hó miatt nem megyek ki.",
+      "de": "Heute gehe ich wegen des Schnees nicht aus."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*la nieve* is the reason.",
+      "hu": "A *la nieve* az ok.",
+      "de": "*la nieve* ist der Grund."
+     }
+    },
+    {
+     "id": "pick-9",
+     "sentence": "Caminamos [por] *el parque*.",
+     "tr": {
+      "en": "We walk through the park.",
+      "hu": "A parkon át sétálunk.",
+      "de": "Wir gehen durch den Park."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*el parque* is a place we pass through.",
+      "hu": "Az *el parque* egy hely, amin átmegyünk.",
+      "de": "*el parque* ist ein Ort, durch den wir gehen."
+     }
+    },
+    {
+     "id": "pick-10",
+     "sentence": "Hablamos [por] *teléfono*.",
+     "tr": {
+      "en": "We talk on the phone.",
+      "hu": "Telefonon beszélünk.",
+      "de": "Wir sprechen am Telefon."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*teléfono* is the means.",
+      "hu": "A *teléfono* az eszköz.",
+      "de": "*teléfono* ist das Mittel."
+     }
+    },
+    {
+     "id": "pick-11",
+     "sentence": "Compro esta camisa [por] *cien pesos*.",
+     "tr": {
+      "en": "I am buying this shirt for a hundred pesos.",
+      "hu": "Száz pesóért veszem ezt az inget.",
+      "de": "Ich kaufe dieses Hemd für hundert Pesos."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*cien pesos* is the price.",
+      "hu": "A *cien pesos* az ár.",
+      "de": "*cien pesos* ist der Preis."
+     }
+    },
+    {
+     "id": "pick-12",
+     "sentence": "Voy a Cuba [por] *dos semanas*.",
+     "tr": {
+      "en": "I am going to Cuba for two weeks.",
+      "hu": "Két hétre megyek Kubába.",
+      "de": "Ich fahre für zwei Wochen nach Kuba."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*dos semanas* is how long.",
+      "hu": "A *dos semanas* a hossza.",
+      "de": "*dos semanas* ist die Dauer."
+     }
+    },
+    {
+     "id": "pick-13",
+     "rule": {
+      "en": "The goal of an action",
+      "hu": "Egy cselekvés célja",
+      "de": "Das Ziel einer Handlung"
+     },
+     "cat": 0,
+     "example": "Estudio para aprender."
+    },
+    {
+     "id": "pick-14",
+     "rule": {
+      "en": "The person who gets something",
+      "hu": "Aki valamit kap",
+      "de": "Die Person, die etwas bekommt"
+     },
+     "cat": 0,
+     "example": "Es para mi hermana."
+    },
+    {
+     "id": "pick-15",
+     "rule": {
+      "en": "The reason, what caused it",
+      "hu": "Az ok, ami okozta",
+      "de": "Der Grund, was es ausgelöst hat"
+     },
+     "cat": 1,
+     "example": "No salgo por el frío."
+    },
+    {
+     "id": "pick-16",
+     "rule": {
+      "en": "A place you pass, a price or a means",
+      "hu": "Egy hely, amin átmész, egy ár vagy egy eszköz",
+      "de": "Ein Ort, den du durchquerst, ein Preis oder ein Mittel"
+     },
+     "cat": 2,
+     "example": "Pago por internet."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "This cake is for Ana.",
+      "hu": "Ez a sütemény Anának készült.",
+      "de": "Dieser Kuchen ist für Ana."
+     },
+     "sentence": "Este pastel es ___ Ana.",
+     "options": [
+      "para",
+      "por",
+      "porque",
+      "entre"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Ana is the person who gets it.",
+      "hu": "Ana az, aki kapja.",
+      "de": "Ana ist die Person, die es bekommt."
+     },
+     "wrong": [
+      {
+       "en": "Por Ana would mean because of Ana or instead of her.",
+       "hu": "A por Ana azt jelentené: Ana miatt vagy Ana helyett.",
+       "de": "Por Ana würde bedeuten: wegen Ana oder anstelle von Ana."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Entre Ana means between Ana.",
+       "hu": "Az entre Ana azt jelenti: Ana között.",
+       "de": "Entre Ana bedeutet zwischen Ana."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "I save money to travel.",
+      "hu": "Pénzt spórolok, hogy utazni tudjak.",
+      "de": "Ich spare Geld, um zu reisen."
+     },
+     "sentence": "Ahorro dinero ___ viajar.",
+     "options": [
+      "para",
+      "por",
+      "porque",
+      "sin"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Traveling is the goal.",
+      "hu": "Az utazás a cél.",
+      "de": "Das Reisen ist das Ziel."
+     },
+     "wrong": [
+      {
+       "en": "Por viajar would mean because of traveling.",
+       "hu": "A por viajar azt jelentené: az utazás miatt.",
+       "de": "Por viajar würde bedeuten: wegen des Reisens."
+      },
+      {
+       "en": "Porque needs a conjugated verb.",
+       "hu": "A porque ragozott igét kér.",
+       "de": "Porque braucht ein konjugiertes Verb."
+      },
+      {
+       "en": "Sin viajar means without traveling.",
+       "hu": "A sin viajar azt jelenti: utazás nélkül.",
+       "de": "Sin viajar bedeutet ohne zu reisen."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "The report is due on Friday.",
+      "hu": "A jelentést péntekre kell leadni.",
+      "de": "Der Bericht ist bis Freitag fällig."
+     },
+     "sentence": "El informe es ___ el viernes.",
+     "options": [
+      "para",
+      "por",
+      "porque",
+      "desde"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A deadline takes para.",
+      "hu": "A határidőhöz para kell.",
+      "de": "Eine Frist braucht para."
+     },
+     "wrong": [
+      {
+       "en": "Por el viernes is not a deadline.",
+       "hu": "A por el viernes nem határidő.",
+       "de": "Por el viernes ist keine Frist."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Desde el viernes means since Friday.",
+       "hu": "A desde el viernes azt jelenti: péntek óta.",
+       "de": "Desde el viernes bedeutet seit Freitag."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "I am nervous because of the exam.",
+      "hu": "Ideges vagyok a vizsga miatt.",
+      "de": "Ich bin wegen der Prüfung nervös."
+     },
+     "sentence": "Estoy nervioso ___ el examen.",
+     "options": [
+      "por",
+      "para",
+      "porque",
+      "sin"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The exam is the reason.",
+      "hu": "A vizsga az ok.",
+      "de": "Die Prüfung ist der Grund."
+     },
+     "wrong": [
+      {
+       "en": "Para gives a goal, not a reason.",
+       "hu": "A para célt ad, nem okot.",
+       "de": "Para gibt ein Ziel an, keinen Grund."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Sin el examen means without the exam.",
+       "hu": "A sin el examen azt jelenti: vizsga nélkül.",
+       "de": "Sin el examen bedeutet ohne die Prüfung."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Thanks for the coffee.",
+      "hu": "Köszönöm a kávét.",
+      "de": "Danke für den Kaffee."
+     },
+     "sentence": "Gracias ___ el café.",
+     "options": [
+      "por",
+      "para",
+      "porque",
+      "sin"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The reason for the thanks takes por.",
+      "hu": "A köszönet okához por kell.",
+      "de": "Der Grund für den Dank braucht por."
+     },
+     "wrong": [
+      {
+       "en": "Para would give a goal.",
+       "hu": "A para célt adna.",
+       "de": "Para würde ein Ziel angeben."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Sin el café means without the coffee.",
+       "hu": "A sin el café azt jelenti: kávé nélkül.",
+       "de": "Sin el café bedeutet ohne den Kaffee."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "The bus goes through the center.",
+      "hu": "A busz átmegy a központon.",
+      "de": "Der Bus fährt durch das Zentrum."
+     },
+     "sentence": "El autobús pasa ___ el centro.",
+     "options": [
+      "por",
+      "para",
+      "desde",
+      "sobre"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "A place you pass takes por.",
+      "hu": "Egy hely, amin átmész, por-t kér.",
+      "de": "Ein Ort, den du durchquerst, braucht por."
+     },
+     "wrong": [
+      {
+       "en": "Para el centro points to where it ends up.",
+       "hu": "A para el centro azt mutatja, hova érkezik.",
+       "de": "Para el centro zeigt, wo es ankommt."
+      },
+      {
+       "en": "Desde el centro means from the center.",
+       "hu": "A desde el centro azt jelenti: a központból.",
+       "de": "Desde el centro bedeutet vom Zentrum aus."
+      },
+      {
+       "en": "Sobre el centro means above it.",
+       "hu": "A sobre el centro azt jelenti: fölötte.",
+       "de": "Sobre el centro bedeutet darüber."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "I send you the photo by email.",
+      "hu": "E-mailben küldöm el a fotót.",
+      "de": "Ich schicke dir das Foto per E-Mail."
+     },
+     "sentence": "Te mando la foto ___ correo.",
+     "options": [
+      "por",
+      "para",
+      "con",
+      "sin"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "The means takes por.",
+      "hu": "Az eszközhöz por kell.",
+      "de": "Das Mittel braucht por."
+     },
+     "wrong": [
+      {
+       "en": "Para correo does not name the means.",
+       "hu": "A para correo nem az eszközt nevezi meg.",
+       "de": "Para correo nennt nicht das Mittel."
+      },
+      {
+       "en": "Con correo is not said.",
+       "hu": "A con correo nem használatos.",
+       "de": "Con correo sagt man nicht."
+      },
+      {
+       "en": "Sin correo means without email.",
+       "hu": "A sin correo azt jelenti: e-mail nélkül.",
+       "de": "Sin correo bedeutet ohne E-Mail."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "I pay twenty pesos for the juice.",
+      "hu": "Húsz pesót fizetek a gyümölcsléért.",
+      "de": "Ich zahle zwanzig Pesos für den Saft."
+     },
+     "sentence": "Pago veinte pesos ___ el jugo.",
+     "options": [
+      "por",
+      "para",
+      "porque",
+      "desde"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "A price takes por.",
+      "hu": "Az árhoz por kell.",
+      "de": "Ein Preis braucht por."
+     },
+     "wrong": [
+      {
+       "en": "Para would say what the money is meant for.",
+       "hu": "A para azt mondaná, mire szánt a pénz.",
+       "de": "Para würde sagen, wofür das Geld gedacht ist."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Desde el jugo is not what you pay.",
+       "hu": "A desde el jugo nem az, amiért fizetsz.",
+       "de": "Desde el jugo ist nicht das, wofür man zahlt."
+      }
+     ],
+     "region": "{:es} zumo · {:la} jugo"
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "We leave for Bogotá tomorrow.",
+      "hu": "Holnap Bogotába indulunk.",
+      "de": "Morgen reisen wir nach Bogotá ab."
+     },
+     "sentence": "Mañana salimos ___ Bogotá.",
+     "options": [
+      "para",
+      "por",
+      "desde",
+      "entre"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Bogotá is where we are heading.",
+      "hu": "Bogotá az, amerre tartunk.",
+      "de": "Bogotá ist das, wohin wir fahren."
+     },
+     "wrong": [
+      {
+       "en": "Por Bogotá would mean through Bogotá.",
+       "hu": "A por Bogotá azt jelentené: Bogotán át.",
+       "de": "Por Bogotá würde bedeuten: durch Bogotá."
+      },
+      {
+       "en": "Desde Bogotá means from Bogotá.",
+       "hu": "A desde Bogotá azt jelenti: Bogotából.",
+       "de": "Desde Bogotá bedeutet von Bogotá aus."
+      },
+      {
+       "en": "Entre Bogotá means between Bogotá.",
+       "hu": "Az entre Bogotá azt jelenti: Bogotá között.",
+       "de": "Entre Bogotá bedeutet zwischen Bogotá."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "I need a bag for the books.",
+      "hu": "Kell egy táska a könyveknek.",
+      "de": "Ich brauche eine Tasche für die Bücher."
+     },
+     "sentence": "Necesito una bolsa ___ los libros.",
+     "options": [
+      "para",
+      "por",
+      "porque",
+      "sobre"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The books are what the bag is for.",
+      "hu": "A könyvek azok, amikre a táska való.",
+      "de": "Die Bücher sind das, wofür die Tasche da ist."
+     },
+     "wrong": [
+      {
+       "en": "Por los libros would mean because of the books.",
+       "hu": "A por los libros azt jelentené: a könyvek miatt.",
+       "de": "Por los libros würde bedeuten: wegen der Bücher."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Sobre los libros means on top of them.",
+       "hu": "A sobre los libros azt jelenti: rajtuk.",
+       "de": "Sobre los libros bedeutet auf ihnen."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "I am living here for a year.",
+      "hu": "Egy évig lakom itt.",
+      "de": "Ich wohne hier ein Jahr lang."
+     },
+     "sentence": "Vivo aquí ___ un año.",
+     "options": [
+      "por",
+      "en",
+      "desde",
+      "sin"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "How long takes por.",
+      "hu": "A mennyi ideighez por kell.",
+      "de": "Wie lange braucht por."
+     },
+     "wrong": [
+      {
+       "en": "En un año means in a year.",
+       "hu": "Az en un año azt jelenti: egy év múlva.",
+       "de": "En un año bedeutet in einem Jahr."
+      },
+      {
+       "en": "Desde un año is not said.",
+       "hu": "A desde un año nem használatos.",
+       "de": "Desde un año sagt man nicht."
+      },
+      {
+       "en": "Sin un año means without a year.",
+       "hu": "A sin un año azt jelenti: egy év nélkül.",
+       "de": "Sin un año bedeutet ohne ein Jahr."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "The song was written by my brother.",
+      "hu": "A dalt a fivérem írta.",
+      "de": "Das Lied wurde von meinem Bruder geschrieben."
+     },
+     "sentence": "La canción fue escrita ___ mi hermano.",
+     "options": [
+      "por",
+      "para",
+      "de",
+      "con"
+     ],
+     "cat": -1,
+     "why": {
+      "en": "Who did it takes por.",
+      "hu": "Annak, aki csinálta, por kell.",
+      "de": "Wer es getan hat, braucht por."
+     },
+     "wrong": [
+      {
+       "en": "Para mi hermano means it is meant for him.",
+       "hu": "A para mi hermano azt jelenti, hogy neki szól.",
+       "de": "Para mi hermano bedeutet, dass es für ihn gedacht ist."
+      },
+      {
+       "en": "De mi hermano does not follow escrita here.",
+       "hu": "A de mi hermano itt nem követi az escrita szót.",
+       "de": "De mi hermano folgt hier nicht auf escrita."
+      },
+      {
+       "en": "Con mi hermano means together with him.",
+       "hu": "A con mi hermano azt jelenti: vele együtt.",
+       "de": "Con mi hermano bedeutet zusammen mit ihm."
+      }
+     ]
+    },
+    {
+     "id": "match-12",
+     "tr": {
+      "en": "I am tired because of the heat.",
+      "hu": "A hőség miatt vagyok fáradt.",
+      "de": "Ich bin wegen der Hitze müde."
+     },
+     "sentence": "Estoy cansado ___ el calor.",
+     "options": [
+      "por",
+      "para",
+      "porque",
+      "desde"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The heat is the reason.",
+      "hu": "A hőség az ok.",
+      "de": "Die Hitze ist der Grund."
+     },
+     "wrong": [
+      {
+       "en": "Para gives a goal, not a reason.",
+       "hu": "A para célt ad, nem okot.",
+       "de": "Para gibt ein Ziel an, keinen Grund."
+      },
+      {
+       "en": "Porque needs a verb after it.",
+       "hu": "A porque után ige kell.",
+       "de": "Porque braucht danach ein Verb."
+      },
+      {
+       "en": "Desde el calor means since the heat.",
+       "hu": "A desde el calor azt jelenti: a hőség óta.",
+       "de": "Desde el calor bedeutet seit der Hitze."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Estudio español para viajar a México.",
+     "target": "para viajar",
+     "tr": {
+      "en": "I study Spanish in order to travel to Mexico.",
+      "hu": "Spanyolul tanulok, hogy Mexikóba utazzak.",
+      "de": "Ich lerne Spanisch, um nach Mexiko reisen zu können."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "goal, intent",
+        "hu": "cél, szándék",
+        "de": "Ziel, Absicht"
+       }
+      },
+      {
+       "text": {
+        "en": "cause, the reason",
+        "hu": "ok, az indok",
+        "de": "Ursache, der Grund"
+       },
+       "wrong": {
+        "en": "There is no specific cause in the sentence, but a goal: why I study Spanish, in order to travel to Mexico.",
+        "hu": "A mondatban nincs konkrét ok, hanem cél van: miért tanulok spanyolul, azért, hogy Mexikóba utazzak.",
+        "de": "Es gibt keine konkrete Ursache im Satz, sondern ein Ziel: wozu ich Spanisch lerne, um nach Mexiko reisen zu können."
+       }
+      },
+      {
+       "text": {
+        "en": "recipient, who gets it",
+        "hu": "címzett, ki kapja",
+        "de": "Empfänger, wer es bekommt"
+       },
+       "wrong": {
+        "en": "There is no recipient in the sentence that something is intended for, but a goal: why I study Spanish.",
+        "hu": "A mondatban nincs címzett, akinek valamit szánunk, hanem cél van: miért tanulok spanyolul.",
+        "de": "Es gibt keinen Empfänger im Satz, für den etwas bestimmt wäre, sondern ein Ziel: wozu ich Spanisch lerne."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-1",
+     "sentence": "No trabajo hoy por la lluvia.",
+     "target": "por la lluvia",
+     "tr": {
+      "en": "I'm not working today because of the rain.",
+      "hu": "Ma nem dolgozom az eső miatt.",
+      "de": "Ich arbeite heute wegen des Regens nicht."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "goal, intent",
+        "hu": "cél, szándék",
+        "de": "Ziel, Absicht"
+       },
+       "wrong": {
+        "en": "There is no goal in the sentence that I'm working toward, but a cause: why I'm not working, because of the rain.",
+        "hu": "A mondatban nincs cél, amely felé törekszem, hanem ok van: miért nem dolgozom, az eső miatt.",
+        "de": "Es gibt kein Ziel im Satz, sondern eine Ursache: warum ich nicht arbeite, wegen des Regens."
+       }
+      },
+      {
+       "text": {
+        "en": "cause, the reason",
+        "hu": "ok, az indok",
+        "de": "Ursache, der Grund"
+       }
+      },
+      {
+       "text": {
+        "en": "exchange, price",
+        "hu": "csere, ár",
+        "de": "Austausch, Preis"
+       },
+       "wrong": {
+        "en": "There is no exchange or price in the sentence, but a cause: why I'm not working.",
+        "hu": "A mondatban nincs csere vagy ár, hanem ok van: miért nem dolgozom.",
+        "de": "Es gibt keinen Austausch oder Preis im Satz, sondern eine Ursache: warum ich nicht arbeite."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-2",
+     "sentence": "Voy a México por dos semanas.",
+     "target": "por dos semanas",
+     "tr": {
+      "en": "I'm going to Mexico for two weeks.",
+      "hu": "Két hétre megyek Mexikóba.",
+      "de": "Ich fahre für zwei Wochen nach Mexiko."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "deadline, by when",
+        "hu": "határidő, mikorra",
+        "de": "Frist, bis wann"
+       },
+       "wrong": {
+        "en": "There is no deadline in the sentence, by when something must be ready, but a duration: how long I'll be in Mexico.",
+        "hu": "A mondatban nincs határidő, vagyis hogy mikorra kell elkészülnie valaminek, hanem időtartam van: mennyi ideig leszek Mexikóban.",
+        "de": "Es gibt keine Frist im Satz, bis wann etwas fertig sein muss, sondern eine Dauer: wie lange ich in Mexiko sein werde."
+       }
+      },
+      {
+       "text": {
+        "en": "exchange, price",
+        "hu": "csere, ár",
+        "de": "Austausch, Preis"
+       },
+       "wrong": {
+        "en": "There is no exchange or price in the sentence, but a duration: for how long.",
+        "hu": "A mondatban nincs csere vagy ár, hanem időtartam van: mennyi ideig.",
+        "de": "Es gibt keinen Austausch oder Preis im Satz, sondern eine Dauer: wie lange."
+       }
+      },
+      {
+       "text": {
+        "en": "duration, how long",
+        "hu": "időtartam, mennyi ideig",
+        "de": "Dauer, wie lange"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-3",
+     "sentence": "Compro esta camisa por cien pesos.",
+     "target": "por cien pesos",
+     "tr": {
+      "en": "I'm buying this shirt for a hundred pesos.",
+      "hu": "Ezt az inget száz pesóért veszem.",
+      "de": "Ich kaufe dieses Hemd für hundert Pesos."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "exchange, price",
+        "hu": "csere, ár",
+        "de": "Austausch, Preis"
+       }
+      },
+      {
+       "text": {
+        "en": "cause, the reason",
+        "hu": "ok, az indok",
+        "de": "Ursache, der Grund"
+       },
+       "wrong": {
+        "en": "There is no cause in the sentence for why I'd do this, but an exchange: how much I'm paying for the shirt.",
+        "hu": "A mondatban nincs ok arra, miért tenném ezt, hanem csere van: mennyit fizetek az ingért.",
+        "de": "Es gibt keine Ursache im Satz, sondern einen Austausch: wie viel ich für das Hemd zahle."
+       }
+      },
+      {
+       "text": {
+        "en": "recipient, who gets it",
+        "hu": "címzett, ki kapja",
+        "de": "Empfänger, wer es bekommt"
+       },
+       "wrong": {
+        "en": "There is no recipient in the sentence the shirt is intended for, but an exchange: how much I'm paying for it.",
+        "hu": "A mondatban nincs címzett, akinek az inget szánják, hanem csere van: mennyit fizetek érte.",
+        "de": "Es gibt keinen Empfänger im Satz, für den das Hemd bestimmt wäre, sondern einen Austausch: wie viel ich dafür zahle."
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "why-4",
+     "sentence": "El trabajo es para el lunes.",
+     "target": "para el lunes",
+     "tr": {
+      "en": "The work is due by Monday.",
+      "hu": "A munkát hétfőre kell elkészíteni.",
+      "de": "Die Arbeit muss bis Montag fertig sein."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "duration, how long",
+        "hu": "időtartam, mennyi ideig",
+        "de": "Dauer, wie lange"
+       },
+       "wrong": {
+        "en": "There is no duration in the sentence, how long something lasts, but a deadline: by when the work must be ready.",
+        "hu": "A mondatban nincs időtartam, vagyis hogy meddig tart valami, hanem határidő van: mikorra kell elkészülnie a munkának.",
+        "de": "Es gibt keine Dauer im Satz, sondern eine Frist: bis wann die Arbeit fertig sein muss."
+       }
+      },
+      {
+       "text": {
+        "en": "deadline, by when",
+        "hu": "határidő, mikorra",
+        "de": "Frist, bis wann"
+       }
+      },
+      {
+       "text": {
+        "en": "goal, intent",
+        "hu": "cél, szándék",
+        "de": "Ziel, Absicht"
+       },
+       "wrong": {
+        "en": "There is no goal or intent in the sentence, but a deadline: by when it must be ready.",
+        "hu": "A mondatban nincs cél vagy szándék, hanem határidő van: mikorra kell elkészülnie.",
+        "de": "Es gibt kein Ziel oder keine Absicht im Satz, sondern eine Frist: bis wann es fertig sein muss."
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Este regalo es para ti.",
+     "target": "para ti",
+     "tr": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "goal, intent",
+        "hu": "cél, szándék",
+        "de": "Ziel, Absicht"
+       },
+       "wrong": {
+        "en": "There is no goal or intent in the sentence, but a recipient: who the gift is for.",
+        "hu": "A mondatban nincs cél vagy szándék, hanem címzett van: kinek szól az ajándék.",
+        "de": "Es gibt kein Ziel oder keine Absicht im Satz, sondern einen Empfänger: für wen das Geschenk ist."
+       }
+      },
+      {
+       "text": {
+        "en": "cause, the reason",
+        "hu": "ok, az indok",
+        "de": "Ursache, der Grund"
+       },
+       "wrong": {
+        "en": "There is no cause in the sentence for why I'd give this gift, but a recipient: who it's for.",
+        "hu": "A mondatban nincs ok arra, miért adnám ezt az ajándékot, hanem címzett van: kinek szól.",
+        "de": "Es gibt keine Ursache im Satz, sondern einen Empfänger: für wen es ist."
+       }
+      },
+      {
+       "text": {
+        "en": "recipient, who gets it",
+        "hu": "címzett, ki kapja",
+        "de": "Empfänger, wer es bekommt"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-6",
+     "sentence": "El libro fue escrito por Cervantes.",
+     "target": "por Cervantes",
+     "tr": {
+      "en": "The book was written by Cervantes.",
+      "hu": "A könyvet Cervantes írta.",
+      "de": "Das Buch wurde von Cervantes geschrieben."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "agent in the passive voice",
+        "hu": "a szenvedő szerkezet cselekvője",
+        "de": "Urheber im Passiv"
+       }
+      },
+      {
+       "text": {
+        "en": "cause, the reason",
+        "hu": "ok, az indok",
+        "de": "Ursache, der Grund"
+       },
+       "wrong": {
+        "en": "There is no separate cause in the sentence, but the agent of the passive voice: who wrote the book.",
+        "hu": "A mondatban nincs külön ok, hanem a szenvedő szerkezet cselekvője van: ki írta a könyvet.",
+        "de": "Es gibt keine eigenständige Ursache im Satz, sondern den Urheber im Passiv: wer das Buch geschrieben hat."
+       }
+      },
+      {
+       "text": {
+        "en": "deadline, by when",
+        "hu": "határidő, mikorra",
+        "de": "Frist, bis wann"
+       },
+       "wrong": {
+        "en": "There is no deadline in the sentence, but the agent of the passive voice: who wrote the book.",
+        "hu": "A mondatban nincs határidő, hanem a szenvedő szerkezet cselekvője van: ki írta a könyvet.",
+        "de": "Es gibt keine Frist im Satz, sondern den Urheber im Passiv: wer das Buch geschrieben hat."
+       }
+      }
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "This is for you",
+      "hu": "Ez neked szól",
+      "de": "Das ist für dich"
+     },
+     "accept": [
+      [
+       "esto",
+       "es",
+       "para",
+       "ti"
+      ]
+     ],
+     "extra": [
+      "por",
+      "de",
+      "sin"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "Thanks for the food",
+      "hu": "Köszönet az ételért",
+      "de": "Danke für das Essen"
+     },
+     "accept": [
+      [
+       "gracias",
+       "por",
+       "la",
+       "comida"
+      ]
+     ],
+     "extra": [
+      "para",
+      "de",
+      "sin"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "I study to work",
+      "hu": "Tanulok, hogy dolgozhassak",
+      "de": "Ich lerne, um zu arbeiten"
+     },
+     "accept": [
+      [
+       "estudio",
+       "para",
+       "trabajar"
+      ]
+     ],
+     "extra": [
+      "por",
+      "a",
+      "de"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "We go along the beach",
+      "hu": "A part mentén megyünk",
+      "de": "Wir gehen am Strand entlang"
+     },
+     "accept": [
+      [
+       "vamos",
+       "por",
+       "la",
+       "playa"
+      ]
+     ],
+     "extra": [
+      "para",
+      "sin",
+      "desde"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "I send it by message",
+      "hu": "Üzenetben küldöm",
+      "de": "Ich schicke es per Nachricht"
+     },
+     "accept": [
+      [
+       "lo",
+       "mando",
+       "por",
+       "mensaje"
+      ]
+     ],
+     "extra": [
+      "para",
+      "sin",
+      "con"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "The gift is for Ana",
+      "hu": "Az ajándék Anának szól",
+      "de": "Das Geschenk ist für Ana"
+     },
+     "accept": [
+      [
+       "el",
+       "regalo",
+       "es",
+       "para",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "por",
+      "sin",
+      "desde"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "The book is for children",
+      "hu": "A könyv gyerekeknek szól",
+      "de": "Das Buch ist für Kinder"
+     },
+     "accept": [
+      [
+       "el",
+       "libro",
+       "es",
+       "para",
+       "niños"
+      ]
+     ],
+     "extra": [
+      "por",
+      "sin",
+      "desde"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I am not going out because of the cold",
+      "hu": "A hideg miatt nem megyek ki",
+      "de": "Wegen der Kälte gehe ich nicht aus"
+     },
+     "accept": [
+      [
+       "no",
+       "salgo",
+       "por",
+       "el",
+       "frío"
+      ],
+      [
+       "por",
+       "el",
+       "frío",
+       "no",
+       "salgo"
+      ]
+     ],
+     "extra": [
+      "para",
+      "sin",
+      "desde"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "I sell it for five pesos",
+      "hu": "Öt pesóért adom el",
+      "de": "Ich verkaufe es für fünf Pesos"
+     },
+     "accept": [
+      [
+       "lo",
+       "vendo",
+       "por",
+       "cinco",
+       "pesos"
+      ]
+     ],
+     "extra": [
+      "para",
+      "sin",
+      "desde"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "We go home",
+      "hu": "Hazafelé tartunk",
+      "de": "Wir machen uns auf den Heimweg"
+     },
+     "accept": [
+      [
+       "vamos",
+       "para",
+       "casa"
+      ]
+     ],
+     "extra": [
+      "por",
+      "sin",
+      "desde"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I study to speak Spanish.",
+      "hu": "Tanulok, hogy beszéljek spanyolul.",
+      "de": "Ich lerne, um Spanisch zu sprechen."
+     },
+     "model": "*Estudio para* hablar español.",
+     "accept": [
+      "Estudio para hablar español.",
+      "estudio para hablar español",
+      "estudio para hablar castellano",
+      "yo estudio para hablar español",
+      "yo estudio para hablar castellano"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Speaking is the goal.",
+      "hu": "A beszéd a cél.",
+      "de": "Das Sprechen ist das Ziel."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "This gift is for you.",
+      "hu": "Ez az ajándék neked szól.",
+      "de": "Dieses Geschenk ist für dich."
+     },
+     "model": "Este regalo es *para* ti.",
+     "accept": [
+      "Este regalo es para ti.",
+      "este regalo es para ti",
+      "este regalo es para usted",
+      "este regalo es para ustedes",
+      "este regalo es para vos",
+      "este regalo es para vosotros"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "*para* names who gets it.",
+      "hu": "A *para* azt nevezi meg, aki kapja.",
+      "de": "*para* nennt die Person, die es bekommt."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Thank you for the gift.",
+      "hu": "Köszönöm az ajándékot.",
+      "de": "Danke für das Geschenk."
+     },
+     "model": "Gracias *por* el regalo.",
+     "accept": [
+      "Gracias por el regalo.",
+      "gracias por el regalo",
+      "muchas gracias por el regalo"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The reason for the thanks takes por.",
+      "hu": "A köszönet okához por kell.",
+      "de": "Der Grund für den Dank braucht por."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We cannot sleep because of the noise.",
+      "hu": "A zaj miatt nem tudunk aludni.",
+      "de": "Wegen des Lärms können wir nicht schlafen."
+     },
+     "model": "No podemos dormir *por* el ruido.",
+     "accept": [
+      "No podemos dormir por el ruido.",
+      "no podemos dormir por el ruido",
+      "nosotros/nosotras no podemos dormir por el ruido",
+      "por el ruido no podemos dormir"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The noise is the reason.",
+      "hu": "A zaj az ok.",
+      "de": "Der Lärm ist der Grund."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She walks through the market.",
+      "hu": "Átsétál a piacon.",
+      "de": "Sie geht durch den Markt."
+     },
+     "model": "Ella camina *por* el mercado.",
+     "accept": [
+      "Ella camina por el mercado.",
+      "camina por el mercado",
+      "ella camina por el mercado"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "A place you pass takes por.",
+      "hu": "Egy hely, amin átmész, por-t kér.",
+      "de": "Ein Ort, den du durchquerst, braucht por."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I pay online.",
+      "hu": "Online fizetek.",
+      "de": "Ich zahle online."
+     },
+     "model": "Pago *por* internet.",
+     "accept": [
+      "Pago por internet.",
+      "pago por internet",
+      "pago en línea",
+      "pago online",
+      "yo pago por internet",
+      "yo pago en línea",
+      "yo pago online"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "The means takes por.",
+      "hu": "Az eszközhöz por kell.",
+      "de": "Das Mittel braucht por."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I buy this for ten pesos.",
+      "hu": "Tíz pesóért veszem ezt.",
+      "de": "Ich kaufe das für zehn Pesos."
+     },
+     "model": "Compro esto *por* diez pesos.",
+     "accept": [
+      "Compro esto por diez pesos.",
+      "compro esto por diez pesos",
+      "yo compro esto por diez pesos"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "A price takes por.",
+      "hu": "Az árhoz por kell.",
+      "de": "Ein Preis braucht por."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The homework is for tomorrow.",
+      "hu": "A házi feladat holnapra van.",
+      "de": "Die Hausaufgabe ist für morgen."
+     },
+     "model": "La tarea es *para* mañana.",
+     "accept": [
+      "La tarea es para mañana.",
+      "la tarea es para mañana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "A deadline takes para.",
+      "hu": "A határidőhöz para kell.",
+      "de": "Eine Frist braucht para."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I am leaving for Lima.",
+      "hu": "Limába indulok.",
+      "de": "Ich fahre nach Lima ab."
+     },
+     "model": "Salgo *para* Lima.",
+     "accept": [
+      "Salgo para Lima.",
+      "salgo para Lima",
+      "yo salgo para Lima"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "Lima is where I am heading.",
+      "hu": "Lima az, amerre tartok.",
+      "de": "Lima ist das, wohin ich fahre."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I need a pot for the rice.",
+      "hu": "Kell egy fazék a rizshez.",
+      "de": "Ich brauche einen Topf für den Reis."
+     },
+     "model": "Necesito una olla *para* el arroz.",
+     "accept": [
+      "Necesito una olla para el arroz.",
+      "necesito una olla para el arroz",
+      "yo necesito una olla para el arroz"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "The rice is what the pot is for.",
+      "hu": "A rizs az, amire a fazék való.",
+      "de": "Der Reis ist das, wofür der Topf da ist."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The flowers are for my mom.",
+      "hu": "A virágok anyukámnak szólnak.",
+      "de": "Die Blumen sind für meine Mama."
+     },
+     "model": "Las flores son *para* mi mamá.",
+     "accept": [
+      "Las flores son para mi mamá.",
+      "las flores son para mi mamá",
+      "las flores son para mi madre"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "*para* names who gets them.",
+      "hu": "A *para* azt nevezi meg, aki kapja.",
+      "de": "*para* nennt die Person, die sie bekommt."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We stay home because of the storm.",
+      "hu": "A vihar miatt otthon maradunk.",
+      "de": "Wegen des Sturms bleiben wir zu Hause."
+     },
+     "model": "Nos quedamos en casa *por* la tormenta.",
+     "accept": [
+      "Nos quedamos en casa por la tormenta.",
+      "nos quedamos en casa por la tormenta",
+      "nos quedamos en la casa por la tormenta",
+      "nosotros/nosotras nos quedamos en casa por la tormenta",
+      "nosotros/nosotras nos quedamos en la casa por la tormenta",
+      "por la tormenta nos quedamos en casa"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "The storm is the reason.",
+      "hu": "A vihar az ok.",
+      "de": "Der Sturm ist der Grund."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "toEs",
+     "prompt": {
+      "en": "For me, Spanish is easy.",
+      "hu": "Nekem a spanyol könnyű.",
+      "de": "Für mich ist Spanisch einfach."
+     },
+     "model": "*Para* mí, el español es fácil.",
+     "accept": [
+      "Para mí, el español es fácil.",
+      "para mí el español es fácil",
+      "el español es fácil para mí"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "*para* gives an opinion.",
+      "hu": "A *para* véleményt fejez ki.",
+      "de": "*para* gibt eine Meinung an."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "toEs",
+     "prompt": {
+      "en": "She works there for a month.",
+      "hu": "Egy hónapig dolgozik ott.",
+      "de": "Sie arbeitet dort einen Monat lang."
+     },
+     "model": "Ella trabaja allí *por* un mes.",
+     "accept": [
+      "Ella trabaja allí por un mes.",
+      "trabaja allí por un mes",
+      "trabaja ahí por un mes",
+      "trabaja allá por un mes",
+      "ella trabaja allí por un mes",
+      "ella trabaja ahí por un mes",
+      "ella trabaja allá por un mes"
+     ],
+     "cat": 2,
+     "why": {
+      "en": "How long takes por.",
+      "hu": "A mennyi ideighez por kell.",
+      "de": "Wie lange braucht por."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "Estudio *para* el examen.",
+     "model": {
+      "en": "I study for the exam.",
+      "hu": "A vizsgára tanulok.",
+      "de": "Ich lerne für die Prüfung."
+     },
+     "accept": {
+      "en": [
+       "I study for the exam.",
+       "I am studying for the exam",
+       "I am studying for the test",
+       "I study for the test"
+      ],
+      "hu": [
+       "A vizsgára tanulok",
+       "Tanulok a vizsgára",
+       "Vizsgára tanulok"
+      ],
+      "de": [
+       "Ich lerne für die Prüfung",
+       "Für die Prüfung lerne ich"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "The exam is the goal.",
+      "hu": "A vizsga a cél.",
+      "de": "Die Prüfung ist das Ziel."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "Salgo *por* la puerta.",
+     "model": {
+      "en": "I go out through the door.",
+      "hu": "Az ajtón megyek ki.",
+      "de": "Ich gehe durch die Tür hinaus."
+     },
+     "accept": {
+      "en": [
+       "I go out through the door.",
+       "I am going out through the door",
+       "I leave through the door",
+       "I am leaving through the door"
+      ],
+      "hu": [
+       "Az ajtón megyek ki",
+       "Kimegyek az ajtón",
+       "Az ajtón át megyek ki"
+      ],
+      "de": [
+       "Ich gehe durch die Tür hinaus",
+       "Ich gehe durch die Tür raus"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "A place you pass takes por.",
+      "hu": "Egy hely, amin átmész, por-t kér.",
+      "de": "Ein Ort, den du durchquerst, braucht por."
+     }
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "Duermo mal *por* el ruido.",
+     "model": {
+      "en": "I sleep badly because of the noise.",
+      "hu": "A zaj miatt rosszul alszom.",
+      "de": "Wegen des Lärms schlafe ich schlecht."
+     },
+     "accept": {
+      "en": [
+       "I sleep badly because of the noise.",
+       "I do not sleep well because of the noise",
+       "I sleep poorly because of the noise"
+      ],
+      "hu": [
+       "A zaj miatt rosszul alszom",
+       "Rosszul alszom a zaj miatt"
+      ],
+      "de": [
+       "Wegen des Lärms schlafe ich schlecht",
+       "Ich schlafe wegen des Lärms schlecht"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "The noise is the reason.",
+      "hu": "A zaj az ok.",
+      "de": "Der Lärm ist der Grund."
+     }
+    },
+    {
+     "id": "trans-17",
+     "dir": "fromEs",
+     "sentence": "Es un regalo *para* mi hermano.",
+     "model": {
+      "en": "It is a gift for my brother.",
+      "hu": "Ez egy ajándék a fivéremnek.",
+      "de": "Es ist ein Geschenk für meinen Bruder."
+     },
+     "accept": {
+      "en": [
+       "It is a gift for my brother.",
+       "it is a gift for my brother",
+       "it is a present for my brother"
+      ],
+      "hu": [
+       "Ez egy ajándék a fivéremnek",
+       "Ajándék a fivéremnek",
+       "Ez egy ajándék a bátyámnak"
+      ],
+      "de": [
+       "Es ist ein Geschenk für meinen Bruder",
+       "Das ist ein Geschenk für meinen Bruder"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "*para* names who gets it.",
+      "hu": "A *para* azt nevezi meg, aki kapja.",
+      "de": "*para* nennt die Person, die es bekommt."
+     }
+    },
+    {
+     "id": "trans-18",
+     "dir": "fromEs",
+     "sentence": "Pago veinte pesos *por* el café.",
+     "model": {
+      "en": "I pay twenty pesos for the coffee.",
+      "hu": "Húsz pesót fizetek a kávéért.",
+      "de": "Ich zahle zwanzig Pesos für den Kaffee."
+     },
+     "accept": {
+      "en": [
+       "I pay twenty pesos for the coffee.",
+       "I am paying twenty pesos for the coffee"
+      ],
+      "hu": [
+       "Húsz pesót fizetek a kávéért",
+       "A kávéért húsz pesót fizetek"
+      ],
+      "de": [
+       "Ich zahle zwanzig Pesos für den Kaffee",
+       "Für den Kaffee zahle ich zwanzig Pesos"
+      ]
+     },
+     "cat": 2,
+     "why": {
+      "en": "A price takes por.",
+      "hu": "Az árhoz por kell.",
+      "de": "Ein Preis braucht por."
+     }
+    },
+    {
+     "id": "trans-19",
+     "dir": "fromEs",
+     "sentence": "*Gracias por* venir.",
+     "model": {
+      "en": "Thanks for coming.",
+      "hu": "Köszönöm, hogy eljöttél.",
+      "de": "Danke fürs Kommen."
+     },
+     "accept": {
+      "en": [
+       "Thanks for coming.",
+       "thank you for coming",
+       "thanks for coming"
+      ],
+      "hu": [
+       "Köszönöm, hogy eljöttél",
+       "Köszi, hogy eljöttél",
+       "Köszönöm, hogy jöttél"
+      ],
+      "de": [
+       "Danke fürs Kommen",
+       "Danke, dass du gekommen bist"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "The reason for the thanks takes por.",
+      "hu": "A köszönet okához por kell.",
+      "de": "Der Grund für den Dank braucht por."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Trabajo para ganar dinero.",
+     "tr": {
+      "en": "I work to earn money.",
+      "hu": "Dolgozom, hogy pénzt keressek.",
+      "de": "Ich arbeite, um Geld zu verdienen."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Trabajamos para* ganar dinero.",
+     "accept": [
+      "Trabajamos para ganar dinero.",
+      "trabajamos para ganar dinero",
+      "nosotros/nosotras trabajamos para ganar dinero"
+     ],
+     "why": {
+      "en": "trabajo → trabajamos (para stays)",
+      "hu": "trabajo → trabajamos (a para marad)",
+      "de": "trabajo → trabajamos (para bleibt)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Camino por el parque.",
+     "tr": {
+      "en": "I walk through the park.",
+      "hu": "Átsétálok a parkon.",
+      "de": "Ich gehe durch den Park."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Caminamos por* el parque.",
+     "accept": [
+      "Caminamos por el parque.",
+      "caminamos por el parque",
+      "nosotros/nosotras caminamos por el parque"
+     ],
+     "why": {
+      "en": "camino → caminamos (por stays)",
+      "hu": "camino → caminamos (a por marad)",
+      "de": "camino → caminamos (por bleibt)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Hablo por teléfono.",
+     "tr": {
+      "en": "I talk on the phone.",
+      "hu": "Telefonon beszélek.",
+      "de": "Ich spreche am Telefon."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Hablamos por* teléfono.",
+     "accept": [
+      "Hablamos por teléfono.",
+      "hablamos por teléfono",
+      "nosotros/nosotras hablamos por teléfono"
+     ],
+     "why": {
+      "en": "hablo → hablamos (por stays)",
+      "hu": "hablo → hablamos (a por marad)",
+      "de": "hablo → hablamos (por bleibt)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Compro pan para la cena.",
+     "tr": {
+      "en": "I buy bread for dinner.",
+      "hu": "Vacsorára veszek kenyeret.",
+      "de": "Ich kaufe Brot fürs Abendessen."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "e",
+     "model": "*Compré* pan *para* la cena.",
+     "accept": [
+      "Compré pan para la cena.",
+      "compré pan para la cena",
+      "yo compré pan para la cena"
+     ],
+     "why": {
+      "en": "compro → compré (para stays)",
+      "hu": "compro → compré (a para marad)",
+      "de": "compro → compré (para bleibt)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "No salgo por la lluvia.",
+     "tr": {
+      "en": "I do not go out because of the rain.",
+      "hu": "Nem megyek ki az eső miatt.",
+      "de": "Wegen des Regens gehe ich nicht aus."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "e",
+     "model": "No *salí por* la lluvia.",
+     "accept": [
+      "No salí por la lluvia.",
+      "no salí por la lluvia",
+      "yo no salí por la lluvia"
+     ],
+     "why": {
+      "en": "salgo → salí (por stays)",
+      "hu": "salgo → salí (a por marad)",
+      "de": "salgo → salí (por bleibt)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Llamo a Ana por teléfono.",
+     "tr": {
+      "en": "I call Ana by phone.",
+      "hu": "Felhívom Anát telefonon.",
+      "de": "Ich rufe Ana telefonisch an."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "e",
+     "model": "*Llamé* a Ana *por* teléfono.",
+     "accept": [
+      "Llamé a Ana por teléfono.",
+      "llamé a Ana por teléfono",
+      "yo llamé a Ana por teléfono",
+      "llamé por teléfono a Ana"
+     ],
+     "why": {
+      "en": "llamo → llamé (por stays)",
+      "hu": "llamo → llamé (a por marad)",
+      "de": "llamo → llamé (por bleibt)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Pago cien pesos por la camisa.",
+     "tr": {
+      "en": "I pay a hundred pesos for the shirt.",
+      "hu": "Száz pesót fizetek az ingért.",
+      "de": "Ich zahle hundert Pesos für das Hemd."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Pagamos* cien pesos *por* la camisa.",
+     "accept": [
+      "Pagamos cien pesos por la camisa.",
+      "pagamos cien pesos por la camisa",
+      "nosotros/nosotras pagamos cien pesos por la camisa"
+     ],
+     "why": {
+      "en": "pago → pagamos (por stays)",
+      "hu": "pago → pagamos (a por marad)",
+      "de": "pago → pagamos (por bleibt)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "Salgo para Lima.",
+     "tr": {
+      "en": "I leave for Lima.",
+      "hu": "Limába indulok.",
+      "de": "Ich fahre nach Lima ab."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "e",
+     "model": "*Salí para* Lima.",
+     "accept": [
+      "Salí para Lima.",
+      "salí para Lima",
+      "yo salí para Lima"
+     ],
+     "why": {
+      "en": "salgo → salí (para stays)",
+      "hu": "salgo → salí (a para marad)",
+      "de": "salgo → salí (para bleibt)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Cocino para ti.",
+     "tr": {
+      "en": "I cook for you.",
+      "hu": "Neked főzök.",
+      "de": "Ich koche für dich."
+     },
+     "to": {
+      "en": "the nosotros form",
+      "hu": "a nosotros alak",
+      "de": "die nosotros-Form"
+     },
+     "color": "e",
+     "model": "*Cocinamos para* ti.",
+     "accept": [
+      "Cocinamos para ti.",
+      "cocinamos para ti",
+      "cocinamos para vos",
+      "nosotros/nosotras cocinamos para ti",
+      "nosotros/nosotras cocinamos para vos"
+     ],
+     "why": {
+      "en": "cocino → cocinamos (para stays)",
+      "hu": "cocino → cocinamos (a para marad)",
+      "de": "cocino → cocinamos (para bleibt)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Preparo la cena para mi familia.",
+     "tr": {
+      "en": "I prepare dinner for my family.",
+      "hu": "Vacsorát készítek a családomnak.",
+      "de": "Ich mache das Abendessen für meine Familie."
+     },
+     "to": {
+      "en": "the preterite",
+      "hu": "a befejezett múlt",
+      "de": "Indefinido"
+     },
+     "color": "e",
+     "model": "*Preparé* la cena *para* mi familia.",
+     "accept": [
+      "Preparé la cena para mi familia.",
+      "preparé la cena para mi familia",
+      "yo preparé la cena para mi familia"
+     ],
+     "why": {
+      "en": "preparo → preparé (para stays)",
+      "hu": "preparo → preparé (a para marad)",
+      "de": "preparo → preparé (para bleibt)"
+     }
+    }
+   ]
+  }
+ ]
+}

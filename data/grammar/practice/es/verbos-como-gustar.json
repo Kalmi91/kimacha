@@ -1,0 +1,3232 @@
+{
+ "format": 2,
+ "topic": "verbos-como-gustar",
+ "title": {
+  "en": "Verbs like gustar: encantar, doler, faltar",
+  "hu": "A gustarhoz hasonló igék: encantar, doler, faltar",
+  "de": "Verben wie gustar: encantar, doler, faltar"
+ },
+ "sub": {
+  "en": "me duele la cabeza = my head hurts",
+  "hu": "me duele la cabeza = fáj a fejem",
+  "de": "me duele la cabeza = mein Kopf tut weh"
+ },
+ "color": "e",
+ "cats": [
+  {
+   "name": {
+    "en": "one thing",
+    "hu": "egy dolog",
+    "de": "eine Sache"
+   },
+   "color": "e"
+  },
+  {
+   "name": {
+    "en": "several things",
+    "hu": "több dolog",
+    "de": "mehrere Sachen"
+   },
+   "color": "b"
+  }
+ ],
+ "ask": {
+  "en": "How many things does the underlined verb go with?",
+  "hu": "Hány dologhoz tartozik az aláhúzott ige?",
+  "de": "Zu wie vielen Dingen gehört das unterstrichene Verb?"
+ },
+ "askRule": {
+  "en": "How many things is this for?",
+  "hu": "Hány dologról van itt szó?",
+  "de": "Für wie viele Dinge gilt das hier?"
+ },
+ "rules": [
+  {
+   "title": {
+    "en": "The thing is the boss",
+    "hu": "A dolog a főnök",
+    "de": "Die Sache ist der Chef"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "One thing, or an activity: encant{e a}, duel{e e}",
+     "hu": "Egy dolog vagy egy tevékenység: encant{e a}, duel{e e}",
+     "de": "Eine Sache oder eine Tätigkeit: encant{e a}, duel{e e}"
+    },
+    {
+     "en": "Several things: encant{e an}, duel{e en}",
+     "hu": "Több dolog: encant{e an}, duel{e en}",
+     "de": "Mehrere Sachen: encant{e an}, duel{e en}"
+    },
+    {
+     "en": "Not yo encanto, but {b me} encant{e a}",
+     "hu": "Nem yo encanto, hanem {b me} encant{e a}",
+     "de": "Nicht yo encanto, sondern {b me} encant{e a}"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The person is a small word",
+    "hu": "A személy egy kis szó",
+    "de": "Die Person ist ein kleines Wort"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "{b me, te, le, nos, les} go before the verb",
+     "hu": "{b me, te, le, nos, les} az ige elé kerülnek",
+     "de": "{b me, te, le, nos, les} stehen vor dem Verb"
+    },
+    {
+     "en": "a + person says who it is: a Ana {b le} duele",
+     "hu": "a + személy megmondja, kiről van szó: a Ana {b le} duele",
+     "de": "a + Person sagt, wer es ist: a Ana {b le} duele"
+    },
+    {
+     "en": "ustedes takes {b les}",
+     "hu": "Az ustedes a {b les}-t veszi",
+     "de": "ustedes nimmt {b les}"
+    },
+    {
+     "en": "no goes first: no {b me} importa",
+     "hu": "A no előre kerül: no {b me} importa",
+     "de": "no steht ganz vorn: no {b me} importa"
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "doler",
+    "hu": "doler",
+    "de": "doler"
+   },
+   "color": "e",
+   "points": [
+    {
+     "en": "o changes to {s ue}: d{s ue}l{e e}, d{s ue}l{e en}",
+     "hu": "Az o {s ue}-re változik: d{s ue}l{e e}, d{s ue}l{e en}",
+     "de": "o wechselt zu {s ue}: d{s ue}l{e e}, d{s ue}l{e en}"
+    },
+    {
+     "en": "Body parts take el, la, not my: me duele {e la} cabeza",
+     "hu": "A testrészek el, la névelőt kapnak, nem birtokos névmást (mi): me duele {e la} cabeza",
+     "de": "Körperteile bekommen el, la, nicht mein: me duele {e la} cabeza"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "title": {
+    "en": "Feelings and opinions",
+    "hu": "Érzések és vélemények",
+    "de": "Gefühle und Meinungen"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "encantar",
+     "gloss": {
+      "en": "to love something",
+      "hu": "imádni valamit",
+      "de": "etwas lieben"
+     },
+     "example": "Nos {e encantan} los helados.",
+     "tr": {
+      "en": "We love ice cream.",
+      "hu": "Imádjuk a fagylaltot.",
+      "de": "Wir lieben Eis."
+     }
+    },
+    {
+     "word": "interesar",
+     "gloss": {
+      "en": "to interest",
+      "hu": "érdekelni",
+      "de": "interessieren"
+     },
+     "example": "Me {e interesa} la historia.",
+     "tr": {
+      "en": "I am interested in history.",
+      "hu": "Érdekel a történelem.",
+      "de": "Mich interessiert die Geschichte."
+     }
+    },
+    {
+     "word": "importar",
+     "gloss": {
+      "en": "to matter, to mind",
+      "hu": "számítani, zavarni",
+      "de": "wichtig sein, etwas ausmachen"
+     },
+     "example": "No me {e importa} el precio.",
+     "tr": {
+      "en": "The price does not matter to me.",
+      "hu": "Nem számít nekem az ár.",
+      "de": "Der Preis ist mir egal."
+     }
+    },
+    {
+     "word": "molestar",
+     "gloss": {
+      "en": "to bother",
+      "hu": "zavarni",
+      "de": "stören"
+     },
+     "example": "Me {e molesta} el ruido.",
+     "tr": {
+      "en": "The noise bothers me.",
+      "hu": "Zavar a zaj.",
+      "de": "Der Lärm stört mich."
+     }
+    },
+    {
+     "word": "parecer",
+     "gloss": {
+      "en": "to seem",
+      "hu": "tűnni",
+      "de": "scheinen"
+     },
+     "example": "¿Qué te {e parece} mi idea?",
+     "tr": {
+      "en": "What do you think of my idea?",
+      "hu": "Mit szólsz az ötletemhez?",
+      "de": "Was hältst du von meiner Idee?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Body, things, clothes",
+    "hu": "Test, tárgyak, ruhák",
+    "de": "Körper, Dinge, Kleidung"
+   },
+   "color": "e",
+   "items": [
+    {
+     "word": "doler",
+     "gloss": {
+      "en": "to hurt",
+      "hu": "fájni",
+      "de": "wehtun"
+     },
+     "example": "Te {e duelen} los pies.",
+     "tr": {
+      "en": "Your feet hurt.",
+      "hu": "Fáj a lábad.",
+      "de": "Dir tun die Füße weh."
+     }
+    },
+    {
+     "word": "faltar",
+     "gloss": {
+      "en": "to be missing",
+      "hu": "hiányozni",
+      "de": "fehlen"
+     },
+     "example": "Nos {e faltan} dos sillas.",
+     "tr": {
+      "en": "We are missing two chairs.",
+      "hu": "Két székünk hiányzik.",
+      "de": "Uns fehlen zwei Stühle."
+     }
+    },
+    {
+     "word": "quedar",
+     "gloss": {
+      "en": "to fit",
+      "hu": "jól állni, passzolni",
+      "de": "passen"
+     },
+     "example": "Los zapatos me {e quedan} bien.",
+     "tr": {
+      "en": "The shoes fit me well.",
+      "hu": "A cipő jó rám.",
+      "de": "Die Schuhe passen mir gut."
+     }
+    }
+   ]
+  }
+ ],
+ "mix": [
+  [
+   {
+    "word": "{b me duele}",
+    "gloss": {
+     "en": "one thing hurts",
+     "hu": "egy dolog fáj",
+     "de": "eine Sache tut weh"
+    },
+    "example": "Me duele la cabeza.",
+    "tr": {
+     "en": "My head hurts.",
+     "hu": "Fáj a fejem.",
+     "de": "Mir tut der Kopf weh."
+    }
+   },
+   {
+    "word": "{e me duelen}",
+    "gloss": {
+     "en": "several things hurt",
+     "hu": "több dolog fáj",
+     "de": "mehrere Sachen tun weh"
+    },
+    "example": "Me duelen los pies.",
+    "tr": {
+     "en": "My feet hurt.",
+     "hu": "Fáj a lábam.",
+     "de": "Mir tun die Füße weh."
+    }
+   }
+  ],
+  [
+   {
+    "word": "{b le duele}",
+    "gloss": {
+     "en": "one person",
+     "hu": "egy személy",
+     "de": "eine Person"
+    },
+    "example": "A Ana le duele la espalda.",
+    "tr": {
+     "en": "Ana's back hurts.",
+     "hu": "Anának fáj a háta.",
+     "de": "Ana tut der Rücken weh."
+    }
+   },
+   {
+    "word": "{e les duele}",
+    "gloss": {
+     "en": "several people",
+     "hu": "több személy",
+     "de": "mehrere Personen"
+    },
+    "example": "A mis padres les duele la espalda.",
+    "tr": {
+     "en": "My parents' backs hurt.",
+     "hu": "A szüleimnek fáj a hátuk.",
+     "de": "Meinen Eltern tut der Rücken weh."
+    }
+   }
+  ]
+ ],
+ "diff": [
+  {
+   "spain": "a vosotros {e os} encanta {:es}",
+   "latam": "a ustedes {e les} encanta {:la}",
+   "meaning": {
+    "en": "you all love it",
+    "hu": "ti imádjátok",
+    "de": "ihr liebt es"
+   },
+   "note": {
+    "en": "vosotros is only for friends in Spain. In Latin America every group is ustedes.",
+    "hu": "A vosotros csak Spanyolországban használatos, barátok között. Latin-Amerikában minden csoport ustedes.",
+    "de": "Vosotros gibt es nur in Spanien, unter Freunden. In Lateinamerika ist jede Gruppe ustedes."
+   }
+  },
+  {
+   "spain": "a {e ti} te duele {:es}{:mx}{:co}",
+   "latam": "a {e vos} te duele {:ar}",
+   "meaning": {
+    "en": "it hurts (you)",
+    "hu": "fáj neked",
+    "de": "es tut dir weh"
+   },
+   "note": {
+    "en": "Only ti changes to vos, te stays.",
+    "hu": "Csak a ti változik vos-ra, a te marad.",
+    "de": "Nur ti ändert sich zu vos, te bleibt."
+   }
+  }
+ ],
+ "tables": [
+  {
+   "id": "table1",
+   "note": {
+    "en": "Tap a verb. {s Orange} is what changes in the verb, {e purple} is the ending.",
+    "hu": "Koppints egy igére. {s Narancssárga} az, ami az igében változik, {e lila} a végződés.",
+    "de": "Tippe auf ein Verb. {s Orange} ist das, was sich im Verb ändert, {e Lila} ist die Endung."
+   },
+   "verbs": [
+    {
+     "verb": "encantar",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} encant{e a}",
+       "meaning": {
+        "en": "I love it",
+        "hu": "imádom azt",
+        "de": "ich liebe es"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} encant{e an}",
+       "meaning": {
+        "en": "I love them",
+        "hu": "imádom azokat",
+        "de": "ich liebe sie"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "interesar",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} interes{e a}",
+       "meaning": {
+        "en": "it interests me",
+        "hu": "érdekel",
+        "de": "es interessiert mich"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} interes{e an}",
+       "meaning": {
+        "en": "they interest me",
+        "hu": "érdekelnek",
+        "de": "sie interessieren mich"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "importar",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} import{e a}",
+       "meaning": {
+        "en": "it matters to me",
+        "hu": "számít nekem",
+        "de": "es ist mir wichtig"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} import{e an}",
+       "meaning": {
+        "en": "they matter to me",
+        "hu": "számítanak nekem",
+        "de": "sie sind mir wichtig"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "molestar",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} molest{e a}",
+       "meaning": {
+        "en": "it bothers me",
+        "hu": "zavar",
+        "de": "es stört mich"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} molest{e an}",
+       "meaning": {
+        "en": "they bother me",
+        "hu": "zavarnak",
+        "de": "sie stören mich"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "parecer",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} parec{e e}",
+       "meaning": {
+        "en": "it seems … to me",
+        "hu": "úgy tűnik nekem, hogy …",
+        "de": "es kommt mir … vor"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} parec{e en}",
+       "meaning": {
+        "en": "they seem … to me",
+        "hu": "úgy tűnnek nekem, hogy …",
+        "de": "sie kommen mir … vor"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "doler",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} d{s ue}l{e e}",
+       "meaning": {
+        "en": "it hurts (me)",
+        "hu": "fáj (nekem)",
+        "de": "es tut (mir) weh"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} d{s ue}l{e en}",
+       "meaning": {
+        "en": "they hurt (me)",
+        "hu": "fájnak (nekem)",
+        "de": "sie tun (mir) weh"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "faltar",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} falt{e a}",
+       "meaning": {
+        "en": "I am missing it",
+        "hu": "hiányzik nekem",
+        "de": "es fehlt mir"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} falt{e an}",
+       "meaning": {
+        "en": "I am missing them",
+        "hu": "hiányoznak nekem",
+        "de": "sie fehlen mir"
+       }
+      }
+     ]
+    },
+    {
+     "verb": "quedar",
+     "rows": [
+      {
+       "person": {
+        "en": "one thing",
+        "hu": "egy dolog",
+        "de": "eine Sache"
+       },
+       "form": "{b me} qued{e a}",
+       "meaning": {
+        "en": "it fits me",
+        "hu": "jó rám",
+        "de": "es passt mir"
+       }
+      },
+      {
+       "person": {
+        "en": "several things",
+        "hu": "több dolog",
+        "de": "mehrere Sachen"
+       },
+       "form": "{b me} qued{e an}",
+       "meaning": {
+        "en": "they fit me",
+        "hu": "jók rám",
+        "de": "sie passen mir"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": {
+      "en": "Feelings and opinions",
+      "hu": "Érzések és vélemények",
+      "de": "Gefühle und Meinungen"
+     },
+     "verbs": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "title": {
+      "en": "Body, things, clothes",
+      "hu": "Test, tárgyak, ruhák",
+      "de": "Körper, Dinge, Kleidung"
+     },
+     "verbs": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "cells": [
+    {
+     "id": "table1-0",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "I love it",
+      "hu": "imádom azt",
+      "de": "ich liebe es"
+     },
+     "verb": "encantar",
+     "accept": [
+      "me encanta"
+     ],
+     "form": "{b me} encant{e a}"
+    },
+    {
+     "id": "table1-1",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "I love them",
+      "hu": "imádom azokat",
+      "de": "ich liebe sie"
+     },
+     "verb": "encantar",
+     "accept": [
+      "me encantan"
+     ],
+     "form": "{b me} encant{e an}"
+    },
+    {
+     "id": "table1-2",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "it interests me",
+      "hu": "érdekel",
+      "de": "es interessiert mich"
+     },
+     "verb": "interesar",
+     "accept": [
+      "me interesa"
+     ],
+     "form": "{b me} interes{e a}"
+    },
+    {
+     "id": "table1-3",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "they interest me",
+      "hu": "érdekelnek",
+      "de": "sie interessieren mich"
+     },
+     "verb": "interesar",
+     "accept": [
+      "me interesan"
+     ],
+     "form": "{b me} interes{e an}"
+    },
+    {
+     "id": "table1-4",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "it matters to me",
+      "hu": "számít nekem",
+      "de": "es ist mir wichtig"
+     },
+     "verb": "importar",
+     "accept": [
+      "me importa"
+     ],
+     "form": "{b me} import{e a}"
+    },
+    {
+     "id": "table1-5",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "they matter to me",
+      "hu": "számítanak nekem",
+      "de": "sie sind mir wichtig"
+     },
+     "verb": "importar",
+     "accept": [
+      "me importan"
+     ],
+     "form": "{b me} import{e an}"
+    },
+    {
+     "id": "table1-6",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "it bothers me",
+      "hu": "zavar",
+      "de": "es stört mich"
+     },
+     "verb": "molestar",
+     "accept": [
+      "me molesta"
+     ],
+     "form": "{b me} molest{e a}"
+    },
+    {
+     "id": "table1-7",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "they bother me",
+      "hu": "zavarnak",
+      "de": "sie stören mich"
+     },
+     "verb": "molestar",
+     "accept": [
+      "me molestan"
+     ],
+     "form": "{b me} molest{e an}"
+    },
+    {
+     "id": "table1-8",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "it seems … to me",
+      "hu": "úgy tűnik nekem, hogy …",
+      "de": "es kommt mir … vor"
+     },
+     "verb": "parecer",
+     "accept": [
+      "me parece"
+     ],
+     "form": "{b me} parec{e e}"
+    },
+    {
+     "id": "table1-9",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "they seem … to me",
+      "hu": "úgy tűnnek nekem, hogy …",
+      "de": "sie kommen mir … vor"
+     },
+     "verb": "parecer",
+     "accept": [
+      "me parecen"
+     ],
+     "form": "{b me} parec{e en}"
+    },
+    {
+     "id": "table1-10",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "it hurts (me)",
+      "hu": "fáj (nekem)",
+      "de": "es tut (mir) weh"
+     },
+     "verb": "doler",
+     "accept": [
+      "me duele"
+     ],
+     "form": "{b me} d{s ue}l{e e}"
+    },
+    {
+     "id": "table1-11",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "they hurt (me)",
+      "hu": "fájnak (nekem)",
+      "de": "sie tun (mir) weh"
+     },
+     "verb": "doler",
+     "accept": [
+      "me duelen"
+     ],
+     "form": "{b me} d{s ue}l{e en}"
+    },
+    {
+     "id": "table1-12",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "I am missing it",
+      "hu": "hiányzik nekem",
+      "de": "es fehlt mir"
+     },
+     "verb": "faltar",
+     "accept": [
+      "me falta"
+     ],
+     "form": "{b me} falt{e a}"
+    },
+    {
+     "id": "table1-13",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "I am missing them",
+      "hu": "hiányoznak nekem",
+      "de": "sie fehlen mir"
+     },
+     "verb": "faltar",
+     "accept": [
+      "me faltan"
+     ],
+     "form": "{b me} falt{e an}"
+    },
+    {
+     "id": "table1-14",
+     "person": {
+      "en": "one thing",
+      "hu": "egy dolog",
+      "de": "eine Sache"
+     },
+     "tr": {
+      "en": "it fits me",
+      "hu": "jó rám",
+      "de": "es passt mir"
+     },
+     "verb": "quedar",
+     "accept": [
+      "me queda"
+     ],
+     "form": "{b me} qued{e a}"
+    },
+    {
+     "id": "table1-15",
+     "person": {
+      "en": "several things",
+      "hu": "több dolog",
+      "de": "mehrere Sachen"
+     },
+     "tr": {
+      "en": "they fit me",
+      "hu": "jók rám",
+      "de": "sie passen mir"
+     },
+     "verb": "quedar",
+     "accept": [
+      "me quedan"
+     ],
+     "form": "{b me} qued{e an}"
+    }
+   ]
+  },
+  {
+   "id": "table2",
+   "title": {
+    "en": "Who is it?",
+    "hu": "Ki az?",
+    "de": "Wer ist es?"
+   },
+   "note": {
+    "en": "Say it before you look.",
+    "hu": "Mondd ki, mielőtt ránézel.",
+    "de": "Sag es, bevor du hinsiehst."
+   },
+   "head": [
+    {
+     "en": "Person",
+     "hu": "Személy",
+     "de": "Person"
+    },
+    {
+     "en": "Small word",
+     "hu": "Kis szó",
+     "de": "Kleines Wort"
+    },
+    {
+     "en": "With doler",
+     "hu": "A doler-rel",
+     "de": "Mit doler"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": {
+       "en": "a mí"
+      }
+     },
+     {
+      "form": "{b me}"
+     },
+     {
+      "form": "{b me} d{s ue}l{e e}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "a ti"
+      }
+     },
+     {
+      "form": "{b te}"
+     },
+     {
+      "form": "{b te} d{s ue}l{e e}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "a Ana, a usted"
+      }
+     },
+     {
+      "form": "{b le}"
+     },
+     {
+      "form": "{b le} d{s ue}l{e e}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "a nosotros"
+      }
+     },
+     {
+      "form": "{b nos}"
+     },
+     {
+      "form": "{b nos} d{s ue}l{e e}"
+     }
+    ],
+    [
+     {
+      "text": {
+       "en": "a ellos, a ustedes"
+      }
+     },
+     {
+      "form": "{b les}"
+     },
+     {
+      "form": "{b les} d{s ue}l{e e}"
+     }
+    ]
+   ],
+   "cells": [
+    {
+     "id": "table2-0",
+     "person": {
+      "en": "a mí · Small word",
+      "hu": "a mí · Kis szó",
+      "de": "a mí · Kleines Wort"
+     },
+     "tr": {
+      "en": "to me",
+      "hu": "nekem",
+      "de": "mir"
+     },
+     "verb": "",
+     "accept": [
+      "me"
+     ],
+     "form": "{b me}"
+    },
+    {
+     "id": "table2-1",
+     "person": {
+      "en": "a mí · With doler",
+      "hu": "a mí · A doler-rel",
+      "de": "a mí · Mit doler"
+     },
+     "tr": {
+      "en": "it hurts (me)",
+      "hu": "fáj (nekem)",
+      "de": "es tut (mir) weh"
+     },
+     "verb": "",
+     "accept": [
+      "me duele"
+     ],
+     "form": "{b me} d{s ue}l{e e}"
+    },
+    {
+     "id": "table2-2",
+     "person": {
+      "en": "a ti · Small word",
+      "hu": "a ti · Kis szó",
+      "de": "a ti · Kleines Wort"
+     },
+     "tr": {
+      "en": "to you (tú)",
+      "hu": "neked (tú)",
+      "de": "dir (tú)"
+     },
+     "verb": "",
+     "accept": [
+      "te"
+     ],
+     "form": "{b te}"
+    },
+    {
+     "id": "table2-3",
+     "person": {
+      "en": "a ti · With doler",
+      "hu": "a ti · A doler-rel",
+      "de": "a ti · Mit doler"
+     },
+     "tr": {
+      "en": "it hurts (you, tú)",
+      "hu": "fáj neked (tú)",
+      "de": "es tut dir weh (tú)"
+     },
+     "verb": "",
+     "accept": [
+      "te duele"
+     ],
+     "form": "{b te} d{s ue}l{e e}"
+    },
+    {
+     "id": "table2-4",
+     "person": {
+      "en": "a Ana, a usted · Small word",
+      "hu": "a Ana, a usted · Kis szó",
+      "de": "a Ana, a usted · Kleines Wort"
+     },
+     "tr": {
+      "en": "to her",
+      "hu": "neki (nőnek)",
+      "de": "ihr"
+     },
+     "verb": "",
+     "accept": [
+      "le"
+     ],
+     "form": "{b le}"
+    },
+    {
+     "id": "table2-5",
+     "person": {
+      "en": "a Ana, a usted · With doler",
+      "hu": "a Ana, a usted · A doler-rel",
+      "de": "a Ana, a usted · Mit doler"
+     },
+     "tr": {
+      "en": "it hurts (her)",
+      "hu": "fáj neki (nőnek)",
+      "de": "es tut ihr weh"
+     },
+     "verb": "",
+     "accept": [
+      "le duele"
+     ],
+     "form": "{b le} d{s ue}l{e e}"
+    },
+    {
+     "id": "table2-6",
+     "person": {
+      "en": "a nosotros · Small word",
+      "hu": "a nosotros · Kis szó",
+      "de": "a nosotros · Kleines Wort"
+     },
+     "tr": {
+      "en": "to us",
+      "hu": "nekünk",
+      "de": "uns"
+     },
+     "verb": "",
+     "accept": [
+      "nos"
+     ],
+     "form": "{b nos}"
+    },
+    {
+     "id": "table2-7",
+     "person": {
+      "en": "a nosotros · With doler",
+      "hu": "a nosotros · A doler-rel",
+      "de": "a nosotros · Mit doler"
+     },
+     "tr": {
+      "en": "it hurts (us)",
+      "hu": "fáj nekünk",
+      "de": "es tut uns weh"
+     },
+     "verb": "",
+     "accept": [
+      "nos duele"
+     ],
+     "form": "{b nos} d{s ue}l{e e}"
+    },
+    {
+     "id": "table2-8",
+     "person": {
+      "en": "a ellos, a ustedes · Small word",
+      "hu": "a ellos, a ustedes · Kis szó",
+      "de": "a ellos, a ustedes · Kleines Wort"
+     },
+     "tr": {
+      "en": "to them",
+      "hu": "nekik",
+      "de": "ihnen"
+     },
+     "verb": "",
+     "accept": [
+      "les"
+     ],
+     "form": "{b les}"
+    },
+    {
+     "id": "table2-9",
+     "person": {
+      "en": "a ellos, a ustedes · With doler",
+      "hu": "a ellos, a ustedes · A doler-rel",
+      "de": "a ellos, a ustedes · Mit doler"
+     },
+     "tr": {
+      "en": "it hurts (them)",
+      "hu": "fáj nekik",
+      "de": "es tut ihnen weh"
+     },
+     "verb": "",
+     "accept": [
+      "les duele"
+     ],
+     "form": "{b les} d{s ue}l{e e}"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pick",
+   "title": {
+    "en": "One thing or several?",
+    "hu": "Egy dolog vagy több?",
+    "de": "Eine Sache oder mehrere?"
+   },
+   "items": [
+    {
+     "id": "pick-0",
+     "sentence": "Me [encanta] *el helado*.",
+     "tr": {
+      "en": "I love ice cream.",
+      "hu": "Imádom a fagylaltot.",
+      "de": "Ich liebe Eis."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el helado* is one thing: encanta.",
+      "hu": "Az *el helado* egy dolog: encanta.",
+      "de": "*el helado* ist eine Sache: encanta."
+     }
+    },
+    {
+     "id": "pick-1",
+     "sentence": "¿Te [duele] *la cabeza*?",
+     "tr": {
+      "en": "Does your head hurt?",
+      "hu": "Fáj a fejed?",
+      "de": "Tut dir der Kopf weh?"
+     },
+     "cat": 0,
+     "why": {
+      "en": "*la cabeza* is one thing: duele.",
+      "hu": "A *la cabeza* egy dolog: duele.",
+      "de": "*la cabeza* ist eine Sache: duele."
+     }
+    },
+    {
+     "id": "pick-2",
+     "sentence": "A Ana le [molesta] *bailar*.",
+     "tr": {
+      "en": "Dancing bothers Ana.",
+      "hu": "Anát zavarja a táncolás.",
+      "de": "Ana stört das Tanzen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*bailar* is one activity: molesta.",
+      "hu": "A *bailar* egy tevékenység: molesta.",
+      "de": "*bailar* ist eine Tätigkeit: molesta."
+     }
+    },
+    {
+     "id": "pick-3",
+     "sentence": "Nos [encantan] *los helados*.",
+     "tr": {
+      "en": "We love the ice creams.",
+      "hu": "Imádjuk a fagylaltokat.",
+      "de": "Wir lieben die Eissorten."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*los helados* are several: encantan.",
+      "hu": "A *los helados* több dolog: encantan.",
+      "de": "*los helados* sind mehrere: encantan."
+     }
+    },
+    {
+     "id": "pick-4",
+     "sentence": "Te [duelen] *los pies*.",
+     "tr": {
+      "en": "Your feet hurt.",
+      "hu": "Fáj a lábad.",
+      "de": "Dir tun die Füße weh."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*los pies* are two things: duelen.",
+      "hu": "A *los pies* két dolog: duelen.",
+      "de": "*los pies* sind zwei Sachen: duelen."
+     }
+    },
+    {
+     "id": "pick-5",
+     "sentence": "Les [faltan] *dos sillas*.",
+     "tr": {
+      "en": "They are missing two chairs.",
+      "hu": "Hiányzik nekik két szék.",
+      "de": "Ihnen fehlen zwei Stühle."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*dos sillas* is several: faltan.",
+      "hu": "A *dos sillas* több dolog: faltan.",
+      "de": "*dos sillas* sind mehrere: faltan."
+     }
+    },
+    {
+     "id": "pick-6",
+     "sentence": "Nos [interesa] *la historia*.",
+     "tr": {
+      "en": "We are interested in history.",
+      "hu": "Minket érdekel a történelem.",
+      "de": "Uns interessiert die Geschichte."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*la historia* is one thing: interesa.",
+      "hu": "A *la historia* egy dolog: interesa.",
+      "de": "*la historia* ist eine Sache: interesa."
+     }
+    },
+    {
+     "id": "pick-7",
+     "sentence": "Me [molestan] *los ruidos*.",
+     "tr": {
+      "en": "The noises bother me.",
+      "hu": "Zavarnak a zajok.",
+      "de": "Die Geräusche stören mich."
+     },
+     "cat": 1,
+     "why": {
+      "en": "*los ruidos* are several: molestan.",
+      "hu": "A *los ruidos* több dolog: molestan.",
+      "de": "*los ruidos* sind mehrere: molestan."
+     }
+    },
+    {
+     "id": "pick-8",
+     "rule": {
+      "en": "One thing, or an activity",
+      "hu": "Egy dolog vagy egy tevékenység",
+      "de": "Eine Sache oder eine Tätigkeit"
+     },
+     "cat": 0,
+     "example": "Me encanta bailar."
+    },
+    {
+     "id": "pick-9",
+     "rule": {
+      "en": "Two or more things",
+      "hu": "Két vagy több dolog",
+      "de": "Zwei oder mehr Sachen"
+     },
+     "cat": 1,
+     "example": "Me duelen los pies."
+    },
+    {
+     "id": "pick-10",
+     "rule": {
+      "en": "Two activities in a row",
+      "hu": "Két tevékenység egymás után",
+      "de": "Zwei Tätigkeiten hintereinander"
+     },
+     "cat": 0,
+     "example": "Me encanta bailar y cantar."
+    },
+    {
+     "id": "pick-11",
+     "rule": {
+      "en": "The thing has a number: dos, muchos",
+      "hu": "A dolognak száma van: dos, muchos",
+      "de": "Die Sache hat eine Zahl: dos, muchos"
+     },
+     "cat": 1,
+     "example": "Nos faltan muchas sillas."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": {
+    "en": "Matching",
+    "hu": "Párosítás",
+    "de": "Zuordnen"
+   },
+   "items": [
+    {
+     "id": "match-0",
+     "tr": {
+      "en": "My head hurts.",
+      "hu": "Fáj a fejem.",
+      "de": "Mir tut der Kopf weh."
+     },
+     "sentence": "___ la cabeza.",
+     "options": [
+      "Me duele",
+      "Me duelen",
+      "Te duele",
+      "Le duele"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: duele.",
+      "hu": "Egy dolog: duele.",
+      "de": "Eine Sache: duele."
+     },
+     "wrong": [
+      {
+       "en": "That is for several things.",
+       "hu": "Ez több dologra való.",
+       "de": "Das ist für mehrere Sachen."
+      },
+      {
+       "en": "That is to you, not to me.",
+       "hu": "Ez neked szól, nem nekem.",
+       "de": "Das ist für dich, nicht für mich."
+      },
+      {
+       "en": "That is to him or her, not to me.",
+       "hu": "Ez neki szól, nem nekem.",
+       "de": "Das ist für ihn oder sie, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-1",
+     "tr": {
+      "en": "My feet hurt.",
+      "hu": "Fáj a lábam.",
+      "de": "Mir tun die Füße weh."
+     },
+     "sentence": "___ los pies.",
+     "options": [
+      "Me duelen",
+      "Me duele",
+      "Me dolen",
+      "Nos duelen"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Two feet: duelen.",
+      "hu": "Két láb: duelen.",
+      "de": "Zwei Füße: duelen."
+     },
+     "wrong": [
+      {
+       "en": "Feet are several: duelen.",
+       "hu": "A lábak többen vannak: duelen.",
+       "de": "Füße sind mehrere: duelen."
+      },
+      {
+       "en": "The o changes to ue: duelen.",
+       "hu": "Az o ue-re változik: duelen.",
+       "de": "Das o wird zu ue: duelen."
+      },
+      {
+       "en": "That is to us, not to me.",
+       "hu": "Ez nekünk szól, nem nekem.",
+       "de": "Das ist für uns, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-2",
+     "tr": {
+      "en": "I love ice cream.",
+      "hu": "Imádom a fagylaltot.",
+      "de": "Ich liebe Eis."
+     },
+     "sentence": "___ el helado.",
+     "options": [
+      "Me encanta",
+      "Me encantan",
+      "Yo encanto",
+      "Te encanta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: encanta.",
+      "hu": "Egy dolog: encanta.",
+      "de": "Eine Sache: encanta."
+     },
+     "wrong": [
+      {
+       "en": "That is for several things.",
+       "hu": "Ez több dologra való.",
+       "de": "Das ist für mehrere Sachen."
+      },
+      {
+       "en": "That means I charm someone.",
+       "hu": "Ez azt jelenti: elbűvölök valakit.",
+       "de": "Das heißt: ich bezaubere jemanden."
+      },
+      {
+       "en": "That is to you, not to me.",
+       "hu": "Ez neked szól, nem nekem.",
+       "de": "Das ist für dich, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-3",
+     "tr": {
+      "en": "We love the movies.",
+      "hu": "Imádjuk a filmeket.",
+      "de": "Wir lieben die Filme."
+     },
+     "sentence": "___ las películas.",
+     "options": [
+      "Nos encantan",
+      "Nos encanta",
+      "Me encantan",
+      "Encantamos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: encantan.",
+      "hu": "Több dolog: encantan.",
+      "de": "Mehrere Sachen: encantan."
+     },
+     "wrong": [
+      {
+       "en": "Películas are several: encantan.",
+       "hu": "A Películas többes szám: encantan.",
+       "de": "Películas ist Plural: encantan."
+      },
+      {
+       "en": "That is to me, not to us.",
+       "hu": "Ez nekem szól, nem nekünk.",
+       "de": "Das ist für mich, nicht für uns."
+      },
+      {
+       "en": "That means we charm someone.",
+       "hu": "Ez azt jelenti: elbűvölünk valakit.",
+       "de": "Das heißt: wir bezaubern jemanden."
+      }
+     ]
+    },
+    {
+     "id": "match-4",
+     "tr": {
+      "en": "Ana is interested in history.",
+      "hu": "Anát érdekli a történelem.",
+      "de": "Ana interessiert sich für Geschichte."
+     },
+     "sentence": "A Ana ___ la historia.",
+     "options": [
+      "le interesa",
+      "Le interesan",
+      "Les interesa",
+      "Me interesa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: interesa.",
+      "hu": "Egy dolog: interesa.",
+      "de": "Eine Sache: interesa."
+     },
+     "wrong": [
+      {
+       "en": "Historia is one thing: interesa.",
+       "hu": "A Historia egy dolog: interesa.",
+       "de": "Historia ist eine Sache: interesa."
+      },
+      {
+       "en": "That is to them, not to Ana.",
+       "hu": "Ez nekik szól, nem Anának.",
+       "de": "Das ist für sie (Plural), nicht für Ana."
+      },
+      {
+       "en": "That is to me, not to Ana.",
+       "hu": "Ez nekem szól, nem Anának.",
+       "de": "Das ist für mich, nicht für Ana."
+      }
+     ]
+    },
+    {
+     "id": "match-5",
+     "tr": {
+      "en": "The noise bothers my parents.",
+      "hu": "A szüleimet zavarja a zaj.",
+      "de": "Meine Eltern stört der Lärm."
+     },
+     "sentence": "A mis padres ___ el ruido.",
+     "options": [
+      "les molesta",
+      "Les molestan",
+      "Le molesta",
+      "Me molesta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing, and they takes les.",
+      "hu": "Egy dolog, és az \"ők\" a les-t veszi.",
+      "de": "Eine Sache, und \"sie\" (Plural) nimmt les."
+     },
+     "wrong": [
+      {
+       "en": "Ruido is one thing: molesta.",
+       "hu": "A Ruido egy dolog: molesta.",
+       "de": "Ruido ist eine Sache: molesta."
+      },
+      {
+       "en": "That is to one person.",
+       "hu": "Ez egy személynek szól.",
+       "de": "Das ist für eine Person."
+      },
+      {
+       "en": "That is to me.",
+       "hu": "Ez nekem szól.",
+       "de": "Das ist für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-6",
+     "tr": {
+      "en": "The noises bother me.",
+      "hu": "Zavarnak a zajok.",
+      "de": "Die Geräusche stören mich."
+     },
+     "sentence": "___ los ruidos.",
+     "options": [
+      "Me molestan",
+      "Me molesta",
+      "Yo molesto",
+      "Te molestan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: molestan.",
+      "hu": "Több dolog: molestan.",
+      "de": "Mehrere Sachen: molestan."
+     },
+     "wrong": [
+      {
+       "en": "Ruidos are several: molestan.",
+       "hu": "A Ruidos többes szám: molestan.",
+       "de": "Ruidos ist Plural: molestan."
+      },
+      {
+       "en": "That means I bother someone.",
+       "hu": "Ez azt jelenti: én zavarok valakit.",
+       "de": "Das heißt: ich störe jemanden."
+      },
+      {
+       "en": "That is to you, not to me.",
+       "hu": "Ez neked szól, nem nekem.",
+       "de": "Das ist für dich, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-7",
+     "tr": {
+      "en": "We are missing two chairs.",
+      "hu": "Két székünk hiányzik.",
+      "de": "Uns fehlen zwei Stühle."
+     },
+     "sentence": "___ dos sillas.",
+     "options": [
+      "Nos faltan",
+      "Nos falta",
+      "Me faltan",
+      "Les faltan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Two chairs: faltan.",
+      "hu": "Két szék: faltan.",
+      "de": "Zwei Stühle: faltan."
+     },
+     "wrong": [
+      {
+       "en": "Two chairs are several: faltan.",
+       "hu": "Két szék több dolog: faltan.",
+       "de": "Zwei Stühle sind mehrere: faltan."
+      },
+      {
+       "en": "That is to me, not to us.",
+       "hu": "Ez nekem szól, nem nekünk.",
+       "de": "Das ist für mich, nicht für uns."
+      },
+      {
+       "en": "That is to them, not to us.",
+       "hu": "Ez nekik szól, nem nekünk.",
+       "de": "Das ist für sie (Plural), nicht für uns."
+      }
+     ]
+    },
+    {
+     "id": "match-8",
+     "tr": {
+      "en": "I do not mind the price.",
+      "hu": "Nem számít nekem az ár.",
+      "de": "Der Preis ist mir egal."
+     },
+     "sentence": "___ el precio.",
+     "options": [
+      "No me importa",
+      "No me importan",
+      "Me no importa",
+      "No te importa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "no goes first: importa.",
+      "hu": "A no jön elöl: importa.",
+      "de": "no kommt zuerst: importa."
+     },
+     "wrong": [
+      {
+       "en": "Precio is one thing: importa.",
+       "hu": "A Precio egy dolog: importa.",
+       "de": "Precio ist eine Sache: importa."
+      },
+      {
+       "en": "no goes before the pronoun.",
+       "hu": "A no a névmás elé kerül.",
+       "de": "no steht vor dem Pronomen."
+      },
+      {
+       "en": "That is to you, not to me.",
+       "hu": "Ez neked szól, nem nekem.",
+       "de": "Das ist für dich, nicht für mich."
+      }
+     ]
+    },
+    {
+     "id": "match-9",
+     "tr": {
+      "en": "The shoes fit me.",
+      "hu": "A cipők jók rám.",
+      "de": "Die Schuhe passen mir."
+     },
+     "sentence": "Los zapatos me ___.",
+     "options": [
+      "quedan",
+      "queda",
+      "quedo",
+      "quedas"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: quedan.",
+      "hu": "Több dolog: quedan.",
+      "de": "Mehrere Sachen: quedan."
+     },
+     "wrong": [
+      {
+       "en": "Zapatos are several: quedan.",
+       "hu": "A Zapatos többes szám: quedan.",
+       "de": "Zapatos ist Plural: quedan."
+      },
+      {
+       "en": "That is yo: the shoes are not me.",
+       "hu": "Ez a yo: a cipők nem én vagyok.",
+       "de": "Das ist yo: die Schuhe sind nicht ich."
+      },
+      {
+       "en": "That is tú: the shoes are not you.",
+       "hu": "Ez a tú: a cipők nem te vagy.",
+       "de": "Das ist tú: die Schuhe sind nicht du."
+      }
+     ]
+    },
+    {
+     "id": "match-10",
+     "tr": {
+      "en": "Dancing bothers Ana.",
+      "hu": "Anát zavarja a táncolás.",
+      "de": "Ana stört das Tanzen."
+     },
+     "sentence": "A Ana le ___ bailar.",
+     "options": [
+      "molesta",
+      "molestan",
+      "molesto",
+      "molestas"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "An activity is one thing: molesta.",
+      "hu": "Egy tevékenység egy dolog: molesta.",
+      "de": "Eine Tätigkeit ist eine Sache: molesta."
+     },
+     "wrong": [
+      {
+       "en": "Bailar is one activity: molesta.",
+       "hu": "A Bailar egy tevékenység: molesta.",
+       "de": "Bailar ist eine Tätigkeit: molesta."
+      },
+      {
+       "en": "That is yo: dancing is not me.",
+       "hu": "Ez a yo: a táncolás nem én vagyok.",
+       "de": "Das ist yo: das Tanzen bin nicht ich."
+      },
+      {
+       "en": "That is tú: dancing is not you.",
+       "hu": "Ez a tú: a táncolás nem te vagy.",
+       "de": "Das ist tú: das Tanzen bist nicht du."
+      }
+     ]
+    },
+    {
+     "id": "match-11",
+     "tr": {
+      "en": "Do your feet hurt, Pedro?",
+      "hu": "Fájnak a lábaid, Pedro?",
+      "de": "Pedro, tun dir die Füße weh?"
+     },
+     "sentence": "Pedro, ¿___ los pies?",
+     "options": [
+      "te duelen",
+      "te duele",
+      "me duelen",
+      "nos duelen"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: duelen.",
+      "hu": "Több dolog: duelen.",
+      "de": "Mehrere Sachen: duelen."
+     },
+     "wrong": [
+      {
+       "en": "Pies are several: duelen.",
+       "hu": "A Pies többes szám: duelen.",
+       "de": "Pies ist Plural: duelen."
+      },
+      {
+       "en": "That is to me, not to you.",
+       "hu": "Ez nekem szól, nem neked.",
+       "de": "Das ist für mich, nicht für dich."
+      },
+      {
+       "en": "That is to us, not to you.",
+       "hu": "Ez nekünk szól, nem neked.",
+       "de": "Das ist für uns, nicht für dich."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": {
+    "en": "Why?",
+    "hu": "Miért?",
+    "de": "Warum?"
+   },
+   "items": [
+    {
+     "id": "why-0",
+     "sentence": "Me duelen los pies.",
+     "target": "duelen",
+     "tr": {
+      "en": "My feet hurt.",
+      "hu": "Fáj a lábam.",
+      "de": "Mir tun die Füße weh."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the person is shown by a pronoun, not by a subject pronoun",
+        "hu": "a személyt névmás jelöli, nem alanyi névmás",
+        "de": "die Person wird durch ein Pronomen gezeigt, nicht durch ein Subjektpronomen"
+       },
+       "wrong": {
+        "en": "this would be about the pronoun that shows the person, but «duelen» is a verb, not a pronoun: it is plural because of «los pies» (the feet)",
+        "hu": "ez a személyt jelölő névmásról szólna, de a «duelen» ige, nem névmás: azért többes szám, mert a «los pies» (a lábak) többes szám",
+        "de": "das würde das Pronomen betreffen, das die Person zeigt, aber «duelen» ist ein Verb, kein Pronomen: es steht im Plural wegen «los pies» (die Füße)"
+       }
+      },
+      {
+       "text": {
+        "en": "the thing is the subject, the verb agrees with it",
+        "hu": "a dolog az alany, az ige hozzá igazodik",
+        "de": "die Sache ist das Subjekt, das Verb richtet sich nach ihr"
+       }
+      },
+      {
+       "text": {
+        "en": "body part: it takes the article, not a possessive, because the pronoun says whose it is",
+        "hu": "testrész: névelőt kap, nem birtokos névmást, mert a névmás megmondja, kié",
+        "de": "Körperteil: es steht mit Artikel, nicht mit Possessivum, weil das Pronomen sagt, wessen es ist"
+       },
+       "wrong": {
+        "en": "this would be about the article of the body part, but «duelen» is the verb form, not the article: it is plural because of «los pies» (the feet)",
+        "hu": "ez a testrész névelőjéről szólna, de a «duelen» igealak, nem névelő: azért többes szám, mert a «los pies» (a lábak) többes szám",
+        "de": "das würde den Artikel des Körperteils betreffen, aber «duelen» ist die Verbform, nicht der Artikel: sie steht im Plural wegen «los pies» (die Füße)"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-1",
+     "sentence": "Me duele la cabeza.",
+     "target": "la",
+     "tr": {
+      "en": "My head hurts.",
+      "hu": "Fáj a fejem.",
+      "de": "Mir tut der Kopf weh."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the thing is the subject, the verb agrees with it",
+        "hu": "a dolog az alany, az ige hozzá igazodik",
+        "de": "die Sache ist das Subjekt, das Verb richtet sich nach ihr"
+       },
+       "wrong": {
+        "en": "this would explain the singular or plural of the verb, but the question is about the article of the body part: why «la cabeza» and not «mi cabeza»",
+        "hu": "ez az ige egyes vagy többes számát magyarázná, de a kérdés a testrész névelőjére vonatkozik: miért «la cabeza», és miért nem «mi cabeza»",
+        "de": "das würde Singular oder Plural des Verbs erklären, aber die Frage betrifft den Artikel des Körperteils: warum «la cabeza» und nicht «mi cabeza»"
+       }
+      },
+      {
+       "text": {
+        "en": "a named person added to say who the pronoun means",
+        "hu": "megnevezett személy, amelyet azért teszünk hozzá, hogy megmondjuk, kire vonatkozik a névmás",
+        "de": "eine genannte Person, die hinzugefügt wird, um zu sagen, wen das Pronomen meint"
+       },
+       "wrong": {
+        "en": "this would be about saying who le / les is, but here «me» is clear, and the question is about the article of «la cabeza»",
+        "hu": "ez azt magyarázná, hogy ki az a le / les, de itt a «me» egyértelmű, és a kérdés a «la cabeza» névelőjére vonatkozik",
+        "de": "das würde das Klären von le / les betreffen, aber hier ist «me» klar, und die Frage betrifft den Artikel von «la cabeza»"
+       }
+      },
+      {
+       "text": {
+        "en": "body part: it takes the article, not a possessive, because the pronoun says whose it is",
+        "hu": "testrész: névelőt kap, nem birtokos névmást, mert a névmás megmondja, kié",
+        "de": "Körperteil: es steht mit Artikel, nicht mit Possessivum, weil das Pronomen sagt, wessen es ist"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "why-2",
+     "sentence": "A Ana le encanta bailar.",
+     "target": "A Ana",
+     "tr": {
+      "en": "Ana loves dancing.",
+      "hu": "Ana imád táncolni.",
+      "de": "Ana tanzt für ihr Leben gern."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the negative word goes before the pronoun",
+        "hu": "a tagadószó a névmás előtt áll",
+        "de": "das Verneinungswort steht vor dem Pronomen"
+       },
+       "wrong": {
+        "en": "this would be about the place of «no», but the sentence is not negative: «A Ana» says who le is",
+        "hu": "ez a «no» helyéről szólna, de a mondat nem tagadó: az «A Ana» megmondja, ki az a le",
+        "de": "das würde die Stellung von «no» betreffen, aber der Satz ist nicht verneint: «A Ana» sagt, wer le ist"
+       }
+      },
+      {
+       "text": {
+        "en": "a named person added to say who the pronoun means",
+        "hu": "megnevezett személy, amelyet azért teszünk hozzá, hogy megmondjuk, kire vonatkozik a névmás",
+        "de": "eine genannte Person, die hinzugefügt wird, um zu sagen, wen das Pronomen meint"
+       }
+      },
+      {
+       "text": {
+        "en": "body part: it takes the article, not a possessive, because the pronoun says whose it is",
+        "hu": "testrész: névelőt kap, nem birtokos névmást, mert a névmás megmondja, kié",
+        "de": "Körperteil: es steht mit Artikel, nicht mit Possessivum, weil das Pronomen sagt, wessen es ist"
+       },
+       "wrong": {
+        "en": "this would be about the article of a body part, but there is no body part here: «A Ana» says who le is",
+        "hu": "ez a testrész névelőjéről szólna, de itt nincs testrész: az «A Ana» megmondja, ki az a le",
+        "de": "das würde den Artikel eines Körperteils betreffen, aber hier gibt es keins: «A Ana» sagt, wer le ist"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-3",
+     "sentence": "Me interesa la historia.",
+     "target": "Me",
+     "tr": {
+      "en": "I am interested in history.",
+      "hu": "Érdekel a történelem.",
+      "de": "Mich interessiert die Geschichte."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the thing is the subject, the verb agrees with it",
+        "hu": "a dolog az alany, az ige hozzá igazodik",
+        "de": "die Sache ist das Subjekt, das Verb richtet sich nach ihr"
+       },
+       "wrong": {
+        "en": "this would explain the singular «interesa» because of «la historia», but «Me» is not a verb: it is the pronoun that shows the person",
+        "hu": "ez azt magyarázná, miért egyes szám az «interesa» a «la historia» miatt, de a «Me» nem ige: ez a személyt jelölő névmás",
+        "de": "das würde den Singular «interesa» wegen «la historia» erklären, aber «Me» ist kein Verb: es ist das Pronomen, das die Person zeigt"
+       }
+      },
+      {
+       "text": {
+        "en": "the person is shown by a pronoun, not by a subject pronoun",
+        "hu": "a személyt névmás jelöli, nem alanyi névmás",
+        "de": "die Person wird durch ein Pronomen gezeigt, nicht durch ein Subjektpronomen"
+       }
+      },
+      {
+       "text": {
+        "en": "an opinion given with a verb that means \"seem\"",
+        "hu": "a «tűnik» jelentésű igével kifejezett vélemény",
+        "de": "eine Meinung, die mit einem Verb mit der Bedeutung «scheinen» geäußert wird"
+       },
+       "wrong": {
+        "en": "this would be about the opinion structure (parecer), but here the verb is interesar, and «Me» shows the person",
+        "hu": "ez a véleménykifejezés (parecer) szerkezetéről szólna, de itt az ige az interesar, és a «Me» a személyt jelöli",
+        "de": "das würde die Meinungsstruktur (parecer) betreffen, aber hier steht interesar, und «Me» zeigt die Person"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-4",
+     "sentence": "No me importa el precio.",
+     "target": "No",
+     "tr": {
+      "en": "The price does not matter to me.",
+      "hu": "Nem számít nekem az ár.",
+      "de": "Der Preis ist mir egal."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the person is shown by a pronoun, not by a subject pronoun",
+        "hu": "a személyt névmás jelöli, nem alanyi névmás",
+        "de": "die Person wird durch ein Pronomen gezeigt, nicht durch ein Subjektpronomen"
+       },
+       "wrong": {
+        "en": "this would be about the pronoun that shows the person, but the question is about the place of «No»: it goes before the pronoun (me)",
+        "hu": "ez a személyt jelölő névmásról szólna, de a kérdés a «No» helyére vonatkozik: a névmás (me) elé kerül",
+        "de": "das würde das Pronomen betreffen, das die Person zeigt, aber die Frage betrifft die Stellung von «No»: es steht vor dem Pronomen (me)"
+       }
+      },
+      {
+       "text": {
+        "en": "the negative word goes before the pronoun",
+        "hu": "a tagadószó a névmás előtt áll",
+        "de": "das Verneinungswort steht vor dem Pronomen"
+       }
+      },
+      {
+       "text": {
+        "en": "the thing is the subject, the verb agrees with it",
+        "hu": "a dolog az alany, az ige hozzá igazodik",
+        "de": "die Sache ist das Subjekt, das Verb richtet sich nach ihr"
+       },
+       "wrong": {
+        "en": "this would explain the singular «importa», but the question is about the place of «No»: it goes before the pronoun",
+        "hu": "ez azt magyarázná, miért egyes szám az «importa», de a kérdés a «No» helyére vonatkozik: a névmás elé kerül",
+        "de": "das würde den Singular «importa» erklären, aber die Frage betrifft die Stellung von «No»: es steht vor dem Pronomen"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-5",
+     "sentence": "Me falta tiempo.",
+     "target": "falta",
+     "tr": {
+      "en": "I do not have enough time.",
+      "hu": "Nincs elég időm.",
+      "de": "Mir fehlt die Zeit."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "body part: it takes the article, not a possessive, because the pronoun says whose it is",
+        "hu": "testrész: névelőt kap, nem birtokos névmást, mert a névmás megmondja, kié",
+        "de": "Körperteil: es steht mit Artikel, nicht mit Possessivum, weil das Pronomen sagt, wessen es ist"
+       },
+       "wrong": {
+        "en": "this would be about the article of a body part, but there is no body part here: «falta» is singular because of «tiempo» (time)",
+        "hu": "ez a testrész névelőjéről szólna, de itt nincs testrész: a «falta» azért egyes szám, mert a «tiempo» (idő) egyes szám",
+        "de": "das würde den Artikel eines Körperteils betreffen, aber hier gibt es keins: «falta» steht im Singular wegen «tiempo» (die Zeit)"
+       }
+      },
+      {
+       "text": {
+        "en": "the thing is the subject, the verb agrees with it",
+        "hu": "a dolog az alany, az ige hozzá igazodik",
+        "de": "die Sache ist das Subjekt, das Verb richtet sich nach ihr"
+       }
+      },
+      {
+       "text": {
+        "en": "an opinion given with a verb that means \"seem\"",
+        "hu": "a «tűnik» jelentésű igével kifejezett vélemény",
+        "de": "eine Meinung, die mit einem Verb mit der Bedeutung «scheinen» geäußert wird"
+       },
+       "wrong": {
+        "en": "this would be about the opinion structure, but there is no opinion here: «falta» is singular because of «tiempo» (time)",
+        "hu": "ez a véleménykifejezés szerkezetéről szólna, de itt nincs vélemény: a «falta» azért egyes szám, mert a «tiempo» (idő) egyes szám",
+        "de": "das würde die Meinungsstruktur betreffen, aber hier gibt es keine Meinung: «falta» steht im Singular wegen «tiempo» (die Zeit)"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "why-6",
+     "sentence": "Me parece que tienes razón.",
+     "target": "Me parece que",
+     "tr": {
+      "en": "I think you are right.",
+      "hu": "Szerintem igazad van.",
+      "de": "Ich finde, du hast recht."
+     },
+     "options": [
+      {
+       "text": {
+        "en": "the negative word goes before the pronoun",
+        "hu": "a tagadószó a névmás előtt áll",
+        "de": "das Verneinungswort steht vor dem Pronomen"
+       },
+       "wrong": {
+        "en": "this would be about the place of the negation, but the sentence is not negative: «Me parece que» introduces an opinion",
+        "hu": "ez a tagadás helyéről szólna, de a mondat nem tagadó: a «Me parece que» véleményt vezet be",
+        "de": "das würde die Stellung der Verneinung betreffen, aber der Satz ist nicht verneint: «Me parece que» leitet eine Meinung ein"
+       }
+      },
+      {
+       "text": {
+        "en": "an opinion given with a verb that means \"seem\"",
+        "hu": "a «tűnik» jelentésű igével kifejezett vélemény",
+        "de": "eine Meinung, die mit einem Verb mit der Bedeutung «scheinen» geäußert wird"
+       }
+      },
+      {
+       "text": {
+        "en": "body part: it takes the article, not a possessive, because the pronoun says whose it is",
+        "hu": "testrész: névelőt kap, nem birtokos névmást, mert a névmás megmondja, kié",
+        "de": "Körperteil: es steht mit Artikel, nicht mit Possessivum, weil das Pronomen sagt, wessen es ist"
+       },
+       "wrong": {
+        "en": "this would be about the article of a body part, but there is no body part here: «Me parece que» introduces an opinion",
+        "hu": "ez a testrész névelőjéről szólna, de itt nincs testrész: a «Me parece que» véleményt vezet be",
+        "de": "das würde den Artikel eines Körperteils betreffen, aber hier gibt es keins: «Me parece que» leitet eine Meinung ein"
+       }
+      }
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": {
+    "en": "Word order",
+    "hu": "Szórend",
+    "de": "Wortstellung"
+   },
+   "items": [
+    {
+     "id": "order-0",
+     "tr": {
+      "en": "My head hurts",
+      "hu": "Fáj a fejem",
+      "de": "Mein Kopf tut weh"
+     },
+     "accept": [
+      [
+       "me",
+       "duele",
+       "la",
+       "cabeza"
+      ],
+      [
+       "la",
+       "cabeza",
+       "me",
+       "duele"
+      ]
+     ],
+     "extra": [
+      "duelen",
+      "te",
+      "le"
+     ]
+    },
+    {
+     "id": "order-1",
+     "tr": {
+      "en": "My feet hurt",
+      "hu": "Fájnak a lábaim",
+      "de": "Meine Füße tun weh"
+     },
+     "accept": [
+      [
+       "me",
+       "duelen",
+       "los",
+       "pies"
+      ],
+      [
+       "los",
+       "pies",
+       "me",
+       "duelen"
+      ]
+     ],
+     "extra": [
+      "duele",
+      "te",
+      "nos"
+     ]
+    },
+    {
+     "id": "order-2",
+     "tr": {
+      "en": "We love the ice creams",
+      "hu": "Imádjuk a fagylaltokat",
+      "de": "Wir lieben die Eissorten"
+     },
+     "accept": [
+      [
+       "nos",
+       "encantan",
+       "los",
+       "helados"
+      ],
+      [
+       "los",
+       "helados",
+       "nos",
+       "encantan"
+      ]
+     ],
+     "extra": [
+      "encanta",
+      "me",
+      "les"
+     ]
+    },
+    {
+     "id": "order-3",
+     "tr": {
+      "en": "The noise bothers me",
+      "hu": "Zavar a zaj",
+      "de": "Der Lärm stört mich"
+     },
+     "accept": [
+      [
+       "me",
+       "molesta",
+       "el",
+       "ruido"
+      ],
+      [
+       "el",
+       "ruido",
+       "me",
+       "molesta"
+      ]
+     ],
+     "extra": [
+      "molestan",
+      "te",
+      "le"
+     ]
+    },
+    {
+     "id": "order-4",
+     "tr": {
+      "en": "We are missing two chairs",
+      "hu": "Két szék hiányzik nekünk",
+      "de": "Uns fehlen zwei Stühle"
+     },
+     "accept": [
+      [
+       "nos",
+       "faltan",
+       "dos",
+       "sillas"
+      ],
+      [
+       "dos",
+       "sillas",
+       "nos",
+       "faltan"
+      ]
+     ],
+     "extra": [
+      "falta",
+      "me",
+      "les"
+     ]
+    },
+    {
+     "id": "order-5",
+     "tr": {
+      "en": "Ana loves dancing",
+      "hu": "Ana imád táncolni",
+      "de": "Ana liebt es zu tanzen"
+     },
+     "accept": [
+      [
+       "a",
+       "Ana",
+       "le",
+       "encanta",
+       "bailar"
+      ],
+      [
+       "le",
+       "encanta",
+       "bailar",
+       "a",
+       "Ana"
+      ]
+     ],
+     "extra": [
+      "les",
+      "encantan",
+      "me"
+     ]
+    },
+    {
+     "id": "order-6",
+     "tr": {
+      "en": "I do not mind the price",
+      "hu": "Nem számít nekem az ár",
+      "de": "Der Preis ist mir egal"
+     },
+     "accept": [
+      [
+       "no",
+       "me",
+       "importa",
+       "el",
+       "precio"
+      ],
+      [
+       "el",
+       "precio",
+       "no",
+       "me",
+       "importa"
+      ]
+     ],
+     "extra": [
+      "importan",
+      "te",
+      "nos"
+     ]
+    },
+    {
+     "id": "order-7",
+     "tr": {
+      "en": "I am interested in history",
+      "hu": "Engem érdekel a történelem",
+      "de": "Mich interessiert die Geschichte"
+     },
+     "accept": [
+      [
+       "me",
+       "interesa",
+       "la",
+       "historia"
+      ],
+      [
+       "la",
+       "historia",
+       "me",
+       "interesa"
+      ]
+     ],
+     "extra": [
+      "interesan",
+      "te",
+      "le"
+     ]
+    },
+    {
+     "id": "order-8",
+     "tr": {
+      "en": "The shoes fit me",
+      "hu": "A cipők jók rám",
+      "de": "Die Schuhe passen mir"
+     },
+     "accept": [
+      [
+       "los",
+       "zapatos",
+       "me",
+       "quedan"
+      ]
+     ],
+     "extra": [
+      "queda",
+      "te",
+      "le"
+     ]
+    },
+    {
+     "id": "order-9",
+     "tr": {
+      "en": "Your feet hurt, Pedro",
+      "hu": "Pedro, fájnak a lábaid",
+      "de": "Pedro, dir tun die Füße weh"
+     },
+     "accept": [
+      [
+       "Pedro",
+       "te",
+       "duelen",
+       "los",
+       "pies"
+      ],
+      [
+       "te",
+       "duelen",
+       "los",
+       "pies",
+       "Pedro"
+      ],
+      [
+       "los",
+       "pies",
+       "te",
+       "duelen",
+       "Pedro"
+      ],
+      [
+       "Pedro",
+       "los",
+       "pies",
+       "te",
+       "duelen"
+      ]
+     ],
+     "extra": [
+      "duele",
+      "me",
+      "nos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trans",
+   "title": {
+    "en": "Translate",
+    "hu": "Fordítás",
+    "de": "Übersetzen"
+   },
+   "items": [
+    {
+     "id": "trans-0",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My head hurts.",
+      "hu": "Fáj a fejem.",
+      "de": "Mir tut der Kopf weh."
+     },
+     "model": "*Me duele* la cabeza.",
+     "accept": [
+      "Me duele la cabeza.",
+      "me duele la cabeza",
+      "la cabeza me duele"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: duele.",
+      "hu": "Egy dolog: duele.",
+      "de": "Eine Sache: duele."
+     }
+    },
+    {
+     "id": "trans-1",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My feet hurt.",
+      "hu": "Fáj a lábam.",
+      "de": "Mir tun die Füße weh."
+     },
+     "model": "*Me duelen* los pies.",
+     "accept": [
+      "Me duelen los pies.",
+      "me duelen los pies",
+      "los pies me duelen"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Two feet: duelen.",
+      "hu": "Két láb: duelen.",
+      "de": "Zwei Füße: duelen."
+     }
+    },
+    {
+     "id": "trans-2",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I love ice cream.",
+      "hu": "Imádom a fagylaltot.",
+      "de": "Ich liebe Eis."
+     },
+     "model": "*Me encanta* el helado.",
+     "accept": [
+      "Me encanta el helado.",
+      "me encanta el helado",
+      "el helado me encanta",
+      "me encantan los helados",
+      "los helados me encantan"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: encanta.",
+      "hu": "Egy dolog: encanta.",
+      "de": "Eine Sache: encanta."
+     }
+    },
+    {
+     "id": "trans-3",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We love the movies.",
+      "hu": "Imádjuk a filmeket.",
+      "de": "Wir lieben die Filme."
+     },
+     "model": "*Nos encantan* las películas.",
+     "accept": [
+      "Nos encantan las películas.",
+      "nos encantan las películas",
+      "nos encantan las pelis",
+      "las películas nos encantan",
+      "las pelis nos encantan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: encantan.",
+      "hu": "Több dolog: encantan.",
+      "de": "Mehrere Sachen: encantan."
+     }
+    },
+    {
+     "id": "trans-4",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Ana is interested in history.",
+      "hu": "Anát érdekli a történelem.",
+      "de": "Ana interessiert sich für Geschichte."
+     },
+     "model": "A Ana *le interesa* la historia.",
+     "accept": [
+      "A Ana le interesa la historia.",
+      "a ana le interesa la historia",
+      "le interesa la historia a ana",
+      "la historia le interesa a ana"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: interesa.",
+      "hu": "Egy dolog: interesa.",
+      "de": "Eine Sache: interesa."
+     }
+    },
+    {
+     "id": "trans-5",
+     "dir": "toEs",
+     "prompt": {
+      "en": "Do your feet hurt?",
+      "hu": "Fájnak a lábaid?",
+      "de": "Tun dir die Füße weh?"
+     },
+     "model": "¿*Te duelen* los pies?",
+     "accept": [
+      "¿Te duelen los pies?",
+      "te duelen los pies",
+      "le duelen los pies",
+      "les duelen los pies",
+      "os duelen los pies",
+      "los pies te duelen",
+      "los pies le duelen",
+      "los pies les duelen",
+      "los pies os duelen"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: duelen. {:es} friends: os.",
+      "hu": "Több dolog: duelen. {:es} barátok között: os.",
+      "de": "Mehrere Sachen: duelen. {:es} unter Freunden: os."
+     }
+    },
+    {
+     "id": "trans-6",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The noise bothers me.",
+      "hu": "Zavar a zaj.",
+      "de": "Der Lärm stört mich."
+     },
+     "model": "*Me molesta* el ruido.",
+     "accept": [
+      "Me molesta el ruido.",
+      "me molesta el ruido",
+      "el ruido me molesta"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: molesta.",
+      "hu": "Egy dolog: molesta.",
+      "de": "Eine Sache: molesta."
+     }
+    },
+    {
+     "id": "trans-7",
+     "dir": "toEs",
+     "prompt": {
+      "en": "We are missing two chairs.",
+      "hu": "Két székünk hiányzik.",
+      "de": "Uns fehlen zwei Stühle."
+     },
+     "model": "*Nos faltan* dos sillas.",
+     "accept": [
+      "Nos faltan dos sillas.",
+      "nos faltan dos sillas",
+      "dos sillas nos faltan"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Two chairs: faltan.",
+      "hu": "Két szék: faltan.",
+      "de": "Zwei Stühle: faltan."
+     }
+    },
+    {
+     "id": "trans-8",
+     "dir": "toEs",
+     "prompt": {
+      "en": "I do not mind the price.",
+      "hu": "Nem számít nekem az ár.",
+      "de": "Der Preis ist mir egal."
+     },
+     "model": "No *me importa* el precio.",
+     "accept": [
+      "No me importa el precio.",
+      "no me importa el precio",
+      "no me importa el costo",
+      "el precio no me importa",
+      "el costo no me importa"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "no goes first, then me.",
+      "hu": "A no jön elöl, aztán a me.",
+      "de": "no kommt zuerst, dann me."
+     }
+    },
+    {
+     "id": "trans-9",
+     "dir": "toEs",
+     "prompt": {
+      "en": "They love dancing.",
+      "hu": "Imádnak táncolni.",
+      "de": "Sie lieben es zu tanzen."
+     },
+     "model": "*Les encanta* bailar.",
+     "accept": [
+      "Les encanta bailar.",
+      "les encanta bailar",
+      "a ellos les encanta bailar",
+      "a ellas les encanta bailar",
+      "les encanta el baile",
+      "a ellos les encanta el baile",
+      "a ellas les encanta el baile"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "An activity is one thing.",
+      "hu": "Egy tevékenység egy dolog.",
+      "de": "Eine Tätigkeit ist eine Sache."
+     }
+    },
+    {
+     "id": "trans-10",
+     "dir": "toEs",
+     "prompt": {
+      "en": "The shoes fit me well.",
+      "hu": "A cipő jó rám.",
+      "de": "Die Schuhe passen mir gut."
+     },
+     "model": "Los zapatos *me quedan* bien.",
+     "accept": [
+      "Los zapatos me quedan bien.",
+      "los zapatos me quedan bien",
+      "me quedan bien los zapatos"
+     ],
+     "cat": 1,
+     "why": {
+      "en": "Several things: quedan.",
+      "hu": "Több dolog: quedan.",
+      "de": "Mehrere Sachen: quedan."
+     }
+    },
+    {
+     "id": "trans-11",
+     "dir": "toEs",
+     "prompt": {
+      "en": "My back hurts.",
+      "hu": "Fáj a hátam.",
+      "de": "Mein Rücken tut weh."
+     },
+     "model": "*Me duele* la espalda.",
+     "accept": [
+      "Me duele la espalda.",
+      "me duele la espalda",
+      "la espalda me duele"
+     ],
+     "cat": 0,
+     "why": {
+      "en": "One thing: duele.",
+      "hu": "Egy dolog: duele.",
+      "de": "Eine Sache: duele."
+     }
+    },
+    {
+     "id": "trans-12",
+     "dir": "fromEs",
+     "sentence": "A mi hermano *le duelen* los ojos.",
+     "model": {
+      "en": "My brother's eyes hurt.",
+      "hu": "A bátyámnak fáj a szeme.",
+      "de": "Meinem Bruder tun die Augen weh."
+     },
+     "accept": {
+      "en": [
+       "My brother's eyes hurt.",
+       "my brother's eyes hurt",
+       "my brother's eyes are hurting",
+       "my brother has sore eyes"
+      ],
+      "hu": [
+       "A bátyámnak fáj a szeme",
+       "A öcsémnek fáj a szeme",
+       "A testvéremnek fáj a szeme",
+       "Fáj a bátyám szeme",
+       "Fáj a öcsém szeme",
+       "Fáj a testvérem szeme"
+      ],
+      "de": [
+       "Meinem Bruder tun die Augen weh",
+       "meinem Bruder schmerzen die Augen",
+       "die Augen meines Bruders tun weh"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "Several things: duelen.",
+      "hu": "Több dolog: duelen.",
+      "de": "Mehrere Sachen: duelen."
+     }
+    },
+    {
+     "id": "trans-13",
+     "dir": "fromEs",
+     "sentence": "*Me interesan* los museos.",
+     "model": {
+      "en": "I am interested in museums.",
+      "hu": "Érdekelnek a múzeumok.",
+      "de": "Museen interessieren mich."
+     },
+     "accept": {
+      "en": [
+       "I am interested in museums.",
+       "i am interested in museums",
+       "i am interested in the museums",
+       "museums interest me",
+       "the museums interest me"
+      ],
+      "hu": [
+       "Érdekelnek a múzeumok",
+       "engem érdekelnek a múzeumok",
+       "érdekelnek engem a múzeumok"
+      ],
+      "de": [
+       "Museen interessieren mich",
+       "mich interessieren Museen",
+       "ich interessiere mich für Museen"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "Several things: interesan.",
+      "hu": "Több dolog: interesan.",
+      "de": "Mehrere Sachen: interesan."
+     }
+    },
+    {
+     "id": "trans-14",
+     "dir": "fromEs",
+     "sentence": "¿*Te molesta* el ruido?",
+     "model": {
+      "en": "Does the noise bother you?",
+      "hu": "Zavar a zaj?",
+      "de": "Stört dich der Lärm?"
+     },
+     "accept": {
+      "en": [
+       "Does the noise bother you?",
+       "does the noise bother you",
+       "does the noise annoy you",
+       "is the noise bothering you",
+       "is the noise annoying you"
+      ],
+      "hu": [
+       "Zavar a zaj?",
+       "zavar téged a zaj?",
+       "a zaj zavar téged?"
+      ],
+      "de": [
+       "Stört dich der Lärm?",
+       "stört dich der Krach?",
+       "der Lärm stört dich?"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "One thing: molesta.",
+      "hu": "Egy dolog: molesta.",
+      "de": "Eine Sache: molesta."
+     }
+    },
+    {
+     "id": "trans-15",
+     "dir": "fromEs",
+     "sentence": "A Pedro *le encantan* los carros.",
+     "model": {
+      "en": "Pedro loves cars.",
+      "hu": "Pedro imádja az autókat.",
+      "de": "Pedro liebt Autos."
+     },
+     "accept": {
+      "en": [
+       "Pedro loves cars.",
+       "pedro loves cars",
+       "pedro loves the cars"
+      ],
+      "hu": [
+       "Pedro imádja az autókat",
+       "az autókat Pedro imádja",
+       "Pedro rajong az autókért"
+      ],
+      "de": [
+       "Pedro liebt Autos",
+       "Autos liebt Pedro",
+       "Pedro ist verrückt nach Autos"
+      ]
+     },
+     "cat": 1,
+     "why": {
+      "en": "Several things: encantan.",
+      "hu": "Több dolog: encantan.",
+      "de": "Mehrere Sachen: encantan."
+     },
+     "region": "{:es} coche · {:mx}{:co} carro · {:ar} auto"
+    },
+    {
+     "id": "trans-16",
+     "dir": "fromEs",
+     "sentence": "*Nos falta* tiempo.",
+     "model": {
+      "en": "We lack time.",
+      "hu": "Nincs elég időnk.",
+      "de": "Uns fehlt die Zeit."
+     },
+     "accept": {
+      "en": [
+       "We lack time.",
+       "we lack time",
+       "we are short of time",
+       "we do not have enough time",
+       "we are missing time"
+      ],
+      "hu": [
+       "Nincs elég időnk",
+       "hiányzik az időnk",
+       "kevés az időnk"
+      ],
+      "de": [
+       "Uns fehlt die Zeit",
+       "uns fehlt Zeit",
+       "wir haben zu wenig Zeit"
+      ]
+     },
+     "cat": 0,
+     "why": {
+      "en": "Time is one thing: falta.",
+      "hu": "Az idő egy dolog: falta.",
+      "de": "Zeit ist eine Sache: falta."
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform",
+   "title": {
+    "en": "Sentence rewrite",
+    "hu": "Mondatátalakítás",
+    "de": "Sätze umformen"
+   },
+   "items": [
+    {
+     "id": "transform-0",
+     "sentence": "Me duele el pie.",
+     "tr": {
+      "en": "My foot hurts.",
+      "hu": "Fáj a lábam.",
+      "de": "Mein Fuß tut weh."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me duelen* los pies.",
+     "accept": [
+      "Me duelen los pies.",
+      "me duelen los pies",
+      "los pies me duelen"
+     ],
+     "why": {
+      "en": "duele → duelen (el pie → los pies)",
+      "hu": "duele → duelen (el pie → los pies)",
+      "de": "duele → duelen (el pie → los pies)"
+     }
+    },
+    {
+     "id": "transform-1",
+     "sentence": "Me encanta la película.",
+     "tr": {
+      "en": "I love the movie.",
+      "hu": "Imádom a filmet.",
+      "de": "Ich liebe den Film."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me encantan* las películas.",
+     "accept": [
+      "Me encantan las películas.",
+      "me encantan las películas",
+      "me encantan las pelis",
+      "las películas me encantan",
+      "las pelis me encantan"
+     ],
+     "why": {
+      "en": "encanta → encantan (la película → las películas)",
+      "hu": "encanta → encantan (la película → las películas)",
+      "de": "encanta → encantan (la película → las películas)"
+     }
+    },
+    {
+     "id": "transform-2",
+     "sentence": "Nos interesa el libro.",
+     "tr": {
+      "en": "We are interested in the book.",
+      "hu": "Minket érdekel a könyv.",
+      "de": "Uns interessiert das Buch."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Nos interesan* los libros.",
+     "accept": [
+      "Nos interesan los libros.",
+      "nos interesan los libros",
+      "los libros nos interesan"
+     ],
+     "why": {
+      "en": "interesa → interesan (el libro → los libros)",
+      "hu": "interesa → interesan (el libro → los libros)",
+      "de": "interesa → interesan (el libro → los libros)"
+     }
+    },
+    {
+     "id": "transform-3",
+     "sentence": "Me molesta el ruido.",
+     "tr": {
+      "en": "The noise bothers me.",
+      "hu": "Zavar a zaj.",
+      "de": "Der Lärm stört mich."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me molestan* los ruidos.",
+     "accept": [
+      "Me molestan los ruidos.",
+      "me molestan los ruidos",
+      "los ruidos me molestan"
+     ],
+     "why": {
+      "en": "molesta → molestan (el ruido → los ruidos)",
+      "hu": "molesta → molestan (el ruido → los ruidos)",
+      "de": "molesta → molestan (el ruido → los ruidos)"
+     }
+    },
+    {
+     "id": "transform-4",
+     "sentence": "Te falta la llave.",
+     "tr": {
+      "en": "You are missing the key.",
+      "hu": "Hiányzik a kulcsod.",
+      "de": "Dir fehlt der Schlüssel."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Te faltan* las llaves.",
+     "accept": [
+      "Te faltan las llaves.",
+      "te faltan las llaves",
+      "las llaves te faltan"
+     ],
+     "why": {
+      "en": "falta → faltan (la llave → las llaves)",
+      "hu": "falta → faltan (la llave → las llaves)",
+      "de": "falta → faltan (la llave → las llaves)"
+     }
+    },
+    {
+     "id": "transform-5",
+     "sentence": "Me queda bien el pantalón.",
+     "tr": {
+      "en": "The pants fit me well.",
+      "hu": "Jól áll rám a nadrág.",
+      "de": "Die Hose passt mir gut."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me quedan* bien los pantalones.",
+     "accept": [
+      "Me quedan bien los pantalones.",
+      "me quedan bien los pantalones",
+      "los pantalones me quedan bien"
+     ],
+     "why": {
+      "en": "queda → quedan (el pantalón → los pantalones)",
+      "hu": "queda → quedan (el pantalón → los pantalones)",
+      "de": "queda → quedan (el pantalón → los pantalones)"
+     }
+    },
+    {
+     "id": "transform-6",
+     "sentence": "Me duele la muela.",
+     "tr": {
+      "en": "My tooth hurts.",
+      "hu": "Fáj a fogam.",
+      "de": "Mein Zahn tut weh."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me duelen* las muelas.",
+     "accept": [
+      "Me duelen las muelas.",
+      "me duelen las muelas",
+      "las muelas me duelen"
+     ],
+     "why": {
+      "en": "duele → duelen (la muela → las muelas)",
+      "hu": "duele → duelen (la muela → las muelas)",
+      "de": "duele → duelen (la muela → las muelas)"
+     }
+    },
+    {
+     "id": "transform-7",
+     "sentence": "No me importa el precio.",
+     "tr": {
+      "en": "I do not mind the price.",
+      "hu": "Nem számít nekem az ár.",
+      "de": "Der Preis ist mir egal."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "No *me importan* los precios.",
+     "accept": [
+      "No me importan los precios.",
+      "no me importan los precios",
+      "los precios no me importan"
+     ],
+     "why": {
+      "en": "importa → importan (el precio → los precios)",
+      "hu": "importa → importan (el precio → los precios)",
+      "de": "importa → importan (el precio → los precios)"
+     }
+    },
+    {
+     "id": "transform-8",
+     "sentence": "Me encanta el helado.",
+     "tr": {
+      "en": "I love the ice cream.",
+      "hu": "Imádom a fagylaltot.",
+      "de": "Ich liebe das Eis."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me encantan* los helados.",
+     "accept": [
+      "Me encantan los helados.",
+      "me encantan los helados",
+      "los helados me encantan"
+     ],
+     "why": {
+      "en": "encanta → encantan (el helado → los helados)",
+      "hu": "encanta → encantan (el helado → los helados)",
+      "de": "encanta → encantan (el helado → los helados)"
+     }
+    },
+    {
+     "id": "transform-9",
+     "sentence": "Me interesa la historia.",
+     "tr": {
+      "en": "I am interested in the story.",
+      "hu": "Érdekel a történet.",
+      "de": "Mich interessiert die Geschichte."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me interesan* las historias.",
+     "accept": [
+      "Me interesan las historias.",
+      "me interesan las historias",
+      "las historias me interesan"
+     ],
+     "why": {
+      "en": "interesa → interesan (la historia → las historias)",
+      "hu": "interesa → interesan (la historia → las historias)",
+      "de": "interesa → interesan (la historia → las historias)"
+     }
+    },
+    {
+     "id": "transform-10",
+     "sentence": "Me molesta el mosquito.",
+     "tr": {
+      "en": "The mosquito bothers me.",
+      "hu": "Zavar a szúnyog.",
+      "de": "Die Mücke stört mich."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me molestan* los mosquitos.",
+     "accept": [
+      "Me molestan los mosquitos.",
+      "me molestan los mosquitos",
+      "los mosquitos me molestan"
+     ],
+     "why": {
+      "en": "molesta → molestan (el mosquito → los mosquitos)",
+      "hu": "molesta → molestan (el mosquito → los mosquitos)",
+      "de": "molesta → molestan (el mosquito → los mosquitos)"
+     }
+    },
+    {
+     "id": "transform-11",
+     "sentence": "Me duele la rodilla.",
+     "tr": {
+      "en": "My knee hurts.",
+      "hu": "Fáj a térdem.",
+      "de": "Mein Knie tut weh."
+     },
+     "to": {
+      "en": "the plural: several things",
+      "hu": "a többes szám: több dolog",
+      "de": "den Plural: mehrere Sachen"
+     },
+     "color": "e",
+     "model": "*Me duelen* las rodillas.",
+     "accept": [
+      "Me duelen las rodillas.",
+      "me duelen las rodillas",
+      "las rodillas me duelen"
+     ],
+     "why": {
+      "en": "duele → duelen (la rodilla → las rodillas)",
+      "hu": "duele → duelen (la rodilla → las rodillas)",
+      "de": "duele → duelen (la rodilla → las rodillas)"
+     }
+    }
+   ]
+  }
+ ]
+}
