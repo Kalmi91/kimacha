@@ -11,6 +11,14 @@ const hu: typeof en = {
       complete: 'Minden hiányzó igealakot begyakoroltál.',
       startAgain: 'Új felmérés indítása',
     },
+    practice: {
+      again: 'ISMÉT',
+      newItem: 'ÚJ',
+      putIn: 'Írd át ebbe: {tense}',
+      why: (x: string) => `Miért «${x}»?`,
+      so: (tense: string) => `Tehát: ${tense}.`,
+      progressLabel: 'Haladás ebben a leckében',
+    },
     mistyped: 'Elgépeltem',
     coverage: (done: number, written: number, planned: number) =>
       `${done} lecke kész · ${written} / ${planned} megírva`,

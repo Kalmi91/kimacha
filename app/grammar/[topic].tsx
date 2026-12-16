@@ -24,6 +24,9 @@ import { onActiveMinute } from '@/lib/usageTimer';
 import GrammarRoundEnd from '@/components/grammar/GrammarRoundEnd';
 import LessonBody from '@/components/grammar/LessonBody';
 import LessonTest from '@/components/grammar/LessonTest';
+import PracticeLesson from '@/components/grammar/practice/PracticeLesson';
+import PracticeRound from '@/components/grammar/practice/PracticeRound';
+import { practiceFor } from '@/lib/grammar/lessonPractice';
 import ScreenFeedback from '@/lib/screenFeedback';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
@@ -85,6 +88,8 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     setScore,
     drillKind,
     setDrillKind,
+    practiceId,
+    setPracticeId,
     drillItemId,
     setDrillItemId,
     dock,
@@ -157,6 +162,8 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   const lessonTestResult = lessonTestFromRows(progressRows, String(topicId));
   const testReady = lessonTestUnlocked(lesson, progressRows, String(topicId));
   const startTest = () => setPhase('test');
+  // a lesson with its own practice (lib/grammar/lessonPractice.ts) has its own lesson page and rounds
+  const practice = practiceFor(learnedLang, String(topicId));
 
   // on the brutalist palette the back button sits in a box, the title is uppercase, the level is a sticker.
   const header = g.brutal ? (
@@ -222,6 +229,25 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
       </Pressable>
     );
 
+  // the lesson test's passed note, its button and its note (the button unlocks as ever, from the kinds' rows)
+  const testBlock = (
+    <>
+      {lessonTestResult?.passed ? (
+        <Text testID="grammar-test-passed" style={[styles.testPassedNote, { color: g.brutal ? g.ink : colors.success }]}>
+          ✓ {s.lessonTest.passedBest(lessonTestResult.best)}
+        </Text>
+      ) : null}
+      {lessonTestSize(lesson, learnedLang, contentLang) > 0 ? (
+        <>
+          {lessonButton('grammar-lesson-start-lessontest', s.lessonTest.take, startTest, testReady, true, !testReady)}
+          <Text testID="grammar-lessontest-note" style={[styles.lessonTestNote, { color: g.brutal ? g.mu : colors.tabIconDefault }]}>
+            {testReady ? s.lessonTest.rules(lessonTestSize(lesson, learnedLang, contentLang), LESSON_TEST_PASS_PCT) : s.lessonTest.finishFirst}
+          </Text>
+        </>
+      ) : null}
+    </>
+  );
+
   if (phase === 'test') {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -248,6 +274,20 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           {/* the lesson drill runs through the `drillKind` kind
               (the buttons start each kind separately); the Game tab's grammar-choice,
               lacking the `kinds` prop, still gets only its gap/mark round as before. */}
+          {practice ? (
+            <PracticeRound
+              key={practiceId}
+              practice={practice}
+              exerciseId={practiceId}
+              topicId={String(topicId)}
+              contentLang={contentLang as ContentLang}
+              progressRows={progressRows}
+              saveRow={saveRow}
+              onClose={() => setPhase('lesson')}
+              endHeader={header}
+              feedback={{ level, languagePair: `${contentLang}→${learnedLang}`, card: `grammar:${topicId}:drill` }}
+            />
+          ) : (
           <GrammarDrill
             topic={lesson}
             learnedLang={learnedLang}
@@ -265,6 +305,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             resume={kindProgressFromRows(progressRows, String(topicId), drillKind).run ?? undefined}
             onProgress={(p) => saveRow(kindRunKey(String(topicId), drillKind), 'run', p satisfies KindRun)}
           />
+          )}
         </DockSlotProvider>
         {dock.node}
       </View>
@@ -284,6 +325,27 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         lessonScoreOf={lessonScoreOf}
         setPhase={setPhase}
         setScore={setScore}
+      />
+    );
+  }
+
+  if (practice) {
+    return (
+      <PracticeLesson
+        practice={practice}
+        topicId={String(topicId)}
+        contentLang={contentLang as ContentLang}
+        tables={lesson.body.filter((b) => b.kind === 'table')}
+        header={header}
+        progressRows={progressRows}
+        speaking={speaking}
+        onToggleSpeech={toggleLessonSpeech}
+        scrollRef={scrollRef}
+        testBlock={testBlock}
+        onStart={(id) => {
+          setPracticeId(id);
+          setPhase('drill');
+        }}
       />
     );
   }
@@ -321,19 +383,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             started separately, not the whole lesson at once.
             Under the button the kind's OWN %, with the same lessonPercent
             logic that gives the cumulative number on the Done screen. */}
-        {lessonTestResult?.passed ? (
-          <Text testID="grammar-test-passed" style={[styles.testPassedNote, { color: g.brutal ? g.ink : colors.success }]}>
-            ✓ {s.lessonTest.passedBest(lessonTestResult.best)}
-          </Text>
-        ) : null}
-        {lessonTestSize(lesson, learnedLang, contentLang) > 0 ? (
-          <>
-            {lessonButton('grammar-lesson-start-lessontest', s.lessonTest.take, startTest, testReady, true, !testReady)}
-            <Text testID="grammar-lessontest-note" style={[styles.lessonTestNote, { color: g.brutal ? g.mu : colors.tabIconDefault }]}>
-              {testReady ? s.lessonTest.rules(lessonTestSize(lesson, learnedLang, contentLang), LESSON_TEST_PASS_PCT) : s.lessonTest.finishFirst}
-            </Text>
-          </>
-        ) : null}
+        {testBlock}
         {availableKinds.map((kind, i) => {
           // for an abandoned round "3/10 · 30%" (an unanswered item counts 0), otherwise the
           // kind's best round; the better result overwrites the old one (lib/grammar/lessonScore.ts).

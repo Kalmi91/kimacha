@@ -9,6 +9,7 @@ import { useLearner } from '@/lib/learner';
 import type { Level } from '@/data/words';
 import { grammarKindCounts, type GrammarKind, type GrammarTopicData } from '@/lib/games/content';
 import { GRAMMAR_PROGRESS_KEY, lessonFor, scoredKinds } from '@/lib/grammar/syllabus';
+import { EXERCISE_IDS, practiceFor, type ExerciseId } from '@/lib/grammar/lessonPractice';
 import { betterBest, kindBestKey, kindProgressFromRows, kindRunKey, lessonScore } from '@/lib/grammar/lessonScore';
 import { speakSequence, stopSpeaking } from '@/lib/speech';
 import { lessonSpeechSegments } from '@/lib/mixedSpeech';
@@ -46,6 +47,8 @@ export function useGrammarTopic() {
   // which kind the learner started (by its button); this goes into
   // GrammarDrill's `kinds` prop and into the progress-row key.
   const [drillKind, setDrillKind] = useState<GrammarKind>('choice');
+  // the same for a lesson with its own practice: the exercise the learner started
+  const [practiceId, setPracticeId] = useState<ExerciseId>('pick');
   // id of the visible drill item, for the feedback context.
   const [drillItemId, setDrillItemId] = useState<string | undefined>(undefined);
   // Card-level resume: true once the saved practice has been read back (nothing is saved before that).
@@ -91,10 +94,20 @@ export function useGrammarTopic() {
       setProgressRows(progressRows);
       // if the app was closed during this practice, reopen in it (the round continues from the saved run).
       const counts = grammarKindCounts(loadedLesson);
-      const resumeKind = drillToResume(await loadDrillResume(db), String(topicId), localDateString(), KIND_ORDER.filter((k) => counts[k] > 0));
-      if (resumeKind) {
-        setDrillKind(resumeKind);
-        setPhase('drill');
+      // A lesson with its own practice (lib/grammar/lessonPractice.ts) resumes in one of its exercises.
+      const resume = await loadDrillResume(db);
+      if (practiceFor(target, String(topicId))) {
+        const resumeId = drillToResume(resume, String(topicId), localDateString(), EXERCISE_IDS);
+        if (resumeId) {
+          setPracticeId(resumeId);
+          setPhase('drill');
+        }
+      } else {
+        const resumeKind = drillToResume(resume, String(topicId), localDateString(), KIND_ORDER.filter((k) => counts[k] > 0));
+        if (resumeKind) {
+          setDrillKind(resumeKind);
+          setPhase('drill');
+        }
       }
     } else {
       setTransformSeen({});
@@ -109,9 +122,10 @@ export function useGrammarTopic() {
   useEffect(() => {
     if (!drillResumeReady) return;
     const db = getDb();
-    if (phase === 'drill') void saveDrillResume(db, { topicId: String(topicId), kind: drillKind, day: localDateString() });
+    const kind = practiceFor(learnedLang, String(topicId)) ? practiceId : drillKind;
+    if (phase === 'drill') void saveDrillResume(db, { topicId: String(topicId), kind, day: localDateString() });
     else void clearDrillResume(db);
-  }, [drillResumeReady, phase, drillKind, topicId]);
+  }, [drillResumeReady, phase, drillKind, practiceId, learnedLang, topicId]);
   useEffect(
     () => () => {
       const db = getDb();
@@ -202,6 +216,8 @@ export function useGrammarTopic() {
     setScore,
     drillKind,
     setDrillKind,
+    practiceId,
+    setPracticeId,
     drillItemId,
     setDrillItemId,
     dock,

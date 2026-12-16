@@ -9,6 +9,16 @@ export default {
       complete: 'All missing forms practised.',
       startAgain: 'Start a new check',
     },
+    // The practice of the lesson "Preterite or imperfect?" (components/grammar/practice).
+    practice: {
+      again: 'AGAIN',
+      newItem: 'NEW',
+      // `{tense}` is replaced by the tense name, drawn in its colour.
+      putIn: 'Put this in the {tense}',
+      why: (x: string) => `Why «${x}»?`,
+      so: (tense: string) => `So: ${tense}.`,
+      progressLabel: 'Progress in this lesson',
+    },
     mistyped: 'I mistyped',
     coverage: (done: number, written: number, planned: number) =>
       `${done} lessons finished · ${written} of ${planned} written`,

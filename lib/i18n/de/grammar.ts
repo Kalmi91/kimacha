@@ -11,6 +11,14 @@ const de: typeof en = {
       complete: 'Alle fehlenden Verbformen geübt.',
       startAgain: 'Neuen Test starten',
     },
+    practice: {
+      again: 'NOCHMAL',
+      newItem: 'NEU',
+      putIn: 'Schreibe um in: {tense}',
+      why: (x: string) => `Warum «${x}»?`,
+      so: (tense: string) => `Also: ${tense}.`,
+      progressLabel: 'Fortschritt in dieser Lektion',
+    },
     mistyped: 'Vertippt',
     coverage: (done: number, written: number, planned: number) =>
       `${done} Lektionen abgeschlossen · ${written} von ${planned} geschrieben`,

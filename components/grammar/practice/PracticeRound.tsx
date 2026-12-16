@@ -1,0 +1,192 @@
+import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+
+import ExamButton from '@/components/exam/ExamButton';
+import { themedDockPad } from '@/components/grammar/Brutal';
+import GrammarResult from '@/components/grammar/GrammarResult';
+import { ExerciseView } from '@/components/grammar/practice/PracticeViews';
+import type { ViewCtx } from '@/components/grammar/practice/viewKit';
+import { usePracticeColors } from '@/components/grammar/practice/parts';
+import { Text } from '@/components/KText';
+import RoundHeader from '@/components/RoundHeader';
+import { closeOrCourse } from '@/lib/closeScreen';
+import { t } from '@/lib/i18n';
+import { useLearner } from '@/lib/learner';
+import { speechLang } from '@/lib/languages';
+import {
+  answerRound,
+  currentId,
+  drawRound,
+  exerciseOf,
+  legacyRowsAtRoundEnd,
+  lessonPracticePercent,
+  progressFromRows,
+  rightFromRows,
+  rightRow,
+  roundFinished,
+  roundFromRows,
+  roundRow,
+  roundScore,
+  type ChoiceItem,
+  type ExerciseId,
+  type LessonPractice,
+  type PracticeItem,
+  type PracticeRound as Round,
+  xpItemId,
+} from '@/lib/grammar/lessonPractice';
+import type { ContentLang } from '@/lib/grammar/lessonTypes';
+import type { ProgressRow } from '@/lib/grammar/useGrammarTopic';
+import { speak } from '@/lib/speech';
+import { awardXpThen } from '@/lib/xpAward';
+
+// One round of one exercise of the lesson "Preterite or imperfect?": the queue (lib/grammar/lessonPractice.ts), the header with
+// the segments, the counter with AGAIN / NEW, the item's view, and the round end. Every answer is saved at once: the right
+// items, the unfinished round (so it resumes where it stopped, also after the app was closed), and at the round's end the
+// rows the lesson already had for the old kinds (done tick, course %, lesson test unlock).
+
+interface Props {
+  practice: LessonPractice;
+  exerciseId: ExerciseId;
+  topicId: string;
+  contentLang: ContentLang;
+  progressRows: ProgressRow[];
+  /** The lesson hook's row writer: local state plus game_progress. */
+  saveRow: (itemId: string, state: string, data: unknown) => void;
+  /** X and "back to the lesson". */
+  onClose: () => void;
+  /** The title row drawn above the round end. */
+  endHeader: ReactElement;
+  feedback: { level: string; languagePair: string; card: string };
+}
+
+/** The answer being shown: the round before it was answered (the counter and the segments change at Next). */
+interface Shown {
+  key: string;
+  id: string;
+  ok: boolean;
+  before: Round;
+}
+
+export default function PracticeRound({ practice, exerciseId, topicId, contentLang, progressRows, saveRow, onClose, endHeader, feedback }: Props) {
+  const { g, colors } = usePracticeColors();
+  const s = t();
+  const router = useRouter();
+  const scrollRef = useRef<ScrollView>(null);
+  const ex = exerciseOf(practice, exerciseId);
+  const byId = useMemo(() => new Map<string, PracticeItem>(ex.items.map((i) => [i.id, i as PracticeItem])), [ex]);
+  const ids = useMemo(() => ex.items.map((i) => i.id), [ex]);
+  // the right items of the exercise, grown in place at every right answer
+  const [right] = useState(() => rightFromRows(progressRows, topicId, exerciseId, new Set(ids)));
+  const [round, setRound] = useState<Round>(
+    () => roundFromRows(progressRows, topicId, exerciseId, new Set(ids)) ?? drawRound(exerciseId, ids, right, Date.now() % 2147483647),
+  );
+  const [shown, setShown] = useState<Shown | null>(null);
+  const { strictAccents, refresh } = useLearner();
+  useEffect(() => {
+    refresh(['strictAccents']).catch(() => {
+      // a failed read leaves the accent setting at its default (off)
+    });
+  }, [refresh]);
+
+  const persist = (next: Round, id: string, ok: boolean) => {
+    if (ok) {
+      right.add(id);
+      const row = rightRow(topicId, exerciseId, right, [id]);
+      saveRow(row.itemId, row.state, row.data);
+    }
+    if (roundFinished(next)) {
+      const cleared = roundRow(topicId, exerciseId, null);
+      saveRow(cleared.itemId, cleared.state, cleared.data);
+      const { correct, total } = roundScore(next);
+      for (const row of legacyRowsAtRoundEnd(progressRows, topicId, exerciseId, correct, total)) saveRow(row.itemId, row.state, row.data);
+    } else {
+      const row = roundRow(topicId, exerciseId, next);
+      saveRow(row.itemId, row.state, row.data);
+    }
+  };
+
+  const report: ViewCtx['report'] = (ok, miss, spoken) => {
+    const id = currentId(round);
+    if (shown || id === null) return;
+    const next = answerRound(round, ok, miss);
+    setShown({ key: `${id}@${round.n}`, id, ok, before: round });
+    setRound(next);
+    persist(next, id, ok);
+    speak(spoken, speechLang('es'));
+    if (ok) awardXpThen('grammar', xpItemId(topicId, exerciseId, id), () => undefined);
+  };
+  const next = () => {
+    setShown(null);
+    scrollRef.current?.scrollTo?.({ y: 0, animated: false });
+  };
+  // "I mistyped": the answer counts as right and the round moves on
+  const mistyped = () => {
+    if (!shown || shown.ok) return;
+    const fixed = answerRound(shown.before, true);
+    setRound(fixed);
+    persist(fixed, shown.id, true);
+    awardXpThen('grammar', xpItemId(topicId, exerciseId, shown.id), () => undefined);
+    next();
+  };
+
+  if (!shown && roundFinished(round)) {
+    const { correct, total } = roundScore(round);
+    const pct = lessonPracticePercent(practice, progressFromRows(progressRows, practice));
+    return (
+      <GrammarResult
+        correct={correct}
+        total={total}
+        misses={round.misses}
+        header={endHeader}
+        onRetake={() => setRound(drawRound(exerciseId, ids, right, Date.now() % 2147483647))}
+        onBack={() => closeOrCourse(router)}
+        middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
+      >
+        <Text style={[styles.note, { color: g.mu }]}>{correct / total >= 0.8 ? s.grammar.doneGood : s.grammar.doneAgain}</Text>
+        <Text testID="grammar-lesson-percent" style={[styles.note, { color: g.mu }]}>
+          {s.grammar.lessonPercent(pct)}
+        </Text>
+      </GrammarResult>
+    );
+  }
+
+  const view = shown?.before ?? round;
+  const id = shown ? shown.id : currentId(round);
+  const item = id ? byId.get(id) : undefined;
+  if (!id || !item) return null;
+  const again = view.bad.includes(id);
+  const ctx: ViewCtx = { practice, contentLang, strict: strictAccents, seed: round.seed, report, next, mistyped };
+  return (
+    <ScrollView
+      ref={scrollRef}
+      testID="grammar-drill-scroll"
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={[styles.body, themedDockPad(g)]}
+      keyboardShouldPersistTaps="handled"
+    >
+      <RoundHeader
+        onExit={onClose}
+        exitTestID="grammar-back"
+        progress={{ done: view.ok, total: view.size }}
+        progressTestID="grammar-drill-segments"
+        level={feedback.level}
+        languagePair={feedback.languagePair}
+        currentCard={`${feedback.card}:${id}`}
+      />
+      <Text testID="grammar-drill-progress" style={[styles.counter, { color: g.mu }]}>
+        {s.games.grammarChoice.progress(view.ok + 1, view.size)}
+        {again ? <Text testID="practice-again" style={styles.bold}>{` · ${s.grammar.practice.again}`}</Text> : null}
+        {!again && (item as ChoiceItem).isNew ? <Text testID="practice-new" style={styles.bold}>{` · ${s.grammar.practice.newItem}`}</Text> : null}
+      </Text>
+      <ExerciseView key={shown?.key ?? `${id}@${round.n}`} exercise={exerciseId} item={item} ctx={ctx} />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  body: { padding: 20, gap: 12, paddingBottom: 60 },
+  counter: { fontSize: 12, marginTop: 6 },
+  bold: { fontWeight: '700' },
+  note: { fontSize: 15, textAlign: 'center' },
+});
