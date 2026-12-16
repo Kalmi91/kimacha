@@ -23,10 +23,10 @@ describe('table deck asks only what the lesson asks', () => {
     it(`${lang}: every cell is asked by its lesson, or the lesson fell back to the unfiltered cells`, () => {
       for (const id of getGrammarTopicIds(lang)) {
         const lesson = getGrammarTopic(lang, id)!;
-        const cells = askedTableCellsForLesson(lesson, lang);
+        // a `verbChips` table keeps every cell on purpose (tableDeckChips.test.ts), the other tables of the lesson stay checked
+        const chipTables = new Set(lesson.body.flatMap((b) => (b.kind === 'table' && b.verbChips ? [b.id] : [])));
+        const cells = askedTableCellsForLesson(lesson, lang).filter((c) => !chipTables.has(c.id.split('::')[0]));
         if (cells.length === 0) continue;
-        // a `verbChips` table keeps every cell on purpose (tableDeckChips.test.ts)
-        if (lesson.body.some((b) => b.kind === 'table' && b.verbChips)) continue;
         const asked = Array.from(askedForms(lesson)).join('\n');
         const askedCells = cells.filter((c) => isAsked(asked, c.answer));
         if (askedCells.length !== cells.length) {

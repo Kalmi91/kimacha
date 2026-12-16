@@ -19,7 +19,9 @@ describe('table deck: verbChips tables keep every cell', () => {
       const plain = askedTableCellsForLesson(lesson, 'es').length;
       // the flag keeps every cell; without it the count is the filtered one
       expect(askedTableCellsForLesson(flagged, 'es')).toHaveLength(tableCellsForLesson(lesson, 'es').length);
-      expect(plain).toBeLessThanOrEqual(tableCellsForLesson(lesson, 'es').length);
+      // the counts of origin/main: futuro-simple asks 36 of its 40 cells, ser-estar all 10
+      expect(plain).toBe(id === 'futuro-simple' ? 36 : 10);
+      expect(tableCellsForLesson(lesson, 'es')).toHaveLength(id === 'futuro-simple' ? 40 : 10);
     }
     expect(askedTableCellsForLesson(lessonFor('es', 'ser-estar'), 'es')).toHaveLength(10);
   });

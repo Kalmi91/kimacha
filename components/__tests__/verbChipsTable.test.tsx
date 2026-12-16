@@ -99,6 +99,34 @@ describe('VerbChipsTable colours on Night', () => {
   });
 });
 
+describe('legend colours', () => {
+  afterEach(() => { mockTheme = 'light'; });
+  const legendColors = () => [
+    StyleSheet.flatten(screen.getByText('Orange').props.style).color,
+    StyleSheet.flatten(screen.getByText('purple').props.style).color,
+  ];
+  it.each([
+    ['classic', 'light', false],
+    ['classic dark', 'dark', true],
+    ['brutal', 'brand-light', false],
+  ])('%s: the two words use the verb palette (amber and purple), the same as the form letters', (_n, theme, dark) => {
+    mockTheme = theme;
+    render(<VerbChipsTable tables={tables} contentLang="en" learnedLang="es" />);
+    const card = Colors[dark ? 'dark' : 'light'].card;
+    const [stem, ending] = legendColors();
+    expect(stem).toBe(columnColor(3, dark, card));
+    expect(ending).toBe(columnColor(2, dark, card));
+    expect(stem).not.toBe(ending);
+    fireEvent.press(screen.getByTestId('verbchip-tener'));
+    expect(formOf(0).map((p) => p[2]).slice(1)).toEqual([stem, ending]);
+  });
+  it('night: the calm Night colours', () => {
+    mockTheme = 'night-dark';
+    render(<VerbChipsTable tables={tables} contentLang="en" learnedLang="es" />);
+    expect(legendColors()).toEqual(['#F2C99A', '#C4B5F4']);
+  });
+});
+
 describe('LessonBody with verbChips tables', () => {
   it('draws ONE card for the two tables, then the tap blocks, the footer once', () => {
     const { Text } = require('react-native');

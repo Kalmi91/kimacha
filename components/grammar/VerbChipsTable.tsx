@@ -80,7 +80,8 @@ export default function VerbChipsTable({ tables, contentLang, learnedLang, foote
             const parts = colorForm(form, verb, learnedLang, { mark: table.marks?.[ri]?.[ci] || undefined });
             return (
               <View key={ri} testID={`verbchips-row-${ri}`} style={[styles.row, { borderTopColor: colors.tabIconDefault + '55' }]}>
-                <Text style={[styles.person, { color: colors.tabIconDefault }]}>{row[0]}</Text>
+                {/* a zero-width space after each slash lets "ellos/ellas/ustedes" wrap instead of pushing the form column sideways */}
+                <Text style={[styles.person, { color: colors.tabIconDefault }]}>{row[0].replace(/\//g, '/\u200B')}</Text>
                 <Text style={styles.form} accessibilityLabel={form}>
                   {parts.map((p, i) => (
                     <Text
