@@ -38,6 +38,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findNotificationPromoDecline } from './chrome-promo.mjs';
 import { promisify } from 'node:util';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -422,6 +423,21 @@ async function skipChromeFirstRun(device) {
   await device.shell(`am force-stop ${CHROME}; am set-debug-app --persistent ${CHROME}; echo '_ --disable-fre --no-default-browser-check --no-first-run' > ${CHROME_FLAGS_FILE}`);
 }
 
+// After the first run Chrome shows a modal notification promo that covers the page; tap "No thanks" if it is there.
+async function dismissNotificationPromo(device) {
+  for (let i = 0; i < 4; i++) {
+    await device.shell('uiautomator dump /sdcard/kimacha-ui.xml >/dev/null 2>&1').catch(() => {});
+    const xml = await device.shell('cat /sdcard/kimacha-ui.xml').catch(() => '');
+    const point = findNotificationPromoDecline(xml);
+    if (point) {
+      await device.shell(`input tap ${point.x} ${point.y}`);
+      await sleep(1000);
+      return;
+    }
+    await sleep(1500);
+  }
+}
+
 function connectCdp(url) {
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(url);
@@ -474,6 +490,7 @@ async function openTab(device, devtoolsPort, base) {
     const top = await device.shell('dumpsys activity activities | grep -m1 topResumedActivity').catch(() => '?');
     throw new CannotRun(`Chrome did not open the page. Top activity: ${top.slice(0, 120)}`);
   }
+  await dismissNotificationPromo(device);
   addCleanup('close the Chrome tab', async () => {
     await fetch(`http://127.0.0.1:${devtoolsPort}/json/close/${tab.id}`, { signal: AbortSignal.timeout(5000) });
   });

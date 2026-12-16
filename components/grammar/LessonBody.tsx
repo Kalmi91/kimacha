@@ -40,6 +40,8 @@ interface Props {
   learnedLang: string;
   // drawn directly under the `verbChips` card (the lesson screen puts its table-practice button there)
   afterChips?: ReactNode;
+  /** draws a tableDrill block's button (the lesson screen owns navigation); without it the block draws nothing. */
+  renderTableDrill?: (tables: string[], index: number) => ReactNode;
 }
 
 // A hand-marked text ("S[i]guió el camino."): the unchanged letters in `plainColor`, the changed letters
@@ -245,7 +247,7 @@ function TableTabs({ tables, contentLang, learnedLang, colors, titleColor }: {
   );
 }
 
-export default function LessonBody({ blocks, contentLang, learnedLang, afterChips }: Props) {
+export default function LessonBody({ blocks, contentLang, learnedLang, afterChips, renderTableDrill }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const isDark = isDarkTheme(theme);
@@ -375,6 +377,10 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
               ))}
             </View>
           );
+        }
+
+        if (block.kind === 'tableDrill') {
+          return renderTableDrill ? <View key={i}>{renderTableDrill(block.tables, i)}</View> : null;
         }
 
         return null;

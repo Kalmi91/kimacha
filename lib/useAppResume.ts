@@ -10,7 +10,7 @@ import { loadResumePath, resumablePath, resumeSteps, saveResumePath } from '@/li
 // home screen would overwrite the saved place. `onboardingDone` is null while the startup check is running.
 export function useAppResume(onboardingDone: boolean | null): void {
   const pathname = usePathname();
-  const level = useGlobalSearchParams<{ level?: string }>().level;
+  const { level, tables } = useGlobalSearchParams<{ level?: string; tables?: string }>();
   const [settled, setSettled] = useState(false);
   const pathRef = useRef(pathname);
   const skipPath = useRef<string | null>(null);
@@ -44,7 +44,7 @@ export function useAppResume(onboardingDone: boolean | null): void {
       if (pathname === skipPath.current) return;
       skipPath.current = null;
     }
-    const path = resumablePath(pathname, typeof level === 'string' ? level : undefined);
+    const path = resumablePath(pathname, typeof level === 'string' ? level : undefined, typeof tables === 'string' ? tables : undefined);
     if (path) void saveResumePath(getDb(), path);
-  }, [pathname, level, settled]);
+  }, [pathname, level, tables, settled]);
 }

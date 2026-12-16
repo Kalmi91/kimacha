@@ -95,6 +95,7 @@ const de: typeof en = {
     accentHint: 'Auch ohne Akzente richtig, fehlende Akzente werden angezeigt',
     lessonPercent: (n: number) => `Bisher: ${n}% richtig`,
     practiceTable: (n: number) => `Tabelle üben · ${n} Felder`,
+    practiceTableGroup: (n: number) => `Diese Tabellen üben · ${n} Felder`,
     practiceWords: (n: number) => `Wörter üben · ${n} Karten`,
     yourAnswer: 'Deine Antwort',
     runProgress: (done: number, total: number, pct: number) => `${done}/${total} · ${pct}%`,

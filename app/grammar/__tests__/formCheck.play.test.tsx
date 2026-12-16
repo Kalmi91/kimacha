@@ -67,7 +67,7 @@ describe('form check playthrough', () => {
     let view = render(<FormCheckScreen />);
     await flush();
     expect(screen.getByText(prompt(0))).toBeTruthy();
-    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('1/115');
+    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('1/135');
     expectFeedback();
     await answer(cells[0].answer);
     await check('');
@@ -89,16 +89,16 @@ describe('form check playthrough', () => {
   });
 
   it('lists only missed forms, then repeats a miss after three others and resumes the practice queue', async () => {
-    await seed({ ...freshFormCheckState(cells), index: 112, wrong: cells.slice(0, 3).map((cell) => ({ id: cell.id, typed: 'earlier miss' })) });
+    await seed({ ...freshFormCheckState(cells), index: 132, wrong: cells.slice(0, 3).map((cell) => ({ id: cell.id, typed: 'earlier miss' })) });
     let view = render(<FormCheckScreen />);
     await flush();
-    await answer(cells[112].answer);
+    await answer(cells[132].answer);
     await answer('wrong');
-    await answer(cells[114].answer);
-    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('111/115');
+    await answer(cells[134].answer);
+    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('131/135');
     expectFeedback(':end');
     expect(screen.getAllByTestId('formcheck-missing')).toHaveLength(4);
-    for (const i of [0, 1, 2, 113]) expect(screen.getByText(`${prompt(i)} → ${cells[i].answer}`)).toBeTruthy();
+    for (const i of [0, 1, 2, 133]) expect(screen.getByText(`${prompt(i)} → ${cells[i].answer}`)).toBeTruthy();
     view.unmount();
     view = render(<FormCheckScreen />);
     await flush();
@@ -108,7 +108,7 @@ describe('form check playthrough', () => {
     expectFeedback(':practice');
     expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('0/4');
     await answer('wrong again');
-    for (const i of [1, 2, 113]) {
+    for (const i of [1, 2, 133]) {
       expect(screen.getByText(prompt(i))).toBeTruthy();
       await answer(cells[i].answer);
     }
@@ -146,19 +146,19 @@ describe('form check playthrough', () => {
   });
 
   it('hides practice when every form is known and can start a fresh check', async () => {
-    await seed({ ...freshFormCheckState(cells), index: 114 });
+    await seed({ ...freshFormCheckState(cells), index: 134 });
     const view = render(<FormCheckScreen />);
     await flush();
-    await answer(cells[114].answer);
+    await answer(cells[134].answer);
     expect(screen.getByText(t().grammar.formCheck.allKnown)).toBeTruthy();
     expect(screen.queryByTestId('formcheck-practice')).toBeNull();
-    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('115/115');
+    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('135/135');
     fireEvent.press(screen.getByTestId('formcheck-start-again'));
     await flush();
     expect(screen.getByText(prompt(0))).toBeTruthy();
     expect(await saved()).toEqual(freshFormCheckState(cells));
     view.unmount();
-    await seed({ ...freshFormCheckState(cells), phase: 'checkEnd', index: 115 });
+    await seed({ ...freshFormCheckState(cells), phase: 'checkEnd', index: 135 });
     render(<FormCheckScreen />);
     await flush();
     expect(screen.getByText(prompt(0))).toBeTruthy();
@@ -177,7 +177,7 @@ describe('form check playthrough', () => {
     view.unmount();
     render(<FormCheckScreen />);
     await flush();
-    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('1/115');
+    expect(screen.getByTestId('formcheck-progress')).toHaveTextContent('1/135');
     expect(screen.queryByTestId('formcheck-result')).toBeNull();
   });
 
@@ -193,7 +193,7 @@ describe('form check playthrough', () => {
 
   it('uses the Hungarian learner labels', async () => {
     setLanguage('hu');
-    await seed({ ...freshFormCheckState(cells), phase: 'checkEnd', index: 115, wrong: [{ id: cells[0].id, typed: 'x' }] });
+    await seed({ ...freshFormCheckState(cells), phase: 'checkEnd', index: 135, wrong: [{ id: cells[0].id, typed: 'x' }] });
     render(<FormCheckScreen />);
     await flush();
     expect(screen.getByText('Igealak-felmérés')).toBeTruthy();
@@ -210,7 +210,7 @@ describe('done-screen form check card', () => {
     mockTheme = theme;
     showDone(topicId);
     await flush();
-    expect(screen.getByText('115 forms, typed')).toBeTruthy();
+    expect(screen.getByText('135 forms, typed')).toBeTruthy();
     expect(screen.getByTestId('grammar-practice-again')).toBeTruthy();
     expect(screen.getByTestId('grammar-back-to-lesson')).toBeTruthy();
     expect(screen.getByTestId('grammar-back-course')).toBeTruthy();
@@ -236,9 +236,9 @@ describe('done-screen form check card', () => {
     await seed({ ...freshFormCheckState(cells), index: 10 });
     let view = showDone(topicId);
     await flush();
-    expect(screen.getByText('Continue: 105 forms left')).toBeTruthy();
+    expect(screen.getByText('Continue: 125 forms left')).toBeTruthy();
     view.unmount();
-    await seed({ ...freshFormCheckState(cells), phase: 'checkEnd', index: 115, wrong: cells.slice(0, 2).map((cell) => ({ id: cell.id, typed: 'x' })) });
+    await seed({ ...freshFormCheckState(cells), phase: 'checkEnd', index: 135, wrong: cells.slice(0, 2).map((cell) => ({ id: cell.id, typed: 'x' })) });
     view = showDone(topicId);
     await flush();
     expect(screen.getByText(t().grammar.formCheck.practice(2))).toBeTruthy();

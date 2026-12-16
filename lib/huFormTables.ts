@@ -11,7 +11,7 @@
 export const STEM_CHANGING_NOUNS = `
 ló>lov tó>tav kő>köv fű>füv hó>hav szó>szav+ nyár>nyar~ tél>tel~ víz>viz~ kéz>kez~ tűz>tüz~
 út>ut~j kút>kut~j híd>hid~j ég>eg~ nyúl>nyul név>nev~ tér>ter~ erő>erej+ idő>idej+ fiú>fi+
-lélek>lelk ajak>ajk bokor>bokr tükör>tükr torony>torny ökör>ökr teher>terh szerelem>szerelm sarok>sark farok>fark torok>tork
+lélek>lelk ajak>ajk bokor>bokr dolog>dolg kérelem>kérelm sátor>sátr eper>epr cukor>cukr titok>titk tükör>tükr torony>torny ökör>ökr teher>terh szerelem>szerelm sarok>sark farok>fark torok>tork
 étterem>étterm terem>term derék>derek egér>eger~ pohár>pohar~ tenyér>tenyer gyökér>gyöker
 kenyér>kenyer levél>level tehén>tehen madár>madar~
 szülő>szül+ szülők>szül+ nagyszülő>nagyszül+ nagyszülők>nagyszül+ anya>anyj+ apa>apj+ nagyapa>nagyapj+
@@ -34,8 +34,9 @@ export const RAW_NOUN_FORMS: Record<string, string> = {
   // The irregular comparatives (nagyobb, magasabb are regular and need no row).
   kicsi: 'kisebb kisebbet kisebbek kisebben legkisebb',
   jó: 'jobb jobbat jobbak jobban legjobb',
-  szép: 'szebb szebbet szebbek szebben legszebb',
+  szép: 'szebb szebbé szebbet szebbek szebben legszebb',
   hosszú: 'hosszabb hosszabbat hosszabbak hosszabban leghosszabb',
+  lassú: 'lassabb lassabbat lassabbak lassabban leglassabb',
   nehéz: 'nehezebb nehezebbet nehezebbek nehezebben legnehezebb',
 };
 // Irregular verbs, every form listed (the regular endings do not fit them). A family is switched on by any of
@@ -44,25 +45,25 @@ export const IRREGULAR_VERB_FAMILIES: Record<string, string> = {
   lenni: `
     vagyok vagy van vagyunk vagytok vannak voltam voltál volt voltunk voltatok voltak
     leszek leszel lesz leszünk lesztek lesznek lettem lettél lett lettünk lettetek lettek
-    lennék lennél lenne lennénk lennétek lennének lenni lennem lenned lennie lennünk lennetek lenniük légy legyen legyünk legyetek legyenek való lévő volna`,
+    lennék lennél lenne lennénk lennétek lennének lenni lennem lenned lennie lennünk lennetek lenniük légy legyen legyünk legyetek legyenek legyek legyél való lévő volna`,
   menni: `
     megyek mész megy megyünk mentek mennek mentem mentél ment mentünk mentetek
-    mennék mennél menne mennénk mennétek mennének menni menj menjen menjünk menjetek menjenek`,
+    mennék mennél menne mennénk mennétek mennének menni mennem menned mennie mennünk mennetek menniük menj menjél menjen menjünk menjetek menjenek`,
   jönni: `
     jövök jössz jön jövünk jöttök jönnek jöttem jöttél jött jöttünk jöttetek jöttek
-    jönnék jönnél jönne jönnénk jönnétek jönnének jönni gyere gyertek jöjj jöjjön jöjjünk jöjjetek jöjjenek jövő`,
+    jönnék jönnél jönne jönnénk jönnétek jönnének jönni gyere gyertek jöjj jöjjek jöjjél jöjjön jöjjünk jöjjetek jöjjenek jövő`,
   enni: `
     eszem eszel eszik eszünk esztek esznek eszed eszi esszük eszitek ettem ettél evett ettünk ettetek ettek
     etted ette ettük ettétek ették ennék ennél enne ennénk ennétek ennének enném ennéd enné enni
-    egyél egyen együnk egyetek egyenek edd egye együk egyétek egyék`,
+    egyek egyél egyen együnk egyetek egyenek edd egye együk egyétek egyék`,
   inni: `
     iszom iszol iszik iszunk isztok isznak iszod issza isszuk isszátok isszák ittam ittál ivott ittunk ittatok ittak
     ittad itta ittuk ittátok itták innék innál inna innánk innátok innának innám innád inná inni
-    igyál igyon igyunk igyatok igyanak idd igya igyuk igyátok igyák`,
+    igyak igyál igyon igyunk igyatok igyanak idd igya igyuk igyátok igyák`,
   venni: `
     veszek veszel vesz veszünk vesztek vesznek veszem veszed veszi vesszük veszitek veszik
     vettem vettél vett vettünk vettetek vettek vetted vette vettük vettétek vették
-    vennék vennél venne vennénk vennétek vennének venném vennéd venné venni
+    vennék vennél venne vennénk vennétek vennének venném vennéd venné venni vennem venned vennie vennünk vennetek venniük
     vegyél vegyen vegyünk vegyetek vegyenek vedd vegye vegyük vegyétek vegyék`,
   tenni: `
     teszek teszel tesz teszünk tesztek tesznek teszem teszed teszi tesszük teszitek teszik

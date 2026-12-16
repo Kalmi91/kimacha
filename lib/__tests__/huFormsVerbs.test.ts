@@ -86,7 +86,8 @@ describe('huForms, verbs: the -ott- past', () => {
     lacks([verb('dolgozom')], 'dolgozottam', 'dolgozottunk', 'dolgozottak');
     lacks([verb('tanulok')], 'tanulottam', 'tanulottál', 'tanulottak');
     lacks([verb('főzök')], 'főzöttem', 'főzöttek', 'főzötte');
-    lacks([verb('kérek')], 'kérettem', 'kérettek');
+    // (kérettem is the causative kéret + tem now, a form of another verb: see huFormsDerived)
+    lacks([verb('kérek')], 'kérottem', 'kérottek');
   });
 
   it('the -hat/-het of can / may doubles its t (kaphattam), it has no -ott- paradigm', () => {

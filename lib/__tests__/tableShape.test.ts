@@ -2,6 +2,7 @@ import presenteRegular from '@/data/games/grammar/es/presente-regular.json';
 import hayEstar from '@/data/games/grammar/es/hay-estar.json';
 import serEstar from '@/data/games/grammar/es/ser-estar.json';
 import verbosReflexivos from '@/data/games/grammar/es/verbos-reflexivos.json';
+import indefinidoIrregular from '@/data/games/grammar/es/indefinido-irregular.json';
 import interrogativos from '@/data/games/grammar/es/interrogativos.json';
 import sustantivoNumero from '@/data/games/grammar/es/sustantivo-numero.json';
 import type { LessonV2 } from '../grammar/lessonTypes';
@@ -88,6 +89,11 @@ describe('isConjugationTable', () => {
 
   it('is true for reflexivos-presente (Persona | levantarse | ducharse | acostarse)', () => {
     const block = tableBlock(verbosReflexivos, 'reflexivos-presente');
+    expect(isConjugationTable(block.header, block.rows)).toBe(true);
+  });
+
+  it('is true for a table with the accented -ír infinitive oír (leer | creer | oír | caer)', () => {
+    const block = tableBlock(indefinidoIrregular, 'ind-cr-i-y');
     expect(isConjugationTable(block.header, block.rows)).toBe(true);
   });
 

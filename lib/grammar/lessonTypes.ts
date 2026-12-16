@@ -176,7 +176,10 @@ export type LessonBlock =
       pairs: { a: string; b: string; aText?: Lang4; bText?: Lang4; note: Lang4; examples: ExamplePair[] }[];
       confusables?: string;
     }
-  | { kind: 'tip'; text: Lang4 };
+  | { kind: 'tip'; text: Lang4 }
+  // a "practice these tables" button (app/grammar/[topic].tsx): the table deck with only the cells of the named tables
+  // (their `id`s), progress kept apart from the full-lesson deck. Put right after the last of its tables.
+  | { kind: 'tableDrill'; tables: string[] };
 
 // Matching, English <-> Spanish.
 export interface MatchItem {

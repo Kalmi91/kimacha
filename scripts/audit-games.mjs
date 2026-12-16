@@ -684,6 +684,16 @@ function auditLessonBody(topic, path, learned) {
           auditExamplePairs(pair?.examples, `${blockPath} pair[${pi}]`, 2);
         });
         break;
+      case 'tableDrill':
+        // a group practice button: it names tables that stand before it in this lesson
+        if (!Array.isArray(block.tables) || block.tables.length === 0) {
+          p1.push({ path: blockPath, issue: 'tableDrill block names no tables' });
+        } else {
+          for (const id of block.tables) {
+            if (!seenTableIds.has(id)) p1.push({ path: blockPath, issue: `tableDrill table "${id}" is not a table before it` });
+          }
+        }
+        break;
       default:
         p1.push({ path: blockPath, issue: `unknown body block kind "${block?.kind}"` });
     }

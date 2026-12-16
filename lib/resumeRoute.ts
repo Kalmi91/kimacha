@@ -16,19 +16,26 @@ const RESUME_ITEM_ID = 'route';
 const WEB_KEY = 'kimacha-resume';
 
 const TAB_PATHS = new Set(['/course', '/stats', '/settings']);
-const DECK_RE = /^\/grammar\/deck\/([^/]+)$/;
+// A table group's practice is the deck with its tables (`?tables=a,b`, app/grammar/[topic].tsx); without them it is the whole lesson deck.
+const DECK_RE = /^\/grammar\/deck\/([^/?]+)(?:\?tables=(.*))?$/;
+const TABLES_RE = /^[^,?&#/\s]+(,[^,?&#/\s]+)*$/;
 const LESSON_RE = /^\/grammar\/([^/]+)$/;
 const SMALL_TEST_RE = /^\/grammar\/small-test\?level=([a-z0-9]+)$/;
 
 /** The place to save, from the expo-router pathname: the Learn tab ('/'), the three other tabs, the grammar lesson and its
  *  table exercise. Every other screen is not resumable: null (the previously saved place stays). */
-export function resumablePath(pathname: string, level?: string): string | null {
+export function resumablePath(pathname: string, level?: string, tables?: string): string | null {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (p === '/' || p === '') return '/';
   // The grammar Small test: only with its level (the route is `?level=a1`..`c1`), else the learner would land on another level.
   const small = p === '/grammar/small-test' ? (level ?? '').toLowerCase() : SMALL_TEST_RE.exec(p)?.[1];
   if (small !== undefined) return hasSmallTest(small.toUpperCase()) ? `/grammar/small-test?level=${small}` : null;
-  if (TAB_PATHS.has(p) || DECK_RE.test(p)) return p;
+  if (TAB_PATHS.has(p)) return p;
+  const deck = DECK_RE.exec(p);
+  if (deck) {
+    const group = tables ?? deck[2] ?? '';
+    return `/grammar/deck/${deck[1]}${TABLES_RE.test(group) ? `?tables=${group}` : ''}`;
+  }
   const lesson = LESSON_RE.exec(p);
   return lesson && lesson[1] !== 'deck' ? p : null;
 }

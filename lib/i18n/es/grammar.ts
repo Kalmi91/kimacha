@@ -95,6 +95,7 @@ const es: typeof en = {
     accentHint: 'Se acepta sin acentos, los acentos que faltan se muestran',
     lessonPercent: (n: number) => `Hasta ahora: ${n}% correcto`,
     practiceTable: (n: number) => `Practicar la tabla · ${n} celdas`,
+    practiceTableGroup: (n: number) => `Practicar estas tablas · ${n} celdas`,
     practiceWords: (n: number) => `Practicar las palabras · ${n} tarjetas`,
     // the learner's own answer above the correct one for a wrong conjugation (AnswerCompare).
     yourAnswer: 'Tu respuesta',

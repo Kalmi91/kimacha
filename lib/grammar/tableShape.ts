@@ -43,10 +43,10 @@ function isPersonLabel(label: string): boolean {
   return normalizePerson(label) in PERSON_GLOSS;
 }
 
-// One word, an infinitive ending in -ar/-er/-ir, with an optional reflexive "se" suffix
+// One word, an infinitive ending in -ar/-er/-ir (or the accented -ír: oír, reír, freír), with an optional reflexive "se" suffix
 // (levantarse). The stem part is `*`, because "ir" (to go) is an infinitive on its own
 // (stem of length 0). A space or "+" in the cell (e.g. "ir a + infinitivo") rules it out.
-const INFINITIVE_RE = /^[a-zàáâäèéêëìíîïòóôöùúûüñç]*(ar|er|ir)(se)?$/i;
+const INFINITIVE_RE = /^[a-zàáâäèéêëìíîïòóôöùúûüñç]*(ar|er|ir|ír)(se)?$/i;
 
 // exported, the table card uses it to know that the label is an infinitive
 // (that stays hidden, shown via the hint button), not a column header (that is visible).
@@ -65,16 +65,10 @@ export function isConjugationTable(header: Lang4[], rows: string[][]): boolean {
   return rows.every((row) => isPersonLabel(row[0]));
 }
 
-// The accented -ír infinitives (oír, reír, freír) that INFINITIVE_RE does not match.
-const ACCENTED_IR_RE = /^[a-zàáâäèéêëìíîïòóôöùúûüñç]*ír(se)?$/i;
-
-// True for a table of persons x verbs, the accented -ír infinitives counted too: the lesson body puts its
-// "each colour is one verb" caption under it (row 831: the leer/creer/oír/caer table had none). It is kept apart
-// from isConjugationTable, because widening that one would also change the form drill and the table deck.
+// Kept for the lesson body's caption call site: now identical to isConjugationTable (the accented -ír
+// infinitives are matched by INFINITIVE_RE itself, so the leer/creer/oír/caer table is a conjugation table everywhere).
 export function isVerbTable(header: Lang4[], rows: string[][]): boolean {
-  if (header.length < 2 || rows.length === 0) return false;
-  const verb = (h: Lang4) => isInfinitive(h.es) || ACCENTED_IR_RE.test(h.es.trim());
-  return header.slice(1).every(verb) && rows.every((row) => isPersonLabel(row[0]));
+  return isConjugationTable(header, rows);
 }
 
 // person table = the label of every row is a personal pronoun

@@ -1,1 +1,508 @@
-{}
+{
+  "a": {
+    "level": "A1",
+    "en": "the (definite article)",
+    "es": "el, la, los, las (artículo definido)",
+    "de": "der, die, das (bestimmter Artikel)"
+  },
+  "amely": {
+    "level": "B1",
+    "en": "which, that",
+    "es": "que, el cual",
+    "de": "der, welcher"
+  },
+  "amelyik": {
+    "level": "B1",
+    "en": "which (one of several)",
+    "es": "el cual, cuál (entre varios)",
+    "de": "welcher (von mehreren)"
+  },
+  "az": {
+    "level": "A1",
+    "en": "the (before a vowel); that",
+    "es": "el, la (ante vocal); eso",
+    "de": "der, die, das (vor Vokal); das"
+  },
+  "azt": {
+    "level": "A1",
+    "en": "that (object)",
+    "es": "eso (objeto directo)",
+    "de": "das (Akkusativ)"
+  },
+  "bennem": {
+    "level": "A2",
+    "en": "in me",
+    "es": "en mí",
+    "de": "in mir"
+  },
+  "benyújtás": {
+    "level": "B2",
+    "en": "submission",
+    "es": "presentación, entrega",
+    "de": "Einreichung"
+  },
+  "bodza": {
+    "level": "B1",
+    "en": "elder (shrub, flower)",
+    "es": "saúco",
+    "de": "Holunder"
+  },
+  "bármi": {
+    "level": "B1",
+    "en": "anything",
+    "es": "cualquier cosa",
+    "de": "irgendetwas, alles"
+  },
+  "bátya": {
+    "level": "A2",
+    "en": "older brother",
+    "es": "hermano mayor",
+    "de": "älterer Bruder"
+  },
+  "csinál": {
+    "level": "A1",
+    "en": "to do, to make",
+    "es": "hacer",
+    "de": "machen, tun"
+  },
+  "dohányzik": {
+    "level": "A2",
+    "en": "to smoke",
+    "es": "fumar",
+    "de": "rauchen"
+  },
+  "dzsem": {
+    "level": "A2",
+    "en": "jam",
+    "es": "mermelada",
+    "de": "Marmelade"
+  },
+  "ebédel": {
+    "level": "A1",
+    "en": "to have lunch",
+    "es": "almorzar",
+    "de": "zu Mittag essen"
+  },
+  "egymás": {
+    "level": "A2",
+    "en": "each other",
+    "es": "el uno al otro",
+    "de": "einander"
+  },
+  "el": {
+    "level": "A1",
+    "en": "away, off (verb prefix)",
+    "es": "prefijo verbal: fuera, lejos",
+    "de": "weg, fort (Verbpräfix)"
+  },
+  "elseje": {
+    "level": "A2",
+    "en": "the first (of the month)",
+    "es": "el uno (del mes)",
+    "de": "der Erste (des Monats)"
+  },
+  "email": {
+    "level": "A2",
+    "en": "email",
+    "es": "correo electrónico",
+    "de": "E-Mail"
+  },
+  "esti": {
+    "level": "A2",
+    "en": "evening (adjective)",
+    "es": "de la noche, vespertino",
+    "de": "Abend-, abendlich"
+  },
+  "evőeszköz": {
+    "level": "B1",
+    "en": "cutlery",
+    "es": "cubiertos",
+    "de": "Besteck"
+  },
+  "film": {
+    "level": "A1",
+    "en": "film, movie",
+    "es": "película",
+    "de": "Film"
+  },
+  "halk": {
+    "level": "B1",
+    "en": "quiet, soft",
+    "es": "bajo, suave",
+    "de": "leise"
+  },
+  "hiszek": {
+    "level": "A2",
+    "en": "to believe",
+    "es": "creer",
+    "de": "glauben"
+  },
+  "hivatal": {
+    "level": "B1",
+    "en": "office (authority)",
+    "es": "oficina (administración)",
+    "de": "Amt, Behörde"
+  },
+  "hiányozik": {
+    "level": "A2",
+    "en": "to miss, to be missing",
+    "es": "echar de menos, faltar",
+    "de": "fehlen, vermissen"
+  },
+  "hogy": {
+    "level": "A1",
+    "en": "that (conjunction); how",
+    "es": "que (conjunción); cómo",
+    "de": "dass (Konjunktion); wie"
+  },
+  "hol": {
+    "level": "A1",
+    "en": "where",
+    "es": "dónde",
+    "de": "wo"
+  },
+  "huszadika": {
+    "level": "A2",
+    "en": "the twentieth (of the month)",
+    "es": "el veinte (del mes)",
+    "de": "der Zwanzigste (des Monats)"
+  },
+  "hétvégi": {
+    "level": "A2",
+    "en": "weekend (adjective)",
+    "es": "de fin de semana",
+    "de": "Wochenend-"
+  },
+  "igazság": {
+    "level": "B1",
+    "en": "truth",
+    "es": "verdad",
+    "de": "Wahrheit"
+  },
+  "is": {
+    "level": "A1",
+    "en": "also, too",
+    "es": "también",
+    "de": "auch"
+  },
+  "itthon": {
+    "level": "A1",
+    "en": "at home",
+    "es": "en casa",
+    "de": "zu Hause"
+  },
+  "ivóvíz": {
+    "level": "B1",
+    "en": "drinking water",
+    "es": "agua potable",
+    "de": "Trinkwasser"
+  },
+  "jól": {
+    "level": "A1",
+    "en": "well",
+    "es": "bien",
+    "de": "gut"
+  },
+  "kirándul": {
+    "level": "A2",
+    "en": "to go on a trip, to hike",
+    "es": "hacer una excursión",
+    "de": "einen Ausflug machen"
+  },
+  "kisfiú": {
+    "level": "A1",
+    "en": "little boy",
+    "es": "niño pequeño",
+    "de": "kleiner Junge"
+  },
+  "kocsi": {
+    "level": "A1",
+    "en": "car",
+    "es": "coche",
+    "de": "Auto, Wagen"
+  },
+  "kolléga": {
+    "level": "A2",
+    "en": "colleague",
+    "es": "colega",
+    "de": "Kollege"
+  },
+  "korábban": {
+    "level": "A2",
+    "en": "earlier",
+    "es": "antes, más temprano",
+    "de": "früher"
+  },
+  "kérdőszó": {
+    "en": "question word",
+    "es": "palabra interrogativa",
+    "de": "Fragewort"
+  },
+  "kérelem": {
+    "level": "B2",
+    "en": "application, request",
+    "es": "solicitud",
+    "de": "Antrag"
+  },
+  "két": {
+    "level": "A1",
+    "en": "two (before a noun)",
+    "es": "dos (ante un sustantivo)",
+    "de": "zwei (vor einem Substantiv)"
+  },
+  "könyv": {
+    "level": "A1",
+    "en": "book",
+    "es": "libro",
+    "de": "Buch"
+  },
+  "lakcím": {
+    "level": "B1",
+    "en": "home address",
+    "es": "domicilio",
+    "de": "Wohnadresse"
+  },
+  "meg": {
+    "level": "A1",
+    "en": "and, plus (in sums)",
+    "es": "y, más (en sumas)",
+    "de": "und, plus (in Rechnungen)"
+  },
+  "mi": {
+    "level": "A1",
+    "en": "we; what",
+    "es": "nosotros; qué",
+    "de": "wir; was"
+  },
+  "milyen": {
+    "level": "A1",
+    "en": "what kind of, what ... like",
+    "es": "qué tipo de, cómo",
+    "de": "was für ein, wie"
+  },
+  "mit": {
+    "level": "A1",
+    "en": "what (object)",
+    "es": "qué (objeto directo)",
+    "de": "was (Akkusativ)"
+  },
+  "mond": {
+    "level": "A1",
+    "en": "to say, to tell",
+    "es": "decir",
+    "de": "sagen"
+  },
+  "mosakodik": {
+    "level": "A2",
+    "en": "to wash oneself",
+    "es": "lavarse",
+    "de": "sich waschen"
+  },
+  "neked": {
+    "level": "A1",
+    "en": "to you, for you",
+    "es": "a ti, para ti",
+    "de": "dir, für dich"
+  },
+  "nekem": {
+    "level": "A1",
+    "en": "to me, for me",
+    "es": "a mí, para mí",
+    "de": "mir, für mich"
+  },
+  "neki": {
+    "level": "A1",
+    "en": "to him, to her",
+    "es": "a él, a ella",
+    "de": "ihm, ihr"
+  },
+  "nekik": {
+    "level": "A1",
+    "en": "to them, for them",
+    "es": "a ellos, para ellos",
+    "de": "ihnen, für sie"
+  },
+  "nektek": {
+    "level": "A1",
+    "en": "to you (plural), for you",
+    "es": "a vosotros, para vosotros",
+    "de": "euch, für euch"
+  },
+  "nekünk": {
+    "level": "A1",
+    "en": "to us, for us",
+    "es": "a nosotros, para nosotros",
+    "de": "uns, für uns"
+  },
+  "rendőr": {
+    "level": "A2",
+    "en": "police officer",
+    "es": "policía",
+    "de": "Polizist"
+  },
+  "régen": {
+    "level": "A2",
+    "en": "long ago",
+    "es": "hace mucho tiempo",
+    "de": "früher, vor langer Zeit"
+  },
+  "rózsaszín": {
+    "level": "A2",
+    "en": "pink",
+    "es": "rosa",
+    "de": "rosa"
+  },
+  "sokáig": {
+    "level": "A2",
+    "en": "for a long time",
+    "es": "durante mucho tiempo",
+    "de": "lange"
+  },
+  "tagadószó": {
+    "en": "negative word",
+    "es": "palabra negativa",
+    "de": "Verneinungswort"
+  },
+  "telefonál": {
+    "level": "A1",
+    "en": "to phone",
+    "es": "llamar por teléfono",
+    "de": "telefonieren"
+  },
+  "tetszik": {
+    "level": "B1",
+    "en": "to be liked, to please",
+    "es": "gustar",
+    "de": "gefallen"
+  },
+  "tisztít": {
+    "level": "A2",
+    "en": "to clean",
+    "es": "limpiar",
+    "de": "reinigen"
+  },
+  "titeket": {
+    "level": "A1",
+    "en": "you (plural, object)",
+    "es": "a vosotros, os",
+    "de": "euch"
+  },
+  "turista": {
+    "level": "A2",
+    "en": "tourist",
+    "es": "turista",
+    "de": "Tourist"
+  },
+  "táncol": {
+    "level": "A1",
+    "en": "to dance",
+    "es": "bailar",
+    "de": "tanzen"
+  },
+  "tárgyeset": {
+    "en": "accusative case",
+    "es": "caso acusativo",
+    "de": "Akkusativ"
+  },
+  "tévé": {
+    "level": "A1",
+    "en": "TV",
+    "es": "televisión",
+    "de": "Fernseher"
+  },
+  "többes": {
+    "en": "plural (short for többes szám)",
+    "es": "plural (abreviatura de többes szám)",
+    "de": "Plural (kurz für többes szám)"
+  },
+  "valami": {
+    "level": "A1",
+    "en": "something",
+    "es": "algo",
+    "de": "etwas"
+  },
+  "vele": {
+    "level": "A1",
+    "en": "with him, with her",
+    "es": "con él, con ella",
+    "de": "mit ihm, mit ihr"
+  },
+  "veled": {
+    "level": "A1",
+    "en": "with you",
+    "es": "contigo",
+    "de": "mit dir"
+  },
+  "velem": {
+    "level": "A1",
+    "en": "with me",
+    "es": "conmigo",
+    "de": "mit mir"
+  },
+  "veletek": {
+    "level": "A1",
+    "en": "with you (plural)",
+    "es": "con vosotros",
+    "de": "mit euch"
+  },
+  "velük": {
+    "level": "A1",
+    "en": "with them",
+    "es": "con ellos",
+    "de": "mit ihnen"
+  },
+  "velünk": {
+    "level": "A1",
+    "en": "with us",
+    "es": "con nosotros",
+    "de": "mit uns"
+  },
+  "watt": {
+    "level": "B1",
+    "en": "watt",
+    "es": "vatio",
+    "de": "Watt"
+  },
+  "április": {
+    "level": "A1",
+    "en": "April",
+    "es": "abril",
+    "de": "April"
+  },
+  "értekezlet": {
+    "level": "B1",
+    "en": "meeting",
+    "es": "reunión",
+    "de": "Besprechung, Sitzung"
+  },
+  "és": {
+    "level": "A1",
+    "en": "and",
+    "es": "y, e",
+    "de": "und"
+  },
+  "öltözködik": {
+    "level": "A2",
+    "en": "to get dressed",
+    "es": "vestirse",
+    "de": "sich anziehen"
+  },
+  "önök": {
+    "level": "A1",
+    "en": "you (formal, plural)",
+    "es": "ustedes",
+    "de": "Sie (Plural)"
+  },
+  "útlevél": {
+    "level": "A2",
+    "en": "passport",
+    "es": "pasaporte",
+    "de": "Reisepass"
+  },
+  "őket": {
+    "level": "A1",
+    "en": "them (object)",
+    "es": "los, las, a ellos",
+    "de": "sie (Akkusativ)"
+  }
+}

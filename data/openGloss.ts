@@ -34,3 +34,23 @@ function mapFor(lang: GlossLang): Map<number, string> {
 export function openCardGloss(order: number, lang: string): string | undefined {
   return lang === 'hu' || lang === 'de' ? mapFor(lang).get(order) : undefined;
 }
+
+let huDeckDe: Map<number, string> | null = null;
+
+/** The German meaning of a card of the Hungarian deck (data/words/hu/gloss-de, key `k` = the card's id); the deck itself carries en and es. */
+export function huCardGloss(id: number, lang: string): string | undefined {
+  if (lang !== 'de') return undefined;
+  if (!huDeckDe) {
+    huDeckDe = new Map();
+    const files: { k: number; de?: string }[][] = [
+      require('@/data/words/hu/gloss-de/a0.json'),
+      require('@/data/words/hu/gloss-de/a1.json'),
+      require('@/data/words/hu/gloss-de/a2.json'),
+      require('@/data/words/hu/gloss-de/b1.json'),
+      require('@/data/words/hu/gloss-de/b2.json'),
+      require('@/data/words/hu/gloss-de/c1.json'),
+    ];
+    for (const file of files) for (const g of file) if (g.de) huDeckDe.set(g.k, g.de);
+  }
+  return huDeckDe.get(id);
+}
