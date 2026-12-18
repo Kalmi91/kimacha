@@ -216,9 +216,9 @@ describe('every item kind turns into an exam card', () => {
     expect(why.some((q) => /^Why «/.test(q.review.question))).toBe(true);
   });
 
-  it('a test also comes from the transform-heavy lesson (indefinido-irregular: 34 transform + choice, form and why each; trial kinds are left out)', () => {
+  it('a test also comes from the transform-heavy lesson (indefinido-irregular: 34 transform + choice and form, no why since FB847; trial kinds are left out)', () => {
     const qs = all('indefinido-irregular');
-    expect(qs.length).toBe(77);
+    expect(qs.length).toBe(71);
     expect(buildLessonTest(lessonFor('es', 'indefinido-irregular')!, opts()).length).toBe(LESSON_TEST_SIZE);
   });
 });

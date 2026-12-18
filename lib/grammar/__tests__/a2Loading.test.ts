@@ -9,6 +9,9 @@ import { getGrammarTopicIds } from '@/lib/games/content';
 import { A2_TOPICS } from '../a2Practice';
 import { PRACTICE_TOPIC, practiceFor } from '../lessonPractice';
 
+// exercises taken out of a lesson on learner feedback (FB839, FB847), see fb1217Grammar.test.ts
+const TAKEN_OUT: Record<string, string[]> = { 'futuro-simple': ['match'], 'indefinido-regular': ['why'], 'indefinido-irregular': ['why'] };
+
 describe('practiceFor for the A2 lessons', () => {
   it('reads no file before its lesson is opened', () => {
     expect(loaded).toBe(0);
@@ -35,7 +38,8 @@ describe('practiceFor for the A2 lessons', () => {
   it('has the 6 exercises of the draft, no choice and no opencloze, and every lesson has its old kinds', () => {
     for (const id of A2_TOPICS) {
       const p = practiceFor('es', id)!;
-      expect(p.exercises.map((e) => e.id)).toEqual(['pick', 'match', 'why', 'order', 'trans', 'transform']);
+      const taken = TAKEN_OUT[id] ?? [];
+      expect(p.exercises.map((e) => e.id)).toEqual(['pick', 'match', 'why', 'order', 'trans', 'transform'].filter((e) => !taken.includes(e)));
       expect(p.a2!.cats.length).toBeGreaterThan(0);
       expect(p.legacyKinds!.length).toBeGreaterThan(0);
     }

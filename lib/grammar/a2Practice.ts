@@ -177,7 +177,9 @@ export function resolveA2(topicId: string): LessonPractice | null {
   if (!load) return null;
   const raw = load() as RawA2File;
   if (raw.format !== 2 || raw.topic !== topicId) throw new Error(`practice: ${topicId} is not a format 2 lesson file`);
-  const { exercises, ...a2 } = raw;
+  const { exercises, ...rawA2 } = raw;
+  // FB852: the Mexican norm has no vosotros, so a table round never asks for it; the displayed table keeps its row
+  const a2 = { ...rawA2, tables: rawA2.tables.map((tb) => ({ ...tb, cells: tb.cells.filter((c) => !/^vosotr/i.test(c.person.en)) })) };
   const lesson = lessonFor('es', topicId);
   const kinds = lesson ? [...new Set([...requiredKinds(lesson), ...scoredKinds(lesson)])] : [];
   const none: PText = { en: '' };

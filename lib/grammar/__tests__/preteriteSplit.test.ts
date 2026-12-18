@@ -74,12 +74,13 @@ describe('the preterite lessons are split by regularity', () => {
     for (const f of ['llegué', 'busqué', 'empecé', 'expliqué', 'vi']) expect(w.has(f)).toBe(true);
   });
 
-  it('indefinido-irregular has 110-130 items and every kind has at least 5', () => {
-    expect(irregular.items.length).toBeGreaterThanOrEqual(110);
+  it('indefinido-irregular has 100-130 items and every kind has at least 5 (no why tasks since FB847)', () => {
+    expect(irregular.items.length).toBeGreaterThanOrEqual(100);
     expect(irregular.items.length).toBeLessThanOrEqual(130);
     const count: Record<string, number> = {};
     for (const i of irregular.items) { const k = (i as { kind?: string }).kind ?? 'gap'; count[k] = (count[k] ?? 0) + 1; }
-    for (const k of ['gap', 'form', 'transform', 'why', 'opencloze', 'fix', 'bank', 'order']) expect(count[k]).toBeGreaterThanOrEqual(5);
+    for (const k of ['gap', 'form', 'transform', 'opencloze', 'fix', 'bank', 'order']) expect(count[k]).toBeGreaterThanOrEqual(5);
+    expect(count.why).toBeUndefined();
   });
 
   it('every verb of the irregular lesson has at least one drill (stem-change verbs of the old cambios-raiz table included)', () => {

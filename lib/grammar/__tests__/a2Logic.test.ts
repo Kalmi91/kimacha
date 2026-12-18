@@ -31,7 +31,7 @@ import { doneGrammarTopicProgress, lessonFor, scoredKinds } from '../syllabus';
 describe.each(A2_TOPICS)('the data of %s', (topic) => {
   const p = practiceFor('es', topic)!;
   const a2 = p.a2!;
-  const items = (id: ExerciseId) => p.exercises.find((e) => e.id === id)!.items as unknown[];
+  const items = (id: ExerciseId) => (p.exercises.find((e) => e.id === id)?.items ?? []) as unknown[]; // an exercise can be taken out of a lesson (FB839, FB847)
 
   it('has unique ids and parsable markup everywhere', () => {
     const ids = [...roundEntries(p, 'test').keys(), ...a2.tables.flatMap((t) => t.cells.map((c) => c.id))];
