@@ -50,3 +50,11 @@ describe('FB852: no vosotros in the table rounds', () => {
     }
   });
 });
+
+describe('FB837: the preterite or imperfect sentence about meeting your sister is explained', () => {
+  it('ii2-05 says what conocí means and what conocía would mean, in every language', () => {
+    const item = lessonFor('es', 'indefinido-imperfecto')!.items.find((i) => i.id === 'ii2-05') as unknown as { why: { en: string; es: string } };
+    expect(item.why.en).toMatch(/someone for the first time[\s\S]*conocía/);
+    expect(item.why.es).toMatch(/por primera vez[\s\S]*conocía/);
+  });
+});
