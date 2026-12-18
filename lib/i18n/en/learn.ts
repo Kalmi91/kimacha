@@ -575,6 +575,11 @@ export default {
       title: 'Change your level',
       body: 'If it feels too easy or too hard, tap the level label in the top left corner (for example A1 ▾). There you can pick another level or take the placement test.',
     },
+    abc: {
+      title: 'Learn the Hungarian ABC',
+      body: 'Ten words learned. Hungarian is read exactly as it is written, and a short lesson shows how every letter sounds. It takes a few minutes.',
+      button: 'Open the lesson',
+    },
     ok: 'Got it',
     off: 'No more tips',
   },

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/KText';
@@ -15,6 +16,7 @@ export default function LearnTip() {
   const tip = useLearnTip();
   const accentIntroOpen = useHuAccentIntroOpen();
   const { theme } = useTheme();
+  const router = useRouter();
   const s = t();
   if (!tip || accentIntroOpen) return null;
   const colors = Colors[theme];
@@ -26,13 +28,26 @@ export default function LearnTip() {
         <View testID="learn-tip" style={[styles.card, { backgroundColor: colors.card }]}>
           <Text style={[styles.title, { color: colors.text }]}>{text.title}</Text>
           <Text style={[styles.body, { color: colors.text }]}>{body}</Text>
+          {tip === 'abc' ? (
+            <Pressable
+              testID="learn-tip-abc-lesson"
+              accessibilityRole="button"
+              style={[styles.button, { backgroundColor: colors.tint }]}
+              onPress={() => {
+                closeLearnTip();
+                router.push('/grammar/kiejtes-abc' as never);
+              }}
+            >
+              <Text style={[styles.buttonText, { color: colors.onTint }]}>{s.learnTips.abc.button}</Text>
+            </Pressable>
+          ) : null}
           <Pressable
             testID="learn-tip-ok"
             accessibilityRole="button"
-            style={[styles.button, { backgroundColor: colors.tint }]}
+            style={tip === 'abc' ? styles.button : [styles.button, { backgroundColor: colors.tint }]}
             onPress={closeLearnTip}
           >
-            <Text style={[styles.buttonText, { color: colors.onTint }]}>{s.learnTips.ok}</Text>
+            <Text style={[styles.buttonText, { color: tip === 'abc' ? colors.text : colors.onTint }]}>{s.learnTips.ok}</Text>
           </Pressable>
           <Pressable testID="learn-tip-off" accessibilityRole="button" style={styles.button} onPress={turnOffLearnTips}>
             <Text style={[styles.buttonText, { color: colors.text }]}>{s.learnTips.off}</Text>

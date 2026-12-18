@@ -520,6 +520,11 @@ const de: typeof en = {
       title: 'Stufe ändern',
       body: 'Wenn es zu leicht oder zu schwer ist, tippe oben links auf die Stufe (zum Beispiel A1 ▾). Dort kannst du eine andere Stufe wählen oder den Einstufungstest machen.',
     },
+    abc: {
+      title: 'Das ungarische ABC lernen',
+      body: 'Zehn Wörter gelernt. Ungarisch wird genau so gelesen, wie es geschrieben steht, und eine kurze Lektion zeigt, wie jeder Buchstabe klingt. Sie dauert ein paar Minuten.',
+      button: 'Lektion öffnen',
+    },
     ok: 'Verstanden',
     off: 'Keine Tipps mehr',
   },

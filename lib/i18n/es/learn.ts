@@ -528,6 +528,11 @@ const es: typeof en = {
       title: 'Cambiar de nivel',
       body: 'Si te resulta muy fácil o muy difícil, toca la etiqueta del nivel arriba a la izquierda (por ejemplo A1 ▾). Ahí puedes elegir otro nivel o hacer la prueba de nivel.',
     },
+    abc: {
+      title: 'Aprende el ABC húngaro',
+      body: 'Ya aprendiste diez palabras. El húngaro se lee tal como se escribe, y una lección corta muestra cómo suena cada letra. Lleva unos minutos.',
+      button: 'Abrir la lección',
+    },
     ok: 'Entendido',
     off: 'No más consejos',
   },

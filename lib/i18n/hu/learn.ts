@@ -519,6 +519,11 @@ const hu: typeof en = {
       title: 'Szintváltás',
       body: 'Ha túl könnyű vagy túl nehéz, koppints a szint címkéjére a bal felső sarokban (például A1 ▾). Ott választhatsz másik szintet, és ott indul a szintfelmérő is.',
     },
+    abc: {
+      title: 'Tanuld meg a magyar ábécét',
+      body: 'Tíz szót megtanultál. A magyar úgy olvasandó, ahogy le van írva, és egy rövid lecke megmutatja, hogyan hangzik minden betű. Pár percet vesz igénybe.',
+      button: 'Lecke megnyitása',
+    },
     ok: 'Értem',
     off: 'Nem kérek több tippet',
   },
