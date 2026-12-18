@@ -315,37 +315,37 @@ describe('Sentences tab', () => {
 });
 
 describe('the level counter on top (FB503)', () => {
-  it('shows the level the Words tab shows (its words) and the due words of the level, EN and ES', async () => {
+  it('shows the level the Words tab shows (its words) without a due chip (FB846), EN and ES', async () => {
     await learnWords([1, 2, 3, 4, 5, 6], [1, 2]);
     const r = render(<SentencesScreen />);
     await flush();
     expect(r.getByTestId('level-counter')).toBeTruthy();
     expect(r.getByText('A1')).toBeTruthy();
     expect(r.getByText('6 words')).toBeTruthy(); // = the Words tab's "N words" chip: every item of the level
-    expect(r.getByText('due 2')).toBeTruthy();
-    expect(r.getByLabelText('Level A1: 6 words, 2 due')).toBeTruthy();
+    expect(r.queryByText('due 2')).toBeNull();
+    expect(r.getByLabelText('Level A1: 6 words')).toBeTruthy();
     r.unmount();
     setLanguage('es');
     const es = render(<SentencesScreen />);
     await flush();
     expect(es.getByText('6 palabras')).toBeTruthy();
-    expect(es.getByLabelText('Nivel A1: 6 palabras, 2 pendientes')).toBeTruthy();
+    expect(es.getByLabelText('Nivel A1: 6 palabras')).toBeTruthy();
   });
 
   it('is there with an empty round too', async () => {
     const r = render(<SentencesScreen />);
     await flush();
-    expect(r.getByLabelText('Level A1: 6 words, 0 due')).toBeTruthy();
+    expect(r.getByLabelText('Level A1: 6 words')).toBeTruthy();
   });
 
-  it('a build (rung 1) does not move it; the typing (rung 3) credits the due words and drops it', async () => {
+  it('a build (rung 1) and the typing (rung 3) never bring a due chip back (FB846)', async () => {
     await learnWords([1, 2], [1, 2]); // book and table, both due
     const r = render(<SentencesScreen />);
     await flush();
-    expect(r.getByText('due 2')).toBeTruthy();
+    expect(r.queryByText('due 2')).toBeNull();
     await buildCurrent(r);
     await flush();
-    expect(r.getByText('due 2')).toBeTruthy(); // a build credits nothing
+    expect(r.queryByText('due 2')).toBeNull();
     r.unmount();
     await clearSentenceRound(getDb());
     await ladderAt(3, [1, 2]);
@@ -353,18 +353,27 @@ describe('the level counter on top (FB503)', () => {
     await flush();
     await typeCurrent(typing); // the first sentence has both words: both get their half
     await flush(24);
-    expect(typing.getByText('due 0')).toBeTruthy();
-    expect(typing.getByLabelText('Level A1: 6 words, 0 due')).toBeTruthy();
+    expect(typing.queryByText('due 0')).toBeNull();
+    expect(typing.getByLabelText('Level A1: 6 words')).toBeTruthy();
   });
 
-  it('a word typed wrong stays due', async () => {
+  it('a word typed wrong shows no due chip either', async () => {
     await learnWords([1, 2], [1, 2]);
     await ladderAt(3, [1, 2]);
     const r = render(<SentencesScreen />);
     await flush();
     await typeCurrent(r, 'el libro y la silla'); // the book right, the table wrong
     await flush(24);
-    expect(r.getByText('due 1')).toBeTruthy();
+    expect(r.queryByText('due 1')).toBeNull();
+  });
+});
+
+describe('the XP chip (FB846)', () => {
+  it('is hidden for an A1 learner', async () => {
+    await learnWords([1, 2], [1, 2]);
+    const r = render(<SentencesScreen />);
+    await flush();
+    expect(r.queryByText(/^XP /)).toBeNull();
   });
 });
 

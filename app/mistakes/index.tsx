@@ -11,7 +11,7 @@ import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { wordIn } from '@/lib/pcicItemText';
-import { clearMissedWords, loadMissedFor, MISTAKES_MIN_MISSES, type MissedWord } from '@/lib/missedWords';
+import { clearMissedWords, CLEAR_STREAK, loadMissedFor, MISTAKES_MIN_MISSES, type MissedWord } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
@@ -35,6 +35,9 @@ function lessonTitle(lessonId: string): string {
   return title?.[activeSourceFor('es')] ?? title?.en ?? lessonId;
 }
 
+// The live list shows this many rows before the button (about one screenful, FB844).
+const LIVE_FIRST = 8;
+
 export default function MistakesReportScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -48,6 +51,8 @@ export default function MistakesReportScreen() {
   const [cardCount, setCardCount] = useState(0);
   const [level, setLevel] = useState<Level>('A1');
   const [live, setLive] = useState<MissedWord[]>([]);
+  // One screenful of the live list; the button opens the rest (FB844).
+  const [liveOpen, setLiveOpen] = useState(false);
   const [target, setTarget] = useState<Lang>('es');
   const [sourceLang, setSourceLang] = useState<Lang>('en');
   const { refresh } = useLearner();
@@ -155,7 +160,7 @@ export default function MistakesReportScreen() {
         {live.length > 0 && (
           <Card testID="mistakes-live" classicStyle={styles.batchCard}>
             <Text variant="title" style={[styles.sectionTitle, { color: colors.text }]}>{s.mistakes.liveTitle}</Text>
-            {live.map((w) => (
+            {(liveOpen ? live : live.slice(0, LIVE_FIRST)).map((w) => (
               <View key={w.item.id} testID="mistakes-live-row" style={styles.itemRow}>
                 <Text style={{ color: colors.text }}>
                   <Text style={styles.correction}>{wordIn(w.item, sourceLang)}</Text>
@@ -163,8 +168,23 @@ export default function MistakesReportScreen() {
                   <Text style={styles.correction}>{wordIn(w.item, target)}</Text>
                 </Text>
                 <Text style={[styles.note, { color: colors.tabIconDefault }]}>{s.missedWords.missed(String(w.misses))}</Text>
+                <Text
+                  testID="mistakes-live-tally"
+                  accessibilityLabel={s.mistakes.liveStreakA11y(Math.min(w.streak, CLEAR_STREAK), CLEAR_STREAK)}
+                  style={[styles.tally, { color: colors.tint }]}
+                >
+                  {'|'.repeat(Math.min(w.streak, CLEAR_STREAK))}
+                  <Text style={{ color: colors.tabIconDefault }}>{'·'.repeat(CLEAR_STREAK - Math.min(w.streak, CLEAR_STREAK))}</Text>
+                </Text>
               </View>
             ))}
+            {live.length > LIVE_FIRST && (
+              <Pressable testID="mistakes-live-toggle" accessibilityRole="button" onPress={() => setLiveOpen((o) => !o)}>
+                <Text style={[styles.lessonBtnText, { color: colors.tint }]}>
+                  {liveOpen ? s.mistakes.liveShowFewer : s.mistakes.liveShowAll(live.length)}
+                </Text>
+              </Pressable>
+            )}
             <ActionButton
               testID="mistakes-live-practice"
               fill="a"
@@ -292,6 +312,7 @@ const styles = StyleSheet.create({
   strike: { textDecorationLine: 'line-through', opacity: 0.6 },
   correction: { fontWeight: '700' },
   note: { fontSize: 12 },
+  tally: { fontSize: 14, fontWeight: '700', letterSpacing: 2 },
   patternBlock: { gap: 4, marginBottom: 4 },
   patternTitle: { fontSize: 14, fontWeight: '600' },
   patternRule: { fontSize: 13 },

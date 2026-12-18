@@ -18,7 +18,8 @@ import { loadSrsDay } from '@/lib/learn/srsDay';
 // It reads the db itself: it loads on mount, again every time the tab comes back into focus, and again whenever
 // `refreshKey` changes, so a screen bumps it after each credited answer and the due number drops at once.
 // `only` (the Sentences tab, FB631): show that level instead of the learner's, or 'all' = every level summed.
-export default function LevelCounter({ refreshKey = 0, only }: { refreshKey?: number; only?: 'all' | PcicLevel }) {
+// `hideDue` (the Sentences tab, FB846): no "due n" chip.
+export default function LevelCounter({ refreshKey = 0, only, hideDue = false }: { refreshKey?: number; only?: 'all' | PcicLevel; hideDue?: boolean }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t();
@@ -62,13 +63,13 @@ export default function LevelCounter({ refreshKey = 0, only }: { refreshKey?: nu
 
   if (!counts) return null;
   return (
-    <View testID="level-counter" accessible accessibilityLabel={s.levelCounter.a11y(counts.level, counts.total, counts.due)} style={styles.wrap}>
+    <View testID="level-counter" accessible accessibilityLabel={hideDue ? s.levelCounter.a11yNoDue(counts.level, counts.total) : s.levelCounter.a11y(counts.level, counts.total, counts.due)} style={styles.wrap}>
       <BadgeRow
         colors={colors}
         items={[
           { label: counts.level, tone: 'accent' },
           { label: s.pcic.badgeTotal(counts.total) },
-          { label: s.pcic.badgeDue(counts.due), tone: 'blue', tabular: true },
+          ...(hideDue ? [] : [{ label: s.pcic.badgeDue(counts.due), tone: 'blue' as const, tabular: true }]),
         ]}
       />
     </View>

@@ -13,7 +13,7 @@ import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
 import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
-import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
+import { gradePcicAnswer, gradeSentenceAnswer, preferExampleForm, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { LEVEL_TIP_AFTER, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
 import { useLearnTipOpen } from '@/lib/learnTipOpen';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
@@ -745,7 +745,7 @@ export function usePcicSession() {
       // An empty submission also reveals the correct form and
       // reads it aloud, but does not grade automatically; the tap decides, as with
       // any reveal.
-      const g = gradePcicAnswer('', answerText, strictAccents, target);
+      const g = preferExampleForm(gradePcicAnswer('', answerText, strictAccents, target), answerText, exampleIn(currentItem, target));
       const revealed: PcicGrade = { ...g, match: 'wrong', accentOnly: undefined };
       setGrade(revealed);
       if (target === 'hu') noteWrongAnswer(); // the same "what now?" moment as after a wrong typed answer
@@ -758,7 +758,7 @@ export function usePcicSession() {
     // Hungarian sentences also accept the curated other word orders (this path has no dictation mode).
     const g = currentItem.kind === 'sentence'
       ? gradeSentenceAnswer(answer, answerText, strictAccents, target, { altOrders: target === 'hu' })
-      : gradePcicAnswer(answer, answerText, strictAccents, target);
+      : preferExampleForm(gradePcicAnswer(answer, answerText, strictAccents, target), answerText, exampleIn(currentItem, target));
     setTypedAnswer(answer);
     setGrade(g);
     if (g.accentOnly && target === 'hu') noteHuAccentForgiven();

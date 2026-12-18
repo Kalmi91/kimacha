@@ -48,3 +48,8 @@ export async function loadSentenceLevel(db: DB, pair: LanguagePair): Promise<unk
 export async function saveSentenceLevel(db: DB, pair: LanguagePair, level: SentenceLevel): Promise<void> {
   await saveResumeValue(db, keyOf(pair), level);
 }
+
+/** FB846: the Sentences tab shows the XP chip only above A2 (A1 and A2 learners see the level counter alone). */
+export function showsXpChip(level: PcicLevel): boolean {
+  return level !== 'A1' && level !== 'A2';
+}

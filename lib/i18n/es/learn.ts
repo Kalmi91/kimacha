@@ -49,6 +49,9 @@ const es: typeof en = {
     total: (n: number) => (n === 1 ? '1 tarjeta en total' : `${n} tarjetas en total`),
     liveTitle: 'Palabras que sigues fallando',
     liveMore: (n: number) => `+${n} más`,
+    liveShowAll: (n: number) => `Mostrar todas (${n})`,
+    liveShowFewer: 'Mostrar menos',
+    liveStreakA11y: (k: number, m: number) => `${k} de ${m} bien seguidas`,
     clear: 'Vaciar la lista',
     clearTitle: 'Vaciar Mis errores',
     clearConfirm: (n: number) =>
@@ -460,6 +463,7 @@ const es: typeof en = {
   // components/practice/LevelCounter.tsx (pestañas Frases y Práctica): el nivel y sus palabras, los mismos chips que la pestaña Palabras.
   levelCounter: {
     a11y: (level: string, total: number, due: number) => `Nivel ${level}: ${total} palabras, ${due} pendientes`,
+    a11yNoDue: (level: string, total: number) => `Nivel ${level}: ${total} palabras`,
   },
   lessonTest: {
     take: 'Hacer el test de la lección',

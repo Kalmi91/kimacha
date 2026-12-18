@@ -1,5 +1,5 @@
 import { findPcicItem, setPcicTarget } from '@/data/pcic';
-import { pcicAlternatives, gradePcicAnswer, gradeSentenceAnswer, suggestedGrade, withoutLeadingSubjectPronoun, typedSentenceForWord } from '../pcicMatch';
+import { pcicAlternatives, gradePcicAnswer, preferExampleForm, gradeSentenceAnswer, suggestedGrade, withoutLeadingSubjectPronoun, typedSentenceForWord } from '../pcicMatch';
 
 describe('pcicAlternatives', () => {
   it('expands a slash alternative into both single-word forms', () => {
@@ -385,5 +385,25 @@ describe('German card "bitte" (hu)', () => {
     expect(gradePcicAnswer('kérlek', card.hu, false, 'hu').match).toBe('exact');
     expect(gradePcicAnswer('kérem', card.hu, false, 'hu').match).toBe('exact');
     expect(gradePcicAnswer('kérek', card.hu, false, 'hu').match).not.toBe('exact');
+  });
+});
+
+// FB845: the shown form of a wrong answer no longer flips with what was typed.
+describe('preferExampleForm', () => {
+  const answer = 'el interruptor / el apagador';
+  const example = 'No encuentro el interruptor: ¿dónde está el apagador?';
+  it('shows the form the example uses first, whatever was typed', () => {
+    for (const typed of ['la luz', 'apagadora', 'xyz']) {
+      const g = preferExampleForm(gradePcicAnswer(typed, answer, false, 'es'), answer, example);
+      expect(g.best).toBe('el interruptor');
+    }
+  });
+  it('picks the alternative that comes first in the sentence, else the first listed', () => {
+    expect(preferExampleForm(gradePcicAnswer('xyz', answer, false, 'es'), answer, 'Uso el apagador.').best).toBe('el apagador');
+    expect(preferExampleForm(gradePcicAnswer('xyz', answer, false, 'es'), answer, undefined).best).toBe('el interruptor');
+  });
+  it('keeps the nearest form for an exact or near answer', () => {
+    const g = gradePcicAnswer('el apagador', answer, false, 'es');
+    expect(preferExampleForm(g, answer, example)).toBe(g);
   });
 });

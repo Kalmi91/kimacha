@@ -22,12 +22,12 @@ import ScreenFeedback from '@/lib/screenFeedback';
 import { useLearner } from '@/lib/learner';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
-import { wordIn } from '@/lib/pcicItemText';
+import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import { speechLang } from '@/lib/languages';
 import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speakRevealed } from '@/lib/learn/speakRevealed';
-import { gradePcicAnswer, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
+import { gradePcicAnswer, preferExampleForm, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { CLEAR_STREAK, applyAnswer, loadMissedWords, pickMissedRound, recordWordAnswer, type MissedWord } from '@/lib/missedWords';
 
@@ -94,7 +94,7 @@ export default function MissedWordsScreen() {
     try {
       // The picked article and the typed word are graded together, as on the Learn card (lib/learn/usePcicSession.ts).
       const answer = composeAnswer(articlePicker ? pick : '', typed);
-      const grade = gradePcicAnswer(answer, answerText, strict, target);
+      const grade = preferExampleForm(gradePcicAnswer(answer, answerText, strict, target), answerText, exampleIn(current.item, target));
       const knew = suggestedGrade(grade) === 'good';
       const prev = await recordWordAnswer(current.item.id, knew, pair);
       const next = applyAnswer(prev ?? { misses: current.misses, streak: current.streak }, knew);

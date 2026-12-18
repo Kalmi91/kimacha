@@ -37,7 +37,7 @@ import { pickSentences, roundSeed } from '@/lib/sentencePick';
 import { loadRecentSentences, rememberRound } from '@/lib/sentenceRecent';
 import { introduceNewWord, planNewWords } from '@/lib/sentenceNewWord';
 import { LAST_RUNG, PlayedRounds, loadLadder, saveStage, stageAfter, stillOnPlayedRung } from '@/lib/sentenceLadder';
-import { ALL_LEVELS, itemsForSentenceLevel, levelsWithSentences, loadSentenceLevel, resolveSentenceLevel, saveSentenceLevel, type SentenceLevel } from '@/lib/sentenceLevel';
+import { ALL_LEVELS, itemsForSentenceLevel, levelsWithSentences, loadSentenceLevel, resolveSentenceLevel, saveSentenceLevel, showsXpChip, type SentenceLevel } from '@/lib/sentenceLevel';
 import {
   addHinted,
   answerStep,
@@ -152,6 +152,8 @@ export default function SentencesScreen() {
   // The level picker on top (lib/sentenceLevel.ts): the levels that have sentences for the pair, and the chosen one.
   const [levels, setLevels] = useState<PcicLevel[]>([]);
   const [level, setLevel] = useState<SentenceLevel>(ALL_LEVELS);
+  // The learner's own level (FB846): the XP chip shows only above A2.
+  const [ownLevel, setOwnLevel] = useState<PcicLevel>(PCIC_LEVELS[0]);
   const { strictAccents, refresh } = useLearner();
   // The round on screen (lib/sentenceRound.ts): its sentences, its steps, what is left to do and what is done.
   // null = no sentence to offer.
@@ -200,6 +202,7 @@ export default function SentencesScreen() {
     const available = levelsWithSentences(PCIC_LEVELS, pcicItemsForLevel, dir);
     // No level chosen on the Learn tab yet (hasLevel false: its level is only a fallback) = the lowest level, never B1.
     const own = await refresh(['level', 'hasLevel']);
+    setOwnLevel(own.hasLevel ? own.level : PCIC_LEVELS[0]);
     const chosen = resolveSentenceLevel(await loadSentenceLevel(db, pairOf(dir)), available, own.hasLevel ? own.level : PCIC_LEVELS[0]);
     // A round that was left (other tab, app closed) continues where it stopped, the same day, direction and focus.
     const saved = await loadSentenceRound(db);
@@ -380,14 +383,14 @@ export default function SentencesScreen() {
       {/* While typing the keyboard leaves little room: the level row steps aside, so the 🔊 and the answer fit together. */}
       {levels.length > 1 && kbHeight === 0 && <SentenceLevelPicker levels={levels} active={level} onSelect={onPickLevel} />}
       <View style={styles.headerRow}>
-        <LevelCounter refreshKey={creditSeq} only={level} />
+        <LevelCounter refreshKey={creditSeq} only={level} hideDue />
         {total > 0 && (
           <Text style={[styles.progressText, { color: colors.tabIconDefault }]} testID="sentences-progress-text" accessibilityLabel={s.sentenceTab.progressA11y(done, total)}>
             {s.sentenceTab.progress(done, total)}
           </Text>
         )}
       </View>
-      {kbHeight === 0 && <XpChip earned={earned} flush />}
+      {kbHeight === 0 && showsXpChip(ownLevel) && <XpChip earned={earned} flush />}
       {total > 0 && (
         // One block per step while the round is short, so the bar and the "4 / 5" next to it count the same steps.
         <ProgressBar

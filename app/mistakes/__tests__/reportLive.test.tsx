@@ -153,10 +153,12 @@ describe('Report: live missed words, total, empty', () => {
     expect(mockPush).toHaveBeenCalledWith('/missed-words');
   });
 
-  it('6b. all live rows render, no +N line', async () => {
+  it('6b. one screenful of live rows, the toggle shows all, no +N line (FB844)', async () => {
     for (let i = 0; i < 33; i++) await setMissed(words[i].id, 11 + i);
     const view = open();
     await view.findByTestId('mistakes-live');
+    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(8);
+    fireEvent.press(view.getByTestId('mistakes-live-toggle'));
     expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(33);
     expect(view.queryByTestId('mistakes-live-more')).toBeNull();
   });

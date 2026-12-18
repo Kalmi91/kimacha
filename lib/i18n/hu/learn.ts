@@ -49,6 +49,9 @@ const hu: typeof en = {
     total: (n: number) => `${n} kártya összesen`,
     liveTitle: 'Szavak, amiket sokszor elrontasz',
     liveMore: (n: number) => `+${n} további`,
+    liveShowAll: (n: number) => `Mind mutatása (${n})`,
+    liveShowFewer: 'Kevesebb mutatása',
+    liveStreakA11y: (k: number, m: number) => `${k} / ${m} jó egymás után`,
     clear: 'Kiürítés',
     clearTitle: 'Hibáim kiürítése',
     clearConfirm: (n: number) => `Mind a ${n} kártya törlődik a Hibáim közül, az elrontott szavak is. Ezt nem lehet visszavonni.`,
@@ -451,6 +454,7 @@ const hu: typeof en = {
   },
   levelCounter: {
     a11y: (level: string, total: number, due: number) => `${level} szint: ${total} szó, ${due} esedékes`,
+    a11yNoDue: (level: string, total: number) => `${level} szint: ${total} szó`,
   },
   lessonTest: {
     take: 'Lecketeszt kitöltése',
