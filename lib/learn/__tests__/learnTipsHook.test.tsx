@@ -11,14 +11,16 @@ jest.mock('@/lib/answerLog', () => jest.requireActual('@/lib/answerLog.web'));
 const mockNoteFirstCard = jest.fn();
 const mockNoteWrongAnswer = jest.fn();
 const mockNoteLevelChip = jest.fn();
+const mockNoteAbcTip = jest.fn();
 jest.mock('@/lib/learnTips', () => ({
   LEVEL_TIP_AFTER: 3,
   noteLevelChip: () => mockNoteLevelChip(),
+  noteAbcTip: (n: number) => mockNoteAbcTip(n),
   noteFirstCard: () => mockNoteFirstCard(),
   noteWrongAnswer: () => mockNoteWrongAnswer(),
 }));
 let mockKind = 'word';
-const mockItems = Array.from({ length: 6 }, (_, i) => ({
+const mockItems = Array.from({ length: 12 }, (_, i) => ({
   id: `a1-w${i}`, es: `palabra${i}`, en: `word${i}`, hu: `szo${i}`, section: 'Test', order: i,
   get kind() { return mockKind; },
 }));
@@ -32,16 +34,18 @@ jest.mock('@/data/pcic', () => ({
 
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { getDb } from '@/lib/database';
+import { sm2NewCard } from '@/lib/sm2';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
 import { localDateString } from '@/lib/usageStats';
 import { usePcicSession } from '../usePcicSession';
 
 const day = localDateString();
 
-const openWith = async (source: 'en', target: 'es' | 'hu') => {
+const openWith = async (source: 'en', target: 'es' | 'hu', learned = 0) => {
   const db = getDb();
   await db.setOnboarding(source, target);
   await db.resetPcicCards();
+  for (let i = 0; i < learned; i++) await db.upsertPcicCard({ ...sm2NewCard(`a1-w${i}`), known: true });
   await db.setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
   await db.resetGameProgress(RESUME_GAME_ID);
   await db.setPcicLevel('A1');
@@ -68,6 +72,7 @@ beforeEach(() => {
   mockNoteFirstCard.mockClear();
   mockNoteWrongAnswer.mockClear();
   mockNoteLevelChip.mockClear();
+  mockNoteAbcTip.mockClear();
 });
 
 it('a Hungarian target notes the first card, and a wrong typed answer', async () => {
@@ -127,4 +132,17 @@ it.each(['es', 'hu'] as const)('a %s target notes the level tip only after LEVEL
   await gradeCards(hook, 1);
   await waitFor(() => expect(mockNoteLevelChip).toHaveBeenCalled());
   expect(hook.result.current.sessionAnswered).toBe(3);
+});
+
+// The ABC lesson tip: the session hands the learned A1 word count (known or past the learning steps) to noteAbcTip,
+// only for a Hungarian target at A1.
+it('a Hungarian A1 session passes the learned word count to the ABC tip', async () => {
+  await openWith('en', 'hu', 10);
+  await waitFor(() => expect(mockNoteAbcTip).toHaveBeenCalledWith(10));
+});
+
+it('a Spanish target never notes the ABC tip', async () => {
+  const hook = await openWith('en', 'es', 10);
+  expect(hook.result.current.currentItem).toBeTruthy();
+  expect(mockNoteAbcTip).not.toHaveBeenCalled();
 });

@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { closeHuAccentIntro, noteHuAccentForgiven, resetHuAccentIntroForTests } from '@/lib/huAccentIntro';
 import {
   closeLearnTip,
+  noteAbcTip,
   noteFirstCard,
   noteLevelChip,
   noteWrongAnswer,
@@ -13,6 +14,7 @@ import {
 const FIRST = 'kimacha.tip.firstCard';
 const WRONG = 'kimacha.tip.afterWrong';
 const LEVEL = 'kimacha.tip.levelChip';
+const ABC = 'kimacha.tip.abc';
 const OFF = 'kimacha.tipsOff';
 
 // The jest env has no localStorage: a tiny in-memory one stands in for the browser's.
@@ -130,5 +132,37 @@ describe('learnTips', () => {
     act(() => closeHuAccentIntro());
     act(() => noteLevelChip());
     expect(result.current).toBe('levelChip');
+  });
+});
+
+describe('abc tip', () => {
+  beforeEach(() => {
+    useMemoryStorage();
+    resetLearnTipsForTests();
+    resetHuAccentIntroForTests();
+  });
+
+  it('does not open before the 10th learned word', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteAbcTip(9));
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem(ABC)).toBeNull();
+  });
+
+  it('opens at the 10th learned word and never again after it was seen', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => noteAbcTip(10));
+    expect(result.current).toBe('abc');
+    expect(localStorage.getItem(ABC)).not.toBeNull();
+    act(() => closeLearnTip());
+    act(() => noteAbcTip(11));
+    expect(result.current).toBeNull();
+  });
+
+  it('"No more tips" blocks it', () => {
+    const { result } = renderHook(() => useLearnTip());
+    act(() => turnOffLearnTips());
+    act(() => noteAbcTip(12));
+    expect(result.current).toBeNull();
   });
 });

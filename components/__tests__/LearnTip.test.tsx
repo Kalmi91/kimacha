@@ -1,6 +1,9 @@
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
+
 import { act, fireEvent, render } from '@testing-library/react-native';
 import LearnTip from '../learn/LearnTip';
-import { noteFirstCard, noteLevelChip, noteWrongAnswer, resetLearnTipsForTests } from '@/lib/learnTips';
+import { noteAbcTip, noteFirstCard, noteLevelChip, noteWrongAnswer, resetLearnTipsForTests } from '@/lib/learnTips';
 import { resetHuAccentIntroForTests } from '@/lib/huAccentIntro';
 import { t } from '@/lib/i18n';
 import { learnTipBody } from '@/lib/learnTipText';
@@ -81,6 +84,18 @@ describe('LearnTip', () => {
     act(() => noteLevelChip());
     fireEvent.press(getByTestId('learn-tip-off'));
     expect(localStorage.getItem('kimacha.tipsOff')).not.toBeNull();
+  });
+
+  it('the ABC tip opens the pronunciation lesson and is gone for good', () => {
+    const s = t();
+    const { getByTestId, getByText, queryByTestId } = render(<LearnTip />);
+    act(() => noteAbcTip(10));
+    expect(getByText(s.learnTips.abc.title)).toBeTruthy();
+    fireEvent.press(getByTestId('learn-tip-abc-lesson'));
+    expect(mockPush).toHaveBeenCalledWith('/grammar/kiejtes-abc');
+    expect(queryByTestId('learn-tip')).toBeNull();
+    act(() => noteAbcTip(10));
+    expect(queryByTestId('learn-tip')).toBeNull();
   });
 
   it('learnTipBody keeps the two button-label bodies and returns the level body as plain text', () => {

@@ -6,5 +6,6 @@ import type { LearnTipId } from '@/lib/learnTips';
 export function learnTipBody(tip: LearnTipId): string {
   const s = t();
   if (tip === 'levelChip') return s.learnTips.levelChip.body;
+  if (tip === 'abc') return s.learnTips.abc.body;
   return tip === 'firstCard' ? s.learnTips.firstCard.body(s.card.check) : s.learnTips.afterWrong.body(s.pcic.next(s.pcic.again));
 }

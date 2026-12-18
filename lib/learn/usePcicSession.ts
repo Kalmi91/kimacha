@@ -14,7 +14,7 @@ import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
 import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { gradePcicAnswer, gradeSentenceAnswer, preferExampleForm, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
-import { LEVEL_TIP_AFTER, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
+import { LEVEL_TIP_AFTER, noteAbcTip, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
 import { useLearnTipOpen } from '@/lib/learnTipOpen';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { sm2Review, sm2MarkKnown, sm2MarkLearned, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
@@ -24,6 +24,7 @@ import { pickLearnSession, continueLearnSession, skipReplacement, restoreReturnT
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
 import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
 import { cardsForLevel } from '@/lib/pcicLevels';
+import { countLearned } from '@/lib/pcicStats';
 import { applyLearnResume, buildLearnResume, isLearnResumeFor, loadLearnResume, loadNewDeclinedDay, saveLearnResume, saveNewDeclinedDay } from '@/lib/learnResume';
 import { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
@@ -577,6 +578,14 @@ export function usePcicSession() {
   useEffect(() => {
     if (answerable && focusedRef.current && sessionAnswered >= LEVEL_TIP_AFTER) noteLevelChip();
   }, [answerable, answerKey, sessionAnswered]);
+
+  // Hungarian at A1, from the 10th learned word on (the Stats "Words known" definition): the one-time ABC lesson tip.
+  const learnedA1Words = target === 'hu' && level === 'A1'
+    ? countLearned(cardsForLevel([...allCards.values()], 'A1').filter((c) => findPcicItem(c.itemId)?.kind === 'word'))
+    : 0;
+  useEffect(() => {
+    if (answerable && focusedRef.current && target === 'hu' && level === 'A1') noteAbcTip(learnedA1Words);
+  }, [answerable, answerKey, target, level, learnedA1Words]);
 
   const captureThinkMs = () => {
     const timer = thinkRef.current;
