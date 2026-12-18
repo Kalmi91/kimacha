@@ -71,6 +71,13 @@ const hu: typeof en = {
     title: 'Ez az oldal nem létezik',
     back: 'Vissza a kezdőlapra',
   },
+  // one-time thank-you popup for the testers' feedback (components/ThanksPopup.tsx); the names come from data/thanks.json.
+  thanksPopup: {
+    title: 'Köszönjük a visszajelzésedet!',
+    update: 'Ebben a frissítésben köszönet nekik:',
+    earlier: 'Köszönet mindenkinek, aki korábban visszajelzést küldött:',
+    close: 'Bezárás',
+  },
 };
 
 export default hu;

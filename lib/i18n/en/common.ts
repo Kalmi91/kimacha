@@ -81,4 +81,11 @@ export default {
     title: 'This page does not exist',
     back: 'Back to start',
   },
+  // one-time thank-you popup for the testers' feedback (components/ThanksPopup.tsx); the names come from data/thanks.json.
+  thanksPopup: {
+    title: 'Thank you for your feedback!',
+    update: 'In this update, thanks to:',
+    earlier: 'Thanks to everyone who sent feedback before:',
+    close: 'Close',
+  },
 };

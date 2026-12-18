@@ -28,6 +28,7 @@ import UsageToast from '@/components/UsageToast';
 import StatusBarStrip from '@/components/StatusBarStrip';
 import SpeechFeedback from '@/components/SpeechFeedback';
 import HuAccentIntro from '@/components/HuAccentIntro';
+import ThanksPopup from '@/components/ThanksPopup';
 import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
@@ -189,6 +190,8 @@ function RootLayoutNav() {
         <SpeechFeedback />
         <HuAccentIntro />
         <LearnTip />
+        {/* waits while the route is unknown or a first-run screen (onboarding, placement) is on top */}
+        <ThanksPopup waiting={!segments.length || ['onboarding', 'placement'].includes((segments as string[])[0])} />
         <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
       </View>
     </NavThemeProvider>
