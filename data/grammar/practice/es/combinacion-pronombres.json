@@ -90,9 +90,9 @@
      "de": "no steht vor dem Paar: no {s se} {e lo} vendo"
     },
     {
-     "en": "Or at the end of an infinitive or -ando, -iendo form, with an accent: comprárt{b e}{e lo}",
-     "hu": "Vagy a főnévi igenév, illetve az -ando, -iendo alak végére, ékezettel: comprárt{b e}{e lo}",
-     "de": "Oder ans Ende eines Infinitivs oder einer -ando, -iendo-Form, mit Akzent: comprárt{b e}{e lo}"
+     "en": "Or at the end of an infinitive or -ando, -iendo form, with an accent: comprár{b te}{e lo}",
+     "hu": "Vagy a főnévi igenév, illetve az -ando, -iendo alak végére, ékezettel: comprár{b te}{e lo}",
+     "de": "Oder ans Ende eines Infinitivs oder einer -ando, -iendo-Form, mit Akzent: comprár{b te}{e lo}"
     },
     {
      "en": "Never in the middle: not voy a te lo comprar",
@@ -264,6 +264,11 @@
     },
     {
      "word": "after -iendo",
+     "label": {
+      "en": "after -iendo",
+      "hu": "az -iendo alak után",
+      "de": "nach der -iendo-Form"
+     },
      "gloss": {
       "en": "right now",
       "hu": "éppen most",
