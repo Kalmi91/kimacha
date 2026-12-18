@@ -71,6 +71,13 @@ const es: typeof en = {
     title: 'Esta página no existe',
     back: 'Volver al inicio',
   },
+  // one-time thank-you popup for the testers' feedback (components/ThanksPopup.tsx); the names come from data/thanks.json.
+  thanksPopup: {
+    title: '¡Gracias por tus comentarios!',
+    update: 'En esta actualización, gracias a:',
+    earlier: 'Gracias a todos los que enviaron comentarios antes:',
+    close: 'Cerrar',
+  },
 };
 
 export default es;
