@@ -1068,40 +1068,6 @@
       "tr": { "en": "I promise you: I will be more careful.", "es": "Te lo prometo: tendré (yo) más cuidado." }
     },
     {
-      "id": "fu-match-01",
-      "kind": "match",
-      "pairs": [
-        {
-          "es": "tener",
-          "en": "tendré"
-        },
-        {
-          "es": "poder",
-          "en": "podré"
-        },
-        {
-          "es": "saber",
-          "en": "sabré"
-        },
-        {
-          "es": "hacer",
-          "en": "haré"
-        },
-        {
-          "es": "decir",
-          "en": "diré"
-        },
-        {
-          "es": "salir",
-          "en": "saldré"
-        }
-      ],
-      "tense": {
-        "from": "presente",
-        "to": "futuro-simple"
-      }
-    },
-    {
       "id": "fu-form-01",
       "kind": "form",
       "verb": "hablar",

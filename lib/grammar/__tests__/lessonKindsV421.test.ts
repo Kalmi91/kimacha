@@ -2,6 +2,7 @@
 // topic, the kinds the done state needs and the kinds the lesson % averages over, generated from the `v4.2.1` data.
 // Adding an item that creates a new kind in a lesson changes these lists and fails here; list the kind in
 // data/grammar/late-kinds.json (kept off the done state and the %), or, on purpose, regenerate the fixture.
+// FB839, FB847, FB848 (2026-12-17): futuro-simple lost match, indefinido-irregular lost why, haber-impersonal-tiempos lost form, on purpose.
 
 import { getGrammarTopic, getGrammarTopicIds } from '@/lib/games/content';
 import { requiredKinds, scoredKinds } from '../syllabus';
