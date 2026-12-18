@@ -10,6 +10,7 @@ import {
   loadSentenceLevel,
   resolveSentenceLevel,
   saveSentenceLevel,
+  showsXpChip,
 } from '../sentenceLevel';
 
 const item = (id: string, exampleEs?: string, exampleEn?: string): PcicItem => ({
@@ -88,5 +89,11 @@ describe('the saved choice', () => {
     expect(await loadSentenceLevel(db, 'en→es')).toBe(ALL_LEVELS);
     expect(await loadSentenceLevel(db, 'es→en')).toBe('A2');
     await saveSentenceLevel(db, 'es→en', ALL_LEVELS);
+  });
+});
+
+describe('showsXpChip (FB846)', () => {
+  it('is off for A1 and A2 and on from B1', () => {
+    expect((['A1', 'A2', 'B1', 'B2', 'C1'] as const).map((l) => showsXpChip(l))).toEqual([false, false, true, true, true]);
   });
 });

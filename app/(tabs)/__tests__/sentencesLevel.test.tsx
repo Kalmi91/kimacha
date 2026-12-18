@@ -131,10 +131,10 @@ describe('Sentences tab: level picker (FB556)', () => {
     await flush();
     fireEvent.press(r.getByTestId('sentences-level-B2'));
     await flush();
-    expect(r.getByTestId('level-counter').props.accessibilityLabel).toBe('Level B2: 2 words, 0 due');
+    expect(r.getByTestId('level-counter').props.accessibilityLabel).toBe('Level B2: 2 words');
     fireEvent.press(r.getByTestId('sentences-level-all'));
     await flush();
-    expect(r.getByTestId('level-counter').props.accessibilityLabel).toBe('Level All: 4 words, 0 due');
+    expect(r.getByTestId('level-counter').props.accessibilityLabel).toBe('Level All: 4 words');
   });
 
   it('B2 serves only the B2 sentences, All brings every level back', async () => {

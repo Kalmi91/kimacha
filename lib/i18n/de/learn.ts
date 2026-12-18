@@ -49,6 +49,9 @@ const de: typeof en = {
     total: (n: number) => (n === 1 ? '1 Karte insgesamt' : `${n} Karten insgesamt`),
     liveTitle: 'Wörter, die du oft falsch hast',
     liveMore: (n: number) => `+${n} weitere`,
+    liveShowAll: (n: number) => `Alle zeigen (${n})`,
+    liveShowFewer: 'Weniger zeigen',
+    liveStreakA11y: (k: number, m: number) => `${k} von ${m} richtig in Folge`,
     clear: 'Liste leeren',
     clearTitle: 'Meine Fehler leeren',
     clearConfirm: (n: number) =>
@@ -454,6 +457,7 @@ const de: typeof en = {
   },
   levelCounter: {
     a11y: (level: string, total: number, due: number) => `Stufe ${level}: ${total} Wörter, ${due} fällig`,
+    a11yNoDue: (level: string, total: number) => `Stufe ${level}: ${total} Wörter`,
   },
   lessonTest: {
     take: 'Lektionstest machen',

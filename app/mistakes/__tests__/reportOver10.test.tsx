@@ -8,7 +8,7 @@ jest.mock('expo-router', () => ({
   },
 }));
 
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import { pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -48,12 +48,24 @@ describe('Report: only words missed more than 10 times, whole list', () => {
     expect(JSON.stringify(view.getByTestId('mistakes-total').props.children)).toContain('1');
   });
 
-  it('O3. 40 words with more than 10 misses all render, no +N line', async () => {
+  it('O3. 40 words with more than 10 misses: one screenful first, a button opens the whole list, no +N line', async () => {
     for (let i = 0; i < 40; i++) await setMissed(words[i].id, 11 + i);
     const view = open();
     await view.findByTestId('mistakes-live');
-    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(40);
+    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(8);
     expect(view.queryByTestId('mistakes-live-more')).toBeNull();
+    fireEvent.press(view.getByTestId('mistakes-live-toggle'));
+    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(40);
+    fireEvent.press(view.getByTestId('mistakes-live-toggle'));
+    expect(view.getAllByTestId('mistakes-live-row')).toHaveLength(8);
+  });
+
+  it('O3b. a short list has no toggle, and each word shows how many of the 5 right rounds it has (FB844)', async () => {
+    await getDb().setGameProgress(MISSED_GAME_ID, words[0].id, 'active', { misses: 12, streak: 3 });
+    const view = open();
+    await view.findByTestId('mistakes-live');
+    expect(view.queryByTestId('mistakes-live-toggle')).toBeNull();
+    expect(view.getByTestId('mistakes-live-tally').props.accessibilityLabel).toBe('3 of 5 right in a row');
   });
 
   it('O4. mistakes-total counts only the words over 10 (and a cleared one stays hidden)', async () => {

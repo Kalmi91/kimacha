@@ -58,6 +58,9 @@ export default {
     total: (n: number) => (n === 1 ? '1 card in total' : `${n} cards in total`),
     liveTitle: 'Words you keep missing',
     liveMore: (n: number) => `+${n} more`,
+    liveShowAll: (n: number) => `Show all (${n})`,
+    liveShowFewer: 'Show fewer',
+    liveStreakA11y: (k: number, m: number) => `${k} of ${m} right in a row`,
     clear: 'Empty the list',
     clearTitle: 'Empty My mistakes',
     clearConfirm: (n: number) =>
@@ -496,6 +499,7 @@ export default {
   // components/practice/LevelCounter.tsx (Sentences and Practice tabs): the level and its word counts, same chips as the Words tab.
   levelCounter: {
     a11y: (level: string, total: number, due: number) => `Level ${level}: ${total} words, ${due} due`,
+    a11yNoDue: (level: string, total: number) => `Level ${level}: ${total} words`,
   },
   // labels of the end-of-lesson grammar quiz.
   lessonTest: {

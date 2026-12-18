@@ -218,6 +218,28 @@ function gradePcicReading(typed: string, target: string, strictAccents: boolean,
   return { match: 'wrong', best };
 }
 
+// A word with several accepted forms ("el interruptor / el apagador") showed whichever one was nearest to what was
+// typed, so the revealed form flipped between attempts. For a wrong answer the shown form is now fixed: the one the
+// example sentence uses first (else the first listed). A right or near answer keeps the form the learner aimed at.
+export function preferExampleForm(grade: PcicGrade, answer: string, example?: string): PcicGrade {
+  if (grade.match !== 'wrong') return grade;
+  const all = pcicAlternatives(answer);
+  if (all.length < 2) return grade;
+  const mexican = all.filter((alt) => !isSpainOnly(alt));
+  const alternatives = mexican.length > 0 ? mexican : all;
+  const hay = ` ${foldAccents(normalize(example ?? ''))} `;
+  let best = alternatives[0];
+  let bestAt = Infinity;
+  for (const alt of alternatives) {
+    const at = hay.indexOf(` ${foldAccents(normalize(alt))} `);
+    if (at >= 0 && at < bestAt) {
+      bestAt = at;
+      best = alt;
+    }
+  }
+  return { ...grade, best };
+}
+
 // The docked "Next" button applies this automatically, and
 // it also gives the pre-selected (isPre) suggestion of the manual Knew it / Didn't know it buttons.
 // Rule: a 100% correct answer (exact, or accent-only near with strict accents OFF)
