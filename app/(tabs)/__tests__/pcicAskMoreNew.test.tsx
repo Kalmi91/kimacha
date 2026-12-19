@@ -36,6 +36,7 @@ import { addDays, sm2NewCard, sm2Review, type Sm2Card } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
 import PcicScreen from '../index';
 import { makeFlush } from '@/test-utils/flush';
+import { saveNewAmongReviews } from '@/lib/learn/newAmongReviews';
 
 jest.setTimeout(30000);
 
@@ -70,6 +71,7 @@ describe('PCIC tab: asks before more new words when the day\'s batch runs out (F
     await getDb().setNoPileUp(false);
     await getDb().setDailyNewLimit(10);
     await getDb().resetGameProgress(RESUME_GAME_ID);
+    await saveNewAmongReviews(getDb(), false);
     await getDb().setPcicNewBonus(0, today);
     await getDb().setPcicLevel('B1');
   });
