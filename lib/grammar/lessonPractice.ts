@@ -316,44 +316,54 @@ export interface PracticeMiss {
   correct: string;
 }
 
-/** A round in progress. `ids` is the queue: the drawn items, with a wrong one added again at the end. Plain JSON, it is stored. */
+/** A round in progress. `ids` is the queue: the drawn items, each asked once (a wrong one is not asked again). Plain JSON, it is stored. */
 export interface PracticeRound {
   seed: number;
   size: number;
   ids: string[];
   /** Index in `ids` of the item being asked. */
   n: number;
-  /** Items answered right (the round ends at `size`). */
+  /** Items answered right. */
   ok: number;
-  /** Items missed at least once: they come back marked AGAIN. */
+  /** Items missed: they are lost in this round and come back in the next one. */
   bad: string[];
   misses: PracticeMiss[];
+  /** Items of this round that were missed in the previous round (shown marked AGAIN); absent when there are none. */
+  again?: string[];
 }
 
 /**
- * A new round: unseen items (not answered right yet) first, random among them, then the seen ones to fill up; the drawn
- * items are shuffled again so a round does not start with all the unseen ones in a fixed order.
+ * A new round: the previous round's misses first, then unseen items (not answered right yet) random among them, then the
+ * seen ones to fill up; the drawn items are shuffled again so a round does not start with all the unseen ones in a fixed order.
  */
-export function drawRound(exercise: RoundKind, itemIds: readonly string[], right: ReadonlySet<string>, seed: number): PracticeRound {
+export function drawRound(
+  exercise: RoundKind,
+  itemIds: readonly string[],
+  right: ReadonlySet<string>,
+  seed: number,
+  missedBefore: readonly string[] = [],
+): PracticeRound {
   const size = Math.min(roundSizeOf(exercise), itemIds.length);
+  const missed = [...new Set(missedBefore)].filter((id) => itemIds.includes(id));
   const unseen = shuffleArray(
-    itemIds.filter((id) => !right.has(id)),
+    itemIds.filter((id) => !right.has(id) && !missed.includes(id)),
     seed,
   );
   const seen = shuffleArray(
-    itemIds.filter((id) => right.has(id)),
+    itemIds.filter((id) => right.has(id) && !missed.includes(id)),
     seed + 1,
   );
-  const ids = shuffleArray([...unseen, ...seen].slice(0, size), seed + 2);
-  return { seed, size, ids, n: 0, ok: 0, bad: [], misses: [] };
+  const ids = shuffleArray([...missed, ...unseen, ...seen].slice(0, size), seed + 2);
+  const again = ids.filter((id) => missed.includes(id));
+  return { seed, size, ids, n: 0, ok: 0, bad: [], misses: [], ...(again.length > 0 ? { again } : {}) };
 }
 
-export const roundFinished = (r: PracticeRound): boolean => r.ok >= r.size;
+export const roundFinished = (r: PracticeRound): boolean => r.n >= r.ids.length;
 export const currentId = (r: PracticeRound): string | null => (roundFinished(r) || r.n >= r.ids.length ? null : r.ids[r.n]);
 
 /**
- * The answer to the current item. Right: counted. Wrong: the item is queued again at the end and marked AGAIN, and the
- * first miss is noted in the mistakes list (a second miss of the same item is not noted again).
+ * The answer to the current item. Right: counted. Wrong: the item is lost in this round (not asked again, not counted) and
+ * noted in `bad` and in the mistakes list; it comes back in the next round.
  */
 export function answerRound(r: PracticeRound, correct: boolean, miss?: PracticeMiss): PracticeRound {
   const id = currentId(r);
@@ -363,7 +373,6 @@ export function answerRound(r: PracticeRound, correct: boolean, miss?: PracticeM
   return {
     ...r,
     n: r.n + 1,
-    ids: [...r.ids, id],
     bad: first ? [...r.bad, id] : r.bad,
     misses: first && miss ? [...r.misses, miss] : r.misses,
   };
@@ -400,6 +409,7 @@ export interface PracticeRow {
 
 export const rightKey = (topicId: string, exercise: RoundKind): string => `${topicId}:practice:${exercise}`;
 export const roundKey = (topicId: string, exercise: RoundKind): string => `${rightKey(topicId, exercise)}:round`;
+export const missedKey = (topicId: string, exercise: RoundKind): string => `${rightKey(topicId, exercise)}:missed`;
 
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isInt = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
@@ -435,12 +445,27 @@ export function roundFromRows(rows: readonly PracticeRow[], topicId: string, exe
   const row = rows.find((r) => r.itemId === key && r.state === ROUND_STATE);
   const d = row?.data as (Partial<PracticeRound> & { v?: unknown }) | null | undefined;
   if (!d || d.v !== 1) return null;
-  const { seed, size, ids, n, ok, bad, misses } = d;
+  const { seed, size, ids, n, ok, bad, misses, again } = d;
   if (typeof seed !== 'number' || !Number.isFinite(seed)) return null;
   if (!isInt(size, 1, roundSizeOf(exercise)) || !isStrings(ids) || !isStrings(bad) || !Array.isArray(misses) || !misses.every(isMiss)) return null;
   if (!isInt(ok, 0, size - 1) || !isInt(n, 0, ids.length - 1)) return null;
   if (ids.length < size || !ids.every((id) => validIds.has(id)) || !bad.every((id) => ids.includes(id))) return null;
-  return { seed, size, ids, n, ok, bad, misses };
+  if (again !== undefined && (!isStrings(again) || !again.every((id) => ids.includes(id)))) return null;
+  return { seed, size, ids, n, ok, bad, misses, ...(again !== undefined ? { again } : {}) };
+}
+
+/** The row that stores the items missed in the last finished round of an exercise (they come back in the next round). */
+export function missedRow(topicId: string, exercise: RoundKind, ids: readonly string[]): PracticeRow {
+  return { itemId: missedKey(topicId, exercise), state: 'missed', data: { v: 1, ids: [...ids] } };
+}
+
+/** The missed items from the stored rows; a missing or broken row gives none, unknown ids are dropped. */
+export function missedFromRows(rows: readonly PracticeRow[], topicId: string, exercise: RoundKind, validIds: ReadonlySet<string>): string[] {
+  const key = missedKey(topicId, exercise);
+  const row = rows.find((r) => r.itemId === key && r.state === 'missed');
+  const d = row?.data as { v?: unknown; ids?: unknown } | null | undefined;
+  if (!d || d.v !== 1 || !isStrings(d.ids)) return [];
+  return d.ids.filter((id) => validIds.has(id));
 }
 
 /** Every exercise's right items from the stored rows. */

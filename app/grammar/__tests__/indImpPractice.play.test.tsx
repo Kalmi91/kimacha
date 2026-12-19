@@ -138,13 +138,13 @@ async function answerItem(ex: ExerciseId, item: PracticeItem, ok: boolean, next 
 }
 
 /** One whole round from the first item to the round end; `firstWrong` answers the first item wrong. Returns the played queue. */
-async function playRound(ex: ExerciseId, right: Set<string>, firstWrong: boolean): Promise<PracticeRound> {
-  let model = drawRound(ex, idsOf(ex), right, SEED);
+async function playRound(ex: ExerciseId, right: Set<string>, firstWrong: boolean, missed: string[] = []): Promise<PracticeRound> {
+  let model = drawRound(ex, idsOf(ex), right, SEED, missed);
   let step = 0;
   while (!roundFinished(model)) {
     const id = currentId(model)!;
-    // an item that was missed comes back marked AGAIN
-    expect(screen.queryByTestId('practice-again') !== null).toBe(model.bad.includes(id));
+    // an item missed in the previous round comes back marked AGAIN
+    expect(screen.queryByTestId('practice-again') !== null).toBe(model.bad.includes(id) || (model.again ?? []).includes(id));
     const ok = !(firstWrong && step === 0);
     await answerItem(ex, itemOf(ex, id), ok);
     model = answerRound(model, ok, MISS);
@@ -307,7 +307,7 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
   });
 
   describe('a round of each exercise, from the lesson page to the round end', () => {
-    it.each(EXERCISE_IDS)('%s: right at the first try, then a retake with the first item wrong (it comes back AGAIN, the score counts the first try)', async (ex) => {
+    it.each(EXERCISE_IDS)('%s: right at the first try, then a retake with the first item wrong (the miss is lost, the score counts the first try)', async (ex) => {
       const view = await openLesson();
       await startExercise(ex);
       const first = await playRound(ex, new Set(), false);
@@ -328,9 +328,9 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
       expect(second.bad).toHaveLength(1);
       expect(screen.getByTestId('grammar-score')).toHaveTextContent(`${size - 1}/${size}`);
       expect(screen.getAllByTestId('grammar-mistake')).toHaveLength(1);
-      // every item of the round was answered right in the end
+      // the missed item is lost: right only if it was already right in the first round
       const right = new Set(await rightIds(ex));
-      for (const id of second.ids) expect(right.has(id)).toBe(true);
+      for (const id of second.ids) expect(right.has(id)).toBe(id !== second.bad[0] || first.ids.includes(id));
       view.unmount();
     });
 
@@ -396,10 +396,11 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
       expect(screen.getByTestId('grammar-start-pick')).toBeTruthy();
       await startExercise('pick');
       expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
-      // the queue continues: item 3 next, and the missed second item is at the end
+      // the queue continues: item 3 next; the missed second item is not asked again in this round
       const saved = (await rowOf(roundKey(TOPIC, 'pick')))?.data as { ids: string[]; n: number; ok: number; bad: string[] };
       expect(saved).toMatchObject({ n: 2, ok: 1, bad: [model.ids[1]] });
-      expect(saved.ids[saved.ids.length - 1]).toBe(model.ids[1]);
+      expect(saved.ids).toHaveLength(10);
+      expect(saved.ids.filter((id) => id === model.ids[1])).toHaveLength(1);
       view.unmount();
     });
 

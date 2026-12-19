@@ -8,6 +8,8 @@ import {
   exerciseOf,
   exerciseShare,
   legacyRowsAtRoundEnd,
+  missedFromRows,
+  missedRow,
   xpItemId,
   lessonPracticePercent,
   practiceFor,
@@ -90,27 +92,22 @@ describe('round sizes and the draw', () => {
   });
 });
 
-describe('a wrong item comes back until it is right', () => {
+describe('a wrong item is lost in its round', () => {
   const start = () => drawRound('pick', ids('pick'), new Set(), 21);
 
-  it('queues the item at the end, marked AGAIN, and does not count it', () => {
+  it('is not queued again, is marked a miss, and does not count', () => {
     let r = start();
     const first = currentId(r)!;
     expect(r.bad.includes(currentId(r)!)).toBe(false);
     r = answerRound(r, false, { prompt: 'p', given: 'g', correct: 'c' });
-    expect(r.ids).toHaveLength(11);
-    expect(r.ids[10]).toBe(first);
+    expect(r.ids).toHaveLength(10);
     expect([r.ok, r.bad, r.misses]).toEqual([0, [first], [{ prompt: 'p', given: 'g', correct: 'c' }]]);
     expect(roundFinished(r)).toBe(false);
-    for (let i = 0; i < 9; i++) r = answerRound(r, true);
-    expect(currentId(r)).toBe(first);
-    expect(r.bad.includes(currentId(r)!)).toBe(true);
-    r = answerRound(r, false, { prompt: 'p2', given: 'g', correct: 'c' });
-    expect(r.misses).toHaveLength(1); // the same item is noted once
-    expect(r.ids).toHaveLength(12);
-    expect(currentId(r)).toBe(first);
+    for (let i = 0; i < 8; i++) r = answerRound(r, true);
+    expect(roundFinished(r)).toBe(false);
     r = answerRound(r, true);
     expect(roundFinished(r)).toBe(true);
+    expect(r.ok).toBe(9);
     expect(currentId(r)).toBeNull();
     expect(answerRound(r, true)).toBe(r);
   });
@@ -122,7 +119,7 @@ describe('a wrong item comes back until it is right', () => {
     const wrongCount = some.bad.length;
     expect(wrongCount).toBeGreaterThan(0);
     expect(roundScore(some)).toEqual({ correct: 10 - wrongCount, total: 10 });
-    expect(some.ok).toBe(10);
+    expect(some.ok).toBe(10 - wrongCount);
     expect(some.misses).toHaveLength(wrongCount);
   });
 
@@ -294,5 +291,56 @@ describe('the old state keeps working', () => {
     const old = doneGrammarTopicProgress('es', rows);
     expect(done.get(p.topic)).toBeUndefined(); // the other kinds are still open: one round does not finish the lesson
     expect(old.get(p.topic)).toBeUndefined();
+  });
+});
+
+describe('a miss is lost in its round and comes back in the next one', () => {
+  const TOPIC = PRACTICE_TOPIC;
+  const all = ids('pick');
+  const start = () => drawRound('pick', all, new Set(), 21);
+
+  it('a wrong item is asked once', () => {
+    let r = start();
+    const first = currentId(r)!;
+    const asked: string[] = [];
+    for (let guard = 0; guard < 50 && !roundFinished(r); guard++) {
+      asked.push(currentId(r)!);
+      r = answerRound(r, asked.length > 1, { prompt: 'p', given: 'g', correct: 'c' });
+    }
+    expect(asked).toHaveLength(10);
+    expect(asked.filter((id) => id === first)).toHaveLength(1);
+    expect(roundScore(r)).toEqual({ correct: 9, total: 10 });
+    expect(r.ok).toBe(9);
+  });
+
+  it('the next draw takes the missed items first and marks them again', () => {
+    const missed = [all[3], all[7], all[20]];
+    const r = drawRound('pick', all, new Set(all.slice(0, 31)), 22, [...missed, all[3], 'nope']);
+    for (const id of missed) expect(r.ids).toContain(id);
+    expect(r.size).toBe(10);
+    expect(new Set(r.ids).size).toBe(10);
+    expect([...(r.again ?? [])].sort()).toEqual([...missed].sort());
+    const none = drawRound('pick', all, new Set(), 22, []);
+    expect('again' in none).toBe(false);
+    expect('again' in drawRound('pick', all, new Set(), 22)).toBe(false);
+    expect('again' in drawRound('pick', all, new Set(), 22, ['nope'])).toBe(false);
+  });
+
+  it('the missed row round trips, a missing or broken one gives none', () => {
+    const [a, b] = all;
+    expect(missedFromRows([missedRow(TOPIC, 'pick', [a, b, 'nope'])], TOPIC, 'pick', validIds('pick'))).toEqual([a, b]);
+    expect(missedFromRows([], TOPIC, 'pick', validIds('pick'))).toEqual([]);
+    const broken: PracticeRow = { ...missedRow(TOPIC, 'pick', [a]), data: { v: 1, ids: 'x' } };
+    expect(missedFromRows([broken], TOPIC, 'pick', validIds('pick'))).toEqual([]);
+    expect(missedFromRows([{ ...broken, data: null }], TOPIC, 'pick', validIds('pick'))).toEqual([]);
+  });
+
+  it('a stored round keeps `again`, and an unknown `again` id breaks it', () => {
+    const r = { ...start(), again: [start().ids[0]] };
+    const rows = (x: unknown): PracticeRow[] => [{ ...roundRow(TOPIC, 'pick', r), data: { v: 1, ...(x as object) } }];
+    expect(roundFromRows(rows(r), TOPIC, 'pick', validIds('pick'))?.again).toEqual(r.again);
+    expect(roundFromRows(rows({ ...r, again: ['nope'] }), TOPIC, 'pick', validIds('pick'))).toBeNull();
+    const { again: _again, ...old } = r;
+    expect(roundFromRows(rows(old), TOPIC, 'pick', validIds('pick'))).toEqual(old);
   });
 });

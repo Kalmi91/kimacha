@@ -193,8 +193,8 @@ describe('lesson "Preterite or imperfect?": what a round saves and pays', () => 
     }
     expect(screen.getByTestId('grammar-score')).toHaveTextContent(ok ? '10/10' : '9/10');
     expect(screen.queryAllByTestId('grammar-mistake')).toHaveLength(ok ? 0 : 1);
-    expect(new Set(await rightIds('pick')).size).toBe(10);
-    expect((await rightIds('pick')).length).toBe(10);
+    expect(new Set(await rightIds('pick')).size).toBe(ok ? 10 : 9);
+    expect((await rightIds('pick')).length).toBe(ok ? 10 : 9);
     view.unmount();
   });
 });

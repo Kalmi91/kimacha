@@ -240,7 +240,7 @@ describe('the A2 lessons on the lesson screen', () => {
       view.unmount();
     });
 
-    it('continues the round where it stopped after the app was closed, with the wrong one marked AGAIN', async () => {
+    it('continues the round where it stopped after the app was closed', async () => {
       let view = await openLesson();
       const p = practiceOf();
       const entries = roundEntries(p, 'trans');
@@ -256,9 +256,6 @@ describe('the A2 lessons on the lesson screen', () => {
       view = await openLesson();
       expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
       for (const id of round.ids.slice(2)) await answer(entries.get(id)!, true);
-      // the missed one comes back at the end, marked AGAIN
-      expect(screen.getByTestId('practice-again')).toBeTruthy();
-      await answer(entries.get(round.ids[1])!, true);
       expect(screen.getByTestId('grammar-score')).toHaveTextContent('9/10');
       view.unmount();
     });
@@ -278,6 +275,45 @@ describe('the A2 lessons on the lesson screen', () => {
       view = await openLesson();
       expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
       expect(screen.getByTestId('practice-cell-meaning')).toBeTruthy();
+      view.unmount();
+    });
+  });
+
+  describe('a miss is lost in its round', () => {
+    it('is asked once, is not right, and comes back marked AGAIN in the next round', async () => {
+      let view = await openLesson();
+      const p = practiceOf();
+      const entries = roundEntries(p, 'trans');
+      const ids = [...entries.keys()];
+      await press('grammar-start-trans');
+      const round = drawRound('trans', ids, new Set(), SEED);
+      const missed = round.ids[0];
+      await answer(entries.get(missed)!, false);
+      for (const id of round.ids.slice(1)) {
+        expect(screen.queryByTestId('practice-again')).toBeNull();
+        await answer(entries.get(id)!, true);
+      }
+      expect(screen.getByTestId('grammar-score')).toHaveTextContent('9/10');
+      const right = await rightIds('trans');
+      expect(right).not.toContain(missed);
+      expect([...right].sort()).toEqual(round.ids.slice(1).sort());
+      view.unmount();
+      await flush();
+      view = await openLesson();
+      await press('grammar-start-trans');
+      const next = drawRound('trans', ids, new Set(right), SEED, [missed]);
+      expect(next.ids).toContain(missed);
+      let seen = false;
+      for (const id of next.ids) {
+        if (id === missed) {
+          expect(screen.getByTestId('practice-again')).toBeTruthy();
+          seen = true;
+          break;
+        }
+        expect(screen.queryByTestId('practice-again')).toBeNull();
+        await answer(entries.get(id)!, true);
+      }
+      expect(seen).toBe(true);
       view.unmount();
     });
   });
@@ -311,7 +347,6 @@ describe('the A2 lessons on the lesson screen', () => {
       expect(round.ids).toHaveLength(10);
       await answer(entries.get(round.ids[0])!, false);
       for (const id of round.ids.slice(1)) await answer(entries.get(id)!, true);
-      await answer(entries.get(round.ids[0])!, true);
       expect(screen.getByTestId('lesson-test-score')).toHaveTextContent('9/10');
       expect(screen.getByTestId('lesson-test-verdict')).toBeTruthy();
       const row = await rowOf(`${mockTopicId}:lessontest`);
