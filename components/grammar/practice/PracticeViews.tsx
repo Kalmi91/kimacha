@@ -1,9 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Keyboard, Pressable, View } from 'react-native';
+import { Animated, Keyboard, Pressable, View } from 'react-native';
 
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NightSentence } from '@/components/grammar/drill/NightBlank';
+import { usePlacedDrag } from '@/components/grammar/practice/usePlacedDrag';
 import { FButton, Hint, RichText, SentenceCard, usePracticeActions, usePracticeColors } from '@/components/grammar/practice/parts';
 import { Line, Options, So, TranslationRow, hintOf, stateOf, styles, tenseName, type ViewCtx } from '@/components/grammar/practice/viewKit';
 import { Text } from '@/components/KText';
@@ -346,6 +347,7 @@ export function OrderView({ item, ctx }: { item: OrderItem; ctx: ViewCtx }) {
   const [placed, setPlaced] = useState<number[]>([]);
   const [res, setRes] = useState<boolean | null>(null);
   const answered = res !== null;
+  const { live, pan, dragging, responders } = usePlacedDrag(all.length, setPlaced);
   const model = item.accept[0].join(' ');
   const prompt = textOf(item.tr, ctx.contentLang);
   const check = () => {
@@ -367,22 +369,30 @@ export function OrderView({ item, ctx }: { item: OrderItem; ctx: ViewCtx }) {
         <Text style={[styles.sentence, { fontWeight: '700', color: g.text }]}>{prompt}</Text>
         <View testID="practice-placed" style={[styles.place, { borderColor: g.mu }]}>
           {placed.length === 0 ? <Text style={{ color: g.mu }}>...</Text> : null}
-          {placed.map((i, p) =>
-            tile(
-              i,
-              `practice-placed-${i}`,
-              () => setPlaced((cur) => cur.filter((x) => x !== i)),
-              answered ? (res || all[i] === item.accept[0][p] ? colors.successFill : colors.danger) : g.a,
-              answered ? colors.onTint : g.onA,
-              answered && !res && all[i] !== item.accept[0][p] ? { opacity: 0.9 } : undefined,
-            ),
-          )}
+          {placed.map((i, p) => (
+            <Animated.View
+              key={`practice-placed-${i}`}
+              testID={`practice-placed-pos-${p}`}
+              onLayout={(e) => { live.frames[p] = e.nativeEvent.layout; }}
+              style={dragging === p ? [{ zIndex: 1, elevation: 6 }, { transform: pan.getTranslateTransform() }] : undefined}
+              {...(answered ? {} : responders[p]?.panHandlers)}
+            >
+              {tile(
+                i,
+                `practice-placed-${i}`,
+                () => setPlaced((cur) => cur.filter((x) => x !== i)),
+                answered ? (res || all[i] === item.accept[0][p] ? colors.successFill : colors.danger) : g.a,
+                answered ? colors.onTint : g.onA,
+                answered && !res && all[i] !== item.accept[0][p] ? { opacity: 0.9 } : undefined,
+              )}
+            </Animated.View>
+          ))}
         </View>
         <View style={styles.tiles}>
           {order.map((i) =>
             placed.includes(i) ? (
-              <View key={`hole-${i}`} style={[styles.tile, styles.hole, { borderColor: g.mu }]}>
-                <Text style={{ color: 'transparent' }}>{all[i]}</Text>
+              <View key={`hole-${i}`} testID={`practice-hole-${i}`} style={[styles.tile, styles.hole, { borderColor: g.mu }]}>
+                <Text style={{ opacity: 0 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{all[i]}</Text>
               </View>
             ) : (
               tile(i, `practice-tile-${i}`, () => setPlaced((cur) => [...cur, i]), g.a, g.onA)
