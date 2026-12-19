@@ -518,3 +518,44 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
     });
   });
 });
+
+describe('the Preterite or imperfect? word order task: holes and drag handlers', () => {
+  beforeEach(async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW);
+    mockTopicId = TOPIC;
+    await getDb().setOnboarding('en', 'es');
+    (getDb() as any).__setLevelForTest('A1');
+    setLanguage('en');
+    await clearAll();
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('leaves no visible letters in the hole of a used tile', async () => {
+    const view = await openLesson();
+    await startExercise('order');
+    const tid = screen.getAllByTestId(/^practice-tile-\d+$/)[0].props.testID as string;
+    await press(tid);
+    const rn = require('react-native');
+    const hole = screen.getByTestId(tid.replace('tile', 'hole'));
+    const style = StyleSheet.flatten(hole.findByType(rn.Text).props.style);
+    expect(style.opacity).toBe(0);
+    expect(style.color).toBeUndefined();
+    view.unmount();
+  });
+
+  it('gives the placed words drag handlers before the check and none after it', async () => {
+    const view = await openLesson();
+    await startExercise('order');
+    for (let k = 0; k < 2; k++) await press(screen.getAllByTestId(/^practice-tile-\d+$/)[0].props.testID);
+    const w0 = screen.getByTestId('practice-placed-pos-0');
+    expect(typeof w0.props.onMoveShouldSetResponderCapture).toBe('function');
+    expect(typeof w0.props.onResponderRelease).toBe('function');
+    await press('practice-check');
+    const after = screen.getByTestId('practice-placed-pos-0');
+    expect(after.props.onMoveShouldSetResponderCapture).toBeUndefined();
+    expect(after.props.onResponderRelease).toBeUndefined();
+    view.unmount();
+  });
+});

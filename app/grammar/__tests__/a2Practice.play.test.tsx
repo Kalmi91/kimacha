@@ -377,3 +377,44 @@ describe('the A2 lessons on the lesson screen', () => {
     });
   });
 });
+
+describe('the A2 word order task: holes and drag handlers', () => {
+  beforeEach(async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW);
+    await getDb().setOnboarding('en', 'es');
+    (getDb() as any).__setLevelForTest('A1');
+    setLanguage('en');
+    await getDb().resetGameProgress(GRAMMAR_PROGRESS_KEY);
+    await getDb().resetGameProgress(RESUME_GAME_ID);
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('leaves no visible letters in the hole of a used tile', async () => {
+    const view = await openLesson('haber-impersonal-tiempos');
+    await press('grammar-start-order');
+    const tid = screen.getAllByTestId(/^practice-tile-\d+$/)[0].props.testID as string;
+    await press(tid);
+    const rn = require('react-native');
+    const hole = screen.getByTestId(tid.replace('tile', 'hole'));
+    const style = rn.StyleSheet.flatten(hole.findByType(rn.Text).props.style);
+    expect(style.opacity).toBe(0);
+    expect(style.color).toBeUndefined();
+    view.unmount();
+  });
+
+  it('gives the placed words drag handlers before the check and none after it', async () => {
+    const view = await openLesson('haber-impersonal-tiempos');
+    await press('grammar-start-order');
+    for (let k = 0; k < 2; k++) await press(screen.getAllByTestId(/^practice-tile-\d+$/)[0].props.testID);
+    const w0 = screen.getByTestId('practice-placed-pos-0');
+    expect(typeof w0.props.onMoveShouldSetResponderCapture).toBe('function');
+    expect(typeof w0.props.onResponderRelease).toBe('function');
+    await press('practice-check');
+    const after = screen.getByTestId('practice-placed-pos-0');
+    expect(after.props.onMoveShouldSetResponderCapture).toBeUndefined();
+    expect(after.props.onResponderRelease).toBeUndefined();
+    view.unmount();
+  });
+});
