@@ -254,7 +254,7 @@ describe('the A2 lessons on the lesson screen', () => {
       await flush();
       await saveDrillResume(getDb(), { topicId: mockTopicId, kind: 'trans', day: localDateString() });
       view = await openLesson();
-      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
+      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^3 \/ 10/);
       for (const id of round.ids.slice(2)) await answer(entries.get(id)!, true);
       expect(screen.getByTestId('grammar-score')).toHaveTextContent('9/10');
       view.unmount();
@@ -314,6 +314,18 @@ describe('the A2 lessons on the lesson screen', () => {
         await answer(entries.get(id)!, true);
       }
       expect(seen).toBe(true);
+      view.unmount();
+    });
+
+    it('the counter and the bar count the asked items, so a miss moves them on and the last item is 10 / 10', async () => {
+      const view = await openLesson();
+      const entries = roundEntries(practiceOf(), 'trans');
+      await press('grammar-start-trans');
+      const round = drawRound('trans', [...entries.keys()], new Set(), SEED);
+      await answer(entries.get(round.ids[0])!, false);
+      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
+      for (const id of round.ids.slice(1, 9)) await answer(entries.get(id)!, true);
+      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^10 \/ 10/);
       view.unmount();
     });
   });

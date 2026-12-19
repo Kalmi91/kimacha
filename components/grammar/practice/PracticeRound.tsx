@@ -227,14 +227,15 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
       <RoundHeader
         onExit={onClose}
         exitTestID="grammar-back"
-        progress={{ done: view.ok, total: view.size }}
+        progress={{ done: Math.min(view.n, view.size), total: view.size }}
         progressTestID="grammar-drill-segments"
         level={feedback.level}
         languagePair={feedback.languagePair}
         currentCard={`${feedback.card}:${id}`}
       />
       <Text testID="grammar-drill-progress" style={[styles.counter, { color: g.mu }]}>
-        {s.games.grammarChoice.progress(view.ok + 1, view.size)}
+        {/* the asked items (a miss is not asked again); an old saved round may hold a re-queued extra, hence the cap */}
+        {s.games.grammarChoice.progress(Math.min(view.n + 1, view.size), view.size)}
         {again ? <Text testID="practice-again" style={styles.bold}>{` · ${s.grammar.practice.again}`}</Text> : null}
         {!again && (item as ChoiceItem).isNew ? <Text testID="practice-new" style={styles.bold}>{` · ${s.grammar.practice.newItem}`}</Text> : null}
       </Text>

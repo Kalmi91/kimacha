@@ -395,7 +395,7 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
       await press('grammar-back');
       expect(screen.getByTestId('grammar-start-pick')).toBeTruthy();
       await startExercise('pick');
-      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
+      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^3 \/ 10/);
       // the queue continues: item 3 next; the missed second item is not asked again in this round
       const saved = (await rowOf(roundKey(TOPIC, 'pick')))?.data as { ids: string[]; n: number; ok: number; bad: string[] };
       expect(saved).toMatchObject({ n: 2, ok: 1, bad: [model.ids[1]] });
