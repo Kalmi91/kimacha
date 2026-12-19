@@ -184,7 +184,7 @@ describe('lesson "Preterite or imperfect?": what a round saves and pays', () => 
     await press('grammar-back');
     expect(await rightIds('pick')).toEqual(ok ? [m.ids[0]] : []);
     view = await restart(view, 'pick');
-    expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(ok ? /^2 \/ 10/ : /^1 \/ 10/);
+    expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^2 \/ 10/);
     // play the saved queue to its end, every item right
     let guard = 0;
     while (screen.queryByTestId('grammar-score') === null && guard++ < 20) {
@@ -193,8 +193,8 @@ describe('lesson "Preterite or imperfect?": what a round saves and pays', () => 
     }
     expect(screen.getByTestId('grammar-score')).toHaveTextContent(ok ? '10/10' : '9/10');
     expect(screen.queryAllByTestId('grammar-mistake')).toHaveLength(ok ? 0 : 1);
-    expect(new Set(await rightIds('pick')).size).toBe(10);
-    expect((await rightIds('pick')).length).toBe(10);
+    expect(new Set(await rightIds('pick')).size).toBe(ok ? 10 : 9);
+    expect((await rightIds('pick')).length).toBe(ok ? 10 : 9);
     view.unmount();
   });
 });

@@ -32,6 +32,8 @@ import {
   rightFromRows,
   rightRow,
   roundFinished,
+  missedFromRows,
+  missedRow,
   roundFromRows,
   roundRow,
   roundEntries,
@@ -78,9 +80,9 @@ interface Shown {
   before: Round;
 }
 
-/** A new round: the lesson test draws from every exercise, any other round from its own items (unseen first). */
-const freshRound = (practice: LessonPractice, kind: RoundKind, ids: string[], right: ReadonlySet<string>): Round =>
-  kind === 'test' ? drawTestRound(practice, Date.now() % 2147483647) : drawRound(kind, ids, right, Date.now() % 2147483647);
+/** A new round: the lesson test draws from every exercise, any other round from its own items (the previous round's misses, then unseen first). */
+const freshRound = (practice: LessonPractice, kind: RoundKind, ids: string[], right: ReadonlySet<string>, missed: readonly string[] = []): Round =>
+  kind === 'test' ? drawTestRound(practice, Date.now() % 2147483647) : drawRound(kind, ids, right, Date.now() % 2147483647, missed);
 
 export default function PracticeRound({ practice, exerciseId, topicId, contentLang, progressRows, saveRow, onClose, endHeader, feedback }: Props) {
   const { g, colors } = usePracticeColors();
@@ -93,7 +95,9 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
   // the right items of the exercise, grown in place at every right answer
   const [right] = useState(() => rightFromRows(progressRows, topicId, exerciseId, new Set(ids)));
   const [round, setRound] = useState<Round>(
-    () => (isTest ? null : roundFromRows(progressRows, topicId, exerciseId, new Set(ids))) ?? freshRound(practice, exerciseId, ids, right),
+    () =>
+      (isTest ? null : roundFromRows(progressRows, topicId, exerciseId, new Set(ids))) ??
+      freshRound(practice, exerciseId, ids, right, isTest ? [] : missedFromRows(progressRows, topicId, exerciseId, new Set(ids))),
   );
   const [shown, setShown] = useState<Shown | null>(null);
   const { strictAccents, refresh } = useLearner();
@@ -121,6 +125,8 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
     if (roundFinished(next)) {
       const cleared = roundRow(topicId, exerciseId, null);
       saveRow(cleared.itemId, cleared.state, cleared.data);
+      const missedNow = missedRow(topicId, exerciseId, next.bad);
+      saveRow(missedNow.itemId, missedNow.state, missedNow.data);
       const { correct, total } = roundScore(next);
       if (!isTableKind(exerciseId)) {
         const kinds = practice.a2 ? legacyKindsOf(exerciseId, practice.legacyKinds ?? []) : undefined;
@@ -189,7 +195,7 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
         total={total}
         misses={round.misses}
         header={endHeader}
-        onRetake={() => setRound(freshRound(practice, exerciseId, ids, right))}
+        onRetake={() => setRound(freshRound(practice, exerciseId, ids, right, round.bad))}
         onBack={() => closeOrCourse(router)}
         middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
       >
@@ -208,7 +214,7 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
   const entry = id ? byId.get(id) : undefined;
   if (!id || !entry) return null;
   const item = entry.item;
-  const again = view.bad.includes(id);
+  const again = view.bad.includes(id) || (view.again ?? []).includes(id);
   const ctx: ViewCtx = { practice, contentLang, strict: strictAccents, seed: round.seed, report, next, mistyped };
   return (
     <ScrollView
@@ -221,14 +227,15 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
       <RoundHeader
         onExit={onClose}
         exitTestID="grammar-back"
-        progress={{ done: view.ok, total: view.size }}
+        progress={{ done: Math.min(view.n, view.size), total: view.size }}
         progressTestID="grammar-drill-segments"
         level={feedback.level}
         languagePair={feedback.languagePair}
         currentCard={`${feedback.card}:${id}`}
       />
       <Text testID="grammar-drill-progress" style={[styles.counter, { color: g.mu }]}>
-        {s.games.grammarChoice.progress(view.ok + 1, view.size)}
+        {/* the asked items (a miss is not asked again); an old saved round may hold a re-queued extra, hence the cap */}
+        {s.games.grammarChoice.progress(Math.min(view.n + 1, view.size), view.size)}
         {again ? <Text testID="practice-again" style={styles.bold}>{` · ${s.grammar.practice.again}`}</Text> : null}
         {!again && (item as ChoiceItem).isNew ? <Text testID="practice-new" style={styles.bold}>{` · ${s.grammar.practice.newItem}`}</Text> : null}
       </Text>
