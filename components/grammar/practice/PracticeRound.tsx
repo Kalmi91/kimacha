@@ -19,16 +19,16 @@ import { useLearner } from '@/lib/learner';
 import { speechLang } from '@/lib/languages';
 import { drawTestRound, legacyKindsOf } from '@/lib/grammar/a2Practice';
 import { LESSON_TEST_PASS_PCT, lessonTestFromRows, lessonTestKey, mergeLessonTestResult } from '@/lib/grammar/lessonTest';
+import { topicLessonPercent } from '@/lib/grammar/lessonScore';
 import { localDateString } from '@/lib/usageStats';
 import {
   answerRound,
   currentId,
   drawRound,
+  exerciseBestRow,
   finRow,
   isTableKind,
   legacyRowsAtRoundEnd,
-  lessonPracticePercent,
-  progressFromRows,
   rightFromRows,
   rightRow,
   roundFinished,
@@ -62,6 +62,8 @@ interface Props {
   exerciseId: RoundKind;
   topicId: string;
   contentLang: ContentLang;
+  /** The learned language: the lesson % at the round end is the course list's. */
+  learnedLang: string;
   progressRows: ProgressRow[];
   /** The lesson hook's row writer: local state plus game_progress. */
   saveRow: (itemId: string, state: string, data: unknown) => void;
@@ -84,7 +86,7 @@ interface Shown {
 const freshRound = (practice: LessonPractice, kind: RoundKind, ids: string[], right: ReadonlySet<string>, missed: readonly string[] = []): Round =>
   kind === 'test' ? drawTestRound(practice, Date.now() % 2147483647) : drawRound(kind, ids, right, Date.now() % 2147483647, missed);
 
-export default function PracticeRound({ practice, exerciseId, topicId, contentLang, progressRows, saveRow, onClose, endHeader, feedback }: Props) {
+export default function PracticeRound({ practice, exerciseId, topicId, contentLang, learnedLang, progressRows, saveRow, onClose, endHeader, feedback }: Props) {
   const { g, colors } = usePracticeColors();
   const s = t();
   const router = useRouter();
@@ -131,6 +133,8 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
       if (!isTableKind(exerciseId)) {
         const kinds = practice.a2 ? legacyKindsOf(exerciseId, practice.legacyKinds ?? []) : undefined;
         for (const row of legacyRowsAtRoundEnd(progressRows, topicId, exerciseId, correct, total, kinds)) saveRow(row.itemId, row.state, row.data);
+        const bestRow = exerciseBestRow(progressRows, topicId, exerciseId, correct, total);
+        saveRow(bestRow.itemId, bestRow.state, bestRow.data);
         if (practice.a2) {
           const fin = finRow(topicId, exerciseId);
           saveRow(fin.itemId, fin.state, fin.data);
@@ -168,7 +172,7 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
 
   if (!shown && roundFinished(round)) {
     const { correct, total } = roundScore(round);
-    const pct = lessonPracticePercent(practice, progressFromRows(progressRows, practice));
+    const pct = topicLessonPercent(progressRows, learnedLang, topicId) ?? 0;
     if (isTest) {
       const passed = examPassed(correct, total);
       return (

@@ -291,6 +291,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
               exerciseId={practiceId}
               topicId={String(topicId)}
               contentLang={contentLang as ContentLang}
+              learnedLang={learnedLang}
               progressRows={progressRows}
               saveRow={saveRow}
               onClose={() => setPhase('lesson')}
@@ -345,6 +346,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         practice={practice}
         topicId={String(topicId)}
         contentLang={contentLang as ContentLang}
+        learnedLang={learnedLang}
         header={header}
         progressRows={progressRows}
         speaking={speaking}
@@ -365,6 +367,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         practice={practice}
         topicId={String(topicId)}
         contentLang={contentLang as ContentLang}
+        learnedLang={learnedLang}
         tables={lesson.body.filter((b) => b.kind === 'table')}
         header={header}
         progressRows={progressRows}

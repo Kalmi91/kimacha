@@ -15,10 +15,10 @@ import XpChip from '@/components/XpChip';
 import { textOn } from '@/lib/contrast';
 import { t } from '@/lib/i18n';
 import { plainMarkup } from '@/lib/grammar/a2Markup';
-import type { A2Word } from '@/lib/grammar/a2Practice';
+import { legacyKindsOf, type A2Word } from '@/lib/grammar/a2Practice';
 import {
+  exerciseBestShare,
   exerciseShare,
-  lessonPracticePercent,
   progressFromRows,
   rightFromRows,
   textOf,
@@ -27,6 +27,7 @@ import {
 } from '@/lib/grammar/lessonPractice';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { getScrollY, setScrollY } from '@/lib/grammar/scrollMemory';
+import { topicLessonPercent } from '@/lib/grammar/lessonScore';
 import type { ProgressRow } from '@/lib/grammar/useGrammarTopic';
 
 // The lesson page of the 24 A2 lessons, in the order of the approved draft: title row and bar, the subtitle, The rules, When to
@@ -88,6 +89,7 @@ export default function A2Lesson({
   practice,
   topicId,
   contentLang,
+  learnedLang,
   header,
   progressRows,
   speaking,
@@ -99,6 +101,8 @@ export default function A2Lesson({
   practice: LessonPractice;
   topicId: string;
   contentLang: ContentLang;
+  /** The learned language: the bar shows the course list's % of the lesson. */
+  learnedLang: string;
   /** The title row: back button, title, level. */
   header: ReactElement;
   progressRows: ProgressRow[];
@@ -113,7 +117,7 @@ export default function A2Lesson({
   const s = t();
   const a2 = practice.a2!;
   const progress = useMemo(() => progressFromRows(progressRows, practice), [progressRows, practice]);
-  const pct = lessonPracticePercent(practice, progress);
+  const pct = topicLessonPercent(progressRows, learnedLang, topicId) ?? 0;
   const accentText = accentColor(g, colors.tint);
   const lessonColor = marks[a2.color];
   return (
@@ -202,7 +206,7 @@ export default function A2Lesson({
               key={e.id}
               id={e.id}
               label={textOf(e.title, contentLang)}
-              share={exerciseShare(e.items, progress[e.id])}
+              share={exerciseBestShare(progressRows, topicId, e.id, legacyKindsOf(e.id, practice.legacyKinds ?? []), exerciseShare(e.items, progress[e.id]))}
               first={i === 0}
               onPress={() => onStart(e.id)}
             />
