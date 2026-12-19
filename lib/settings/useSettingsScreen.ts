@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { loadNewAmongReviews, saveNewAmongReviews } from '@/lib/learn/newAmongReviews';
 import { Alert, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { File, Paths } from 'expo-file-system';
@@ -59,6 +60,7 @@ export function useSettingsScreen() {
   // The learner's settings live in the store (lib/learner.tsx); this screen reads and writes them through it.
   const learner = useLearner();
   const { refresh, strictAccents, articlePicker, againDelaySec, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, introCard } = learner;
+  const [newAmongReviews, setNewAmongReviews] = useState(true);
   const direction: [string, string] = [learner.source ?? 'en', learner.target];
   // The row of the learning-direction switch and its
   // small sheet.
@@ -95,6 +97,7 @@ export function useSettingsScreen() {
     return Promise.all([
       refresh(['strictAccents']),
       refresh(['tiredButton', 'missCap', 'fatigueDetector', 'newWordGate', 'noPileUp', 'introCard']),
+      loadNewAmongReviews(db).then(setNewAmongReviews),
       db.getWeeklyGoalMinutes().then(setWeeklyGoal),
       db.getUsageStats().then(u => setWeekMinutes(u.thisWeek)),
       db.getDailyNewLimit().then(setDailyNewLimit),
@@ -146,6 +149,11 @@ export function useSettingsScreen() {
 
   const handleNoPileUpToggle = async (v: boolean) => {
     await learner.setNoPileUp(v);
+  };
+
+  const handleNewAmongReviewsToggle = async (v: boolean) => {
+    setNewAmongReviews(v);
+    await saveNewAmongReviews(getDb(), v);
   };
 
   // Direction switch:
@@ -326,6 +334,7 @@ export function useSettingsScreen() {
     fatigueDetector,
     newWordGate,
     noPileUp,
+    newAmongReviews,
     introCard,
     articlePicker,
     goalReached,
@@ -342,6 +351,7 @@ export function useSettingsScreen() {
     handleFatigueDetectorToggle,
     handleNewWordGateToggle,
     handleNoPileUpToggle,
+    handleNewAmongReviewsToggle,
     handleIntroCardToggle,
     handleSelectDirection,
     handleWeeklyGoalChange,

@@ -103,11 +103,11 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
   const choices = useSpeakerChoices();
   const {
     level, direction, directionSheetOpen, setDirectionSheetOpen, weeklyGoal, dailyNewLimit, againDelaySec,
-    strictAccents, articlePicker, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, introCard, goalReached, missingVoices, resetLevels, hasGrammarProgress, resetOpen,
+    strictAccents, articlePicker, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, newAmongReviews, introCard, goalReached, missingVoices, resetLevels, hasGrammarProgress, resetOpen,
     setResetOpen, examSeeded, handleStrictAccentsToggle, handleArticlePickerToggle, handleSelectDirection,
     handleWeeklyGoalChange, handleDailyNewLimitChange, handleAgainDelayChange, handleBackup, handleRestore,
     handleResetDeck, handleResetGrammar, handleSeedExamA1,
-    handleTiredButtonToggle, handleMissCapToggle, handleFatigueDetectorToggle, handleNewWordGateToggle, handleNoPileUpToggle, handleIntroCardToggle,
+    handleTiredButtonToggle, handleMissCapToggle, handleFatigueDetectorToggle, handleNewWordGateToggle, handleNoPileUpToggle, handleNewAmongReviewsToggle, handleIntroCardToggle,
   } = useSettingsScreen();
 
   // the language's own name for the hint ("Magyar"), not its code.
@@ -346,6 +346,14 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.settings.noPileUpHint}</Text>
         </View>
         <BrutalSwitch testID="settings-no-pile-up" accessibilityLabel={s.settings.noPileUp} value={noPileUp} onValueChange={handleNoPileUpToggle} />
+      </Row>
+
+      <Row>
+        <View style={styles.difficultyLabelBox}>
+          <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.newAmongReviews}</Text>
+          <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.settings.newAmongReviewsHint}</Text>
+        </View>
+        <BrutalSwitch testID="settings-new-among-reviews" accessibilityLabel={s.settings.newAmongReviews} value={newAmongReviews} onValueChange={handleNewAmongReviewsToggle} />
       </Row>
 
       </>

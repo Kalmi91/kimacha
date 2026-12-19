@@ -17,6 +17,8 @@ export interface LearnSessionOptions {
   calendarDay: string;
   newLimit: number;
   noPileUp: boolean;
+  /** Kálmán 2026-12-18: new words come among the reviews; missing = off = the old behavior (new words only after the reviews). */
+  newAmongReviews?: boolean;
   parked?: readonly string[];
 }
 
@@ -26,10 +28,12 @@ export function pickLearnSession(cards: Sm2Card[], order: string[], opts: LearnS
     .filter((c) => !opts.parked?.includes(c.itemId))
     // Switching noPileUp off moves the clock to the calendar day, and a word graded today against the lagging clock must not come back today (C07).
     .filter((c) => !(c.state === 'review' && c.lastReview === opts.calendarDay));
-  // A new word missed earlier today belongs to the new-word phase, not to the leftover reviews, so rebuilding the
+  // With newAmongReviews on, noPileUp only moves the learning clock (srsDay); the new words come among the reviews
+  // (mixNewCards, one after every REVIEWS_BEFORE_NEW reviews), Kálmán 2026-12-18.
+  // Off: a new word missed earlier today belongs to the new-word phase, not to the leftover reviews, so rebuilding the
   // queue (tab switch, reopening the app) keeps the rest of the day's new words next to it.
   const hasReviews = queue.some((c) => isReview(c, opts.calendarDay));
-  return opts.noPileUp && hasReviews ? queue.filter((c) => c.state !== 'new') : queue;
+  return opts.noPileUp && hasReviews && !opts.newAmongReviews ? queue.filter((c) => c.state !== 'new') : queue;
 }
 
 /** Add the remaining daily budget as soon as the reviews finish, including after a parked miss. */
@@ -37,7 +41,7 @@ export function continueLearnSession(queue: QueuedSm2Card[], cards: Sm2Card[], o
   if (!opts.noPileUp) return queue;
   const active = queue.filter((c) => !opts.parked?.includes(c.itemId));
   // Undoing the last review hides the fresh cards again; misses in the new-word phase keep their existing gate.
-  if (active.some((c) => c.state !== 'new' && reviewIds.has(c.itemId))) return active.filter((c) => c.state !== 'new');
+  if (!opts.newAmongReviews && active.some((c) => c.state !== 'new' && reviewIds.has(c.itemId))) return active.filter((c) => c.state !== 'new');
   return active.length > 0 ? active : pickLearnSession(cards, order, opts);
 }
 
@@ -136,6 +140,8 @@ export function requeueAfterUndo(
 // one comes in only after this one was typed right ("Knew it" graduates it, it leaves the queue);
 // until then it rotates with the missed reviews. Once the reviews are done, the new words flow
 // as before (several missed ones may rotate together).
+// Kálmán 2026-12-18: 5 reviews, then 1 new word.
+export const REVIEWS_BEFORE_NEW = 5;
 const LEARNING_NEAR = 10;
 const LEARNING_PULL_AT = 3;
 
@@ -148,7 +154,7 @@ function isReview(card: Sm2Card, today: string): boolean {
  * the other new cards wait behind every review; while a new word introduced today is still being
  * learned, all new cards wait. Without reviews left the queue is not touched.
  */
-export function mixNewCards(queue: QueuedSm2Card[], today: string): QueuedSm2Card[] {
+export function mixNewCards(queue: QueuedSm2Card[], today: string, gap: number = 1): QueuedSm2Card[] {
   if (!queue.some((c) => isReview(c, today))) return queue;
   const isMissedToday = (c: Sm2Card) => c.state === 'learning' && c.introducedAt === today;
   // FB636: a new word missed today and rebuilt without a timer (reload, level switch) sits behind every due
@@ -166,7 +172,8 @@ export function mixNewCards(queue: QueuedSm2Card[], today: string): QueuedSm2Car
   // missed words cannot pile up. One far back with a timer does not hold all new words for hundreds of cards.
   if (rest.slice(0, LEARNING_NEAR).some(isMissedToday) || rest.filter(isMissedToday).length >= 2) return [...rest, ...fresh];
   const [first, ...later] = fresh;
-  const at = base[0] === first ? 0 : 1;
+  const cur = base.indexOf(first);
+  const at = Math.min(cur <= gap ? cur : gap, rest.length);
   return [...rest.slice(0, at), first, ...rest.slice(at), ...later];
 }
 

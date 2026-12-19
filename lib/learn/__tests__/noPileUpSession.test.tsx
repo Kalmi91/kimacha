@@ -19,6 +19,7 @@ import { localDateString } from '@/lib/usageStats';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { emptyFatigue, FATIGUE_KEY } from '../fatigue';
 import { usePcicSession } from '../usePcicSession';
+import { saveNewAmongReviews } from '@/lib/learn/newAmongReviews';
 
 const day = localDateString();
 const reviewDay = '2026-01-01';
@@ -38,6 +39,7 @@ beforeEach(async () => {
   await db.setDailyNewLimit(5);
   await db.setPcicNewBonus(0, day);
   await db.setNoPileUp(true);
+  await saveNewAmongReviews(db, false);
   await db.setSrsDay({ srsDay: reviewDay, srsDayStepOn: reviewDay });
   await db.setMissCap(false);
   await db.setTiredButton(false);
@@ -45,29 +47,31 @@ beforeEach(async () => {
   await db.setNewWordGate(true);
 });
 
-it('keeps reviews and the day on reopening, releases five new words after the last review and restores reviews on undo', async () => {
+it('keeps reviews and the day on reopening, brings the first new word after five reviews and restores reviews on undo', async () => {
+  await saveNewAmongReviews(getDb(), true);
   const db = getDb();
-  await db.upsertPcicCard(review('a1-w0'));
-  await db.upsertPcicCard(review('a1-w1', '2026-01-02'));
+  for (let i = 0; i < 5; i++) await db.upsertPcicCard(review(`a1-w${i}`));
+  await db.upsertPcicCard(review('a1-w5', '2026-01-02'));
+  const reviews = ['a1-w0', 'a1-w1', 'a1-w2', 'a1-w3', 'a1-w4'];
   const first = await open();
-  expect(first.result.current.queue.map((c) => c.itemId)).toEqual(['a1-w0']);
+  expect(first.result.current.queue.slice(0, 5).map((c) => c.itemId).sort()).toEqual(reviews);
+  expect(first.result.current.queue[5].state).toBe('new');
   expect(first.result.current.srsDay).toBe(reviewDay);
-  expect(first.result.current.newRemaining).toBe(0);
+  expect(first.result.current.newRemaining).toBe(5);
   first.unmount();
   const hook = await open();
-  expect(hook.result.current.queue.map((c) => c.itemId)).toEqual(['a1-w0']);
+  expect(hook.result.current.queue.slice(0, 5).map((c) => c.itemId).sort()).toEqual(reviews);
   expect(hook.result.current.srsDay).toBe(reviewDay);
-  await act(async () => { await hook.result.current.handleGrade('good'); });
-  expect(hook.result.current.newRemaining).toBe(5);
+  for (let i = 0; i < 5; i++) await act(async () => { await hook.result.current.handleGrade('good'); });
+  expect(hook.result.current.current?.state).toBe('new');
   expect(hook.result.current.dueRemaining).toBe(0);
   expect(await db.getPcicCard('a1-w0')).toMatchObject({ due: '2026-01-04', lastReview: day });
   await act(async () => { await hook.result.current.handleUndo(); });
-  expect(hook.result.current.queue.map((c) => c.itemId)).toEqual(['a1-w0']);
-  await act(async () => { await hook.result.current.handleDontLearn(); });
-  expect(hook.result.current.newRemaining).toBe(5);
+  expect(hook.result.current.queue[0].state).not.toBe('new');
   await act(async () => { await hook.result.current.handleGrade('good'); });
-  expect(await db.getPcicCard('a1-w2')).toMatchObject({ due: '2026-01-02', introducedAt: day, lastReview: day });
-  expect(hook.result.current.newRemaining).toBe(4);
+  expect(hook.result.current.current?.state).toBe('new');
+  await act(async () => { await hook.result.current.handleGrade('good'); });
+  expect(await db.getPcicCard('a1-w6')).toMatchObject({ due: '2026-01-02', introducedAt: day, lastReview: day });
 });
 
 it('advances once after a long break, filtering higher-level and orphan cards exactly like Learn', async () => {
@@ -120,4 +124,13 @@ it('keeps the independent new-word gate switch after finishing reviews', async (
   await act(async () => { await hook.result.current.handleGrade('again'); });
   expect(hook.result.current.current?.itemId).toBe('a1-w1');
   expect(hook.result.current.newRemaining).toBe(4);
+});
+
+it('with "New words among the reviews" off, no new word is offered while reviews remain (the old behavior)', async () => {
+  const db = getDb();
+  for (let i = 0; i < 5; i++) await db.upsertPcicCard(review(`a1-w${i}`));
+  await saveNewAmongReviews(db, false);
+  const hook = await open();
+  expect(hook.result.current.queue.every((c) => c.state !== 'new')).toBe(true);
+  expect(hook.result.current.newRemaining).toBe(0);
 });

@@ -1,7 +1,7 @@
 import { MemoryDB } from '@/lib/database.web';
 import { advanceLearnSrsDay, loadSrsDay, readSrsDay, stepSrsDay } from '../srsDay';
 import { addDays, sm2NewCard, sm2Review, sm2MarkKnown } from '@/lib/sm2';
-import { continueLearnSession, pickLearnSession, requeueAfterGrade, requeueAfterUndo, skipReplacement } from '@/lib/pcicSession';
+import { REVIEWS_BEFORE_NEW, continueLearnSession, pickLearnSession, requeueAfterGrade, requeueAfterUndo, skipReplacement } from '@/lib/pcicSession';
 import { arrangeQueue, emptyFatigue } from '../fatigue';
 import { DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 
@@ -98,18 +98,24 @@ describe('the learning clock', () => {
   });
 });
 
-describe('reviews before new words', () => {
-  it('offers zero new cards while reviews remain, then the five-card budget in the same session', () => {
+describe('new words among the reviews', () => {
+  it('offers the five-card budget while reviews remain, the first new word after five reviews, and keeps it after an undo', () => {
+    const on = { ...opts, newAmongReviews: true };
     const card = review('due');
-    expect(pickLearnSession([card], order, opts)).toEqual([card]);
+    const cards = [card, ...Array.from({ length: 5 }, (_, i) => review(`due${i + 1}`))];
+    const picked = pickLearnSession(cards, order, on);
+    expect(picked.filter((c) => c.state === 'new').map((c) => c.itemId)).toEqual(order.slice(1, 6));
+    const arranged = arrangeQueue(picked, calendarDay, emptyFatigue(calendarDay), { tiredButton: false, missCap: false, mixNew: true, newGap: REVIEWS_BEFORE_NEW });
+    expect(arranged.slice(0, 5).every((c) => c.state === 'review')).toBe(true);
+    expect(arranged[5].itemId).toBe('new-0');
     const missed = sm2Review(card, 'again', srsDay, calendarDay);
-    const waiting = requeueAfterGrade([card], missed, srsDay, 'again');
-    expect(continueLearnSession(waiting, [missed], order, opts, new Set(['due']))).toEqual(waiting);
+    const waiting = requeueAfterGrade(picked, missed, srsDay, 'again');
+    expect(continueLearnSession(waiting, [missed], order, on, new Set(['due']))).toEqual(waiting);
     const graded = sm2Review(missed, 'good', srsDay, calendarDay);
-    const fresh = continueLearnSession([], [graded], order, opts, new Set(['due']));
+    const fresh = continueLearnSession([], [graded], order, on, new Set(['due']));
     expect(fresh.map((c) => c.itemId)).toEqual(order.slice(1, 6));
     const undone = requeueAfterUndo(fresh, card, graded, srsDay);
-    expect(continueLearnSession(undone, [card], order, opts, new Set(['due']))).toEqual([card]);
+    expect(continueLearnSession(undone, [card], order, on, new Set(['due']))).toEqual(undone);
   });
 
   it('respects calendar introductions, bonus and parked reviews', () => {

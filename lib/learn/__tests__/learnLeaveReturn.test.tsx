@@ -26,6 +26,7 @@ import { countFinishedToday, dayProgressPercent, finishedInBatch } from '@/lib/p
 import { addDays, sm2NewCard, sm2Review } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
 import { usePcicSession } from '../usePcicSession';
+import { saveNewAmongReviews } from '@/lib/learn/newAmongReviews';
 
 const day = localDateString();
 const reviewDay = '2026-01-01';
@@ -114,6 +115,7 @@ const baseSetup = async () => {
   await db.setDailyNewLimit(5);
   await db.setPcicNewBonus(0, day);
   await db.setNoPileUp(true);
+  await saveNewAmongReviews(db, false);
   await db.setSrsDay({ srsDay: reviewDay, srsDayStepOn: reviewDay });
   await db.setMissCap(false);
   await db.setTiredButton(false);
