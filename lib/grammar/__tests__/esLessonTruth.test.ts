@@ -561,9 +561,27 @@ describe('every Spanish sentence of the lessons', () => {
   it('has a file for every lesson of the app, and no other', () => {
     expect(LESSONS.map((l) => l.topic).sort()).toEqual([...A2_TOPICS].sort());
   });
-  it('names the short ordinals only before a noun in the titles', () => {
+  it('names the short ordinals only before a noun in the titles, here and in the course list', () => {
     const problems = LESSONS.flatMap((l) => [l.title, l.sub].flatMap((t) => LANGS.map((lang) => t[lang] ?? '')).filter((t) => ORDINAL_WITHOUT_NOUN.test(t)).map((t) => `${l.topic}: ${t}`));
-    expect(problems).toEqual([]);
+    // the same lesson's title in the course list (syllabus, with its German and Hungarian) and in the older lesson pages
+    const DATA = path.join(__dirname, '../../../data');
+    const read = (f: string): unknown => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
+    const titles: string[] = [];
+    const walk = (v: unknown, key: string, parent: string): void => {
+      if (typeof v === 'string') {
+        if (key === 'title' || parent === 'title') titles.push(v);
+      } else if (Array.isArray(v)) v.forEach((x) => walk(x, key, parent));
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k, key);
+    };
+    const pages = fs.readdirSync(path.join(DATA, 'games/grammar/es')).filter((f) => f.endsWith('.json'));
+    for (const f of ['grammar/syllabus.json', 'games/grammar-de/syllabus.json', 'games/grammar-hu/syllabus.json', ...pages.map((x) => `games/grammar/es/${x}`)]) walk(read(f), '', '');
+    // the German and Hungarian of the older pages are kept by their English text
+    const known = new Set(titles);
+    for (const lang of ['de', 'hu'])
+      for (const f of pages.filter((x) => fs.existsSync(path.join(DATA, `games/grammar-${lang}/es/${x}`))))
+        for (const [en, other] of Object.entries(read(`games/grammar-${lang}/es/${f}`) as Record<string, string>)) if (known.has(en)) titles.push(other);
+    expect(titles.length).toBeGreaterThan(100);
+    expect([...problems, ...titles.filter((t) => ORDINAL_WITHOUT_NOUN.test(t))]).toEqual([]);
   });
   it('makes none of the mistakes a learner would copy', () => {
     const problems: string[] = [];
