@@ -20,7 +20,7 @@ import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker'
 import { sm2Review, sm2MarkKnown, sm2MarkLearned, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import { introSides, introSpokenWord, shouldIntro } from '@/lib/learn/introCard';
 import { FLOW_GAME_ID, buildMatchWindow, liveFlowRows, matchRows, matchWindowDue, missingTypeCards, nextRecall, readFlowRows, recallDueDay, stagedIds, typeGraduates, withStage, withoutRow, withoutStaged, type FlowRow } from '@/lib/learn/a1Flow';
-import { pickLearnSession, continueLearnSession, skipReplacement, restoreReturnTimers, type LearnSessionOptions } from '@/lib/pcicSession';
+import { pickLearnSession, continueLearnSession, skipReplacement, restoreReturnTimers, REVIEWS_BEFORE_NEW, type LearnSessionOptions } from '@/lib/pcicSession';
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
 import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
 import { cardsForLevel } from '@/lib/pcicLevels';
@@ -34,6 +34,7 @@ import { EXAM_LEVELS } from '@/lib/exam/types';
 import { examStatusFor, examUnlock, levelHasLesson, type ExamLevelStatus } from '@/lib/exam/unlock';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
+import { loadNewAmongReviews } from '@/lib/learn/newAmongReviews';
 import { arrangeQueue, emptyFatigue, FATIGUE_KEY, isFatigueReview, readFatigue, recordMiss, undoMiss, type FatigueOptions, type FatigueState } from '@/lib/learn/fatigue';
 import { answerLog } from '@/lib/answerLog';
 import { ensureSeeded, recordWordAnswer, restoreWordEntry, type MissedRow } from '@/lib/missedWords';
@@ -94,6 +95,7 @@ export function usePcicSession() {
   const todayRef = useRef('');
   const [srsDay, setSrsDay] = useState('');
   const noPileUpRef = useRef(true);
+  const newAmongReviewsRef = useRef(true);
   const reviewIdsRef = useRef<ReadonlySet<string>>(new Set());
   // day|level|source|target of the last load: a refocus of the same session keeps its screen state (load()).
   const sessionKeyRef = useRef('');
@@ -254,7 +256,9 @@ export function usePcicSession() {
     const flow = introOn ? liveFlowRows(readFlowRows(await db.getGameProgress(FLOW_GAME_ID)), cards) : [];
     stagedRef.current = stagedIds(flow);
     const { tiredButton, missCap, fatigueDetector, newWordGate } = await refresh(['tiredButton', 'missCap', 'fatigueDetector', 'newWordGate']);
-    const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGate: newWordGate };
+    const newAmongReviews = await loadNewAmongReviews(db);
+    newAmongReviewsRef.current = newAmongReviews;
+    const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGate: newWordGate, newGap: newAmongReviews ? REVIEWS_BEFORE_NEW : 1 };
     const loadedFatigue = tiredButton || missCap || fatigueDetector ? readFatigue(await loadResumeValue(db, FATIGUE_KEY), day) : emptyFatigue(day);
     const parked = missCap ? loadedFatigue.parked : [];
     const noPileUp = await db.getNoPileUp();
@@ -294,7 +298,7 @@ export function usePcicSession() {
     // The tired button was switched off while tired mode was on: the saved order is the tired one, so only its top card is kept (C56).
     const staleTired = resume !== null && !(tiredButton || fatigueDetector) && readFatigue(await loadResumeValue(db, FATIGUE_KEY), day).tired;
     const resumeOrder = staleTired ? { ...resume, order: resume.order.slice(0, 1) } : resume;
-    const pickedBase = pickLearnSession(cards, flowOrder(newOrder, stagedRef.current), { srsDay: reviewDay, calendarDay: day, noPileUp, parked, newLimit: pcicSessionNewLimit({ limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }) });
+    const pickedBase = pickLearnSession(cards, flowOrder(newOrder, stagedRef.current), { srsDay: reviewDay, calendarDay: day, noPileUp, newAmongReviews, parked, newLimit: pcicSessionNewLimit({ limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }) });
     // The typing cards of the flow (a recall answered "knew it" earlier today) are rebuilt from their rows after a reload.
     // A card missed today keeps the return time stored with its grade (restoreReturnTimers): the queue is rebuilt without the snapshot too.
     const picked = restoreReturnTimers([...pickedBase, ...missingTypeCards(pickedBase, cards, flow).filter((c) => !parked.includes(c.itemId))], day);
@@ -696,7 +700,7 @@ export function usePcicSession() {
     const introducedThisLevel = activeCards.filter((c) => c.introducedAt === today).length;
     const introducedAllLevels = [...activeCards, ...allLevelCards.filter((c) => !cards.has(c.itemId) && findPcicItem(c.itemId) !== undefined)].filter((c) => c.introducedAt === today).length;
     return {
-      srsDay, calendarDay: today, noPileUp: noPileUpRef.current,
+      srsDay, calendarDay: today, noPileUp: noPileUpRef.current, newAmongReviews: newAmongReviewsRef.current,
       parked: fatigueOptionsRef.current.missCap ? fatigueRef.current.parked : [],
       newLimit: pcicSessionNewLimit({ limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }),
     };
@@ -986,7 +990,7 @@ export function usePcicSession() {
       pickLearnSession(
         activeCards,
         flowOrder(newOrder, stagedRef.current),
-        { srsDay, calendarDay: today, noPileUp: noPileUpRef.current,
+        { srsDay, calendarDay: today, noPileUp: noPileUpRef.current, newAmongReviews: newAmongReviewsRef.current,
           parked: fatigueOptionsRef.current.missCap ? fatigueRef.current.parked : [],
           newLimit: pcicSessionNewLimit({ limit: dailyNewLimit, bonus: next, introducedAllLevels, introducedThisLevel: introducedToday }) }
       )

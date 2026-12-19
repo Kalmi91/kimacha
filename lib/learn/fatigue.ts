@@ -20,6 +20,8 @@ export interface FatigueOptions {
   keepFirst?: boolean;
   // Session callers request the existing normal ordering here, so every queue build has one entry point.
   mixNew?: boolean;
+  // Kálmán 2026-12-18: reviews before the first new word (REVIEWS_BEFORE_NEW with the switch on); missing = 1.
+  newGap?: number;
 }
 
 export const emptyFatigue = (day: string): FatigueState => ({ day, tired: false, misses: {}, parked: [] });
@@ -69,7 +71,7 @@ export function arrangeQueue(queue: QueuedSm2Card[], day: string, value: Fatigue
 function arrangeFatigue(queue: QueuedSm2Card[], day: string, value: FatigueState, opts: FatigueOptions): QueuedSm2Card[] {
   const state = value.day === day ? value : emptyFatigue(day);
   const base = opts.missCap && state.parked.length > 0 ? queue.filter((c) => !state.parked.includes(c.itemId)) : queue;
-  if (!(opts.tiredButton || opts.detector) || !state.tired) return opts.mixNew ? mixNewCards(base, day) : base;
+  if (!(opts.tiredButton || opts.detector) || !state.tired) return opts.mixNew ? mixNewCards(base, day, opts.newGap ?? 1) : base;
   const head = opts.keepFirst ? base.slice(0, 1) : [];
   const rest = opts.keepFirst ? base.slice(1) : base;
   const ordinary = (c: QueuedSm2Card) => isFatigueReview(c, day) && c.returnAt === undefined;
