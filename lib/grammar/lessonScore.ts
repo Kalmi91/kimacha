@@ -4,7 +4,8 @@
 // (written in app/grammar/[topic].tsx's `finish`, one round at a time, every
 // kind) turn into one cumulative lesson percentage.
 
-import { withTopicAliases } from './topicAlias';
+import { GRAMMAR_TOPIC_ALIAS, withTopicAliases } from './topicAlias';
+import { doneGrammarTopicProgress, lessonKinds } from './syllabus';
 
 /** `null` when nothing has been answered yet, otherwise the rounded percent. */
 export function lessonPercent(answered: number, correct: number): number | null {
@@ -220,4 +221,19 @@ export function lessonScoresByTopic(rawRows: Row[], kindsOf: (topicId: string) =
     if (!result.has(topicId)) result.set(topicId, pct);
   }
   return result;
+}
+
+/**
+ * One lesson's % exactly as the course list shows it (lessonScoresByTopic + the done-round fallback of lessonBadgePercent), for the
+ * lesson screen: the rows are narrowed to this lesson (and the lessons merged into it) first, so no other lesson is read.
+ */
+export function topicLessonPercent(rows: readonly Row[], lang: string, topicId: string): number | null {
+  const own = rows.filter((r) => {
+    const sep = r.itemId.indexOf(':');
+    const t = sep < 0 ? r.itemId : r.itemId.slice(0, sep);
+    return t === topicId || GRAMMAR_TOPIC_ALIAS[t] === topicId;
+  });
+  const percent = lessonScoresByTopic(own, (id) => lessonKinds(lang, id)).get(topicId) ?? null;
+  const p = doneGrammarTopicProgress(lang, own).get(topicId);
+  return lessonBadgePercent(percent, p?.correct, p?.total);
 }

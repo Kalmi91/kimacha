@@ -14,9 +14,9 @@ import { t } from '@/lib/i18n';
 import { meterPair, meterTrack } from '@/lib/grammar/a2Colors';
 import {
   EXERCISE_IDS,
+  exerciseBestShare,
   exerciseOf,
   exerciseShare,
-  lessonPracticePercent,
   progressFromRows,
   textOf,
   type ExerciseId,
@@ -24,6 +24,8 @@ import {
 } from '@/lib/grammar/lessonPractice';
 import type { ContentLang, LessonBlock } from '@/lib/grammar/lessonTypes';
 import { getScrollY, setScrollY } from '@/lib/grammar/scrollMemory';
+import { topicLessonPercent } from '@/lib/grammar/lessonScore';
+import type { GrammarKind } from '@/lib/games/content';
 import type { ProgressRow } from '@/lib/grammar/useGrammarTopic';
 
 // The lesson page of "Preterite or imperfect?" (shown instead of the generic lesson page when `practiceFor` gives the lesson its
@@ -99,10 +101,14 @@ export function ExerciseButton({ id, label, share, first, onPress }: { id: Exerc
   );
 }
 
+/** The old kind a round of the exercise also scored before the own best row existed (pick and trans had none). */
+const OLD_KIND: Partial<Record<ExerciseId, GrammarKind>> = { choice: 'choice', match: 'match', why: 'why', order: 'order', opencloze: 'opencloze', transform: 'transform' };
+
 export default function PracticeLesson({
   practice,
   topicId,
   contentLang,
+  learnedLang,
   tables,
   header,
   progressRows,
@@ -115,6 +121,8 @@ export default function PracticeLesson({
   practice: LessonPractice;
   topicId: string;
   contentLang: ContentLang;
+  /** The learned language: the bar shows the course list's % of the lesson. */
+  learnedLang: string;
   /** The lesson's own verb tables (the forms card is read from them). */
   tables: LessonBlock[];
   /** The title row: back button, title, level. */
@@ -131,7 +139,7 @@ export default function PracticeLesson({
   const s = t();
   const { page } = practice;
   const progress = useMemo(() => progressFromRows(progressRows, practice), [progressRows, practice]);
-  const pct = lessonPracticePercent(practice, progress);
+  const pct = topicLessonPercent(progressRows, learnedLang, topicId) ?? 0;
   const accentText = accentColor(g, colors.tint);
   return (
     <View style={[topicStyles.container, { backgroundColor: colors.background }]}>
@@ -180,7 +188,7 @@ export default function PracticeLesson({
               key={id}
               id={id}
               label={textOf(exerciseOf(practice, id).title, contentLang)}
-              share={exerciseShare(exerciseOf(practice, id).items, progress[id])}
+              share={exerciseBestShare(progressRows, topicId, id, OLD_KIND[id] ? [OLD_KIND[id]!] : [], exerciseShare(exerciseOf(practice, id).items, progress[id]))}
               first={i === 0}
               onPress={() => onStart(id)}
             />

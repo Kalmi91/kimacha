@@ -40,7 +40,7 @@ import {
 } from '@/lib/grammar/lessonPractice';
 import { kindBestKey } from '@/lib/grammar/lessonScore';
 import { lessonTestUnlocked } from '@/lib/grammar/lessonTest';
-import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress, lessonFor } from '@/lib/grammar/syllabus';
+import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress, lessonFor, lessonKinds } from '@/lib/grammar/syllabus';
 import { speechLang } from '@/lib/languages';
 import { setLanguage } from '@/lib/i18n';
 import { speak } from '@/lib/speech';
@@ -349,12 +349,12 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
     it('after a round the button fills by the share of different right items and the bar shows the average, also after reopening', async () => {
       let view = await openLesson();
       await startExercise('choice');
-      const round = await playRound('choice', new Set(), false);
+      await playRound('choice', new Set(), false);
       await backToLesson();
-      const share = round.size / idsOf('choice').length;
+      const share = 1; // a 10/10 round fills the task (2026-12-19: the best round, not the item coverage)
       expect(widthOf('grammar-start-choice-fill')).toBe(`${share * 100}%`);
       expect(screen.queryByTestId('grammar-start-match-fill')).toBeNull();
-      const pct = Math.floor((share / 8) * 100 + 1e-6);
+      const pct = Math.round(100 / lessonKinds('es', TOPIC).length); // the lesson % of the course list
       expect(screen.getByTestId('practice-percent')).toHaveTextContent(`${pct}%`);
       expect(widthOf('practice-bar-fill')).toBe(`${pct}%`);
       expect(pct).toBeGreaterThan(0);

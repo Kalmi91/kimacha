@@ -481,6 +481,33 @@ export function progressFromRows(rows: readonly PracticeRow[], p: LessonPractice
 /** A round of an exercise finished once (the A2 lesson test unlocks when all 6 have): the exercise's own `:fin` row. */
 export const finKey = (topicId: string, exercise: ExerciseId): string => `${rightKey(topicId, exercise)}:fin`;
 export const finRow = (topicId: string, exercise: ExerciseId): PracticeRow => ({ itemId: finKey(topicId, exercise), state: 'fin', data: { v: 1 } });
+/** The best finished round of an exercise (its fill on the lesson page: 10/10 = a full task), written at every round end. */
+export const exerciseBestKey = (topicId: string, exercise: ExerciseId): string => `${rightKey(topicId, exercise)}:best`;
+const isScore = (v: unknown): v is { correct: number; total: number } =>
+  typeof v === 'object' && v !== null && typeof (v as { correct?: unknown }).correct === 'number' && typeof (v as { total?: unknown }).total === 'number' && (v as { total: number }).total > 0;
+const shareOf = (s: { correct: number; total: number }): number => Math.min(1, Math.max(0, s.correct / s.total));
+
+/** The row for a finished round: the better of the stored best and this round (an equal score keeps the stored one). */
+export function exerciseBestRow(rows: readonly PracticeRow[], topicId: string, exercise: ExerciseId, correct: number, total: number): PracticeRow {
+  const was = rows.find((r) => r.itemId === exerciseBestKey(topicId, exercise) && r.state === 'best')?.data;
+  const keep = isScore(was) && total > 0 && shareOf(was) >= correct / total;
+  const data = keep ? { v: 1, correct: (was as { correct: number }).correct, total: (was as { total: number }).total } : { v: 1, correct, total };
+  return { itemId: exerciseBestKey(topicId, exercise), state: 'best', data };
+}
+
+/**
+ * The fill of an exercise's button, 0..1: its own best round; else the best of the old kinds' best rounds it also scores (rounds played
+ * before the own row existed); else `coverage` (exerciseShare), so older progress never shows less than it did.
+ */
+export function exerciseBestShare(rows: readonly PracticeRow[], topicId: string, exercise: ExerciseId, fallbackKinds: readonly GrammarKind[], coverage = 0): number {
+  const own = rows.find((r) => r.itemId === exerciseBestKey(topicId, exercise) && r.state === 'best')?.data;
+  if (isScore(own)) return shareOf(own);
+  const old = fallbackKinds.flatMap((k) => {
+    const d = rows.find((r) => r.itemId === kindBestKey(topicId, k) && r.state === 'best')?.data;
+    return isScore(d) ? [shareOf(d)] : [];
+  });
+  return old.length > 0 ? Math.max(...old) : coverage;
+}
 export const exercisesFinished = (rows: readonly PracticeRow[], p: LessonPractice): boolean =>
   p.exercises.length > 0 && p.exercises.every((e) => rows.some((r) => r.itemId === finKey(p.topic, e.id) && r.state === 'fin'));
 

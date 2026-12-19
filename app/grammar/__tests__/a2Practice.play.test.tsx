@@ -21,7 +21,8 @@ import { getDb } from '@/lib/database';
 import { saveDrillResume } from '@/lib/drillResume';
 import { drawTestRound, type A2Cell, type A2OrderItem, type A2PickItem, type A2TransformItem, type A2TransItem, type A2WhyItem } from '@/lib/grammar/a2Practice';
 import { drawRound, fromEsAccept, practiceFor, roundEntries, roundKey, xpItemId, type RoundEntry, type RoundKind } from '@/lib/grammar/lessonPractice';
-import { GRAMMAR_PROGRESS_KEY } from '@/lib/grammar/syllabus';
+import { topicLessonPercent } from '@/lib/grammar/lessonScore';
+import { GRAMMAR_PROGRESS_KEY, lessonKinds } from '@/lib/grammar/syllabus';
 import { setLanguage } from '@/lib/i18n';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
 import { localDateString } from '@/lib/usageStats';
@@ -415,6 +416,52 @@ describe('the A2 word order task: holes and drag handlers', () => {
     const after = screen.getByTestId('practice-placed-pos-0');
     expect(after.props.onMoveShouldSetResponderCapture).toBeUndefined();
     expect(after.props.onResponderRelease).toBeUndefined();
+    view.unmount();
+  });
+});
+
+// Kálmán 2026-12-19 (rows 858/859, "a"): the % inside the lesson is the course list's %, and a task fills from its best round.
+describe('the lesson % and the task fill are the best round', () => {
+  const TOPIC = 'haber-impersonal-tiempos';
+  beforeEach(async () => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW);
+    await getDb().setOnboarding('en', 'es');
+    (getDb() as any).__setLevelForTest('A1');
+    setLanguage('en');
+    mockTopicId = TOPIC;
+    await getDb().resetGameProgress(GRAMMAR_PROGRESS_KEY);
+    await getDb().resetGameProgress(RESUME_GAME_ID);
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+  const seed70 = async () => {
+    for (const k of lessonKinds('es', TOPIC)) await getDb().setGameProgress(GRAMMAR_PROGRESS_KEY, `${TOPIC}:${k}:best`, 'best', { correct: 7, total: 10 });
+  };
+
+  it('shows the course value inside the lesson', async () => {
+    await seed70();
+    const rows = await getDb().getGameProgress(GRAMMAR_PROGRESS_KEY);
+    expect(topicLessonPercent(rows, 'es', TOPIC)).toBe(70);
+    const view = await openLesson(TOPIC);
+    expect(screen.getByTestId('practice-percent')).toHaveTextContent('70%');
+    view.unmount();
+  });
+
+  it('fills the task fully after a 10/10 round on a task with more than 10 items', async () => {
+    const p = practiceOf();
+    const entries = roundEntries(p, 'pick');
+    expect(entries.size).toBeGreaterThan(10);
+    const view = await openLesson(TOPIC);
+    await press('grammar-start-pick');
+    const round = drawRound('pick', [...entries.keys()], new Set(), SEED);
+    for (const id of round.ids) await answer(entries.get(id)!, true);
+    expect(screen.getByTestId('grammar-score')).toHaveTextContent('10/10');
+    expect(screen.getByTestId('grammar-lesson-percent')).toBeTruthy();
+    await press('grammar-back-to-lesson');
+    const fill = screen.getByTestId('grammar-start-pick-fill');
+    expect(require('react-native').StyleSheet.flatten(fill.props.style).width).toBe('100%');
+    expect(screen.getByTestId('grammar-start-pick').props.accessibilityValue.now).toBe(100);
     view.unmount();
   });
 });
