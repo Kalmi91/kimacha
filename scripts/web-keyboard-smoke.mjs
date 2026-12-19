@@ -583,6 +583,18 @@ class Session {
     await this.measure();
     if (arrived === 'howto') await this.tap(howto, 'Skip on the how-to screen');
     if (arrived === 'welcome' && expected.sel !== welcome.sel) await this.tap(testId('cloud-welcome-third'), 'Skip on the welcome screen');
+    await this.closeThanks();
+  }
+
+  // The thank-you popup of a new version (components/ThanksPopup.tsx) covers the screen the first time that version opens, and a
+  // guest's "seen" flag does not survive a page load, so a screen opened by URL shows it again: close it the way a user does.
+  async closeThanks() {
+    const close = testId('thanks-popup-close');
+    const shown = await until(() => this.ev(`!!window.__kbd.find(${JSON.stringify(close)})`), 5000);
+    if (!shown) return;
+    await this.tap(close, 'Close on the thank-you popup');
+    const gone = await until(() => this.ev(`!window.__kbd.find(${JSON.stringify(close)})`), FIND_MS);
+    if (!gone) throw new CannotRun('the thank-you popup did not close');
   }
 
   async imeShown() {
@@ -732,6 +744,8 @@ async function walkScreens(s) {
     await s.tap(testId('onboarding-theme-next'), 'the theme button');
     // Not A1: its new words start on a card without a typing field (lib/learn/introCard.ts).
     await s.tap(testId('level-row-A2'), 'the A2 level');
+    // The thank-you popup waits until onboarding is done, then comes up over the first screen.
+    await s.closeThanks();
     console.log('  ok    onboarding');
   });
   await s.screen('Learn card', async () => {
