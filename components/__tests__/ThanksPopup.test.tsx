@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { fireEvent, render } from '@testing-library/react-native';
 import ThanksPopup from '../ThanksPopup';
 import { thanksKey } from '@/lib/thanksPopup';
@@ -92,5 +95,18 @@ describe('data/thanks.json (the real file is mocked above, so this reads it dire
       update: ['Zsike', 'Hoa'],
       earlier: ['Sylvia', 'Ramzy', 'Sarah Anderson', 'LeartiB', 'Brian Kessler', 'Kristina', 'Cornelia', 'Pablo', 'Gary', 'Paintwet', 'Kiss Judith', 'Ludmila', 'Amelotte', 'sanna'],
     });
+  });
+
+  it('thanks the same names again in 4.2.36, as 4.2.34 was on the web for a day only', () => {
+    const real = jest.requireActual('@/data/thanks.json') as Record<string, { update: string[]; earlier: string[] }>;
+    expect(real['4.2.36']).toEqual(real['4.2.34']);
+  });
+});
+
+describe('app/_layout.tsx', () => {
+  it('mounts the popup on the web only, not in the APK', () => {
+    const layout = readFileSync(join(__dirname, '../../app/_layout.tsx'), 'utf8');
+    expect(layout.match(/<ThanksPopup\b/g)).toHaveLength(1);
+    expect(layout).toMatch(/\{Platform\.OS === 'web' && \(\s*<ThanksPopup\b/);
   });
 });
