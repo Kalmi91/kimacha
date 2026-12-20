@@ -208,23 +208,26 @@ describe('Sentences tab: level picker (FB556)', () => {
     expect(await roundItems()).toEqual(['a1-w1', 'a1-w2']);
   });
 
-  it('a level with words not learned yet brings them as new words instead of an empty screen (FB564)', async () => {
+  it('a level with words not learned yet brings no new word: the empty line, nothing is introduced (2026-12-19)', async () => {
     await learn(['a1-w1', 'a1-w2']);
     const r = render(screen());
     await flush();
     fireEvent.press(r.getByTestId('sentences-level-B2'));
     await flush();
-    expect(r.queryByTestId('sentences-empty')).toBeNull();
-        expect(r.getByTestId('new-word-word').props.children).toBe('la casa'); // the picked level's words, not the Learn tab's A1
+    expect(r.queryByTestId('new-word-word')).toBeNull();
+    expect(r.getByTestId('sentences-empty')).toBeTruthy();
+    expect(r.getByText('Nothing to practise at this level right now. Pick another level')).toBeTruthy();
     expect(selected(r, 'B2')).toBe(true);
+    expect((await getDb().getPcicCards()).map((c) => c.itemId).sort()).toEqual(['a1-w1', 'a1-w2']);
   });
 
-  it('no learned words at all and the day\'s new words used up: the budget line, with All picked (FB564)', async () => {
+  it('no learned words at all: the empty line (no new word, no budget line), with All picked (2026-12-19)', async () => {
     await getDb().setDailyNewLimit(0);
     const r = render(screen());
     await flush();
     expect(r.getByTestId('sentences-empty')).toBeTruthy();
-    expect(r.getByText(/today's new words are used up/)).toBeTruthy();
+    expect(r.queryByTestId('new-word-word')).toBeNull();
+    expect(r.getByText('Nothing to practise right now. Learn more words to unlock new sentences')).toBeTruthy();
     expect(selected(r, 'all')).toBe(true);
     await getDb().setDailyNewLimit(20);
   });
