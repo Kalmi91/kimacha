@@ -35,7 +35,6 @@ import { tileWords } from '@/lib/sentenceCards';
 import { huAltOrders } from '@/lib/huWordOrder';
 import { pickSentences, roundSeed } from '@/lib/sentencePick';
 import { loadRecentSentences, rememberRound } from '@/lib/sentenceRecent';
-import { introduceNewWord, planNewWords } from '@/lib/sentenceNewWord';
 import { LAST_RUNG, PlayedRounds, loadLadder, saveStage, stageAfter, stillOnPlayedRung } from '@/lib/sentenceLadder';
 import { ALL_LEVELS, itemsForSentenceLevel, levelsWithSentences, loadSentenceLevel, resolveSentenceLevel, saveSentenceLevel, showsXpChip, type SentenceLevel } from '@/lib/sentenceLevel';
 import {
@@ -158,8 +157,6 @@ export default function SentencesScreen() {
   // The round on screen (lib/sentenceRound.ts): its sentences, its steps, what is left to do and what is done.
   // null = no sentence to offer.
   const [round, setRound] = useState<SentenceRound | null>(null);
-  // Nothing to practise and today's new words are used up (lib/sentenceNewWord.ts): the empty line says so.
-  const [budgetOut, setBudgetOut] = useState(false);
   // Bumps on every finished step, so a sentence that comes back gets fresh tiles and an empty input.
   const [seq, setSeq] = useState(0);
   // Bumps after every typed sentence is credited: the level counter on top reads the db again.
@@ -207,11 +204,10 @@ export default function SentencesScreen() {
     // A round that was left (other tab, app closed) continues where it stopped, the same day, direction and focus.
     const saved = await loadSentenceRound(db);
     let next: SentenceRound | null;
-    let outOfNewWords = false;
-    // A new word whose item left the corpus since the round was saved (an update) can be neither shown nor introduced: it is dropped
-    // with its steps, and a round with nothing left is not resumed.
+    // The tab practises learned words only (2026-12-19): a saved round's new word whose card was not passed yet is dropped with its
+    // steps (nothing is introduced here), as is one whose item left the corpus; a round with nothing left is not resumed.
     const savedFor = isRoundFor(saved, today, dir, focusKey) ? saved : null;
-    const resumed = savedFor ? dropEntries(savedFor, savedFor.entries.filter((e) => e.newWord && findPcicItem(e.itemId) === undefined).map((e) => e.itemId)) : null;
+    const resumed = savedFor ? dropEntries(savedFor, [...unpassedNewWords(savedFor), ...savedFor.entries.filter((e) => e.newWord && findPcicItem(e.itemId) === undefined).map((e) => e.itemId)]) : null;
     if (resumed && resumed.queue.length > 0) {
       next = resumed;
       if (resumed !== savedFor) await saveSentenceRound(db, resumed);
@@ -248,13 +244,6 @@ export default function SentencesScreen() {
       if (picked.length > 0) await rememberRound(db, pairOf(dir), picked.map((e) => sentenceKey(e)));
       // One sentence is from the learner's mistake list (Spanish direction only; none = the round as picked).
       let entries = picked;
-      if (picked.length === 0) {
-        // Nothing to practise: new words instead, from the picked level (all levels = the level the Learn tab is on).
-        const wordLevel = chosen === ALL_LEVELS ? (await refresh(['level'])).level : chosen;
-        const plan = await planNewWords({ db, target: dir, today, srsDay: await loadSrsDay(db, today), order: pcicItemsForLevel(wordLevel).map((i) => i.id), cards, findItem: findPcicItem, tenses, levelOf: levelOfItem, ladder });
-        entries = plan.entries;
-        outOfNewWords = plan.budgetOut;
-      }
       if (picked.length > 0 && dir === 'es') {
         const skip = new Set([...played.current.rungs.keys(), ...played.current.mistakes, ...picked.map((e) => sentenceKey(e))]);
         entries = withMistakeStep(picked, await pickMistakeEntry(today, skip, mistakeFitsLevel(chosen, PCIC_LEVELS, pcicItemsForLevel, tenses)));
@@ -270,7 +259,6 @@ export default function SentencesScreen() {
     setLevel(chosen);
     await refresh(['strictAccents']);
     setRound(next);
-    setBudgetOut(outOfNewWords);
     setSeq((n) => n + 1);
     setLoading(false);
   }, [focusKey, refresh]);
@@ -325,11 +313,7 @@ export default function SentencesScreen() {
           // a failed XP write earns nothing, the answer itself stands
         }
       }
-      // The word card of a new word: the word is introduced first (written once, a restart cannot do it twice), then the round moves on.
-      // The day's budget is rechecked here (the round was planned earlier): with none left this word and the new words after it
-      // drop out of the round with their sentences.
-      const noBudget = stepNow.kind === 'newword' && (await introduceNewWord(getDb(), entry.itemId, localDateString(), (id) => findPcicItem(id) !== undefined)) === 'no-budget';
-      const next = noBudget ? dropEntries(round, unpassedNewWords(round)) : answerStep(round, correct);
+      const next = answerStep(round, correct);
       await keepRound(next);
       // A passed rung moves the sentence up the ladder (rung 3 passed = learned). Saved after the round, so a kill in between
       // loses the move, never repeats a step.
@@ -349,9 +333,7 @@ export default function SentencesScreen() {
       }
       await countLearningToday();
       if (next.phase === 'done') played.current.note(roundSentences(next));
-      // Nothing left after the drop: no round, the empty line says the budget is used up (a round with no step has no "More" button).
-      setRound(noBudget && next.steps.length === 0 ? null : next);
-      if (noBudget) setBudgetOut(next.steps.length === 0);
+      setRound(next);
       setSeq((n) => n + 1);
       if (stepNow.kind === 'type') setCreditSeq((n) => n + 1);
     });
@@ -429,7 +411,7 @@ export default function SentencesScreen() {
         <SkinBackdrop />
         {header}
         <Text testID="sentences-empty" style={[styles.hint, { color: colors.tabIconDefault }]}>
-          {budgetOut ? s.sentenceTab.emptyBudget : level === ALL_LEVELS || levels.length <= 1 ? s.sentenceTab.empty : s.sentenceTab.emptyLevel}
+          {level === ALL_LEVELS || levels.length <= 1 ? s.sentenceTab.empty : s.sentenceTab.emptyLevel}
         </Text>
         {feedback}
       </View>
