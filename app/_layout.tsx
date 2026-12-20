@@ -190,8 +190,10 @@ function RootLayoutNav() {
         <SpeechFeedback />
         <HuAccentIntro />
         <LearnTip />
-        {/* waits while the route is unknown or a first-run screen (onboarding, placement) is on top */}
-        <ThanksPopup waiting={!segments.length || ['onboarding', 'placement'].includes((segments as string[])[0])} />
+        {/* Web only: the testers use the web app. Waits while the route is unknown or a first-run screen (onboarding, placement) is on top. */}
+        {Platform.OS === 'web' && (
+          <ThanksPopup waiting={!segments.length || ['onboarding', 'placement'].includes((segments as string[])[0])} />
+        )}
         <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
       </View>
     </NavThemeProvider>
