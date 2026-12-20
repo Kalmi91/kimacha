@@ -52,6 +52,9 @@ export function pcicIntroOrder(memberIds: string[]): string[] {
   return thinSentences(memberIds, (id) => findPcicItem(id)?.kind, (id) => id);
 }
 
+// With "No pile-up" the more-new-words question is asked only among the reviews, and not at a daily limit of 0 (no "today's new words" to use up).
+const askMoreNewOff = (noPileUp: boolean, newAmongReviews: boolean, limit: number) => noPileUp && (!newAmongReviews || limit <= 0);
+
 // The same order without the words that are in a stage of the A1 beginner flow (lib/learn/a1Flow.ts): they are not new cards any more.
 function flowOrder(memberIds: string[], staged: ReadonlySet<string>): string[] {
   return withoutStaged(pcicIntroOrder(memberIds), staged);
@@ -329,7 +332,7 @@ export function usePcicSession() {
     pickerOnRef.current = pickerOn;
     if (!pickerOn) setArticlePick('');
     setNewDeclinedDay(declinedDay);
-    setAskMoreNew(!noPileUp && shouldAskMoreNew(resumed, cards, flowOrder(newOrder, stagedRef.current), day, { limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }, declinedDay));
+    setAskMoreNew(!askMoreNewOff(noPileUp, newAmongReviews, newLimit) && shouldAskMoreNew(resumed, cards, flowOrder(newOrder, stagedRef.current), day, { limit: newLimit, bonus, introducedAllLevels, introducedThisLevel: introducedToday }, declinedDay));
     // A refocus on the same day, level and language pair (tab switch, back from another screen) keeps the session as it
     // was: the tiles and the undo (while its card is unchanged in the DB), and the typed or revealed answer while the
     // same card is on top. A level switch, a new day or a pair change starts fresh.
@@ -692,7 +695,7 @@ export function usePcicSession() {
     const activeCards = [...cards.values()];
     const introducedAllLevels = [...activeCards, ...allLevelCards.filter((c) => !cards.has(c.itemId) && findPcicItem(c.itemId) !== undefined)].filter((c) => c.introducedAt === today).length;
     const introducedThisLevel = activeCards.filter((c) => c.introducedAt === today).length;
-    setAskMoreNew(!noPileUpRef.current && shouldAskMoreNew(queueAfter, activeCards, flowOrder(newOrder, stagedRef.current), today, { limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }, newDeclinedDay));
+    setAskMoreNew(!askMoreNewOff(noPileUpRef.current, newAmongReviewsRef.current, dailyNewLimit) && shouldAskMoreNew(queueAfter, activeCards, flowOrder(newOrder, stagedRef.current), today, { limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, introducedThisLevel }, newDeclinedDay));
   };
 
   const sessionOpts = (cards: Map<string, Sm2Card>): LearnSessionOptions => {
@@ -714,7 +717,7 @@ export function usePcicSession() {
   // FB542: "+N" on the question: the same budget step as the done screen's buttons, the fresh cards one at a time among
   // the reviews (mixNewCards). batchBase is not reset, the bar keeps measuring the day's batch.
   const handleAskMoreNew = (step: number) => {
-    if (noPileUpRef.current) return;
+    if (askMoreNewOff(noPileUpRef.current, newAmongReviewsRef.current, dailyNewLimit)) return;
     const activeCards = [...allCards.values()];
     const introducedThisLevel = activeCards.filter((c) => c.introducedAt === today).length;
     const introducedAllLevels = cardsAllLevels.filter((c) => c.introducedAt === today).length;
