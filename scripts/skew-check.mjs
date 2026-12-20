@@ -377,6 +377,13 @@ async function enterCourse(page, pair, ctx) {
     await page.click(pos);
     await page.settle();
   }
+  // The thank-you popup of a new version (components/ThanksPopup.tsx, since 4.2.34) covers the screen the first time that
+  // version opens, the tab bar too, so the course-tab tap would land on it: close it the way a user does.
+  const thanksClose = await page.find({ testId: 'thanks-popup-close' }, 5000);
+  if (thanksClose) {
+    await page.click(thanksClose);
+    await page.settle();
+  }
   // Hungarian learners get a one-time tip over the first card (components/learn/LearnTip.tsx, since 4.2.19); its
   // backdrop covers the tab bar, so the course-tab tap would land on it. "No more tips" also stops the later ones.
   const tipOff = await page.find({ testId: 'learn-tip-off' }, 5000);
