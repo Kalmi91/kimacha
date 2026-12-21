@@ -1064,9 +1064,9 @@
     {
      "id": "pick-13",
      "rule": {
-      "en": "The goal of an action",
-      "hu": "Egy cselekvés célja",
-      "de": "Das Ziel einer Handlung"
+      "en": "What an action is done for",
+      "hu": "Amiért egy cselekvést végzel",
+      "de": "Wofür eine Handlung gemacht wird"
      },
      "cat": 0,
      "example": "Estudio para aprender."
@@ -1084,9 +1084,9 @@
     {
      "id": "pick-15",
      "rule": {
-      "en": "The reason, what caused it",
-      "hu": "Az ok, ami okozta",
-      "de": "Der Grund, was es ausgelöst hat"
+      "en": "Why something happens: what set it off",
+      "hu": "Ami miatt valami történik",
+      "de": "Weswegen etwas passiert"
      },
      "cat": 1,
      "example": "No salgo por el frío."
@@ -1094,9 +1094,9 @@
     {
      "id": "pick-16",
      "rule": {
-      "en": "A place you pass, a price or a means",
-      "hu": "Egy hely, amin átmész, egy ár vagy egy eszköz",
-      "de": "Ein Ort, den du durchquerst, ein Preis oder ein Mittel"
+      "en": "Where you walk, what you pay, how you do it",
+      "hu": "Ahol elsétálsz, amit fizetsz, ahogyan csinálod",
+      "de": "Wo du entlanggehst, was du bezahlst, wie du es machst"
      },
      "cat": 2,
      "example": "Pago por internet."

@@ -56,6 +56,17 @@ describe('data/words-open card fixes', () => {
     expect(all.filter((i) => i.es.split(' / ')[0].replace(/^el /, '') === 'jitomate')).toEqual([]);
   });
 
+  it('FB860: the piñata (o2297) was removed from Learn, its order cannot be reused, the neighbours did not shift, the app skips its orphan progress row', () => {
+    expect(findPcicItem('o2297')).toBeUndefined();
+    expect(retired.retired.map((r) => r.order)).toContain(2297);
+    const all = (['A1', 'A2', 'B1', 'B2'] as const).flatMap((l) => pcicItemsForLevel(l));
+    expect(all.some((i) => i.es === 'la piñata')).toBe(false);
+    expect(findPcicItem('o2296')?.order).toBe(2296);
+    expect(findPcicItem('o2298')?.order).toBe(2298);
+    const orphan = { itemId: 'o2297', state: 'review' } as Sm2Card;
+    expect(dropOrphanCards([orphan], (id) => findPcicItem(id) !== undefined)).toEqual([]);
+  });
+
   it('taquería (o2705) was removed from Learn, its order cannot be reused, the other orders did not shift, the app skips the orphan SRS row', () => {
     expect(findPcicItem('o2705')).toBeUndefined();
     expect(retired.retired.map((r) => r.order)).toContain(2705);
