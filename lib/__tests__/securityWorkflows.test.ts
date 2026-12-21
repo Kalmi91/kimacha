@@ -20,6 +20,10 @@ describe('codeql workflow', () => {
     const [, , dom, month, dow] = codeql.on.schedule[0].cron.split(' ');
     expect([dom, month]).toEqual(['*', '*']);
     expect(dow).toMatch(/^[0-6]$/);
+    // daytime in Mexico City (UTC-6), never overnight
+    const hour = Number(codeql.on.schedule[0].cron.split(' ')[1]);
+    expect(hour).toBeGreaterThanOrEqual(12);
+    expect(hour).toBeLessThanOrEqual(23);
   });
 
   it('scans javascript-typescript with least privilege', () => {
@@ -44,6 +48,12 @@ describe('secret-scan workflow', () => {
     const scans = secretText.split('\n').filter((l) => /gitleaks git /.test(l));
     expect(scans.length).toBeGreaterThanOrEqual(3);
     scans.forEach((l) => expect(l).toContain('--redact'));
+  });
+
+  it('verifies the download checksum and falls back to a full scan', () => {
+    expect(secretText).toContain('sha256sum -c');
+    expect(secretText).toContain('0000000000000000000000000000000000000000');
+    expect(secretText).toContain('git cat-file -e "$BEFORE^{commit}"');
   });
 
   it('has a gitleaks config that extends the defaults', () => {

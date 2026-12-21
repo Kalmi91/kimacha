@@ -9,5 +9,6 @@ useDefault = true
 [[rules]]
 id = "personal-phone-hu-mx"
 description = "Hungarian or Mexican phone number"
-regex = '''(?:\+36|\+52)[ -]?\(?\d{1,3}\)?[ -]?\d{3,4}[ -]?\d{3,4}'''
+regex = '''(?:^|[^A-Za-z0-9+/])(\+(?:36|52)[ -]?\(?\d{1,3}\)?[ -]?\d{3,4}[ -]?\d{3,4})'''
+secretGroup = 1
 keywords = ["+36", "+52"]
