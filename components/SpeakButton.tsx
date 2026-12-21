@@ -43,6 +43,8 @@ type Props = {
   size?: number;
   /** Brutalist: the box's fill (default paper), e.g. 'a' for the accent-filled listening button. */
   fill?: BrutalFill;
+  /** Brutalist, with `size`: a circle instead of the skin's corner (the night skin's new-word card). */
+  round?: boolean;
 };
 
 export default function SpeakButton({
@@ -62,6 +64,7 @@ export default function SpeakButton({
   disabled,
   size,
   fill,
+  round,
 }: Props) {
   const iconProp = iconOwn ?? (playing === undefined ? undefined : playing ? '🔉' : slow ? '🐢' : '🔊');
   const g = useGrammarColors();
@@ -98,7 +101,7 @@ export default function SpeakButton({
         onPress={press}
         disabled={disabled}
         style={[styles.brutalOuter, brutalStyle]}
-        boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null]}
+        boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null, round && size ? { borderRadius: size / 2 } : null]}
       >
         {flashLayer}
         <Text style={[styles.brutalIcon, size ? iconStyle : null]}>{icon}</Text>
