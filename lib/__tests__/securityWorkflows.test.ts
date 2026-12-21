@@ -44,6 +44,8 @@ describe('secret-scan workflow', () => {
 
   it('never cancels a push scan, so no pushed commit range is skipped', () => {
     expect(secret.concurrency['cancel-in-progress']).toBe("${{ github.event_name == 'pull_request' }}");
+    // one group per pushed commit: a shared group would drop a pending push run
+    expect(secret.concurrency.group).toContain("github.event_name == 'pull_request' && github.ref || github.sha");
   });
 
   it('runs gitleaks with --redact on every scan and not the paid action', () => {
