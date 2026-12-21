@@ -40,6 +40,7 @@ export default function TestQuestionView({
           targetLang={learnedLang}
           strictAccents={strictAccents}
           keepUmlauts={v.keepUmlauts}
+          term={v.term}
           instant={instant}
           showDiff
           onDone={onDone}

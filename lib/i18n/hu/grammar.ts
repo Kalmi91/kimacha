@@ -82,6 +82,7 @@ const hu: typeof en = {
     matchHint: 'Párosítsd a szavakat',
     matchExtraHint: 'Mindkét oldalon van egy elem, aminek nincs párja.',
     formHint: 'Írd be a helyes alakot',
+    termHint: 'Koppints, hogy lásd, mit jelent ez a fogalom',
     showTable: 'Táblázat',
     check: 'Ellenőrzés',
     startTransform: (n: number) => `Átírás (${n})`,

@@ -40,6 +40,8 @@ type Props = {
   instant?: boolean;
   /** After a wrong typed answer: the learner's own text and the right one one under the other, the differing letters marked (the grammar tests). */
   showDiff?: boolean;
+  /** FB861: a grammar term inside the prompt; tapping it shows its definition. */
+  term?: { text: string; definition: string };
   /** `given`: what was typed (absent for "I don't know"). */
   onDone: (correct: boolean, given?: string) => void;
 };
@@ -49,12 +51,14 @@ export function keyboardScrollY(cardBottom: number, viewportHeight: number, padB
   return Math.max(0, cardBottom - (viewportHeight - padBottom) + 8);
 }
 
-export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, sentence, targetLang, strictAccents, keepUmlauts = false, instant = false, showDiff = false, onDone }: Props) {
+export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, sentence, targetLang, strictAccents, keepUmlauts = false, term, instant = false, showDiff = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const s = t();
   const [typed, setTyped] = useState('');
+  const [termOpen, setTermOpen] = useState(false);
+  const termAt = term ? prompt.indexOf(term.text) : -1;
   const [missed, setMissed] = useState(false);
   // the level tests: with the keyboard open the field can sit behind the docked Check bar, so the body scrolls when the
   // keyboard comes up, but only as far as the card's bottom needs (a short card never moves, the prompt stays in view)
@@ -119,7 +123,30 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
         }}
       >
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-        <Text testID="exam-prompt" style={[styles.prompt, { color: colors.text }]}>{prompt}</Text>
+        <Text testID="exam-prompt" style={[styles.prompt, { color: colors.text }]}>
+          {termAt === -1 || !term ? (
+            prompt
+          ) : (
+            <>
+              {prompt.slice(0, termAt)}
+              <Text
+                testID="exam-term"
+                accessibilityRole="button"
+                accessibilityHint={s.grammar.termHint}
+                onPress={() => setTermOpen((v) => !v)}
+                style={{ textDecorationLine: 'underline' }}
+              >
+                {term.text}
+              </Text>
+              {prompt.slice(termAt + term.text.length)}
+            </>
+          )}
+        </Text>
+        {term && termOpen ? (
+          <Text testID="exam-term-definition" style={[styles.hint, { color: colors.textMuted, marginTop: spacing.sm }]}>
+            {term.definition}
+          </Text>
+        ) : null}
         {hint ? (
           <Text testID="exam-hint" style={[styles.hint, { color: colors.textMuted }]}>
             {hint.split('*').map((part, i) =>

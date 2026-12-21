@@ -82,6 +82,7 @@ const es: typeof en = {
     matchHint: 'Relaciona las palabras',
     matchExtraHint: 'En cada lado hay un elemento sin pareja.',
     formHint: 'Escribe la forma correcta',
+    termHint: 'Toca para ver qué significa este término',
     showTable: 'Tabla',
     check: 'Comprobar',
     startTransform: (n: number) => `Reescribir (${n})`,

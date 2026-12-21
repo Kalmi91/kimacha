@@ -72,6 +72,8 @@ const lowerFirst = (s: string) => (s.length > 1 && s[1] === s[1].toLowerCase() ?
 export interface FormTask {
   /** The whole question: the one thing the level test shows above the input (FB642-646). */
   question: string;
+  /** FB861: the grammar term as it stands inside `question` ("superlative"), for a tappable definition; absent when the question has no term of the item. */
+  termText?: string;
 }
 
 /** The question of a form item: the item's own `q`, else one sentence generated from its verb, person and table. */
@@ -86,15 +88,16 @@ export function formTask(item: FormItem, table: TableBlock | undefined, pick: Pi
     const verbLabel = localized && localized !== item.verb ? `${item.verb} (${localized})` : item.verb;
     // FB700 + FB705: a tense form item names the asked tense in everyday words and gives a sample sentence with a time adverb
     const cue = formTenseCue(item, pick);
-    if (cue) return { question: `${s.formQuestionTense(cue.label, verbLabel, person)}\n${cue.sentence}` };
-    return { question: s.formQuestionVerb(verbLabel, person) };
+    if (cue) return { question: `${s.formQuestionTense(cue.label, verbLabel, person)}\n${cue.sentence}`, termText: verbLabel };
+    return { question: s.formQuestionVerb(verbLabel, person), termText: verbLabel };
   }
   const ci = askedColumn(table, item.verb);
   // the cell is not a row of the table (or the column is unknown): verb and person are all there is to ask about
   if (ci < 0 || !table.rows.some((r) => r[0] === item.person)) return { question: s.formQuestionVerb(item.verb, person) };
   const asked = pick(table.header[ci]);
   // German nouns keep their capital letter
-  return { question: s.formQuestionColumn(currentLanguage() === 'de' ? asked : lowerFirst(asked), person, pick(table.title)) };
+  const askedShown = currentLanguage() === 'de' ? asked : lowerFirst(asked);
+  return { question: s.formQuestionColumn(askedShown, person, pick(table.title)), termText: askedShown };
 }
 
 /** The nearest text or tip block before the table, or undefined. */

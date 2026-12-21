@@ -82,6 +82,7 @@ const de: typeof en = {
     matchHint: 'Ordne die Wörter zu',
     matchExtraHint: 'Auf jeder Seite gibt es ein Element ohne Partner.',
     formHint: 'Gib die richtige Form ein',
+    termHint: 'Tippen, um die Bedeutung dieses Begriffs zu sehen',
     showTable: 'Tabelle',
     check: 'Prüfen',
     startTransform: (n: number) => `Umschreiben (${n})`,

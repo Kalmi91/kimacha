@@ -41,8 +41,8 @@ it('a label that is not a known term is plain text', () => {
 });
 
 it('every term label used in comparativos-superlativos has a definition', () => {
-  const raw = JSON.stringify(csData);
-  const verbs = new Set([...raw.matchAll(/"kind":\s*"form"[^}]*?"verb":\s*"([^"]+)"/g)].map((m) => m[1]));
+  const items = (csData as unknown as { items: { kind: string; verb?: string }[] }).items;
+  const verbs = new Set(items.filter((i) => i.kind === 'form').map((i) => i.verb as string));
   expect(verbs.size).toBeGreaterThan(0);
   for (const v of verbs) expect(termDefinition(v, 'en')).toBeTruthy();
 });

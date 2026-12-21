@@ -89,6 +89,7 @@ export default {
     matchHint: 'Match the words',
     matchExtraHint: 'On each side there is one item with no match.',
     formHint: 'Type the correct form',
+    termHint: 'Tap to see what this term means',
     showTable: 'Table',
     check: 'Check',
     // tense rewrite drill.
