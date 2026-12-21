@@ -32,6 +32,7 @@ import { tileWords } from '@/lib/sentenceCards';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { fixedSentence } from '@/components/grammar/NewKinds';
+import { termDefinition } from '@/lib/grammar/termDefinitions';
 import { formDetail, formTask, splitAtWord, trText, whyNotOf, type QuestionDetail } from '@/lib/grammar/resultDetail';
 
 export const LESSON_TEST_SIZE = 10;
@@ -122,7 +123,7 @@ export function lessonTestUnlocked(lesson: GrammarTopicData, rows: Row[], topicI
 
 export type LessonTestView =
   | { card: 'choice'; heading: string; text: string; options: string[]; correctIndex: number }
-  | { card: 'type'; prompt: string; hint?: string; answer: string; accept?: string[]; sentence: boolean; keepUmlauts?: boolean }
+  | { card: 'type'; prompt: string; hint?: string; answer: string; accept?: string[]; sentence: boolean; keepUmlauts?: boolean; term?: { text: string; definition: string } }
   | { card: 'tiles'; prompt: string; answerTokens: string[]; sentence: string; acceptTokens?: string[][]; distractors?: string[] }
   | { card: 'match'; pairs: { left: string; right: string }[] };
 
@@ -215,6 +216,8 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
     const table = ctx.topic.body.find((b) => b.kind === 'table' && b.id === item.table);
     const tableBlock = table && table.kind === 'table' ? table : undefined;
     const task = formTask(item, tableBlock, pick);
+    const definition = termDefinition(item.verb, ctx.contentLang as ContentLang);
+    const term = definition && task.termText && task.question.includes(task.termText) ? { text: task.termText, definition } : undefined;
     return {
       id: item.id,
       kind,
@@ -226,6 +229,8 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
         sentence: false,
         // German: the umlaut and the ß of the inflected form are the thing asked (Väter), like in the form drill.
         ...(ctx.learnedLang === 'de' ? { keepUmlauts: true } : {}),
+        // FB861: a known grammar term in the question is tappable and shows its definition.
+        ...(term ? { term } : {}),
       },
       review: { question: task.question, answer: item.answer },
       detail: formDetail(item, tableBlock, ctx.topic.body, pick, ctx.learnedLang, ctx.contentLang as ContentLang),

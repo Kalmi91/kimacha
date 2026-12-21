@@ -29,6 +29,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalInkButton, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
 import { GlossRuns } from '@/components/grammar/LessonGloss';
+import FormPrompt from '@/components/grammar/FormPrompt';
 
 // matching. The left column (English) stays in authored order,
 // the right column (Spanish) uses a seeded shuffle so the test stays deterministic
@@ -363,9 +364,7 @@ export function FormDrillItem({
           </Text>
         ) : null}
         <BrutalBox boxStyle={styles.brutalSentenceBox}>
-          <Text style={[styles.formPrompt, { color: g.ink }]}>
-            {verbLabel} · {item.person}
-          </Text>
+          <FormPrompt term={item.verb} label={verbLabel} person={item.person} contentLang={contentLang} style={[styles.formPrompt, { color: g.ink }]} color={g.mu} />
         </BrutalBox>
         <BrutalBox dashed={checked && !correct} style={checked && !correct ? styles.brutalDim : undefined} boxStyle={styles.brutalInputBox}>
           <AnswerInput
@@ -422,9 +421,7 @@ export function FormDrillItem({
           {cue.sentence}
         </Text>
       ) : null}
-      <Text style={[styles.formPrompt, { color: colors.text }]}>
-        {verbLabel} · {item.person}
-      </Text>
+      <FormPrompt term={item.verb} label={verbLabel} person={item.person} contentLang={contentLang} style={[styles.formPrompt, { color: colors.text }]} color={colors.tabIconDefault} />
       <AnswerInput
         bare
         target={learnedLang}
