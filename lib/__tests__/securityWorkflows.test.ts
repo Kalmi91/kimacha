@@ -1,6 +1,5 @@
 import * as fs from 'fs';
 import * as path from 'path';
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { load: parse } = require('js-yaml') as { load: (s: string) => unknown };
 
 const root = path.resolve(__dirname, '..', '..');
@@ -41,6 +40,10 @@ describe('secret-scan workflow', () => {
     expect(secret.on).toHaveProperty('pull_request');
     expect(secret.on).not.toHaveProperty('schedule');
     expect(secret.permissions).toEqual({ contents: 'read' });
+  });
+
+  it('never cancels a push scan, so no pushed commit range is skipped', () => {
+    expect(secret.concurrency['cancel-in-progress']).toBe("${{ github.event_name == 'pull_request' }}");
   });
 
   it('runs gitleaks with --redact on every scan and not the paid action', () => {
