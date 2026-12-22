@@ -26,13 +26,13 @@ describe('the three looks', () => {
     }
   });
 
-  it('One line and Sweet are light only, with the mockup colours and fonts', () => {
+  it('One line and Sweet are light only, with the mockup colours (Sweet text in Lexend: Fredoka has no ő ű)', () => {
     expect(SKINS.vonal.modes).toEqual(['light']);
     expect(SKINS.edes.modes).toEqual(['light']);
     expect(SKINS.vonal.colors.light).toMatchObject({ bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', border: '#E6E7EA' });
     expect(SKINS.edes.colors.light).toMatchObject({ bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', c: '#E3D0FF' });
     expect(SKINS.vonal.fonts).toEqual({ title: 'Jost', word: 'Jost', body: 'Jost' });
-    expect(SKINS.edes.fonts).toEqual({ title: 'Fredoka-Medium', word: 'Pacifico', body: 'Fredoka-Medium' });
+    expect(SKINS.edes.fonts).toEqual({ title: 'Lexend', word: 'Pacifico', body: 'Lexend' });
   });
 
   it('the red of One line is readable as a fill with white text', () => {
@@ -41,7 +41,7 @@ describe('the three looks', () => {
   });
 
   it('old looks have no look field', () => {
-    for (const id of SKIN_IDS.filter((i) => !(LOOKS as readonly string[]).includes(i))) {
+    for (const id of SKIN_IDS.filter((i) => ![...LOOKS, 'radio'].includes(i))) {
       expect({ id, look: SKINS[id].look }).toEqual({ id, look: undefined });
     }
   });
@@ -51,12 +51,12 @@ describe('the three looks', () => {
     expect(DEFAULT_SKIN).toBe('brutal');
   });
 
-  it('the first-start picker offers exactly E, H, D', () => {
-    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes']);
+  it('the first-start picker offers exactly E, H, D, A', () => {
+    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio']);
   });
 
-  it('the first Settings group is the three looks, and the groups hold every skin once', () => {
-    expect(SKIN_GROUPS[0]).toEqual({ id: 'looks', skins: ['night', 'vonal', 'edes'] });
+  it('the first Settings group is the four new looks, and the groups hold every skin once', () => {
+    expect(SKIN_GROUPS[0]).toEqual({ id: 'looks', skins: ['night', 'vonal', 'edes', 'radio'] });
     const flat: SkinId[] = SKIN_GROUPS.flatMap((g) => g.skins);
     expect([...flat].sort()).toEqual([...SKIN_IDS].sort());
     for (const group of SKIN_GROUPS) for (const id of group.skins) expect(SKINS[id].group).toBe(group.id);

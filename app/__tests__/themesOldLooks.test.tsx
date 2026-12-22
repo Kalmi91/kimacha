@@ -43,12 +43,12 @@ describe('Themes screen: old and new looks', () => {
     return view;
   }
 
-  it('the three new looks come first, under "New looks"', async () => {
+  it('the four new looks come first, under "New looks"', async () => {
     const view = await mount();
     const first = view.getAllByTestId(/^themes-group-/)[0];
     expect(first.props.testID).toBe('themes-group-looks');
     expect(within(first).getByText('New looks')).toBeTruthy();
-    expect(within(first).getAllByTestId(/^theme-tile-/).map((n) => n.props.testID)).toEqual(['theme-tile-night', 'theme-tile-vonal', 'theme-tile-edes']);
+    expect(within(first).getAllByTestId(/^theme-tile-/).map((n) => n.props.testID)).toEqual(['theme-tile-night', 'theme-tile-vonal', 'theme-tile-edes', 'theme-tile-radio']);
     view.unmount();
   });
 

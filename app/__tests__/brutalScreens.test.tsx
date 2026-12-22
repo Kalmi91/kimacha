@@ -53,6 +53,7 @@ import { StyleSheet } from 'react-native';
 
 import FeedbackButton from '@/components/FeedbackModal';
 import { PALETTE_FILLS } from '@/constants/GrammarPalettes';
+import { SKINS } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { validateMistakesPayload } from '@/lib/mistakes/format';
 import sample from '@/lib/mistakes/__fixtures__/sample.json';
@@ -96,7 +97,9 @@ const grammarState = async () => {
   (db as any).__setLevelForTest('A1');
 };
 
+// The batch of a user who already uses the app (no saved look = the old look).
 const mistakeBatch = async () => {
+  await getDb().setOnboarding('en', 'es');
   const result = validateMistakesPayload(sample);
   if (!result.ok) throw new Error(result.error);
   await getDb().saveMistakeBatch(result.batch.batchId, JSON.stringify(result.batch), '2026-09-23T10:00:00.000Z');
@@ -150,10 +153,10 @@ const ROWS: Row[] = [
     ],
   },
   {
-    name: 'Onboarding, classic palette: the current look stays: no BrutalBox button',
+    name: 'Onboarding, classic palette: a new user sees Rooftop night, whatever the palette',
     palette: 'classic',
     ui: <OnboardingScreen />,
-    steps: [{ lacks: ['onboarding-lang-en'], text: ['English'] }],
+    steps: [{ has: ['onboarding-lang-en'], text: ['English'], style: { 'onboarding-lang-en': { backgroundColor: SKINS.night.colors.dark!.a } } }],
   },
   // From here on the rows write to the DB.
   {
@@ -202,6 +205,8 @@ const ROWS: Row[] = [
 
 describe('Palette screens, neo-brutalist', () => {
   it.each(ROWS)('$name', async ({ palette, ui, setup, steps }) => {
+    // each row starts with no saved look: the onboarding row's theme step saves one
+    await getDb().setSkin(null);
     await setup?.();
     await getDb().setGrammarPalette(palette);
     const view = render(<ThemeProvider>{ui}</ThemeProvider>);
