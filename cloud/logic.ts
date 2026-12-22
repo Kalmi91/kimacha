@@ -426,3 +426,37 @@ export function toFunnelStats(rows: FunnelRow[]): FunnelStat[] {
   }
   return [...bySrc.values()].sort((a, b) => b.open - a.open || (a.src < b.src ? -1 : a.src > b.src ? 1 : 0));
 }
+
+// News (PLAN-kozosseg.md): what the owner writes on /admin. English is required, the other languages may be left out.
+export const NEWS_LIST_MAX = 20;
+export const NEWS_TITLE_MAX = 120;
+export const NEWS_BODY_MAX = 4000;
+const NEWS_LANGS = ['en', 'hu', 'es', 'de'] as const;
+export type NewsTexts = Partial<Record<(typeof NEWS_LANGS)[number], { title: string; body: string }>>;
+
+/** The texts of a POST /api/admin/news body, trimmed, or null (-> bad_input): nothing is ever cut short silently. */
+export function parseNewsTexts(body: unknown): NewsTexts | null {
+  const texts = (body as { texts?: unknown } | null)?.texts;
+  if (typeof texts !== 'object' || texts === null) return null;
+  const out: NewsTexts = {};
+  for (const lang of NEWS_LANGS) {
+    const entry = (texts as Record<string, unknown>)[lang];
+    if (entry === undefined) continue;
+    if (typeof entry !== 'object' || entry === null) return null;
+    const { title = '', body: text = '' } = entry as { title?: unknown; body?: unknown };
+    if (typeof title !== 'string' || typeof text !== 'string') return null;
+    const t = title.trim();
+    const b = text.trim();
+    if (!t && !b) continue; // a language left empty
+    if (!t || !b || t.length > NEWS_TITLE_MAX || b.length > NEWS_BODY_MAX) return null;
+    out[lang] = { title: t, body: b };
+  }
+  return out.en ? out : null;
+}
+
+/** The `?id=` of DELETE /api/admin/news, or null when it is not a positive whole number. */
+export function parseNewsId(raw: string | null): number | null {
+  if (raw === null || !/^[1-9][0-9]*$/.test(raw)) return null;
+  const id = Number(raw);
+  return Number.isSafeInteger(id) ? id : null;
+}

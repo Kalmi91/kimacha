@@ -52,6 +52,16 @@ export default {
     sentences: 'Sentences',
     speak: 'Speak',
     comingSoon: 'Coming soon',
+    community: 'Community',
+  },
+  // the Community tab (components/community/NewsList.tsx); `unread` goes into the tab's accessibility label.
+  community: {
+    heading: "What's new",
+    loading: 'Loading…',
+    error: 'The news could not be loaded.',
+    retry: 'Try again',
+    empty: "I'll write here when a new version comes out. Have a question? Press the feedback button.",
+    unread: 'unread news',
   },
   // accessibility labels (screen readers) of the controls that show only an icon or a symbol.
   a11y: {

@@ -49,6 +49,16 @@ const hu: typeof en = {
     sentences: 'Mondatok',
     speak: 'Beszéd',
     comingSoon: 'Hamarosan',
+    community: 'Közösség',
+  },
+  // the Community tab (components/community/NewsList.tsx); `unread` goes into the tab's accessibility label.
+  community: {
+    heading: 'Újdonságok',
+    loading: 'Betöltés…',
+    error: 'A híreket nem sikerült betölteni.',
+    retry: 'Újra',
+    empty: 'Itt írok majd, ha új verzió jön ki. Kérdésed van? Nyomd meg a visszajelzés gombot.',
+    unread: 'új hír',
   },
   a11y: {
     beta: 'Béta: még nincs kész',
