@@ -113,7 +113,7 @@ export const WORD_ART_2: Record<string, WordArt> = {
   pill: { get source() { return require('../assets/word-art/rooftop/pill.webp'); }, ids: ['h20184', 'o1084', 'd101084'] },
   pillow: { get source() { return require('../assets/word-art/rooftop/pillow.webp'); }, ids: ['o1111', 'd101111'] },
   pilot: { get source() { return require('../assets/word-art/rooftop/pilot.webp'); }, ids: ['h20203', 'o1140', 'd101140'] },
-  pinata: { get source() { return require('../assets/word-art/rooftop/pinata.webp'); }, ids: ['h20572', 'o2297', 'd102297'] },
+  pinata: { get source() { return require('../assets/word-art/rooftop/pinata.webp'); }, ids: ['h20572'] },
   pineapple: { get source() { return require('../assets/word-art/rooftop/pineapple.webp'); }, ids: ['h20235', 'o1499', 'd101499'] },
   pink: { get source() { return require('../assets/word-art/rooftop/pink.webp'); }, ids: ['h6389', 'o899', 'd100899'] },
   pizza: { get source() { return require('../assets/word-art/rooftop/pizza.webp'); }, ids: ['o673', 'd100673'] },
