@@ -7,16 +7,14 @@ import { Text } from '@/components/KText';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
-import { getPcicTarget } from '@/data/pcic';
 import { loadNews, markNewsSeen, newsText, useNews } from '@/lib/cloud/news';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { currentLanguage, t } from '@/lib/i18n';
-import { pairOf } from '@/lib/languagePair';
-import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The Community tab: the owner's news, newest first. The title is the navigator's header.
-export default function NewsList() {
+// The News half of the Community tab: the owner's news, newest first. The title is the navigator's header.
+// `hidden`: the Forum half is in front; the list stays mounted, but it does not count as read.
+export default function NewsList({ hidden = false }: { hidden?: boolean }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -32,8 +30,8 @@ export default function NewsList() {
   // seen once the list is in front of the reader
   useFocusEffect(
     useCallback(() => {
-      if (items.length > 0) markNewsSeen();
-    }, [items]),
+      if (items.length > 0 && !hidden) markNewsSeen();
+    }, [items, hidden]),
   );
 
   const muted = [styles.note, { color: colors.textMuted }];
@@ -67,19 +65,19 @@ export default function NewsList() {
   };
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, { backgroundColor: colors.background }, hidden && styles.hidden]}>
       <SkinBackdrop />
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
         <Text accessibilityRole="header" style={[styles.heading, { color: colors.textMuted }, softCaseStyle(g)]}>{s.heading}</Text>
         {body()}
       </ScrollView>
-      <ScreenFeedback placement="header" level="-" languagePair={pairOf(getPcicTarget())} currentCard="community" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  hidden: { display: 'none' },
   content: { padding: spacing.xl, gap: spacing.md },
   heading: { fontSize: fontSize.sm, lineHeight: lineHeight.sm, fontWeight: fontWeight.bold, textTransform: 'uppercase' },
   card: { borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm },

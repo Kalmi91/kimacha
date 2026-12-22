@@ -69,9 +69,10 @@ export function useIsCloudGuest(): boolean {
 
 const signInListeners = new Set<() => void>();
 
-/** The Settings row asks the gate to open the sign-in. */
-export function requestCloudSignIn(): void {
+/** The Settings row asks the gate to open the sign-in. false: nobody listens (only the guest mode does). */
+export function requestCloudSignIn(): boolean {
   for (const cb of [...signInListeners]) cb();
+  return signInListeners.size > 0;
 }
 
 export function subscribeSignInRequests(cb: () => void): () => void {

@@ -6,8 +6,9 @@
 import { DurableObject } from 'cloudflare:workers';
 import { nameKey } from '../lib/cloud/validate';
 import { ADMIN_PAGE } from './admin';
+import * as forum from './forum';
 import { handleMove } from './move';
-import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
+import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
 import type { AdminUserRow, FunnelRow } from './logic';
 
 interface Env {
@@ -56,6 +57,34 @@ async function readJson(req: Request): Promise<unknown> {
   }
 }
 
+// readJson with a size limit: null when the body is larger. Content-Length may be missing or wrong, so the bytes are counted
+// while they come in, and the reading stops at the limit.
+async function readCappedJson(req: Request, max: number): Promise<{ body: unknown } | null> {
+  if (Number(req.headers.get('Content-Length')) > max) return null;
+  let text = '';
+  if (req.body) {
+    const reader = req.body.getReader();
+    const decoder = new TextDecoder();
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > max) {
+        await reader.cancel();
+        return null;
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
+  }
+  try {
+    return { body: JSON.parse(text) };
+  } catch {
+    return { body: null };
+  }
+}
+
 export class KimachaUsers extends DurableObject<Env> {
   // Logins run one after the other: the lock counter is read, the PIN hashed (an await), the counter written. Run in
   // parallel, a burst of guesses would all read the same count and never trip the lock.
@@ -98,6 +127,7 @@ export class KimachaUsers extends DurableObject<Env> {
     sql.exec('CREATE TABLE IF NOT EXISTS funnel (day TEXT NOT NULL, src TEXT NOT NULL, event TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, src, event))');
     // The news the owner writes on /admin. AUTOINCREMENT: the client remembers the highest id it saw, so a deleted id never comes back.
     sql.exec('CREATE TABLE IF NOT EXISTS news (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, texts TEXT NOT NULL)');
+    forum.createForumTables(sql);
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -122,6 +152,35 @@ export class KimachaUsers extends DurableObject<Env> {
         if (req.method === 'DELETE') return this.deleteNews(req);
         return this.wrongMethod();
       }
+      const { searchParams: query } = new URL(req.url);
+      const sql = this.ctx.storage.sql;
+      if (pathname === '/api/forum') return req.method === 'GET' ? this.send(forum.listTopics(sql, this.authedKey(req), query)) : this.wrongMethod();
+      if (pathname === '/api/forum/topic') {
+        if (req.method === 'GET') return this.send(forum.getTopic(sql, this.authedKey(req), query));
+        if (req.method === 'POST') return await this.forumWrite(req, (key, body) => forum.writeTopic(sql, key, clientIp(req.headers.get('CF-Connecting-IP')), body));
+        return this.wrongMethod();
+      }
+      if (pathname === '/api/forum/me') {
+        if (req.method !== 'GET') return this.wrongMethod();
+        const key = this.authedKey(req);
+        return key === null ? json({ error: 'bad_token' }, 401) : this.send(forum.forumMe(sql, key));
+      }
+      if (pathname === '/api/forum/nick') return req.method === 'POST' ? await this.forumWrite(req, (key, body) => forum.chooseNick(sql, key, clientIp(req.headers.get('CF-Connecting-IP')), body)) : this.wrongMethod();
+      if (pathname === '/api/forum/post') {
+        return req.method === 'POST' ? await this.forumWrite(req, (key, body) => forum.writePost(sql, key, clientIp(req.headers.get('CF-Connecting-IP')), body)) : this.wrongMethod();
+      }
+      if (pathname === '/api/forum/report') return req.method === 'POST' ? await this.forumWrite(req, (key, body) => forum.reportItem(sql, key, body)) : this.wrongMethod();
+      if (pathname === '/api/forum/item') return req.method === 'DELETE' ? await this.forumWrite(req, (key) => forum.deleteOwnItem(sql, key, query)) : this.wrongMethod();
+      if (pathname === '/api/admin/forum') return req.method === 'GET' ? await this.forumAdmin(req, () => forum.adminList(sql)) : this.wrongMethod();
+      if (pathname === '/api/admin/forum/item') return req.method === 'DELETE' ? await this.forumAdmin(req, () => forum.adminDelete(sql, query)) : this.wrongMethod();
+      if (pathname === '/api/admin/forum/clear') return req.method === 'POST' ? await this.forumAdmin(req, (body) => forum.adminClear(sql, body)) : this.wrongMethod();
+      if (pathname === '/api/admin/forum/ban') {
+        if (req.method === 'POST') return await this.forumAdmin(req, (body) => forum.adminBan(sql, body));
+        if (req.method === 'DELETE') return await this.forumAdmin(req, () => forum.adminUnban(sql, query));
+        return this.wrongMethod();
+      }
+      if (pathname === '/api/admin/forum/author') return req.method === 'DELETE' ? await this.forumAdmin(req, () => forum.adminDeleteAuthor(sql, query)) : this.wrongMethod();
+      if (pathname === '/api/admin/forum/post') return req.method === 'POST' ? await this.forumAdmin(req, (body) => forum.adminPost(sql, body)) : this.wrongMethod();
       return json({ error: 'not_found' }, 404);
     } catch {
       return json({ error: 'server_error' }, 500);
@@ -130,6 +189,32 @@ export class KimachaUsers extends DurableObject<Env> {
 
   private wrongMethod(): Response {
     return json({ error: 'method_not_allowed' }, 405);
+  }
+
+  private send(reply: forum.Reply): Response {
+    return json(reply.body, reply.status);
+  }
+
+  // A forum write: a web token only (a device token of the board is no account), one after the other.
+  private async forumWrite(req: Request, job: (key: string, body: unknown) => forum.Reply): Promise<Response> {
+    const read = await readCappedJson(req, FORUM_REQUEST_MAX_BYTES);
+    if (!read) return json({ error: 'bad_input' }, 413);
+    return this.serial(async () => {
+      const key = this.authedKey(req);
+      if (key === null) return json({ error: 'bad_token' }, 401);
+      forum.purgeForumDays(this.ctx.storage.sql, Date.now());
+      return this.send(job(key, read.body));
+    });
+  }
+
+  private async forumAdmin(req: Request, job: (body: unknown) => forum.Reply): Promise<Response> {
+    const read = await readCappedJson(req, FORUM_REQUEST_MAX_BYTES); // the size is checked before the key
+    if (!read) return json({ error: 'bad_input' }, 413);
+    if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
+    return this.serial(async () => {
+      if (req.method !== 'GET') forum.purgeForumDays(this.ctx.storage.sql, Date.now());
+      return this.send(job(read.body));
+    });
   }
 
   private serial<T>(job: () => Promise<T>): Promise<T> {

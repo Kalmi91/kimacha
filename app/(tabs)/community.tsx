@@ -1,6 +1,6 @@
-import NewsList from '@/components/community/NewsList';
+import CommunityScreen from '@/components/community/CommunityScreen';
 
-// The Community tab (components/community/NewsList.tsx).
+// The Community tab (components/community/CommunityScreen.tsx).
 export default function CommunityTab() {
-  return <NewsList />;
+  return <CommunityScreen />;
 }
