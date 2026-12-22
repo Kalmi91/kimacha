@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import CheckMark from '@/components/CheckMark';
 import { BrutalBox } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 
 // User feedback: "there should be a new picture at 'done for today', the current one
 // doesn't go with the style". Instead of the 🎉 emoji, a neo-brutalist badge with no image:
@@ -20,6 +21,9 @@ const CONFETTI: { top: number; left: number; size: number; rotate: string; fill:
 
 export default function DoneBadge({ testID = 'done-badge' }: { testID?: string }) {
   const g = useGrammarColors();
+  // One line and Sweet: the ink is as dark as the fill, the check mark takes the text color of the fill.
+  const { look } = useSkin().skin;
+  const mark = look === 'line' || look === 'sweet' ? g.onA : g.ink;
   const fills = { a: g.a, b: g.b, ink: g.ink, paper: g.paper };
   return (
     <View testID={testID} style={styles.wrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -34,7 +38,7 @@ export default function DoneBadge({ testID = 'done-badge' }: { testID?: string }
       ))}
       <View style={styles.center}>
         <BrutalBox fill="a" offset={6} boxStyle={styles.box}>
-          <CheckMark size={72} color={g.ink} thickness={12} />
+          <CheckMark size={72} color={mark} thickness={12} />
         </BrutalBox>
       </View>
     </View>

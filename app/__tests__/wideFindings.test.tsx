@@ -29,6 +29,7 @@ import { Platform, StyleSheet, TextInput, type ViewStyle } from 'react-native';
 import PcicScreen from '@/app/(tabs)/index';
 import FeedbackModal from '@/components/FeedbackModal';
 import LessonBody from '@/components/grammar/LessonBody';
+import DoneBadge from '@/components/DoneBadge';
 import BeginnerCard from '@/components/learn/BeginnerCard';
 import SentenceGradeRow from '@/components/learn/SentenceGradeRow';
 import SpeakButton from '@/components/SpeakButton';
@@ -172,6 +173,14 @@ describe('F5: line icons in the three looks', () => {
   it('an old look keeps its own', async () => {
     const view = await open('csillampony', <SpeakButton onPress={() => {}} />);
     expect(view.getByText('🔊')).toBeTruthy();
+  });
+});
+
+describe('the done badge', () => {
+  it.each(['vonal', 'edes'] as const)('%s: the check mark is visible on the filled square', async (skin) => {
+    const view = await open(skin, <DoneBadge />);
+    const json = JSON.stringify(view.toJSON());
+    expect(json).toContain('"backgroundColor":"#FFFFFF"');
   });
 });
 
