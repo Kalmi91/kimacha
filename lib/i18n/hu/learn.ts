@@ -407,6 +407,8 @@ const hu: typeof en = {
     historia5Teaser: 'Újra a Historia en la Radióban Antonio egymondatos válaszokat kér Maríától arról, hogyan osztotta fel a világot Spanyolország és Portugália. Ő nem tartja be az ígéretét. Hallgasd meg, aztán válaszolj a kérdésekre.',
     piacTitle: 'A piacon',
     piacTeaser: 'Pisti ma már másodszor vesz krumplit, és nagyon siet. Erzsi, a zöldséges hamar kitalálja, miért. Hallgasd meg, aztán válaszolj a kérdésekre.',
+    alberletTitle: 'Lakásnézés',
+    alberletTeaser: 'Gábor kiadó lakást néz meg. Éva megmutatja a szobákat, és a lakbérről, a rezsiről meg a kutyáról beszélgetnek. Hallgasd meg, aztán válaszolj a kérdésekre.',
     quizTitle: 'Kérdések',
     quizInstruction: 'A válaszok elhangzanak a felvételen. Jelöld be mindet, aztán nyomd meg a Javítást.',
     quizResult: (right: number, total: number) => `${right} / ${total} helyes`,

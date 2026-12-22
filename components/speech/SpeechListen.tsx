@@ -8,6 +8,7 @@ import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Th
 import { Card } from '@/components/grammar/Brutal';
 import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame from '@/components/practice/GameFrame';
+import ListenQuestion from '@/components/speech/ListenQuestion';
 import XpChip from '@/components/XpChip';
 import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -477,10 +478,9 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             <Text style={[styles.matchTitle, { color: colors.text }]}>{sx.quizTitle}</Text>
             <Text style={[styles.instruction, { color: colors.textMuted }]}>{sx.quizInstruction}</Text>
             {questions.map((q, qi) => (
-              <View key={q.id} style={styles.question}>
-                <Text testID={`speech-listen-q-${qi}`} style={[styles.cellText, { color: colors.text }]}>{`${qi + 1}. ${q.q}`}</Text>
+              <ListenQuestion key={q.id} index={qi} question={q} checked={quiz.checked}>
                 {optionOrder(qi, q.options.length, quiz.seed).map((k) => optionButton(qi, k))}
-              </View>
+              </ListenQuestion>
             ))}
             {!quiz.checked && (
               <View style={styles.result}>
@@ -583,8 +583,6 @@ const styles = StyleSheet.create({
   instruction: { fontSize: fontSize.sm },
   columns: { flexDirection: 'row', gap: spacing.md },
   column: { flex: 1, gap: spacing.sm },
-  // one question with its options, stacked in the questions card (no flex: the card has no fixed height)
-  question: { gap: spacing.sm },
   cell: {
     minHeight: tapTarget,
     borderRadius: radius.md,

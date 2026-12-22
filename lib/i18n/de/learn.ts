@@ -409,6 +409,8 @@ const de: typeof en = {
     historia5Teaser: 'Wieder in Historia en la Radio verlangt Antonio von María Antworten in einem Satz darüber, wie Spanien und Portugal die Welt aufteilten. Sie hält ihr Versprechen nicht. Hör zu und beantworte die Fragen.',
     piacTitle: 'Auf dem Markt',
     piacTeaser: 'Pisti kauft heute schon zum zweiten Mal Kartoffeln und hat es eilig. Erzsi vom Markt findet schnell heraus, warum. Hör zu und beantworte dann die Fragen.',
+    alberletTitle: 'Die Wohnungsbesichtigung',
+    alberletTeaser: 'Gábor sieht sich eine Mietwohnung an. Éva zeigt ihm die Zimmer, und sie sprechen über die Miete, die Nebenkosten und seinen Hund. Hör zu und beantworte dann die Fragen.',
     quizTitle: 'Fragen',
     quizInstruction: 'Die Antworten sind in der Aufnahme. Markiere alle, dann drück Auswerten.',
     quizResult: (right: number, total: number) => `${right} / ${total} richtig`,

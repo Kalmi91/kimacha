@@ -443,6 +443,8 @@ export default {
     historia5Teaser: 'Back on Historia en la Radio, Antonio makes María promise one-sentence answers about how Spain and Portugal divided the world. She does not keep her promise. Listen, then answer the questions.',
     piacTitle: 'At the market',
     piacTeaser: 'Pisti is buying potatoes for the second time today, and he is in a hurry. Erzsi at the market soon finds out why. Listen, then answer the questions.',
+    alberletTitle: 'Viewing an apartment',
+    alberletTeaser: 'Gábor is looking at an apartment to rent. Éva shows him around, and they talk about the rent, the bills and his dog. Listen, then answer the questions.',
     quizTitle: 'Questions',
     quizInstruction: 'The answers are in the recording. Mark them all, then press Check.',
     quizResult: (right: number, total: number) => `${right} / ${total} correct`,
