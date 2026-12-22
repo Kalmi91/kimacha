@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
@@ -11,6 +11,21 @@ import { loadNews, markNewsSeen, newsText, useNews } from '@/lib/cloud/news';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { currentLanguage, t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+
+// An https address in a news text is a link (on the web it opens in a new tab); everything else stays plain text.
+// The punctuation after an address is not part of it.
+const HTTPS = /(https:\/\/[^\s<>"]*[^\s<>".,;:!?'()\[\]])/;
+
+const linked = (text: string) =>
+  text.split(HTTPS).map((part, i) =>
+    i % 2 === 0 ? (
+      part
+    ) : (
+      <Text key={i} accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(part).catch(() => {})}>
+        {part}
+      </Text>
+    ),
+  );
 
 // The News half of the Community tab: the owner's news, newest first. The title is the navigator's header.
 // `hidden`: the Forum half is in front; the list stays mounted, but it does not count as read.
@@ -58,7 +73,7 @@ export default function NewsList({ hidden = false }: { hidden?: boolean }) {
             {new Date(item.createdAt).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' })}
           </Text>
           <Text selectable style={[styles.title, { color: colors.text }]}>{text.title}</Text>
-          <Text selectable style={[styles.text, { color: colors.text }]}>{text.body}</Text>
+          <Text testID={`news-body-${item.id}`} selectable style={[styles.text, { color: colors.text }]}>{linked(text.body)}</Text>
         </Card>
       );
     });
@@ -85,6 +100,7 @@ const styles = StyleSheet.create({
   title: { fontSize: fontSize.lg, lineHeight: lineHeight.lg, fontWeight: fontWeight.bold },
   text: { fontSize: fontSize.md, lineHeight: lineHeight.md },
   note: { fontSize: fontSize.xs, lineHeight: lineHeight.xs },
+  link: { textDecorationLine: 'underline' },
   error: { gap: spacing.md },
   retry: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
   retryText: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
