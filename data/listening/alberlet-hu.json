@@ -1,0 +1,30 @@
+{
+  "id": "hu-alberlet",
+  "lang": "hu",
+  "level": "A2",
+  "durationSec": 194,
+  "pairs": [],
+  "questions": [
+    { "id": "a1", "q": "Hányadik emeleten van a lakás?", "options": ["Az elsőn", "A másodikon", "A harmadikon"], "answer": 2 },
+    { "id": "a2", "q": "Milyen a lift?", "options": ["Kicsi", "Új", "Nagy"], "answer": 0 },
+    { "id": "a3", "q": "Mikor jön reggel a villamos?", "options": ["Öt órakor", "Hat órakor", "Hét órakor"], "answer": 0 },
+    { "id": "a4", "q": "Mi romlott el tegnap?", "options": ["A hűtő", "A mosógép", "A sütő"], "answer": 1 },
+    { "id": "a5", "q": "Ki fizeti a szerelőt?", "options": ["Gábor", "Éva", "Ketten, felesben"], "answer": 1 },
+    { "id": "a6", "q": "Mennyi lesz a lakbér?", "options": ["Kétszázötvenezer forint", "Kétszázhatvanezer forint", "Kétszázhetvenezer forint"], "answer": 1 },
+    {
+      "id": "a7",
+      "q": "„Ó, milyen nagyvonalúnak tetszik lenni!” Hogyan mondja ezt Gábor?",
+      "options": ["Dühösen, mert drága a lakás", "Nagyon udvariasan, de egy kicsit ironikusan", "Szomorúan, mert nem kapja meg a lakást"],
+      "answer": 1,
+      "note": {
+        "en": "“Nagyvonalú” means generous. “Tetszik lenni” is a very polite, old-fashioned way to say “you are”, mostly used with older people. Gábor overdoes the politeness on purpose: Éva only keeps the price from her own ad, so it sounds a little ironic.",
+        "es": "“Nagyvonalú” significa generoso. “Tetszik lenni” es una forma muy cortés y algo antigua de decir “usted es”, que se usa sobre todo con personas mayores. Gábor exagera la cortesía a propósito: Éva solo respeta el precio de su propio anuncio, por eso suena un poco irónico.",
+        "de": "„Nagyvonalú“ heißt großzügig. „Tetszik lenni“ ist eine sehr höfliche, etwas altmodische Form von „Sie sind“, meist gegenüber älteren Menschen. Gábor übertreibt die Höflichkeit absichtlich: Éva bleibt nur bei dem Preis aus ihrer eigenen Anzeige, deshalb klingt es ein bisschen ironisch.",
+        "hu": "A „nagyvonalú” azt jelenti: szívesen ad, nem számol minden forintot. A „tetszik lenni” nagyon udvarias, kicsit régies forma, főleg idősebbeknek mondjuk. Gábor szándékosan túlozza el az udvariasságot: Éva csak a saját hirdetésében szereplő árat tartja meg, ezért hangzik egy kicsit ironikusan."
+      }
+    },
+    { "id": "a8", "q": "Mennyi a kaució?", "options": ["Egy havi lakbér", "Két havi lakbér", "Három havi lakbér"], "answer": 1 },
+    { "id": "a9", "q": "Milyen állata van Gábornak?", "options": ["Macskája", "Kutyája", "Madara"], "answer": 1 },
+    { "id": "a10", "q": "Mennyi ideig szeretnének itt lakni?", "options": ["Fél évig", "Egy évig", "Három-négy évig vagy tovább"], "answer": 2 }
+  ]
+}

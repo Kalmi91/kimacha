@@ -6,6 +6,7 @@ import {
   LO,
   GUSTAR,
   TACO,
+  ALBERLET_HU,
   PIAC_HU,
   HISTORIA_1,
   HISTORIA_2,
@@ -54,7 +55,7 @@ describe('listening data', () => {
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.place)).size).toBe(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.greeting)).size).toBe(12);
     expect(listeningItems('en')).toEqual([GREETINGS_EN]);
-    expect(listeningItems('hu')).toEqual([PIAC_HU]);
+    expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU]);
     expect(listeningItems('de')).toEqual([]);
   });
 
@@ -98,7 +99,7 @@ describe('listening data', () => {
   });
 
   it('Hungarian has the market story: 10 questions, own keys, title and teaser', () => {
-    expect(listeningItems('hu')).toEqual([PIAC_HU]);
+    expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU]);
     expect(PIAC_HU.id).toBe('hu-piac');
     expect(PIAC_HU.pairs).toHaveLength(0);
     expect(PIAC_HU.questions).toHaveLength(10);
@@ -111,6 +112,25 @@ describe('listening data', () => {
       expect(new Set(q.options).size).toBe(3);
       expect(q.answer >= 0 && q.answer < 3).toBe(true);
     }
+  });
+
+  it('Hungarian has the apartment viewing: 10 questions, own keys, title and teaser, the ironic phrase explained in every app language', () => {
+    const item = listeningItems('hu').find((d) => d.id === 'hu-alberlet');
+    if (!item) throw new Error('hu-alberlet is not in the list');
+    expect(item.pairs).toHaveLength(0);
+    expect(item.questions).toHaveLength(10);
+    expect(runKeyFor(item)).toBe('speech-listen-run-hu-alberlet');
+    expect(quizKeyFor(item)).toBe('speech-listen-quiz-hu-alberlet');
+    const sx = t().speechTab;
+    expect(sx.alberletTitle).toBeTruthy();
+    expect(listenTitle(item.id, sx)).toBe(sx.alberletTitle);
+    expect(listenTeaser(item.id, 'hu', sx)).toBe(sx.alberletTeaser);
+    for (const q of item.questions ?? []) {
+      expect(new Set(q.options).size).toBe(3);
+      expect(q.answer >= 0 && q.answer < 3).toBe(true);
+    }
+    const note = item.questions?.find((q) => q.q.includes('nagyvonalúnak tetszik lenni'))?.note ?? {};
+    for (const lang of ['en', 'es', 'de', 'hu']) expect(note[lang]).toBeTruthy();
   });
 
   it('the run key: the two greetings keep their original keys, others get their id', () => {

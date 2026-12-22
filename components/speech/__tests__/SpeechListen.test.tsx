@@ -405,3 +405,21 @@ describe('Speak tab: a direction with listening cards but no stories', () => {
     view.unmount();
   });
 });
+
+describe('Speak tab: Hungarian apartment viewing', () => {
+  it('explains the ironic phrase in the app language, only after the answers are checked', async () => {
+    await getDb().setOnboarding('en', 'hu');
+    const view = await mount();
+    expect(view.getByText(sx.alberletTitle)).toBeTruthy();
+    await press(view, 'speech-listen-card-hu-alberlet');
+    for (let q = 0; q < 10; q += 1) {
+      expect(view.queryByTestId(`speech-listen-q-${q}-note`)).toBeNull();
+      await press(view, `speech-listen-q-${q}-opt-0`);
+    }
+    expect(view.queryByTestId('speech-listen-q-6-note')).toBeNull();
+    await press(view, 'speech-listen-quiz-check');
+    expect(view.getByTestId('speech-listen-q-6-note').props.children).toContain('a little ironic');
+    expect(view.queryByTestId('speech-listen-q-0-note')).toBeNull();
+    view.unmount();
+  });
+});

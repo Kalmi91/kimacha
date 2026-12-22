@@ -414,6 +414,8 @@ const es: typeof en = {
     historia5Teaser: 'Otra vez en Historia en la Radio, Antonio le pide a María respuestas de una frase sobre cómo España y Portugal dividieron el mundo. Ella no cumple. Escucha y luego contesta las preguntas.',
     piacTitle: 'En el mercado',
     piacTeaser: 'Pisti compra papas por segunda vez hoy y tiene mucha prisa. Erzsi, la vendedora del mercado, pronto descubre por qué. Escucha y luego contesta las preguntas.',
+    alberletTitle: 'Viendo un departamento',
+    alberletTeaser: 'Gábor va a ver un departamento en renta. Éva se lo muestra y hablan de la renta, los gastos y su perro. Escucha y luego contesta las preguntas.',
     quizTitle: 'Preguntas',
     quizInstruction: 'Las respuestas están en la grabación. Márcalas todas y luego pulsa Corregir.',
     quizResult: (right: number, total: number) => `${right} / ${total} correctas`,
