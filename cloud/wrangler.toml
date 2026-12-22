@@ -13,7 +13,8 @@ run_worker_first = ["/*", "!/_expo/*", "!/assets/*", "!/audio/*", "!/content/*",
 
 [vars]
 APP_ORIGIN = "https://app.kimacha.com"
-# OLD_ORIGIN = "https://kimacha.kichata.workers.dev" turns the hand-over on
+# the hand-over from the old address (move.ts): without this line the old address serves the app itself again
+OLD_ORIGIN = "https://kimacha.kichata.workers.dev"
 
 [[durable_objects.bindings]]
 name = "USERS"

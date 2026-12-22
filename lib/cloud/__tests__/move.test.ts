@@ -22,7 +22,7 @@ function postMove(fields: Record<string, string>, origin: string | null = OLD): 
 }
 
 // The page's scripts that a browser would run (the JSON block is data, not code).
-const inlineScripts = (html: string) => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const inlineScripts = (html: string) => [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].filter((m) => !m[1].includes('application/json')).map((m) => m[2]);
 
 function makeStorage(initial: Record<string, string> = {}, failOn: string[] = []) {
   const map = new Map(Object.entries(initial));
