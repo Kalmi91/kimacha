@@ -34,6 +34,7 @@ import { act, fireEvent, render } from '@testing-library/react-native';
 import { TextInput } from 'react-native';
 
 import { getDb } from '@/lib/database';
+import { getXp } from '@/lib/dailyXp';
 import { t } from '@/lib/i18n';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
@@ -136,5 +137,47 @@ describe('Learn tab: the first day of an A1 beginner, the end screen', () => {
     await act(async () => { fireEvent.press(view.getByText('Knew it')); });
     await flush();
     expect(tiles(view)).toEqual({ Answered: '1', New: '0', Again: '0' });
+  });
+
+  it('every flawless pair earns 1 XP, and the chip shows it', async () => {
+    const before = (await getXp()).xp;
+    const view = render(<PcicScreen />);
+    await flush();
+    for (let i = 0; i < 3; i++) await learn(view);
+    expect((await getXp()).xp).toBe(before);
+    for (const id of ['a1-w0', 'a1-w1', 'a1-w2']) pair(view, id);
+    await cont(view);
+    expect((await getXp()).xp).toBe(before + 3);
+    expect(texts(view.toJSON()).join('|')).toContain(t().pcic.badgeXp(before + 3, 50));
+  });
+
+  it('a pair with a wrong attempt earns nothing until a later window has it flawless', async () => {
+    const before = (await getXp()).xp;
+    const view = render(<PcicScreen />);
+    await flush();
+    for (let i = 0; i < 3; i++) await learn(view);
+    pair(view, 'a1-w0', 'a1-w1'); // wrong: both words are marked
+    pair(view, 'a1-w0'); pair(view, 'a1-w1'); pair(view, 'a1-w2');
+    await cont(view);
+    expect((await getXp()).xp).toBe(before + 1);
+    pair(view, 'a1-w0'); pair(view, 'a1-w1');
+    await cont(view);
+    expect((await getXp()).xp).toBe(before + 3);
+  });
+
+  it('a double tap on Continue counts the window once', async () => {
+    const before = (await getXp()).xp;
+    const view = render(<PcicScreen />);
+    await flush();
+    for (let i = 0; i < 3; i++) await learn(view);
+    for (const id of ['a1-w0', 'a1-w1', 'a1-w2']) pair(view, id);
+    await act(async () => {
+      const button = view.getByTestId('match-continue');
+      fireEvent.press(button);
+      fireEvent.press(button);
+    });
+    await flush();
+    expect((await getXp()).xp).toBe(before + 3);
+    expect(tiles(view)).toEqual({ Answered: '3', New: '3', Again: '0' });
   });
 });

@@ -11,7 +11,7 @@ import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
 import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
-import { addXp, getXp, wholeXp, xpForCard, type DailyXp } from '@/lib/dailyXp';
+import { addXp, getXp, wholeXp, xpForCard, xpForHalf, type DailyXp } from '@/lib/dailyXp';
 import { pcicItemsForLevel, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { gradePcicAnswer, gradeSentenceAnswer, preferExampleForm, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { LEVEL_TIP_AFTER, noteAbcTip, noteFirstCard, noteLevelChip, noteWrongAnswer } from '@/lib/learnTips';
@@ -955,14 +955,23 @@ export function usePcicSession() {
   // the others stay in 'match' and come in the next window today. The undo of the last "learned" ends here.
   const handleMatchDone = async (flawless: string[]) => {
     if (!windowModel || undoingRef.current || gradingRef.current) return;
-    const due = recallDueDay(localDateString());
+    const key = `match|${windowModel.key}|${windowSeq}`;
+    if (actedRef.current === key) return; // a double tap on "Continue" counts the window once
+    actedRef.current = key;
+    const day = localDateString();
+    const due = recallDueDay(day);
     setLastGraded(null);
     // Every pair of the window is one answer; a pair with a wrong attempt is an "Again" too.
     setSessionAnswered((n) => n + windowModel.pairIds.length);
     setSessionAgain((n) => n + windowModel.pairIds.length - flawless.length);
     setFlowRows((prev) => prev.map((r) => (flawless.includes(r.itemId) ? { itemId: r.itemId, stage: 'recall', due } : r)));
     setWindowSeq((n) => n + 1);
-    await track(Promise.all(flawless.map((id) => getDb().setGameProgress(FLOW_GAME_ID, id, 'recall', { due }))));
+    // A flawless pair earns the XP of one right answer in a practice task (Kálmán 2026-12-21).
+    const points = flawless.reduce((sum, id) => sum + xpForHalf({ reviewCount: allCards.get(id)?.reps ?? 0 }), 0);
+    await track((async () => {
+      await Promise.all(flawless.map((id) => getDb().setGameProgress(FLOW_GAME_ID, id, 'recall', { due })));
+      if (points > 0) setDailyXp(await addXp(points, day));
+    })());
   };
 
   // The next-day recall card's answer. "Knew it": the word goes to stage 'type' and its normal typing card is appended to today's
