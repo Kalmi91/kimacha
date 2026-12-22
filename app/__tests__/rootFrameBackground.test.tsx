@@ -2,6 +2,10 @@
 // the screens above the system bar (lib/bottomGutter.ts), and in that gap the white window showed through.
 
 let mockSelection: Record<string, unknown> = {};
+// The navigator theme the root hands down: its background shows where a screen does not paint.
+let mockNavTheme: unknown;
+const mockDark = { dark: true, colors: { background: 'dark-default' } };
+const mockLight = { dark: false, colors: { background: 'light-default' } };
 
 jest.mock('react-native-reanimated', () => ({}));
 jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));
@@ -13,9 +17,16 @@ jest.mock('expo-router', () => {
   };
   return {
     Stack,
-    ThemeProvider: ({ children }: { children: React.ReactNode }) => children,
-    DarkTheme: { colors: {} },
-    DefaultTheme: { colors: {} },
+    ThemeProvider: ({ children, value }: { children: React.ReactNode; value: unknown }) => {
+      mockNavTheme = value;
+      return children;
+    },
+    get DarkTheme() {
+      return mockDark;
+    },
+    get DefaultTheme() {
+      return mockLight;
+    },
     router: { replace: jest.fn() },
     useSegments: () => ['themes'],
     ErrorBoundary: () => null,
@@ -82,4 +93,23 @@ it.each([
   const style = await frame(theme, skin, mix);
   expect(style.paddingBottom).toBe(48);
   expect(style.backgroundColor).toBeUndefined();
+});
+
+it.each([
+  ['night-dark', 'night', true],
+  ['vonal-light', 'vonal', false],
+  ['edes-light', 'edes', false],
+  ['radio-light', 'radio', false],
+])('%s: the navigator has the look\'s own background', async (theme, skin, dark) => {
+  await frame(theme, skin);
+  expect(mockNavTheme).toEqual({ dark, colors: { background: grammarColorsFor(theme as never).bg } });
+});
+
+it.each([
+  ['brand-light', 'brutal', undefined, mockLight],
+  ['brand-dark', 'brutal', undefined, mockDark],
+  ['night-dark', 'mix', { colors: 'night', font: 'night', shape: 'night', decor: 'none' }, mockDark],
+])('%s, %s: an old look and a mix keep the navigator\'s own theme', async (theme, skin, mix, expected) => {
+  await frame(theme, skin, mix);
+  expect(mockNavTheme).toBe(expected);
 });

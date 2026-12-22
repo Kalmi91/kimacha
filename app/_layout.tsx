@@ -143,6 +143,7 @@ function RootLayoutNav() {
   const insets = useSafeAreaInsets();
   const segments = useSegments();
   const gutter = bottomGutter(segments as string[], insets.bottom);
+  const navTheme = isDarkTheme(theme) ? DarkTheme : DefaultTheme;
 
   // Active-usage timer runs for the whole app lifetime; noteInteraction() is
   // wired at the root via a capture-phase touch responder below, so no
@@ -158,8 +159,8 @@ function RootLayoutNav() {
   }, []);
 
   return (
-    // Sweet: the tab bar's rounded corners must show the pink page, not the navigator's grey.
-    <NavThemeProvider value={skin.look === 'sweet' || skin.look === 'radio' ? { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: g.bg } } : isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
+    // A look paints the navigator too: where a screen leaves a gap (lessons, Sweet's rounded tab bar) its page shows, not the navigator's grey or black.
+    <NavThemeProvider value={skin.look ? { ...navTheme, colors: { ...navTheme.colors, background: g.bg } } : navTheme}>
       <View
         testID="root-frame"
         // The gap below the screens is painted by the look, not by the white window.
