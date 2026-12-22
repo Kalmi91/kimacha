@@ -9,6 +9,7 @@ import type { Lang } from '@/lib/languagePair';
 import { sm2PreviewDays, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { BrutalBox, actionTextColor, useButtonVariant } from '@/components/grammar/Brutal';
 import { legibleOn } from '@/constants/Skins';
 import RevealedAnswerBody, { SpainFormLabel } from '@/components/learn/RevealedAnswerBody';
@@ -56,6 +57,7 @@ export default function PcicRevealedAnswer({
   const g = useGrammarColors();
   const variant = useButtonVariant();
   const stacked = variant === 'stacked';
+  const { look } = useSkin().skin;
   const previewDays = sm2PreviewDays(current, today);
   const previews = Object.fromEntries(
     GRADES.map((g) => [g, previewDays[g] === 0 ? s.pcic.intervalToday : s.pcic.intervalDays(previewDays[g])])
@@ -78,7 +80,9 @@ export default function PcicRevealedAnswer({
             // identical (same shadow offset, the row spans the card's full width).
             // The theme's button variant: senior = stacked + icon, zen = text only,
             // the "Knew it" underlined.
-            const fill = gr === 'good' ? 'b' : 'a';
+            // One line and Sweet: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
+            const filled = look === 'line' || look === 'sweet';
+            const fill = !filled ? (gr === 'good' ? 'b' : 'a') : gr === 'good' ? 'a' : 'paper';
             const labelColor = actionTextColor(g, fill, variant);
             return (
               <BrutalBox
@@ -88,7 +92,7 @@ export default function PcicRevealedAnswer({
                 offset={2}
                 action
                 style={stacked ? styles.brutalGradeStacked : styles.brutalGrade}
-                boxStyle={stacked ? styles.brutalGradeBoxStacked : styles.brutalGradeBox}
+                boxStyle={[stacked ? styles.brutalGradeBoxStacked : styles.brutalGradeBox, filled && gr === 'again' && { borderWidth: 1.5, borderColor: g.a }]}
                 onPress={() => onGrade(gr)}
               >
                 <Text
