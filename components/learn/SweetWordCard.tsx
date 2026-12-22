@@ -36,8 +36,8 @@ type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarC
 export default function SweetWordCard({ sides, target, colors, g }: Props) {
   const s = t();
   const { width, height, fontScale } = useWindowDimensions();
-  // the card (page padding 40, own padding 40) minus the speaker and the gap
-  const size = fitLookWord(sides.word, 54, Math.min(width, NIGHT_MAX_WIDTH) - 80 - 62, 0.55, fontScale);
+  // the card (page padding 40, own padding 40) minus the speaker, the gap and the word's own padding
+  const size = fitLookWord(sides.word, 54, Math.min(width, NIGHT_MAX_WIDTH) - 80 - 62 - 16, 0.55, fontScale);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   // beside the card (wide window) the cup is bigger and does not take the card's height
@@ -50,7 +50,7 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
           <Text style={[styles.badge, { backgroundColor: g.c, color: g.ink }]}>{s.pcic.newBadge}</Text>
           <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>
           <View style={styles.row}>
-            <Text variant="word" testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{sides.word}</Text>
+            <Text variant="word" testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.ceil(size * 1.76), paddingHorizontal: Math.ceil(size * 0.15) }]}>{sides.word}</Text>
             <SpeakButton testID="intro-speak-word" onPress={say.word} size={52} round tones={{ bg: g.bg, icon: g.a }} />
           </View>
           <WebSoundHint langs={[target]} color={colors.warning} />
