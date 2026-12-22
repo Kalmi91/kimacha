@@ -55,7 +55,7 @@ export default function RoundHeader({
       {center}
       {progress ? null : <View style={styles.bar} />}
       {xp ? <XpChip flush /> : null}
-      {currentCard ? <ScreenFeedback placement="inline" level={level ?? ''} languagePair={languagePair ?? ''} currentCard={currentCard} /> : null}
+      {currentCard ? <ScreenFeedback placement="inline" nightEmoji level={level ?? ''} languagePair={languagePair ?? ''} currentCard={currentCard} /> : null}
     </View>
   );
 }

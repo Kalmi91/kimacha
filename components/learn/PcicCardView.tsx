@@ -435,9 +435,9 @@ export default function PcicCardView({
       </Pressable>
     </View>
   );
-  const grades = columns && grade && (
+  const revealed = (show?: 'answer' | 'grades') => grade && (
     <PcicRevealedAnswer
-      show="grades"
+      show={show}
       colors={colors}
       s={s}
       typedAnswer={typedAnswer}
@@ -451,6 +451,7 @@ export default function PcicCardView({
       onGrade={handleGrade}
     />
   );
+  const grades = columns && revealed('grades');
   const dock = !(retypeOpen && retypeFocused && kbHeight > 0 && !retypeChecking) && !(stepAside && !grade) && <DockedAction
     label={grade && nextGrade && !retypeChecking ? s.pcic.next(s.pcic[nextGrade]) : undefined}
     onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
@@ -462,6 +463,74 @@ export default function PcicCardView({
     onHeight={setDockH}
     inline={wide}
   />;
+
+  // The two halves of the card. The three looks always wrap them (a resize keeps the typed text), every other skin has
+  // them as the card's own children.
+  const question = (
+    <>
+      {/* the 🔊 next to the word speaks the English again (added afterwards),
+          with the same call as the read-aloud on opening a card. */}
+      <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
+      <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
+      {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
+      {/* a short sentence under the word when the question has several
+          meanings; the part marked `*…*` is bold + pink underline, the asterisks are not
+          visible. It stays while typing and after Check; the read-aloud does not change. */}
+      {currentItem.hint && (
+        <Text testID="learn-hint" style={[styles.hintText, { color: colors.tabIconDefault }]}>
+          {currentItem.hint.split('*').map((part, i) =>
+            i % 2 === 1 ? (
+              <Text key={i} style={[styles.hintMark, { color: colors.text }]}>{part}</Text>
+            ) : (
+              part
+            )
+          )}
+        </Text>
+      )}
+      {!!questionSentence && <Text testID="learn-question-sentence" style={[styles.hintText, { color: colors.tabIconDefault }]}>{questionSentence}</Text>}
+      {!!questionSentence && sourceLang === 'es' && <SpainFormLabel forms={spainFormsInCardSentence(currentItem, questionSentence)} label={s.pcic.spainLabel} color={colors.text} testID="pcic-question-sentence-spain" />}
+      {/* the chip (part of speech) + the section appear in the same row
+          while typing and after reveal, so that the item can be told apart even with an English
+          prompt that repeats three times. */}
+      <View style={styles.sectionRow}>
+        {pos && <PosChip pos={pos} />}
+        <Text style={[styles.sectionText, { color: colors.tabIconDefault }]}>{currentItem.section}</Text>
+        {/* (i) only on a card with an explanation; tapping toggles the
+            card's `note` below the chip row (it does not cover the Check bar or the 💬). */}
+        {hasNote &&
+          (g.brutal ? (
+            <BrutalBox testID="learn-info" accessibilityLabel={s.pcic.noteLabel} fill={noteOpen ? 'b' : 'paper'} offset={2} boxStyle={styles.infoBtn} onPress={() => setNoteOpenFor(noteOpen ? null : currentItem.id)}>
+              <Text style={[styles.infoBtnText, { color: noteOpen ? g.onB : g.ink }]}>i</Text>
+            </BrutalBox>
+          ) : (
+            <Pressable
+              testID="learn-info"
+              accessibilityRole="button"
+              accessibilityLabel={s.pcic.noteLabel}
+              accessibilityState={{ expanded: noteOpen }}
+              hitSlop={8}
+              onPress={() => setNoteOpenFor(noteOpen ? null : currentItem.id)}
+              style={[styles.infoBtn, { borderColor: colors.tint, backgroundColor: noteOpen ? colors.tint : 'transparent' }]}
+            >
+              <Text style={[styles.infoBtnText, { color: noteOpen ? colors.background : colors.tint }]}>i</Text>
+            </Pressable>
+          ))}
+      </View>
+      <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />
+      {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
+      <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
+      {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
+    </>
+  );
+  const answer = (
+    <>
+      {revealed(columns ? 'answer' : undefined)}
+      {grade && !!answerText && (
+        <RetypePractice ref={retypeRef} key={`pcic-retype-${retypeKey}`} onPendingChange={setRetypePending} onOpen={() => setRetypeOpenKey(retypeKey)} onFocusField={scrollToRetype} onBlurField={() => setRetypeFocused(false)} rowScroll={rowScroll} colors={colors} answerText={answerText} target={target}
+          strictAccents={strictAccents} sentence={currentItem.kind === 'sentence'} />
+      )}
+    </>
+  );
 
   return (
     <KeyboardAvoidingView
@@ -503,88 +572,18 @@ export default function PcicCardView({
           chipTone={current.state === 'new' ? 'new' : 'neutral'}
           onPress={dismissKeyboardOnTap}
         >
-          <View testID="learn-card-columns" style={[styles.columns, columns && styles.columnsRow]}>
-          <View testID="learn-card-question" style={[styles.column, columns && styles.half]}>
-          {/* the 🔊 next to the word speaks the English again (added afterwards),
-              with the same call as the read-aloud on opening a card. */}
-          <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
-          <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
-          {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
-          {/* a short sentence under the word when the question has several
-              meanings; the part marked `*…*` is bold + pink underline, the asterisks are not
-              visible. It stays while typing and after Check; the read-aloud does not change. */}
-          {currentItem.hint && (
-            <Text testID="learn-hint" style={[styles.hintText, { color: colors.tabIconDefault }]}>
-              {currentItem.hint.split('*').map((part, i) =>
-                i % 2 === 1 ? (
-                  <Text key={i} style={[styles.hintMark, { color: colors.text }]}>{part}</Text>
-                ) : (
-                  part
-                )
-              )}
-            </Text>
+          {look ? (
+            <View testID="learn-card-columns" style={[styles.columns, columns && styles.columnsRow]}>
+              <View testID="learn-card-question" style={[styles.column, columns && styles.half]}>
+                {question.props.children}
+                {grades}{columns && leaveOut}
+              </View>
+              <View style={[styles.column, columns && styles.half]}>{answer.props.children}</View>
+            </View>
+          ) : (
+            question.props.children
           )}
-          {!!questionSentence && <Text testID="learn-question-sentence" style={[styles.hintText, { color: colors.tabIconDefault }]}>{questionSentence}</Text>}
-          {!!questionSentence && sourceLang === 'es' && <SpainFormLabel forms={spainFormsInCardSentence(currentItem, questionSentence)} label={s.pcic.spainLabel} color={colors.text} testID="pcic-question-sentence-spain" />}
-          {/* the chip (part of speech) + the section appear in the same row
-              while typing and after reveal, so that the item can be told apart even with an English
-              prompt that repeats three times. */}
-          <View style={styles.sectionRow}>
-            {pos && <PosChip pos={pos} />}
-            <Text style={[styles.sectionText, { color: colors.tabIconDefault }]}>{currentItem.section}</Text>
-            {/* (i) only on a card with an explanation; tapping toggles the
-                card's `note` below the chip row (it does not cover the Check bar or the 💬). */}
-            {hasNote &&
-              (g.brutal ? (
-                <BrutalBox testID="learn-info" accessibilityLabel={s.pcic.noteLabel} fill={noteOpen ? 'b' : 'paper'} offset={2} boxStyle={styles.infoBtn} onPress={() => setNoteOpenFor(noteOpen ? null : currentItem.id)}>
-                  <Text style={[styles.infoBtnText, { color: noteOpen ? g.onB : g.ink }]}>i</Text>
-                </BrutalBox>
-              ) : (
-                <Pressable
-                  testID="learn-info"
-                  accessibilityRole="button"
-                  accessibilityLabel={s.pcic.noteLabel}
-                  accessibilityState={{ expanded: noteOpen }}
-                  hitSlop={8}
-                  onPress={() => setNoteOpenFor(noteOpen ? null : currentItem.id)}
-                  style={[styles.infoBtn, { borderColor: colors.tint, backgroundColor: noteOpen ? colors.tint : 'transparent' }]}
-                >
-                  <Text style={[styles.infoBtnText, { color: noteOpen ? colors.background : colors.tint }]}>i</Text>
-                </Pressable>
-              ))}
-          </View>
-          <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />
-          {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
-
-          <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
-
-          {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
-          {grades}{columns && leaveOut}
-          </View>
-          <View style={[styles.column, columns && styles.half]}>
-
-          {grade && (
-            <PcicRevealedAnswer
-              show={columns ? 'answer' : undefined}
-              colors={colors}
-              s={s}
-              typedAnswer={typedAnswer}
-              grade={grade}
-              nextGrade={nextGrade}
-              current={current}
-              currentItem={currentItem}
-              today={srsDay}
-              target={target}
-              sourceLang={sourceLang}
-              onGrade={handleGrade}
-            />
-          )}
-          {grade && !!answerText && (
-            <RetypePractice ref={retypeRef} key={`pcic-retype-${retypeKey}`} onPendingChange={setRetypePending} onOpen={() => setRetypeOpenKey(retypeKey)} onFocusField={scrollToRetype} onBlurField={() => setRetypeFocused(false)} rowScroll={rowScroll} colors={colors} answerText={answerText} target={target}
-              strictAccents={strictAccents} sentence={currentItem.kind === 'sentence'} />
-          )}
-          </View>
-          </View>
+          {!look && answer.props.children}
 
           {!columns && leaveOut}
         </CardShell>
