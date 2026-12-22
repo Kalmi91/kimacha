@@ -5,11 +5,11 @@ import { conjugate, TENSES } from '@/lib/games/conjugate';
 import { findOpenWordByForm, foldAccents, getOpenWordsForLevel, getOpenWordsUpToLevel, getOpenWords, openLevelOf } from '../openWords';
 
 describe('data/openWords.ts', () => {
-  it('4683 cards, unique id (= order), A1-C1 512-1379-1620-892-280', () => {
-    expect(getOpenWords()).toHaveLength(4683);
-    expect(new Set(getOpenWords().map((w) => w.id)).size).toBe(4683);
+  it('4682 cards, unique id (= order), A1-C1 512-1378-1620-892-280', () => {
+    expect(getOpenWords()).toHaveLength(4682);
+    expect(new Set(getOpenWords().map((w) => w.id)).size).toBe(4682);
     expect(getOpenWordsForLevel('A1')).toHaveLength(512);
-    expect(getOpenWordsForLevel('A2')).toHaveLength(1379);
+    expect(getOpenWordsForLevel('A2')).toHaveLength(1378);
     expect(getOpenWordsForLevel('B1')).toHaveLength(1620);
     expect(getOpenWordsForLevel('B2')).toHaveLength(892);
     expect(getOpenWordsForLevel('C1')).toHaveLength(280);
@@ -37,10 +37,10 @@ describe('data/openWords.ts', () => {
     expect(openLevelOf('C2')).toBe('C1');
     expect(openLevelOf('B1')).toBe('B1');
     expect(getOpenWordsUpToLevel('A0')).toHaveLength(512);
-    expect(getOpenWordsUpToLevel('A2')).toHaveLength(1891);
-    expect(getOpenWordsUpToLevel('B2')).toHaveLength(4403);
-    expect(getOpenWordsUpToLevel('C1')).toHaveLength(4683);
-    expect(getOpenWordsUpToLevel('C2')).toHaveLength(4683);
+    expect(getOpenWordsUpToLevel('A2')).toHaveLength(1890);
+    expect(getOpenWordsUpToLevel('B2')).toHaveLength(4402);
+    expect(getOpenWordsUpToLevel('C1')).toHaveLength(4682);
+    expect(getOpenWordsUpToLevel('C2')).toHaveLength(4682);
   });
 
   it('foldAccents is NFD without combining marks, for every form the index folds (the table only skips normalize)', () => {
