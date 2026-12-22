@@ -1,5 +1,5 @@
 // The owner's admin page, served by the Worker at /admin. One self-contained HTML document (no external script, font or
-// image); it asks for the admin key, keeps it in localStorage and reads /api/admin/stats. Keep the page free of
+// image); it asks for the admin key, keeps it in localStorage, reads /api/admin/stats and writes the news. Keep the page free of
 // backticks, `${` and backslashes: it is a template literal.
 export const ADMIN_PAGE = `<!doctype html>
 <html lang="hu">
@@ -72,6 +72,22 @@ th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom
 th { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
 tr:last-child td { border-bottom: 0; }
 th.num, td.num { text-align: right; }
+#newsForm input, textarea { flex: 1 1 100%; }
+textarea {
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+#newsStatus { margin: 0 0 8px; color: var(--muted); }
+#newsStatus.error { color: var(--error); }
+#newsList { padding: 0; list-style: none; }
+#newsList li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#newsList span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -83,6 +99,30 @@ th.num, td.num { text-align: right; }
   <button type="submit">Mutasd</button>
 </form>
 <p id="status"></p>
+<section id="news" hidden>
+<h2>Újdonságok</h2>
+<form id="newsForm">
+  <label for="news_en_title">Angol cím (kötelező)</label>
+  <input id="news_en_title" type="text" maxlength="120" required>
+  <label for="news_en_body">Angol szöveg (kötelező)</label>
+  <textarea id="news_en_body" maxlength="4000" required></textarea>
+  <label for="news_hu_title">Magyar cím (nem kötelező)</label>
+  <input id="news_hu_title" type="text" maxlength="120">
+  <label for="news_hu_body">Magyar szöveg (nem kötelező)</label>
+  <textarea id="news_hu_body" maxlength="4000"></textarea>
+  <label for="news_es_title">Spanyol cím (nem kötelező)</label>
+  <input id="news_es_title" type="text" maxlength="120">
+  <label for="news_es_body">Spanyol szöveg (nem kötelező)</label>
+  <textarea id="news_es_body" maxlength="4000"></textarea>
+  <label for="news_de_title">Német cím (nem kötelező)</label>
+  <input id="news_de_title" type="text" maxlength="120">
+  <label for="news_de_body">Német szöveg (nem kötelező)</label>
+  <textarea id="news_de_body" maxlength="4000"></textarea>
+  <button id="newsSend" type="submit">Közzététel</button>
+</form>
+<p id="newsStatus"></p>
+<ul id="newsList"></ul>
+</section>
 <div class="wrap" id="wrap" hidden>
 <table>
 <thead>
@@ -174,8 +214,87 @@ th.num, td.num { text-align: right; }
       el.appendChild(tr);
     });
   }
+  var newsEl = document.getElementById('news');
+  var newsForm = document.getElementById('newsForm');
+  var newsSend = document.getElementById('newsSend');
+  var newsStatus = document.getElementById('newsStatus');
+  var newsList = document.getElementById('newsList');
+  var adminKey = '';
+
+  function sayNews(text, isError) {
+    newsStatus.textContent = text;
+    newsStatus.className = isError ? 'error' : '';
+  }
+  function newsCall(url, method, body) {
+    var headers = { Authorization: 'Bearer ' + adminKey };
+    if (body) headers['Content-Type'] = 'application/json';
+    return fetch(url, { method: method, headers: headers, body: body }).then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    });
+  }
+  function loadNews() {
+    newsCall('/api/news', 'GET')
+      .then(function (data) {
+        newsList.textContent = '';
+        data.items.forEach(function (n) {
+          var li = document.createElement('li');
+          var text = document.createElement('span');
+          text.textContent = new Date(n.createdAt).toLocaleDateString('hu-HU') + ' ' + n.texts.en.title;
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = 'Törlés';
+          del.addEventListener('click', function () {
+            removeNews(n);
+          });
+          li.appendChild(text);
+          li.appendChild(del);
+          newsList.appendChild(li);
+        });
+      })
+      .catch(function () {
+        sayNews('Hiba: a lista nem jött meg.', true);
+      });
+  }
+  function removeNews(n) {
+    if (!confirm('Törlöd? ' + n.texts.en.title)) return;
+    newsCall('/api/admin/news?id=' + n.id, 'DELETE')
+      .then(function () {
+        sayNews('Törölve.', false);
+        loadNews();
+      })
+      .catch(function (e) {
+        sayNews('Hiba, nem törlődött: ' + e.message, true);
+      });
+  }
+  newsForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!confirm('Kiteszed? Mindenki látja, aki megnyitja a Kimachát.')) return;
+    var texts = {};
+    ['en', 'hu', 'es', 'de'].forEach(function (lang) {
+      texts[lang] = {
+        title: document.getElementById('news_' + lang + '_title').value,
+        body: document.getElementById('news_' + lang + '_body').value
+      };
+    });
+    newsSend.disabled = true;
+    sayNews('Küldés...', false);
+    newsCall('/api/admin/news', 'POST', JSON.stringify({ texts: texts }))
+      .then(function () {
+        newsSend.disabled = false;
+        newsForm.reset();
+        sayNews('Kint van.', false);
+        loadNews();
+      })
+      .catch(function (e) {
+        newsSend.disabled = false;
+        sayNews(e.message === '400' ? 'Nem ment ki: egy nyelvnél csak a cím vagy csak a szöveg van kitöltve, vagy túl hosszú.' : 'Nem ment ki, próbáld újra. (' + e.message + ')', true);
+      });
+  });
+
   function load(key) {
     wrap.hidden = true;
+    newsEl.hidden = true;
     say('Betöltés...', false);
     fetch('/api/admin/stats', { headers: { Authorization: 'Bearer ' + key } })
       .then(function (res) {
@@ -195,6 +314,9 @@ th.num, td.num { text-align: right; }
         if (data) {
           show(data.users);
           showFunnel(data.funnel);
+          adminKey = key;
+          newsEl.hidden = false;
+          loadNews();
         }
       })
       .catch(function () {

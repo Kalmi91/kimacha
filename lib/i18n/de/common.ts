@@ -49,6 +49,16 @@ const de: typeof en = {
     sentences: 'Sätze',
     speak: 'Sprechen',
     comingSoon: 'Bald verfügbar',
+    community: 'Community',
+  },
+  // the Community tab (components/community/NewsList.tsx); `unread` goes into the tab's accessibility label.
+  community: {
+    heading: 'Neuigkeiten',
+    loading: 'Wird geladen…',
+    error: 'Die Neuigkeiten konnten nicht geladen werden.',
+    retry: 'Erneut versuchen',
+    empty: 'Hier schreibe ich, wenn eine neue Version erscheint. Hast du eine Frage? Tippe auf den Feedback-Button.',
+    unread: 'neue Nachricht',
   },
   a11y: {
     beta: 'Beta: noch nicht fertig',

@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import { useEffect, type ComponentProps } from 'react';
 import { Platform, Pressable, StyleSheet, View, type ColorValue } from 'react-native';
 import { Text } from '@/components/KText';
 import { Tabs } from 'expo-router';
@@ -8,6 +8,7 @@ import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { BetaSticker } from '@/components/BetaSticker';
 import GradientFill from '@/components/GradientFill';
 import Colors from '@/constants/Colors';
+import { radius, spacing } from '@/constants/Theme';
 import lightWeight from 'expo-symbols/androidWeights/light';
 
 import { useTheme } from '@/lib/ThemeContext';
@@ -19,6 +20,7 @@ import { brutalHeaderOptions } from '@/lib/brutalHeader';
 import { useSkinDecor } from '@/components/skins';
 import { t } from '@/lib/i18n';
 import { useHasSession } from '@/lib/cloud/useHasSession';
+import { loadNews, useNewsUnseen } from '@/lib/cloud/news';
 import { FeedbackHeaderProvider } from '@/lib/feedbackHeader';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import { useWebKeyboardOpen } from '@/lib/webKeyboard';
@@ -69,6 +71,11 @@ export default function TabLayout() {
   // the weekly leaderboard needs a cloud account on web; the tab follows login and logout
   const hasSession = useHasSession();
   const webKeyboardOpen = useWebKeyboardOpen();
+  // the red dot of the Community tab: one request once the tab bar is there (web only, loadNews does nothing on native)
+  const newsUnseen = useNewsUnseen();
+  useEffect(() => {
+    void loadNews();
+  }, []);
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
   // Night (skin.tabIcons 'alt'): Light-weight alternative icons, the active one in a pink-cyan capsule.
@@ -100,13 +107,16 @@ export default function TabLayout() {
   // Fabric flattens and rebuilds those wrappers on each tab switch, and a switch during a busy render crashed the app
   // ("Unable to find viewState for tag", emulator 2026-10-22: 3 of 8 switches, 0 of 12 without the wrappers).
   // React Navigation calls it as a function (button(props)), so it is not a component of its own.
-  const tabButton = (baseName: SymbolViewProps['name'], altName?: string) =>
+  const tabButton = (baseName: SymbolViewProps['name'], altName?: string, dotTestID?: string) =>
     function TabBarButton({ children: _drawnTwice, style, href: _href, ref: _ref, ...rest }: TabButtonProps) {
       const focused = rest['aria-selected'] === true;
       const name: SymbolViewProps['name'] = alt && altName && typeof baseName === 'object' ? { ...baseName, android: altName, web: altName } as SymbolViewProps['name'] : baseName;
       return (
         <Pressable {...rest} style={style}>
-          <View style={[styles.iconSlot, alt && styles.iconSlotAlt]}>{tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}</View>
+          <View style={[styles.iconSlot, alt && styles.iconSlotAlt]}>
+            {tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}
+            {dotTestID ? <View testID={dotTestID} style={[styles.dot, { backgroundColor: colors.danger }]} /> : null}
+          </View>
         </Pressable>
       );
     };
@@ -229,6 +239,17 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="community"
+        options={{
+          title: s.tabs.community,
+          tabBarAccessibilityLabel: newsUnseen ? `${s.tabs.community}, ${s.community.unread}` : s.tabs.community,
+          // web only (the news comes from the web cloud); guests see it too
+          ...(Platform.OS === 'web'
+            ? { tabBarButton: tabButton({ ios: 'person.3.fill', android: 'groups', web: 'groups' }, 'group', newsUnseen ? 'tab-dot-community' : undefined) }
+            : { href: null }),
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: s.tabs.settings,
@@ -245,6 +266,9 @@ const styles = StyleSheet.create({
   headerTitle: { flexShrink: 1, minWidth: 0 },
   // the place React Navigation gives the icon (uikit variant, 31 x 28), so the icon sits where it did before
   iconSlot: { width: 31, height: 28, alignItems: 'center', justifyContent: 'center' },
-  iconSlotAlt: { width: 54, height: 34 },
-  capsule: { width: 54, height: 34, borderRadius: 17, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  // maxWidth: nine tabs on a 360 px phone are 40 px wide each, the capsule must not reach over its neighbours or the screen edge
+  iconSlotAlt: { width: 54, maxWidth: '100%', height: 34 },
+  // from the middle of the slot, so it sits on the icon's corner in the wide Night slot too
+  dot: { position: 'absolute', top: 0, left: '50%', marginLeft: spacing.sm, width: spacing.sm, height: spacing.sm, borderRadius: radius.full },
+  capsule: { width: 54, maxWidth: '100%', height: 34, borderRadius: 17, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 });

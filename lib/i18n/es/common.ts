@@ -49,6 +49,16 @@ const es: typeof en = {
     sentences: 'Frases',
     speak: 'Hablar',
     comingSoon: 'Próximamente',
+    community: 'Comunidad',
+  },
+  // the Community tab (components/community/NewsList.tsx); `unread` goes into the tab's accessibility label.
+  community: {
+    heading: 'Novedades',
+    loading: 'Cargando…',
+    error: 'No se pudieron cargar las novedades.',
+    retry: 'Reintentar',
+    empty: 'Aquí escribiré cuando salga una versión nueva. ¿Tienes una pregunta? Toca el botón de comentarios.',
+    unread: 'hay novedades',
   },
   a11y: {
     beta: 'Beta: todavía no está terminado',

@@ -7,7 +7,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { nameKey } from '../lib/cloud/validate';
 import { ADMIN_PAGE } from './admin';
 import { handleMove } from './move';
-import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
+import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
 import type { AdminUserRow, FunnelRow } from './logic';
 
 interface Env {
@@ -96,6 +96,8 @@ export class KimachaUsers extends DurableObject<Env> {
     sql.exec('CREATE TABLE IF NOT EXISTS board_optout (name_key TEXT PRIMARY KEY)');
     // Anonymous daily totals per shared-link label; no identifier, no address.
     sql.exec('CREATE TABLE IF NOT EXISTS funnel (day TEXT NOT NULL, src TEXT NOT NULL, event TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, src, event))');
+    // The news the owner writes on /admin. AUTOINCREMENT: the client remembers the highest id it saw, so a deleted id never comes back.
+    sql.exec('CREATE TABLE IF NOT EXISTS news (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, texts TEXT NOT NULL)');
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -114,6 +116,12 @@ export class KimachaUsers extends DurableObject<Env> {
       if (pathname === '/api/board') return req.method === 'GET' ? await this.getBoard(req) : this.wrongMethod();
       if (pathname === '/api/admin/stats') return req.method === 'GET' ? this.adminStats(req) : this.wrongMethod();
       if (pathname === '/api/event') return req.method === 'POST' ? this.funnelEvent(await readJson(req)) : this.wrongMethod();
+      if (pathname === '/api/news') return req.method === 'GET' ? this.getNews() : this.wrongMethod();
+      if (pathname === '/api/admin/news') {
+        if (req.method === 'POST') return this.postNews(req, await readJson(req));
+        if (req.method === 'DELETE') return this.deleteNews(req);
+        return this.wrongMethod();
+      }
       return json({ error: 'not_found' }, 404);
     } catch {
       return json({ error: 'server_error' }, 500);
@@ -366,6 +374,30 @@ export class KimachaUsers extends DurableObject<Env> {
       .toArray();
     const funnel = this.ctx.storage.sql.exec<FunnelRow>('SELECT day, src, event, count FROM funnel').toArray();
     return json({ users: toAdminStats(rows, new Date().toISOString().slice(0, 10)), funnel: toFunnelStats(funnel) });
+  }
+
+  private getNews(): Response {
+    const rows = this.ctx.storage.sql
+      .exec<{ id: number; created_at: number; texts: string }>('SELECT id, created_at, texts FROM news ORDER BY id DESC LIMIT ?', NEWS_LIST_MAX)
+      .toArray();
+    return json({ items: rows.map((r) => ({ id: r.id, createdAt: r.created_at, texts: JSON.parse(r.texts) })) });
+  }
+
+  private postNews(req: Request, body: unknown): Response {
+    if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
+    const texts = parseNewsTexts(body);
+    if (!texts) return json({ error: 'bad_input' }, 400);
+    const createdAt = Date.now();
+    const [row] = this.ctx.storage.sql.exec<{ id: number }>('INSERT INTO news (created_at, texts) VALUES (?, ?) RETURNING id', createdAt, JSON.stringify(texts)).toArray();
+    return json({ id: row.id, createdAt });
+  }
+
+  private deleteNews(req: Request): Response {
+    if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
+    const id = parseNewsId(new URL(req.url).searchParams.get('id'));
+    if (id === null) return json({ error: 'bad_input' }, 400);
+    this.ctx.storage.sql.exec('DELETE FROM news WHERE id = ?', id);
+    return json({});
   }
 
   // Counts one step for a shared-link label. Reads and stores nothing about the caller (no address, no header), and does not log.
