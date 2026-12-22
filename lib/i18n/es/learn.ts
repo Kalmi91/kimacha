@@ -150,6 +150,7 @@ const es: typeof en = {
     photoCreditHint: 'Abre la página de la foto en Wikimedia Commons',
     noteLessonLink: (title: string) => `Abrir la lección: ${title}`,
     levelBeginner: 'Principiante',
+    levelBeginnerPlus: 'Principiante, más difícil',
     levelElementary: 'Elemental',
     levelIntermediate: 'Intermedio',
     levelUpperIntermediate: 'Intermedio alto',

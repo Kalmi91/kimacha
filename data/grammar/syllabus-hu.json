@@ -2,11 +2,11 @@
   "units": [
     { "id": "hangok", "level": "A1", "title": { "en": "Sounds and vowel harmony", "es": "Sonidos y armonía vocálica" } },
     { "id": "alapok", "level": "A1", "title": { "en": "The basics", "es": "Lo básico" } },
-    { "id": "jelen", "level": "A1", "title": { "en": "The present tense", "es": "El presente" } },
-    { "id": "helyek", "level": "A1", "title": { "en": "Places", "es": "Lugares" } },
-    { "id": "birtoklas", "level": "A1", "title": { "en": "Possession", "es": "La posesión" } },
     { "id": "kerdes", "level": "A1", "title": { "en": "Questions, negation, numbers", "es": "Preguntas, negación, números" } },
-    { "id": "mindennap", "level": "A1", "title": { "en": "Everyday sentences", "es": "Frases de cada día" } },
+    { "id": "jelen", "level": "A1", "title": { "en": "A1+: Plural and present tense", "es": "A1+: Plural y presente" } },
+    { "id": "helyek", "level": "A1", "title": { "en": "A1+: Places", "es": "A1+: Lugares" } },
+    { "id": "birtoklas", "level": "A1", "title": { "en": "A1+: Possession", "es": "A1+: La posesión" } },
+    { "id": "mindennap", "level": "A1", "title": { "en": "A1+: Everyday sentences", "es": "A1+: Frases de cada día" } },
     { "id": "mult-jovo", "level": "A2", "title": { "en": "Past, future, prefixes", "es": "Pasado, futuro, prefijos" } },
     { "id": "modok", "level": "A2", "title": { "en": "Commands, politeness, possibility", "es": "Órdenes, cortesía, posibilidad" } },
     { "id": "osszetett", "level": "A2", "title": { "en": "Longer sentences", "es": "Frases más largas" } },
@@ -63,9 +63,37 @@
       "blurb": { "en": "én, te, ő, mi, ti, ők, the formal Ön / Önök and dropping the pronoun; ő means he and she.", "es": "én, te, ő, mi, ti, ők, el formal Ön / Önök y cuándo se omite el pronombre; ő es él y ella." }
     },
     {
-      "id": "tobbes-szam",
+      "id": "melleknev",
       "level": "A1",
       "unit": "alapok",
+      "title": { "en": "Adjectives: nagy, kicsi, piros", "es": "Adjetivos: nagy, kicsi, piros" },
+      "blurb": { "en": "Adjectives before the noun (a nagy házak) and in the predicate (A házak nagyok), milyen?, colours.", "es": "Adjetivos antes del sustantivo (a nagy házak) y en el predicado (A házak nagyok), milyen?, colores." }
+    },
+    {
+      "id": "kerdoszavak",
+      "level": "A1",
+      "unit": "kerdes",
+      "title": { "en": "Question words: ki, mi, hol, mikor", "es": "Palabras interrogativas: ki, mi, hol, mikor" },
+      "blurb": { "en": "ki, mi, hol, hová, honnan, mikor, hogyan, miért, and where the question word goes.", "es": "ki, mi, hol, hová, honnan, mikor, hogyan, miért, y dónde va la palabra interrogativa." }
+    },
+    {
+      "id": "tagadas",
+      "level": "A1",
+      "unit": "kerdes",
+      "title": { "en": "Saying no: nem, nincs, senki, semmi", "es": "Negar: nem, nincs, senki, semmi" },
+      "blurb": { "en": "nem, nincs/nincsenek, sem / se... se, senki, semmi, sehol.", "es": "nem, nincs/nincsenek, sem / se... se, senki, semmi, sehol." }
+    },
+    {
+      "id": "szamok-ido",
+      "level": "A1",
+      "unit": "kerdes",
+      "title": { "en": "Numbers, time, days and dates", "es": "Números, hora, días y fechas" },
+      "blurb": { "en": "Numbers, Hány óra van?, -kor, days and months, and dates like május elsején.", "es": "Números, Hány óra van?, -kor, días y meses, y fechas como május elsején." }
+    },
+    {
+      "id": "tobbes-szam",
+      "level": "A1",
+      "unit": "jelen",
       "title": { "en": "Plural: -k (házak, almák)", "es": "Plural: -k (házak, almák)" },
       "blurb": { "en": "The plural -k with its linking vowel (-ok, -ek, -ök, -ak), and the singular after numbers.", "es": "El plural -k con su vocal de enlace (-ok, -ek, -ök, -ak) y el singular después de números." }
     },
@@ -147,27 +175,6 @@
       "blurb": { "en": "Owner and owned: Anna háza, a fiú anyja, a tanárnak a könyve.", "es": "Poseedor y poseído: Anna háza, a fiú anyja, a tanárnak a könyve." }
     },
     {
-      "id": "kerdoszavak",
-      "level": "A1",
-      "unit": "kerdes",
-      "title": { "en": "Question words: ki, mi, hol, mikor", "es": "Palabras interrogativas: ki, mi, hol, mikor" },
-      "blurb": { "en": "ki, mi, hol, hová, honnan, mikor, hogyan, miért, and where the question word goes.", "es": "ki, mi, hol, hová, honnan, mikor, hogyan, miért, y dónde va la palabra interrogativa." }
-    },
-    {
-      "id": "tagadas",
-      "level": "A1",
-      "unit": "kerdes",
-      "title": { "en": "Saying no: nem, nincs, senki, semmi", "es": "Negar: nem, nincs, senki, semmi" },
-      "blurb": { "en": "nem, nincs/nincsenek, sem / se... se, senki, semmi, sehol.", "es": "nem, nincs/nincsenek, sem / se... se, senki, semmi, sehol." }
-    },
-    {
-      "id": "szamok-ido",
-      "level": "A1",
-      "unit": "kerdes",
-      "title": { "en": "Numbers, time, days and dates", "es": "Números, hora, días y fechas" },
-      "blurb": { "en": "Numbers, Hány óra van?, -kor, days and months, and dates like május elsején.", "es": "Números, Hány óra van?, -kor, días y meses, y fechas como május elsején." }
-    },
-    {
       "id": "fonevi-igenev",
       "level": "A1",
       "unit": "mindennap",
@@ -187,13 +194,6 @@
       "unit": "mindennap",
       "title": { "en": "To / for someone: -nak / -nek", "es": "A / para alguien: -nak / -nek" },
       "blurb": { "en": "-nak/-nek for who gets something: ad, mond, küld, segít, ír; neki, nekem.", "es": "-nak/-nek para quien recibe algo: ad, mond, küld, segít, ír; neki, nekem." }
-    },
-    {
-      "id": "melleknev",
-      "level": "A1",
-      "unit": "mindennap",
-      "title": { "en": "Adjectives: nagy, kicsi, piros", "es": "Adjetivos: nagy, kicsi, piros" },
-      "blurb": { "en": "Adjectives before the noun (a nagy házak) and in the predicate (A házak nagyok), milyen?, colours.", "es": "Adjetivos antes del sustantivo (a nagy házak) y en el predicado (A házak nagyok), milyen?, colores." }
     },
     {
       "id": "mult-ido",

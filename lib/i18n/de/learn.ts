@@ -146,6 +146,7 @@ const de: typeof en = {
     photoCreditHint: 'Öffnet die Fotoseite auf Wikimedia Commons',
     noteLessonLink: (title: string) => `Lektion öffnen: ${title}`,
     levelBeginner: 'Anfänger',
+    levelBeginnerPlus: 'Anfänger, schwerer',
     levelElementary: 'Grundkenntnisse',
     levelIntermediate: 'Mittelstufe',
     levelUpperIntermediate: 'Obere Mittelstufe',

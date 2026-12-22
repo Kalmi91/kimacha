@@ -39,17 +39,19 @@ import { noteLessonFor } from '@/lib/grammar/noteLesson';
 import DoneBadge from '@/components/DoneBadge';
 import type { usePcicSession } from '@/lib/learn/usePcicSession';
 import { styles } from './pcicStyles';
+import { levelName, type PcicBand } from '@/lib/pcicBands';
 import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
 // The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
 type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'recallCard' | 'handleRecall' | 'flowRows';
-export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | IntroProps> & { srsDay?: string; dayDone?: boolean }
+export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null }
   & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
 export default function PcicCardView({
   loading,
   level,
+  band,
   setLevelSheetOpen,
   newOrder,
   dueRemaining,
@@ -165,11 +167,11 @@ export default function PcicCardView({
       {g.brutal ? (
         // The level chip box (active = filled).
         <BrutalBox testID="learn-level-chip" fill="a" offset={2} boxStyle={styles.brutalLevelChip} onPress={() => setLevelSheetOpen(true)}>
-          <Text style={[styles.levelChipText, { color: g.onFill, fontWeight: '500' }]}>{level} ▾</Text>
+          <Text style={[styles.levelChipText, { color: g.onFill, fontWeight: '500' }]}>{levelName(level, band)} ▾</Text>
         </BrutalBox>
       ) : (
         <Pressable testID="learn-level-chip" style={[styles.levelChip, { backgroundColor: colors.tint }]} onPress={() => setLevelSheetOpen(true)}>
-          <Text style={[styles.levelChipText, { color: colors.onTint }]}>{level} ▾</Text>
+          <Text style={[styles.levelChipText, { color: colors.onTint }]}>{levelName(level, band)} ▾</Text>
         </Pressable>
       )}
       {showTired && (
@@ -223,6 +225,7 @@ export default function PcicCardView({
     <LevelPickerSheet
       visible={levelSheetOpen}
       active={level}
+      activeBand={band}
       cards={allLevelCards} srsDay={srsDay}
       colors={colors}
       title={s.pcic.chooseLevel}

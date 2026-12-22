@@ -37,7 +37,8 @@ generates most of the review comments.
 ## Vocabulary ceiling
 
 Levels follow XLex-style cumulative bands (A1 around 1200 words, C1 around
-4000). C1 is the ceiling. C2 is frozen on purpose and is not extended.
+4000). C1 is the ceiling. The Hungarian A1 is shown in two parts, an easy A1 (dictionary forms, about as many
+words as the Spanish A1) and A1+ (conjugated and suffixed forms, rarer words); both are the level A1 in the data. C2 is frozen on purpose and is not extended.
 
 ## Content conventions
 

@@ -144,6 +144,7 @@ const hu: typeof en = {
     photoCreditHint: 'Megnyitja a fotó oldalát a Wikimedia Commonson',
     noteLessonLink: (title: string) => `Lecke megnyitása: ${title}`,
     levelBeginner: 'Kezdő',
+    levelBeginnerPlus: 'Kezdő, nehezebb',
     levelElementary: 'Alapszint',
     levelIntermediate: 'Középhaladó',
     levelUpperIntermediate: 'Felső középhaladó',

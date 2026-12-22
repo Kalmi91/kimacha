@@ -24,8 +24,9 @@ import { pickLearnSession, continueLearnSession, skipReplacement, restoreReturnT
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
 import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
 import { cardsForLevel } from '@/lib/pcicLevels';
+import { activeBand, bandOrder, loadBand, saveBand, splitBands, type PcicBand } from '@/lib/pcicBands';
 import { countLearned } from '@/lib/pcicStats';
-import { applyLearnResume, buildLearnResume, isLearnResumeFor, loadLearnResume, loadNewDeclinedDay, saveLearnResume, saveNewDeclinedDay } from '@/lib/learnResume';
+import { applyLearnResume, buildLearnResume, clearLevelResume, isLearnResumeFor, loadLearnResume, loadNewDeclinedDay, saveLearnResume, saveNewDeclinedDay } from '@/lib/learnResume';
 import { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { GRAMMAR_PROGRESS_KEY } from '@/lib/grammar/syllabus';
@@ -105,6 +106,8 @@ export function usePcicSession() {
   // day|level|source|target of the last load: a refocus of the same session keeps its screen state (load()).
   const sessionKeyRef = useRef('');
   const [level, setLevel] = useState<PcicLevel>('B1');
+  // The part of a split level chosen in the picker (Hungarian A1 / A1+, lib/pcicBands.ts); null on every other level.
+  const [chosenBand, setChosenBand] = useState<PcicBand | null>(null);
   // The target language of the active pair (onboarding.target);
   // it decides the card's prompt/answer direction, the TTS locale and how the
   // article button row / posOf appear.
@@ -250,7 +253,9 @@ export function usePcicSession() {
       if (!chosen.hasLevel) setLevelSheetOpen(true);
       lvl = chosen.level;
     }
-    const newOrder = pcicItemsForLevel(lvl).map((i) => i.id);
+    const levelIds = pcicItemsForLevel(lvl).map((i) => i.id);
+    const bandPick = splitBands(levelIds) ? await loadBand(db, lvl) : null;
+    const newOrder = bandOrder(levelIds, bandPick);
     const rawCards = await db.getPcicCards();
     // Skips the orphaned SRS rows of the old PCIC corpus (item ids that
     // no longer exist in the loaded corpus) before the
@@ -285,6 +290,7 @@ export function usePcicSession() {
     // The daily budget is DAILY: items introduced today are counted across all levels (lib/pcicSession.ts pcicSessionNewLimit).
     const introducedAllLevels = dropOrphanCards(rawCards, (id) => findPcicItem(id) !== undefined).filter((c) => c.introducedAt === day).length;
     setLevel(lvl);
+    setChosenBand(bandPick);
     setAllLevelCards(rawCards);
     const examGrammarRows = await db.getGameProgress(GRAMMAR_PROGRESS_KEY);
     // Only a level that has a written lesson has a row (otherwise the exam could never open).
@@ -394,16 +400,25 @@ export function usePcicSession() {
   // A refocus with the deck already on screen refreshes it without the spinner.
   useScreenLoad(load, { hasData: !loading, setLoading });
 
+  // The part of a split level the learner is on: the chosen one, or A1+ once every easy word is introduced.
+  const band = useMemo(() => activeBand(pcicItemsForLevel(level).map((i) => i.id), chosenBand, [...allCards.values()]), [level, chosenBand, allCards]);
+
   // Tapping in the level picker sheet immediately gives the deck of the chosen level
   // (the sheet closes first, so the switch does not look frozen).
-  const handleSelectLevel = async (lvl: PcicLevel) => {
+  // `pick` is the part of a split level (its two rows in the picker).
+  const handleSelectLevel = async (lvl: PcicLevel, pick?: PcicBand) => {
     setLevelSheetOpen(false);
     // Only a level that is ALREADY saved can be skipped: the fallback default (A1 for -en/-hu pairs, B1 otherwise)
     // is shown as `level` without a learn_settings row, so choosing it must still write the row.
     // The latest pick wins: compare against a pick whose load is still running (C57).
-    if (lvl === (pendingLevelRef.current ?? level) && hasLevel) return;
+    const samePart = pick === undefined || pick === (lvl === level ? band : null);
+    if (lvl === (pendingLevelRef.current ?? level) && hasLevel && samePart) return;
     pendingLevelRef.current = lvl;
     try {
+      if (pick !== undefined && !samePart) {
+        await saveBand(getDb(), lvl, pick);
+        await clearLevelResume(getDb(), lvl);
+      }
       await saveLevel(lvl);
       setLoading(true);
       await load(lvl);
@@ -424,7 +439,7 @@ export function usePcicSession() {
   // The level picker sheet's quiet entry point to the adaptive placement test.
   const openPlacement = () => closeSheetThen(() => router.push('/placement'));
 
-  const newOrder = useMemo(() => pcicItemsForLevel(level).map((i) => i.id), [level]);
+  const newOrder = useMemo(() => bandOrder(pcicItemsForLevel(level).map((i) => i.id), chosenBand), [level, chosenBand]);
   const current = queue[0];
   const currentItem = current ? findPcicItem(current.itemId) : undefined;
   const tired = fatigue.day === today && !!(fatigueOptions.tiredButton || fatigueOptions.detector) && fatigue.tired;
@@ -1038,6 +1053,7 @@ export function usePcicSession() {
   return {
     loading,
     level,
+    band,
     setLevelSheetOpen,
     newOrder,
     dueRemaining,

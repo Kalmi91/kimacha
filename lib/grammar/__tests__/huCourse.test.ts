@@ -45,7 +45,7 @@ describe('Hungarian grammar syllabus (lang = hu)', () => {
   });
 
   it('groups the topics into the eighteen units, each with topics and a title in both languages', () => {
-    expect(unitsForLevel('A1', 'hu').map((u) => u.id)).toEqual(['hangok', 'alapok', 'jelen', 'helyek', 'birtoklas', 'kerdes', 'mindennap']);
+    expect(unitsForLevel('A1', 'hu').map((u) => u.id)).toEqual(['hangok', 'alapok', 'kerdes', 'jelen', 'helyek', 'birtoklas', 'mindennap']);
     expect(unitsForLevel('A2', 'hu').map((u) => u.id)).toEqual(['mult-jovo', 'modok', 'osszetett']);
     expect(unitsForLevel('B1', 'hu').map((u) => u.id)).toEqual(['igealakok', 'szerkezetek', 'nevszok']);
     expect(unitsForLevel('B2', 'hu').map((u) => u.id)).toEqual(['feltetel', 'mellekmondatok', 'kifejezes']);
@@ -62,6 +62,13 @@ describe('Hungarian grammar syllabus (lang = hu)', () => {
         expect(topic.blurb[l]).toBeTruthy();
       }
     }
+  });
+
+  it('the A1 course starts with the ten easy lessons; the units after them are named A1+', () => {
+    const plusUnits = new Set(unitsForLevel('A1', 'hu').filter((u) => u.title.en.startsWith('A1+: ')).map((u) => u.id));
+    expect([...plusUnits]).toEqual(['jelen', 'helyek', 'birtoklas', 'mindennap']);
+    const a1 = syllabusForLevel('A1', 'hu');
+    expect(a1.map((t) => plusUnits.has(t.unit))).toEqual([...Array(10).fill(false), ...Array(15).fill(true)]);
   });
 
   it('lists exactly the 76 lesson files, in the registry order (none missing, none orphaned)', () => {
@@ -96,7 +103,7 @@ describe('Hungarian grammar syllabus (lang = hu)', () => {
     const ids = topics().map((t) => t.id);
     ids.slice(0, -1).forEach((id, i) => expect(nextWrittenTopic('hu', id)?.id).toBe(ids[i + 1]));
     expect(nextWrittenTopic('hu', ids[ids.length - 1])).toBeUndefined();
-    expect(nextWrittenTopic('hu', 'melleknev')?.id).toBe('mult-ido');
+    expect(nextWrittenTopic('hu', 'reszes-eset')?.id).toBe('mult-ido');
     expect(syllabusTopic('mult-ido', 'hu')?.level).toBe('A2');
     expect(nextWrittenTopic('hu', 'mennyiseg')?.id).toBe('szemelyragos-inf');
     expect(nextWrittenTopic('hu', 'torzsvaltozas')?.id).toBe('felteteles-mult');
