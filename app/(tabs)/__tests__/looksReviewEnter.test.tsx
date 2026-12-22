@@ -7,7 +7,8 @@ jest.mock('react-native', () => jest.requireActual('react-native-web'));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
 import { act } from 'react';
-import { createRoot } from 'react-dom/client';
+// react-dom ships no types here
+const { createRoot } = require('react-dom/client') as { createRoot: (el: Element) => { render: (node: React.ReactNode) => void; unmount: () => void } };
 
 import DockedAction from '@/components/learn/DockedAction';
 import Colors from '@/constants/Colors';

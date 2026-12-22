@@ -6,6 +6,7 @@ import { getDb } from '@/lib/database';
 import { t } from '@/lib/i18n';
 import { nextTintIndex, tintColor } from '@/lib/statusBarTints';
 import { useGrammarColors } from '@/lib/grammarColors';
+import Colors from '@/constants/Colors';
 import { contrastRatio } from '@/lib/contrast';
 
 // "I'd like a bluish strip at the top of the app so that the clock and the battery
@@ -47,7 +48,7 @@ export default function StatusBarStrip() {
 
   return (
     <>
-      <StatusBar style={contrastRatio('#FFFFFF', strip) < 2 ? 'dark' : 'light'} />
+      <StatusBar style={contrastRatio(Colors.light.card, strip) < 2 ? 'dark' : 'light'} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t().a11y.statusBarTint}
