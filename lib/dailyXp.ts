@@ -28,7 +28,7 @@ export function xpForCard(c: CardXpInput): number {
   return XP_REPETITION[Math.max(1, c.reviewCount) - 1];
 }
 
-// XP for one "half" (a correct answer in a practice task, steps 2-3).
+// XP for one "half" (a correct answer in a practice task, steps 2-3; a flawless pair of the A1 matching window).
 export function xpForHalf(w: { reviewCount: number }): number {
   return w.reviewCount >= XP_LATE_FROM ? XP_REPEAT_LATE : XP_HALF;
 }
