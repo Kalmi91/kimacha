@@ -8,7 +8,8 @@ import type { PcicKind } from '@/data/pcic';
 // It now gets a `returnAt` timestamp (now + N s); when the next card is
 // picked (`reorderForReturn`), the missed card with an expired returnAt (or, if there is no
 // other card in the queue, the one expiring soonest) comes to the front,
-// no matter how many new/due words are in the queue. "Knew it" (`good`) and
+// no matter how many new/due words are in the queue. One exception: a missed NEW word waits for the day's unseen words
+// once the reviews are done (lib/learn/newWordOrder.ts, applied after this). "Knew it" (`good`) and
 // graduated cards get no timer (the old append-to-the-end behavior applies).
 export type QueuedSm2Card = Sm2Card & { returnAt?: number };
 

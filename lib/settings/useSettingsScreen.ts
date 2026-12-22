@@ -59,7 +59,7 @@ export function useSettingsScreen() {
   const [level, setLevel] = useState<Level>('A0');
   // The learner's settings live in the store (lib/learner.tsx); this screen reads and writes them through it.
   const learner = useLearner();
-  const { refresh, strictAccents, articlePicker, againDelaySec, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, introCard } = learner;
+  const { refresh, strictAccents, articlePicker, againDelaySec, tiredButton, missCap, fatigueDetector, noPileUp, introCard } = learner;
   const [newAmongReviews, setNewAmongReviews] = useState(true);
   const direction: [string, string] = [learner.source ?? 'en', learner.target];
   // The row of the learning-direction switch and its
@@ -96,7 +96,7 @@ export function useSettingsScreen() {
     const db = getDb();
     return Promise.all([
       refresh(['strictAccents']),
-      refresh(['tiredButton', 'missCap', 'fatigueDetector', 'newWordGate', 'noPileUp', 'introCard']),
+      refresh(['tiredButton', 'missCap', 'fatigueDetector', 'noPileUp', 'introCard']),
       loadNewAmongReviews(db).then(setNewAmongReviews),
       db.getWeeklyGoalMinutes().then(setWeeklyGoal),
       db.getUsageStats().then(u => setWeekMinutes(u.thisWeek)),
@@ -137,10 +137,6 @@ export function useSettingsScreen() {
 
   const handleFatigueDetectorToggle = async (v: boolean) => {
     await learner.setFatigueDetector(v);
-  };
-
-  const handleNewWordGateToggle = async (v: boolean) => {
-    await learner.setNewWordGate(v);
   };
 
   const handleIntroCardToggle = async (v: boolean) => {
@@ -332,7 +328,6 @@ export function useSettingsScreen() {
     tiredButton,
     missCap,
     fatigueDetector,
-    newWordGate,
     noPileUp,
     newAmongReviews,
     introCard,
@@ -349,7 +344,6 @@ export function useSettingsScreen() {
     handleTiredButtonToggle,
     handleMissCapToggle,
     handleFatigueDetectorToggle,
-    handleNewWordGateToggle,
     handleNoPileUpToggle,
     handleNewAmongReviewsToggle,
     handleIntroCardToggle,

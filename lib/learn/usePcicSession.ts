@@ -260,10 +260,10 @@ export function usePcicSession() {
     // With the switch off the flow is off: its stage rows are ignored and the words are plain SRS cards.
     const flow = introOn ? liveFlowRows(readFlowRows(await db.getGameProgress(FLOW_GAME_ID)), cards) : [];
     stagedRef.current = stagedIds(flow);
-    const { tiredButton, missCap, fatigueDetector, newWordGate } = await refresh(['tiredButton', 'missCap', 'fatigueDetector', 'newWordGate']);
+    const { tiredButton, missCap, fatigueDetector } = await refresh(['tiredButton', 'missCap', 'fatigueDetector']);
     const newAmongReviews = await loadNewAmongReviews(db);
     newAmongReviewsRef.current = newAmongReviews;
-    const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGate: newWordGate, newGap: newAmongReviews ? REVIEWS_BEFORE_NEW : 1 };
+    const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGap: newAmongReviews ? REVIEWS_BEFORE_NEW : 1 };
     const loadedFatigue = tiredButton || missCap || fatigueDetector ? readFatigue(await loadResumeValue(db, FATIGUE_KEY), day) : emptyFatigue(day);
     const parked = missCap ? loadedFatigue.parked : [];
     const noPileUp = await db.getNoPileUp();
@@ -312,7 +312,7 @@ export function usePcicSession() {
     // The card that was on screen when the learner left stays first even if a lowered daily limit dropped it (C52).
     const leftOn = isLearnResumeFor(resume, day, lvl) ? cards.find((c) => c.itemId === resume.order[0] && c.state === 'new' && !stagedRef.current.has(c.itemId)) : undefined;
     const restored = applyLearnResume(leftOn && !picked.some((c) => c.itemId === leftOn.itemId) ? [leftOn, ...picked] : picked, resumeOrder, day, lvl);
-    // The card that was on top before leaving stays on top (tired mode, the new-word gate or an expired timer must not re-sort it away).
+    // The card that was on top before leaving stays on top (tired mode, the new-word order or an expired timer must not re-sort it away).
     const keepFirst = isLearnResumeFor(resume, day, lvl) && restored[0]?.itemId === resume.order[0];
     const resumed = arrangeQueue(restored, day, loadedFatigue, { ...loadedOptions, mixNew: true, keepFirst });
     if (fatigueDetector && !loadedFatigue.tired) {

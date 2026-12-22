@@ -39,3 +39,11 @@ it('fatigue settings default off, save independently, and survive reopening', as
   expect(await getDb().getTiredButton()).toBe(false);
   expect(await getDb().getMissCap()).toBe(true);
 });
+
+it('has no switch for the order of new words: missed ones always wait for the unseen ones', async () => {
+  await getDb().setOnboarding('en', 'es');
+  const screen = render(<SettingsScreen />);
+  await flush();
+  expect(screen.getByTestId('settings-no-pile-up')).toBeTruthy();
+  expect(screen.queryByTestId('settings-new-word-gate')).toBeNull();
+});

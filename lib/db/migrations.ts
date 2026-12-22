@@ -294,7 +294,8 @@ async function migrateToV5(db: SQLite.SQLiteDatabase) {
   await addColumnIfMissing(db, 'learn_settings', 'fatigue_detector', 'INTEGER');
 }
 
-// v6: new-word gate (a missed new word holds back the next one); empty = on, so only an explicit 0 turns it off.
+// v6: the old new-word switch (a missed new word held back the next one). Nothing reads or writes the column since
+// 2026-12-22 (lib/learn/newWordOrder.ts is the only order); it stays, so an old backup that carries it still restores.
 async function migrateToV6(db: SQLite.SQLiteDatabase) {
   await addColumnIfMissing(db, 'learn_settings', 'new_word_gate', 'INTEGER');
 }

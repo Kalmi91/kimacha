@@ -44,7 +44,6 @@ beforeEach(async () => {
   await db.setMissCap(false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(true);
 });
 
 it('keeps reviews and the day on reopening, brings the first new word after five reviews and restores reviews on undo', async () => {
@@ -117,9 +116,8 @@ it('keeps the calendar, mixed queue and bonus offer when switched off', async ()
   expect(second.result.current.askMoreNew).toBe(true);
 });
 
-it('keeps the independent new-word gate switch after finishing reviews', async () => {
+it('after finishing the reviews the next new word follows a missed one', async () => {
   await getDb().setSrsDay({ srsDay: reviewDay, srsDayStepOn: day });
-  await getDb().setNewWordGate(false);
   const hook = await open();
   await act(async () => { await hook.result.current.handleGrade('again'); });
   expect(hook.result.current.current?.itemId).toBe('a1-w1');
