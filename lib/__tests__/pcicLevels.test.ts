@@ -74,3 +74,10 @@ describe('levelDone', () => {
     expect(levelDone(cards, 'B1', today)).toBe(false);
   });
 });
+
+describe('levelProgress, a word learned on a beginner card', () => {
+  it("counts a 'new' card that has introducedAt, not one without it", () => {
+    const cards = [{ ...sm2NewCard('o301'), introducedAt: '2026-12-21' }, sm2NewCard('o302')];
+    expect(levelProgress(cards, 'B1', 10)).toEqual({ introduced: 1, total: 10 });
+  });
+});

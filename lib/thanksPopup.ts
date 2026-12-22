@@ -2,6 +2,7 @@
 // the names of that version and the earlier ones are shown once. Closing stores the entry as seen (lib/onceFlag.ts),
 // so the next version with an entry shows it again. The key in data/thanks.json must match the released app.json version.
 // An entry from STAYS_FROM on stays up in the later versions too, until it is closed or a newer entry takes its place.
+// The names are for earlier testers: both ways out of the onboarding mark the current entry as seen for a new user.
 import Constants from 'expo-constants';
 import thanks from '@/data/thanks.json';
 import { isFlagSet, setFlag } from '@/lib/onceFlag';
