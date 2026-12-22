@@ -37,8 +37,6 @@ interface Props {
   //   in the corner instead. 'inline': the same button in the normal layout flow, at the right end of the screen's own
   //   top row (the Learn tab, the neo-brutalist Course tab).
   placement?: 'corner' | 'header' | 'inline';
-  /** The round header: Rooftop night keeps its emoji button there (components/__tests__/RoundHeader.test.tsx expects it). */
-  nightEmoji?: boolean;
 }
 
 // `corner`: the standard top right placement, also the 'header' button of a screen without a navigator header around it.
@@ -58,13 +56,12 @@ function ModalBox({ children }: { children: ReactNode }) {
   return <View testID="feedback-box" style={[styles.modal, { backgroundColor: g.paper }, dialog.box]}>{children}</View>;
 }
 
-function FeedbackControl({ level, languagePair, currentCard, slot, nightEmoji }: Omit<Props, 'placement'> & { slot: Slot }) {
+function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props, 'placement'> & { slot: Slot }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   // The three looks: the button in the look's own shape with a line icon, on every screen.
-  const skinLook = useSkin().skin.look;
-  const look = nightEmoji && skinLook === 'night' ? undefined : skinLook;
+  const look = useSkin().skin.look;
   const s = t();
 
   const [visible, setVisible] = useState(false);
@@ -283,7 +280,6 @@ export default function FeedbackButton(props: Props) {
       languagePair={languagePair}
       currentCard={currentCard}
       slot={placement === 'inline' ? 'inline' : 'corner'}
-      nightEmoji={props.nightEmoji}
     />
   );
 }
