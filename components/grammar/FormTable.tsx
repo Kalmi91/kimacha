@@ -15,6 +15,7 @@ import { themedInkEdgeStyle } from '@/components/grammar/Themed';
 import { breakCompound, colorForm, type FormSegment } from '@/lib/grammar/formColors';
 import { CELL_PAD, PERSON_PAD, planFormTable, wrapSlashes, type FormCell, type FormModel, type FormViewColumn } from '@/lib/grammar/formTable';
 import { splitStemEnding, verbColumnColor } from '@/lib/grammar/tableShape';
+import { useContentWidth } from '@/lib/useWideLayout';
 
 // larger system font sizes would push the columns off the screen
 const MAX_FONT_SCALE = 1.3;
@@ -96,7 +97,8 @@ export default function FormTable({ model, learnedLang, highlight, compact = fal
   const isDark = isDarkTheme(theme);
   const g = useGrammarColors();
   const { skin } = useSkin();
-  const { width: screenWidth, fontScale } = useWindowDimensions();
+  const { fontScale } = useWindowDimensions();
+  const screenWidth = useContentWidth();
   // the width the table really gets (a card or the drill may be narrower than the lesson's 16 px gutters)
   const [measured, setMeasured] = useState(0);
   // the page the learner picked; until then the one with the asked cell

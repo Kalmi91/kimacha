@@ -1,5 +1,5 @@
-// The Night skin in the first-start theme picker: offered as a choice, drawn in its own navy and pink,
-// saved on tap and still there after a restart, but never preselected.
+// The Night skin in the first-start theme picker: the first choice, drawn in its own navy and pink,
+// preselected for a new user, saved and still there after a restart.
 
 jest.mock('expo-router', () => ({
   router: { replace: jest.fn() },
@@ -63,9 +63,9 @@ describe('Onboarding: the Night skin', () => {
     setLanguage('en');
   });
 
-  it('is offered once, after the earlier choices, and is not the default', () => {
+  it('is offered once, first, and is not the fallback of a user who never chose', () => {
     expect(ONBOARDING_SKINS.filter((id) => id === 'night')).toHaveLength(1);
-    expect(ONBOARDING_SKINS[ONBOARDING_SKINS.length - 1]).toBe('night');
+    expect(ONBOARDING_SKINS[0]).toBe('night');
     expect(DEFAULT_SKIN).not.toBe('night');
   });
 
@@ -80,15 +80,15 @@ describe('Onboarding: the Night skin', () => {
     expect(screen.getByRole('button', { name })).toBeTruthy();
   });
 
-  it.each(['light', 'dark'] as const)('is not preselected on a %s phone, and going on without a tap saves nothing', async (mode) => {
+  it.each(['light', 'dark'] as const)('is preselected on a %s phone, and going on without a tap saves it', async (mode) => {
     scheme.mockReturnValue(mode);
     await toThemeStep();
-    expect(selected('night')).toBe(false);
-    expect(selected(DEFAULT_SKIN)).toBe(true);
+    expect(selected('night')).toBe(true);
+    expect(screen.queryByTestId(`onboarding-theme-${DEFAULT_SKIN}`)).toBeNull();
     fireEvent.press(screen.getByTestId('onboarding-theme-next'));
     await flush();
-    expect(await getDb().getSkin()).toBeNull();
-    expect(activeTheme()).toBe(`brand-${mode}`);
+    expect(await getDb().getSkin()).toBe('night');
+    expect(activeTheme()).toBe('night-dark');
   });
 
   it('the row shows the navy background and the pink button, on a light phone too', async () => {
@@ -103,7 +103,8 @@ describe('Onboarding: the Night skin', () => {
     fireEvent.press(screen.getByTestId('onboarding-theme-night'));
     await flush();
     expect(selected('night')).toBe(true);
-    expect(selected(DEFAULT_SKIN)).toBe(false);
+    expect(screen.queryByTestId(`onboarding-theme-${DEFAULT_SKIN}`)).toBeNull();
+    expect(selected('vonal')).toBe(false);
     expect(activeTheme()).toBe('night-dark');
     expect(await getDb().getSkin()).toBe('night');
     view.unmount();

@@ -140,6 +140,9 @@ const hu: typeof en = {
       kawaii: 'Kawaii',
       gamer: 'Gamer',
       night: 'Éjszaka',
+      vonal: 'Egyetlen vonal',
+      edes: 'Édes',
+      radio: 'Konyhai rádió',
       botanikus: 'Botanikus',
       zen: 'Zen',
       diszlexia: 'Diszlexia-betűtípus',
@@ -158,6 +161,7 @@ const hu: typeof en = {
       mix: 'Saját mix',
     },
     groups: {
+      looks: 'Új kinézetek',
       ajanlott: 'Ajánlott',
       muveszet: 'Művészeti irányzatok',
       kultura: 'Kultúra',

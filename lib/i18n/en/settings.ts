@@ -144,6 +144,9 @@ export default {
       kawaii: 'Kawaii',
       gamer: 'Gamer',
       night: 'Night',
+      vonal: 'One line',
+      edes: 'Sweet',
+      radio: 'Kitchen radio',
       botanikus: 'Botanical',
       zen: 'Zen',
       diszlexia: 'Dyslexia font',
@@ -162,6 +165,7 @@ export default {
       mix: 'My mix',
     },
     groups: {
+      looks: 'New looks',
       ajanlott: 'Recommended',
       muveszet: 'Art movements',
       kultura: 'Culture',

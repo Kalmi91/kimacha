@@ -30,7 +30,8 @@ describe.each([
     expect(at('"x-exit"')).toBeGreaterThan(-1);
     expect(at('"x-bar"')).toBeGreaterThan(at('"x-exit"'));
     expect(at('XP')).toBeGreaterThan(at('"x-bar"'));
-    expect(at('💬')).toBeGreaterThan(at('XP'));
+    // Rooftop night is one of the new looks: its own line icon there, the emoji stays in the old ones
+    expect(at(_skin === 'night' ? '"feedback-fab"' : '💬')).toBeGreaterThan(at('XP'));
   });
 
   it('the exit shows a ✕ and calls onExit', () => {

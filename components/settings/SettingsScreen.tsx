@@ -32,7 +32,7 @@ import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
 import { useNeuralState } from '@/lib/neuralModels';
-import { useSpeakerChoices } from '@/lib/voicePreference';
+import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = appBuildTag();
 
@@ -76,6 +76,7 @@ function StepBtn({ label, onPress, accessibilityLabel }: { label: string; onPres
 export type SettingsSection = 'home' | 'learning' | 'voice' | 'data';
 
 export default function SettingsScreen({ section = 'home' }: { section?: SettingsSection }) {
+  const dialog = useWideDialog();
   const { theme } = useTheme();
   // The active theme in the Themes row (name + sample).
   const { id: skinId, skin: activeSkin, mode } = useSkin();
@@ -419,8 +420,8 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       {/* small sheet with the two directions, the
           current one ticked, modeled on LevelPickerSheet (components/LevelPickerSheet.tsx). */}
       <Modal visible={section === 'learning' && directionSheetOpen} transparent animationType="slide" onRequestClose={() => setDirectionSheetOpen(false)}>
-        <Pressable style={styles.sheetOverlay} onPress={() => setDirectionSheetOpen(false)}>
-          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g)]} onPress={() => {}}>
+        <Pressable style={[styles.sheetOverlay, dialog.overlay]} onPress={() => setDirectionSheetOpen(false)}>
+          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]} onPress={() => {}}>
             <TitleText style={[styles.sheetTitle, { color: colors.text }]}>{s.settings.chooseDirection}</TitleText>
             <ScrollView style={{ maxHeight: sheetListMax }}>
             {supportedPairs.map(([src, tgt]) => {

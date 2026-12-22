@@ -8,7 +8,9 @@ import type { PcicGrade } from '@/lib/pcicMatch';
 import type { Lang } from '@/lib/languagePair';
 import { sm2PreviewDays, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import { useAnswerArt } from '@/components/learn/AnswerWordArt';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { BrutalBox, actionTextColor, useButtonVariant } from '@/components/grammar/Brutal';
 import { legibleOn } from '@/constants/Skins';
 import RevealedAnswerBody, { SpainFormLabel } from '@/components/learn/RevealedAnswerBody';
@@ -35,6 +37,7 @@ export default function PcicRevealedAnswer({
   target,
   sourceLang,
   onGrade,
+  show,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -50,12 +53,16 @@ export default function PcicRevealedAnswer({
   // the prompt language (the example sentence's translation is shown in it); defaults to the target's usual counterpart.
   sourceLang?: Lang;
   onGrade: (g: Sm2Grade) => void;
+  /** Wide window: only the answer box, or only the grade buttons (they stand under the question there). */
+  show?: 'answer' | 'grades';
 }) {
   // The old button row's interval preview per grade (lib/sm2.ts
   // sm2PreviewDays), formatted with i18n (not only in Hungarian).
   const g = useGrammarColors();
   const variant = useButtonVariant();
   const stacked = variant === 'stacked';
+  const { look } = useSkin().skin;
+  const art = useAnswerArt(currentItem);
   const previewDays = sm2PreviewDays(current, today);
   const previews = Object.fromEntries(
     GRADES.map((g) => [g, previewDays[g] === 0 ? s.pcic.intervalToday : s.pcic.intervalDays(previewDays[g])])
@@ -63,14 +70,14 @@ export default function PcicRevealedAnswer({
   return (
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
-      <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame style={styles.resultSection}>
+      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame beside={art} style={[styles.resultSection, show === 'answer' && styles.beside]}>
         <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} />
-      </AnswerFeedbackBox>
+      </AnswerFeedbackBox>}
 
       {/* the old (pre-PR #27) Knew it / Didn't know
           button row is back, with the interval preview; the tap decides and
           grades, even after an empty submit. */}
-      <View testID="pcic-grades" style={[styles.gradesRow, g.brutal && styles.brutalGradesRow, g.brutal && stacked && styles.gradesStacked]}>
+      {show !== 'answer' && <View testID="pcic-grades" style={[styles.gradesRow, g.brutal && styles.brutalGradesRow, g.brutal && stacked && styles.gradesStacked, show === 'grades' && styles.under]}>
         {GRADES.map((gr) => {
           const isPre = nextGrade === gr;
           if (g.brutal) {
@@ -78,7 +85,9 @@ export default function PcicRevealedAnswer({
             // identical (same shadow offset, the row spans the card's full width).
             // The theme's button variant: senior = stacked + icon, zen = text only,
             // the "Knew it" underlined.
-            const fill = gr === 'good' ? 'b' : 'a';
+            // One line and Sweet: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
+            const filled = look === 'line' || look === 'sweet' || look === 'radio';
+            const fill = !filled ? (gr === 'good' ? 'b' : 'a') : gr === 'good' ? 'a' : 'paper';
             const labelColor = actionTextColor(g, fill, variant);
             return (
               <BrutalBox
@@ -88,7 +97,7 @@ export default function PcicRevealedAnswer({
                 offset={2}
                 action
                 style={stacked ? styles.brutalGradeStacked : styles.brutalGrade}
-                boxStyle={stacked ? styles.brutalGradeBoxStacked : styles.brutalGradeBox}
+                boxStyle={[stacked ? styles.brutalGradeBoxStacked : styles.brutalGradeBox, filled && gr === 'again' && { borderWidth: 1.5, borderColor: g.a }]}
                 onPress={() => onGrade(gr)}
               >
                 <Text
@@ -123,7 +132,7 @@ export default function PcicRevealedAnswer({
             </Pressable>
           );
         })}
-      </View>
+      </View>}
     </>
   );
 }
@@ -135,6 +144,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 16,
   },
+  // Wide window: the answer box beside the question, the grade buttons under it.
+  beside: { marginTop: 0 },
+  under: { marginTop: 16 },
   gradesRow: {
     flexDirection: 'row',
     gap: 8,

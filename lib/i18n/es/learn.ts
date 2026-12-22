@@ -118,6 +118,7 @@ const es: typeof en = {
     dontLearn: 'No aprender esto',
     learningStep: (step: number, total: number) => `paso ${step}/${total}`,
     newBadge: 'nueva',
+    newWord: 'Palabra nueva',
     introLearned: 'Ya lo aprendí',
     introNotYet: 'Todavía no',
     matchHint: 'Une cada palabra con su pareja. Algunas palabras no tienen pareja.',

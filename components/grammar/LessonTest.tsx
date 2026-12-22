@@ -197,6 +197,7 @@ export default function LessonTest({
         backTestID="lesson-test-back-syllabus"
       >
         <ResultBadge
+          verdict
           testID="lesson-test-verdict"
           correct={summary.passed}
           label={summary.passed ? s.lessonTest.verdictPassed : s.exam.notYet}

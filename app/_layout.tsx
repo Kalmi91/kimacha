@@ -31,6 +31,7 @@ import HuAccentIntro from '@/components/HuAccentIntro';
 import ThanksPopup from '@/components/ThanksPopup';
 import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
+import { ColumnFrame } from '@/components/WideColumn';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
@@ -108,7 +109,7 @@ function RootLayout() {
 
   return (
     <LearnerProvider store={learner}>
-      <ThemeProvider onReady={() => setThemeReady(true)}>
+      <ThemeProvider onReady={() => setThemeReady(true)} newVisitor={!onboardingDone}>
         <RootLayoutNav key={langVersion} />
       </ThemeProvider>
     </LearnerProvider>
@@ -142,6 +143,7 @@ function RootLayoutNav() {
   const insets = useSafeAreaInsets();
   const segments = useSegments();
   const gutter = bottomGutter(segments as string[], insets.bottom);
+  const navTheme = isDarkTheme(theme) ? DarkTheme : DefaultTheme;
 
   // Active-usage timer runs for the whole app lifetime; noteInteraction() is
   // wired at the root via a capture-phase touch responder below, so no
@@ -157,9 +159,12 @@ function RootLayoutNav() {
   }, []);
 
   return (
-    <NavThemeProvider value={isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
+    // A look paints the navigator too: where a screen leaves a gap (lessons, Sweet's rounded tab bar) its page shows, not the navigator's grey or black.
+    <NavThemeProvider value={skin.look ? { ...navTheme, colors: { ...navTheme.colors, background: g.bg } } : navTheme}>
       <View
-        style={{ flex: 1, paddingBottom: gutter }}
+        testID="root-frame"
+        // The gap below the screens is painted by the look, not by the white window.
+        style={[{ flex: 1, paddingBottom: gutter }, skin.look && { backgroundColor: g.bg }]}
         onStartShouldSetResponderCapture={() => {
           if (touchCountsAsLearning(segments)) noteInteraction(); // not on the board and settings screens
           noteSpeechTouch(); // the first touch lets the automatic read-aloud speak again
@@ -170,7 +175,11 @@ function RootLayoutNav() {
         {/* the one 💬 button of the stack screens (exam, placement, grammar, mistakes...): a screen only names its card (lib/screenFeedback.tsx). */}
         <Stack
           screenOptions={brutalHeaderOptions(g, skin)}
-          screenLayout={({ children }) => <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>}
+          screenLayout={({ children, route }) => (
+            <ColumnFrame route={route.name}>
+              <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>
+            </ColumnFrame>
+          )}
         >
           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

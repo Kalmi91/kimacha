@@ -23,7 +23,7 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
   { variant = 'body', style, children, ...rest },
   ref,
 ) {
-  const { skin } = useSkin();
+  const { skin, mode } = useSkin();
   const inherited = useContext(ParentFont);
   const nested = inherited !== undefined;
   const flat = StyleSheet.flatten(style) as TextStyle | undefined;
@@ -36,6 +36,21 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
 
   if (!nested && !flat?.fontFamily && themeFont) {
     next.fontFamily = themeFont;
+    changed = true;
+  }
+  // One line and Sweet have one-weight fonts: a bold part takes Jost-Bold, or in Sweet (no bold Lexend) the accent.
+  const bold = flat?.fontWeight === 'bold' || Number(flat?.fontWeight) >= 700;
+  if (bold && skin.boldAs === 'jost' && family === 'Jost') {
+    next.fontFamily = 'Jost-Bold';
+    changed = true;
+  }
+  // Kitchen radio: the mockup's 600 (the translation) is closer to Bitter-Bold than to the regular face.
+  if (skin.boldAs === 'bitter' && family === 'Bitter' && (bold || flat?.fontWeight === '600')) {
+    next.fontFamily = 'Bitter-Bold';
+    changed = true;
+  }
+  if (bold && nested && skin.boldAs === 'accent' && !flat?.color) {
+    next.color = skin.colors[mode === 'dark' ? 'dark' : 'light']!.a;
     changed = true;
   }
   // With a custom font fontWeight is left out: on Android it would otherwise fall back to the system font.

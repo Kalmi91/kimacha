@@ -115,6 +115,7 @@ const de: typeof en = {
     dontLearn: 'Nicht lernen',
     learningStep: (step: number, total: number) => `Schritt ${step}/${total}`,
     newBadge: 'neu',
+    newWord: 'Neues Wort',
     introLearned: "Ich hab's gelernt",
     introNotYet: 'Noch nicht',
     matchHint: 'Ordne jedem Wort sein Paar zu. Manche Wörter haben kein Paar.',

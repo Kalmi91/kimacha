@@ -5,6 +5,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { bestOn } from '@/constants/Skins';
 import { t } from '@/lib/i18n';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
@@ -18,20 +19,24 @@ type Props = {
   colors: ColorScheme;
   /** The cards without a wrong attempt: the session moves them on. */
   onDone: (flawless: string[]) => void;
+  /** Room taken under the window (One line's footer). */
+  bottom?: number;
 };
 
 // The A1 matching window (Learn tab): 3 words the learner just marked "learned", each with its pair in the other
 // language, plus 1-2 words without a pair. Tap one tile in each column (either first): a right pair locks, a wrong one
 // shows the short wrong feedback and deselects. When every real pair is locked, "Continue" closes the window.
 // The parent keys it per window (MatchWindow.key), so a rebuilt window starts clean.
-export default function LearnMatchWindow({ window: win, colors, onDone }: Props) {
+export default function LearnMatchWindow({ window: win, colors, onDone, bottom = 0 }: Props) {
   const s = t();
   const g = useGrammarColors();
   const [progress, setProgress] = useState(freshProgress);
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const complete = windowComplete(win, progress);
+  // The four looks: a matched tile is a right-answer tile (rightFill), else the skin's success colour.
+  const right = useRightFill();
   const success = g.extra?.success ?? colors.success;
-  const onSuccess = bestOn(success, [g.ink, g.bg]);
+  const onSuccess = right ? right.ink : bestOn(success, [g.ink, g.bg]);
 
   const tile = (column: 'left' | 'right', item: MatchTile) => {
     const matched = item.hasPartner && progress.done.includes(item.itemId);
@@ -46,10 +51,11 @@ export default function LearnMatchWindow({ window: win, colors, onDone }: Props)
           testID={`match-tile-${item.key}`}
           fill={fill}
           dashed={wrong}
-          boxStyle={[styles.brutalTile, matched ? { backgroundColor: success } : null]}
+          boxStyle={[styles.brutalTile, matched ? (right?.style ?? { backgroundColor: success }) : null]}
           onPress={press}
           disabled={matched}
         >
+          {matched ? right?.gradient : null}
           <Text style={[styles.tileText, { color: matched ? onSuccess : textOnFill(g, fill) }]}>{matched ? `${item.text} ✓` : item.text}</Text>
         </BrutalBox>
       );
@@ -72,16 +78,16 @@ export default function LearnMatchWindow({ window: win, colors, onDone }: Props)
 
   return (
     <>
-      <ScrollView testID="learn-match-window" contentContainerStyle={[styles.scroll, { paddingBottom: complete ? dockH + 16 : 24 }]}>
+      <ScrollView testID="learn-match-window" contentContainerStyle={[styles.scroll, { paddingBottom: (complete ? dockH + 16 : 24) + bottom }]}>
         <Text style={[styles.hint, { color: colors.tabIconDefault }]}>{s.pcic.matchHint}</Text>
         <View style={styles.columns}>
           <View style={styles.column}>{win.left.map((item) => tile('left', item))}</View>
           <View style={styles.column}>{win.right.map((item) => tile('right', item))}</View>
         </View>
-        {progress.lastWrong ? <AnswerFeedbackBox testID="match-wrong" correct={false} badgeLabel={s.games.wrongFeedback} /> : null}
+        {progress.lastWrong ? <AnswerFeedbackBox beside testID="match-wrong" correct={false} badgeLabel={s.games.wrongFeedback} /> : null}
       </ScrollView>
       {complete ? (
-        <DockedAction testID="match-continue" label={s.pcic.matchContinue} tone="next" onPress={() => onDone(flawlessIds(win, progress))} bottom={0} colors={colors} onHeight={setDockH} />
+        <DockedAction testID="match-continue" label={s.pcic.matchContinue} tone="next" onPress={() => onDone(flawlessIds(win, progress))} bottom={bottom} colors={colors} onHeight={setDockH} />
       ) : null}
     </>
   );

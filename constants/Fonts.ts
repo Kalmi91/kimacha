@@ -32,6 +32,8 @@ export const FONT_NAMES = [
   'RubikSprayPaint',
   'PermanentMarker',
   'OpenDyslexic',
+  'Bitter',
+  'Bitter-Bold',
 ] as const;
 
 type FontName = (typeof FONT_NAMES)[number];
@@ -65,6 +67,8 @@ export const FONT_FILES: Record<FontName, number> = {
   RubikSprayPaint: require('../assets/fonts/RubikSprayPaint-Regular.ttf'),
   PermanentMarker: require('../assets/fonts/PermanentMarker-Regular.ttf'),
   OpenDyslexic: require('../assets/fonts/OpenDyslexic-Regular.otf'),
+  Bitter: require('../assets/fonts/Bitter-Regular.ttf'),
+  'Bitter-Bold': require('../assets/fonts/Bitter-Bold.ttf'),
 };
 
 type FontLicense = { family: string; license: string; url: string };
@@ -109,4 +113,6 @@ export const FONT_LICENSES: Record<FontName, FontLicense> = {
     license: OFL,
     url: 'https://github.com/antijingoist/opendyslexic',
   },
+  Bitter: gf('Bitter'),
+  'Bitter-Bold': gf('Bitter'),
 };

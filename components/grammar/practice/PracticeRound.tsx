@@ -199,7 +199,7 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
           backTestID="lesson-test-back-syllabus"
           middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
         >
-          <AnswerFeedbackBox correct={passed} badgeTestID="lesson-test-verdict" badgeLabel={passed ? s.lessonTest.verdictPassed : s.exam.notYet} />
+          <AnswerFeedbackBox verdict correct={passed} badgeTestID="lesson-test-verdict" badgeLabel={passed ? s.lessonTest.verdictPassed : s.exam.notYet} />
           {passed ? null : <Text style={[styles.note, { color: g.mu }]}>{s.exam.needPass(LESSON_TEST_PASS_PCT)}</Text>}
         </GrammarResult>
       );

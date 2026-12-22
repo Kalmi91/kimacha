@@ -35,7 +35,7 @@ const de: typeof en = {
   onboardingTheme: {
     title: 'Such dir ein Aussehen aus',
     know: 'Weiß ich',
-    later: 'Später kannst du in den Einstellungen aus 25 wählen.',
+    later: (n: number) => `${n} weitere Looks findest du in den Einstellungen.`,
     next: 'Weiter',
   },
   tabs: {

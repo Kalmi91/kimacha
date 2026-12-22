@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { router } from 'expo-router';
@@ -23,7 +23,9 @@ import { markThanksSeen } from '@/lib/thanksPopup';
 // steps already appear in it (a source without UI strings yet, German, falls back to English). An existing installation never sees this screen
 // (app/_layout.tsx decides based on getOnboarding()), so the picker does not show up there.
 export default function OnboardingScreen() {
-  const { theme } = useTheme();
+  const { theme, startFresh } = useTheme();
+  // A new user sees the start look from the first screen on (lib/ThemeContext.tsx).
+  useEffect(() => startFresh?.(), [startFresh]);
   const colors = Colors[theme];
   const g = useGrammarColors();
   // on the brutalist palette a large, uppercase, ink-coloured title.

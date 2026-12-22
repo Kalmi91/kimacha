@@ -7,6 +7,7 @@ import { legibleOn } from '@/constants/Skins';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { BrutalBox, textOnFill, type BrutalFill } from '@/components/grammar/Brutal';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -52,6 +53,9 @@ export default function OptionTile({
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // The four looks: the right tile wears the fill and text colour of the "Correct" label.
+  const rightFill = useRightFill();
+  const right = state === 'right' ? rightFill : null;
   const mark = state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : '';
   const accessibilityState = { selected: state === 'selected' || state === 'wrong', disabled: !!disabled };
 
@@ -72,7 +76,7 @@ export default function OptionTile({
     ink = hintInk = letterInk = colors.onTint;
   } else if (state === 'right') {
     fill = border = colors.successFill;
-    ink = hintInk = letterInk = legibleOn(colors.text, colors.successFill);
+    ink = hintInk = letterInk = right ? right.ink : legibleOn(colors.text, colors.successFill);
   } else if (state === 'wrong') {
     fill = border = colors.danger;
     ink = hintInk = letterInk = colors.onTint;
@@ -125,8 +129,9 @@ export default function OptionTile({
       accessibilityState={accessibilityState}
       disabled={disabled}
       onPress={onPress}
-      style={[styles.tile, styles.edge, themedEdgeStyle(g), { backgroundColor: fill, borderColor: border }, style]}
+      style={[styles.tile, styles.edge, themedEdgeStyle(g), { backgroundColor: fill, borderColor: border }, right?.style, style]}
     >
+      {right?.gradient}
       {content}
     </Pressable>
   );
