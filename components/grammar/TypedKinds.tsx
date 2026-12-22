@@ -534,7 +534,7 @@ const styles = StyleSheet.create({
   feedback: { padding: 14, gap: 6 },
   nightCard: { padding: 12, gap: 6 },
   nightRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  nightLabel: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', minWidth: 70, paddingTop: 6 },
+  nightLabel: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', minWidth: 70, paddingTop: 7 },
   nightBig: { fontSize: 18, fontWeight: '700', flexShrink: 1 },
   fixedLine: { fontSize: 20, fontWeight: '700' },
   writeSentence: { fontSize: 17, lineHeight: 24, fontWeight: '600' },

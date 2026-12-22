@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
   brutalBox: { paddingVertical: 10, paddingHorizontal: 12, gap: 6 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 8 },
   title: { fontSize: 15, fontWeight: '700' },
-  ready: { fontSize: 12 },
+  ready: { fontSize: 12, paddingBottom: 1 },
   weakBlock: { gap: 2 },
   weakLabel: { fontSize: 12, fontWeight: '600' },
   weakRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, paddingVertical: 4 },
