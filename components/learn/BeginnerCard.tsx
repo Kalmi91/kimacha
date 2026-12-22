@@ -81,7 +81,8 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
       </ScrollView>
       <DockedAction
         testID="intro-learned"
-        label={`✓ ${s.pcic.introLearned}`}
+        label={g.soft ? s.pcic.introLearned : `✓ ${s.pcic.introLearned}`}
+        pair={!!g.soft}
         tone="check"
         onPress={onLearned}
         secondary={{ label: s.pcic.introNotYet, testID: 'intro-not-yet', onPress: onNotYet }}

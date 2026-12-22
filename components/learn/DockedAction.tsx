@@ -1,4 +1,4 @@
-import { StyleSheet, View, Pressable, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, Pressable, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
@@ -18,6 +18,9 @@ export const DOCK_RESERVE = 76;
 // Under the 💬 (FeedbackModal) lifted above the bar, the bottom of the scroller needs this much room above the bar (dockH + dockLift):
 // the button's bottom distance (styles.fab.bottom 24) + its height (styles.brutalFab.height 55) + a 12 px gap.
 export const FAB_CLEARANCE = 24 + 55 + 12;
+
+// The pair's width cap with its padding: as wide as the night new-word card (440).
+const PAIR_MAX_WIDTH = 440;
 
 export type DockedActionTone = 'check' | 'next';
 type Tone = DockedActionTone;
@@ -87,21 +90,54 @@ type Props = {
   secondary?: { label: string; testID?: string; onPress: () => void };
   /** Brutal skins: overrides the tone's fill, e.g. the words card's Next follows the grade colour. */
   brutalFill?: BrutalFill;
+  /** Night skin's new-word card (look E): the two buttons side by side, outlined accent + filled accent. */
+  pair?: boolean;
 };
 
-export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill }: Props) {
+// Look E's button pair: equal width side by side; long labels or a large system font put them under each other, never cut.
+function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 'label' | 'onPress' | 'secondary'>> & Pick<Props, 'testID'>) {
+  const g = useGrammarColors();
+  const { width, fontScale } = useWindowDimensions();
+  // Room for the text in a half-width button (17 px bold is about 9 px a letter).
+  const half = (Math.min(width, PAIR_MAX_WIDTH) - 40 - 12) / 2 - 20;
+  const stacked = fontScale > 1.15 || Math.max(label.length, secondary.label.length) * 9 * fontScale > half;
+  const button = (id: string | undefined, text: string, press: () => void, filled: boolean) => (
+    <Pressable
+      testID={id}
+      accessibilityRole="button"
+      onPress={press}
+      style={[styles.pairBtn, stacked ? null : styles.pairHalf, { borderColor: g.a, backgroundColor: filled ? g.a : 'transparent' }]}
+    >
+      <Text style={[styles.pairText, { color: filled ? g.onA : g.a }]}>{text}</Text>
+    </Pressable>
+  );
+  return (
+    <View testID="learn-dock-pair" style={[styles.pair, { flexDirection: stacked ? 'column' : 'row' }]}>
+      {button(secondary.testID, secondary.label, secondary.onPress, false)}
+      {button(testID, label, onPress, true)}
+    </View>
+  );
+}
+
+export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill, pair }: Props) {
   return (
     <View
       testID="learn-dock"
       style={[styles.dockedAction, { bottom, backgroundColor: colors.background }]}
       onLayout={onHeight ? (e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height) : undefined}
     >
+      {pair && secondary ? (
+        <ButtonPair label={label ?? defaultActionLabel(tone)} onPress={onPress} testID={testID} secondary={secondary} />
+      ) : (
+        <>
       {secondary ? (
         <View style={styles.secondaryGap}>
           <ExamButton testID={secondary.testID} secondary label={secondary.label} onPress={secondary.onPress} />
         </View>
       ) : null}
       <DockActionButton testID={testID} label={label} tone={tone} color={color} disabled={disabled} brutalFill={brutalFill} onPress={onPress} />
+        </>
+      )}
     </View>
   );
 }
@@ -134,4 +170,8 @@ const styles = StyleSheet.create({
   },
   // Room between the quiet "I mistyped" and the main button (FB718).
   secondaryGap: { marginBottom: 12 },
+  pair: { width: '100%', maxWidth: PAIR_MAX_WIDTH, alignSelf: 'center', gap: 12 },
+  pairBtn: { minHeight: 56, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center' },
+  pairHalf: { flex: 1 },
+  pairText: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
 });

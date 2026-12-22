@@ -20,6 +20,8 @@ type ColorScheme = (typeof Colors)['light'];
 // The picture is never on a question before the answer: this card is only the A1 beginner card of a word shown for the first time.
 // Short screen / large system font: the picture box shrinks first and goes away; the word and the buttons never.
 const BOX_RATIO = 348 / 180;
+// Wide window (web, tablet): the picture box and the word card together stay phone-wide, centered.
+export const NIGHT_MAX_WIDTH = 440;
 
 /** How much of the full picture box width fits: 1 = full, 0 = the box goes away. */
 export function artScale(windowHeight: number, fontScale: number): number {
@@ -33,6 +35,14 @@ export function artScale(windowHeight: number, fontScale: number): number {
 export function wordSize(word: string): number {
   const longest = Math.max(...word.split(/\s+/).map((w) => w.length));
   return longest <= 8 ? 44 : longest <= 11 ? 36 : longest <= 14 ? 30 : 25;
+}
+
+/** wordSize, made smaller where the longest word would still break in the middle: narrow window or large system font (RN scales the size by fontScale). */
+export function fitWordSize(word: string, windowWidth: number, fontScale: number): number {
+  const longest = Math.max(...word.split(/\s+/).map((w) => w.length));
+  // Card width minus the content padding, the card's padding and border, the gap and the speaker button.
+  const room = Math.min(windowWidth - 40, NIGHT_MAX_WIDTH) - 106;
+  return Math.min(wordSize(word), Math.floor(room / (longest * 0.6 * fontScale)));
 }
 
 export function NightWordArt({ itemId, g }: { itemId?: string; g: GrammarColors }) {
@@ -62,6 +72,8 @@ type Props = {
 export default function NightWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
   const locale = speechLang(target);
+  const { width, fontScale } = useWindowDimensions();
+  const size = fitWordSize(sides.word, width, fontScale);
   const speakBtn = (testID: string, text: string, gender?: boolean) => (
     <SpeakButton
       testID={testID}
@@ -69,11 +81,10 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
       size={54}
       round
       fill="b"
-      iconStyle={styles.speakIcon}
     />
   );
   return (
-    <View style={styles.wrap}>
+    <View testID="night-word" style={styles.wrap}>
       {!sides.image && <NightWordArt itemId={itemId} g={g} />}
       <View testID="learn-card" style={[styles.card, { backgroundColor: g.paper, borderColor: g.b }]}>
         <View style={styles.topRow}>
@@ -81,7 +92,7 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
           <Text style={[styles.badge, { color: g.b, borderColor: g.b }]}>{s.pcic.newBadge}</Text>
         </View>
         <View style={styles.wordRow}>
-          <Text testID="intro-word" style={[styles.word, { color: g.a, fontSize: wordSize(sides.word), lineHeight: Math.round(wordSize(sides.word) * 1.18) }]}>{sides.word}</Text>
+          <Text testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.round(size * 1.18) }]}>{sides.word}</Text>
           {speakBtn('intro-speak-word', sides.word)}
         </View>
         <WebSoundHint langs={[target]} color={colors.warning} />
@@ -101,7 +112,7 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
 }
 
 const styles = StyleSheet.create({
-  wrap: { width: '100%', alignItems: 'center', gap: 14 },
+  wrap: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', alignItems: 'center', gap: 14 },
   artBox: { alignSelf: 'center', borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
   art: { width: '100%', height: 'auto', aspectRatio: BOX_RATIO },
   card: { width: '100%', borderWidth: 1, borderRadius: 16, paddingVertical: 18, paddingHorizontal: 20, gap: 8 },
@@ -110,7 +121,6 @@ const styles = StyleSheet.create({
   badge: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 3, fontSize: 15, fontWeight: '600', overflow: 'hidden' },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   word: { fontWeight: '600', flexShrink: 1 },
-  speakIcon: { fontSize: 22 },
   exampleBlock: { marginTop: 6, gap: 2 },
   exampleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   example: { fontSize: 18, lineHeight: 26, fontWeight: '600', flexShrink: 1 },

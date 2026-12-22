@@ -11,12 +11,14 @@ let mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 
 const CAT = { id: 'h6561', es: 'gato', en: 'cat', exampleEs: 'El gato duerme.', exampleEn: 'The cat sleeps.', kind: 'word' as const, section: 'Test', order: 0 };
+const mockPhoto = { source: 4242, width: 400, height: 300, author: 'A', license: 'CC0', sourceUrl: 'https://example.org', cropped: false };
+let mockFirst: object | null = null;
 const NO_ART = { id: 'zz-no-art', es: 'vida', en: 'life', exampleEs: 'La vida es bonita.', exampleEn: 'Life is beautiful.', kind: 'word' as const, section: 'Test', order: 1 };
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1'],
   PCIC_VIEW_LEVELS: ['A1'],
-  pcicItemsForLevel: () => [CAT, NO_ART],
-  findPcicItem: (id: string) => [CAT, NO_ART].find((i) => i.id === id),
+  pcicItemsForLevel: () => [mockFirst ?? CAT, NO_ART],
+  findPcicItem: (id: string) => [mockFirst ?? CAT, NO_ART].find((i) => (i as { id: string }).id === id),
   levelOfItem: () => 'A1',
   setPcicTarget: () => {},
 }));
@@ -26,7 +28,7 @@ import * as RN from 'react-native';
 import { TextInput } from 'react-native';
 
 import { DEFAULT_SCENE, WORD_ART } from '@/data/wordArt';
-import { artScale, wordSize } from '@/components/learn/NightWordCard';
+import { artScale, fitWordSize, wordSize } from '@/components/learn/NightWordCard';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
@@ -94,6 +96,9 @@ describe('Learn tab: the night skin word picture', () => {
     fireEvent.changeText(view.UNSAFE_getByType(TextInput), 'xyz');
     fireEvent.press(view.getByText('✓ Check'));
     await flush();
+    // the answer is really revealed
+    expect(view.getByTestId('pcic-result-box')).toBeTruthy();
+    expect(view.getByTestId('pcic-correct-answer')).toHaveTextContent(/gato/);
     expect(view.queryByTestId('word-art')).toBeNull();
   });
 
@@ -114,6 +119,48 @@ describe('Learn tab: the night skin word picture', () => {
     } finally {
       mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
     }
+  });
+
+  it('night on a wide window: picture box and word card together are at most 440 wide, centered', async () => {
+    mockWindow = { width: 1920, height: 950, scale: 1, fontScale: 1 };
+    try {
+      const view = await open('night', true);
+      const style = RN.StyleSheet.flatten(view.getByTestId('night-word').props.style);
+      expect(style).toMatchObject({ width: '100%', maxWidth: 440, alignSelf: 'center' });
+    } finally {
+      mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
+    }
+  });
+
+  it('night: a card with an existing photo keeps the photo and gets no picture box', async () => {
+    mockFirst = { ...CAT, image: mockPhoto };
+    try {
+      const view = await open('night', true);
+      expect(view.getByTestId('intro-word')).toHaveTextContent('gato');
+      expect(view.queryByTestId('word-art')).toBeNull();
+      expect(view.UNSAFE_getAllByType(RN.Image).map((i) => i.props.source)).toContain(mockPhoto.source);
+    } finally {
+      mockFirst = null;
+    }
+  });
+
+  it('night: the two buttons stand side by side, under each other with a large system font', async () => {
+    const view = await open('night', true);
+    expect(RN.StyleSheet.flatten(view.getByTestId('learn-dock-pair').props.style).flexDirection).toBe('row');
+    view.unmount();
+    mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1.6 };
+    try {
+      const big = await open('night', true);
+      expect(RN.StyleSheet.flatten(big.getByTestId('learn-dock-pair').props.style).flexDirection).toBe('column');
+    } finally {
+      mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
+    }
+  });
+
+  it('fitWordSize: a long word never needs a mid-word break with a large system font', () => {
+    expect(fitWordSize('az anya', 412, 1)).toBe(44);
+    expect(fitWordSize('viszontlátásra', 412, 1)).toBe(30);
+    expect(fitWordSize('viszontlátásra', 412, 1.6) * 1.6 * 0.6 * 14).toBeLessThanOrEqual(412 - 40 - 106);
   });
 
   it('wordSize: a long word gets a smaller font, a short one the big one', () => {
