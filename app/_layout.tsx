@@ -161,7 +161,9 @@ function RootLayoutNav() {
     // Sweet: the tab bar's rounded corners must show the pink page, not the navigator's grey.
     <NavThemeProvider value={skin.look === 'sweet' || skin.look === 'radio' ? { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: g.bg } } : isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
       <View
-        style={{ flex: 1, paddingBottom: gutter }}
+        testID="root-frame"
+        // The gap below the screens is painted by the look, not by the white window.
+        style={[{ flex: 1, paddingBottom: gutter }, skin.look && { backgroundColor: g.bg }]}
         onStartShouldSetResponderCapture={() => {
           if (touchCountsAsLearning(segments)) noteInteraction(); // not on the board and settings screens
           noteSpeechTouch(); // the first touch lets the automatic read-aloud speak again
