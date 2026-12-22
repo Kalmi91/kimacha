@@ -203,3 +203,13 @@ it.each<[string, AppLogEntry[], string[]]>([
   expect(bodies().map((b) => b.event)).toEqual(events);
   expect(marked()).toEqual(entries.map((_, i) => i + 1));
 });
+
+it('posts one report for a js-fatal and its exit when the exit enters the log only after the fatal went out', async () => {
+  const send = load('android');
+  queue(fatal);
+  await send();
+  queue(exit(4, 101_000));
+  await send();
+  expect(bodies().map((b) => b.event)).toEqual(['js-fatal']);
+  expect(mockMarkSent).toHaveBeenCalledTimes(2);
+});
