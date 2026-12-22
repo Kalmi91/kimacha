@@ -7,6 +7,7 @@ import { themedEdgeStyle } from '@/components/grammar/Themed';
 import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 // The mode chips on top of the Practice tab (components/practice/modes.ts): Reading plus the games that are switched on.
 export interface ModeChip {
@@ -18,6 +19,8 @@ export default function ModeChips({ chips, activeId, onSelect }: { chips: ModeCh
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // A wide window: the chips wrap, a mouse cannot swipe a sideways row.
+  const wide = useWideLayout();
   const row = useRef<ScrollView>(null);
   // The row opens with the active chip in view (the last chips are off screen otherwise), once, when that chip is first laid out.
   const placed = useRef(false);
@@ -26,10 +29,10 @@ export default function ModeChips({ chips, activeId, onSelect }: { chips: ModeCh
       ref={row}
       testID="practice-modes"
       accessibilityLabel={t().practiceTab.modesLabel}
-      horizontal
+      horizontal={!wide}
       showsHorizontalScrollIndicator={false}
       style={styles.row}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, wide && styles.wrapped]}
       keyboardShouldPersistTaps="handled"
     >
       {chips.map((chip) => {
@@ -67,6 +70,7 @@ export default function ModeChips({ chips, activeId, onSelect }: { chips: ModeCh
 const styles = StyleSheet.create({
   row: { flexGrow: 0 },
   content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, gap: spacing.sm },
+  wrapped: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: { minHeight: tapTarget, borderRadius: radius.full, borderWidth: 1, paddingHorizontal: spacing.lg, justifyContent: 'center' },
   chipText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
 });

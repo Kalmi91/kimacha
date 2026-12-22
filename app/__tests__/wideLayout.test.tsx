@@ -34,6 +34,7 @@ import { Platform, StyleSheet, Text, TextInput, View, type ViewStyle } from 'rea
 
 import TabLayout from '@/app/(tabs)/_layout';
 import { OnboardingThemeStep } from '@/components/OnboardingSteps';
+import ModeChips from '@/components/practice/ModeChips';
 import BeginnerCard from '@/components/learn/BeginnerCard';
 import { ColumnFrame, WideColumn } from '@/components/WideColumn';
 import Colors from '@/constants/Colors';
@@ -170,6 +171,8 @@ describe('the side bar', () => {
     await open(skin, <TabLayout />);
     expect(captured.screenOptions!.tabBarPosition).toBe('left');
     expect(captured.screenOptions!.tabBarStyle).toMatchObject({ width: 220, minWidth: 220 });
+    // no default blue block behind the active item: the icon and the label colour mark it
+    expect(captured.screenOptions!.tabBarActiveBackgroundColor).toBe('transparent');
     const Background = captured.screenOptions!.tabBarBackground as () => React.ReactElement;
     expect((await open(skin, <Background />)).getByText('Kimacha')).toBeTruthy();
     for (const [i, name] of TABS.entries()) {
@@ -249,6 +252,15 @@ describe('the new-word card', () => {
     const view = await card('night');
     expect(style(view.getByTestId('night-word')).flexDirection).toBeUndefined();
   });
+});
+
+it('the practice chips wrap instead of a sideways scroll', async () => {
+  const chips = <ModeChips chips={[{ id: 'reading', title: 'Reading' }]} activeId="reading" onSelect={() => {}} />;
+  const wide = await open('edes', chips);
+  expect(wide.getByTestId('practice-modes').props.horizontal).toBe(false);
+  wide.unmount();
+  size(390, 844);
+  expect((await open('edes', chips)).getByTestId('practice-modes').props.horizontal).toBe(true);
 });
 
 describe('the first start', () => {

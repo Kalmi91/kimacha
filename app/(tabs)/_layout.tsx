@@ -174,7 +174,7 @@ export default function TabLayout() {
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
         tabBarBackground: wide ? () => <Text variant="title" style={[styles.appName, { color: g.ink }]}>Kimacha</Text> : undefined,
-        ...(wide ? { headerTitleAlign: 'center' as const } : null),
+        ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent' } : null),
         tabBarActiveTintColor: colors.tint,
         tabBarInactiveTintColor: colors.tabIconDefault,
         tabBarStyle: {
