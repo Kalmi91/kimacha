@@ -14,6 +14,7 @@ import LevelRow from '@/components/LevelRow';
 import PlacementEntry from '@/components/exam/PlacementEntry';
 import { ActionButton } from '@/components/grammar/Themed';
 import { OnboardingIntro, OnboardingThemeStep } from '@/components/OnboardingSteps';
+import { markThanksSeen } from '@/lib/thanksPopup';
 
 // Onboarding asks for the direction in two steps, only for the supported pairs
 // (lib/languages.ts supportedPairs): "I speak" (the source: English, Español, Magyar, Deutsch), then "I learn"
@@ -53,6 +54,7 @@ export default function OnboardingScreen() {
   const handleSelectLevel = async (level: PcicLevel) => {
     await setOnboarding(source, target);
     await setLevel(level);
+    markThanksSeen();
     router.replace('/(tabs)');
   };
 
