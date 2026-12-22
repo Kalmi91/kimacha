@@ -1,5 +1,5 @@
 // The speed of a story in the four looks is one bar: drag, tap, arrow keys and screen-reader steps, on the steps of RATES,
-// saved once when the finger lifts. An old look keeps the nine buttons.
+// saved once when the finger lifts. An old look keeps the nine buttons. Also: the XP chip stands in the title row there.
 jest.mock('@/lib/speech', () => ({ ...require('@/test-utils/mocks').speechMock(), stop: jest.fn() }));
 jest.mock('expo-router', () => {
   const React = require('react');
@@ -22,7 +22,7 @@ jest.mock('@/lib/resumeStore', () => {
   return { ...real, saveResumeValue: jest.fn(real.saveResumeValue) };
 });
 
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import SpeechTab from '@/components/speech/SpeechTab';
@@ -144,16 +144,18 @@ it('screen reader steps and the arrow keys move it, and it says its value', asyn
   view.unmount();
 });
 
-it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: a bar instead of the buttons, 44 high', async (skin) => {
+it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: a bar instead of the buttons, 44 high, XP in the title row', async (skin) => {
   const view = await open(skin);
   expect(view.queryByTestId('speech-listen-rate-1')).toBeNull();
   expect(StyleSheet.flatten(bar(view).props.style).minHeight).toBeGreaterThanOrEqual(44);
+  expect(within(view.getByTestId('speech-listen-top')).getByText(/XP/)).toBeTruthy();
   view.unmount();
 });
 
-it('an old look keeps the nine buttons', async () => {
+it('an old look keeps the nine buttons and the XP chip on its own line', async () => {
   const view = await open('brutal');
   expect(view.queryByTestId('speech-listen-speed')).toBeNull();
   expect(view.getAllByTestId(/^speech-listen-rate-/)).toHaveLength(9);
+  expect(within(view.getByTestId('speech-listen-top')).queryByText(/XP/)).toBeNull();
   view.unmount();
 });

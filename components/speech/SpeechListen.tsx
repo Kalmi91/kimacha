@@ -72,7 +72,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  // The four looks: the speed is a bar.
+  // The four looks: the speed is a bar, and the XP chip stands in the title row.
   const { look } = useSkin().skin;
   const sx = t().speechTab;
   const data = item;
@@ -351,7 +351,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
       hideLevelCounter
       scrollToEndOnDock={false}
       top={
-        <View style={styles.top}>
+        <View testID="speech-listen-top" style={styles.top}>
           <BackButton
             testID="speech-back"
             onPress={() => {
@@ -362,11 +362,12 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             arrowStyle={[styles.backArrow, { color: colors.text }]}
           />
           <Text style={[styles.heading, { color: colors.text }]}>{listenTitle(data.id, sx)}</Text>
+          {look ? <XpChip flush /> : null}
         </View>
       }
     >
       <View style={styles.box}>
-        <XpChip flush />
+        {look ? null : <XpChip flush />}
         <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
           <Pressable
             testID="speech-listen-play"
