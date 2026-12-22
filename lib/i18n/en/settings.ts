@@ -146,6 +146,7 @@ export default {
       night: 'Night',
       vonal: 'One line',
       edes: 'Sweet',
+      radio: 'Kitchen radio',
       botanikus: 'Botanical',
       zen: 'Zen',
       diszlexia: 'Dyslexia font',

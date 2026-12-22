@@ -76,6 +76,9 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
   const art = LOOK_ART[skin.look ?? 'night'];
   const font = (name: string | null) => (name ? { fontFamily: name } : null);
   const radius = radiusStyle(skin.shape.radius);
+  // Four looks under each other on a phone: smaller rows, so that "Continue" stays on the screen.
+  const compact = !wide;
+  const artWidth = compact ? 108 : 130;
   return (
     <Pressable
       testID={`onboarding-theme-${id}`}
@@ -85,9 +88,9 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
       accessibilityState={{ selected }}
       style={[styles.ring, radius, wide && styles.wideRing, { borderColor: selected ? active.ink : 'transparent' }]}
     >
-      <View style={[styles.sample, wide && styles.wideSample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
+      <View style={[styles.sample, compact && styles.compactSample, wide && styles.wideSample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
         <View style={styles.sampleText}>
-          <RNText style={[styles.word, { color: skin.look === 'line' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
+          <RNText style={[styles.word, compact && styles.compactWord, { color: skin.look === 'line' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
           <View style={[styles.know, { backgroundColor: c.a, ...radiusStyle(skin.shape.buttonRadius) }]}>
             <RNText style={[styles.knowText, { color: c.onA }, font(skin.fonts.body)]}>{o.know}</RNText>
           </View>
@@ -96,20 +99,20 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
           </RNText>
         </View>
         <View testID={`onboarding-theme-art-${id}`}>
-          <Image source={art.source} style={{ width: 130, height: 130 / art.ratio, borderRadius: skin.look === 'night' ? 10 : 0 }} resizeMode="contain" accessible={false} />
+          <Image source={art.source} style={{ width: artWidth, height: artWidth / art.ratio, borderRadius: skin.look === 'night' ? 10 : 0 }} resizeMode="contain" accessible={false} />
         </View>
       </View>
     </Pressable>
   );
 }
 
-// The theme step: the three looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
+// The theme step: the four looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
 export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleProp<TextStyle>; onNext: () => void }) {
   const { theme, setSkin, keepStartSkin } = useTheme();
   const g = useGrammarColors();
   const { id } = useSkin();
   const o = t().onboardingTheme;
-  // A wide window: the three looks side by side.
+  // A wide window: the looks side by side.
   const wide = useWideLayout();
   useColumnWidth(wide ? 960 : null);
   return (
@@ -141,10 +144,12 @@ const styles = StyleSheet.create({
   rowText: { flex: 1 },
   bullet: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
   closing: { fontSize: 14, textAlign: 'center', marginTop: 4, marginBottom: 12 },
-  looks: { alignSelf: 'stretch', gap: 12 },
+  looks: { alignSelf: 'stretch', gap: 8 },
   wideLooks: { flexDirection: 'row' },
   ring: { alignSelf: 'stretch', borderWidth: 3, padding: 3 },
   wideRing: { flex: 1 },
+  compactSample: { minHeight: 100, paddingVertical: 4 },
+  compactWord: { fontSize: 26 },
   wideSample: { flex: 1, minHeight: 260, flexDirection: 'column', justifyContent: 'center', gap: 20, paddingVertical: 20 },
   sample: { minHeight: 120, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
   sampleText: { flexShrink: 1, alignItems: 'flex-start', gap: 6 },

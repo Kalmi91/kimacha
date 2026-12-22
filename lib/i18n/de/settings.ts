@@ -137,6 +137,7 @@ const de: typeof en = {
       night: 'Nacht',
       vonal: 'Eine Linie',
       edes: 'Süß',
+      radio: 'Küchenradio',
       botanikus: 'Botanisch',
       zen: 'Zen',
       diszlexia: 'Legasthenie-Schrift',

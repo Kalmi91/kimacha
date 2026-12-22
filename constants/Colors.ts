@@ -95,6 +95,7 @@ export default {
   'night-dark': skinColors('night', 'dark'),
   'vonal-light': skinColors('vonal', 'light'),
   'edes-light': skinColors('edes', 'light'),
+  'radio-light': skinColors('radio', 'light'),
   'botanikus-light': skinColors('botanikus', 'light'),
   'botanikus-dark': skinColors('botanikus', 'dark'),
   'zen-light': skinColors('zen', 'light'),

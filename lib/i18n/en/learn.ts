@@ -134,6 +134,7 @@ export default {
     dontLearn: "Don't learn this",
     learningStep: (step: number, total: number) => `step ${step}/${total}`,
     newBadge: 'new',
+    newWord: 'New word',
     introLearned: 'I learned it',
     introNotYet: 'Not yet',
     matchHint: 'Match each word with its pair. Some words have no pair.',

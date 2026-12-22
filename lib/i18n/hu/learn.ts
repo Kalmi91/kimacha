@@ -112,6 +112,7 @@ const hu: typeof en = {
     dontLearn: 'Ezt nem tanulom',
     learningStep: (step: number, total: number) => `${step}/${total}. lépés`,
     newBadge: 'új',
+    newWord: 'Új szó',
     introLearned: 'Megtanultam',
     introNotYet: 'Még nem',
     matchHint: 'Párosítsd össze a szavakat. Néhány szónak nincs párja.',

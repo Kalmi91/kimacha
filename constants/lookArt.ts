@@ -1,5 +1,5 @@
-// The little picture of each of the three looks: the night scene (E), the one-line cat (H), the teacup (D).
-// Only the picture of the look on screen is mounted (the picker mounts all three while its step is open).
+// The little picture of each look: the night scene (E), the one-line cat (H), the teacup (D), the radio shelf (A).
+// Only the picture of the look on screen is mounted (the picker mounts all four while its step is open).
 import type { ImageSourcePropType } from 'react-native';
 
 import type { Skin } from '@/constants/Skins';
@@ -10,4 +10,5 @@ export const LOOK_ART: Record<NonNullable<Skin['look']>, { source: ImageSourcePr
   night: { source: DEFAULT_SCENE, ratio: 348 / 180 },
   line: { source: require('../assets/looks/line-cat.webp'), ratio: 390 / 270 },
   sweet: { source: require('../assets/looks/teacup.webp'), ratio: 210 / 166 },
+  radio: { source: require('../assets/looks/radio-shelf.webp'), ratio: 350 / 172 },
 };

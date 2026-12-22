@@ -142,6 +142,7 @@ const es: typeof en = {
       night: 'Noche',
       vonal: 'Una línea',
       edes: 'Dulce',
+      radio: 'Radio de cocina',
       botanikus: 'Botánico',
       zen: 'Zen',
       diszlexia: 'Fuente para dislexia',

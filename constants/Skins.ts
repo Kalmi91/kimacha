@@ -10,7 +10,7 @@ export type SkinId =
   | 'brutal' | 'deco' | 'loteria' | 'senior' | 'konnyu' | 'retro95' | 'y2k' | 'kawaii'
   | 'gamer' | 'botanikus' | 'zen' | 'diszlexia' | 'szocreal' | 'plakat' | 'csillampony'
   | 'bauhaus' | 'popart' | 'szecesszio' | 'kalocsai' | 'memphis' | 'kodex' | 'graffiti'
-  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'classic';
+  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'classic';
 
 export type SkinGroupId = 'looks' | 'ajanlott' | 'muveszet' | 'kultura' | 'hangulat' | 'olvasas';
 
@@ -87,9 +87,9 @@ export type Skin = {
   soft?: { radius: number };
   // Night: the alternative tab icon set + capsule (app/(tabs)/_layout.tsx).
   tabIcons?: 'alt';
-  // The three looks (E Rooftop night, H One line, D Sweet): their own header, new-word card and tab bar.
+  // The four looks (E Rooftop night, H One line, D Sweet, A Kitchen radio): their own header, new-word card and tab bar.
   // Everything new hangs on this field; a theme without it looks as before.
-  look?: 'night' | 'line' | 'sweet';
+  look?: 'night' | 'line' | 'sweet' | 'radio';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -297,6 +297,26 @@ export const SKINS: Record<SkinId, Skin> = {
     soft: { radius: 16 },
     tabIcons: 'alt',
     look: 'sweet',
+  },
+  // Kitchen radio (look A): sage ground, white cards with a green frame, a green tab bar, yellow for the active tab,
+  // red for "New word". Only the big word has its own font (the mockup's Bitter is not in the app).
+  radio: {
+    id: 'radio',
+    group: 'looks',
+    modes: ['light'],
+    colors: {
+      light: {
+        bg: '#DCE8E1', paper: '#FFFFFF', ink: '#17332C', mu: '#3F5C54', a: '#1F5A4A', onA: '#FFFFFF', b: '#F2C14E', onB: '#17332C', c: '#A83A2C', border: '#1F5A4A',
+        extra: { progressTrack: '#FFFFFF', progressFill: '#1F5A4A', statusBar: '#DCE8E1', tabBar: '#1F5A4A', feedbackPaper: '#EEF4F1', plainBlank: '1' },
+      },
+    },
+    shape: { borderWidth: 2, borderStyle: 'solid', radius: 12, buttonRadius: 12, shadowOffset: 0, borderColor: 'border', barHeight: 12, barRadius: 6 },
+    fonts: { title: null, word: 'AlfaSlabOne', body: null },
+    fontScale: 1,
+    letterSpacing: 0,
+    soft: { radius: 12 },
+    tabIcons: 'alt',
+    look: 'radio',
   },
   botanikus: {
     id: 'botanikus',
@@ -512,7 +532,7 @@ export const SKIN_IDS = Object.keys(SKINS) as SkinId[];
 
 // Order in Settings (groups).
 export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
-  { id: 'looks', skins: ['night', 'vonal', 'edes'] },
+  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio'] },
   { id: 'ajanlott', skins: ['brutal', 'deco', 'szocreal', 'csillampony', 'ukiyoe'] },
   { id: 'muveszet', skins: ['plakat', 'bauhaus', 'popart', 'szecesszio', 'memphis', 'kodex', 'graffiti'] },
   { id: 'kultura', skins: ['loteria', 'kalocsai'] },
@@ -521,7 +541,7 @@ export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
 ];
 
 // The first-start picker: the three looks (the older themes are in Settings).
-export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes'];
+export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio'];
 
 // The fallback of a user who never chose a theme (and existed before the looks).
 export const DEFAULT_SKIN: SkinId = 'brutal';
