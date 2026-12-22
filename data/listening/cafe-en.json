@@ -1,0 +1,30 @@
+{
+  "id": "en-cafe",
+  "lang": "en",
+  "level": "A1",
+  "durationSec": 99,
+  "pairs": [],
+  "questions": [
+    { "id": "c1", "q": "What does Michael order?", "options": ["A large coffee with milk", "A small coffee with milk", "A large tea"], "answer": 0 },
+    { "id": "c2", "q": "Why does he want a hot coffee?", "options": ["He is tired", "It is cold outside", "Iced coffee is expensive"], "answer": 1 },
+    { "id": "c3", "q": "Who makes the apple cake?", "options": ["Jennifer", "Nicole", "Jennifer's mother"], "answer": 2 },
+    { "id": "c4", "q": "How much are the coffee and the cake together?", "options": ["Four dollars", "Five dollars", "Nine dollars"], "answer": 2 },
+    { "id": "c5", "q": "How does Michael pay?", "options": ["By card", "In cash", "He doesn't pay"], "answer": 0 },
+    { "id": "c6", "q": "What name does Jennifer call?", "options": ["Michael", "Nicole", "Jennifer"], "answer": 1 },
+    { "id": "c7", "q": "Whose coffee is it really?", "options": ["Michael's", "Nicole's", "Jennifer's"], "answer": 0 },
+    { "id": "c8", "q": "Why does Jennifer make a mistake?", "options": ["The café is very big", "It is her first week there", "She doesn't like Michael"], "answer": 1 },
+    {
+      "id": "c9",
+      "q": "“Are you Nicole?” “Today, yes.” What does Michael mean?",
+      "options": ["His real name is Nicole", "He is angry with Jennifer", "He is not Nicole, but the coffee is his"],
+      "answer": 2,
+      "note": {
+        "en": "Michael is making a small joke. His name is not Nicole, but there is a wrong name on his coffee, so for today he is happy to be Nicole. At the end Jennifer plays along: “See you tomorrow, Nicole!”",
+        "es": "Michael hace una broma. No se llama Nicole, pero su café tiene el nombre equivocado, así que por hoy acepta ser Nicole. Al final Jennifer le sigue el juego: “See you tomorrow, Nicole!”",
+        "de": "Michael macht einen kleinen Scherz. Er heißt nicht Nicole, aber auf seinem Kaffee steht der falsche Name, also ist er für heute gern Nicole. Am Ende spielt Jennifer mit: „See you tomorrow, Nicole!“",
+        "hu": "Michael viccel. Nem Nicole a neve, de a kávéján rossz név áll, ezért mára szívesen lesz Nicole. A végén Jennifer is folytatja a viccet: „See you tomorrow, Nicole!”"
+      }
+    },
+    { "id": "c10", "q": "How many pieces of cake does Michael get in the end?", "options": ["One", "Two", "Four"], "answer": 1 }
+  ]
+}

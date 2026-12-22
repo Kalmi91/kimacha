@@ -1,0 +1,30 @@
+{
+  "id": "en-speech",
+  "lang": "en",
+  "level": "C1",
+  "durationSec": 146,
+  "pairs": [],
+  "questions": [
+    { "id": "p1", "q": "When did Daniel realize how many people would be listening?", "options": ["Before he agreed to speak", "Only after he had agreed", "When he saw the microphone"], "answer": 1 },
+    {
+      "id": "p2",
+      "q": "“So you're the one who got talked into it.” What does Susan mean?",
+      "options": ["Daniel was persuaded, perhaps without really wanting it", "Daniel offered to do it himself", "Daniel has been talking for too long"],
+      "answer": 0,
+      "note": {
+        "en": "To talk somebody into something means to persuade them to do it, usually something they were not keen on. “Got talked into it” suggests that Daniel could not say no in the end.",
+        "es": "“To talk somebody into something” es convencer a alguien de hacer algo, normalmente algo que no tenía muchas ganas de hacer. “Got talked into it” sugiere que al final Daniel no pudo decir que no.",
+        "de": "„To talk somebody into something“ heißt, jemanden zu etwas zu überreden, meist zu etwas, worauf er keine große Lust hatte. „Got talked into it“ deutet an, dass Daniel am Ende nicht Nein sagen konnte.",
+        "hu": "A „to talk somebody into something” azt jelenti: rábeszélni valakit valamire, többnyire olyasmire, amihez nem volt nagy kedve. A „got talked into it” arra utal, hogy Daniel végül nem tudott nemet mondani."
+      }
+    },
+    { "id": "p3", "q": "What is wrong with Daniel's opening, according to Susan?", "options": ["It is far too short", "It doesn't sound like the Richard she knows", "It sounds disrespectful"], "answer": 1 },
+    { "id": "p4", "q": "What had Richard done about the wrong figures?", "options": ["He had decided to fire Daniel", "He had asked Susan to deal with it", "He had already called the client"], "answer": 2 },
+    { "id": "p5", "q": "Why does Susan want Daniel to tell the story about his mistake?", "options": ["People will listen precisely because it makes him look a bit foolish", "Richard has asked him to tell it", "It is the only story she has heard about Richard"], "answer": 0 },
+    { "id": "p6", "q": "What does Susan say about the merger?", "options": ["Richard was proud of it", "Nobody enjoyed it, so there's no point in mentioning it", "It deserves a page of its own"], "answer": 1 },
+    { "id": "p7", "q": "What is odd about Richard's plant?", "options": ["He has been watering it for years, and it is plastic", "Nobody knows who bought it", "It has grown too big for his office"], "answer": 0 },
+    { "id": "p8", "q": "“It's the only thing in this building that has never asked him for anything.” What does this suggest?", "options": ["Richard doesn't like plants", "Richard forgets what people ask for", "Everybody else is always asking Richard for something"], "answer": 2 },
+    { "id": "p9", "q": "What will Susan do if Daniel freezes?", "options": ["Just nod", "Finish the speech for him", "Start clapping"], "answer": 2 },
+    { "id": "p10", "q": "“It was an act of kindness.” What had Susan done at the holiday party?", "options": ["She had given a nineteen-minute speech", "She had started clapping to end a very long speech", "She had thanked everybody for coming"], "answer": 1 }
+  ]
+}
