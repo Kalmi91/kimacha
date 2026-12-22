@@ -34,8 +34,10 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  // Kitchen radio's second colour is a yellow that does not show as a frame on white.
-  const focusColor = useSkin().skin.look === 'radio' ? g.a : g.b;
+  // Kitchen radio's second colour (yellow) and Sweet's (pale pink) do not show as a frame on white: the filled colour.
+  // One line's is the red line, which reads as "wrong": the ink.
+  const look = useSkin().skin.look;
+  const focusColor = look === 'radio' || look === 'sweet' ? g.a : look === 'line' ? g.ink : g.b;
   const inputRef = useRef<TextInput>(null);
   useImperativeHandle(outerRef, () => inputRef.current as TextInput); // the caller's ref (object or callback) points at the field
   const [focused, setFocused] = useState(false);

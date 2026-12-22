@@ -54,7 +54,7 @@ export default function LineWordCard({ sides, target, colors, g }: Props) {
       {!sides.image && <LineArt g={g} />}
       <View testID="learn-card" style={styles.text} accessibilityLabel={s.pcic.newBadge}>
         <View style={styles.wordRow}>
-          <Text variant="word" testID="intro-word" style={[styles.word, { color: g.ink, fontSize: size, lineHeight: Math.round(size * 1.2) }]}>{sides.word}</Text>
+          <Text variant="word" testID="intro-word" accessibilityLabel={`${s.pcic.newWord}: ${sides.word}`} style={[styles.word, { color: g.ink, fontSize: size, lineHeight: Math.round(size * 1.2) }]}>{sides.word}</Text>
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={44} round tones={{ bg: 'transparent', icon: g.ink }} />
         </View>
         <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>

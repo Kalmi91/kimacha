@@ -1,4 +1,4 @@
-import { StyleSheet, View, Pressable, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, Pressable, useWindowDimensions, type LayoutChangeEvent, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
@@ -136,11 +136,17 @@ function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 
   );
 }
 
+// A laptop window lower than this: the bar under the card sticks to the bottom while a long answer scrolls.
+const LOW_WINDOW = 800;
+
 export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill, pair, inline }: Props) {
+  const low = useWindowDimensions().height < LOW_WINDOW;
+  // 'sticky' is react-native-web's (inline is only used there); RN's types do not have it.
+  const sticky = low ? ({ position: 'sticky', bottom, zIndex: 1, backgroundColor: colors.background } as unknown as ViewStyle) : null;
   return (
     <View
       testID="learn-dock"
-      style={[styles.dockedAction, inline ? styles.inline : { bottom, backgroundColor: colors.background }]}
+      style={[styles.dockedAction, inline ? [styles.inline, sticky] : { bottom, backgroundColor: colors.background }]}
       onLayout={onHeight ? (e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height) : undefined}
     >
       {pair && secondary ? (

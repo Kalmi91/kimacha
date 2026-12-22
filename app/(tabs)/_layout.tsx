@@ -185,6 +185,8 @@ export default function TabLayout() {
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
         tabBarBackground: wide ? () => <Text variant="title" style={[styles.appName, { color: skin.look === 'radio' ? g.onA : g.ink }]}>Kimacha</Text> : undefined,
+        // The three looks on a phone: the header's feedback button keeps the margin of the Learn tab.
+        ...(skin.look && !wide ? { headerRightContainerStyle: { paddingRight: 20 } } : null),
         ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
         tabBarActiveTintColor: colors.tint,
         tabBarInactiveTintColor: colors.tabIconDefault,
