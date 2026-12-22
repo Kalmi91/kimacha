@@ -154,3 +154,43 @@ it('redacts dynamic values, bounds text and does not serialize arbitrary error o
   expect(entry.stack).not.toContain('frame8');
   expect(entry.stack).toContain('at Screen');
 });
+
+it('does not offer the rows logged before the crash_sent table existed', () => {
+  raw.exec(`CREATE TABLE app_log (seq INTEGER PRIMARY KEY AUTOINCREMENT, timestamp INTEGER NOT NULL, version TEXT NOT NULL,
+    event TEXT NOT NULL, message TEXT NOT NULL, stack TEXT NOT NULL)`);
+  raw.exec("INSERT INTO app_log (timestamp, version, event, message, stack) VALUES (1, 'v1', 'js-error', 'Old one', ''), (2, 'v1', 'js-fatal', 'Old two', '')");
+  expect(appLog.unsent()).toEqual([]);
+  appLog.append(errorEntry('js-error', 'New'));
+  expect(appLog.unsent()).toEqual([{ id: 3, entry: expect.objectContaining({ event: 'js-error', message: 'New', version: 'v4.1.41 (41)' }) }]);
+});
+
+it('returns the unsent rows oldest first, 50 at a time, and remembers what was marked across a reload', () => {
+  for (let i = 0; i < 60; i++) appLog.append(errorEntry('js-error', `Failure ${i}`));
+  const first = appLog.unsent();
+  expect(first).toHaveLength(50);
+  expect(first.map(({ entry }) => entry.message)).toEqual(Array.from({ length: 50 }, (_, i) => `Failure ${i}`));
+  expect(Object.keys(first[0].entry).sort()).toEqual(['event', 'message', 'stack', 'timestamp', 'version']);
+  appLog.markSent(first[49].id);
+  reloadStore();
+  expect(appLog.unsent().map(({ entry }) => entry.message)).toEqual(Array.from({ length: 10 }, (_, i) => `Failure ${50 + i}`));
+});
+
+it('strips content and storage addresses and the typographic quotes', () => {
+  const text = diagnosticText('a content://media/external/7 b /sdcard/Download/own.txt c /mnt/media/x.db d „titok” e „geheim“ f “secret” g «privé» h');
+  expect(text).toBe('a [url] b [path] c [path] d [value] e [value] f [value] g [value] h');
+});
+
+it.each([
+  "Can't read property of undefined",
+  'Nem olvasható a fájl” a lemezről',
+  'Unexpected “ in the input',
+])('keeps a message with a single apostrophe or quote mark: %s', message => {
+  expect(diagnosticText(message)).toBe(message);
+});
+
+it.each([
+  ["Can't open „Haus“ in the list", "Can't open [value] in the list"],
+  ['A „ház” nem található a listában', 'A [value] nem található a listában'],
+])('keeps the text outside the quotes of %s', (message, expected) => {
+  expect(diagnosticText(message)).toBe(expected);
+});

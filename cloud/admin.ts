@@ -167,6 +167,14 @@ textarea {
 </thead>
 <tbody id="funnelRows"></tbody>
 </table>
+<h2>Hibák</h2>
+<p id="crashStatus"></p>
+<table>
+<thead>
+<tr><th>Verzió</th><th>Hol</th><th>Fajta</th><th>Üzenet</th><th>Hely</th><th class="num">Db</th><th>Első nap</th><th>Utolsó nap</th><th>Jelezve</th></tr>
+</thead>
+<tbody id="crashRows"></tbody>
+</table>
 </div>
 </main>
 <script>
@@ -243,6 +251,39 @@ textarea {
       cell(tr, day(f.lastDay));
       el.appendChild(tr);
     });
+  }
+  function loadCrashes(key) {
+    var status = document.getElementById('crashStatus');
+    var el = document.getElementById('crashRows');
+    el.textContent = '';
+    status.textContent = '';
+    fetch('/api/admin/crashes', { headers: { Authorization: 'Bearer ' + key } })
+      .then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then(function (data) {
+        status.textContent = data.items.length + ' féle hiba' + (data.notify ? '' : '. Az automatikus jelzés nincs beállítva (CRASH_NOTIFY_URL).');
+        status.className = data.notify ? '' : 'error';
+        data.items.forEach(function (c) {
+          var tr = document.createElement('tr');
+          cell(tr, c.version);
+          cell(tr, c.platform);
+          cell(tr, c.event);
+          cell(tr, c.message);
+          cell(tr, c.stack.split(String.fromCharCode(10))[0]);
+          tr.lastChild.title = c.stack;
+          cell(tr, String(c.count), 'num');
+          cell(tr, day(c.firstDay));
+          cell(tr, day(c.lastDay));
+          cell(tr, day(c.notifiedDay));
+          el.appendChild(tr);
+        });
+      })
+      .catch(function (e) {
+        status.textContent = 'Hiba: a hibalista nem jött meg. (' + e.message + ')';
+        status.className = 'error';
+      });
   }
   var newsEl = document.getElementById('news');
   var newsForm = document.getElementById('newsForm');
@@ -467,6 +508,7 @@ textarea {
         if (data) {
           show(data.users);
           showFunnel(data.funnel);
+          loadCrashes(key);
           adminKey = key;
           newsEl.hidden = false;
           loadNews();
