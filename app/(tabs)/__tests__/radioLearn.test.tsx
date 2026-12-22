@@ -175,4 +175,10 @@ describe('Learn tab in Kitchen radio', () => {
     mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1.6 };
     expect(flat((await open('radio')).getByTestId('learn-dock-pair')).flexDirection).toBe('column');
   });
+
+  it('the focused answer box has a green frame: yellow on white would not show', async () => {
+    const view = await open('radio', false);
+    fireEvent(view.UNSAFE_getByType(TextInput), 'focus');
+    expect(flat(view.UNSAFE_getByType(TextInput))).toMatchObject({ borderColor: '#1F5A4A', borderWidth: 2 });
+  });
 });

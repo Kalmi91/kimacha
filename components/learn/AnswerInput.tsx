@@ -4,6 +4,7 @@ import { TextInput, type StyleProp, type TextInputProps, type TextStyle } from '
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { themedInputStyle } from '@/components/grammar/Themed';
 import { answerInputProps } from '@/lib/inputProps';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -33,6 +34,8 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // Kitchen radio's second colour is a yellow that does not show as a frame on white.
+  const focusColor = useSkin().skin.look === 'radio' ? g.a : g.b;
   const inputRef = useRef<TextInput>(null);
   useImperativeHandle(outerRef, () => inputRef.current as TextInput); // the caller's ref (object or callback) points at the field
   const [focused, setFocused] = useState(false);
@@ -42,7 +45,7 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
     <TextInput
       key={cardKey}
       ref={inputRef}
-      style={bare ? style : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: g.b, borderWidth: 2, ...noWebOutline() }, style]}
+      style={bare ? style : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: focusColor, borderWidth: 2, ...noWebOutline() }, style]}
       value={value} onChangeText={onChangeText} onSelectionChange={accent.onSelectionChange}
       onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
       placeholder={bare ? placeholder : placeholder ?? t().card.typeIn(target)}
