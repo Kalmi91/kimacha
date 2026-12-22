@@ -8,7 +8,9 @@ jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));
 jest.mock('expo-splash-screen', () => ({ preventAutoHideAsync: jest.fn(), hideAsync: jest.fn() }));
 jest.mock('expo-router', () => {
   const Stack = () => null;
-  Stack.Screen = () => null;
+  Stack.Screen = function Screen() {
+    return null;
+  };
   return {
     Stack,
     ThemeProvider: ({ children }: { children: React.ReactNode }) => children,
