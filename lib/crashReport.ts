@@ -18,6 +18,7 @@ const CRASH_EXIT = /^reason=[4-7] /;
 
 const sent = new Set<string>();
 const count = { down: 0, other: 0 };
+const fatals = new Set<number>(); // times of the js-fatal entries seen since the start
 let retryAt = 0;
 let running = false;
 let again = false;
@@ -41,12 +42,12 @@ async function post({ event, version, message, stack }: AppLogEntry): Promise<vo
 
 async function sendUnsent(): Promise<void> {
   const unsent = appLog.unsent();
-  const fatals = unsent.filter(({ entry }) => entry.event === 'js-fatal').map(({ entry }) => entry.timestamp);
+  for (const { entry } of unsent) if (entry.event === 'js-fatal') fatals.add(entry.timestamp);
   for (const { id, entry } of unsent) {
     const key = [entry.event, entry.message, entry.stack].join('|');
     const kind = entry.event === 'js-error' || entry.event === 'unhandled-rejection' ? 'other' : 'down';
     // Android also reports the end of a process that a fatal JS error closed: one crash, one report.
-    const echo = entry.event === 'process-exit' && entry.message.startsWith('reason=4 ') && fatals.some(t => Math.abs(entry.timestamp - t) < 10_000);
+    const echo = entry.event === 'process-exit' && entry.message.startsWith('reason=4 ') && [...fatals].some(t => Math.abs(entry.timestamp - t) < 10_000);
     if (worthSending(entry) && !echo && !sent.has(key) && count[kind] < MAX_PER_START) {
       await post(entry);
       sent.add(key);
