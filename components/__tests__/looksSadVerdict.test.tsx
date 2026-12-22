@@ -113,6 +113,13 @@ it.each([['a high screen', 844, 1, 60], ['a low screen', 640, 1, 44], ['a large 
   view.unmount();
 });
 
+it.each([[844, undefined], [740, 'row']] as const)('screen %s high: the figure beside the words only where it is low', async (height, direction) => {
+  mockWindow.height = height;
+  const { view, flat } = await draw('night', <ResultBadge correct={false} testID="badge" />);
+  await waitFor(() => expect(flat('badge').flexDirection).toBe(direction));
+  view.unmount();
+});
+
 it.each(['brutal', 'mix'] as const)('%s: a wrong answer is the same as before', async (skin) => {
   if (skin === 'mix') await getDb().setSkinMix({ colors: 'night', font: 'night', shape: 'night', decor: 'none' });
   const { view, flat } = await draw(skin, both);

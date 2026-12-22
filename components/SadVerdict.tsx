@@ -16,12 +16,14 @@ export function useSadLook() {
   return look ? { look, tone: g.extra.wrong ?? g.extra.danger ?? Colors[theme].danger } : null;
 }
 
+const LOW_SCREEN = 750;
+
 export function SadFigure() {
   const sad = useSadLook();
   const { height, fontScale } = useWindowDimensions();
   if (!sad) return null;
   const art = SAD_ART[sad.look];
-  const tall = height < 750 || fontScale > 1.15 ? 44 : 60;
+  const tall = height < LOW_SCREEN || fontScale > 1.15 ? 44 : 60;
   // Decorative: the words beside it say what happened.
   return <Image testID="sad-figure" source={art.source} style={{ width: tall * art.ratio, height: tall }} resizeMode="contain" accessible={false} />;
 }
@@ -29,9 +31,11 @@ export function SadFigure() {
 export default function SadVerdict({ text, testID, align = 'center' }: { text: string; testID?: string; align?: 'flex-start' | 'center' }) {
   const g = useGrammarColors();
   const sad = useSadLook();
+  const { height } = useWindowDimensions();
   if (!sad) return null;
+  // On a low screen the figure stands beside the words: the right word and the buttons stay in view under the box.
   return (
-    <View testID={testID} accessibilityRole="text" style={[styles.box, { alignSelf: align, borderRadius: g.soft?.radius, backgroundColor: g.paper }]}>
+    <View testID={testID} accessibilityRole="text" style={[styles.box, { alignSelf: align, borderRadius: g.soft?.radius, backgroundColor: g.paper }, height < LOW_SCREEN && styles.beside]}>
       <SadFigure />
       <Text style={[styles.text, { color: sad.tone }]}>{text}</Text>
     </View>
@@ -41,5 +45,7 @@ export default function SadVerdict({ text, testID, align = 'center' }: { text: s
 const styles = StyleSheet.create({
   // no visible frame; dashed like every wrong label
   box: { alignItems: 'center', gap: 4, paddingVertical: 4, paddingHorizontal: 12, borderWidth: 0, borderStyle: 'dashed' },
+  // pulled into the box's padding: the lower box lets the card scroll stop above it on a short phone
+  beside: { flexDirection: 'row', gap: 10, paddingVertical: 0, marginTop: -8, marginBottom: -6 },
   text: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
 });
