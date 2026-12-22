@@ -1,5 +1,6 @@
 // Look E, first slice: the night skin's new-word card shows the word's picture (or the default rooftop scene) above the card;
-// a question before the answer never shows it, no other skin shows it, and a short screen takes the picture away first.
+// a question before the answer never shows it, the revealed answer shows the word's own picture, no other skin shows it,
+// and a short screen takes the picture away first.
 jest.mock('@/lib/database', () => jest.requireActual('@/lib/database.web'));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('expo-router', () => require('@/test-utils/mocks').focusEffectRouterMock());
@@ -13,13 +14,14 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esM
 const CAT = { id: 'h6561', es: 'gato', en: 'cat', exampleEs: 'El gato duerme.', exampleEn: 'The cat sleeps.', kind: 'word' as const, section: 'Test', order: 0 };
 const mockPhoto = { source: 4242, width: 400, height: 300, author: 'A', license: 'CC0', sourceUrl: 'https://example.org', cropped: false };
 let mockFirst: object | null = null;
+let mockLevel = 'A1';
 const NO_ART = { id: 'zz-no-art', es: 'vida', en: 'life', exampleEs: 'La vida es bonita.', exampleEn: 'Life is beautiful.', kind: 'word' as const, section: 'Test', order: 1 };
 jest.mock('@/data/pcic', () => ({
-  PCIC_LEVELS: ['A1'],
-  PCIC_VIEW_LEVELS: ['A1'],
+  PCIC_LEVELS: ['A1', 'A2'],
+  PCIC_VIEW_LEVELS: ['A1', 'A2'],
   pcicItemsForLevel: () => [mockFirst ?? CAT, NO_ART],
   findPcicItem: (id: string) => [mockFirst ?? CAT, NO_ART].find((i) => (i as { id: string }).id === id),
-  levelOfItem: () => 'A1',
+  levelOfItem: () => mockLevel,
   setPcicTarget: () => {},
 }));
 
@@ -50,7 +52,7 @@ async function open(skin: SkinId, intro: boolean) {
   await db.resetPcicCards();
   await db.resetGameProgress(RESUME_GAME_ID);
   await db.resetGameProgress(FLOW_GAME_ID);
-  await db.setPcicLevel('A1');
+  await db.setPcicLevel(mockLevel as 'A1' | 'A2');
   await db.setIntroCard(intro);
   await db.setGrammarPalette('brand');
   await db.setSkin(skin);
@@ -93,17 +95,69 @@ describe('Learn tab: the night skin word picture', () => {
     expect(view.getByTestId('intro-not-yet')).toBeTruthy();
   });
 
-  it('night: a question before the answer (the typing card) has no picture, and neither has the revealed answer', async () => {
-    const view = await open('night', false);
+  async function reveal(skin: SkinId) {
+    const view = await open(skin, false);
     expect(view.queryByTestId('intro-word')).toBeNull();
     expect(view.queryByTestId('word-art')).toBeNull();
     fireEvent.changeText(view.UNSAFE_getByType(TextInput), 'xyz');
+    // typing the answer is still before the answer
+    expect(view.queryByTestId('word-art')).toBeNull();
     fireEvent.press(view.getByText('✓ Check'));
     await flush();
     // the answer is really revealed
     expect(view.getByTestId('pcic-result-box')).toBeTruthy();
-    expect(view.getByTestId('pcic-correct-answer')).toHaveTextContent(/gato/);
-    expect(view.queryByTestId('word-art')).toBeNull();
+    expect(view.getByTestId('pcic-correct-answer')).toBeTruthy();
+    return view;
+  }
+
+  it.each(['A1', 'A2'])('night %s: no picture on the question before the answer, the own picture of the word on the revealed answer', async (level) => {
+    mockLevel = level;
+    try {
+      const view = await reveal('night');
+      expect(view.getByTestId('pcic-correct-answer')).toHaveTextContent(/gato/);
+      expect(view.getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.cat.source);
+      expect(view.getByTestId('pcic-correct-speak')).toBeTruthy();
+      expect(view.getByTestId('pcic-example')).toHaveTextContent('El gato duerme.');
+      expect(view.getByTestId('pcic-grade-again')).toBeTruthy();
+      expect(view.getByTestId('pcic-grade-good')).toBeTruthy();
+    } finally {
+      mockLevel = 'A1';
+    }
+  });
+
+  it('night: the revealed answer of a word without its own picture has none, not even the default scene', async () => {
+    mockFirst = { ...NO_ART, order: 0 };
+    try {
+      const view = await reveal('night');
+      expect(view.getByTestId('pcic-correct-answer')).toHaveTextContent(/vida/);
+      expect(view.queryByTestId('word-art')).toBeNull();
+    } finally {
+      mockFirst = null;
+    }
+  });
+
+  it('night: the revealed answer of a card with a photo has no word picture', async () => {
+    mockFirst = { ...CAT, image: mockPhoto };
+    try {
+      expect((await reveal('night')).queryByTestId('word-art')).toBeNull();
+    } finally {
+      mockFirst = null;
+    }
+  });
+
+  it.each<SkinId>(['brutal', 'classic', 'gamer'])('%s: the revealed answer has no picture', async (skin) => {
+    expect((await reveal(skin)).queryByTestId('word-art')).toBeNull();
+  });
+
+  it('night on a short screen: the revealed answer has no picture, the answer and the grade buttons stay', async () => {
+    mockWindow = { width: 360, height: 520, scale: 2, fontScale: 1 };
+    try {
+      const view = await reveal('night');
+      expect(view.queryByTestId('word-art')).toBeNull();
+      expect(view.getByTestId('pcic-grade-good')).toBeTruthy();
+    } finally {
+      mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
+    }
   });
 
   it.each<SkinId>(['brutal', 'classic', 'gamer'])('%s: the new-word card has no picture box', async (skin) => {
