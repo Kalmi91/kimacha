@@ -95,7 +95,8 @@ export default function SpeedBar({ value, onChange, onCommit }: Props) {
           onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
           onPress={(e) => {
             // Enter or Space on the focused bar is a press without a place: nothing to jump to.
-            const x = e.nativeEvent.locationX;
+            // react-native-web hands over the DOM click, which has offsetX instead of locationX.
+            const x = e.nativeEvent.locationX ?? (e.nativeEvent as unknown as { offsetX?: number }).offsetX;
             if (!Number.isFinite(x) || width <= 0) return;
             change(stepAt(x));
             onCommit(latest.current);

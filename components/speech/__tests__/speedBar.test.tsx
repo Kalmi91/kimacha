@@ -120,6 +120,16 @@ it('a tap jumps there', async () => {
   view.unmount();
 });
 
+it('a mouse click on the web jumps there too', async () => {
+  const view = await open('vonal');
+  layout(view);
+  // react-native-web hands onPress the DOM click: offsetX, no locationX
+  fireEvent.press(bar(view), { nativeEvent: { offsetX: at(1) } });
+  await flush();
+  expect(shown(view)).toBe('0.8x');
+  view.unmount();
+});
+
 it('screen reader steps and the arrow keys move it, and it says its value', async () => {
   const view = await open('radio');
   expect(bar(view).props.accessibilityRole).toBe('adjustable');
