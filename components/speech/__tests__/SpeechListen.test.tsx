@@ -389,3 +389,19 @@ describe('Speak tab: Hungarian market story', () => {
     view.unmount();
   });
 });
+
+describe('Speak tab: a direction with listening cards but no stories', () => {
+  // Emulator 2026-12-22: these cards sat in the centered empty state, which shrinks a card to a narrow blank column.
+  it.each([['en', 'hu', PIAC_HU.id], ['es', 'en', GREETINGS_EN.id]] as const)('%s to %s: the card has the full width, the "coming" line is under it', async (source, target, id) => {
+    await getDb().setOnboarding(source, target);
+    const view = await mount();
+    const card = view.getByTestId(`speech-listen-card-${id}`);
+    for (let node = card.parent; node; node = node.parent) {
+      if (node.props.testID === 'speech-screen') break;
+      expect(StyleSheet.flatten(node.props.style)?.alignItems).not.toBe('center');
+    }
+    const tree = JSON.stringify(view.toJSON());
+    expect(tree.indexOf('speech-empty-language')).toBeGreaterThan(tree.indexOf(`speech-listen-card-${id}`));
+    view.unmount();
+  });
+});
