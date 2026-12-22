@@ -14,6 +14,7 @@ import DockedAction from '@/components/learn/DockedAction';
 import NightWordCard from '@/components/learn/NightWordCard';
 import LineWordCard from '@/components/learn/LineWordCard';
 import SweetWordCard from '@/components/learn/SweetWordCard';
+import RadioWordCard from '@/components/learn/RadioWordCard';
 import { useSkin } from '@/lib/useSkin';
 import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -75,6 +76,8 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
           <LineWordCard sides={sides} target={target} colors={colors} g={g} />
         ) : look === 'sweet' ? (
           <SweetWordCard sides={sides} target={target} colors={colors} g={g} />
+        ) : look === 'radio' ? (
+          <RadioWordCard sides={sides} target={target} colors={colors} g={g} />
         ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (

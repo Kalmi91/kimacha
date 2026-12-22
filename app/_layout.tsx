@@ -159,7 +159,7 @@ function RootLayoutNav() {
 
   return (
     // Sweet: the tab bar's rounded corners must show the pink page, not the navigator's grey.
-    <NavThemeProvider value={skin.look === 'sweet' ? { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: g.bg } } : isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
+    <NavThemeProvider value={skin.look === 'sweet' || skin.look === 'radio' ? { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: g.bg } } : isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
       <View
         style={{ flex: 1, paddingBottom: gutter }}
         onStartShouldSetResponderCapture={() => {

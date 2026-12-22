@@ -56,8 +56,9 @@ export type DockActionButtonProps = {
 export function DockActionButton({ label, onPress, tone, color, testID, disabled, brutalFill }: DockActionButtonProps) {
   const g = useGrammarColors();
   const checkFill = useSkinDecor().checkFill;
-  // Sweet: the main button is raspberry, not the plum of the ink.
-  const sweet = useSkin().skin.look === 'sweet';
+  // Sweet and Kitchen radio: the main button is the look's colour (raspberry, green), not the ink.
+  const look = useSkin().skin.look;
+  const sweet = look === 'sweet' || look === 'radio';
   const text = label ?? defaultActionLabel(tone);
   return g.brutal ? (
     // Check = ink fill, Next = the fill.
@@ -100,7 +101,7 @@ type Props = {
 };
 
 // The button pair of the three looks: side by side; long labels or a large system font put them under each other, never cut.
-// Night: equal width, outlined + filled accent. Sweet: equal pills, white + raspberry. One line: plain text + a black pill.
+// Night: equal width, outlined + filled accent. Kitchen radio: the same, thicker frame, rounded square. Sweet: equal pills, white + raspberry. One line: plain text + a black pill.
 function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 'label' | 'onPress' | 'secondary'>> & Pick<Props, 'testID'>) {
   const g = useGrammarColors();
   const { width, fontScale } = useWindowDimensions();
@@ -118,8 +119,9 @@ function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 
         styles.pairBtn,
         stacked || line ? null : styles.pairHalf,
         { borderColor: g.a, backgroundColor: filled ? g.a : 'transparent' },
-        look !== 'night' && styles.pill,
+        look !== 'night' && look !== 'radio' && styles.pill,
         look === 'sweet' && { borderColor: filled ? g.a : g.paper, backgroundColor: filled ? g.a : g.paper },
+        look === 'radio' && [styles.radioBtn, !filled && { backgroundColor: g.paper }],
         line && (filled ? styles.linePill : styles.linePlain),
       ]}
     >
@@ -190,6 +192,7 @@ const styles = StyleSheet.create({
   pairBtn: { minHeight: 56, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center' },
   pairHalf: { flex: 1 },
   pill: { borderRadius: 999 },
+  radioBtn: { minHeight: 62, borderWidth: 2, borderRadius: 12 },
   lineRow: { justifyContent: 'space-between', alignItems: 'center' },
   linePill: { paddingHorizontal: 30 },
   linePlain: { borderWidth: 0, paddingHorizontal: 8 },

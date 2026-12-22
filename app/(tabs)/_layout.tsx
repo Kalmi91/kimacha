@@ -83,12 +83,20 @@ export default function TabLayout() {
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
   // The three looks (skin.tabIcons 'alt'): Light-weight alternative icons. The active one: night in a pink-cyan capsule,
-  // One line in red, Sweet white in a filled circle.
+  // One line in red, Sweet white in a filled circle, Kitchen radio ink on a yellow square (its bar is green, the rest white).
   const alt = skin.tabIcons === 'alt' && !!g.soft;
   const tabIcon = (name: SymbolViewProps['name'], color: ColorValue, focused: boolean) => {
     if (alt) {
       const light = { ios: 'light', android: lightWeight } as const;
-      if (!focused) return <SymbolView name={name} tintColor={g.mu} size={28} weight={light} />;
+      const radio = skin.look === 'radio';
+      if (!focused) return <SymbolView name={name} tintColor={radio ? g.onA : g.mu} size={28} weight={light} />;
+      if (radio) {
+        return (
+          <View testID="tab-icon-active" collapsable={false} style={[styles.square, { backgroundColor: g.b }]}>
+            <SymbolView name={name} tintColor={g.ink} size={28} weight={light} />
+          </View>
+        );
+      }
       if (skin.look === 'line') {
         return (
           <View testID="tab-icon-active" collapsable={false}>
@@ -132,7 +140,7 @@ export default function TabLayout() {
       const focused = rest['aria-selected'] === true;
       const name: SymbolViewProps['name'] = alt && altName && typeof baseName === 'object' ? { ...baseName, android: altName, web: altName } as SymbolViewProps['name'] : baseName;
       const icon = (
-        <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, skin.look === 'sweet' && styles.iconSlotSweet]}>
+        <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, (skin.look === 'sweet' || skin.look === 'radio') && styles.iconSlotSweet]}>
           {tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}
           {dotTestID ? <View testID={dotTestID} style={[styles.dot, { backgroundColor: colors.danger }]} /> : null}
         </View>
@@ -145,15 +153,19 @@ export default function TabLayout() {
         );
       }
       // hovered: react-native-web. Keyboard focus is the browser's own ring (none after a mouse click).
+      // Kitchen radio: the whole active item is yellow with ink, on the green bar the others are white.
+      const radio = skin.look === 'radio';
       const sideStyle = (state: { pressed: boolean; hovered?: boolean }) => [
         style,
         styles.sideItem,
-        state.hovered && { backgroundColor: g.extra.feedbackPaper ?? g.bg },
+        state.hovered && { backgroundColor: radio ? RADIO_HOVER : g.extra.feedbackPaper ?? g.bg },
+        radio && focused && { backgroundColor: g.b },
       ];
+      const labelColor = radio ? (focused ? g.ink : g.onA) : focused ? (skin.look === 'line' ? g.b : g.a) : g.mu;
       return (
         <Pressable {...rest} style={sideStyle}>
           {icon}
-          <Text numberOfLines={1} style={[styles.sideLabel, { color: focused ? (skin.look === 'line' ? g.b : g.a) : g.mu, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
+          <Text numberOfLines={1} style={[styles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
         </Pressable>
       );
     };
@@ -172,7 +184,7 @@ export default function TabLayout() {
       screenOptions={{
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
-        tabBarBackground: wide ? () => <Text variant="title" style={[styles.appName, { color: g.ink }]}>Kimacha</Text> : undefined,
+        tabBarBackground: wide ? () => <Text variant="title" style={[styles.appName, { color: skin.look === 'radio' ? g.onA : g.ink }]}>Kimacha</Text> : undefined,
         ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
         tabBarActiveTintColor: colors.tint,
         tabBarInactiveTintColor: colors.tabIconDefault,
@@ -185,6 +197,7 @@ export default function TabLayout() {
           ...(alt ? { backgroundColor: g.extra.tabBar ?? colors.background, borderTopColor: g.border, borderTopWidth: 1, borderTopLeftRadius: 20, borderTopRightRadius: 20 } : null),
           ...(skin.look === 'line' ? { backgroundColor: g.bg, borderTopLeftRadius: 0, borderTopRightRadius: 0 } : null),
           ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70, paddingTop: 8 } : null),
+          ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74, paddingTop: 10 } : null),
           // tabBarHideOnKeyboard listens for Keyboard events, which the web build never gets.
           ...(wide ? { width: SIDE_BAR, minWidth: SIDE_BAR, height: '100%', paddingTop: 72, borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, borderRightWidth: 1, borderRightColor: g.border } : null),
           ...(webKeyboardOpen ? { display: 'none' } : null),
@@ -307,6 +320,9 @@ export default function TabLayout() {
   );
 }
 
+// A lighter green under the pointer on Kitchen radio's green side bar (translucent white over the bar).
+const RADIO_HOVER = 'rgba(255,255,255,0.14)';
+
 const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '100%' },
   headerTitle: { flexShrink: 1, minWidth: 0 },
@@ -320,6 +336,7 @@ const styles = StyleSheet.create({
   capsuleClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 17, overflow: 'hidden' },
   iconSlotSweet: { width: 48, height: 48 },
   circle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  square: { width: 48, height: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   appName: { position: 'absolute', top: 22, left: 24, fontSize: 24, fontWeight: '700' },
   sideItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: 12, minHeight: 52, paddingHorizontal: 14, borderRadius: 16, flexGrow: 0 },
   sideLabel: { fontSize: 16, flexShrink: 1 },

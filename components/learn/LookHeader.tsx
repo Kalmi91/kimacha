@@ -12,6 +12,7 @@ import { t } from '@/lib/i18n';
 // The Learn header of the three looks (the older themes keep the header inside PcicCardView). Same testIDs, actions and
 // accessibility labels as that one.
 //   night, sweet: level button and feedback button; the count pills; the progress bar with the word total at its end.
+//   radio: level and feedback boxes with a green frame; four columns, the number above its label; the progress bar.
 //   line: one row (level as text, the counts as one muted text, feedback); XP, word total and the red line are LineFooter.
 
 export type LookCounts = { total: number; due: number; fresh: number; done: number; xp: number };
@@ -40,8 +41,10 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
   const { skin } = useSkin();
   const s = t();
   const line = skin.look === 'line';
+  const radio = skin.look === 'radio';
+  const onGround = line || radio || skin.look === 'night';
   const radius = typeof skin.shape.buttonRadius === 'number' ? skin.shape.buttonRadius : 14;
-  const box = { backgroundColor: g.paper, borderColor: g.border };
+  const box = { backgroundColor: g.paper, borderColor: g.border, ...(radio ? { borderWidth: 2 } : null) };
   const xp = s.pcic.badgeXp(counts.xp, DAILY_XP_GOAL);
   const pill = (label: string, filled = false, a11y?: string) => (
     <View style={[styles.pill, box, filled && { backgroundColor: g.a, borderColor: g.a }]}>
@@ -49,12 +52,20 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
     </View>
   );
 
+  // The label is the badge's text without its number, so no language needs a string of its own.
+  const column = (id: string, value: string, full: string, a11y = full) => (
+    <View style={styles.column} accessible accessibilityLabel={a11y}>
+      <Text testID={`learn-count-${id}-value`} style={[styles.columnValue, { color: g.ink }]}>{value}</Text>
+      <Text testID={`learn-count-${id}-label`} style={[styles.columnLabel, { color: g.mu }]}>{full.replace(value, '').trim()}</Text>
+    </View>
+  );
+
   return (
     <View testID="learn-look-header" style={styles.wrap}>
       <View style={styles.row}>
-        <Pressable testID="learn-level-chip" accessibilityRole="button" onPress={onLevel} style={[styles.level, line ? styles.levelPlain : [styles.levelBox, box, { borderRadius: radius }]]}>
-          <Text style={[styles.levelText, { color: line || skin.look === 'night' ? g.ink : g.a }]}>{level}</Text>
-          <LineIcon name={{ ios: 'chevron.down', android: 'keyboard_arrow_down', web: 'keyboard_arrow_down' }} color={line || skin.look === 'night' ? g.ink : g.a} size={20} />
+        <Pressable testID="learn-level-chip" accessibilityRole="button" onPress={onLevel} style={[styles.level, line ? styles.levelPlain : [styles.levelBox, box, { borderRadius: radio ? 10 : radius }]]}>
+          <Text style={[styles.levelText, { color: onGround ? g.ink : g.a }]}>{level}</Text>
+          <LineIcon name={{ ios: 'chevron.down', android: 'keyboard_arrow_down', web: 'keyboard_arrow_down' }} color={onGround ? g.ink : g.a} size={20} />
         </Pressable>
         {showTired && (
           <Pressable testID="learn-tired" accessibilityRole="button" accessibilityLabel={s.pcic.tired} accessibilityState={{ selected: tired }} onPress={onTired}
@@ -76,12 +87,21 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
       </View>
       {!line && showCounts && (
         <>
-          <View style={styles.pills}>
-            {pill(s.pcic.badgeDue(counts.due), true)}
-            {pill(s.pcic.badgeNew(counts.fresh))}
-            {pill(s.pcic.badgeDone(counts.done))}
-            {pill(xp, false, s.pcic.badgeXpA11y(counts.xp, DAILY_XP_GOAL))}
-          </View>
+          {radio ? (
+            <View style={styles.columns}>
+              {column('due', String(counts.due), s.pcic.badgeDue(counts.due))}
+              {column('new', String(counts.fresh), s.pcic.badgeNew(counts.fresh))}
+              {column('done', String(counts.done), s.pcic.badgeDone(counts.done))}
+              {column('xp', xp.replace('XP', '').trim(), xp, s.pcic.badgeXpA11y(counts.xp, DAILY_XP_GOAL))}
+            </View>
+          ) : (
+            <View style={styles.pills}>
+              {pill(s.pcic.badgeDue(counts.due), true)}
+              {pill(s.pcic.badgeNew(counts.fresh))}
+              {pill(s.pcic.badgeDone(counts.done))}
+              {pill(xp, false, s.pcic.badgeXpA11y(counts.xp, DAILY_XP_GOAL))}
+            </View>
+          )}
           <View style={styles.barRow}>
             {pct === undefined ? <View style={styles.bar} /> : <Progress pct={pct} g={g} />}
             <Text style={[styles.total, { color: skin.look === 'night' ? g.mu : g.ink }]}>{s.pcic.badgeTotal(counts.total)}</Text>
@@ -123,6 +143,10 @@ const styles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6 },
   pill: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 11, paddingVertical: 5 },
   pillText: { fontSize: 14, fontWeight: '600' },
+  columns: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4, gap: 8 },
+  column: { alignItems: 'center', flexShrink: 1 },
+  columnValue: { fontSize: 22, lineHeight: 26, fontWeight: '700' },
+  columnLabel: { fontSize: 15, lineHeight: 19 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   bar: { flex: 1 },
   total: { fontSize: 15, fontWeight: '600' },

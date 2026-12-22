@@ -46,7 +46,7 @@ export default function StatusBarStrip() {
   return (
     <>
       {/* Light icons: every tint in the list is a dark-enough blue. The two light looks have a light strip. */}
-      <StatusBar style={look === 'line' || look === 'sweet' ? 'dark' : 'light'} />
+      <StatusBar style={look === 'line' || look === 'sweet' || look === 'radio' ? 'dark' : 'light'} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t().a11y.statusBarTint}

@@ -23,7 +23,7 @@ export default function DoneBadge({ testID = 'done-badge' }: { testID?: string }
   const g = useGrammarColors();
   // One line and Sweet: the ink is as dark as the fill, the check mark takes the text color of the fill.
   const { look } = useSkin().skin;
-  const mark = look === 'line' || look === 'sweet' ? g.onA : g.ink;
+  const mark = look === 'line' || look === 'sweet' || look === 'radio' ? g.onA : g.ink;
   const fills = { a: g.a, b: g.b, ink: g.ink, paper: g.paper };
   return (
     <View testID={testID} style={styles.wrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
