@@ -29,6 +29,12 @@ export function useColumnWidth(size: ColumnSize) {
   }, [size, setSize]);
 }
 
+/** For a part of a screen that wants its own column only while it is drawn. */
+export function ColumnWidth({ size }: { size: ColumnSize }) {
+  useColumnWidth(size);
+  return null;
+}
+
 /** The width a screen's content really gets: for what sizes itself by the window. */
 export function useContentWidth(): number {
   const { width } = useWindowDimensions();

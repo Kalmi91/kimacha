@@ -50,11 +50,25 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
   // Wide window: the picture and the card side by side; One line's red line runs across the whole content area.
   const wide = useWideLayout();
   useColumnWidth(wide ? (look === 'line' ? 'full' : 960) : null);
+  const dock = (
+    <DockedAction
+      testID="intro-learned"
+      label={g.soft ? s.pcic.introLearned : `✓ ${s.pcic.introLearned}`}
+      pair={!!g.soft}
+      tone="check"
+      onPress={onLearned}
+      secondary={{ label: s.pcic.introNotYet, testID: 'intro-not-yet', onPress: onNotYet }}
+      bottom={dockLift}
+      colors={colors}
+      onHeight={onDockHeight}
+      inline={wide}
+    />
+  );
   return (
     <>
       <ScrollView
         // One line: the picture runs to the screen's edges, over the page's padding.
-        style={[pcicStyles.cardScroll, { marginBottom: dockH + dockLift }, look === 'line' && styles.bleed]}
+        style={[pcicStyles.cardScroll, { marginBottom: wide ? 0 : dockH + dockLift }, look === 'line' && styles.bleed]}
         contentContainerStyle={pcicStyles.cardScrollContent}
       >
         {look === 'line' ? (
@@ -91,18 +105,9 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
           )}
         </CardShell>
         )}
+        {wide && dock}
       </ScrollView>
-      <DockedAction
-        testID="intro-learned"
-        label={g.soft ? s.pcic.introLearned : `✓ ${s.pcic.introLearned}`}
-        pair={!!g.soft}
-        tone="check"
-        onPress={onLearned}
-        secondary={{ label: s.pcic.introNotYet, testID: 'intro-not-yet', onPress: onNotYet }}
-        bottom={dockLift}
-        colors={colors}
-        onHeight={onDockHeight}
-      />
+      {!wide && dock}
     </>
   );
 }

@@ -79,7 +79,7 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
 const styles = StyleSheet.create({
   wrap: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', alignItems: 'center', flexGrow: 1, justifyContent: 'center', gap: 14 },
   // row-reverse: the cup stands left of the card, the card stays first in the reading and Tab order
-  wideWrap: { maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row-reverse', justifyContent: 'center', gap: 20 },
+  wideWrap: { flexGrow: 0, paddingTop: 16, maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row-reverse', justifyContent: 'center', gap: 20 },
   side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
   cup: { alignItems: 'center' },
   cardBlock: { width: '100%' },

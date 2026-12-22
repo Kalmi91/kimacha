@@ -31,6 +31,7 @@ import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevea
 import MistakesEntry from '@/components/learn/MistakesEntry';
 import LookHeader, { LineFooter } from '@/components/learn/LookHeader';
 import { useSkin } from '@/lib/useSkin';
+import { ColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
 import FatigueOffer from '@/components/learn/FatigueOffer';
 import RetypePractice, { useRetypeRowScroll, type RetypeHandle } from '@/components/learn/RetypePractice';
@@ -117,6 +118,8 @@ export default function PcicCardView({
   // The three looks have their own header (LookHeader); One line also has a footer under the docked buttons.
   const { look } = useSkin().skin;
   const [footerH, setFooterH] = useState(36);
+  // A laptop window: the buttons stand right under the card, and the revealed answer beside its question.
+  const wide = useWideLayout();
   // On a phone browser the keyboard leaves room for little more than the card: the counts, the mistakes entry and the progress
   // bar step aside while typing, so the prompt and the field fit together.
   const webKeyboardOpen = useWebKeyboardOpen();
@@ -188,7 +191,7 @@ export default function PcicCardView({
         tired={!!tired}
         onTired={() => handleTired?.()}
         onUndo={lastGraded ? handleUndo : undefined}
-        feedback={<ScreenFeedback placement="inline" lookShape level={level} languagePair={languagePair} currentCard={feedbackCard} />}
+        feedback={<ScreenFeedback placement="inline" level={level} languagePair={languagePair} currentCard={feedbackCard} />}
         counts={counts}
         showCounts={showCounts}
         pct={onCard ? barPct : undefined}
@@ -424,6 +427,19 @@ export default function PcicCardView({
   const dockInsets = dockScrollInsets(dockH, lift, kbHeight > 0);
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
 
+  const columns = wide && !!grade;
+  const dock = !(retypeOpen && retypeFocused && kbHeight > 0 && !retypeChecking) && !(stepAside && !grade) && <DockedAction
+    label={grade && nextGrade && !retypeChecking ? s.pcic.next(s.pcic[nextGrade]) : undefined}
+    onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
+    tone={grade && !retypeChecking ? 'next' : 'check'}
+    color={grade && !retypeChecking ? colors.successFill : undefined}
+    // One line's second colour is the red line and Sweet's is a pale pink: in both the Next stays the filled button.
+    brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' && look !== 'line' && look !== 'sweet' ? 'b' : 'a') : undefined}
+    bottom={lift} colors={colors}
+    onHeight={setDockH}
+    inline={wide}
+  />;
+
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background }, typingPadding]}
@@ -450,11 +466,13 @@ export default function PcicCardView({
       <ScrollView
         ref={scrollRef}
         onLayout={(e) => { rowScroll.setViewportH(e.nativeEvent.layout.height); setScrollerH(e.nativeEvent.layout.height); }}
-        style={[styles.cardScroll, { marginBottom: dockInsets.marginBottom }]}
-        contentContainerStyle={[styles.cardScrollContent, { paddingBottom: retypeOpen ? Math.max(dockInsets.paddingBottom, windowH * 0.6) : dockInsets.paddingBottom + (kbHeight > 0 ? relayout : 0) }]}
+        style={[styles.cardScroll, { marginBottom: wide ? 0 : dockInsets.marginBottom }]}
+        contentContainerStyle={[styles.cardScrollContent, wide ? styles.wideContent : { paddingBottom: retypeOpen ? Math.max(dockInsets.paddingBottom, windowH * 0.6) : dockInsets.paddingBottom + (kbHeight > 0 ? relayout : 0) }]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={keyboardDismissOnDrag()}
       >
+        {wide && <ColumnWidth size={960} />}
+        <View style={wide && !columns && styles.wideCard}>
         <CardShell
           compact
           colors={colors}
@@ -462,6 +480,8 @@ export default function PcicCardView({
           chipTone={current.state === 'new' ? 'new' : 'neutral'}
           onPress={dismissKeyboardOnTap}
         >
+          <View testID="learn-card-columns" style={[styles.columns, columns && styles.columnsRow]}>
+          <View style={[styles.column, columns && styles.half]}>
           {/* the 🔊 next to the word speaks the English again (added afterwards),
               with the same call as the read-aloud on opening a card. */}
           <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
@@ -516,6 +536,8 @@ export default function PcicCardView({
           <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
 
           {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
+          </View>
+          <View style={[styles.column, columns && styles.half]}>
 
           {grade && (
             <PcicRevealedAnswer
@@ -536,6 +558,8 @@ export default function PcicCardView({
             <RetypePractice ref={retypeRef} key={`pcic-retype-${retypeKey}`} onPendingChange={setRetypePending} onOpen={() => setRetypeOpenKey(retypeKey)} onFocusField={scrollToRetype} onBlurField={() => setRetypeFocused(false)} rowScroll={rowScroll} colors={colors} answerText={answerText} target={target}
               strictAccents={strictAccents} sentence={currentItem.kind === 'sentence'} />
           )}
+          </View>
+          </View>
 
           <View style={styles.bottomRow}>
             <Pressable onPress={handleDontLearn} hitSlop={8}>
@@ -543,21 +567,14 @@ export default function PcicCardView({
             </Pressable>
           </View>
         </CardShell>
+        </View>
+        {wide && dock}
       </ScrollView>
 
       {/* After Check, the SAME docked bar (place+size
           unchanged) switches to "Next", its label states the suggested grade;
           the two buttons in the card remain for override. */}
-      {!(retypeOpen && retypeFocused && kbHeight > 0 && !retypeChecking) && !(stepAside && !grade) && <DockedAction
-        label={grade && nextGrade && !retypeChecking ? s.pcic.next(s.pcic[nextGrade]) : undefined}
-        onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
-        tone={grade && !retypeChecking ? 'next' : 'check'}
-        color={grade && !retypeChecking ? colors.successFill : undefined}
-        // One line's second colour is the red line: a red "Next" would read as a mistake.
-        brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' && look !== 'line' ? 'b' : 'a') : undefined}
-        bottom={lift} colors={colors}
-        onHeight={setDockH}
-      />}
+      {!wide && dock}
       {footer}
     </KeyboardAvoidingView>
   );

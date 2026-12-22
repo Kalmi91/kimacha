@@ -146,6 +146,13 @@ export const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
   },
+  // Wide window (the three looks): the card, and after Check the question left and the answer right.
+  wideContent: { paddingTop: 8, paddingBottom: 16 },
+  wideCard: { width: '100%', maxWidth: 720, alignSelf: 'center' },
+  columns: { alignSelf: 'stretch', alignItems: 'center' },
+  columnsRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 24 },
+  column: { alignSelf: 'stretch', alignItems: 'center' },
+  half: { flex: 1, alignSelf: 'flex-start' },
   cardScrollContent: {
     flexGrow: 1,
     justifyContent: 'flex-start',

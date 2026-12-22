@@ -109,7 +109,7 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
 
 const styles = StyleSheet.create({
   wrap: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', alignItems: 'center', gap: 14 },
-  wideWrap: { maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row', justifyContent: 'center', gap: 20 },
+  wideWrap: { paddingTop: 16, maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row', justifyContent: 'center', gap: 20 },
   side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
   artBox: { alignSelf: 'center', borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
   art: { width: '100%', height: 'auto', aspectRatio: BOX_RATIO },

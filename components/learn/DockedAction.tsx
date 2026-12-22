@@ -95,6 +95,8 @@ type Props = {
   brutalFill?: BrutalFill;
   /** The new-word card of the three looks: the two buttons side by side, the quiet one as the look draws it. */
   pair?: boolean;
+  /** Wide window: in the flow right under the card, not at the bottom of the screen. */
+  inline?: boolean;
 };
 
 // The button pair of the three looks: side by side; long labels or a large system font put them under each other, never cut.
@@ -132,11 +134,11 @@ function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 
   );
 }
 
-export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill, pair }: Props) {
+export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill, pair, inline }: Props) {
   return (
     <View
       testID="learn-dock"
-      style={[styles.dockedAction, { bottom, backgroundColor: colors.background }]}
+      style={[styles.dockedAction, inline ? styles.inline : { bottom, backgroundColor: colors.background }]}
       onLayout={onHeight ? (e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height) : undefined}
     >
       {pair && secondary ? (
@@ -165,6 +167,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 10,
   },
+  inline: { position: 'relative', marginTop: 20, width: '100%', maxWidth: PAIR_MAX_WIDTH + 40, alignSelf: 'center' },
   inlineCheckBtn: {
     alignSelf: 'stretch',
     width: '100%',

@@ -48,8 +48,9 @@ export default function LineWordCard({ sides, target, colors, g }: Props) {
   // the text column (padding 28) minus the word's own speaker
   const size = fitLookWord(sides.word, 78, Math.min(width, NIGHT_MAX_WIDTH) - 56 - 52, 0.52, fontScale);
   const say = wordSpeakers(sides, target);
+  const wide = useWideLayout();
   return (
-    <View testID="line-word" style={styles.wrap}>
+    <View testID="line-word" style={[styles.wrap, wide && styles.wideWrap]}>
       {!sides.image && <LineArt g={g} />}
       <View testID="learn-card" style={styles.text} accessibilityLabel={s.pcic.newBadge}>
         <View style={styles.wordRow}>
@@ -75,6 +76,7 @@ export default function LineWordCard({ sides, target, colors, g }: Props) {
 
 const styles = StyleSheet.create({
   wrap: { width: '100%', flexGrow: 1, justifyContent: 'center' },
+  wideWrap: { flexGrow: 0, paddingTop: 16 },
   artRow: { flexDirection: 'row', alignSelf: 'stretch' },
   text: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 28, paddingTop: 18 },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
