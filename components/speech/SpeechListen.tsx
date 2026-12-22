@@ -401,12 +401,21 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             }}
             onTouchCancel={() => setDragFraction(null)}
           >
-            <View pointerEvents="none" style={[styles.barTrack, { backgroundColor: colors.border }]}>
+            <View
+              testID="speech-listen-time-track"
+              pointerEvents="none"
+              style={[
+                styles.barTrack,
+                { backgroundColor: (look && g.extra.progressTrack) || colors.border },
+                look && g.extra.barEdge ? { borderWidth: 1, borderColor: g.extra.barEdge } : null,
+              ]}
+            >
               <View
+                testID="speech-listen-time-fill"
                 style={[
                   styles.barFill,
                   {
-                    backgroundColor: colors.tint,
+                    backgroundColor: (look && g.extra.progressFill) || colors.tint,
                     width: `${shownFraction * 100}%`,
                   },
                 ]}

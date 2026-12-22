@@ -26,7 +26,7 @@ import { act, fireEvent, render, within } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import SpeechTab from '@/components/speech/SpeechTab';
-import type { SkinId } from '@/constants/Skins';
+import { SKINS, type SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { GREETINGS, LISTENING_RATE_KEY } from '@/lib/speech/listening';
@@ -167,5 +167,24 @@ it('an old look keeps the nine buttons and the XP chip on its own line', async (
   expect(view.queryByTestId('speech-listen-speed')).toBeNull();
   expect(view.getAllByTestId(/^speech-listen-rate-/)).toHaveLength(9);
   expect(within(view.getByTestId('speech-listen-top')).queryByText(/XP/)).toBeNull();
+  view.unmount();
+});
+
+const style = (view: View, id: string) => StyleSheet.flatten(view.getByTestId(id).props.style);
+
+it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: the empty time bar of the story is the pale track, the played part the progress colour', async (skin) => {
+  const view = await open(skin);
+  const colors = SKINS[skin].colors[SKINS[skin].modes[0]]!;
+  expect(style(view, 'speech-listen-time-track').backgroundColor).toBe(colors.extra!.progressTrack);
+  expect(style(view, 'speech-listen-time-track').borderColor).toBe(colors.extra!.barEdge);
+  expect(style(view, 'speech-listen-time-fill').backgroundColor).toBe(colors.extra!.progressFill);
+  view.unmount();
+});
+
+it('an old look keeps the frame colour on the time bar', async () => {
+  const view = await open('brutal');
+  const track = style(view, 'speech-listen-time-track');
+  expect(track.borderWidth).toBeUndefined();
+  expect(track.backgroundColor).not.toBe(style(view, 'speech-listen-time-fill').backgroundColor);
   view.unmount();
 });
