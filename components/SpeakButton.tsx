@@ -4,6 +4,7 @@ import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, type StyleP
 
 import { BrutalBox, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
 import { speechBusy, speechStatus, useSpeechStatus } from '@/lib/speechStatus';
 
@@ -85,6 +86,8 @@ export default function SpeakButton({
 }: Props) {
   const iconProp = iconOwn ?? (playing === undefined ? undefined : playing ? '🔉' : slow ? '🐢' : '🔊');
   const g = useGrammarColors();
+  // The three looks draw every speaker as a line icon, everywhere.
+  const { look } = useSkin().skin;
   const status = useSpeechStatus();
   const [pressedRun, setPressedRun] = useState<number | null>(null);
   const active = pressedRun === status.id && speechBusy(status.phase);
@@ -121,9 +124,9 @@ export default function SpeakButton({
         boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null, round && size ? { borderRadius: size / 2 } : null, tones ? { backgroundColor: tones.bg, borderWidth: 0 } : null]}
       >
         {flashLayer}
-        {round && size ? (
+        {(round && size) || (look && LINE_ICON[icon]) ? (
           // The night tab bar's icon set (app/(tabs)/_layout.tsx), in the text color of the fill.
-          <LineIcon name={LINE_ICON[icon] ?? LINE_ICON['🔊']} color={tones ? tones.icon : fill === 'b' ? g.onB : g.ink} size={Math.round(size * 0.46)} />
+          <LineIcon name={LINE_ICON[icon] ?? LINE_ICON['🔊']} color={tones ? tones.icon : fill === 'b' ? g.onB : fill === 'a' ? g.onA : look === 'sweet' ? g.a : g.ink} size={size ? Math.round(size * 0.46) : 20} />
         ) : (
           <Text style={[styles.brutalIcon, size ? iconStyle : null]}>{icon}</Text>
         )}
