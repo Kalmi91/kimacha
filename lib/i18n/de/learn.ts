@@ -500,7 +500,7 @@ const de: typeof en = {
     completeTitle: (n: number) => `Alle ${n} Felder geschafft 🎉`,
     startAgain: 'Von vorn',
     harder: 'Schwerer: gemischt',
-    backToLesson: 'Zurück zur Lektion',
+    backToLesson: 'Zurück zu dieser Lektion',
   },
   huAccentIntro: {
     title: 'Akzente werden nicht geprüft',

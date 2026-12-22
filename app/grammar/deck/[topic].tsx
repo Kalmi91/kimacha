@@ -28,9 +28,11 @@ import AnswerInput from '@/components/learn/AnswerInput';
 import { GRAMMAR_PROGRESS_KEY, lessonFor, syllabusTopic } from '@/lib/grammar/syllabus';
 import {
   answerCell,
+  answerTableCell,
   doneCount,
   mergeDeckState,
   nextCellId,
+  nextTableCellId,
   resetDeckInOrder,
   resetDeckShuffled,
   askedTableCellsForLesson,
@@ -201,7 +203,7 @@ export default function TableDeckScreen() {
   // The FeedbackButton's pair label with the active direction (en→es or es→en).
   const deckPair = pairOf(learnedLang as Lang);
 
-  const currentId = nextCellId(deck, now);
+  const currentId = mode === 'table' ? nextTableCellId(deck) : nextCellId(deck, now);
   const current = currentId ? items.find((c) => c.id === currentId) : undefined;
   const complete = items.length > 0 && !current;
 
@@ -220,7 +222,10 @@ export default function TableDeckScreen() {
     if (!current || !checked) return;
     if (!asRight && !checked.correct) setMisses((m) => [...m, { prompt: current.enPrompt ? `${current.enPrompt}${current.verb ? ` (${current.verb})` : ''}` : current.promptBig, given: typed.trim(), correct: current.answer }]);
     const nowMs = Date.now();
-    const next = answerCell(deck, current.id, asRight || checked.correct, nowMs, againDelaySec * 1000);
+    const right = asRight || checked.correct;
+    // a cell whose verb was shown comes back in the next ten, also when it was typed right
+    const next = mode === 'table' ? answerTableCell(deck, current.id, right && hintFor !== current.id) : answerCell(deck, current.id, right, nowMs, againDelaySec * 1000);
+    setHintFor(null);
     setDeck(next);
     persist(next);
     void countLearningToday();

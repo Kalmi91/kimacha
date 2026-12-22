@@ -499,7 +499,7 @@ const hu: typeof en = {
     completeTitle: (n: number) => `Kész: ${n} cella 🎉`,
     startAgain: 'Újrakezdés',
     harder: 'Nehezebb: keverve',
-    backToLesson: 'Vissza a leckéhez',
+    backToLesson: 'Vissza ehhez a leckéhez',
   },
   huAccentIntro: {
     title: 'Az ékezeteket nem ellenőrizzük',

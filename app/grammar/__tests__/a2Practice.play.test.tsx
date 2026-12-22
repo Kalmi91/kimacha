@@ -191,17 +191,69 @@ describe('the A2 lessons on the lesson screen', () => {
       await press('practice-cell-show-verb');
       expect(screen.getByTestId('practice-cell-verb')).toHaveTextContent(first.verb);
       for (const id of round.ids) await answer(entries.get(id)!, true);
-      expect(screen.getByTestId('grammar-score')).toHaveTextContent('10/10');
+      // the first one was typed right with the verb shown: not done, it comes back in the next round
+      expect(screen.getByTestId('grammar-score')).toHaveTextContent('9/10');
       expect(screen.queryByTestId('grammar-lesson-percent')).toBeNull();
-      expect((await rightIds('table1')).sort()).toEqual([...round.ids].sort());
+      expect((await rightIds('table1')).sort()).toEqual(round.ids.slice(1).sort());
       expect(await rowOf(`${mockTopicId}:match:best`)).toBeUndefined();
       expect(awardXpThen).toHaveBeenCalledTimes(10);
       expect((awardXpThen as jest.Mock).mock.calls[0].slice(0, 2)).toEqual(['grammar', xpItemId(mockTopicId, 'table1', round.ids[0])]);
       await press('grammar-back-to-lesson');
-      expect(screen.getByTestId('grammar-table-done-table1')).toHaveTextContent(`10 of all ${ids.length} done`);
+      expect(screen.getByTestId('grammar-table-done-table1')).toHaveTextContent(`9 of all ${ids.length} done`);
       expect(screen.getByTestId('practice-percent')).toHaveTextContent('0%');
       view.unmount();
     });
+
+    it('The Simple Future: missed and helped cells are in the next ten, done ones are not, and the full table starts over', async () => {
+      const view = await openLesson('futuro-simple');
+      const entries = roundEntries(practiceOf(), 'table1');
+      const ids = [...entries.keys()];
+      const doneLine = () => screen.getByTestId('grammar-table-done-table1');
+      const right = new Set<string>();
+      await press('grammar-start-table1');
+      const first = drawRound('table1', ids, right, SEED);
+      const helped = first.ids.filter((id) => !(entries.get(id)!.item as A2Cell).showVerb && (entries.get(id)!.item as A2Cell).verb !== '').slice(0, 2);
+      expect(helped).toHaveLength(2);
+      const missed = first.ids.find((id) => !helped.includes(id))!;
+      for (const id of first.ids) {
+        if (helped.includes(id)) await press('practice-cell-show-verb');
+        if (id === helped[1]) {
+          await answer(entries.get(id)!, false, false);
+          await press('grammar-mistyped'); // does not undo the help
+        } else await answer(entries.get(id)!, id !== missed);
+        if (id !== missed && !helped.includes(id)) right.add(id);
+      }
+      expect(screen.getByTestId('grammar-score')).toHaveTextContent('7/10');
+      expect(screen.getByTestId('grammar-practice-again')).toHaveTextContent('Next 10 words');
+      expect(screen.getByTestId('grammar-back-to-lesson')).toHaveTextContent('Back to this lesson');
+      expect(screen.getByTestId('grammar-back-course')).toHaveTextContent('All grammar lessons');
+      let back = [...helped, missed];
+      let rounds = 1;
+      while (right.size < ids.length) {
+        await press('grammar-back-to-lesson');
+        expect(doneLine()).toHaveTextContent(`${right.size} of all ${ids.length} done`);
+        await press('grammar-start-table1');
+        const r = drawRound('table1', ids, right, SEED, back);
+        expect(r.ids).toEqual(expect.arrayContaining(back));
+        expect(r.ids.some((id) => right.has(id))).toBe(false);
+        for (const id of r.ids) {
+          await answer(entries.get(id)!, true);
+          right.add(id);
+        }
+        const left = ids.length - right.size;
+        expect(screen.getByTestId('grammar-practice-again')).toHaveTextContent(`Next ${left === 0 ? 10 : Math.min(10, left)} words`);
+        back = [];
+        rounds++;
+      }
+      expect(rounds).toBe(Math.ceil((ids.length + 3) / 10));
+      await press('grammar-back-to-lesson');
+      expect(doneLine()).toHaveTextContent(`${ids.length} of all ${ids.length} done`);
+      await press('grammar-start-table1');
+      expect(screen.getByTestId('grammar-drill-progress')).toHaveTextContent(/^1 \/ 10/);
+      await answer(entries.get(drawRound('table1', ids, new Set(), SEED).ids[0])!, true);
+      expect(await rightIds('table1')).toHaveLength(1);
+      view.unmount();
+    }, 60_000);
 
     it('shows the verb at once for a cell that asks for it, and an unseen cell is asked before a seen one in the next round', async () => {
       const view = await openLesson('verbos-como-gustar');
