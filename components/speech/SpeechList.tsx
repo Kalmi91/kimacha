@@ -86,12 +86,17 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   const frame = { testID: 'speech-screen', target, currentCard: 'speech-list', hideLevelCounter: true } as const;
 
   if (!hasStories) {
+    const coming = <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>;
+    // The centered frame shrinks its children, so a card there becomes a narrow blank column: with cards the list layout is used.
+    if (listenCard.length === 0 && !drillCard && !talkCard) return <GameFrame {...frame} centered>{coming}</GameFrame>;
     return (
-      <GameFrame {...frame} centered>
-        <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>
-        {listenCard}
-        {drillCard}
-        {talkCard}
+      <GameFrame {...frame}>
+        <View style={styles.box}>
+          {listenCard}
+          {drillCard}
+          {talkCard}
+          {coming}
+        </View>
       </GameFrame>
     );
   }

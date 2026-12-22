@@ -27,7 +27,7 @@ import { getDb } from '@/lib/database';
 import { setLanguage, t } from '@/lib/i18n';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { getXp } from '@/lib/dailyXp';
-import { GREETINGS, GREETINGS_EN, LISTENING_PROGRESS_KEY, LISTENING_RATE_KEY, TAXI, quizKeyFor, runKeyFor, type ListeningData } from '@/lib/speech/listening';
+import { GREETINGS, GREETINGS_EN, PIAC_HU, LISTENING_PROGRESS_KEY, LISTENING_RATE_KEY, TAXI, quizKeyFor, runKeyFor, type ListeningData } from '@/lib/speech/listening';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { XP_ITEMS_GAME } from '@/lib/xpAward';
 import { makeFlush } from '@/test-utils/flush';
@@ -374,5 +374,34 @@ describe('Speak tab: greetings listening', () => {
     expect(back.getByTestId('speech-listen-left-1').props.accessibilityState.disabled).toBe(true);
     expect(back.getByTestId('speech-listen-left-2').props.accessibilityState.disabled).toBe(false);
     back.unmount();
+  });
+});
+
+describe('Speak tab: Hungarian market story', () => {
+  it('a Hungarian learner sees the card with its title and opens its 10 questions', async () => {
+    await getDb().setOnboarding('en', 'hu');
+    const view = await mount();
+    expect(view.getByText(sx.piacTitle)).toBeTruthy();
+    expect(view.getByText(sx.piacTeaser)).toBeTruthy();
+    await press(view, `speech-listen-card-${PIAC_HU.id}`);
+    expect(view.getByTestId('speech-listen-q-9-opt-0')).toBeTruthy();
+    expect(view.queryByTestId('speech-listen-q-10-opt-0')).toBeNull();
+    view.unmount();
+  });
+});
+
+describe('Speak tab: a direction with listening cards but no stories', () => {
+  // Emulator 2026-12-22: these cards sat in the centered empty state, which shrinks a card to a narrow blank column.
+  it.each([['en', 'hu', PIAC_HU.id], ['es', 'en', GREETINGS_EN.id]] as const)('%s to %s: the card has the full width, the "coming" line is under it', async (source, target, id) => {
+    await getDb().setOnboarding(source, target);
+    const view = await mount();
+    const card = view.getByTestId(`speech-listen-card-${id}`);
+    for (let node = card.parent; node; node = node.parent) {
+      if (node.props.testID === 'speech-screen') break;
+      expect(StyleSheet.flatten(node.props.style)?.alignItems).not.toBe('center');
+    }
+    const tree = JSON.stringify(view.toJSON());
+    expect(tree.indexOf('speech-empty-language')).toBeGreaterThan(tree.indexOf(`speech-listen-card-${id}`));
+    view.unmount();
   });
 });

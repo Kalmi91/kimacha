@@ -1,4 +1,4 @@
-// The expo-audio player of the bundled listening recording (assets/listening/{es-greetings,en-greetings,es-taxi,es-lo,es-gustar,es-taco,es-historia-1,es-historia-2,es-historia-3,es-historia-4,es-historia-5}.mp3). expo-audio and
+// The expo-audio player of the bundled listening recording (assets/listening/{es-greetings,en-greetings,es-taxi,es-lo,es-gustar,es-taco,es-historia-1,es-historia-2,es-historia-3,es-historia-4,es-historia-5,hu-piac}.mp3). expo-audio and
 // the asset are required lazily and in their own module, like lib/voiceSamplePlayer.ts, so nothing touches the native module on
 // import and a jest test stubs this file. Metro needs the literal path, so there is one require per item id.
 import type { AudioPlayer } from 'expo-audio';
@@ -15,5 +15,6 @@ export function makeListeningPlayer(id: string): AudioPlayer {
   if (id === 'es-historia-3') return createAudioPlayer(require('../assets/listening/es-historia-3.mp3'));
   if (id === 'es-historia-4') return createAudioPlayer(require('../assets/listening/es-historia-4.mp3'));
   if (id === 'es-historia-5') return createAudioPlayer(require('../assets/listening/es-historia-5.mp3'));
+  if (id === 'hu-piac') return createAudioPlayer(require('../assets/listening/hu-piac.mp3'));
   return createAudioPlayer(require('../assets/listening/es-greetings.mp3'));
 }

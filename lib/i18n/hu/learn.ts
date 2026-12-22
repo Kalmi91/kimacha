@@ -405,6 +405,8 @@ const hu: typeof en = {
     historia4Teaser: 'A Historia en la Radio rádióműsorban María elmagyarázza, miért hajóztak nyugatra a spanyolok és mit találtak, Antonio pedig nem tudja leállítani. Hallgasd meg, aztán válaszolj a kérdésekre.',
     historia5Title: 'Mexikói történelem 5: Spanyolország, Portugália és a szerződések',
     historia5Teaser: 'Újra a Historia en la Radióban Antonio egymondatos válaszokat kér Maríától arról, hogyan osztotta fel a világot Spanyolország és Portugália. Ő nem tartja be az ígéretét. Hallgasd meg, aztán válaszolj a kérdésekre.',
+    piacTitle: 'A piacon',
+    piacTeaser: 'Pisti ma már másodszor vesz krumplit, és nagyon siet. Erzsi, a zöldséges hamar kitalálja, miért. Hallgasd meg, aztán válaszolj a kérdésekre.',
     quizTitle: 'Kérdések',
     quizInstruction: 'A válaszok elhangzanak a felvételen. Jelöld be mindet, aztán nyomd meg a Javítást.',
     quizResult: (right: number, total: number) => `${right} / ${total} helyes`,

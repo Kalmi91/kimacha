@@ -441,6 +441,8 @@ export default {
     historia4Teaser: 'On the radio show Historia en la Radio, María explains why the Spaniards sailed west and what they found, and Antonio cannot get her to stop. Listen, then answer the questions.',
     historia5Title: 'Mexican history 5: Spain, Portugal and the treaties',
     historia5Teaser: 'Back on Historia en la Radio, Antonio makes María promise one-sentence answers about how Spain and Portugal divided the world. She does not keep her promise. Listen, then answer the questions.',
+    piacTitle: 'At the market',
+    piacTeaser: 'Pisti is buying potatoes for the second time today, and he is in a hurry. Erzsi at the market soon finds out why. Listen, then answer the questions.',
     quizTitle: 'Questions',
     quizInstruction: 'The answers are in the recording. Mark them all, then press Check.',
     quizResult: (right: number, total: number) => `${right} / ${total} correct`,

@@ -407,6 +407,8 @@ const de: typeof en = {
     historia4Teaser: 'In der Radiosendung Historia en la Radio erklärt María, warum die Spanier nach Westen segelten und was sie fanden, und Antonio kann sie nicht stoppen. Hör zu und beantworte die Fragen.',
     historia5Title: 'Mexikanische Geschichte 5: Spanien, Portugal und die Verträge',
     historia5Teaser: 'Wieder in Historia en la Radio verlangt Antonio von María Antworten in einem Satz darüber, wie Spanien und Portugal die Welt aufteilten. Sie hält ihr Versprechen nicht. Hör zu und beantworte die Fragen.',
+    piacTitle: 'Auf dem Markt',
+    piacTeaser: 'Pisti kauft heute schon zum zweiten Mal Kartoffeln und hat es eilig. Erzsi vom Markt findet schnell heraus, warum. Hör zu und beantworte dann die Fragen.',
     quizTitle: 'Fragen',
     quizInstruction: 'Die Antworten sind in der Aufnahme. Markiere alle, dann drück Auswerten.',
     quizResult: (right: number, total: number) => `${right} / ${total} richtig`,
