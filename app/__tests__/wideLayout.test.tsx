@@ -267,11 +267,11 @@ describe('the first start', () => {
   const step = () => <OnboardingThemeStep titleStyle={{}} onNext={() => {}} />;
   it('the three looks side by side on a wide window, one under the other on a phone', async () => {
     const wide = await open('night', step());
-    expect(style(wide.getByTestId('onboarding-theme-looks')).flexDirection).toBe('row');
+    expect(style(wide.getByTestId('onboarding-looks-row')).flexDirection).toBe('row');
     for (const id of ['night', 'vonal', 'edes']) expect(wide.getByTestId(`onboarding-theme-${id}`)).toBeTruthy();
     wide.unmount();
     size(390, 844);
     const phone = await open('night', step());
-    expect(style(phone.getByTestId('onboarding-theme-looks')).flexDirection).not.toBe('row');
+    expect(style(phone.getByTestId('onboarding-looks-row')).flexDirection).not.toBe('row');
   });
 });

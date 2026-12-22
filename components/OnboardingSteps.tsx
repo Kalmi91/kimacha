@@ -119,7 +119,7 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
       contentContainerStyle={styles.scroll}
     >
       <Text variant="title" style={titleStyle}>{o.title}</Text>
-      <View testID="onboarding-theme-looks" style={[styles.looks, wide && styles.wideLooks]}>
+      <View testID="onboarding-looks-row" style={[styles.looks, wide && styles.wideLooks]}>
         {ONBOARDING_SKINS.map((skinId) => (
           <LookSampleRow key={skinId} id={skinId} selected={id === skinId} wide={wide} onPress={() => setSkin(skinId)} />
         ))}
