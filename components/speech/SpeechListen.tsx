@@ -9,6 +9,7 @@ import { Card } from '@/components/grammar/Brutal';
 import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame from '@/components/practice/GameFrame';
 import ListenQuestion from '@/components/speech/ListenQuestion';
+import SpeedBar from '@/components/speech/SpeedBar';
 import XpChip from '@/components/XpChip';
 import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -49,6 +50,7 @@ import {
 } from '@/lib/speech/listening';
 import { awardXpThen } from '@/lib/xpAward';
 import { useTheme } from '@/lib/ThemeContext';
+import { useSkin } from '@/lib/useSkin';
 import { localDateString } from '@/lib/usageStats';
 
 // The "Greetings: listening" screen of the Speak tab: a player (one Play, a bar to tap or drag, Replay, speed chips) and, always
@@ -70,6 +72,8 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // The four looks: the speed is a bar.
+  const { look } = useSkin().skin;
   const sx = t().speechTab;
   const data = item;
   const target = data.lang as PcicTarget;
@@ -178,11 +182,15 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
     p.play();
     setPlaying(true);
   };
-  const chooseRate = (next: number) => {
+  const previewRate = (next: number) => {
     rateRef.current = next;
     setRate(next);
     if (player.current) applyRate(player.current, next);
-    void saveResumeValue(getDb(), LISTENING_RATE_KEY, next);
+  };
+  const saveRate = (next: number) => void saveResumeValue(getDb(), LISTENING_RATE_KEY, next);
+  const chooseRate = (next: number) => {
+    previewRate(next);
+    saveRate(next);
   };
 
   // the bar: a tap or a drag seeks to (x / width) * total
@@ -412,31 +420,35 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
           >
             <Text style={[styles.chipText, { color: colors.text }]}>{`↺ ${sx.replay}`}</Text>
           </Pressable>
-          <View style={styles.rates}>
-            {RATES.map((r) => {
-              const on = r === rate;
-              return (
-                <Pressable
-                  key={r}
-                  testID={`speech-listen-rate-${r}`}
-                  accessibilityRole="button"
-                  accessibilityLabel={sx.speedA11y(`${r}x`)}
-                  accessibilityState={{ selected: on }}
-                  onPress={() => chooseRate(r)}
-                  style={[
-                    styles.rate,
-                    themedEdgeStyle(g),
-                    {
-                      backgroundColor: on ? colors.tint : colors.card,
-                      borderColor: on ? colors.tint : colors.border,
-                    },
-                  ]}
-                >
-                  <Text style={[styles.chipText, { color: on ? colors.onTint : colors.text }]}>{`${r}x`}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          {look ? (
+            <SpeedBar value={rate} onChange={previewRate} onCommit={saveRate} />
+          ) : (
+            <View style={styles.rates}>
+              {RATES.map((r) => {
+                const on = r === rate;
+                return (
+                  <Pressable
+                    key={r}
+                    testID={`speech-listen-rate-${r}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={sx.speedA11y(`${r}x`)}
+                    accessibilityState={{ selected: on }}
+                    onPress={() => chooseRate(r)}
+                    style={[
+                      styles.rate,
+                      themedEdgeStyle(g),
+                      {
+                        backgroundColor: on ? colors.tint : colors.card,
+                        borderColor: on ? colors.tint : colors.border,
+                      },
+                    ]}
+                  >
+                    <Text style={[styles.chipText, { color: on ? colors.onTint : colors.text }]}>{`${r}x`}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          )}
         </Card>
 
         {restored && n > 0 && (
