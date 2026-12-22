@@ -84,7 +84,7 @@ export default function LearnMatchWindow({ window: win, colors, onDone, bottom =
           <View style={styles.column}>{win.left.map((item) => tile('left', item))}</View>
           <View style={styles.column}>{win.right.map((item) => tile('right', item))}</View>
         </View>
-        {progress.lastWrong ? <AnswerFeedbackBox testID="match-wrong" correct={false} badgeLabel={s.games.wrongFeedback} /> : null}
+        {progress.lastWrong ? <AnswerFeedbackBox beside testID="match-wrong" correct={false} badgeLabel={s.games.wrongFeedback} /> : null}
       </ScrollView>
       {complete ? (
         <DockedAction testID="match-continue" label={s.pcic.matchContinue} tone="next" onPress={() => onDone(flawlessIds(win, progress))} bottom={bottom} colors={colors} onHeight={setDockH} />

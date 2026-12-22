@@ -4,6 +4,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { BrutalBox } from '@/components/grammar/Brutal';
 import ResultBadge from '@/components/ResultBadge';
+import { SadFigure, useSadLook } from '@/components/SadVerdict';
 import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -26,6 +27,8 @@ function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 // a FILLED box: a light tint of the state colour (success / danger) under the coloured BORDER (success solid after a
 // right answer, danger dashed after a wrong one; FB779, Kálmán 2026-12-09 "Kitöltött mindenhol"), the Correct / Wrong
 // badge as its first row, the explanation below it. The tint is 12 % of the state colour on the paper, so body text keeps WCAG AA.
+// The four looks, a wrong answer: the sad figure (components/SadVerdict.tsx), the frame in the look's colour, plain paper
+// (Night's framed box keeps its fill).
 // Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge (except with `frame`).
 export const RESULT_TINT = 0.12;
 
@@ -37,6 +40,8 @@ export default function AnswerFeedbackBox({
   badgeTestID,
   style,
   frame,
+  verdict,
+  beside,
 }: {
   correct: boolean;
   children?: ReactNode;
@@ -46,12 +51,18 @@ export default function AnswerFeedbackBox({
   style?: StyleProp<ViewStyle>;
   // Night word card: keep the framed box with the badge instead of the stripe.
   frame?: boolean;
+  // The result of a whole test, not of one answer: it keeps the label in every look.
+  verdict?: boolean;
+  // A box without content (matching's wrong pair): the figure stands beside the words.
+  beside?: boolean;
 }) {
   const g = useGrammarColors();
   const { theme } = useTheme();
   const colors = Colors[theme];
   // Same source as the Night result rows (TypedKinds): the skin's own success / danger, else the theme's.
-  const tone = correct ? (g.extra?.success ?? colors.success) : (g.extra?.danger ?? colors.danger);
+  const look = useSadLook();
+  const sad = !correct && !verdict ? look : null;
+  const tone = correct ? (g.extra?.success ?? colors.success) : sad?.tone ?? g.extra?.danger ?? colors.danger;
   const border: ViewStyle = {
     borderColor: tone,
     borderTopColor: tone,
@@ -60,26 +71,41 @@ export default function AnswerFeedbackBox({
     borderLeftColor: tone,
     borderStyle: correct || g.soft ? 'solid' : 'dashed',
   };
-  const fill = mixColor(tone, g.paper, RESULT_TINT);
+  // Night's framed box stays filled (FB779): the words stand on their own plain plate there (SadVerdict).
+  const fill = sad && sad.look !== 'night' ? g.paper : mixColor(tone, g.paper, RESULT_TINT);
   if (g.soft && !frame) {
     const s = t();
     const label = badgeLabel ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
+    // Night keeps its stripe and the cross; the other looks frame a wrong answer and drop the cross.
+    const framed = !!sad && sad.look !== 'night';
+    const titleStyle = { color: tone, fontSize: 19, fontWeight: '700' } as const;
+    const title = framed ? (
+      <Text testID={badgeTestID} accessibilityRole="text" style={titleStyle}>{label}</Text>
+    ) : (
+      <Text testID={badgeTestID} accessibilityRole="text" style={titleStyle}>
+        {correct ? '✓' : '✗'} {label}
+      </Text>
+    );
     return (
       <View
         testID={testID}
         style={[
-          { backgroundColor: g.extra?.feedbackPaper ?? g.paper, borderLeftWidth: 6, borderLeftColor: tone, borderStyle: 'solid', borderRadius: g.soft.radius, paddingVertical: 14, paddingHorizontal: 16, gap: 8 },
+          { borderStyle: 'solid', borderRadius: g.soft.radius, paddingVertical: 14, paddingHorizontal: 16, gap: 8 },
+          framed ? { backgroundColor: g.paper, borderWidth: 2, borderColor: tone } : { backgroundColor: g.extra?.feedbackPaper ?? g.paper, borderLeftWidth: 6, borderLeftColor: tone },
           style,
         ]}
       >
-        <Text testID={badgeTestID} accessibilityRole="text" style={{ color: tone, fontSize: 19, fontWeight: '700' }}>
-          {correct ? '✓' : '✗'} {label}
-        </Text>
+        {sad ? (
+          <View testID="sad-head" style={{ flexDirection: beside ? 'row' : 'column', alignItems: 'center', justifyContent: 'center', gap: beside ? 12 : 4 }}>
+            <SadFigure />
+            {title}
+          </View>
+        ) : title}
         {children}
       </View>
     );
   }
-  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} />;
+  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} verdict={verdict} />;
   if (g.brutal && !g.soft) {
     const { outer, inner } = splitMargin(style);
     return (

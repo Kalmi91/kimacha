@@ -5,6 +5,7 @@ import Colors from '@/constants/Colors';
 import { ON_FILL } from '@/constants/GrammarPalettes';
 import { bestOn } from '@/constants/Skins';
 import { useRightFill } from '@/components/rightFill';
+import SadVerdict, { useSadLook } from '@/components/SadVerdict';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
 import { t } from '@/lib/i18n';
@@ -22,12 +23,15 @@ export default function ResultBadge({
   align = 'center',
   testID,
   borderless,
+  verdict,
 }: {
   correct: boolean;
   label?: string;
   align?: 'flex-start' | 'center';
   testID?: string;
   borderless?: boolean;
+  /** The result of a whole exam or test, not of one answer: it keeps the label in every look. */
+  verdict?: boolean;
 }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -43,6 +47,8 @@ export default function ResultBadge({
   const right = useRightFill('result-badge-gradient');
   const soft = correct && right?.gradient ? right : null;
   const softInk = soft ? soft.ink : ink;
+  const sad = useSadLook();
+  if (sad && !correct && !verdict) return <SadVerdict text={text} testID={testID} align={align} />;
   return (
     <View
       testID={testID}

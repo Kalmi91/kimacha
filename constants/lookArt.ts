@@ -12,3 +12,11 @@ export const LOOK_ART: Record<NonNullable<Skin['look']>, { source: ImageSourcePr
   sweet: { source: require('../assets/looks/teacup.webp'), ratio: 210 / 166 },
   radio: { source: require('../assets/looks/radio-shelf.webp'), ratio: 350 / 172 },
 };
+
+// The same figure, sad, on a wrong answer (components/SadVerdict.tsx).
+export const SAD_ART: typeof LOOK_ART = {
+  night: { source: require('../assets/looks/sad-night.webp'), ratio: 96 / 88 },
+  line: { source: require('../assets/looks/sad-line.webp'), ratio: 176 / 88 },
+  sweet: { source: require('../assets/looks/sad-cup.webp'), ratio: 126 / 88 },
+  radio: { source: require('../assets/looks/sad-radio.webp'), ratio: 140 / 88 },
+};

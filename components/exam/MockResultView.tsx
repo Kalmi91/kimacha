@@ -35,7 +35,7 @@ export function MockResultView({ result, timedOut, onReview, onRetry, onExit, fu
   return (
     <ScrollView contentContainerStyle={styles.body}>
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-        <ResultBadge testID="mock-verdict" correct={result.passed} label={result.passed ? s.passed : s.notPassed} align="center" />
+        <ResultBadge verdict testID="mock-verdict" correct={result.passed} label={result.passed ? s.passed : s.notPassed} align="center" />
         {result.provisional && (
           <Text style={[styles.note, { color: colors.textMuted }]}>
             {result.rule.kind === 'total' ? s.provisionalNoteTotal : result.rule.kind === 'average' ? s.provisionalNoteAverage : s.provisionalNote}
