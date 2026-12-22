@@ -1,0 +1,756 @@
+{
+  "schema": 2,
+  "topic": "haben-sein-brauchen-zu",
+  "level": "B2",
+  "title": {
+    "en": "Verb + zu: haben, sein, brauchen, scheinen",
+    "es": "Verbo + zu: haben, sein, brauchen, scheinen"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Some verbs combine with zu plus infinitive and change their meaning. haben + zu expresses an obligation: the subject must do something. sein + zu has a passive meaning: something can or must be done to the subject. brauchen + zu with nicht or kein means that something is not necessary; with nur or bloß it means that this is all that is needed. scheinen, drohen, pflegen and wissen also take zu. The infinitive stands at the end of the clause.",
+        "es": "Algunos verbos se combinan con zu más infinitivo y cambian de significado. haben + zu expresa una obligación: el sujeto tiene que hacer algo. sein + zu tiene sentido pasivo: algo se puede o se debe hacer con el sujeto. brauchen + zu con nicht o kein significa que algo no hace falta; con nur o bloß, que solo hace falta eso. scheinen, drohen, pflegen y wissen también llevan zu. El infinitivo va al final de la oración."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "haben-sein-brauchen-zu-stellung",
+      "title": {
+        "en": "Where zu goes",
+        "es": "Dónde va zu"
+      },
+      "header": [
+        { "en": "Infinitiv", "es": "Infinitiv" },
+        { "en": "zu + Infinitiv", "es": "zu + Infinitiv" }
+      ],
+      "rows": [
+        ["bezahlen", "zu bezahlen"],
+        ["unterschreiben", "zu unterschreiben"],
+        ["anrufen", "anzurufen"],
+        ["ausfüllen", "auszufüllen"],
+        ["abschließen", "abzuschließen"],
+        ["einkaufen", "einzukaufen"],
+        ["vorzeigen", "vorzuzeigen"]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "haben-sein-brauchen-zu-formen",
+      "title": {
+        "en": "The conjugated verb (present)",
+        "es": "El verbo conjugado (presente)"
+      },
+      "header": [
+        { "en": "Person", "es": "Persona" },
+        { "en": "haben", "es": "haben" },
+        { "en": "sein", "es": "sein" },
+        { "en": "brauchen", "es": "brauchen" },
+        { "en": "scheinen", "es": "scheinen" },
+        { "en": "wissen", "es": "wissen" }
+      ],
+      "rows": [
+        ["ich", "habe", "bin", "brauche", "scheine", "weiß"],
+        ["du", "hast", "bist", "brauchst", "scheinst", "weißt"],
+        ["er", "hat", "ist", "braucht", "scheint", "weiß"],
+        ["wir", "haben", "sind", "brauchen", "scheinen", "wissen"],
+        ["ihr", "habt", "seid", "braucht", "scheint", "wisst"],
+        ["sie (Plural)", "haben", "sind", "brauchen", "scheinen", "wissen"]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "haben + zu and sein + zu",
+        "es": "haben + zu y sein + zu"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "haben + zu means must: the subject is the person who has to act, and the object stays in the accusative.",
+            "es": "haben + zu significa tener que: el sujeto es quien debe actuar y el objeto sigue en acusativo."
+          },
+          "examples": [
+            {
+              "es": "Ich habe noch viel zu tun.",
+              "tr": { "en": "I still have a lot to do.", "es": "Todavía tengo mucho que hacer." }
+            },
+            {
+              "es": "Du hast die Regeln zu beachten.",
+              "tr": { "en": "You have to follow the rules.", "es": "Tienes que respetar las reglas." }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "sein + zu has a passive meaning: the subject is the thing something is done to. The context decides whether it means must or can; with nicht, kaum, leicht or schwer it usually means can.",
+            "es": "sein + zu tiene sentido pasivo: el sujeto es la cosa sobre la que se actúa. El contexto decide si significa deber o poder; con nicht, kaum, leicht o schwer suele significar poder."
+          },
+          "examples": [
+            {
+              "es": "Die Tür ist abends abzuschließen.",
+              "tr": { "en": "The door must be locked in the evening.", "es": "La puerta debe cerrarse con llave por la noche." }
+            },
+            {
+              "es": "Das ist kaum zu glauben.",
+              "tr": { "en": "That is hard to believe.", "es": "Eso es difícil de creer." }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "brauchen + zu: no need",
+        "es": "brauchen + zu: no hace falta"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "nicht or kein with brauchen + zu means do not need to. It is the usual negation of müssen in the sense of necessity.",
+            "es": "nicht o kein con brauchen + zu significa no hace falta. Es la negación habitual de müssen en el sentido de necesidad."
+          },
+          "examples": [
+            {
+              "es": "Du brauchst nicht zu kommen.",
+              "tr": { "en": "You do not need to come.", "es": "No hace falta que vengas." }
+            },
+            {
+              "es": "Sie brauchen kein Formular auszufüllen.",
+              "tr": { "en": "You do not need to fill in a form.", "es": "No hace falta que llene ningún formulario." }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "nur or bloß with brauchen + zu means all you need to do is. In everyday speech you often hear it without zu (Du brauchst nicht kommen); in writing keep zu.",
+            "es": "nur o bloß con brauchen + zu significa solo hace falta. En el habla cotidiana se oye a menudo sin zu (Du brauchst nicht kommen); por escrito conserva zu."
+          },
+          "examples": [
+            {
+              "es": "Du brauchst nur anzurufen.",
+              "tr": { "en": "All you need to do is call.", "es": "Solo tienes que llamar." }
+            },
+            {
+              "es": "Sie brauchen bloß hier zu unterschreiben.",
+              "tr": { "en": "You just need to sign here.", "es": "Solo tiene que firmar aquí." }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "scheinen, drohen, pflegen, wissen + zu",
+        "es": "scheinen, drohen, pflegen, wissen + zu"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "scheinen + zu means seem to. drohen + zu means be in danger of: something bad may happen soon.",
+            "es": "scheinen + zu significa parecer. drohen + zu significa amenazar con o correr el riesgo de: algo malo puede pasar pronto."
+          },
+          "examples": [
+            {
+              "es": "Er scheint zu schlafen.",
+              "tr": { "en": "He seems to be sleeping.", "es": "Parece que está durmiendo." }
+            },
+            {
+              "es": "Das Projekt droht zu scheitern.",
+              "tr": { "en": "The project is in danger of failing.", "es": "El proyecto corre el riesgo de fracasar." }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "pflegen + zu means usually do something and sounds formal. wissen + zu means know how to.",
+            "es": "pflegen + zu significa soler y suena formal. wissen + zu significa saber cómo hacer algo."
+          },
+          "examples": [
+            {
+              "es": "Sie pflegt früh aufzustehen.",
+              "tr": { "en": "She usually gets up early.", "es": "Ella suele levantarse temprano." }
+            },
+            {
+              "es": "Er weiß sich zu helfen.",
+              "tr": { "en": "He knows how to help himself.", "es": "Él sabe arreglárselas." }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Three ways to talk about a task",
+        "es": "Tres maneras de hablar de una tarea"
+      },
+      "pairs": [
+        {
+          "a": "Das ist zu machen.",
+          "b": "Das kann gemacht werden.",
+          "note": {
+            "en": "Das ist zu machen is short and can mean can or must be done, depending on the context. Das kann gemacht werden says only that it is possible.",
+            "es": "Das ist zu machen es corto y puede significar que se puede o que se debe hacer, según el contexto. Das kann gemacht werden solo dice que es posible."
+          },
+          "examples": [
+            {
+              "es": "Der Fehler ist leicht zu finden.",
+              "tr": { "en": "The mistake is easy to find.", "es": "El error es fácil de encontrar." }
+            },
+            {
+              "es": "Der Fehler kann schnell gefunden werden.",
+              "tr": { "en": "The mistake can be found quickly.", "es": "El error se puede encontrar rápido." }
+            }
+          ]
+        },
+        {
+          "a": "Das ist zu machen.",
+          "b": "Ich habe das zu machen.",
+          "note": {
+            "en": "With sein the task is the subject and nobody is named. With haben the person is the subject, the task is in the accusative, and it usually means an obligation.",
+            "es": "Con sein la tarea es el sujeto y no se nombra a nadie. Con haben la persona es el sujeto, la tarea va en acusativo y normalmente significa una obligación."
+          },
+          "examples": [
+            {
+              "es": "Der Bericht ist bis Freitag abzugeben.",
+              "tr": { "en": "The report must be handed in by Friday.", "es": "El informe debe entregarse a más tardar el viernes." }
+            },
+            {
+              "es": "Ich habe den Bericht bis Freitag abzugeben.",
+              "tr": { "en": "I have to hand in the report by Friday.", "es": "Tengo que entregar el informe a más tardar el viernes." }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "In a separable verb zu goes between the prefix and the verb, written as one word: anzurufen, auszufüllen. Do not write zu anrufen. After müssen and the other modal verbs there is no zu: Du musst nicht kommen, but Du brauchst nicht zu kommen.",
+        "es": "En un verbo separable zu va entre el prefijo y el verbo, todo en una palabra: anzurufen, auszufüllen. No escribas zu anrufen. Después de müssen y los demás verbos modales no hay zu: Du musst nicht kommen, pero Du brauchst nicht zu kommen."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Here you learn verbs that take zu with an infinitive. With haben it means an obligation: «Ich habe noch viel zu tun». With sein it has a passive meaning, so something can or must be done: «Das ist kaum zu glauben». For things that are not necessary, use brauchen: «Du brauchst nicht zu kommen». With scheinen you say how something seems: «Er scheint zu schlafen». In separable verbs zu moves inside the word, as in «anzurufen».",
+    "es": "Aquí aprendes verbos que llevan zu con infinitivo. Con haben expresa una obligación: «Ich habe noch viel zu tun». Con sein tiene sentido pasivo, así que algo se puede o se debe hacer: «Das ist kaum zu glauben». Para lo que no hace falta usa brauchen: «Du brauchst nicht zu kommen». Con scheinen dices cómo parece algo: «Er scheint zu schlafen». En los verbos separables zu va dentro de la palabra, como en «anzurufen»."
+  },
+  "items": [
+    {
+      "id": "haben-sein-brauchen-zu-c01",
+      "sentence": "Ich ___ heute noch drei E-Mails zu beantworten.",
+      "options": ["habe", "bin", "werde"],
+      "correct": 0,
+      "why": {
+        "en": "I am the one who has to act and the e-mails are the object. An obligation of this kind is haben + zu.",
+        "es": "Yo soy quien debe actuar y los correos son el objeto. Una obligación así se expresa con haben + zu."
+      },
+      "wrong": {
+        "bin": {
+          "en": "sein + zu has a passive meaning and takes no accusative object, so ich bin cannot go with drei E-Mails.",
+          "es": "sein + zu tiene sentido pasivo y no lleva objeto en acusativo, así que ich bin no puede ir con drei E-Mails."
+        },
+        "werde": {
+          "en": "werden forms the future with a plain infinitive, never with zu, so this sentence is impossible.",
+          "es": "werden forma el futuro con infinitivo sin zu, así que esta oración es imposible."
+        }
+      },
+      "examples": ["Wir haben noch eine Frage zu klären.", "Er hat heute viele Termine zu organisieren."],
+      "tr": { "en": "I still have to answer three e-mails today.", "es": "Hoy todavía tengo que contestar tres correos." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c02",
+      "sentence": "Wir haben am Freitag noch das Büro ___.",
+      "options": ["zu aufräumen", "aufzuräumen", "aufräumen"],
+      "correct": 1,
+      "why": {
+        "en": "After haben in the sense of must comes zu plus infinitive. aufräumen is separable, so zu goes inside: aufzuräumen.",
+        "es": "Después de haben con el sentido de tener que va zu más infinitivo. aufräumen es separable, así que zu va dentro: aufzuräumen."
+      },
+      "wrong": {
+        "zu aufräumen": {
+          "en": "With a separable verb zu cannot stand before the whole word; it goes between auf and räumen.",
+          "es": "Con un verbo separable zu no puede ir antes de la palabra completa; va entre auf y räumen."
+        },
+        "aufräumen": {
+          "en": "Without zu, haben cannot express an obligation here, so the sentence is incomplete.",
+          "es": "Sin zu, haben no puede expresar aquí una obligación, así que la oración queda incompleta."
+        }
+      },
+      "examples": ["Ich habe noch die Küche aufzuräumen.", "Du hast morgen die Gäste abzuholen."],
+      "tr": { "en": "On Friday we still have to tidy up the office.", "es": "El viernes todavía tenemos que ordenar la oficina." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c03",
+      "sentence": "Die Rechnung ___ bis Montag zu bezahlen.",
+      "options": ["hat", "wird", "ist"],
+      "correct": 2,
+      "why": {
+        "en": "The bill does not pay anything; somebody pays it. This passive meaning with must is sein + zu.",
+        "es": "La factura no paga nada; alguien la paga. Este sentido pasivo de obligación se expresa con sein + zu."
+      },
+      "wrong": {
+        "hat": {
+          "en": "hat ... zu would mean that the bill itself has to pay something, which makes no sense.",
+          "es": "hat ... zu significaría que la propia factura tiene que pagar algo, lo cual no tiene sentido."
+        },
+        "wird": {
+          "en": "werden does not combine with zu plus infinitive, so this form is impossible.",
+          "es": "werden no se combina con zu más infinitivo, así que esta forma es imposible."
+        }
+      },
+      "examples": ["Der Antrag ist bis Ende Mai abzugeben.", "Die Miete ist am Anfang des Monats zu zahlen."],
+      "tr": { "en": "The bill has to be paid by Monday.", "es": "La factura debe pagarse a más tardar el lunes." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c04",
+      "sentence": "Morgen ___ du nicht früh aufzustehen.",
+      "options": ["brauchst", "musst", "darfst"],
+      "correct": 0,
+      "why": {
+        "en": "The infinitive has zu (aufzustehen) and the sentence is negative: that is nicht brauchen + zu, no need to.",
+        "es": "El infinitivo lleva zu (aufzustehen) y la oración es negativa: es nicht brauchen + zu, no hace falta."
+      },
+      "wrong": {
+        "musst": {
+          "en": "müssen takes an infinitive without zu, so musst cannot stand with aufzustehen.",
+          "es": "müssen lleva infinitivo sin zu, así que musst no puede ir con aufzustehen."
+        },
+        "darfst": {
+          "en": "dürfen is a modal verb and takes no zu; with nicht and a plain infinitive it would express a ban.",
+          "es": "dürfen es un verbo modal y no lleva zu; con nicht y un infinitivo simple expresaría una prohibición."
+        }
+      },
+      "examples": ["Du brauchst nicht zu warten.", "Am Sonntag braucht er nicht zu arbeiten."],
+      "tr": { "en": "Tomorrow you do not need to get up early.", "es": "Mañana no hace falta que te levantes temprano." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c05",
+      "sentence": "Sie brauchen den Antrag nicht noch einmal ___.",
+      "options": ["zu ausfüllen", "auszufüllen", "auszufüllt"],
+      "correct": 1,
+      "why": {
+        "en": "nicht brauchen takes zu plus infinitive, and in the separable verb ausfüllen the zu goes inside: auszufüllen.",
+        "es": "nicht brauchen lleva zu más infinitivo, y en el verbo separable ausfüllen zu va dentro: auszufüllen."
+      },
+      "wrong": {
+        "zu ausfüllen": {
+          "en": "In a separable verb zu cannot stand in front of the prefix; it goes after aus.",
+          "es": "En un verbo separable zu no puede ir delante del prefijo; va después de aus."
+        },
+        "auszufüllt": {
+          "en": "After zu you need the infinitive; a form ending in -t is not an infinitive.",
+          "es": "Después de zu se necesita el infinitivo; una forma terminada en -t no es un infinitivo."
+        }
+      },
+      "examples": ["Sie brauchen nichts mitzubringen.", "Er braucht sich nicht anzumelden."],
+      "tr": { "en": "You do not need to fill in the application again.", "es": "No hace falta que llene otra vez la solicitud." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c06",
+      "sentence": "Du brauchst nur kurz ___, dann komme ich.",
+      "options": ["zu anrufen", "angerufen", "anzurufen"],
+      "correct": 2,
+      "why": {
+        "en": "nur brauchen + zu means all you need to do is. anrufen is separable, so the form is anzurufen.",
+        "es": "nur brauchen + zu significa solo hace falta. anrufen es separable, así que la forma es anzurufen."
+      },
+      "wrong": {
+        "zu anrufen": {
+          "en": "zu cannot stand before a separable verb; it goes between an and rufen.",
+          "es": "zu no puede ir antes de un verbo separable; va entre an y rufen."
+        },
+        "angerufen": {
+          "en": "angerufen is the past participle, but brauchen needs an infinitive with zu here.",
+          "es": "angerufen es el participio, pero brauchen necesita aquí un infinitivo con zu."
+        }
+      },
+      "examples": ["Du brauchst nur Bescheid zu sagen.", "Sie brauchen bloß hier zu klicken."],
+      "tr": { "en": "You only need to give me a quick call, then I will come.", "es": "Solo tienes que llamarme un momento y voy." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c07",
+      "sentence": "Für das Konzert brauchst du ___ Karte zu kaufen.",
+      "options": ["keine", "nicht", "nichts"],
+      "correct": 0,
+      "why": {
+        "en": "A noun with the indefinite article is negated with kein: you do not need to buy a ticket.",
+        "es": "Un sustantivo con artículo indefinido se niega con kein: no hace falta comprar ninguna entrada."
+      },
+      "wrong": {
+        "nicht": {
+          "en": "nicht cannot stand directly before the bare noun Karte; a noun like this is negated with kein.",
+          "es": "nicht no puede ir directamente antes del sustantivo Karte sin artículo; se niega con kein."
+        },
+        "nichts": {
+          "en": "nichts is a pronoun meaning nothing and cannot accompany the noun Karte.",
+          "es": "nichts es un pronombre que significa nada y no puede acompañar al sustantivo Karte."
+        }
+      },
+      "examples": ["Du brauchst kein Geschenk mitzubringen.", "Sie brauchen keine Angst zu haben."],
+      "tr": { "en": "You do not need to buy a ticket for the concert.", "es": "Para el concierto no hace falta que compres boleto." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c08",
+      "sentence": "Ohne Brille ist die kleine Schrift kaum ___.",
+      "options": ["lesen", "zu lesen", "zu gelesen"],
+      "correct": 1,
+      "why": {
+        "en": "The writing can hardly be read: passive meaning with can, so sein + zu + infinitive.",
+        "es": "La letra casi no se puede leer: sentido pasivo de posibilidad, así que sein + zu + infinitivo."
+      },
+      "wrong": {
+        "lesen": {
+          "en": "sein needs zu before the infinitive for this passive meaning; without zu it is impossible.",
+          "es": "Con este sentido pasivo, sein necesita zu antes del infinitivo; sin zu es imposible."
+        },
+        "zu gelesen": {
+          "en": "zu goes with the infinitive lesen, not with the participle gelesen.",
+          "es": "zu acompaña al infinitivo lesen, no al participio gelesen."
+        }
+      },
+      "examples": ["Der Unterschied ist kaum zu sehen.", "Die Musik war nicht zu hören."],
+      "tr": { "en": "Without glasses the small print is hard to read.", "es": "Sin lentes la letra pequeña casi no se puede leer." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c09",
+      "sentence": "Die Fahrkarten ___ beim Einsteigen vorzuzeigen.",
+      "options": ["haben", "werden", "sind"],
+      "correct": 2,
+      "why": {
+        "en": "The tickets are shown by someone, they do not show anything themselves. That is sein + zu.",
+        "es": "Alguien muestra los boletos; ellos no muestran nada. Eso es sein + zu."
+      },
+      "wrong": {
+        "haben": {
+          "en": "haben + zu would mean that the tickets themselves have to show something.",
+          "es": "haben + zu significaría que los propios boletos tienen que mostrar algo."
+        },
+        "werden": {
+          "en": "werden cannot be combined with zu plus infinitive, so the sentence is impossible.",
+          "es": "werden no se puede combinar con zu más infinitivo, así que la oración es imposible."
+        }
+      },
+      "examples": ["Die Ausweise sind am Eingang zu zeigen.", "Die Türen sind geschlossen zu halten."],
+      "tr": { "en": "Tickets must be shown when boarding.", "es": "Los boletos deben mostrarse al subir." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c10",
+      "sentence": "Alle Mitarbeiter ___ den Ausweis sichtbar zu tragen.",
+      "options": ["haben", "sind", "werden"],
+      "correct": 0,
+      "why": {
+        "en": "The employees must wear the badge themselves and den Ausweis is the object: haben + zu.",
+        "es": "Los empleados mismos deben llevar la credencial y den Ausweis es el objeto: haben + zu."
+      },
+      "wrong": {
+        "sind": {
+          "en": "With sein + zu there is no accusative object, so den Ausweis makes sind impossible.",
+          "es": "Con sein + zu no hay objeto en acusativo, así que den Ausweis hace imposible sind."
+        },
+        "werden": {
+          "en": "werden forms the future without zu, so it cannot stand in this sentence.",
+          "es": "werden forma el futuro sin zu, así que no puede ir en esta oración."
+        }
+      },
+      "examples": ["Die Fahrer haben eine Pause zu machen.", "Alle Gäste haben sich anzumelden."],
+      "tr": { "en": "All employees must wear their badge visibly.", "es": "Todos los empleados deben llevar la credencial a la vista." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c11",
+      "sentence": "Der neue Kollege ___ sehr nett zu sein.",
+      "options": ["sieht", "scheint", "wirkt"],
+      "correct": 1,
+      "why": {
+        "en": "scheinen + zu + infinitive says that something seems to be so.",
+        "es": "scheinen + zu + infinitivo dice que algo parece ser así."
+      },
+      "wrong": {
+        "sieht": {
+          "en": "sehen does not mean seem and cannot take this zu infinitive; you would need sieht ... aus without zu sein.",
+          "es": "sehen no significa parecer y no admite este infinitivo con zu; haría falta sieht ... aus sin zu sein."
+        },
+        "wirkt": {
+          "en": "wirken can mean seem, but it goes directly with the adjective (wirkt sehr nett), without zu sein.",
+          "es": "wirken puede significar parecer, pero va directamente con el adjetivo (wirkt sehr nett), sin zu sein."
+        }
+      },
+      "examples": ["Der Zug scheint Verspätung zu haben.", "Sie scheint den Weg zu kennen."],
+      "tr": { "en": "The new colleague seems to be very nice.", "es": "El nuevo colega parece ser muy amable." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c12",
+      "sentence": "Das alte Dach ___ beim nächsten Sturm einzustürzen.",
+      "options": ["bedroht", "warnt", "droht"],
+      "correct": 2,
+      "why": {
+        "en": "drohen + zu says that something bad may happen soon: the roof is in danger of collapsing.",
+        "es": "drohen + zu dice que algo malo puede pasar pronto: el techo corre el riesgo de derrumbarse."
+      },
+      "wrong": {
+        "bedroht": {
+          "en": "bedrohen needs a person or thing as its object and cannot take this zu infinitive.",
+          "es": "bedrohen necesita una persona o cosa como objeto y no admite este infinitivo con zu."
+        },
+        "warnt": {
+          "en": "warnen means to warn somebody; a roof cannot warn that it will collapse in this construction.",
+          "es": "warnen significa advertir a alguien; un techo no puede advertir de su derrumbe con esta construcción."
+        }
+      },
+      "examples": ["Der Streit droht schlimmer zu werden.", "Die Firma droht Kunden zu verlieren."],
+      "tr": { "en": "The old roof is in danger of collapsing in the next storm.", "es": "El techo viejo amenaza con derrumbarse en la próxima tormenta." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c13",
+      "sentence": "Unsere Chefin ___ mit schwierigen Kunden gut umzugehen.",
+      "options": ["weiß", "kennt", "kann"],
+      "correct": 0,
+      "why": {
+        "en": "wissen + zu means know how to: she knows how to deal with difficult customers.",
+        "es": "wissen + zu significa saber cómo: ella sabe tratar a los clientes difíciles."
+      },
+      "wrong": {
+        "kennt": {
+          "en": "kennen takes a noun or pronoun as its object, never a zu infinitive.",
+          "es": "kennen lleva un sustantivo o pronombre como objeto, nunca un infinitivo con zu."
+        },
+        "kann": {
+          "en": "können is a modal verb and takes the infinitive without zu: kann gut umgehen.",
+          "es": "können es un verbo modal y lleva el infinitivo sin zu: kann gut umgehen."
+        }
+      },
+      "examples": ["Er weiß zu überzeugen.", "Sie weiß das gute Essen zu schätzen."],
+      "tr": { "en": "Our boss knows how to deal well with difficult customers.", "es": "Nuestra jefa sabe tratar bien a los clientes difíciles." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-c14",
+      "sentence": "Mein Großvater ___ nach dem Essen spazieren zu gehen.",
+      "options": ["gewöhnt", "pflegt", "benutzt"],
+      "correct": 1,
+      "why": {
+        "en": "pflegen + zu means to do something habitually; it sounds rather formal.",
+        "es": "pflegen + zu significa soler hacer algo; suena bastante formal."
+      },
+      "wrong": {
+        "gewöhnt": {
+          "en": "gewöhnen needs sich and an (sich an etwas gewöhnen), so it cannot express a habit this way.",
+          "es": "gewöhnen necesita sich y an (sich an etwas gewöhnen), así que no expresa un hábito de esta manera."
+        },
+        "benutzt": {
+          "en": "benutzen means to use an object and never takes a zu infinitive for a habit.",
+          "es": "benutzen significa usar un objeto y nunca lleva un infinitivo con zu para un hábito."
+        }
+      },
+      "examples": ["Sie pflegt abends ein Buch zu lesen.", "Er pflegt pünktlich zu kommen."],
+      "tr": { "en": "My grandfather usually goes for a walk after the meal.", "es": "Mi abuelo suele salir a caminar después de comer." }
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f01",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "anrufen",
+      "answer": "anzurufen",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f02",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "ausfüllen",
+      "answer": "auszufüllen",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f03",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "bezahlen",
+      "answer": "zu bezahlen",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f04",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "abschließen",
+      "answer": "abzuschließen",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f05",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "einkaufen",
+      "answer": "einzukaufen",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f06",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "unterschreiben",
+      "answer": "zu unterschreiben",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f07",
+      "kind": "form",
+      "verb": "zu + Infinitiv",
+      "person": "vorzeigen",
+      "answer": "vorzuzeigen",
+      "table": "haben-sein-brauchen-zu-stellung"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f08",
+      "kind": "form",
+      "verb": "brauchen",
+      "person": "du",
+      "answer": "brauchst",
+      "table": "haben-sein-brauchen-zu-formen"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f09",
+      "kind": "form",
+      "verb": "scheinen",
+      "person": "er",
+      "answer": "scheint",
+      "table": "haben-sein-brauchen-zu-formen"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f10",
+      "kind": "form",
+      "verb": "haben",
+      "person": "er",
+      "answer": "hat",
+      "table": "haben-sein-brauchen-zu-formen"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f11",
+      "kind": "form",
+      "verb": "sein",
+      "person": "sie (Plural)",
+      "answer": "sind",
+      "table": "haben-sein-brauchen-zu-formen"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-f12",
+      "kind": "form",
+      "verb": "wissen",
+      "person": "du",
+      "answer": "weißt",
+      "table": "haben-sein-brauchen-zu-formen"
+    },
+    {
+      "id": "haben-sein-brauchen-zu-w01",
+      "kind": "why",
+      "es": "Am Samstag brauchst du nicht zu kommen.",
+      "target": "nicht zu kommen",
+      "tr": { "en": "You do not need to come on Saturday.", "es": "El sábado no hace falta que vengas." },
+      "options": [
+        {
+          "text": { "en": "It is not necessary for you to come", "es": "No es necesario que vengas" }
+        },
+        {
+          "text": { "en": "You are not allowed to come", "es": "No tienes permiso para venir" },
+          "wrong": {
+            "en": "A ban is expressed with nicht dürfen. nicht brauchen only removes the obligation.",
+            "es": "Una prohibición se expresa con nicht dürfen. nicht brauchen solo quita la obligación."
+          }
+        },
+        {
+          "text": { "en": "You are not able to come", "es": "No puedes venir porque no te es posible" },
+          "wrong": {
+            "en": "Inability would be nicht können. brauchen is about need, not about ability.",
+            "es": "La imposibilidad sería nicht können. brauchen habla de necesidad, no de capacidad."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "haben-sein-brauchen-zu-w02",
+      "kind": "why",
+      "es": "Die Fenster sind abends zu schließen.",
+      "target": "zu schließen",
+      "tr": { "en": "The windows are to be closed in the evening.", "es": "Las ventanas deben cerrarse por la noche." },
+      "options": [
+        {
+          "text": { "en": "The windows are already closed in the evening", "es": "Las ventanas ya están cerradas por la noche" },
+          "wrong": {
+            "en": "A finished state would be sind geschlossen. zu schließen describes an action still to be done.",
+            "es": "Un estado terminado sería sind geschlossen. zu schließen describe una acción que falta por hacer."
+          }
+        },
+        {
+          "text": { "en": "Someone must close the windows in the evening", "es": "Alguien debe cerrar las ventanas por la noche" }
+        },
+        {
+          "text": { "en": "The windows close by themselves in the evening", "es": "Las ventanas se cierran solas por la noche" },
+          "wrong": {
+            "en": "sein + zu has a passive meaning: the windows do not act, somebody closes them.",
+            "es": "sein + zu tiene sentido pasivo: las ventanas no actúan, alguien las cierra."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "haben-sein-brauchen-zu-w03",
+      "kind": "why",
+      "es": "Ich habe noch zwei Berichte zu schreiben.",
+      "target": "zu schreiben",
+      "tr": { "en": "I still have two reports to write.", "es": "Todavía tengo que escribir dos informes." },
+      "options": [
+        {
+          "text": { "en": "I have already written the two reports", "es": "Ya escribí los dos informes" },
+          "wrong": {
+            "en": "That would be the Perfekt: ich habe geschrieben. With zu schreiben the work is still ahead.",
+            "es": "Eso sería el Perfekt: ich habe geschrieben. Con zu schreiben el trabajo todavía está pendiente."
+          }
+        },
+        {
+          "text": { "en": "I am allowed to write two more reports", "es": "Tengo permiso para escribir dos informes más" },
+          "wrong": {
+            "en": "Permission is expressed with dürfen. haben + zu expresses an obligation.",
+            "es": "El permiso se expresa con dürfen. haben + zu expresa una obligación."
+          }
+        },
+        {
+          "text": { "en": "I must still write two reports", "es": "Aún debo escribir dos informes" }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "haben-sein-brauchen-zu-w04",
+      "kind": "why",
+      "es": "Die Brücke droht einzustürzen.",
+      "target": "droht einzustürzen",
+      "tr": { "en": "The bridge is in danger of collapsing.", "es": "El puente amenaza con derrumbarse." },
+      "options": [
+        {
+          "text": { "en": "The bridge has just collapsed", "es": "El puente acaba de derrumbarse" },
+          "wrong": {
+            "en": "The collapse has not happened yet. drohen + zu speaks about a danger that is still coming.",
+            "es": "El derrumbe todavía no ocurre. drohen + zu habla de un peligro que aún está por llegar."
+          }
+        },
+        {
+          "text": { "en": "There is a danger that the bridge will collapse soon", "es": "Hay peligro de que el puente se derrumbe pronto" }
+        },
+        {
+          "text": { "en": "The bridge is going to be torn down as planned", "es": "El puente se va a demoler según lo planeado" },
+          "wrong": {
+            "en": "drohen is used for something bad and unwanted, not for a planned demolition.",
+            "es": "drohen se usa para algo malo y no deseado, no para una demolición planeada."
+          }
+        }
+      ],
+      "correctIndex": 1
+    }
+  ]
+}
