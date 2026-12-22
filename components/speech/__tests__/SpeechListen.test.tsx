@@ -27,7 +27,7 @@ import { getDb } from '@/lib/database';
 import { setLanguage, t } from '@/lib/i18n';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { getXp } from '@/lib/dailyXp';
-import { GREETINGS, GREETINGS_EN, LISTENING_PROGRESS_KEY, LISTENING_RATE_KEY, TAXI, quizKeyFor, runKeyFor, type ListeningData } from '@/lib/speech/listening';
+import { GREETINGS, GREETINGS_EN, PIAC_HU, LISTENING_PROGRESS_KEY, LISTENING_RATE_KEY, TAXI, quizKeyFor, runKeyFor, type ListeningData } from '@/lib/speech/listening';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { XP_ITEMS_GAME } from '@/lib/xpAward';
 import { makeFlush } from '@/test-utils/flush';
@@ -374,5 +374,18 @@ describe('Speak tab: greetings listening', () => {
     expect(back.getByTestId('speech-listen-left-1').props.accessibilityState.disabled).toBe(true);
     expect(back.getByTestId('speech-listen-left-2').props.accessibilityState.disabled).toBe(false);
     back.unmount();
+  });
+});
+
+describe('Speak tab: Hungarian market story', () => {
+  it('a Hungarian learner sees the card with its title and opens its 10 questions', async () => {
+    await getDb().setOnboarding('en', 'hu');
+    const view = await mount();
+    expect(view.getByText(sx.piacTitle)).toBeTruthy();
+    expect(view.getByText(sx.piacTeaser)).toBeTruthy();
+    await press(view, `speech-listen-card-${PIAC_HU.id}`);
+    expect(view.getByTestId('speech-listen-q-9-opt-0')).toBeTruthy();
+    expect(view.queryByTestId('speech-listen-q-10-opt-0')).toBeNull();
+    view.unmount();
   });
 });

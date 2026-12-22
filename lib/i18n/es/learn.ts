@@ -412,6 +412,8 @@ const es: typeof en = {
     historia4Teaser: 'En el programa Historia en la Radio, María explica por qué los españoles navegaron al oeste y qué encontraron, y Antonio no logra que pare. Escucha y luego contesta las preguntas.',
     historia5Title: 'Historia de México 5: España, Portugal y los tratados',
     historia5Teaser: 'Otra vez en Historia en la Radio, Antonio le pide a María respuestas de una frase sobre cómo España y Portugal dividieron el mundo. Ella no cumple. Escucha y luego contesta las preguntas.',
+    piacTitle: 'En el mercado',
+    piacTeaser: 'Pisti compra papas por segunda vez hoy y tiene mucha prisa. Erzsi, la vendedora del mercado, pronto descubre por qué. Escucha y luego contesta las preguntas.',
     quizTitle: 'Preguntas',
     quizInstruction: 'Las respuestas están en la grabación. Márcalas todas y luego pulsa Corregir.',
     quizResult: (right: number, total: number) => `${right} / ${total} correctas`,

@@ -1,0 +1,19 @@
+{
+  "id": "hu-piac",
+  "lang": "hu",
+  "level": "A2",
+  "durationSec": 69,
+  "pairs": [],
+  "questions": [
+    { "id": "p1", "q": "Mit kér Pisti?", "options": ["Két kiló hagymát", "Két kiló krumplit", "Egy kiló húst"], "answer": 1 },
+    { "id": "p2", "q": "Mikor vett Pisti először krumplit?", "options": ["Ma reggel", "Tegnap este", "Ma délben"], "answer": 0 },
+    { "id": "p3", "q": "Hol van most az a krumpli?", "options": ["A hűtőben", "Az asztalon", "A kukában"], "answer": 2 },
+    { "id": "p4", "q": "Mi égett oda?", "options": ["A gulyás", "A torta", "A hal"], "answer": 0 },
+    { "id": "p5", "q": "Mikor jön haza Kati?", "options": ["Négy órakor", "Fél ötkor", "Öt órakor"], "answer": 2 },
+    { "id": "p6", "q": "Hány óra van most?", "options": ["Fél öt", "Öt óra", "Hat óra"], "answer": 0 },
+    { "id": "p7", "q": "Mi nincs Pistiéknél otthon?", "options": ["Víz", "Hús", "Kenyér"], "answer": 1 },
+    { "id": "p8", "q": "Hol van az étterem?", "options": ["Szemben", "Balra", "Jobbra"], "answer": 0 },
+    { "id": "p9", "q": "Mi nagyon jó az étteremben?", "options": ["A pizza", "A gulyás", "A kávé"], "answer": 1 },
+    { "id": "p10", "q": "Kinek telefonál Erzsi a végén?", "options": ["Pistinek", "Az étteremnek", "Katinak"], "answer": 2 }
+  ]
+}

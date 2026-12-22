@@ -6,6 +6,7 @@ import {
   LO,
   GUSTAR,
   TACO,
+  PIAC_HU,
   HISTORIA_1,
   HISTORIA_2,
   HISTORIA_3,
@@ -35,6 +36,7 @@ import {
   serializeQuiz,
   serializeRun,
 } from '@/lib/speech/listening';
+import { t } from '@/lib/i18n';
 
 describe('listening data', () => {
   it('has pairs of a place and a greeting, and a known shape', () => {
@@ -46,13 +48,13 @@ describe('listening data', () => {
     expect(GREETINGS.durationSec).toBeGreaterThanOrEqual(0);
   });
 
-  it('English: 12 unique pairs, its own id; other targets have none', () => {
+  it('English: 12 unique pairs, its own id; Hungarian has the market story, German has none', () => {
     expect(GREETINGS_EN.id).toBe('en-greetings');
     expect(GREETINGS_EN.pairs).toHaveLength(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.place)).size).toBe(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.greeting)).size).toBe(12);
     expect(listeningItems('en')).toEqual([GREETINGS_EN]);
-    expect(listeningItems('hu')).toEqual([]);
+    expect(listeningItems('hu')).toEqual([PIAC_HU]);
     expect(listeningItems('de')).toEqual([]);
   });
 
@@ -93,6 +95,22 @@ describe('listening data', () => {
       expect(listenTitle(item.id, sx)).toBe(`h${n}`);
       expect(listenTeaser(item.id, 'es', sx)).toBe(`h${n}t`);
     });
+  });
+
+  it('Hungarian has the market story: 10 questions, own keys, title and teaser', () => {
+    expect(listeningItems('hu')).toEqual([PIAC_HU]);
+    expect(PIAC_HU.id).toBe('hu-piac');
+    expect(PIAC_HU.pairs).toHaveLength(0);
+    expect(PIAC_HU.questions).toHaveLength(10);
+    expect(runKeyFor(PIAC_HU)).toBe('speech-listen-run-hu-piac');
+    expect(quizKeyFor(PIAC_HU)).toBe('speech-listen-quiz-hu-piac');
+    const sx = t().speechTab;
+    expect(listenTitle(PIAC_HU.id, sx)).toBe(sx.piacTitle);
+    expect(listenTeaser(PIAC_HU.id, 'hu', sx)).toBe(sx.piacTeaser);
+    for (const q of PIAC_HU.questions ?? []) {
+      expect(new Set(q.options).size).toBe(3);
+      expect(q.answer >= 0 && q.answer < 3).toBe(true);
+    }
   });
 
   it('the run key: the two greetings keep their original keys, others get their id', () => {
