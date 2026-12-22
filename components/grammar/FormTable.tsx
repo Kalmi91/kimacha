@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   person: { justifyContent: 'center', paddingHorizontal: PERSON_PAD },
   personText: { fontWeight: '700' },
   cell: { flexBasis: 0, flexShrink: 1, justifyContent: 'center', paddingHorizontal: CELL_PAD },
-  split: { flexDirection: 'row', alignItems: 'baseline' },
+  split: { flexDirection: 'row', alignItems: 'flex-end' },
   stack: { gap: 8, alignSelf: 'stretch' },
   stackPerson: { paddingVertical: 8, paddingHorizontal: 10, fontSize: 14.5, fontWeight: '800' },
   stackLine: { flexDirection: 'row', paddingVertical: 5, paddingHorizontal: 10, gap: 10 },

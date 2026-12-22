@@ -41,13 +41,13 @@ function VerbTable({ table, lang, color, index }: { table: A2Table; lang: Conten
       <View testID={`practice-table-${index}`} accessibilityLiveRegion="polite">
         {(verbs[sel]?.rows ?? []).map((r, ri) => (
           <View key={ri} style={[styles.vrow, { borderTopColor: colors.border }]}>
-            <View style={styles.person}>
+            <View style={[styles.person, styles.besideForm]}>
               <MarkupText text={textOf(r.person, lang)} color={g.mu} style={styles.small} />
             </View>
             <View style={styles.form}>
               <MarkupText text={r.form} style={styles.formText} />
             </View>
-            <View style={styles.meaning}>
+            <View style={[styles.meaning, styles.besideForm]}>
               <Text style={[styles.small, { color: g.mu }]}>{textOf(r.meaning, lang)}</Text>
             </View>
           </View>
@@ -78,7 +78,7 @@ function GridTable({ table, lang }: { table: A2Table; lang: ContentLang }) {
           {(table.rows ?? []).map((row, ri) => (
             <View key={ri} style={[styles.vrow, { borderTopColor: colors.border }]}>
               {row.map((cell, c) => (
-                <View key={c} style={[styles.cell, { width: width(c), flex: wide ? undefined : 1 }]}>
+                <View key={c} style={[styles.cell, !('form' in cell) && styles.besideForm, { width: width(c), flex: wide ? undefined : 1 }]}>
                   {'form' in cell ? (
                     <MarkupText text={cell.form} style={wide ? styles.gridForm : styles.formText} />
                   ) : (
@@ -139,11 +139,13 @@ const styles = StyleSheet.create({
   h3: { fontSize: 18, fontWeight: '700', marginTop: 12 },
   note: { fontSize: 14, lineHeight: 20 },
   group: { gap: 6 },
-  vrow: { flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 7, borderTopWidth: StyleSheet.hairlineWidth },
+  vrow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 7, borderTopWidth: StyleSheet.hairlineWidth },
   person: { flex: 1.1 },
   form: { flex: 1.3 },
   meaning: { flex: 1.4 },
   cell: { paddingHorizontal: 3 },
+  // small text next to an 18 px form: keeps the two first lines level
+  besideForm: { paddingTop: 4 },
   small: { fontSize: 14 },
   formText: { fontSize: 18 },
   gridForm: { fontSize: 15 },
