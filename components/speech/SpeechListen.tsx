@@ -9,6 +9,7 @@ import { Card } from '@/components/grammar/Brutal';
 import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame from '@/components/practice/GameFrame';
 import ListenQuestion from '@/components/speech/ListenQuestion';
+import RateChips from '@/components/speech/RateChips';
 import SpeedBar from '@/components/speech/SpeedBar';
 import XpChip from '@/components/XpChip';
 import type { PcicTarget } from '@/data/pcic';
@@ -23,7 +24,6 @@ import {
   LISTENING_RATE_KEY,
   quizKeyFor,
   runKeyFor,
-  RATES,
   answerQuiz,
   checkQuiz,
   clock,
@@ -421,35 +421,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
           >
             <Text style={[styles.chipText, { color: colors.text }]}>{`↺ ${sx.replay}`}</Text>
           </Pressable>
-          {look ? (
-            <SpeedBar value={rate} onChange={previewRate} onCommit={saveRate} />
-          ) : (
-            <View style={styles.rates}>
-              {RATES.map((r) => {
-                const on = r === rate;
-                return (
-                  <Pressable
-                    key={r}
-                    testID={`speech-listen-rate-${r}`}
-                    accessibilityRole="button"
-                    accessibilityLabel={sx.speedA11y(`${r}x`)}
-                    accessibilityState={{ selected: on }}
-                    onPress={() => chooseRate(r)}
-                    style={[
-                      styles.rate,
-                      themedEdgeStyle(g),
-                      {
-                        backgroundColor: on ? colors.tint : colors.card,
-                        borderColor: on ? colors.tint : colors.border,
-                      },
-                    ]}
-                  >
-                    <Text style={[styles.chipText, { color: on ? colors.onTint : colors.text }]}>{`${r}x`}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          )}
+          {look ? <SpeedBar value={rate} onChange={previewRate} onCommit={saveRate} /> : <RateChips value={rate} onChoose={chooseRate} />}
         </Card>
 
         {restored && n > 0 && (
@@ -576,16 +548,6 @@ const styles = StyleSheet.create({
   replay: {
     minHeight: tapTarget,
     borderRadius: radius.md,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-  },
-  rates: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  rate: {
-    minHeight: tapTarget,
-    minWidth: tapTarget,
-    borderRadius: radius.full,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

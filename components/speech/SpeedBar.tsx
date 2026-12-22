@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type GestureResponderEvent, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { fontSize, fontWeight, spacing, tapTarget } from '@/constants/Theme';
@@ -27,7 +27,9 @@ export default function SpeedBar({ value, onChange, onCommit }: Props) {
   const [width, setWidth] = useState(0);
   const start = useRef({ x: 0, y: 0, left: 0 });
   const latest = useRef(value);
-  latest.current = value;
+  useEffect(() => {
+    latest.current = value;
+  }, [value]);
 
   const change = (step: number) => {
     const next = RATES[clampStep(step)];

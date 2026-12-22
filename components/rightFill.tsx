@@ -3,7 +3,6 @@ import type { ViewStyle } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { ON_FILL } from '@/constants/GrammarPalettes';
-import { bestOn } from '@/constants/Skins';
 import GradientFill from '@/components/GradientFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { gradientStyle } from '@/lib/gradientStyle';
@@ -26,5 +25,5 @@ export function useRightFill(gradientTestID = 'right-fill-gradient'): RightFill 
     };
   }
   const fill = Colors[theme].successFill;
-  return { style: { backgroundColor: fill }, ink: bestOn(fill, [ON_FILL, '#FFFFFF']), gradient: null };
+  return { style: { backgroundColor: fill }, ink: ON_FILL, gradient: null };
 }
