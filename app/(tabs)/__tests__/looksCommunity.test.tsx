@@ -25,7 +25,7 @@ let mockWindow = { width: 1440, height: 900, scale: 1, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 
 import { render, waitFor } from '@testing-library/react-native';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import TabLayout from '@/app/(tabs)/_layout';
 import type { SkinId } from '@/constants/Skins';
@@ -86,5 +86,11 @@ describe.each<SkinId>(['night', 'vonal', 'edes', 'radio'])('Community tab in %s'
     expect(on.getByTestId('tab-icon-active')).toBeTruthy();
     on.unmount();
     expect(press(false).queryByTestId('tab-icon-active')).toBeNull();
+  });
+
+  it('the red dot sits on the corner of the icon, not above it (Sweet and Kitchen radio have a taller slot)', async () => {
+    const press = await community(skin, 390);
+    const top = StyleSheet.flatten(press(false).getByTestId('tab-dot-community').props.style).top;
+    expect(top).toBe(skin === 'edes' || skin === 'radio' ? 7 : 0);
   });
 });

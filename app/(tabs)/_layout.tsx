@@ -142,7 +142,7 @@ export default function TabLayout() {
       const icon = (
         <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, (skin.look === 'sweet' || skin.look === 'radio') && styles.iconSlotSweet]}>
           {tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}
-          {dotTestID ? <View testID={dotTestID} style={[styles.dot, { backgroundColor: colors.danger }]} /> : null}
+          {dotTestID ? <View testID={dotTestID} style={[styles.dot, (skin.look === 'sweet' || skin.look === 'radio') && styles.dotSweet, { backgroundColor: colors.danger }]} /> : null}
         </View>
       );
       if (!wide) {
@@ -337,6 +337,8 @@ const styles = StyleSheet.create({
   capsule: { width: 54, maxWidth: '100%', height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   capsuleClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 17, overflow: 'hidden' },
   iconSlotSweet: { width: 48, height: 48 },
+  // the 48 px slot is 14 px taller than Night's: half of it down, so the dot stays on the icon's corner
+  dotSweet: { top: 7 },
   circle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   square: { width: 48, height: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   appName: { position: 'absolute', top: 22, left: 24, fontSize: 24, fontWeight: '700' },
