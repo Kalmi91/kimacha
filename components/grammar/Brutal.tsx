@@ -451,7 +451,7 @@ export function SegmentBar({
           style={[
             styles.segment,
             {
-              borderColor: roleColor(g, shape.borderColor),
+              borderColor: g.extra.barEdge ?? roleColor(g, shape.borderColor),
               borderWidth: Math.min(2, shape.borderWidth),
               backgroundColor: i < filled ? doneColor(i) : 'transparent',
               ...smallRadius(shape, 4),
@@ -485,7 +485,7 @@ export function ContinuousBar({
       style={[
         styles.continuousTrack,
         track
-          ? { backgroundColor: track, ...(shape.barHeight ? { height: shape.barHeight } : null), ...radiusStyle(shape.barRadius ?? 0) }
+          ? { backgroundColor: track, ...(shape.barHeight ? { height: shape.barHeight } : null), ...radiusStyle(shape.barRadius ?? 0), ...(g.extra.barEdge ? { borderWidth: 1, borderColor: g.extra.barEdge } : null) }
           : { borderColor: roleColor(g, shape.borderColor), borderWidth: Math.min(2, shape.borderWidth), ...smallRadius(shape, 4) },
         style,
       ]}

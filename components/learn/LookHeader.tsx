@@ -148,7 +148,8 @@ const styles = StyleSheet.create({
   columnValue: { fontSize: 22, lineHeight: 26, fontWeight: '700' },
   columnLabel: { fontSize: 15, lineHeight: 19 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  bar: { flex: 1 },
+  // On the ground the track shows without the edge a card needs (extra.barEdge).
+  bar: { flex: 1, borderWidth: 0 },
   total: { fontSize: 15, fontWeight: '600' },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   footerRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingHorizontal: 28, paddingBottom: 8 },

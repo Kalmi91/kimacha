@@ -283,15 +283,16 @@ export const SKINS: Record<SkinId, Skin> = {
     look: 'line',
     boldAs: 'jost',
   },
-  // Sweet (look D): pink ground, white cards, raspberry buttons; the frames are the colour of the paper.
+  // Sweet (look D): pink ground, white cards, raspberry buttons. The frames are the pink of the ground: unseen there,
+  // seen on a white card. barEdge (also Kitchen radio): the edge of an empty progress bar, seen on both.
   edes: {
     id: 'edes',
     group: 'looks',
     modes: ['light'],
     colors: {
       light: {
-        bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', onB: '#5A1238', c: '#E3D0FF', border: '#FFFFFF',
-        extra: { progressTrack: '#FFFFFF', progressFill: '#FF8DB8', statusBar: '#FFD3E4', tabBar: '#FFFFFF', feedbackPaper: '#FFF0F6', plainBlank: '1' },
+        bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', onB: '#5A1238', c: '#E3D0FF', border: '#FFD3E4',
+        extra: { progressTrack: '#FFFFFF', progressFill: '#FF8DB8', statusBar: '#FFD3E4', tabBar: '#FFFFFF', feedbackPaper: '#FFF0F6', plainBlank: '1', barEdge: '#FF9CC4' },
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 7 },
@@ -312,7 +313,7 @@ export const SKINS: Record<SkinId, Skin> = {
     colors: {
       light: {
         bg: '#DCE8E1', paper: '#FFFFFF', ink: '#17332C', mu: '#3F5C54', a: '#1F5A4A', onA: '#FFFFFF', b: '#F2C14E', onB: '#17332C', c: '#A83A2C', border: '#1F5A4A',
-        extra: { progressTrack: '#FFFFFF', progressFill: '#1F5A4A', statusBar: '#DCE8E1', tabBar: '#1F5A4A', feedbackPaper: '#EEF4F1', plainBlank: '1' },
+        extra: { progressTrack: '#FFFFFF', progressFill: '#1F5A4A', statusBar: '#DCE8E1', tabBar: '#1F5A4A', feedbackPaper: '#EEF4F1', plainBlank: '1', barEdge: '#1F5A4A' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 12, buttonRadius: 12, shadowOffset: 0, borderColor: 'border', barHeight: 12, barRadius: 6 },
