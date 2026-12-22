@@ -3,6 +3,7 @@ import { BACKUP_TABLES, type BackupPayload } from './backup';
 import type { Sm2Card } from './sm2';
 import type { MistakeBatchRow } from './mistakes/deck';
 import { runMigrations } from './db/migrations';
+import { ensureSingletonRows } from './db/singletonRows';
 import { DbCore, decodeGameData, encodeGameData } from './db/core';
 import type { DbStore, LevelRow, MetaColumn, SettingColumn, StreakRow } from './db/store';
 import type { DB } from './dbTypes';
@@ -298,6 +299,8 @@ class SqliteStore implements DbStore {
           );
         }
       }
+      // A backup can carry an empty streak or user_meta table; the app does not restart after a restore.
+      await ensureSingletonRows(db);
     });
   }
 }

@@ -1,5 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import { CARD_ID_PREFIXES, LEARN_RESUME_GAME_ID, LEARN_RESUME_ITEM_ID, learnDaysFromRows, legacyCardPair, legacyPairByPrefix } from './cardPairs';
+import { ensureSingletonRows } from './singletonRows';
 
 // the schema creation + every migration
 // (formerly SQLiteDB.open(), lib/database.ts),
@@ -406,12 +407,6 @@ export async function applyMigrations(db: SQLite.SQLiteDatabase, migrations: rea
 // onboarding so the caller (SQLiteDB.open()) can set this.activePair.
 export async function runMigrations(db: SQLite.SQLiteDatabase): Promise<string> {
   await applyMigrations(db, MIGRATIONS);
-  await db.runAsync('INSERT OR IGNORE INTO streak (id, current_count, longest_count) VALUES (1, 0, 0)');
-  const meta = await db.getFirstAsync<any>('SELECT id FROM user_meta WHERE id = 1');
-  if (!meta) {
-    // user_id is NOT NULL but nothing reads it (the analytics that sent it are gone),
-    // so a new install gets an empty value, not a persistent random identifier.
-    await db.runAsync('INSERT INTO user_meta (id, user_id, first_use_date) VALUES (1, ?, ?)', ['', new Date().toISOString()]);
-  }
+  await ensureSingletonRows(db);
   return readActivePair(db);
 }
