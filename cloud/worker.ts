@@ -6,6 +6,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { nameKey } from '../lib/cloud/validate';
 import { ADMIN_PAGE } from './admin';
+import { handleMove } from './move';
 import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
 import type { AdminUserRow, FunnelRow } from './logic';
 
@@ -13,6 +14,9 @@ interface Env {
   ASSETS: Fetcher;
   USERS: DurableObjectNamespace<KimachaUsers>;
   ADMIN_KEY?: string;
+  // the move of the web app to a new address (move.ts): on only when both are set and differ
+  APP_ORIGIN?: string;
+  OLD_ORIGIN?: string;
 }
 
 type UserRow = {
@@ -390,6 +394,8 @@ export default {
       return new Response(ADMIN_PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
     }
     if (pathname.startsWith('/api/')) return env.USERS.get(env.USERS.idFromName('users')).fetch(req);
+    const moved = await handleMove(req, env);
+    if (moved) return moved;
     return env.ASSETS.fetch(req);
   },
 } satisfies ExportedHandler<Env>;
