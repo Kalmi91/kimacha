@@ -1,0 +1,1593 @@
+{
+  "schema": 2,
+  "topic": "indefinite_pronouns",
+  "level": "A2",
+  "title": {
+    "en": "Someone, Anything, Nowhere",
+    "es": "Someone, anything, nowhere"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Some-, any-, no- and every- join -one / -body (people), -thing (things) and -where (places). Spanish “alguien, algo, nadie, nada, todos, en ninguna parte” become one English word. Say “Someone is here” and “I didn’t see anybody”.",
+        "es": "Some-, any-, no- y every- se unen con -one / -body (personas), -thing (cosas) y -where (lugares). «Alguien, algo, nadie, nada, todos, en ninguna parte» son una sola palabra en inglés. Di «Someone is here» y «I didn’t see anybody»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ip-words",
+      "title": {
+        "en": "The words",
+        "es": "Las palabras"
+      },
+      "header": [
+        {
+          "en": "Beginning",
+          "es": "Inicio"
+        },
+        {
+          "en": "people",
+          "es": "personas"
+        },
+        {
+          "en": "things",
+          "es": "cosas"
+        },
+        {
+          "en": "places",
+          "es": "lugares"
+        }
+      ],
+      "rows": [
+        [
+          "some-",
+          "someone",
+          "something",
+          "somewhere"
+        ],
+        [
+          "any-",
+          "anyone",
+          "anything",
+          "anywhere"
+        ],
+        [
+          "no-",
+          "no one",
+          "nothing",
+          "nowhere"
+        ],
+        [
+          "every-",
+          "everyone",
+          "everything",
+          "everywhere"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Which one?",
+        "es": "¿Cuál uso?"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "some-: statements, and also offers and requests.",
+            "es": "some-: afirmaciones, y también ofrecimientos y peticiones."
+          },
+          "examples": [
+            {
+              "es": "Someone is at the door.",
+              "tr": {
+                "en": "Someone is at the door.",
+                "es": "Hay alguien en la puerta."
+              }
+            },
+            {
+              "es": "Would you like something to drink?",
+              "tr": {
+                "en": "Would you like something to drink?",
+                "es": "¿Quieres algo de tomar?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "any-: questions and negative sentences.",
+            "es": "any-: preguntas y oraciones negativas."
+          },
+          "examples": [
+            {
+              "es": "Is anybody home?",
+              "tr": {
+                "en": "Is anybody home?",
+                "es": "¿Hay alguien en casa?"
+              }
+            },
+            {
+              "es": "I didn't buy anything.",
+              "tr": {
+                "en": "I didn't buy anything.",
+                "es": "No compré nada."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "no-: a negative meaning with a positive verb.",
+            "es": "no-: sentido negativo con un verbo afirmativo."
+          },
+          "examples": [
+            {
+              "es": "Nobody knows the answer.",
+              "tr": {
+                "en": "Nobody knows the answer.",
+                "es": "Nadie sabe la respuesta."
+              }
+            },
+            {
+              "es": "We have nothing to eat.",
+              "tr": {
+                "en": "We have nothing to eat.",
+                "es": "No tenemos nada de comer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Grammar around them",
+        "es": "La gramática alrededor"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "They take a singular verb: is, has, likes.",
+            "es": "Llevan el verbo en singular: is, has, likes."
+          },
+          "examples": [
+            {
+              "es": "Everybody likes pizza.",
+              "tr": {
+                "en": "Everybody likes pizza.",
+                "es": "A todos les gusta la pizza."
+              }
+            },
+            {
+              "es": "Everything is ready.",
+              "tr": {
+                "en": "Everything is ready.",
+                "es": "Todo está listo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The adjective goes after the word: something new.",
+            "es": "El adjetivo va después: something new."
+          },
+          "examples": [
+            {
+              "es": "I want something cold.",
+              "tr": {
+                "en": "I want something cold.",
+                "es": "Quiero algo frío."
+              }
+            },
+            {
+              "es": "We met someone new.",
+              "tr": {
+                "en": "We met someone new.",
+                "es": "Conocimos a alguien nuevo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Only one negative: “I didn’t see anybody” or “I saw nobody”. Never “I didn’t see nobody”.",
+        "es": "Solo una negación: «I didn’t see anybody» o «I saw nobody». Nunca «I didn’t see nobody»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Todos están aquí” is “Everyone is here”, not “Everyone are here”.",
+        "es": "«Todos están aquí» es «Everyone is here», no «Everyone are here»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "For people, write one word: “everyone”.",
+        "es": "Para personas es una sola palabra: «everyone», «everybody». «Every body» significa cada cuerpo."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Some-, any-, no- and every- join with -one, -thing and -where. Use some- in statements and offers: «Someone is here». Use any- in questions and negatives: «I didn't see anybody». No- is negative on its own: «Nobody called». The verb is singular: «Everybody likes pizza».",
+    "es": "Some-, any-, no- y every- se unen con -one, -thing y -where. Usa some- en afirmaciones y ofrecimientos: «Someone is here». Usa any- en preguntas y negaciones: «I didn't see anybody». No- ya es negativo: «Nobody called». El verbo va en singular: «Everybody likes pizza»."
+  },
+  "glossary": [
+    {
+      "word": "anybody",
+      "gloss": {
+        "en": "anyone (in questions and negatives)",
+        "es": "alguien, nadie"
+      }
+    },
+    {
+      "word": "anyone",
+      "gloss": {
+        "en": "any person (in questions and negatives)",
+        "es": "alguien, nadie (en preguntas y negaciones)"
+      }
+    },
+    {
+      "word": "anything",
+      "gloss": {
+        "en": "any thing (in questions and negatives)",
+        "es": "algo, nada (en preguntas y negaciones)"
+      }
+    },
+    {
+      "word": "anywhere",
+      "gloss": {
+        "en": "any place (in questions and negatives)",
+        "es": "algún lado, ningún lado"
+      }
+    },
+    {
+      "word": "everywhere",
+      "gloss": {
+        "en": "in all places",
+        "es": "en todas partes"
+      }
+    },
+    {
+      "word": "follows",
+      "gloss": {
+        "en": "from the verb follow",
+        "es": "del verbo follow (seguir)"
+      }
+    },
+    {
+      "word": "fun",
+      "gloss": {
+        "en": "enjoyable",
+        "es": "divertido"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "muy bien, genial"
+      }
+    },
+    {
+      "word": "hear",
+      "gloss": {
+        "en": "to get sounds with your ears",
+        "es": "oír"
+      }
+    },
+    {
+      "word": "knocking",
+      "gloss": {
+        "en": "hitting a door with your hand",
+        "es": "tocando (la puerta)"
+      }
+    },
+    {
+      "word": "let's",
+      "gloss": {
+        "en": "used to suggest something",
+        "es": "vamos a..."
+      }
+    },
+    {
+      "word": "nowhere",
+      "gloss": {
+        "en": "no place",
+        "es": "en ningún lado"
+      }
+    },
+    {
+      "word": "ok",
+      "gloss": {
+        "en": "all right",
+        "es": "bien"
+      }
+    },
+    {
+      "word": "perfect",
+      "gloss": {
+        "en": "with no mistakes",
+        "es": "perfecto"
+      }
+    },
+    {
+      "word": "secret",
+      "gloss": {
+        "en": "something you do not tell",
+        "es": "secreto"
+      }
+    },
+    {
+      "word": "sit",
+      "gloss": {
+        "en": "to rest on a chair",
+        "es": "sentarse"
+      }
+    },
+    {
+      "word": "sitting",
+      "gloss": {
+        "en": "from the verb sit",
+        "es": "sentado"
+      }
+    },
+    {
+      "word": "soccer",
+      "gloss": {
+        "en": "a ball game played with the feet",
+        "es": "fútbol"
+      }
+    },
+    {
+      "word": "something",
+      "gloss": {
+        "en": "a thing that we do not name",
+        "es": "algo"
+      }
+    },
+    {
+      "word": "somewhere",
+      "gloss": {
+        "en": "a place that we do not name",
+        "es": "algún lado"
+      }
+    },
+    {
+      "word": "strange",
+      "gloss": {
+        "en": "not normal",
+        "es": "raro"
+      }
+    },
+    {
+      "word": "sweet",
+      "gloss": {
+        "en": "with sugar in it",
+        "es": "dulce"
+      }
+    },
+    {
+      "word": "would",
+      "gloss": {
+        "en": "used in polite offers",
+        "es": "se usa en ofrecimientos amables"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ip-01",
+      "sentence": "___ is knocking on the door.",
+      "options": [
+        "Someone",
+        "Anyone",
+        "No"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "In a statement about an unknown person, use someone.",
+        "es": "En una afirmación sobre una persona desconocida se usa someone."
+      },
+      "wrong": {
+        "Anyone": {
+          "en": "“Anyone is knocking” would mean that any person at all does it.",
+          "es": "«Anyone is knocking» significaría que cualquier persona lo hace."
+        },
+        "No": {
+          "en": "“No” alone is not a person; you would need “no one”.",
+          "es": "«No» solo no es una persona; haría falta «no one»."
+        }
+      },
+      "examples": [
+        "Someone called you.",
+        "Someone is in the kitchen."
+      ],
+      "tr": {
+        "en": "Someone is knocking on the door.",
+        "es": "Alguien está tocando la puerta."
+      }
+    },
+    {
+      "id": "ip-02",
+      "sentence": "I can't find my keys ___.",
+      "options": [
+        "anywhere",
+        "nowhere",
+        "somewhere"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After a negative verb (can't), use anywhere.",
+        "es": "Después de un verbo negativo (can't) va anywhere."
+      },
+      "wrong": {
+        "nowhere": {
+          "en": "“Can't” is already negative; “nowhere” would be a second negative.",
+          "es": "«Can't» ya es negativo; «nowhere» sería una segunda negación."
+        },
+        "somewhere": {
+          "en": "“Somewhere” goes in positive sentences: They are somewhere.",
+          "es": "«Somewhere» va en oraciones afirmativas: They are somewhere."
+        }
+      },
+      "examples": [
+        "I don't see it anywhere.",
+        "We didn't go anywhere."
+      ],
+      "tr": {
+        "en": "I can't find my keys anywhere.",
+        "es": "No encuentro mis llaves por ningún lado."
+      }
+    },
+    {
+      "id": "ip-03",
+      "sentence": "The box is empty. There is ___ in it.",
+      "options": [
+        "nothing",
+        "anything",
+        "something"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The verb is positive and the box is empty: nothing.",
+        "es": "El verbo es afirmativo y la caja está vacía: nothing."
+      },
+      "wrong": {
+        "anything": {
+          "en": "“Anything” needs a negative verb: There isn't anything in it.",
+          "es": "«Anything» necesita un verbo negativo: There isn't anything in it."
+        },
+        "something": {
+          "en": "“Something” would mean the box is not empty.",
+          "es": "«Something» significaría que la caja no está vacía."
+        }
+      },
+      "examples": [
+        "There is nothing to do.",
+        "I have nothing to say."
+      ],
+      "tr": {
+        "en": "The box is empty. There is nothing in it.",
+        "es": "La caja está vacía. No hay nada."
+      }
+    },
+    {
+      "id": "ip-04",
+      "sentence": "Everybody in my family ___ soccer.",
+      "options": [
+        "likes",
+        "like",
+        "are liking"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Everybody takes a singular verb: likes.",
+        "es": "Everybody lleva el verbo en singular: likes."
+      },
+      "wrong": {
+        "like": {
+          "en": "It means many people, but grammatically “everybody” is singular.",
+          "es": "Se refiere a muchas personas, pero «everybody» es singular."
+        },
+        "are liking": {
+          "en": "“Like” is not used in the -ing form for tastes.",
+          "es": "«Like» no se usa en -ing para gustos."
+        }
+      },
+      "examples": [
+        "Everybody knows him.",
+        "Everyone has a phone."
+      ],
+      "tr": {
+        "en": "Everybody in my family likes soccer.",
+        "es": "A todos en mi familia les gusta el fútbol."
+      }
+    },
+    {
+      "id": "ip-05",
+      "sentence": "Did ___ call me this morning?",
+      "options": [
+        "anyone",
+        "anywhere",
+        "everything"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "In an open question about people, use anyone.",
+        "es": "En una pregunta abierta sobre personas se usa anyone."
+      },
+      "wrong": {
+        "anywhere": {
+          "en": "“Anywhere” is a place; the caller has to be a person.",
+          "es": "«Anywhere» es un lugar; quien llama tiene que ser una persona."
+        },
+        "everything": {
+          "en": "“Everything” is for things; things do not call you.",
+          "es": "«Everything» es para cosas; las cosas no llaman."
+        }
+      },
+      "examples": [
+        "Did anyone see it?",
+        "Does anyone have a pen?"
+      ],
+      "tr": {
+        "en": "Did anyone call me this morning?",
+        "es": "¿Me llamó alguien esta mañana?"
+      }
+    },
+    {
+      "id": "ip-06",
+      "sentence": "I'm hungry. I want ___ to eat.",
+      "options": [
+        "something",
+        "anything",
+        "nothing"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A wish in a positive sentence: something.",
+        "es": "Un deseo en oración afirmativa: something."
+      },
+      "wrong": {
+        "anything": {
+          "en": "“I want anything” sounds wrong; “anything” would mean whatever it is.",
+          "es": "«I want anything» suena mal; «anything» significaría lo que sea."
+        },
+        "nothing": {
+          "en": "You are hungry, so you do not want “nothing”.",
+          "es": "Tienes hambre, así que no quieres «nothing»."
+        }
+      },
+      "examples": [
+        "I need something cold.",
+        "She bought something for you."
+      ],
+      "tr": {
+        "en": "I'm hungry. I want something to eat.",
+        "es": "Tengo hambre. Quiero algo de comer."
+      }
+    },
+    {
+      "id": "ip-07",
+      "sentence": "We didn't meet ___ new at the party.",
+      "options": [
+        "anybody",
+        "nobody",
+        "somebody"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "With didn't, use anybody.",
+        "es": "Con didn't se usa anybody."
+      },
+      "wrong": {
+        "nobody": {
+          "en": "Double negative: say “didn't meet anybody” or “met nobody”.",
+          "es": "Doble negación: di «didn't meet anybody» o «met nobody»."
+        },
+        "somebody": {
+          "en": "“Somebody” does not fit a plain negative statement.",
+          "es": "«Somebody» no encaja en una negación simple."
+        }
+      },
+      "examples": [
+        "I didn't tell anybody.",
+        "She doesn't know anybody here."
+      ],
+      "tr": {
+        "en": "We didn't meet anybody new at the party.",
+        "es": "No conocimos a nadie nuevo en la fiesta."
+      }
+    },
+    {
+      "id": "ip-08",
+      "sentence": "___ was late, so we started on time.",
+      "options": [
+        "Nobody",
+        "Anybody",
+        "Somebody"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The meaning is “not one person”: nobody, with a positive verb.",
+        "es": "El sentido es «ni una persona»: nobody, con verbo afirmativo."
+      },
+      "wrong": {
+        "Anybody": {
+          "en": "“Anybody” cannot start a negative statement like this.",
+          "es": "«Anybody» no puede iniciar así una oración negativa."
+        },
+        "Somebody": {
+          "en": "If somebody was late, you could not start on time.",
+          "es": "Si alguien llegó tarde, no podrían empezar a tiempo."
+        }
+      },
+      "examples": [
+        "Nobody is perfect.",
+        "Nobody told me."
+      ],
+      "tr": {
+        "en": "Nobody was late, so we started on time.",
+        "es": "Nadie llegó tarde, así que empezamos a tiempo."
+      }
+    },
+    {
+      "id": "ip-09",
+      "sentence": "Is there ___ good on TV tonight?",
+      "options": [
+        "anything",
+        "anywhere",
+        "anyone"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "We are asking about things (a show, a movie): anything.",
+        "es": "Preguntamos por cosas (un programa, una película): anything."
+      },
+      "wrong": {
+        "anywhere": {
+          "en": "“Anywhere” asks about a place.",
+          "es": "«Anywhere» pregunta por un lugar."
+        },
+        "anyone": {
+          "en": "“Anyone good” would be a person, for example a good actor.",
+          "es": "«Anyone good» sería una persona, por ejemplo un buen actor."
+        }
+      },
+      "examples": [
+        "Is there anything new?",
+        "Is there anything in the fridge?"
+      ],
+      "tr": {
+        "en": "Is there anything good on TV tonight?",
+        "es": "¿Hay algo bueno en la tele hoy?"
+      }
+    },
+    {
+      "id": "ip-10",
+      "sentence": "My dog follows me ___ I go.",
+      "options": [
+        "everywhere",
+        "everything",
+        "everyone"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It is about places: everywhere.",
+        "es": "Se trata de lugares: everywhere."
+      },
+      "wrong": {
+        "everything": {
+          "en": "“Everything” means all the things, not all the places.",
+          "es": "«Everything» son todas las cosas, no todos los lugares."
+        },
+        "everyone": {
+          "en": "“Everyone” means all the people.",
+          "es": "«Everyone» son todas las personas."
+        }
+      },
+      "examples": [
+        "I looked everywhere.",
+        "There are cars everywhere."
+      ],
+      "tr": {
+        "en": "My dog follows me everywhere I go.",
+        "es": "Mi perro me sigue a todas partes."
+      }
+    },
+    {
+      "id": "ip-11",
+      "sentence": "Would you like ___ to drink?",
+      "options": [
+        "something",
+        "nothing",
+        "everything"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "An offer: something sounds friendly and expects a yes.",
+        "es": "Un ofrecimiento: something suena amable y espera un sí."
+      },
+      "wrong": {
+        "nothing": {
+          "en": "That would offer no drink at all.",
+          "es": "Eso ofrecería no tomar nada."
+        },
+        "everything": {
+          "en": "You do not offer all the drinks at once.",
+          "es": "No se ofrecen todas las bebidas a la vez."
+        }
+      },
+      "examples": [
+        "Would you like something sweet?",
+        "Can I get you something?"
+      ],
+      "tr": {
+        "en": "Would you like something to drink?",
+        "es": "¿Quieres algo de tomar?"
+      }
+    },
+    {
+      "id": "ip-12",
+      "sentence": "I have ___ to tell you.",
+      "options": [
+        "something important",
+        "important something",
+        "anything important"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The adjective goes after something.",
+        "es": "El adjetivo va después de something."
+      },
+      "wrong": {
+        "important something": {
+          "en": "Spanish and English agree here: the adjective follows (algo importante).",
+          "es": "El adjetivo va detrás, igual que en «algo importante»."
+        },
+        "anything important": {
+          "en": "In a positive sentence like this, use something.",
+          "es": "En una oración afirmativa como esta se usa something."
+        }
+      },
+      "examples": [
+        "I saw something strange.",
+        "We need someone new."
+      ],
+      "tr": {
+        "en": "I have something important to tell you.",
+        "es": "Tengo algo importante que decirte."
+      }
+    },
+    {
+      "id": "ip-13",
+      "sentence": "She lives ___ near the beach.",
+      "options": [
+        "somewhere",
+        "someone",
+        "something"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A place that we do not name: somewhere.",
+        "es": "Un lugar que no nombramos: somewhere."
+      },
+      "wrong": {
+        "someone": {
+          "en": "“Someone” is a person, not a place.",
+          "es": "«Someone» es una persona, no un lugar."
+        },
+        "something": {
+          "en": "“Something” is a thing, not a place.",
+          "es": "«Something» es una cosa, no un lugar."
+        }
+      },
+      "examples": [
+        "Let's go somewhere quiet.",
+        "It's somewhere in my room."
+      ],
+      "tr": {
+        "en": "She lives somewhere near the beach.",
+        "es": "Vive en algún lugar cerca de la playa."
+      }
+    },
+    {
+      "id": "ip-14",
+      "sentence": "The store was closed. We bought ___.",
+      "options": [
+        "nothing",
+        "anything",
+        "everything"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The verb is positive and we bought no item: nothing.",
+        "es": "El verbo es afirmativo y no compramos ningún artículo: nothing."
+      },
+      "wrong": {
+        "anything": {
+          "en": "It needs a negative verb: We didn't buy anything.",
+          "es": "Necesita un verbo negativo: We didn't buy anything."
+        },
+        "everything": {
+          "en": "You cannot buy everything in a closed store.",
+          "es": "No se puede comprar todo en una tienda cerrada."
+        }
+      },
+      "examples": [
+        "I said nothing.",
+        "They did nothing."
+      ],
+      "tr": {
+        "en": "The store was closed. We bought nothing.",
+        "es": "La tienda estaba cerrada. No compramos nada."
+      }
+    },
+    {
+      "id": "ip-15",
+      "sentence": "Don't worry. Everything ___ fine.",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Everything is singular: is.",
+        "es": "Everything es singular: is."
+      },
+      "wrong": {
+        "are": {
+          "en": "Spanish “todo está” is also singular; use is.",
+          "es": "Como «todo está», es singular; usa is."
+        },
+        "be": {
+          "en": "“Be” must be conjugated after a subject.",
+          "es": "«Be» debe conjugarse después del sujeto."
+        }
+      },
+      "examples": [
+        "Everything is ready.",
+        "Everything looks good."
+      ],
+      "tr": {
+        "en": "Don't worry. Everything is fine.",
+        "es": "No te preocupes. Todo está bien."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ip-16",
+      "es": "I didn't see anybody.",
+      "target": "anybody",
+      "tr": {
+        "en": "I didn't see anybody.",
+        "es": "No vi a nadie."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "any- after a negative verb",
+            "es": "any- después de un verbo negativo"
+          }
+        },
+        {
+          "text": {
+            "en": "any- because it is a question",
+            "es": "any- porque es una pregunta"
+          },
+          "wrong": {
+            "en": "The sentence is a statement with a period, not a question.",
+            "es": "Es una afirmación con punto, no una pregunta."
+          }
+        },
+        {
+          "text": {
+            "en": "any- in a positive sentence",
+            "es": "any- en una oración afirmativa"
+          },
+          "wrong": {
+            "en": "“Didn't” makes the sentence negative.",
+            "es": "«Didn't» hace negativa la oración."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ip-17",
+      "es": "Nobody called today.",
+      "target": "Nobody",
+      "tr": {
+        "en": "Nobody called today.",
+        "es": "Hoy nadie llamó."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "no- already carries the negative",
+            "es": "no- ya lleva la negación"
+          }
+        },
+        {
+          "text": {
+            "en": "no- needs a second negative",
+            "es": "no- necesita otra negación"
+          },
+          "wrong": {
+            "en": "English allows only one negative: not “Nobody didn't call”.",
+            "es": "El inglés admite solo una negación: no «Nobody didn't call»."
+          }
+        },
+        {
+          "text": {
+            "en": "no- is for things only",
+            "es": "no- es solo para cosas"
+          },
+          "wrong": {
+            "en": "“Nobody” is about people; “nothing” is about things.",
+            "es": "«Nobody» es de personas; «nothing» de cosas."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ip-18",
+      "es": "Everyone is happy today.",
+      "target": "is",
+      "tr": {
+        "en": "Everyone is happy today.",
+        "es": "Todos están contentos hoy."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "every- takes a singular verb",
+            "es": "every- lleva verbo en singular"
+          }
+        },
+        {
+          "text": {
+            "en": "every- takes a plural verb",
+            "es": "every- lleva verbo en plural"
+          },
+          "wrong": {
+            "en": "It means many people, but the verb stays singular.",
+            "es": "Se refiere a muchos, pero el verbo va en singular."
+          }
+        },
+        {
+          "text": {
+            "en": "the verb agrees with happy",
+            "es": "el verbo concuerda con happy"
+          },
+          "wrong": {
+            "en": "A verb agrees with the subject, not with the adjective.",
+            "es": "El verbo concuerda con el sujeto, no con el adjetivo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ip-19",
+      "es": "I want to go somewhere warm.",
+      "target": "somewhere",
+      "tr": {
+        "en": "I want to go somewhere warm.",
+        "es": "Quiero ir a un lugar cálido."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-where is about a place",
+            "es": "-where habla de un lugar"
+          }
+        },
+        {
+          "text": {
+            "en": "-where is about a thing",
+            "es": "-where habla de una cosa"
+          },
+          "wrong": {
+            "en": "Things take -thing: something.",
+            "es": "Las cosas llevan -thing: something."
+          }
+        },
+        {
+          "text": {
+            "en": "-where is about a time",
+            "es": "-where habla de un momento"
+          },
+          "wrong": {
+            "en": "Time would be “sometime”.",
+            "es": "El momento sería «sometime»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ip-20",
+      "es": "Do you want something to eat?",
+      "target": "something",
+      "tr": {
+        "en": "Do you want something to eat?",
+        "es": "¿Quieres algo de comer?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "some- in a friendly offer",
+            "es": "some- en un ofrecimiento amable"
+          }
+        },
+        {
+          "text": {
+            "en": "some- in a negative sentence",
+            "es": "some- en una oración negativa"
+          },
+          "wrong": {
+            "en": "There is no “not” in the sentence.",
+            "es": "No hay ningún «not» en la oración."
+          }
+        },
+        {
+          "text": {
+            "en": "some- because food is plural",
+            "es": "some- porque la comida es plural"
+          },
+          "wrong": {
+            "en": "The choice of some- or any- does not depend on number.",
+            "es": "Elegir some- o any- no depende del número."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ip-21",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "alguien",
+          "en": "someone"
+        },
+        {
+          "es": "algo",
+          "en": "something"
+        },
+        {
+          "es": "nadie",
+          "en": "nobody"
+        },
+        {
+          "es": "nada",
+          "en": "nothing"
+        },
+        {
+          "es": "en todas partes",
+          "en": "everywhere"
+        },
+        {
+          "es": "todos",
+          "en": "everyone"
+        }
+      ]
+    },
+    {
+      "id": "ip-22",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿Hay alguien?",
+          "en": "Is anyone there?"
+        },
+        {
+          "es": "No tengo nada",
+          "en": "I have nothing"
+        },
+        {
+          "es": "en algún lado",
+          "en": "somewhere"
+        },
+        {
+          "es": "en ningún lado",
+          "en": "nowhere"
+        },
+        {
+          "es": "todo",
+          "en": "everything"
+        },
+        {
+          "es": "algo nuevo",
+          "en": "something new"
+        }
+      ]
+    },
+    {
+      "id": "ip-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ is in the bathroom. I can hear water.",
+      "answers": [
+        "Someone"
+      ],
+      "accept": [
+        [
+          "Somebody"
+        ]
+      ],
+      "tr": {
+        "en": "Someone is in the bathroom. I can hear water.",
+        "es": "Alguien está en el baño. Oigo el agua."
+      },
+      "why": {
+        "en": "An unknown person in a positive sentence: someone or somebody.",
+        "es": "Una persona desconocida en afirmativo: someone o somebody."
+      }
+    },
+    {
+      "id": "ip-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "It's very dark. I can't see ___.",
+      "answers": [
+        "anything"
+      ],
+      "accept": [
+        [
+          "anyone",
+          "anybody"
+        ]
+      ],
+      "tr": {
+        "en": "It's very dark. I can't see anything.",
+        "es": "Está muy oscuro. No veo nada."
+      },
+      "why": {
+        "en": "After can't, use anything.",
+        "es": "Después de can't va anything."
+      }
+    },
+    {
+      "id": "ip-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Everyone ___ coming to the party on Friday. It's great.",
+      "answers": [
+        "is"
+      ],
+      "tr": {
+        "en": "Everyone is coming to the party on Friday. It's great.",
+        "es": "Todos vienen a la fiesta el viernes. Qué bien."
+      },
+      "why": {
+        "en": "Everyone takes a singular verb: is.",
+        "es": "Everyone lleva verbo en singular: is."
+      }
+    },
+    {
+      "id": "ip-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "There is ___ in the fridge. We have to go shopping.",
+      "answers": [
+        "nothing"
+      ],
+      "tr": {
+        "en": "There is nothing in the fridge. We have to go shopping.",
+        "es": "No hay nada en el refri. Tenemos que ir de compras."
+      },
+      "why": {
+        "en": "A positive verb with a negative meaning: nothing.",
+        "es": "Verbo afirmativo con sentido negativo: nothing."
+      }
+    },
+    {
+      "id": "ip-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Is ___ sitting here? No, please sit down.",
+      "answers": [
+        "anyone"
+      ],
+      "accept": [
+        [
+          "anybody",
+          "someone",
+          "somebody"
+        ]
+      ],
+      "tr": {
+        "en": "Is anyone sitting here? No, please sit down.",
+        "es": "¿Hay alguien sentado aquí? No, siéntate."
+      },
+      "why": {
+        "en": "In a question about a person: anyone, anybody or someone.",
+        "es": "En una pregunta sobre una persona: anyone, anybody o someone."
+      }
+    },
+    {
+      "id": "ip-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "I don't know nothing about cars.",
+      "wrongIndex": 3,
+      "answer": "anything",
+      "explain": {
+        "en": "Only one negative: don't know anything.",
+        "es": "Solo una negación: don't know anything."
+      },
+      "tr": {
+        "en": "I don't know anything about cars.",
+        "es": "No sé nada de carros."
+      }
+    },
+    {
+      "id": "ip-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Everybody have a cell phone now.",
+      "wrongIndex": 1,
+      "answer": "has",
+      "explain": {
+        "en": "Everybody is singular: has.",
+        "es": "Everybody es singular: has."
+      },
+      "tr": {
+        "en": "Everybody has a cell phone now.",
+        "es": "Ahora todos tienen celular."
+      }
+    },
+    {
+      "id": "ip-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Did you go nowhere last weekend?",
+      "wrongIndex": 3,
+      "answer": "anywhere",
+      "accept": [
+        "somewhere"
+      ],
+      "explain": {
+        "en": "In a normal question, use anywhere.",
+        "es": "En una pregunta normal se usa anywhere."
+      },
+      "tr": {
+        "en": "Did you go anywhere last weekend?",
+        "es": "¿Fuiste a algún lado el fin de semana pasado?"
+      }
+    },
+    {
+      "id": "ip-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Anybody lives in that old house.",
+      "wrongIndex": 0,
+      "answer": "Somebody",
+      "accept": [
+        "Someone"
+      ],
+      "explain": {
+        "en": "A positive statement about an unknown person: somebody.",
+        "es": "Una afirmación sobre alguien desconocido: somebody."
+      },
+      "tr": {
+        "en": "Somebody lives in that old house.",
+        "es": "Alguien vive en esa casa vieja."
+      }
+    },
+    {
+      "id": "ip-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "He wants to eat anything, so he's cooking soup.",
+      "wrongIndex": 4,
+      "answer": "something",
+      "explain": {
+        "en": "He has a wish, and the sentence is positive: something.",
+        "es": "Un deseo en afirmativo: something."
+      },
+      "tr": {
+        "en": "He wants to eat something, so he's cooking soup.",
+        "es": "Quiere comer algo, así que está haciendo sopa."
+      }
+    },
+    {
+      "id": "ip-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "someone",
+        "everything",
+        "somewhere"
+      ],
+      "es": "Can ___ help me with this bag?",
+      "word": "someone",
+      "answer": "someone",
+      "tr": {
+        "en": "Can someone help me with this bag?",
+        "es": "¿Alguien me puede ayudar con esta bolsa?"
+      },
+      "why": {
+        "en": "A request to a person: someone.",
+        "es": "Una petición a una persona: someone."
+      }
+    },
+    {
+      "id": "ip-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "everywhere",
+        "everyone",
+        "nothing"
+      ],
+      "es": "I looked for my wallet ___.",
+      "word": "everywhere",
+      "answer": "everywhere",
+      "tr": {
+        "en": "I looked for my wallet everywhere.",
+        "es": "Busqué mi cartera por todas partes."
+      },
+      "why": {
+        "en": "All places: everywhere.",
+        "es": "Todos los lugares: everywhere."
+      }
+    },
+    {
+      "id": "ip-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "Everyone",
+        "Anywhere",
+        "Everything"
+      ],
+      "es": "The class was easy. ___ passed the test.",
+      "word": "Everyone",
+      "answer": "Everyone",
+      "tr": {
+        "en": "The class was easy. Everyone passed the test.",
+        "es": "La clase fue fácil. Todos pasaron el examen."
+      },
+      "why": {
+        "en": "All the people: everyone.",
+        "es": "Todas las personas: everyone."
+      }
+    },
+    {
+      "id": "ip-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "nothing",
+        "anything",
+        "nobody"
+      ],
+      "es": "He is very quiet. He says ___.",
+      "word": "nothing",
+      "answer": "nothing",
+      "tr": {
+        "en": "He is very quiet. He says nothing.",
+        "es": "Es muy callado. No dice nada."
+      },
+      "why": {
+        "en": "Positive verb, no words at all: nothing.",
+        "es": "Verbo afirmativo, ni una palabra: nothing."
+      }
+    },
+    {
+      "id": "ip-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "anywhere",
+        "nowhere",
+        "everyone"
+      ],
+      "es": "This weekend we aren't going ___.",
+      "word": "anywhere",
+      "answer": "anywhere",
+      "tr": {
+        "en": "This weekend we aren't going anywhere.",
+        "es": "Este fin de semana no vamos a ningún lado."
+      },
+      "why": {
+        "en": "After aren't, use anywhere.",
+        "es": "Después de aren't va anywhere."
+      }
+    },
+    {
+      "id": "ip-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody is at home right now.",
+        "es": "Ahorita no hay nadie en casa."
+      },
+      "es": "Nobody is at home right now.",
+      "accept": [
+        "Right now nobody is at home."
+      ]
+    },
+    {
+      "id": "ip-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you need anything from the store?",
+        "es": "¿Necesitas algo de la tienda?"
+      },
+      "es": "Do you need anything from the store?"
+    },
+    {
+      "id": "ip-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Let's do something fun tonight.",
+        "es": "Vamos a hacer algo divertido esta noche."
+      },
+      "es": "Let's do something fun tonight.",
+      "accept": [
+        "Tonight let's do something fun."
+      ]
+    },
+    {
+      "id": "ip-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She didn't tell anyone the secret.",
+        "es": "No le contó el secreto a nadie."
+      },
+      "es": "She didn't tell anyone the secret."
+    },
+    {
+      "id": "ip-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Everything is very expensive here.",
+        "es": "Aquí todo es muy caro."
+      },
+      "es": "Everything is very expensive here.",
+      "accept": [
+        "Here everything is very expensive."
+      ]
+    },
+    {
+      "id": "ip-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I know someone here.",
+        "es": "Conozco a alguien aquí."
+      },
+      "answer": "I don't know anyone here.",
+      "accept": [
+        "I don't know anybody here.",
+        "I do not know anyone here.",
+        "I do not know anybody here.",
+        "I know no one here.",
+        "I know nobody here."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative verb takes any-: don't know anyone.",
+        "es": "El verbo negativo lleva any-: don't know anyone."
+      }
+    },
+    {
+      "id": "ip-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "There is something in the box.",
+        "es": "Hay algo en la caja."
+      },
+      "answer": "Is there anything in the box?",
+      "accept": [
+        "Is there something in the box?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "In an open question, something becomes anything.",
+        "es": "En una pregunta abierta, something cambia a anything."
+      }
+    },
+    {
+      "id": "ip-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "We went somewhere on Sunday.",
+        "es": "El domingo fuimos a algún lado."
+      },
+      "answer": "We didn't go anywhere on Sunday.",
+      "accept": [
+        "We did not go anywhere on Sunday.",
+        "On Sunday we didn't go anywhere.",
+        "We went nowhere on Sunday.",
+        "On Sunday we went nowhere."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative verb takes any-: didn't go anywhere.",
+        "es": "El verbo negativo lleva any-: didn't go anywhere."
+      }
+    },
+    {
+      "id": "ip-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "She bought something at the mall.",
+        "es": "Compró algo en la plaza."
+      },
+      "answer": "She didn't buy anything at the mall.",
+      "accept": [
+        "She did not buy anything at the mall.",
+        "She bought nothing at the mall."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative verb takes any-: didn't buy anything.",
+        "es": "El verbo negativo lleva any-: didn't buy anything."
+      }
+    },
+    {
+      "id": "ip-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "Someone has my phone.",
+        "es": "Alguien tiene mi celular."
+      },
+      "answer": "Does anyone have my phone?",
+      "accept": [
+        "Does anybody have my phone?",
+        "Does someone have my phone?",
+        "Does somebody have my phone?",
+        "Has anyone got my phone?",
+        "Has anybody got my phone?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The question needs does, and someone becomes anyone.",
+        "es": "La pregunta necesita does, y someone cambia a anyone."
+      }
+    }
+  ]
+}

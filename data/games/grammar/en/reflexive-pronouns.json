@@ -1,0 +1,1234 @@
+{
+  "schema": 2,
+  "topic": "reflexive_pronouns",
+  "level": "B1",
+  "title": {
+    "en": "Reflexive Pronouns",
+    "es": "Pronombres reflexivos"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A reflexive pronoun points back to the subject: “She hurt herself.” It ends in -self (one) or -selves (several). If another person receives the action, use an object pronoun: “She hurt him.” English uses these pronouns much less than Spanish uses “me, te, se”.",
+        "es": "El pronombre reflexivo remite al sujeto: «She hurt herself». Termina en -self (uno) o -selves (varios). Si la acción la recibe otra persona, usa el pronombre de objeto: «She hurt him». El inglés los usa mucho menos de lo que el español usa «me, te, se»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "rp-forms",
+      "title": {
+        "en": "The forms",
+        "es": "Las formas"
+      },
+      "header": [
+        {
+          "en": "subject",
+          "es": "sujeto"
+        },
+        {
+          "en": "reflexive",
+          "es": "reflexivo"
+        }
+      ],
+      "rows": [
+        [
+          "I",
+          "myself"
+        ],
+        [
+          "you (one person)",
+          "yourself"
+        ],
+        [
+          "he",
+          "himself"
+        ],
+        [
+          "she",
+          "herself"
+        ],
+        [
+          "it",
+          "itself"
+        ],
+        [
+          "we",
+          "ourselves"
+        ],
+        [
+          "you (several people)",
+          "yourselves"
+        ],
+        [
+          "they",
+          "themselves"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "When to use them",
+        "es": "Cuándo usarlos"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Subject and object are the same person.",
+            "es": "El sujeto y el objeto son la misma persona."
+          },
+          "examples": [
+            {
+              "es": "I cut myself with a knife.",
+              "tr": {
+                "en": "I cut myself with a knife.",
+                "es": "Me corté con un cuchillo."
+              }
+            },
+            {
+              "es": "He talks to himself.",
+              "tr": {
+                "en": "He talks to himself.",
+                "es": "Habla solo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "“By myself” means alone or without help.",
+            "es": "«By myself» significa solo o sin ayuda."
+          },
+          "examples": [
+            {
+              "es": "She lives by herself.",
+              "tr": {
+                "en": "She lives by herself.",
+                "es": "Ella vive sola."
+              }
+            },
+            {
+              "es": "We painted it ourselves.",
+              "tr": {
+                "en": "We painted it ourselves.",
+                "es": "Lo pintamos nosotros mismos."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Careful",
+        "es": "Cuidado"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "“Each other” means one another; “themselves” means their own selves.",
+            "es": "«Each other» es el uno al otro; «themselves», a sí mismos."
+          },
+          "examples": [
+            {
+              "es": "Ana and Luis help each other.",
+              "tr": {
+                "en": "Ana and Luis help each other.",
+                "es": "Ana y Luis se ayudan el uno al otro."
+              }
+            },
+            {
+              "es": "They blame themselves.",
+              "tr": {
+                "en": "They blame themselves.",
+                "es": "Se culpan a sí mismos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Usually no reflexive pronoun with get up, shave, wake up, feel, relax, concentrate, remember.",
+            "es": "Normalmente sin reflexivo con get up, shave, wake up, feel, relax, concentrate, remember."
+          },
+          "examples": [
+            {
+              "es": "I get up at six.",
+              "tr": {
+                "en": "I get up at six.",
+                "es": "Me levanto a las seis."
+              }
+            },
+            {
+              "es": "I feel much better.",
+              "tr": {
+                "en": "I feel much better.",
+                "es": "Me siento mucho mejor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “hisself” or “theirselves”; say “himself” and “themselves”.",
+        "es": "No digas «hisself» ni «theirselves», di «himself» y «themselves»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Me baño” is “I take a shower”, not “I shower myself”.",
+        "es": "«Me baño» es «I take a shower», no «I shower myself»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Enjoy” needs an object: “I enjoyed myself”, not “I enjoyed”.",
+        "es": "«Enjoy» pide objeto: «I enjoyed myself», no «I enjoyed»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Reflexive pronouns are «myself», «yourself», «himself», «herself», «itself», «ourselves», «yourselves», «themselves». Use them when the subject and the object are the same: «I cut myself». «by myself» means alone. «They look at themselves» is not the same as «They look at each other». Many Spanish reflexive verbs take no pronoun in English: «I get up», «I shave», «I feel tired».",
+    "es": "Los pronombres reflexivos son «myself», «yourself», «himself», «herself», «itself», «ourselves», «yourselves», «themselves». Se usan cuando el sujeto y el objeto son la misma persona: «I cut myself». «by myself» significa solo, sin ayuda. «They look at themselves» no es lo mismo que «They look at each other». Muchos verbos reflexivos del español no llevan pronombre en inglés: «I get up», «I shave», «I feel tired»."
+  },
+  "glossary": [
+    {
+      "word": "myself",
+      "gloss": {
+        "en": "reflexive form of I",
+        "es": "a mí mismo"
+      }
+    },
+    {
+      "word": "yourself",
+      "gloss": {
+        "en": "reflexive form of you (one)",
+        "es": "a ti mismo"
+      }
+    },
+    {
+      "word": "himself",
+      "gloss": {
+        "en": "reflexive form of he",
+        "es": "a sí mismo"
+      }
+    },
+    {
+      "word": "herself",
+      "gloss": {
+        "en": "reflexive form of she",
+        "es": "a sí misma"
+      }
+    },
+    {
+      "word": "itself",
+      "gloss": {
+        "en": "reflexive form of it",
+        "es": "a sí mismo (cosa)"
+      }
+    },
+    {
+      "word": "ourselves",
+      "gloss": {
+        "en": "reflexive form of we",
+        "es": "a nosotros mismos"
+      }
+    },
+    {
+      "word": "yourselves",
+      "gloss": {
+        "en": "reflexive form of you (several)",
+        "es": "a ustedes mismos"
+      }
+    },
+    {
+      "word": "themselves",
+      "gloss": {
+        "en": "reflexive form of they",
+        "es": "a sí mismos"
+      }
+    },
+    {
+      "word": "hisself",
+      "gloss": {
+        "en": "not a standard word",
+        "es": "forma incorrecta"
+      }
+    },
+    {
+      "word": "theirselves",
+      "gloss": {
+        "en": "not a standard word",
+        "es": "forma incorrecta"
+      }
+    },
+    {
+      "word": "each",
+      "gloss": {
+        "en": "every single one",
+        "es": "cada"
+      }
+    },
+    {
+      "word": "other",
+      "gloss": {
+        "en": "the second one",
+        "es": "otro"
+      }
+    },
+    {
+      "word": "while",
+      "gloss": {
+        "en": "during the time that",
+        "es": "mientras"
+      }
+    },
+    {
+      "word": "taught",
+      "gloss": {
+        "en": "past of teach",
+        "es": "enseñó"
+      }
+    },
+    {
+      "word": "guitar",
+      "gloss": {
+        "en": "a music instrument",
+        "es": "guitarra"
+      }
+    },
+    {
+      "word": "enjoy",
+      "gloss": {
+        "en": "to like an experience",
+        "es": "disfrutar"
+      }
+    },
+    {
+      "word": "concert",
+      "gloss": {
+        "en": "a live music show",
+        "es": "concierto"
+      }
+    },
+    {
+      "word": "shave",
+      "gloss": {
+        "en": "to cut off face hair",
+        "es": "rasurarse"
+      }
+    },
+    {
+      "word": "shaves",
+      "gloss": {
+        "en": "form of shave",
+        "es": "se rasura"
+      }
+    },
+    {
+      "word": "noise",
+      "gloss": {
+        "en": "a loud sound",
+        "es": "ruido"
+      }
+    },
+    {
+      "word": "concentrate",
+      "gloss": {
+        "en": "to give full attention",
+        "es": "concentrarse"
+      }
+    },
+    {
+      "word": "relax",
+      "gloss": {
+        "en": "to rest and be calm",
+        "es": "relajarse"
+      }
+    },
+    {
+      "word": "introduced",
+      "gloss": {
+        "en": "said who someone is (past)",
+        "es": "presentó"
+      }
+    },
+    {
+      "word": "introduce",
+      "gloss": {
+        "en": "to say who someone is",
+        "es": "presentar"
+      }
+    },
+    {
+      "word": "let",
+      "gloss": {
+        "en": "to allow",
+        "es": "dejar, permitir"
+      }
+    },
+    {
+      "word": "careful",
+      "gloss": {
+        "en": "paying attention",
+        "es": "cuidadoso"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "rp-01",
+      "sentence": "I burned ___ while I was cooking dinner.",
+      "options": [
+        "myself",
+        "me",
+        "mine"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "me": {
+          "en": "After “I”, the same person is “myself”, not “me”.",
+          "es": "Después de «I», la misma persona es «myself», no «me»."
+        },
+        "mine": {
+          "en": "“mine” means something that belongs to me.",
+          "es": "«mine» significa algo mío."
+        }
+      },
+      "examples": [
+        "I hurt myself.",
+        "I taught myself to cook."
+      ],
+      "tr": {
+        "en": "I burned myself while I was cooking dinner.",
+        "es": "Me quemé mientras hacía la cena."
+      }
+    },
+    {
+      "id": "rp-02",
+      "sentence": "My brother had no teacher. He taught ___ to play the guitar.",
+      "options": [
+        "hisself",
+        "himself",
+        "him"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "hisself": {
+          "en": "“hisself” is not a word in standard English.",
+          "es": "«hisself» no existe en el inglés estándar."
+        },
+        "him": {
+          "en": "“him” would mean a different person or thing from the subject.",
+          "es": "«him» sería otra persona o cosa distinta del sujeto."
+        }
+      },
+      "examples": [
+        "He blames himself.",
+        "He made himself a sandwich."
+      ],
+      "tr": {
+        "en": "My brother had no teacher. He taught himself to play the guitar.",
+        "es": "Mi hermano no tuvo maestro. Aprendió solo a tocar la guitarra."
+      }
+    },
+    {
+      "id": "rp-03",
+      "sentence": "The children made this cake by ___.",
+      "options": [
+        "theirselves",
+        "each other",
+        "themselves"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“by themselves” means without help.",
+        "es": "«by themselves» significa sin ayuda."
+      },
+      "wrong": {
+        "theirselves": {
+          "en": "“theirselves” is not a word in standard English.",
+          "es": "«theirselves» no existe en el inglés estándar."
+        },
+        "each other": {
+          "en": "“by each other” does not mean without help.",
+          "es": "«by each other» no significa sin ayuda."
+        }
+      },
+      "examples": [
+        "They did it by themselves.",
+        "The kids walk home by themselves."
+      ],
+      "tr": {
+        "en": "The children made this cake by themselves.",
+        "es": "Los niños hicieron este pastel solos."
+      }
+    },
+    {
+      "id": "rp-04",
+      "sentence": "We usually ___ at seven every morning.",
+      "options": [
+        "get up",
+        "get ourselves up",
+        "get up us"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "This verb takes no reflexive pronoun in English.",
+        "es": "Este verbo no lleva pronombre reflexivo en inglés."
+      },
+      "wrong": {
+        "get ourselves up": {
+          "en": "Adding “ourselves” copies Spanish; English leaves it out.",
+          "es": "Agregar «ourselves» copia al español; en inglés no va."
+        },
+        "get up us": {
+          "en": "Adding “us” copies Spanish; English leaves it out.",
+          "es": "Agregar «us» copia al español; en inglés no va."
+        }
+      },
+      "examples": [
+        "I wake up early.",
+        "She gets dressed fast."
+      ],
+      "tr": {
+        "en": "We usually get up at seven every morning.",
+        "es": "Normalmente nos levantamos a las siete cada mañana."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "rp-05",
+      "es": "She cut herself with the scissors.",
+      "target": "herself",
+      "tr": {
+        "en": "She cut herself with the scissors.",
+        "es": "Se cortó con las tijeras."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "another woman gets the action",
+            "es": "otra mujer recibe la acción"
+          },
+          "wrong": {
+            "en": "For another woman the sentence would use the plain object form.",
+            "es": "Para otra mujer se usaría el pronombre de objeto simple."
+          }
+        },
+        {
+          "text": {
+            "en": "the subject and the object are one person",
+            "es": "el sujeto y el objeto son una persona"
+          }
+        },
+        {
+          "text": {
+            "en": "two people act on one another",
+            "es": "dos personas actúan una sobre otra"
+          },
+          "wrong": {
+            "en": "There is only one person here.",
+            "es": "Aquí hay una sola persona."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "rp-06",
+      "sentence": "Ana and her sister call ___ every night.",
+      "options": [
+        "themselves",
+        "each other",
+        "herself"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Each person acts on the other one: “each other”.",
+        "es": "Cada uno actúa sobre el otro: «each other»."
+      },
+      "wrong": {
+        "themselves": {
+          "en": "That would mean each one phones her own number.",
+          "es": "Significaría que cada una se llama a sí misma."
+        },
+        "herself": {
+          "en": "“herself” is singular; the subject here is plural.",
+          "es": "«herself» es singular; aquí el sujeto es plural."
+        }
+      },
+      "examples": [
+        "We write each other a lot.",
+        "They know each other well."
+      ],
+      "tr": {
+        "en": "Ana and her sister call each other every night.",
+        "es": "Ana y su hermana se llaman cada noche."
+      }
+    },
+    {
+      "id": "rp-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "I",
+      "answer": "myself",
+      "table": "rp-forms"
+    },
+    {
+      "id": "rp-08",
+      "sentence": "Did you all enjoy ___ at the concert?",
+      "options": [
+        "yourself",
+        "you",
+        "yourselves"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "yourself": {
+          "en": "“you all” is several people, so the plural ends in -selves.",
+          "es": "«you all» son varios; el plural termina en -selves."
+        },
+        "you": {
+          "en": "“you” would mean a different person or thing from the subject.",
+          "es": "«you» sería otra persona o cosa distinta del sujeto."
+        }
+      },
+      "examples": [
+        "Help yourselves!",
+        "Did you hurt yourselves?"
+      ],
+      "tr": {
+        "en": "Did you all enjoy yourselves at the concert?",
+        "es": "¿Se divirtieron en el concierto?"
+      }
+    },
+    {
+      "id": "rp-09",
+      "sentence": "After the long trip I ___ very tired.",
+      "options": [
+        "felt",
+        "felt me",
+        "felt myself to"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "This verb takes no reflexive pronoun in English.",
+        "es": "Este verbo no lleva pronombre reflexivo en inglés."
+      },
+      "wrong": {
+        "felt me": {
+          "en": "Adding “me” copies Spanish; English leaves it out.",
+          "es": "Agregar «me» copia al español; en inglés no va."
+        },
+        "felt myself to": {
+          "en": "Adding “myself” copies Spanish; English leaves it out.",
+          "es": "Agregar «myself» copia al español; en inglés no va."
+        }
+      },
+      "examples": [
+        "I feel good today.",
+        "She felt sick yesterday."
+      ],
+      "tr": {
+        "en": "After the long trip I felt very tired.",
+        "es": "Después del largo viaje me sentí muy cansado."
+      }
+    },
+    {
+      "id": "rp-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "he",
+      "answer": "himself",
+      "table": "rp-forms"
+    },
+    {
+      "id": "rp-11",
+      "sentence": "The oven turns ___ off after an hour.",
+      "options": [
+        "himself",
+        "itself",
+        "its"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "himself": {
+          "en": "“himself” does not match the subject.",
+          "es": "«himself» no concuerda con el sujeto."
+        },
+        "its": {
+          "en": "“its” shows possession and needs a noun.",
+          "es": "«its» indica posesión y pide un sustantivo."
+        }
+      },
+      "examples": [
+        "The door closed by itself.",
+        "The computer turned itself off."
+      ],
+      "tr": {
+        "en": "The oven turns itself off after an hour.",
+        "es": "El horno se apaga solo después de una hora."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "rp-12",
+      "es": "They help each other with homework.",
+      "target": "each",
+      "tr": {
+        "en": "They help each other with homework.",
+        "es": "Se ayudan con la tarea."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "every one of them helps only their own self",
+            "es": "cada uno se ayuda solo a sí mismo"
+          },
+          "wrong": {
+            "en": "That meaning needs a -selves form.",
+            "es": "Ese sentido pide una forma en -selves."
+          }
+        },
+        {
+          "text": {
+            "en": "they get help from a third person",
+            "es": "reciben ayuda de una tercera persona"
+          },
+          "wrong": {
+            "en": "No third person is mentioned.",
+            "es": "No se menciona a nadie más."
+          }
+        },
+        {
+          "text": {
+            "en": "the help goes both ways between the people",
+            "es": "la ayuda va en los dos sentidos"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "rp-13",
+      "sentence": "My grandfather shaves ___ day.",
+      "options": [
+        "himself to the",
+        "him every",
+        "every"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "This verb takes no reflexive pronoun in English.",
+        "es": "Este verbo no lleva pronombre reflexivo en inglés."
+      },
+      "wrong": {
+        "himself to the": {
+          "en": "Adding “himself” copies Spanish; English leaves it out.",
+          "es": "Agregar «himself» copia al español; en inglés no va."
+        },
+        "him every": {
+          "en": "Adding “him” copies Spanish; English leaves it out.",
+          "es": "Agregar «him» copia al español; en inglés no va."
+        }
+      },
+      "examples": [
+        "He shaves before breakfast.",
+        "I never shave on Sundays."
+      ],
+      "tr": {
+        "en": "My grandfather shaves every day.",
+        "es": "Mi abuelo se rasura todos los días."
+      }
+    },
+    {
+      "id": "rp-14",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Me corté.",
+          "en": "I cut myself."
+        },
+        {
+          "es": "Se culpa.",
+          "en": "He blames himself."
+        },
+        {
+          "es": "Lo hice solo.",
+          "en": "I did it myself."
+        },
+        {
+          "es": "Ella vive sola.",
+          "en": "She lives alone."
+        },
+        {
+          "es": "Se quieren.",
+          "en": "They love each other."
+        },
+        {
+          "es": "¡Diviértete!",
+          "en": "Enjoy yourself!"
+        }
+      ]
+    },
+    {
+      "id": "rp-15",
+      "kind": "form",
+      "verb": "forma",
+      "person": "she",
+      "answer": "herself",
+      "table": "rp-forms"
+    },
+    {
+      "id": "rp-16",
+      "sentence": "Nobody helped her; she fixed the bike ___.",
+      "options": [
+        "herself",
+        "by her",
+        "hers"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The reflexive can stress that she did it alone.",
+        "es": "El reflexivo recalca que lo hizo ella sola."
+      },
+      "wrong": {
+        "by her": {
+          "en": "“by her” means next to her or done by another woman.",
+          "es": "«by her» significa junto a ella o hecho por otra."
+        },
+        "hers": {
+          "en": "“hers” means the thing that belongs to her.",
+          "es": "«hers» significa lo suyo de ella."
+        }
+      },
+      "examples": [
+        "I made it myself.",
+        "Did you write this yourself?"
+      ],
+      "tr": {
+        "en": "Nobody helped her; she fixed the bike herself.",
+        "es": "Nadie la ayudó; arregló la bici ella misma."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "rp-17",
+      "es": "I did it by myself.",
+      "target": "by",
+      "tr": {
+        "en": "I did it by myself.",
+        "es": "Lo hice yo solo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the meaning is alone, without help",
+            "es": "significa solo, sin ayuda"
+          }
+        },
+        {
+          "text": {
+            "en": "the meaning is near a place",
+            "es": "significa cerca de un lugar"
+          },
+          "wrong": {
+            "en": "No place is mentioned after the word.",
+            "es": "Después no se menciona ningún lugar."
+          }
+        },
+        {
+          "text": {
+            "en": "the meaning is that another person did it",
+            "es": "significa que lo hizo otra persona"
+          },
+          "wrong": {
+            "en": "The speaker is the one who did it.",
+            "es": "Quien lo hizo es el que habla."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "rp-18",
+      "kind": "form",
+      "verb": "forma",
+      "person": "we",
+      "answer": "ourselves",
+      "table": "rp-forms"
+    },
+    {
+      "id": "rp-29",
+      "sentence": "I forgot my key, so I blamed ___.",
+      "options": [
+        "me",
+        "myself",
+        "my"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "me": {
+          "en": "After “I”, the same person is “myself”.",
+          "es": "Después de «I», la misma persona es «myself»."
+        },
+        "my": {
+          "en": "“my” shows possession and needs a noun.",
+          "es": "«my» indica posesión y pide un sustantivo."
+        }
+      },
+      "examples": [
+        "He blamed himself.",
+        "Don’t blame yourself."
+      ],
+      "tr": {
+        "en": "I forgot my key, so I blamed myself.",
+        "es": "Olvidé mi llave, así que me culpé."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "rp-30",
+      "es": "He made himself a sandwich.",
+      "target": "himself",
+      "tr": {
+        "en": "He made himself a sandwich.",
+        "es": "Se preparó un sándwich."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the food is for another man",
+            "es": "la comida es para otro hombre"
+          },
+          "wrong": {
+            "en": "For another man we would use the plain object form.",
+            "es": "Para otro hombre se usaría el pronombre de objeto."
+          }
+        },
+        {
+          "text": {
+            "en": "two men make food for one another",
+            "es": "dos hombres se preparan comida"
+          },
+          "wrong": {
+            "en": "There is only one man.",
+            "es": "Hay un solo hombre."
+          }
+        },
+        {
+          "text": {
+            "en": "the food is for the person who makes it",
+            "es": "la comida es para quien la prepara"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "rp-19",
+      "sentence": "Please help ___ to some more salad, everyone.",
+      "options": [
+        "you",
+        "yourselves",
+        "themselves"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“Help yourselves” invites several people to take food.",
+        "es": "«Help yourselves» invita a varios a servirse."
+      },
+      "wrong": {
+        "you": {
+          "en": "“help to” food needs a reflexive here.",
+          "es": "Para servirse comida se necesita el reflexivo."
+        },
+        "themselves": {
+          "en": "“themselves” does not match the subject.",
+          "es": "«themselves» no concuerda con el sujeto."
+        }
+      },
+      "examples": [
+        "Help yourself to coffee.",
+        "Make yourselves at home."
+      ],
+      "tr": {
+        "en": "Please help yourselves to some more salad, everyone.",
+        "es": "Por favor, sírvanse más ensalada todos."
+      }
+    },
+    {
+      "id": "rp-20",
+      "sentence": "I can’t ___ with all this noise.",
+      "options": [
+        "concentrate me",
+        "concentrate to myself",
+        "concentrate"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "This verb takes no reflexive pronoun in English.",
+        "es": "Este verbo no lleva pronombre reflexivo en inglés."
+      },
+      "wrong": {
+        "concentrate me": {
+          "en": "Adding “me” copies Spanish; English leaves it out.",
+          "es": "Agregar «me» copia al español; en inglés no va."
+        },
+        "concentrate to myself": {
+          "en": "Adding “myself” copies Spanish; English leaves it out.",
+          "es": "Agregar «myself» copia al español; en inglés no va."
+        }
+      },
+      "examples": [
+        "Try to relax.",
+        "Do you remember his name?"
+      ],
+      "tr": {
+        "en": "I can’t concentrate with all this noise.",
+        "es": "No me puedo concentrar con tanto ruido."
+      }
+    },
+    {
+      "id": "rp-21",
+      "kind": "form",
+      "verb": "forma",
+      "person": "they",
+      "answer": "themselves",
+      "table": "rp-forms"
+    },
+    {
+      "id": "rp-22",
+      "sentence": "Sometimes my father talks to ___ in the kitchen.",
+      "options": [
+        "himself",
+        "hisself",
+        "yourself"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "hisself": {
+          "en": "“hisself” is not a word in standard English.",
+          "es": "«hisself» no existe en el inglés estándar."
+        },
+        "yourself": {
+          "en": "“yourself” does not match the subject.",
+          "es": "«yourself» no concuerda con el sujeto."
+        }
+      },
+      "examples": [
+        "She sings to herself.",
+        "I asked myself why."
+      ],
+      "tr": {
+        "en": "Sometimes my father talks to himself in the kitchen.",
+        "es": "A veces mi papá habla solo en la cocina."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "rp-23",
+      "es": "I wake up at six.",
+      "target": "wake",
+      "tr": {
+        "en": "I wake up at six.",
+        "es": "Me despierto a las seis."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the pronoun is hidden but still needed",
+            "es": "el pronombre está oculto pero hace falta"
+          },
+          "wrong": {
+            "en": "Nothing is missing from the sentence.",
+            "es": "A la oración no le falta nada."
+          }
+        },
+        {
+          "text": {
+            "en": "English uses this verb with no reflexive",
+            "es": "el inglés usa este verbo sin reflexivo"
+          }
+        },
+        {
+          "text": {
+            "en": "the sentence is about another person",
+            "es": "la oración habla de otra persona"
+          },
+          "wrong": {
+            "en": "The speaker is the one waking.",
+            "es": "Quien se despierta es el que habla."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "rp-24",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Me levanto.",
+          "en": "I get up."
+        },
+        {
+          "es": "Me siento bien.",
+          "en": "I feel good."
+        },
+        {
+          "es": "Se baña.",
+          "en": "She takes a shower."
+        },
+        {
+          "es": "Se visten.",
+          "en": "They get dressed."
+        },
+        {
+          "es": "Relájate.",
+          "en": "Just relax."
+        },
+        {
+          "es": "¿Te acuerdas?",
+          "en": "Do you remember?"
+        }
+      ]
+    },
+    {
+      "id": "rp-25",
+      "kind": "form",
+      "verb": "forma",
+      "person": "you (several people)",
+      "answer": "yourselves",
+      "table": "rp-forms"
+    },
+    {
+      "id": "rp-26",
+      "sentence": "The twins looked at ___ in the mirror and laughed.",
+      "options": [
+        "theirselves",
+        "themselves",
+        "them"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "theirselves": {
+          "en": "“theirselves” is not a word in standard English.",
+          "es": "«theirselves» no existe en el inglés estándar."
+        },
+        "them": {
+          "en": "“them” would mean a different person or thing from the subject.",
+          "es": "«them» sería otra persona o cosa distinta del sujeto."
+        }
+      },
+      "examples": [
+        "They introduced themselves.",
+        "The boys hurt themselves."
+      ],
+      "tr": {
+        "en": "The twins looked at themselves in the mirror and laughed.",
+        "es": "Los gemelos se miraron en el espejo y se rieron."
+      }
+    },
+    {
+      "id": "rp-27",
+      "sentence": "Carlos is new, so he introduced ___ to the class.",
+      "options": [
+        "him",
+        "herself",
+        "himself"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "him": {
+          "en": "“him” would mean a different person or thing from the subject.",
+          "es": "«him» sería otra persona o cosa distinta del sujeto."
+        },
+        "herself": {
+          "en": "“herself” does not match the subject.",
+          "es": "«herself» no concuerda con el sujeto."
+        }
+      },
+      "examples": [
+        "Let me introduce myself.",
+        "She introduced herself."
+      ],
+      "tr": {
+        "en": "Carlos is new, so he introduced himself to the class.",
+        "es": "Carlos es nuevo, así que se presentó con la clase."
+      }
+    },
+    {
+      "id": "rp-28",
+      "sentence": "Be careful with that pan; don’t burn ___, Sofia.",
+      "options": [
+        "yourself",
+        "you",
+        "yourselves"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The object is the subject again, so use the matching reflexive.",
+        "es": "El objeto es el mismo sujeto: usa el reflexivo que corresponde."
+      },
+      "wrong": {
+        "you": {
+          "en": "The person told not to burn is the same “you”: use “yourself”.",
+          "es": "Es la misma persona «you»: usa «yourself»."
+        },
+        "yourselves": {
+          "en": "Sofia is one person, so the singular is needed.",
+          "es": "Sofia es una persona: va el singular."
+        }
+      },
+      "examples": [
+        "Don’t cut yourself.",
+        "Look after yourself."
+      ],
+      "tr": {
+        "en": "Be careful with that pan; don’t burn yourself, Sofia.",
+        "es": "Cuidado con ese sartén; no te quemes, Sofía."
+      }
+    }
+  ]
+}

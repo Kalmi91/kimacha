@@ -1,0 +1,1476 @@
+{
+  "schema": 2,
+  "topic": "subject_questions",
+  "level": "A2",
+  "title": {
+    "en": "Who Called? Subject Questions",
+    "es": "Who called? Preguntas de sujeto"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "In “Who called?” the word “who” is the one that does the action: it is the subject. Then you do not use do, does or did: the question has the word order of a statement. In “Who did you call?” you are the subject and “who” receives the action, so you need did.",
+        "es": "En «Who called?», «who» es quien hace la acción: es el sujeto. Entonces no se usa do, does ni did: la pregunta lleva el orden de una afirmación. En «Who did you call?» el sujeto es «you» y «who» recibe la acción, así que hace falta did."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "sq-pairs",
+      "title": {
+        "en": "Two questions",
+        "es": "Dos preguntas"
+      },
+      "header": [
+        {
+          "en": "subject",
+          "es": "sujeto"
+        },
+        {
+          "en": "object",
+          "es": "objeto"
+        }
+      ],
+      "rows": [
+        [
+          "Who called?",
+          "Who did you call?"
+        ],
+        [
+          "Who likes Ana?",
+          "Who does Ana like?"
+        ],
+        [
+          "What happened?",
+          "What did you do?"
+        ],
+        [
+          "Which bus goes downtown?",
+          "Which bus do you take?"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "When the question word is the subject",
+        "es": "Cuando la palabra interrogativa es el sujeto"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Question word + verb. No do, does or did.",
+            "es": "Palabra interrogativa + verbo. Sin do, does ni did."
+          },
+          "examples": [
+            {
+              "es": "Who broke the window?",
+              "tr": {
+                "en": "Who broke the window?",
+                "es": "¿Quién rompió la ventana?"
+              }
+            },
+            {
+              "es": "What happened?",
+              "tr": {
+                "en": "What happened?",
+                "es": "¿Qué pasó?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In the present, the verb takes -s: who lives, what makes.",
+            "es": "En presente, el verbo lleva -s: who lives, what makes."
+          },
+          "examples": [
+            {
+              "es": "Who lives next door?",
+              "tr": {
+                "en": "Who lives next door?",
+                "es": "¿Quién vive al lado?"
+              }
+            },
+            {
+              "es": "What makes that noise?",
+              "tr": {
+                "en": "What makes that noise?",
+                "es": "¿Qué hace ese ruido?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "When the question word is the object",
+        "es": "Cuando la palabra interrogativa es el objeto"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Question word + do / does / did + subject + base verb.",
+            "es": "Palabra interrogativa + do / does / did + sujeto + verbo base."
+          },
+          "examples": [
+            {
+              "es": "Who did you see?",
+              "tr": {
+                "en": "Who did you see?",
+                "es": "¿A quién viste?"
+              }
+            },
+            {
+              "es": "What does he want?",
+              "tr": {
+                "en": "What does he want?",
+                "es": "¿Qué quiere él?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Spanish marks the object with “a”: “¿A quién llamaste?” is “Who did you call?”. “¿Quién te llamó?” is “Who called you?”.",
+        "es": "El español marca el objeto con «a»: «¿A quién llamaste?» es «Who did you call?». «¿Quién te llamó?» es «Who called you?»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “Who did call you?”. Say “Who called you?”.",
+        "es": "No digas «Who did call you?». Di «Who called you?»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Quick test: if a person or thing comes right after the question word (you, Ana), you need do, does or did.",
+        "es": "Truco: si después de la palabra interrogativa viene un sujeto (you, Ana), hace falta do, does o did."
+      }
+    }
+  ],
+  "speak": {
+    "en": "When who or what is the subject, there is no do, does or did: «Who called?», «What happened?», «Who lives here?». When who or what is the object, add the helper and use the base verb: «Who did you call?», «What does he want?». Never say «Who did call you?».",
+    "es": "Cuando who o what es el sujeto, no hay do, does ni did: «Who called?», «What happened?», «Who lives here?». Cuando who o what es el objeto, se agrega el auxiliar y el verbo base: «Who did you call?», «What does he want?». Nunca digas «Who did call you?»."
+  },
+  "glossary": [
+    {
+      "word": "admire",
+      "gloss": {
+        "en": "to think very well of someone",
+        "es": "admirar"
+      }
+    },
+    {
+      "word": "any",
+      "gloss": {
+        "en": "one or some, in questions",
+        "es": "algún, alguno"
+      }
+    },
+    {
+      "word": "anyone",
+      "gloss": {
+        "en": "any person (in questions and negatives)",
+        "es": "alguien, nadie (en preguntas y negaciones)"
+      }
+    },
+    {
+      "word": "barked",
+      "gloss": {
+        "en": "made a dog's noise",
+        "es": "ladró"
+      }
+    },
+    {
+      "word": "bring",
+      "gloss": {
+        "en": "to take someone or something with you",
+        "es": "traer"
+      }
+    },
+    {
+      "word": "broke",
+      "gloss": {
+        "en": "past of break",
+        "es": "rompió"
+      }
+    },
+    {
+      "word": "causes",
+      "gloss": {
+        "en": "makes something happen",
+        "es": "causa"
+      }
+    },
+    {
+      "word": "dad",
+      "gloss": {
+        "en": "father",
+        "es": "papá"
+      }
+    },
+    {
+      "word": "delicious",
+      "gloss": {
+        "en": "very good to eat",
+        "es": "delicioso"
+      }
+    },
+    {
+      "word": "fell",
+      "gloss": {
+        "en": "past of fall",
+        "es": "se cayó"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "muy bien, genial"
+      }
+    },
+    {
+      "word": "guests",
+      "gloss": {
+        "en": "people you invite",
+        "es": "invitados"
+      }
+    },
+    {
+      "word": "happen",
+      "gloss": {
+        "en": "to take place",
+        "es": "pasar, ocurrir"
+      }
+    },
+    {
+      "word": "happened",
+      "gloss": {
+        "en": "past of happen",
+        "es": "pasó"
+      }
+    },
+    {
+      "word": "invite",
+      "gloss": {
+        "en": "to ask someone to come",
+        "es": "invitar"
+      }
+    },
+    {
+      "word": "mom",
+      "gloss": {
+        "en": "mother",
+        "es": "mamá"
+      }
+    },
+    {
+      "word": "painted",
+      "gloss": {
+        "en": "past of paint",
+        "es": "pintó"
+      }
+    },
+    {
+      "word": "piece",
+      "gloss": {
+        "en": "one part of something",
+        "es": "pedazo, rebanada"
+      }
+    },
+    {
+      "word": "pizza",
+      "gloss": {
+        "en": "a flat round food with cheese",
+        "es": "pizza"
+      }
+    },
+    {
+      "word": "ride",
+      "gloss": {
+        "en": "a trip in someone's car",
+        "es": "aventón"
+      }
+    },
+    {
+      "word": "smells",
+      "gloss": {
+        "en": "has a smell",
+        "es": "huele"
+      }
+    },
+    {
+      "word": "terrible",
+      "gloss": {
+        "en": "very bad",
+        "es": "terrible"
+      }
+    },
+    {
+      "word": "zoo",
+      "gloss": {
+        "en": "a place with many animals",
+        "es": "zoológico"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "sq-01",
+      "sentence": "Who ___ you this morning? Was it your boss?",
+      "options": [
+        "called",
+        "did call",
+        "did you call"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Who is the caller, the subject: no did.",
+        "es": "Who es quien llamó, el sujeto: sin did."
+      },
+      "wrong": {
+        "did call": {
+          "en": "With a subject question we do not add did.",
+          "es": "En una pregunta de sujeto no se agrega did."
+        },
+        "did you call": {
+          "en": "“Who did you call you” has two objects and makes no sense.",
+          "es": "«Who did you call you» tiene dos objetos y no tiene sentido."
+        }
+      },
+      "examples": [
+        "Who helped you?",
+        "Who told you that?"
+      ],
+      "tr": {
+        "en": "Who called you this morning? Was it your boss?",
+        "es": "¿Quién te llamó esta mañana? ¿Fue tu jefe?"
+      }
+    },
+    {
+      "id": "sq-02",
+      "sentence": "Who ___ at the meeting? I saw the doctor.",
+      "options": [
+        "did you see",
+        "saw you",
+        "you saw"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You is the subject, who is the object: did + subject + base verb.",
+        "es": "You es el sujeto y who el objeto: did + sujeto + verbo base."
+      },
+      "wrong": {
+        "saw you": {
+          "en": "“Who saw you?” asks which person looked at you.",
+          "es": "«Who saw you?» pregunta quién te vio."
+        },
+        "you saw": {
+          "en": "An object question needs did before the subject.",
+          "es": "Una pregunta de objeto necesita did antes del sujeto."
+        }
+      },
+      "examples": [
+        "Who did you meet?",
+        "Who did she visit?"
+      ],
+      "tr": {
+        "en": "Who did you see at the meeting? I saw the doctor.",
+        "es": "¿A quién viste en la junta? Vi al doctor."
+      }
+    },
+    {
+      "id": "sq-03",
+      "sentence": "What ___ to your car? It looks terrible!",
+      "options": [
+        "happened",
+        "did happen",
+        "did it happen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "What is the subject: what + past verb.",
+        "es": "What es el sujeto: what + verbo en pasado."
+      },
+      "wrong": {
+        "did happen": {
+          "en": "No did when what is the subject.",
+          "es": "Sin did cuando what es el sujeto."
+        },
+        "did it happen": {
+          "en": "“What” already is the subject, so “it” is one subject too many.",
+          "es": "«What» ya es el sujeto; «it» sobra."
+        }
+      },
+      "examples": [
+        "What happened last night?",
+        "What fell off the table?"
+      ],
+      "tr": {
+        "en": "What happened to your car? It looks terrible!",
+        "es": "¿Qué le pasó a tu carro? ¡Se ve horrible!"
+      }
+    },
+    {
+      "id": "sq-04",
+      "sentence": "Who ___ in that house? I never see anyone.",
+      "options": [
+        "lives",
+        "does live",
+        "live"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Who as subject takes a singular verb with -s.",
+        "es": "Who como sujeto lleva verbo en singular con -s."
+      },
+      "wrong": {
+        "does live": {
+          "en": "In a neutral question we do not use does here.",
+          "es": "En una pregunta neutra no se usa does."
+        },
+        "live": {
+          "en": "Without -s it is wrong after who.",
+          "es": "Sin -s es incorrecto después de who."
+        }
+      },
+      "examples": [
+        "Who works here?",
+        "Who knows the answer?"
+      ],
+      "tr": {
+        "en": "Who lives in that house? I never see anyone.",
+        "es": "¿Quién vive en esa casa? Nunca veo a nadie."
+      }
+    },
+    {
+      "id": "sq-05",
+      "sentence": "What ___ on weekends? Do you play any sports?",
+      "options": [
+        "do you do",
+        "does",
+        "you do"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You is the subject: what + do + you + do.",
+        "es": "You es el sujeto: what + do + you + do."
+      },
+      "wrong": {
+        "does": {
+          "en": "“What does on weekends?” has no subject.",
+          "es": "«What does on weekends?» no tiene sujeto."
+        },
+        "you do": {
+          "en": "The object question needs the helper do before you.",
+          "es": "La pregunta de objeto necesita el auxiliar do antes de you."
+        }
+      },
+      "examples": [
+        "What do you eat?",
+        "What do they study?"
+      ],
+      "tr": {
+        "en": "What do you do on weekends? Do you play any sports?",
+        "es": "¿Qué haces los fines de semana? ¿Practicas algún deporte?"
+      }
+    },
+    {
+      "id": "sq-06",
+      "sentence": "Which team ___ the game last night?",
+      "options": [
+        "won",
+        "did win",
+        "did it win"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Which team is the subject: no did.",
+        "es": "Which team es el sujeto: sin did."
+      },
+      "wrong": {
+        "did win": {
+          "en": "We do not add did to a subject question.",
+          "es": "No se agrega did a una pregunta de sujeto."
+        },
+        "did it win": {
+          "en": "“Which team” already is the subject.",
+          "es": "«Which team» ya es el sujeto."
+        }
+      },
+      "examples": [
+        "Which dog barked?",
+        "Which one broke?"
+      ],
+      "tr": {
+        "en": "Which team won the game last night?",
+        "es": "¿Qué equipo ganó el partido anoche?"
+      }
+    },
+    {
+      "id": "sq-07",
+      "sentence": "Who ___ this great cake? It's delicious!",
+      "options": [
+        "made",
+        "did make",
+        "did you make"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "We ask for the maker, the subject: who made.",
+        "es": "Preguntamos quién lo hizo, el sujeto: who made."
+      },
+      "wrong": {
+        "did make": {
+          "en": "No did when who is the subject.",
+          "es": "Sin did cuando who es el sujeto."
+        },
+        "did you make": {
+          "en": "“Who did you make this cake?” does not fit: who would be an object.",
+          "es": "«Who did you make this cake?» no encaja: who sería objeto."
+        }
+      },
+      "examples": [
+        "Who painted this?",
+        "Who cooked dinner?"
+      ],
+      "tr": {
+        "en": "Who made this great cake? It's delicious!",
+        "es": "¿Quién hizo este pastel tan rico? ¡Está delicioso!"
+      }
+    },
+    {
+      "id": "sq-08",
+      "sentence": "Who ___ to the party? I invited my cousins.",
+      "options": [
+        "did you invite",
+        "invited you",
+        "you invited"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You send the invitations: who is the object.",
+        "es": "Tú invitas: who es el objeto."
+      },
+      "wrong": {
+        "invited you": {
+          "en": "It asks who sent you an invitation.",
+          "es": "Pregunta quién te invitó a ti."
+        },
+        "you invited": {
+          "en": "You need did before the subject.",
+          "es": "Hace falta did antes del sujeto."
+        }
+      },
+      "examples": [
+        "Who did they hire?",
+        "Who did you bring?"
+      ],
+      "tr": {
+        "en": "Who did you invite to the party? I invited my cousins.",
+        "es": "¿A quién invitaste a la fiesta? Invité a mis primos."
+      }
+    },
+    {
+      "id": "sq-09",
+      "sentence": "How many people ___ to class yesterday?",
+      "options": [
+        "came",
+        "did come",
+        "did they come"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "How many people is the subject: came.",
+        "es": "How many people es el sujeto: came."
+      },
+      "wrong": {
+        "did come": {
+          "en": "No did with a subject question.",
+          "es": "Sin did en preguntas de sujeto."
+        },
+        "did they come": {
+          "en": "“They” would be a second subject.",
+          "es": "«They» sería un segundo sujeto."
+        }
+      },
+      "examples": [
+        "How many students passed?",
+        "How many guests left?"
+      ],
+      "tr": {
+        "en": "How many people came to class yesterday?",
+        "es": "¿Cuántas personas vinieron ayer a clase?"
+      }
+    },
+    {
+      "id": "sq-10",
+      "sentence": "What ___ you so happy today?",
+      "options": [
+        "makes",
+        "does make",
+        "make"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "What is the subject: what + makes.",
+        "es": "What es el sujeto: what + makes."
+      },
+      "wrong": {
+        "does make": {
+          "en": "No does in a neutral subject question.",
+          "es": "Sin does en una pregunta de sujeto neutra."
+        },
+        "make": {
+          "en": "What takes a singular verb: makes.",
+          "es": "What lleva el verbo en singular: makes."
+        }
+      },
+      "examples": [
+        "What smells so good?",
+        "What causes this?"
+      ],
+      "tr": {
+        "en": "What makes you so happy today?",
+        "es": "¿Qué te pone tan contento hoy?"
+      }
+    },
+    {
+      "id": "sq-11",
+      "sentence": "What ___ for your birthday? I got a bike.",
+      "options": [
+        "did you get",
+        "got you",
+        "you got"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You receive the present: what is the object.",
+        "es": "Tú recibes el regalo: what es el objeto."
+      },
+      "wrong": {
+        "got you": {
+          "en": "“What got you for your birthday?” would mean a thing took you.",
+          "es": "«What got you for your birthday?» significaría que una cosa te consiguió."
+        },
+        "you got": {
+          "en": "The question needs did before you.",
+          "es": "La pregunta necesita did antes de you."
+        }
+      },
+      "examples": [
+        "What did you buy?",
+        "What did he say?"
+      ],
+      "tr": {
+        "en": "What did you get for your birthday? I got a bike.",
+        "es": "¿Qué te regalaron de cumpleaños? Una bici."
+      }
+    },
+    {
+      "id": "sq-12",
+      "sentence": "Who ___ to help me move this sofa?",
+      "options": [
+        "wants",
+        "does want",
+        "want"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Who as subject: wants, with -s.",
+        "es": "Who como sujeto: wants, con -s."
+      },
+      "wrong": {
+        "does want": {
+          "en": "It only works for strong contrast, not in a normal question.",
+          "es": "Solo sirve para contraste fuerte, no en una pregunta normal."
+        },
+        "want": {
+          "en": "The verb after who is singular.",
+          "es": "El verbo después de who va en singular."
+        }
+      },
+      "examples": [
+        "Who wants coffee?",
+        "Who needs a ride?"
+      ],
+      "tr": {
+        "en": "Who wants to help me move this sofa?",
+        "es": "¿Quién quiere ayudarme a mover este sofá?"
+      }
+    },
+    {
+      "id": "sq-13",
+      "sentence": "Who does your sister ___? Her new boss?",
+      "options": [
+        "like",
+        "likes",
+        "liking"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After does comes the base verb; your sister is the subject.",
+        "es": "Después de does va el verbo base; your sister es el sujeto."
+      },
+      "wrong": {
+        "likes": {
+          "en": "Does already carries the -s.",
+          "es": "Does ya lleva la -s."
+        },
+        "liking": {
+          "en": "Does is not followed by an -ing form.",
+          "es": "Después de does no va -ing."
+        }
+      },
+      "examples": [
+        "Who does he trust?",
+        "Who does your dad know?"
+      ],
+      "tr": {
+        "en": "Who does your sister like? Her new boss?",
+        "es": "¿Quién le gusta a tu hermana? ¿Su nuevo jefe?"
+      }
+    },
+    {
+      "id": "sq-14",
+      "sentence": "Who ___ the last piece of pizza?",
+      "options": [
+        "ate",
+        "did eat",
+        "did you eat"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "We ask who did it: who + past verb.",
+        "es": "Preguntamos quién lo hizo: who + verbo en pasado."
+      },
+      "wrong": {
+        "did eat": {
+          "en": "No did in a subject question.",
+          "es": "Sin did en una pregunta de sujeto."
+        },
+        "did you eat": {
+          "en": "It would ask which person you ate.",
+          "es": "Preguntaría a quién te comiste."
+        }
+      },
+      "examples": [
+        "Who took my pen?",
+        "Who drank my juice?"
+      ],
+      "tr": {
+        "en": "Who ate the last piece of pizza?",
+        "es": "¿Quién se comió la última rebanada de pizza?"
+      }
+    },
+    {
+      "id": "sq-15",
+      "sentence": "Where ___ the keys? I can't find them.",
+      "options": [
+        "did you put",
+        "you put",
+        "put you"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Where is not the subject: did + you + put.",
+        "es": "Where no es el sujeto: did + you + put."
+      },
+      "wrong": {
+        "you put": {
+          "en": "The question needs did.",
+          "es": "La pregunta necesita did."
+        },
+        "put you": {
+          "en": "English does not invert a main verb like this.",
+          "es": "El inglés no invierte así un verbo principal."
+        }
+      },
+      "examples": [
+        "Where did you go?",
+        "Where did she park?"
+      ],
+      "tr": {
+        "en": "Where did you put the keys? I can't find them.",
+        "es": "¿Dónde pusiste las llaves? No las encuentro."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "sq-16",
+      "es": "Who called you?",
+      "target": "called",
+      "tr": {
+        "en": "Who called you?",
+        "es": "¿Quién te llamó?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "who is the subject: no did",
+            "es": "who es el sujeto: sin did"
+          }
+        },
+        {
+          "text": {
+            "en": "who is the object: no did",
+            "es": "who es el objeto: sin did"
+          },
+          "wrong": {
+            "en": "“You” receives the call, so who is the caller, the subject.",
+            "es": "«You» recibe la llamada; who es quien llama, el sujeto."
+          }
+        },
+        {
+          "text": {
+            "en": "past questions never take did",
+            "es": "las preguntas en pasado no llevan did"
+          },
+          "wrong": {
+            "en": "Object questions in the past do take did.",
+            "es": "Las preguntas de objeto en pasado sí llevan did."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "sq-17",
+      "es": "Who did you call?",
+      "target": "did",
+      "tr": {
+        "en": "Who did you call?",
+        "es": "¿A quién llamaste?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "you is the subject, who the object",
+            "es": "you es el sujeto y who el objeto"
+          }
+        },
+        {
+          "text": {
+            "en": "who is the subject, you the object",
+            "es": "who es el sujeto y you el objeto"
+          },
+          "wrong": {
+            "en": "Here you make the call, so you are the subject.",
+            "es": "Aquí tú llamas, así que el sujeto es you."
+          }
+        },
+        {
+          "text": {
+            "en": "every past question needs it",
+            "es": "toda pregunta en pasado lo necesita"
+          },
+          "wrong": {
+            "en": "“Who called?” is past and has no did.",
+            "es": "«Who called?» está en pasado y no lleva did."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "sq-18",
+      "es": "What happened?",
+      "target": "happened",
+      "tr": {
+        "en": "What happened?",
+        "es": "¿Qué pasó?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "what does the action: verb directly",
+            "es": "what hace la acción: verbo directo"
+          }
+        },
+        {
+          "text": {
+            "en": "happen is an irregular verb",
+            "es": "happen es un verbo irregular"
+          },
+          "wrong": {
+            "en": "Happen is regular: happen, happened.",
+            "es": "Happen es regular: happen, happened."
+          }
+        },
+        {
+          "text": {
+            "en": "what is the object of the verb",
+            "es": "what es el objeto del verbo"
+          },
+          "wrong": {
+            "en": "Nobody else does the action, so what is the subject.",
+            "es": "Nadie más hace la acción; what es el sujeto."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "sq-19",
+      "es": "Who knows the answer?",
+      "target": "knows",
+      "tr": {
+        "en": "Who knows the answer?",
+        "es": "¿Quién sabe la respuesta?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "subject who takes a verb with -s",
+            "es": "who sujeto lleva verbo con -s"
+          }
+        },
+        {
+          "text": {
+            "en": "answer is singular, so -s",
+            "es": "answer es singular, por eso -s"
+          },
+          "wrong": {
+            "en": "The verb agrees with the subject, not the object.",
+            "es": "El verbo concuerda con el sujeto, no con el objeto."
+          }
+        },
+        {
+          "text": {
+            "en": "questions always add -s",
+            "es": "las preguntas siempre agregan -s"
+          },
+          "wrong": {
+            "en": "“Do you know?” is a question without -s.",
+            "es": "«Do you know?» es una pregunta sin -s."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "sq-20",
+      "es": "What do you want?",
+      "target": "do",
+      "tr": {
+        "en": "What do you want?",
+        "es": "¿Qué quieres?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "what is the object, so add do",
+            "es": "what es el objeto, se agrega do"
+          }
+        },
+        {
+          "text": {
+            "en": "what is the subject, so add do",
+            "es": "what es el sujeto, se agrega do"
+          },
+          "wrong": {
+            "en": "A subject question has no do.",
+            "es": "Una pregunta de sujeto no lleva do."
+          }
+        },
+        {
+          "text": {
+            "en": "want is always used with do",
+            "es": "want siempre va con do"
+          },
+          "wrong": {
+            "en": "In statements want has no do: I want tea.",
+            "es": "En afirmaciones want no lleva do: I want tea."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "sq-21",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿Quién te llamó?",
+          "en": "Who called you?"
+        },
+        {
+          "es": "¿A quién llamaste?",
+          "en": "Who did you call?"
+        },
+        {
+          "es": "¿Quién te ayudó?",
+          "en": "Who helped you?"
+        },
+        {
+          "es": "¿A quién ayudaste?",
+          "en": "Who did you help?"
+        },
+        {
+          "es": "¿Qué pasó?",
+          "en": "What happened?"
+        },
+        {
+          "es": "¿Qué hiciste?",
+          "en": "What did you do?"
+        }
+      ]
+    },
+    {
+      "id": "sq-22",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿Quién la quiere?",
+          "en": "Who loves her?"
+        },
+        {
+          "es": "¿A quién quiere ella?",
+          "en": "Who does she love?"
+        },
+        {
+          "es": "¿Quién vive aquí?",
+          "en": "Who lives here?"
+        },
+        {
+          "es": "¿Dónde vives?",
+          "en": "Where do you live?"
+        },
+        {
+          "es": "¿Qué huele así?",
+          "en": "What smells like that?"
+        },
+        {
+          "es": "¿Qué hueles?",
+          "en": "What do you smell?"
+        }
+      ]
+    },
+    {
+      "id": "sq-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Who ___ the door? It was open when I came. (open)",
+      "answers": [
+        "opened"
+      ],
+      "tr": {
+        "en": "Who opened the door? It was open when I came. (open)",
+        "es": "¿Quién abrió la puerta? Estaba abierta cuando llegué. (open)"
+      },
+      "why": {
+        "en": "Who is the subject, so the past verb follows directly: opened.",
+        "es": "Who es el sujeto; sigue el verbo en pasado: opened."
+      }
+    },
+    {
+      "id": "sq-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Who ___ you visit last summer? My aunt.",
+      "answers": [
+        "did"
+      ],
+      "tr": {
+        "en": "Who did you visit last summer? My aunt.",
+        "es": "¿A quién visitaste el verano pasado? A mi tía."
+      },
+      "why": {
+        "en": "You is the subject, so the object question takes did.",
+        "es": "You es el sujeto, la pregunta de objeto lleva did."
+      }
+    },
+    {
+      "id": "sq-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "What ___ your brother do? He's a nurse.",
+      "answers": [
+        "does"
+      ],
+      "tr": {
+        "en": "What does your brother do? He's a nurse.",
+        "es": "¿A qué se dedica tu hermano? Es enfermero."
+      },
+      "why": {
+        "en": "Your brother is the subject: does.",
+        "es": "Your brother es el sujeto: does."
+      }
+    },
+    {
+      "id": "sq-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Who ___ to the radio all day? My dad does.",
+      "answers": [
+        "listens"
+      ],
+      "tr": {
+        "en": "Who listens to the radio all day? My dad does.",
+        "es": "¿Quién escucha la radio todo el día? Mi papá."
+      },
+      "why": {
+        "en": "Who is the subject: listen takes -s.",
+        "es": "Who es el sujeto: listen lleva -s."
+      }
+    },
+    {
+      "id": "sq-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "What ___ you say to him yesterday? He looked sad.",
+      "answers": [
+        "did"
+      ],
+      "tr": {
+        "en": "What did you say to him yesterday? He looked sad.",
+        "es": "¿Qué le dijiste ayer? Se veía triste."
+      },
+      "why": {
+        "en": "What is the object of say, so did comes before you.",
+        "es": "What es el objeto de say: did va antes de you."
+      }
+    },
+    {
+      "id": "sq-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Who live in that apartment?",
+      "wrongIndex": 1,
+      "answer": "lives",
+      "explain": {
+        "en": "Who is the subject, so the verb takes -s.",
+        "es": "Who es el sujeto, el verbo lleva -s."
+      },
+      "tr": {
+        "en": "Who lives in that apartment?",
+        "es": "¿Quién vive en ese departamento?"
+      }
+    },
+    {
+      "id": "sq-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "What did you saw at the zoo?",
+      "wrongIndex": 3,
+      "answer": "see",
+      "explain": {
+        "en": "After did comes the base verb: see.",
+        "es": "Después de did va el verbo base: see."
+      },
+      "tr": {
+        "en": "What did you see at the zoo?",
+        "es": "¿Qué viste en el zoológico?"
+      }
+    },
+    {
+      "id": "sq-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Which bus go downtown?",
+      "wrongIndex": 2,
+      "answer": "goes",
+      "explain": {
+        "en": "Which bus is the subject: goes.",
+        "es": "Which bus es el sujeto: goes."
+      },
+      "tr": {
+        "en": "Which bus goes downtown?",
+        "es": "¿Qué camión va al centro?"
+      }
+    },
+    {
+      "id": "sq-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Who did your mom invited?",
+      "wrongIndex": 4,
+      "answer": "invite",
+      "explain": {
+        "en": "Your mom is the subject: did + mom + base verb.",
+        "es": "Your mom es el sujeto: did + mom + verbo base."
+      },
+      "tr": {
+        "en": "Who did your mom invite?",
+        "es": "¿A quién invitó tu mamá?"
+      }
+    },
+    {
+      "id": "sq-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Who does you admire the most?",
+      "wrongIndex": 1,
+      "answer": "do",
+      "explain": {
+        "en": "You is the subject: the helper is do.",
+        "es": "You es el sujeto: el auxiliar es do."
+      },
+      "tr": {
+        "en": "Who do you admire the most?",
+        "es": "¿A quién admiras más?"
+      }
+    },
+    {
+      "id": "sq-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "took",
+        "did take",
+        "did"
+      ],
+      "es": "Who ___ this photo? It's beautiful.",
+      "word": "took",
+      "answer": "took",
+      "tr": {
+        "en": "Who took this photo? It's beautiful.",
+        "es": "¿Quién tomó esta foto? Está hermosa."
+      },
+      "why": {
+        "en": "Who is the subject: past verb, no did.",
+        "es": "Who es el sujeto: verbo en pasado, sin did."
+      }
+    },
+    {
+      "id": "sq-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "does",
+        "is",
+        "do"
+      ],
+      "es": "What time ___ the movie start?",
+      "word": "does",
+      "answer": "does",
+      "tr": {
+        "en": "What time does the movie start?",
+        "es": "¿A qué hora empieza la película?"
+      },
+      "why": {
+        "en": "The movie is the subject, so we need does.",
+        "es": "La película es el sujeto, hace falta does."
+      }
+    },
+    {
+      "id": "sq-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "washes",
+        "wash",
+        "does wash"
+      ],
+      "es": "Who ___ the dishes in your house?",
+      "word": "washes",
+      "answer": "washes",
+      "tr": {
+        "en": "Who washes the dishes in your house?",
+        "es": "¿Quién lava los trastes en tu casa?"
+      },
+      "why": {
+        "en": "Who is the subject: washes, with -es.",
+        "es": "Who es el sujeto: washes, con -es."
+      }
+    },
+    {
+      "id": "sq-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "did",
+        "were",
+        "are"
+      ],
+      "es": "How many guests ___ you invite?",
+      "word": "did",
+      "answer": "did",
+      "tr": {
+        "en": "How many guests did you invite?",
+        "es": "¿A cuántos invitados invitaste?"
+      },
+      "why": {
+        "en": "The guests are the object: did + you + invite.",
+        "es": "Los invitados son el objeto: did + you + invite."
+      }
+    },
+    {
+      "id": "sq-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "Who",
+        "Whose",
+        "Where"
+      ],
+      "es": "___ broke my glasses?",
+      "word": "Who",
+      "answer": "Who",
+      "tr": {
+        "en": "Who broke my glasses?",
+        "es": "¿Quién rompió mis lentes?"
+      },
+      "why": {
+        "en": "We ask for the person who did it: who.",
+        "es": "Preguntamos por la persona que lo hizo: who."
+      }
+    },
+    {
+      "id": "sq-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Who wants some more coffee?",
+        "es": "¿Quién quiere más café?"
+      },
+      "es": "Who wants some more coffee?"
+    },
+    {
+      "id": "sq-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What did your boss tell you?",
+        "es": "¿Qué te dijo tu jefe?"
+      },
+      "es": "What did your boss tell you?"
+    },
+    {
+      "id": "sq-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Who gave you those flowers?",
+        "es": "¿Quién te dio esas flores?"
+      },
+      "es": "Who gave you those flowers?"
+    },
+    {
+      "id": "sq-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Which friend did you call first?",
+        "es": "¿A qué amigo llamaste primero?"
+      },
+      "es": "Which friend did you call first?"
+    },
+    {
+      "id": "sq-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How many students passed the test?",
+        "es": "¿Cuántos alumnos pasaron el examen?"
+      },
+      "es": "How many students passed the test?"
+    },
+    {
+      "id": "sq-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "Maria called the doctor. (Who ... the doctor?)",
+        "es": "María llamó al doctor. (Who ... the doctor?)"
+      },
+      "answer": "Who called the doctor?",
+      "wordIds": [],
+      "why": {
+        "en": "The answer is the subject, so no did.",
+        "es": "La respuesta es el sujeto, sin did."
+      }
+    },
+    {
+      "id": "sq-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "Tom met Sara at the gym. (Who ... Tom ... at the gym?)",
+        "es": "Tom conoció a Sara en el gimnasio. (Who ... Tom ... at the gym?)"
+      },
+      "answer": "Who did Tom meet at the gym?",
+      "accept": [
+        "Whom did Tom meet at the gym?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The answer is the object, so add did and the base verb.",
+        "es": "La respuesta es el objeto: did y verbo base."
+      }
+    },
+    {
+      "id": "sq-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "A dog bit the mailman. (What ... the mailman?)",
+        "es": "Un perro mordió al cartero. (What ... the mailman?)"
+      },
+      "answer": "What bit the mailman?",
+      "wordIds": [],
+      "why": {
+        "en": "The answer is the subject, so no did.",
+        "es": "La respuesta es el sujeto, sin did."
+      }
+    },
+    {
+      "id": "sq-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "She bought a jacket yesterday. (What ... yesterday?)",
+        "es": "Ayer compró una chamarra. (What ... yesterday?)"
+      },
+      "answer": "What did she buy yesterday?",
+      "wordIds": [],
+      "why": {
+        "en": "The answer is the object, so add did and the base verb.",
+        "es": "La respuesta es el objeto: did y verbo base."
+      }
+    },
+    {
+      "id": "sq-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "Three people saw the accident. (How many people ... ?)",
+        "es": "Tres personas vieron el accidente. (How many people ... ?)"
+      },
+      "answer": "How many people saw the accident?",
+      "wordIds": [],
+      "why": {
+        "en": "The answer is the subject, so no did.",
+        "es": "La respuesta es el sujeto, sin did."
+      }
+    }
+  ]
+}

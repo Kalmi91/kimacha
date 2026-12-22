@@ -1,0 +1,1603 @@
+{
+  "schema": 2,
+  "topic": "ed_ing_adjectives",
+  "level": "A2",
+  "title": {
+    "en": "Bored or Boring",
+    "es": "Bored o boring"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Adjectives in -ed say how someone feels: “I am bored.” Adjectives in -ing say what causes the feeling: “The movie is boring.” Spanish often uses “estoy aburrido” and “es aburrido”; English changes the ending instead. “I am boring” means that you bore other people.",
+        "es": "Los adjetivos en -ed dicen cómo se siente alguien: «I am bored». Los adjetivos en -ing dicen qué causa la sensación: «The movie is boring». El español usa «estoy aburrido» y «es aburrido»; el inglés cambia la terminación. «I am boring» significa que aburres a los demás."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ei-pairs",
+      "title": {
+        "en": "Common pairs",
+        "es": "Pares comunes"
+      },
+      "header": [
+        {
+          "en": "feeling (-ed)",
+          "es": "sensación (-ed)"
+        },
+        {
+          "en": "cause (-ing)",
+          "es": "causa (-ing)"
+        }
+      ],
+      "rows": [
+        [
+          "bored",
+          "boring"
+        ],
+        [
+          "tired",
+          "tiring"
+        ],
+        [
+          "interested",
+          "interesting"
+        ],
+        [
+          "excited",
+          "exciting"
+        ],
+        [
+          "surprised",
+          "surprising"
+        ],
+        [
+          "scared",
+          "scary"
+        ],
+        [
+          "confused",
+          "confusing"
+        ],
+        [
+          "relaxed",
+          "relaxing"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Who feels it, what causes it",
+        "es": "Quién lo siente y qué lo causa"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "-ed: a person (or animal) feels it.",
+            "es": "-ed: una persona (o animal) lo siente."
+          },
+          "examples": [
+            {
+              "es": "We are tired.",
+              "tr": {
+                "en": "We are tired.",
+                "es": "Estamos cansados."
+              }
+            },
+            {
+              "es": "She was surprised.",
+              "tr": {
+                "en": "She was surprised.",
+                "es": "Ella se sorprendió."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-ing: a thing or person causes it.",
+            "es": "-ing: una cosa o persona lo causa."
+          },
+          "examples": [
+            {
+              "es": "The trip was tiring.",
+              "tr": {
+                "en": "The trip was tiring.",
+                "es": "El viaje fue cansado."
+              }
+            },
+            {
+              "es": "The news is surprising.",
+              "tr": {
+                "en": "The news is surprising.",
+                "es": "La noticia es sorprendente."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Prepositions",
+        "es": "Preposiciones"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "interested in, excited about, tired of.",
+            "es": "interested in, excited about, tired of."
+          },
+          "examples": [
+            {
+              "es": "I'm interested in music.",
+              "tr": {
+                "en": "I'm interested in music.",
+                "es": "Me interesa la música."
+              }
+            },
+            {
+              "es": "He is excited about the trip.",
+              "tr": {
+                "en": "He is excited about the trip.",
+                "es": "Está emocionado por el viaje."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "bored with, scared of, surprised at.",
+            "es": "bored with, scared of, surprised at."
+          },
+          "examples": [
+            {
+              "es": "She is bored with her job.",
+              "tr": {
+                "en": "She is bored with her job.",
+                "es": "Está aburrida de su trabajo."
+              }
+            },
+            {
+              "es": "I'm scared of dogs.",
+              "tr": {
+                "en": "I'm scared of dogs.",
+                "es": "Les tengo miedo a los perros."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Estoy aburrido” = “I am bored”. “Soy aburrido” = “I am boring”.",
+        "es": "«Estoy aburrido» = «I am bored». «Soy aburrido» = «I am boring»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "A movie cannot feel: it is “interesting”, never “interested”.",
+        "es": "Una película no siente: es «interesting», nunca «interested»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Me interesa la historia” is “I'm interested in history”, with “in”.",
+        "es": "«Me interesa la historia» es «I'm interested in history», con «in»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Words in -ed say how you feel: «I am bored». Words in -ing say what causes the feeling: «The movie is boring». If you say «I am boring», you bore other people. Learn the prepositions: interested in, excited about, scared of, tired of.",
+    "es": "Las palabras en -ed dicen cómo te sientes: «I am bored». Las palabras en -ing dicen qué causa la sensación: «The movie is boring». Si dices «I am boring», aburres a los demás. Aprende las preposiciones: interested in, excited about, scared of, tired of."
+  },
+  "glossary": [
+    {
+      "word": "asleep",
+      "gloss": {
+        "en": "sleeping",
+        "es": "dormido"
+      }
+    },
+    {
+      "word": "bore",
+      "gloss": {
+        "en": "to make someone bored",
+        "es": "aburrir"
+      }
+    },
+    {
+      "word": "bores",
+      "gloss": {
+        "en": "makes someone bored",
+        "es": "aburre"
+      }
+    },
+    {
+      "word": "concert",
+      "gloss": {
+        "en": "a live music show",
+        "es": "concierto"
+      }
+    },
+    {
+      "word": "confuse",
+      "gloss": {
+        "en": "to make someone not understand",
+        "es": "confundir"
+      }
+    },
+    {
+      "word": "confusing",
+      "gloss": {
+        "en": "hard to understand",
+        "es": "confuso"
+      }
+    },
+    {
+      "word": "else",
+      "gloss": {
+        "en": "other",
+        "es": "otro, más"
+      }
+    },
+    {
+      "word": "excite",
+      "gloss": {
+        "en": "to make someone very happy and nervous",
+        "es": "emocionar"
+      }
+    },
+    {
+      "word": "exciting",
+      "gloss": {
+        "en": "causing excitement",
+        "es": "emocionante"
+      }
+    },
+    {
+      "word": "fell",
+      "gloss": {
+        "en": "past of fall",
+        "es": "se cayó"
+      }
+    },
+    {
+      "word": "friendly",
+      "gloss": {
+        "en": "nice to people",
+        "es": "amable"
+      }
+    },
+    {
+      "word": "heights",
+      "gloss": {
+        "en": "high places",
+        "es": "alturas"
+      }
+    },
+    {
+      "word": "idea",
+      "gloss": {
+        "en": "a thought or plan",
+        "es": "idea"
+      }
+    },
+    {
+      "word": "instructions",
+      "gloss": {
+        "en": "steps that tell you what to do",
+        "es": "instrucciones"
+      }
+    },
+    {
+      "word": "jokes",
+      "gloss": {
+        "en": "funny stories",
+        "es": "chistes"
+      }
+    },
+    {
+      "word": "let's",
+      "gloss": {
+        "en": "used to suggest something",
+        "es": "vamos a..."
+      }
+    },
+    {
+      "word": "noise",
+      "gloss": {
+        "en": "a loud sound",
+        "es": "ruido"
+      }
+    },
+    {
+      "word": "paul",
+      "gloss": {
+        "en": "a man's name",
+        "es": "nombre de hombre"
+      }
+    },
+    {
+      "word": "politics",
+      "gloss": {
+        "en": "the work of governments",
+        "es": "política"
+      }
+    },
+    {
+      "word": "really",
+      "gloss": {
+        "en": "very",
+        "es": "de verdad, muy"
+      }
+    },
+    {
+      "word": "relax",
+      "gloss": {
+        "en": "to rest and feel calm",
+        "es": "relajarse"
+      }
+    },
+    {
+      "word": "relaxing",
+      "gloss": {
+        "en": "making you calm",
+        "es": "relajante"
+      }
+    },
+    {
+      "word": "ride",
+      "gloss": {
+        "en": "a trip in someone's car",
+        "es": "aventón"
+      }
+    },
+    {
+      "word": "scare",
+      "gloss": {
+        "en": "to make someone afraid",
+        "es": "asustar"
+      }
+    },
+    {
+      "word": "scaring",
+      "gloss": {
+        "en": "making someone afraid",
+        "es": "asustando"
+      }
+    },
+    {
+      "word": "scary",
+      "gloss": {
+        "en": "causing fear",
+        "es": "que da miedo"
+      }
+    },
+    {
+      "word": "something",
+      "gloss": {
+        "en": "a thing that we do not name",
+        "es": "algo"
+      }
+    },
+    {
+      "word": "speech",
+      "gloss": {
+        "en": "a talk to many people",
+        "es": "discurso"
+      }
+    },
+    {
+      "word": "then",
+      "gloss": {
+        "en": "after that, so",
+        "es": "entonces"
+      }
+    },
+    {
+      "word": "tire",
+      "gloss": {
+        "en": "to make someone tired; a car wheel",
+        "es": "cansar; llanta"
+      }
+    },
+    {
+      "word": "tiring",
+      "gloss": {
+        "en": "making you tired",
+        "es": "cansado, pesado"
+      }
+    },
+    {
+      "word": "totally",
+      "gloss": {
+        "en": "completely",
+        "es": "totalmente"
+      }
+    },
+    {
+      "word": "yoga",
+      "gloss": {
+        "en": "exercise for body and mind",
+        "es": "yoga"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ei-01",
+      "sentence": "The class was so ___ that I fell asleep.",
+      "options": [
+        "boring",
+        "bored",
+        "bore"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The class causes the feeling: -ing.",
+        "es": "La clase causa la sensación: -ing."
+      },
+      "wrong": {
+        "bored": {
+          "en": "It would mean the class itself felt boredom.",
+          "es": "Significaría que la clase se aburría."
+        },
+        "bore": {
+          "en": "“Bore” is a verb, not the adjective we need.",
+          "es": "«Bore» es un verbo, no el adjetivo que hace falta."
+        }
+      },
+      "examples": [
+        "The game was boring.",
+        "What a boring day!"
+      ],
+      "tr": {
+        "en": "The class was so boring that I fell asleep.",
+        "es": "La clase estuvo tan aburrida que me dormí."
+      }
+    },
+    {
+      "id": "ei-02",
+      "sentence": "I'm really ___ after work today.",
+      "options": [
+        "tired",
+        "tiring",
+        "tire"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "I feel it: -ed.",
+        "es": "Lo siento yo: -ed."
+      },
+      "wrong": {
+        "tiring": {
+          "en": "It would mean that you make other people tired.",
+          "es": "Significaría que cansas a los demás."
+        },
+        "tire": {
+          "en": "“Tire” is a verb or a car wheel.",
+          "es": "«Tire» es un verbo o una llanta."
+        }
+      },
+      "examples": [
+        "He is tired.",
+        "We were very tired."
+      ],
+      "tr": {
+        "en": "I'm really tired after work today.",
+        "es": "Estoy muy cansado después del trabajo hoy."
+      }
+    },
+    {
+      "id": "ei-03",
+      "sentence": "This book is very ___. I can't stop reading it.",
+      "options": [
+        "interesting",
+        "interested",
+        "interest"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The book causes interest: -ing.",
+        "es": "El libro causa interés: -ing."
+      },
+      "wrong": {
+        "interested": {
+          "en": "A book cannot feel anything.",
+          "es": "Un libro no siente nada."
+        },
+        "interest": {
+          "en": "“Interest” is a noun; after very we need an adjective.",
+          "es": "«Interest» es un sustantivo; después de very va un adjetivo."
+        }
+      },
+      "examples": [
+        "That's an interesting idea.",
+        "The story is interesting."
+      ],
+      "tr": {
+        "en": "This book is very interesting. I can't stop reading it.",
+        "es": "Este libro es muy interesante. No puedo dejar de leerlo."
+      }
+    },
+    {
+      "id": "ei-04",
+      "sentence": "We are very ___ about our vacation.",
+      "options": [
+        "excited",
+        "exciting",
+        "excite"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "We feel it: -ed.",
+        "es": "Lo sentimos nosotros: -ed."
+      },
+      "wrong": {
+        "exciting": {
+          "en": "It would mean that we make others excited.",
+          "es": "Significaría que emocionamos a otros."
+        },
+        "excite": {
+          "en": "The verb cannot follow very.",
+          "es": "El verbo no puede ir después de very."
+        }
+      },
+      "examples": [
+        "She is excited.",
+        "They got excited."
+      ],
+      "tr": {
+        "en": "We are very excited about our vacation.",
+        "es": "Estamos muy emocionados por nuestras vacaciones."
+      }
+    },
+    {
+      "id": "ei-05",
+      "sentence": "The end of the movie was really ___.",
+      "options": [
+        "surprising",
+        "surprised",
+        "surprise"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The ending causes surprise: -ing.",
+        "es": "El final causa sorpresa: -ing."
+      },
+      "wrong": {
+        "surprised": {
+          "en": "An ending cannot feel surprise.",
+          "es": "Un final no puede sorprenderse."
+        },
+        "surprise": {
+          "en": "“Surprise” is a noun or verb, and really needs an adjective here.",
+          "es": "«Surprise» es sustantivo o verbo; aquí falta un adjetivo."
+        }
+      },
+      "examples": [
+        "The price was surprising.",
+        "That's surprising news."
+      ],
+      "tr": {
+        "en": "The end of the movie was really surprising.",
+        "es": "El final de la película fue muy sorprendente."
+      }
+    },
+    {
+      "id": "ei-06",
+      "sentence": "My sister is ___ of spiders.",
+      "options": [
+        "scared",
+        "scary",
+        "scaring"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "She feels fear: scared of.",
+        "es": "Ella siente miedo: scared of."
+      },
+      "wrong": {
+        "scary": {
+          "en": "“Scary” causes fear: spiders are scary.",
+          "es": "«Scary» causa miedo: spiders are scary."
+        },
+        "scaring": {
+          "en": "This would mean she frightens them, and needs no “of”.",
+          "es": "Significaría que ella los asusta, y sin «of»."
+        }
+      },
+      "examples": [
+        "I'm scared of heights.",
+        "He's scared of the dark."
+      ],
+      "tr": {
+        "en": "My sister is scared of spiders.",
+        "es": "A mi hermana le dan miedo las arañas."
+      }
+    },
+    {
+      "id": "ei-07",
+      "sentence": "The instructions were ___. Nobody understood them.",
+      "options": [
+        "confusing",
+        "confused",
+        "confuse"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The instructions cause confusion: -ing.",
+        "es": "Las instrucciones causan confusión: -ing."
+      },
+      "wrong": {
+        "confused": {
+          "en": "It is the readers who were confused, not the text.",
+          "es": "Los confundidos son los lectores, no el texto."
+        },
+        "confuse": {
+          "en": "After were we need an adjective, not the base verb.",
+          "es": "Después de were va un adjetivo, no el verbo base."
+        }
+      },
+      "examples": [
+        "The map is confusing.",
+        "I was confused."
+      ],
+      "tr": {
+        "en": "The instructions were confusing. Nobody understood them.",
+        "es": "Las instrucciones eran confusas. Nadie las entendió."
+      }
+    },
+    {
+      "id": "ei-08",
+      "sentence": "A walk on the beach is so ___.",
+      "options": [
+        "relaxing",
+        "relaxed",
+        "relax"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The walk makes you feel calm: -ing.",
+        "es": "La caminata te calma: -ing."
+      },
+      "wrong": {
+        "relaxed": {
+          "en": "It is you who feel relaxed, not the walk.",
+          "es": "Quien se relaja eres tú, no la caminata."
+        },
+        "relax": {
+          "en": "“Relax” is the verb, and “so” needs an adjective.",
+          "es": "«Relax» es el verbo y «so» pide un adjetivo."
+        }
+      },
+      "examples": [
+        "Music is relaxing.",
+        "It was a relaxing weekend."
+      ],
+      "tr": {
+        "en": "A walk on the beach is so relaxing.",
+        "es": "Caminar por la playa es muy relajante."
+      }
+    },
+    {
+      "id": "ei-09",
+      "sentence": "Are you interested ___ science?",
+      "options": [
+        "in",
+        "on",
+        "about"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "We say interested in.",
+        "es": "Se dice interested in."
+      },
+      "wrong": {
+        "on": {
+          "en": "“Interested on” is a Spanish-style mistake.",
+          "es": "«Interested on» es un error."
+        },
+        "about": {
+          "en": "After interested we use in, not about.",
+          "es": "Después de interested va in, no about."
+        }
+      },
+      "examples": [
+        "He's interested in art.",
+        "I'm not interested in it."
+      ],
+      "tr": {
+        "en": "Are you interested in science?",
+        "es": "¿Te interesa la ciencia?"
+      }
+    },
+    {
+      "id": "ei-10",
+      "sentence": "Don't be ___ of my dog. He's very friendly.",
+      "options": [
+        "scared",
+        "scary",
+        "scare"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You feel the fear: scared.",
+        "es": "Tú sientes el miedo: scared."
+      },
+      "wrong": {
+        "scary": {
+          "en": "“Scary” describes what frightens you: a scary dog.",
+          "es": "«Scary» describe lo que asusta: a scary dog."
+        },
+        "scare": {
+          "en": "The verb cannot follow be like this.",
+          "es": "El verbo no puede ir así después de be."
+        }
+      },
+      "examples": [
+        "She's scared of flying.",
+        "I was scared of him."
+      ],
+      "tr": {
+        "en": "Don't be scared of my dog. He's very friendly.",
+        "es": "No le tengas miedo a mi perro. Es muy amigable."
+      }
+    },
+    {
+      "id": "ei-11",
+      "sentence": "I never talk to Paul. He is so ___.",
+      "options": [
+        "boring",
+        "bored",
+        "bores"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Paul causes boredom: boring.",
+        "es": "Paul aburre a otros: boring."
+      },
+      "wrong": {
+        "bored": {
+          "en": "It would mean that Paul feels bored, not that he bores you.",
+          "es": "Significaría que Paul está aburrido, no que te aburre."
+        },
+        "bores": {
+          "en": "After is we cannot use this verb form.",
+          "es": "Después de is no va esta forma verbal."
+        }
+      },
+      "examples": [
+        "His jokes are boring.",
+        "The speech was boring."
+      ],
+      "tr": {
+        "en": "I never talk to Paul. He is so boring.",
+        "es": "Nunca hablo con Paul. Es muy aburrido."
+      }
+    },
+    {
+      "id": "ei-12",
+      "sentence": "She was ___ when she saw the price.",
+      "options": [
+        "surprised",
+        "surprising",
+        "surprise"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "She felt it: surprised.",
+        "es": "Ella lo sintió: surprised."
+      },
+      "wrong": {
+        "surprising": {
+          "en": "It would mean that she surprised others.",
+          "es": "Significaría que ella sorprendía a otros."
+        },
+        "surprise": {
+          "en": "After was we need the adjective.",
+          "es": "Después de was va el adjetivo."
+        }
+      },
+      "examples": [
+        "I was surprised.",
+        "We were surprised."
+      ],
+      "tr": {
+        "en": "She was surprised when she saw the price.",
+        "es": "Se sorprendió al ver el precio."
+      }
+    },
+    {
+      "id": "ei-13",
+      "sentence": "He's tired ___ eating the same food.",
+      "options": [
+        "of",
+        "for",
+        "at"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Fed up with something: tired of + -ing.",
+        "es": "Harto de algo: tired of + -ing."
+      },
+      "wrong": {
+        "for": {
+          "en": "“Tired for” is not used to say you are fed up.",
+          "es": "«Tired for» no se usa para decir que estás harto."
+        },
+        "at": {
+          "en": "After tired we use of for something you are sick of.",
+          "es": "Para estar harto se usa tired of."
+        }
+      },
+      "examples": [
+        "I'm tired of waiting.",
+        "She's tired of the noise."
+      ],
+      "tr": {
+        "en": "He's tired of eating the same food.",
+        "es": "Está harto de comer lo mismo."
+      }
+    },
+    {
+      "id": "ei-14",
+      "sentence": "It's been a ___ week, so I want to sleep.",
+      "options": [
+        "tiring",
+        "tired",
+        "tire"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The week causes it: tiring.",
+        "es": "La semana lo causa: tiring."
+      },
+      "wrong": {
+        "tired": {
+          "en": "A week cannot feel tired.",
+          "es": "Una semana no puede sentirse cansada."
+        },
+        "tire": {
+          "en": "The verb cannot describe a noun.",
+          "es": "El verbo no puede describir un sustantivo."
+        }
+      },
+      "examples": [
+        "It was a tiring day.",
+        "Cleaning is tiring."
+      ],
+      "tr": {
+        "en": "It's been a tiring week, so I want to sleep.",
+        "es": "Ha sido una semana cansada, así que quiero dormir."
+      }
+    },
+    {
+      "id": "ei-15",
+      "sentence": "The kids were ___ with the long car ride.",
+      "options": [
+        "bored",
+        "boring",
+        "bore"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The kids feel it: bored.",
+        "es": "Los niños lo sienten: bored."
+      },
+      "wrong": {
+        "boring": {
+          "en": "It would mean that the kids bored others.",
+          "es": "Significaría que los niños aburrían a otros."
+        },
+        "bore": {
+          "en": "The base verb cannot follow were.",
+          "es": "El verbo base no puede ir después de were."
+        }
+      },
+      "examples": [
+        "I'm bored with TV.",
+        "He's bored with his job."
+      ],
+      "tr": {
+        "en": "The kids were bored with the long car ride.",
+        "es": "Los niños estaban aburridos del largo viaje en carro."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ei-16",
+      "es": "I am bored.",
+      "target": "bored",
+      "tr": {
+        "en": "I am bored.",
+        "es": "Estoy aburrido."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-ed: it is what I feel",
+            "es": "-ed: es lo que siento"
+          }
+        },
+        {
+          "text": {
+            "en": "-ed: it is something from the past",
+            "es": "-ed: es algo del pasado"
+          },
+          "wrong": {
+            "en": "The sentence is in the present: am.",
+            "es": "La oración está en presente: am."
+          }
+        },
+        {
+          "text": {
+            "en": "-ed: it causes a feeling in others",
+            "es": "-ed: causa una sensación en otros"
+          },
+          "wrong": {
+            "en": "The cause takes -ing: boring.",
+            "es": "La causa lleva -ing: boring."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ei-17",
+      "es": "The game was exciting.",
+      "target": "exciting",
+      "tr": {
+        "en": "The game was exciting.",
+        "es": "El partido fue emocionante."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-ing: the game causes the feeling",
+            "es": "-ing: el partido causa la sensación"
+          }
+        },
+        {
+          "text": {
+            "en": "-ing: the action is happening now",
+            "es": "-ing: la acción pasa ahora"
+          },
+          "wrong": {
+            "en": "It is an adjective here, and the sentence is past.",
+            "es": "Aquí es un adjetivo y la oración es pasada."
+          }
+        },
+        {
+          "text": {
+            "en": "-ing: the game feels it",
+            "es": "-ing: el partido lo siente"
+          },
+          "wrong": {
+            "en": "A game cannot feel anything.",
+            "es": "Un partido no siente nada."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ei-18",
+      "es": "I'm interested in cooking.",
+      "target": "in",
+      "tr": {
+        "en": "I'm interested in cooking.",
+        "es": "Me interesa cocinar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "interested goes with in",
+            "es": "interested va con in"
+          }
+        },
+        {
+          "text": {
+            "en": "in shows a place here",
+            "es": "in indica aquí un lugar"
+          },
+          "wrong": {
+            "en": "Cooking is not a place.",
+            "es": "Cocinar no es un lugar."
+          }
+        },
+        {
+          "text": {
+            "en": "like interested, every -ed word takes in",
+            "es": "como interested, toda palabra en -ed lleva in"
+          },
+          "wrong": {
+            "en": "We say scared of and excited about.",
+            "es": "Se dice scared of y excited about."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ei-19",
+      "es": "He is a boring man.",
+      "target": "boring",
+      "tr": {
+        "en": "He is a boring man.",
+        "es": "Es un hombre aburrido."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-ing: he makes other people bored",
+            "es": "-ing: él aburre a los demás"
+          }
+        },
+        {
+          "text": {
+            "en": "-ing: he feels bored",
+            "es": "-ing: él se siente aburrido"
+          },
+          "wrong": {
+            "en": "For his own feeling we use bored.",
+            "es": "Para su propia sensación se usa bored."
+          }
+        },
+        {
+          "text": {
+            "en": "-ing: he is doing something now",
+            "es": "-ing: está haciendo algo ahora"
+          },
+          "wrong": {
+            "en": "Here it is an adjective before a noun.",
+            "es": "Aquí es un adjetivo antes de un sustantivo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ei-20",
+      "es": "We were surprised by the news.",
+      "target": "surprised",
+      "tr": {
+        "en": "We were surprised by the news.",
+        "es": "Nos sorprendió la noticia."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-ed: we had the feeling",
+            "es": "-ed: nosotros lo sentimos"
+          }
+        },
+        {
+          "text": {
+            "en": "-ed: the news had the feeling",
+            "es": "-ed: la noticia lo sintió"
+          },
+          "wrong": {
+            "en": "News cannot feel.",
+            "es": "Las noticias no sienten."
+          }
+        },
+        {
+          "text": {
+            "en": "-ed: it is only the past of a verb",
+            "es": "-ed: es solo el pasado de un verbo"
+          },
+          "wrong": {
+            "en": "After were it describes how we felt.",
+            "es": "Después de were describe cómo nos sentimos."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ei-21",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Estoy aburrido",
+          "en": "I'm bored"
+        },
+        {
+          "es": "Soy aburrido",
+          "en": "I'm boring"
+        },
+        {
+          "es": "Estoy cansado",
+          "en": "I'm tired"
+        },
+        {
+          "es": "Es cansado",
+          "en": "It's tiring"
+        },
+        {
+          "es": "Me interesa",
+          "en": "I'm interested"
+        },
+        {
+          "es": "Es interesante",
+          "en": "It's interesting"
+        }
+      ]
+    },
+    {
+      "id": "ei-22",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "emocionado",
+          "en": "excited"
+        },
+        {
+          "es": "emocionante",
+          "en": "exciting"
+        },
+        {
+          "es": "asustado",
+          "en": "scared"
+        },
+        {
+          "es": "que da miedo",
+          "en": "scary"
+        },
+        {
+          "es": "confundido",
+          "en": "confused"
+        },
+        {
+          "es": "relajante",
+          "en": "relaxing"
+        }
+      ]
+    },
+    {
+      "id": "ei-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "This show is so ___. Let's watch something else. (bore)",
+      "answers": [
+        "boring"
+      ],
+      "tr": {
+        "en": "This show is so boring. Let's watch something else. (bore)",
+        "es": "Este programa es muy aburrido. Veamos otra cosa."
+      },
+      "why": {
+        "en": "The show causes the feeling: boring.",
+        "es": "El programa causa la sensación: boring."
+      }
+    },
+    {
+      "id": "ei-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Are you ___ in the job? Then send your application. (interest)",
+      "answers": [
+        "interested"
+      ],
+      "tr": {
+        "en": "Are you interested in the job? Then send your application. (interest)",
+        "es": "¿Te interesa el puesto? Entonces manda tu solicitud."
+      },
+      "why": {
+        "en": "You feel it: interested.",
+        "es": "Tú lo sientes: interested."
+      }
+    },
+    {
+      "id": "ei-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I don't understand this map. I'm totally ___. (confuse)",
+      "answers": [
+        "confused"
+      ],
+      "tr": {
+        "en": "I don't understand this map. I'm totally confused. (confuse)",
+        "es": "No entiendo este mapa. Estoy totalmente confundido."
+      },
+      "why": {
+        "en": "I feel it: confused.",
+        "es": "Yo lo siento: confused."
+      }
+    },
+    {
+      "id": "ei-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "The flight was long and very ___. (tire)",
+      "answers": [
+        "tiring"
+      ],
+      "tr": {
+        "en": "The flight was long and very tiring. (tire)",
+        "es": "El vuelo fue largo y muy cansado."
+      },
+      "why": {
+        "en": "The flight causes it: tiring.",
+        "es": "El vuelo lo causa: tiring."
+      }
+    },
+    {
+      "id": "ei-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "She's excited ___ her new apartment.",
+      "answers": [
+        "about"
+      ],
+      "accept": [
+        [
+          "by",
+          "for"
+        ]
+      ],
+      "tr": {
+        "en": "She's excited about her new apartment.",
+        "es": "Está emocionada por su nuevo departamento."
+      },
+      "why": {
+        "en": "Excited takes about.",
+        "es": "Excited lleva about."
+      }
+    },
+    {
+      "id": "ei-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "I'm very boring at home on Sundays.",
+      "wrongIndex": 2,
+      "answer": "bored",
+      "explain": {
+        "en": "You mean how you feel: bored.",
+        "es": "Hablas de cómo te sientes: bored."
+      },
+      "tr": {
+        "en": "I'm very bored at home on Sundays.",
+        "es": "Los domingos me aburro mucho en casa."
+      }
+    },
+    {
+      "id": "ei-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "The news was very surprised.",
+      "wrongIndex": 4,
+      "answer": "surprising",
+      "explain": {
+        "en": "News causes the surprise: surprising.",
+        "es": "La noticia causa la sorpresa: surprising."
+      },
+      "tr": {
+        "en": "The news was very surprising.",
+        "es": "La noticia fue muy sorprendente."
+      }
+    },
+    {
+      "id": "ei-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "She is interested on history.",
+      "wrongIndex": 3,
+      "answer": "in",
+      "explain": {
+        "en": "We say interested in.",
+        "es": "Se dice interested in."
+      },
+      "tr": {
+        "en": "She is interested in history.",
+        "es": "A ella le interesa la historia."
+      }
+    },
+    {
+      "id": "ei-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "My job is really tired.",
+      "wrongIndex": 4,
+      "answer": "tiring",
+      "explain": {
+        "en": "A job cannot feel tired: tiring.",
+        "es": "Un trabajo no se cansa: tiring."
+      },
+      "tr": {
+        "en": "My job is really tiring.",
+        "es": "Mi trabajo es muy cansado."
+      }
+    },
+    {
+      "id": "ei-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "He is scared from big dogs.",
+      "wrongIndex": 3,
+      "answer": "of",
+      "explain": {
+        "en": "We say scared of.",
+        "es": "Se dice scared of."
+      },
+      "tr": {
+        "en": "He is scared of big dogs.",
+        "es": "Les tiene miedo a los perros grandes."
+      }
+    },
+    {
+      "id": "ei-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "interesting",
+        "interested",
+        "bored"
+      ],
+      "es": "The museum was very ___.",
+      "word": "interesting",
+      "answer": "interesting",
+      "tr": {
+        "en": "The museum was very interesting.",
+        "es": "El museo fue muy interesante."
+      },
+      "why": {
+        "en": "A museum causes interest.",
+        "es": "Un museo causa interés."
+      }
+    },
+    {
+      "id": "ei-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "relaxed",
+        "relaxing",
+        "interesting"
+      ],
+      "es": "We felt ___ after the yoga class.",
+      "word": "relaxed",
+      "answer": "relaxed",
+      "tr": {
+        "en": "We felt relaxed after the yoga class.",
+        "es": "Nos sentimos relajados después de la clase de yoga."
+      },
+      "why": {
+        "en": "We feel it: relaxed.",
+        "es": "Lo sentimos nosotros: relaxed."
+      }
+    },
+    {
+      "id": "ei-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "scary",
+        "scared",
+        "tired"
+      ],
+      "es": "That movie was too ___ for children.",
+      "word": "scary",
+      "answer": "scary",
+      "tr": {
+        "en": "That movie was too scary for children.",
+        "es": "Esa película daba demasiado miedo para niños."
+      },
+      "why": {
+        "en": "The movie causes fear: scary.",
+        "es": "La película causa miedo: scary."
+      }
+    },
+    {
+      "id": "ei-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "exciting",
+        "excited",
+        "surprised"
+      ],
+      "es": "I'm bored. There's nothing ___ to do.",
+      "word": "exciting",
+      "answer": "exciting",
+      "tr": {
+        "en": "I'm bored. There's nothing exciting to do.",
+        "es": "Estoy aburrido. No hay nada emocionante que hacer."
+      },
+      "why": {
+        "en": "The activity causes the feeling: exciting.",
+        "es": "La actividad causa la sensación: exciting."
+      }
+    },
+    {
+      "id": "ei-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "surprised",
+        "surprising",
+        "surprise"
+      ],
+      "es": "Her English is good, and I'm not ___.",
+      "word": "surprised",
+      "answer": "surprised",
+      "tr": {
+        "en": "Her English is good, and I'm not surprised.",
+        "es": "Su inglés es bueno y no me sorprende."
+      },
+      "why": {
+        "en": "I am the one who could feel it: surprised.",
+        "es": "Quien lo sentiría soy yo: surprised."
+      }
+    },
+    {
+      "id": "ei-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The children are bored at home.",
+        "es": "Los niños están aburridos en casa."
+      },
+      "es": "The children are bored at home.",
+      "accept": [
+        "At home the children are bored."
+      ]
+    },
+    {
+      "id": "ei-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This is a really interesting story.",
+        "es": "Esta es una historia muy interesante."
+      },
+      "es": "This is a really interesting story."
+    },
+    {
+      "id": "ei-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Are you excited about the concert?",
+        "es": "¿Estás emocionado por el concierto?"
+      },
+      "es": "Are you excited about the concert?"
+    },
+    {
+      "id": "ei-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He is not interested in politics.",
+        "es": "A él no le interesa la política."
+      },
+      "es": "He is not interested in politics."
+    },
+    {
+      "id": "ei-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The last exam was very confusing.",
+        "es": "El último examen fue muy confuso."
+      },
+      "es": "The last exam was very confusing."
+    },
+    {
+      "id": "ei-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I am bored. (She ...)",
+        "es": "Estoy aburrido. (She ...)"
+      },
+      "answer": "She is bored.",
+      "accept": [
+        "She's bored."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "With he or she, the verb becomes is, and the ending stays.",
+        "es": "Con he o she el verbo es is, y la terminación no cambia."
+      }
+    },
+    {
+      "id": "ei-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I am interested in art. (He ...)",
+        "es": "Me interesa el arte. (He ...)"
+      },
+      "answer": "He is interested in art.",
+      "accept": [
+        "He's interested in art."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "With he or she, the verb becomes is, and the ending stays.",
+        "es": "Con he o she el verbo es is, y la terminación no cambia."
+      }
+    },
+    {
+      "id": "ei-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "We are tired of waiting. (He ...)",
+        "es": "Estamos hartos de esperar. (He ...)"
+      },
+      "answer": "He is tired of waiting.",
+      "accept": [
+        "He's tired of waiting."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "With he or she, the verb becomes is, and the ending stays.",
+        "es": "Con he o she el verbo es is, y la terminación no cambia."
+      }
+    },
+    {
+      "id": "ei-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "The lesson is boring.",
+        "es": "La lección es aburrida."
+      },
+      "answer": "The lesson isn't boring.",
+      "accept": [
+        "The lesson is not boring.",
+        "The lesson's not boring."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Add not after is; the -ing form stays.",
+        "es": "Agrega not después de is; la forma -ing no cambia."
+      }
+    },
+    {
+      "id": "ei-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "You are scared of snakes.",
+        "es": "Les tienes miedo a las serpientes."
+      },
+      "answer": "Are you scared of snakes?",
+      "wordIds": [],
+      "why": {
+        "en": "Are goes first; scared of stays.",
+        "es": "Are va primero; scared of no cambia."
+      }
+    }
+  ]
+}

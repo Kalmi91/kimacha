@@ -1,0 +1,1427 @@
+{
+  "schema": 2,
+  "topic": "some_any",
+  "level": "A1",
+  "title": {
+    "en": "Some & Any",
+    "es": "Some y Any"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "“Some” and “any” mean an amount that is not exact, like “un poco de” or “unos”. “Some” is for statements; “any” is for negatives and questions. Offers and requests take “some”. One single countable thing takes “a” or “an”.",
+        "es": "«Some» y «any» indican una cantidad no exacta, como «un poco de» o «unos». «Some» va en afirmaciones; «any», en negaciones y preguntas. Los ofrecimientos y peticiones llevan «some». Una sola cosa contable lleva «a» o «an»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "sa-forms",
+      "title": {
+        "en": "Which word?",
+        "es": "¿Cuál palabra?"
+      },
+      "header": [
+        {
+          "en": "word",
+          "es": "palabra"
+        },
+        {
+          "en": "example",
+          "es": "ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "a / an",
+          "I have a banana."
+        ],
+        [
+          "some",
+          "I have some bread."
+        ],
+        [
+          "any",
+          "We don’t have any milk."
+        ],
+        [
+          "any?",
+          "Do you have any eggs?"
+        ],
+        [
+          "some?",
+          "Would you like some juice?"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Statements, negatives, questions",
+        "es": "Afirmación, negación, pregunta"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Statement: some + plural or uncountable.",
+            "es": "Afirmación: some + plural o incontable."
+          },
+          "examples": [
+            {
+              "es": "I need some eggs.",
+              "tr": {
+                "en": "I need some eggs.",
+                "es": "Necesito unos huevos."
+              }
+            },
+            {
+              "es": "There is some milk.",
+              "tr": {
+                "en": "There is some milk.",
+                "es": "Hay leche."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Negative and question: any.",
+            "es": "Negación y pregunta: any."
+          },
+          "examples": [
+            {
+              "es": "I don’t have any money.",
+              "tr": {
+                "en": "I don’t have any money.",
+                "es": "No tengo dinero."
+              }
+            },
+            {
+              "es": "Are there any apples?",
+              "tr": {
+                "en": "Are there any apples?",
+                "es": "¿Hay manzanas?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Countable and uncountable",
+        "es": "Contables e incontables"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Countable: a book, two books. Uncountable: water, bread, money, rice, with no “a” and no -s.",
+            "es": "Contables: a book, two books. Incontables: water, bread, money, rice, sin «a» ni -s."
+          },
+          "examples": [
+            {
+              "es": "We have some rice.",
+              "tr": {
+                "en": "We have some rice.",
+                "es": "Tenemos arroz."
+              }
+            },
+            {
+              "es": "She has an apple.",
+              "tr": {
+                "en": "She has an apple.",
+                "es": "Ella tiene una manzana."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “a bread”; say “some bread” or “a piece of bread”.",
+        "es": "No digas «a bread», di «some bread» o «a piece of bread»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Spanish often uses no word: “¿Tienes hermanos?” In English add “any”.",
+        "es": "En español muchas veces no hay palabra: «¿Tienes hermanos?». En inglés agrega «any»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Only one negative: “I don’t have any”, not “I don’t have no”.",
+        "es": "Una sola negación: «I don’t have any», no «I don’t have no»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Money”, “furniture” and “homework” take no -s.",
+        "es": "«Money», «furniture» y «homework» no llevan -s."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Use «some» in statements: «I have some money». Use «any» in negatives and questions: «I don’t have any money», «Do you have any eggs?». With offers and requests we usually say «some»: «Would you like some tea?», «Can I have some water?». With one countable thing use «a» or «an»: «a banana», «an egg». Uncountable words like «water», «bread» or «milk» have no «a» and no -s.",
+    "es": "Usa «some» en afirmaciones: «I have some money». Usa «any» en negaciones y preguntas: «I don’t have any money», «Do you have any eggs?». En ofrecimientos y peticiones se suele decir «some»: «Would you like some tea?», «Can I have some water?». Con una sola cosa contable usa «a» o «an»: «a banana», «an egg». Los incontables como «water», «bread» o «milk» no llevan «a» ni -s."
+  },
+  "glossary": [
+    {
+      "word": "any",
+      "gloss": {
+        "en": "used in negatives and questions",
+        "es": "algo de, ningún"
+      }
+    },
+    {
+      "word": "would",
+      "gloss": {
+        "en": "used with like for offers",
+        "es": "se usa con like para ofrecer"
+      }
+    },
+    {
+      "word": "more",
+      "gloss": {
+        "en": "an extra amount",
+        "es": "más"
+      }
+    },
+    {
+      "word": "pizza",
+      "gloss": {
+        "en": "a flat round food with cheese",
+        "es": "pizza"
+      }
+    },
+    {
+      "word": "information",
+      "gloss": {
+        "en": "facts about something",
+        "es": "información"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "sa-01",
+      "sentence": "I see ___ money on the table.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A statement takes “some”.",
+        "es": "Una afirmación lleva «some»."
+      },
+      "wrong": {
+        "any": {
+          "en": "“any” does not fit a plain statement with this meaning.",
+          "es": "«any» no va en una afirmación normal con este sentido."
+        },
+        "a": {
+          "en": "“a” is for one countable thing; this word is uncountable or plural.",
+          "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+        }
+      },
+      "examples": [
+        "I have some time.",
+        "She has some cheese."
+      ],
+      "tr": {
+        "en": "I see some money on the table.",
+        "es": "Veo dinero en la mesa."
+      }
+    },
+    {
+      "id": "sa-02",
+      "sentence": "We don’t have ___ bread today.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      },
+      "wrong": {
+        "some": {
+          "en": "After “not” we use “any”, not “some”.",
+          "es": "Después de «not» se usa «any», no «some»."
+        },
+        "a": {
+          "en": "“a” is for one countable thing; this word is uncountable or plural.",
+          "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+        }
+      },
+      "examples": [
+        "I don’t have any time.",
+        "He doesn’t have any friends."
+      ],
+      "tr": {
+        "en": "We don’t have any bread today.",
+        "es": "Hoy no tenemos pan."
+      }
+    },
+    {
+      "id": "sa-03",
+      "sentence": "Do you have ___ brothers or sisters?",
+      "options": [
+        "a",
+        "an",
+        "any"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A question about what there is takes “any”.",
+        "es": "Una pregunta sobre lo que hay lleva «any»."
+      },
+      "wrong": {
+        "a": {
+          "en": "“a” is for one countable thing; this word is uncountable or plural.",
+          "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+        },
+        "an": {
+          "en": "“an” is for one countable thing before a vowel sound.",
+          "es": "«an» es para una cosa contable antes de sonido vocálico."
+        }
+      },
+      "examples": [
+        "Do you have any pets?",
+        "Are there any questions?"
+      ],
+      "tr": {
+        "en": "Do you have any brothers or sisters?",
+        "es": "¿Tienes hermanos?"
+      }
+    },
+    {
+      "id": "sa-04",
+      "sentence": "Would you like ___ coffee?",
+      "options": [
+        "some",
+        "an",
+        "many"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Offers and requests take “some”.",
+        "es": "Los ofrecimientos y peticiones llevan «some»."
+      },
+      "wrong": {
+        "an": {
+          "en": "“an” is for one countable thing before a vowel sound.",
+          "es": "«an» es para una cosa contable antes de sonido vocálico."
+        },
+        "many": {
+          "en": "“many” asks about a large number; coffee is uncountable.",
+          "es": "«many» es para muchas unidades; el café es incontable."
+        }
+      },
+      "examples": [
+        "Would you like some cake?",
+        "Would you like some help?"
+      ],
+      "tr": {
+        "en": "Would you like some coffee?",
+        "es": "¿Quieres café?"
+      }
+    },
+    {
+      "kind": "why",
+      "id": "sa-05",
+      "es": "I don’t have any money.",
+      "target": "any",
+      "tr": {
+        "en": "I don’t have any money.",
+        "es": "No tengo dinero."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the sentence is an offer",
+            "es": "la oración es un ofrecimiento"
+          },
+          "wrong": {
+            "en": "Nothing is offered here.",
+            "es": "Aquí no se ofrece nada."
+          }
+        },
+        {
+          "text": {
+            "en": "the sentence is negative",
+            "es": "la oración es negativa"
+          }
+        },
+        {
+          "text": {
+            "en": "the noun is a single thing",
+            "es": "el sustantivo es una sola cosa"
+          },
+          "wrong": {
+            "en": "This noun cannot be counted.",
+            "es": "Este sustantivo no se puede contar."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "sa-06",
+      "sentence": "She eats ___ apple every morning.",
+      "options": [
+        "some",
+        "an",
+        "any"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "One countable thing takes “a” or “an”.",
+        "es": "Una sola cosa contable lleva «a» o «an»."
+      },
+      "wrong": {
+        "some": {
+          "en": "Here there is just one thing, so use the article.",
+          "es": "Aquí hay una sola cosa, así que usa el artículo."
+        },
+        "any": {
+          "en": "“any” does not fit a plain statement with this meaning.",
+          "es": "«any» no va en una afirmación normal con este sentido."
+        }
+      },
+      "examples": [
+        "He has an orange.",
+        "I want an egg."
+      ],
+      "tr": {
+        "en": "She eats an apple every morning.",
+        "es": "Ella come una manzana cada mañana."
+      }
+    },
+    {
+      "id": "sa-07",
+      "sentence": "There are ___ eggs in the fridge.",
+      "options": [
+        "any",
+        "an",
+        "some"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A statement takes “some”.",
+        "es": "Una afirmación lleva «some»."
+      },
+      "wrong": {
+        "any": {
+          "en": "“any” does not fit a plain statement with this meaning.",
+          "es": "«any» no va en una afirmación normal con este sentido."
+        },
+        "an": {
+          "en": "“an” is for one countable thing before a vowel sound.",
+          "es": "«an» es para una cosa contable antes de sonido vocálico."
+        }
+      },
+      "examples": [
+        "There are some chairs here.",
+        "There are some kids outside."
+      ],
+      "tr": {
+        "en": "There are some eggs in the fridge.",
+        "es": "Hay unos huevos en el refrigerador."
+      }
+    },
+    {
+      "id": "sa-08",
+      "sentence": "There isn’t ___ milk for breakfast.",
+      "options": [
+        "any",
+        "some",
+        "many"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      },
+      "wrong": {
+        "some": {
+          "en": "After “not” we use “any”, not “some”.",
+          "es": "Después de «not» se usa «any», no «some»."
+        },
+        "many": {
+          "en": "“many” is for countable plurals; milk is uncountable.",
+          "es": "«many» es para plurales contables; la leche es incontable."
+        }
+      },
+      "examples": [
+        "There isn’t any sugar.",
+        "There aren’t any buses."
+      ],
+      "tr": {
+        "en": "There isn’t any milk for breakfast.",
+        "es": "No hay leche para el desayuno."
+      }
+    },
+    {
+      "id": "sa-09",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "algo de agua",
+          "en": "some water"
+        },
+        {
+          "es": "una naranja",
+          "en": "an orange"
+        },
+        {
+          "es": "un plátano",
+          "en": "a banana"
+        },
+        {
+          "es": "unos huevos",
+          "en": "some eggs"
+        },
+        {
+          "es": "No hay nada.",
+          "en": "There isn’t any."
+        },
+        {
+          "es": "¿Hay leche?",
+          "en": "Is there any milk?"
+        }
+      ]
+    },
+    {
+      "id": "sa-10",
+      "sentence": "Can I have ___ water, please?",
+      "options": [
+        "many",
+        "some",
+        "an"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Offers and requests take “some”.",
+        "es": "Los ofrecimientos y peticiones llevan «some»."
+      },
+      "wrong": {
+        "many": {
+          "en": "“many” is for countable plurals; water is uncountable.",
+          "es": "«many» es para plurales contables; el agua es incontable."
+        },
+        "an": {
+          "en": "“an” is for one countable thing before a vowel sound.",
+          "es": "«an» es para una cosa contable antes de sonido vocálico."
+        }
+      },
+      "examples": [
+        "Can I have some salt?",
+        "Can you give me some bread?"
+      ],
+      "tr": {
+        "en": "Can I have some water, please?",
+        "es": "¿Me das agua, por favor?"
+      }
+    },
+    {
+      "kind": "why",
+      "id": "sa-11",
+      "es": "Would you like some tea?",
+      "target": "some",
+      "tr": {
+        "en": "Would you like some tea?",
+        "es": "¿Quieres té?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is a negative sentence",
+            "es": "es una oración negativa"
+          },
+          "wrong": {
+            "en": "There is no “not” in the sentence.",
+            "es": "En la oración no hay «not»."
+          }
+        },
+        {
+          "text": {
+            "en": "it asks about one countable thing",
+            "es": "pregunta por una cosa contable"
+          },
+          "wrong": {
+            "en": "Tea as a drink is uncountable here.",
+            "es": "El té como bebida aquí es incontable."
+          }
+        },
+        {
+          "text": {
+            "en": "it is an offer",
+            "es": "es un ofrecimiento"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "sa-12",
+      "sentence": "He doesn’t know ___ people here.",
+      "options": [
+        "some",
+        "a",
+        "any"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      },
+      "wrong": {
+        "some": {
+          "en": "After “not” we use “any”, not “some”.",
+          "es": "Después de «not» se usa «any», no «some»."
+        },
+        "a": {
+          "en": "“a” is for one countable thing; this word is uncountable or plural.",
+          "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+        }
+      },
+      "examples": [
+        "I don’t see any cars.",
+        "We don’t need any help."
+      ],
+      "tr": {
+        "en": "He doesn’t know any people here.",
+        "es": "No conoce a nadie aquí."
+      }
+    },
+    {
+      "id": "sa-13",
+      "sentence": "I need ___ new phone.",
+      "options": [
+        "a",
+        "some",
+        "any"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "One countable thing takes “a” or “an”.",
+        "es": "Una sola cosa contable lleva «a» o «an»."
+      },
+      "wrong": {
+        "some": {
+          "en": "Here there is just one thing, so use the article.",
+          "es": "Aquí hay una sola cosa, así que usa el artículo."
+        },
+        "any": {
+          "en": "“any” does not fit a plain statement with this meaning.",
+          "es": "«any» no va en una afirmación normal con este sentido."
+        }
+      },
+      "examples": [
+        "I have a car.",
+        "She wants a dog."
+      ],
+      "tr": {
+        "en": "I need a new phone.",
+        "es": "Necesito un celular nuevo."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "sa-14",
+      "es": "There are some eggs.",
+      "target": "some",
+      "tr": {
+        "en": "There are some eggs.",
+        "es": "Hay unos huevos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is a normal statement",
+            "es": "es una afirmación normal"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a normal question",
+            "es": "es una pregunta normal"
+          },
+          "wrong": {
+            "en": "The sentence ends with a period.",
+            "es": "La oración termina en punto."
+          }
+        },
+        {
+          "text": {
+            "en": "the noun cannot be counted",
+            "es": "el sustantivo no se puede contar"
+          },
+          "wrong": {
+            "en": "We can count eggs: one, two, three.",
+            "es": "Los huevos se cuentan: uno, dos, tres."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "sa-15",
+      "sentence": "Are there ___ good restaurants near here?",
+      "options": [
+        "a",
+        "any",
+        "much"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A question about what there is takes “any”.",
+        "es": "Una pregunta sobre lo que hay lleva «any»."
+      },
+      "wrong": {
+        "a": {
+          "en": "“a” is for one countable thing; this word is uncountable or plural.",
+          "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+        },
+        "much": {
+          "en": "“much” is for uncountable nouns; restaurants can be counted.",
+          "es": "«much» es para incontables; los restaurantes se cuentan."
+        }
+      },
+      "examples": [
+        "Are there any shops?",
+        "Is there any soup?"
+      ],
+      "tr": {
+        "en": "Are there any good restaurants near here?",
+        "es": "¿Hay buenos restaurantes cerca?"
+      }
+    },
+    {
+      "kind": "why",
+      "id": "sa-16",
+      "es": "I want a banana.",
+      "target": "a",
+      "tr": {
+        "en": "I want a banana.",
+        "es": "Quiero un plátano."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "an uncountable food",
+            "es": "una comida incontable"
+          },
+          "wrong": {
+            "en": "We can count bananas.",
+            "es": "Los plátanos se cuentan."
+          }
+        },
+        {
+          "text": {
+            "en": "one countable thing",
+            "es": "una sola cosa contable"
+          }
+        },
+        {
+          "text": {
+            "en": "more than one thing",
+            "es": "más de una cosa"
+          },
+          "wrong": {
+            "en": "The noun has no -s: it is just one.",
+            "es": "El sustantivo no tiene -s: es uno solo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "sa-17",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿Tienes alguno?",
+          "en": "Do you have any?"
+        },
+        {
+          "es": "No tengo dinero.",
+          "en": "I have no money."
+        },
+        {
+          "es": "algo de pan",
+          "en": "some bread"
+        },
+        {
+          "es": "algo de arroz",
+          "en": "some rice"
+        },
+        {
+          "es": "un huevo",
+          "en": "an egg"
+        },
+        {
+          "es": "unos amigos",
+          "en": "some friends"
+        }
+      ]
+    },
+    {
+      "id": "sa-18",
+      "sentence": "I don’t see ___ buses today.",
+      "options": [
+        "no",
+        "some",
+        "any"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      },
+      "wrong": {
+        "no": {
+          "en": "“no” after “don’t” makes two negatives.",
+          "es": "«no» después de «don’t» hace doble negación."
+        },
+        "some": {
+          "en": "After “not” we use “any”, not “some”.",
+          "es": "Después de «not» se usa «any», no «some»."
+        }
+      },
+      "examples": [
+        "I don’t see any taxis.",
+        "I don’t want any eggs."
+      ],
+      "tr": {
+        "en": "I don’t see any buses today.",
+        "es": "Hoy no veo ningún camión."
+      }
+    },
+    {
+      "id": "sa-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I’m hungry. I want ___ bread.",
+      "answers": [
+        "some"
+      ],
+      "accept": [
+        [
+          "more"
+        ]
+      ],
+      "tr": {
+        "en": "I’m hungry. I want some bread.",
+        "es": "Tengo hambre. Quiero pan."
+      },
+      "why": {
+        "en": "A statement takes “some”.",
+        "es": "Una afirmación lleva «some»."
+      }
+    },
+    {
+      "id": "sa-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "We don’t have ___ sugar. Please buy some.",
+      "answers": [
+        "any"
+      ],
+      "accept": [
+        [
+          "more",
+          "much",
+          "enough"
+        ]
+      ],
+      "tr": {
+        "en": "We don’t have any sugar. Please buy some.",
+        "es": "No tenemos azúcar. Compra, por favor."
+      },
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      }
+    },
+    {
+      "id": "sa-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Is there ___ juice in the fridge?",
+      "answers": [
+        "any"
+      ],
+      "accept": [
+        [
+          "some",
+          "more",
+          "enough"
+        ]
+      ],
+      "tr": {
+        "en": "Is there any juice in the fridge?",
+        "es": "¿Hay jugo en el refrigerador?"
+      },
+      "why": {
+        "en": "A question about what there is takes “any”.",
+        "es": "Una pregunta sobre lo que hay lleva «any»."
+      }
+    },
+    {
+      "id": "sa-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "He has ___ umbrella in his car.",
+      "answers": [
+        "an"
+      ],
+      "accept": [
+        [
+          "his",
+          "the"
+        ]
+      ],
+      "tr": {
+        "en": "He has an umbrella in his car.",
+        "es": "Tiene un paraguas en su carro."
+      },
+      "why": {
+        "en": "One countable thing takes “a” or “an”.",
+        "es": "Una sola cosa contable lleva «a» o «an»."
+      }
+    },
+    {
+      "id": "sa-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Would you like ___ cake? It is very good.",
+      "answers": [
+        "some"
+      ],
+      "accept": [
+        [
+          "a",
+          "more"
+        ]
+      ],
+      "tr": {
+        "en": "Would you like some cake? It is very good.",
+        "es": "¿Quieres pastel? Está muy bueno."
+      },
+      "why": {
+        "en": "Offers and requests take “some”.",
+        "es": "Los ofrecimientos y peticiones llevan «some»."
+      }
+    },
+    {
+      "id": "sa-19",
+      "sentence": "I want to make a cake. I need ___ eggs.",
+      "options": [
+        "some",
+        "any",
+        "an"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A statement takes “some”.",
+        "es": "Una afirmación lleva «some»."
+      },
+      "wrong": {
+        "any": {
+          "en": "“any” does not fit a plain statement with this meaning.",
+          "es": "«any» no va en una afirmación normal con este sentido."
+        },
+        "an": {
+          "en": "“an” is for one countable thing before a vowel sound.",
+          "es": "«an» es para una cosa contable antes de sonido vocálico."
+        }
+      },
+      "examples": [
+        "I need some butter.",
+        "We have some fruit."
+      ],
+      "tr": {
+        "en": "I want to make a cake. I need some eggs.",
+        "es": "Quiero hacer un pastel. Necesito unos huevos."
+      }
+    },
+    {
+      "id": "sa-20",
+      "sentence": "I am hungry, but there isn’t ___ food.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      },
+      "wrong": {
+        "some": {
+          "en": "After “not” we use “any”, not “some”.",
+          "es": "Después de «not» se usa «any», no «some»."
+        },
+        "a": {
+          "en": "“a” is for one countable thing; this word is uncountable or plural.",
+          "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+        }
+      },
+      "examples": [
+        "There isn’t any soup.",
+        "There aren’t any tomatoes."
+      ],
+      "tr": {
+        "en": "I am hungry, but there isn’t any food.",
+        "es": "Tengo hambre, pero no hay comida."
+      }
+    },
+    {
+      "id": "sa-21",
+      "sentence": "My sister has ___ old car.",
+      "options": [
+        "some",
+        "any",
+        "an"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "One countable thing takes “a” or “an”.",
+        "es": "Una sola cosa contable lleva «a» o «an»."
+      },
+      "wrong": {
+        "some": {
+          "en": "Here there is just one thing, so use the article.",
+          "es": "Aquí hay una sola cosa, así que usa el artículo."
+        },
+        "any": {
+          "en": "“any” does not fit a plain statement with this meaning.",
+          "es": "«any» no va en una afirmación normal con este sentido."
+        }
+      },
+      "examples": [
+        "I have an answer.",
+        "It is an old house."
+      ],
+      "tr": {
+        "en": "My sister has an old car.",
+        "es": "Mi hermana tiene un carro viejo."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "sa-22",
+      "es": "Are there any shops here?",
+      "target": "any",
+      "tr": {
+        "en": "Are there any shops here?",
+        "es": "¿Hay tiendas aquí?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is an offer",
+            "es": "es un ofrecimiento"
+          },
+          "wrong": {
+            "en": "Nothing is offered here.",
+            "es": "Aquí no se ofrece nada."
+          }
+        },
+        {
+          "text": {
+            "en": "it is a normal statement",
+            "es": "es una afirmación normal"
+          },
+          "wrong": {
+            "en": "The sentence ends with a question mark.",
+            "es": "La oración termina con signo de interrogación."
+          }
+        },
+        {
+          "text": {
+            "en": "it is a question about what there is",
+            "es": "es una pregunta sobre lo que hay"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "sa-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "I don’t have some time today.",
+      "wrongIndex": 3,
+      "answer": "any",
+      "accept": [
+        "much",
+        "enough",
+        "the"
+      ],
+      "explain": {
+        "en": "After “not” we use “any”, not “some”.",
+        "es": "Después de «not» se usa «any», no «some»."
+      },
+      "tr": {
+        "en": "I don’t have any time today.",
+        "es": "Hoy no tengo tiempo."
+      }
+    },
+    {
+      "id": "sa-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "She has any photos of her family.",
+      "wrongIndex": 2,
+      "answer": "some",
+      "accept": [
+        "many",
+        "the"
+      ],
+      "explain": {
+        "en": "“any” does not fit a plain statement with this meaning.",
+        "es": "«any» no va en una afirmación normal con este sentido."
+      },
+      "tr": {
+        "en": "She has some photos of her family.",
+        "es": "Ella tiene unas fotos de su familia."
+      }
+    },
+    {
+      "id": "sa-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "I eat a rice every day.",
+      "wrongIndex": 2,
+      "answer": "some",
+      "explain": {
+        "en": "“a” is for one countable thing; this word is uncountable or plural.",
+        "es": "«a» es para una cosa contable; esta palabra es incontable o plural."
+      },
+      "tr": {
+        "en": "I eat some rice every day.",
+        "es": "Como arroz todos los días."
+      }
+    },
+    {
+      "id": "sa-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "We have an beautiful garden.",
+      "wrongIndex": 2,
+      "answer": "a",
+      "explain": {
+        "en": "“an” goes only before a vowel sound.",
+        "es": "«an» solo va antes de sonido vocálico."
+      },
+      "tr": {
+        "en": "We have a beautiful garden.",
+        "es": "Tenemos un jardín bonito."
+      }
+    },
+    {
+      "id": "sa-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "There aren’t some chairs in the room.",
+      "wrongIndex": 2,
+      "answer": "any",
+      "accept": [
+        "many",
+        "enough"
+      ],
+      "explain": {
+        "en": "After “not” we use “any”, not “some”.",
+        "es": "Después de «not» se usa «any», no «some»."
+      },
+      "tr": {
+        "en": "There aren’t any chairs in the room.",
+        "es": "No hay sillas en el cuarto."
+      }
+    },
+    {
+      "id": "sa-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "an",
+        "some"
+      ],
+      "es": "I have ___ orange in my bag.",
+      "word": "an",
+      "answer": "an",
+      "tr": {
+        "en": "I have an orange in my bag.",
+        "es": "Tengo una naranja en mi bolsa."
+      },
+      "why": {
+        "en": "One countable thing takes “a” or “an”.",
+        "es": "Una sola cosa contable lleva «a» o «an»."
+      }
+    },
+    {
+      "id": "sa-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "an",
+        "some"
+      ],
+      "es": "We need ___ cheese for the pizza.",
+      "word": "some",
+      "answer": "some",
+      "tr": {
+        "en": "We need some cheese for the pizza.",
+        "es": "Necesitamos queso para la pizza."
+      },
+      "why": {
+        "en": "A statement takes “some”.",
+        "es": "Una afirmación lleva «some»."
+      }
+    },
+    {
+      "id": "sa-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "an",
+        "any"
+      ],
+      "es": "My uncle has ___ big dog.",
+      "word": "a",
+      "answer": "a",
+      "tr": {
+        "en": "My uncle has a big dog.",
+        "es": "Mi tío tiene un perro grande."
+      },
+      "why": {
+        "en": "One countable thing takes “a” or “an”.",
+        "es": "Una sola cosa contable lleva «a» o «an»."
+      }
+    },
+    {
+      "id": "sa-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "some",
+        "any",
+        "a"
+      ],
+      "es": "They don’t have ___ children.",
+      "word": "any",
+      "answer": "any",
+      "tr": {
+        "en": "They don’t have any children.",
+        "es": "No tienen hijos."
+      },
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      }
+    },
+    {
+      "id": "sa-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "some",
+        "an",
+        "a"
+      ],
+      "es": "Can you give me ___ information?",
+      "word": "some",
+      "answer": "some",
+      "tr": {
+        "en": "Can you give me some information?",
+        "es": "¿Me puede dar información?"
+      },
+      "why": {
+        "en": "Offers and requests take “some”.",
+        "es": "Los ofrecimientos y peticiones llevan «some»."
+      }
+    },
+    {
+      "id": "sa-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you have any questions?",
+        "es": "¿Tienen preguntas?"
+      },
+      "es": "Do you have any questions?"
+    },
+    {
+      "id": "sa-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is some soup for you.",
+        "es": "Hay sopa para ti."
+      },
+      "es": "There is some soup for you.",
+      "accept": [
+        "For you there is some soup."
+      ]
+    },
+    {
+      "id": "sa-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don’t have any homework today.",
+        "es": "Hoy no tengo tarea."
+      },
+      "es": "I don’t have any homework today.",
+      "accept": [
+        "Today I don’t have any homework."
+      ]
+    },
+    {
+      "id": "sa-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Would you like some more salad?",
+        "es": "¿Quieres más ensalada?"
+      },
+      "es": "Would you like some more salad?"
+    },
+    {
+      "id": "sa-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We need some new chairs.",
+        "es": "Necesitamos unas sillas nuevas."
+      },
+      "es": "We need some new chairs."
+    },
+    {
+      "id": "sa-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I have some money.",
+        "es": "Tengo dinero."
+      },
+      "answer": "I don't have any money.",
+      "accept": [
+        "I do not have any money.",
+        "I haven't got any money.",
+        "I have no money."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      }
+    },
+    {
+      "id": "sa-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "There is some milk.",
+        "es": "Hay leche."
+      },
+      "answer": "Is there any milk?",
+      "accept": [
+        "Is there some milk?",
+        "Is there milk?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A question about what there is takes “any”.",
+        "es": "Una pregunta sobre lo que hay lleva «any»."
+      }
+    },
+    {
+      "id": "sa-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "She wants some cake.",
+        "es": "Ella quiere pastel."
+      },
+      "answer": "She doesn't want any cake.",
+      "accept": [
+        "She does not want any cake.",
+        "She doesn't want cake."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A negative takes “any”.",
+        "es": "Una negación lleva «any»."
+      }
+    },
+    {
+      "id": "sa-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "They have some pets.",
+        "es": "Tienen mascotas."
+      },
+      "answer": "Do they have any pets?",
+      "accept": [
+        "Do they have pets?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A question about what there is takes “any”.",
+        "es": "Una pregunta sobre lo que hay lleva «any»."
+      }
+    },
+    {
+      "id": "sa-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-negative",
+        "to": "en-statement"
+      },
+      "prompt": {
+        "en": "We don’t need any help.",
+        "es": "No necesitamos ayuda."
+      },
+      "answer": "We need some help.",
+      "accept": [
+        "We need help."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A statement takes “some”.",
+        "es": "Una afirmación lleva «some»."
+      }
+    }
+  ]
+}
