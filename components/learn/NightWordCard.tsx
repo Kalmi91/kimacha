@@ -31,10 +31,11 @@ export function artScale(windowHeight: number, fontScale: number): number {
   return [1, 0.75, 0.55, 0][Math.min(step, 3)];
 }
 
-/** The word's font size: 44 for a short word, smaller by the longest word in it so that a long word never runs out of the card. */
+/** The word's font size: 44 for a short word, smaller by the longest word in it so that a long word never runs out of the card; several long variants ("a / b / c") at most 30, so that the example stays above the buttons. */
 export function wordSize(word: string): number {
   const longest = Math.max(...word.split(/\s+/).map((w) => w.length));
-  return longest <= 8 ? 44 : longest <= 11 ? 36 : longest <= 14 ? 30 : 25;
+  const size = longest <= 8 ? 44 : longest <= 11 ? 36 : longest <= 14 ? 30 : 25;
+  return word.length > 24 ? Math.min(size, 30) : size;
 }
 
 /** wordSize, made smaller where the longest word would still break in the middle: narrow window or large system font (RN scales the size by fontScale). */

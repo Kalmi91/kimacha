@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import { Animated, Pressable, StyleSheet, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { BrutalBox, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -54,6 +54,12 @@ type Props = {
   /** Brutalist, with `size`: a circle instead of the skin's corner and a line icon instead of the emoji (the night skin's new-word card). */
   round?: boolean;
 };
+
+/** The icon is a font glyph, which Android enlarges with the system font: divided back, so that the fixed-size button never cuts it. */
+function LineIcon({ name, color, size }: { name: SymbolViewProps['name']; color: string; size: number }) {
+  const { fontScale } = useWindowDimensions();
+  return <SymbolView name={name} tintColor={color} size={size / (fontScale || 1)} style={{ width: size, height: size }} />;
+}
 
 export default function SpeakButton({
   onPress,
@@ -114,7 +120,7 @@ export default function SpeakButton({
         {flashLayer}
         {round && size ? (
           // The night tab bar's icon set (app/(tabs)/_layout.tsx), in the text color of the fill.
-          <SymbolView name={LINE_ICON[icon] ?? LINE_ICON['🔊']} tintColor={fill === 'b' ? g.onB : g.ink} size={Math.round(size * 0.46)} />
+          <LineIcon name={LINE_ICON[icon] ?? LINE_ICON['🔊']} color={fill === 'b' ? g.onB : g.ink} size={Math.round(size * 0.46)} />
         ) : (
           <Text style={[styles.brutalIcon, size ? iconStyle : null]}>{icon}</Text>
         )}

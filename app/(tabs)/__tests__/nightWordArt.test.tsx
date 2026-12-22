@@ -26,13 +26,17 @@ jest.mock('@/data/pcic', () => ({
 import { act, fireEvent, render } from '@testing-library/react-native';
 import * as RN from 'react-native';
 import { TextInput } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 
 import { DEFAULT_SCENE, WORD_ART } from '@/data/wordArt';
+import BeginnerCard from '@/components/learn/BeginnerCard';
 import { artScale, fitWordSize, wordSize } from '@/components/learn/NightWordCard';
+import Colors from '@/constants/Colors';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
+import { speak } from '@/lib/speech';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
 import PcicScreen from '../index';
@@ -155,6 +159,47 @@ describe('Learn tab: the night skin word picture', () => {
     } finally {
       mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
     }
+  });
+
+  it('night: each button and each speaker does its own job', async () => {
+    (await open('night', true)).unmount(); // sets the night skin
+    const onLearned = jest.fn();
+    const onNotYet = jest.fn();
+    const sides = { word: 'gato', translation: 'cat', example: { text: 'El gato duerme.', translation: 'The cat sleeps.' } };
+    const view = render(
+      <ThemeProvider><BeginnerCard sides={sides} itemId="h6561" target="es" colors={Colors.light} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} /></ThemeProvider>,
+    );
+    await flush();
+    expect(view.getByTestId('learn-dock-pair')).toBeTruthy();
+    fireEvent.press(view.getByTestId('intro-not-yet'));
+    expect([onNotYet.mock.calls.length, onLearned.mock.calls.length]).toEqual([1, 0]);
+    fireEvent.press(view.getByTestId('intro-learned'));
+    expect([onNotYet.mock.calls.length, onLearned.mock.calls.length]).toEqual([1, 1]);
+    (speak as jest.Mock).mockClear();
+    fireEvent.press(view.getByTestId('intro-speak-word'));
+    fireEvent.press(view.getByTestId('intro-speak-example'));
+    expect((speak as jest.Mock).mock.calls.map((c) => c[0])).toEqual(['gato', 'El gato duerme.']);
+  });
+
+  it('night: the speaker icon keeps its size with the largest system font, so its button never cuts it', async () => {
+    const icon = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('intro-speak-word').findByType(SymbolView).props;
+    const view = await open('night', true);
+    const normal = icon(view).size;
+    view.unmount();
+    mockWindow = { width: 412, height: 915, scale: 2, fontScale: 2 };
+    try {
+      const big = icon(await open('night', true));
+      // the icon is a font glyph: Android multiplies its size by the system font scale
+      expect(big.size * 2).toBeCloseTo(normal);
+      expect(RN.StyleSheet.flatten(big.style)).toMatchObject({ width: normal, height: normal });
+    } finally {
+      mockWindow = { width: 412, height: 915, scale: 2, fontScale: 1 };
+    }
+  });
+
+  it('wordSize: a card with several long variants gets a smaller font, so its example stays above the buttons', () => {
+    expect(wordSize('jó éjszakát / jó éjszakát kívánok / jó éjt')).toBe(30);
+    expect(wordSize('jó reggelt')).toBe(44);
   });
 
   it('fitWordSize: a long word never needs a mid-word break with a large system font', () => {
