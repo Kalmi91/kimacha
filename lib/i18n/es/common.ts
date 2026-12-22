@@ -124,6 +124,17 @@ const es: typeof en = {
     earlier: 'Gracias a todos los que enviaron comentarios antes:',
     close: 'Cerrar',
   },
+  // the one-time sheet about the four new looks (components/LooksSheet.tsx); thanks and vote also end the theme picker.
+  looksNews: {
+    title: 'Cuatro aspectos nuevos',
+    body: (night: string, line: string, sweet: string, radio: string) =>
+      `Ya están aquí ${night}, ${line}, ${sweet} y ${radio}. Tu aspecto no ha cambiado, puedes cambiarlo en Ajustes.`,
+    thanks: 'Gracias a todos los que dieron su opinión en la votación.',
+    see: 'Ver los aspectos',
+    tell: 'Da tu opinión tú también',
+    close: 'Cerrar',
+    vote: 'Vota los aspectos',
+  },
 };
 
 export default es;

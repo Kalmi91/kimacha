@@ -10,7 +10,7 @@ import { useTheme } from '@/lib/ThemeContext';
 
 // One-time thank-you for the feedback of this version's testers (lib/thanksPopup.ts). `waiting` is true while another
 // first-run screen (onboarding, placement) is on top: the popup comes after it, never over it.
-export default function ThanksPopup({ waiting }: { waiting: boolean }) {
+export default function ThanksPopup({ waiting, onClose }: { waiting: boolean; onClose?: () => void }) {
   const [closed, setClosed] = useState(false);
   const { theme } = useTheme();
   const s = t();
@@ -20,6 +20,7 @@ export default function ThanksPopup({ waiting }: { waiting: boolean }) {
   const close = () => {
     markThanksSeen();
     setClosed(true);
+    onClose?.();
   };
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
