@@ -23,7 +23,7 @@ jest.mock('@/data/pcic', () => ({
   setPcicTarget: () => {},
 }));
 
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import { Platform, StyleSheet, TextInput, type ViewStyle } from 'react-native';
 
 import PcicScreen from '@/app/(tabs)/index';
@@ -134,6 +134,15 @@ describe('F3: the revealed answer of a wide window', () => {
     const view = await answer('night');
     expect(style(view.getByTestId('learn-card-columns')).flexDirection).toBe('row');
     expect(view.getByTestId('pcic-grades')).toBeTruthy();
+  });
+
+  it('the grade buttons and the leave-out link stand under the question, so a usual word fits a 720 px high window', async () => {
+    const view = await answer('night');
+    const left = within(view.getByTestId('learn-card-question'));
+    expect(left.getByTestId('pcic-grades')).toBeTruthy();
+    expect(left.getByTestId('learn-dont-learn')).toBeTruthy();
+    expect(left.queryByTestId('pcic-result-box')).toBeNull();
+    expect(view.getByTestId('pcic-result-box')).toBeTruthy();
   });
 
   it('phone: one under the other', async () => {

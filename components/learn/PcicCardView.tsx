@@ -428,6 +428,29 @@ export default function PcicCardView({
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
 
   const columns = wide && !!grade;
+  const leaveOut = (
+    <View style={styles.bottomRow}>
+      <Pressable testID="learn-dont-learn" onPress={handleDontLearn} hitSlop={8}>
+        <Text style={[styles.dontLearn, { color: colors.tabIconDefault }]}>{s.pcic.dontLearn}</Text>
+      </Pressable>
+    </View>
+  );
+  const grades = columns && grade && (
+    <PcicRevealedAnswer
+      show="grades"
+      colors={colors}
+      s={s}
+      typedAnswer={typedAnswer}
+      grade={grade}
+      nextGrade={nextGrade}
+      current={current}
+      currentItem={currentItem}
+      today={srsDay}
+      target={target}
+      sourceLang={sourceLang}
+      onGrade={handleGrade}
+    />
+  );
   const dock = !(retypeOpen && retypeFocused && kbHeight > 0 && !retypeChecking) && !(stepAside && !grade) && <DockedAction
     label={grade && nextGrade && !retypeChecking ? s.pcic.next(s.pcic[nextGrade]) : undefined}
     onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
@@ -481,7 +504,7 @@ export default function PcicCardView({
           onPress={dismissKeyboardOnTap}
         >
           <View testID="learn-card-columns" style={[styles.columns, columns && styles.columnsRow]}>
-          <View style={[styles.column, columns && styles.half]}>
+          <View testID="learn-card-question" style={[styles.column, columns && styles.half]}>
           {/* the 🔊 next to the word speaks the English again (added afterwards),
               with the same call as the read-aloud on opening a card. */}
           <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
@@ -536,11 +559,13 @@ export default function PcicCardView({
           <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
 
           {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
+          {grades}{columns && leaveOut}
           </View>
           <View style={[styles.column, columns && styles.half]}>
 
           {grade && (
             <PcicRevealedAnswer
+              show={columns ? 'answer' : undefined}
               colors={colors}
               s={s}
               typedAnswer={typedAnswer}
@@ -561,11 +586,7 @@ export default function PcicCardView({
           </View>
           </View>
 
-          <View style={styles.bottomRow}>
-            <Pressable onPress={handleDontLearn} hitSlop={8}>
-              <Text style={[styles.dontLearn, { color: colors.tabIconDefault }]}>{s.pcic.dontLearn}</Text>
-            </Pressable>
-          </View>
+          {!columns && leaveOut}
         </CardShell>
         </View>
         {wide && dock}

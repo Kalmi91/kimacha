@@ -36,6 +36,7 @@ export default function PcicRevealedAnswer({
   target,
   sourceLang,
   onGrade,
+  show,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -51,6 +52,8 @@ export default function PcicRevealedAnswer({
   // the prompt language (the example sentence's translation is shown in it); defaults to the target's usual counterpart.
   sourceLang?: Lang;
   onGrade: (g: Sm2Grade) => void;
+  /** Wide window: only the answer box, or only the grade buttons (they stand under the question there). */
+  show?: 'answer' | 'grades';
 }) {
   // The old button row's interval preview per grade (lib/sm2.ts
   // sm2PreviewDays), formatted with i18n (not only in Hungarian).
@@ -65,14 +68,14 @@ export default function PcicRevealedAnswer({
   return (
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
-      <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame style={styles.resultSection}>
+      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame style={[styles.resultSection, show === 'answer' && styles.beside]}>
         <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} />
-      </AnswerFeedbackBox>
+      </AnswerFeedbackBox>}
 
       {/* the old (pre-PR #27) Knew it / Didn't know
           button row is back, with the interval preview; the tap decides and
           grades, even after an empty submit. */}
-      <View testID="pcic-grades" style={[styles.gradesRow, g.brutal && styles.brutalGradesRow, g.brutal && stacked && styles.gradesStacked]}>
+      {show !== 'answer' && <View testID="pcic-grades" style={[styles.gradesRow, g.brutal && styles.brutalGradesRow, g.brutal && stacked && styles.gradesStacked, show === 'grades' && styles.under]}>
         {GRADES.map((gr) => {
           const isPre = nextGrade === gr;
           if (g.brutal) {
@@ -127,7 +130,7 @@ export default function PcicRevealedAnswer({
             </Pressable>
           );
         })}
-      </View>
+      </View>}
     </>
   );
 }
@@ -139,6 +142,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 16,
   },
+  // Wide window: the answer box beside the question, the grade buttons under it.
+  beside: { marginTop: 0 },
+  under: { marginTop: 16 },
   gradesRow: {
     flexDirection: 'row',
     gap: 8,
