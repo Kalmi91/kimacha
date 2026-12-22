@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import { getProcessExitReasons } from '../modules/app-diagnostics';
 import { appLog } from './appLog';
 import { errorEntry, type AppLogEntry } from './appLogFormat';
+import { sendCrashReports } from './crashReport';
 
 let installed = false;
 let collecting: Promise<void> | null = null;
@@ -12,6 +13,8 @@ export function logError(event: AppLogEntry['event'], error: unknown, componentS
   } catch {
     // A full disk or a broken logger must never hide the original error.
   }
+  // A fatal error ends the process: it goes out on the next start.
+  if (event !== 'js-fatal') void sendCrashReports();
 }
 
 export function installErrorLogging(): void {

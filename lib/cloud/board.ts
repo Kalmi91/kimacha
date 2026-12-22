@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 
 import { getDb } from '@/lib/database';
 import type { CloudErrorCode } from './api';
+import { NATIVE_BASE_URL } from './origin';
 import { loadSession } from './session';
 
 export type BoardErrorCode = CloudErrorCode | 'name_taken';
@@ -46,8 +47,6 @@ export type BoardDay = [string, number];
 
 // [local date YYYY-MM-DD, whole learning minutes]
 export type BoardMinuteDay = [string, number];
-
-const NATIVE_BASE_URL = 'https://kimacha.kichata.workers.dev';
 
 const SERVER_CODES: readonly BoardErrorCode[] = ['bad_input', 'locked', 'bad_token', 'too_large', 'name_taken'];
 

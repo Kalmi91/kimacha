@@ -33,6 +33,7 @@ import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
+import { sendCrashReports } from '@/lib/crashReport';
 
 export function ErrorBoundary(props: ErrorBoundaryProps) {
   useEffect(() => { logError('render-error', props.error); }, [props.error]);
@@ -56,7 +57,7 @@ function RootLayout() {
   // fresh, not just the focused screen.
   const [langVersion, setLangVersion] = useState(0);
 
-  useEffect(() => { void collectProcessExits(); }, []);
+  useEffect(() => { void collectProcessExits().then(sendCrashReports); }, []);
 
   useEffect(() => {
     if (error) throw error;

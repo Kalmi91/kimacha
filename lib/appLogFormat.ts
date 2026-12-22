@@ -1,6 +1,7 @@
 import { appBuildTag } from './appBuild';
 
 export const MAX_LOG_ROWS = 500;
+export const MAX_UNSENT_ROWS = 50;
 
 export interface ProcessExit {
   timestamp: number;
@@ -18,15 +19,21 @@ export interface AppLogEntry {
   stack: string;
 }
 
+// `id`: what markSent() takes, growing with every entry.
+export interface UnsentEntry {
+  id: number;
+  entry: AppLogEntry;
+}
+
 // Never attach learner state, answers, requests or arbitrary objects to the log.
 // Strip common dynamic values from exception messages before writing to disk.
 export function diagnosticText(text: string): string {
   return text
-    .replace(/https?:\/\/\S+|file:\/\/\S+/gi, '[url]')
+    .replace(/(?:https?|file|content):\/\/\S+/gi, '[url]')
     .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, '[email]')
-    .replace(/(?:[A-Z]:\\|\/(?:data|storage|Users|home)\/)[^\s)]+/gi, '[path]')
+    .replace(/(?:[A-Z]:\\|\/(?:data|storage|sdcard|mnt|Users|home)\/)[^\s)]+/gi, '[path]')
     .replace(/\{[^\n]*\}|\[["'\d{][^\n]*\]/g, '[data]')
-    .replace(/(["'`])[^\n]*?\1/g, '[value]')
+    .replace(/(["'`])[^\n]*?\1|[„“][^\n]*?[”“]|«[^\n]*?»/g, '[value]')
     .replace(/\b(token|pin|password|answer|word)\s*[:=]\s*\S+/gi, '$1=[value]')
     .slice(0, 2000);
 }

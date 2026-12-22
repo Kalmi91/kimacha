@@ -25,8 +25,8 @@
 Contact: <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/Kalmi91/kimacha/issues</a><br>
 Last updated: 22 December 2026</p>
 
-<p>Kimacha is a language-learning app. In short: apart from an optional weekly leaderboard
-and the anonymous visit counters of the web version (both in section 2), the app collects no personal data and makes no network requests of its own, and it
+<p>Kimacha is a language-learning app. In short: apart from an optional weekly leaderboard,
+the anonymous visit counters of the web version and anonymous crash reports (all in section 2), the app collects no personal data and makes no network requests of its own, and it
 has no accounts, no ads, no advertising identifiers and no analytics or tracking SDKs. This policy
 describes exactly what that means.</p>
 
@@ -43,9 +43,11 @@ anywhere by the app (the only exception is the optional weekly leaderboard, sect
 <p>Uninstalling the app deletes this data.</p>
 
 <h2>2. Data the app collects or shares</h2>
-<p>None, unless you choose to join the optional weekly leaderboard. Without it the developer
-receives no data from the Android app: there is no account, no usage statistics and no crash reporting.
-The website and the web version of Kimacha also keep the anonymous visit counters described at the end of this section.</p>
+<p>None about you, unless you choose to join the optional weekly leaderboard. Without it the developer
+receives no data about you from the Android app: there is no account and there are no usage
+statistics. When something breaks in the app, it sends an anonymous crash report, and the website
+and the web version of Kimacha also keep anonymous visit counters; both are described at the end of
+this section. The app from Google Play sends no crash reports.</p>
 <p><strong>Weekly leaderboard (optional).</strong> In the Android app it stays off until you enter
 a nickname on the Stats tab and tap <em>Join</em>. Only then does the app send the following to the
 Kimacha server, which runs on Cloudflare: the nickname you entered, a random device token that the
@@ -58,10 +60,12 @@ invalidates the device token; for a web account it keeps you off the leaderboard
 <em>Join</em> again). Other learners who use the leaderboard can see your nickname or account name
 and your XP for the current week. Leaderboard entries that have not been updated for 28 days are
 deleted automatically. To limit abuse, the server keeps per-IP-address counts of joins only for
-the current day (UTC). The app sends nothing else. Please use a nickname, not your real name or
+the current day (UTC). For the leaderboard the app sends nothing else. Please use a nickname, not your real name or
 other personal information.</p>
 
 <p><strong>Anonymous visit counters (website and web version only).</strong> The Kimacha website and the web version of the app count how many visitors arrive from each link the developer has shared, and how many of them reach these steps: visiting the website, opening the app, starting to use it, answering five cards, creating an account, and coming back on a later day. When you reach a step, your browser sends the Kimacha server only the name of the step and the short label of the link you arrived from (for example the label of one post), or the word <em>direct</em> if there was none. The server adds one to that label's total for the day. It stores no identifier, no IP address and nothing else about you or your device with these totals, so they cannot be linked to a person. To send each step only once, your browser keeps the label and a few markers in its own local storage; clearing the site data removes them. Cloudflare, which hosts the website and the web version, also counts page views there with its own Web Analytics script: it records the address of the page, the site you came from, your country, browser, operating system and device type, and how fast the page loaded; according to Cloudflare it uses no cookies or local storage, does not store your IP address and does not track individual visitors. The Android app sends none of this.</p>
+
+<p><strong>Anonymous crash reports (web version, and the Android app installed from outside Google Play).</strong> When the app crashes or an error happens in it, it sends the Kimacha server, which runs on Cloudflare, the version of the app, whether it is the web version or the Android app, the kind of the error, the technical error message and the places in the program code where it happened. On Android the message can also hold the reason the system gave for closing the app and how much memory the app used. Web addresses, e-mail addresses, file paths and quoted text that the app recognises in the message are removed before the error is saved or sent; in a rare case a word of the exercise on the screen can remain in it. The app adds no name, account, device identifier, answer or learning progress to the report, and the server stores no IP address with it. Reports of the same error are only counted, and the entry is deleted when the error has not come in again for 90 days. The first time a crash comes in, the same text is also written into the developer's private spreadsheet at Google, where it is not deleted automatically. The app from Google Play sends no crash reports.</p>
 
 <h2>3. Backup</h2>
 <p>The backup is a file that you create yourself with <em>Settings &rarr; Backup</em> and restore
@@ -91,7 +95,7 @@ website's own privacy policy applies.</p>
 <h2>7. Permissions</h2>
 <p>The app declares one Android permission: <code>android.permission.INTERNET</code>. It is added
 by a library the app bundles (the file-handling library); the app's own code uses it only for the
-optional weekly leaderboard (section 2) and makes no other network requests. The app does not request location, camera, microphone, contacts, notifications,
+optional weekly leaderboard and, when it was not installed from Google Play, for anonymous crash reports (both in section 2), and makes no other network requests. The app does not request location, camera, microphone, contacts, notifications,
 vibration, overlay or storage permissions. Backup files are exchanged through the system share
 sheet and file picker, which need no storage permission.</p>
 
@@ -108,7 +112,7 @@ the places you chose, and you manage them there.</p>
 
 <h2>9. Children</h2>
 <p>Kimacha is not directed at children under 13 and, apart from the nickname and XP of the optional
-leaderboard, does not collect data from anyone.</p>
+leaderboard, does not collect personal data from anyone.</p>
 
 <h2>10. Changes</h2>
 <p>If this policy changes, the updated version will be published at this same address with a new
@@ -120,7 +124,7 @@ leaderboard, does not collect data from anyone.</p>
 <p class="meta">Utolsó frissítés: 2026. december 22. &middot; Kapcsolat:
 <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/Kalmi91/kimacha/issues</a></p>
 
-<p>A Kimacha nyelvtanuló alkalmazás. Röviden: az opcionális heti rangsor és a webes változat névtelen látogatásszámlálói kivételével (mindkettő a 2. pontban)
+<p>A Kimacha nyelvtanuló alkalmazás. Röviden: az opcionális heti rangsor, a webes változat névtelen látogatásszámlálói és a névtelen hibajelentések kivételével (mind a 2. pontban)
 az alkalmazás nem gyűjt személyes adatot, nem kezdeményez saját hálózati kérést, nincs benne
 fiók, hirdetés, hirdetési azonosító, sem analitikai vagy nyomkövető SDK. Az alábbiakban
 részletesen leírjuk, mit jelent ez.</p>
@@ -132,9 +136,11 @@ a telefon adatbázisában marad, és az alkalmazás sehová nem küldi el (az eg
 opcionális heti rangsor, 2. pont). Az alkalmazás eltávolításával ezek is törlődnek.</p>
 
 <h2>2. Amit az alkalmazás gyűjt vagy megoszt</h2>
-<p>Semmit, hacsak nem csatlakozol az opcionális heti rangsorhoz. Anélkül a fejlesztő nem kap
-adatot az Android-alkalmazásból: nincs fiók, használati statisztika vagy összeomlás-jelentés.
-A weboldal és a Kimacha webes változata emellett a pont végén leírt névtelen látogatásszámlálókat vezeti.</p>
+<p>Rólad semmit, hacsak nem csatlakozol az opcionális heti rangsorhoz. Anélkül a fejlesztő nem kap
+rólad adatot az Android-alkalmazásból: nincs fiók és nincs használati statisztika. Ha valami
+elromlik az alkalmazásban, az névtelen hibajelentést küld, a weboldal és a Kimacha webes változata
+pedig névtelen látogatásszámlálókat is vezet; mindkettőt a pont vége írja le. A Google Playről
+telepített alkalmazás nem küld hibajelentést.</p>
 <p><strong>Heti rangsor (opcionális).</strong> Az Android-alkalmazásban addig ki van kapcsolva,
 amíg a Statisztika fülön meg nem adsz egy becenevet, és nem koppintasz a <em>Csatlakozom</em>
 gombra. Csak ezután küldi el az alkalmazás a Kimacha szervernek (Cloudflare-en fut): a megadott
@@ -146,10 +152,12 @@ rangsorból</em> gombja törli a nevedet és az XP-det a szerverről (az appban 
 webes fióknál addig tart a rangsortól távol, amíg újra nem koppintasz a <em>Csatlakozom</em> gombra).
 A rangsort használó többi tanuló látja a beceneved vagy a fiókod nevét és az aktuális heti XP-d. Az
 a bejegyzés, amelyet 28 napja nem frissítettek, automatikusan törlődik. A visszaélések korlátozására
-a szerver a csatlakozások IP-címenkénti számát csak az aktuális napra (UTC) tartja meg. Az app ezen
+a szerver a csatlakozások IP-címenkénti számát csak az aktuális napra (UTC) tartja meg. A rangsorhoz az app ezen
 kívül semmit nem küld. Kérjük, becenevet használj, ne a valódi nevedet vagy más személyes adatot.</p>
 
 <p><strong>Névtelen látogatásszámlálók (csak a weboldalon és a webes változatban).</strong> A Kimacha weboldala és az app webes változata megszámolja, hány látogató érkezik a fejlesztő által megosztott egyes linkekről, és közülük hányan jutnak el ezekig a lépésekig: a weboldal megnyitása, az app megnyitása, a használat megkezdése, öt kártya megválaszolása, fiók létrehozása, visszatérés egy későbbi napon. Amikor elérsz egy lépést, a böngésződ csak a lépés nevét és annak a linknek a rövid címkéjét küldi el a Kimacha szervernek, amelyről érkeztél (például egy bejegyzés címkéjét), vagy a <em>direct</em> szót, ha nem volt ilyen. A szerver eggyel növeli az adott címke aznapi összegét. Az összegek mellett nem tárol azonosítót, IP-címet, sem más adatot rólad vagy a készülékedről, így azok nem köthetők személyhez. Hogy minden lépést csak egyszer küldjön el, a böngésződ a címkét és néhány jelzőt a saját helyi tárolójában őriz; a webhely adatainak törlése ezeket eltávolítja. A weboldalt és a webes változatot kiszolgáló Cloudflare a saját Web Analytics szkriptjével is számolja ott az oldalmegtekintéseket: rögzíti az oldal címét, azt a webhelyet, ahonnan érkeztél, az országodat, a böngésződ, az operációs rendszered és a készüléked típusát, valamint az oldal betöltési idejét; a Cloudflare leírása szerint nem használ sütit vagy helyi tárolót, nem tárolja az IP-címedet, és nem követ egyes látogatókat. Az Android-alkalmazás ebből semmit nem küld.</p>
+
+<p><strong>Névtelen hibajelentések (a webes változat és a nem a Google Playről telepített Android-alkalmazás).</strong> Ha az alkalmazás összeomlik vagy hiba történik benne, elküldi a Kimacha szervernek (Cloudflare-en fut) az app verzióját, azt, hogy a webes változatról vagy az Android-alkalmazásról van-e szó, a hiba fajtáját, a technikai hibaüzenetet és azt, hogy a programkód mely helyein történt. Androidon az üzenetben az is benne lehet, milyen okot adott meg a rendszer az app bezárására, és mennyi memóriát használt az app. Az üzenetben felismert webcímeket, e-mail-címeket, fájlútvonalakat és idézőjelek közti szöveget az app még a mentés és a küldés előtt eltávolítja; ritkán előfordulhat, hogy a képernyőn lévő feladat egy szava benne marad. Az app nem tesz a jelentésbe nevet, fiókot, készülékazonosítót, választ vagy tanulási haladást, és a szerver IP-címet sem tárol mellette. Az azonos hibák jelentéseit csak megszámolja, és a bejegyzést törli, ha a hiba 90 napig nem fordul elő újra. Amikor egy összeomlás először érkezik be, ugyanez a szöveg a fejlesztő Google-nál tárolt privát táblázatába is bekerül, ahonnan nem törlődik automatikusan. A Google Playről telepített alkalmazás nem küld hibajelentést.</p>
 
 <h2>3. Mentés</h2>
 <p>A mentés egy fájl, amelyet te hozol létre a <em>Beállítások &rarr; Mentés</em> funkcióval, és a
@@ -177,7 +185,7 @@ rájuk koppintasz; onnantól az adott weboldal saját tájékoztatója érvénye
 <h2>7. Engedélyek</h2>
 <p>Az alkalmazás egyetlen Android-engedélyt deklarál: <code>android.permission.INTERNET</code>.
 Ezt egy beépített függvénytár (a fájlkezelő) adja hozzá; az alkalmazás saját kódja csak az
-opcionális heti rangsorhoz használja (2. pont), más hálózati kérést nem kezdeményez. Nem kér helyadat, kamera, mikrofon, névjegy, értesítés, rezgés,
+opcionális heti rangsorhoz és, ha nem a Google Playről telepítették, a névtelen hibajelentésekhez használja (mindkettő a 2. pontban), más hálózati kérést nem kezdeményez. Nem kér helyadat, kamera, mikrofon, névjegy, értesítés, rezgés,
 rávetítés vagy tárhely-engedélyt. A mentés-fájlok a rendszer megosztás- és fájlválasztó
 ablakán át mozognak, ehhez nem kell tárhely-engedély.</p>
 
@@ -193,7 +201,7 @@ exportált mentés-fájlokat és az elküldött visszajelzéseket ott kezeled, a
 
 <h2>9. Gyermekek</h2>
 <p>Az alkalmazás nem 13 év alattiaknak készült, és az opcionális rangsor beceneve és XP-je
-kivételével senkitől nem gyűjt adatot.</p>
+kivételével senkitől nem gyűjt személyes adatot.</p>
 
 <h2>10. Változások</h2>
 <p>Ha a tájékoztató változik, az új változat ugyanezen a címen jelenik meg új "utolsó frissítés"
