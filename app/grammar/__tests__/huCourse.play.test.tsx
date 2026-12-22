@@ -36,8 +36,8 @@ import { resetGrammarTabLevel } from '@/test-utils/grammarTab';
 const flush = makeFlush(3);
 
 describe.each([
-  ['es', 'El presente'],
-  ['en', 'The present tense'],
+  ['es', 'A1+: El presente'],
+  ['en', 'A1+: The present tense'],
 ] as const)('Hungarian grammar course for a %s native', (source, unitTitle) => {
   beforeEach(async () => {
     const db = getDb();
