@@ -617,7 +617,7 @@
  ],
  "diff": [
   {
-   "spain": "Hoy {e he comido} tacos. {:es}",
+   "spain": "Hoy {c he comido} tacos. {:es}",
    "latam": "Hoy {a comí} tacos. {:la}",
    "meaning": {
     "en": "Today I ate tacos.",
@@ -631,7 +631,7 @@
    }
   },
   {
-   "spain": "¿Ya {e has comido}? {:es}",
+   "spain": "¿Ya {c has comido}? {:es}",
    "latam": "¿Ya {a comiste}? {:la}",
    "meaning": {
     "en": "Have you eaten yet?",
@@ -640,7 +640,7 @@
    }
   },
   {
-   "spain": "Nunca {e he ido} a Europa. {:es}",
+   "spain": "Nunca {c he ido} a Europa. {:es}",
    "latam": "Nunca {a fui} a Europa. {:la}",
    "meaning": {
     "en": "I have never been to Europe.",
@@ -654,7 +654,7 @@
    }
   },
   {
-   "spain": "Todavía no {e he terminado}. {:es}{:mx}",
+   "spain": "Todavía no {c he terminado}. {:es}{:mx}",
    "latam": "Todavía no {a terminé}. {:ar}",
    "meaning": {
     "en": "I have not finished yet.",

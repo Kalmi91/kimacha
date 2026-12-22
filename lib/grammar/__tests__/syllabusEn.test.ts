@@ -132,7 +132,7 @@ describe('Spanish grammar syllabus (default lang) is unchanged', () => {
     expect({ units: GRAMMAR_UNITS.length, topics: GRAMMAR_SYLLABUS.length, fingerprint }).toEqual({
       units: 18,
       topics: 85,
-      fingerprint: '204649e0eb1644e234e6e27f450d3d2100b3617c',
+      fingerprint: '9c5f9b844a9e30fc82840a2a00f417682dd8f8c4', // numerales-ordinales: tercero in its title
     });
   });
 });
