@@ -63,7 +63,6 @@ beforeEach(async () => {
   await db.setMissCap(false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(true);
 });
 
 it('finishing the leftover reviews and switching tabs keeps the clock, so the new words stay', async () => {
@@ -112,7 +111,6 @@ it('keeps the card on screen with its typed answer, then with its revealed answe
 });
 
 it('keeps the "again" timer, the session tiles and the undo across a tab switch', async () => {
-  await getDb().setNewWordGate(false);
   const hook = await open();
   act(() => { hook.result.current.setTypedAnswer('x'); });
   await act(async () => { await hook.result.current.handleCheck(); });

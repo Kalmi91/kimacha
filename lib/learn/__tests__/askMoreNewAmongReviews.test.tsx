@@ -45,7 +45,6 @@ beforeEach(async () => {
   await db.setMissCap(false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(true);
 });
 
 const usedUpToday = async () => {

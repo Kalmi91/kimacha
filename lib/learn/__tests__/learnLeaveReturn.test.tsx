@@ -120,7 +120,6 @@ const baseSetup = async () => {
   await db.setMissCap(false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(true);
   globalThis.localStorage?.clear();
 };
 
@@ -200,7 +199,6 @@ it('C03 "I\'m tired" pressed on a revealed card, then a tab switch', async () =>
 
 it('C04 Undo after "Missed days don\'t pile up" was switched off (clock lag)', async () => {
   const db = getDb();
-  await db.setNewWordGate(false);
   const hook = await open();
   expect(ids(hook)).toEqual(ws(0, 4));
   await grade(hook, 'again');
@@ -286,7 +284,6 @@ it('C08 Article pick of the old card stays on the next deck after a level switch
 
 it('C09 Language pair switch and back: the other pair\'s order and timers leak in', async () => {
   const db = getDb();
-  await db.setNewWordGate(false);
   const hook = await open();
   await grade(hook, 'again');
   expect(ids(hook)).toEqual([w(1), w(2), w(3), w(4), w(0)]);
@@ -390,18 +387,15 @@ it('C13 Second grade tap from the same render after the first one finished', asy
   expect(hook.result.current.newRemaining).toBe(4);
 });
 
-it('C14 Turning the new-word gate on while another new word is half typed', async () => {
-  const db = getDb();
-  await db.setNewWordGate(false);
+it('C14 Tab switch after a miss while the next new word is half typed', async () => {
   const hook = await open();
   await grade(hook, 'again');
   expect(ids(hook)).toEqual([w(1), w(2), w(3), w(4), w(0)]);
   await type(hook, 'pal');
-  await db.setNewWordGate(true);
   await refocus(hook);
   expect(cur(hook)).toBe(w(1));
   expect(hook.result.current.typedAnswer).toBe('pal');
-  expect(ids(hook)).toEqual([w(1), w(0), w(2), w(3), w(4)]);
+  expect(ids(hook)).toEqual([w(1), w(2), w(3), w(4), w(0)]);
   expect(hook.result.current.newRemaining).toBe(4);
 });
 
@@ -672,7 +666,6 @@ it('C26 The fatigue offer across tab switch, reopen and decline', async () => {
 it('C27 "Again" timer runs out while on another tab', async () => {
   // Start at local noon, so the 10-minute shift below never crosses midnight (near 00:00 the day changed and the card order reset).
   const start = new Date(); start.setHours(12, 0, 0, 0); t0 = start.getTime(); shiftClock(0);
-  await getDb().setNewWordGate(false);
   const hook0 = await open();
   await grade(hook0, 'again');
   expect(ids(hook0)).toEqual([w(1), w(2), w(3), w(4), w(0)]);
@@ -686,41 +679,40 @@ it('C27 "Again" timer runs out while on another tab', async () => {
   expect(hook0.result.current.typedAnswer).toBe('pa');
   expect(returnAt(hook0, w(0))).toBe(timer);
   await grade(hook0, 'good');
-  expect(cur(hook0)).toBe(w(0));
+  // Kálmán 2026-12-22: the missed word waits for the unseen ones, its timer ran out or not.
+  expect(cur(hook0)).toBe(w(2));
   const hook = await reopen(hook0);
-  expect(cur(hook)).toBe(w(0));
-  expect(ids(hook)).toEqual([w(0), w(2), w(3), w(4)]);
+  expect(cur(hook)).toBe(w(2));
+  expect(ids(hook)).toEqual([w(2), w(3), w(4), w(0)]);
   expect(hook.result.current.newRemaining).toBe(3);
   expect(hook.result.current.dueRemaining).toBe(1);
 });
 
-it('C28 The new-word gate across a reopen', async () => {
+it('C28 Missed new words wait behind the unseen ones across a reopen and a tab switch', async () => {
   const hook0 = await open();
-  const expectGate = (hook: Hook) => {
-    expect(cur(hook)).toBe(w(0));
-    expect(ids(hook)).toEqual(ws(0, 4));
-    expect(hook.result.current.newRemaining).toBe(4);
-    expect(hook.result.current.dueRemaining).toBe(1);
+  const miss = async (hook: Hook) => { await type(hook, 'x'); await check(hook); await grade(hook, 'again'); };
+  const expectOrder = (hook: Hook, order: number[], missed: number) => {
+    expect(ids(hook)).toEqual(order.map(w));
+    expect(hook.result.current.newRemaining).toBe(5 - missed);
+    expect(hook.result.current.dueRemaining).toBe(missed);
   };
-  await type(hook0, 'x');
-  await check(hook0);
-  await grade(hook0, 'again');
-  expectGate(hook0);
+  await miss(hook0);
+  expectOrder(hook0, [1, 2, 3, 4, 0], 1);
   const hook = await reopen(hook0);
-  expectGate(hook);
-  await type(hook, 'x');
-  await check(hook);
-  await grade(hook, 'again');
-  expectGate(hook);
+  expectOrder(hook, [1, 2, 3, 4, 0], 1);
+  await miss(hook);
+  expectOrder(hook, [2, 3, 4, 0, 1], 2);
   await refocus(hook);
-  expectGate(hook);
-  await type(hook, 'palabra0');
+  expectOrder(hook, [2, 3, 4, 0, 1], 2);
+  await miss(hook);
+  await miss(hook);
+  expectOrder(hook, [4, 0, 1, 2, 3], 4); // four missed in a row: the fifth word is next
+  await type(hook, 'palabra4');
   await check(hook);
   await grade(hook, 'good');
-  expect(cur(hook)).toBe(w(1));
-  expect(ids(hook)).toEqual(ws(1, 4));
-  expect((await dbCard(w(0)))?.state).toBe('review');
-  expect(tiles(hook)).toEqual([2, 0, 1]);
+  expect(ids(hook)).toEqual(ws(0, 3));
+  expect(hook.result.current.newRemaining).toBe(0);
+  expect((await dbCard(w(4)))?.state).toBe('review');
 });
 
 it('C29 "Don\'t learn this", tab switch, then undo', async () => {

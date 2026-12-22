@@ -45,8 +45,6 @@ export interface DB {
   setMissCap(v: boolean): Promise<void>;
   getFatigueDetector(): Promise<boolean>;
   setFatigueDetector(v: boolean): Promise<void>;
-  getNewWordGate(): Promise<boolean>;
-  setNewWordGate(v: boolean): Promise<void>;
   getIntroCard(): Promise<boolean>;
   setIntroCard(v: boolean): Promise<void>;
   getNoPileUp(): Promise<boolean>;

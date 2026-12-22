@@ -126,12 +126,11 @@ describe('new words among the reviews', () => {
     expect(continueLearnSession([cards[0]], cards, order, { ...opts, parked: ['due'] }, new Set(['due']))).toHaveLength(4);
   });
 
-  it('retains the independent new-word gate in the new-word phase and the legacy mix when disabled', () => {
+  it('a missed new word waits for the unseen ones in the new-word phase; the legacy mix is unchanged', () => {
     const missed = sm2Review(sm2NewCard('new-0'), 'again', srsDay, calendarDay);
-    const queue = [sm2NewCard('new-1'), missed];
+    const queue = [missed, sm2NewCard('new-1')];
     const continued = continueLearnSession(queue, [missed], order, opts, new Set());
-    expect(arrangeQueue(continued, calendarDay, emptyFatigue(calendarDay), { tiredButton: false, missCap: false, newGate: true })[0]).toBe(missed);
-    expect(arrangeQueue(continued, calendarDay, emptyFatigue(calendarDay), { tiredButton: false, missCap: false, newGate: false })).toEqual(queue);
+    expect(arrangeQueue(continued, calendarDay, emptyFatigue(calendarDay), { tiredButton: false, missCap: false })).toEqual([queue[1], missed]);
     const legacy = pickLearnSession([review('due')], order, { ...opts, noPileUp: false });
     expect(legacy.filter((c) => c.state === 'new')).toHaveLength(5);
     expect(continueLearnSession(legacy, [], order, { ...opts, noPileUp: false }, new Set(['due']))).toBe(legacy);

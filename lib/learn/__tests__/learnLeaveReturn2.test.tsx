@@ -122,7 +122,6 @@ const baseSetup = async () => {
   await db.setMissCap(false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(true);
   // XP is not part of the card reset: zero the totals around today (C33, C51 read xpToday).
   for (let i = -1; i <= 3; i++) {
     const d = localDateString(new Date(Date.now() + i * 86400000));
@@ -152,7 +151,7 @@ const xp = (hook: Hook) => hook.result.current.xpToday;
 const fatigueSaved = () => loadResumeValue(getDb(), 'fatigue') as Promise<{ tired: boolean; misses: Record<string, number>; parked: string[] }>;
 const asWeb = () => jest.replaceProperty(Platform, 'OS', 'web');
 // Per-pair settings (after a pair switch the switches are set again for the new pair).
-const pairSettings = async (o: { newGate?: boolean; missCap?: boolean; noPileUp?: boolean; srs?: string } = {}) => {
+const pairSettings = async (o: { missCap?: boolean; noPileUp?: boolean; srs?: string } = {}) => {
   const db = getDb();
   await db.setPcicLevel('A1');
   await db.setDailyNewLimit(5);
@@ -163,7 +162,6 @@ const pairSettings = async (o: { newGate?: boolean; missCap?: boolean; noPileUp?
   await db.setMissCap(o.missCap ?? false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(o.newGate ?? true);
 };
 const switchPair = async (hook: Hook | null, a: string, b: string, o: Parameters<typeof pairSettings>[0] = {}) => {
   await getDb().setOnboarding(a, b);
@@ -193,7 +191,6 @@ const gateResume = (key: string) => {
 const noDup = (list: string[]) => expect(new Set(list).size).toBe(list.length);
 
 it('C31 Level switch and back: the missed card\'s timer and the card on screen are lost', async () => {
-  await getDb().setNewWordGate(false);
   const hook0 = await open();
   expect(ids(hook0)).toEqual(ws(0, 4));
   await grade(hook0, 'again');
@@ -475,11 +472,11 @@ it('C41 A late Check from the old render reveals the previous card\'s answer on 
 it('C42 Snapshot and miss counts of one pair leak into the other pair on the web store', async () => {
   asWeb();
   const db = getDb();
-  await pairSettings({ newGate: false, missCap: true });
+  await pairSettings({ missCap: true });
   await db.upsertPcicCard(review(r(0)));
-  await switchPair(null, 'es', 'en', { newGate: false, missCap: true });
+  await switchPair(null, 'es', 'en', { missCap: true });
   await db.upsertPcicCard(review(r(0)));
-  await switchPair(null, 'en', 'es', { newGate: false, missCap: true });
+  await switchPair(null, 'en', 'es', { missCap: true });
   const hook = await open();
   expect(cur(hook)).toBe(r(0));
   await grades(hook, 'again', 4);
@@ -490,13 +487,13 @@ it('C42 Snapshot and miss counts of one pair leak into the other pair on the web
   const T = returnAt(hook, w(0));
   expect(T).toBeDefined();
   await settle();
-  await switchPair(hook, 'es', 'en', { newGate: false, missCap: true });
+  await switchPair(hook, 'es', 'en', { missCap: true });
   expect(cur(hook)).toBe(r(0));
   expect(parked(hook)).toEqual([]);
   expect(hook.result.current.queue.filter((c) => (c as { returnAt?: number }).returnAt !== undefined)).toHaveLength(0);
   expect(Object.keys((await fatigueSaved())?.misses ?? {})).toHaveLength(0);
   expect(tiles(hook)).toEqual([0, 0, 0]);
-  await switchPair(hook, 'en', 'es', { newGate: false, missCap: true });
+  await switchPair(hook, 'en', 'es', { missCap: true });
   expect(parked(hook)).toEqual([r(0)]);
   expect(ids(hook)).toEqual([w(1), w(2), w(3), w(4), w(0)]);
   expect(returnAt(hook, w(0))).toBe(T);
@@ -769,7 +766,6 @@ it('C52 Undo after the daily limit was lowered below what is learned', async () 
 });
 
 it('C53 Cold reopen right after a miss, before the snapshot write landed', async () => {
-  await getDb().setNewWordGate(false);
   const hook0 = await open();
   await settle();
   const release = gateResume('learn');

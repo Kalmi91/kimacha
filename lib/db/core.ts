@@ -216,15 +216,6 @@ export class DbCore implements DB {
     await this.setSettings({ fatigue_detector: v ? 1 : 0 });
   }
 
-  // On unless the learner switched it off (a never-set column reads as on).
-  async getNewWordGate(): Promise<boolean> {
-    return (await this.getSetting('new_word_gate')) !== 0;
-  }
-
-  async setNewWordGate(v: boolean): Promise<void> {
-    await this.setSettings({ new_word_gate: v ? 1 : 0 });
-  }
-
   // The A1 intro card switch (lib/learn/introCard.ts), on unless the learner switched it off; one switch for every
   // language pair. It lives in a game_progress row under a fixed pair key (as the Biología switch does), not in a
   // learn_settings column: no schema version, and the backup and the cloud state already carry those rows.
