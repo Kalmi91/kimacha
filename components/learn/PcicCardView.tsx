@@ -592,9 +592,7 @@ export default function PcicCardView({
         {wide && dock}
       </ScrollView>
 
-      {/* After Check, the SAME docked bar (place+size
-          unchanged) switches to "Next", its label states the suggested grade;
-          the two buttons in the card remain for override. */}
+      {/* After Check, the SAME docked bar switches to "Next" with the suggested grade; the card's two buttons override. */}
       {!wide && dock}
       {footer}
     </KeyboardAvoidingView>
