@@ -3,7 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
-import { wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -19,27 +19,30 @@ import { useWideLayout } from '@/lib/useWideLayout';
 type ColorScheme = (typeof Colors)['light'];
 
 // Look H (One line), the new-word card: no frame, the one-line cat from edge to edge of the screen, the word very large
-// under it, one round black speaker beside the example. A word with its own picture shows that instead of the cat.
+// under it, one round black speaker beside the example. A word with its own picture shows that instead of the cat; one drawn
+// in this look's style stands like the cat, without a box.
 // Short screen / large font: the picture goes first.
 
-// In the drawing (390 x 270) the line leaves both edges at y = 244 with a stroke of 4: plain Views carry it on to the screen's edges.
+// In the cat drawing (390 x 270) the line leaves both edges at y = 244, in a word's own drawing (348 x 180) at y = 156, with a
+// stroke of 4: plain Views carry it on to the screen's edges.
 function LineArt({ g, itemId }: { g: GrammarColors; itemId?: string }) {
   const { width, height, fontScale } = useWindowDimensions();
   const wide = useWideLayout();
   // a laptop window is low: a slightly smaller picture keeps the word and the buttons on the screen
   const scale = wide ? (height >= 800 ? 1 : height >= 560 ? 0.7 : 0) : artScale(height, fontScale);
   if (scale === 0) return null;
-  if (itemId && wordArtFor(itemId)) {
+  const own = itemId ? ownWordArtFor(itemId, 'line') : undefined;
+  if (!own && itemId && wordArtFor(itemId)) {
     // inside the text column's padding
-    return <PlainWordArt itemId={itemId} width={(Math.min(width, NIGHT_MAX_WIDTH) - 56) * scale} />;
+    return <PlainWordArt itemId={itemId} look="line" width={(Math.min(width, NIGHT_MAX_WIDTH) - 56) * scale} />;
   }
-  const art = LOOK_ART.line;
+  const art = own ? { source: own, w: 348, h: 180, ground: 156 } : { source: LOOK_ART.line.source, w: 390, h: 390 / LOOK_ART.line.ratio, ground: 244 };
   const w = Math.min(width, NIGHT_MAX_WIDTH) * scale;
-  const h = w / art.ratio;
-  const stroke = (4 * w) / 390;
-  const rest = { flex: 1, height: stroke, marginTop: (h * 244) / 270 - stroke / 2, backgroundColor: g.b };
+  const h = (w * art.h) / art.w;
+  const stroke = (4 * w) / art.w;
+  const rest = { flex: 1, height: stroke, marginTop: (w * art.ground) / art.w - stroke / 2, backgroundColor: g.b };
   return (
-    <View testID="look-art" style={[styles.artRow, { height: h }]}>
+    <View testID={own ? 'word-art' : 'look-art'} style={[styles.artRow, { height: h }]}>
       <View style={rest} />
       <Image source={art.source} style={{ width: w, height: h }} resizeMode="stretch" accessible={false} />
       <View style={rest} />

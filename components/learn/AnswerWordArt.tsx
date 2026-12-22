@@ -1,6 +1,6 @@
 import { useWindowDimensions, View } from 'react-native';
 
-import { wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
 import type { PcicItem } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
@@ -19,9 +19,11 @@ export default function AnswerWordArt({ item }: { item: PcicItem }) {
   const { look } = useSkin().skin;
   const g = useGrammarColors();
   if (!useAnswerArt(item) || !look) return null;
+  // One line's own drawing has no box: it takes the whole width of the answer
+  const wide = look === 'line' && !!ownWordArtFor(item.id, 'line');
   return (
-    <View style={{ width: '60%', maxWidth: NIGHT_MAX_WIDTH * 0.6, alignSelf: 'center', alignItems: 'center', marginTop: 10 }}>
-      {look === 'night' ? <NightWordArt itemId={item.id} g={g} /> : <PlainWordArt itemId={item.id} width="100%" />}
+    <View style={[{ alignSelf: 'center', alignItems: 'center', marginTop: 10 }, wide ? { width: '100%' } : { width: '60%', maxWidth: NIGHT_MAX_WIDTH * 0.6 }]}>
+      {look === 'night' ? <NightWordArt itemId={item.id} g={g} /> : <PlainWordArt itemId={item.id} look={look} width="100%" />}
     </View>
   );
 }

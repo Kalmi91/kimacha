@@ -75,7 +75,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
       </View>
       {!sides.image && scale > 0 && art && (
         <View style={wide ? [styles.side, styles.cup] : styles.picture}>
-          <PlainWordArt itemId={art} width={wide ? '100%' : (Math.min(width, NIGHT_MAX_WIDTH) - 40) * scale * share} />
+          <PlainWordArt itemId={art} look="sweet" width={wide ? '100%' : (Math.min(width, NIGHT_MAX_WIDTH) - 40) * scale * share} />
         </View>
       )}
       {!sides.image && scale > 0 && !art && (

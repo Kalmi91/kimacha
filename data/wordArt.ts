@@ -6,6 +6,7 @@
 import type { ImageSourcePropType } from 'react-native';
 import { WORD_ART_1 } from './wordArtMap1';
 import { WORD_ART_2 } from './wordArtMap2';
+import { WORD_ART_LOOKS } from './wordArtLooks';
 import { WORD_ART_PLAIN } from './wordArtPlain';
 
 // The card of a word without its own picture shows this scene.
@@ -33,8 +34,16 @@ export function wordArtFor(id: string): ImageSourcePropType | undefined {
   return key === undefined ? undefined : WORD_ART[key].source;
 }
 
-/** The same for the light looks: without the night backdrop, or the picture itself when it is a scene of its own. */
-export function plainWordArtFor(id: string): ImageSourcePropType | undefined {
+export type LightLook = keyof typeof WORD_ART_LOOKS;
+
+/** The picture drawn in a light look's own style (the A1 words), or undefined. */
+export function ownWordArtFor(id: string, look: LightLook): ImageSourcePropType | undefined {
   const key = keyFor(id);
-  return key === undefined ? undefined : (WORD_ART_PLAIN[key] ?? WORD_ART[key]).source;
+  return key === undefined ? undefined : WORD_ART_LOOKS[look][key]?.source;
+}
+
+/** The picture in a light look: its own, else without the night backdrop, else the picture itself (a scene of its own). */
+export function lookWordArtFor(id: string, look: LightLook): ImageSourcePropType | undefined {
+  const key = keyFor(id);
+  return key === undefined ? undefined : (WORD_ART_LOOKS[look][key] ?? WORD_ART_PLAIN[key] ?? WORD_ART[key]).source;
 }

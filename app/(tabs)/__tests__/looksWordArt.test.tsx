@@ -1,6 +1,7 @@
 // The word pictures in the three light looks (vonal, edes, radio): on the new-word card and on the revealed answer, never on
 // the question before it; a word without a picture keeps the look's own art, a card with a photo keeps the photo, and a
-// short screen or a large system font takes the picture away as in the night look.
+// short screen or a large system font takes the picture away as in the night look. An A1 word shows the picture drawn in
+// the look's own style, an A2 word the plain one.
 jest.mock('@/lib/database', () => jest.requireActual('@/lib/database.web'));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('expo-router', () => require('@/test-utils/mocks').focusEffectRouterMock());
@@ -30,7 +31,9 @@ import { TextInput } from 'react-native';
 
 import { LOOK_ART } from '@/constants/lookArt';
 import type { SkinId } from '@/constants/Skins';
-import { plainWordArtFor, WORD_ART } from '@/data/wordArt';
+import { lookWordArtFor, WORD_ART } from '@/data/wordArt';
+import { WORD_ART_LOOKS } from '@/data/wordArtLooks';
+import { WORD_ART_PLAIN } from '@/data/wordArtPlain';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
@@ -72,6 +75,8 @@ const picture = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('wo
 
 describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in the %s look', (skin) => {
   const own = skin === 'vonal' ? LOOK_ART.line : skin === 'edes' ? LOOK_ART.sweet : LOOK_ART.radio;
+  const look = skin === 'vonal' ? 'line' : skin === 'edes' ? 'sweet' : 'radio';
+  const background = (view: Awaited<ReturnType<typeof open>>) => RN.StyleSheet.flatten(view.getByTestId('word-art').props.style).backgroundColor;
   let focusSpy: jest.SpyInstance;
   beforeEach(() => {
     focusSpy = jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => {});
@@ -85,9 +90,24 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
   it('the new-word card shows the picture of the word instead of the look art', async () => {
     const view = await open(skin, true);
     expect(view.getByTestId('intro-word')).toHaveTextContent('gato');
-    expect(picture(view)).toBe(plainWordArtFor(CAT.id));
+    expect(picture(view)).toBe(lookWordArtFor(CAT.id, look));
     expect(picture(view)).not.toBe(WORD_ART.cat.source);
     expect(view.queryByTestId('look-art')).toBeNull();
+  });
+
+  it("an A1 word shows the picture drawn in this look's style, on One line without a box", async () => {
+    const view = await open(skin, true);
+    expect(picture(view)).toEqual(WORD_ART_LOOKS[look].cat.source);
+    for (const other of (['line', 'sweet', 'radio'] as const).filter((l) => l !== look)) expect(picture(view)).not.toEqual(WORD_ART_LOOKS[other].cat.source);
+    expect(!!background(view)).toBe(look !== 'line');
+  });
+
+  it('a word with only a plain picture shows that one, in a box', async () => {
+    const key = Object.keys(WORD_ART_PLAIN)[0];
+    mockFirst = { ...CAT, id: WORD_ART[key].ids[0] };
+    const view = await open(skin, true);
+    expect(picture(view)).toBe(WORD_ART_PLAIN[key].source);
+    expect(background(view)).toBeTruthy();
   });
 
   it('a word without a picture keeps the look art', async () => {
@@ -105,7 +125,7 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
   });
 
   it.each(['xyz', 'gato'])('the revealed answer shows the own picture, never the question before it (typed %s)', async (typed) => {
-    expect(picture(await reveal(skin, typed))).toBe(plainWordArtFor(CAT.id));
+    expect(picture(await reveal(skin, typed))).toBe(lookWordArtFor(CAT.id, look));
   });
 
   it('the revealed answer of a word without a picture or with a photo has none', async () => {
@@ -129,6 +149,10 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
       answer.unmount();
     }
   });
+});
+
+it('the night look still shows its own picture of an A1 word', async () => {
+  expect(picture(await open('night', true))).toBe(WORD_ART.cat.source);
 });
 
 it('edes: two variants of a word take two tall lines, the picture gets smaller and stays above the buttons', async () => {

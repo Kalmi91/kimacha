@@ -63,7 +63,7 @@ export default function RadioWordCard({ sides, itemId, target, colors, g }: Prop
       </View>
       {!sides.image && scale > 0 && picture && (
         <View style={[styles.picture, wide && styles.side]}>
-          <PlainWordArt itemId={picture} width={wide ? '100%' : column * scale * PICTURE_SHARE} />
+          <PlainWordArt itemId={picture} look="radio" width={wide ? '100%' : column * scale * PICTURE_SHARE} />
         </View>
       )}
       {!sides.image && scale > 0 && !picture && (
