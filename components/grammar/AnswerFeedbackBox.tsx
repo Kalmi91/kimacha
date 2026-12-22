@@ -53,7 +53,7 @@ export default function AnswerFeedbackBox({
   frame?: boolean;
   // The result of a whole test, not of one answer: it keeps the label in every look.
   verdict?: boolean;
-  // A box without content (matching's wrong pair): the figure stands beside the words.
+  // A box without content (matching's wrong pair) or a tall one (the word's picture): the figure stands beside the words.
   beside?: boolean;
 }) {
   const g = useGrammarColors();
@@ -105,7 +105,7 @@ export default function AnswerFeedbackBox({
       </View>
     );
   }
-  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} verdict={verdict} />;
+  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} verdict={verdict} beside={beside} />;
   if (g.brutal && !g.soft) {
     const { outer, inner } = splitMargin(style);
     return (

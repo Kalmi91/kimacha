@@ -24,6 +24,7 @@ export default function ResultBadge({
   testID,
   borderless,
   verdict,
+  beside,
 }: {
   correct: boolean;
   label?: string;
@@ -32,6 +33,8 @@ export default function ResultBadge({
   borderless?: boolean;
   /** The result of a whole exam or test, not of one answer: it keeps the label in every look. */
   verdict?: boolean;
+  /** A tall box: the sad figure stands beside the words. */
+  beside?: boolean;
 }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -48,7 +51,7 @@ export default function ResultBadge({
   const soft = correct && right?.gradient ? right : null;
   const softInk = soft ? soft.ink : ink;
   const sad = useSadLook();
-  if (sad && !correct && !verdict) return <SadVerdict text={text} testID={testID} align={align} />;
+  if (sad && !correct && !verdict) return <SadVerdict text={text} testID={testID} align={align} beside={beside} />;
   return (
     <View
       testID={testID}

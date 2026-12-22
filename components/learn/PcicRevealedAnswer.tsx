@@ -8,6 +8,7 @@ import type { PcicGrade } from '@/lib/pcicMatch';
 import type { Lang } from '@/lib/languagePair';
 import { sm2PreviewDays, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import { useAnswerArt } from '@/components/learn/AnswerWordArt';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 import { BrutalBox, actionTextColor, useButtonVariant } from '@/components/grammar/Brutal';
@@ -61,6 +62,7 @@ export default function PcicRevealedAnswer({
   const variant = useButtonVariant();
   const stacked = variant === 'stacked';
   const { look } = useSkin().skin;
+  const art = useAnswerArt(currentItem);
   const previewDays = sm2PreviewDays(current, today);
   const previews = Object.fromEntries(
     GRADES.map((g) => [g, previewDays[g] === 0 ? s.pcic.intervalToday : s.pcic.intervalDays(previewDays[g])])
@@ -68,7 +70,7 @@ export default function PcicRevealedAnswer({
   return (
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
-      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame style={[styles.resultSection, show === 'answer' && styles.beside]}>
+      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame beside={art} style={[styles.resultSection, show === 'answer' && styles.beside]}>
         <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} />
       </AnswerFeedbackBox>}
 
