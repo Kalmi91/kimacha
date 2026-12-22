@@ -130,3 +130,11 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
     }
   });
 });
+
+it('edes: two variants of a word take two tall lines, the picture gets smaller and stays above the buttons', async () => {
+  const width = async () => RN.StyleSheet.flatten((await open('edes', true)).getByTestId('word-art').props.style).width as number;
+  expect(await width()).toBe(350);
+  mockFirst = { ...CAT, es: 'gato / minino' };
+  expect(await width()).toBeLessThanOrEqual(350 * 0.76);
+  mockFirst = null;
+});

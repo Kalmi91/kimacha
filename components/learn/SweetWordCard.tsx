@@ -46,6 +46,8 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
   // beside the card (wide window) the cup is bigger and does not take the card's height
   const scale = wide ? 1.5 : artScale(height, fontScale);
   const art = itemId && wordArtFor(itemId) ? itemId : undefined;
+  // "feliz / contento" stands in two tall lines: a smaller picture stays above the buttons
+  const share = sides.word.includes(' / ') ? 0.72 : 1;
   return (
     <View testID="sweet-word" style={[styles.wrap, wide && styles.wideWrap]}>
       <View style={[styles.cardBlock, wide && styles.side]}>
@@ -73,7 +75,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
       </View>
       {!sides.image && scale > 0 && art && (
         <View style={wide ? [styles.side, styles.cup] : styles.picture}>
-          <PlainWordArt itemId={art} width={wide ? '100%' : (Math.min(width, NIGHT_MAX_WIDTH) - 40) * scale} />
+          <PlainWordArt itemId={art} width={wide ? '100%' : (Math.min(width, NIGHT_MAX_WIDTH) - 40) * scale * share} />
         </View>
       )}
       {!sides.image && scale > 0 && !art && (
