@@ -19,6 +19,14 @@ export function retypeRowScrollTarget(rowY: number, rowH: number, viewportH: num
   return Math.max(0, Math.round(rowY + rowH + gap - viewportH));
 }
 
+// The three looks after an answer: rather than cutting what stands above the result box in half, the card stops just above
+// the box (`boxY` = its wrapper, the box starts 16 below), as long as that still shows the retype row.
+export const ABOVE_RESULT = 8;
+export function answeredScrollTarget(rowTarget: number, boxY: number): number {
+  const top = Math.round(boxY + ABOVE_RESULT);
+  return rowTarget > 0 && top >= rowTarget ? top : rowTarget;
+}
+
 // On a short screen the header, the keys and the docked bar leave no room for the field itself (a field is ~58 dp plus a
 // gap): then the bar steps aside while typing (the keyboard's ✓ submits), as it already does for the retype field.
 export const MIN_ANSWER_ROOM = 72;

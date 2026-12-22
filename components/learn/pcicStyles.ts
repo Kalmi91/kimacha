@@ -150,6 +150,8 @@ export const styles = StyleSheet.create({
   wideContent: { paddingTop: 8, paddingBottom: 16 },
   wideCard: { width: '100%', maxWidth: 720, alignSelf: 'center' },
   columns: { alignSelf: 'stretch', alignItems: 'center' },
+  // Phone, the three looks: measured for the scroll after an answer.
+  resultAnchor: { alignSelf: 'stretch' },
   columnsRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 24 },
   column: { alignSelf: 'stretch', alignItems: 'center' },
   half: { flex: 1, alignSelf: 'flex-start' },

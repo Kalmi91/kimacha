@@ -127,7 +127,7 @@ export default function PcicCardView({
   // above the keys before they open (otherwise the window pans and the header slides under the status bar).
   const scrollRef = useRef<ScrollView>(null), promptRef = useRef<View>(null);
   const [retypeOpenKey, setRetypeOpenKey] = useState(''); const retypeRef = useRef<RetypeHandle>(null); const [retypePending, setRetypePending] = useState(false);
-  const [retypeFocused, setRetypeFocused] = useState(false); const rowScroll = useRetypeRowScroll(scrollRef);
+  const [retypeFocused, setRetypeFocused] = useState(false); const resultRef = useRef<View>(null), rowScroll = useRetypeRowScroll(scrollRef, resultRef);
   const { height: windowH } = useWindowDimensions();
   const fieldBesidePrompt = Platform.OS === 'android' && shortWindow(windowH);
   const compactTyping = Platform.OS === 'android' && !grade && compactTypingNeeded(windowH, kbHeight, dockLift);
@@ -525,7 +525,7 @@ export default function PcicCardView({
   );
   const answer = (
     <>
-      {revealed(columns ? 'answer' : undefined)}
+      {look && !wide ? grade && <View ref={resultRef} collapsable={false} style={styles.resultAnchor}>{revealed()}</View> : revealed(columns ? 'answer' : undefined)}
       {grade && !!answerText && (
         <RetypePractice ref={retypeRef} key={`pcic-retype-${retypeKey}`} onPendingChange={setRetypePending} onOpen={() => setRetypeOpenKey(retypeKey)} onFocusField={scrollToRetype} onBlurField={() => setRetypeFocused(false)} rowScroll={rowScroll} colors={colors} answerText={answerText} target={target}
           strictAccents={strictAccents} sentence={currentItem.kind === 'sentence'} />
