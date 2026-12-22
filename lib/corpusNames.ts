@@ -4,22 +4,25 @@
 
 export const CORPUS_NAMES: Record<'es' | 'en' | 'hu' | 'de', string[]> = {
   es: [
-    'anna', 'budapest', 'dios', 'españa', 'europa', 'inglaterra', 'john', 'londres', 'mary', 'metrobús',
-    'navidad', 'pascua', 'peter', 'puebla', 'péter', 'tom',
+    'anna', 'balaton', 'budapest', 'dios', 'españa', 'eszter', 'europa', 'inglaterra', 'john', 'kata', 'londres',
+    'mary', 'metrobús', 'márton', 'mátra', 'navidad', 'pascua', 'peter', 'puebla', 'péter', 'réka', 'tom',
+    'transilvania', 'zoli',
   ],
   en: [
-    'american', 'anna', 'april', 'atm', 'august', 'bermuda', 'bluetooth', 'budapest', 'chinese', 'christmas',
-    'cv', 'december', 'earth', 'england', 'english', 'europe', 'european', 'february', 'friday', "friday's",
-    'fridays', 'german', 'god', "i'd", "i'll", "i'm", "i've", 'id', 'italian', 'january', 'japanese', 'john',
-    "john's", 'july', 'june', 'kings', 'london', 'mary', 'metrobús', 'mexican', 'monday', 'mondays', 'november',
-    'october', 'peter', 'puebla', 'péter', 'saturday', "saturday's", 'saturdays', 'september', 'sim', 'spain',
-    'spaniards', 'spanish', 'sunday', 'sundays', 'thursday', 'thursdays', 'tom', 'tuesday', 'tv', 'u-turn',
-    'wednesday', 'wednesdays', 'wi-fi',
+    'american', 'anna', 'april', 'atm', 'august', 'balaton', 'bermuda', 'bluetooth', 'budapest', 'chinese',
+    'christmas', 'cv', 'december', 'earth', 'england', 'english', 'eszter', 'europe', 'european', 'february',
+    'friday', "friday's", 'fridays', 'german', 'god', "i'd", "i'll", "i'm", "i've", 'id', 'italian', 'january',
+    'japanese', 'john', "john's", 'july', 'june', 'kata', 'kings', 'london', 'mary', 'metrobús', 'mexican',
+    'monday', 'mondays', 'márton', 'mátra', 'november', 'october', 'peter', 'puebla', 'péter', 'réka',
+    'saturday', "saturday's", 'saturdays', 'september', 'sim', 'spain', 'spaniards', 'spanish', 'sunday',
+    'sundays', 'thursday', 'thursdays', 'tom', 'transylvania', 'tuesday', 'tv', 'u-turn', 'wednesday',
+    'wednesdays', 'wi-fi',
   ],
   hu: [
-    'anglia', 'anna', 'budapesten', 'budapestre', 'európába', 'európában', 'holdra', 'isten', 'john', 'london',
-    'londonba', 'londonban', 'londonból', 'mary', 'metrobusszal', 'metrobús', 'péter', 'sim-kártyáját',
-    'sim-kártyát', 'spanyolország', 'spanyolországba', 'spanyolországban', 'spanyolországból', 'tom', 'wc-papír',
+    'anglia', 'anna', 'balaton', 'budapesten', 'budapestre', 'esztert', 'európába', 'európában', 'holdra',
+    'isten', 'john', 'kata', 'london', 'londonba', 'londonban', 'londonból', 'mary', 'metrobusszal', 'metrobús',
+    'márton', 'mátrában', 'péter', 'rékát', 'sim-kártyáját', 'sim-kártyát', 'spanyolország', 'spanyolországba',
+    'spanyolországban', 'spanyolországból', 'tom', 'wc-papír',
   ],
   de: [
     'amerika', 'anna', 'england', 'peter', 'puebla', 'spanien',
