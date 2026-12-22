@@ -13,6 +13,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+import { openVotePage } from '@/lib/voteLink';
 import { useSkin } from '@/lib/useSkin';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { getPcicTarget } from '@/data/pcic';
@@ -156,6 +157,13 @@ export default function ThemesScreen() {
             )}
           </View>
         ))}
+
+        <View testID="themes-thanks" style={styles.thanks}>
+          <Text style={[styles.thanksText, { color: g.ink }]}>{s.looksNews.thanks}</Text>
+          <Pressable testID="themes-vote" accessibilityRole="link" onPress={openVotePage} style={styles.voteLink}>
+            <Text style={[styles.voteText, { color: g.ink }]}>{s.looksNews.vote}</Text>
+          </Pressable>
+        </View>
       </ScrollView>
       <ScreenFeedback placement="header" level="-" languagePair={pairOf(getPcicTarget())} currentCard="settings-themes" />
     </View>
@@ -184,4 +192,8 @@ const styles = StyleSheet.create({
   paletteChoice: { flexBasis: '47%', flexGrow: 1 },
   paletteDots: { flexDirection: 'row', gap: 3 },
   paletteDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 1 },
+  thanks: { marginTop: 16, gap: 4 },
+  thanksText: { fontSize: 14, lineHeight: 20 },
+  voteLink: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  voteText: { fontSize: 15, fontWeight: '700', textDecorationLine: 'underline' },
 });
