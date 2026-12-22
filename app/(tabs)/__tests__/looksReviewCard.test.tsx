@@ -72,7 +72,7 @@ describe('R12: the buttons under the card on a low window', () => {
 
   it('below 800 px high the bar stays at the bottom of the scrolling area, on the ground colour', async () => {
     const view = await show('radio', dock);
-    expect(flat(view.getByTestId('learn-dock'))).toMatchObject({ position: 'sticky', bottom: 36, backgroundColor: Colors.light.background });
+    expect(flat(view.getByTestId('learn-dock'))).toMatchObject({ position: 'sticky', bottom: 36, maxWidth: '100%', backgroundColor: Colors.light.background });
   });
 
   it('on a high window it is right under the card', async () => {
