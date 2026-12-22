@@ -11,6 +11,8 @@ import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
 import DockedAction from '@/components/learn/DockedAction';
+import NightWordCard from '@/components/learn/NightWordCard';
+import { useGrammarColors } from '@/lib/grammarColors';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from './pcicStyles';
@@ -19,6 +21,8 @@ type ColorScheme = (typeof Colors)['light'];
 
 type Props = {
   sides: IntroSides;
+  /** The card's id: the night skin picks the word's picture by it. */
+  itemId?: string;
   /** The language the word is in: the voice of both speaker buttons. */
   target: Lang;
   colors: ColorScheme;
@@ -34,15 +38,19 @@ type Props = {
 // large with its speaker, the picture when the card has one, the example sentence with its speaker and its translation
 // under it, and "I learned it" / "Not yet". The session reads the word and then the example aloud on entry and decides
 // what the two buttons do (lib/learn/usePcicSession.ts). It replaces the three-side IntroCard in the Learn tab.
-export default function BeginnerCard({ sides, target, colors, onLearned, onNotYet, onDockHeight, dockH, dockLift = 0 }: Props) {
+export default function BeginnerCard({ sides, itemId, target, colors, onLearned, onNotYet, onDockHeight, dockH, dockLift = 0 }: Props) {
   const s = t();
   const locale = speechLang(target);
+  const g = useGrammarColors();
   return (
     <>
       <ScrollView
         style={[pcicStyles.cardScroll, { marginBottom: dockH + dockLift }]}
         contentContainerStyle={pcicStyles.cardScrollContent}
       >
+        {g.soft ? (
+          <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
+        ) : (
         <CardShell compact colors={colors} chip={s.pcic.newBadge} chipTone="new">
           <Text testID="intro-translation" style={[styles.source, { color: colors.tabIconDefault }]}>{sides.translation}</Text>
           <View style={pcicStyles.wordRow}>
@@ -69,10 +77,12 @@ export default function BeginnerCard({ sides, target, colors, onLearned, onNotYe
             </View>
           )}
         </CardShell>
+        )}
       </ScrollView>
       <DockedAction
         testID="intro-learned"
-        label={`✓ ${s.pcic.introLearned}`}
+        label={g.soft ? s.pcic.introLearned : `✓ ${s.pcic.introLearned}`}
+        pair={!!g.soft}
         tone="check"
         onPress={onLearned}
         secondary={{ label: s.pcic.introNotYet, testID: 'intro-not-yet', onPress: onNotYet }}

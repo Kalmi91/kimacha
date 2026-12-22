@@ -366,7 +366,7 @@ export default function PcicCardView({
         {headerRow}
         {levelSheet}
         <ProgressBar testID="learn-progress" continuous pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />
-        <BeginnerCard key={introKey} sides={intro} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
+        <BeginnerCard key={introKey} sides={intro} itemId={currentItem.id} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
       </View>
     );
   }
