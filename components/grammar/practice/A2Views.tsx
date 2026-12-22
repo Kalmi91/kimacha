@@ -458,7 +458,7 @@ export function A2CellView({ item, ctx }: { item: A2Cell; ctx: ViewCtx }) {
     Keyboard.dismiss();
     const ok = a2CellRight(item, val, ctx.strict);
     setRes(ok);
-    ctx.report(ok, { prompt: `${meaning} (${item.verb || plainMarkup(person).trim()})`, given: val.trim() === '' ? null : val.trim(), correct: model }, model);
+    ctx.report(ok, { prompt: `${meaning} (${item.verb || plainMarkup(person).trim()})`, given: val.trim() === '' ? null : val.trim(), correct: model }, model, verbShown);
   };
   const actions = usePracticeActions({
     answered,

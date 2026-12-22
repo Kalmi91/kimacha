@@ -180,15 +180,15 @@ describe('the lesson test draw', () => {
 });
 
 describe('the table rounds', () => {
-  it('draw 10 cells, the unseen first, and store their right cells and their unfinished round like an exercise', () => {
+  it('draw up to 10 cells, only ones not done yet, and store their right cells and their unfinished round like an exercise', () => {
     const p = practiceFor('es', 'saber-conocer')!;
     const tb = p.a2!.tables[0];
     const ids = [...roundEntries(p, 'table1').keys()];
     expect(ids).toEqual(tb.cells.map((c) => c.id));
     const seen = new Set(ids.slice(0, 5));
     const r = drawRound('table1', ids, seen, 4);
-    expect(r.size).toBe(Math.min(TABLE_ROUND_SIZE, ids.length));
-    expect(r.ids.filter((i) => !seen.has(i)).length).toBe(Math.min(r.size, ids.length - seen.size));
+    expect(r.size).toBe(Math.min(TABLE_ROUND_SIZE, ids.length - seen.size));
+    expect(r.ids.filter((i) => !seen.has(i))).toHaveLength(r.size);
     const rows: PracticeRow[] = [rightRow('saber-conocer', 'table1', new Set(), [ids[0]]), roundRow('saber-conocer', 'table1', answerRound(r, true))];
     expect([...rightFromRows(rows, 'saber-conocer', 'table1', new Set(ids))]).toEqual([ids[0]]);
     expect(roundFromRows(rows, 'saber-conocer', 'table1', new Set(ids))?.n).toBe(1);

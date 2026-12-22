@@ -508,7 +508,7 @@ const es: typeof en = {
     completeTitle: (n: number) => `Las ${n} celdas hechas 🎉`,
     startAgain: 'Empezar de nuevo',
     harder: 'Más difícil: mezclado',
-    backToLesson: 'Volver a la lección',
+    backToLesson: 'Volver a esta lección',
   },
   huAccentIntro: {
     title: 'Los acentos no se comprueban',

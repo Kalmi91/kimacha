@@ -63,6 +63,10 @@ export interface DeckState {
    *  mid-pass reload does not silently reorder what the learner was seeing
    *  (mergeDeckState below). */
   shuffled: boolean;
+  /** Table decks only: the cells still to ask in the current ten, in order (absent = a new ten starts). */
+  ten?: string[];
+  /** Table decks only: the cells of this ten that were missed or helped; they close the next ten. */
+  back?: string[];
 }
 
 // ASSUMPTION: the table deck's
@@ -252,7 +256,10 @@ export function mergeDeckState(cells: { id: string }[], lessonId: string, persis
   const byId = new Map((persisted?.cells ?? []).map((c) => [c.id, c]));
   const ids = cells.map((c) => c.id);
   const order = shuffled ? shuffledIds(ids, lessonId, resetCount) : ids;
-  return { cells: order.map((id) => byId.get(id) ?? { id, done: false, dueAt: null }), resetCount, shuffled };
+  const merged = order.map((id) => byId.get(id) ?? { id, done: false, dueAt: null });
+  const pending = new Set(merged.filter((c) => !c.done).map((c) => c.id));
+  const keep = (list: string[] | undefined) => (list ?? []).filter((id) => pending.has(id));
+  return { cells: merged, resetCount, shuffled, ...(persisted?.ten ? { ten: keep(persisted.ten), back: keep(persisted.back) } : {}) };
 }
 
 export function doneCount(state: DeckState): number {
@@ -292,6 +299,33 @@ export function answerCell(
     cells: state.cells.map((c) =>
       c.id === id ? { ...c, done: correct, dueAt: correct ? null : now + cooldownMs } : c
     ),
+  };
+}
+
+// A table deck goes in tens (Kálmán 2026-12-22), not by the cooldown above (that one is the word deck's): a cell typed right
+// without help is done until the whole table is done; a missed or helped one comes back in the next ten, after its new cells.
+const TEN = 10;
+
+function currentTen(state: DeckState): { ten: string[]; back: string[] } {
+  const back = state.back ?? [];
+  if (state.ten && state.ten.length > 0) return { ten: state.ten, back };
+  const fresh = state.cells.filter((c) => !c.done && !back.includes(c.id)).map((c) => c.id);
+  return { ten: [...fresh.slice(0, TEN - back.length), ...back], back: [] };
+}
+
+/** The table cell to ask, or null when the whole table is done. */
+export function nextTableCellId(state: DeckState): string | null {
+  return currentTen(state).ten[0] ?? null;
+}
+
+/** `right` = typed right and without help. */
+export function answerTableCell(state: DeckState, id: string, right: boolean): DeckState {
+  const { ten, back } = currentTen(state);
+  return {
+    ...state,
+    cells: state.cells.map((c) => (c.id === id ? { ...c, done: right, dueAt: null } : c)),
+    ten: ten.filter((x) => x !== id),
+    back: right ? back : [...back, id],
   };
 }
 

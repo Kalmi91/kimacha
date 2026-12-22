@@ -555,7 +555,7 @@ export default {
     // a full pass, all cells shuffled, once
     // the plain (deck-order) "Start again" pass is done.
     harder: 'Harder: shuffled',
-    backToLesson: 'Back to the lesson',
+    backToLesson: 'Back to this lesson',
   },
   huAccentIntro: {
     title: 'Accents are not checked',

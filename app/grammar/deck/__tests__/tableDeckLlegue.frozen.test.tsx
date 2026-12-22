@@ -35,7 +35,7 @@ async function verdictForIArrived(typed: string, strictAccents: boolean): Promis
   await getDb().setStrictAccents(strictAccents);
   render(<TableDeckScreen />);
   await flush();
-  for (let i = 0; i <= cells.length; i++) {
+  for (let i = 0; i <= cells.length * 2; i++) {
     const shown = cells.find((c) => screen.queryByText(c.enPrompt!) !== null);
     if (!shown) throw new Error('no deck cell on screen');
     const isTarget = shown.enPrompt === 'I arrived';
