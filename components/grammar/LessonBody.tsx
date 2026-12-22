@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors, { isDarkTheme } from '@/constants/Colors';
@@ -20,6 +20,7 @@ import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 import { chipRunAt, isChipFollower } from '@/lib/grammar/chipGroups';
 import VerbChipsTable from '@/components/grammar/VerbChipsTable';
 import TapUsage from '@/components/grammar/TapUsage';
+import { useContentWidth } from '@/lib/useWideLayout';
 
 // the short explanatory line under a table of several verbs (not lesson data, so it lives here,
 // not in a JSON body block).
@@ -133,7 +134,7 @@ function GridTable({ header, rows, marks, contentLang, colors, markColor }: {
 }) {
   const g = useGrammarColors();
   // the lesson body has a 16 px gutter on each side; the plan decides: fits, swapped to fit, or fixed column widths + scroll
-  const { width: screenW } = useWindowDimensions();
+  const screenW = useContentWidth();
   const plan = planGridTable(
     header.map((h) => h[contentLang] ?? h.en),
     rows,

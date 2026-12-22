@@ -1,4 +1,5 @@
 import { useWindowDimensions } from 'react-native';
+import { useContentWidth } from '@/lib/useWideLayout';
 
 // Spanish words and Spanish UI
 // labels are longer than English ones, and native Text in a row container does not
@@ -74,7 +75,8 @@ export function useFitFontSize(
   text: string,
   opts: { base: number; reserve?: number; maxLines?: number; bold?: boolean; min?: number; caps?: boolean },
 ): number {
-  const { width, fontScale } = useWindowDimensions();
+  const { fontScale } = useWindowDimensions();
+  const width = useContentWidth();
   return fitFontSize(text, {
     base: opts.base,
     width: width - (opts.reserve ?? 64),

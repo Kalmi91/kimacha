@@ -12,6 +12,7 @@ import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
@@ -21,7 +22,9 @@ type ColorScheme = (typeof Colors)['light'];
 // In the drawing (390 x 270) the line leaves both edges at y = 244 with a stroke of 4: plain Views carry it on to the screen's edges.
 function LineArt({ g }: { g: GrammarColors }) {
   const { width, height, fontScale } = useWindowDimensions();
-  const scale = artScale(height, fontScale);
+  const wide = useWideLayout();
+  // a laptop window is low: a slightly smaller picture keeps the word and the buttons on the screen
+  const scale = wide ? (height >= 800 ? 1 : height >= 560 ? 0.7 : 0) : artScale(height, fontScale);
   if (scale === 0) return null;
   const art = LOOK_ART.line;
   const w = Math.min(width, NIGHT_MAX_WIDTH) * scale;

@@ -11,6 +11,7 @@ import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { wordSpeakers } from '@/components/learn/wordCardParts';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
@@ -47,7 +48,9 @@ export function fitWordSize(word: string, windowWidth: number, fontScale: number
 
 export function NightWordArt({ itemId, g }: { itemId?: string; g: GrammarColors }) {
   const { height, fontScale } = useWindowDimensions();
-  const scale = artScale(height, fontScale);
+  const wide = useWideLayout();
+  // beside the card (wide window) the box does not take the card's height
+  const scale = wide && height >= 560 ? 1 : artScale(height, fontScale);
   if (scale === 0) return null;
   const source = (itemId ? wordArtFor(itemId) : undefined) ?? DEFAULT_SCENE;
   return (
@@ -74,11 +77,12 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
   const say = wordSpeakers(sides, target);
   const { width, fontScale } = useWindowDimensions();
   const size = fitWordSize(sides.word, width, fontScale);
+  const wide = useWideLayout();
   const speakBtn = (testID: string, onPress: () => void) => <SpeakButton testID={testID} onPress={onPress} size={54} round fill="b" />;
   return (
-    <View testID="night-word" style={styles.wrap}>
-      {!sides.image && <NightWordArt itemId={itemId} g={g} />}
-      <View testID="learn-card" style={[styles.card, { backgroundColor: g.paper, borderColor: g.b }]}>
+    <View testID="night-word" style={[styles.wrap, wide && styles.wideWrap]}>
+      {!sides.image && (wide ? <View style={styles.side}><NightWordArt itemId={itemId} g={g} /></View> : <NightWordArt itemId={itemId} g={g} />)}
+      <View testID="learn-card" style={[styles.card, wide && styles.side, { backgroundColor: g.paper, borderColor: g.b }]}>
         <View style={styles.topRow}>
           <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>
           <Text style={[styles.badge, { color: g.b, borderColor: g.b }]}>{s.pcic.newBadge}</Text>
@@ -105,6 +109,8 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
 
 const styles = StyleSheet.create({
   wrap: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', alignItems: 'center', gap: 14 },
+  wideWrap: { maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row', justifyContent: 'center', gap: 20 },
+  side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
   artBox: { alignSelf: 'center', borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
   art: { width: '100%', height: 'auto', aspectRatio: BOX_RATIO },
   card: { width: '100%', borderWidth: 1, borderRadius: 16, paddingVertical: 18, paddingHorizontal: 20, gap: 8 },

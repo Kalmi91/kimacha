@@ -31,6 +31,7 @@ import HuAccentIntro from '@/components/HuAccentIntro';
 import ThanksPopup from '@/components/ThanksPopup';
 import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
+import { ColumnFrame } from '@/components/WideColumn';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
@@ -171,7 +172,11 @@ function RootLayoutNav() {
         {/* the one 💬 button of the stack screens (exam, placement, grammar, mistakes...): a screen only names its card (lib/screenFeedback.tsx). */}
         <Stack
           screenOptions={brutalHeaderOptions(g, skin)}
-          screenLayout={({ children }) => <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>}
+          screenLayout={({ children, route }) => (
+            <ColumnFrame route={route.name}>
+              <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>
+            </ColumnFrame>
+          )}
         >
           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

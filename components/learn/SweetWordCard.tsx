@@ -12,6 +12,7 @@ import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
@@ -38,10 +39,12 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
   // the card (page padding 40, own padding 40) minus the speaker and the gap
   const size = fitLookWord(sides.word, 54, Math.min(width, NIGHT_MAX_WIDTH) - 80 - 62, 0.55, fontScale);
   const say = wordSpeakers(sides, target);
-  const scale = artScale(height, fontScale);
+  const wide = useWideLayout();
+  // beside the card (wide window) the cup is bigger and does not take the card's height
+  const scale = wide ? 1.5 : artScale(height, fontScale);
   return (
-    <View testID="sweet-word" style={styles.wrap}>
-      <View style={styles.cardBlock}>
+    <View testID="sweet-word" style={[styles.wrap, wide && styles.wideWrap]}>
+      <View style={[styles.cardBlock, wide && styles.side]}>
         <Scallops color={g.paper} top />
         <View testID="learn-card" style={[styles.card, { backgroundColor: g.paper }]}>
           <Text style={[styles.badge, { backgroundColor: g.c, color: g.ink }]}>{s.pcic.newBadge}</Text>
@@ -65,7 +68,7 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
         <Scallops color={g.paper} />
       </View>
       {!sides.image && scale > 0 && (
-        <View testID="look-art">
+        <View testID="look-art" style={wide && [styles.side, styles.cup]}>
           <Image source={LOOK_ART.sweet.source} style={{ width: 210 * scale, height: (210 * scale) / LOOK_ART.sweet.ratio }} accessible={false} />
         </View>
       )}
@@ -75,6 +78,10 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
 
 const styles = StyleSheet.create({
   wrap: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', alignItems: 'center', flexGrow: 1, justifyContent: 'center', gap: 14 },
+  // row-reverse: the cup stands left of the card, the card stays first in the reading and Tab order
+  wideWrap: { maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row-reverse', justifyContent: 'center', gap: 20 },
+  side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
+  cup: { alignItems: 'center' },
   cardBlock: { width: '100%' },
   scallops: { flexDirection: 'row', width: '100%' },
   bump: { flex: 1, height: 12 },

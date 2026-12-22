@@ -15,6 +15,7 @@ import NightWordCard from '@/components/learn/NightWordCard';
 import LineWordCard from '@/components/learn/LineWordCard';
 import SweetWordCard from '@/components/learn/SweetWordCard';
 import { useSkin } from '@/lib/useSkin';
+import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useGrammarColors } from '@/lib/grammarColors';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
@@ -46,6 +47,9 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
   const locale = speechLang(target);
   const g = useGrammarColors();
   const { look } = useSkin().skin;
+  // Wide window: the picture and the card side by side; One line's red line runs across the whole content area.
+  const wide = useWideLayout();
+  useColumnWidth(wide ? (look === 'line' ? 'full' : 960) : null);
   return (
     <>
       <ScrollView

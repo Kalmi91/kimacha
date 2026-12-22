@@ -12,6 +12,7 @@ import { t } from '@/lib/i18n';
 import { sampleWordFor } from '@/lib/languages';
 import { themeKeyFor } from '@/lib/skinTheme';
 import { useSkin } from '@/lib/useSkin';
+import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 
 // The two new onboarding steps, the intro ("How it works") and the theme picker.
@@ -67,7 +68,7 @@ export function OnboardingIntro({ titleStyle, onStart }: { titleStyle: StyleProp
 
 // One look as a sample: its own ground, the sample word in its font and colour, its little picture, the "I know" pill and
 // the name. Not KText: the row shows ITS OWN theme, not the active one.
-function LookSampleRow({ id, selected, onPress }: { id: SkinId; selected: boolean; onPress: () => void }) {
+function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: boolean; wide: boolean; onPress: () => void }) {
   const active = useGrammarColors();
   const o = t().onboardingTheme;
   const skin = SKINS[id];
@@ -82,9 +83,9 @@ function LookSampleRow({ id, selected, onPress }: { id: SkinId; selected: boolea
       accessibilityRole="button"
       accessibilityLabel={t().skins.names[id]}
       accessibilityState={{ selected }}
-      style={[styles.ring, radius, { borderColor: selected ? active.ink : 'transparent' }]}
+      style={[styles.ring, radius, wide && styles.wideRing, { borderColor: selected ? active.ink : 'transparent' }]}
     >
-      <View style={[styles.sample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
+      <View style={[styles.sample, wide && styles.wideSample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
         <View style={styles.sampleText}>
           <RNText style={[styles.word, { color: skin.look === 'line' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
           <View style={[styles.know, { backgroundColor: c.a, ...radiusStyle(skin.shape.buttonRadius) }]}>
@@ -108,6 +109,9 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
   const g = useGrammarColors();
   const { id } = useSkin();
   const o = t().onboardingTheme;
+  // A wide window: the three looks side by side.
+  const wide = useWideLayout();
+  useColumnWidth(wide ? 960 : null);
   return (
     <ScrollView
       testID="onboarding-theme"
@@ -115,9 +119,11 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
       contentContainerStyle={styles.scroll}
     >
       <Text variant="title" style={titleStyle}>{o.title}</Text>
-      {ONBOARDING_SKINS.map((skinId) => (
-        <LookSampleRow key={skinId} id={skinId} selected={id === skinId} onPress={() => setSkin(skinId)} />
-      ))}
+      <View testID="onboarding-theme-looks" style={[styles.looks, wide && styles.wideLooks]}>
+        {ONBOARDING_SKINS.map((skinId) => (
+          <LookSampleRow key={skinId} id={skinId} selected={id === skinId} wide={wide} onPress={() => setSkin(skinId)} />
+        ))}
+      </View>
       <Text style={[styles.later, { color: g.mu }]}>{o.later(SKIN_IDS.length - ONBOARDING_SKINS.length)}</Text>
       <StartButton testID="onboarding-theme-next" label={o.next} onPress={() => { keepStartSkin?.(); onNext(); }} />
     </ScrollView>
@@ -135,7 +141,11 @@ const styles = StyleSheet.create({
   rowText: { flex: 1 },
   bullet: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
   closing: { fontSize: 14, textAlign: 'center', marginTop: 4, marginBottom: 12 },
+  looks: { alignSelf: 'stretch', gap: 12 },
+  wideLooks: { flexDirection: 'row' },
   ring: { alignSelf: 'stretch', borderWidth: 3, padding: 3 },
+  wideRing: { flex: 1 },
+  wideSample: { flex: 1, minHeight: 260, flexDirection: 'column', justifyContent: 'center', gap: 20, paddingVertical: 20 },
   sample: { minHeight: 120, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
   sampleText: { flexShrink: 1, alignItems: 'flex-start', gap: 6 },
   word: { fontSize: 32 },

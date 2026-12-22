@@ -17,6 +17,7 @@ import { IS_PLAY_BUILD, FEEDBACK_URL } from '@/lib/buildFlavor';
 import { FeedbackHeaderContext } from '@/lib/feedbackHeader';
 import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { loadSession } from '@/lib/cloud/session';
+import { useWideDialog } from '@/lib/useWideLayout';
 
 // Maintainer: "if feedback comes from the web, show the account it was sent from".
 // Web only: the APK has no cloud account, its rows stay as they were. A web visitor
@@ -46,6 +47,7 @@ type Slot = 'inline' | 'corner';
 // The modal's box is a BrutalBox on the brutalist palette, today's card on the classic palette.
 function ModalBox({ children }: { children: ReactNode }) {
   const g = useGrammarColors();
+  const dialog = useWideDialog();
   if (g.brutal) {
     return (
       <BrutalBox testID="feedback-modal" style={styles.brutalModalOuter} boxStyle={styles.brutalModal}>
@@ -53,7 +55,7 @@ function ModalBox({ children }: { children: ReactNode }) {
       </BrutalBox>
     );
   }
-  return <View style={[styles.modal, { backgroundColor: g.paper }]}>{children}</View>;
+  return <View testID="feedback-box" style={[styles.modal, { backgroundColor: g.paper }, dialog.box]}>{children}</View>;
 }
 
 function FeedbackControl({ level, languagePair, currentCard, slot, lookShape }: Omit<Props, 'placement'> & { slot: Slot }) {
