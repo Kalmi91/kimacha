@@ -733,6 +733,128 @@
           "topic": "this_that"
         }
       ]
+    },
+    {
+      "id": "en-a1-13",
+      "title": "Tea with Grandma",
+      "text": "Hello, Emma! Come in and {{1}} down here, next to Grandma. {{2}} you like a cup of tea? We don't have {{3}} milk today, sorry, but there is {{4}} chocolate cake. My brother loves cakes, and he makes {{5}} every weekend. Where is he now? He is in the kitchen. He {{6}} washing the plates. Dinner is at seven, and everybody in the family is hungry.",
+      "gaps": [
+        {
+          "options": [
+            "sits",
+            "sit",
+            "sitting"
+          ],
+          "correct": 1,
+          "topic": "imperatives"
+        },
+        {
+          "options": [
+            "Would",
+            "Are",
+            "Have"
+          ],
+          "correct": 0,
+          "topic": "would_like"
+        },
+        {
+          "options": [
+            "many",
+            "some",
+            "any"
+          ],
+          "correct": 2,
+          "topic": "some_any"
+        },
+        {
+          "options": [
+            "some",
+            "any",
+            "an"
+          ],
+          "correct": 0,
+          "topic": "some_any"
+        },
+        {
+          "options": [
+            "they",
+            "their",
+            "them"
+          ],
+          "correct": 2,
+          "topic": "object_pronouns"
+        },
+        {
+          "options": [
+            "are",
+            "is",
+            "does"
+          ],
+          "correct": 1,
+          "topic": "present_continuous"
+        }
+      ]
+    },
+    {
+      "id": "en-a1-14",
+      "title": "A message from Dad",
+      "text": "Hi, Sam! I am at work and I need your help. Please {{1}} the door, and don't open {{2}} for anybody. Your sister is at school. Can you call {{3}} at four o'clock? There are two pizzas {{4}} the fridge. {{5}} eat the big one, it is for Mom. After dinner I {{6}} like to watch a movie with you and your sister. See you at six! Dad",
+      "gaps": [
+        {
+          "options": [
+            "closes",
+            "closing",
+            "close"
+          ],
+          "correct": 2,
+          "topic": "imperatives"
+        },
+        {
+          "options": [
+            "it",
+            "its",
+            "he"
+          ],
+          "correct": 0,
+          "topic": "object_pronouns"
+        },
+        {
+          "options": [
+            "she",
+            "her",
+            "hers"
+          ],
+          "correct": 1,
+          "topic": "object_pronouns"
+        },
+        {
+          "options": [
+            "in",
+            "at",
+            "to"
+          ],
+          "correct": 0,
+          "topic": "prepositions"
+        },
+        {
+          "options": [
+            "Not",
+            "Don't",
+            "No"
+          ],
+          "correct": 1,
+          "topic": "imperatives"
+        },
+        {
+          "options": [
+            "am",
+            "have",
+            "would"
+          ],
+          "correct": 2,
+          "topic": "would_like"
+        }
+      ]
     }
   ]
 }
