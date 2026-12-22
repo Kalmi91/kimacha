@@ -1,5 +1,5 @@
 // The owner's admin page, served by the Worker at /admin. One self-contained HTML document (no external script, font or
-// image); it asks for the admin key, keeps it in localStorage, reads /api/admin/stats and writes the news. Keep the page free of
+// image); it asks for the admin key, keeps it in localStorage, reads /api/admin/stats, writes the news and moderates the forum. Keep the page free of
 // backticks, `${` and backslashes: it is a template literal.
 export const ADMIN_PAGE = `<!doctype html>
 <html lang="hu">
@@ -88,6 +88,20 @@ textarea {
 #newsList { padding: 0; list-style: none; }
 #newsList li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 #newsList span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#forumForm input, #forumForm textarea { flex: 1 1 100%; }
+#forumStatus { margin: 0 0 8px; color: var(--muted); }
+#forumStatus.error { color: var(--error); }
+#forumList { padding: 0; list-style: none; }
+#forumList li { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+#forumList div { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+#forumList .meta { color: var(--muted); font-size: 0.85rem; }
+#forumList .title { font-weight: 600; }
+#forumList .reports { color: var(--error); font-weight: 600; }
+#forumList .reply { display: flex; flex-wrap: wrap; gap: 8px; white-space: normal; }
+#forumList .reply[hidden] { display: none; }
+#forumBans { padding: 0; list-style: none; }
+#forumBans li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#forumBans span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -122,6 +136,22 @@ textarea {
 </form>
 <p id="newsStatus"></p>
 <ul id="newsList"></ul>
+</section>
+<section id="forum" hidden>
+<h2>Fórum</h2>
+<form id="forumForm">
+  <label for="forum_title">Új téma Kimacha néven: cím</label>
+  <input id="forum_title" type="text" minlength="3" maxlength="100" required>
+  <label for="forum_body">Szöveg</label>
+  <textarea id="forum_body" maxlength="2000" required></textarea>
+  <button id="forumSend" type="submit">Új téma</button>
+</form>
+<p id="forumStatus"></p>
+<ul id="forumList"></ul>
+<div id="forumBansBox" hidden>
+<h2>Letiltva</h2>
+<ul id="forumBans"></ul>
+</div>
 </section>
 <div class="wrap" id="wrap" hidden>
 <table>
@@ -292,9 +322,132 @@ textarea {
       });
   });
 
+  var forumEl = document.getElementById('forum');
+  var forumForm = document.getElementById('forumForm');
+  var forumSend = document.getElementById('forumSend');
+  var forumStatus = document.getElementById('forumStatus');
+  var forumList = document.getElementById('forumList');
+  var forumBansBox = document.getElementById('forumBansBox');
+  var forumBans = document.getElementById('forumBans');
+  var drafts = {};
+
+  function sayForum(text, isError) {
+    forumStatus.textContent = text;
+    forumStatus.className = isError ? 'error' : '';
+  }
+  function add(parent, tag, text, cls) {
+    var el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    parent.appendChild(el);
+    return el;
+  }
+  function button(parent, text, onClick) {
+    var el = add(parent, 'button', text);
+    el.type = 'button';
+    el.addEventListener('click', function () {
+      onClick(el);
+    });
+    return el;
+  }
+  function forumAction(btn, url, method, body, done, after) {
+    btn.disabled = true;
+    sayForum('Küldés...', false);
+    newsCall(url, method, body && JSON.stringify(body))
+      .then(function () {
+        btn.disabled = false;
+        if (after) after();
+        sayForum(done, false);
+        loadForum();
+      })
+      .catch(function (e) {
+        btn.disabled = false;
+        sayForum('Hiba, nem sikerült: ' + e.message, true);
+      });
+  }
+  function forumItem(item) {
+    var id = item.kind + item.id;
+    var query = '?kind=' + item.kind + '&id=' + item.id;
+    var target = { kind: item.kind, id: item.id };
+    var li = add(forumList, 'li');
+    var who = item.official ? item.nick : item.nick + ' (' + item.account + ')';
+    add(li, 'div', new Date(item.createdAt).toLocaleString('hu-HU') + ' ' + who + (item.kind === 'post' ? ' válaszolt' : ' új témát nyitott') + (item.banned ? ', letiltva' : ''), 'meta');
+    add(li, 'div', item.title, 'title');
+    add(li, 'div', item.body);
+    if (item.reports) add(li, 'div', item.reports + ' jelentés', 'reports');
+    var box;
+    button(li, 'Válasz', function () {
+      box.hidden = !box.hidden;
+    });
+    button(li, 'Törlés', function (btn) {
+      if (!confirm(item.kind === 'topic' ? 'Törlöd a témát minden válaszával? ' + item.title : 'Törlöd ezt a választ? ' + item.body)) return;
+      forumAction(btn, '/api/admin/forum/item' + query, 'DELETE', null, 'Törölve.');
+    });
+    if (!item.official) {
+      button(li, 'Minden üzenete törlése', function (btn) {
+        if (!confirm('Törlöd ' + who + ' minden üzenetét? A témáira adott válaszok is törlődnek, és nem vonható vissza.')) return;
+        forumAction(btn, '/api/admin/forum/author' + query, 'DELETE', null, 'Törölve.');
+      });
+      button(li, item.banned ? 'Feloldás' : 'Letiltás', function (btn) {
+        if (item.banned) {
+          forumAction(btn, '/api/admin/forum/ban' + query, 'DELETE', null, 'Feloldva.');
+        } else if (confirm('Letiltod? ' + who + ' nem írhat többet.')) {
+          forumAction(btn, '/api/admin/forum/ban', 'POST', target, 'Letiltva.');
+        }
+      });
+    }
+    if (item.reports) {
+      button(li, 'Rendben van', function (btn) {
+        forumAction(btn, '/api/admin/forum/clear', 'POST', target, 'Jelentések törölve.');
+      });
+    }
+    box = add(li, 'div', '', 'reply');
+    box.hidden = !drafts[id];
+    var input = add(box, 'textarea');
+    input.maxLength = 2000;
+    input.value = drafts[id] || '';
+    input.addEventListener('input', function () {
+      drafts[id] = input.value;
+    });
+    button(box, 'Küldés', function (btn) {
+      if (!input.value.trim()) return;
+      forumAction(btn, '/api/admin/forum/post', 'POST', { topicId: item.topicId, body: input.value }, 'Elküldve.', function () {
+        delete drafts[id];
+      });
+    });
+  }
+  function forumBan(ban) {
+    var li = add(forumBans, 'li');
+    add(li, 'span', ban.account + ' (' + new Date(ban.createdAt).toLocaleDateString('hu-HU') + ')');
+    button(li, 'Feloldás', function (btn) {
+      forumAction(btn, '/api/admin/forum/ban?account=' + encodeURIComponent(ban.account), 'DELETE', null, 'Feloldva.');
+    });
+  }
+  function loadForum() {
+    newsCall('/api/admin/forum', 'GET')
+      .then(function (data) {
+        forumList.textContent = '';
+        data.items.forEach(forumItem);
+        forumBans.textContent = '';
+        data.bans.forEach(forumBan);
+        forumBansBox.hidden = !data.bans.length;
+      })
+      .catch(function () {
+        sayForum('Hiba: a fórum nem jött meg.', true);
+      });
+  }
+  forumForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var topic = { title: document.getElementById('forum_title').value, body: document.getElementById('forum_body').value };
+    forumAction(forumSend, '/api/admin/forum/post', 'POST', topic, 'Kint van.', function () {
+      forumForm.reset();
+    });
+  });
+
   function load(key) {
     wrap.hidden = true;
     newsEl.hidden = true;
+    forumEl.hidden = true;
     say('Betöltés...', false);
     fetch('/api/admin/stats', { headers: { Authorization: 'Bearer ' + key } })
       .then(function (res) {
@@ -317,6 +470,8 @@ textarea {
           adminKey = key;
           newsEl.hidden = false;
           loadNews();
+          forumEl.hidden = false;
+          loadForum();
         }
       })
       .catch(function () {

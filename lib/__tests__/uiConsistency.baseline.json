@@ -12,6 +12,10 @@
       "count": 2,
       "reason": "login field, not an answer input"
     },
+    "components/community/forumParts.tsx": {
+      "count": 1,
+      "reason": "forum message field, not an answer input"
+    },
     "components/grammar/LessonSearch.tsx": {
       "count": 1,
       "reason": "search field, not an answer input"

@@ -460,3 +460,116 @@ export function parseNewsId(raw: string | null): number | null {
   const id = Number(raw);
   return Number.isSafeInteger(id) ? id : null;
 }
+
+// Forum (PLAN-kozosseg.md): topics and replies under a chosen nick. Times are epoch ms, days are UTC.
+export const FORUM_TOPICS_PER_PAGE = 30;
+export const FORUM_POSTS_PER_PAGE = 50;
+export const FORUM_TITLE_MIN = 3;
+export const FORUM_TITLE_MAX = 100;
+export const FORUM_BODY_MAX = 2000;
+export const FORUM_MESSAGES_PER_ACCOUNT = 20; // per day, topics and replies together
+export const FORUM_MESSAGES_PER_IP = 40;
+export const FORUM_REPORTS_PER_DAY = 20;
+export const FORUM_MESSAGES_ALL = 500; // per day over everybody, the owner's not counted
+export const FORUM_NICK_TRIES_PER_ACCOUNT = 10;
+export const FORUM_NICK_TRIES_PER_IP = 40;
+export const FORUM_REQUEST_MAX_BYTES = 32 * 1024;
+const FORUM_TITLE_RAW_MAX = 400; // checked before NFC and trim
+const FORUM_BODY_RAW_MAX = 8000;
+export const FORUM_ADMIN_MAX = 100;
+export const FORUM_ADMIN_BANS_MAX = 200;
+export const FORUM_OFFICIAL_NICK = 'Kimacha';
+
+export type ForumKind = 'topic' | 'post';
+
+/** An id or page number of a JSON body: a non-negative whole number, else null. */
+export function parseForumId(raw: unknown): number | null {
+  return typeof raw === 'number' && Number.isSafeInteger(raw) && raw >= 0 ? raw : null;
+}
+
+/** An id or page number of a query string: plain digits only, else null. */
+export function parseForumNumber(raw: string | null): number | null {
+  return raw !== null && /^(0|[1-9][0-9]*)$/.test(raw) ? parseForumId(Number(raw)) : null;
+}
+
+/** `?page=`: 0 when absent; null when it is not a plain number (or too large to count rows with). */
+export function parseForumPage(raw: string | null): number | null {
+  if (raw === null) return 0;
+  const page = parseForumNumber(raw);
+  return page !== null && Number.isSafeInteger(page * FORUM_POSTS_PER_PAGE) ? page : null;
+}
+
+export function parseForumKind(raw: unknown): ForumKind | null {
+  return raw === 'topic' || raw === 'post' ? raw : null;
+}
+
+// NFC and trimmed; null when a length is off, when nothing in it can be seen, or when it holds a control character other than
+// newline and tab, or a character that turns the reading direction around.
+function forumText(raw: unknown, rawMax: number, min: number, max: number): string | null {
+  if (typeof raw !== 'string' || raw.length > rawMax) return null;
+  const text = raw.replace(/\r\n/g, '\n').normalize('NFC').trim();
+  if (text.length < min || text.length > max || /[^\P{Cc}\n\t]|[\u202A-\u202E\u2066-\u2069]/u.test(text)) return null;
+  // a letter, digit, punctuation or emoji; the ignorable ones (e.g. the Hangul filler) are letters that show nothing
+  return /[\p{L}\p{N}\p{P}\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(text.replace(/\p{Default_Ignorable_Code_Point}/gu, '')) ? text : null;
+}
+
+/** A topic title: one line. */
+export function parseForumTitle(raw: unknown): string | null {
+  const title = forumText(raw, FORUM_TITLE_RAW_MAX, FORUM_TITLE_MIN, FORUM_TITLE_MAX);
+  return title !== null && !/[\n\t\u2028\u2029]/.test(title) ? title : null;
+}
+
+export function parseForumBody(raw: unknown): string | null {
+  return forumText(raw, FORUM_BODY_RAW_MAX, 1, FORUM_BODY_MAX);
+}
+
+// Letters that carry their mark inside, so NFKD does not take it off.
+const PLAIN_LETTERS: Record<string, string> = { 'ı': 'i', 'ĸ': 'k', 'ł': 'l', 'ø': 'o', 'đ': 'd' };
+// What reads like another letter, for the reserved words only.
+const LOOK_ALIKES: Record<string, string> = { '0': 'o', '1': 'i', l: 'i', '3': 'e', '4': 'a', '5': 's' };
+
+/** A name without case, accents and everything that is not a letter or digit: what two look-alikes share. */
+export function foldNick(nick: string): string {
+  return nick
+    .normalize('NFKD')
+    .toUpperCase()
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^\p{L}\p{N}]|\p{Lm}/gu, '')
+    .replace(/[ıĸłøđ]/g, (c) => PLAIN_LETTERS[c]);
+}
+
+const skeleton = (folded: string): string => folded.replace(/[01l345]/g, (c) => LOOK_ALIKES[c]);
+
+/** The nick as shown and the key that must be unique, or null when it breaks the nick rule (-> bad_input). */
+export function parseForumNick(body: unknown): { nick: string; key: string } | null {
+  const raw = asRecord(body)?.nick;
+  if (typeof raw !== 'string') return null;
+  const nick = displayName(raw);
+  // Latin letters up to U+017F and Ș ș Ț ț only: another alphabet has letters that look the same
+  if (!isValidName(nick) || !/^(?:(?=\p{Script=Latin})(?=\p{L})[\u0041-\u017F\u0218-\u021B]|[0-9 ._-])+$/u.test(nick)) return null;
+  const key = foldNick(nick);
+  return key ? { nick, key } : null;
+}
+
+/** Whether the nick could pass for the owner or the app: with digits read as look-alike letters, and with them left out. */
+export function isReservedNick(nick: string): boolean {
+  const folded = foldNick(nick);
+  return [folded, folded.replace(/\p{N}/gu, '')].map(skeleton).some(
+    (name) => ['kimacha', 'admin'].some((word) => name.includes(skeleton(word))) || ['kalman', 'moderator'].some((word) => name === skeleton(word)),
+  );
+}
+
+/** What the daily counters call an address: IPv4 as it is, IPv6 by its first 64 bits (one line gets a whole /64), ::ffff:a.b.c.d as IPv4. */
+export function forumAddress(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const dotted = /(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(ip);
+  const hex = (a: string, b: string) => (Number(a) * 256 + Number(b)).toString(16);
+  const text = ip.split('%')[0].replace(/\d+\.\d+\.\d+\.\d+$/, () => (dotted ? hex(dotted[1], dotted[2]) + ':' + hex(dotted[3], dotted[4]) : ''));
+  const [head, tail] = text.split('::').map((part) => (part ? part.split(':') : []));
+  const groups = tail ? [...head, ...Array<string>(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
+  if (groups.length !== 8 || !groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g))) return ip;
+  const n = groups.map((g) => parseInt(g, 16));
+  if (n.slice(0, 5).every((g) => g === 0) && n[5] === 0xffff) return [n[6] >> 8, n[6] & 255, n[7] >> 8, n[7] & 255].join('.');
+  return n.slice(0, 4).map((g) => g.toString(16)).join(':');
+}

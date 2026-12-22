@@ -25,14 +25,15 @@
 Contact: <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/Kalmi91/kimacha/issues</a><br>
 Last updated: 22 December 2026</p>
 
-<p>Kimacha is a language-learning app. In short: apart from an optional weekly leaderboard
-and the anonymous visit counters of the web version (both in section 2), the app collects no personal data and makes no network requests of its own, and it
-has no accounts, no ads, no advertising identifiers and no analytics or tracking SDKs. This policy
+<p>Kimacha is a language-learning app. In short: apart from an optional weekly leaderboard,
+the forum of the web version and the anonymous visit counters of the web version (all in section 2), the app collects no personal data and makes no network requests of its own, and the Android app
+has no accounts. The app has no ads, no advertising identifiers and no analytics or tracking SDKs. This policy
 describes exactly what that means.</p>
 
 <h2>1. Data stored only on your device</h2>
 <p>Everything you need to use the app stays on your phone, in a local database, and is never sent
-anywhere by the app (the only exception is the optional weekly leaderboard, section 2):</p>
+anywhere by the app (the exceptions are the optional weekly leaderboard and the web forum, section 2, and web accounts: if you sign in to the web version,
+your learning progress, your settings and your place in the lessons are saved on our server):</p>
 <ul>
   <li>your chosen native language and the language you are learning;</li>
   <li>your level, selected topics, and per-card learning progress (spaced-repetition scheduling,
@@ -43,7 +44,7 @@ anywhere by the app (the only exception is the optional weekly leaderboard, sect
 <p>Uninstalling the app deletes this data.</p>
 
 <h2>2. Data the app collects or shares</h2>
-<p>None, unless you choose to join the optional weekly leaderboard. Without it the developer
+<p>None, unless you choose to join the optional weekly leaderboard or to write in the forum of the web version. Without the leaderboard the developer
 receives no data from the Android app: there is no account, no usage statistics and no crash reporting.
 The website and the web version of Kimacha also keep the anonymous visit counters described at the end of this section.</p>
 <p><strong>Weekly leaderboard (optional).</strong> In the Android app it stays off until you enter
@@ -60,6 +61,17 @@ and your XP for the current week. Leaderboard entries that have not been updated
 deleted automatically. To limit abuse, the server keeps per-IP-address counts of joins only for
 the current day (UTC). The app sends nothing else. Please use a nickname, not your real name or
 other personal information.</p>
+
+<p><strong>Forum (web version only, optional).</strong> Anyone can read the forum without signing in. To
+write, you sign in with your web account and choose a nickname, which cannot be changed later. Topic titles,
+messages, their time and your nickname are public; your account name is not shown to other readers, but the
+developer can see which account wrote a message. The server keeps your nickname, your messages and the reports
+you send (with your account). The nickname is stored as soon as you choose it, even if you never write a message. Messages have no expiry: they stay until you delete them with <em>Delete</em> or the
+developer removes them. A topic that somebody else has replied to cannot be deleted by its author; to have it, or
+your nickname, removed, write to the contact address above. Deleting a message also deletes the reports about it.
+The developer can block an account from writing. To enforce daily limits, the server counts messages and nickname tries per account
+and per IP address, and reports per account, for the current day (UTC); these counts, and the address with them,
+are deleted at the first forum write after that day. The Android app has no forum. Please do not write personal information in the forum.</p>
 
 <p><strong>Anonymous visit counters (website and web version only).</strong> The Kimacha website and the web version of the app count how many visitors arrive from each link the developer has shared, and how many of them reach these steps: visiting the website, opening the app, starting to use it, answering five cards, creating an account, and coming back on a later day. When you reach a step, your browser sends the Kimacha server only the name of the step and the short label of the link you arrived from (for example the label of one post), or the word <em>direct</em> if there was none. The server adds one to that label's total for the day. It stores no identifier, no IP address and nothing else about you or your device with these totals, so they cannot be linked to a person. To send each step only once, your browser keeps the label and a few markers in its own local storage; clearing the site data removes them. Cloudflare, which hosts the website and the web version, also counts page views there with its own Web Analytics script: it records the address of the page, the site you came from, your country, browser, operating system and device type, and how fast the page loaded; according to Cloudflare it uses no cookies or local storage, does not store your IP address and does not track individual visitors. The Android app sends none of this.</p>
 
@@ -96,7 +108,7 @@ vibration, overlay or storage permissions. Backup files are exchanged through th
 sheet and file picker, which need no storage permission.</p>
 
 <h2>8. Retention and deletion</h2>
-<p>If you never joined the weekly leaderboard, the developer holds no data about you, so there is
+<p>Forum messages are kept and deleted as described in section 2. If you never joined the weekly leaderboard and never chose a forum nickname, wrote in the forum or reported to it, the developer holds no leaderboard or forum data about you, so there is
 nothing to delete on the developer's side. If you joined (in the web version this happens
 automatically for a signed-in account), your name, and in the app a device token, and your daily XP
 stay on the server until you tap <em>Leave the leaderboard</em>, which deletes them, or until they
@@ -108,7 +120,7 @@ the places you chose, and you manage them there.</p>
 
 <h2>9. Children</h2>
 <p>Kimacha is not directed at children under 13 and, apart from the nickname and XP of the optional
-leaderboard, does not collect data from anyone.</p>
+leaderboard and what somebody writes in the web forum, does not collect data from anyone.</p>
 
 <h2>10. Changes</h2>
 <p>If this policy changes, the updated version will be published at this same address with a new
@@ -120,19 +132,20 @@ leaderboard, does not collect data from anyone.</p>
 <p class="meta">Utolsó frissítés: 2026. december 22. &middot; Kapcsolat:
 <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/Kalmi91/kimacha/issues</a></p>
 
-<p>A Kimacha nyelvtanuló alkalmazás. Röviden: az opcionális heti rangsor és a webes változat névtelen látogatásszámlálói kivételével (mindkettő a 2. pontban)
-az alkalmazás nem gyűjt személyes adatot, nem kezdeményez saját hálózati kérést, nincs benne
-fiók, hirdetés, hirdetési azonosító, sem analitikai vagy nyomkövető SDK. Az alábbiakban
+<p>A Kimacha nyelvtanuló alkalmazás. Röviden: az opcionális heti rangsor, a webes változat fóruma és a webes változat névtelen látogatásszámlálói kivételével (mind a 2. pontban)
+az alkalmazás nem gyűjt személyes adatot, nem kezdeményez saját hálózati kérést, az Android-alkalmazásban nincs
+fiók. Az alkalmazásban nincs hirdetés, hirdetési azonosító, sem analitikai vagy nyomkövető SDK. Az alábbiakban
 részletesen leírjuk, mit jelent ez.</p>
 
 <h2>1. Csak a készüléken tárolt adatok</h2>
 <p>A tanulási haladás (kártyánkénti ismétlési ütemezés, hibák, helyesírás-lista), a beállítások
 (napi új szó, heti cél, nehézségi kapcsolók), a napi tanulási percek és a sorozat mind helyben,
-a telefon adatbázisában marad, és az alkalmazás sehová nem küldi el (az egyetlen kivétel az
-opcionális heti rangsor, 2. pont). Az alkalmazás eltávolításával ezek is törlődnek.</p>
+a telefon adatbázisában marad, és az alkalmazás sehová nem küldi el (a kivétel az
+opcionális heti rangsor és a webes fórum, 2. pont, valamint a webes fiók: ha a webes változatban belépsz,
+a haladásod, a beállításaid és az, hogy a leckékben hol tartasz, a szerverünkön mentődik). Az alkalmazás eltávolításával ezek is törlődnek.</p>
 
 <h2>2. Amit az alkalmazás gyűjt vagy megoszt</h2>
-<p>Semmit, hacsak nem csatlakozol az opcionális heti rangsorhoz. Anélkül a fejlesztő nem kap
+<p>Semmit, hacsak nem csatlakozol az opcionális heti rangsorhoz, vagy nem írsz a webes változat fórumára. Rangsor nélkül a fejlesztő nem kap
 adatot az Android-alkalmazásból: nincs fiók, használati statisztika vagy összeomlás-jelentés.
 A weboldal és a Kimacha webes változata emellett a pont végén leírt névtelen látogatásszámlálókat vezeti.</p>
 <p><strong>Heti rangsor (opcionális).</strong> Az Android-alkalmazásban addig ki van kapcsolva,
@@ -148,6 +161,18 @@ A rangsort használó többi tanuló látja a beceneved vagy a fiókod nevét é
 a bejegyzés, amelyet 28 napja nem frissítettek, automatikusan törlődik. A visszaélések korlátozására
 a szerver a csatlakozások IP-címenkénti számát csak az aktuális napra (UTC) tartja meg. Az app ezen
 kívül semmit nem küld. Kérjük, becenevet használj, ne a valódi nevedet vagy más személyes adatot.</p>
+
+<p><strong>Fórum (csak a webes változatban, nem kötelező).</strong> A fórumot belépés nélkül bárki olvashatja.
+Íráshoz a webes fiókoddal lépsz be, és becenevet választasz, amelyet később nem módosíthatsz. A témák címe, az
+üzenetek, az idejük és a beceneved nyilvános; a fiókneved a többi olvasónak nem látszik, de a fejlesztő látja,
+melyik fiók írt egy üzenetet. A szerver a becenevedet, az üzeneteidet és az általad küldött jelentéseket (a
+fiókoddal együtt) őrzi. A becenév már a kiválasztásakor eltárolódik, akkor is, ha sosem írsz üzenetet. Az üzeneteknek nincs lejárata: addig maradnak meg, amíg a <em>Törlés</em> gombbal nem
+törlöd őket, vagy a fejlesztő el nem távolítja. Azt a témát, amelyre már más is válaszolt, a szerzője nem
+törölheti; ha azt, vagy a becenevedet törölni szeretnéd, írj a fenti kapcsolati címre. Az üzenettel együtt a rá
+küldött jelentések is törlődnek. A fejlesztő egy fiókot eltilthat az írástól. A napi korlátokhoz a szerver az
+üzeneteket és a becenév-próbákat fiókonként és IP-címenként, a jelentéseket fiókonként számolja az aktuális
+napra (UTC); ezek a számlálók, velük a cím is, az adott nap utáni első fórumíráskor törlődnek. Az Android-alkalmazásban nincs fórum. Kérjük, ne írj
+személyes adatot a fórumra.</p>
 
 <p><strong>Névtelen látogatásszámlálók (csak a weboldalon és a webes változatban).</strong> A Kimacha weboldala és az app webes változata megszámolja, hány látogató érkezik a fejlesztő által megosztott egyes linkekről, és közülük hányan jutnak el ezekig a lépésekig: a weboldal megnyitása, az app megnyitása, a használat megkezdése, öt kártya megválaszolása, fiók létrehozása, visszatérés egy későbbi napon. Amikor elérsz egy lépést, a böngésződ csak a lépés nevét és annak a linknek a rövid címkéjét küldi el a Kimacha szervernek, amelyről érkeztél (például egy bejegyzés címkéjét), vagy a <em>direct</em> szót, ha nem volt ilyen. A szerver eggyel növeli az adott címke aznapi összegét. Az összegek mellett nem tárol azonosítót, IP-címet, sem más adatot rólad vagy a készülékedről, így azok nem köthetők személyhez. Hogy minden lépést csak egyszer küldjön el, a böngésződ a címkét és néhány jelzőt a saját helyi tárolójában őriz; a webhely adatainak törlése ezeket eltávolítja. A weboldalt és a webes változatot kiszolgáló Cloudflare a saját Web Analytics szkriptjével is számolja ott az oldalmegtekintéseket: rögzíti az oldal címét, azt a webhelyet, ahonnan érkeztél, az országodat, a böngésződ, az operációs rendszered és a készüléked típusát, valamint az oldal betöltési idejét; a Cloudflare leírása szerint nem használ sütit vagy helyi tárolót, nem tárolja az IP-címedet, és nem követ egyes látogatókat. Az Android-alkalmazás ebből semmit nem küld.</p>
 
@@ -182,7 +207,7 @@ rávetítés vagy tárhely-engedélyt. A mentés-fájlok a rendszer megosztás- 
 ablakán át mozognak, ehhez nem kell tárhely-engedély.</p>
 
 <h2>8. Megőrzés és törlés</h2>
-<p>Ha nem csatlakoztál a heti rangsorhoz, a fejlesztőnél nincs rólad adat, így a fejlesztő
+<p>A fórumüzenetek megőrzését és törlését a 2. pont írja le. Ha nem csatlakoztál a heti rangsorhoz, és a fórumon sem választottál becenevet, nem írtál és nem küldtél jelentést, a fejlesztőnél nincs rólad rangsor- vagy fórumadat, így a fejlesztő
 oldalán nincs mit törölni. Ha csatlakoztál (a webes változatban ez a belépett fióknál magától
 megtörténik), a neved, az appban az eszköz-token és a napi XP-d a szerveren marad, amíg a
 <em>Kilépés a rangsorból</em> gombbal ki nem lépsz, ez törli őket, vagy amíg 28 napig nem
@@ -192,8 +217,8 @@ bejegyzést töröljük. A telefonon tárolt adatok az app eltávolításával t
 exportált mentés-fájlokat és az elküldött visszajelzéseket ott kezeled, ahová tetted őket.</p>
 
 <h2>9. Gyermekek</h2>
-<p>Az alkalmazás nem 13 év alattiaknak készült, és az opcionális rangsor beceneve és XP-je
-kivételével senkitől nem gyűjt adatot.</p>
+<p>Az alkalmazás nem 13 év alattiaknak készült, és az opcionális rangsor beceneve és XP-je,
+valamint a webes fórumra írtak kivételével senkitől nem gyűjt adatot.</p>
 
 <h2>10. Változások</h2>
 <p>Ha a tájékoztató változik, az új változat ugyanezen a címen jelenik meg új "utolsó frissítés"
