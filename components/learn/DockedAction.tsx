@@ -144,14 +144,9 @@ export default function DockedAction({ label, onPress, tone, color, bottom, colo
   // 'sticky' is react-native-web's (inline is only used there); RN's types do not have it.
   // The new-word card's pair is left in the flow: that card fits a 720 px window.
   const sticky = low && !pair ? ({ position: 'sticky', bottom, zIndex: 1, maxWidth: '100%', backgroundColor: colors.background } as unknown as ViewStyle) : null;
-  return (
-    <View
-      testID="learn-dock"
-      style={[styles.dockedAction, inline ? [styles.inline, sticky] : { bottom, backgroundColor: colors.background }]}
-      onLayout={onHeight ? (e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height) : undefined}
-    >
-      {/* the sticky bar is as wide as the card (nothing shows beside it), its buttons are not */}
-      <View style={inline ? styles.inlineBody : null}>
+  // the sticky bar is as wide as the card (nothing shows beside it), its buttons are not
+  const body = (
+    <>
       {pair && secondary ? (
         <ButtonPair label={label ?? defaultActionLabel(tone)} onPress={onPress} testID={testID} secondary={secondary} />
       ) : (
@@ -164,7 +159,15 @@ export default function DockedAction({ label, onPress, tone, color, bottom, colo
       <DockActionButton testID={testID} label={label} tone={tone} color={color} disabled={disabled} brutalFill={brutalFill} onPress={onPress} />
         </>
       )}
-      </View>
+    </>
+  );
+  return (
+    <View
+      testID="learn-dock"
+      style={[styles.dockedAction, inline ? [styles.inline, sticky] : { bottom, backgroundColor: colors.background }]}
+      onLayout={onHeight ? (e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height) : undefined}
+    >
+      {inline ? <View style={styles.inlineBody}>{body}</View> : body}
     </View>
   );
 }

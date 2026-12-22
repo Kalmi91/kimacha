@@ -45,7 +45,7 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     changed = true;
   }
   if (bold && nested && skin.boldAs === 'accent' && !flat?.color) {
-    next.color = skin.colors[mode]!.a;
+    next.color = skin.colors[mode === 'dark' ? 'dark' : 'light']!.a;
     changed = true;
   }
   // With a custom font fontWeight is left out: on Android it would otherwise fall back to the system font.
