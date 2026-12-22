@@ -39,6 +39,7 @@ export default function PcicRevealedAnswer({
   onGrade,
   show,
   noArt,
+  compact,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -58,6 +59,8 @@ export default function PcicRevealedAnswer({
   show?: 'answer' | 'grades';
   /** The box has no room for the word's picture. */
   noArt?: boolean;
+  /** Still no room without the picture: the lines of the box stand closer. */
+  compact?: boolean;
 }) {
   // The old button row's interval preview per grade (lib/sm2.ts
   // sm2PreviewDays), formatted with i18n (not only in Hungarian).
@@ -73,14 +76,14 @@ export default function PcicRevealedAnswer({
   return (
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
-      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame beside={art} style={[styles.resultSection, show === 'answer' && styles.beside]}>
-        <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} noArt={noArt} />
+      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame beside={art || compact} style={[styles.resultSection, show === 'answer' && styles.beside, compact && styles.compactBox]}>
+        <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} noArt={noArt} compact={compact} />
       </AnswerFeedbackBox>}
 
       {/* the old (pre-PR #27) Knew it / Didn't know
           button row is back, with the interval preview; the tap decides and
           grades, even after an empty submit. */}
-      {show !== 'answer' && <View testID="pcic-grades" style={[styles.gradesRow, g.brutal && styles.brutalGradesRow, g.brutal && stacked && styles.gradesStacked, show === 'grades' && styles.under]}>
+      {show !== 'answer' && <View testID="pcic-grades" style={[styles.gradesRow, g.brutal && styles.brutalGradesRow, g.brutal && stacked && styles.gradesStacked, show === 'grades' && styles.under, noArt && styles.closerGrades, compact && styles.compactGrades]}>
         {GRADES.map((gr) => {
           const isPre = nextGrade === gr;
           if (g.brutal) {
@@ -150,6 +153,11 @@ const styles = StyleSheet.create({
   // Wide window: the answer box beside the question, the grade buttons under it.
   beside: { marginTop: 0 },
   under: { marginTop: 16 },
+  // No room (useRetypeRowScroll): first a smaller gap above the grade buttons (with it the card always gets shorter, a word
+  // without a picture too, and is measured again), then everything closer.
+  closerGrades: { marginTop: 16 },
+  compactGrades: { marginTop: 10 },
+  compactBox: { paddingVertical: 8, gap: 2 },
   gradesRow: {
     flexDirection: 'row',
     gap: 8,

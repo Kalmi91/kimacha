@@ -5,13 +5,15 @@ import { answeredScrollTarget, resultBoxCut, retypeRowScrollTarget } from './doc
 // E148: when the retype row appears below the revealed answer, scroll the card just enough that the whole row shows.
 // `resultRef` (set only by the looks) is the result box above the row: the card stops above it instead (answeredScrollTarget),
 // and `minHeight` (for the card `key` it was measured on) gives the scroller the room to get there on a short card.
-// `tight`: even so the top of the box would be cut, so this card leaves out the word's picture; a new viewport asks again.
+// `tight`: even so the top of the box would be cut, so this card leaves out the word's picture; `compact`: that was not
+// enough (a short phone, two or three right answers), so the lines of the box stand closer too. A new viewport asks again.
 export function useRetypeRowScroll(scrollRef: RefObject<ScrollView | null>, resultRef?: RefObject<View | null>, key = '') {
   const viewportH = useRef(0);
   const rowRef = useRef<View>(null);
   const pending = useRef<number | null>(null);
   const [floor, setFloor] = useState<{ key: string; height: number } | null>(null);
-  const [tightKey, setTightKey] = useState<string | null>(null);
+  const [step, setStep] = useState<{ key: string; n: number } | null>(null);
+  const level = step && step.key === key ? step.n : 0;
   const again = useRef(false);
   const go = (at: number) => scrollRef.current?.scrollTo({ y: at, animated: false });
   const onRowLayout = () => {
@@ -25,15 +27,16 @@ export function useRetypeRowScroll(scrollRef: RefObject<ScrollView | null>, resu
         if (at !== to) {
           pending.current = at;
           setFloor({ key, height: at + viewportH.current });
-        } else if (resultBoxCut(to, boxY) && tightKey !== key) {
+        } else if (resultBoxCut(to, boxY) && level < 2) {
           again.current = true;
-          setTightKey(key);
+          setFloor(null);
+          setStep({ key, n: level + 1 });
         }
         go(at);
       }, () => go(to));
     }, () => {});
   };
-  // The picture went or came back: measure again. The content has grown to `minHeight`: now the scroller can reach the target.
+  // The picture went or came back, or the lines moved closer: measure again. The content has grown to `minHeight`: now the scroller can reach the target.
   const onContentSize = () => {
     if (again.current) {
       again.current = false;
@@ -49,8 +52,8 @@ export function useRetypeRowScroll(scrollRef: RefObject<ScrollView | null>, resu
     const changed = viewportH.current !== h;
     viewportH.current = h;
     if (!changed || !rowRef.current) return;
-    if (tightKey === key) { again.current = true; setTightKey(null); }
+    if (level > 0) { again.current = true; setFloor(null); setStep(null); return; }
     onRowLayout();
   };
-  return { setViewportH, rowRef, onRowLayout, onContentSize, minHeight: floor && floor.key === key ? floor.height : undefined, tight: tightKey === key };
+  return { setViewportH, rowRef, onRowLayout, onContentSize, minHeight: floor && floor.key === key ? floor.height : undefined, tight: level > 0, compact: level > 1 };
 }
