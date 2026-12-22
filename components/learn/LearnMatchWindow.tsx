@@ -18,13 +18,15 @@ type Props = {
   colors: ColorScheme;
   /** The cards without a wrong attempt: the session moves them on. */
   onDone: (flawless: string[]) => void;
+  /** Room taken under the window (One line's footer). */
+  bottom?: number;
 };
 
 // The A1 matching window (Learn tab): 3 words the learner just marked "learned", each with its pair in the other
 // language, plus 1-2 words without a pair. Tap one tile in each column (either first): a right pair locks, a wrong one
 // shows the short wrong feedback and deselects. When every real pair is locked, "Continue" closes the window.
 // The parent keys it per window (MatchWindow.key), so a rebuilt window starts clean.
-export default function LearnMatchWindow({ window: win, colors, onDone }: Props) {
+export default function LearnMatchWindow({ window: win, colors, onDone, bottom = 0 }: Props) {
   const s = t();
   const g = useGrammarColors();
   const [progress, setProgress] = useState(freshProgress);
@@ -72,7 +74,7 @@ export default function LearnMatchWindow({ window: win, colors, onDone }: Props)
 
   return (
     <>
-      <ScrollView testID="learn-match-window" contentContainerStyle={[styles.scroll, { paddingBottom: complete ? dockH + 16 : 24 }]}>
+      <ScrollView testID="learn-match-window" contentContainerStyle={[styles.scroll, { paddingBottom: (complete ? dockH + 16 : 24) + bottom }]}>
         <Text style={[styles.hint, { color: colors.tabIconDefault }]}>{s.pcic.matchHint}</Text>
         <View style={styles.columns}>
           <View style={styles.column}>{win.left.map((item) => tile('left', item))}</View>
@@ -81,7 +83,7 @@ export default function LearnMatchWindow({ window: win, colors, onDone }: Props)
         {progress.lastWrong ? <AnswerFeedbackBox testID="match-wrong" correct={false} badgeLabel={s.games.wrongFeedback} /> : null}
       </ScrollView>
       {complete ? (
-        <DockedAction testID="match-continue" label={s.pcic.matchContinue} tone="next" onPress={() => onDone(flawlessIds(win, progress))} bottom={0} colors={colors} onHeight={setDockH} />
+        <DockedAction testID="match-continue" label={s.pcic.matchContinue} tone="next" onPress={() => onDone(flawlessIds(win, progress))} bottom={bottom} colors={colors} onHeight={setDockH} />
       ) : null}
     </>
   );

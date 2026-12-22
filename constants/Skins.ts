@@ -90,6 +90,9 @@ export type Skin = {
   // The four looks (E Rooftop night, H One line, D Sweet, A Kitchen radio): their own header, new-word card and tab bar.
   // Everything new hangs on this field; a theme without it looks as before.
   look?: 'night' | 'line' | 'sweet' | 'radio';
+  // A one-weight font: how a bold part stands out (a bold file of its own, or the accent colour). It goes with the font
+  // into a mix.
+  boldAs?: 'jost' | 'accent';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -278,6 +281,7 @@ export const SKINS: Record<SkinId, Skin> = {
     soft: { radius: 16 },
     tabIcons: 'alt',
     look: 'line',
+    boldAs: 'jost',
   },
   // Sweet (look D): pink ground, white cards, raspberry buttons; the frames are the colour of the paper.
   edes: {
@@ -297,6 +301,7 @@ export const SKINS: Record<SkinId, Skin> = {
     soft: { radius: 16 },
     tabIcons: 'alt',
     look: 'sweet',
+    boldAs: 'accent',
   },
   // Kitchen radio (look A): sage ground, white cards with a green frame, a green tab bar, yellow for the active tab,
   // red for "New word". Only the big word has its own font (the mockup's Bitter is not in the app).

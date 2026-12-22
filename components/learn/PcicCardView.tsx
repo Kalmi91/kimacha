@@ -180,6 +180,8 @@ export default function PcicCardView({
   const lineFooter = look === 'line' && showCounts && !kbHeight;
   // One line: everything docked at the bottom stands above the footer.
   const lift = dockLift + (lineFooter ? footerH : 0);
+  // ... and a screen without docked buttons ends above it.
+  const aboveFooter = lineFooter ? { paddingBottom: footerH + 8 } : null;
   const footer = lineFooter ? <LineFooter counts={counts} pct={onCard ? barPct : undefined} onHeight={setFooterH} /> : null;
 
   const headerRow = look ? (
@@ -284,14 +286,14 @@ export default function PcicCardView({
   }
   // The A1 matching window (components/learn/LearnMatchWindow.tsx) comes before the next card; the header (with the 💬 button) stays.
   if (matchWindow && handleMatchDone) {
-    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} />{footer}</View>;
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} bottom={lineFooter ? footerH : 0} />{footer}</View>;
   }
 
   // FB542: today's new words are done but reviews are left: the question replaces the card until it is answered.
   // The header (with the 💬 button) stays.
   if (askMoreNew && current && currentItem) {
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
+      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }, aboveFooter]}>
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
@@ -303,7 +305,7 @@ export default function PcicCardView({
 
   if (fatigueOffer && current && !grade) {
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
+      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }, aboveFooter]}>
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
@@ -319,7 +321,7 @@ export default function PcicCardView({
     const introducedCount = [...allCards.values()].filter(isIntroduced).length;
     const introducedPct = newOrder.length > 0 ? (introducedCount / newOrder.length) * 100 : 0;
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
+      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }, aboveFooter]}>
         <SkinBackdrop />
         {headerRow}
         {levelSheet}

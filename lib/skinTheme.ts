@@ -56,7 +56,8 @@ function colorsOfSource(source: ColorsSource, grammarPalette: GrammarPaletteId):
 // the decoration is resolved by useSkinDecor from mix.decor).
 export function composeSkin(selection: SkinSelection, mix: SkinMix, grammarPalette: GrammarPaletteId): Skin {
   if (selection === 'mix') {
-    const font = SKINS[mix.font];
+    // A mix has no look (its header, card, tab bar and side bar), whatever it is mixed from: it stays as before the looks.
+    const { look: _look, ...font } = SKINS[mix.font];
     return {
       ...font,
       id: 'mix',
