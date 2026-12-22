@@ -23,8 +23,7 @@ import CardNote from '@/components/learn/CardNote'; import HuAnswerHint from '@/
 import { SkinBackdrop, SkinHeader } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction'; import WebSoundHint from '@/components/learn/WebSoundHint';
 import BeginnerCard from '@/components/learn/BeginnerCard'; import LearnMatchWindow from '@/components/learn/LearnMatchWindow'; import RecallCard from '@/components/learn/RecallCard';
-import { introSides } from '@/lib/learn/introCard';
-import { isIntroduced } from '@/lib/pcicLevels';
+import { introSides } from '@/lib/learn/introCard'; import { isIntroduced } from '@/lib/pcicLevels';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
