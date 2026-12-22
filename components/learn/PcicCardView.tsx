@@ -24,6 +24,7 @@ import { SkinBackdrop, SkinHeader } from '@/components/skins/Slots';
 import DockedAction from '@/components/learn/DockedAction'; import WebSoundHint from '@/components/learn/WebSoundHint';
 import BeginnerCard from '@/components/learn/BeginnerCard'; import LearnMatchWindow from '@/components/learn/LearnMatchWindow'; import RecallCard from '@/components/learn/RecallCard';
 import { introSides } from '@/lib/learn/introCard';
+import { isIntroduced } from '@/lib/pcicLevels';
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
@@ -267,9 +268,9 @@ export default function PcicCardView({
   }
 
   if (!current || !currentItem) {
-    // How many PCIC items are already introduced (not in 'new' state) in the whole
+    // How many PCIC items are already introduced (lib/pcicLevels.ts isIntroduced) in the whole
     // list, for the done screen's own progress bar.
-    const introducedCount = [...allCards.values()].filter((c) => c.state !== 'new').length;
+    const introducedCount = [...allCards.values()].filter(isIntroduced).length;
     const introducedPct = newOrder.length > 0 ? (introducedCount / newOrder.length) * 100 : 0;
     return (
       <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>

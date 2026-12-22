@@ -19,10 +19,14 @@ interface PcicLevelProgress {
   total: number;
 }
 
-// "Introduced" = no longer in the 'new' state (matches the introducedCount
-// calculation of the done sheet in index.tsx), for the N / total row of the level picker sheet.
+// "Introduced" = no longer in the 'new' state, or learned on an A1 beginner card (still 'new', but with introducedAt).
+export function isIntroduced(card: Sm2Card): boolean {
+  return card.state !== 'new' || !!card.introducedAt;
+}
+
+// The same count as the introducedCount of the done screen (PcicCardView), for the N / total row of the level picker sheet.
 export function levelProgress(cards: Sm2Card[], level: PcicLevel, total: number): PcicLevelProgress {
-  const introduced = cardsForLevel(cards, level).filter((c) => c.state !== 'new').length;
+  const introduced = cardsForLevel(cards, level).filter(isIntroduced).length;
   return { introduced, total };
 }
 

@@ -68,6 +68,8 @@ interface UndoEntry {
   typed: string;
   grade: PcicGrade | null;
   wasNew: boolean;
+  // This grade added one to the "New" tile (not for a word of the flow's stage 'type': it was counted when learned).
+  countedNew?: boolean;
   g: Sm2Grade;
   counted: boolean;
   // The XP this grade added (undo takes it back); absent when it added none.
@@ -652,7 +654,9 @@ export function usePcicSession() {
     await ensureSeeded(languagePair);
     // A word in the flow's stage 'type': the first right answer sends it to review with a 2-day gap (and clears the stage);
     // a wrong one is a plain miss (it comes back after the again-delay, the stage stays).
-    const graduates = typeGraduates(flowRowsRef.current.find((r) => r.itemId === current.itemId)?.stage, g);
+    const stage = flowRowsRef.current.find((r) => r.itemId === current.itemId)?.stage;
+    const countedNew = wasNew && stage !== 'type';
+    const graduates = typeGraduates(stage, g);
     const next = graduates ? { ...sm2MarkLearned(current, gradeSrsDay, day), reps: current.reps + 1 } : sm2Review(current, g, gradeSrsDay, day);
     // The "again" return time goes into the same write as the grade: if the process dies before the card-order snapshot
     // is saved, the rebuilt queue still knows the card was just missed (restoreReturnTimers).
@@ -682,9 +686,9 @@ export function usePcicSession() {
     }
     answerLog.append({ at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' });
     const missedBefore = await recordWordAnswer(current.itemId, g !== 'again', languagePair);
-    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates });
+    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates, countedNew });
     setSessionAnswered((n) => n + 1);
-    if (wasNew) setSessionNew((n) => n + 1);
+    if (countedNew) setSessionNew((n) => n + 1);
     if (g === 'again') setSessionAgain((n) => n + 1);
     return next;
   };
@@ -820,6 +824,7 @@ export function usePcicSession() {
       stagedRef.current = new Set([...stagedRef.current].filter((id) => id !== entry.before.itemId));
       setFlowRows((prev) => prev.filter((r) => r.itemId !== entry.before.itemId));
       await getDb().setGameProgress(FLOW_GAME_ID, entry.before.itemId, 'undone');
+      setSessionNew((n) => Math.max(0, n - 1));
     }
     if (entry.typeDone) {
       // The undone right typed answer: the word is in stage 'type' again.
@@ -848,7 +853,7 @@ export function usePcicSession() {
       if (entry.missedBefore !== undefined) await restoreWordEntry(entry.before.itemId, entry.missedBefore);
       thinkRef.current = { key: `${entry.before.itemId}-${cardSeq}-${loadSeq}`, startedAt: Date.now(), thinkMs: entry.answerThinkMs ?? null };
       setSessionAnswered((n) => Math.max(0, n - 1));
-      if (entry.wasNew) setSessionNew((n) => Math.max(0, n - 1));
+      if (entry.countedNew) setSessionNew((n) => Math.max(0, n - 1));
       if (entry.g === 'again') setSessionAgain((n) => Math.max(0, n - 1));
     }
     setTypedAnswer(entry.typed);
@@ -902,7 +907,7 @@ export function usePcicSession() {
 
   // The A1 beginner card's "I learned it": the word does NOT enter review. It is stored as introduced today (so it uses one of
   // today's new-word slots) and gets the flow stage 'match' (lib/learn/a1Flow.ts); the matching window takes it from there.
-  // It is no answer: no XP, no answer log, no missed-words row, no session tile. Undo puts the card back as new and takes
+  // It is no answer: no XP, no answer log, no missed-words row; only the "New" tile counts it. Undo puts the card back as new and takes
   // it out of the stage (the same entry shape as "Don't learn this"). The streak counts the day, as a grade does.
   const handleIntroLearned = async () => {
     if (!current || !introActive || gradingRef.current || undoingRef.current || pendingSkipRef.current > 0) return;
@@ -925,6 +930,7 @@ export function usePcicSession() {
         setAllCards((prev) => new Map(prev).set(next.itemId, next));
         setLastGraded({ before, after: next, typed: '', grade: null, wasNew: true, g: 'good', counted: false, flow: true });
         advance(next, 'good'); noteCardGraded();
+        setSessionNew((n) => n + 1);
         return true;
       })());
       if (!learned) actedRef.current = null;
@@ -951,6 +957,9 @@ export function usePcicSession() {
     if (!windowModel || undoingRef.current || gradingRef.current) return;
     const due = recallDueDay(localDateString());
     setLastGraded(null);
+    // Every pair of the window is one answer; a pair with a wrong attempt is an "Again" too.
+    setSessionAnswered((n) => n + windowModel.pairIds.length);
+    setSessionAgain((n) => n + windowModel.pairIds.length - flawless.length);
     setFlowRows((prev) => prev.map((r) => (flawless.includes(r.itemId) ? { itemId: r.itemId, stage: 'recall', due } : r)));
     setWindowSeq((n) => n + 1);
     await track(Promise.all(flawless.map((id) => getDb().setGameProgress(FLOW_GAME_ID, id, 'recall', { due }))));
