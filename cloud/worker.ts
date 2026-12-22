@@ -10,11 +10,15 @@ import * as forum from './forum';
 import { handleMove } from './move';
 import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
 import type { AdminUserRow, FunnelRow } from './logic';
+import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
+import type { Crash } from './crash';
 
 interface Env {
   ASSETS: Fetcher;
   USERS: DurableObjectNamespace<KimachaUsers>;
   ADMIN_KEY?: string;
+  // where a new crash is announced (the feedback sheet's script). A secret, so that a local `wrangler dev` never writes there.
+  CRASH_NOTIFY_URL?: string;
   // the move of the web app to a new address (move.ts): on only when both are set and differ
   APP_ORIGIN?: string;
   OLD_ORIGIN?: string;
@@ -89,6 +93,8 @@ export class KimachaUsers extends DurableObject<Env> {
   // Logins run one after the other: the lock counter is read, the PIN hashed (an await), the counter written. Run in
   // parallel, a burst of guesses would all read the same count and never trip the lock.
   private queue: Promise<unknown> = Promise.resolve();
+  // The crash reports of the day, counted in memory so that one over the limit costs no storage read.
+  private crashDay = { day: '', reports: 0 };
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -128,6 +134,12 @@ export class KimachaUsers extends DurableObject<Env> {
     // The news the owner writes on /admin. AUTOINCREMENT: the client remembers the highest id it saw, so a deleted id never comes back.
     sql.exec('CREATE TABLE IF NOT EXISTS news (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, texts TEXT NOT NULL)');
     forum.createForumTables(sql);
+    // Crash reports (crash.ts): one row per distinct error and version, no identifier, no address. `day_count` counts on `last_day`.
+    sql.exec(
+      `CREATE TABLE IF NOT EXISTS crashes (
+        sig TEXT PRIMARY KEY, version TEXT NOT NULL, platform TEXT NOT NULL, event TEXT NOT NULL, message TEXT NOT NULL, stack TEXT NOT NULL,
+        count INTEGER NOT NULL, day_count INTEGER NOT NULL, first_day TEXT NOT NULL, last_day TEXT NOT NULL, notified_day TEXT)`,
+    );
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -146,6 +158,8 @@ export class KimachaUsers extends DurableObject<Env> {
       if (pathname === '/api/board') return req.method === 'GET' ? await this.getBoard(req) : this.wrongMethod();
       if (pathname === '/api/admin/stats') return req.method === 'GET' ? this.adminStats(req) : this.wrongMethod();
       if (pathname === '/api/event') return req.method === 'POST' ? this.funnelEvent(await readJson(req)) : this.wrongMethod();
+      if (pathname === '/api/crash') return req.method === 'POST' ? await this.crashReport(req) : this.wrongMethod();
+      if (pathname === '/api/admin/crashes') return req.method === 'GET' ? this.adminCrashes(req) : this.wrongMethod();
       if (pathname === '/api/news') return req.method === 'GET' ? this.getNews() : this.wrongMethod();
       if (pathname === '/api/admin/news') {
         if (req.method === 'POST') return this.postNews(req, await readJson(req));
@@ -501,6 +515,67 @@ export class KimachaUsers extends DurableObject<Env> {
     }
     sql.exec('INSERT INTO funnel (day, src, event, count) VALUES (?, ?, ?, 1) ON CONFLICT(day, src, event) DO UPDATE SET count = count + 1', day, src, parsed.event);
     return json({});
+  }
+
+  // Reads and stores nothing about the caller (no address, no header), and does not log.
+  private async crashReport(req: Request): Promise<Response> {
+    if (Number(req.headers.get('Content-Length')) > CRASH_MAX_BODY_BYTES) return json({ error: 'too_large' }, 413);
+    const crash = parseCrash(await readJson(req));
+    if (!crash) return json({ error: 'bad_input' }, 400);
+    const sql = this.ctx.storage.sql;
+    const now = Date.now();
+    const day = new Date(now).toISOString().slice(0, 10);
+    if (this.crashDay.day !== day) {
+      // the first report of the day, or since this object started
+      sql.exec('DELETE FROM crashes WHERE last_day < ?', new Date(now - CRASH_RETENTION_DAYS * 86_400_000).toISOString().slice(0, 10));
+      const reports = sql.exec<{ total: number | null }>('SELECT SUM(day_count) AS total FROM crashes WHERE last_day = ?', day).toArray()[0]?.total ?? 0;
+      this.crashDay = { day, reports };
+    }
+    if (this.crashDay.reports >= CRASH_MAX_REPORTS_PER_DAY) return json({});
+    this.crashDay.reports += 1;
+    const sig = crashSig(crash);
+    if (sql.exec('SELECT sig FROM crashes WHERE sig = ?', sig).toArray().length === 0) {
+      const { fresh, stored } = sql.exec<{ fresh: number; stored: number }>('SELECT COUNT(CASE WHEN first_day = ? THEN 1 END) AS fresh, COUNT(*) AS stored FROM crashes', day).toArray()[0];
+      if (fresh >= CRASH_MAX_NEW_PER_DAY) return json({});
+      if (stored >= CRASH_MAX_ROWS) sql.exec('DELETE FROM crashes WHERE sig = (SELECT sig FROM crashes ORDER BY last_day, count LIMIT 1)');
+    }
+    sql.exec(
+      `INSERT INTO crashes (sig, version, platform, event, message, stack, count, day_count, first_day, last_day) VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?, ?)
+      ON CONFLICT (sig) DO UPDATE SET count = count + 1, day_count = CASE WHEN last_day = excluded.last_day THEN day_count + 1 ELSE 1 END, last_day = excluded.last_day`,
+      sig,
+      crash.version,
+      crash.platform,
+      crash.event,
+      crash.message,
+      crash.stack,
+      day,
+      day,
+    );
+    if (isAppDown(crash)) this.ctx.waitUntil(this.announceCrash(sig, crash, day));
+    return json({});
+  }
+
+  // The maintainer hears about each crash once. One that did not get through (no address set, script down, day's limit) is tried again on its next report.
+  private async announceCrash(sig: string, crash: Crash, day: string): Promise<void> {
+    if (!this.env.CRASH_NOTIFY_URL) return;
+    const sql = this.ctx.storage.sql;
+    if (sql.exec<{ notified_day: string | null }>('SELECT notified_day FROM crashes WHERE sig = ?', sig).toArray()[0]?.notified_day !== null) return;
+    const sent = sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM crashes WHERE notified_day = ?', day).toArray()[0]?.n ?? 0;
+    if (sent >= CRASH_MAX_NOTICES_PER_DAY) return;
+    sql.exec('UPDATE crashes SET notified_day = ? WHERE sig = ?', day, sig); // before the request: two reports at once give one notice
+    const ok = await fetch(this.env.CRASH_NOTIFY_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(crashNotice(crash, new Date())) }).then(
+      async (res) => res.ok && ((await res.json().catch(() => null)) as { ok?: unknown } | null)?.ok !== false, // the script answers 200 with ok: false when it could not write the row
+      () => false,
+    );
+    if (!ok) sql.exec('UPDATE crashes SET notified_day = NULL WHERE sig = ?', sig);
+  }
+
+  private adminCrashes(req: Request): Response {
+    if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
+    const items = this.ctx.storage.sql
+      .exec('SELECT version, platform, event, message, stack, count, first_day AS firstDay, last_day AS lastDay, notified_day AS notifiedDay FROM crashes ORDER BY last_day DESC, count DESC')
+      .toArray();
+    return json({ items, notify: Boolean(this.env.CRASH_NOTIFY_URL) });
   }
 }
 

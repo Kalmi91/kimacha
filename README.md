@@ -171,6 +171,8 @@ npm run smoke:web-keyboard   # builds dist/; 0 = go on, 1 = do not deploy, 2 = t
 cd cloud && npm run deploy   # builds dist/ again, runs the skew check on it, then wrangler deploy
 ```
 
+A new crash is announced as a row of the feedback sheet. The address is a secret of the Worker, set once with `npx wrangler secret put CRASH_NOTIFY_URL` in `cloud/` (the value is `FEEDBACK_URL` in `lib/buildFlavor.ts`); without it crashes are only listed on `/admin`, which says so.
+
 `smoke:web-keyboard` (`scripts/web-keyboard-smoke.mjs`) walks onboarding and checks the Learn card, the feedback form,
 the tense drill, the grammar table deck and sign-in. It needs Node 22 or newer, the Android SDK and an AVD named
 `kimacha_smoke` with Chrome (`--avd` picks another). It boots the AVD if it is not running and stops it again, and

@@ -1,5 +1,5 @@
 import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
-import { MAX_LOG_ROWS, newProcessExits, exitEntry, formatAppLog, type AppLogEntry, type ProcessExit } from './appLogFormat';
+import { MAX_LOG_ROWS, MAX_UNSENT_ROWS, newProcessExits, exitEntry, formatAppLog, type AppLogEntry, type ProcessExit, type UnsentEntry } from './appLogFormat';
 
 let database: SQLiteDatabase | null = null;
 
@@ -23,6 +23,11 @@ function getLogDb(): SQLiteDatabase {
         exit_seen INTEGER NOT NULL
       );
       INSERT OR IGNORE INTO diagnostics_meta (id, exit_seen) VALUES (1, 0);
+      CREATE TABLE IF NOT EXISTS crash_sent (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        seq INTEGER NOT NULL
+      );
+      INSERT OR IGNORE INTO crash_sent (id, seq) SELECT 1, COALESCE(MAX(seq), 0) FROM app_log;
     `);
     database = db;
     return db;
@@ -64,6 +69,17 @@ export const appLog = {
       // The cursor and rows commit together, including on a process restart.
       db.runSync('UPDATE diagnostics_meta SET exit_seen = ? WHERE id = 1', [fresh[fresh.length - 1].timestamp]);
     });
+  },
+
+  // What crashReport.ts has not dealt with yet, oldest first. The rows from before crash reports existed count as sent (crash_sent above).
+  unsent(): UnsentEntry[] {
+    return getLogDb()
+      .getAllSync<AppLogEntry & { seq: number }>(`SELECT * FROM app_log WHERE seq > (SELECT seq FROM crash_sent) ORDER BY seq LIMIT ${MAX_UNSENT_ROWS}`)
+      .map(({ seq, ...entry }) => ({ id: seq, entry }));
+  },
+
+  markSent(id: number): void {
+    getLogDb().runSync('UPDATE crash_sent SET seq = ? WHERE id = 1', [id]);
   },
 
   exportText(): string {
