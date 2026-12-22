@@ -4,9 +4,8 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { ON_FILL } from '@/constants/GrammarPalettes';
 import { bestOn } from '@/constants/Skins';
-import GradientFill from '@/components/GradientFill';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { gradientStyle } from '@/lib/gradientStyle';
 import { useTheme } from '@/lib/ThemeContext';
 import { t } from '@/lib/i18n';
 
@@ -40,10 +39,10 @@ export default function ResultBadge({
   // "large" text (no bold with a custom font), so 4.5 is needed: there white (4.8:1) is better.
   const ink = bestOn(fill, [ON_FILL, '#FFFFFF']);
   const text = label ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
-  // Night (g.soft): the correct badge is the progress bar's pink-cyan gradient, borderless, white text, rounded corners; wrong keeps its colour + dashed frame.
-  const grad = g.soft && correct && g.extra.progressFill && g.extra.progressFill2;
-  const soft = grad ? { backgroundColor: g.extra.progressFill, borderWidth: 0, overflow: 'hidden' as const, ...gradientStyle(g.extra.progressFill, g.extra.progressFill2) } : null;
-  const softInk = soft ? g.onA : ink;
+  // The four looks share the fill with the answer tiles (rightFill); Night's is borderless gradient, wrong keeps its colour + dashed frame.
+  const right = useRightFill('result-badge-gradient');
+  const soft = correct && right?.gradient ? right : null;
+  const softInk = soft ? soft.ink : ink;
   return (
     <View
       testID={testID}
@@ -54,12 +53,12 @@ export default function ResultBadge({
         correct ? styles.solid : styles.dashed,
         borderless && { borderWidth: 0 },
         !g.brutal && styles.rounded,
-        soft,
+        soft?.style,
         g.soft && { borderRadius: g.soft.radius },
         { alignSelf: align },
       ]}
     >
-      {grad ? <GradientFill from={g.extra.progressFill as string} to={g.extra.progressFill2 as string} testID="result-badge-gradient" /> : null}
+      {soft?.gradient}
       <Text style={[styles.glyph, { color: softInk }]}>{correct ? '✓' : '✗'}</Text>
       <Text style={[styles.label, { color: softInk }]}>{text}</Text>
     </View>

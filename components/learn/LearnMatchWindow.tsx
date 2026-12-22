@@ -5,6 +5,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { bestOn } from '@/constants/Skins';
 import { t } from '@/lib/i18n';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
@@ -32,8 +33,10 @@ export default function LearnMatchWindow({ window: win, colors, onDone, bottom =
   const [progress, setProgress] = useState(freshProgress);
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const complete = windowComplete(win, progress);
+  // The four looks: a matched tile is a right-answer tile (rightFill), else the skin's success colour.
+  const right = useRightFill();
   const success = g.extra?.success ?? colors.success;
-  const onSuccess = bestOn(success, [g.ink, g.bg]);
+  const onSuccess = right ? right.ink : bestOn(success, [g.ink, g.bg]);
 
   const tile = (column: 'left' | 'right', item: MatchTile) => {
     const matched = item.hasPartner && progress.done.includes(item.itemId);
@@ -48,10 +51,11 @@ export default function LearnMatchWindow({ window: win, colors, onDone, bottom =
           testID={`match-tile-${item.key}`}
           fill={fill}
           dashed={wrong}
-          boxStyle={[styles.brutalTile, matched ? { backgroundColor: success } : null]}
+          boxStyle={[styles.brutalTile, matched ? (right?.style ?? { backgroundColor: success }) : null]}
           onPress={press}
           disabled={matched}
         >
+          {matched ? right?.gradient : null}
           <Text style={[styles.tileText, { color: matched ? onSuccess : textOnFill(g, fill) }]}>{matched ? `${item.text} ✓` : item.text}</Text>
         </BrutalBox>
       );

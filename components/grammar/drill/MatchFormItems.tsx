@@ -25,6 +25,7 @@ import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import MistypedButton, { mistypedDock } from '@/components/grammar/MistypedButton';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalInkButton, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
@@ -95,8 +96,10 @@ export function MatchDrillItem({
   const done = matched.size === n;
   const lostPairs = [...errLefts].filter((li) => li < n).length;
   // a solved pair is the success colour (the same token as the AnswerFeedbackBox's right answer), the selected tile the accent.
+  // The four looks: a matched tile is a right-answer tile (rightFill).
+  const right = useRightFill();
   const success = g.extra?.success ?? colors.success;
-  const onSuccess = bestOn(success, [g.ink, g.bg]);
+  const onSuccess = right ? right.ink : bestOn(success, [g.ink, g.bg]);
   // Next is a bar docked at the bottom (DockSlot), as everywhere; without a host the item draws the inline button.
   const { docked, padBottom } = useDockedAction(
     done ? { tone: 'next', testID: 'grammar-next', onPress: () => onDone(!hadWrong, n - lostPairs) } : null
@@ -158,10 +161,11 @@ export function MatchDrillItem({
         fill={state === 'selected' ? 'b' : 'paper'}
         dashed={state === 'wrong'}
         style={state === 'wrong' ? styles.brutalDim : undefined}
-        boxStyle={[styles.brutalMatchInner, state === 'matched' ? { backgroundColor: success } : null]}
+        boxStyle={[styles.brutalMatchInner, state === 'matched' ? (right?.style ?? { backgroundColor: success }) : null]}
         onPress={onPress}
         disabled={state === 'matched'}
       >
+        {state === 'matched' ? right?.gradient : null}
         <Text style={[styles.matchCellText, { color: state === 'matched' ? onSuccess : state === 'selected' ? g.onB : g.ink }]}>{text}</Text>
         {state === 'matched' ? <Text style={[styles.matchCellText, { color: onSuccess }]}> ✓</Text> : null}
       </BrutalBox>

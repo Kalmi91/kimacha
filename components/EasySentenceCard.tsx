@@ -6,6 +6,7 @@ import type { VoiceGender } from '@/lib/neuralVoices';
 import Colors from '@/constants/Colors';
 import { ON_FILL } from '@/constants/GrammarPalettes';
 import { useTheme } from '@/lib/ThemeContext';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, Card, softEdgeStyle } from '@/components/grammar/Brutal';
 import { ActionButton } from '@/components/grammar/Themed';
@@ -57,6 +58,7 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  const right = useRightFill();
   const diff = useDiffStyles();
   const s = t();
 
@@ -171,8 +173,9 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
   // FB540 ("when the sentence is right, the word is right, the UI should turn green"): after the check every tile in its
   // right place is green (all of them on a right build); dark text on the fill, as on the result badge (7.8:1).
   const good = (pos: number) => result !== null && !bad(pos);
-  const goodBox = { backgroundColor: colors.successFill };
-  const goodText = { color: ON_FILL };
+  // The four looks: a right tile wears the colours of the "Correct" label (rightFill).
+  const goodBox = right?.style ?? { backgroundColor: colors.successFill };
+  const goodText = { color: right?.ink ?? ON_FILL };
   const tileId = (pos: number) => (bad(pos) ? 'sentence-tile-wrong' : good(pos) ? 'sentence-tile-right' : undefined);
 
   return (
@@ -195,6 +198,7 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
               >
               {g.brutal ? (
                 <BrutalBox key={`placed-${bankIdx}-${pos}`} testID={tileId(pos)} fill="b" offset={2} boxStyle={[styles.brutalChip, bad(pos) && badBox, good(pos) && goodBox]} onPress={() => removeWord(pos)}>
+                  {good(pos) ? right?.gradient : null}
                   <Text style={[styles.chipText, { color: g.onB }, bad(pos) && badText, good(pos) && goodText]}>{bank[bankIdx]}</Text>
                 </BrutalBox>
               ) : (
