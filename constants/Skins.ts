@@ -291,7 +291,7 @@ export const SKINS: Record<SkinId, Skin> = {
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 7 },
-    fonts: { title: 'Fredoka-Medium', word: 'Pacifico', body: 'Fredoka-Medium' },
+    fonts: { title: 'Lexend', word: 'Pacifico', body: 'Lexend' },
     fontScale: 1,
     letterSpacing: 0,
     soft: { radius: 16 },

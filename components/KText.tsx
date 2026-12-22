@@ -38,6 +38,16 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = themeFont;
     changed = true;
   }
+  // One line and Sweet have one-weight fonts: a bold part takes Jost-Bold, or in Sweet (no bold Lexend) the accent.
+  const bold = flat?.fontWeight === 'bold' || Number(flat?.fontWeight) >= 700;
+  if (bold && skin.look === 'line' && family === 'Jost') {
+    next.fontFamily = 'Jost-Bold';
+    changed = true;
+  }
+  if (bold && nested && skin.look === 'sweet' && !flat?.color) {
+    next.color = skin.colors.light!.a;
+    changed = true;
+  }
   // With a custom font fontWeight is left out: on Android it would otherwise fall back to the system font.
   if (family && next.fontWeight !== undefined) {
     delete next.fontWeight;
