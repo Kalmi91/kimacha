@@ -438,7 +438,7 @@ export default function PcicCardView({
   );
   const revealed = (show?: 'answer' | 'grades') => grade && (
     <PcicRevealedAnswer
-      show={show}
+      show={show} noArt={rowScroll.tight}
       colors={colors}
       s={s}
       typedAnswer={typedAnswer}

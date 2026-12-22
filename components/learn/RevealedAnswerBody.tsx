@@ -45,6 +45,7 @@ export default function RevealedAnswerBody({
   currentItem,
   target,
   sourceLang,
+  noArt,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -54,6 +55,8 @@ export default function RevealedAnswerBody({
   currentItem: PcicItem;
   target: PcicTarget;
   sourceLang?: Lang;
+  /** The box has no room for the word's picture. */
+  noArt?: boolean;
 }) {
   const { skin } = useSkin();
   const diff = useDiffStyles();
@@ -152,7 +155,7 @@ export default function RevealedAnswerBody({
         {nextGrade !== 'good' && currentItem.kind !== 'sentence' && typedSentenceForWord(typedAnswer, grade.best) && (
           <Text testID="pcic-word-only-hint" style={[styles.accentNote,{ color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
         )}
-        <AnswerWordArt item={currentItem} small={showAllAccepted} />
+        {!noArt && <AnswerWordArt item={currentItem} small={showAllAccepted} />}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).
             It is in the target language, the other language is the gloss. */}
