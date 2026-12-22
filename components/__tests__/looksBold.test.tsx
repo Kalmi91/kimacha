@@ -1,5 +1,5 @@
 // A highlighted word ending, a marked table cell or a bold word still stands out in One line and Sweet,
-// whose fonts have one weight.
+// whose fonts have one weight, and in Kitchen radio, whose bold is a file of its own.
 let mockSkin = 'vonal';
 jest.mock('@/lib/useSkin', () => ({ useSkin: () => ({ id: mockSkin, skin: jest.requireActual('@/constants/Skins').SKINS[mockSkin] }) }));
 
@@ -30,6 +30,16 @@ it('Sweet: a bold part without a colour of its own takes the accent; its own col
   expect(draw('edes', { fontWeight: '700' })('inner').color).toBe(SKINS.edes.colors.light!.a);
   expect(draw('edes', { fontWeight: '700', color: '#123456' })('inner').color).toBe('#123456');
   expect(draw('edes', {})('inner').color).toBeUndefined();
+});
+
+it('Kitchen radio: a bold part, from 600 up, gets the bold face; the plain text keeps the regular one', () => {
+  for (const fontWeight of ['600', '700', 'bold'] as const) {
+    const style = draw('radio', { fontWeight });
+    expect(style('outer').fontFamily).toBe('Bitter');
+    expect(style('inner').fontFamily).toBe('Bitter-Bold');
+    expect(style('inner').fontWeight).toBeUndefined();
+  }
+  expect(draw('radio', { fontWeight: '400' })('inner').fontFamily).toBeUndefined();
 });
 
 it('an old look is untouched', () => {

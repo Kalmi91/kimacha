@@ -54,12 +54,13 @@ describe('the Kitchen radio look', () => {
     expect(SKINS.radio.shape).toMatchObject({ borderWidth: 2, radius: 12, buttonRadius: 12 });
   });
 
-  it('only the big word has its own font (one place to swap for Bitter)', () => {
-    expect(SKINS.radio.fonts).toEqual({ title: null, word: 'AlfaSlabOne', body: null });
+  it('is drawn in Bitter on the whole screen: bold title and word, regular body', () => {
+    expect(SKINS.radio.fonts).toEqual({ title: 'Bitter-Bold', word: 'Bitter-Bold', body: 'Bitter' });
+    expect(SKINS.radio.boldAs).toBe('bitter');
   });
 
-  it('the word font holds every accented letter', () => {
-    const has = codePoints('AlfaSlabOne-Regular.ttf');
+  it.each(['Bitter-Regular.ttf', 'Bitter-Bold.ttf'])('%s holds every accented letter', (file) => {
+    const has = codePoints(file);
     expect([...'áéíóöőúüűñäÁÉÍÓÖŐÚÜŰÑÄß¿¡'].filter((ch) => !has.has(ch.codePointAt(0)!))).toEqual([]);
   });
 

@@ -92,7 +92,7 @@ export type Skin = {
   look?: 'night' | 'line' | 'sweet' | 'radio';
   // A one-weight font: how a bold part stands out (a bold file of its own, or the accent colour). It goes with the font
   // into a mix.
-  boldAs?: 'jost' | 'accent';
+  boldAs?: 'jost' | 'accent' | 'bitter';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -304,7 +304,7 @@ export const SKINS: Record<SkinId, Skin> = {
     boldAs: 'accent',
   },
   // Kitchen radio (look A): sage ground, white cards with a green frame, a green tab bar, yellow for the active tab,
-  // red for "New word". Only the big word has its own font (the mockup's Bitter is not in the app).
+  // red for "New word". Bitter on the whole screen.
   radio: {
     id: 'radio',
     group: 'looks',
@@ -316,12 +316,13 @@ export const SKINS: Record<SkinId, Skin> = {
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 12, buttonRadius: 12, shadowOffset: 0, borderColor: 'border', barHeight: 12, barRadius: 6 },
-    fonts: { title: null, word: 'AlfaSlabOne', body: null },
+    fonts: { title: 'Bitter-Bold', word: 'Bitter-Bold', body: 'Bitter' },
     fontScale: 1,
     letterSpacing: 0,
     soft: { radius: 12 },
     tabIcons: 'alt',
     look: 'radio',
+    boldAs: 'bitter',
   },
   botanikus: {
     id: 'botanikus',

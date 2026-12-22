@@ -77,7 +77,7 @@ describe('Learn tab in Kitchen radio', () => {
     for (const [id, value, label] of columns) {
       expect(view.getByTestId(`learn-count-${id}-value`)).toHaveTextContent(value);
       expect(view.getByTestId(`learn-count-${id}-label`)).toHaveTextContent(label);
-      expect(flat(view.getByTestId(`learn-count-${id}-value`)).fontWeight).toBe('700');
+      expect(flat(view.getByTestId(`learn-count-${id}-value`)).fontFamily).toBe('Bitter-Bold');
     }
     expect(view.getByText('2 words')).toBeTruthy();
     expect(view.getByTestId('learn-progress-fill')).toBeTruthy();

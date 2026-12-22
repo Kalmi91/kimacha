@@ -44,6 +44,11 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = 'Jost-Bold';
     changed = true;
   }
+  // Kitchen radio: the mockup's 600 (the translation) is closer to Bitter-Bold than to the regular face.
+  if (skin.boldAs === 'bitter' && family === 'Bitter' && (bold || flat?.fontWeight === '600')) {
+    next.fontFamily = 'Bitter-Bold';
+    changed = true;
+  }
   if (bold && nested && skin.boldAs === 'accent' && !flat?.color) {
     next.color = skin.colors[mode === 'dark' ? 'dark' : 'light']!.a;
     changed = true;
