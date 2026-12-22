@@ -32,8 +32,7 @@ import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
 import { useNeuralState } from '@/lib/neuralModels';
-import { useSpeakerChoices } from '@/lib/voicePreference';
-import { useWideDialog } from '@/lib/useWideLayout';
+import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = appBuildTag();
 
