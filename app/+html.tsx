@@ -18,6 +18,7 @@ export default function Root({ children }: { children: ReactNode }) {
           content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content"
         />
         <ScrollViewStyleReset />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {headNodes}
       </head>
       <body {...bodyAttributes}>
