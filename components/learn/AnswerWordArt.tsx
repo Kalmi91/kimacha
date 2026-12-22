@@ -15,14 +15,16 @@ export function useAnswerArt(item: PcicItem): boolean {
   return !!skin.look && !item.image && artScale(height, fontScale) !== 0 && !!wordArtFor(item.id);
 }
 
-export default function AnswerWordArt({ item }: { item: PcicItem }) {
+// `small`: a wrong answer has more lines above the picture, so it takes less room there.
+export default function AnswerWordArt({ item, small }: { item: PcicItem; small?: boolean }) {
   const { look } = useSkin().skin;
   const g = useGrammarColors();
   if (!useAnswerArt(item) || !look) return null;
   // One line's own drawing has no box: it takes the whole width of the answer
   const wide = look === 'line' && !!ownWordArtFor(item.id, 'line');
+  const share = (wide ? 1 : 0.6) * (small ? 0.65 : 1);
   return (
-    <View style={[{ alignSelf: 'center', alignItems: 'center', marginTop: 10 }, wide ? { width: '100%' } : { width: '60%', maxWidth: NIGHT_MAX_WIDTH * 0.6 }]}>
+    <View testID="answer-word-art" style={[{ alignSelf: 'center', alignItems: 'center', marginTop: 10, width: `${share * 100}%` }, !wide && { maxWidth: NIGHT_MAX_WIDTH * share }]}>
       {look === 'night' ? <NightWordArt itemId={item.id} g={g} /> : <PlainWordArt itemId={item.id} look={look} width="100%" />}
     </View>
   );

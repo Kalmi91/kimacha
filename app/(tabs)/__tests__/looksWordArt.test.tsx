@@ -128,6 +128,17 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
     expect(picture(await reveal(skin, typed))).toBe(lookWordArtFor(CAT.id, look));
   });
 
+  it('on a wrong answer the picture is smaller: the sad figure stands above it', async () => {
+    const width = (view: Awaited<ReturnType<typeof open>>) => parseFloat(RN.StyleSheet.flatten(view.getByTestId('answer-word-art').props.style).width);
+    const right = await reveal(skin, 'gato');
+    const full = width(right);
+    expect(right.queryByTestId('sad-figure')).toBeNull();
+    right.unmount();
+    const wrong = await reveal(skin, 'xyz');
+    expect(wrong.getByTestId('sad-figure')).toBeTruthy();
+    expect(width(wrong)).toBeLessThan(full * 0.7);
+  });
+
   it('the revealed answer of a word without a picture or with a photo has none', async () => {
     mockFirst = { ...NO_ART, order: 0 };
     const view = await reveal(skin);
