@@ -125,7 +125,7 @@ describe('Onboarding: intro + theme step', () => {
     const fonts = screen.getAllByText('el carro').map((n) => RN.StyleSheet.flatten(n.props.style).fontFamily);
     // ONBOARDING_SKINS order: night, vonal, edes, radio
     // the night row's word font is null = today's system font, so there is no fontFamily
-    expect(fonts).toEqual([undefined, 'Jost', 'Pacifico', 'AlfaSlabOne']);
+    expect(fonts).toEqual([undefined, 'Jost', 'Pacifico', 'Bitter-Bold']);
   });
 
   it('on tap the theme is saved immediately (setSkin), the selected row is marked', async () => {
