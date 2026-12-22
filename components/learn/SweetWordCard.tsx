@@ -3,12 +3,14 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
+import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
@@ -17,7 +19,8 @@ import { useWideLayout } from '@/lib/useWideLayout';
 type ColorScheme = (typeof Colors)['light'];
 
 // Look D (Sweet), the new-word card: a white card with scalloped top and bottom, a lilac "new" badge, the word in the
-// handwritten font with a round pink speaker, the teacup under the card. Short screen / large font: the cup goes first.
+// handwritten font with a round pink speaker, the teacup (or the word's own picture) under the card. Short screen /
+// large font: the picture goes first.
 
 // Half circles of the paper colour along an edge (there is no SVG in the app).
 const SCALLOPS = 14;
@@ -31,9 +34,9 @@ function Scallops({ color, top }: { color: string; top?: boolean }) {
   );
 }
 
-type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+type Props = { sides: IntroSides; itemId?: string; target: Lang; colors: ColorScheme; g: GrammarColors };
 
-export default function SweetWordCard({ sides, target, colors, g }: Props) {
+export default function SweetWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
   const { width, height, fontScale } = useWindowDimensions();
   // the card (page padding 40, own padding 40) minus the speaker, the gap and the word's own padding
@@ -42,6 +45,7 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
   const wide = useWideLayout();
   // beside the card (wide window) the cup is bigger and does not take the card's height
   const scale = wide ? 1.5 : artScale(height, fontScale);
+  const art = itemId && wordArtFor(itemId) ? itemId : undefined;
   return (
     <View testID="sweet-word" style={[styles.wrap, wide && styles.wideWrap]}>
       <View style={[styles.cardBlock, wide && styles.side]}>
@@ -67,7 +71,12 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
         </View>
         <Scallops color={g.paper} />
       </View>
-      {!sides.image && scale > 0 && (
+      {!sides.image && scale > 0 && art && (
+        <View style={wide ? [styles.side, styles.cup] : styles.picture}>
+          <PlainWordArt itemId={art} width={wide ? '100%' : (Math.min(width, NIGHT_MAX_WIDTH) - 40) * scale} />
+        </View>
+      )}
+      {!sides.image && scale > 0 && !art && (
         <View testID="look-art" style={wide && [styles.side, styles.cup]}>
           <Image source={LOOK_ART.sweet.source} style={{ width: 210 * scale, height: (210 * scale) / LOOK_ART.sweet.ratio }} accessible={false} />
         </View>
@@ -82,6 +91,7 @@ const styles = StyleSheet.create({
   wideWrap: { flexGrow: 0, paddingTop: 16, maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row-reverse', justifyContent: 'center', gap: 20 },
   side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
   cup: { alignItems: 'center' },
+  picture: { width: '100%' },
   cardBlock: { width: '100%' },
   scallops: { flexDirection: 'row', width: '100%' },
   bump: { flex: 1, height: 12 },

@@ -3,12 +3,14 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
+import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
@@ -18,11 +20,15 @@ type ColorScheme = (typeof Colors)['light'];
 
 // Look A (Kitchen radio), the new-word card: a shelf with a radio, a flower pot and a cup standing on a white card with
 // a green frame, "New word" in red, the word large and green with a round speaker. Short screen / large font: the shelf
-// shrinks and goes first. Wide window: the shelf stands beside the card, both on the same floor.
+// shrinks and goes first. Wide window: the shelf stands beside the card, both on the same floor. A word with its own
+// picture shows that in the shelf's place.
 
-type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+// The picture is taller than the shelf: narrower, so that the card under it stays whole on a phone.
+const PICTURE_SHARE = 0.76;
 
-export default function RadioWordCard({ sides, target, colors, g }: Props) {
+type Props = { sides: IntroSides; itemId?: string; target: Lang; colors: ColorScheme; g: GrammarColors };
+
+export default function RadioWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
   const { width, height, fontScale } = useWindowDimensions();
   const column = Math.min(width, NIGHT_MAX_WIDTH) - 40;
@@ -32,6 +38,7 @@ export default function RadioWordCard({ sides, target, colors, g }: Props) {
   const wide = useWideLayout();
   const scale = wide ? 1 : artScale(height, fontScale);
   const art = LOOK_ART.radio;
+  const picture = itemId && wordArtFor(itemId) ? itemId : undefined;
   return (
     <View testID="radio-word" style={[styles.wrap, wide && styles.wideWrap]}>
       {/* row-reverse on a wide window: the card stays first in the reading and Tab order, the shelf stands left of it */}
@@ -54,7 +61,12 @@ export default function RadioWordCard({ sides, target, colors, g }: Props) {
           </View>
         )}
       </View>
-      {!sides.image && scale > 0 && (
+      {!sides.image && scale > 0 && picture && (
+        <View style={[styles.picture, wide && styles.side]}>
+          <PlainWordArt itemId={picture} width={wide ? '100%' : column * scale * PICTURE_SHARE} />
+        </View>
+      )}
+      {!sides.image && scale > 0 && !picture && (
         <View testID="look-art" style={[styles.art, wide && styles.side]}>
           {/* height: 'auto' as in CardNote: on web the file's own pixel height would override the aspect ratio. */}
           <Image source={art.source} style={wide ? [styles.shelfWide, { aspectRatio: art.ratio }] : { width: column * scale, height: (column * scale) / art.ratio }} accessible={false} />
@@ -70,6 +82,8 @@ const styles = StyleSheet.create({
   wideWrap: { flexGrow: 0, paddingTop: 16, maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row-reverse', alignItems: 'flex-end', gap: 20 },
   side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
   art: { alignItems: 'center' },
+  // column-reverse: the gap between the picture and the card below it
+  picture: { marginBottom: 12 },
   shelfWide: { width: '100%', height: 'auto' },
   card: { borderWidth: 2, borderRadius: 12, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 18, gap: 4 },
   badge: { fontSize: 16, fontWeight: '700' },
