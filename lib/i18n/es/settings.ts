@@ -140,6 +140,8 @@ const es: typeof en = {
       kawaii: 'Kawaii',
       gamer: 'Gamer',
       night: 'Noche',
+      vonal: 'Una línea',
+      edes: 'Dulce',
       botanikus: 'Botánico',
       zen: 'Zen',
       diszlexia: 'Fuente para dislexia',
@@ -158,6 +160,7 @@ const es: typeof en = {
       mix: 'Mi mezcla',
     },
     groups: {
+      looks: 'Aspectos nuevos',
       ajanlott: 'Recomendados',
       muveszet: 'Corrientes artísticas',
       kultura: 'Cultura',

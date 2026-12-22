@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { BrutalButton, type BrutalFill } from '@/components/grammar/Brutal';
 import ExamButton from '@/components/exam/ExamButton';
 import { useSkinDecor } from '@/components/skins';
@@ -55,10 +56,12 @@ export type DockActionButtonProps = {
 export function DockActionButton({ label, onPress, tone, color, testID, disabled, brutalFill }: DockActionButtonProps) {
   const g = useGrammarColors();
   const checkFill = useSkinDecor().checkFill;
+  // Sweet: the main button is raspberry, not the plum of the ink.
+  const sweet = useSkin().skin.look === 'sweet';
   const text = label ?? defaultActionLabel(tone);
   return g.brutal ? (
     // Check = ink fill, Next = the fill.
-    <BrutalButton testID={testID ?? 'learn-docked-action'} label={text} fill={brutalFill ?? (tone === 'next' ? 'a' : checkFill ?? 'ink')} icon={tone === 'next' ? '→' : '✓'} disabled={disabled} onPress={onPress} />
+    <BrutalButton testID={testID ?? 'learn-docked-action'} label={text} fill={brutalFill ?? (tone === 'next' || sweet ? 'a' : checkFill ?? 'ink')} icon={tone === 'next' ? '→' : '✓'} disabled={disabled} onPress={onPress} />
   ) : (
     <Pressable
       testID={testID}
@@ -90,14 +93,17 @@ type Props = {
   secondary?: { label: string; testID?: string; onPress: () => void };
   /** Brutal skins: overrides the tone's fill, e.g. the words card's Next follows the grade colour. */
   brutalFill?: BrutalFill;
-  /** Night skin's new-word card (look E): the two buttons side by side, outlined accent + filled accent. */
+  /** The new-word card of the three looks: the two buttons side by side, the quiet one as the look draws it. */
   pair?: boolean;
 };
 
-// Look E's button pair: equal width side by side; long labels or a large system font put them under each other, never cut.
+// The button pair of the three looks: side by side; long labels or a large system font put them under each other, never cut.
+// Night: equal width, outlined + filled accent. Sweet: equal pills, white + raspberry. One line: plain text + a black pill.
 function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 'label' | 'onPress' | 'secondary'>> & Pick<Props, 'testID'>) {
   const g = useGrammarColors();
   const { width, fontScale } = useWindowDimensions();
+  const { look } = useSkin().skin;
+  const line = look === 'line';
   // Room for the text in a half-width button (17 px bold is about 9 px a letter).
   const half = (Math.min(width, PAIR_MAX_WIDTH) - 40 - 12) / 2 - 20;
   const stacked = fontScale > 1.15 || Math.max(label.length, secondary.label.length) * 9 * fontScale > half;
@@ -106,13 +112,20 @@ function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 
       testID={id}
       accessibilityRole="button"
       onPress={press}
-      style={[styles.pairBtn, stacked ? null : styles.pairHalf, { borderColor: g.a, backgroundColor: filled ? g.a : 'transparent' }]}
+      style={[
+        styles.pairBtn,
+        stacked || line ? null : styles.pairHalf,
+        { borderColor: g.a, backgroundColor: filled ? g.a : 'transparent' },
+        look !== 'night' && styles.pill,
+        look === 'sweet' && { borderColor: filled ? g.a : g.paper, backgroundColor: filled ? g.a : g.paper },
+        line && (filled ? styles.linePill : styles.linePlain),
+      ]}
     >
-      <Text style={[styles.pairText, { color: filled ? g.onA : g.a }]}>{text}</Text>
+      <Text style={[styles.pairText, { color: filled ? g.onA : line ? g.mu : g.a }]}>{text}</Text>
     </Pressable>
   );
   return (
-    <View testID="learn-dock-pair" style={[styles.pair, { flexDirection: stacked ? 'column' : 'row' }]}>
+    <View testID="learn-dock-pair" style={[styles.pair, { flexDirection: stacked ? 'column' : 'row' }, line && !stacked && styles.lineRow]}>
       {button(secondary.testID, secondary.label, secondary.onPress, false)}
       {button(testID, label, onPress, true)}
     </View>
@@ -173,5 +186,9 @@ const styles = StyleSheet.create({
   pair: { width: '100%', maxWidth: PAIR_MAX_WIDTH, alignSelf: 'center', gap: 12 },
   pairBtn: { minHeight: 56, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center' },
   pairHalf: { flex: 1 },
+  pill: { borderRadius: 999 },
+  lineRow: { justifyContent: 'space-between', alignItems: 'center' },
+  linePill: { paddingHorizontal: 30 },
+  linePlain: { borderWidth: 0, paddingHorizontal: 8 },
   pairText: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
 });

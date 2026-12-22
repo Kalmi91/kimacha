@@ -6,6 +6,7 @@ import { getDb } from '@/lib/database';
 import { t } from '@/lib/i18n';
 import { nextTintIndex, tintColor } from '@/lib/statusBarTints';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 
 // "I'd like a bluish strip at the top of the app so that the clock and the battery
 // level are visible ... when I tap it, it should switch between the blues, there should be 5
@@ -20,6 +21,7 @@ const BAND_HEIGHT =
 export default function StatusBarStrip() {
   const [tint, setTint] = useState(0);
   const g = useGrammarColors();
+  const { look } = useSkin().skin;
 
   useEffect(() => {
     getDb().getStatusBarTint().then(setTint).catch(() => {
@@ -43,8 +45,8 @@ export default function StatusBarStrip() {
 
   return (
     <>
-      {/* Light icons: every tint in the list is a dark-enough blue. */}
-      <StatusBar style="light" />
+      {/* Light icons: every tint in the list is a dark-enough blue. The two light looks have a light strip. */}
+      <StatusBar style={look === 'line' || look === 'sweet' ? 'dark' : 'light'} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t().a11y.statusBarTint}

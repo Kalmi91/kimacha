@@ -495,7 +495,7 @@ export function ContinuousBar({
         style={[
           { width: `${Math.max(0, Math.min(100, pct))}%`, height: '100%', backgroundColor: g.extra.progressFill ?? g.ink },
           g.extra.progressFill2 && g.extra.progressFill ? gradientStyle(g.extra.progressFill, g.extra.progressFill2) : null,
-          g.extra.progressFill2 ? radiusStyle(shape.barRadius ?? 0) : null,
+          g.extra.progressFill2 || (shape.barRadius && track) ? radiusStyle(shape.barRadius ?? 0) : null,
           g.extra.progressFill2 && g.extra.progressFill ? { overflow: 'hidden' } : null,
         ]}
       >

@@ -10,9 +10,9 @@ export type SkinId =
   | 'brutal' | 'deco' | 'loteria' | 'senior' | 'konnyu' | 'retro95' | 'y2k' | 'kawaii'
   | 'gamer' | 'botanikus' | 'zen' | 'diszlexia' | 'szocreal' | 'plakat' | 'csillampony'
   | 'bauhaus' | 'popart' | 'szecesszio' | 'kalocsai' | 'memphis' | 'kodex' | 'graffiti'
-  | 'ukiyoe' | 'night' | 'classic';
+  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'classic';
 
-export type SkinGroupId = 'ajanlott' | 'muveszet' | 'kultura' | 'hangulat' | 'olvasas';
+export type SkinGroupId = 'looks' | 'ajanlott' | 'muveszet' | 'kultura' | 'hangulat' | 'olvasas';
 
 // Color role: the color of the shape (frame, shadow) is given by a role, so "My mix" (colors from one
 // theme, shape from another) also gets a good color.
@@ -87,6 +87,9 @@ export type Skin = {
   soft?: { radius: number };
   // Night: the alternative tab icon set + capsule (app/(tabs)/_layout.tsx).
   tabIcons?: 'alt';
+  // The three looks (E Rooftop night, H One line, D Sweet): their own header, new-word card and tab bar.
+  // Everything new hangs on this field; a theme without it looks as before.
+  look?: 'night' | 'line' | 'sweet';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -235,7 +238,7 @@ export const SKINS: Record<SkinId, Skin> = {
   // Night: navy and soft pink (FB721, the PC look), cyan second accent; extra = the progress bar and the semantic colors.
   night: {
     id: 'night',
-    group: 'hangulat',
+    group: 'looks',
     modes: ['dark'],
     colors: {
       dark: {
@@ -254,6 +257,46 @@ export const SKINS: Record<SkinId, Skin> = {
     letterSpacing: 0,
     soft: { radius: 12 },
     tabIcons: 'alt',
+    look: 'night',
+  },
+  // One line (look H): white, near-black buttons, one red line (the picture, the active tab, the progress).
+  // The mockup red #E0402A is 4.25 under white text, so it is darkened to #D73D28.
+  vonal: {
+    id: 'vonal',
+    group: 'looks',
+    modes: ['light'],
+    colors: {
+      light: {
+        bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', b: '#D73D28', onB: '#FFFFFF', border: '#E6E7EA',
+        extra: { progressTrack: '#E6E7EA', progressFill: '#D73D28', statusBar: '#FFFFFF', tabBar: '#FFFFFF', feedbackPaper: '#F4F5F7', plainBlank: '1' },
+      },
+    },
+    shape: { borderWidth: 1, borderStyle: 'solid', radius: 16, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 4, barRadius: 0 },
+    fonts: { title: 'Jost', word: 'Jost', body: 'Jost' },
+    fontScale: 1,
+    letterSpacing: 0,
+    soft: { radius: 16 },
+    tabIcons: 'alt',
+    look: 'line',
+  },
+  // Sweet (look D): pink ground, white cards, raspberry buttons; the frames are the colour of the paper.
+  edes: {
+    id: 'edes',
+    group: 'looks',
+    modes: ['light'],
+    colors: {
+      light: {
+        bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', onB: '#5A1238', c: '#E3D0FF', border: '#FFFFFF',
+        extra: { progressTrack: '#FFFFFF', progressFill: '#FF8DB8', statusBar: '#FFD3E4', tabBar: '#FFFFFF', feedbackPaper: '#FFF0F6', plainBlank: '1' },
+      },
+    },
+    shape: { borderWidth: 1, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 7 },
+    fonts: { title: 'Fredoka-Medium', word: 'Pacifico', body: 'Fredoka-Medium' },
+    fontScale: 1,
+    letterSpacing: 0,
+    soft: { radius: 16 },
+    tabIcons: 'alt',
+    look: 'sweet',
   },
   botanikus: {
     id: 'botanikus',
@@ -469,16 +512,22 @@ export const SKIN_IDS = Object.keys(SKINS) as SkinId[];
 
 // Order in Settings (groups).
 export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
+  { id: 'looks', skins: ['night', 'vonal', 'edes'] },
   { id: 'ajanlott', skins: ['brutal', 'deco', 'szocreal', 'csillampony', 'ukiyoe'] },
   { id: 'muveszet', skins: ['plakat', 'bauhaus', 'popart', 'szecesszio', 'memphis', 'kodex', 'graffiti'] },
   { id: 'kultura', skins: ['loteria', 'kalocsai'] },
-  { id: 'hangulat', skins: ['retro95', 'y2k', 'kawaii', 'gamer', 'night', 'botanikus', 'zen', 'classic'] },
+  { id: 'hangulat', skins: ['retro95', 'y2k', 'kawaii', 'gamer', 'botanikus', 'zen', 'classic'] },
   { id: 'olvasas', skins: ['senior', 'konnyu', 'diszlexia'] },
 ];
 
-export const ONBOARDING_SKINS: SkinId[] = ['brutal', 'gamer', 'popart', 'retro95', 'csillampony', 'night'];
+// The first-start picker: the three looks (the older themes are in Settings).
+export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes'];
 
+// The fallback of a user who never chose a theme (and existed before the looks).
 export const DEFAULT_SKIN: SkinId = 'brutal';
+
+// What a brand-new user sees from the first start screen on.
+export const START_SKIN: SkinId = 'night';
 
 // The selection: a theme or "My mix".
 export type SkinSelection = SkinId | 'mix';

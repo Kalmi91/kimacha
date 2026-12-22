@@ -135,6 +135,8 @@ const de: typeof en = {
       kawaii: 'Kawaii',
       gamer: 'Gamer',
       night: 'Nacht',
+      vonal: 'Eine Linie',
+      edes: 'Süß',
       botanikus: 'Botanisch',
       zen: 'Zen',
       diszlexia: 'Legasthenie-Schrift',
@@ -153,6 +155,7 @@ const de: typeof en = {
       mix: 'Mein Mix',
     },
     groups: {
+      looks: 'Neue Looks',
       ajanlott: 'Empfohlen',
       muveszet: 'Kunstrichtungen',
       kultura: 'Kultur',

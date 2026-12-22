@@ -35,7 +35,7 @@ const hu: typeof en = {
   onboardingTheme: {
     title: 'Válassz egy stílust',
     know: 'Tudom',
-    later: 'Később 25 közül választhatsz a Beállításokban.',
+    later: (n: number) => `A Beállításokban még ${n} kinézet vár.`,
     next: 'Tovább',
   },
   tabs: {

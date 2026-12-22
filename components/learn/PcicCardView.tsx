@@ -29,6 +29,8 @@ import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
 import MistakesEntry from '@/components/learn/MistakesEntry';
+import LookHeader, { LineFooter } from '@/components/learn/LookHeader';
+import { useSkin } from '@/lib/useSkin';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
 import FatigueOffer from '@/components/learn/FatigueOffer';
 import RetypePractice, { useRetypeRowScroll, type RetypeHandle } from '@/components/learn/RetypePractice';
@@ -112,6 +114,9 @@ export default function PcicCardView({
   const colors = Colors[theme];
   const g = useGrammarColors();
   const s = t();
+  // The three looks have their own header (LookHeader); One line also has a footer under the docked buttons.
+  const { look } = useSkin().skin;
+  const [footerH, setFooterH] = useState(36);
   // On a phone browser the keyboard leaves room for little more than the card: the counts, the mistakes entry and the progress
   // bar step aside while typing, so the prompt and the field fit together.
   const webKeyboardOpen = useWebKeyboardOpen();
@@ -154,7 +159,43 @@ export default function PcicCardView({
   // screen: the sentence card, the done screen, or the word card on top.
   const feedbackCard = recallCard ? `learn:a1:recall:${recallCard.itemId}` : matchWindow ? 'learn:a1:match' : introActive && current ? `learn:a1:intro:${current.itemId}` : current && currentItem ? `pcic:${current.itemId}` : 'pcic';
 
-  const headerRow = (
+  // The progress bar is built from the persisted `doneToday`
+  // daily count (not from `sessionAnswered`, which resets on every mount), so that
+  // it shows the real daily progress after a tab switch or an app restart,
+  // and does not jump back to empty.
+  // The bar shows what remains of TODAY's batch (empty at the first
+  // card, full at the last, it does not restart mid-batch; lib/pcicSession.ts
+  // dayProgressPercent). The earlier measurement by sets of 10 restarted at every 10th card.
+  // After +N it shows the progress of the new batch (finishedInBatch), not the day's total.
+  const barPct = dayProgressPercent(
+    finishedInBatch(countFinishedToday([...allCards.values()], progressQueue, today), batchBase.day === today && batchBase.level === level ? batchBase.n : 0),
+    queue.length
+  );
+  const showCounts = !webKeyboardOpen && !compactTyping;
+  const counts = { total: newOrder.length, due: dueRemaining, fresh: newRemaining, done: doneToday, xp: xpToday };
+  const onCard = !loading && !!current && !!currentItem && !askMoreNew && !fatigueOffer && !recallCard && !matchWindow;
+  const lineFooter = look === 'line' && showCounts && !kbHeight;
+  // One line: everything docked at the bottom stands above the footer.
+  const lift = dockLift + (lineFooter ? footerH : 0);
+  const footer = lineFooter ? <LineFooter counts={counts} pct={onCard ? barPct : undefined} onHeight={setFooterH} /> : null;
+
+  const headerRow = look ? (
+    <SkinHeader>
+      <LookHeader
+        level={level}
+        onLevel={() => setLevelSheetOpen(true)}
+        showTired={!!showTired}
+        tired={!!tired}
+        onTired={() => handleTired?.()}
+        onUndo={lastGraded ? handleUndo : undefined}
+        feedback={<ScreenFeedback placement="inline" lookShape level={level} languagePair={languagePair} currentCard={feedbackCard} />}
+        counts={counts}
+        showCounts={showCounts}
+        pct={onCard ? barPct : undefined}
+      />
+      {showCounts && <MistakesEntry colors={colors} />}
+    </SkinHeader>
+  ) : (
     <SkinHeader>
     {/* Row 1: the level chip on the left, undo + 💬 on the right (💬 is the level chip's size).
         Row 2: the five count chips in one line. One wrapper, so the done screen's container gap does not
@@ -236,11 +277,11 @@ export default function PcicCardView({
 
   // The A1 next-day recall card (components/learn/RecallCard.tsx) comes first, before the matching window and the queue.
   if (recallCard && handleRecall) {
-    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<RecallCard key={recallCard.itemId} sides={recallCard.sides} target={target} colors={colors} onAnswer={handleRecall} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} /></View>;
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<RecallCard key={recallCard.itemId} sides={recallCard.sides} target={target} colors={colors} onAnswer={handleRecall} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />{footer}</View>;
   }
   // The A1 matching window (components/learn/LearnMatchWindow.tsx) comes before the next card; the header (with the 💬 button) stays.
   if (matchWindow && handleMatchDone) {
-    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} /></View>;
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} />{footer}</View>;
   }
 
   // FB542: today's new words are done but reviews are left: the question replaces the card until it is answered.
@@ -252,6 +293,7 @@ export default function PcicCardView({
         {headerRow}
         {levelSheet}
         <MoreNewAsk colors={colors} onPick={handleAskMoreNew} onDecline={handleDeclineMoreNew} />
+        {footer}
       </View>
     );
   }
@@ -263,6 +305,7 @@ export default function PcicCardView({
         {headerRow}
         {levelSheet}
         <FatigueOffer colors={colors} offer={fatigueOffer} onAccept={handleFatigueOfferAccept} onDecline={handleFatigueOfferDecline} />
+        {footer}
       </View>
     );
   }
@@ -339,22 +382,10 @@ export default function PcicCardView({
             </View>
           </View>
         )}
+        {footer}
       </View>
     );
   }
-
-  // The progress bar under the header is built from the persisted `doneToday`
-  // daily count (not from `sessionAnswered`, which resets on every mount), so that
-  // it shows the real daily progress after a tab switch or an app restart,
-  // and does not jump back to empty.
-  // The bar shows what remains of TODAY's batch (empty at the first
-  // card, full at the last, it does not restart mid-batch; lib/pcicSession.ts
-  // dayProgressPercent). The earlier measurement by sets of 10 restarted at every 10th card.
-  // After +N it shows the progress of the new batch (finishedInBatch), not the day's total.
-  const barPct = dayProgressPercent(
-    finishedInBatch(countFinishedToday([...allCards.values()], progressQueue, today), batchBase.day === today && batchBase.level === level ? batchBase.n : 0),
-    queue.length
-  );
 
   // The A1 beginner card (components/learn/BeginnerCard.tsx) takes the place of the typing card of a brand-new A1 word; the header,
   // the progress bar and the level sheet stay.
@@ -365,8 +396,9 @@ export default function PcicCardView({
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
-        <ProgressBar testID="learn-progress" continuous pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />
-        <BeginnerCard key={introKey} sides={intro} itemId={currentItem.id} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
+        {!look && <ProgressBar testID="learn-progress" continuous pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />}
+        <BeginnerCard key={introKey} sides={intro} itemId={currentItem.id} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />
+        {footer}
       </View>
     );
   }
@@ -389,7 +421,7 @@ export default function PcicCardView({
   // The docked Check bar switches to "Next" after reveal,
   // in the same place/size, with the suggested grade in the label.
   const nextGrade = grade ? suggestedGrade(grade) : null;
-  const dockInsets = dockScrollInsets(dockH, dockLift, kbHeight > 0);
+  const dockInsets = dockScrollInsets(dockH, lift, kbHeight > 0);
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
 
   return (
@@ -401,7 +433,7 @@ export default function PcicCardView({
       {headerRow}
       {levelSheet}
 
-      {!webKeyboardOpen && !compactTyping && (
+      {!look && !webKeyboardOpen && !compactTyping && (
       <ProgressBar
         testID="learn-progress"
         continuous
@@ -521,10 +553,12 @@ export default function PcicCardView({
         onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
         tone={grade && !retypeChecking ? 'next' : 'check'}
         color={grade && !retypeChecking ? colors.successFill : undefined}
-        brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' ? 'b' : 'a') : undefined}
-        bottom={dockLift} colors={colors}
+        // One line's second colour is the red line: a red "Next" would read as a mistake.
+        brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' && look !== 'line' ? 'b' : 'a') : undefined}
+        bottom={lift} colors={colors}
         onHeight={setDockH}
       />}
+      {footer}
     </KeyboardAvoidingView>
   );
 }

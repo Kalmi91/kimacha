@@ -1,0 +1,13 @@
+// The little picture of each of the three looks: the night scene (E), the one-line cat (H), the teacup (D).
+// Only the picture of the look on screen is mounted (the picker mounts all three while its step is open).
+import type { ImageSourcePropType } from 'react-native';
+
+import type { Skin } from '@/constants/Skins';
+import { DEFAULT_SCENE } from '@/data/wordArt';
+
+// ratio = width / height of the drawing.
+export const LOOK_ART: Record<NonNullable<Skin['look']>, { source: ImageSourcePropType; ratio: number }> = {
+  night: { source: DEFAULT_SCENE, ratio: 348 / 180 },
+  line: { source: require('../assets/looks/line-cat.webp'), ratio: 390 / 270 },
+  sweet: { source: require('../assets/looks/teacup.webp'), ratio: 210 / 166 },
+};

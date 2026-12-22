@@ -35,7 +35,7 @@ const es: typeof en = {
   onboardingTheme: {
     title: 'Elige un estilo',
     know: 'Lo sé',
-    later: 'Después puedes elegir entre 25 en Ajustes.',
+    later: (n: number) => `En Ajustes hay ${n} aspectos más.`,
     next: 'Continuar',
   },
   tabs: {

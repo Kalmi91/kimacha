@@ -93,6 +93,8 @@ export default {
   'kawaii-light': skinColors('kawaii', 'light'),
   'gamer-dark': skinColors('gamer', 'dark'),
   'night-dark': skinColors('night', 'dark'),
+  'vonal-light': skinColors('vonal', 'light'),
+  'edes-light': skinColors('edes', 'light'),
   'botanikus-light': skinColors('botanikus', 'light'),
   'botanikus-dark': skinColors('botanikus', 'dark'),
   'zen-light': skinColors('zen', 'light'),

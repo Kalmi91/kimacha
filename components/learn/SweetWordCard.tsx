@@ -1,0 +1,90 @@
+import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text } from '@/components/KText';
+
+import Colors from '@/constants/Colors';
+import { LOOK_ART } from '@/constants/lookArt';
+import type { GrammarColors } from '@/lib/grammarColors';
+import { t } from '@/lib/i18n';
+import type { Lang } from '@/lib/languagePair';
+import type { IntroSides } from '@/lib/learn/introCard';
+import SpeakButton from '@/components/SpeakButton';
+import CardNote from '@/components/learn/CardNote';
+import WebSoundHint from '@/components/learn/WebSoundHint';
+import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
+import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+
+type ColorScheme = (typeof Colors)['light'];
+
+// Look D (Sweet), the new-word card: a white card with scalloped top and bottom, a lilac "new" badge, the word in the
+// handwritten font with a round pink speaker, the teacup under the card. Short screen / large font: the cup goes first.
+
+// Half circles of the paper colour along an edge (there is no SVG in the app).
+const SCALLOPS = 14;
+function Scallops({ color, top }: { color: string; top?: boolean }) {
+  return (
+    <View style={styles.scallops}>
+      {Array.from({ length: SCALLOPS }, (_, i) => (
+        <View key={i} style={[styles.bump, top ? styles.bumpTop : styles.bumpBottom, { backgroundColor: color }]} />
+      ))}
+    </View>
+  );
+}
+
+type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+
+export default function SweetWordCard({ sides, target, colors, g }: Props) {
+  const s = t();
+  const { width, height, fontScale } = useWindowDimensions();
+  // the card (page padding 40, own padding 40) minus the speaker and the gap
+  const size = fitLookWord(sides.word, 54, Math.min(width, NIGHT_MAX_WIDTH) - 80 - 62, 0.55, fontScale);
+  const say = wordSpeakers(sides, target);
+  const scale = artScale(height, fontScale);
+  return (
+    <View testID="sweet-word" style={styles.wrap}>
+      <View style={styles.cardBlock}>
+        <Scallops color={g.paper} top />
+        <View testID="learn-card" style={[styles.card, { backgroundColor: g.paper }]}>
+          <Text style={[styles.badge, { backgroundColor: g.c, color: g.ink }]}>{s.pcic.newBadge}</Text>
+          <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>
+          <View style={styles.row}>
+            <Text variant="word" testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.round(size * 1.6) }]}>{sides.word}</Text>
+            <SpeakButton testID="intro-speak-word" onPress={say.word} size={52} round tones={{ bg: g.bg, icon: g.a }} />
+          </View>
+          <WebSoundHint langs={[target]} color={colors.warning} />
+          <CardNote image={sides.image} colors={colors} />
+          {sides.example && (
+            <>
+              <View style={styles.row}>
+                <Text testID="intro-example" style={[styles.example, { color: g.ink }]}>{sides.example.text}</Text>
+                <SpeakButton testID="intro-speak-example" onPress={say.example} size={40} round tones={{ bg: g.bg, icon: g.a }} />
+              </View>
+              <Text testID="intro-example-translation" style={[styles.exampleTr, { color: g.mu }]}>{sides.example.translation}</Text>
+            </>
+          )}
+        </View>
+        <Scallops color={g.paper} />
+      </View>
+      {!sides.image && scale > 0 && (
+        <View testID="look-art">
+          <Image source={LOOK_ART.sweet.source} style={{ width: 210 * scale, height: (210 * scale) / LOOK_ART.sweet.ratio }} accessible={false} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', alignItems: 'center', flexGrow: 1, justifyContent: 'center', gap: 14 },
+  cardBlock: { width: '100%' },
+  scallops: { flexDirection: 'row', width: '100%' },
+  bump: { flex: 1, height: 12 },
+  bumpTop: { borderTopLeftRadius: 999, borderTopRightRadius: 999 },
+  bumpBottom: { borderBottomLeftRadius: 999, borderBottomRightRadius: 999 },
+  card: { width: '100%', paddingVertical: 10, paddingHorizontal: 20, alignItems: 'center', gap: 6 },
+  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15 },
+  meaning: { fontSize: 20, textAlign: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  word: { flexShrink: 1, textAlign: 'center' },
+  example: { fontSize: 20, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  exampleTr: { fontSize: 16, lineHeight: 22, textAlign: 'center' },
+});

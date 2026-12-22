@@ -4,14 +4,13 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { DEFAULT_SCENE, wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
-import { speak, speakerGenderFor } from '@/lib/speech';
-import { speechLang } from '@/lib/languages';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
+import { wordSpeakers } from '@/components/learn/wordCardParts';
 
 type ColorScheme = (typeof Colors)['light'];
 
@@ -72,18 +71,10 @@ type Props = {
 
 export default function NightWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
-  const locale = speechLang(target);
+  const say = wordSpeakers(sides, target);
   const { width, fontScale } = useWindowDimensions();
   const size = fitWordSize(sides.word, width, fontScale);
-  const speakBtn = (testID: string, text: string, gender?: boolean) => (
-    <SpeakButton
-      testID={testID}
-      onPress={() => speak(text, locale, gender ? { gender: speakerGenderFor(sides.word, locale) } : undefined)}
-      size={54}
-      round
-      fill="b"
-    />
-  );
+  const speakBtn = (testID: string, onPress: () => void) => <SpeakButton testID={testID} onPress={onPress} size={54} round fill="b" />;
   return (
     <View testID="night-word" style={styles.wrap}>
       {!sides.image && <NightWordArt itemId={itemId} g={g} />}
@@ -94,7 +85,7 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
         </View>
         <View style={styles.wordRow}>
           <Text testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.round(size * 1.18) }]}>{sides.word}</Text>
-          {speakBtn('intro-speak-word', sides.word)}
+          {speakBtn('intro-speak-word', say.word)}
         </View>
         <WebSoundHint langs={[target]} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
@@ -102,7 +93,7 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
           <View style={styles.exampleBlock}>
             <View style={styles.exampleRow}>
               <Text testID="intro-example" style={[styles.example, { color: g.text }]}>{sides.example.text}</Text>
-              {speakBtn('intro-speak-example', sides.example.text, true)}
+              {speakBtn('intro-speak-example', say.example)}
             </View>
             <Text testID="intro-example-translation" style={[styles.exampleTr, { color: g.mu }]}>{sides.example.translation}</Text>
           </View>

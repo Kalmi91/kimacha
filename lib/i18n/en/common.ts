@@ -37,7 +37,7 @@ export default {
   onboardingTheme: {
     title: 'Pick a look',
     know: 'I know',
-    later: 'Later you can pick from 25 in Settings.',
+    later: (n: number) => `${n} more looks are in Settings.`,
     next: 'Continue',
   },
   tabs: {

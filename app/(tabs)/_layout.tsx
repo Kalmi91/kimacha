@@ -78,15 +78,31 @@ export default function TabLayout() {
   }, []);
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
-  // Night (skin.tabIcons 'alt'): Light-weight alternative icons, the active one in a pink-cyan capsule.
+  // The three looks (skin.tabIcons 'alt'): Light-weight alternative icons. The active one: night in a pink-cyan capsule,
+  // One line in red, Sweet white in a filled circle.
   const alt = skin.tabIcons === 'alt' && !!g.soft;
   const tabIcon = (name: SymbolViewProps['name'], color: ColorValue, focused: boolean) => {
     if (alt) {
       const light = { ios: 'light', android: lightWeight } as const;
       if (!focused) return <SymbolView name={name} tintColor={g.mu} size={28} weight={light} />;
+      if (skin.look === 'line') {
+        return (
+          <View testID="tab-icon-active" collapsable={false}>
+            <SymbolView name={name} tintColor={g.b} size={28} weight={light} />
+          </View>
+        );
+      }
+      // Android after a cold start: the icon was missing from the capsule, a native view reused from the previous look
+      // with overflow hidden. So the icon is never a child of a clipping view (only the gradient beside it is), and the
+      // view is not reused (collapsable, the key on the slot below).
+      const sweet = skin.look === 'sweet';
       return (
-        <View testID="tab-icon-active" style={[styles.capsule, gradientStyle(g.a, g.b)]}>
-          <GradientFill from={g.a} to={g.b} testID="tab-icon-gradient" />
+        <View testID="tab-icon-active" collapsable={false} style={sweet ? [styles.circle, { backgroundColor: g.a }] : [styles.capsule, gradientStyle(g.a, g.b)]}>
+          {sweet ? null : (
+            <View pointerEvents="none" style={styles.capsuleClip}>
+              <GradientFill from={g.a} to={g.b} testID="tab-icon-gradient" />
+            </View>
+          )}
           <SymbolView name={name} tintColor={g.onA} size={28} weight={light} />
         </View>
       );
@@ -113,7 +129,7 @@ export default function TabLayout() {
       const name: SymbolViewProps['name'] = alt && altName && typeof baseName === 'object' ? { ...baseName, android: altName, web: altName } as SymbolViewProps['name'] : baseName;
       return (
         <Pressable {...rest} style={style}>
-          <View style={[styles.iconSlot, alt && styles.iconSlotAlt]}>
+          <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, skin.look === 'sweet' && styles.iconSlotSweet]}>
             {tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}
             {dotTestID ? <View testID={dotTestID} style={[styles.dot, { backgroundColor: colors.danger }]} /> : null}
           </View>
@@ -140,6 +156,8 @@ export default function TabLayout() {
           ...(g.brutal ? { borderTopColor: g.ink, borderTopWidth: 2.5 } : null),
           // Night: its own bar colour, a 1 px border line and rounded top corners.
           ...(alt ? { backgroundColor: g.extra.tabBar ?? colors.background, borderTopColor: g.border, borderTopWidth: 1, borderTopLeftRadius: 20, borderTopRightRadius: 20 } : null),
+          ...(skin.look === 'line' ? { backgroundColor: g.bg, borderTopLeftRadius: 0, borderTopRightRadius: 0 } : null),
+          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70, paddingTop: 8 } : null),
           // tabBarHideOnKeyboard listens for Keyboard events, which the web build never gets.
           ...(webKeyboardOpen ? { display: 'none' } : null),
         },
@@ -270,5 +288,8 @@ const styles = StyleSheet.create({
   iconSlotAlt: { width: 54, maxWidth: '100%', height: 34 },
   // from the middle of the slot, so it sits on the icon's corner in the wide Night slot too
   dot: { position: 'absolute', top: 0, left: '50%', marginLeft: spacing.sm, width: spacing.sm, height: spacing.sm, borderRadius: radius.full },
-  capsule: { width: 54, maxWidth: '100%', height: 34, borderRadius: 17, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  capsule: { width: 54, maxWidth: '100%', height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  capsuleClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 17, overflow: 'hidden' },
+  iconSlotSweet: { width: 48, height: 48 },
+  circle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });

@@ -108,7 +108,7 @@ function RootLayout() {
 
   return (
     <LearnerProvider store={learner}>
-      <ThemeProvider onReady={() => setThemeReady(true)}>
+      <ThemeProvider onReady={() => setThemeReady(true)} newVisitor={!onboardingDone}>
         <RootLayoutNav key={langVersion} />
       </ThemeProvider>
     </LearnerProvider>
@@ -157,7 +157,8 @@ function RootLayoutNav() {
   }, []);
 
   return (
-    <NavThemeProvider value={isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
+    // Sweet: the tab bar's rounded corners must show the pink page, not the navigator's grey.
+    <NavThemeProvider value={skin.look === 'sweet' ? { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: g.bg } } : isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
       <View
         style={{ flex: 1, paddingBottom: gutter }}
         onStartShouldSetResponderCapture={() => {

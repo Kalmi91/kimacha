@@ -1,8 +1,9 @@
-import { Pressable, ScrollView, StyleSheet, Text as RNText, View, useColorScheme, type StyleProp, type TextStyle } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
-import { ONBOARDING_SKINS, SKINS, legibleOn, resolveMode, type SkinId } from '@/constants/Skins';
+import { LOOK_ART } from '@/constants/lookArt';
+import { ONBOARDING_SKINS, SKINS, SKIN_IDS, legibleOn, type SkinId } from '@/constants/Skins';
 import { radiusStyle, roleColor } from '@/components/grammar/Brutal';
 import { ActionButton } from '@/components/grammar/Themed';
 import { useGrammarColors, grammarColorsFor } from '@/lib/grammarColors';
@@ -64,27 +65,16 @@ export function OnboardingIntro({ titleStyle, onStart }: { titleStyle: StyleProp
   );
 }
 
-// One theme row: the theme's own background, font (the word + the button), border and `a`-coloured "I know" button,
-// with the sample word. Not KText: the row shows ITS OWN theme, not the active one.
-function ThemeSampleRow({ id, selected, onPress }: { id: SkinId; selected: boolean; onPress: () => void }) {
-  const { override, grammarPalette } = useTheme();
-  const scheme = useColorScheme();
+// One look as a sample: its own ground, the sample word in its font and colour, its little picture, the "I know" pill and
+// the name. Not KText: the row shows ITS OWN theme, not the active one.
+function LookSampleRow({ id, selected, onPress }: { id: SkinId; selected: boolean; onPress: () => void }) {
   const active = useGrammarColors();
   const o = t().onboardingTheme;
   const skin = SKINS[id];
-  const mode = resolveMode(skin.modes, override, scheme === 'light' ? 'light' : 'dark');
-  const c = grammarColorsFor(themeKeyFor(id, mode, grammarPalette));
-  const { shape, fonts } = skin;
-  const shift = shape.shadowOffset;
-  const radius = radiusStyle(shape.radius);
-  const wordStyle: TextStyle = { color: c.ink, fontSize: 26, letterSpacing: skin.letterSpacing };
-  if (fonts.word) wordStyle.fontFamily = fonts.word;
-  if (skin.uppercaseWord) wordStyle.textTransform = 'uppercase';
-  const knowStyle: TextStyle = { color: c.onA, fontSize: 14 };
-  if (fonts.body) knowStyle.fontFamily = fonts.body;
-  // the theme name in small type under the sample word.
-  const nameStyle: TextStyle = { color: c.mu, fontSize: 11 };
-  if (fonts.body) nameStyle.fontFamily = fonts.body;
+  const c = grammarColorsFor(themeKeyFor(id, skin.modes[0], 'brand'));
+  const art = LOOK_ART[skin.look ?? 'night'];
+  const font = (name: string | null) => (name ? { fontFamily: name } : null);
+  const radius = radiusStyle(skin.shape.radius);
   return (
     <Pressable
       testID={`onboarding-theme-${id}`}
@@ -92,45 +82,29 @@ function ThemeSampleRow({ id, selected, onPress }: { id: SkinId; selected: boole
       accessibilityRole="button"
       accessibilityLabel={t().skins.names[id]}
       accessibilityState={{ selected }}
-      style={[styles.ring, { borderColor: selected ? active.ink : 'transparent' }]}
+      style={[styles.ring, radius, { borderColor: selected ? active.ink : 'transparent' }]}
     >
-      <View style={{ marginRight: shift, marginBottom: shift }}>
-        {shift > 0 ? (
-          <View
-            pointerEvents="none"
-            style={{ position: 'absolute', left: shift, top: shift, right: -shift, bottom: -shift, backgroundColor: roleColor(c, shape.shadowColor), ...radius }}
-          />
-        ) : null}
-        <View
-          style={[
-            styles.sample,
-            {
-              backgroundColor: c.bg,
-              borderWidth: shape.borderWidth,
-              borderColor: roleColor(c, shape.borderColor),
-              borderStyle: shape.borderStyle,
-              ...radius,
-            },
-          ]}
-        >
-          <View style={styles.sampleText}>
-            <RNText style={wordStyle}>{sampleWordFor(getPcicTarget())}</RNText>
-            <RNText testID={`onboarding-theme-name-${id}`} style={nameStyle}>
-              {t().skins.names[id]}
-            </RNText>
+      <View style={[styles.sample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
+        <View style={styles.sampleText}>
+          <RNText style={[styles.word, { color: skin.look === 'line' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
+          <View style={[styles.know, { backgroundColor: c.a, ...radiusStyle(skin.shape.buttonRadius) }]}>
+            <RNText style={[styles.knowText, { color: c.onA }, font(skin.fonts.body)]}>{o.know}</RNText>
           </View>
-          <View style={[styles.know, { backgroundColor: c.a, ...radiusStyle(shape.buttonRadius) }]}>
-            <RNText style={knowStyle}>{o.know}</RNText>
-          </View>
+          <RNText testID={`onboarding-theme-name-${id}`} style={[styles.name, { color: c.ink }, font(skin.fonts.body)]}>
+            {t().skins.names[id]}
+          </RNText>
+        </View>
+        <View testID={`onboarding-theme-art-${id}`}>
+          <Image source={art.source} style={{ width: 130, height: 130 / art.ratio, borderRadius: skin.look === 'night' ? 10 : 0 }} resizeMode="contain" accessible={false} />
         </View>
       </View>
     </Pressable>
   );
 }
 
-// The theme step: the recommended themes (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
+// The theme step: the three looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
 export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleProp<TextStyle>; onNext: () => void }) {
-  const { theme, setSkin } = useTheme();
+  const { theme, setSkin, keepStartSkin } = useTheme();
   const g = useGrammarColors();
   const { id } = useSkin();
   const o = t().onboardingTheme;
@@ -142,10 +116,10 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
     >
       <Text variant="title" style={titleStyle}>{o.title}</Text>
       {ONBOARDING_SKINS.map((skinId) => (
-        <ThemeSampleRow key={skinId} id={skinId} selected={id === skinId} onPress={() => setSkin(skinId)} />
+        <LookSampleRow key={skinId} id={skinId} selected={id === skinId} onPress={() => setSkin(skinId)} />
       ))}
-      <Text style={[styles.later, { color: g.mu }]}>{o.later}</Text>
-      <StartButton testID="onboarding-theme-next" label={o.next} onPress={onNext} />
+      <Text style={[styles.later, { color: g.mu }]}>{o.later(SKIN_IDS.length - ONBOARDING_SKINS.length)}</Text>
+      <StartButton testID="onboarding-theme-next" label={o.next} onPress={() => { keepStartSkin?.(); onNext(); }} />
     </ScrollView>
   );
 }
@@ -162,8 +136,11 @@ const styles = StyleSheet.create({
   bullet: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
   closing: { fontSize: 14, textAlign: 'center', marginTop: 4, marginBottom: 12 },
   ring: { alignSelf: 'stretch', borderWidth: 3, padding: 3 },
-  sample: { minHeight: 64, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
-  sampleText: { flexShrink: 1 },
-  know: { paddingHorizontal: 14, paddingVertical: 8 },
+  sample: { minHeight: 120, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
+  sampleText: { flexShrink: 1, alignItems: 'flex-start', gap: 6 },
+  word: { fontSize: 32 },
+  know: { paddingHorizontal: 14, paddingVertical: 6 },
+  knowText: { fontSize: 14 },
+  name: { fontSize: 13 },
   later: { fontSize: 14, textAlign: 'center', marginTop: 4, marginBottom: 12 },
 });

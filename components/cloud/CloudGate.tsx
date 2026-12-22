@@ -243,7 +243,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
 
   const s = t().cloud;
   return (
-    <ThemeProvider>
+    <ThemeProvider newVisitor={phase === 'howto' || phase === 'welcome'}>
       {phase === 'boot' ? <Notice text={s.loading} spinner /> : null}
       {phase === 'contentError' ? (
         <Notice text={s.contentLoadFailed}>
