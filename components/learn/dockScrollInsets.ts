@@ -19,12 +19,17 @@ export function retypeRowScrollTarget(rowY: number, rowH: number, viewportH: num
   return Math.max(0, Math.round(rowY + rowH + gap - viewportH));
 }
 
-// The three looks after an answer: rather than cutting what stands above the result box in half, the card stops just above
-// the box (`boxY` = its wrapper, the box starts 16 below), as long as that still shows the retype row.
+// The four looks after an answer: rather than cutting what stands above the result box in half, the card stops just above
+// the box (`boxY` = its wrapper, the box starts RESULT_MARGIN below), as long as that still shows the retype row (`rowTarget`
+// leaves ROW_GAP under it, which may be given up). The gap above the box shrinks before anything is cut.
 export const ABOVE_RESULT = 8;
+const RESULT_MARGIN = 16;
+const ROW_GAP = 12;
 export function answeredScrollTarget(rowTarget: number, boxY: number): number {
-  const top = Math.round(boxY + ABOVE_RESULT);
-  return rowTarget > 0 && top >= rowTarget ? top : rowTarget;
+  if (rowTarget <= 0) return rowTarget;
+  const lowest = rowTarget - ROW_GAP;
+  if (Math.round(boxY + ABOVE_RESULT) >= lowest) return Math.round(boxY + ABOVE_RESULT);
+  return Math.round(boxY + RESULT_MARGIN) >= lowest ? lowest : rowTarget;
 }
 
 // On a short screen the header, the keys and the docked bar leave no room for the field itself (a field is ~58 dp plus a

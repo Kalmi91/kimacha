@@ -127,12 +127,13 @@ export default function PcicCardView({
   // above the keys before they open (otherwise the window pans and the header slides under the status bar).
   const scrollRef = useRef<ScrollView>(null), promptRef = useRef<View>(null);
   const [retypeOpenKey, setRetypeOpenKey] = useState(''); const retypeRef = useRef<RetypeHandle>(null); const [retypePending, setRetypePending] = useState(false);
-  const [retypeFocused, setRetypeFocused] = useState(false); const resultRef = useRef<View>(null), rowScroll = useRetypeRowScroll(scrollRef, resultRef);
+  const [retypeFocused, setRetypeFocused] = useState(false); const resultRef = useRef<View>(null);
   const { height: windowH } = useWindowDimensions();
   const fieldBesidePrompt = Platform.OS === 'android' && shortWindow(windowH);
   const compactTyping = Platform.OS === 'android' && !grade && compactTypingNeeded(windowH, kbHeight, dockLift);
   const retypeKey = current ? `${current.itemId}-${cardSeq}` : '';
   const retypeOpen = !!retypeKey && retypeOpenKey === retypeKey, retypeChecking = retypeOpen && retypePending;
+  const rowScroll = useRetypeRowScroll(scrollRef, resultRef, retypeKey);
   const scrollToRetype = (block: View) => {
     setRetypeFocused(true);
     const inner = (scrollRef.current as unknown as { getInnerViewRef?: () => View | null } | null)?.getInnerViewRef?.();
@@ -560,7 +561,8 @@ export default function PcicCardView({
         ref={scrollRef}
         onLayout={(e) => { rowScroll.setViewportH(e.nativeEvent.layout.height); setScrollerH(e.nativeEvent.layout.height); }}
         style={[styles.cardScroll, { marginBottom: wide ? 0 : dockInsets.marginBottom }]}
-        contentContainerStyle={[styles.cardScrollContent, wide ? styles.wideContent : { paddingBottom: retypeOpen ? Math.max(dockInsets.paddingBottom, windowH * 0.6) : dockInsets.paddingBottom + (kbHeight > 0 ? relayout : 0) }]}
+        onContentSizeChange={rowScroll.onContentSize}
+        contentContainerStyle={[styles.cardScrollContent, wide ? styles.wideContent : { paddingBottom: retypeOpen ? Math.max(dockInsets.paddingBottom, windowH * 0.6) : dockInsets.paddingBottom + (kbHeight > 0 ? relayout : 0) }, !!grade && !retypeOpen && !wide && { minHeight: rowScroll.minHeight }]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={keyboardDismissOnDrag()}
       >
