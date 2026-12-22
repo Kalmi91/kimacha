@@ -144,12 +144,11 @@ export default function TabLayout() {
           </Pressable>
         );
       }
-      // hovered: react-native-web; focused: keyboard focus, drawn as a ring.
-      const sideStyle = (state: { pressed: boolean; hovered?: boolean; focused?: boolean }) => [
+      // hovered: react-native-web. Keyboard focus is the browser's own ring (none after a mouse click).
+      const sideStyle = (state: { pressed: boolean; hovered?: boolean }) => [
         style,
         styles.sideItem,
         state.hovered && { backgroundColor: g.extra.feedbackPaper ?? g.bg },
-        state.focused && { outlineStyle: 'solid' as const, outlineWidth: 2, outlineColor: g.a },
       ];
       return (
         <Pressable {...rest} style={sideStyle}>
@@ -174,7 +173,7 @@ export default function TabLayout() {
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
         tabBarBackground: wide ? () => <Text variant="title" style={[styles.appName, { color: g.ink }]}>Kimacha</Text> : undefined,
-        ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent' } : null),
+        ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
         tabBarActiveTintColor: colors.tint,
         tabBarInactiveTintColor: colors.tabIconDefault,
         tabBarStyle: {
