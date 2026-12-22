@@ -46,7 +46,7 @@ export default function LineWordCard({ sides, target, colors, g }: Props) {
   const s = t();
   const { width, fontScale } = useWindowDimensions();
   // the text column (padding 28) minus the word's own speaker
-  const size = fitLookWord(sides.word, 78, Math.min(width, NIGHT_MAX_WIDTH) - 56 - 52, 0.52, fontScale);
+  const size = fitLookWord(sides.word, 78, Math.min(width, NIGHT_MAX_WIDTH) - 56 - 52, 0.54, fontScale, 0.52);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   return (

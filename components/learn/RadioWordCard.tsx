@@ -27,7 +27,7 @@ export default function RadioWordCard({ sides, target, colors, g }: Props) {
   const { width, height, fontScale } = useWindowDimensions();
   const column = Math.min(width, NIGHT_MAX_WIDTH) - 40;
   // the card's own padding and frame, the speaker and the gap
-  const size = fitLookWord(sides.word, 56, column - 40 - 70, 0.62, fontScale);
+  const size = fitLookWord(sides.word, 56, column - 40 - 70, 0.64, fontScale, 0.59);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   const scale = wide ? 1 : artScale(height, fontScale);
