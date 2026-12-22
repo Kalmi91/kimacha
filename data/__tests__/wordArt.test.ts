@@ -88,6 +88,10 @@ describe('data/wordArt.ts word pictures', () => {
     expect(keys.filter((k) => !WORD_ART[k].ids.some((id) => /^[ho]/.test(id)))).toEqual([]);
   });
 
+  it('every picture of the generated map is a getter, so none is required at startup', () => {
+    expect(keys.filter((k) => !Object.getOwnPropertyDescriptor(WORD_ART[k], 'source')?.get)).toEqual([]);
+  });
+
   it('building the id index loads no picture, asking for one card loads only its own', () => {
     jest.isolateModules(() => {
       const fresh = require('../wordArt') as typeof import('../wordArt');
