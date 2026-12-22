@@ -1,0 +1,30 @@
+{
+  "id": "de-platz",
+  "lang": "de",
+  "level": "A2",
+  "durationSec": 130,
+  "pairs": [],
+  "questions": [
+    { "id": "p1", "q": "In welchem Wagen ist der Platz?", "options": ["Im Wagen fünf", "Im Wagen sieben", "Im Wagen neun"], "answer": 1 },
+    { "id": "p2", "q": "Was ist das Problem mit dem Ticket von Jan?", "options": ["Es ist für morgen.", "Es ist für einen anderen Wagen.", "Es war zu teuer."], "answer": 0 },
+    { "id": "p3", "q": "Wie viel Verspätung hat der Zug?", "options": ["Fünf Minuten", "Zehn Minuten", "Zwanzig Minuten"], "answer": 1 },
+    { "id": "p4", "q": "Wo sitzt Julia am Ende?", "options": ["Am Gang", "In einem anderen Wagen", "Am Fenster"], "answer": 2 },
+    { "id": "p5", "q": "Was bekommt Julia von Jan?", "options": ["Ein halbes Käsebrot", "Eine Tasse Kaffee", "Ein Stück Kuchen"], "answer": 0 },
+    { "id": "p6", "q": "Was ist in dem Paket?", "options": ["Eine kleine Trommel", "Ein altes Radio", "Eine Kuckucksuhr"], "answer": 2 },
+    { "id": "p7", "q": "Warum bekommt der Bruder von Jan ein Geschenk?", "options": ["Er heiratet.", "Er wird vierzig.", "Er hat eine neue Wohnung."], "answer": 1 },
+    { "id": "p8", "q": "Was hat der Bruder dem Sohn von Jan geschenkt?", "options": ["Eine Trommel", "Eine Uhr", "Ein Fahrrad"], "answer": 0 },
+    {
+      "id": "p9",
+      "q": "„Dann sind Sie heute der pünktlichste Mann im Zug!“ Wie meint Julia das?",
+      "options": ["Sie ist böse, weil er auf ihrem Platz sitzt.", "Sie macht einen Witz, weil er einen Tag zu früh ist.", "Sie freut sich, weil der Zug heute pünktlich ist."],
+      "answer": 1,
+      "note": {
+        "en": "“Pünktlich” means on time, “der pünktlichste” is the most punctual of all. It sounds like praise, but it is a joke: Jan is a whole day early, and the train itself is ten minutes late.",
+        "es": "“Pünktlich” significa puntual, “der pünktlichste” es el más puntual de todos. Suena a elogio, pero es una broma: Jan llegó un día antes, y el tren mismo lleva diez minutos de retraso.",
+        "de": "„Pünktlich“ heißt: zur richtigen Zeit. „Der pünktlichste Mann“ klingt wie ein Lob, ist aber ein Witz: Jan ist einen ganzen Tag zu früh, und der Zug hat zehn Minuten Verspätung.",
+        "hu": "A „pünktlich” pontosat jelent, „der pünktlichste” a legpontosabb. Dicséretnek hangzik, de tréfa: Jan egy egész nappal korábban jött, a vonat viszont tíz percet késik."
+      }
+    },
+    { "id": "p10", "q": "Wie macht Julia das Paket wieder zu?", "options": ["Mit einem Pflaster", "Mit Klebeband", "Mit einem roten Band"], "answer": 0 }
+  ]
+}

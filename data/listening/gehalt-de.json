@@ -1,0 +1,30 @@
+{
+  "id": "de-gehalt",
+  "lang": "de",
+  "level": "B2",
+  "durationSec": 121,
+  "pairs": [],
+  "questions": [
+    { "id": "g1", "q": "Was hat Andrea gestern gemacht?", "options": ["Einen neuen Kunden gewonnen", "Den Drucker repariert", "Einen Vertrag unterschrieben"], "answer": 1 },
+    { "id": "g2", "q": "Seit wann leitet sie das Team?", "options": ["Seit zwei Jahren", "Seit drei Jahren", "Seit der Gründung der Firma"], "answer": 0 },
+    { "id": "g3", "q": "Wie viel Prozent mehr verlangt sie zuerst?", "options": ["Fünf Prozent", "Acht Prozent", "Zwölf Prozent"], "answer": 2 },
+    { "id": "g4", "q": "Was hat Michael auf der letzten Versammlung gesagt?", "options": ["Das Jahr sei das beste seit der Gründung gewesen.", "Die Lage sei im Moment leider nicht ganz einfach.", "Die Gehälter würden im nächsten Jahr endlich steigen."], "answer": 0 },
+    { "id": "g5", "q": "Womit könnte Andrea das beweisen?", "options": ["Mit einem Brief", "Mit den Folien", "Mit einer Tonaufnahme"], "answer": 1 },
+    { "id": "g6", "q": "Was gehört außer dem Geld zu ihrem Vorschlag?", "options": ["Ein größeres Büro und ein eigener Dienstwagen", "Mehr Urlaubstage und ein neuer Titel", "Freitags Homeoffice und eine Fortbildung"], "answer": 2 },
+    { "id": "g7", "q": "Welche Bedingung stellt Michael?", "options": ["Andrea übernimmt das Projekt in Leipzig.", "Andrea gewinnt drei weitere Kunden.", "Andrea wartet bis zum Frühjahr."], "answer": 0 },
+    { "id": "g8", "q": "Warum passt ihr das Projekt insgeheim gut?", "options": ["Sie hat Freunde in Leipzig.", "Sie kann im Zug in Ruhe lesen.", "Sie hat das Projekt selbst vorgeschlagen."], "answer": 1 },
+    { "id": "g9", "q": "Worauf einigen sich die beiden?", "options": ["Auf sechseinhalb Prozent", "Auf siebeneinhalb Prozent", "Auf achteinhalb Prozent"], "answer": 1 },
+    {
+      "id": "g10",
+      "q": "„Wir sind hier doch wie eine Familie.“ – „Meine Familie muss mich nicht bezahlen.“ Was will Andrea damit sagen?",
+      "options": ["Sie bekommt von ihrer Familie nie Geld.", "Sie möchte die Firma bald verlassen.", "Schöne Worte ersetzen kein Gehalt."],
+      "answer": 2,
+      "note": {
+        "en": "With the little word “doch” Michael appeals to something both should already know: “we're like a family here, aren't we?” Andrea takes him at his word: a family doesn't owe you a salary, a company does.",
+        "es": "Con la palabrita “doch”, Michael apela a algo que los dos ya deberían saber: “si aquí somos como una familia, ¿no?”. Andrea le toma la palabra: una familia no te debe un sueldo, una empresa sí.",
+        "de": "Mit dem kleinen Wort „doch“ beruft sich Michael auf etwas, was angeblich beide wissen. Andrea nimmt ihn beim Wort: Eine Familie schuldet einem kein Gehalt, eine Firma schon.",
+        "hu": "A kis „doch” szóval Michael olyasmire hivatkozik, amit állítólag mindketten tudnak: „hiszen itt olyanok vagyunk, mint egy család”. Andrea szaván fogja: egy család nem tartozik fizetéssel, egy cég igen."
+      }
+    }
+  ]
+}

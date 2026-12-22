@@ -1,0 +1,30 @@
+{
+  "id": "de-kuchen",
+  "lang": "de",
+  "level": "A1",
+  "durationSec": 88,
+  "pairs": [],
+  "questions": [
+    { "id": "k1", "q": "Was hat Thomas heute?", "options": ["Geburtstag", "Einen Termin", "Frei"], "answer": 0 },
+    { "id": "k2", "q": "Wie viele Brötchen möchte er?", "options": ["Eins", "Zwei", "Drei"], "answer": 1 },
+    { "id": "k3", "q": "Für wen ist das letzte Stück Käsekuchen?", "options": ["Für Frau Weber", "Für die Mutter von Thomas", "Für Herrn Weber"], "answer": 2 },
+    { "id": "k4", "q": "Wann kommt Herr Weber jeden Tag?", "options": ["Um drei", "Um vier", "Um sechs"], "answer": 1 },
+    { "id": "k5", "q": "Wann isst Thomas Apfelkuchen?", "options": ["Jeden Sonntag", "Jeden Samstag", "Jeden Tag"], "answer": 0 },
+    { "id": "k6", "q": "Wie lange arbeitet die Frau von Thomas?", "options": ["Bis vier", "Bis fünf", "Bis sechs"], "answer": 2 },
+    { "id": "k7", "q": "Wie lange warten Sabine und Thomas?", "options": ["Fünf Minuten", "Zehn Minuten", "Eine Stunde"], "answer": 0 },
+    { "id": "k8", "q": "Wer ist Herr Weber?", "options": ["Der Arzt von Sabine", "Der Mann von Sabine", "Der Bruder von Sabine"], "answer": 1 },
+    { "id": "k9", "q": "Was kosten die Brötchen?", "options": ["Einen Euro zwanzig", "Zwei Euro zehn", "Zwei Euro zwanzig"], "answer": 0 },
+    {
+      "id": "k10",
+      "q": "„Viele Grüße an Herrn Weber!“ – „Lieber nicht.“ Was sagt Sabine damit?",
+      "options": ["Ich mag Herrn Weber nicht.", "Ich sage ihm das besser nicht.", "Herr Weber kommt heute nicht."],
+      "answer": 1,
+      "note": {
+        "en": "“Lieber nicht” means “better not” or “I'd rather not”: a short, friendly way to say no. If Sabine passes on the greeting, her husband will ask who got his cake.",
+        "es": "“Lieber nicht” significa “mejor no”: una forma corta y amable de decir que no. Si Sabine da los saludos, su esposo va a preguntar quién se llevó su pastel.",
+        "de": "„Lieber nicht“ heißt: besser nicht. So sagt man kurz und freundlich Nein. Wenn Sabine die Grüße ausrichtet, fragt ihr Mann sofort, wer seinen Kuchen bekommen hat.",
+        "hu": "A „lieber nicht” azt jelenti: inkább ne. Rövid, barátságos nem. Ha Sabine átadja az üdvözletet, a férje rögtön megkérdezi, ki kapta meg a süteményét."
+      }
+    }
+  ]
+}

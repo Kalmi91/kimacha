@@ -1,0 +1,30 @@
+{
+  "id": "de-hecke",
+  "lang": "de",
+  "level": "C1",
+  "durationSec": 0,
+  "pairs": [],
+  "questions": [
+    { "id": "h1", "q": "Von wem stammt der Brief?", "options": ["Vom Vorstand des Gartenvereins", "Vom Bauamt der Stadtverwaltung", "Vom Anwalt eines Nachbarn"], "answer": 0 },
+    { "id": "h2", "q": "Wie hoch ist die Hecke laut dem Schreiben?", "options": ["Einen Meter achtzehn", "Einen Meter fünfundzwanzig", "Einen Meter zweiunddreißig"], "answer": 2 },
+    { "id": "h3", "q": "Welche Frist wird den Geschwistern gesetzt?", "options": ["Zwei Wochen", "Vier Wochen", "Sieben Wochen"], "answer": 1 },
+    { "id": "h4", "q": "Was hält Stefan dem Unterzeichner Lehmann vor?", "options": ["Dessen eigene Hecke sei viel zu hoch.", "Er habe sich vermessen.", "Er habe den Brief nicht selbst verfasst."], "answer": 0 },
+    { "id": "h5", "q": "Was hat Stefan im Ordner des Vaters gefunden?", "options": ["Einen Pachtvertrag mit falschen Maßen", "Eine alte Beschwerde über Lehmann", "Eine Genehmigung für die Heckenhöhe"], "answer": 2 },
+    { "id": "h6", "q": "Warum möchte Katrin keinen Widerspruch einlegen?", "options": ["Sie hält den Widerspruch für völlig aussichtslos.", "Sie will den Sommer nicht mit Briefen verbringen.", "Sie will den Garten im Herbst ohnehin aufgeben."], "answer": 1 },
+    { "id": "h7", "q": "Wer hat die Hecke früher geschnitten?", "options": ["Die Mutter", "Der Vater", "Stefan"], "answer": 0 },
+    { "id": "h8", "q": "Wie will Katrin die Sache lösen?", "options": ["Sie will Lehmanns Hecke nachmessen lassen.", "Sie will den Vorstand abwählen.", "Sie will Lehmann zum Grillen einladen."], "answer": 2 },
+    { "id": "h9", "q": "Worauf besteht Stefan am Ende?", "options": ["Auf einer schriftlichen Entschuldigung", "Auf einem Zentimeter mehr als erlaubt", "Auf der bisherigen Höhe der Hecke"], "answer": 1 },
+    {
+      "id": "h10",
+      "q": "„Ganz der Vater.“ Was meint Katrin damit?",
+      "options": ["Stefan ist genauso stur, wie es der Vater war.", "Stefan sieht dem Vater zum Verwechseln ähnlich.", "Stefan sollte öfter an den Vater denken."],
+      "answer": 0,
+      "note": {
+        "en": "“Ganz der Vater” is a fixed phrase: “just like his father”. It can be about looks or character. Here it is about character: the father also insisted on his principles and measured the hedge himself.",
+        "es": "“Ganz der Vater” es una expresión fija: “igualito a su papá”. Puede referirse al físico o al carácter. Aquí es el carácter: el papá también insistía en sus principios y volvía a medir el seto.",
+        "de": "„Ganz der Vater“ ist eine feste Wendung: genau wie der Vater, im Aussehen oder im Charakter. Hier geht es um den Charakter: Auch der Vater pochte auf seine Prinzipien und maß die Hecke nach.",
+        "hu": "A „ganz der Vater” állandó kifejezés: tiszta apja. Szólhat a külsőről vagy a természetről. Itt a természetéről: az apjuk is ragaszkodott az elveihez, és utánamérte a sövényt."
+      }
+    }
+  ]
+}

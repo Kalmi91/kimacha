@@ -11,6 +11,11 @@ import historia4 from '@/data/listening/historia4-es.json';
 import historia5 from '@/data/listening/historia5-es.json';
 import piacHu from '@/data/listening/piac-hu.json';
 import alberletHu from '@/data/listening/alberlet-hu.json';
+import kuchenDe from '@/data/listening/kuchen-de.json';
+import platzDe from '@/data/listening/platz-de.json';
+import trompeteDe from '@/data/listening/trompete-de.json';
+import gehaltDe from '@/data/listening/gehalt-de.json';
+import heckeDe from '@/data/listening/hecke-de.json';
 import type { PcicTarget } from '@/data/pcic';
 import { shuffleArray, shuffleNoFixedPoints } from '@/lib/shuffle';
 
@@ -55,19 +60,29 @@ export const HISTORIA_4: ListeningData = historia4;
 export const HISTORIA_5: ListeningData = historia5;
 export const PIAC_HU: ListeningData = piacHu;
 export const ALBERLET_HU: ListeningData = alberletHu;
+export const KUCHEN_DE: ListeningData = kuchenDe;
+export const PLATZ_DE: ListeningData = platzDe;
+export const TROMPETE_DE: ListeningData = trompeteDe;
+export const GEHALT_DE: ListeningData = gehaltDe;
+export const HECKE_DE: ListeningData = heckeDe;
 
 /** The listening items of a target language, in the order of the list (empty = that target has none). */
 export function listeningItems(target: PcicTarget): ListeningData[] {
-  return target === 'es' ? [GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5] : target === 'en' ? [GREETINGS_EN] : target === 'hu' ? [PIAC_HU, ALBERLET_HU] : [];
+  return target === 'es' ? [GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5] : target === 'en' ? [GREETINGS_EN] : target === 'hu' ? [PIAC_HU, ALBERLET_HU] : target === 'de' ? [KUCHEN_DE, PLATZ_DE, TROMPETE_DE, GEHALT_DE, HECKE_DE] : [];
 }
 
 /** The title of a listening item (the greetings are the default). */
 export function listenTitle(
   id: string,
-  sx: { taxiTitle: string; loTitle: string; gustarTitle: string; tacoTitle: string; historia1Title: string; historia2Title: string; historia3Title: string; historia4Title: string; historia5Title: string; greetTitle: string; piacTitle?: string; alberletTitle?: string },
+  sx: { taxiTitle: string; loTitle: string; gustarTitle: string; tacoTitle: string; historia1Title: string; historia2Title: string; historia3Title: string; historia4Title: string; historia5Title: string; greetTitle: string; piacTitle?: string; alberletTitle?: string; kuchenTitle?: string; platzTitle?: string; trompeteTitle?: string; gehaltTitle?: string; heckeTitle?: string },
 ): string {
   if (id === 'hu-piac' && sx.piacTitle) return sx.piacTitle;
   if (id === 'hu-alberlet' && sx.alberletTitle) return sx.alberletTitle;
+  if (id === 'de-kuchen' && sx.kuchenTitle) return sx.kuchenTitle;
+  if (id === 'de-platz' && sx.platzTitle) return sx.platzTitle;
+  if (id === 'de-trompete' && sx.trompeteTitle) return sx.trompeteTitle;
+  if (id === 'de-gehalt' && sx.gehaltTitle) return sx.gehaltTitle;
+  if (id === 'de-hecke' && sx.heckeTitle) return sx.heckeTitle;
   return id === 'es-taxi'
     ? sx.taxiTitle
     : id === 'es-lo'
@@ -105,12 +120,22 @@ export function listenTeaser(
     historia5Teaser: string;
     piacTeaser?: string;
     alberletTeaser?: string;
+    kuchenTeaser?: string;
+    platzTeaser?: string;
+    trompeteTeaser?: string;
+    gehaltTeaser?: string;
+    heckeTeaser?: string;
     greetTeaser: string;
     greetTeaserEn: string;
   },
 ): string {
   if (id === 'hu-piac' && sx.piacTeaser) return sx.piacTeaser;
   if (id === 'hu-alberlet' && sx.alberletTeaser) return sx.alberletTeaser;
+  if (id === 'de-kuchen' && sx.kuchenTeaser) return sx.kuchenTeaser;
+  if (id === 'de-platz' && sx.platzTeaser) return sx.platzTeaser;
+  if (id === 'de-trompete' && sx.trompeteTeaser) return sx.trompeteTeaser;
+  if (id === 'de-gehalt' && sx.gehaltTeaser) return sx.gehaltTeaser;
+  if (id === 'de-hecke' && sx.heckeTeaser) return sx.heckeTeaser;
   return id === 'es-taxi'
     ? sx.taxiTeaser
     : id === 'es-lo'

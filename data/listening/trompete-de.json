@@ -1,0 +1,30 @@
+{
+  "id": "de-trompete",
+  "lang": "de",
+  "level": "B1",
+  "durationSec": 135,
+  "pairs": [],
+  "questions": [
+    { "id": "t1", "q": "Warum geht Peter nach oben?", "options": ["Claudia spielt ihm am Abend viel zu laut.", "Claudia hört immer vor dem letzten Ton auf.", "Er möchte sich von Claudia die Trompete leihen."], "answer": 1 },
+    { "id": "t2", "q": "Seit wann spielt Claudia Trompete?", "options": ["Seit etwa drei Wochen", "Seit mehr als zwei Jahren", "Seit einem halben Jahr"], "answer": 2 },
+    { "id": "t3", "q": "Was passiert in zwei Wochen?", "options": ["Ihr Bruder heiratet.", "Sie zieht um.", "Peter gibt ein Konzert."], "answer": 0 },
+    { "id": "t4", "q": "Wie viele Gäste kommen?", "options": ["Hundertzwei", "Hundertzwanzig", "Hundertzwölf"], "answer": 1 },
+    { "id": "t5", "q": "Was hat Peter früher gemacht?", "options": ["Er hat an einer Schule unterrichtet.", "Er hat Instrumente verkauft.", "Er hat im Orchester Trompete gespielt."], "answer": 2 },
+    { "id": "t6", "q": "Wann soll Claudia atmen?", "options": ["Vor dem letzten Ton", "Nach dem letzten Ton", "Schon vor dem ersten Ton"], "answer": 0 },
+    { "id": "t7", "q": "An welchen Tagen möchte Peter ihr helfen?", "options": ["Montags und mittwochs", "Dienstags und donnerstags", "Donnerstags und samstags"], "answer": 1 },
+    { "id": "t8", "q": "Was bekommt Peter dafür?", "options": ["Kaffee auf dem Balkon", "Geld", "Eine Einladung zur Hochzeit"], "answer": 0 },
+    { "id": "t9", "q": "Welche Regel gilt am Sonntag?", "options": ["Es wird gar nicht geübt.", "Vor zehn Uhr wird nicht geübt.", "Es wird nur auf dem Balkon geübt."], "answer": 1 },
+    {
+      "id": "t10",
+      "q": "„Soll ich es noch einmal versuchen?“ – „Ich bitte darum.“ Was meint Peter?",
+      "options": ["Nein, sie soll für heute lieber aufhören.", "Sie soll zuerst höflich um Hilfe bitten.", "Ja, sie soll es unbedingt versuchen."],
+      "answer": 2,
+      "note": {
+        "en": "“Ich bitte darum” literally means “I ask for it”. It is a formal, slightly old-fashioned “yes, please do”. Peter says it with dry humor: he can only sleep once he has heard the last note.",
+        "es": "“Ich bitte darum” significa literalmente “lo pido”. Es una forma formal y un poco antigua de decir “sí, por favor, hágalo”. Peter lo dice con humor seco: solo puede dormir cuando ha oído la última nota.",
+        "de": "„Ich bitte darum“ ist ein förmliches, etwas altmodisches „Ja, bitte unbedingt“. Peter sagt es mit trockenem Humor: Er kann erst schlafen, wenn er den letzten Ton gehört hat.",
+        "hu": "Az „ich bitte darum” szó szerint: erre kérem. Udvarias, kicsit régies módja annak, hogy „igen, feltétlenül”. Peter száraz humorral mondja: csak akkor tud elaludni, ha hallotta az utolsó hangot."
+      }
+    }
+  ]
+}
