@@ -5,6 +5,7 @@
 // resolves, it never looks anything up itself.
 
 import { findDeSplitVerb } from '@/data/deWords';
+import { getOpenWords } from '@/data/openWords';
 import { findWordByText, normalizeWordToken, type WordEntry } from '@/data/words';
 import { detachedPrefixes } from '@/lib/knownSentence';
 import { huCardGloss, openCardGloss } from '@/data/openGloss';
@@ -75,7 +76,28 @@ export function buildGlossMap(text: string, opts: ResolveGlossOptions): Map<stri
     if (info) map.set(norm, info);
   }
   if (opts.learnedLang === 'de') glossSeparableVerbs(text, map, opts);
+  if (opts.learnedLang === 'es') glossPhrases(text, map, opts);
   return map;
+}
+
+let phraseCards: WordEntry[] | null = null;
+
+// A set phrase that stands in the text ("al rato"): a word of it that has no card of its own shows the phrase's card.
+// A word with its own card keeps it ("rato").
+export function glossPhrases(text: string, map: Map<string, GlossInfo>, opts: ResolveGlossOptions, cards?: WordEntry[]): void {
+  const phrases = cards ?? (phraseCards ??= getOpenWords().filter((w) => w.openPos === 'phrase'));
+  const tokens = text.split(/\s+/).map((raw) => normalizeWordToken(raw));
+  for (const card of phrases) {
+    const words = String(card.es).split(' ');
+    for (let start = 0; start + words.length <= tokens.length; start++) {
+      if (!words.every((w, k) => tokens[start + k] === w)) continue;
+      for (const w of words) {
+        // the lookup finds the phrase itself by its last word: that is not a card of the word's own
+        const own = findWordByText(w, 'es', 'es');
+        if (!opts.overrides?.[w] && (!own || own.es === card.es)) map.set(w, glossOf(card, w, opts));
+      }
+    }
+  }
 }
 
 // "Ich stehe um sieben Uhr auf": a German verb splits, and neither half means anything alone. When a finite form and the prefix

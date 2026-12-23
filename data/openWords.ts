@@ -37,6 +37,7 @@ const OPEN_POS_TO_WORD_POS: Record<string, WordPos> = {
   pron: 'pron',
   prep: 'prep',
   num: 'num',
+  phrase: 'phrase',
 };
 
 const ARTICLE_GENDER: Record<string, WordGender> = { el: 'm', los: 'm', la: 'f', las: 'f' };

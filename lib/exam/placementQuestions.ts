@@ -9,6 +9,7 @@ import { hasLesson, syllabusForLevel } from '@/lib/grammar/syllabus';
 import { activeSourceFor, type Lang } from '@/lib/languagePair';
 import { levenshtein } from '@/lib/levenshtein';
 import { wordIn } from '@/lib/pcicItemText';
+import { phraseDistractorsOf } from '@/lib/phraseDistractors';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { gapSourcesForLevel, type GapSource } from './grammarItems';
 import { placementBankGaps } from './placementBank';
@@ -116,7 +117,7 @@ function wordQuestion(level: PcicLevel, item: PcicItem, items: PcicItem[], targe
     if (sides && norm(sides.word) === norm(own.word)) taken.add(norm(sides.meaning));
   }
   const candidates = shuffleArray(
-    items.filter((other) => other.id !== item.id),
+    phraseDistractorsOf(item) ?? items.filter((other) => other.id !== item.id),
     hashString(`wd:${seed}:${item.id}`),
   );
   const samePos = candidates.filter((other) => item.pos && other.pos === item.pos);

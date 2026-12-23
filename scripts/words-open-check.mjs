@@ -1,5 +1,5 @@
 // Gate for the open vocabulary (data/words-open/{a1,a2,b1,b2,c1}.json), R1-R8.
-// Usage: node scripts/words-open-check.mjs [--level a1|a2|b1|b2|c1] [--list-only]
+// Usage: node scripts/words-open-check.mjs [--level a1|a2|b1|b2|c1] [--list-only] [--dir <folder of the five level files>]
 //   --list-only  only R1-R2 and R11-R15 (the list is done, the sentences are not there yet)
 //   --level X    R3-R10 run only on the level X cards (lookups always load all 600 cards)
 //   --to N       R3-R10 run only on cards with order <= N (for checking a half-finished level)
@@ -7,6 +7,9 @@
 // R1/R2 relaxed (multiple meanings, cards beyond 600), R11-R14 (scripts/multi-meaning-rules.mjs).
 // R11 extended: the comma/semicolon-separated alternatives of `en` collide as well; an alternative shared by two cards requires hint_en on both
 // (or a merge); collisions among the old 882 cards are a warning above 50, not an error.
+//
+// Set phrases (pos "phrase", scripts/phrase-rules.mjs): only there may (and must) the lemma have a space (R2); the phrase
+// stands in its sentence as neighbouring words, unchanged, each tagged with the phrase's lemma (R4, R5).
 //
 // R6 (level grammar): lib/grammar/tenseGate.ts can NOT be reused, because it builds its form map from the verbs of the old
 // data/words corpus (the open set would then depend on it) and uses TS alias imports.
@@ -20,16 +23,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkMultiMeaning } from './multi-meaning-rules.mjs';
 import { importTs } from './lib/importTs.mjs';
+import { inPhrase, isPhraseLemma } from './phrase-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = path.join(ROOT, 'data', 'words-open');
+const dirArg = process.argv.indexOf('--dir'); // the tests check a changed copy of the data
+const DIR = dirArg !== -1 ? path.resolve(process.argv[dirArg + 1]) : path.join(ROOT, 'data', 'words-open');
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1'];
 const LEVEL_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
 const KEYS = [
   'order', 'level', 'pos', 'lemma', 'es', 'en',
   'sentence_es', 'sentence_en', 'sentence_lemmas',
 ];
-const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'det', 'prep', 'conj', 'num', 'interj']);
+const POS = new Set(['noun', 'verb', 'adj', 'adv', 'pron', 'det', 'prep', 'conj', 'num', 'interj', 'phrase']);
 const MAX_TOKENS = { A1: 8, A2: 10, B1: 12, B2: 14, C1: 16 };
 const EMPTY_SENTENCE_MAX_ORDER = 20;
 
@@ -133,7 +138,9 @@ for (const c of cards) {
     fail('R2', `${tag(c)}: sentence_lemmas nem string-tömb`);
   }
   if (typeof c.lemma === 'string') {
-    if (!c.lemma || c.lemma !== c.lemma.toLowerCase() || /\s/.test(c.lemma)) fail('R2', `${tag(c)}: lemma nem csupasz kisbetűs szó`);
+    if (c.pos === 'phrase') {
+      if (!isPhraseLemma(c.lemma) || c.lemma !== c.lemma.toLowerCase()) fail('R2', `${tag(c)}: kifejezés lemmája 2-4 kisbetűs szó kell legyen`);
+    } else if (!c.lemma || c.lemma !== c.lemma.toLowerCase() || /\s/.test(c.lemma)) fail('R2', `${tag(c)}: lemma nem csupasz kisbetűs szó`);
     // with a slash-separated es, the main form, i.e. the first alternative, corresponds to the lemma
     const esMain = typeof c.es === 'string' ? c.es.split(' / ')[0] : c.es;
     if (c.pos === 'noun') {
@@ -451,11 +458,13 @@ if (!listOnly) {
       });
     }
     if (!lemmas.includes(c.lemma)) fail('R4', `${tag(c)}: a kártya saját lemmája nincs a mondatban`);
+    else if (c.pos === 'phrase' && !tokens.some((_, i) => inPhrase(tokens, lemmas, c.lemma, i))) fail('R4', `${tag(c)}: a kifejezés nem áll egyben a mondatban: "${s}"`);
 
     // R5 lemma plausibility
     if (tokens.length === lemmas.length) {
       tokens.forEach((t, i) => {
-        if (!plausible(t, lemmas[i])) fail('R5', `${tag(c)}: "${t}" > "${lemmas[i]}" nem hihető`);
+        const phrase = byLemma.get(lemmas[i])?.some((k) => k.pos === 'phrase');
+        if (phrase ? !inPhrase(tokens, lemmas, lemmas[i], i) : !plausible(t, lemmas[i])) fail('R5', `${tag(c)}: "${t}" > "${lemmas[i]}" nem hihető`);
       });
     }
 

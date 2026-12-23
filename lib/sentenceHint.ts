@@ -124,6 +124,9 @@ export function hintPieces(entry: SentenceEntry, lookup: HintLookup = openHintLo
   const hints = new Map<number, SentenceHint>();
 
   lemmas.forEach((lemma, i) => {
+    // a set phrase carries its lemma on each of its words: one hint, on the first of them, showing the whole phrase
+    const phrase = lemma.includes(' ');
+    if (phrase && lemmas[i - 1] === lemma) return;
     let best: { start: number; length: number } | null = null;
     for (const gloss of lookup.glosses(lemma)) {
       for (const form of glossForms(gloss)) {
@@ -136,7 +139,7 @@ export function hintPieces(entry: SentenceEntry, lookup: HintLookup = openHintLo
     }
     if (!best) return;
     // The form in the sentence (the sentence's first word lowercased, like the tiles), else the lemma.
-    const form = aligned ? (i === 0 ? forms[i].charAt(0).toLowerCase() + forms[i].slice(1) : forms[i]) : lemma;
+    const form = aligned && !phrase ? (i === 0 ? forms[i].charAt(0).toLowerCase() + forms[i].slice(1) : forms[i]) : lemma;
     const token = form.toLowerCase();
     const ids = entry.slots.filter((slot) => slot.words.includes(token) || lookup.cardLemma(slot.id) === lemma).map((slot) => slot.id);
     for (let k = 0; k < best.length; k++) {
