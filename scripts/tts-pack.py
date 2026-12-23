@@ -102,7 +102,7 @@ PACK_FILE = OUT / "kimacha-tts-pack-v2.tar.bz2"
 # --set sentences: the sentence pack (keys are "<g>|<text>", files es/<g>/<hash>.mp3), its own output folder.
 SET = "words"
 SENT_OUT = Path(os.environ.get("TTS_PACK_OUT_SENTENCES", r"C:\AI\_work\tts-sentences"))
-SENT_PACK_NAME = "kimacha-tts-sentences-v4.tar.bz2"
+SENT_PACK_NAME = "kimacha-tts-sentences-v5.tar.bz2"
 PACK_VERSION = 2
 SENT_MP3_LEVEL = 0.7  # libsndfile MP3 compression_level (VBR quality scale 0..1) of the sentence pack only
 GRAMMAR_DIRS = ("es", "en", "hu")  # data/games/grammar/<dir>: the language the lessons teach

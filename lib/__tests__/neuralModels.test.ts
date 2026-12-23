@@ -440,7 +440,7 @@ describe('better voice: download', () => {
     await m.downloadNeural(ALL);
     expect(mockDownloads.map(d => d.url)[0]).toContain('kimacha-tts-pack-v2.tar.bz2');
     expect(mockDownloads).toHaveLength(2 + PIPER_MODEL_KEYS.length);
-    expect(mockDownloads[mockDownloads.length - 1].url).toContain('kimacha-tts-sentences-v4.tar.bz2');
+    expect(mockDownloads[mockDownloads.length - 1].url).toContain('kimacha-tts-sentences-v5.tar.bz2');
     expect(mockDownloads.some(d => d.url.includes('kokoro'))).toBe(false);
     expect(mockExtracted.find(e => e.id === PACK_KEY)?.target).toBe(`${TTS}/kimacha-tts-pack-v2`);
     expect(mockExtracted.find(e => e.id === SENTENCES_KEY)?.target).toBe(`${TTS}/kimacha-tts-sentences-v3`);
@@ -510,7 +510,7 @@ describe('better voice: download', () => {
   });
 
   it('the sentence pack answering 404 fails only itself: the word pack, the models and the engines are fine', async () => {
-    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v4/kimacha-tts-sentences-v4.tar.bz2'] = 404;
+    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v5/kimacha-tts-sentences-v5.tar.bz2'] = 404;
     const m = load();
     await m.startNeural();
     await m.downloadNeural(ALL);
@@ -536,7 +536,7 @@ describe('better voice: download', () => {
     mockFailExtract.clear();
     mockDownloads.length = 0;
     await m.downloadNeural(ALL);
-    expect(mockDownloads.map(d => d.url)).toEqual([expect.stringContaining('kimacha-tts-sentences-v4')]);
+    expect(mockDownloads.map(d => d.url)).toEqual([expect.stringContaining('kimacha-tts-sentences-v5')]);
     expect(m.neuralSentenceFile('es', SENTENCE, 'm')).toBe(`${TTS}/kimacha-tts-sentences-v3/es/m/bbbbbbbb.mp3`);
   });
 
@@ -685,7 +685,7 @@ describe('better voice: recordings housekeeping (EJSZAKA E101 review)', () => {
       mockFs.set(`${TTS}/${dir}/index.json`, JSON.stringify(SENTENCE_INDEX));
       mockFs.set(`${TTS}/${dir}.ok`, '1');
     }
-    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v4/kimacha-tts-sentences-v4.tar.bz2'] = 404;
+    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v5/kimacha-tts-sentences-v5.tar.bz2'] = 404;
     const m = load();
     await m.startNeural();
     await m.downloadNeural([PACK_KEY, SENTENCES_KEY]);
@@ -761,7 +761,7 @@ describe('better voice: nothing downloads by itself (EJSZAKA E101, Kálmán: "ne
   it('a failed recordings download (the recordings row) leaves the v1 packs playing', async () => {
     installV1();
     mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-pack-v2/kimacha-tts-pack-v2.tar.bz2'] = 404;
-    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v4/kimacha-tts-sentences-v4.tar.bz2'] = 404;
+    mockStatusFor['https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v5/kimacha-tts-sentences-v5.tar.bz2'] = 404;
     const m = load();
     await m.startNeural();
     await m.downloadNeural([PACK_KEY, SENTENCES_KEY]);

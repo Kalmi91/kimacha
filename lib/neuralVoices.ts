@@ -133,10 +133,10 @@ export const LEGACY_SENTENCES_KEY = 'legacy-sentences';
 // is { version, engine, files: { es: { "<g>|<key>": "es/<g>/<hash>.mp3" }, en: { ... } } }, g = f | m, key = packKey(text).
 // An empty URL keeps today's behavior: the item is not required and nothing is downloaded.
 // v3 (2026-11-17) re-records v2 with the deck sentences changed since v2; v2 and v1 stay readable
-// (LEGACY_SENTENCE_PACK_DIRS). The size is the v4 archive's (v3 plus the clips of FB842), packed 2026-12-18.
+// (LEGACY_SENTENCE_PACK_DIRS). The size is the v5 archive's (v4 plus the sentences of 241 new English cards), packed 2026-12-22.
 export const SENTENCES_KEY = 'sentences';
-export const SENTENCE_PACK_BYTES = 530495969;
-export const SENTENCE_PACK_URL = 'https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v4/kimacha-tts-sentences-v4.tar.bz2';
+export const SENTENCE_PACK_BYTES = 541861123;
+export const SENTENCE_PACK_URL = 'https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v5/kimacha-tts-sentences-v5.tar.bz2';
 export const SENTENCE_PACK_DIR = 'kimacha-tts-sentences-v3';
 export const LEGACY_SENTENCE_PACK_DIRS = ['kimacha-tts-sentences-v2', 'kimacha-tts-sentences-v1'] as const;
 
