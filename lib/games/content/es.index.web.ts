@@ -67,6 +67,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'por-para-avanzado', load: () => packEntry('grammar-es', 'por-para-avanzado') },
   { id: 'verbos-preposicion', load: () => packEntry('grammar-es', 'verbos-preposicion') },
   { id: 'verbos-de-cambio', load: () => packEntry('grammar-es', 'verbos-de-cambio') },
+  { id: 'comparativas-complejas', load: () => packEntry('grammar-es', 'comparativas-complejas') },
   { id: 'estar-participio', load: () => packEntry('grammar-es', 'estar-participio') },
   { id: 'imperativo-pronombres', load: () => packEntry('grammar-es', 'imperativo-pronombres') },
   { id: 'hace-desde-hace', load: () => packEntry('grammar-es', 'hace-desde-hace') },

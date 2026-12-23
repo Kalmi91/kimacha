@@ -66,6 +66,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'por-para-avanzado': () => packEntry('grammar-hu-es', 'por-para-avanzado'),
   'verbos-preposicion': () => packEntry('grammar-hu-es', 'verbos-preposicion'),
   'verbos-de-cambio': () => packEntry('grammar-hu-es', 'verbos-de-cambio'),
+  'comparativas-complejas': () => packEntry('grammar-hu-es', 'comparativas-complejas'),
   'estar-participio': () => packEntry('grammar-hu-es', 'estar-participio'),
   'imperativo-pronombres': () => packEntry('grammar-hu-es', 'imperativo-pronombres'),
   'hace-desde-hace': () => packEntry('grammar-hu-es', 'hace-desde-hace'),

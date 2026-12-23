@@ -66,6 +66,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'por-para-avanzado', load: () => require('@/data/games/grammar/es/por-para-avanzado.json') },
   { id: 'verbos-preposicion', load: () => require('@/data/games/grammar/es/verbos-preposicion.json') },
   { id: 'verbos-de-cambio', load: () => require('@/data/games/grammar/es/verbos-de-cambio.json') },
+  { id: 'comparativas-complejas', load: () => require('@/data/games/grammar/es/comparativas-complejas.json') },
   { id: 'estar-participio', load: () => require('@/data/games/grammar/es/estar-participio.json') },
   { id: 'imperativo-pronombres', load: () => require('@/data/games/grammar/es/imperativo-pronombres.json') },
   { id: 'hace-desde-hace', load: () => require('@/data/games/grammar/es/hace-desde-hace.json') },
