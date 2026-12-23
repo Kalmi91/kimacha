@@ -12,6 +12,7 @@ import { localDateString } from '@/lib/usageStats';
 
 import { sendTalk, type TalkFail, type TalkRequest } from './client';
 import { loadTalkMaterial } from './focus';
+import { guardRepeat } from './guard';
 import { buildDirective, buildMessages, buildSystem } from './prompt';
 import {
   DUE_RELOAD_STEP, addHeard, applyReply, closeTask, endTalk, memoryAfter, needsMoreDue, newTalk, nextTask, talkMinutes, withDueOffset,
@@ -21,7 +22,7 @@ import {
   appendTalkLog, loadSentCursor, loadTalkMemory, loadTalkPrefs, saveSentCursor, saveTalkMemory, saveTalkPrefs, saveTalkState,
 } from './store';
 import { sendTranscriptPart, talkLogOn, type TalkLogEnd } from './transcript';
-import type { TalkFocus, TalkMaterial } from './types';
+import type { TalkFocus, TalkMaterial, TalkReply } from './types';
 
 // The hook of the AI conversation screens: it only orders the side effects (call, voice, microphone, store); every decision is the
 // engine's (session.ts). It writes nothing to the learning data: the only writer is the resume store (store.ts).
@@ -108,8 +109,12 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     });
   }, [abortRec, lang, listen]);
 
-  // One call: the request is kept, so "Try again" sends the very same one.
-  const dispatch = useCallback(async (req: TalkRequest, onOk: (reply: Parameters<typeof applyReply>[1]) => Promise<void>) => {
+  // One call: the request is kept, so "Try again" sends the very same one. `shape` may change the reply while "thinking" is still on.
+  const dispatch = useCallback(async (
+    req: TalkRequest,
+    onOk: (reply: TalkReply) => Promise<void>,
+    shape?: (reply: TalkReply, signal: AbortSignal) => Promise<TalkReply>,
+  ) => {
     const run = async () => {
       ctl.current?.abort();
       const c = new AbortController();
@@ -118,14 +123,21 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       setBusy(true);
       const r = await sendTalk(req, { signal: c.signal });
       if (ctl.current !== c) return;
-      setBusy(false);
       if (!r.ok) {
+        setBusy(false);
         // an aborted call shows no text, only the way to send it again
         setError(r.kind);
         return;
       }
+      const reply = shape ? await shape(r.reply, c.signal) : r.reply;
+      if (ctl.current !== c) return;
+      setBusy(false);
+      if (shape && c.signal.aborted) {
+        setError('aborted');
+        return;
+      }
       again.current = null;
-      await onOk(r.reply);
+      await onOk(reply);
     };
     again.current = run;
     await run();
@@ -153,7 +165,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       commit(next);
       void flushLog(next);
       sayMaria(reply.say, !typingRef.current);
-    });
+    }, async (reply) => guardRepeat(s, reply));
   }, [commit, dispatch, flushLog, sayMaria, source, target]);
 
   const hear = useCallback((text: string, typed: boolean) => {
