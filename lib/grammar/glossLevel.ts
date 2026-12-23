@@ -143,5 +143,7 @@ export function buildLevelGlossMap(text: string, opts: LevelGlossOptions): Map<s
     if (info && info.native) map.set(norm, info);
   }
   if (opts.learnedLang === 'es') glossPhrases(text, map, { learnedLang: opts.learnedLang, nativeLang: opts.nativeLang, knownWordIds: opts.knownWordIds, overrides });
+  // a phrase does not make a word tappable that the level rule keeps plain
+  for (const norm of map.keys()) if (classifyToken(level, facts.get(norm)!) !== 'tappable') map.delete(norm);
   return map;
 }

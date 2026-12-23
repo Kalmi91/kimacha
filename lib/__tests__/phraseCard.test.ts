@@ -133,4 +133,15 @@ describe('the card "al rato"', () => {
     expect(map.get('al')?.learned).toBe('al rato');
     expect(map.get('rato')?.learned).toBe('el rato');
   });
+
+  it('a word that only ends a phrase does not show it outside the phrase', () => {
+    const map = buildGlossMap('La torre es alta y quiero ver las cuentas.', { learnedLang: 'es', nativeLang: 'en' });
+    expect(map.get('alta')?.learned).not.toBe('en voz alta');
+    expect(map.get('cuentas')?.learned).not.toBe('a fin de cuentas');
+  });
+
+  it('a word without a card of its own shows the phrase inside it', () => {
+    const map = buildGlossMap('Lo hice de volada.', { learnedLang: 'es', nativeLang: 'en' });
+    expect(map.get('volada')?.learned).toBe('de volada');
+  });
 });

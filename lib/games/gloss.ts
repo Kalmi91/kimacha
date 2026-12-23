@@ -101,9 +101,10 @@ export function glossPhrases(text: string, map: Map<string, GlossInfo>, opts: Re
     const wanted = new Set(places.flatMap((set) => [...set]));
     if (wanted.size !== 1 || places.some((set) => set.size === 0)) continue;
     const [card] = wanted;
-    // the lookup finds the phrase itself by its last word: that is not a card of the word's own
     const own = findWordByText(w, 'es', 'es');
-    if (!opts.overrides?.[w] && (!own || own.es === card.es)) map.set(w, glossOf(card, w, opts));
+    // the phrase's last word keeps a card only when that card is headed by it ("rato"), not by another form of it ("alto" for "alta")
+    const headed = own?.es.split(' / ').some((s) => s.replace(/^(?:el|la|los|las) /, '') === w);
+    if (!opts.overrides?.[w] && (!own || (!headed && String(card.es).endsWith(` ${w}`)))) map.set(w, glossOf(card, w, opts));
   }
 }
 
