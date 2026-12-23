@@ -21,6 +21,7 @@
 //     came from the Hungarian deck and are not neutral for a learner (Budapest, Ungarisch ...); id, level, pos, src stay,
 //     and duplicates are still judged on the headword before the override
 //   - a card is kept only when it has all four meanings and all four sentences
+//     (so an override with "de": "" leaves a card out, for a word another German card already teaches)
 
 import fs from 'node:fs';
 import path from 'node:path';

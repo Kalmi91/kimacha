@@ -22,11 +22,11 @@ export const CORPUS_NAMES: Record<'es' | 'en' | 'hu' | 'de', string[]> = {
   hu: [
     'anglia', 'anna', 'annát', 'balaton', 'budapesten', 'budapestre', 'esztert', 'európába', 'európában',
     'európát', 'holdra', 'john', 'kata', 'legfelsőbb', 'london', 'londonba', 'londonban', 'londonból',
-    'magyarországon', 'mary', 'metrobusszal', 'metrobús', 'mikulást', 'márton', 'mátrában', 'peter', 'péter',
-    'réka', 'rékát', 'sim-kártyáját', 'sim-kártyát', 'spanyolország', 'spanyolországba', 'spanyolországban',
-    'spanyolországból', 'szűzanyához', 'tom', 'wc-papír', 'zoli',
+    'magyarországon', 'mary', 'metrobusszal', 'metrobús', 'mikulást', 'márton', 'mátrában', 'peter', 'pin-kódom',
+    'péter', 'réka', 'rékát', 'sim-kártyáját', 'sim-kártyát', 'spanyolország', 'spanyolországba',
+    'spanyolországban', 'spanyolországból', 'szűzanyához', 'tom', 'wc-papír', 'zoli',
   ],
   de: [
-    'amerika', 'anna', 'england', 'peter', 'puebla', 'spanien',
+    'amerika', 'anna', 'peter', 'puebla', 'spanien',
   ],
 };
