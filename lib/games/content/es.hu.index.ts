@@ -84,6 +84,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'concordancia-tiempos': () => require('@/data/games/grammar-hu/es/concordancia-tiempos.json'),
   'condicionales-complejas': () => require('@/data/games/grammar-hu/es/condicionales-complejas.json'),
   'relativos-complejos': () => require('@/data/games/grammar-hu/es/relativos-complejos.json'),
+  'infinitivo-construcciones': () => require('@/data/games/grammar-hu/es/infinitivo-construcciones.json'),
   'condicionales-tipo2-3': () => require('@/data/games/grammar-hu/es/condicionales-tipo2-3.json'),
   'estilo-indirecto': () => require('@/data/games/grammar-hu/es/estilo-indirecto.json'),
   'comparativos-superlativos': () => require('@/data/games/grammar-hu/es/comparativos-superlativos.json'),

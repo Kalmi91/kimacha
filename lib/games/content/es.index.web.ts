@@ -87,6 +87,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'concordancia-tiempos', load: () => packEntry('grammar-es', 'concordancia-tiempos') },
   { id: 'condicionales-complejas', load: () => packEntry('grammar-es', 'condicionales-complejas') },
   { id: 'relativos-complejos', load: () => packEntry('grammar-es', 'relativos-complejos') },
+  { id: 'infinitivo-construcciones', load: () => packEntry('grammar-es', 'infinitivo-construcciones') },
   { id: 'condicionales-tipo2-3', load: () => packEntry('grammar-es', 'condicionales-tipo2-3') },
   { id: 'estilo-indirecto', load: () => packEntry('grammar-es', 'estilo-indirecto') },
   { id: 'comparativos-superlativos', load: () => packEntry('grammar-es', 'comparativos-superlativos') },

@@ -146,6 +146,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'concordancia-tiempos': 'exam',
   'condicionales-complejas': 'exam',
   'relativos-complejos': 'exam',
+  'infinitivo-construcciones': 'exam',
   'leismo-laismo': 'exam',
   'marcadores-discursivos': 'core',
   // --- Hungarian course (target hu), band from HU-TANTERV; A1 ---

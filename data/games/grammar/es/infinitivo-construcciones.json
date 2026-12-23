@@ -1,0 +1,1266 @@
+{
+  "schema": 2,
+  "topic": "infinitivo-construcciones",
+  "level": "C1",
+  "title": {
+    "en": "The infinitive instead of a whole clause",
+    "es": "El infinitivo en lugar de una oración"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "An infinitive can do the job of a whole clause. What stands before it gives the meaning.",
+        "es": "El infinitivo puede hacer el trabajo de toda una oración. Lo que va delante le da sentido."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "Al + infinitive means when (Al llegar, prendí la luz.).",
+            "es": "Al + infinitivo significa cuando (Al llegar, prendí la luz.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Nada más + infinitive means as soon as (Nada más comer, me dormí.).",
+            "es": "Nada más + infinitivo significa en cuanto (Nada más comer, me dormí.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Por + infinitive gives the cause (Lo multaron por manejar rápido.).",
+            "es": "Por + infinitivo da la causa (Lo multaron por manejar rápido.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Con + infinitive means just by doing it (Con gritar no ganas nada.).",
+            "es": "Con + infinitivo significa con solo hacerlo (Con gritar no ganas nada.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Same person: infinitive. Another person: que + subjunctive (Quiero salir. / Quiero que salgas.).",
+            "es": "Mismo sujeto: infinitivo. Otro sujeto: que + subjuntivo (Quiero salir. / Quiero que salgas.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "After ver and oír, the infinitive shows what somebody does (La vi salir.).",
+            "es": "Tras ver y oír, el infinitivo dice qué hace alguien (La vi salir.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Hacer means make, dejar means let (Me hizo esperar. No me dejan entrar.).",
+            "es": "Hacer obliga y dejar permite (Me hizo esperar. No me dejan entrar.)."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "infinitivo-nexos",
+      "noTableDeck": true,
+      "title": {
+        "en": "What goes with the infinitive",
+        "es": "Lo que acompaña al infinitivo"
+      },
+      "header": [
+        {
+          "en": "Before it",
+          "es": "Delante"
+        },
+        {
+          "en": "Meaning",
+          "es": "Sentido"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "al",
+          "cuando",
+          "al salir, cerré"
+        ],
+        [
+          "nada más",
+          "en cuanto",
+          "nada más llegar, comí"
+        ],
+        [
+          "por",
+          "causa",
+          "por llegar tarde"
+        ],
+        [
+          "con",
+          "con solo hacerlo",
+          "con llorar no basta"
+        ],
+        [
+          "antes de, querer",
+          "mismo sujeto",
+          "antes de salir"
+        ],
+        [
+          "que + subjuntivo",
+          "otro sujeto",
+          "antes de que salgas"
+        ],
+        [
+          "ver, oír",
+          "percibir",
+          "la oí cantar"
+        ],
+        [
+          "hacer, dejar",
+          "obligar, permitir",
+          "me hizo esperar"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "infinitivo-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Al ___ (enterarse, yo) del precio, casi me caigo.",
+          "enterarme",
+          "al: cuando"
+        ],
+        [
+          "Nada más ___ (acostarse, yo), empezó a ladrar el perro.",
+          "acostarme",
+          "nada más: en cuanto"
+        ],
+        [
+          "Nada ___ colgar el teléfono, me acordé de la otra pregunta.",
+          "más",
+          "nada más: en cuanto"
+        ],
+        [
+          "Pagaste el doble por no ___ (fijarse, tú) en la fecha.",
+          "fijarte",
+          "por: causa"
+        ],
+        [
+          "Con ___ (quejarse, tú) en la cocina no arreglas la fuga.",
+          "quejarte",
+          "con: con solo"
+        ],
+        [
+          "Antes de ___ (acostarse, tú), cierra la llave del gas.",
+          "acostarte",
+          "mismo sujeto"
+        ],
+        [
+          "Esconde el pastel antes de que ___ (llegar) tus primos.",
+          "lleguen",
+          "otro sujeto"
+        ],
+        [
+          "Mi mamá quiere que mi hermano ___ (estudiar) algo serio.",
+          "estudie",
+          "otro sujeto"
+        ],
+        [
+          "El plomero se fue sin ___ (despedirse) y sin cobrar.",
+          "despedirse",
+          "mismo sujeto"
+        ],
+        [
+          "Me comí su postre sin que mi hermana me ___ (ver).",
+          "viera",
+          "otro sujeto"
+        ],
+        [
+          "A tus perros ___ oí ladrar toda la noche.",
+          "los",
+          "percepción: pronombre"
+        ],
+        [
+          "A la nueva vecina ___ vi entrar con tres perros.",
+          "la",
+          "percepción: pronombre"
+        ],
+        [
+          "El dentista me hizo ___ (esperar) una hora con dolor.",
+          "esperar",
+          "hacer: obligar"
+        ],
+        [
+          "La casera no nos deja ___ (tener) ni un pez.",
+          "tener",
+          "dejar: permitir"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "One person or two?",
+        "es": "¿Una persona o dos?"
+      },
+      "pairs": [
+        {
+          "a": "antes de salir",
+          "b": "antes de que salgas",
+          "note": {
+            "en": "Antes de salir: the one who goes out also does the rest. Antes de que salgas: you go out, somebody else acts.",
+            "es": "Antes de salir: quien sale hace también lo demás. Antes de que salgas: sales tú y actúa otra persona."
+          },
+          "examples": [
+            {
+              "es": "Me tomo un café antes de salir.",
+              "tr": {
+                "en": "I have a coffee before going out.",
+                "es": "Me tomo un café antes de salir."
+              }
+            },
+            {
+              "es": "Te preparo un café antes de que salgas.",
+              "tr": {
+                "en": "I will make you a coffee before you go out.",
+                "es": "Te preparo un café antes de que salgas."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "The infinitive after al can have its own subject, placed after it: al salir el sol.",
+        "es": "El infinitivo con al puede llevar su propio sujeto, detrás: al salir el sol."
+      }
+    }
+  ],
+  "speak": {
+    "en": "An infinitive can stand for a whole clause. The small word in front of it gives the meaning: when, as soon as, because, or just by doing something. If both actions belong to the same person, the infinitive is enough. If another person acts, Spanish needs a clause with the subjunctive. After verbs of seeing and hearing, you name the person and then the action. The verbs for making and letting also take an infinitive.",
+    "es": "Un infinitivo puede ocupar el lugar de toda una oración. La palabrita que va delante le da el sentido: cuando, en cuanto, por una causa o con solo hacer algo. Si las dos acciones son de la misma persona, basta el infinitivo. Si actúa otra persona, hace falta una oración con subjuntivo. Después de los verbos para ver y oír se nombra a la persona y luego la acción. Los verbos para obligar y permitir también llevan infinitivo."
+  },
+  "glossary": [
+    {
+      "word": "sísmica",
+      "gloss": {
+        "en": "seismic, earthquake (alarm)",
+        "es": "de sismos"
+      }
+    },
+    {
+      "word": "oí",
+      "gloss": {
+        "en": "I heard",
+        "es": "escuché"
+      }
+    },
+    {
+      "word": "cadenero",
+      "gloss": {
+        "en": "bouncer",
+        "es": "portero de antro"
+      }
+    },
+    {
+      "word": "adentro",
+      "gloss": {
+        "en": "inside",
+        "es": "en el interior"
+      }
+    },
+    {
+      "word": "enterarme",
+      "gloss": {
+        "en": "to find out (I)",
+        "es": "enterarse, yo"
+      }
+    },
+    {
+      "word": "acostarme",
+      "gloss": {
+        "en": "to go to bed (I)",
+        "es": "irse a la cama, yo"
+      }
+    },
+    {
+      "word": "acostarte",
+      "gloss": {
+        "en": "to go to bed (you)",
+        "es": "irse a la cama, tú"
+      }
+    },
+    {
+      "word": "quejarte",
+      "gloss": {
+        "en": "to complain (you)",
+        "es": "protestar, tú"
+      }
+    },
+    {
+      "word": "multaron",
+      "gloss": {
+        "en": "they fined",
+        "es": "pusieron una multa"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ic-ch-01",
+      "sentence": "___ sonar la alarma sísmica, todos bajaron en pijama.",
+      "options": [
+        "Cuando",
+        "Al",
+        "En cuanto"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Sonar is an infinitive, and only al can stand before it.",
+        "es": "Sonar es infinitivo y delante solo cabe al."
+      },
+      "wrong": {
+        "Cuando": {
+          "en": "Cuando needs a conjugated verb, but sonar is an infinitive.",
+          "es": "Cuando pide verbo conjugado, pero sonar es infinitivo."
+        },
+        "En cuanto": {
+          "en": "En cuanto needs a conjugated verb, not the infinitive sonar.",
+          "es": "En cuanto pide verbo conjugado, no el infinitivo sonar."
+        }
+      },
+      "examples": [
+        "Al abrir la puerta, se escapó el gato.",
+        "Al ver la cuenta, pidió agua."
+      ],
+      "tr": {
+        "en": "When the quake alarm sounded, everyone came down in pyjamas.",
+        "es": "Al sonar la alarma sísmica, todos bajaron en pijama."
+      }
+    },
+    {
+      "id": "ic-ch-02",
+      "sentence": "Nada más ___ la quincena, pago la renta y se acabó.",
+      "options": [
+        "cobrar",
+        "cobrando",
+        "que cobrar"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Nada más takes a plain infinitive: cobrar.",
+        "es": "Nada más pide el infinitivo solo: cobrar."
+      },
+      "wrong": {
+        "cobrando": {
+          "en": "Nada más does not take a gerund such as cobrando.",
+          "es": "Nada más no lleva gerundio como cobrando."
+        },
+        "que cobrar": {
+          "en": "Que would turn it into nothing more than; here it means as soon as.",
+          "es": "Con que sería nada más que; aquí significa en cuanto."
+        }
+      },
+      "examples": [
+        "Nada más llegar, se quitó los zapatos.",
+        "Nada más verlo, supe que era él."
+      ],
+      "tr": {
+        "en": "As soon as I get my pay, I pay the rent and it is gone.",
+        "es": "Nada más cobrar la quincena, pago la renta y se acabó."
+      }
+    },
+    {
+      "id": "ic-ch-03",
+      "sentence": "Le quitaron la licencia ___ manejar borracho.",
+      "options": [
+        "para",
+        "a",
+        "por"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Driving drunk is the cause of the penalty: por.",
+        "es": "Manejar borracho es la causa del castigo: por."
+      },
+      "wrong": {
+        "para": {
+          "en": "Para gives a purpose, and nobody loses a licence in order to drive.",
+          "es": "Para indica finalidad y nadie pierde la licencia para manejar."
+        },
+        "a": {
+          "en": "A shows no cause; the reason for quitaron needs por.",
+          "es": "A no expresa causa; la razón de quitaron pide por."
+        }
+      },
+      "examples": [
+        "Lo corrieron por llegar tarde.",
+        "Gracias por avisar."
+      ],
+      "tr": {
+        "en": "His licence was taken away for drunk driving.",
+        "es": "Le quitaron la licencia por manejar borracho."
+      }
+    },
+    {
+      "id": "ic-ch-04",
+      "sentence": "No hace falta ir al banco: ___ llamar basta.",
+      "options": [
+        "al",
+        "con",
+        "en"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Basta says one thing is enough: con llamar.",
+        "es": "Basta dice que algo es suficiente: con llamar."
+      },
+      "wrong": {
+        "al": {
+          "en": "Al llamar would mean when you call, and basta asks for what is enough.",
+          "es": "Al llamar sería cuando llamas, y basta pide qué es suficiente."
+        },
+        "en": {
+          "en": "En does not go with basta to say what is enough.",
+          "es": "En no se usa con basta para decir qué es suficiente."
+        }
+      },
+      "examples": [
+        "Con pedirlo no pierdes nada.",
+        "Con verle la cara ya sé todo."
+      ],
+      "tr": {
+        "en": "No need to go to the bank: a call is enough.",
+        "es": "No hace falta ir al banco: con llamar basta."
+      }
+    },
+    {
+      "id": "ic-ch-05",
+      "sentence": "Estoy muerto de cansancio: este domingo quiero ___ hasta las doce.",
+      "options": [
+        "dormir",
+        "que duermo",
+        "durmiendo"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The one who wants also sleeps: infinitive.",
+        "es": "Quien quiere es quien duerme: infinitivo."
+      },
+      "wrong": {
+        "que duermo": {
+          "en": "Quiero and the sleeping are both mine, so no que.",
+          "es": "Quiero y dormir son de la misma persona: sin que."
+        },
+        "durmiendo": {
+          "en": "Quiero does not take a gerund like durmiendo.",
+          "es": "Quiero no lleva gerundio como durmiendo."
+        }
+      },
+      "examples": [
+        "Quiero pintar la sala este fin.",
+        "Prefiero pagar en efectivo."
+      ],
+      "tr": {
+        "en": "I am dead tired: this Sunday I want to sleep until noon.",
+        "es": "Estoy muerto de cansancio: este domingo quiero dormir hasta las doce."
+      }
+    },
+    {
+      "id": "ic-ch-06",
+      "sentence": "Mi jefe quiere que yo ___ el sábado, pero tengo boletos.",
+      "options": [
+        "trabajar",
+        "trabajo",
+        "trabaje"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The boss wants and I work: que + trabaje.",
+        "es": "Quiere el jefe y trabajo yo: que + trabaje."
+      },
+      "wrong": {
+        "trabajar": {
+          "en": "After que yo the verb must be conjugated, not trabajar.",
+          "es": "Tras que yo el verbo va conjugado, no trabajar."
+        },
+        "trabajo": {
+          "en": "Trabajo is indicative, but quiere que asks for the subjunctive.",
+          "es": "Trabajo es indicativo, pero quiere que pide subjuntivo."
+        }
+      },
+      "examples": [
+        "Quieren que paguemos hoy.",
+        "Quiero que me escuches."
+      ],
+      "tr": {
+        "en": "My boss wants me to work on Saturday, but I have tickets.",
+        "es": "Mi jefe quiere que yo trabaje el sábado, pero tengo boletos."
+      }
+    },
+    {
+      "id": "ic-ch-07",
+      "sentence": "Me lavo bien las manos antes de ___ la masa.",
+      "options": [
+        "tocando",
+        "tocar",
+        "que toco"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The same person washes and touches: antes de tocar.",
+        "es": "La misma persona lava y toca: antes de tocar."
+      },
+      "wrong": {
+        "tocando": {
+          "en": "Antes de does not take a gerund like tocando.",
+          "es": "Antes de no lleva gerundio como tocando."
+        },
+        "que toco": {
+          "en": "Antes de que would need another subject and toque, never toco.",
+          "es": "Antes de que pide otro sujeto y toque, nunca toco."
+        }
+      },
+      "examples": [
+        "Lee el contrato antes de firmar.",
+        "Comimos antes de salir."
+      ],
+      "tr": {
+        "en": "I wash my hands well before touching the dough.",
+        "es": "Me lavo bien las manos antes de tocar la masa."
+      }
+    },
+    {
+      "id": "ic-ch-08",
+      "sentence": "Desde la ventana vi ___ al vecino con mi escalera.",
+      "options": [
+        "salir",
+        "que salir",
+        "salido"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Vi plus a plain infinitive tells what he did.",
+        "es": "Vi más infinitivo solo dice lo que hizo."
+      },
+      "wrong": {
+        "que salir": {
+          "en": "Verbs of seeing take no que before an infinitive.",
+          "es": "Los verbos de ver no llevan que ante infinitivo."
+        },
+        "salido": {
+          "en": "Salido alone needs haber; after vi it does not fit.",
+          "es": "Salido solo pide haber; tras vi no encaja."
+        }
+      },
+      "examples": [
+        "Vi llegar el camión de la basura.",
+        "No lo vi salir."
+      ],
+      "tr": {
+        "en": "From the window I saw the neighbour leave with my ladder.",
+        "es": "Desde la ventana vi salir al vecino con mi escalera."
+      }
+    },
+    {
+      "id": "ic-ch-09",
+      "sentence": "¿Mi esposo? En veinte años nunca lo he oído ___ perdón.",
+      "options": [
+        "que pide",
+        "pedido",
+        "pedir"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Lo he oído is followed by the infinitive: pedir.",
+        "es": "A lo he oído le sigue el infinitivo: pedir."
+      },
+      "wrong": {
+        "que pide": {
+          "en": "Lo already names him, so no que clause follows.",
+          "es": "Lo ya lo nombra, así que no sigue que."
+        },
+        "pedido": {
+          "en": "Pedido would need its own haber after oído.",
+          "es": "Pedido necesitaría su propio haber tras oído."
+        }
+      },
+      "examples": [
+        "La oí cerrar la puerta.",
+        "Nunca lo he oído cantar."
+      ],
+      "tr": {
+        "en": "My husband? In twenty years I have never heard him apologise.",
+        "es": "¿Mi esposo? En veinte años nunca lo he oído pedir perdón."
+      }
+    },
+    {
+      "id": "ic-ch-10",
+      "sentence": "Ese trámite me hizo ___ toda la mañana en la fila.",
+      "options": [
+        "perdiendo",
+        "perder",
+        "que perdía"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Hacer takes the infinitive: me hizo perder.",
+        "es": "Hacer lleva infinitivo: me hizo perder."
+      },
+      "wrong": {
+        "perdiendo": {
+          "en": "After me hizo no gerund like perdiendo goes.",
+          "es": "Tras me hizo no va un gerundio como perdiendo."
+        },
+        "que perdía": {
+          "en": "Me already names who, so no que clause follows hizo.",
+          "es": "Me ya dice quién; tras hizo no va que."
+        }
+      },
+      "examples": [
+        "Me hizo reír con su excusa.",
+        "Nos hicieron firmar tres veces."
+      ],
+      "tr": {
+        "en": "That paperwork made me waste the whole morning in the queue.",
+        "es": "Ese trámite me hizo perder toda la mañana en la fila."
+      }
+    },
+    {
+      "id": "ic-ch-11",
+      "sentence": "El cadenero no nos dejó ___ por los tenis.",
+      "options": [
+        "entrar",
+        "entrando",
+        "entramos"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Dejar takes the infinitive: no nos dejó entrar.",
+        "es": "Dejar lleva infinitivo: no nos dejó entrar."
+      },
+      "wrong": {
+        "entrando": {
+          "en": "Dejó does not permit a gerund like entrando.",
+          "es": "Dejó no permite un gerundio como entrando."
+        },
+        "entramos": {
+          "en": "Nos already says who, so entramos cannot be conjugated again.",
+          "es": "Nos ya dice quién; entramos sobra conjugado."
+        }
+      },
+      "examples": [
+        "Déjame pensar un momento.",
+        "Mi papá no me dejaba salir."
+      ],
+      "tr": {
+        "en": "The bouncer did not let us in because of our trainers.",
+        "es": "El cadenero no nos dejó entrar por los tenis."
+      }
+    },
+    {
+      "id": "ic-ch-12",
+      "sentence": "El ruido de la obra no me deja ___ desde el lunes.",
+      "options": [
+        "que duermo",
+        "durmiendo",
+        "dormir"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "No me deja is followed by the infinitive: dormir.",
+        "es": "A no me deja le sigue el infinitivo: dormir."
+      },
+      "wrong": {
+        "que duermo": {
+          "en": "Me already marks who sleeps, so que duermo does not fit.",
+          "es": "Me ya marca quién duerme; no cabe que duermo."
+        },
+        "durmiendo": {
+          "en": "Deja does not take a gerund like durmiendo here.",
+          "es": "Deja no lleva aquí gerundio como durmiendo."
+        }
+      },
+      "examples": [
+        "El calor no me deja trabajar.",
+        "No la dejan manejar todavía."
+      ],
+      "tr": {
+        "en": "The noise from the building site has not let me sleep since Monday.",
+        "es": "El ruido de la obra no me deja dormir desde el lunes."
+      }
+    },
+    {
+      "id": "ic-ch-13",
+      "sentence": "Por ___ las llaves adentro, tuve que llamar al cerrajero.",
+      "options": [
+        "dejé",
+        "dejar",
+        "dejando"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Por gives the cause with an infinitive: por dejar.",
+        "es": "Por da la causa con infinitivo: por dejar."
+      },
+      "wrong": {
+        "dejé": {
+          "en": "Dejé is conjugated, but por here needs an infinitive.",
+          "es": "Dejé está conjugado y este por pide infinitivo."
+        },
+        "dejando": {
+          "en": "Por does not take a gerund like dejando.",
+          "es": "Por no lleva gerundio como dejando."
+        }
+      },
+      "examples": [
+        "Me enfermé por comer en la calle.",
+        "La multaron por estacionarse mal."
+      ],
+      "tr": {
+        "en": "Because I left the keys inside, I had to call the locksmith.",
+        "es": "Por dejar las llaves adentro, tuve que llamar al cerrajero."
+      }
+    },
+    {
+      "id": "ic-ch-14",
+      "sentence": "Te llamo para que me ___ la receta del mole.",
+      "options": [
+        "pasar",
+        "pasas",
+        "pases"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "I call and you send: para que + pases.",
+        "es": "Llamo yo y pasas tú: para que + pases."
+      },
+      "wrong": {
+        "pasar": {
+          "en": "Que plus me needs a conjugated verb, not pasar.",
+          "es": "Que más me pide verbo conjugado, no pasar."
+        },
+        "pasas": {
+          "en": "Pasas is indicative; para que takes the subjunctive.",
+          "es": "Pasas es indicativo; para que pide subjuntivo."
+        }
+      },
+      "examples": [
+        "Vine para ayudarte.",
+        "Vine para que descanses."
+      ],
+      "tr": {
+        "en": "I am calling so that you send me the mole recipe.",
+        "es": "Te llamo para que me pases la receta del mole."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "ic-match-01",
+      "pairs": [
+        {
+          "es": "al salir",
+          "en": "when I leave"
+        },
+        {
+          "es": "nada más salir",
+          "en": "the moment I leave"
+        },
+        {
+          "es": "por salir",
+          "en": "because of leaving"
+        },
+        {
+          "es": "con salir",
+          "en": "just by leaving"
+        },
+        {
+          "es": "sin salir",
+          "en": "without leaving"
+        },
+        {
+          "es": "antes de salir",
+          "en": "before leaving"
+        }
+      ]
+    },
+    {
+      "id": "ic-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Al ___ (enterarse, yo) del precio, casi me caigo.",
+      "answer": "enterarme",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "enterarse": {
+          "en": "I am the one who finds out, so the pronoun changes: enterarme.",
+          "es": "Me entero yo, así que cambia el pronombre: enterarme."
+        }
+      }
+    },
+    {
+      "id": "ic-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Nada más ___ (acostarse, yo), empezó a ladrar el perro.",
+      "answer": "acostarme",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "me acosté": {
+          "en": "Nada más takes the infinitive with its pronoun attached: acostarme.",
+          "es": "Nada más pide infinitivo con el pronombre pegado: acostarme."
+        }
+      }
+    },
+    {
+      "id": "ic-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Nada ___ colgar el teléfono, me acordé de la otra pregunta.",
+      "answer": "más",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "menos": {
+          "en": "The fixed phrase for as soon as is nada más.",
+          "es": "La expresión fija para en cuanto es nada más."
+        }
+      }
+    },
+    {
+      "id": "ic-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Pagaste el doble por no ___ (fijarse, tú) en la fecha.",
+      "answer": "fijarte",
+      "accept": [
+        "haberte fijado"
+      ],
+      "table": "infinitivo-frases",
+      "wrong": {
+        "fijaste": {
+          "en": "Por no takes an infinitive, here with te: fijarte.",
+          "es": "Por no pide infinitivo, aquí con te: fijarte."
+        }
+      }
+    },
+    {
+      "id": "ic-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Con ___ (quejarse, tú) en la cocina no arreglas la fuga.",
+      "answer": "quejarte",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "quejas": {
+          "en": "After con the verb stays in the infinitive, with te: quejarte.",
+          "es": "Tras con el verbo queda en infinitivo, con te: quejarte."
+        }
+      }
+    },
+    {
+      "id": "ic-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Antes de ___ (acostarse, tú), cierra la llave del gas.",
+      "answer": "acostarte",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "te acuestes": {
+          "en": "You go to bed and you close the tap: acostarte.",
+          "es": "Tú te acuestas y tú cierras la llave: acostarte."
+        }
+      }
+    },
+    {
+      "id": "ic-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Esconde el pastel antes de que ___ (llegar) tus primos.",
+      "answer": "lleguen",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "llegar": {
+          "en": "The cousins arrive, you hide: que + lleguen.",
+          "es": "Llegan los primos y escondes tú: que + lleguen."
+        }
+      }
+    },
+    {
+      "id": "ic-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi mamá quiere que mi hermano ___ (estudiar) algo serio.",
+      "answer": "estudie",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "estudiar": {
+          "en": "Mom wants, my brother studies: que needs estudie.",
+          "es": "Quiere mi mamá y estudia mi hermano: que pide estudie."
+        }
+      }
+    },
+    {
+      "id": "ic-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El plomero se fue sin ___ (despedirse) y sin cobrar.",
+      "answer": "despedirse",
+      "accept": [
+        "haberse despedido"
+      ],
+      "table": "infinitivo-frases",
+      "wrong": {
+        "se despidiera": {
+          "en": "The plumber leaves and says no goodbye himself: despedirse.",
+          "es": "El mismo plomero se va y no se despide: despedirse."
+        }
+      }
+    },
+    {
+      "id": "ic-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Me comí su postre sin que mi hermana me ___ (ver).",
+      "answer": "viera",
+      "accept": [
+        "viese",
+        "hubiera visto",
+        "hubiese visto"
+      ],
+      "table": "infinitivo-frases",
+      "wrong": {
+        "ver": {
+          "en": "My sister is another person and me comí is past: viera.",
+          "es": "Mi hermana es otro sujeto y me comí es pasado: viera."
+        }
+      }
+    },
+    {
+      "id": "ic-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "A tus perros ___ oí ladrar toda la noche.",
+      "answer": "los",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "les": {
+          "en": "The dogs are what you hear, a direct object: los.",
+          "es": "Los perros son lo que se oye, objeto directo: los."
+        }
+      }
+    },
+    {
+      "id": "ic-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "A la nueva vecina ___ vi entrar con tres perros.",
+      "answer": "la",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "le": {
+          "en": "La vecina is the person seen, so the direct pronoun: la.",
+          "es": "La vecina es la persona vista, pronombre directo: la."
+        }
+      }
+    },
+    {
+      "id": "ic-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El dentista me hizo ___ (esperar) una hora con dolor.",
+      "answer": "esperar",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "esperando": {
+          "en": "After me hizo comes the infinitive: esperar.",
+          "es": "Tras me hizo va el infinitivo: esperar."
+        }
+      }
+    },
+    {
+      "id": "ic-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "La casera no nos deja ___ (tener) ni un pez.",
+      "answer": "tener",
+      "table": "infinitivo-frases",
+      "wrong": {
+        "tengamos": {
+          "en": "Nos already names who, so deja takes the infinitive: tener.",
+          "es": "Nos ya dice quién, así que deja lleva infinitivo: tener."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ic-why-01",
+      "es": "Al oír el precio, mi papá se sentó.",
+      "target": "Al oír",
+      "tr": {
+        "en": "When he heard the price, my dad sat down.",
+        "es": "Al oír el precio, mi papá se sentó."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "at the moment he heard it",
+            "es": "en el momento de oírlo"
+          }
+        },
+        {
+          "text": {
+            "en": "before hearing it",
+            "es": "antes de oírlo"
+          },
+          "wrong": {
+            "en": "Before would be antes de; here it says al.",
+            "es": "Antes sería antes de; aquí dice al."
+          }
+        },
+        {
+          "text": {
+            "en": "without hearing it",
+            "es": "sin oírlo"
+          },
+          "wrong": {
+            "en": "Without would be sin oír, but the word here is al.",
+            "es": "Sin oírlo llevaría sin, pero aquí está al."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ic-why-02",
+      "es": "Con pedir perdón no arreglas la ventana.",
+      "target": "Con pedir",
+      "tr": {
+        "en": "Just saying sorry will not fix the window.",
+        "es": "Con pedir perdón no arreglas la ventana."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "while you say sorry",
+            "es": "mientras te disculpas"
+          },
+          "wrong": {
+            "en": "Two actions at once would need a gerund, not con.",
+            "es": "Dos acciones a la vez pedirían gerundio, no con."
+          }
+        },
+        {
+          "text": {
+            "en": "because you said sorry",
+            "es": "porque pediste perdón"
+          },
+          "wrong": {
+            "en": "A cause would be por pedir; con says that this is not enough.",
+            "es": "La causa sería por pedir; con dice que eso no basta."
+          }
+        },
+        {
+          "text": {
+            "en": "an apology alone is not enough",
+            "es": "disculparse no basta"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ic-why-03",
+      "es": "A mi primo lo corrieron por llegar tarde.",
+      "target": "por llegar",
+      "tr": {
+        "en": "My cousin was fired for being late.",
+        "es": "A mi primo lo corrieron por llegar tarde."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the aim of firing him",
+            "es": "el fin de correrlo"
+          },
+          "wrong": {
+            "en": "An aim would take para; por looks back at a reason.",
+            "es": "El fin llevaría para; por mira a la razón."
+          }
+        },
+        {
+          "text": {
+            "en": "the reason he was fired",
+            "es": "la razón del despido"
+          }
+        },
+        {
+          "text": {
+            "en": "the time they fired him",
+            "es": "la hora del despido"
+          },
+          "wrong": {
+            "en": "A time would be al llegar tarde, not por.",
+            "es": "El momento sería al llegar tarde, no por."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "ic-why-04",
+      "es": "La vi salir del banco.",
+      "target": "vi salir",
+      "tr": {
+        "en": "I saw her leave the bank.",
+        "es": "La vi salir del banco."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "she left and I watched",
+            "es": "yo miré mientras ella se iba"
+          }
+        },
+        {
+          "text": {
+            "en": "I saw her as I left",
+            "es": "la vi cuando salí"
+          },
+          "wrong": {
+            "en": "That would be al salir yo; here salir belongs to la.",
+            "es": "Eso sería al salir yo; aquí salir es de ella."
+          }
+        },
+        {
+          "text": {
+            "en": "I learned she had left",
+            "es": "supe que ya no estaba"
+          },
+          "wrong": {
+            "en": "Vi salir means my own eyes saw it happen.",
+            "es": "Vi salir significa que lo vi con mis ojos."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ic-why-05",
+      "es": "El mecánico me hizo esperar dos horas.",
+      "target": "hizo esperar",
+      "tr": {
+        "en": "The mechanic made me wait two hours.",
+        "es": "El mecánico me hizo esperar dos horas."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "he waited for me",
+            "es": "él me esperó"
+          },
+          "wrong": {
+            "en": "That would be me esperó; hizo puts the waiting on me.",
+            "es": "Eso sería me esperó; con hizo espero yo."
+          }
+        },
+        {
+          "text": {
+            "en": "he kindly let me wait",
+            "es": "me permitió esperar"
+          },
+          "wrong": {
+            "en": "Permission would be me dejó; hizo means he caused it.",
+            "es": "El permiso sería me dejó; hizo indica que lo causó."
+          }
+        },
+        {
+          "text": {
+            "en": "I waited because of him",
+            "es": "esperé por su culpa"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ic-why-06",
+      "es": "No me dejan entrar con comida.",
+      "target": "dejan entrar",
+      "tr": {
+        "en": "I am not allowed in with food.",
+        "es": "No me dejan entrar con comida."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "they leave me at the door",
+            "es": "me abandonan en la puerta"
+          },
+          "wrong": {
+            "en": "Dejar plus infinitive is about permission, not about leaving someone.",
+            "es": "Dejar más infinitivo habla de permiso, no de abandono."
+          }
+        },
+        {
+          "text": {
+            "en": "I do not have permission",
+            "es": "no tengo permiso"
+          }
+        },
+        {
+          "text": {
+            "en": "nobody forces me in",
+            "es": "nadie me obliga a pasar"
+          },
+          "wrong": {
+            "en": "Forcing would be hacer; dejar is allowing.",
+            "es": "Obligar sería hacer; dejar es permitir."
+          }
+        }
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

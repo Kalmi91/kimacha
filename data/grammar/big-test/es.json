@@ -883,6 +883,22 @@
     { "id": "es-bt-c1-28", "level": "C1", "topic": "condicionales-complejas", "kind": "gap",
       "lines": ["Deja la puerta abierta por si tu tía ___ sin llaves."],
       "options": ["llegue","llegar","llegará","llega"], "correct": 3,
-      "why": "Por si takes the indicative." }
+      "why": "Por si takes the indicative." },
+    { "id": "es-bt-c1-29", "level": "C1", "topic": "infinitivo-construcciones", "kind": "gap",
+      "lines": ["___ prender la estufa, se fue el gas."],
+      "options": ["Cuando","Al","En cuanto","Mientras"], "correct": 1,
+      "why": "Only al stands before an infinitive." },
+    { "id": "es-bt-c1-30", "level": "C1", "topic": "infinitivo-construcciones", "kind": "gap",
+      "lines": ["El maestro nos hizo ___ la carta tres veces."],
+      "options": ["escribiendo","escribimos","escribir","que escribir"], "correct": 2,
+      "why": "Hacer takes the infinitive." },
+    { "id": "es-bt-c1-31", "level": "C1", "topic": "infinitivo-construcciones", "kind": "gap",
+      "lines": ["Mis papás quieren que yo ___ a la boda."],
+      "options": ["voy","ir","iré","vaya"], "correct": 3,
+      "why": "Another subject needs que and the subjunctive." },
+    { "id": "es-bt-c1-32", "level": "C1", "topic": "infinitivo-construcciones", "kind": "gap",
+      "lines": ["Lo regañaron por ___ el celular en la junta."],
+      "options": ["contestar","contestó","contestando","conteste"], "correct": 0,
+      "why": "Por gives the cause with an infinitive." }
   ]
 }
