@@ -4,12 +4,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import type { PcicItem } from '@/data/pcic';
+import { findPcicItem, setPcicTarget, type PcicItem } from '@/data/pcic';
 import type { WordEntry } from '@/data/words';
 import { glossPhrases, type GlossInfo } from '@/lib/games/gloss';
 import { gradePcicAnswer } from '@/lib/pcicMatch';
-import { phraseDistractorPool } from '@/lib/phraseDistractors';
-import { gapByLemma } from '@/lib/practice/gapFill';
+import { buildGlossMap } from '@/lib/games/gloss';
+import { phraseDistractorPool, phraseDistractorsOf } from '@/lib/phraseDistractors';
+import { posOf } from '@/lib/pcicPos';
+import { gapByLemma, gapTaskFor } from '@/lib/practice/gapFill';
 
 const ROOT = path.join(__dirname, '..', '..');
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1'];
@@ -91,5 +93,25 @@ describe('a tap on a word of the phrase', () => {
     glossPhrases('Te llamo al rato.', map, { learnedLang: 'es', nativeLang: 'en' }, [phrase]);
     expect([...map.keys()]).toEqual(['al']);
     expect(map.get('al')).toMatchObject({ learned: 'al rato', native: 'later' });
+  });
+});
+
+describe('the card "al rato"', () => {
+  beforeAll(() => setPcicTarget('es'));
+  const card = () => findPcicItem('o5383')!;
+
+  it('has the phrase chip, the whole phrase as its gap and adverbs as its distractors', () => {
+    expect(card()).toMatchObject({ es: 'al rato', kind: 'phrase', pos: 'phrase' });
+    expect(posOf(card())).toEqual({ pos: 'phrase' });
+    expect(gapTaskFor(card(), 'es')).toMatchObject({ before: 'Ahora estoy comiendo, te llamo ', answer: 'al rato', after: '.' });
+    const pool = phraseDistractorsOf(card())!;
+    expect(pool.length).toBeGreaterThanOrEqual(3);
+    expect(pool.filter((i) => i.kind === 'sentence' || i.pos !== 'adv')).toEqual([]);
+  });
+
+  it('a tap on "al" shows the phrase, a tap on "rato" the card of rato', () => {
+    const map = buildGlossMap('Te llamo al rato.', { learnedLang: 'es', nativeLang: 'en' });
+    expect(map.get('al')?.learned).toBe('al rato');
+    expect(map.get('rato')?.learned).toBe('el rato');
   });
 });

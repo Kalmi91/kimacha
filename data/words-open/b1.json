@@ -18695,5 +18695,17 @@
     "sentence_es": "No quiero manchar la camisa antes de la entrevista.",
     "sentence_en": "I don't want to stain my shirt before the interview.",
     "sentence_lemmas": ["no", "querer", "manchar", "el", "camisa", "antes", "de", "el", "entrevista"]
+  },
+  {
+    "order": 5383,
+    "level": "B1",
+    "pos": "phrase",
+    "lemma": "al rato",
+    "es": "al rato",
+    "en": "later, in a while",
+    "hint_en": "She is busy and will call you *later*.",
+    "sentence_es": "Ahora estoy comiendo, te llamo al rato.",
+    "sentence_en": "I'm eating now, I'll call you later.",
+    "sentence_lemmas": ["ahora", "estar", "comer", "te", "llamar", "al rato", "al rato"]
   }
 ]
