@@ -616,7 +616,7 @@
         }
       },
       "examples": [
-        "Ich nehme den Bus oder das Rad, je nachdem, wie spät es ist.",
+        "Ich nehme Bus oder Rad, je nachdem, wie spät es ist.",
         "Er bleibt, je nachdem, ob er Zeit hat."
       ],
       "tr": {
@@ -880,14 +880,14 @@
       "options": [
         {
           "text": {
-            "en": "sollte at the start replaces wenn and marks a possible but unlikely case",
-            "es": "sollte al principio sustituye a wenn y marca un caso posible pero poco probable"
+            "en": "its first position marks a possible but unlikely case",
+            "es": "al ir primero marca un caso posible pero poco probable"
           }
         },
         {
           "text": {
-            "en": "sollte says that the lift has a duty to break down",
-            "es": "sollte dice que el elevador tiene la obligación de fallar"
+            "en": "the verb says that the lift has a duty to break down",
+            "es": "el verbo dice que el elevador tiene la obligación de fallar"
           },
           "wrong": {
             "en": "Here sollte has no sense of duty. It only marks a condition.",
@@ -978,8 +978,8 @@
         },
         {
           "text": {
-            "en": "it is part of the fixed phrase es sei denn, which means unless",
-            "es": "es parte de la expresión fija es sei denn, que significa a menos que"
+            "en": "part of a fixed phrase: unless",
+            "es": "parte de una frase fija: a menos que"
           }
         }
       ],
@@ -997,8 +997,8 @@
       "options": [
         {
           "text": {
-            "en": "sonst means if you do not, so it carries the condition itself",
-            "es": "sonst significa si no lo haces, así que lleva la condición en sí"
+            "en": "sonst means if you do not",
+            "es": "sonst significa si no lo haces"
           }
         },
         {

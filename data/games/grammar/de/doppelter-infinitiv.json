@@ -921,14 +921,14 @@
       "options": [
         {
           "text": {
-            "en": "müssen stays an infinitive because another verb, bleiben, goes with it",
-            "es": "müssen queda en infinitivo porque lo acompaña otro verbo, bleiben"
+            "en": "another verb goes with it, so it stays infinitive",
+            "es": "lo acompaña otro verbo, así que queda en infinitivo"
           }
         },
         {
           "text": {
-            "en": "müssen is here a present plural form",
-            "es": "müssen es aquí un presente plural"
+            "en": "it is a present tense plural form in this sentence",
+            "es": "en esta oración es un presente en plural"
           },
           "wrong": {
             "en": "The finite verb is habe; müssen at the end is not conjugated.",
@@ -960,8 +960,8 @@
       "options": [
         {
           "text": {
-            "en": "lassen means that she stopped repairing the bike",
-            "es": "lassen significa que dejó de reparar la bicicleta"
+            "en": "she has now stopped repairing the bike",
+            "es": "ella ya dejó de reparar la bicicleta"
           },
           "wrong": {
             "en": "Infinitive + lassen means to have something done or to allow it, not to stop.",
@@ -970,8 +970,8 @@
         },
         {
           "text": {
-            "en": "lassen shows that someone else did the repair for her",
-            "es": "lassen indica que otra persona hizo la reparación por ella"
+            "en": "someone else did the repair for her",
+            "es": "otra persona hizo la reparación por ella"
           }
         },
         {
@@ -1038,8 +1038,8 @@
       "options": [
         {
           "text": {
-            "en": "the Präteritum is the usual everyday past of modal verbs",
-            "es": "el Präteritum es el pasado habitual de los verbos modales"
+            "en": "the Präteritum is usual for modal verbs",
+            "es": "el Präteritum es lo habitual en modales"
           }
         },
         {

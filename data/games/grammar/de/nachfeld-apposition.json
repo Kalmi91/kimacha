@@ -928,8 +928,8 @@
       "options": [
         {
           "text": {
-            "en": "the phrase is moved after the verb to stress it, mostly in speech",
-            "es": "el grupo se pone después del verbo para enfatizarlo, sobre todo al hablar"
+            "en": "the phrase is moved back for stress",
+            "es": "el grupo va al final para dar énfasis"
           }
         },
         {
@@ -1006,8 +1006,8 @@
       "options": [
         {
           "text": {
-            "en": "dative because Hausmeister is the person who speaks",
-            "es": "dativo porque Hausmeister es la persona que habla"
+            "en": "dative because this noun is the person who speaks",
+            "es": "dativo porque este sustantivo es quien habla"
           },
           "wrong": {
             "en": "The speakers are wir. The case comes from the noun the apposition describes.",
@@ -1016,8 +1016,8 @@
         },
         {
           "text": {
-            "en": "accusative, because it is the second object of sprechen",
-            "es": "acusativo, porque es el segundo objeto de sprechen"
+            "en": "accusative, as it is the second object of the verb",
+            "es": "acusativo, porque es el segundo objeto del verbo"
           },
           "wrong": {
             "en": "unserem is dative, and sprechen mit has no accusative object here.",
@@ -1026,8 +1026,8 @@
         },
         {
           "text": {
-            "en": "dative, the same case as Herrn Koch after mit",
-            "es": "dativo, el mismo caso que Herrn Koch tras mit"
+            "en": "dative, the same case as the noun after mit",
+            "es": "dativo, el mismo caso que el sustantivo tras mit"
           }
         }
       ],
