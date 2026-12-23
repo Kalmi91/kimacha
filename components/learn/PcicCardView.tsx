@@ -27,15 +27,14 @@ import { introSides } from '@/lib/learn/introCard'; import { isIntroduced } from
 import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components/learn/dockScrollInsets';
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
-import MistakesEntry from '@/components/learn/MistakesEntry';
+import MistakesEntry from '@/components/learn/MistakesEntry'; import OtherWordNote from '@/components/learn/OtherWordNote';
 import LookHeader, { LineFooter } from '@/components/learn/LookHeader';
 import { useSkin } from '@/lib/useSkin';
 import { ColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
 import FatigueOffer from '@/components/learn/FatigueOffer';
 import RetypePractice, { useRetypeRowScroll, type RetypeHandle } from '@/components/learn/RetypePractice';
-import LevelPickerSheet from '@/components/LevelPickerSheet';
-import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
+import LevelPickerSheet from '@/components/LevelPickerSheet'; import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import { infoButtonVisible, questionSentenceOf } from '@/lib/infoGate';
 import { noteLessonFor } from '@/lib/grammar/noteLesson';
 import DoneBadge from '@/components/DoneBadge';
@@ -47,7 +46,7 @@ import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
 // The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
 type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'recallCard' | 'handleRecall' | 'flowRows';
-export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null }
+export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | 'otherWord' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null; otherWord?: string | null }
   & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
 export default function PcicCardView({
@@ -109,7 +108,7 @@ export default function PcicCardView({
   handleCheck,
   handleGrade,
   handleDontLearn,
-  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall,
+  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, otherWord,
 }: PcicCardViewProps) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -520,6 +519,7 @@ export default function PcicCardView({
       <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />
       {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
       <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
+      {!grade && !!otherWord && <OtherWordNote word={otherWord} style={[styles.hintText, { color: colors.text }]} />}
       {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
     </>
   );
