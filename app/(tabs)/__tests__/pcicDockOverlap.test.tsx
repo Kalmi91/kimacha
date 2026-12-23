@@ -35,7 +35,6 @@ import { act, fireEvent, render } from '@testing-library/react-native';
 import { DeviceEventEmitter, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput } from 'react-native';
 
 import { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
-import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { getDb } from '@/lib/database';
 import PcicScreen from '../index';
 import { makeFlush } from '@/test-utils/flush';
@@ -67,7 +66,7 @@ describe('PCIC tab: the card never runs under the docked Next bar', () => {
     return utils;
   };
 
-  it('keyboard closed: the scroller ends at the bar, with the Knew it row inside, and the 💬 button is in the header row', async () => {
+  it('keyboard closed: the scroller ends at the bar, with the Knew it row inside, and the 💬 button is at the top, not over the card', async () => {
     const utils = await revealTallCard();
     const { getByText, UNSAFE_getByType } = utils;
 
@@ -81,14 +80,14 @@ describe('PCIC tab: the card never runs under the docked Next bar', () => {
     // distance of the scroller's bottom edge / of the bar's top edge above the container's bottom edge
     const scrollerBottom = (container.padding as number) + ((scroller.marginBottom as number) ?? 0);
     const barTop = NAV_BAR + DOCK_H;
-    // the card gets all the room above the bar (the 💬 button no longer floats over the bottom edge, it is in the header row)
+    // the card gets all the room above the bar (the 💬 button no longer floats over the bottom edge, it is in the tab's header)
     expect(scrollerBottom).toBeGreaterThanOrEqual(barTop);
     expect(scrollerBottom).toBeLessThan(barTop + FAB_CLEARANCE);
     expect(content.paddingBottom).toBe(0);
     const fab = StyleSheet.flatten(utils.getByLabelText('Feedback').props.style);
-    expect(fab.position).not.toBe('absolute');
-    // the Learn header's 💬 is the compact, level-chip-sized one
-    expect(fab.width).toBe(HEADER_CHIP.width);
+    // no navigator header in jest, so the button takes its place in the top right corner
+    expect(fab.top).toBeDefined();
+    expect(fab.bottom).toBeUndefined();
   });
 
   it('keyboard open: the typing layout is unchanged (full-height scroller, room under the bar as padding)', async () => {

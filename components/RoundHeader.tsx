@@ -33,7 +33,6 @@ export default function RoundHeader({
 }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const segments = progress ? Math.min(8, Math.max(5, progress.total)) : 8;
   const pct = progress && progress.total > 0 ? Math.max(0, Math.min(100, (progress.done / progress.total) * 100)) : 0;
   return (
     <View testID="round-header" style={styles.row}>
@@ -43,7 +42,6 @@ export default function RoundHeader({
           <ProgressBar
             testID={progressTestID}
             pct={pct}
-            segments={segments}
             trackStyle={styles.track}
             trackColor={colors.border}
             fillStyle={styles.fill}

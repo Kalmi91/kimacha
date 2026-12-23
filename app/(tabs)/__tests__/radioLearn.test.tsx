@@ -70,7 +70,7 @@ describe('Learn tab in Kitchen radio', () => {
     mockItems = [MOTHER, LONG];
   });
 
-  it('the header has four columns, a number with its label under it, and the progress with the word total', async () => {
+  it('the header has four columns, a number with its label under it, and the progress without the word total', async () => {
     const view = await open('radio');
     expect(view.getByTestId('learn-level-chip')).toHaveTextContent(/A1/);
     const columns = [['due', '0', 'due'], ['new', '2', 'new'], ['done', '0', 'done'], ['xp', '0/50', 'XP']];
@@ -79,7 +79,7 @@ describe('Learn tab in Kitchen radio', () => {
       expect(view.getByTestId(`learn-count-${id}-label`)).toHaveTextContent(label);
       expect(flat(view.getByTestId(`learn-count-${id}-value`)).fontFamily).toBe('Bitter-Bold');
     }
-    expect(view.getByText('2 words')).toBeTruthy();
+    expect(view.queryByText('2 words')).toBeNull();
     expect(view.getByTestId('learn-progress-fill')).toBeTruthy();
   });
 
@@ -98,7 +98,7 @@ describe('Learn tab in Kitchen radio', () => {
     const onTired = jest.fn();
     const onUndo = jest.fn();
     const view = render(
-      <ThemeProvider><LookHeader level="A1" onLevel={() => {}} showTired tired={false} onTired={onTired} onUndo={onUndo} feedback={null} counts={{ total: 2, due: 0, fresh: 2, done: 0, xp: 0 }} showCounts pct={0} /></ThemeProvider>,
+      <ThemeProvider><LookHeader level="A1" onLevel={() => {}} showTired tired={false} onTired={onTired} onUndo={onUndo} counts={{ due: 0, fresh: 2, done: 0, xp: 0 }} showCounts pct={0} /></ThemeProvider>,
     );
     await flush();
     fireEvent.press(view.getByTestId('learn-tired'));

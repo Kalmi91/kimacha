@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -23,8 +24,9 @@ type ColorScheme = (typeof Colors)['light'];
 function LineArt({ g }: { g: GrammarColors }) {
   const { width, height, fontScale } = useWindowDimensions();
   const wide = useWideLayout();
+  // on a phone this look has the largest word and an example speaker under the picture: 56 more keeps the example above the buttons
   // a laptop window is low: a slightly smaller picture keeps the word and the buttons on the screen
-  const scale = wide ? (height >= 800 ? 1 : height >= 560 ? 0.7 : 0) : artScale(height, fontScale);
+  const scale = wide ? (height >= 800 ? 1 : height >= 560 ? 0.7 : 0) : artScale(height - TAB_HEADER_HEIGHT - 56, fontScale);
   if (scale === 0) return null;
   const art = LOOK_ART.line;
   const w = Math.min(width, NIGHT_MAX_WIDTH) * scale;

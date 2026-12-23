@@ -79,7 +79,7 @@ it.each(['yes', 'no'])('replaces the card, keeps the header and returns to the c
   expect(screen.queryByText('✓ Check')).toBeNull();
   expect(screen.UNSAFE_queryByType(TextInput)).toBeNull();
   expect(screen.UNSAFE_getByType(LevelPickerSheet)).toBeTruthy();
-  expect(screen.UNSAFE_getAllByType(ScreenFeedback).some(node => node.props.placement === 'inline')).toBe(true);
+  expect(screen.UNSAFE_getAllByType(ScreenFeedback).some(node => node.props.placement === 'header')).toBe(true);
   expect(cardFocusReady()).toBe(false);
   expect(speakAuto).not.toHaveBeenCalled();
   expect(dismiss).toHaveBeenCalled();

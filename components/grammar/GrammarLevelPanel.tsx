@@ -80,7 +80,6 @@ export function OverallBar({ label, pct, onStart, running }: { label: string; pc
   const startLabel = running ? t().bigTest.continue : t().levelTabs.courseBarStart;
   const bar = (
     <ProgressBar
-      continuous
       pct={pct}
       brutalStyle={styles.brutalBar}
       trackStyle={styles.track}
@@ -168,7 +167,6 @@ export function LevelTestRow({
   const open = () => router.push(levelTestRoute(level) as never);
   const bar = (
     <ProgressBar
-      continuous
       pct={pct}
       brutalStyle={styles.brutalBar}
       trackStyle={styles.track}

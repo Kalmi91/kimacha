@@ -7,6 +7,7 @@ import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 import { speak } from '@/lib/speech';
 
 import Colors from '@/constants/Colors';
+import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -128,7 +129,8 @@ export default function PcicCardView({
   const scrollRef = useRef<ScrollView>(null), promptRef = useRef<View>(null);
   const [retypeOpenKey, setRetypeOpenKey] = useState(''); const retypeRef = useRef<RetypeHandle>(null); const [retypePending, setRetypePending] = useState(false);
   const [retypeFocused, setRetypeFocused] = useState(false);
-  const { height: windowH } = useWindowDimensions();
+  // The room under the navigator's header.
+  const windowH = useWindowDimensions().height - TAB_HEADER_HEIGHT;
   const fieldBesidePrompt = Platform.OS === 'android' && shortWindow(windowH);
   const compactTyping = Platform.OS === 'android' && !grade && compactTypingNeeded(windowH, kbHeight, dockLift);
   const retypeKey = current ? `${current.itemId}-${cardSeq}` : '';
@@ -150,15 +152,13 @@ export default function PcicCardView({
     placeholder: s.card.typeIn(target), placeholderTextColor: colors.tabIconDefault,
   });
 
-  // The header's FIRST chip is the selected level,
-  // tapping it opens the level picker sheet; the existing four chips are unchanged.
-  // A BadgeRow chip row instead of the old single-line text header (`s.pcic.header`);
-  // the four numbers are the same, just from separate i18n keys (badgeTotal/Due/New/Done).
+  // The header's FIRST chip is the selected level, tapping it opens the level picker sheet; then the due / new / done / XP
+  // chips. The level's word total is not shown here (user feedback: not needed).
   // The "My mistakes" entry is a standalone component (with its own
   // loading) so that this file (785 lines) does not grow past 800; it only
   // renders if there is a loaded bundle.
 
-  // The 💬 button sits in the header row's right end (the Learn tab has no navigator header); its card context follows the
+  // The 💬 button sits in the navigator's header, as on every tab; its card context follows the
   // screen: the sentence card, the done screen, or the word card on top.
   const feedbackCard = recallCard ? `learn:a1:recall:${recallCard.itemId}` : matchWindow ? 'learn:a1:match' : introActive && current ? `learn:a1:intro:${current.itemId}` : current && currentItem ? `pcic:${current.itemId}` : 'pcic';
 
@@ -175,7 +175,7 @@ export default function PcicCardView({
     queue.length
   );
   const showCounts = !webKeyboardOpen && !compactTyping;
-  const counts = { total: newOrder.length, due: dueRemaining, fresh: newRemaining, done: doneToday, xp: xpToday };
+  const counts = { due: dueRemaining, fresh: newRemaining, done: doneToday, xp: xpToday };
   const onCard = !loading && !!current && !!currentItem && !askMoreNew && !fatigueOffer && !recallCard && !matchWindow;
   const lineFooter = look === 'line' && showCounts && !kbHeight;
   // One line: everything docked at the bottom stands above the footer.
@@ -184,15 +184,17 @@ export default function PcicCardView({
   const aboveFooter = lineFooter ? { paddingBottom: footerH + 8 } : null;
   const footer = lineFooter ? <LineFooter counts={counts} pct={onCard ? barPct : undefined} onHeight={setFooterH} /> : null;
 
-  const headerRow = look ? (
+  const feedback = <ScreenFeedback placement="header" level={level} languagePair={languagePair} currentCard={feedbackCard} />;
+  // On a short screen the level row steps aside while typing (as on Sentences), so the navigator header costs the card no room.
+  const headerRow = compactTyping ? feedback : look ? (
     <SkinHeader>
+      {feedback}
       <LookHeader
         level={levelName(level, band)} onLevel={() => setLevelSheetOpen(true)}
         showTired={!!showTired}
         tired={!!tired}
         onTired={() => handleTired?.()}
         onUndo={lastGraded ? handleUndo : undefined}
-        feedback={<ScreenFeedback placement="inline" level={level} languagePair={languagePair} currentCard={feedbackCard} />}
         counts={counts}
         showCounts={showCounts}
         pct={onCard ? barPct : undefined}
@@ -201,8 +203,9 @@ export default function PcicCardView({
     </SkinHeader>
   ) : (
     <SkinHeader>
-    {/* Row 1: the level chip on the left, undo + 💬 on the right (💬 is the level chip's size).
-        Row 2: the five count chips in one line. One wrapper, so the done screen's container gap does not
+    {feedback}
+    {/* Row 1: the level chip on the left, undo on the right.
+        Row 2: the four count chips in one line. One wrapper, so the done screen's container gap does not
         land between the two rows (SkinHeader is a fragment when the skin has no header ornament). */}
     <View>
     <View style={styles.headerRow}>
@@ -232,7 +235,6 @@ export default function PcicCardView({
             <Text style={[styles.resetIcon, { color: colors.text }]}>↶</Text>
           </Pressable>
         )}
-        <ScreenFeedback placement="inline" level={level} languagePair={languagePair} currentCard={feedbackCard} />
       </View>
     </View>
     {!webKeyboardOpen && !compactTyping && (
@@ -241,7 +243,6 @@ export default function PcicCardView({
         singleLine
         colors={colors}
         items={[
-          { label: s.pcic.badgeTotal(newOrder.length) },
           { label: s.pcic.badgeDue(dueRemaining), tone: 'blue' },
           { label: s.pcic.badgeNew(newRemaining), tone: 'green' },
           { label: s.pcic.badgeDone(doneToday) },
@@ -400,7 +401,7 @@ export default function PcicCardView({
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
-        {!look && <ProgressBar testID="learn-progress" continuous pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />}
+        {!look && <ProgressBar testID="learn-progress" pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />}
         <BeginnerCard key={introKey} sides={intro} itemId={currentItem.id} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />
         {footer}
       </View>
@@ -545,7 +546,6 @@ export default function PcicCardView({
       {!look && !webKeyboardOpen && !compactTyping && (
       <ProgressBar
         testID="learn-progress"
-        continuous
         pct={barPct}
         brutalStyle={styles.brutalProgress}
         trackStyle={styles.progressTrack}

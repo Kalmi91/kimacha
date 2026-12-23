@@ -7,13 +7,12 @@ import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 
 import { BetaSticker } from '@/components/BetaSticker';
 import { WideColumn } from '@/components/WideColumn';
-import GradientFill from '@/components/GradientFill';
+import { lookTabIcon } from '@/components/lookTabIcon';
+import { RADIO_HOVER, sideMenuStyles } from '@/components/SideMenu';
 import Colors from '@/constants/Colors';
 import { radius, spacing } from '@/constants/Theme';
-import lightWeight from 'expo-symbols/androidWeights/light';
 
 import { useTheme } from '@/lib/ThemeContext';
-import { gradientStyle } from '@/lib/gradientStyle';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { softTitleStyle } from '@/components/grammar/Brutal';
 import { useSkin } from '@/lib/useSkin';
@@ -87,37 +86,7 @@ export default function TabLayout() {
   const alt = skin.tabIcons === 'alt' && !!g.soft;
   const tabIcon = (name: SymbolViewProps['name'], color: ColorValue, focused: boolean) => {
     if (alt) {
-      const light = { ios: 'light', android: lightWeight } as const;
-      const radio = skin.look === 'radio';
-      if (!focused) return <SymbolView name={name} tintColor={radio ? g.onA : g.mu} size={28} weight={light} />;
-      if (radio) {
-        return (
-          <View testID="tab-icon-active" collapsable={false} style={[styles.square, { backgroundColor: g.b }]}>
-            <SymbolView name={name} tintColor={g.ink} size={28} weight={light} />
-          </View>
-        );
-      }
-      if (skin.look === 'line') {
-        return (
-          <View testID="tab-icon-active" collapsable={false}>
-            <SymbolView name={name} tintColor={g.b} size={28} weight={light} />
-          </View>
-        );
-      }
-      // Android after a cold start: the icon was missing from the capsule, a native view reused from the previous look
-      // with overflow hidden. So the icon is never a child of a clipping view (only the gradient beside it is), and the
-      // view is not reused (collapsable, the key on the slot below).
-      const sweet = skin.look === 'sweet';
-      return (
-        <View testID="tab-icon-active" collapsable={false} style={sweet ? [styles.circle, { backgroundColor: g.a }] : [styles.capsule, gradientStyle(g.a, g.b)]}>
-          {sweet ? null : (
-            <View pointerEvents="none" style={styles.capsuleClip}>
-              <GradientFill from={g.a} to={g.b} testID="tab-icon-gradient" />
-            </View>
-          )}
-          <SymbolView name={name} tintColor={g.onA} size={28} weight={light} />
-        </View>
-      );
+      return lookTabIcon(name, focused, skin.look, g);
     }
     const symbol = <SymbolView name={name} tintColor={g.brutal && focused ? g.onFill : color} size={28} />;
     if (!g.brutal) return symbol;
@@ -157,7 +126,7 @@ export default function TabLayout() {
       const radio = skin.look === 'radio';
       const sideStyle = (state: { pressed: boolean; hovered?: boolean }) => [
         style,
-        styles.sideItem,
+        sideMenuStyles.sideItem,
         state.hovered && { backgroundColor: radio ? RADIO_HOVER : g.extra.feedbackPaper ?? g.bg },
         radio && focused && { backgroundColor: g.b },
       ];
@@ -165,7 +134,7 @@ export default function TabLayout() {
       return (
         <Pressable {...rest} style={sideStyle}>
           {icon}
-          <Text numberOfLines={1} style={[styles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
+          <Text numberOfLines={1} style={[sideMenuStyles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
         </Pressable>
       );
     };
@@ -184,7 +153,7 @@ export default function TabLayout() {
       screenOptions={{
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
-        tabBarBackground: wide ? () => <Text variant="title" style={[styles.appName, { color: skin.look === 'radio' ? g.onA : g.ink }]}>Kimacha</Text> : undefined,
+        tabBarBackground: wide ? () => <Text variant="title" style={[sideMenuStyles.appName, { color: skin.look === 'radio' ? g.onA : g.ink }]}>Kimacha</Text> : undefined,
         // The three looks on a phone: the header's feedback button keeps the margin of the Learn tab.
         ...(skin.look && !wide ? { headerRightContainerStyle: { paddingRight: 20 } } : null),
         ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
@@ -224,7 +193,7 @@ export default function TabLayout() {
         headerStatusBarHeight: 0,
         // On the brutalist palette an ink-lined, uppercase header (classic: empty).
         ...brutalHeaderOptions(g, skin),
-        // Keep one shared header; its route decides whether the title needs a beta sticker.
+        // One shared header on every tab, no tab draws its own (tabsUnified.test.tsx); its route decides whether the title needs a beta sticker.
         headerTitle: (props) => <TabHeaderTitle {...props} />,
       }}>
       <Tabs.Screen
@@ -232,8 +201,6 @@ export default function TabLayout() {
         options={{
           title: s.tabs.pcic,
           tabBarAccessibilityLabel: s.tabs.pcic,
-          // Draws its own header, as before.
-          headerShown: false,
           tabBarButton: tabButton({ ios: 'list.bullet', android: 'list', web: 'list' }, 'school', s.tabs.pcic),
         }}
       />
@@ -242,8 +209,6 @@ export default function TabLayout() {
         options={{
           title: s.tabs.grammar,
           tabBarAccessibilityLabel: s.tabs.grammar,
-          // the course screen draws its own header (title + feedback button) when g.brutal, else the navigator one shows.
-          headerShown: !g.brutal,
           tabBarButton: tabButton({ ios: 'book.fill', android: 'book', web: 'book' }, 'menu_book', s.tabs.grammar),
         }}
       />
@@ -285,8 +250,6 @@ export default function TabLayout() {
         options={{
           title: s.tabs.board,
           tabBarAccessibilityLabel: s.tabs.board,
-          // draws its own header (band + title + feedback button)
-          headerShown: false,
           // a guest on web has no cloud account, so no board (the same condition the old Stats card hid itself with)
           ...(Platform.OS === 'web' && !hasSession ? { href: null } : { tabBarButton: tabButton({ ios: 'trophy.fill', android: 'emoji_events', web: 'emoji_events' }, 'trophy', s.tabs.board) }),
         }}
@@ -322,9 +285,6 @@ export default function TabLayout() {
   );
 }
 
-// A lighter green under the pointer on Kitchen radio's green side bar (translucent white over the bar).
-const RADIO_HOVER = 'rgba(255,255,255,0.14)';
-
 const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '100%' },
   headerTitle: { flexShrink: 1, minWidth: 0 },
@@ -334,14 +294,7 @@ const styles = StyleSheet.create({
   iconSlotAlt: { width: 54, maxWidth: '100%', height: 34 },
   // from the middle of the slot, so it sits on the icon's corner in the wide Night slot too
   dot: { position: 'absolute', top: 0, left: '50%', marginLeft: spacing.sm, width: spacing.sm, height: spacing.sm, borderRadius: radius.full },
-  capsule: { width: 54, maxWidth: '100%', height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  capsuleClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 17, overflow: 'hidden' },
   iconSlotSweet: { width: 48, height: 48 },
   // the 48 px slot is 14 px taller than Night's: half of it down, so the dot stays on the icon's corner
   dotSweet: { top: 7 },
-  circle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
-  square: { width: 48, height: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  appName: { position: 'absolute', top: 22, left: 24, fontSize: 24, fontWeight: '700' },
-  sideItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: 12, minHeight: 52, paddingHorizontal: 14, borderRadius: 16, flexGrow: 0 },
-  sideLabel: { fontSize: 16, flexShrink: 1 },
 });

@@ -1,7 +1,7 @@
 import { Pressable, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { Text, type KTextProps } from '@/components/KText';
 
-import { BrutalBackButton, BrutalBox, BrutalButton, ContinuousBar, SegmentBar, Sticker, brutalInputStyle, segmentsFilled, softTitleStyle, type BrutalFill } from '@/components/grammar/Brutal';
+import { BrutalBackButton, BrutalBox, BrutalButton, ContinuousBar, Sticker, brutalInputStyle, softTitleStyle, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 
@@ -160,16 +160,13 @@ export function ActionButton({
   );
 }
 
-// A progress bar: the segmented bar on the brutalist palette (`filled` of `segments` blocks, by default
-// from `pct`), a track + fill on classic. `testID` goes on the segmented bar; `trackProps` / `fillProps`
-// carry the classic track's / fill's own testID and accessibility props; `fillWidth` overrides the
-// fill's width in percent (default `pct`). `continuous`: on the brutalist palette one continuous
-// track (ContinuousBar, its fill gets `fillProps.testID`) instead of the blocks.
+// The app's one progress bar: a single track whose fill grows with every step (never blocks). ContinuousBar on the
+// brutalist palette, a track + fill on classic. `testID` goes on the brutalist track; `trackProps` / `fillProps`
+// carry the classic track's / the fill's own testID and accessibility props (default fill testID: `<testID>-fill`);
+// `fillWidth` overrides the fill's width in percent (default `pct`). The height is the same on every screen.
+const CLASSIC_BAR: ViewStyle = { height: 8, borderRadius: 4, overflow: 'hidden' };
 export function ProgressBar({
   pct,
-  filled,
-  segments = 8,
-  continuous = false,
   testID,
   brutalStyle,
   trackStyle,
@@ -181,9 +178,6 @@ export function ProgressBar({
   fillProps,
 }: {
   pct: number;
-  filled?: number;
-  segments?: number;
-  continuous?: boolean;
   testID?: string;
   brutalStyle?: StyleProp<ViewStyle>;
   trackStyle?: StyleProp<ViewStyle>;
@@ -195,11 +189,11 @@ export function ProgressBar({
   fillProps?: ViewProps;
 }) {
   const g = useGrammarColors();
-  if (g.brutal && continuous) return <ContinuousBar testID={testID} pct={fillWidth ?? pct} style={brutalStyle} fillTestID={fillProps?.testID} />;
-  if (g.brutal) return <SegmentBar testID={testID} filled={filled ?? segmentsFilled(pct, segments)} segments={segments} style={brutalStyle} />;
+  const fillTestID = fillProps?.testID ?? (testID ? `${testID}-fill` : undefined);
+  if (g.brutal) return <ContinuousBar testID={testID} pct={fillWidth ?? pct} style={brutalStyle} fillTestID={fillTestID} />;
   return (
-    <View {...trackProps} style={[trackStyle, { backgroundColor: trackColor }]}>
-      <View {...fillProps} style={[fillStyle, { backgroundColor: fillColor, width: `${fillWidth ?? pct}%` }]} />
+    <View {...trackProps} style={[trackStyle, CLASSIC_BAR, { backgroundColor: trackColor }]}>
+      <View {...fillProps} testID={fillTestID} style={[fillStyle, { backgroundColor: fillColor, width: `${fillWidth ?? pct}%` }]} />
     </View>
   );
 }

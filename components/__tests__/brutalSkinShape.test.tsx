@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react-native';
 import { Text, View } from 'react-native';
 import * as RN from 'react-native';
 
-import { BrutalBox, BrutalButton, BrutalSwitch, ContinuousBar, SegmentBar, Sticker, inkButtonText, textOnFill } from '@/components/grammar/Brutal';
+import { BrutalBox, BrutalButton, BrutalSwitch, ContinuousBar, Sticker, inkButtonText, textOnFill } from '@/components/grammar/Brutal';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { grammarColorsFor } from '@/lib/grammarColors';
@@ -115,17 +115,15 @@ describe('Brutal components: the shape comes from the theme', () => {
     expect(flat('box')).toMatchObject(shape);
   });
 
-  it("the sticker and the segment take the theme's border (at most 2 px), the scaled offset is proportional", async () => {
+  it("the sticker takes the theme's border (at most 2 px), the scaled offset is proportional", async () => {
     await renderWithSkin(
       'memphis',
       <View>
         <Sticker testID="st" label="core" />
-        <SegmentBar testID="bar" segments={2} filled={1} />
         <BrutalBox testID="small" offset={2}><Text>z</Text></BrutalBox>
       </View>
     );
     expect(flat('st')).toMatchObject({ borderWidth: 2, borderRadius: 999 });
-    expect(flat('bar-0')).toMatchObject({ borderWidth: 2, borderRadius: 4 });
     // memphis shadowOffset = 6, so the shadow of an offset={2} box is 4 px
     expect(shadows().some((st) => st.left === 4 && st.top === 4)).toBe(true);
   });

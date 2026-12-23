@@ -31,7 +31,6 @@ export default {
     ],
   },
   stats: {
-    title: 'Usage stats',
     today: 'Today',
     thisWeek: 'This week',
     allTime: 'All-time total',

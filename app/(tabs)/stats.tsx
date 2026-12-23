@@ -1,6 +1,6 @@
 import { StyleSheet, View, Pressable, ScrollView } from 'react-native';
 import { Text } from '@/components/KText';
-import { TitleText, ProgressBar, Badge } from '@/components/grammar/Themed';
+import { ProgressBar, Badge } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
@@ -72,8 +72,6 @@ export default function StatsScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <SkinBackdrop />
       <ScrollView style={styles.container} contentContainerStyle={[styles.content, g.brutal && styles.brutalContent]}>
-        <TitleText variant="title" style={[styles.title, { color: colors.text }]}>{s.stats.title}</TitleText>
-
       {/* badge of the PCIC level + known/total (interval
           >= 21 days), below it the known count of the other 3 PCIC levels. */}
       <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.progress.wordsKnown}</Text>
@@ -266,13 +264,6 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 24,
-    paddingTop: 40,
-    paddingBottom: 24,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '700',
-    marginBottom: 20,
   },
   tileRow: {
     flexDirection: 'row',

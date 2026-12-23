@@ -4,7 +4,8 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { BrutalBox, SegmentBar, segmentsFilled, softTitleStyle } from '@/components/grammar/Brutal';
+import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
+import { ProgressBar } from '@/components/grammar/Themed';
 import { ON_FILL } from '@/constants/GrammarPalettes';
 import type { PcicLevel } from '@/data/pcic';
 
@@ -32,7 +33,7 @@ export default function LevelRow({ level, name = level, label, introduced, total
   // stayed English on a Spanish UI too.
   const s = t();
   const g = useGrammarColors();
-  // brutalist palette: a box (active = the fill) + a segmented bar.
+  // brutalist palette: a box (active = the fill) + the progress bar.
   if (g.brutal) {
     const ink = done ? ON_FILL : active ? g.onFill : g.ink;
     return (
@@ -48,7 +49,7 @@ export default function LevelRow({ level, name = level, label, introduced, total
           <Text style={[styles.label, { color: ink, fontWeight: '500', textTransform: 'uppercase' }, softTitleStyle(g)]}>{`${name} · ${label}`}</Text>
           {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: ink }]}>✓</Text>}
         </View>
-        <SegmentBar filled={segmentsFilled(pct, 8)} segments={8} style={styles.brutalBar} />
+        <ProgressBar testID={`level-row-bar-${name}`} pct={pct} brutalStyle={styles.bar} trackStyle={styles.bar} trackColor={colors.background} fillStyle={styles.fill} fillColor={colors.tint} />
         <Text style={[styles.progress, { color: done ? ON_FILL : active ? g.onFill : g.mu }]}>
           {introduced > 0 ? s.pcic.levelRowIntroduced(introduced, total) : s.pcic.levelNotStarted}
         </Text>
@@ -69,9 +70,7 @@ export default function LevelRow({ level, name = level, label, introduced, total
         <Text style={[styles.label, { color: done ? ON_FILL : colors.text }]}>{label}</Text>
         {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: done ? ON_FILL : colors.tint }]}>✓</Text>}
       </View>
-      <View style={[styles.track, { backgroundColor: colors.background }]}>
-        <View style={[styles.fill, { backgroundColor: colors.tint, width: `${pct}%` }]} />
-      </View>
+      <ProgressBar testID={`level-row-bar-${name}`} pct={pct} brutalStyle={styles.bar} trackStyle={styles.bar} trackColor={colors.background} fillStyle={styles.fill} fillColor={colors.tint} />
       <Text style={[styles.progress, { color: done ? ON_FILL : colors.tabIconDefault }]}>
         {introduced > 0 ? s.pcic.levelRowIntroduced(introduced, total) : s.pcic.levelNotStarted}
       </Text>
@@ -88,7 +87,7 @@ const styles = StyleSheet.create({
   },
   brutalRow: { marginBottom: 10 },
   brutalBox: { padding: 12 },
-  brutalBar: { marginBottom: 6 },
+  bar: { marginBottom: 6 },
   topLine: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -117,12 +116,6 @@ const styles = StyleSheet.create({
   doneCheck: {
     fontSize: 28,
     lineHeight: 30,
-  },
-  track: {
-    height: 6,
-    borderRadius: 3,
-    overflow: 'hidden',
-    marginBottom: 6,
   },
   fill: {
     height: '100%',
