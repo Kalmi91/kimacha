@@ -20,12 +20,12 @@ const replaceWord = (sentence: string, index: number, word: string): string => {
 };
 
 /** The task and the right solution of a mistaken non-choice item; null where there is nothing sensible to list (matching). */
-export function missOfItem(item: GrammarRoundItem['item'], contentLang: string, given?: string): GrammarMiss | null {
+export function missOfItem(item: GrammarRoundItem['item'], contentLang: string, given?: string, huTexts?: string[] | null): GrammarMiss | null {
   const g = given && given.trim() !== '' ? given.trim() : null;
   switch (item.kind) {
     case 'match':
       // a match item has no single answer: the task is the Spanish side, the solution is every pair
-      return { prompt: item.pairs.map((p) => p.es).join(' · '), given: null, correct: item.pairs.map((p) => `${p.es} = ${p.en}`).join(' · ') };
+      return { prompt: item.pairs.map((p) => p.es).join(' · '), given: null, correct: item.pairs.map((p, i) => `${p.es} = ${huTexts ? huTexts[i] : p.en}`).join(' · ') };
     case 'form':
       return { prompt: `${item.person} · ${item.verb}`, given: g, correct: item.answer };
     case 'why':

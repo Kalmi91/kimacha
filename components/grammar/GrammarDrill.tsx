@@ -42,7 +42,7 @@ import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { MatchDrillItem, FormDrillItem } from '@/components/grammar/drill/MatchFormItems';
-import { huPairMap } from '@/lib/grammar/huPairs';
+import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { WhyDrillItem, TransformDrillItem } from '@/components/grammar/drill/WhyTransformItems';
 import { BrutalInkButton, DockedNext, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
@@ -252,7 +252,9 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
   // `correctUnits` is the partial credit (matching's right pairs); without it the item is 1 unit, right or not.
   // given is what the learner answered (typed text, the picked option, the built sentence), for the Mistakes list.
   const completeItem = (wasCorrect: boolean, correctUnits?: number, given?: string) => {
-    noteResult(wasCorrect, wasCorrect ? null : missOfItem(roundItem.item, contentLang, given));
+    // a Hungarian speaker's match mistakes are listed with the Hungarian meanings, as the task showed them
+    const huTexts = contentLang === 'hu' && isMatchItem(roundItem.item) ? huPairTexts(roundItem.item, huPairMap(learnedLang, topic.topic)) : null;
+    noteResult(wasCorrect, wasCorrect ? null : missOfItem(roundItem.item, contentLang, given, huTexts));
     const finalCount = correctCount + (correctUnits ?? (wasCorrect ? 1 : 0));
     if (finalCount !== correctCount) setCorrectCount(finalCount);
     advance(finalCount);
