@@ -73,6 +73,10 @@ const es: typeof en = {
     backToRule: 'Leer la regla otra vez',
     practiceAgain: 'Practicar otra vez',
     nextTopic: 'Siguiente tema',
+    // the button of the tab that opens the next lesson of the level, and the lesson's jump to its exercises
+    nextLesson: (title: string) => `Siguiente lección: ${title}`,
+    resumeLesson: (title: string) => `Continuar: ${title}`,
+    toExercises: 'Ejercicios ↓',
     backToSyllabus: 'Volver al curso',
     retakeTest: 'Repetir la prueba',
     nextWords: (n: number) => n === 1 ? 'Siguiente palabra' : `Siguientes ${n} palabras`,

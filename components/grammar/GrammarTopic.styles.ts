@@ -45,6 +45,8 @@ export const styles = StyleSheet.create({
   },
   btnText: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
   startBtn: { marginTop: 18 },
+  // the exercise buttons sit in their own block, spaced like the page around them
+  exercises: { gap: 8 },
   btnTextOnTint: { color: '#FFFFFF' },
   // neo-brutalist buttons, title (uppercase, weight 500).
   // The last button also scrolls clear of the chat button (FAB).

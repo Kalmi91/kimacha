@@ -94,6 +94,16 @@ describe.each([
     expect(screen.getByTestId(`grammar-topic-${syllabusForLevel('A1', 'es')[0].id}`)).toBeTruthy();
   });
 
+  it('one button opens the first lesson of the selected level that is not done yet', async () => {
+    await open();
+    const title = (l: 'A1' | 'B1') => syllabusForLevel(l, 'es')[0].title.en;
+    expect(screen.getByTestId('grammar-next-lesson')).toHaveTextContent(`Next lesson: ${title('A1')}`);
+    fireEvent.press(screen.getByTestId('grammar-level-B1'));
+    expect(screen.getByTestId('grammar-next-lesson')).toHaveTextContent(`Next lesson: ${title('B1')}`);
+    fireEvent.press(screen.getByTestId('grammar-next-lesson'));
+    expect(mockPush).toHaveBeenCalledWith(`/grammar/${syllabusForLevel('B1', 'es')[0].id}`);
+  });
+
   it('the A1 test row carries a Continue mark only while a Small test round is saved and unfinished', async () => {
     const key = smallKey(PAIR, 'A1');
     await open();
