@@ -89,6 +89,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'condicionales-complejas': () => require('@/data/games/grammar-hu/es/condicionales-complejas.json'),
   'relativos-complejos': () => require('@/data/games/grammar-hu/es/relativos-complejos.json'),
   'infinitivo-construcciones': () => require('@/data/games/grammar-hu/es/infinitivo-construcciones.json'),
+  'prefijos-sufijos': () => require('@/data/games/grammar-hu/es/prefijos-sufijos.json'),
   'subjuntivo-independiente': () => require('@/data/games/grammar-hu/es/subjuntivo-independiente.json'),
   'condicionales-tipo2-3': () => require('@/data/games/grammar-hu/es/condicionales-tipo2-3.json'),
   'estilo-indirecto': () => require('@/data/games/grammar-hu/es/estilo-indirecto.json'),

@@ -151,6 +151,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'condicionales-complejas': 'exam',
   'relativos-complejos': 'exam',
   'infinitivo-construcciones': 'exam',
+  'prefijos-sufijos': 'exam',
   'subjuntivo-independiente': 'exam',
   'leismo-laismo': 'exam',
   'marcadores-discursivos': 'core',

@@ -92,6 +92,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'condicionales-complejas', load: () => packEntry('grammar-es', 'condicionales-complejas') },
   { id: 'relativos-complejos', load: () => packEntry('grammar-es', 'relativos-complejos') },
   { id: 'infinitivo-construcciones', load: () => packEntry('grammar-es', 'infinitivo-construcciones') },
+  { id: 'prefijos-sufijos', load: () => packEntry('grammar-es', 'prefijos-sufijos') },
   { id: 'subjuntivo-independiente', load: () => packEntry('grammar-es', 'subjuntivo-independiente') },
   { id: 'condicionales-tipo2-3', load: () => packEntry('grammar-es', 'condicionales-tipo2-3') },
   { id: 'estilo-indirecto', load: () => packEntry('grammar-es', 'estilo-indirecto') },

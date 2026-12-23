@@ -979,6 +979,22 @@
     { "id": "es-bt-c1-36", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
       "lines": ["___ lo que pase, mañana abrimos la tienda."],
       "options": ["Pase","Pasa","Pasará","Pasó"], "correct": 0,
-      "why": "The turn is pase lo que pase." }
+      "why": "The turn is pase lo que pase." },
+    { "id": "es-bt-c1-37", "level": "C1", "topic": "prefijos-sufijos", "kind": "gap",
+      "lines": ["Se cayó la pintura del portón: el sábado lo van a ___."],
+      "options": ["antepintar","repintar","inpintar","subpintar"], "correct": 1,
+      "why": "Again is re-." },
+    { "id": "es-bt-c1-38", "level": "C1", "topic": "prefijos-sufijos", "kind": "gap",
+      "lines": ["Me conmovió la ___ de la cajera: me devolvió mil pesos."],
+      "options": ["honradeza","honradidad","honradura","honradez"], "correct": 3,
+      "why": "Honrado gives honradez." },
+    { "id": "es-bt-c1-39", "level": "C1", "topic": "prefijos-sufijos", "kind": "gap",
+      "lines": ["Cruzar la avenida sin voltear es muy ___."],
+      "options": ["imprudente","inprudente","desprudente","prudente"], "correct": 0,
+      "why": "Before p, in- becomes im-." },
+    { "id": "es-bt-c1-40", "level": "C1", "topic": "prefijos-sufijos", "kind": "gap",
+      "lines": ["Mi vecino se enoja y cierra de un ___ que tiemblan las ventanas."],
+      "options": ["portero","portón","portazo","portal"], "correct": 2,
+      "why": "A blow with the door ends in -azo." }
   ]
 }
