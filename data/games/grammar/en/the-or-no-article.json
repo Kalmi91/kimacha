@@ -1,0 +1,1592 @@
+{
+  "schema": 2,
+  "topic": "the_or_no_article",
+  "level": "B1",
+  "title": {
+    "en": "The or No Article",
+    "es": "The o sin artículo"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "English uses no article for things in general: “I love music”. It uses “the” for one known thing: “The music is too loud”. Spanish often says “el” or “la” where English says nothing.",
+        "es": "El inglés no usa artículo para las cosas en general: «I love music». Usa «the» para algo conocido: «The music is too loud». El español suele decir «el» o «la» donde el inglés no dice nada."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ta-rules",
+      "title": {
+        "en": "Which one?",
+        "es": "¿Cuál va?"
+      },
+      "header": [
+        {
+          "en": "no article",
+          "es": "sin artículo"
+        },
+        {
+          "en": "with the",
+          "es": "con the"
+        }
+      ],
+      "rows": [
+        [
+          "music, dogs, life",
+          "the music in this movie"
+        ],
+        [
+          "breakfast, lunch, dinner",
+          "the sun, the moon"
+        ],
+        [
+          "English, French",
+          "the Nile, the Pacific Ocean"
+        ],
+        [
+          "Japan, Mexico, Canada",
+          "the United States"
+        ],
+        [
+          "go to school / work / bed",
+          "play the guitar"
+        ],
+        [
+          "go home",
+          "the tallest person"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to use it",
+        "es": "Cómo se usa"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "In general: no article. One known thing: the.",
+            "es": "En general: sin artículo. Algo conocido: the."
+          },
+          "examples": [
+            {
+              "es": "Dogs are friendly.",
+              "tr": {
+                "en": "Dogs are friendly.",
+                "es": "Los perros son amigables."
+              }
+            },
+            {
+              "es": "The dogs next door are loud.",
+              "tr": {
+                "en": "The dogs next door are loud.",
+                "es": "Los perros de al lado son ruidosos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Meals, languages, most countries: no article.",
+            "es": "Comidas, idiomas, la mayoría de países: sin artículo."
+          },
+          "examples": [
+            {
+              "es": "Dinner is ready.",
+              "tr": {
+                "en": "Dinner is ready.",
+                "es": "La cena está lista."
+              }
+            },
+            {
+              "es": "I study French in Canada.",
+              "tr": {
+                "en": "I study French in Canada.",
+                "es": "Estudio francés en Canadá."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Rivers, seas, the only one, instruments: the.",
+            "es": "Ríos, mares, lo único, instrumentos: the."
+          },
+          "examples": [
+            {
+              "es": "The moon is beautiful tonight.",
+              "tr": {
+                "en": "The moon is beautiful tonight.",
+                "es": "La luna está hermosa hoy."
+              }
+            },
+            {
+              "es": "He plays the violin.",
+              "tr": {
+                "en": "He plays the violin.",
+                "es": "Él toca el violín."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “go to the bed” when you mean sleep; say “go to bed”.",
+        "es": "No digas «go to the bed» para dormir; di «go to bed»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“go home” has no “to” and no article.",
+        "es": "«go home» no lleva «to» ni artículo."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Use no article for things in general: «I love music», «Dogs are friendly». Meals, languages and most countries also take no article. Say «go to school», «go to work», «go to bed» and «go home». Use «the» for one known thing, for the only one like «the sun», for rivers and seas, for «the United States», and in «play the guitar».",
+    "es": "No uses artículo para las cosas en general: «I love music», «Dogs are friendly». Las comidas, los idiomas y la mayoría de los países tampoco lo llevan. Di «go to school», «go to work», «go to bed» y «go home». Usa «the» para algo conocido, para lo único como «the sun», para ríos y mares, para «the United States» y en «play the guitar»."
+  },
+  "glossary": [
+    {
+      "word": "across",
+      "gloss": {
+        "en": "from one side to the other",
+        "es": "de un lado a otro"
+      }
+    },
+    {
+      "word": "amazon",
+      "gloss": {
+        "en": "a river in South America",
+        "es": "el Amazonas"
+      }
+    },
+    {
+      "word": "atlantic",
+      "gloss": {
+        "en": "an ocean",
+        "es": "Atlántico"
+      }
+    },
+    {
+      "word": "band",
+      "gloss": {
+        "en": "a music group",
+        "es": "grupo musical"
+      }
+    },
+    {
+      "word": "bright",
+      "gloss": {
+        "en": "full of light",
+        "es": "brillante"
+      }
+    },
+    {
+      "word": "canada",
+      "gloss": {
+        "en": "a country in North America",
+        "es": "Canadá"
+      }
+    },
+    {
+      "word": "chinese",
+      "gloss": {
+        "en": "the language of China",
+        "es": "chino"
+      }
+    },
+    {
+      "word": "dad",
+      "gloss": {
+        "en": "father",
+        "es": "papá"
+      }
+    },
+    {
+      "word": "dolphins",
+      "gloss": {
+        "en": "smart sea animals",
+        "es": "delfines"
+      }
+    },
+    {
+      "word": "drums",
+      "gloss": {
+        "en": "an instrument you hit",
+        "es": "batería (instrumento)"
+      }
+    },
+    {
+      "word": "flew",
+      "gloss": {
+        "en": "past of fly",
+        "es": "voló"
+      }
+    },
+    {
+      "word": "french",
+      "gloss": {
+        "en": "the language of France",
+        "es": "francés"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "muy bueno, padrísimo"
+      }
+    },
+    {
+      "word": "guitar",
+      "gloss": {
+        "en": "an instrument with strings",
+        "es": "guitarra"
+      }
+    },
+    {
+      "word": "guitarist",
+      "gloss": {
+        "en": "a person who plays guitar",
+        "es": "guitarrista"
+      }
+    },
+    {
+      "word": "japan",
+      "gloss": {
+        "en": "a country in Asia",
+        "es": "Japón"
+      }
+    },
+    {
+      "word": "kingdom",
+      "gloss": {
+        "en": "a country with a king",
+        "es": "reino"
+      }
+    },
+    {
+      "word": "mediterranean",
+      "gloss": {
+        "en": "a sea",
+        "es": "Mediterráneo"
+      }
+    },
+    {
+      "word": "nile",
+      "gloss": {
+        "en": "a river in Africa",
+        "es": "el Nilo"
+      }
+    },
+    {
+      "word": "pacific",
+      "gloss": {
+        "en": "the largest ocean",
+        "es": "Pacífico"
+      }
+    },
+    {
+      "word": "piano",
+      "gloss": {
+        "en": "an instrument with keys",
+        "es": "piano"
+      }
+    },
+    {
+      "word": "really",
+      "gloss": {
+        "en": "very",
+        "es": "de verdad, muy"
+      }
+    },
+    {
+      "word": "sailed",
+      "gloss": {
+        "en": "went by boat",
+        "es": "navegó"
+      }
+    },
+    {
+      "word": "sailing",
+      "gloss": {
+        "en": "going by boat",
+        "es": "navegando"
+      }
+    },
+    {
+      "word": "smart",
+      "gloss": {
+        "en": "intelligent",
+        "es": "inteligente"
+      }
+    },
+    {
+      "word": "spent",
+      "gloss": {
+        "en": "past of spend (time)",
+        "es": "pasó (tiempo)"
+      }
+    },
+    {
+      "word": "states",
+      "gloss": {
+        "en": "parts of a country",
+        "es": "estados"
+      }
+    },
+    {
+      "word": "still",
+      "gloss": {
+        "en": "until now",
+        "es": "todavía"
+      }
+    },
+    {
+      "word": "swam",
+      "gloss": {
+        "en": "past of swim",
+        "es": "nadó"
+      }
+    },
+    {
+      "word": "thames",
+      "gloss": {
+        "en": "a river in London",
+        "es": "el Támesis"
+      }
+    },
+    {
+      "word": "united",
+      "gloss": {
+        "en": "joined together",
+        "es": "unidos"
+      }
+    },
+    {
+      "word": "violin",
+      "gloss": {
+        "en": "an instrument with a bow",
+        "es": "violín"
+      }
+    },
+    {
+      "word": "boat",
+      "gloss": {
+        "en": "a small ship",
+        "es": "barco, lancha"
+      }
+    },
+    {
+      "word": "Earth",
+      "gloss": {
+        "en": "our planet",
+        "es": "la Tierra"
+      }
+    },
+    {
+      "word": "Horses",
+      "gloss": {
+        "en": "big animals you can ride",
+        "es": "caballos"
+      }
+    },
+    {
+      "word": "nights",
+      "gloss": {
+        "en": "more than one night",
+        "es": "noches"
+      }
+    },
+    {
+      "word": "stores",
+      "gloss": {
+        "en": "shops",
+        "es": "tiendas"
+      }
+    },
+    {
+      "word": "tallest",
+      "gloss": {
+        "en": "more tall than all others",
+        "es": "el más alto"
+      }
+    },
+    {
+      "word": "youngest",
+      "gloss": {
+        "en": "the least old of all",
+        "es": "el menor"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ta-01",
+      "sentence": "In general, ___ is good for your health.",
+      "options": [
+        "the exercise",
+        "exercise",
+        "an exercise"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Things in general take no article.",
+        "es": "Las cosas en general no llevan artículo."
+      },
+      "wrong": {
+        "the exercise": {
+          "en": "“the” would point to one special case.",
+          "es": "«the» señalaría un caso concreto."
+        },
+        "an exercise": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "Water is good for you.",
+        "Sleep is important."
+      ],
+      "tr": {
+        "en": "In general, exercise is good for your health.",
+        "es": "En general, hacer ejercicio es bueno para la salud."
+      }
+    },
+    {
+      "id": "ta-02",
+      "sentence": "I usually have ___ at seven in the morning.",
+      "options": [
+        "breakfast",
+        "the breakfast",
+        "a breakfast"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Meals take no article.",
+        "es": "Las comidas no llevan artículo."
+      },
+      "wrong": {
+        "the breakfast": {
+          "en": "“the” would point to one special case.",
+          "es": "«the» señalaría un caso concreto."
+        },
+        "a breakfast": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "We eat lunch at noon.",
+        "Dinner is at eight."
+      ],
+      "tr": {
+        "en": "I usually have breakfast at seven in the morning.",
+        "es": "Normalmente desayuno a las siete de la mañana."
+      }
+    },
+    {
+      "id": "ta-03",
+      "sentence": "My neighbor speaks ___ very well.",
+      "options": [
+        "the French",
+        "a French",
+        "French"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Languages take no article.",
+        "es": "Los idiomas no llevan artículo."
+      },
+      "wrong": {
+        "the French": {
+          "en": "“the French” means the people of France.",
+          "es": "«the French» son los franceses."
+        },
+        "a French": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "She studies Chinese.",
+        "Do you speak English?"
+      ],
+      "tr": {
+        "en": "My neighbor speaks French very well.",
+        "es": "Mi vecino habla francés muy bien."
+      }
+    },
+    {
+      "id": "ta-04",
+      "sentence": "We are going on a trip to ___ next spring.",
+      "options": [
+        "Japan",
+        "the Japan",
+        "a Japan"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Most countries take no article.",
+        "es": "La mayoría de los países no lleva artículo."
+      },
+      "wrong": {
+        "the Japan": {
+          "en": "No “the” here.",
+          "es": "Aquí no va «the»."
+        },
+        "a Japan": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "They live in Mexico.",
+        "He is from Canada."
+      ],
+      "tr": {
+        "en": "We are going on a trip to Japan next spring.",
+        "es": "La próxima primavera vamos de viaje a Japón."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ta-05",
+      "es": "I love music.",
+      "target": "music",
+      "tr": {
+        "en": "I love music.",
+        "es": "Me encanta la música."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is one known song",
+            "es": "es una canción conocida"
+          },
+          "wrong": {
+            "en": "One known thing would take “the”.",
+            "es": "Algo conocido llevaría «the»."
+          }
+        },
+        {
+          "text": {
+            "en": "it is meant in general",
+            "es": "se habla en general"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a language",
+            "es": "es un idioma"
+          },
+          "wrong": {
+            "en": "Music is not a language here.",
+            "es": "Aquí la música no es un idioma."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ta-06",
+      "sentence": "My aunt has lived in ___ for years.",
+      "options": [
+        "United States",
+        "a United States",
+        "the United States"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Names like “the United States” take “the”.",
+        "es": "Nombres como «the United States» llevan «the»."
+      },
+      "wrong": {
+        "United States": {
+          "en": "“the” is missing here.",
+          "es": "Aquí falta «the»."
+        },
+        "a United States": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "He works in the United Kingdom.",
+        "She is from the United States."
+      ],
+      "tr": {
+        "en": "My aunt has lived in the United States for years.",
+        "es": "Mi tía vive en Estados Unidos desde hace años."
+      }
+    },
+    {
+      "id": "ta-07",
+      "sentence": "In my country, children start ___ at age six.",
+      "options": [
+        "the school",
+        "school",
+        "a school"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“school”, “work”, “bed” and “home” take no article for their usual use.",
+        "es": "«school», «work», «bed» y «home» van sin artículo en su uso normal."
+      },
+      "wrong": {
+        "the school": {
+          "en": "“the school” would be one building.",
+          "es": "«the school» sería un edificio concreto."
+        },
+        "a school": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "I go to school by bus.",
+        "She is still at school."
+      ],
+      "tr": {
+        "en": "In my country, children start school at age six.",
+        "es": "En mi país los niños empiezan la escuela a los seis años."
+      }
+    },
+    {
+      "id": "ta-08",
+      "sentence": "I’m really tired. I’m going to ___.",
+      "options": [
+        "the bed",
+        "bed",
+        "a bed"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“school”, “work”, “bed” and “home” take no article for their usual use.",
+        "es": "«school», «work», «bed» y «home» van sin artículo en su uso normal."
+      },
+      "wrong": {
+        "the bed": {
+          "en": "“go to the bed” means walking over to it.",
+          "es": "«go to the bed» es caminar hasta la cama."
+        },
+        "a bed": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "Go to bed now.",
+        "He is still in bed."
+      ],
+      "tr": {
+        "en": "I’m really tired. I’m going to bed.",
+        "es": "Estoy muy cansado. Me voy a dormir."
+      }
+    },
+    {
+      "id": "ta-09",
+      "sentence": "We have a dog and a cat. ___ is black.",
+      "options": [
+        "The dog",
+        "A dog",
+        "Dog"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "We know which one it is, so “the”.",
+        "es": "Ya se sabe cuál es, por eso «the»."
+      },
+      "wrong": {
+        "A dog": {
+          "en": "“a dog” would be a new, unknown dog.",
+          "es": "«a dog» sería otro perro, desconocido."
+        },
+        "Dog": {
+          "en": "One dog needs an article.",
+          "es": "Un perro en singular necesita artículo."
+        }
+      },
+      "examples": [
+        "I saw a movie. The movie was long.",
+        "She has a car. The car is old."
+      ],
+      "tr": {
+        "en": "We have a dog and a cat. The dog is black.",
+        "es": "Tenemos un perro y un gato. El perro es negro."
+      }
+    },
+    {
+      "id": "ta-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Me encanta la música.",
+          "en": "I love music."
+        },
+        {
+          "es": "La música está fuerte.",
+          "en": "The music is loud."
+        },
+        {
+          "es": "Los perros son divertidos.",
+          "en": "Dogs are fun."
+        },
+        {
+          "es": "Esos perros son divertidos.",
+          "en": "The dogs are fun."
+        },
+        {
+          "es": "irse a dormir",
+          "en": "go to bed"
+        },
+        {
+          "es": "caminar a la cama",
+          "en": "go to the bed"
+        }
+      ]
+    },
+    {
+      "id": "ta-11",
+      "sentence": "___ is very bright today.",
+      "options": [
+        "Sun",
+        "A sun",
+        "The sun"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      },
+      "wrong": {
+        "Sun": {
+          "en": "“the” is missing here.",
+          "es": "Aquí falta «the»."
+        },
+        "A sun": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "The moon is full.",
+        "Look at the sky."
+      ],
+      "tr": {
+        "en": "The sun is very bright today.",
+        "es": "El sol brilla mucho hoy."
+      }
+    },
+    {
+      "id": "ta-12",
+      "sentence": "We took a boat down ___.",
+      "options": [
+        "the Nile",
+        "Nile",
+        "a Nile"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Rivers and seas take “the”.",
+        "es": "Los ríos y los mares llevan «the»."
+      },
+      "wrong": {
+        "Nile": {
+          "en": "“the” is missing here.",
+          "es": "Aquí falta «the»."
+        },
+        "a Nile": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "The Amazon is very long.",
+        "He swam across the Thames."
+      ],
+      "tr": {
+        "en": "We took a boat down the Nile.",
+        "es": "Tomamos un barco por el Nilo."
+      }
+    },
+    {
+      "id": "ta-13",
+      "sentence": "They spent a week sailing on ___.",
+      "options": [
+        "Mediterranean Sea",
+        "a Mediterranean Sea",
+        "the Mediterranean Sea"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Rivers and seas take “the”.",
+        "es": "Los ríos y los mares llevan «the»."
+      },
+      "wrong": {
+        "Mediterranean Sea": {
+          "en": "“the” is missing here.",
+          "es": "Aquí falta «the»."
+        },
+        "a Mediterranean Sea": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "We swam in the Black Sea.",
+        "She flew over the Atlantic Ocean."
+      ],
+      "tr": {
+        "en": "They spent a week sailing on the Mediterranean Sea.",
+        "es": "Pasaron una semana navegando en el mar Mediterráneo."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ta-14",
+      "es": "The water in this glass is cold.",
+      "target": "The",
+      "tr": {
+        "en": "The water in this glass is cold.",
+        "es": "El agua de este vaso está fría."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "we know which water it is",
+            "es": "se sabe de qué agua se habla"
+          }
+        },
+        {
+          "text": {
+            "en": "it means all water in the world",
+            "es": "habla de toda el agua del mundo"
+          },
+          "wrong": {
+            "en": "“in this glass” limits it to one.",
+            "es": "«in this glass» lo limita a una."
+          }
+        },
+        {
+          "text": {
+            "en": "water is a river",
+            "es": "el agua es un río"
+          },
+          "wrong": {
+            "en": "A glass of water is not a river.",
+            "es": "Un vaso de agua no es un río."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ta-15",
+      "es": "She goes to bed early.",
+      "target": "bed",
+      "tr": {
+        "en": "She goes to bed early.",
+        "es": "Ella se acuesta temprano."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "she walks to a new piece of furniture",
+            "es": "camina hacia un mueble nuevo"
+          },
+          "wrong": {
+            "en": "That would be “a bed” or “the bed”.",
+            "es": "Eso sería «a bed» o «the bed»."
+          }
+        },
+        {
+          "text": {
+            "en": "there is only one bed in the world",
+            "es": "solo hay una cama en el mundo"
+          },
+          "wrong": {
+            "en": "Only “the” marks the only one.",
+            "es": "Lo único se marca con «the»."
+          }
+        },
+        {
+          "text": {
+            "en": "it means going to sleep",
+            "es": "significa irse a dormir"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "ta-16",
+      "sentence": "My brother is learning to play ___.",
+      "options": [
+        "an guitar",
+        "the guitar",
+        "the guitarist"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "We say “play the guitar”.",
+        "es": "Se dice «play the guitar»."
+      },
+      "wrong": {
+        "an guitar": {
+          "en": "“an” goes before a vowel sound only.",
+          "es": "«an» va solo antes de un sonido vocálico."
+        },
+        "the guitarist": {
+          "en": "A guitarist is a person, not an instrument.",
+          "es": "Un guitarist es una persona, no un instrumento."
+        }
+      },
+      "examples": [
+        "She plays the piano.",
+        "Can you play the drums?"
+      ],
+      "tr": {
+        "en": "My brother is learning to play the guitar.",
+        "es": "Mi hermano está aprendiendo a tocar la guitarra."
+      }
+    },
+    {
+      "id": "ta-17",
+      "sentence": "Dad usually gets home from ___ at six.",
+      "options": [
+        "the work",
+        "work",
+        "a work"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“school”, “work”, “bed” and “home” take no article for their usual use.",
+        "es": "«school», «work», «bed» y «home» van sin artículo en su uso normal."
+      },
+      "wrong": {
+        "the work": {
+          "en": "No “the” here.",
+          "es": "Aquí no va «the»."
+        },
+        "a work": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "She is at work.",
+        "I walk to work."
+      ],
+      "tr": {
+        "en": "Dad usually gets home from work at six.",
+        "es": "Mi papá normalmente llega del trabajo a las seis."
+      }
+    },
+    {
+      "id": "ta-18",
+      "sentence": "Who is ___ person in your family?",
+      "options": [
+        "the tallest",
+        "a tallest",
+        "tallest"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      },
+      "wrong": {
+        "a tallest": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        },
+        "tallest": {
+          "en": "“the” is missing here.",
+          "es": "Aquí falta «the»."
+        }
+      },
+      "examples": [
+        "This is the best day.",
+        "She is the youngest child."
+      ],
+      "tr": {
+        "en": "Who is the tallest person in your family?",
+        "es": "¿Quién es la persona más alta de tu familia?"
+      }
+    },
+    {
+      "id": "ta-19",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "en casa",
+          "en": "at home"
+        },
+        {
+          "es": "en el trabajo",
+          "en": "at work"
+        },
+        {
+          "es": "el sol",
+          "en": "the sun"
+        },
+        {
+          "es": "el Nilo",
+          "en": "the Nile"
+        },
+        {
+          "es": "tocar el piano",
+          "en": "play the piano"
+        },
+        {
+          "es": "cenar",
+          "en": "have dinner"
+        }
+      ]
+    },
+    {
+      "kind": "opencloze",
+      "id": "ta-cloze-01",
+      "trial": true,
+      "text": "___ moon looks huge tonight.",
+      "answers": [
+        "The"
+      ],
+      "tr": {
+        "en": "The moon looks huge tonight.",
+        "es": "La luna se ve enorme esta noche."
+      },
+      "why": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      }
+    },
+    {
+      "kind": "opencloze",
+      "id": "ta-cloze-02",
+      "trial": true,
+      "text": "We swam in ___ Pacific Ocean last summer.",
+      "answers": [
+        "the"
+      ],
+      "tr": {
+        "en": "We swam in the Pacific Ocean last summer.",
+        "es": "El verano pasado nadamos en el océano Pacífico."
+      },
+      "why": {
+        "en": "Rivers and seas take “the”.",
+        "es": "Los ríos y los mares llevan «the»."
+      }
+    },
+    {
+      "kind": "opencloze",
+      "id": "ta-cloze-03",
+      "trial": true,
+      "text": "My cousin studies in ___ United States.",
+      "answers": [
+        "the"
+      ],
+      "tr": {
+        "en": "My cousin studies in the United States.",
+        "es": "Mi primo estudia en Estados Unidos."
+      },
+      "why": {
+        "en": "Names like “the United States” take “the”.",
+        "es": "Nombres como «the United States» llevan «the»."
+      }
+    },
+    {
+      "id": "ta-20",
+      "sentence": "I think ___ are very smart animals.",
+      "options": [
+        "the dolphins",
+        "a dolphins",
+        "dolphins"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Things in general take no article.",
+        "es": "Las cosas en general no llevan artículo."
+      },
+      "wrong": {
+        "the dolphins": {
+          "en": "“the” would point to one special case.",
+          "es": "«the» señalaría un caso concreto."
+        },
+        "a dolphins": {
+          "en": "“a” does not go here.",
+          "es": "Aquí no va «a»."
+        }
+      },
+      "examples": [
+        "Cats are clean.",
+        "Horses are strong."
+      ],
+      "tr": {
+        "en": "I think dolphins are very smart animals.",
+        "es": "Creo que los delfines son animales muy inteligentes."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ta-21",
+      "es": "We sailed on the Pacific Ocean.",
+      "target": "the",
+      "tr": {
+        "en": "We sailed on the Pacific Ocean.",
+        "es": "Navegamos por el océano Pacífico."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "such water names always take it",
+            "es": "estos nombres de aguas siempre lo llevan"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a country",
+            "es": "es un país"
+          },
+          "wrong": {
+            "en": "An ocean is not a country.",
+            "es": "Un océano no es un país."
+          }
+        },
+        {
+          "text": {
+            "en": "every name takes it",
+            "es": "todos los nombres lo llevan"
+          },
+          "wrong": {
+            "en": "Most countries and cities do not.",
+            "es": "La mayoría de países y ciudades no."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ta-22",
+      "es": "Lunch is at one o’clock.",
+      "target": "Lunch",
+      "tr": {
+        "en": "Lunch is at one o’clock.",
+        "es": "La comida es a la una."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is the first word",
+            "es": "es la primera palabra"
+          },
+          "wrong": {
+            "en": "A first word can have an article.",
+            "es": "Antes de la primera palabra puede haber artículo."
+          }
+        },
+        {
+          "text": {
+            "en": "meals usually have no article",
+            "es": "las comidas normalmente no llevan artículo"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a person’s name",
+            "es": "es el nombre de una persona"
+          },
+          "wrong": {
+            "en": "Lunch is a meal, not a name.",
+            "es": "Lunch es una comida, no un nombre."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "opencloze",
+      "id": "ta-cloze-04",
+      "trial": true,
+      "text": "___ Amazon is a very long river.",
+      "answers": [
+        "The"
+      ],
+      "tr": {
+        "en": "The Amazon is a very long river.",
+        "es": "El Amazonas es un río muy largo."
+      },
+      "why": {
+        "en": "Rivers and seas take “the”.",
+        "es": "Los ríos y los mares llevan «the»."
+      }
+    },
+    {
+      "kind": "opencloze",
+      "id": "ta-cloze-05",
+      "trial": true,
+      "text": "The Earth goes around ___ sun.",
+      "answers": [
+        "the"
+      ],
+      "tr": {
+        "en": "The Earth goes around the sun.",
+        "es": "La Tierra gira alrededor del sol."
+      },
+      "why": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "ta-fix-01",
+      "trial": true,
+      "es": "A sun is very hot today.",
+      "wrongIndex": 0,
+      "answer": "The",
+      "explain": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      },
+      "tr": {
+        "en": "The sun is very hot today.",
+        "es": "El sol está muy fuerte hoy."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "ta-fix-02",
+      "trial": true,
+      "es": "She can play a piano really well.",
+      "wrongIndex": 3,
+      "answer": "the",
+      "explain": {
+        "en": "We say “play the piano”.",
+        "es": "Se dice «play the piano»."
+      },
+      "tr": {
+        "en": "She can play the piano really well.",
+        "es": "Ella toca el piano muy bien."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "ta-fix-03",
+      "trial": true,
+      "es": "They sailed across a Atlantic Ocean.",
+      "wrongIndex": 3,
+      "answer": "the",
+      "explain": {
+        "en": "Rivers and seas take “the”.",
+        "es": "Los ríos y los mares llevan «the»."
+      },
+      "tr": {
+        "en": "They sailed across the Atlantic Ocean.",
+        "es": "Cruzaron el océano Atlántico en barco."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "ta-fix-04",
+      "trial": true,
+      "es": "My uncle works in an United Kingdom.",
+      "wrongIndex": 4,
+      "answer": "the",
+      "explain": {
+        "en": "Names like “the United States” take “the”.",
+        "es": "Nombres como «the United States» llevan «the»."
+      },
+      "tr": {
+        "en": "My uncle works in the United Kingdom.",
+        "es": "Mi tío trabaja en el Reino Unido."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "ta-fix-05",
+      "trial": true,
+      "es": "It’s a biggest park in our city.",
+      "wrongIndex": 1,
+      "answer": "the",
+      "explain": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      },
+      "tr": {
+        "en": "It’s the biggest park in our city.",
+        "es": "Es el parque más grande de nuestra ciudad."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "ta-bank-01",
+      "trial": true,
+      "bank": [
+        "sun",
+        "music",
+        "school"
+      ],
+      "es": "___ is very strong at noon. Wear a hat.",
+      "word": "sun",
+      "answer": "The sun",
+      "tr": {
+        "en": "The sun is very strong at noon. Wear a hat.",
+        "es": "El sol está muy fuerte al mediodía. Ponte un sombrero."
+      },
+      "why": {
+        "en": "There is only one of it, so “the”.",
+        "es": "Solo hay uno, por eso «the»."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "ta-bank-02",
+      "trial": true,
+      "bank": [
+        "music",
+        "sun",
+        "moon"
+      ],
+      "es": "I can’t study without ___.",
+      "word": "music",
+      "answer": "music",
+      "tr": {
+        "en": "I can’t study without music.",
+        "es": "No puedo estudiar sin música."
+      },
+      "why": {
+        "en": "Things in general take no article.",
+        "es": "Las cosas en general no llevan artículo."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "ta-bank-03",
+      "trial": true,
+      "bank": [
+        "bed",
+        "river",
+        "guitar"
+      ],
+      "es": "On school nights I go to ___ at ten.",
+      "word": "bed",
+      "answer": "bed",
+      "tr": {
+        "en": "On school nights I go to bed at ten.",
+        "es": "Entre semana me acuesto a las diez."
+      },
+      "why": {
+        "en": "“school”, “work”, “bed” and “home” take no article for their usual use.",
+        "es": "«school», «work», «bed» y «home» van sin artículo en su uso normal."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "ta-bank-04",
+      "trial": true,
+      "bank": [
+        "breakfast",
+        "sea",
+        "guitar"
+      ],
+      "es": "What did you have for ___ today?",
+      "word": "breakfast",
+      "answer": "breakfast",
+      "tr": {
+        "en": "What did you have for breakfast today?",
+        "es": "¿Qué desayunaste hoy?"
+      },
+      "why": {
+        "en": "Meals take no article.",
+        "es": "Las comidas no llevan artículo."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "ta-bank-05",
+      "trial": true,
+      "bank": [
+        "guitar",
+        "lunch",
+        "home"
+      ],
+      "es": "My friend plays ___ in a band.",
+      "word": "guitar",
+      "answer": "the guitar",
+      "accept": [
+        "guitar"
+      ],
+      "tr": {
+        "en": "My friend plays the guitar in a band.",
+        "es": "Mi amigo toca la guitarra en un grupo."
+      },
+      "why": {
+        "en": "We say “play the guitar”.",
+        "es": "Se dice «play the guitar»."
+      }
+    },
+    {
+      "kind": "order",
+      "id": "ta-order-01",
+      "trial": true,
+      "prompt": {
+        "en": "I go to work by bus.",
+        "es": "Voy al trabajo en camión."
+      },
+      "es": "I go to work by bus."
+    },
+    {
+      "kind": "order",
+      "id": "ta-order-02",
+      "trial": true,
+      "prompt": {
+        "en": "The food here is great.",
+        "es": "La comida aquí está muy buena."
+      },
+      "es": "The food here is great."
+    },
+    {
+      "kind": "order",
+      "id": "ta-order-03",
+      "trial": true,
+      "prompt": {
+        "en": "She plays the violin very well.",
+        "es": "Ella toca muy bien el violín."
+      },
+      "es": "She plays the violin very well."
+    },
+    {
+      "kind": "order",
+      "id": "ta-order-04",
+      "trial": true,
+      "prompt": {
+        "en": "We had dinner at home.",
+        "es": "Cenamos en casa."
+      },
+      "es": "We had dinner at home."
+    },
+    {
+      "kind": "order",
+      "id": "ta-order-05",
+      "trial": true,
+      "prompt": {
+        "en": "Do you speak Chinese at home?",
+        "es": "¿Hablas chino en casa?"
+      },
+      "es": "Do you speak Chinese at home?",
+      "accept": [
+        "At home do you speak Chinese?"
+      ]
+    },
+    {
+      "kind": "transform",
+      "id": "ta-transform-01",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I eat breakfast at home.",
+        "es": "Desayuno en casa."
+      },
+      "answer": "I don’t eat breakfast at home.",
+      "accept": [
+        "I do not eat breakfast at home."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only the verb becomes negative.",
+        "es": "Solo se niega el verbo."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "ta-transform-02",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "He goes to school by bike.",
+        "es": "Él va a la escuela en bici."
+      },
+      "answer": "Does he go to school by bike?",
+      "wordIds": [],
+      "why": {
+        "en": "A question takes “Does”; “school” has no article.",
+        "es": "La pregunta lleva «Does»; «school» va sin artículo."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "ta-transform-03",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "She plays the guitar.",
+        "es": "Ella toca la guitarra."
+      },
+      "answer": "She doesn’t play the guitar.",
+      "accept": [
+        "She does not play the guitar."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only the verb becomes negative; “the” stays.",
+        "es": "Solo se niega el verbo; «the» se queda."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "ta-transform-04",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "The stores are open today.",
+        "es": "Las tiendas están abiertas hoy."
+      },
+      "answer": "Are the stores open today?",
+      "wordIds": [],
+      "why": {
+        "en": "“Are” moves to the front.",
+        "es": "«Are» pasa al principio."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "ta-transform-05",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I walk to work.",
+        "es": "Voy caminando al trabajo."
+      },
+      "answer": "He walks to work.",
+      "accept": [
+        "She walks to work."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "With “he” and “she” the verb gets -s.",
+        "es": "Con «he» y «she» el verbo lleva -s."
+      }
+    }
+  ]
+}

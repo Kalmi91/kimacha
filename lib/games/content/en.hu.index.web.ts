@@ -85,4 +85,6 @@ export const EN_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'so_do_i': () => packEntry('grammar-hu-en', 'so_do_i'),
   'too_enough': () => packEntry('grammar-hu-en', 'too_enough'),
   'was_going_to': () => packEntry('grammar-hu-en', 'was_going_to'),
+  'adjective_verb_prepositions': () => packEntry('grammar-hu-en', 'adjective_verb_prepositions'),
+  'the_or_no_article': () => packEntry('grammar-hu-en', 'the_or_no_article'),
 };

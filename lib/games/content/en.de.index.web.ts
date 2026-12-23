@@ -85,4 +85,6 @@ export const EN_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'so_do_i': () => packEntry('grammar-de-en', 'so_do_i'),
   'too_enough': () => packEntry('grammar-de-en', 'too_enough'),
   'was_going_to': () => packEntry('grammar-de-en', 'was_going_to'),
+  'adjective_verb_prepositions': () => packEntry('grammar-de-en', 'adjective_verb_prepositions'),
+  'the_or_no_article': () => packEntry('grammar-de-en', 'the_or_no_article'),
 };

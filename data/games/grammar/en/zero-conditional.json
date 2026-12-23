@@ -350,6 +350,83 @@
         "en": "iron, gold and similar materials",
         "es": "metal"
       }
+    },
+    {
+      "word": "arrives",
+      "gloss": {
+        "en": "gets to a place",
+        "es": "llega"
+      }
+    },
+    {
+      "word": "boils",
+      "gloss": {
+        "en": "gets very hot with bubbles",
+        "es": "hierve"
+      }
+    },
+    {
+      "word": "breaks",
+      "gloss": {
+        "en": "goes into pieces",
+        "es": "se rompe"
+      }
+    },
+    {
+      "word": "floats",
+      "gloss": {
+        "en": "stays on top of water",
+        "es": "flota"
+      }
+    },
+    {
+      "word": "happens",
+      "gloss": {
+        "en": "takes place",
+        "es": "pasa, ocurre"
+      }
+    },
+    {
+      "word": "headache",
+      "gloss": {
+        "en": "pain in the head",
+        "es": "dolor de cabeza"
+      }
+    },
+    {
+      "word": "rings",
+      "gloss": {
+        "en": "makes a sound (a phone)",
+        "es": "suena"
+      }
+    },
+    {
+      "word": "skip",
+      "gloss": {
+        "en": "to not do or eat",
+        "es": "saltarse"
+      }
+    },
+    {
+      "word": "smells",
+      "gloss": {
+        "en": "has an odor",
+        "es": "huele"
+      }
+    },
+    {
+      "word": "starts",
+      "gloss": {
+        "en": "begins",
+        "es": "empieza"
+      }
+    },
+    {
+      "word": "turns",
+      "gloss": {
+        "en": "changes into",
+        "es": "se vuelve"
+      }
     }
   ],
   "items": [
@@ -389,7 +466,7 @@
       "id": "zc-02",
       "sentence": "Plants die if they ___ get water.",
       "options": [
-        "won’t",
+        "aren’t",
         "don’t",
         "doesn’t"
       ],
@@ -399,13 +476,13 @@
         "es": "Presente simple en las dos partes."
       },
       "wrong": {
-        "won’t": {
-          "en": "This is always true, so no “won’t”.",
-          "es": "Esto siempre es verdad, así que no va «won’t»."
-        },
         "doesn’t": {
           "en": "“they” takes “don’t”, not “doesn’t”.",
           "es": "«they» lleva «don’t», no «doesn’t»."
+        },
+        "aren’t": {
+          "en": "“aren’t” cannot stand before the base verb “get” or “use”.",
+          "es": "«aren’t» no puede ir antes del verbo base «get» o «use»."
         }
       },
       "examples": [
@@ -921,7 +998,7 @@
       "sentence": "The door doesn’t open if you ___ use the key.",
       "options": [
         "doesn’t",
-        "won’t",
+        "aren’t",
         "don’t"
       ],
       "correct": 2,
@@ -934,9 +1011,9 @@
           "en": "“you” takes “don’t”, not “doesn’t”.",
           "es": "«you» lleva «don’t», no «doesn’t»."
         },
-        "won’t": {
-          "en": "This is always true, so no “won’t”.",
-          "es": "Esto siempre es verdad, así que no va «won’t»."
+        "aren’t": {
+          "en": "“aren’t” cannot stand before the base verb “get” or “use”.",
+          "es": "«aren’t» no puede ir antes del verbo base «get» o «use»."
         }
       },
       "examples": [

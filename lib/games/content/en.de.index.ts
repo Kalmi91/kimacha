@@ -83,4 +83,6 @@ export const EN_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'so_do_i': () => require('@/data/games/grammar-de/en/so-do-i.json'),
   'too_enough': () => require('@/data/games/grammar-de/en/too-enough.json'),
   'was_going_to': () => require('@/data/games/grammar-de/en/was-going-to.json'),
+  'adjective_verb_prepositions': () => require('@/data/games/grammar-de/en/adjective-verb-prepositions.json'),
+  'the_or_no_article': () => require('@/data/games/grammar-de/en/the-or-no-article.json'),
 };

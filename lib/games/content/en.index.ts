@@ -85,4 +85,6 @@ export const EN_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'so_do_i', load: () => require('@/data/games/grammar/en/so-do-i.json') },
   { id: 'too_enough', load: () => require('@/data/games/grammar/en/too-enough.json') },
   { id: 'was_going_to', load: () => require('@/data/games/grammar/en/was-going-to.json') },
+  { id: 'adjective_verb_prepositions', load: () => require('@/data/games/grammar/en/adjective-verb-prepositions.json') },
+  { id: 'the_or_no_article', load: () => require('@/data/games/grammar/en/the-or-no-article.json') },
 ];

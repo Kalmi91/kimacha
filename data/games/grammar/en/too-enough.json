@@ -263,6 +263,69 @@
         "en": "always doing things",
         "es": "activo"
       }
+    },
+    {
+      "word": "asks",
+      "gloss": {
+        "en": "says a question",
+        "es": "pide, pregunta"
+      }
+    },
+    {
+      "word": "eggs",
+      "gloss": {
+        "en": "more than one egg",
+        "es": "huevos"
+      }
+    },
+    {
+      "word": "plates",
+      "gloss": {
+        "en": "flat dishes for food",
+        "es": "platos"
+      }
+    },
+    {
+      "word": "questions",
+      "gloss": {
+        "en": "things you ask",
+        "es": "preguntas"
+      }
+    },
+    {
+      "word": "reach",
+      "gloss": {
+        "en": "to get a hand to something",
+        "es": "alcanzar"
+      }
+    },
+    {
+      "word": "scared",
+      "gloss": {
+        "en": "afraid",
+        "es": "asustado"
+      }
+    },
+    {
+      "word": "seats",
+      "gloss": {
+        "en": "places to sit",
+        "es": "asientos"
+      }
+    },
+    {
+      "word": "things",
+      "gloss": {
+        "en": "objects",
+        "es": "cosas"
+      }
+    },
+    {
+      "word": "videos",
+      "gloss": {
+        "en": "short films",
+        "es": "videos"
+      }
     }
   ],
   "items": [
@@ -1175,7 +1238,7 @@
         "very",
         "enough"
       ],
-      "es": "These boots are ___ big. They fall off.",
+      "es": "These boots are ___ big to wear.",
       "word": "too",
       "answer": "too",
       "accept": [
@@ -1183,8 +1246,8 @@
         "far too"
       ],
       "tr": {
-        "en": "These boots are too big. They fall off.",
-        "es": "Estas botas me quedan demasiado grandes. Se me salen."
+        "en": "These boots are too big to wear.",
+        "es": "Estas botas están demasiado grandes para usarlas."
       },
       "why": {
         "en": "It is more than is good: “too”.",
