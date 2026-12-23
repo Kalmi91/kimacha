@@ -2821,20 +2821,6 @@
       "hu": "Nem tudok nyomtatni."
     }
   ],
-  "d320020": [
-    {
-      "de": "Ich habe mein Telefon gesucht.",
-      "en": "I looked for my phone.",
-      "es": "Busqué mi teléfono.",
-      "hu": "Kerestem a telefonomat."
-    },
-    {
-      "de": "Ich habe mein Telefon im Haus gesucht.",
-      "en": "I looked for my phone in the house.",
-      "es": "Busqué mi teléfono en la casa.",
-      "hu": "Kerestem a telefonomat a házban."
-    }
-  ],
   "d320066": [
     {
       "de": "Ich habe gut geschlafen.",
@@ -7197,14 +7183,6 @@
       "hu": "A hangszóró hangos."
     }
   ],
-  "d101715": [
-    {
-      "de": "Diese Allee führt zum Park.",
-      "en": "This avenue leads to the park.",
-      "es": "Esta avenida va al parque.",
-      "hu": "Ez a sugárút a parkhoz vezet."
-    }
-  ],
   "d320376": [
     {
       "de": "Mein Haus liegt an einer Allee.",
@@ -8025,14 +8003,6 @@
       "hu": "A film tart."
     }
   ],
-  "d100329": [
-    {
-      "de": "Das Glas kann zerbrechen.",
-      "en": "The glass can break.",
-      "es": "El vaso se puede romper.",
-      "hu": "A pohár eltörhet."
-    }
-  ],
   "d100384": [
     {
       "de": "Mein Mitschüler lernt.",
@@ -8415,14 +8385,6 @@
       "en": "I like playing with the waves.",
       "es": "Me gusta jugar con las olas.",
       "hu": "Szeretek a hullámokkal játszani."
-    }
-  ],
-  "d101636": [
-    {
-      "de": "Es ist schwer.",
-      "en": "It is hard.",
-      "es": "Es difícil.",
-      "hu": "Nehéz."
     }
   ],
   "d101640": [
@@ -9665,14 +9627,6 @@
       "hu": "Anyukám süt egy empanadát."
     }
   ],
-  "d104189": [
-    {
-      "de": "Mein Innenohr ist entzündet.",
-      "en": "My inner ear is inflamed.",
-      "es": "Tengo el oído inflamado.",
-      "hu": "Gyulladt a belső fülem."
-    }
-  ],
   "d104301": [
     {
       "de": "Pumas leben.",
@@ -9791,6 +9745,78 @@
       "en": "The children play with a piñata.",
       "es": "Los niños juegan con una piñata.",
       "hu": "A gyerekek egy piñatával játszanak."
+    }
+  ],
+  "d100329": [
+    {
+      "de": "Das Glas kann zerbrechen.",
+      "en": "The glass can break.",
+      "es": "El vaso se puede romper.",
+      "hu": "A pohár eltörhet."
+    }
+  ],
+  "d101636": [
+    {
+      "de": "Ich will meine Kinder großziehen.",
+      "en": "I want to raise my children.",
+      "es": "Quiero criar a mis hijos.",
+      "hu": "Fel akarom nevelni a gyerekeimet."
+    }
+  ],
+  "d101715": [
+    {
+      "de": "Diese Allee geht bis zum Park.",
+      "en": "This avenue goes to the park.",
+      "es": "Esta avenida va hasta el parque.",
+      "hu": "Ez a sugárút a parkig megy."
+    }
+  ],
+  "d102191": [
+    {
+      "de": "Ich male gern.",
+      "en": "I like to draw.",
+      "es": "Me gusta dibujar.",
+      "hu": "Szeretek rajzolni."
+    }
+  ],
+  "d102291": [
+    {
+      "de": "Ich habe einen Albtraum.",
+      "en": "I have a nightmare.",
+      "es": "Tengo una pesadilla.",
+      "hu": "Rémálmom van."
+    }
+  ],
+  "d102379": [
+    {
+      "de": "Wir können nur langsam vorankommen.",
+      "en": "We can only move forward slowly.",
+      "es": "Solo podemos avanzar despacio.",
+      "hu": "Csak lassan tudunk haladni."
+    }
+  ],
+  "d102701": [
+    {
+      "de": "Kauf einen Filzstift.",
+      "en": "Buy a marker.",
+      "es": "Compra un plumón.",
+      "hu": "Végy egy filctollat."
+    }
+  ],
+  "d103860": [
+    {
+      "de": "Der Reisende trägt einen Koffer.",
+      "en": "The traveler carries a suitcase.",
+      "es": "El viajero lleva una maleta.",
+      "hu": "Az utazó bőröndöt visz."
+    }
+  ],
+  "d104189": [
+    {
+      "de": "Mein Innenohr tut weh.",
+      "en": "My inner ear hurts.",
+      "es": "Me duele el oído interno.",
+      "hu": "Fáj a belső fülem."
     }
   ]
 }

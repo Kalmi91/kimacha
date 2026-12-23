@@ -599,14 +599,6 @@
       "hu": "Elférnek ezek a dolgok a hátizsákodban?"
     }
   ],
-  "d100836": [
-    {
-      "de": "Es gibt nur alte Zeitschriften.",
-      "en": "There are only old magazines.",
-      "es": "Solo hay revistas viejas.",
-      "hu": "Csak régi magazinok vannak."
-    }
-  ],
   "d100838": [
     {
       "de": "Ihr müsst die Hausaufgabe abgeben.",
@@ -917,14 +909,6 @@
       "en": "Water use is restricted.",
       "es": "Restringen el uso de agua.",
       "hu": "A vízhasználatot korlátozzák."
-    }
-  ],
-  "d101382": [
-    {
-      "de": "Ich muss Geld abheben.",
-      "en": "I have to withdraw money.",
-      "es": "Tengo que retirar dinero.",
-      "hu": "Pénzt kell kivennem."
     }
   ],
   "d101385": [
@@ -1445,14 +1429,6 @@
       "hu": "Készpénz és kártya között sokan döntenek."
     }
   ],
-  "d101978": [
-    {
-      "de": "Du kennst den Weg nicht.",
-      "en": "You do not know the way.",
-      "es": "No conoces el camino.",
-      "hu": "Nem ismered az utat."
-    }
-  ],
   "d101984": [
     {
       "de": "Du schätzt die Gesundheit.",
@@ -1689,14 +1665,6 @@
       "en": "There is plenty of fruit.",
       "es": "Hay fruta abundante.",
       "hu": "Bőségesen van gyümölcs."
-    }
-  ],
-  "d102055": [
-    {
-      "de": "Es gibt weniger Schulen.",
-      "en": "There are fewer schools.",
-      "es": "Hay menos escuelas.",
-      "hu": "Kevesebb iskola van."
     }
   ],
   "d102057": [
@@ -2139,14 +2107,6 @@
       "hu": "Egyetlen országé volt a hegemónia."
     }
   ],
-  "d102641": [
-    {
-      "de": "Man prüft die Eignung jedes Bewerbers.",
-      "en": "Each applicant's suitability is assessed.",
-      "es": "Se evalúa la idoneidad de cada candidato.",
-      "hu": "Minden jelentkező alkalmasságát vizsgálják."
-    }
-  ],
   "d102644": [
     {
       "de": "Haben die Leute eine Entschädigung bekommen?",
@@ -2415,20 +2375,6 @@
       "hu": "A rossz alvás kihat a hangulatra."
     }
   ],
-  "d103170": [
-    {
-      "de": "Mäßige dein Tempo.",
-      "en": "Moderate your speed.",
-      "es": "Modera tu velocidad.",
-      "hu": "Mérsékeld a tempót."
-    },
-    {
-      "de": "Die Bremsen reagieren später.",
-      "en": "The brakes respond later.",
-      "es": "Los frenos responden más tarde.",
-      "hu": "A fékek később reagálnak."
-    }
-  ],
   "d103172": [
     {
       "de": "Der Husten hält seit Januar an.",
@@ -2513,14 +2459,6 @@
       "en": "Tourism is booming.",
       "es": "El turismo está en auge.",
       "hu": "A turizmus fellendülőben van."
-    }
-  ],
-  "d103197": [
-    {
-      "de": "Der Einzug der Miete erfolgt.",
-      "en": "The rent is collected.",
-      "es": "Se hace el cobro de la renta.",
-      "hu": "Megtörténik a bérleti díj beszedése."
     }
   ],
   "d103198": [
@@ -2767,14 +2705,6 @@
       "en": "It is in the contract.",
       "es": "Está en el contrato.",
       "hu": "Benne van a szerződésben."
-    }
-  ],
-  "d103258": [
-    {
-      "de": "In seinen Worten liegt eine Kritik.",
-      "en": "There is criticism in his words.",
-      "es": "Hay una crítica en sus palabras.",
-      "hu": "Kritika van a szavaiban."
     }
   ],
   "d103260": [
@@ -3037,14 +2967,6 @@
       "en": "Rebuilt the bicycle.",
       "es": "Reconstruir la bicicleta.",
       "hu": "Újjáépíteni a biciklit."
-    }
-  ],
-  "d103791": [
-    {
-      "de": "Ich schickte es nicht ab.",
-      "en": "I did not send it.",
-      "es": "No la envié.",
-      "hu": "Nem küldtem el."
     }
   ],
   "d103792": [
@@ -3913,14 +3835,6 @@
       "hu": "A főnököm a központba utazik."
     }
   ],
-  "d104578": [
-    {
-      "de": "Sein Büro ist in der Konzernzentrale.",
-      "en": "His office is in the corporate headquarters.",
-      "es": "Su oficina está en el corporativo.",
-      "hu": "Az irodája a konszern központjában van."
-    }
-  ],
   "d104584": [
     {
       "de": "Fünf Jahre.",
@@ -4063,14 +3977,6 @@
       "en": "Where do I find the settings?",
       "es": "¿Dónde encuentro la configuración?",
       "hu": "Hol találom a beállításokat?"
-    }
-  ],
-  "d104630": [
-    {
-      "de": "Ich habe eine Anpassung vorgenommen.",
-      "en": "I made an adjustment.",
-      "es": "Hice un ajuste.",
-      "hu": "Módosítást végeztem."
     }
   ],
   "d104632": [
@@ -6159,22 +6065,6 @@
       "hu": "Arra törekszem, hogy zenetanár legyek."
     }
   ],
-  "d102558": [
-    {
-      "de": "Auf dieser Straße verkehren Autos.",
-      "en": "Cars drive on this street.",
-      "es": "Por esta calle circulan carros.",
-      "hu": "Ezen az utcán autók közlekednek."
-    }
-  ],
-  "d102575": [
-    {
-      "de": "Wir verfügen über Zeit.",
-      "en": "We have time at our disposal.",
-      "es": "Disponemos de tiempo.",
-      "hu": "Van időnk."
-    }
-  ],
   "d102632": [
     {
       "de": "Die Fassade ist gelb.",
@@ -6937,14 +6827,6 @@
       "hu": "Jelentést kértünk a megvalósíthatóságról."
     }
   ],
-  "d103262": [
-    {
-      "de": "Jeder Extremsport hat ein inhärentes Risiko.",
-      "en": "Every extreme sport has an inherent risk.",
-      "es": "Todo deporte extremo tiene un riesgo inherente.",
-      "hu": "Minden extrém sportban benne rejlik a kockázat."
-    }
-  ],
   "d103274": [
     {
       "de": "Ich bat ihn um eine Gehaltserhöhung.",
@@ -7381,14 +7263,6 @@
       "hu": "A magyarázata nem volt meggyőző."
     }
   ],
-  "d102682": [
-    {
-      "de": "Dein Wunsch ist berechtigt.",
-      "en": "Your wish is legitimate.",
-      "es": "Tu deseo es legítimo.",
-      "hu": "A kívánságod jogos."
-    }
-  ],
   "d103161": [
     {
       "de": "Um Energie zu erzeugen.",
@@ -7715,14 +7589,6 @@
       "hu": "Kóstoltál már angolnát?"
     }
   ],
-  "d104454": [
-    {
-      "de": "Sie darf ohne Sondererlaubnis arbeiten.",
-      "en": "She can work without a special permit.",
-      "es": "Puede trabajar sin permiso especial.",
-      "hu": "Külön engedély nélkül dolgozhat."
-    }
-  ],
   "d104535": [
     {
       "de": "Habt ihr ein tailliertes Hemd?",
@@ -7823,22 +7689,6 @@
       "en": "Opening a restaurant is risky.",
       "es": "Abrir un restaurante es arriesgado.",
       "hu": "Kockázatos éttermet nyitni."
-    }
-  ],
-  "d102671": [
-    {
-      "de": "Eine fundierte Kritik nennt Daten.",
-      "en": "A well-founded criticism cites data.",
-      "es": "Una crítica fundamentada cita datos.",
-      "hu": "A megalapozott bírálat adatokat említ."
-    }
-  ],
-  "d103190": [
-    {
-      "de": "Seine Rede weckte viele Zweifel.",
-      "en": "His speech aroused many doubts.",
-      "es": "Su discurso suscitó muchas dudas.",
-      "hu": "A beszéde sok kételyt ébresztett."
     }
   ],
   "d103252": [
@@ -8293,14 +8143,6 @@
       "hu": "A forró fürdő enyhít."
     }
   ],
-  "d101379": [
-    {
-      "de": "Das Wasser spiegelt den Himmel wider.",
-      "en": "The water reflects the sky.",
-      "es": "El agua refleja el cielo.",
-      "hu": "A víz visszatükrözi az eget."
-    }
-  ],
   "d323478": [
     {
       "de": "Der Spiegel reflektiert.",
@@ -8683,14 +8525,6 @@
       "en": "I want to be promoted at my job.",
       "es": "Quiero ascender en mi trabajo.",
       "hu": "Elő akarok lépni a munkahelyemen."
-    }
-  ],
-  "d104316": [
-    {
-      "de": "Dem Hund ist ein Reißzahn abgebrochen.",
-      "en": "The dog broke a fang.",
-      "es": "Al perro se le rompió un colmillo.",
-      "hu": "A kutyának letört egy tépőfoga."
     }
   ],
   "d323870": [
@@ -9303,28 +9137,12 @@
       "hu": "A kurzus témákat ölel fel."
     }
   ],
-  "d103137": [
-    {
-      "de": "Geänderte Uhrzeiten bringen den Schlaf durcheinander.",
-      "en": "Changed times disturb sleep.",
-      "es": "Los horarios nuevos alteran el sueño.",
-      "hu": "A megváltozott időpontok megzavarják az alvást."
-    }
-  ],
   "d324090": [
     {
       "de": "Stress stört.",
       "en": "Stress disturbs.",
       "es": "El estrés molesta.",
       "hu": "A stressz zavar."
-    }
-  ],
-  "d103149": [
-    {
-      "de": "Die Firma dementierte die Gerüchte.",
-      "en": "The company publicly refuted the rumors.",
-      "es": "La empresa desmintió los rumores.",
-      "hu": "A cég cáfolta a híreszteléseket."
     }
   ],
   "d103155": [
@@ -9355,14 +9173,6 @@
       "en": "I am a liar.",
       "es": "Soy un mentiroso.",
       "hu": "Hazug vagyok."
-    }
-  ],
-  "d103169": [
-    {
-      "de": "Er ist jung.",
-      "en": "He is young.",
-      "es": "Él es joven.",
-      "hu": "Ő fiatal."
     }
   ],
   "d324104": [
@@ -14549,14 +14359,6 @@
       "hu": "Mintha azt előfeltételeznéd, hogy van internetünk."
     }
   ],
-  "d104695": [
-    {
-      "de": "Man versuchte, den Journalisten zu diskreditieren.",
-      "en": "They tried to discredit the journalist.",
-      "es": "Intentaron desacreditar al periodista.",
-      "hu": "Megpróbálták hitelteleníteni az újságírót."
-    }
-  ],
   "d104698": [
     {
       "de": "Die Zeitung muss sie richtigstellen.",
@@ -14605,20 +14407,6 @@
       "hu": "A bíró úgy döntött, hogy felmenti a vádlottat."
     }
   ],
-  "d104711": [
-    {
-      "de": "Man kann dir die Lizenz entziehen.",
-      "en": "They can revoke your licence.",
-      "es": "Pueden revocar tu licencia.",
-      "hu": "Visszavonhatják az engedélyedet."
-    },
-    {
-      "de": "Man kann dir die Lizenz zum Essensverkauf entziehen.",
-      "en": "They can revoke your licence to sell food.",
-      "es": "Pueden revocar tu licencia para vender comida.",
-      "hu": "Visszavonhatják az ételárusítási engedélyedet."
-    }
-  ],
   "d104713": [
     {
       "de": "Hier zu parken heißt, gegen die Vorschrift zu verstoßen.",
@@ -14653,20 +14441,6 @@
       "en": "We managed to mobilise thousands of workers.",
       "es": "Logramos movilizar a miles de trabajadores.",
       "hu": "Több ezer dolgozót sikerült mozgósítanunk."
-    }
-  ],
-  "d104719": [
-    {
-      "de": "Ich höre Experten für eine Schule eintreten.",
-      "en": "I hear experts advocate for a school.",
-      "es": "Escucho a expertos abogar por una escuela.",
-      "hu": "Hallom, hogy szakértők egy iskola mellett szállnak síkra."
-    },
-    {
-      "de": "Seit Jahren höre ich Experten für eine Schule eintreten.",
-      "en": "For years I have heard experts advocate for a school.",
-      "es": "Llevo años escuchando a expertos abogar por una escuela.",
-      "hu": "Évek óta hallom, hogy szakértők egy iskola mellett szállnak síkra."
     }
   ],
   "d104721": [
@@ -14719,14 +14493,6 @@
       "hu": "A cégek össze akarják vonni az irodáikat."
     }
   ],
-  "d104729": [
-    {
-      "de": "Man sollte Dateien verschlüsseln.",
-      "en": "It is advisable to encrypt files.",
-      "es": "Conviene encriptar los archivos.",
-      "hu": "Érdemes titkosítani a fájlokat."
-    }
-  ],
   "d104731": [
     {
       "de": "Man muss die Waage kalibrieren.",
@@ -14771,20 +14537,6 @@
       "hu": "Végre kezdjük látni a kiutat."
     }
   ],
-  "d104739": [
-    {
-      "de": "Er musste Gründe ins Feld führen.",
-      "en": "He had to put forward reasons.",
-      "es": "Tuvo que esgrimir razones.",
-      "hu": "Érveket kellett felhoznia."
-    },
-    {
-      "de": "Er musste mehrere Gründe ins Feld führen.",
-      "en": "He had to put forward several reasons.",
-      "es": "Tuvo que esgrimir varias razones.",
-      "hu": "Több érvet kellett felhoznia."
-    }
-  ],
   "d104743": [
     {
       "de": "Will die Bank den Kredit davon abhängig machen?",
@@ -14801,28 +14553,12 @@
       "hu": "A képviselők megszavazták a tisztviselő leváltását."
     }
   ],
-  "d104748": [
-    {
-      "de": "Niemand wagt es vorherzusagen.",
-      "en": "Nobody dares to forecast it.",
-      "es": "Nadie se atreve a vaticinarlo.",
-      "hu": "Senki sem meri megjósolni."
-    }
-  ],
   "d104750": [
     {
       "de": "Wir müssen tiefer in die Ursachen eindringen.",
       "en": "We have to delve deeper into the causes.",
       "es": "Tenemos que ahondar en las causas.",
       "hu": "El kell mélyednünk az okokban."
-    }
-  ],
-  "d104752": [
-    {
-      "de": "Zu sagen, alles Natürliche sei gesund, ist ein Trugschluss.",
-      "en": "Saying that everything natural is healthy is a fallacy.",
-      "es": "Decir que todo lo natural es sano es una falacia.",
-      "hu": "Azt mondani, hogy minden természetes egészséges, érvelési hiba."
     }
   ],
   "d104754": [
@@ -14877,22 +14613,6 @@
       "hu": "Megmondta nekünk, mennyibe fog kerülni."
     }
   ],
-  "d104765": [
-    {
-      "de": "Die Zeitung sieht sich einer Strafanzeige gegenüber.",
-      "en": "The newspaper is facing a criminal complaint.",
-      "es": "El periódico enfrenta una querella.",
-      "hu": "Az újságnak feljelentéssel kell szembenéznie."
-    }
-  ],
-  "d104767": [
-    {
-      "de": "Wir können denselben Vorsitzenden nur zweimal wählen.",
-      "en": "We can elect the same president only twice.",
-      "es": "Solo podemos elegir dos veces al mismo presidente.",
-      "hu": "Ugyanazt az elnököt csak kétszer választhatjuk meg."
-    }
-  ],
   "d104770": [
     {
       "de": "Was würdest du tun?",
@@ -14905,20 +14625,6 @@
       "en": "What would you do if someone offered you a bribe?",
       "es": "¿Qué harías si alguien te ofreciera un soborno?",
       "hu": "Mit tennél, ha valaki kenőpénzt ajánlana neked?"
-    }
-  ],
-  "d104772": [
-    {
-      "de": "Man wirft ihm Geldwäsche vor.",
-      "en": "He is accused of money laundering.",
-      "es": "Lo acusan de lavado de dinero.",
-      "hu": "Pénzmosással vádolják."
-    },
-    {
-      "de": "Man wirft ihm Veruntreuung öffentlicher Gelder vor.",
-      "en": "He is accused of embezzling public funds.",
-      "es": "Lo acusan de peculado.",
-      "hu": "Közpénz-sikkasztással vádolják."
     }
   ],
   "d104774": [
@@ -14941,14 +14647,6 @@
       "en": "People were waiting for the verdict.",
       "es": "Esperaban el veredicto.",
       "hu": "Várták az ítéletet."
-    }
-  ],
-  "d104779": [
-    {
-      "de": "Nur noch zwei Kandidaten sind im Rennen.",
-      "en": "Only two candidates are still in the contest.",
-      "es": "Solo dos candidatos siguen en la contienda.",
-      "hu": "Már csak két jelölt maradt versenyben."
     }
   ],
   "d104781": [
@@ -14979,22 +14677,6 @@
       "en": "Check that your name appears on the register.",
       "es": "Revisa que tu nombre aparezca en el padrón.",
       "hu": "Ellenőrizd, hogy szerepelsz-e a névjegyzékben."
-    }
-  ],
-  "d104787": [
-    {
-      "de": "Wir sollten nicht auf unsere Souveränität verzichten.",
-      "en": "We should not give up our sovereignty.",
-      "es": "No deberíamos renunciar a nuestra soberanía.",
-      "hu": "Nem kellene lemondanunk a szuverenitásunkról."
-    }
-  ],
-  "d104789": [
-    {
-      "de": "Die Militärregierung duldete keinen Widerspruch.",
-      "en": "The military government did not tolerate dissent.",
-      "es": "El gobierno militar no toleraba la disidencia.",
-      "hu": "A katonai kormány nem tűrte a másként gondolkodást."
     }
   ],
   "d104791": [
@@ -15033,20 +14715,6 @@
       "hu": "Jó nyereséggel adtuk el a házat."
     }
   ],
-  "d104797": [
-    {
-      "de": "Ein Aktionär verlangte Erklärungen.",
-      "en": "A shareholder demanded explanations.",
-      "es": "Un accionista pidió explicaciones.",
-      "hu": "Egy részvényes magyarázatot kért."
-    },
-    {
-      "de": "Ein Aktionär verlangte Erklärungen zu den Verlusten.",
-      "en": "A shareholder demanded explanations about the losses.",
-      "es": "Un accionista pidió explicaciones sobre las pérdidas.",
-      "hu": "Egy részvényes magyarázatot kért a veszteségekre."
-    }
-  ],
   "d104799": [
     {
       "de": "Du wirst vielleicht müde.",
@@ -15061,48 +14729,12 @@
       "hu": "Ha ezt a gyógyszert szeded, álmos leszel."
     }
   ],
-  "d104801": [
-    {
-      "de": "Die Entschlüsselung des Genoms erforderte Arbeit.",
-      "en": "Deciphering the genome took work.",
-      "es": "Descifrar el genoma requirió trabajo.",
-      "hu": "A genom megfejtése munkát igényelt."
-    },
-    {
-      "de": "Die Entschlüsselung des menschlichen Genoms erforderte Jahre.",
-      "en": "Deciphering the human genome took years.",
-      "es": "Descifrar el genoma humano tomó años.",
-      "hu": "Az emberi genom megfejtése évekbe telt."
-    }
-  ],
-  "d104803": [
-    {
-      "de": "Viele Autofabriken mussten stillstehen.",
-      "en": "Many car factories had to stop.",
-      "es": "Muchas fábricas de carros tuvieron que parar.",
-      "hu": "Sok autógyárnak le kellett állnia."
-    }
-  ],
   "d104805": [
     {
       "de": "Man schickte einen Korrespondenten.",
       "en": "They sent a correspondent.",
       "es": "Enviaron a un corresponsal.",
       "hu": "Tudósítót küldtek."
-    }
-  ],
-  "d104807": [
-    {
-      "de": "Desinformation verbreitet sich schneller.",
-      "en": "Disinformation spreads faster.",
-      "es": "La desinformación se extiende más rápido.",
-      "hu": "A dezinformáció gyorsabban terjed."
-    },
-    {
-      "de": "Desinformation verbreitet sich schneller als die Wahrheit.",
-      "en": "Disinformation spreads faster than the truth.",
-      "es": "La desinformación se extiende más rápido que la verdad.",
-      "hu": "A dezinformáció gyorsabban terjed, mint az igazság."
     }
   ],
   "d104809": [
@@ -15145,34 +14777,12 @@
       "hu": "Visszamenőleges a béremelés?"
     }
   ],
-  "d104820": [
-    {
-      "de": "Die Polizei ermittelt zur Herkunft dieses Vermögens.",
-      "en": "The police are investigating the origin of this fortune.",
-      "es": "La policía investiga el origen de esta fortuna.",
-      "hu": "A rendőrség ennek a vagyonnak az eredetét vizsgálja."
-    },
-    {
-      "de": "Die Polizei ermittelt zur illegalen Herkunft dieses Vermögens.",
-      "en": "The police are investigating the illicit origin of this fortune.",
-      "es": "La policía investiga el origen ilícito de esta fortuna.",
-      "hu": "A rendőrség ennek a vagyonnak a törvénytelen eredetét vizsgálja."
-    }
-  ],
   "d104822": [
     {
       "de": "Die Bank hat säumige Kunden.",
       "en": "The bank has customers in default.",
       "es": "El banco tiene clientes morosos.",
       "hu": "A banknak vannak hátralékos ügyfelei."
-    }
-  ],
-  "d104824": [
-    {
-      "de": "Viele Kleinaktionäre verloren ihre Ersparnisse.",
-      "en": "Many small shareholders lost their savings.",
-      "es": "Muchos pequeños accionistas perdieron sus ahorros.",
-      "hu": "Sok kisrészvényes elveszítette a megtakarításait."
     }
   ],
   "d104826": [
@@ -15211,20 +14821,6 @@
       "hu": "Senkit sem vádolhatunk."
     }
   ],
-  "d104832": [
-    {
-      "de": "Wir erhielten eine knappe Nachricht.",
-      "en": "We received a terse message.",
-      "es": "Recibimos un mensaje escueto.",
-      "hu": "Szűkszavú üzenetet kaptunk."
-    },
-    {
-      "de": "Wir erhielten eine knappe Nachricht von drei Zeilen.",
-      "en": "We received a terse three-line message.",
-      "es": "Recibimos un mensaje escueto de tres líneas.",
-      "hu": "Szűkszavú, háromsoros üzenetet kaptunk."
-    }
-  ],
   "d104834": [
     {
       "de": "Sein Plan kam mir aberwitzig vor.",
@@ -15233,64 +14829,12 @@
       "hu": "A terve képtelenségnek tűnt."
     }
   ],
-  "d104836": [
-    {
-      "de": "Ein Wachstum der Wirtschaft zeigt sich.",
-      "en": "There are signs of economic growth.",
-      "es": "Se nota un crecimiento de la economía.",
-      "hu": "A gazdaság növekedése érzékelhető."
-    },
-    {
-      "de": "Ein beginnendes Wachstum der Wirtschaft zeigt sich.",
-      "en": "There are signs of incipient economic growth.",
-      "es": "Se nota un crecimiento incipiente de la economía.",
-      "hu": "A gazdaság kezdődő növekedése érzékelhető."
-    }
-  ],
-  "d104838": [
-    {
-      "de": "Der Vorstand trifft morgen eine Entscheidung.",
-      "en": "The board will take a decision tomorrow.",
-      "es": "La junta tomará mañana una decisión.",
-      "hu": "Az igazgatóság holnap határozatot hoz."
-    },
-    {
-      "de": "Der Vorstand trifft morgen eine Entscheidung von großer Tragweite.",
-      "en": "Tomorrow the board will take a momentous decision.",
-      "es": "La junta tomará mañana una decisión trascendental.",
-      "hu": "Az igazgatóság holnap sorsdöntő határozatot hoz."
-    }
-  ],
   "d104840": [
     {
       "de": "Es war eine zufällige Begegnung.",
       "en": "It was a chance meeting.",
       "es": "Fue un encuentro fortuito.",
       "hu": "Véletlen találkozás volt."
-    }
-  ],
-  "d104842": [
-    {
-      "de": "Der Buchhalter hat mutmaßlich Firmengelder abgezweigt.",
-      "en": "The accountant allegedly diverted company money.",
-      "es": "El contador presuntamente desvió dinero de la empresa.",
-      "hu": "A könyvelő a gyanú szerint sikkasztott a cég pénzéből."
-    }
-  ],
-  "d104847": [
-    {
-      "de": "Es ist keine bloß formale Handlung.",
-      "en": "It is not a purely formal act.",
-      "es": "No es un acto meramente formal.",
-      "hu": "Ez nem pusztán formai aktus."
-    }
-  ],
-  "d104850": [
-    {
-      "de": "Es wird mich sehr belasten.",
-      "en": "It is going to overwhelm me.",
-      "es": "Me va a agobiar mucho.",
-      "hu": "Nagyon nyomasztani fog."
     }
   ],
   "d104852": [
@@ -15441,20 +14985,6 @@
       "hu": "Még helyrehozhatod a hibádat."
     }
   ],
-  "d104882": [
-    {
-      "de": "Der Bürgermeister wollte nicht nachgeben.",
-      "en": "The mayor refused to back down.",
-      "es": "El alcalde no quiso claudicar.",
-      "hu": "A polgármester nem akart meghátrálni."
-    },
-    {
-      "de": "Der Bürgermeister wollte nicht nachgeben und blieb bei seiner Entscheidung.",
-      "en": "The mayor refused to back down and stuck to his decision.",
-      "es": "El alcalde no quiso claudicar y mantuvo su decisión.",
-      "hu": "A polgármester nem akart meghátrálni, és kitartott a döntése mellett."
-    }
-  ],
   "d104885": [
     {
       "de": "Sie fingen an, vom Heiraten zu sprechen.",
@@ -15469,14 +14999,6 @@
       "en": "What family relationship do you have with the lady?",
       "es": "¿Qué parentesco tienes con la señora?",
       "hu": "Milyen rokoni kapcsolatban állsz azzal a hölggyel?"
-    }
-  ],
-  "d104890": [
-    {
-      "de": "Sie sprachen jahrelang nicht miteinander.",
-      "en": "They did not talk to each other for years.",
-      "es": "Dejaron de hablarse durante años.",
-      "hu": "Évekig nem beszéltek egymással."
     }
   ],
   "d104892": [
@@ -15513,14 +15035,6 @@
       "en": "I took the hint when he yawned.",
       "es": "Entendí la indirecta cuando bostezó.",
       "hu": "Vettem a célzást, amikor ásított."
-    }
-  ],
-  "d104899": [
-    {
-      "de": "Er wiederholt sein Füllwort oft.",
-      "en": "He repeats his filler often.",
-      "es": "Repite su muletilla a menudo.",
-      "hu": "Gyakran mondja a töltelékszavát."
     }
   ],
   "d104901": [
@@ -15587,20 +15101,6 @@
       "hu": "A tanárnő hangsúlyozta, hogy senki sem hagyhatja el az épületet."
     }
   ],
-  "d104913": [
-    {
-      "de": "Ein Fasten ist nötig.",
-      "en": "You need to fast.",
-      "es": "Necesitas un ayuno.",
-      "hu": "Koplalni kell."
-    },
-    {
-      "de": "Ein Fasten von acht Stunden ist nötig.",
-      "en": "You need to fast for eight hours.",
-      "es": "Necesitas un ayuno de ocho horas.",
-      "hu": "Nyolc órán át koplalni kell."
-    }
-  ],
   "d104915": [
     {
       "de": "Der Taxifahrer war redselig.",
@@ -15645,14 +15145,6 @@
       "hu": "Szidta a forgalmat és a szomszédokat."
     }
   ],
-  "d104923": [
-    {
-      "de": "Die Sonne hat mir den Nacken verbrannt.",
-      "en": "The sun burned the back of my neck.",
-      "es": "El sol me quemó la nuca.",
-      "hu": "A nap leégette a tarkómat."
-    }
-  ],
   "d104925": [
     {
       "de": "Sei nicht so faul.",
@@ -15665,28 +15157,6 @@
       "en": "Help me carry these boxes.",
       "es": "Ayúdame a cargar estas cajas.",
       "hu": "Segíts cipelni ezeket a dobozokat."
-    }
-  ],
-  "d104928": [
-    {
-      "de": "Der Fluss schwillt wieder an.",
-      "en": "The river rises again.",
-      "es": "El río vuelve a crecer.",
-      "hu": "A folyó ismét megárad."
-    },
-    {
-      "de": "Mit der Schneeschmelze schwillt der Fluss wieder an.",
-      "en": "With the thaw, the river rises again.",
-      "es": "Con el deshielo, el río vuelve a crecer.",
-      "hu": "Az olvadással a folyó ismét megárad."
-    }
-  ],
-  "d104930": [
-    {
-      "de": "Wir schreiben uns nur noch sporadisch.",
-      "en": "We only write to each other sporadically now.",
-      "es": "Ya solo nos escribimos esporádicamente.",
-      "hu": "Már csak elvétve írunk egymásnak."
     }
   ],
   "d104933": [
@@ -15709,20 +15179,6 @@
       "en": "The village houses climb up the hillside.",
       "es": "Las casas del pueblo suben por la ladera.",
       "hu": "A falu házai a domboldalon kapaszkodnak fel."
-    }
-  ],
-  "d104937": [
-    {
-      "de": "Ich bin meinem Ex-Chef begegnet.",
-      "en": "I ran into my former boss.",
-      "es": "Me topé con mi antiguo jefe.",
-      "hu": "Belebotlottam a volt főnökömbe."
-    },
-    {
-      "de": "Vor dem Kino bin ich zufällig meinem Ex-Chef begegnet.",
-      "en": "Outside the cinema I ran into my former boss by chance.",
-      "es": "Fuera del cine me topé por casualidad con mi antiguo jefe.",
-      "hu": "A mozi előtt véletlenül belebotlottam a volt főnökömbe."
     }
   ],
   "d104939": [
@@ -15765,14 +15221,6 @@
       "en": "He told us in a jumbled rush what he had seen.",
       "es": "Nos contó atropelladamente lo que había visto.",
       "hu": "Hadarva mesélte el, mit látott."
-    }
-  ],
-  "d104946": [
-    {
-      "de": "Er schlich sich durch die Küchentür davon.",
-      "en": "He slipped away through the kitchen door.",
-      "es": "Se escabulló por la puerta de la cocina.",
-      "hu": "A konyhaajtón át meglógott."
     }
   ],
   "d104948": [
@@ -15851,28 +15299,12 @@
       "hu": "Nem árulom el a végkifejletet."
     }
   ],
-  "d104967": [
-    {
-      "de": "Der Künstler zeigte dem Bürgermeister eine Skizze.",
-      "en": "The artist showed the mayor a rough sketch.",
-      "es": "El artista mostró un boceto al alcalde.",
-      "hu": "A művész megmutatott egy vázlatot a polgármesternek."
-    }
-  ],
   "d104969": [
     {
       "de": "Ich kenne nur den Refrain.",
       "en": "I only know the chorus.",
       "es": "Solo me sé el estribillo.",
       "hu": "Csak a refrént tudom."
-    }
-  ],
-  "d104971": [
-    {
-      "de": "Wir kamen in einem klapprigen Lastwagen an.",
-      "en": "We arrived in a ramshackle truck.",
-      "es": "Llegamos en un camión destartalado.",
-      "hu": "Egy rozoga teherautóval érkeztünk."
     }
   ],
   "d104973": [
@@ -15947,28 +15379,6 @@
       "en": "The artist managed to capture the joy of the party.",
       "es": "La artista logró plasmar la alegría de la fiesta.",
       "hu": "A művésznőnek sikerült megörökítenie az ünnep örömét."
-    }
-  ],
-  "d104989": [
-    {
-      "de": "Sie summte dasselbe Lied.",
-      "en": "She hummed the same song.",
-      "es": "Tarareó la misma canción.",
-      "hu": "Ugyanazt a dalt dúdolta."
-    }
-  ],
-  "d104991": [
-    {
-      "de": "Man muss das Hähnchen zerzupfen.",
-      "en": "The chicken has to be shredded.",
-      "es": "Hay que desmenuzar el pollo.",
-      "hu": "A csirkét szálaira kell szedni."
-    },
-    {
-      "de": "Das gekochte Hähnchen muss man mit zwei Gabeln zerzupfen.",
-      "en": "The cooked chicken has to be shredded with two forks.",
-      "es": "Hay que desmenuzar el pollo cocido con dos tenedores.",
-      "hu": "A főtt csirkét két villával kell szálaira szedni."
     }
   ],
   "d104993": [
@@ -16055,28 +15465,6 @@
       "en": "The memory of that trip is going to endure.",
       "es": "El recuerdo de aquel viaje va a perdurar.",
       "hu": "Annak az utazásnak az emléke fennmarad."
-    }
-  ],
-  "d105009": [
-    {
-      "de": "Meine Geduld ist geschwunden.",
-      "en": "My patience has dwindled.",
-      "es": "Mi paciencia ha menguado.",
-      "hu": "Elfogyott a türelmem."
-    },
-    {
-      "de": "Mit den Jahren ist meine Geduld geschwunden.",
-      "en": "Over the years my patience has dwindled.",
-      "es": "Con los años mi paciencia ha menguado.",
-      "hu": "Az évek során elfogyott a türelmem."
-    }
-  ],
-  "d105011": [
-    {
-      "de": "Der Nebel begann sich aufzulösen.",
-      "en": "The fog started to fade away.",
-      "es": "La niebla empezó a desvanecerse.",
-      "hu": "A köd oszladozni kezdett."
     }
   ],
   "d105013": [
@@ -16195,50 +15583,12 @@
       "hu": "Több ezren vonultak az utcára."
     }
   ],
-  "d104708": [
-    {
-      "de": "Ist der Angeklagte verhandlungsfähig?",
-      "en": "Is the accused fit to stand trial?",
-      "es": "¿Está el acusado en condiciones de enfrentar un juicio?",
-      "hu": "Alkalmas a vádlott arra, hogy bíróság elé álljon?"
-    }
-  ],
   "d104710": [
     {
       "de": "Kann der Präsident jemanden begnadigen?",
       "en": "Can the president pardon someone?",
       "es": "¿Puede el presidente indultar a alguien?",
       "hu": "Kegyelmet adhat az elnök valakinek?"
-    }
-  ],
-  "d104712": [
-    {
-      "de": "Die Schuld verjährt bald.",
-      "en": "The debt will soon lapse.",
-      "es": "La deuda va a prescribir pronto.",
-      "hu": "A tartozás hamarosan elévül."
-    },
-    {
-      "de": "Wenn niemand Klage einreicht, verjährt die Schuld.",
-      "en": "If nobody files a lawsuit, the debt will lapse.",
-      "es": "Si nadie presenta una demanda, la deuda va a prescribir.",
-      "hu": "Ha senki sem indít pert, a tartozás elévül."
-    }
-  ],
-  "d104714": [
-    {
-      "de": "Die Betroffene versichert, die Maßnahme könne Grundrechte verletzen.",
-      "en": "The woman affected says the measure may violate fundamental rights.",
-      "es": "La afectada asegura que la medida puede vulnerar derechos fundamentales.",
-      "hu": "Az érintett asszony szerint az intézkedés alapvető jogokat sérthet."
-    }
-  ],
-  "d104716": [
-    {
-      "de": "Große Unternehmen stellen Leute an.",
-      "en": "Big companies hire people.",
-      "es": "Las grandes empresas contratan gente.",
-      "hu": "A nagyvállalatok embereket fogadnak fel."
     }
   ],
   "d104718": [
@@ -16269,34 +15619,6 @@
       "en": "The drought will make food more expensive.",
       "es": "La sequía va a encarecer los alimentos.",
       "hu": "Az aszály meg fogja drágítani az élelmiszereket."
-    }
-  ],
-  "d104724": [
-    {
-      "de": "Wir könnten nicht alle Kosten tragen.",
-      "en": "We could not defray all the expenses.",
-      "es": "No podríamos sufragar todos los gastos.",
-      "hu": "Nem tudnánk fedezni az összes költséget."
-    },
-    {
-      "de": "Wir könnten nicht alle Kosten der Tagung tragen.",
-      "en": "We could not defray all the conference expenses.",
-      "es": "No podríamos sufragar todos los gastos del congreso.",
-      "hu": "Nem tudnánk fedezni a konferencia összes költségét."
-    }
-  ],
-  "d104726": [
-    {
-      "de": "Die Fabrik vergab Reinigung an Subunternehmer.",
-      "en": "The factory subcontracted the cleaning.",
-      "es": "La fábrica subcontrató la limpieza.",
-      "hu": "A gyár kiszervezte a takarítást."
-    },
-    {
-      "de": "Die Fabrik vergab Reinigung und Bewachung an Subunternehmer.",
-      "en": "The factory subcontracted cleaning and security.",
-      "es": "La fábrica subcontrató la limpieza y la seguridad.",
-      "hu": "A gyár kiszervezte a takarítást és az őrzést."
     }
   ],
   "d104728": [
@@ -16335,28 +15657,6 @@
       "hu": "Ebben az üzemben fogják összeszerelni a telefonokat."
     }
   ],
-  "d104734": [
-    {
-      "de": "Wer könnte den Bericht zugespielt haben?",
-      "en": "Who could have leaked the report?",
-      "es": "¿Quién pudo filtrar el informe?",
-      "hu": "Ki szivárogtathatta ki a jelentést?"
-    },
-    {
-      "de": "Wer könnte den Bericht der Presse zugespielt haben?",
-      "en": "Who could have leaked the report to the press?",
-      "es": "¿Quién pudo filtrar el informe a la prensa?",
-      "hu": "Ki szivárogtathatta ki a jelentést a sajtónak?"
-    }
-  ],
-  "d104736": [
-    {
-      "de": "Nimm das Angebot nicht an.",
-      "en": "Don't accept the offer.",
-      "es": "No aceptes la oferta.",
-      "hu": "Ne fogadd el az ajánlatot."
-    }
-  ],
   "d104738": [
     {
       "de": "Das Viertel hat kein Wasser.",
@@ -16393,20 +15693,6 @@
       "hu": "Az alváshiány ronthatja a koncentrálóképességet."
     }
   ],
-  "d104747": [
-    {
-      "de": "Falschmeldungen untergraben das Vertrauen.",
-      "en": "Fake news undermines trust.",
-      "es": "Las noticias falsas socavan la confianza.",
-      "hu": "Az álhírek aláássák a bizalmat."
-    },
-    {
-      "de": "Falschmeldungen untergraben das Vertrauen in die Institutionen.",
-      "en": "Fake news undermines trust in institutions.",
-      "es": "Las noticias falsas socavan la confianza en las instituciones.",
-      "hu": "Az álhírek aláássák az intézményekbe vetett bizalmat."
-    }
-  ],
   "d104749": [
     {
       "de": "Wir müssen das Thema eingrenzen.",
@@ -16429,20 +15715,6 @@
       "hu": "A következtetés nem lehet igaz."
     }
   ],
-  "d104753": [
-    {
-      "de": "Die Studie weist eine Verzerrung auf.",
-      "en": "The study has a bias.",
-      "es": "El estudio tiene un sesgo.",
-      "hu": "A tanulmány torzít."
-    },
-    {
-      "de": "Die Studie weist eine offensichtliche Verzerrung auf.",
-      "en": "The study has an obvious bias.",
-      "es": "El estudio tiene un sesgo evidente.",
-      "hu": "A tanulmány nyilvánvalóan torzít."
-    }
-  ],
   "d104755": [
     {
       "de": "Jede Erklärung ist reine Mutmaßung.",
@@ -16455,42 +15727,6 @@
       "en": "Any explanation of the accident is pure conjecture.",
       "es": "Cualquier explicación del accidente es pura conjetura.",
       "hu": "A baleset minden magyarázata puszta találgatás."
-    }
-  ],
-  "d104757": [
-    {
-      "de": "Der Vorschlag wurde mit Skepsis aufgenommen.",
-      "en": "The proposal was received with scepticism.",
-      "es": "La propuesta fue recibida con escepticismo.",
-      "hu": "A javaslatot kétkedéssel fogadták."
-    },
-    {
-      "de": "Der Vorschlag wurde mit ziemlicher Skepsis aufgenommen.",
-      "en": "The proposal was received with considerable scepticism.",
-      "es": "La propuesta fue recibida con bastante escepticismo.",
-      "hu": "A javaslatot meglehetős kétkedéssel fogadták."
-    }
-  ],
-  "d104759": [
-    {
-      "de": "Sogar ich fing an zu gähnen.",
-      "en": "Even I started to yawn.",
-      "es": "Hasta yo empecé a bostezar.",
-      "hu": "Még én is ásítozni kezdtem."
-    }
-  ],
-  "d104761": [
-    {
-      "de": "Die Begriffe werden im Glossar erklärt.",
-      "en": "The terms are explained in the glossary.",
-      "es": "Los términos aparecen explicados en el glosario.",
-      "hu": "A kifejezések magyarázata a szójegyzékben található."
-    },
-    {
-      "de": "Die schwierigen Begriffe werden im Glossar erklärt.",
-      "en": "The difficult terms are explained in the glossary.",
-      "es": "Los términos difíciles aparecen explicados en el glosario.",
-      "hu": "A nehéz kifejezések magyarázata a szójegyzékben található."
     }
   ],
   "d104764": [
@@ -16507,42 +15743,12 @@
       "hu": "Ebben a könyvben minden fejezet mottóval kezdődik."
     }
   ],
-  "d104766": [
-    {
-      "de": "Lesen Sie jede Klausel genau.",
-      "en": "Read each clause carefully.",
-      "es": "Lea bien cada cláusula.",
-      "hu": "Olvasson el figyelmesen minden pontot."
-    },
-    {
-      "de": "Lesen Sie vor dem Unterschreiben jede Klausel genau.",
-      "en": "Read each clause carefully before signing.",
-      "es": "Lea bien cada cláusula antes de firmar.",
-      "hu": "Aláírás előtt olvasson el figyelmesen minden pontot."
-    }
-  ],
-  "d104769": [
-    {
-      "de": "Wir haben die Straflosigkeit satt.",
-      "en": "We are fed up with impunity.",
-      "es": "Ya estamos hartos de la impunidad.",
-      "hu": "Elegünk van a büntetlenségből."
-    }
-  ],
   "d104771": [
     {
       "de": "Viele Händler schließen ihre Läden.",
       "en": "Many shopkeepers close their shops.",
       "es": "Muchos comerciantes cierran sus tiendas.",
       "hu": "Sok kereskedő bezárja az üzletét."
-    }
-  ],
-  "d104773": [
-    {
-      "de": "Der Richter kann ihnen Missachtung des Gerichts vorwerfen.",
-      "en": "The judge can charge them with contempt of court.",
-      "es": "El juez puede acusarlos de desacato.",
-      "hu": "A bíró bíróság iránti engedetlenséggel vádolhatja őket."
     }
   ],
   "d104775": [
@@ -16585,14 +15791,6 @@
       "hu": "A fiatalok a választóközönség egy részét alkotják."
     }
   ],
-  "d104786": [
-    {
-      "de": "Die Kammer verabschiedete eine Novelle.",
-      "en": "The lower house passed an amendment.",
-      "es": "La Cámara aprobó una enmienda.",
-      "hu": "A képviselőház elfogadott egy módosítást."
-    }
-  ],
   "d104788": [
     {
       "de": "Die Ausgrenzung wächst.",
@@ -16615,34 +15813,12 @@
       "hu": "A politikai megosztottság elért a családi ebédekhez."
     }
   ],
-  "d104792": [
-    {
-      "de": "Das Land gerät in eine Rezession.",
-      "en": "The country is falling into recession.",
-      "es": "El país entra en recesión.",
-      "hu": "Az ország recesszióba kerül."
-    },
-    {
-      "de": "Die Experten befürchten, dass das Land in eine Rezession gerät.",
-      "en": "Experts fear that the country will fall into recession.",
-      "es": "Los expertos temen que el país entre en recesión.",
-      "hu": "A szakértők attól tartanak, hogy az ország recesszióba kerül."
-    }
-  ],
   "d104794": [
     {
       "de": "Wir stehen am Rand der Pleite.",
       "en": "We are on the brink of bankruptcy.",
       "es": "Estamos al borde de la quiebra.",
       "hu": "A csőd szélén állunk."
-    }
-  ],
-  "d104796": [
-    {
-      "de": "Dieses Jahr werden keine Dividenden gezahlt.",
-      "en": "No dividends will be paid this year.",
-      "es": "Este año no van a repartir dividendos.",
-      "hu": "Idén nem fizetnek osztalékot."
     }
   ],
   "d104798": [
@@ -16719,34 +15895,6 @@
       "hu": "Kategorikus nemet mondott."
     }
   ],
-  "d104812": [
-    {
-      "de": "Die Kameras liefern einen Beweis.",
-      "en": "The cameras provide proof.",
-      "es": "Las cámaras ofrecen una prueba.",
-      "hu": "A kamerák bizonyítékot szolgáltatnak."
-    },
-    {
-      "de": "Die Kameras liefern einen unwiderlegbaren Beweis.",
-      "en": "The cameras provide irrefutable proof.",
-      "es": "Las cámaras ofrecen una prueba irrefutable.",
-      "hu": "A kamerák megcáfolhatatlan bizonyítékot szolgáltatnak."
-    }
-  ],
-  "d104814": [
-    {
-      "de": "Die Kommission nahm eine Analyse vor.",
-      "en": "The committee carried out an analysis.",
-      "es": "La comisión hizo un análisis.",
-      "hu": "A bizottság elemzést végzett."
-    },
-    {
-      "de": "Die Kommission nahm eine gründliche Analyse vor.",
-      "en": "The committee carried out an exhaustive analysis.",
-      "es": "La comisión hizo un análisis exhaustivo.",
-      "hu": "A bizottság alapos elemzést végzett."
-    }
-  ],
   "d104816": [
     {
       "de": "Streich diesen Absatz.",
@@ -16759,14 +15907,6 @@
       "en": "Cut that paragraph, because it is redundant.",
       "es": "Quita ese párrafo, porque resulta redundante.",
       "hu": "Vedd ki ezt a bekezdést, mert fölösleges."
-    }
-  ],
-  "d104819": [
-    {
-      "de": "Tierquälerei ist eine strafbare Handlung.",
-      "en": "Cruelty to animals is a punishable offence.",
-      "es": "Maltratar a los animales es un acto punible.",
-      "hu": "Az állatkínzás büntetendő cselekmény."
     }
   ],
   "d104821": [
@@ -16825,22 +15965,6 @@
       "hu": "Kvalitatív elemzés kell."
     }
   ],
-  "d104829": [
-    {
-      "de": "Der Fall wurde zu einem Medienspektakel.",
-      "en": "The case turned into a media circus.",
-      "es": "El caso se convirtió en un circo mediático.",
-      "hu": "Médiacirkusz lett az ügyből."
-    }
-  ],
-  "d104831": [
-    {
-      "de": "Wir zitieren nur zuverlässige Quellen.",
-      "en": "We only cite credible sources.",
-      "es": "Solo citamos fuentes fidedignas.",
-      "hu": "Csak megbízható forrásokat idézünk."
-    }
-  ],
   "d104833": [
     {
       "de": "Wir haben den Text durchgesehen.",
@@ -16885,20 +16009,6 @@
       "hu": "Mi a lakónegyed gondja?"
     }
   ],
-  "d104841": [
-    {
-      "de": "Das Klima der Gewalt zwingt Familien wegzuziehen.",
-      "en": "The climate of violence forces families to leave.",
-      "es": "El clima de violencia obliga a familias a irse.",
-      "hu": "Az erőszakos légkör családokat költözésre kényszerít."
-    },
-    {
-      "de": "Das herrschende Klima der Gewalt zwingt Familien wegzuziehen.",
-      "en": "The prevailing climate of violence forces families to leave.",
-      "es": "El clima de violencia imperante obliga a familias a irse.",
-      "hu": "Az uralkodó erőszakos légkör családokat költözésre kényszerít."
-    }
-  ],
   "d104845": [
     {
       "de": "Es handelt sich um eine heikle Angelegenheit.",
@@ -16927,20 +16037,6 @@
       "hu": "Aki részt akar venni a műhelyfoglalkozáson, annak előzetesen regisztrálnia kell."
     }
   ],
-  "d104851": [
-    {
-      "de": "Sie hegt Groll gegen ihren Bruder.",
-      "en": "She holds a grudge against her brother.",
-      "es": "Le guarda rencor a su hermano.",
-      "hu": "Neheztel a bátyjára."
-    },
-    {
-      "de": "Sie hegt noch immer Groll gegen ihren Bruder.",
-      "en": "She still holds a grudge against her brother.",
-      "es": "Todavía le guarda rencor a su hermano.",
-      "hu": "Még mindig neheztel a bátyjára."
-    }
-  ],
   "d104853": [
     {
       "de": "Der Zeuge schien zu zögern.",
@@ -16953,20 +16049,6 @@
       "en": "The witness seemed to hesitate when answering.",
       "es": "El testigo pareció titubear al responder.",
       "hu": "A tanú mintha habozott volna a válasznál."
-    }
-  ],
-  "d104855": [
-    {
-      "de": "Die Katze stahl ein Stück Hähnchen.",
-      "en": "The cat stole a piece of chicken.",
-      "es": "El gato se robó un trozo de pollo.",
-      "hu": "A macska elcsent egy darab csirkét."
-    },
-    {
-      "de": "Die Katze schlich heimlich in die Küche.",
-      "en": "The cat crept stealthily into the kitchen.",
-      "es": "El gato entró sigilosamente en la cocina.",
-      "hu": "A macska nesztelenül beosont a konyhába."
     }
   ],
   "d104858": [
@@ -17005,14 +16087,6 @@
       "hu": "Az esős vasárnapoktól melankolikus leszek."
     }
   ],
-  "d104864": [
-    {
-      "de": "Was für eine Blamage!",
-      "en": "What a mortifying moment!",
-      "es": "¡Qué bochorno!",
-      "hu": "Milyen kínos!"
-    }
-  ],
   "d104866": [
     {
       "de": "Er grüßt nie.",
@@ -17025,14 +16099,6 @@
       "en": "The new neighbor seems unsociable.",
       "es": "El nuevo vecino parece huraño.",
       "hu": "Az új szomszéd emberkerülőnek tűnik."
-    }
-  ],
-  "d104868": [
-    {
-      "de": "Der Überdruss brachte ihn dazu, eine andere Stelle zu suchen.",
-      "en": "Ennui drove him to look for another job.",
-      "es": "El hastío lo llevó a buscar otro empleo.",
-      "hu": "A csömör arra késztette, hogy másik állást keressen."
     }
   ],
   "d104870": [
@@ -17071,14 +16137,6 @@
       "en": "Don't touch the cat.",
       "es": "No toques al gato.",
       "hu": "Ne nyúlj a macskához."
-    }
-  ],
-  "d104878": [
-    {
-      "de": "Die Großeltern betrachten alles mit Argwohn.",
-      "en": "The grandparents look at everything with distrust.",
-      "es": "Los abuelos miran todo con recelo.",
-      "hu": "A nagyszülők mindenre bizalmatlanul néznek."
     }
   ],
   "d104880": [
@@ -17139,14 +16197,6 @@
       "hu": "Nem szeretek a főnöknek hízelegni."
     }
   ],
-  "d104893": [
-    {
-      "de": "Die Ratschläge geringzuschätzen kommt einen teuer zu stehen.",
-      "en": "Disdaining advice proves costly.",
-      "es": "Desdeñar los consejos sale caro.",
-      "hu": "A tanácsokat semmibe venni sokba kerül."
-    }
-  ],
   "d104895": [
     {
       "de": "Mein Opa verwöhnt seine Enkel.",
@@ -17173,28 +16223,6 @@
       "en": "When I feel ill, my mom cuddles me.",
       "es": "Cuando me siento mal, mi mamá me apapacha.",
       "hu": "Ha rosszul vagyok, anyukám babusgat."
-    }
-  ],
-  "d104900": [
-    {
-      "de": "Alle halten ihn für einen integren Beamten.",
-      "en": "Everyone considers him an upright official.",
-      "es": "Todos lo consideran un funcionario íntegro.",
-      "hu": "Mindenki feddhetetlen tisztviselőnek tartja."
-    }
-  ],
-  "d104902": [
-    {
-      "de": "Er machte ihr ein Kompliment.",
-      "en": "He made a flattering remark to her.",
-      "es": "Le echó un piropo.",
-      "hu": "Bókot mondott neki."
-    },
-    {
-      "de": "Er machte ihr ein übertriebenes Kompliment.",
-      "en": "He made an over-the-top flattering remark to her.",
-      "es": "Le echó un piropo exagerado.",
-      "hu": "Túlzó bókot mondott neki."
     }
   ],
   "d104906": [
@@ -17231,14 +16259,6 @@
       "en": "The doctor asked him how long he had had that discomfort.",
       "es": "El médico le preguntó desde cuándo tenía ese malestar.",
       "hu": "Az orvos megkérdezte, mióta érzi ezt a kellemetlenséget."
-    }
-  ],
-  "d104912": [
-    {
-      "de": "Wie neugierig du bist!",
-      "en": "How nosy you are!",
-      "es": "¡Qué metiche eres!",
-      "hu": "De kotnyeles vagy!"
     }
   ],
   "d104914": [
@@ -17281,28 +16301,6 @@
       "en": "Do your homework without grumbling!",
       "es": "¡Haz tu tarea sin rezongar!",
       "hu": "Csináld meg a leckédet morgás nélkül!"
-    }
-  ],
-  "d104920": [
-    {
-      "de": "Mir fallen die Augenlider zu.",
-      "en": "My eyelids are closing.",
-      "es": "Se me cierran los párpados.",
-      "hu": "Lecsukódnak a szemhéjaim."
-    }
-  ],
-  "d104922": [
-    {
-      "de": "Mein Vater ist ein Reisender.",
-      "en": "My dad is a traveler.",
-      "es": "Mi papá es un viajero.",
-      "hu": "Az apám utazó."
-    },
-    {
-      "de": "Mein Vater ist ein eingefleischter Reisender.",
-      "en": "My dad is an inveterate traveler.",
-      "es": "Mi papá es un viajero empedernido.",
-      "hu": "Az apám megrögzött utazó."
     }
   ],
   "d104924": [
@@ -17463,20 +16461,6 @@
       "hu": "Megpróbált kibújni a megbeszélés alól."
     }
   ],
-  "d104954": [
-    {
-      "de": "Wir aßen im Schatten eines Baumes.",
-      "en": "We ate in the shade of a tree.",
-      "es": "Comimos a la sombra de un árbol.",
-      "hu": "Egy fa árnyékában ebédeltünk."
-    },
-    {
-      "de": "Wir aßen im Schatten eines dicht belaubten Baumes.",
-      "en": "We ate in the shade of a leafy tree.",
-      "es": "Comimos a la sombra de un árbol frondoso.",
-      "hu": "Egy lombos fa árnyékában ebédeltünk."
-    }
-  ],
   "d104957": [
     {
       "de": "Der Eigentümer sah sich das Haus an.",
@@ -17489,20 +16473,6 @@
       "en": "The owner checked the house and noted every bit of damage.",
       "es": "El dueño revisó la casa y anotó cada desperfecto.",
       "hu": "A tulajdonos átnézte a házat, és minden kisebb kárt feljegyzett."
-    }
-  ],
-  "d104959": [
-    {
-      "de": "Wir müssen den Krempel wegwerfen.",
-      "en": "We have to throw out the junk.",
-      "es": "Hay que tirar los cachivaches.",
-      "hu": "Ki kell dobnunk a kacatokat."
-    },
-    {
-      "de": "Wir müssen den Krempel aus dem hinteren Zimmer wegwerfen.",
-      "en": "We have to throw out the junk in the back room.",
-      "es": "Hay que tirar los cachivaches del cuarto del fondo.",
-      "hu": "Ki kell dobnunk a hátsó szoba kacatjait."
     }
   ],
   "d104961": [
@@ -17561,20 +16531,6 @@
       "hu": "Az első esők után virágok kezdenek sarjadni."
     }
   ],
-  "d104970": [
-    {
-      "de": "Die Rosen können verwelken.",
-      "en": "The roses can wilt.",
-      "es": "Las rosas pueden marchitarse.",
-      "hu": "A rózsák elhervadhatnak."
-    },
-    {
-      "de": "Ohne Wasser können die Rosen verwelken.",
-      "en": "Without water the roses can wilt.",
-      "es": "Sin agua, las rosas pueden marchitarse.",
-      "hu": "Víz nélkül a rózsák elhervadhatnak."
-    }
-  ],
   "d104972": [
     {
       "de": "Das Stück hat eine Besetzung.",
@@ -17603,30 +16559,6 @@
       "hu": "Engedély nélkül tilos fát kivágni."
     }
   ],
-  "d104977": [
-    {
-      "de": "Die Küche wird umgebaut.",
-      "en": "The kitchen is being remodelled.",
-      "es": "Van a remodelar la cocina.",
-      "hu": "Átalakítják a konyhát."
-    }
-  ],
-  "d104980": [
-    {
-      "de": "Erwärme die Tortillas auf der Comal-Pfanne.",
-      "en": "Heat the tortillas on the griddle.",
-      "es": "Calienta las tortillas en el comal.",
-      "hu": "Melegítsd a tortillákat a sütőlapon."
-    }
-  ],
-  "d104982": [
-    {
-      "de": "Ich habe die Hefe vergessen.",
-      "en": "I forgot the yeast.",
-      "es": "Se me olvidó la levadura.",
-      "hu": "Elfelejtettem az élesztőt."
-    }
-  ],
   "d104984": [
     {
       "de": "Der Töpfer verkauft Teller.",
@@ -17653,34 +16585,6 @@
       "en": "My grandmother did the embroidery on that blouse.",
       "es": "Los bordados de esa blusa los hizo mi abuela.",
       "hu": "A blúz hímzéseit a nagymamám készítette."
-    }
-  ],
-  "d104988": [
-    {
-      "de": "In der Werkstatt stand ein Webstuhl.",
-      "en": "There was a loom in the workshop.",
-      "es": "En el taller había un telar.",
-      "hu": "A műhelyben állt egy szövőszék."
-    },
-    {
-      "de": "In der Werkstatt stand ein hölzerner Webstuhl.",
-      "en": "There was a wooden loom in the workshop.",
-      "es": "En el taller había un telar de madera.",
-      "hu": "A műhelyben állt egy fa szövőszék."
-    }
-  ],
-  "d104990": [
-    {
-      "de": "Wir sahen den Sonnenuntergang.",
-      "en": "We watched the sundown.",
-      "es": "Contemplamos el ocaso.",
-      "hu": "Néztük az alkonyt."
-    },
-    {
-      "de": "Vom Steg aus sahen wir den Sonnenuntergang.",
-      "en": "From the pier we watched the sundown.",
-      "es": "Desde el muelle contemplamos el ocaso.",
-      "hu": "A mólóról néztük az alkonyt."
     }
   ],
   "d104992": [
@@ -17803,6 +16707,804 @@
       "en": "Is the transport strike going to disrupt your plans?",
       "es": "¿A ustedes les va a trastocar los planes la huelga de transporte?",
       "hu": "Felborítja majd a terveiteket a közlekedési sztrájk?"
+    }
+  ],
+  "d101379": [
+    {
+      "de": "Das Wasser kann den Himmel widerspiegeln.",
+      "en": "The water can reflect the sky.",
+      "es": "El agua puede reflejar el cielo.",
+      "hu": "A víz visszatükrözheti az eget."
+    }
+  ],
+  "d101396": [
+    {
+      "de": "Prüfe die Kapazität des Rucksacks.",
+      "en": "Check the capacity of the backpack.",
+      "es": "Revisa la capacidad de la mochila.",
+      "hu": "Ellenőrizd a hátizsák kapacitását."
+    }
+  ],
+  "d101978": [
+    {
+      "de": "Du kannst dich an einer Karte orientieren.",
+      "en": "You can use a map to orient yourself.",
+      "es": "Puedes orientarte con un mapa.",
+      "hu": "Egy térkép alapján tájékozódhatsz."
+    }
+  ],
+  "d102055": [
+    {
+      "de": "In der ländlichen Gegend gibt es Schulen.",
+      "en": "There are schools in the rural area.",
+      "es": "En la zona rural hay escuelas.",
+      "hu": "A vidéki környéken vannak iskolák."
+    }
+  ],
+  "d103197": [
+    {
+      "de": "Der Einzug ist am ersten Tag.",
+      "en": "The collection is on the first day.",
+      "es": "El cobro es el primer día.",
+      "hu": "A beszedés az első napon van."
+    }
+  ],
+  "d103258": [
+    {
+      "de": "In seinen Worten liegt eine Frage.",
+      "en": "There is a question in his words.",
+      "es": "Hay una pregunta en sus palabras.",
+      "hu": "Kérdés van a szavaiban."
+    }
+  ],
+  "d104316": [
+    {
+      "de": "Der Hund hat einen Reißzahn verloren.",
+      "en": "The dog lost a fang.",
+      "es": "El perro perdió un colmillo.",
+      "hu": "A kutya elvesztette egyik szemfogát."
+    }
+  ],
+  "d104578": [
+    {
+      "de": "Sein Büro ist in der Konzernzentrale.",
+      "en": "His office is in the corporate headquarters.",
+      "es": "Su oficina está en el corporativo.",
+      "hu": "Az irodája a konszern központjában van."
+    }
+  ],
+  "d104630": [
+    {
+      "de": "Ich mache eine Anpassung.",
+      "en": "I am making an adjustment.",
+      "es": "Hago un ajuste.",
+      "hu": "Módosítok valamit."
+    }
+  ],
+  "d102641": [
+    {
+      "de": "Man prüft die Eignung jeder Person.",
+      "en": "Each person's suitability is checked.",
+      "es": "Se evalúa la idoneidad de cada persona.",
+      "hu": "Minden személy alkalmasságát vizsgálják."
+    }
+  ],
+  "d103149": [
+    {
+      "de": "Die Firma dementierte die Nachricht.",
+      "en": "The company denied the news.",
+      "es": "La empresa desmintió la noticia.",
+      "hu": "A cég cáfolta a hírt."
+    }
+  ],
+  "d103169": [
+    {
+      "de": "Man darf den Gegner nicht geringschätzen.",
+      "en": "You must not look down on an opponent.",
+      "es": "No se debe menospreciar a un contrario.",
+      "hu": "Nem szabad lebecsülni az ellenfelet."
+    }
+  ],
+  "d103170": [
+    {
+      "de": "Mäßige deine Geschwindigkeit, wenn es regnet.",
+      "en": "Moderate your speed when it rains.",
+      "es": "Modera tu velocidad cuando llueve.",
+      "hu": "Lassíts, amikor esik."
+    }
+  ],
+  "d103190": [
+    {
+      "de": "Seine Rede weckte viele Zweifel.",
+      "en": "His speech aroused many doubts.",
+      "es": "Su discurso suscitó muchas dudas.",
+      "hu": "A beszéde sok kételyt ébresztett."
+    }
+  ],
+  "d103262": [
+    {
+      "de": "Jeder gefährliche Sport hat ein inhärentes Risiko.",
+      "en": "Every dangerous sport carries an inherent risk.",
+      "es": "Todo deporte peligroso lleva un riesgo inherente.",
+      "hu": "Minden veszélyes sport velejárója a kockázat."
+    }
+  ],
+  "d104695": [
+    {
+      "de": "Man versuchte, den Richter zu diskreditieren.",
+      "en": "They tried to discredit the judge.",
+      "es": "Intentaron desacreditar al juez.",
+      "hu": "Megpróbálták hitelteleníteni a bírót."
+    }
+  ],
+  "d104711": [
+    {
+      "de": "Man kann dir die Erlaubnis entziehen.",
+      "en": "They can revoke your permit.",
+      "es": "Pueden revocar tu permiso.",
+      "hu": "Visszavonhatják az engedélyedet."
+    }
+  ],
+  "d104712": [
+    {
+      "de": "Die Schuld verjährt bald.",
+      "en": "The debt will soon lapse.",
+      "es": "La deuda va a prescribir pronto.",
+      "hu": "A tartozás hamarosan elévül."
+    }
+  ],
+  "d104716": [
+    {
+      "de": "Große Unternehmen stellen Leute an.",
+      "en": "Big companies hire people.",
+      "es": "Las grandes empresas contratan gente.",
+      "hu": "A nagyvállalatok embereket fogadnak fel."
+    }
+  ],
+  "d104719": [
+    {
+      "de": "Ich höre Lehrer für eine gerechtere Schule eintreten.",
+      "en": "I hear teachers advocate for a fairer school.",
+      "es": "Escucho a maestros abogar por una escuela más justa.",
+      "hu": "Hallom, hogy tanárok egy igazságosabb iskola mellett szállnak síkra."
+    }
+  ],
+  "d104724": [
+    {
+      "de": "Wir könnten nicht alle Kosten tragen.",
+      "en": "We could not bear all the costs.",
+      "es": "No podríamos sufragar todos los gastos.",
+      "hu": "Nem tudnánk fedezni az összes költséget."
+    }
+  ],
+  "d104726": [
+    {
+      "de": "Die Fabrik vergab die Reinigung an Subunternehmer.",
+      "en": "The factory subcontracted the cleaning.",
+      "es": "La fábrica subcontrató la limpieza.",
+      "hu": "A gyár kiszervezte a takarítást."
+    }
+  ],
+  "d104729": [
+    {
+      "de": "Man sollte Dateien verschlüsseln.",
+      "en": "You should encrypt files.",
+      "es": "Conviene encriptar los archivos.",
+      "hu": "Érdemes titkosítani a fájlokat."
+    }
+  ],
+  "d104736": [
+    {
+      "de": "Nimm das Angebot nicht an.",
+      "en": "Don't accept the offer.",
+      "es": "No aceptes la oferta.",
+      "hu": "Ne fogadd el az ajánlatot."
+    }
+  ],
+  "d104739": [
+    {
+      "de": "Er musste mehrere Gründe ins Feld führen.",
+      "en": "He had to put forward several reasons.",
+      "es": "Tuvo que esgrimir varias razones.",
+      "hu": "Több érvet is fel kellett hoznia."
+    }
+  ],
+  "d104747": [
+    {
+      "de": "Falsche Nachrichten untergraben das Vertrauen.",
+      "en": "False news undermines trust.",
+      "es": "Las noticias falsas socavan la confianza.",
+      "hu": "A hamis hírek aláássák a bizalmat."
+    }
+  ],
+  "d104753": [
+    {
+      "de": "Die Studie hat eine offensichtliche Verzerrung.",
+      "en": "The study has an obvious bias.",
+      "es": "El estudio tiene un sesgo evidente.",
+      "hu": "A tanulmány nyilvánvalóan torzít."
+    }
+  ],
+  "d104757": [
+    {
+      "de": "Der Vorschlag wurde mit großer Skepsis aufgenommen.",
+      "en": "The proposal was received with great scepticism.",
+      "es": "La propuesta fue recibida con gran escepticismo.",
+      "hu": "A javaslatot nagy kétkedéssel fogadták."
+    }
+  ],
+  "d104759": [
+    {
+      "de": "Sogar ich fing an zu gähnen.",
+      "en": "Even I started to yawn.",
+      "es": "Hasta yo empecé a bostezar.",
+      "hu": "Még én is ásítozni kezdtem."
+    }
+  ],
+  "d104761": [
+    {
+      "de": "Die Wörter werden im Glossar erklärt.",
+      "en": "The words are explained in the glossary.",
+      "es": "Las palabras aparecen explicadas en el glosario.",
+      "hu": "A szavak magyarázata a szójegyzékben található."
+    }
+  ],
+  "d104765": [
+    {
+      "de": "Die Zeitung sieht sich einer Strafanzeige gegenüber.",
+      "en": "The newspaper is facing a criminal complaint.",
+      "es": "El periódico enfrenta una querella.",
+      "hu": "Az újságnak feljelentéssel kell szembenéznie."
+    }
+  ],
+  "d104766": [
+    {
+      "de": "Lesen Sie jede Klausel genau.",
+      "en": "Read each clause carefully.",
+      "es": "Lea bien cada cláusula.",
+      "hu": "Olvasson el figyelmesen minden pontot."
+    }
+  ],
+  "d104767": [
+    {
+      "de": "Wir können die gleiche Person wählen.",
+      "en": "We can elect the same person.",
+      "es": "Podemos elegir a la misma persona.",
+      "hu": "Megválaszthatjuk ugyanazt a személyt."
+    }
+  ],
+  "d104769": [
+    {
+      "de": "Wir haben die Straflosigkeit satt.",
+      "en": "We are fed up with the impunity.",
+      "es": "Ya estamos hartos de la impunidad.",
+      "hu": "Elegünk van a büntetlenségből."
+    }
+  ],
+  "d104772": [
+    {
+      "de": "Man wirft ihm die Veruntreuung öffentlicher Gelder vor.",
+      "en": "He is accused of embezzling public funds.",
+      "es": "Lo acusan de peculado.",
+      "hu": "Közpénz elsikkasztásával vádolják."
+    }
+  ],
+  "d104773": [
+    {
+      "de": "Der Richter kann ihnen Missachtung des Gerichts vorwerfen.",
+      "en": "The judge can charge them with contempt.",
+      "es": "El juez puede acusarlos de desacato.",
+      "hu": "A bíró engedetlenséggel vádolhatja őket."
+    }
+  ],
+  "d104779": [
+    {
+      "de": "Nur zwei Personen sind im Rennen.",
+      "en": "Only two people are in the race.",
+      "es": "Solo dos personas siguen en la contienda.",
+      "hu": "Csak két ember van versenyben."
+    }
+  ],
+  "d104786": [
+    {
+      "de": "Das Parlament verabschiedete eine Novelle.",
+      "en": "The parliament passed an amendment.",
+      "es": "El Parlamento aprobó una enmienda.",
+      "hu": "A parlament elfogadott egy módosítást."
+    }
+  ],
+  "d104787": [
+    {
+      "de": "Wir sollten nicht auf unsere Souveränität verzichten.",
+      "en": "We should not give up our sovereignty.",
+      "es": "No deberíamos renunciar a nuestra soberanía.",
+      "hu": "Nem kellene lemondanunk a szuverenitásunkról."
+    }
+  ],
+  "d104789": [
+    {
+      "de": "Die Regierung wollte keinen Widerspruch.",
+      "en": "The government did not want any dissent.",
+      "es": "El gobierno no quería ninguna disidencia.",
+      "hu": "A kormány nem akart semmilyen ellenvéleményt."
+    }
+  ],
+  "d104792": [
+    {
+      "de": "Das Land gerät in eine Rezession.",
+      "en": "The country is falling into recession.",
+      "es": "El país entra en recesión.",
+      "hu": "Az ország recesszióba kerül."
+    }
+  ],
+  "d104796": [
+    {
+      "de": "Dieses Jahr wird keine Dividende gezahlt.",
+      "en": "No dividend is paid this year.",
+      "es": "Este año no se reparte dividendo.",
+      "hu": "Idén nem fizetnek osztalékot."
+    }
+  ],
+  "d104797": [
+    {
+      "de": "Ein Aktionär verlangte eine Erklärung.",
+      "en": "A shareholder demanded an explanation.",
+      "es": "Un accionista pidió una explicación.",
+      "hu": "Egy részvényes magyarázatot kért."
+    }
+  ],
+  "d104801": [
+    {
+      "de": "Es erforderte mehr als zehn Jahre Arbeit.",
+      "en": "It took more than ten years of work.",
+      "es": "Tomó más de diez años de trabajo.",
+      "hu": "Több mint tíz év munkájába került."
+    }
+  ],
+  "d104803": [
+    {
+      "de": "Viele Autofabriken mussten die Arbeit stoppen.",
+      "en": "Many car factories had to stop work.",
+      "es": "Muchas fábricas de carros tuvieron que parar el trabajo.",
+      "hu": "Sok autógyárnak le kellett állítania a munkát."
+    }
+  ],
+  "d104807": [
+    {
+      "de": "Im Internet verbreitet sich Desinformation.",
+      "en": "On the internet, disinformation spreads.",
+      "es": "En internet se extiende la desinformación.",
+      "hu": "Az interneten terjed a dezinformáció."
+    }
+  ],
+  "d104812": [
+    {
+      "de": "Das Video liefert einen unwiderlegbaren Beweis.",
+      "en": "The video provides irrefutable proof.",
+      "es": "El video ofrece una prueba irrefutable.",
+      "hu": "A videó megcáfolhatatlan bizonyítékot szolgáltat."
+    }
+  ],
+  "d104819": [
+    {
+      "de": "Es ist eine strafbare Handlung.",
+      "en": "It is a punishable offence.",
+      "es": "Es un acto punible.",
+      "hu": "Büntetendő cselekmény."
+    }
+  ],
+  "d104820": [
+    {
+      "de": "Die Polizei ermittelt.",
+      "en": "The police are investigating.",
+      "es": "La policía investiga.",
+      "hu": "A rendőrség vizsgálódik."
+    }
+  ],
+  "d104824": [
+    {
+      "de": "Viele Leute verloren ihre Ersparnisse.",
+      "en": "Many people lost their savings.",
+      "es": "Muchas personas perdieron sus ahorros.",
+      "hu": "Sokan elveszítették a megtakarításaikat."
+    }
+  ],
+  "d104829": [
+    {
+      "de": "Der Fall wurde zu einem medialen Ereignis.",
+      "en": "The case became a media event.",
+      "es": "El caso se convirtió en un acontecimiento mediático.",
+      "hu": "Médiaesemény lett az ügyből."
+    }
+  ],
+  "d104831": [
+    {
+      "de": "Wir zitieren nur zuverlässige Quellen.",
+      "en": "We only cite reliable sources.",
+      "es": "Solo citamos fuentes fidedignas.",
+      "hu": "Csak megbízható forrásokat idézünk."
+    }
+  ],
+  "d104832": [
+    {
+      "de": "Wir erhielten eine knappe Nachricht.",
+      "en": "We received a terse message.",
+      "es": "Recibimos un mensaje escueto.",
+      "hu": "Egy szűkszavú üzenetet kaptunk."
+    }
+  ],
+  "d104838": [
+    {
+      "de": "Der Chef trifft eine Entscheidung von großer Tragweite.",
+      "en": "The boss is taking a momentous decision.",
+      "es": "El jefe toma una decisión trascendental.",
+      "hu": "A főnök sorsdöntő határozatot hoz."
+    }
+  ],
+  "d104842": [
+    {
+      "de": "Der Buchhalter hat mutmaßlich Geld gestohlen.",
+      "en": "The accountant allegedly stole money.",
+      "es": "El contador presuntamente robó dinero.",
+      "hu": "A könyvelő a gyanú szerint pénzt lopott."
+    }
+  ],
+  "d104847": [
+    {
+      "de": "Sie hat rechtliche Folgen.",
+      "en": "It has legal consequences.",
+      "es": "Tiene consecuencias legales.",
+      "hu": "Jogi következményei vannak."
+    }
+  ],
+  "d104850": [
+    {
+      "de": "Es wird mich sehr belasten.",
+      "en": "It is going to weigh on me a lot.",
+      "es": "Me va a agobiar mucho.",
+      "hu": "Nagyon nyomasztani fog."
+    }
+  ],
+  "d104851": [
+    {
+      "de": "Sie hat einen Groll gegen ihren Bruder.",
+      "en": "She holds a grudge against her brother.",
+      "es": "Le guarda rencor a su hermano.",
+      "hu": "Neheztel a bátyjára."
+    }
+  ],
+  "d104855": [
+    {
+      "de": "Die Katze kam heimlich in die Küche.",
+      "en": "The cat came stealthily into the kitchen.",
+      "es": "El gato entró sigilosamente en la cocina.",
+      "hu": "A macska nesztelenül bejött a konyhába."
+    }
+  ],
+  "d104864": [
+    {
+      "de": "Was für eine Blamage.",
+      "en": "What a mortifying moment.",
+      "es": "Qué bochorno.",
+      "hu": "Milyen kínos."
+    }
+  ],
+  "d104868": [
+    {
+      "de": "Der Überdruss brachte ihn dazu, eine andere Stelle zu suchen.",
+      "en": "The weariness drove him to look for another job.",
+      "es": "El hastío lo llevó a buscar otro empleo.",
+      "hu": "A csömör arra késztette, hogy másik állást keressen."
+    }
+  ],
+  "d104882": [
+    {
+      "de": "Der Bürgermeister wollte nicht nachgeben.",
+      "en": "The mayor refused to back down.",
+      "es": "El alcalde no quiso claudicar.",
+      "hu": "A polgármester nem akart meghátrálni."
+    }
+  ],
+  "d104899": [
+    {
+      "de": "Er wiederholt sein Füllwort so oft.",
+      "en": "He repeats his filler so often.",
+      "es": "Repite tanto su muletilla.",
+      "hu": "Annyiszor mondja a töltelékszavát."
+    }
+  ],
+  "d104900": [
+    {
+      "de": "Alle halten ihn für einen rechtschaffenen Beamten.",
+      "en": "Everyone considers him an upright official.",
+      "es": "Todos lo consideran un funcionario íntegro.",
+      "hu": "Mindenki feddhetetlen tisztviselőnek tartja."
+    }
+  ],
+  "d104902": [
+    {
+      "de": "Sein Kompliment war so übertrieben.",
+      "en": "His flattering remark was so over the top.",
+      "es": "Su piropo fue tan exagerado.",
+      "hu": "Olyan túlzó volt a bókja."
+    }
+  ],
+  "d104912": [
+    {
+      "de": "Wie neugierig du bist!",
+      "en": "How nosy you are!",
+      "es": "¡Qué metiche eres!",
+      "hu": "De kotnyeles vagy!"
+    }
+  ],
+  "d104913": [
+    {
+      "de": "Ein Fasten von acht Stunden ist nötig.",
+      "en": "You need to fast for eight hours.",
+      "es": "Necesitas un ayuno de ocho horas.",
+      "hu": "Nyolc órán át koplalni kell."
+    }
+  ],
+  "d104920": [
+    {
+      "de": "Mir fallen die Augenlider zu.",
+      "en": "My eyelids are closing.",
+      "es": "Se me cierran los párpados.",
+      "hu": "Lecsukódnak a szemhéjaim."
+    }
+  ],
+  "d104922": [
+    {
+      "de": "Er plant ständig die nächste Reise.",
+      "en": "He is always planning the next trip.",
+      "es": "Siempre está planeando el siguiente viaje.",
+      "hu": "Mindig a következő utat tervezi."
+    }
+  ],
+  "d104923": [
+    {
+      "de": "Die Sonne hat mir den Nacken verbrannt.",
+      "en": "The sun burned the back of my neck.",
+      "es": "El sol me quemó la nuca.",
+      "hu": "A nap leégette a tarkómat."
+    }
+  ],
+  "d104930": [
+    {
+      "de": "Wir schreiben uns nur noch sporadisch.",
+      "en": "We only write to each other sporadically.",
+      "es": "Solo nos escribimos esporádicamente.",
+      "hu": "Csak elvétve írunk egymásnak."
+    }
+  ],
+  "d104937": [
+    {
+      "de": "Ich bin zufällig meinem alten Chef begegnet.",
+      "en": "I ran into my old boss.",
+      "es": "Me topé con mi antiguo jefe.",
+      "hu": "Belebotlottam a régi főnökömbe."
+    }
+  ],
+  "d104946": [
+    {
+      "de": "Er wollte sich davonschleichen.",
+      "en": "He wanted to slip away.",
+      "es": "Quiso escabullirse.",
+      "hu": "Meg akart lógni."
+    }
+  ],
+  "d104959": [
+    {
+      "de": "Wir müssen den Krempel wegwerfen.",
+      "en": "We have to throw out the junk.",
+      "es": "Hay que tirar los cachivaches.",
+      "hu": "Ki kell dobnunk a kacatokat."
+    }
+  ],
+  "d104967": [
+    {
+      "de": "Der Künstler zeigte dem Bürgermeister eine Skizze.",
+      "en": "The artist showed the mayor a rough sketch.",
+      "es": "El artista mostró un boceto al alcalde.",
+      "hu": "A művész megmutatott egy vázlatot a polgármesternek."
+    }
+  ],
+  "d104970": [
+    {
+      "de": "Eine Blume kann verwelken.",
+      "en": "A flower can wilt.",
+      "es": "Una flor puede marchitarse.",
+      "hu": "Egy virág elhervadhat."
+    }
+  ],
+  "d104971": [
+    {
+      "de": "Wir kamen in einem klapprigen Lastwagen an.",
+      "en": "We arrived in a ramshackle truck.",
+      "es": "Llegamos en un camión destartalado.",
+      "hu": "Egy rozoga teherautóval érkeztünk."
+    }
+  ],
+  "d104977": [
+    {
+      "de": "Die Küche wird umgebaut.",
+      "en": "The kitchen is being remodeled.",
+      "es": "Están remodelando la cocina.",
+      "hu": "Átalakítják a konyhát."
+    }
+  ],
+  "d104982": [
+    {
+      "de": "Ich habe die Hefe vergessen.",
+      "en": "I forgot the yeast.",
+      "es": "Se me olvidó la levadura.",
+      "hu": "Elfelejtettem az élesztőt."
+    }
+  ],
+  "d104988": [
+    {
+      "de": "In der Werkstatt stand ein Webstuhl aus Holz.",
+      "en": "In the workshop there was a wooden loom.",
+      "es": "En el taller había un telar de madera.",
+      "hu": "A műhelyben állt egy fa szövőszék."
+    }
+  ],
+  "d104989": [
+    {
+      "de": "Sie summte das gleiche Lied.",
+      "en": "She hummed the same song.",
+      "es": "Tarareó la misma canción.",
+      "hu": "Ugyanazt a dalt dúdolta."
+    }
+  ],
+  "d104990": [
+    {
+      "de": "Wir sahen den Sonnenuntergang.",
+      "en": "We watched the sunset.",
+      "es": "Contemplamos el ocaso.",
+      "hu": "Néztük az alkonyt."
+    }
+  ],
+  "d104991": [
+    {
+      "de": "Das Hähnchen muss man mit zwei Gabeln zerzupfen.",
+      "en": "The chicken has to be shredded with two forks.",
+      "es": "Hay que desmenuzar el pollo con dos tenedores.",
+      "hu": "A csirkét két villával kell szálaira szedni."
+    }
+  ],
+  "d105009": [
+    {
+      "de": "Meine Geduld beginnt zu schwinden.",
+      "en": "My patience is starting to dwindle.",
+      "es": "Mi paciencia empieza a menguar.",
+      "hu": "Fogyni kezd a türelmem."
+    }
+  ],
+  "d105011": [
+    {
+      "de": "Der Nebel begann sich aufzulösen.",
+      "en": "The fog started to fade away.",
+      "es": "La niebla empezó a desvanecerse.",
+      "hu": "A köd oszladozni kezdett."
+    }
+  ],
+  "d102682": [
+    {
+      "de": "Du willst dein Geld zurück.",
+      "en": "You want your money back.",
+      "es": "Quieres recuperar tu dinero.",
+      "hu": "Vissza akarod kapni a pénzedet."
+    }
+  ],
+  "d102586": [
+    {
+      "de": "Dieses Lied kann Erinnerungen wachrufen.",
+      "en": "This song can evoke memories.",
+      "es": "Esta canción puede evocar recuerdos.",
+      "hu": "Ez a dal emlékeket tud felidézni."
+    }
+  ],
+  "d103137": [
+    {
+      "de": "Ein neuer Zeitplan bringt den Schlaf durcheinander.",
+      "en": "A new schedule disturbs sleep.",
+      "es": "Un horario nuevo altera el sueño.",
+      "hu": "Az új időbeosztás felborítja az alvást."
+    }
+  ],
+  "d104714": [
+    {
+      "de": "Die Maßnahme kann ihre Rechte verletzen.",
+      "en": "The measure may violate her rights.",
+      "es": "La medida puede vulnerar sus derechos.",
+      "hu": "Az intézkedés sértheti a jogait."
+    }
+  ],
+  "d104734": [
+    {
+      "de": "Wer könnte den Bericht der Presse zugespielt haben?",
+      "en": "Who could have leaked the report to the press?",
+      "es": "¿Quién pudo filtrar el informe a la prensa?",
+      "hu": "Ki szivárogtathatta ki a jelentést a sajtónak?"
+    }
+  ],
+  "d104748": [
+    {
+      "de": "Niemand kann vorhersagen, wer gewinnen wird.",
+      "en": "Nobody can predict who will win.",
+      "es": "Nadie puede vaticinar quién ganará.",
+      "hu": "Senki sem tudja megjósolni, ki fog nyerni."
+    }
+  ],
+  "d104878": [
+    {
+      "de": "Die Großeltern betrachten alles mit Argwohn.",
+      "en": "The grandparents look at everything with distrust.",
+      "es": "Los abuelos miran todo con recelo.",
+      "hu": "A nagyszülők mindenre bizalmatlanul néznek."
+    }
+  ],
+  "d104890": [
+    {
+      "de": "Sie haben sich nicht gesehen.",
+      "en": "They did not see each other.",
+      "es": "No se vieron.",
+      "hu": "Nem találkoztak."
+    }
+  ],
+  "d104893": [
+    {
+      "de": "Wer die Ratschläge verschmäht, bezahlt teuer.",
+      "en": "Whoever disdains the advice pays dearly.",
+      "es": "Quien desdeña los consejos lo paga caro.",
+      "hu": "Aki semmibe veszi a tanácsokat, drágán megfizet."
+    }
+  ],
+  "d104928": [
+    {
+      "de": "Der Fluss steigt wieder.",
+      "en": "The river rises again.",
+      "es": "El río vuelve a subir.",
+      "hu": "A folyó ismét megemelkedik."
+    }
+  ],
+  "d104954": [
+    {
+      "de": "Der Baum war dicht belaubt.",
+      "en": "The tree was leafy.",
+      "es": "El árbol era frondoso.",
+      "hu": "A fa lombos volt."
+    }
+  ],
+  "d104980": [
+    {
+      "de": "Erwärme die Tortillas auf der Comal-Pfanne.",
+      "en": "Heat the tortillas on the griddle.",
+      "es": "Calienta las tortillas en el comal.",
+      "hu": "Melegítsd a tortillákat a sütőlapon."
+    }
+  ],
+  "d100562": [
+    {
+      "de": "Auf der Hauptstraße gibt es Geschäfte.",
+      "en": "On the main street there are shops.",
+      "es": "En la calle principal hay tiendas.",
+      "hu": "A főutcán üzletek vannak."
+    },
+    {
+      "de": "Auf der Hauptstraße gibt es Geschäfte und Restaurants.",
+      "en": "On the main street there are shops and restaurants.",
+      "es": "En la calle principal hay tiendas y restaurantes.",
+      "hu": "A főutcán üzletek és éttermek vannak."
+    }
+  ],
+  "d101382": [
+    {
+      "de": "Kannst du deinen Rucksack zurückziehen?",
+      "en": "Can you move your backpack?",
+      "es": "¿Puedes retirar tu mochila?",
+      "hu": "El tudnád húzni a hátizsákodat?"
     }
   ]
 }
