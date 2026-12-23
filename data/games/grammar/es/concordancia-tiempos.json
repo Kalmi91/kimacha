@@ -342,8 +342,8 @@
           "es": "Dile es una orden de ahora, no un verbo en pasado; no le sigue cortara."
         },
         "haya cortado": {
-          "en": "You cannot ask him to have already done nothing: dile looks ahead, haya cortado looks back.",
-          "es": "Dile mira adelante y haya cortado mira atrás."
+          "en": "An order cannot reach into the past: dile looks ahead, haya cortado looks back.",
+          "es": "Una orden no llega al pasado: dile mira adelante y haya cortado mira atrás."
         }
       },
       "examples": [
@@ -584,7 +584,7 @@
       "sentence": "Ayer me molestó que el banco ___ dos veces.",
       "options": [
         "me hubiera cobrado",
-        "me haya cobrado",
+        "me cobrará",
         "me cobre"
       ],
       "correct": 0,
@@ -593,9 +593,9 @@
         "es": "Molestó es pasado y el cobro fue todavía anterior: me hubiera cobrado."
       },
       "wrong": {
-        "me haya cobrado": {
-          "en": "Molestó is past; me haya cobrado is measured from the present.",
-          "es": "Molestó es pasado; me haya cobrado se mide desde el presente."
+        "me cobrará": {
+          "en": "Me cobrará is a future indicative, but molestó que asks for the subjunctive.",
+          "es": "Me cobrará es futuro de indicativo, y molestó que pide subjuntivo."
         },
         "me cobre": {
           "en": "Me cobre is now or later, but the charge was already on the statement.",
@@ -911,13 +911,14 @@
       "person": "Al abrir el recibo, me sorprendió que ya lo ___ (tú, pagar).",
       "answer": "hubieras pagado",
       "accept": [
-        "hubieses pagado"
+        "hubieses pagado",
+        "hayas pagado"
       ],
       "table": "concordancia-frases",
       "wrong": {
-        "hayas pagado": {
-          "en": "Sorprendió is past and the payment came before it: hubieras pagado.",
-          "es": "Sorprendió es pasado y el pago fue antes: hubieras pagado."
+        "habías pagado": {
+          "en": "Sorprendió que asks for the subjunctive, not the indicative habías pagado.",
+          "es": "Sorprendió que pide subjuntivo, no el indicativo habías pagado."
         }
       }
     },

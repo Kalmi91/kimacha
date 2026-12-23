@@ -827,6 +827,9 @@
       "verb": "forma",
       "person": "El mecánico cobró más piezas ___ estaban descompuestas.",
       "answer": "de las que",
+      "accept": [
+        "que las que"
+      ],
       "table": "comparaciones-frases",
       "wrong": {
         "de lo que": {
@@ -841,6 +844,9 @@
       "verb": "forma",
       "person": "Mi abuela tiene más nietos ___ caben en una foto.",
       "answer": "de los que",
+      "accept": [
+        "que los que"
+      ],
       "table": "comparaciones-frases",
       "wrong": {
         "de las que": {
@@ -855,6 +861,9 @@
       "verb": "forma",
       "person": "En la mesa había más comida ___ estaba pagada.",
       "answer": "de la que",
+      "accept": [
+        "que la que"
+      ],
       "table": "comparaciones-frases",
       "wrong": {
         "de lo que": {
@@ -870,6 +879,7 @@
       "person": "El contador pide más tiempo ___ le podemos dar.",
       "answer": "del que",
       "accept": [
+        "que el que",
         "de lo que"
       ],
       "table": "comparaciones-frases",
@@ -947,6 +957,7 @@
       "person": "Este mes gastamos más luz ___ gastan en la panadería.",
       "answer": "de la que",
       "accept": [
+        "que la que",
         "de lo que"
       ],
       "table": "comparaciones-frases",

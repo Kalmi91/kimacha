@@ -474,7 +474,7 @@
       "sentence": "El refrigerador nuevo no pasa por la puerta: viene en una ___.",
       "options": [
         "caja grande",
-        "gran caja",
+        "grande caja",
         "caja gran"
       ],
       "correct": 0,
@@ -483,9 +483,9 @@
         "es": "No pasa por la puerta: es tamaño, grande detrás."
       },
       "wrong": {
-        "gran caja": {
-          "en": "Gran praises the box, but here the trouble is size.",
-          "es": "Gran alaba la caja, y aquí el problema es el tamaño."
+        "grande caja": {
+          "en": "Before a singular noun, grande shortens to gran.",
+          "es": "Ante sustantivo singular, grande queda en gran."
         },
         "caja gran": {
           "en": "Gran only stands before the noun, never after caja.",

@@ -353,8 +353,8 @@
       ],
       "correct": 1,
       "why": {
-        "en": "Sonar is an infinitive, and only al can stand before it.",
-        "es": "Sonar es infinitivo y delante solo cabe al."
+        "en": "Sonar is an infinitive, and of these three only al can stand before it.",
+        "es": "Sonar es infinitivo, y de los tres solo al cabe delante."
       },
       "wrong": {
         "Cuando": {
@@ -841,11 +841,14 @@
       "verb": "forma",
       "person": "Nada más ___ (acostarse, yo), empezó a ladrar el perro.",
       "answer": "acostarme",
+      "accept": [
+        "me acosté"
+      ],
       "table": "infinitivo-frases",
       "wrong": {
-        "me acosté": {
-          "en": "Nada más takes the infinitive with its pronoun attached: acostarme.",
-          "es": "Nada más pide infinitivo con el pronombre pegado: acostarme."
+        "acostar": {
+          "en": "Acostar would be putting somebody else to bed; here it is me: acostarme.",
+          "es": "Acostar sería a otra persona; aquí soy yo: acostarme."
         }
       }
     },
