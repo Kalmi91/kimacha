@@ -12,6 +12,7 @@ import {
   GUSTAR,
   TACO,
   ALBERLET_HU,
+  ERKEZES_HU,
   PIAC_HU,
   HISTORIA_1,
   HISTORIA_2,
@@ -67,7 +68,7 @@ describe('listening data', () => {
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.place)).size).toBe(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.greeting)).size).toBe(12);
     expect(listeningItems('en')).toEqual([GREETINGS_EN, CAFE_EN, SUITCASE_EN, UPSTAIRS_EN, CAR_EN, SPEECH_EN]);
-    expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU]);
+    expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU, ERKEZES_HU]);
     expect(listeningItems('de')).toEqual([]);
   });
 
@@ -111,7 +112,7 @@ describe('listening data', () => {
   });
 
   it('Hungarian has the market story: 10 questions, own keys, title and teaser', () => {
-    expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU]);
+    expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU, ERKEZES_HU]);
     expect(PIAC_HU.id).toBe('hu-piac');
     expect(PIAC_HU.pairs).toHaveLength(0);
     expect(PIAC_HU.questions).toHaveLength(10);
