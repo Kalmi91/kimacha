@@ -7867,14 +7867,6 @@
       "hu": "Megnézzük a múzeumot."
     }
   ],
-  "d400059": [
-    {
-      "de": "Die Sekretärin arbeitet.",
-      "en": "The secretary works.",
-      "es": "La secretaria trabaja.",
-      "hu": "A titkárnő dolgozik."
-    }
-  ],
   "d400070": [
     {
       "de": "Ich kaufe Lebensmittel.",
@@ -7897,14 +7889,6 @@
       "en": "We are going to the cinema.",
       "es": "Vamos al cine.",
       "hu": "Megyünk moziba."
-    }
-  ],
-  "d400067": [
-    {
-      "de": "Ich friere oft.",
-      "en": "I am often cold.",
-      "es": "Tengo frío a menudo.",
-      "hu": "Gyakran fázom."
     }
   ],
   "d100163": [
@@ -9817,6 +9801,914 @@
       "en": "My inner ear hurts.",
       "es": "Me duele el oído interno.",
       "hu": "Fáj a belső fülem."
+    }
+  ],
+  "d325042": [
+    {
+      "de": "Bis wann?",
+      "en": "Until when?",
+      "es": "¿Hasta cuándo?",
+      "hu": "Meddig?"
+    },
+    {
+      "de": "Bleibst du hier?",
+      "en": "Are you staying here?",
+      "es": "¿Te quedas aquí?",
+      "hu": "Itt maradsz?"
+    }
+  ],
+  "d325048": [
+    {
+      "de": "Nach oben?",
+      "en": "Up?",
+      "es": "¿Hacia arriba?",
+      "hu": "Fel?"
+    },
+    {
+      "de": "Oder nach unten?",
+      "en": "Or down?",
+      "es": "¿O hacia abajo?",
+      "hu": "Vagy le?"
+    }
+  ],
+  "d325049": [
+    {
+      "de": "Mama geht.",
+      "en": "Mum is going.",
+      "es": "Mamá se va.",
+      "hu": "Anya megy."
+    },
+    {
+      "de": "Mama geht nach unten.",
+      "en": "Mum is going down.",
+      "es": "Mamá va hacia abajo.",
+      "hu": "Anya lemegy."
+    }
+  ],
+  "d325055": [
+    {
+      "de": "Meine Schwester arbeitet.",
+      "en": "My sister is working.",
+      "es": "Mi hermana trabaja.",
+      "hu": "A nővérem dolgozik."
+    }
+  ],
+  "d325061": [
+    {
+      "de": "Das ist seins.",
+      "en": "That is his.",
+      "es": "Ese es el suyo.",
+      "hu": "Az az övé."
+    }
+  ],
+  "d325073": [
+    {
+      "de": "Ich arbeite.",
+      "en": "I am working.",
+      "es": "Trabajo.",
+      "hu": "Dolgozom."
+    }
+  ],
+  "d325074": [
+    {
+      "de": "Ich gehe in den Park.",
+      "en": "I go to the park.",
+      "es": "Voy al parque.",
+      "hu": "A parkba megyek."
+    }
+  ],
+  "d325075": [
+    {
+      "de": "Wir essen.",
+      "en": "We are eating.",
+      "es": "Estamos comiendo.",
+      "hu": "Eszünk."
+    }
+  ],
+  "d325076": [
+    {
+      "de": "Ich schwimme.",
+      "en": "I swim.",
+      "es": "Nado.",
+      "hu": "Úszom."
+    },
+    {
+      "de": "Ich schwimme viel.",
+      "en": "I swim a lot.",
+      "es": "Nado mucho.",
+      "hu": "Sokat úszom."
+    }
+  ],
+  "d325077": [
+    {
+      "de": "Es wird dunkel.",
+      "en": "It is getting dark.",
+      "es": "Está oscureciendo.",
+      "hu": "Sötétedik."
+    },
+    {
+      "de": "Es wird früh dunkel.",
+      "en": "It gets dark early.",
+      "es": "Oscurece temprano.",
+      "hu": "Korán sötétedik."
+    }
+  ],
+  "d325084": [
+    {
+      "de": "Ich schreibe.",
+      "en": "I am writing.",
+      "es": "Estoy escribiendo.",
+      "hu": "Írok."
+    },
+    {
+      "de": "Ich schreibe ihm.",
+      "en": "I am writing to him.",
+      "es": "Le escribo.",
+      "hu": "Írok neki."
+    }
+  ],
+  "d325085": [
+    {
+      "de": "England ist schön.",
+      "en": "England is beautiful.",
+      "es": "Inglaterra es bonita.",
+      "hu": "Anglia szép."
+    }
+  ],
+  "d325086": [
+    {
+      "de": "Mexiko ist weit.",
+      "en": "Mexico is far.",
+      "es": "México está lejos.",
+      "hu": "Mexikó messze van."
+    }
+  ],
+  "d325099": [
+    {
+      "de": "Papa telefoniert.",
+      "en": "Dad is on the phone.",
+      "es": "Papá está hablando por teléfono.",
+      "hu": "Apa telefonál."
+    }
+  ],
+  "d325101": [
+    {
+      "de": "Wollen wir essen?",
+      "en": "Shall we eat?",
+      "es": "¿Vamos a comer?",
+      "hu": "Eszünk?"
+    },
+    {
+      "de": "Wollen wir zu Mittag essen?",
+      "en": "Shall we have lunch?",
+      "es": "¿Vamos a comer al mediodía?",
+      "hu": "Ebédelünk?"
+    }
+  ],
+  "d325102": [
+    {
+      "de": "Wir kaufen ein.",
+      "en": "We are shopping.",
+      "es": "Estamos haciendo compras.",
+      "hu": "Vásárolunk."
+    }
+  ],
+  "d325104": [
+    {
+      "de": "Wir steigen ein.",
+      "en": "We are getting in.",
+      "es": "Nos subimos.",
+      "hu": "Beszállunk."
+    }
+  ],
+  "d325114": [
+    {
+      "de": "Das Mädchen schläft.",
+      "en": "The girl is sleeping.",
+      "es": "La niña está durmiendo.",
+      "hu": "A lány alszik."
+    }
+  ],
+  "d325115": [
+    {
+      "de": "Der Junge spielt.",
+      "en": "The boy is playing.",
+      "es": "El niño está jugando.",
+      "hu": "A fiú játszik."
+    }
+  ],
+  "d325116": [
+    {
+      "de": "Mein Bruder ist klein.",
+      "en": "My brother is little.",
+      "es": "Mi hermano es chico.",
+      "hu": "A testvérem kicsi."
+    },
+    {
+      "de": "Mein Bruder ist noch klein.",
+      "en": "My brother is still little.",
+      "es": "Mi hermano todavía es chico.",
+      "hu": "A testvérem még kicsi."
+    }
+  ],
+  "d325135": [
+    {
+      "de": "Die Sonne geht auf.",
+      "en": "The sun rises.",
+      "es": "El sol sale.",
+      "hu": "Felkel a nap."
+    }
+  ],
+  "d325153": [
+    {
+      "de": "Der Fuß tut mir weh.",
+      "en": "My foot hurts.",
+      "es": "Me duele el pie.",
+      "hu": "Fáj a lábam."
+    }
+  ],
+  "d325154": [
+    {
+      "de": "Guten Appetit!",
+      "en": "Enjoy your meal!",
+      "es": "¡Buen provecho!",
+      "hu": "Jó étvágyat!"
+    }
+  ],
+  "d325155": [
+    {
+      "de": "Alles Gute!",
+      "en": "All the best!",
+      "es": "¡Que te vaya muy bien!",
+      "hu": "Minden jót!"
+    },
+    {
+      "de": "Alles Gute zum Geburtstag!",
+      "en": "Happy birthday!",
+      "es": "¡Feliz cumpleaños!",
+      "hu": "Boldog születésnapot!"
+    }
+  ],
+  "d325158": [
+    {
+      "de": "Ich möchte ein Handy.",
+      "en": "I would like a phone.",
+      "es": "Quiero un teléfono.",
+      "hu": "Szeretnék egy telefont."
+    }
+  ],
+  "d325159": [
+    {
+      "de": "Wir fahren los.",
+      "en": "We are setting off.",
+      "es": "Ya salimos.",
+      "hu": "Indulunk."
+    }
+  ],
+  "d325161": [
+    {
+      "de": "Wir gehen.",
+      "en": "We are going.",
+      "es": "Vamos.",
+      "hu": "Megyünk."
+    },
+    {
+      "de": "Wir gehen durch den Park.",
+      "en": "We are walking through the park.",
+      "es": "Vamos a través del parque.",
+      "hu": "A parkon át megyünk."
+    }
+  ],
+  "d325162": [
+    {
+      "de": "Ruf mich an!",
+      "en": "Call me!",
+      "es": "¡Llámame!",
+      "hu": "Hívj fel!"
+    }
+  ],
+  "d325163": [
+    {
+      "de": "Wir gehen spazieren.",
+      "en": "We are going for a walk.",
+      "es": "Vamos a dar un paseo.",
+      "hu": "Sétálni megyünk."
+    },
+    {
+      "de": "Wir haben zu Mittag gegessen.",
+      "en": "We have had lunch.",
+      "es": "Ya comimos.",
+      "hu": "Megebédeltünk."
+    }
+  ],
+  "d325164": [
+    {
+      "de": "Seit wann?",
+      "en": "Since when?",
+      "es": "¿Desde cuándo?",
+      "hu": "Mióta?"
+    },
+    {
+      "de": "Wohnst du hier?",
+      "en": "Do you live here?",
+      "es": "¿Vives aquí?",
+      "hu": "Itt laksz?"
+    }
+  ],
+  "d325165": [
+    {
+      "de": "Wo entlang?",
+      "en": "Which way?",
+      "es": "¿Por dónde?",
+      "hu": "Merre?"
+    },
+    {
+      "de": "Wo geht es zum Bahnhof?",
+      "en": "How do you get to the station?",
+      "es": "¿Cómo se llega a la estación?",
+      "hu": "Hogy lehet eljutni az állomásra?"
+    }
+  ],
+  "d325166": [
+    {
+      "de": "Wie oft?",
+      "en": "How many times?",
+      "es": "¿Cuántas veces?",
+      "hu": "Hányszor?"
+    },
+    {
+      "de": "Warst du in London?",
+      "en": "Have you been to London?",
+      "es": "¿Has estado en Londres?",
+      "hu": "Voltál Londonban?"
+    }
+  ],
+  "d325167": [
+    {
+      "de": "Du kommst morgen.",
+      "en": "You are coming tomorrow.",
+      "es": "Vienes mañana.",
+      "hu": "Holnap jössz."
+    }
+  ],
+  "d325169": [
+    {
+      "de": "Ich bleibe zu Hause.",
+      "en": "I am staying home.",
+      "es": "Me quedo en casa.",
+      "hu": "Otthon maradok."
+    },
+    {
+      "de": "Heute bleibe ich zu Hause.",
+      "en": "I am staying home today.",
+      "es": "Hoy me quedo en casa.",
+      "hu": "Ma otthon maradok."
+    }
+  ],
+  "d325171": [
+    {
+      "de": "Wir kennen einander.",
+      "en": "We know each other.",
+      "es": "Nos conocemos el uno al otro.",
+      "hu": "Ismerjük egymást."
+    }
+  ],
+  "d325173": [
+    {
+      "de": "Wann hast du ihn gesehen?",
+      "en": "When did you see him?",
+      "es": "¿Cuándo lo viste?",
+      "hu": "Mikor láttad őt?"
+    }
+  ],
+  "d325174": [
+    {
+      "de": "Hier war ein Kino.",
+      "en": "There was a movie theater here.",
+      "es": "Aquí había un cine.",
+      "hu": "Itt egy mozi volt."
+    }
+  ],
+  "d325175": [
+    {
+      "de": "Ich habe gearbeitet.",
+      "en": "I worked.",
+      "es": "Trabajé.",
+      "hu": "Dolgoztam."
+    },
+    {
+      "de": "Gestern habe ich gearbeitet.",
+      "en": "Yesterday I worked.",
+      "es": "Ayer trabajé.",
+      "hu": "Tegnap dolgoztam."
+    }
+  ],
+  "d325178": [
+    {
+      "de": "Er schläft noch.",
+      "en": "He is still asleep.",
+      "es": "Todavía duerme.",
+      "hu": "Még alszik."
+    },
+    {
+      "de": "Es ist schon Mittag.",
+      "en": "It is already noon.",
+      "es": "Ya es mediodía.",
+      "hu": "Már dél van."
+    }
+  ],
+  "d325179": [
+    {
+      "de": "Lerne eine Stunde!",
+      "en": "Study for an hour!",
+      "es": "¡Estudia una hora!",
+      "hu": "Tanulj egy órát!"
+    }
+  ],
+  "d325180": [
+    {
+      "de": "Ich warte.",
+      "en": "I am waiting.",
+      "es": "Estoy esperando.",
+      "hu": "Várok."
+    },
+    {
+      "de": "Ich warte zehn Minuten.",
+      "en": "I will wait ten minutes.",
+      "es": "Espero diez minutos.",
+      "hu": "Tíz percet várok."
+    }
+  ],
+  "d325181": [
+    {
+      "de": "Du solltest Sport machen.",
+      "en": "You should do sports.",
+      "es": "Deberías hacer deporte.",
+      "hu": "Sportolnod kellene."
+    }
+  ],
+  "d325186": [
+    {
+      "de": "Wir haben den Film gesehen.",
+      "en": "We watched the movie.",
+      "es": "Vimos la película.",
+      "hu": "Megnéztük a filmet."
+    }
+  ],
+  "d325187": [
+    {
+      "de": "Anna schreibt.",
+      "en": "Anna is writing.",
+      "es": "Anna está escribiendo.",
+      "hu": "Anna ír."
+    },
+    {
+      "de": "Anna schreibt ihrem Chef.",
+      "en": "Anna writes to her boss.",
+      "es": "Anna le escribe a su jefe.",
+      "hu": "Anna ír a főnökének."
+    }
+  ],
+  "d325188": [
+    {
+      "de": "Ich möchte Käse.",
+      "en": "I would like some cheese.",
+      "es": "Quiero queso.",
+      "hu": "Sajtot kérek."
+    }
+  ],
+  "d325190": [
+    {
+      "de": "Wir haben auf den Bus gewartet.",
+      "en": "We waited for the bus.",
+      "es": "Esperamos el autobús.",
+      "hu": "Vártunk a buszra."
+    }
+  ],
+  "d325192": [
+    {
+      "de": "Ich fahre zu meinen Eltern.",
+      "en": "I am going to my parents'.",
+      "es": "Voy a casa de mis papás.",
+      "hu": "A szüleimhez megyek."
+    }
+  ],
+  "d325193": [
+    {
+      "de": "Der Bäcker arbeitet.",
+      "en": "The baker is working.",
+      "es": "El panadero está trabajando.",
+      "hu": "A pék dolgozik."
+    },
+    {
+      "de": "Der Bäcker arbeitet schon.",
+      "en": "The baker is already working.",
+      "es": "El panadero ya está trabajando.",
+      "hu": "A pék már dolgozik."
+    }
+  ],
+  "d325194": [
+    {
+      "de": "Die Party war zu Ende.",
+      "en": "The party was over.",
+      "es": "La fiesta había terminado.",
+      "hu": "A buli véget ért."
+    }
+  ],
+  "d325195": [
+    {
+      "de": "Hast du die Nachrichten gelesen?",
+      "en": "Have you read the news?",
+      "es": "¿Leíste las noticias?",
+      "hu": "Olvastad a híreket?"
+    }
+  ],
+  "d325196": [
+    {
+      "de": "Das ist das Brot.",
+      "en": "This is the bread.",
+      "es": "Este es el pan.",
+      "hu": "Ez a kenyér."
+    }
+  ],
+  "d325197": [
+    {
+      "de": "Ich lerne.",
+      "en": "I am studying.",
+      "es": "Estoy estudiando.",
+      "hu": "Tanulok."
+    },
+    {
+      "de": "Ich lerne für die Prüfung.",
+      "en": "I am studying for the exam.",
+      "es": "Estudio para el examen.",
+      "hu": "A vizsgára tanulok."
+    }
+  ],
+  "d325200": [
+    {
+      "de": "Mein Nachbar bringt mir Schach bei.",
+      "en": "My neighbor is teaching me chess.",
+      "es": "Mi vecino me enseña a jugar ajedrez.",
+      "hu": "A szomszédom sakkozni tanít."
+    }
+  ],
+  "d325201": [
+    {
+      "de": "Mein Chef ist pünktlich.",
+      "en": "My boss is punctual.",
+      "es": "Mi jefe es puntual.",
+      "hu": "A főnököm pontos."
+    },
+    {
+      "de": "Mein Chef ist sehr pünktlich.",
+      "en": "My boss is very punctual.",
+      "es": "Mi jefe es muy puntual.",
+      "hu": "A főnököm nagyon pontos."
+    }
+  ],
+  "d325202": [
+    {
+      "de": "Ich habe einen Kollegen.",
+      "en": "I have a colleague.",
+      "es": "Tengo un colega.",
+      "hu": "Van egy kollégám."
+    }
+  ],
+  "d325203": [
+    {
+      "de": "Ihr Mann kocht.",
+      "en": "Her husband is cooking.",
+      "es": "Su esposo está cocinando.",
+      "hu": "A férje főz."
+    },
+    {
+      "de": "Ihr Mann kocht gut.",
+      "en": "Her husband cooks well.",
+      "es": "Su esposo cocina bien.",
+      "hu": "A férje jól főz."
+    }
+  ],
+  "d325204": [
+    {
+      "de": "Hast du Kaffee getrunken?",
+      "en": "Did you drink coffee?",
+      "es": "¿Tomaste café?",
+      "hu": "Ittál kávét?"
+    },
+    {
+      "de": "Hast du schon mal Kaffee getrunken?",
+      "en": "Have you ever had coffee?",
+      "es": "¿Ya probaste el café?",
+      "hu": "Ittál már kávét?"
+    }
+  ],
+  "d325205": [
+    {
+      "de": "Unser Nachbar lädt uns ein.",
+      "en": "Our neighbor is inviting us over.",
+      "es": "Nuestro vecino nos invita.",
+      "hu": "A szomszédunk áthív minket."
+    }
+  ],
+  "d325206": [
+    {
+      "de": "Hinter der Grenze liegen Dörfer.",
+      "en": "Across the border there are villages.",
+      "es": "Del otro lado de la frontera hay pueblos.",
+      "hu": "A határon túl falvak vannak."
+    }
+  ],
+  "d325207": [
+    {
+      "de": "Die Mannschaft hat einen Trainer.",
+      "en": "The team has a coach.",
+      "es": "El equipo tiene un entrenador.",
+      "hu": "A csapatnak van edzője."
+    }
+  ],
+  "d325208": [
+    {
+      "de": "Wir reisen.",
+      "en": "We are travelling.",
+      "es": "Vamos de viaje.",
+      "hu": "Utazunk."
+    },
+    {
+      "de": "Wir reisen durch Europa.",
+      "en": "We are travelling around Europe.",
+      "es": "Vamos a recorrer Europa.",
+      "hu": "Körbeutazzuk Európát."
+    }
+  ],
+  "d325212": [
+    {
+      "de": "Ich komme nach Hause.",
+      "en": "I am coming home.",
+      "es": "Llego a casa.",
+      "hu": "Hazaérek."
+    },
+    {
+      "de": "Ich komme um sechs nach Hause.",
+      "en": "I get home at six.",
+      "es": "Llego a casa a las seis.",
+      "hu": "Hatkor érek haza."
+    }
+  ],
+  "d325215": [
+    {
+      "de": "Meine Mutter lässt mich nicht gehen.",
+      "en": "My mom won't let me go.",
+      "es": "Mi mamá no me deja ir.",
+      "hu": "Anyám nem enged el."
+    }
+  ],
+  "d325216": [
+    {
+      "de": "Das Wetter kann sich ändern.",
+      "en": "The weather can change.",
+      "es": "El clima puede cambiar.",
+      "hu": "Az időjárás változhat."
+    }
+  ],
+  "d325218": [
+    {
+      "de": "Bist du mir böse?",
+      "en": "Are you angry with me?",
+      "es": "¿Estás enojado conmigo?",
+      "hu": "Haragszol rám?"
+    }
+  ],
+  "d325219": [
+    {
+      "de": "Darf ich?",
+      "en": "May I?",
+      "es": "¿Puedo?",
+      "hu": "Szabad?"
+    }
+  ],
+  "d325220": [
+    {
+      "de": "Ich friere.",
+      "en": "I am cold.",
+      "es": "Tengo frío.",
+      "hu": "Fázom."
+    },
+    {
+      "de": "Bring mir einen Pullover!",
+      "en": "Bring me a sweater!",
+      "es": "¡Tráeme un suéter!",
+      "hu": "Hozz nekem egy pulóvert!"
+    }
+  ],
+  "d325227": [
+    {
+      "de": "Ich habe ein Mädchen kennengelernt.",
+      "en": "I got to know a girl.",
+      "es": "Conocí a una chica.",
+      "hu": "Megismerkedtem egy lánnyal."
+    },
+    {
+      "de": "Im Kurs habe ich ein Mädchen kennengelernt.",
+      "en": "I got to know a girl on the course.",
+      "es": "En el curso conocí a una chica.",
+      "hu": "A tanfolyamon megismerkedtem egy lánnyal."
+    }
+  ],
+  "d325228": [
+    {
+      "de": "Mein Bruder heiratet.",
+      "en": "My brother is getting married.",
+      "es": "Mi hermano va a casarse.",
+      "hu": "A bátyám megnősül."
+    }
+  ],
+  "d325230": [
+    {
+      "de": "Der Film endet.",
+      "en": "The movie ends.",
+      "es": "La película termina.",
+      "hu": "A film véget ér."
+    }
+  ],
+  "d325231": [
+    {
+      "de": "Ich habe ein Date.",
+      "en": "I have a date.",
+      "es": "Tengo una cita.",
+      "hu": "Randim van."
+    }
+  ],
+  "d325235": [
+    {
+      "de": "Der Fahrkartenkontrolleur will sehen.",
+      "en": "The ticket inspector wants to see.",
+      "es": "El revisor quiere ver.",
+      "hu": "A jegyellenőr látni akarja."
+    }
+  ],
+  "d325236": [
+    {
+      "de": "Der Bräutigam ist aufgeregt.",
+      "en": "The groom is nervous.",
+      "es": "El novio está nervioso.",
+      "hu": "A vőlegény izgul."
+    }
+  ],
+  "d325237": [
+    {
+      "de": "Die Braut trägt ein Kleid.",
+      "en": "The bride is wearing a dress.",
+      "es": "La novia lleva un vestido.",
+      "hu": "A menyasszony ruhát visel."
+    }
+  ],
+  "d325241": [
+    {
+      "de": "Ich gebe Sauerrahm.",
+      "en": "I add sour cream.",
+      "es": "Pongo crema agria.",
+      "hu": "Tejfölt teszek bele."
+    }
+  ],
+  "d325243": [
+    {
+      "de": "Ich koche Gulasch.",
+      "en": "I am cooking goulash.",
+      "es": "Preparo gulash.",
+      "hu": "Gulyást főzök."
+    }
+  ],
+  "d325245": [
+    {
+      "de": "Meine Oma backt.",
+      "en": "My grandmother is baking.",
+      "es": "Mi abuela hornea.",
+      "hu": "A nagymamám süt."
+    }
+  ],
+  "d325246": [
+    {
+      "de": "Die Sauerkirsche ist klein.",
+      "en": "The sour cherry is small.",
+      "es": "La guinda es pequeña.",
+      "hu": "A meggy kicsi."
+    },
+    {
+      "de": "Die Sauerkirsche ist aber lecker.",
+      "en": "The sour cherry is tasty, though.",
+      "es": "Pero la guinda es rica.",
+      "hu": "A meggy viszont finom."
+    }
+  ],
+  "d325247": [
+    {
+      "de": "In der Kanne ist Tee.",
+      "en": "There is tea in the pot.",
+      "es": "En la jarra hay té.",
+      "hu": "A kannában tea van."
+    }
+  ],
+  "d325248": [
+    {
+      "de": "Ich spüle das Geschirr.",
+      "en": "I wash the dishes.",
+      "es": "Lavo los trastes.",
+      "hu": "Elmosom az edényeket."
+    }
+  ],
+  "d325249": [
+    {
+      "de": "Der Salat ist in einer Schüssel.",
+      "en": "The salad is in a bowl.",
+      "es": "La ensalada está en un tazón.",
+      "hu": "A saláta egy tálban van."
+    }
+  ],
+  "d325252": [
+    {
+      "de": "Gib Salbe!",
+      "en": "Put some ointment on!",
+      "es": "¡Ponte pomada!",
+      "hu": "Kenj rá kenőcsöt!"
+    }
+  ],
+  "d325253": [
+    {
+      "de": "Ich habe einen Slip gekauft.",
+      "en": "I bought a pair of panties.",
+      "es": "Compré unos calzones.",
+      "hu": "Vettem egy bugyit."
+    }
+  ],
+  "d325254": [
+    {
+      "de": "Hast du Schlittschuhe?",
+      "en": "Do you have ice skates?",
+      "es": "¿Tienes patines de hielo?",
+      "hu": "Van korcsolyád?"
+    }
+  ],
+  "d325255": [
+    {
+      "de": "Wir sind bei Freunden.",
+      "en": "We are at our friends'.",
+      "es": "Estamos con unos amigos.",
+      "hu": "A barátainknál vagyunk."
+    }
+  ],
+  "d325256": [
+    {
+      "de": "Die Kinder warten.",
+      "en": "The children are waiting.",
+      "es": "Los niños esperan.",
+      "hu": "A gyerekek várnak."
+    }
+  ],
+  "d325257": [
+    {
+      "de": "Hast du eine Zigarette?",
+      "en": "Do you have a cigarette?",
+      "es": "¿Tienes un cigarro?",
+      "hu": "Van egy cigarettád?"
+    }
+  ],
+  "d325259": [
+    {
+      "de": "Wir setzen uns.",
+      "en": "We sit down.",
+      "es": "Nos sentamos.",
+      "hu": "Leülünk."
+    },
+    {
+      "de": "Wir setzen uns in eine Bierstube.",
+      "en": "We sit down in a pub.",
+      "es": "Nos sentamos en una cervecería.",
+      "hu": "Beülünk egy sörözőbe."
+    }
+  ],
+  "d325262": [
+    {
+      "de": "Die Tür ist offen.",
+      "en": "The door is open.",
+      "es": "La puerta está abierta.",
+      "hu": "Az ajtó nyitva van."
+    }
+  ],
+  "d325263": [
+    {
+      "de": "Das Geld liegt in der Schublade.",
+      "en": "The money is in the drawer.",
+      "es": "El dinero está en el cajón.",
+      "hu": "A pénz a fiókban van."
+    }
+  ],
+  "d325264": [
+    {
+      "de": "Der Stuhl ist meiner.",
+      "en": "The chair is mine.",
+      "es": "La silla es la mía.",
+      "hu": "A szék az enyém."
     }
   ]
 }
