@@ -15,19 +15,18 @@ type Gloss = { k: number; hu: string; sentence_hu: string };
 type Topic = { id: string; type: string };
 
 const DECKS = [
-  { level: 'B2', cards: enB2 as Card[], gloss: glossB2 as Gloss[], topics: topicsB2 as Topic[], block: [11000, 11999] },
-  { level: 'C1', cards: enC1 as Card[], gloss: glossC1 as Gloss[], topics: topicsC1 as Topic[], block: [12000, 12999] },
+  { level: 'B2', cards: enB2 as Card[], gloss: glossB2 as Gloss[], topics: topicsB2 as Topic[], blocks: [[11000, 11999], [13000, 13999]] },
+  { level: 'C1', cards: enC1 as Card[], gloss: glossC1 as Gloss[], topics: topicsC1 as Topic[], blocks: [[12000, 12999]] },
 ];
 
 const filled = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
 
-describe.each(DECKS)('English deck $level', ({ level, cards, gloss, topics, block }) => {
-  it('is not empty and its ids sit in the reserved block, unique', () => {
+describe.each(DECKS)('English deck $level', ({ level, cards, gloss, topics, blocks }) => {
+  it('is not empty and its ids sit in the reserved blocks, unique', () => {
     expect(cards.length).toBeGreaterThan(400);
     expect(new Set(cards.map((c) => c.id)).size).toBe(cards.length);
     for (const c of cards) {
-      expect(c.id).toBeGreaterThanOrEqual(block[0]);
-      expect(c.id).toBeLessThanOrEqual(block[1]);
+      if (!blocks.some(([from, to]) => c.id >= from && c.id <= to)) throw new Error(`${level} card ${c.id}: outside the reserved blocks`);
       expect(c.level).toBe(level);
     }
   });

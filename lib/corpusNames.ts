@@ -6,7 +6,7 @@ export const CORPUS_NAMES: Record<'es' | 'en' | 'hu' | 'de', string[]> = {
   es: [
     'anna', 'balaton', 'budapest', 'españa', 'eszter', 'europa', 'hungría', 'inglaterra', 'john', 'kata',
     'londres', 'mary', 'metrobús', 'márton', 'mátra', 'navidad', 'nicolás', 'nochebuena', 'nochevieja', 'pascua',
-    'peter', 'puebla', 'péter', 'réka', 'san', 'tom', 'transilvania', 'virgen', 'zoli',
+    'peter', 'puebla', 'péter', 'réka', 'san', 'suprema', 'tom', 'transilvania', 'virgen', 'zoli',
   ],
   en: [
     'american', 'anna', 'april', 'atm', 'august', 'austrian', 'balaton', 'bermuda', 'bluetooth', 'budapest',
@@ -16,15 +16,15 @@ export const CORPUS_NAMES: Record<'es' | 'en' | 'hu' | 'de', string[]> = {
     'kata', 'kings', 'london', 'mary', 'metrobús', 'mexican', 'monday', 'mondays', 'márton', 'mátra', 'november',
     'october', 'peter', 'portuguese', 'puebla', 'péter', 'romanian', 'russian', 'réka', 'santa', 'saturday',
     "saturday's", 'saturdays', 'september', 'serbian', 'sim', 'slovak', 'spain', 'spaniards', 'spanish',
-    'sunday', 'sundays', 'thursday', 'thursdays', 'tom', 'transylvania', 'tuesday', 'turkish', 'tv', 'u-turn',
-    'usb', 'virgin', 'wednesday', 'wednesdays', 'wi-fi', 'zoli',
+    'sunday', 'sundays', 'supreme', 'thursday', 'thursdays', 'tom', 'transylvania', 'tuesday', 'turkish', 'tv',
+    'u-turn', 'usb', 'virgin', 'wednesday', 'wednesdays', 'wi-fi', 'zoli',
   ],
   hu: [
     'anglia', 'anna', 'annát', 'balaton', 'budapesten', 'budapestre', 'esztert', 'európába', 'európában',
-    'európát', 'holdra', 'john', 'kata', 'london', 'londonba', 'londonban', 'londonból', 'magyarországon',
-    'mary', 'metrobusszal', 'metrobús', 'mikulást', 'márton', 'mátrában', 'peter', 'péter', 'réka', 'rékát',
-    'sim-kártyáját', 'sim-kártyát', 'spanyolország', 'spanyolországba', 'spanyolországban', 'spanyolországból',
-    'szűzanyához', 'tom', 'wc-papír', 'zoli',
+    'európát', 'holdra', 'john', 'kata', 'legfelsőbb', 'london', 'londonba', 'londonban', 'londonból',
+    'magyarországon', 'mary', 'metrobusszal', 'metrobús', 'mikulást', 'márton', 'mátrában', 'peter', 'péter',
+    'réka', 'rékát', 'sim-kártyáját', 'sim-kártyát', 'spanyolország', 'spanyolországba', 'spanyolországban',
+    'spanyolországból', 'szűzanyához', 'tom', 'wc-papír', 'zoli',
   ],
   de: [
     'amerika', 'anna', 'england', 'peter', 'puebla', 'spanien',
