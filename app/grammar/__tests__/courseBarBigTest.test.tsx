@@ -83,10 +83,10 @@ describe.each([
     expect(mockPush).toHaveBeenLastCalledWith('/grammar/big-test?new=1');
   });
 
-  it('a course without Big test data: the bar is not a button', async () => {
+  it('the German course bar starts its Big test too', async () => {
     await getDb().setOnboarding('en', 'de');
     await open();
-    expect(screen.queryByTestId('grammar-course-bar-start')).toBeNull();
-    expect(screen.getByTestId('grammar-overall')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('grammar-course-bar-start'));
+    expect(mockPush).toHaveBeenLastCalledWith('/grammar/big-test?new=1');
   });
 });
