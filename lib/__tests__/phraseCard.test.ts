@@ -94,6 +94,25 @@ describe('a tap on a word of the phrase', () => {
     expect([...map.keys()]).toEqual(['al']);
     expect(map.get('al')).toMatchObject({ learned: 'al rato', native: 'later' });
   });
+
+  const tap = (text: string, cards: WordEntry[]) => {
+    const map = new Map<string, GlossInfo>();
+    glossPhrases(text, map, { learnedLang: 'es', nativeLang: 'en' }, cards);
+    return map;
+  };
+
+  it('shows nothing on a word that also stands outside the phrase', () => {
+    expect([...tap('Te llamo al rato, voy al cine.', [phrase]).keys()]).toEqual([]);
+  });
+
+  it('shows the phrase when every occurrence of the word stands in it', () => {
+    expect(tap('Al rato te llamo, o al rato paso.', [phrase]).get('al')?.learned).toBe('al rato');
+  });
+
+  it('shows nothing on a word that two different phrases want', () => {
+    const other: WordEntry = { ...phrase, id: 999998, es: 'al fin', en: 'at last' };
+    expect([...tap('Al fin llegó, al rato se fue.', [phrase, other]).keys()]).toEqual([]);
+  });
 });
 
 describe('the card "al rato"', () => {

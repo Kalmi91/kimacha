@@ -83,20 +83,27 @@ export function buildGlossMap(text: string, opts: ResolveGlossOptions): Map<stri
 let phraseCards: WordEntry[] | null = null;
 
 // A set phrase that stands in the text ("al rato"): a word of it that has no card of its own shows the phrase's card.
-// A word with its own card keeps it ("rato").
+// A word with its own card keeps it ("rato"). The map is by word form, so the word shows the phrase only when every
+// occurrence of it in the text stands in that one phrase.
 export function glossPhrases(text: string, map: Map<string, GlossInfo>, opts: ResolveGlossOptions, cards?: WordEntry[]): void {
   const phrases = cards ?? (phraseCards ??= getOpenWords().filter((w) => w.openPos === 'phrase'));
   const tokens = text.split(/\s+/).map((raw) => normalizeWordToken(raw));
+  // the phrase cards that cover each place of the text
+  const covering = tokens.map(() => new Set<WordEntry>());
   for (const card of phrases) {
     const words = String(card.es).split(' ');
     for (let start = 0; start + words.length <= tokens.length; start++) {
-      if (!words.every((w, k) => tokens[start + k] === w)) continue;
-      for (const w of words) {
-        // the lookup finds the phrase itself by its last word: that is not a card of the word's own
-        const own = findWordByText(w, 'es', 'es');
-        if (!opts.overrides?.[w] && (!own || own.es === card.es)) map.set(w, glossOf(card, w, opts));
-      }
+      if (words.every((w, k) => tokens[start + k] === w)) words.forEach((_, k) => covering[start + k].add(card));
     }
+  }
+  for (const w of new Set(tokens.filter((_, i) => covering[i].size > 0))) {
+    const places = tokens.flatMap((t, i) => (t === w ? [covering[i]] : []));
+    const wanted = new Set(places.flatMap((set) => [...set]));
+    if (wanted.size !== 1 || places.some((set) => set.size === 0)) continue;
+    const [card] = wanted;
+    // the lookup finds the phrase itself by its last word: that is not a card of the word's own
+    const own = findWordByText(w, 'es', 'es');
+    if (!opts.overrides?.[w] && (!own || own.es === card.es)) map.set(w, glossOf(card, w, opts));
   }
 }
 
