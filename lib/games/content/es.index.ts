@@ -82,6 +82,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'futuro-condicional-perfecto', load: () => require('@/data/games/grammar/es/futuro-condicional-perfecto.json') },
   { id: 'leismo-laismo', load: () => require('@/data/games/grammar/es/leismo-laismo.json') },
   { id: 'probabilidad-con-tiempos', load: () => require('@/data/games/grammar/es/probabilidad-con-tiempos.json') },
+  { id: 'concordancia-tiempos', load: () => require('@/data/games/grammar/es/concordancia-tiempos.json') },
   { id: 'relativos-complejos', load: () => require('@/data/games/grammar/es/relativos-complejos.json') },
   { id: 'condicionales-tipo2-3', load: () => require('@/data/games/grammar/es/condicionales-tipo2-3.json') },
   { id: 'estilo-indirecto', load: () => require('@/data/games/grammar/es/estilo-indirecto.json') },

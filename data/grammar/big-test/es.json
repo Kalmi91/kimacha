@@ -835,6 +835,22 @@
       "why": "En consecuencia and impersonal wording make the most formal sentence." },
     { "id": "es-bt-c1-20", "level": "C1", "topic": "marcadores-discursivos", "kind": "register",
       "options": ["Pero, pues, no salió como queríamos.","Sin embargo, los resultados no fueron los esperados.","Aunque, la neta, no fue lo que esperábamos.","Ay, no salió como pensamos."], "correct": 1,
-      "why": "Sin embargo is the formal connector of contrast." }
+      "why": "Sin embargo is the formal connector of contrast." },
+    { "id": "es-bt-c1-21", "level": "C1", "topic": "concordancia-tiempos", "kind": "gap",
+      "lines": ["Mi vecina quiere que le ___ las plantas este fin de semana."],
+      "options": ["riegue","regara","haya regado","regaré"], "correct": 0,
+      "why": "A present main verb with a later action takes the present subjunctive." },
+    { "id": "es-bt-c1-22", "level": "C1", "topic": "concordancia-tiempos", "kind": "gap",
+      "lines": ["Me extraña que el recibo del agua todavía no ___."],
+      "options": ["llegara","haya llegado","hubiera llegado","ha llegado"], "correct": 1,
+      "why": "A present main verb and todavía no take the perfect subjunctive." },
+    { "id": "es-bt-c1-23", "level": "C1", "topic": "concordancia-tiempos", "kind": "gap",
+      "lines": ["El médico me recomendó que ___ más agua esa semana."],
+      "options": ["tome","haya tomado","tomara","tomaré"], "correct": 2,
+      "why": "A past main verb takes the imperfect subjunctive." },
+    { "id": "es-bt-c1-24", "level": "C1", "topic": "concordancia-tiempos", "kind": "gap",
+      "lines": ["El chofer maneja como si ___ toda la calle."],
+      "options": ["sea suya","es suya","haya sido suya","fuera suya"], "correct": 3,
+      "why": "Como si always takes the imperfect or pluperfect subjunctive." }
   ]
 }

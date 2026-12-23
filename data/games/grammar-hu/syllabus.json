@@ -18,7 +18,8 @@
    "b1-estructuras": "Vonatkozók, személytelen szerkezetek, igei körülírások",
    "b2-subjuntivo": "Haladó kötőmód",
    "b2-oraciones": "Mondatkapcsolás és szenvedő szerkezet",
-   "c1-matices": "Árnyalatok és stílusréteg"
+   "c1-matices": "Árnyalatok és stílusréteg",
+   "c1-subjuntivo": "A kötőmód alaposabban"
   },
   "topics": {
    "clases-de-palabras": {
@@ -340,6 +341,10 @@
    "futuro-condicional-perfecto": {
     "title": "Befejezett jövő idő és múlt idejű feltételes mód",
     "blurb": "Habré terminado, habría dicho."
+   },
+   "concordancia-tiempos": {
+    "title": "Melyik kötőmód: az igeidők egyeztetése",
+    "blurb": "Quiero que vengas, quería que vinieras."
    },
    "probabilidad-con-tiempos": {
     "title": "Valószínűség igeidőkkel",

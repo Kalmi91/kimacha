@@ -80,6 +80,7 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'futuro-condicional-perfecto': () => require('@/data/games/grammar-de/es/futuro-condicional-perfecto.json'),
   'leismo-laismo': () => require('@/data/games/grammar-de/es/leismo-laismo.json'),
   'probabilidad-con-tiempos': () => require('@/data/games/grammar-de/es/probabilidad-con-tiempos.json'),
+  'concordancia-tiempos': () => require('@/data/games/grammar-de/es/concordancia-tiempos.json'),
   'relativos-complejos': () => require('@/data/games/grammar-de/es/relativos-complejos.json'),
   'condicionales-tipo2-3': () => require('@/data/games/grammar-de/es/condicionales-tipo2-3.json'),
   'estilo-indirecto': () => require('@/data/games/grammar-de/es/estilo-indirecto.json'),

@@ -17,7 +17,8 @@
     { "id": "b1-estructuras", "level": "B1", "title": { "en": "Relatives, impersonal, verb phrases", "es": "Relativos, impersonal, perífrasis" } },
     { "id": "b2-subjuntivo", "level": "B2", "title": { "en": "Advanced subjunctive", "es": "Subjuntivo avanzado" } },
     { "id": "b2-oraciones", "level": "B2", "title": { "en": "Clause linking and the passive", "es": "Conexión de oraciones y pasiva" } },
-    { "id": "c1-matices", "level": "C1", "title": { "en": "Nuance and register", "es": "Matices y registro" } }
+    { "id": "c1-matices", "level": "C1", "title": { "en": "Nuance and register", "es": "Matices y registro" } },
+    { "id": "c1-subjuntivo", "level": "C1", "title": { "en": "The subjunctive in depth", "es": "El subjuntivo a fondo" } }
   ],
   "topics": [
     {
@@ -614,6 +615,13 @@
       "unit": "c1-matices",
       "title": { "en": "Complex relative clauses", "es": "Relativos complejos" },
       "blurb": { "en": "El cual, cuyo, en el que: the written register.", "es": "El cual, cuyo, en el que: registro escrito." }
+    },
+    {
+      "id": "concordancia-tiempos",
+      "level": "C1",
+      "unit": "c1-subjuntivo",
+      "title": { "en": "Which past or present subjunctive: matching the tenses", "es": "La concordancia de tiempos" },
+      "blurb": { "en": "Quiero que vengas, quería que vinieras.", "es": "Quiero que vengas, quería que vinieras." }
     }
   ]
 }
