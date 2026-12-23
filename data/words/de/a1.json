@@ -7524,10 +7524,10 @@
     "es": "hay / es",
     "en": "there is / it is",
     "hu": "van",
-    "sentence_de": "Gibt es in der Nähe ein Krankenhaus?",
-    "sentence_es": "¿Hay un hospital cerca?",
-    "sentence_en": "Is there a hospital nearby?",
-    "sentence_hu": "Van a közelben kórház?",
+    "sentence_de": "Gibt es hier ein Krankenhaus?",
+    "sentence_es": "¿Hay un hospital aquí?",
+    "sentence_en": "Is there a hospital here?",
+    "sentence_hu": "Van itt kórház?",
     "pos": "phrase",
     "src": "h6141"
   },
@@ -8242,7 +8242,7 @@
     "sentence_es": "¿Dónde trabajas?",
     "sentence_en": "Where do you work?",
     "sentence_hu": "Hol dolgozol?",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6231"
   },
   {
@@ -8256,7 +8256,7 @@
     "sentence_es": "Mi padre trabaja mucho.",
     "sentence_en": "My father works a lot.",
     "sentence_hu": "Az apám sokat dolgozik.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6232"
   },
   {
@@ -8284,7 +8284,7 @@
     "sentence_es": "¿Hablas español?",
     "sentence_en": "Do you speak Spanish?",
     "sentence_hu": "Beszélsz spanyolul?",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6234"
   },
   {
@@ -8312,7 +8312,7 @@
     "sentence_es": "¿Dónde vives?",
     "sentence_en": "Where do you live?",
     "sentence_hu": "Hol laksz?",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6236"
   },
   {
@@ -8326,7 +8326,7 @@
     "sentence_es": "Mi amigo vive en Londres.",
     "sentence_en": "My friend lives in London.",
     "sentence_hu": "A barátom Londonban lakik.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6237"
   },
   {
@@ -8354,7 +8354,7 @@
     "sentence_es": "¿Estudias mucho?",
     "sentence_en": "Do you study a lot?",
     "sentence_hu": "Sokat tanulsz?",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6239"
   },
   {
@@ -9712,7 +9712,7 @@
     "sentence_es": "¿Puedes ayudar?",
     "sentence_en": "Can you help?",
     "sentence_hu": "Tudsz segíteni?",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6465"
   },
   {
@@ -9726,7 +9726,7 @@
     "sentence_es": "¿Quieres té?",
     "sentence_en": "Do you want tea?",
     "sentence_hu": "Akarsz teát?",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6466"
   },
   {
@@ -10534,10 +10534,10 @@
     "es": "el deporte",
     "en": "the sport",
     "hu": "a sport",
-    "sentence_de": "Sport ist gesund.",
-    "sentence_es": "El deporte es sano.",
-    "sentence_en": "Sport is healthy.",
-    "sentence_hu": "A sport egészséges.",
+    "sentence_de": "Sport ist gut.",
+    "sentence_es": "El deporte es bueno.",
+    "sentence_en": "Sport is good.",
+    "sentence_hu": "A sport jó.",
     "pos": "noun",
     "src": "h6600"
   },
@@ -10622,7 +10622,7 @@
     "sentence_es": "Voy en bicicleta al trabajo.",
     "sentence_en": "I cycle to work.",
     "sentence_hu": "A munkába kerékpározom.",
-    "pos": "noun",
+    "pos": "verb",
     "src": "h6608"
   },
   {
@@ -11066,10 +11066,10 @@
     "es": "al lado de",
     "en": "next to",
     "hu": "mellett",
-    "sentence_de": "Die Apotheke ist neben der Bank.",
-    "sentence_es": "La farmacia está al lado del banco.",
-    "sentence_en": "The pharmacy is next to the bank.",
-    "sentence_hu": "A patika a bank mellett van.",
+    "sentence_de": "Die Post ist neben der Bank.",
+    "sentence_es": "El correo está al lado del banco.",
+    "sentence_en": "The post office is next to the bank.",
+    "sentence_hu": "A posta a bank mellett van.",
     "pos": "phrase",
     "src": "h6652"
   },
@@ -11528,10 +11528,10 @@
     "es": "abierto",
     "en": "open",
     "hu": "nyitva",
-    "sentence_de": "Das Geschäft ist geöffnet.",
+    "sentence_de": "Der Laden ist geöffnet.",
     "sentence_es": "La tienda está abierta.",
     "sentence_en": "The shop is open.",
-    "sentence_hu": "Az üzlet nyitva van.",
+    "sentence_hu": "A bolt nyitva van.",
     "pos": "adj",
     "src": "h6692"
   },
@@ -14062,10 +14062,10 @@
     "es": "la Navidad",
     "en": "Christmas",
     "hu": "a karácsony",
-    "sentence_de": "Weihnachten ist ein großes Fest.",
-    "sentence_es": "La Navidad es una gran fiesta.",
-    "sentence_en": "Christmas is a big holiday.",
-    "sentence_hu": "A karácsony nagy ünnep.",
+    "sentence_de": "Weihnachten ist schön.",
+    "sentence_es": "La Navidad es bonita.",
+    "sentence_en": "Christmas is beautiful.",
+    "sentence_hu": "A karácsony szép.",
     "pos": "noun",
     "src": "h6900"
   },
@@ -14822,7 +14822,7 @@
     "sentence_es": "Trabajamos en la ciudad.",
     "sentence_en": "We work in the city.",
     "sentence_hu": "A városban dolgozunk.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6957"
   },
   {
@@ -14836,7 +14836,7 @@
     "sentence_es": "Vosotros trabajáis aquí.",
     "sentence_en": "You all work here.",
     "sentence_hu": "Ti itt dolgoztok.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6958"
   },
   {
@@ -14850,7 +14850,7 @@
     "sentence_es": "Ellos trabajan hoy.",
     "sentence_en": "They work today.",
     "sentence_hu": "Ők ma dolgoznak.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6959"
   },
   {
@@ -14864,7 +14864,7 @@
     "sentence_es": "Vivimos aquí.",
     "sentence_en": "We live here.",
     "sentence_hu": "Mi itt lakunk.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6960"
   },
   {
@@ -14878,7 +14878,7 @@
     "sentence_es": "Vosotros vivís en la ciudad.",
     "sentence_en": "You all live in the city.",
     "sentence_hu": "Ti a városban laktok.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6961"
   },
   {
@@ -14892,7 +14892,7 @@
     "sentence_es": "Ellos viven en la casa.",
     "sentence_en": "They live in the house.",
     "sentence_hu": "Ők a házban laknak.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6962"
   },
   {
@@ -14906,7 +14906,7 @@
     "sentence_es": "Aprendemos todos los días.",
     "sentence_en": "We study every day.",
     "sentence_hu": "Mi minden nap tanulunk.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6963"
   },
   {
@@ -14920,7 +14920,7 @@
     "sentence_es": "Vosotros estudiáis ahora.",
     "sentence_en": "You all study now.",
     "sentence_hu": "Ti most tanultok.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6964"
   },
   {
@@ -14934,7 +14934,7 @@
     "sentence_es": "Hablamos aquí.",
     "sentence_en": "We speak here.",
     "sentence_hu": "Mi itt beszélünk.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6965"
   },
   {
@@ -14948,7 +14948,7 @@
     "sentence_es": "Vosotros habláis ahora.",
     "sentence_en": "You all speak now.",
     "sentence_hu": "Ti most beszéltek.",
-    "pos": "adj",
+    "pos": "verb",
     "src": "h6966"
   },
   {
@@ -16372,10 +16372,10 @@
     "es": "la clase",
     "en": "class",
     "hu": "az osztály",
-    "sentence_de": "Die Klasse ist ruhig.",
-    "sentence_es": "La clase está en silencio.",
-    "sentence_en": "The class is quiet.",
-    "sentence_hu": "Az osztály csendes.",
+    "sentence_de": "Die Klasse ist groß.",
+    "sentence_es": "La clase es grande.",
+    "sentence_en": "The class is big.",
+    "sentence_hu": "Az osztály nagy.",
     "pos": "noun",
     "src": "h9548"
   },
@@ -19522,10 +19522,10 @@
     "es": "la persona",
     "en": "person",
     "hu": "az ember",
-    "sentence_de": "Der Mensch ist geduldig.",
-    "sentence_es": "La persona es paciente.",
-    "sentence_en": "The person is patient.",
-    "sentence_hu": "Az ember türelmes.",
+    "sentence_de": "Der Mensch ist freundlich.",
+    "sentence_es": "La persona es amable.",
+    "sentence_en": "The person is kind.",
+    "sentence_hu": "Az ember kedves.",
     "pos": "noun",
     "src": "h9872"
   },
@@ -19564,10 +19564,10 @@
     "es": "el pueblo",
     "en": "village",
     "hu": "a falu",
-    "sentence_de": "Das Dorf ist ruhig.",
-    "sentence_es": "El pueblo está tranquilo.",
-    "sentence_en": "The village is quiet.",
-    "sentence_hu": "A falu csendes.",
+    "sentence_de": "Das Dorf ist klein.",
+    "sentence_es": "El pueblo es pequeño.",
+    "sentence_en": "The village is small.",
+    "sentence_hu": "A falu kicsi.",
     "pos": "noun",
     "src": "h9883"
   },
