@@ -1,0 +1,1205 @@
+{
+  "schema": 2,
+  "topic": "praefixe-untrennbar",
+  "level": "B2",
+  "title": {
+    "en": "Verb prefixes: be-, ver-, zer-, um-, über-",
+    "es": "Prefijos verbales: be-, ver-, zer-, um-, über-"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The prefixes be-, ge-, ver-, zer-, ent-, er-, emp- and miss- are never separable. The verb stays in one piece, the stress is on the stem (verkaufen, erreichen; miss- can also be stressed, as in missverstehen), and the Partizip II has no ge-: ich habe verschlafen. Each prefix often adds a recognisable idea. A small group, um-, über-, unter-, durch- and wieder-, can be both: the same spelling gives two verbs, one separable and one inseparable, with different meanings. Stress, meaning, participle and zu-infinitive tell them apart. One exception: the zu-infinitive of missverstehen is misszuverstehen.",
+        "es": "Los prefijos be-, ge-, ver-, zer-, ent-, er-, emp- y miss- nunca se separan. El verbo queda en una sola pieza, el acento cae en la raíz (verkaufen, erreichen; miss- a veces lleva acento, como en missverstehen) y el Partizip II no lleva ge-: ich habe verschlafen. Cada prefijo suele aportar una idea reconocible. Un grupo pequeño, um-, über-, unter-, durch- y wieder-, puede ser de los dos tipos: la misma escritura da dos verbos, uno separable y otro inseparable, con significados distintos. El acento, el significado, el participio y el infinitivo con zu permiten distinguirlos. Una excepción: el infinitivo con zu de missverstehen es misszuverstehen."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "praefixe-untrennbar-verben",
+      "title": {
+        "en": "Inseparable verbs with their participle",
+        "es": "Verbos inseparables con su participio"
+      },
+      "header": [
+        {
+          "en": "Prefix + verb",
+          "es": "Prefijo + verbo"
+        },
+        {
+          "en": "Verb with prefix",
+          "es": "Präfixverb"
+        },
+        {
+          "en": "Partizip II",
+          "es": "Partizip II"
+        }
+      ],
+      "rows": [
+        [
+          "be- + antworten",
+          "beantworten",
+          "beantwortet"
+        ],
+        [
+          "be- + wohnen",
+          "bewohnen",
+          "bewohnt"
+        ],
+        [
+          "ver- + schlafen",
+          "verschlafen",
+          "verschlafen"
+        ],
+        [
+          "ver- + laufen",
+          "sich verlaufen",
+          "verlaufen"
+        ],
+        [
+          "ver- + brauchen",
+          "verbrauchen",
+          "verbraucht"
+        ],
+        [
+          "zer- + brechen",
+          "zerbrechen",
+          "zerbrochen"
+        ],
+        [
+          "zer- + reißen",
+          "zerreißen",
+          "zerrissen"
+        ],
+        [
+          "ent- + decken",
+          "entdecken",
+          "entdeckt"
+        ],
+        [
+          "er- + reichen",
+          "erreichen",
+          "erreicht"
+        ],
+        [
+          "er- + finden",
+          "erfinden",
+          "erfunden"
+        ],
+        [
+          "miss- + verstehen",
+          "missverstehen",
+          "missverstanden"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What the prefixes add",
+        "es": "Qué aportan los prefijos"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "be-: makes a verb transitive, it takes a direct object: beantworten (to answer a thing), bewohnen (to live in a place).",
+            "es": "be-: vuelve transitivo el verbo, que pide complemento directo: beantworten (responder algo), bewohnen (habitar un lugar)."
+          },
+          "examples": [
+            {
+              "es": "Ich beantworte deine E-Mail morgen.",
+              "tr": {
+                "en": "I will answer your email tomorrow.",
+                "es": "Contesto tu correo mañana."
+              }
+            },
+            {
+              "es": "Sie bewohnen ein altes Haus.",
+              "tr": {
+                "en": "They live in an old house.",
+                "es": "Ellos habitan una casa vieja."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "ver-: something goes wrong, is used up or changes: verschlafen (to oversleep), sich verlaufen (to get lost), verbrauchen (to use up), vergrößern (to enlarge).",
+            "es": "ver-: algo sale mal, se gasta o cambia: verschlafen (quedarse dormido), sich verlaufen (perderse), verbrauchen (gastar), vergrößern (agrandar)."
+          },
+          "examples": [
+            {
+              "es": "Wir haben uns im Wald verlaufen.",
+              "tr": {
+                "en": "We got lost in the forest.",
+                "es": "Nos perdimos en el bosque."
+              }
+            },
+            {
+              "es": "Das Auto verbraucht viel Benzin.",
+              "tr": {
+                "en": "The car uses a lot of petrol.",
+                "es": "El coche gasta mucha gasolina."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "zer-: into pieces: zerbrechen (to break into pieces), zerreißen (to tear up).",
+            "es": "zer-: en pedazos: zerbrechen (hacer añicos), zerreißen (romper en pedazos)."
+          },
+          "examples": [
+            {
+              "es": "Die Tasse ist leider zerbrochen.",
+              "tr": {
+                "en": "The cup unfortunately broke.",
+                "es": "Lamentablemente la taza se rompió."
+              }
+            },
+            {
+              "es": "Er zerreißt den alten Zettel.",
+              "tr": {
+                "en": "He tears up the old note.",
+                "es": "Él rompe el papelito viejo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "ent-: away, taking something off or out: entfernen (to remove), entdecken (to discover, to uncover).",
+            "es": "ent-: alejar o quitar: entfernen (quitar), entdecken (descubrir)."
+          },
+          "examples": [
+            {
+              "es": "Kannst du den Fleck entfernen?",
+              "tr": {
+                "en": "Can you remove the stain?",
+                "es": "¿Puedes quitar la mancha?"
+              }
+            },
+            {
+              "es": "Wir haben ein nettes Café entdeckt.",
+              "tr": {
+                "en": "We discovered a nice café.",
+                "es": "Descubrimos un café agradable."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "er-: reaching a result: erreichen (to reach), erfinden (to invent).",
+            "es": "er-: alcanzar un resultado: erreichen (alcanzar), erfinden (inventar)."
+          },
+          "examples": [
+            {
+              "es": "Du erreichst mich am Nachmittag.",
+              "tr": {
+                "en": "You can reach me in the afternoon.",
+                "es": "Me localizas en la tarde."
+              }
+            },
+            {
+              "es": "Wer hat das Telefon erfunden?",
+              "tr": {
+                "en": "Who invented the telephone?",
+                "es": "¿Quién inventó el teléfono?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "miss-: badly or wrongly: missverstehen (to misunderstand), misstrauen (to distrust).",
+            "es": "miss-: mal o erróneamente: missverstehen (malinterpretar), misstrauen (desconfiar)."
+          },
+          "examples": [
+            {
+              "es": "Bitte missversteh mich nicht.",
+              "tr": {
+                "en": "Please do not misunderstand me.",
+                "es": "Por favor, no me malinterpretes."
+              }
+            },
+            {
+              "es": "Er misstraut jedem Angebot.",
+              "tr": {
+                "en": "He distrusts every offer.",
+                "es": "Él desconfía de toda oferta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "praefixe-untrennbar-paare",
+      "title": {
+        "en": "One spelling, two verbs: Partizip II",
+        "es": "Una escritura, dos verbos: Partizip II"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "untrennbar, Part. II",
+          "es": "untrennbar, Part. II"
+        },
+        {
+          "en": "trennbar, Part. II",
+          "es": "trennbar, Part. II"
+        }
+      ],
+      "rows": [
+        [
+          "umfahren",
+          "umfahren",
+          "umgefahren"
+        ],
+        [
+          "übersetzen",
+          "übersetzt",
+          "übergesetzt"
+        ],
+        [
+          "wiederholen",
+          "wiederholt",
+          "wiedergeholt"
+        ],
+        [
+          "durchbrechen",
+          "durchbrochen",
+          "durchgebrochen"
+        ],
+        [
+          "unterstellen",
+          "unterstellt",
+          "untergestellt"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Meaning of the pairs",
+        "es": "Significado de las parejas"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "umfahren: inseparable means to drive around, separable means to knock down while driving.",
+            "es": "umfahren: inseparable significa rodear con el coche; separable significa atropellar o tirar al conducir."
+          },
+          "examples": [
+            {
+              "es": "Wir umfahren die Stadt wegen des Staus.",
+              "tr": {
+                "en": "We drive around the town because of the jam.",
+                "es": "Rodeamos la ciudad por el tráfico."
+              }
+            },
+            {
+              "es": "Fahr bitte nicht das Schild um.",
+              "tr": {
+                "en": "Please do not knock over the sign.",
+                "es": "Por favor, no tires el letrero."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "übersetzen: inseparable means to translate, separable means to ferry across.",
+            "es": "übersetzen: inseparable significa traducir; separable significa pasar al otro lado en barca."
+          },
+          "examples": [
+            {
+              "es": "Er übersetzt Romane aus dem Englischen.",
+              "tr": {
+                "en": "He translates novels from English.",
+                "es": "Él traduce novelas del inglés."
+              }
+            },
+            {
+              "es": "Die Fähre setzt uns über.",
+              "tr": {
+                "en": "The ferry takes us across.",
+                "es": "El ferry nos pasa al otro lado."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "wiederholen: inseparable means to repeat, separable means to get something back.",
+            "es": "wiederholen: inseparable significa repetir; separable significa ir a recuperar algo."
+          },
+          "examples": [
+            {
+              "es": "Wiederholen Sie bitte den Satz.",
+              "tr": {
+                "en": "Please repeat the sentence.",
+                "es": "Repita la frase, por favor."
+              }
+            },
+            {
+              "es": "Ich hole den Ball wieder.",
+              "tr": {
+                "en": "I am getting the ball back.",
+                "es": "Voy a recuperar la pelota."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "durchbrechen and unterstellen also come in pairs: break through versus break in two, assume wrongly versus put something under cover.",
+            "es": "durchbrechen y unterstellen también tienen pareja: atravesar frente a partirse en dos, atribuir algo falsamente frente a guardar bajo techo."
+          },
+          "examples": [
+            {
+              "es": "Der Stab ist in der Mitte durchgebrochen.",
+              "tr": {
+                "en": "The stick broke in the middle.",
+                "es": "El palo se partió por la mitad."
+              }
+            },
+            {
+              "es": "Ich stelle das Rad im Schuppen unter.",
+              "tr": {
+                "en": "I put the bike in the shed.",
+                "es": "Guardo la bici en el cobertizo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Telling them apart",
+        "es": "Cómo distinguirlos"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "Separable: the stress is on the prefix, zu goes in the middle, the participle has ge in the middle: überzusetzen, übergesetzt.",
+            "es": "Separable: el acento va en el prefijo, zu va en medio y el participio lleva ge en medio: überzusetzen, übergesetzt."
+          },
+          "examples": [
+            {
+              "es": "Es ist gefährlich, bei Sturm überzusetzen.",
+              "tr": {
+                "en": "It is dangerous to cross during a storm.",
+                "es": "Es peligroso cruzar durante una tormenta."
+              }
+            },
+            {
+              "es": "Das Boot hat uns übergesetzt.",
+              "tr": {
+                "en": "The boat took us across.",
+                "es": "La barca nos pasó al otro lado."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Inseparable: the stress is on the stem, zu stands before the whole verb, there is no ge: zu übersetzen, übersetzt. Verbs like unterschreiben are only inseparable.",
+            "es": "Inseparable: el acento va en la raíz, zu va delante del verbo entero y no hay ge: zu übersetzen, übersetzt. Verbos como unterschreiben son solo inseparables."
+          },
+          "examples": [
+            {
+              "es": "Der Text ist schwer zu übersetzen.",
+              "tr": {
+                "en": "The text is hard to translate.",
+                "es": "El texto es difícil de traducir."
+              }
+            },
+            {
+              "es": "Ich habe den Vertrag unterschrieben.",
+              "tr": {
+                "en": "I have signed the contract.",
+                "es": "Firmé el contrato."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "durchlesen, on the other hand, is separable: read through from start to end.",
+            "es": "durchlesen, en cambio, es separable: leer de principio a fin."
+          },
+          "examples": [
+            {
+              "es": "Lies den Brief bitte durch.",
+              "tr": {
+                "en": "Please read the letter through.",
+                "es": "Lee la carta completa, por favor."
+              }
+            },
+            {
+              "es": "Ich habe alles genau durchgelesen.",
+              "tr": {
+                "en": "I have read everything through carefully.",
+                "es": "Leí todo con atención."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Plain verb or be-?",
+        "es": "¿Verbo simple o con be-?"
+      },
+      "pairs": [
+        {
+          "a": "Ich antworte auf deine Frage.",
+          "b": "Ich beantworte deine Frage.",
+          "note": {
+            "en": "antworten needs auf plus accusative. beantworten takes the thing directly as its object, without a preposition.",
+            "es": "antworten necesita auf más acusativo. beantworten toma la cosa directamente como complemento, sin preposición."
+          },
+          "examples": [
+            {
+              "es": "Wir wohnen in diesem Haus.",
+              "tr": {
+                "en": "We live in this house.",
+                "es": "Vivimos en esta casa."
+              }
+            },
+            {
+              "es": "Wir bewohnen dieses Haus.",
+              "tr": {
+                "en": "We occupy this house.",
+                "es": "Habitamos esta casa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Learn the participle together with the verb. If the prefix is be-, ver-, zer-, ent-, er-, emp- or miss-, never add ge-. With um-, über-, unter-, durch- and wieder- ask first what the verb means in the sentence, then choose the form.",
+        "es": "Aprende el participio junto con el verbo. Si el prefijo es be-, ver-, zer-, ent-, er-, emp- o miss-, no agregues nunca ge-. Con um-, über-, unter-, durch- y wieder- pregúntate primero qué significa el verbo en la oración y luego elige la forma."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Some German prefixes are never separable. You find them in «verschlafen», «zerbrechen» and «erreichen», and these verbs take no «ge» in the past participle. The prefix «zer» means into pieces, and «ver» often means that something goes wrong. A few prefixes can be both. «Wir umfahren die Stadt» means we drive around it. «Er fährt das Schild um» means he knocks it over.",
+    "es": "Algunos prefijos alemanes nunca se separan. Los encuentras en «verschlafen», «zerbrechen» y «erreichen», y estos verbos no llevan «ge» en el participio. El prefijo «zer» significa en pedazos, y «ver» a menudo indica que algo sale mal. Unos pocos prefijos pueden ser de los dos tipos. «Wir umfahren die Stadt» significa que la rodeamos. «Er fährt das Schild um» significa que lo tira."
+  },
+  "items": [
+    {
+      "id": "praefixe-untrennbar-c01",
+      "sentence": "Kannst du meine Frage bis Freitag ___?",
+      "options": [
+        "beantworten",
+        "antworten",
+        "verantworten"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "meine Frage is a direct object without a preposition, so you need the be- verb: beantworten.",
+        "es": "meine Frage es complemento directo sin preposición, así que necesitas el verbo con be-: beantworten."
+      },
+      "wrong": {
+        "antworten": {
+          "en": "antworten does not take a thing as a direct object. You would have to say auf meine Frage antworten.",
+          "es": "antworten no toma una cosa como complemento directo. Habría que decir auf meine Frage antworten."
+        },
+        "verantworten": {
+          "en": "verantworten means to take responsibility for something, not to give an answer to a question.",
+          "es": "verantworten significa hacerse responsable de algo, no dar respuesta a una pregunta."
+        }
+      },
+      "examples": [
+        "Ich beantworte heute alle Fragen.",
+        "Niemand hat meine Nachricht beantwortet."
+      ],
+      "tr": {
+        "en": "Can you answer my question by Friday?",
+        "es": "¿Puedes contestar mi pregunta antes del viernes?"
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c02",
+      "sentence": "Der Wecker war leise, und ich habe ___.",
+      "options": [
+        "geverschlafen",
+        "verschlafen",
+        "verschlaft"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "verschlafen has an inseparable prefix, so the participle has no ge-. It keeps the strong form verschlafen.",
+        "es": "verschlafen tiene un prefijo inseparable, así que el participio no lleva ge-. Mantiene la forma fuerte verschlafen."
+      },
+      "wrong": {
+        "geverschlafen": {
+          "en": "Inseparable prefixes never take ge- in front. Do not copy the pattern of geschlafen here.",
+          "es": "Los prefijos inseparables nunca llevan ge- delante. No copies aquí el modelo de geschlafen."
+        },
+        "verschlaft": {
+          "en": "schlafen is a strong verb. Its participle ends in -en, not in -t.",
+          "es": "schlafen es un verbo fuerte. Su participio termina en -en, no en -t."
+        }
+      },
+      "examples": [
+        "Heute habe ich total verschlafen.",
+        "Er hat den Termin verschlafen."
+      ],
+      "tr": {
+        "en": "The alarm was quiet, and I overslept.",
+        "es": "El despertador sonó bajito y me quedé dormido."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c03",
+      "sentence": "Ohne Handy habe ich mich in der Altstadt ___.",
+      "options": [
+        "entlaufen",
+        "zerlaufen",
+        "verlaufen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "sich verlaufen means to get lost on foot. ver- stands here for going wrong.",
+        "es": "sich verlaufen significa perderse caminando. Aquí ver- indica que algo sale mal."
+      },
+      "wrong": {
+        "entlaufen": {
+          "en": "entlaufen means to run away, as a pet does. A person with no phone does not run away from himself.",
+          "es": "entlaufen significa escaparse, como lo hace una mascota. No encaja con perderse en el centro."
+        },
+        "zerlaufen": {
+          "en": "zerlaufen means to melt and spread, like butter in a pan. It has nothing to do with losing your way.",
+          "es": "zerlaufen significa derretirse y esparcirse, como la mantequilla en la sartén. No tiene que ver con perderse."
+        }
+      },
+      "examples": [
+        "Die Kinder haben sich im Wald verlaufen.",
+        "Pass auf, dass du dich nicht verläufst."
+      ],
+      "tr": {
+        "en": "Without my phone I got lost in the old town.",
+        "es": "Sin celular me perdí en el centro histórico."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c04",
+      "sentence": "Pass auf, das Glas kann leicht ___.",
+      "options": [
+        "erbrechen",
+        "zerbrechen",
+        "verbrechen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "zer- means into pieces. A glass that falls breaks into pieces: zerbrechen.",
+        "es": "zer- significa en pedazos. Un vaso que cae se hace añicos: zerbrechen."
+      },
+      "wrong": {
+        "erbrechen": {
+          "en": "erbrechen means to vomit. A glass cannot do that.",
+          "es": "erbrechen significa vomitar. Un vaso no puede hacer eso."
+        },
+        "verbrechen": {
+          "en": "verbrechen means to commit a wrong. It is not used for breaking objects.",
+          "es": "verbrechen significa cometer una falta. No se usa para romper objetos."
+        }
+      },
+      "examples": [
+        "Die alte Kanne ist leider zerbrochen.",
+        "Bitte zerbrich nicht meine Brille."
+      ],
+      "tr": {
+        "en": "Careful, the glass can break easily.",
+        "es": "Cuidado, el vaso se puede romper fácilmente."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c05",
+      "sentence": "Wütend hat er den Brief in Stücke ___.",
+      "options": [
+        "zerrissen",
+        "verrissen",
+        "entrissen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "in Stücke points to zer-: zerreißen means to tear into pieces.",
+        "es": "in Stücke indica zer-: zerreißen significa romper en pedazos."
+      },
+      "wrong": {
+        "verrissen": {
+          "en": "verreißen mostly means to criticise a book or a film harshly. It does not tear paper into pieces.",
+          "es": "verreißen significa sobre todo criticar duramente un libro o una película. No rompe papel en pedazos."
+        },
+        "entrissen": {
+          "en": "entreißen means to snatch something away from someone, and nobody is mentioned here.",
+          "es": "entreißen significa arrebatar algo a alguien, y aquí no se menciona a nadie."
+        }
+      },
+      "examples": [
+        "Sie hat das Foto zerrissen.",
+        "Der Hund hat die Zeitung zerrissen."
+      ],
+      "tr": {
+        "en": "Furious, he tore the letter to pieces.",
+        "es": "Furioso, rompió la carta en pedazos."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c06",
+      "sentence": "Der neue Kühlschrank ___ viel weniger Strom.",
+      "options": [
+        "verbringt",
+        "missbraucht",
+        "verbraucht"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "verbrauchen is used for energy, water or money that is used up.",
+        "es": "verbrauchen se usa para la energía, el agua o el dinero que se gasta."
+      },
+      "wrong": {
+        "verbringt": {
+          "en": "verbringen is for spending time, as in den Urlaub verbringen, not for electricity.",
+          "es": "verbringen se usa para pasar tiempo, como en den Urlaub verbringen, no para la electricidad."
+        },
+        "missbraucht": {
+          "en": "missbrauchen means to abuse or misuse something. A fridge does not do that with power.",
+          "es": "missbrauchen significa abusar de algo o usarlo mal. Un refrigerador no hace eso con la luz."
+        }
+      },
+      "examples": [
+        "Wir verbrauchen im Winter mehr Gas.",
+        "Das Auto verbraucht sechs Liter Benzin."
+      ],
+      "tr": {
+        "en": "The new fridge uses much less electricity.",
+        "es": "El refrigerador nuevo gasta mucha menos electricidad."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c07",
+      "sentence": "Wir müssen den Fleck noch vom Teppich ___.",
+      "options": [
+        "entfernen",
+        "entstehen",
+        "entlassen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A stain is taken away from the carpet, so the verb is entfernen.",
+        "es": "Una mancha se quita de la alfombra, así que el verbo es entfernen."
+      },
+      "wrong": {
+        "entstehen": {
+          "en": "entstehen means to come into being. It cannot take a stain as its object.",
+          "es": "entstehen significa surgir. No puede tener una mancha como complemento directo."
+        },
+        "entlassen": {
+          "en": "entlassen means to dismiss a worker or release someone from hospital, not to clean a carpet.",
+          "es": "entlassen significa despedir a un empleado o dar de alta a alguien, no limpiar una alfombra."
+        }
+      },
+      "examples": [
+        "Kannst du die Schrift entfernen?",
+        "Der Arzt hat den Zahn entfernt."
+      ],
+      "tr": {
+        "en": "We still have to remove the stain from the carpet.",
+        "es": "Todavía tenemos que quitar la mancha de la alfombra."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c08",
+      "sentence": "Mit dem frühen Zug ___ wir den Anschluss noch.",
+      "options": [
+        "reichen",
+        "erreichen",
+        "bereichern"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "erreichen means to reach something, here a connecting train in time.",
+        "es": "erreichen significa alcanzar algo, aquí llegar a tiempo a una conexión."
+      },
+      "wrong": {
+        "reichen": {
+          "en": "reichen means to be enough or to hand something over. It does not mean to catch a train.",
+          "es": "reichen significa bastar o pasar algo. No significa alcanzar un tren."
+        },
+        "bereichern": {
+          "en": "bereichern means to enrich. An early train does not make a connection richer.",
+          "es": "bereichern significa enriquecer. Un tren temprano no enriquece una conexión."
+        }
+      },
+      "examples": [
+        "Du erreichst mich heute im Büro.",
+        "Wir haben unser Ziel endlich erreicht."
+      ],
+      "tr": {
+        "en": "With the early train we will still catch the connection.",
+        "es": "Con el tren temprano todavía alcanzamos la conexión."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c09",
+      "sentence": "Entschuldigung, da habe ich dich ___.",
+      "options": [
+        "gemissverstanden",
+        "missgeverstanden",
+        "missverstanden"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "missverstehen is inseparable here, so there is no ge- anywhere: missverstanden.",
+        "es": "missverstehen es inseparable aquí, así que no hay ge- en ningún sitio: missverstanden."
+      },
+      "wrong": {
+        "gemissverstanden": {
+          "en": "ge- is not added in front of miss-. The participle stays without ge.",
+          "es": "ge- no se pone delante de miss-. El participio queda sin ge."
+        },
+        "missgeverstanden": {
+          "en": "ge does not go between miss and verstanden. verstehen already has its own prefix, which takes no ge.",
+          "es": "ge no va entre miss y verstanden. verstehen ya tiene su propio prefijo, que no lleva ge."
+        }
+      },
+      "examples": [
+        "Du hast mich völlig missverstanden.",
+        "Ich habe die Frage missverstanden."
+      ],
+      "tr": {
+        "en": "Sorry, I misunderstood you there.",
+        "es": "Perdón, te malentendí."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c10",
+      "sentence": "Die Straße war gesperrt, also haben wir das Dorf ___.",
+      "options": [
+        "umgefahren",
+        "umfahren",
+        "umzufahren"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The drivers went around the village, so it is the inseparable umfahren with the participle without ge.",
+        "es": "Los conductores rodearon el pueblo, así que es el umfahren inseparable, con participio sin ge."
+      },
+      "wrong": {
+        "umgefahren": {
+          "en": "umgefahren belongs to the separable verb and means that you knocked something over. You do not knock over a village.",
+          "es": "umgefahren pertenece al verbo separable y significa que tiraste algo. No se atropella un pueblo."
+        },
+        "umzufahren": {
+          "en": "umzufahren is a zu-infinitive. After haben in the perfect tense you need a participle.",
+          "es": "umzufahren es un infinitivo con zu. Después de haben en el perfecto necesitas un participio."
+        }
+      },
+      "examples": [
+        "Wir haben die Baustelle umfahren.",
+        "Der Lkw hat das Zentrum umfahren."
+      ],
+      "tr": {
+        "en": "The road was closed, so we drove around the village.",
+        "es": "El camino estaba cerrado, así que rodeamos el pueblo."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c11",
+      "sentence": "Das Schild liegt am Boden: Ein Auto hat es ___.",
+      "options": [
+        "umgefahren",
+        "umfahren",
+        "umfährt"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The sign is lying down, so it was knocked over: the separable verb, participle umgefahren.",
+        "es": "El letrero está en el suelo, así que lo tiraron: el verbo separable, participio umgefahren."
+      },
+      "wrong": {
+        "umfahren": {
+          "en": "umfahren as a participle means that the car went around the sign. Then the sign would still be standing.",
+          "es": "umfahren como participio significa que el coche rodeó el letrero. Entonces seguiría en pie."
+        },
+        "umfährt": {
+          "en": "umfährt is a present tense form. After hat you need the participle.",
+          "es": "umfährt es una forma de presente. Después de hat necesitas el participio."
+        }
+      },
+      "examples": [
+        "Er hat beim Parken einen Zaun umgefahren.",
+        "Ein Radfahrer hat mich fast umgefahren."
+      ],
+      "tr": {
+        "en": "The sign is lying on the ground: a car has knocked it over.",
+        "es": "El letrero está en el suelo: un coche lo tiró."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c12",
+      "sentence": "Hast du den Vertrag schon ___?",
+      "options": [
+        "untergeschrieben",
+        "unterschreibt",
+        "unterschrieben"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "unterschreiben is only inseparable: the participle is unterschrieben, without ge.",
+        "es": "unterschreiben solo es inseparable: el participio es unterschrieben, sin ge."
+      },
+      "wrong": {
+        "untergeschrieben": {
+          "en": "unterschreiben is not split like durchlesen, so ge never goes in the middle.",
+          "es": "unterschreiben no se separa como durchlesen, así que ge nunca va en medio."
+        },
+        "unterschreibt": {
+          "en": "unterschreibt is the present tense. The perfect with hast needs the participle.",
+          "es": "unterschreibt es presente. El perfecto con hast necesita el participio."
+        }
+      },
+      "examples": [
+        "Bitte unterschreiben Sie hier unten.",
+        "Die Chefin hat alles unterschrieben."
+      ],
+      "tr": {
+        "en": "Have you signed the contract yet?",
+        "es": "¿Ya firmaste el contrato?"
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c13",
+      "sentence": "Kannst du mir helfen, den Brief zu ___?",
+      "options": [
+        "überzusetzen",
+        "übersetzen",
+        "übergesetzt"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Translating is the inseparable verb, so zu stands in front of the whole word: zu übersetzen.",
+        "es": "Traducir es el verbo inseparable, así que zu va delante de la palabra entera: zu übersetzen."
+      },
+      "wrong": {
+        "überzusetzen": {
+          "en": "überzusetzen already contains zu, so the sentence would have zu twice. It also belongs to the separable verb, to cross by boat.",
+          "es": "überzusetzen ya contiene zu, así que la oración tendría zu dos veces. Además es del verbo separable, cruzar en barca."
+        },
+        "übergesetzt": {
+          "en": "übergesetzt is a participle of the ferry verb and cannot follow zu.",
+          "es": "übergesetzt es un participio del verbo de la barca y no puede seguir a zu."
+        }
+      },
+      "examples": [
+        "Sie versucht, das Gedicht zu übersetzen.",
+        "Niemand kann diesen Satz übersetzen."
+      ],
+      "tr": {
+        "en": "Can you help me translate the letter?",
+        "es": "¿Me puedes ayudar a traducir la carta?"
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-c14",
+      "sentence": "Der Mann mit dem Boot hat uns ans andere Ufer ___.",
+      "options": [
+        "übergesetzt",
+        "übersetzt",
+        "übergesetzen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Ferrying across is the separable verb: ge stands between über and setzt.",
+        "es": "Pasar al otro lado en barca es el verbo separable: ge va entre über y setzt."
+      },
+      "wrong": {
+        "übersetzt": {
+          "en": "übersetzt means translated. The man did not translate us to the other side.",
+          "es": "übersetzt significa traducido. El señor no nos tradujo a la otra orilla."
+        },
+        "übergesetzen": {
+          "en": "setzen is weak, so the participle ends in -t, not in -en.",
+          "es": "setzen es débil, así que el participio termina en -t, no en -en."
+        }
+      },
+      "examples": [
+        "Wir sind mit dem Boot übergesetzt.",
+        "Die Fähre hat die Autos übergesetzt."
+      ],
+      "tr": {
+        "en": "The man with the boat took us across to the other bank.",
+        "es": "El señor de la barca nos pasó a la otra orilla."
+      }
+    },
+    {
+      "id": "praefixe-untrennbar-f01",
+      "kind": "form",
+      "verb": "Präfixverb",
+      "person": "be- + antworten",
+      "answer": "beantworten",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f02",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "ver- + schlafen",
+      "answer": "verschlafen",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f03",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "ver- + brauchen",
+      "answer": "verbraucht",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f04",
+      "kind": "form",
+      "verb": "Präfixverb",
+      "person": "zer- + brechen",
+      "answer": "zerbrechen",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f05",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "zer- + reißen",
+      "answer": "zerrissen",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f06",
+      "kind": "form",
+      "verb": "Präfixverb",
+      "person": "ent- + decken",
+      "answer": "entdecken",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f07",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "er- + finden",
+      "answer": "erfunden",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f08",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "miss- + verstehen",
+      "answer": "missverstanden",
+      "table": "praefixe-untrennbar-verben"
+    },
+    {
+      "id": "praefixe-untrennbar-f09",
+      "kind": "form",
+      "verb": "untrennbar, Part. II",
+      "person": "umfahren",
+      "answer": "umfahren",
+      "table": "praefixe-untrennbar-paare"
+    },
+    {
+      "id": "praefixe-untrennbar-f10",
+      "kind": "form",
+      "verb": "trennbar, Part. II",
+      "person": "umfahren",
+      "answer": "umgefahren",
+      "table": "praefixe-untrennbar-paare"
+    },
+    {
+      "id": "praefixe-untrennbar-f11",
+      "kind": "form",
+      "verb": "untrennbar, Part. II",
+      "person": "übersetzen",
+      "answer": "übersetzt",
+      "table": "praefixe-untrennbar-paare"
+    },
+    {
+      "id": "praefixe-untrennbar-f12",
+      "kind": "form",
+      "verb": "untrennbar, Part. II",
+      "person": "wiederholen",
+      "answer": "wiederholt",
+      "table": "praefixe-untrennbar-paare"
+    },
+    {
+      "id": "praefixe-untrennbar-w01",
+      "kind": "why",
+      "es": "Er hat den Baum zum Glück umfahren.",
+      "target": "umfahren",
+      "tr": {
+        "en": "Luckily he drove around the tree.",
+        "es": "Por suerte rodeó el árbol."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The separable verb: he knocked the tree over",
+            "es": "El verbo separable: tiró el árbol"
+          },
+          "wrong": {
+            "en": "The separable verb would give the participle umgefahren. Here there is no ge.",
+            "es": "El verbo separable daría el participio umgefahren. Aquí no hay ge."
+          }
+        },
+        {
+          "text": {
+            "en": "An infinitive, because hat is followed by the base form",
+            "es": "Un infinitivo, porque después de hat va la forma base"
+          },
+          "wrong": {
+            "en": "hat plus this word makes the perfect tense. It only looks like the infinitive.",
+            "es": "hat con esta palabra forma el perfecto. Solo parece un infinitivo."
+          }
+        },
+        {
+          "text": {
+            "en": "The inseparable participle without ge: he went around it",
+            "es": "El participio inseparable sin ge: lo rodeó"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "praefixe-untrennbar-w02",
+      "kind": "why",
+      "es": "Ich habe mein ganzes Geld schon verbraucht.",
+      "target": "verbraucht",
+      "tr": {
+        "en": "I have already used up all my money.",
+        "es": "Ya gasté todo mi dinero."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "ver- here means used up, and the participle takes no ge",
+            "es": "aquí ver- significa gastado, y el participio no lleva ge"
+          }
+        },
+        {
+          "text": {
+            "en": "ver- is separable, so the form would normally be vergebraucht",
+            "es": "ver- es separable, así que la forma normal sería vergebraucht"
+          },
+          "wrong": {
+            "en": "ver- is never separable, so ge does not appear in the middle of the word.",
+            "es": "ver- nunca se separa, así que ge no aparece en medio de la palabra."
+          }
+        },
+        {
+          "text": {
+            "en": "ver- here means done badly, like getting lost on the way",
+            "es": "aquí ver- significa hecho mal, como perderse en el camino"
+          },
+          "wrong": {
+            "en": "That is the meaning in sich verlaufen. With money ver- means that nothing is left.",
+            "es": "Ese es el sentido de sich verlaufen. Con dinero ver- significa que no queda nada."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "praefixe-untrennbar-w03",
+      "kind": "why",
+      "es": "Der Teller ist in tausend Stücke zerbrochen.",
+      "target": "zerbrochen",
+      "tr": {
+        "en": "The plate broke into a thousand pieces.",
+        "es": "El plato se rompió en mil pedazos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "zer- only makes the verb transitive, like be-",
+            "es": "zer- solo vuelve transitivo el verbo, como be-"
+          },
+          "wrong": {
+            "en": "Here there is no object at all. zer- adds the idea of falling to pieces.",
+            "es": "Aquí no hay ningún objeto. zer- añade la idea de hacerse pedazos."
+          }
+        },
+        {
+          "text": {
+            "en": "zer- says that something ends up in pieces",
+            "es": "zer- dice que algo acaba hecho pedazos"
+          }
+        },
+        {
+          "text": {
+            "en": "zer- is separable, and the ge was simply left out",
+            "es": "zer- es separable y simplemente se omitió la ge"
+          },
+          "wrong": {
+            "en": "zer- is always inseparable, so there was never any ge to leave out.",
+            "es": "zer- siempre es inseparable, así que nunca hubo ge que omitir."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "praefixe-untrennbar-w04",
+      "kind": "why",
+      "es": "Wir bewohnen eine kleine Wohnung im Zentrum.",
+      "target": "bewohnen",
+      "tr": {
+        "en": "We live in a small flat in the centre.",
+        "es": "Habitamos un departamento pequeño en el centro."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "be- means that the living is only planned for the future",
+            "es": "be- indica que vivir ahí solo está planeado"
+          },
+          "wrong": {
+            "en": "be- has nothing to do with time. The verb describes living there now.",
+            "es": "be- no tiene nada que ver con el tiempo. El verbo describe que viven ahí ahora."
+          }
+        },
+        {
+          "text": {
+            "en": "be- turns the verb around, so they move out of the flat",
+            "es": "be- invierte el verbo, así que dejan el departamento"
+          },
+          "wrong": {
+            "en": "be- does not reverse the meaning. bewohnen means to live in a place.",
+            "es": "be- no invierte el sentido. bewohnen significa habitar un lugar."
+          }
+        },
+        {
+          "text": {
+            "en": "be- makes the verb take the flat as a direct object",
+            "es": "be- hace que el verbo tome el departamento como complemento directo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

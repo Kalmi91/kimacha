@@ -1,0 +1,1144 @@
+{
+  "schema": 2,
+  "topic": "hin-her-richtung",
+  "level": "B1",
+  "title": {
+    "en": "Direction words: hin, her, hinein, raus",
+    "es": "Palabras de dirección: hin, her, hinein, raus"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "German marks the direction of a movement from the speaker's point of view. hin means away from the speaker, her means towards the speaker: Wo gehst du hin? (away) and Wo kommst du her? (towards). The two small words combine with in, out, up, down and across: hinein and herein, hinaus and heraus, hinauf and herauf, hinunter and herunter, hinüber and herüber. In everyday speech people mostly shorten them to rein, raus, rauf, runter and rüber, and these short forms work for both directions.",
+        "es": "El alemán marca la dirección de un movimiento desde el punto de vista de quien habla. hin significa alejándose de quien habla, her significa acercándose: Wo gehst du hin? (alejarse) y Wo kommst du her? (acercarse). Las dos palabritas se combinan con adentro, afuera, arriba, abajo y al otro lado: hinein y herein, hinaus y heraus, hinauf y herauf, hinunter y herunter, hinüber y herüber. En el habla diaria casi siempre se acortan a rein, raus, rauf, runter y rüber, y estas formas cortas sirven para las dos direcciones."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "hin-her-richtung-richtungen",
+      "title": {
+        "en": "hin and her with a direction",
+        "es": "hin y her con una dirección"
+      },
+      "header": [
+        {
+          "en": "Direction",
+          "es": "Dirección"
+        },
+        {
+          "en": "hin",
+          "es": "hin"
+        },
+        {
+          "en": "her",
+          "es": "her"
+        }
+      ],
+      "rows": [
+        [
+          "ein",
+          "hinein",
+          "herein"
+        ],
+        [
+          "aus",
+          "hinaus",
+          "heraus"
+        ],
+        [
+          "auf",
+          "hinauf",
+          "herauf"
+        ],
+        [
+          "unter",
+          "hinunter",
+          "herunter"
+        ],
+        [
+          "über",
+          "hinüber",
+          "herüber"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Meaning and example",
+        "es": "Significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "ein: hinein (in, away from me), herein (in, towards me).",
+            "es": "ein: hinein (adentro, alejándose de mí), herein (adentro, hacia mí)."
+          },
+          "examples": [
+            {
+              "es": "Er geht ins Büro hinein.",
+              "tr": {
+                "en": "He goes into the office.",
+                "es": "Él entra a la oficina."
+              }
+            },
+            {
+              "es": "Kommen Sie bitte herein!",
+              "tr": {
+                "en": "Please come in!",
+                "es": "¡Pase, por favor!"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "aus: hinaus (out, away from me), heraus (out, towards me).",
+            "es": "aus: hinaus (afuera, alejándose de mí), heraus (afuera, hacia mí)."
+          },
+          "examples": [
+            {
+              "es": "Sie geht in den Garten hinaus.",
+              "tr": {
+                "en": "She goes out into the garden.",
+                "es": "Ella sale al jardín."
+              }
+            },
+            {
+              "es": "Komm bitte aus dem Zimmer heraus!",
+              "tr": {
+                "en": "Please come out of the room!",
+                "es": "¡Sal de la habitación, por favor!"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "auf: hinauf (up, away from me), herauf (up, towards me).",
+            "es": "auf: hinauf (arriba, alejándose de mí), herauf (arriba, hacia mí)."
+          },
+          "examples": [
+            {
+              "es": "Wir steigen auf den Turm hinauf.",
+              "tr": {
+                "en": "We climb up the tower.",
+                "es": "Subimos a la torre."
+              }
+            },
+            {
+              "es": "Er kommt zu uns herauf.",
+              "tr": {
+                "en": "He comes up to us.",
+                "es": "Él sube hasta nosotros."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "unter: hinunter (down, away from me), herunter (down, towards me).",
+            "es": "unter: hinunter (abajo, alejándose de mí), herunter (abajo, hacia mí)."
+          },
+          "examples": [
+            {
+              "es": "Sie geht die Treppe hinunter.",
+              "tr": {
+                "en": "She goes down the stairs.",
+                "es": "Ella baja las escaleras."
+              }
+            },
+            {
+              "es": "Er kommt die Treppe herunter.",
+              "tr": {
+                "en": "He comes down the stairs.",
+                "es": "Él baja las escaleras hacia acá."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "über: hinüber (across, over there), herüber (across, over here).",
+            "es": "über: hinüber (al otro lado, hacia allá), herüber (al otro lado, hacia acá)."
+          },
+          "examples": [
+            {
+              "es": "Ich gehe zum Nachbarn hinüber.",
+              "tr": {
+                "en": "I am going over to the neighbour.",
+                "es": "Voy a casa del vecino."
+              }
+            },
+            {
+              "es": "Kommt doch zu uns herüber!",
+              "tr": {
+                "en": "Come over to us!",
+                "es": "¡Vénganse con nosotros!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "hin-her-richtung-alltag",
+      "title": {
+        "en": "Everyday short forms",
+        "es": "Formas cortas del habla diaria"
+      },
+      "header": [
+        {
+          "en": "Direction",
+          "es": "Dirección"
+        },
+        {
+          "en": "Everyday",
+          "es": "Alltag"
+        }
+      ],
+      "rows": [
+        [
+          "ein",
+          "rein"
+        ],
+        [
+          "aus",
+          "raus"
+        ],
+        [
+          "auf",
+          "rauf"
+        ],
+        [
+          "unter",
+          "runter"
+        ],
+        [
+          "über",
+          "rüber"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The short forms in use",
+        "es": "Las formas cortas en uso"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "rein (in) and raus (out): for hinein or herein, hinaus or heraus.",
+            "es": "rein (adentro) y raus (afuera): valen por hinein o herein, hinaus o heraus."
+          },
+          "examples": [
+            {
+              "es": "Komm rein, es ist kalt!",
+              "tr": {
+                "en": "Come in, it is cold!",
+                "es": "¡Pásale, hace frío!"
+              }
+            },
+            {
+              "es": "Ich gehe kurz raus.",
+              "tr": {
+                "en": "I am going out for a moment.",
+                "es": "Salgo un momento."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "rauf (up) and runter (down): for hinauf or herauf, hinunter or herunter.",
+            "es": "rauf (arriba) y runter (abajo): valen por hinauf o herauf, hinunter o herunter."
+          },
+          "examples": [
+            {
+              "es": "Kommst du kurz rauf?",
+              "tr": {
+                "en": "Are you coming up for a moment?",
+                "es": "¿Subes un momento?"
+              }
+            },
+            {
+              "es": "Ich bringe den Müll runter.",
+              "tr": {
+                "en": "I am taking the rubbish down.",
+                "es": "Bajo la basura."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "rüber (across, over): for hinüber or herüber.",
+            "es": "rüber (al otro lado): vale por hinüber o herüber."
+          },
+          "examples": [
+            {
+              "es": "Ich gehe schnell zu Paul rüber.",
+              "tr": {
+                "en": "I am popping over to Paul.",
+                "es": "Voy rápido a casa de Paul."
+              }
+            },
+            {
+              "es": "Kannst du mir das Salz rübergeben?",
+              "tr": {
+                "en": "Can you pass me the salt?",
+                "es": "¿Me pasas la sal?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Questions, perfect tense and set phrases",
+        "es": "Preguntas, perfecto y expresiones fijas"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "wohin asks for the goal, woher for the origin. In speech the word often splits: wo stands at the start and hin or her at the end.",
+            "es": "wohin pregunta por el destino, woher por el origen. Al hablar la palabra suele separarse: wo va al principio y hin o her al final."
+          },
+          "examples": [
+            {
+              "es": "Wo gehst du hin?",
+              "tr": {
+                "en": "Where are you going?",
+                "es": "¿A dónde vas?"
+              }
+            },
+            {
+              "es": "Wo kommst du her?",
+              "tr": {
+                "en": "Where do you come from?",
+                "es": "¿De dónde eres?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "dahin means to that place, hierher means to this place.",
+            "es": "dahin significa hacia ese lugar, hierher significa hacia este lugar."
+          },
+          "examples": [
+            {
+              "es": "Wie komme ich am besten dahin?",
+              "tr": {
+                "en": "What is the best way to get there?",
+                "es": "¿Cómo llego mejor hasta allá?"
+              }
+            },
+            {
+              "es": "Stell den Stuhl bitte hierher.",
+              "tr": {
+                "en": "Please put the chair here.",
+                "es": "Pon la silla aquí, por favor."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "These verbs are separable, so in the perfect tense ge stands between the direction word and the verb: ist hinausgegangen, ist runtergefallen. Movement takes sein.",
+            "es": "Estos verbos son separables, así que en el perfecto ge va entre la palabra de dirección y el verbo: ist hinausgegangen, ist runtergefallen. El movimiento lleva sein."
+          },
+          "examples": [
+            {
+              "es": "Er ist gerade hinausgegangen.",
+              "tr": {
+                "en": "He has just gone out.",
+                "es": "Él acaba de salir."
+              }
+            },
+            {
+              "es": "Mein Handy ist runtergefallen.",
+              "tr": {
+                "en": "My phone has fallen down.",
+                "es": "Se me cayó el celular."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Set phrases: hin und her (back and forth), hin und zurück (there and back), hin und wieder (now and then).",
+            "es": "Expresiones fijas: hin und her (de un lado a otro), hin und zurück (ida y vuelta), hin und wieder (de vez en cuando)."
+          },
+          "examples": [
+            {
+              "es": "Er läuft nervös hin und her.",
+              "tr": {
+                "en": "He walks nervously back and forth.",
+                "es": "Camina nervioso de un lado a otro."
+              }
+            },
+            {
+              "es": "Hin und wieder koche ich für Freunde.",
+              "tr": {
+                "en": "Now and then I cook for friends.",
+                "es": "De vez en cuando cocino para mis amigos."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "hin or her?",
+        "es": "¿hin o her?"
+      },
+      "pairs": [
+        {
+          "a": "Geh bitte hinein!",
+          "b": "Komm bitte herein!",
+          "note": {
+            "en": "With geh hinein the speaker stays outside and sends you in. With komm herein the speaker is already inside and invites you to join.",
+            "es": "Con geh hinein quien habla se queda afuera y te manda adentro. Con komm herein quien habla ya está adentro y te invita a entrar."
+          },
+          "examples": [
+            {
+              "es": "Er sieht aus dem Fenster hinaus.",
+              "tr": {
+                "en": "He looks out of the window.",
+                "es": "Él mira por la ventana hacia afuera."
+              }
+            },
+            {
+              "es": "Sie ruft: Komm sofort heraus!",
+              "tr": {
+                "en": "She shouts: come out at once!",
+                "es": "Ella grita: ¡sal de inmediato!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "First picture where the speaker is. Movement towards that place takes her, movement away from it takes hin. In a chat or at home you can nearly always use the short forms: Komm rein! Ich gehe raus. In formal writing use the long forms.",
+        "es": "Primero imagina dónde está quien habla. El movimiento hacia ese lugar lleva her; el que se aleja lleva hin. En una plática o en casa casi siempre puedes usar las formas cortas: Komm rein! Ich gehe raus. En textos formales usa las formas largas."
+      }
+    }
+  ],
+  "speak": {
+    "en": "German shows the direction of a movement from where the speaker stands. «Hin» goes away and «her» comes closer. You ask «Wo gehst du hin?» and «Wo kommst du her?» Someone inside says «Komm herein!», someone outside says «Geh hinein!» In everyday speech people shorten these words: «Komm rein!» and «Ich gehe raus.» Remember the set phrase «hin und zurück» for a return ticket.",
+    "es": "El alemán muestra la dirección de un movimiento desde donde está quien habla. «Hin» se aleja y «her» se acerca. Preguntas «Wo gehst du hin?» y «Wo kommst du her?» Quien está adentro dice «Komm herein!», quien está afuera dice «Geh hinein!» En el habla diaria estas palabras se acortan: «Komm rein!» y «Ich gehe raus.» Recuerda la expresión «hin und zurück» para un boleto de ida y vuelta."
+  },
+  "items": [
+    {
+      "id": "hin-her-richtung-c01",
+      "sentence": "___ kommst du eigentlich, aus Polen?",
+      "options": [
+        "Woher",
+        "Wohin",
+        "Wo"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The question is about origin, and the answer aus Polen confirms it. woher asks where someone comes from.",
+        "es": "La pregunta es por el origen, y la respuesta aus Polen lo confirma. woher pregunta de dónde viene alguien."
+      },
+      "wrong": {
+        "Wohin": {
+          "en": "wohin asks for a goal (where to), but aus Polen names a place of origin, not a destination.",
+          "es": "wohin pregunta por un destino (a dónde), pero aus Polen nombra un lugar de origen, no un destino."
+        },
+        "Wo": {
+          "en": "wo asks for a location. With kommen and an origin you need woher, or wo at the start and her at the end.",
+          "es": "wo pregunta por una ubicación. Con kommen y un origen necesitas woher, o wo al principio y her al final."
+        }
+      },
+      "examples": [
+        "Woher kommt dein Chef?",
+        "Woher hast du meine Nummer?"
+      ],
+      "tr": {
+        "en": "Where do you come from, actually? Poland?",
+        "es": "¿De dónde eres, por cierto? ¿De Polonia?"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c02",
+      "sentence": "___ fährst du im Urlaub, wieder ans Meer?",
+      "options": [
+        "Wo",
+        "Wohin",
+        "Woher"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "ans Meer is a destination, so the question asks for the goal of the movement: wohin.",
+        "es": "ans Meer es un destino, así que la pregunta va por la meta del movimiento: wohin."
+      },
+      "wrong": {
+        "Wo": {
+          "en": "wo asks for a place where something happens. Here the answer is a goal, so you need wohin, or wo together with hin.",
+          "es": "wo pregunta por el lugar donde algo pasa. Aquí la respuesta es una meta, así que necesitas wohin, o wo junto con hin."
+        },
+        "Woher": {
+          "en": "woher asks for the origin. The sentence would ask where you are travelling from, which does not fit ans Meer.",
+          "es": "woher pregunta por el origen. La oración preguntaría desde dónde viajas, lo cual no cuadra con ans Meer."
+        }
+      },
+      "examples": [
+        "Wohin geht ihr heute Abend?",
+        "Wohin soll ich das Paket schicken?"
+      ],
+      "tr": {
+        "en": "Where are you going on holiday, to the sea again?",
+        "es": "¿A dónde vas de vacaciones, otra vez al mar?"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c03",
+      "sentence": "Wo gehst du so spät noch ___?",
+      "options": [
+        "her",
+        "da",
+        "hin"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You leave the speaker and go somewhere, so the split question is wo ... hin.",
+        "es": "Te alejas de quien habla y vas a algún sitio, así que la pregunta separada es wo ... hin."
+      },
+      "wrong": {
+        "her": {
+          "en": "her points towards the speaker. Someone who is leaving goes away, so her does not fit with gehen here.",
+          "es": "her apunta hacia quien habla. Quien se va se aleja, así que her no encaja aquí con gehen."
+        },
+        "da": {
+          "en": "da means there and cannot complete wo into a direction question; the verb needs hin.",
+          "es": "da significa ahí y no puede completar wo en una pregunta de dirección; el verbo necesita hin."
+        }
+      },
+      "examples": [
+        "Wo fliegt ihr im Sommer hin?",
+        "Wo soll ich den Koffer hinstellen?"
+      ],
+      "tr": {
+        "en": "Where are you going so late?",
+        "es": "¿A dónde vas tan tarde?"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c04",
+      "sentence": "Wo kommt dieser Lärm nur ___?",
+      "options": [
+        "hin",
+        "her",
+        "aus"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The noise reaches the speaker, and the question is about its source: wo ... her.",
+        "es": "El ruido llega hasta quien habla y la pregunta es por su origen: wo ... her."
+      },
+      "wrong": {
+        "hin": {
+          "en": "hin points away towards a goal. The question would ask where the noise goes, not where it comes from.",
+          "es": "hin apunta alejándose hacia una meta. La pregunta sería a dónde va el ruido, no de dónde viene."
+        },
+        "aus": {
+          "en": "aus is a preposition and needs a noun after it (aus dem Keller). It cannot close a wo question.",
+          "es": "aus es una preposición y necesita un sustantivo después (aus dem Keller). No puede cerrar una pregunta con wo."
+        }
+      },
+      "examples": [
+        "Wo hast du dieses Rezept her?",
+        "Wo kommt der Wind heute her?"
+      ],
+      "tr": {
+        "en": "Where on earth is that noise coming from?",
+        "es": "¿De dónde diablos viene ese ruido?"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c05",
+      "sentence": "Ich bin schon im Büro, komm doch ___!",
+      "options": [
+        "herein",
+        "hinein",
+        "heraus"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The speaker is inside and you move towards the speaker into the office: herein.",
+        "es": "Quien habla está adentro y tú te mueves hacia esa persona, adentro de la oficina: herein."
+      },
+      "wrong": {
+        "hinein": {
+          "en": "hinein is used when you move in and away from the speaker. Here the speaker is already inside and you are coming closer.",
+          "es": "hinein se usa cuando entras alejándote de quien habla. Aquí esa persona ya está adentro y tú te acercas."
+        },
+        "heraus": {
+          "en": "heraus means out towards the speaker. The speaker is in the office, so you would have to leave the office to get to him.",
+          "es": "heraus significa afuera, hacia quien habla. Esa persona está en la oficina, así que tendrías que salir de ella para llegar."
+        }
+      },
+      "examples": [
+        "Kommen Sie doch bitte herein!",
+        "Er darf jetzt hereinkommen."
+      ],
+      "tr": {
+        "en": "I am already in the office, do come in!",
+        "es": "Ya estoy en la oficina, ¡pásale!"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c06",
+      "sentence": "Wir sitzen schon im Garten, komm auch ___!",
+      "options": [
+        "hinaus",
+        "herein",
+        "heraus"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The speakers are outside in the garden. You leave the house towards them: heraus.",
+        "es": "Quienes hablan están afuera, en el jardín. Tú sales de la casa hacia ellos: heraus."
+      },
+      "wrong": {
+        "hinaus": {
+          "en": "hinaus means out and away from the speaker. Here the speakers are outside, so you move towards them.",
+          "es": "hinaus significa afuera, alejándose de quien habla. Aquí ellos están afuera, así que te acercas."
+        },
+        "herein": {
+          "en": "herein means in towards the speaker. The speakers are in the garden, so you have to go out, not in.",
+          "es": "herein significa adentro, hacia quien habla. Ellos están en el jardín, así que debes salir, no entrar."
+        }
+      },
+      "examples": [
+        "Komm bitte aus dem Haus heraus!",
+        "Die Kinder sollen jetzt herauskommen."
+      ],
+      "tr": {
+        "en": "We are already sitting in the garden, come out too!",
+        "es": "Ya estamos en el jardín, ¡sal tú también!"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c07",
+      "sentence": "Ich warte unten, komm bitte die Treppe ___!",
+      "options": [
+        "hinunter",
+        "herunter",
+        "herauf"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The speaker is downstairs and you come down towards the speaker: herunter.",
+        "es": "Quien habla está abajo y tú bajas hacia esa persona: herunter."
+      },
+      "wrong": {
+        "hinunter": {
+          "en": "hinunter is down and away from the speaker. Here the speaker waits below, so your movement comes towards him.",
+          "es": "hinunter es abajo, alejándose de quien habla. Aquí esa persona espera abajo, así que te acercas a ella."
+        },
+        "herauf": {
+          "en": "herauf means up towards the speaker. The speaker is downstairs, so nobody has to come up.",
+          "es": "herauf significa arriba, hacia quien habla. Esa persona está abajo, así que nadie tiene que subir."
+        }
+      },
+      "examples": [
+        "Er kommt langsam die Leiter herunter.",
+        "Komm sofort vom Dach herunter!"
+      ],
+      "tr": {
+        "en": "I am waiting downstairs, please come down the stairs!",
+        "es": "Te espero abajo, ¡baja las escaleras, por favor!"
+      }
+    },
+    {
+      "id": "hin-her-richtung-c08",
+      "sentence": "Oma ruft von oben, ich gehe schnell ___.",
+      "options": [
+        "hinauf",
+        "herauf",
+        "hinunter"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The speaker is below and goes up, away from the current place: hinauf.",
+        "es": "Quien habla está abajo y sube, alejándose del lugar donde está: hinauf."
+      },
+      "wrong": {
+        "herauf": {
+          "en": "herauf is for movement towards the speaker. I cannot move towards myself when I go up.",
+          "es": "herauf es para un movimiento hacia quien habla. No puedo acercarme a mí mismo al subir."
+        },
+        "hinunter": {
+          "en": "hinunter means downwards. Oma calls from above, so I have to go up.",
+          "es": "hinunter significa hacia abajo. La abuela llama desde arriba, así que tengo que subir."
+        }
+      },
+      "examples": [
+        "Er trägt die Kiste die Treppe hinauf.",
+        "Wir fahren mit dem Aufzug hinauf."
+      ],
+      "tr": {
+        "en": "Grandma is calling from upstairs, I will quickly go up.",
+        "es": "La abuela llama desde arriba, subo rápido."
+      }
+    },
+    {
+      "id": "hin-her-richtung-c09",
+      "sentence": "Ich stehe draußen ohne Schlüssel und komme nicht ___.",
+      "options": [
+        "raus",
+        "runter",
+        "rein"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "I am outside and want to get in. rein is the everyday form of hinein.",
+        "es": "Estoy afuera y quiero entrar. rein es la forma diaria de hinein."
+      },
+      "wrong": {
+        "raus": {
+          "en": "raus means out. Someone who already stands outside has no reason to get out.",
+          "es": "raus significa afuera. Quien ya está afuera no necesita salir."
+        },
+        "runter": {
+          "en": "runter means down. The problem is the missing key to a door, so the way in is meant, not the way down.",
+          "es": "runter significa abajo. El problema es la llave de una puerta, así que se trata de entrar, no de bajar."
+        }
+      },
+      "examples": [
+        "Ohne Karte kommst du nicht rein.",
+        "Darf ich kurz reinkommen?"
+      ],
+      "tr": {
+        "en": "I am standing outside without a key and cannot get in.",
+        "es": "Estoy afuera sin llave y no puedo entrar."
+      }
+    },
+    {
+      "id": "hin-her-richtung-c10",
+      "sentence": "Es regnet so stark, ich gehe jetzt nicht ___.",
+      "options": [
+        "rein",
+        "raus",
+        "her"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Heavy rain keeps you indoors: you do not want to go out. raus covers hinaus and heraus.",
+        "es": "La lluvia fuerte te deja adentro: no quieres salir. raus vale por hinaus y heraus."
+      },
+      "wrong": {
+        "rein": {
+          "en": "rein means into a building. Strong rain is a reason to go inside, not to stay away from it.",
+          "es": "rein significa entrar. La lluvia fuerte es razón para meterse, no para evitarlo."
+        },
+        "her": {
+          "en": "her points towards the speaker, so it does not go with ich gehe here: you cannot go towards yourself.",
+          "es": "her apunta hacia quien habla, así que aquí no va con ich gehe: no puedes ir hacia ti mismo."
+        }
+      },
+      "examples": [
+        "Geh bitte nicht ohne Jacke raus.",
+        "Die Kinder wollen raus und spielen."
+      ],
+      "tr": {
+        "en": "It is raining so hard, I am not going out now.",
+        "es": "Llueve tan fuerte que ahora no salgo."
+      }
+    },
+    {
+      "id": "hin-her-richtung-c11",
+      "sentence": "Der Teller ist mir vom Tisch ___.",
+      "options": [
+        "runtergefallen",
+        "raufgefallen",
+        "reingefallen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "From the table things fall downwards: runter. In the perfect tense ge stands after runter.",
+        "es": "De la mesa las cosas caen hacia abajo: runter. En el perfecto ge va después de runter."
+      },
+      "wrong": {
+        "raufgefallen": {
+          "en": "raufgefallen would mean that the plate fell upwards, which cannot happen.",
+          "es": "raufgefallen significaría que el plato cayó hacia arriba, lo cual no puede pasar."
+        },
+        "reingefallen": {
+          "en": "reingefallen means fell into something, but vom Tisch only says where it left, and no container is named.",
+          "es": "reingefallen significa que cayó dentro de algo, pero vom Tisch solo dice de dónde salió y no se nombra ningún recipiente."
+        }
+      },
+      "examples": [
+        "Die Brille ist mir runtergefallen.",
+        "Das Buch ist vom Regal runtergefallen."
+      ],
+      "tr": {
+        "en": "I accidentally knocked the plate off the table.",
+        "es": "Se me cayó el plato de la mesa."
+      }
+    },
+    {
+      "id": "hin-her-richtung-c12",
+      "sentence": "Die Chefin ist gerade kurz ___.",
+      "options": [
+        "gehinausgegangen",
+        "hinausgegeht",
+        "hinausgegangen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "hinausgehen is separable, so ge goes between hinaus and gegangen.",
+        "es": "hinausgehen es separable, así que ge va entre hinaus y gegangen."
+      },
+      "wrong": {
+        "gehinausgegangen": {
+          "en": "ge never stands in front of the direction word. With separable verbs it goes in the middle.",
+          "es": "ge nunca va delante de la palabra de dirección. En los verbos separables va en medio."
+        },
+        "hinausgegeht": {
+          "en": "gehen is irregular: its participle is gegangen, not gegeht.",
+          "es": "gehen es irregular: su participio es gegangen, no gegeht."
+        }
+      },
+      "examples": [
+        "Er ist vor einer Minute hinausgegangen.",
+        "Wir sind kurz hinausgegangen."
+      ],
+      "tr": {
+        "en": "The boss has just stepped out for a moment.",
+        "es": "La jefa acaba de salir un momento."
+      }
+    },
+    {
+      "id": "hin-her-richtung-c13",
+      "sentence": "Ins Kino gehen wir nicht oft, nur ___.",
+      "options": [
+        "hin und her",
+        "hin und wieder",
+        "hin und zurück"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The sentence speaks about frequency: not often, only now and then. That is hin und wieder.",
+        "es": "La oración habla de frecuencia: no seguido, solo de vez en cuando. Eso es hin und wieder."
+      },
+      "wrong": {
+        "hin und her": {
+          "en": "hin und her means back and forth. It describes a movement, not how often you go to the cinema.",
+          "es": "hin und her significa de un lado a otro. Describe un movimiento, no la frecuencia con que vas al cine."
+        },
+        "hin und zurück": {
+          "en": "hin und zurück means there and back and is used for journeys and tickets, not for frequency.",
+          "es": "hin und zurück significa ida y vuelta y se usa para viajes y boletos, no para la frecuencia."
+        }
+      },
+      "examples": [
+        "Hin und wieder treffe ich alte Kollegen.",
+        "Er raucht nur noch hin und wieder."
+      ],
+      "tr": {
+        "en": "We do not go to the cinema often, only now and then.",
+        "es": "No vamos seguido al cine, solo de vez en cuando."
+      }
+    },
+    {
+      "id": "hin-her-richtung-c14",
+      "sentence": "Eine Fahrkarte nach Köln, ___, bitte.",
+      "options": [
+        "hin und zurück",
+        "hin und her",
+        "hin und wieder"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A return ticket is there and back: hin und zurück.",
+        "es": "Un boleto de ida y vuelta es hin und zurück."
+      },
+      "wrong": {
+        "hin und her": {
+          "en": "hin und her describes restless movement back and forth and is never used for a ticket.",
+          "es": "hin und her describe un ir y venir inquieto y nunca se usa para un boleto."
+        },
+        "hin und wieder": {
+          "en": "hin und wieder means now and then. It says how often, so it cannot describe a ticket.",
+          "es": "hin und wieder significa de vez en cuando. Dice con qué frecuencia, así que no puede describir un boleto."
+        }
+      },
+      "examples": [
+        "Der Flug hin und zurück ist billig.",
+        "Brauchen Sie die Karte hin und zurück?"
+      ],
+      "tr": {
+        "en": "One ticket to Cologne, there and back, please.",
+        "es": "Un boleto a Colonia, de ida y vuelta, por favor."
+      }
+    },
+    {
+      "id": "hin-her-richtung-f01",
+      "kind": "form",
+      "verb": "hin",
+      "person": "ein",
+      "answer": "hinein",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f02",
+      "kind": "form",
+      "verb": "her",
+      "person": "ein",
+      "answer": "herein",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f03",
+      "kind": "form",
+      "verb": "hin",
+      "person": "aus",
+      "answer": "hinaus",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f04",
+      "kind": "form",
+      "verb": "her",
+      "person": "aus",
+      "answer": "heraus",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f05",
+      "kind": "form",
+      "verb": "hin",
+      "person": "auf",
+      "answer": "hinauf",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f06",
+      "kind": "form",
+      "verb": "her",
+      "person": "unter",
+      "answer": "herunter",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f07",
+      "kind": "form",
+      "verb": "hin",
+      "person": "über",
+      "answer": "hinüber",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f08",
+      "kind": "form",
+      "verb": "her",
+      "person": "über",
+      "answer": "herüber",
+      "table": "hin-her-richtung-richtungen"
+    },
+    {
+      "id": "hin-her-richtung-f09",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "ein",
+      "answer": "rein",
+      "table": "hin-her-richtung-alltag"
+    },
+    {
+      "id": "hin-her-richtung-f10",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "aus",
+      "answer": "raus",
+      "table": "hin-her-richtung-alltag"
+    },
+    {
+      "id": "hin-her-richtung-f11",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "unter",
+      "answer": "runter",
+      "table": "hin-her-richtung-alltag"
+    },
+    {
+      "id": "hin-her-richtung-f12",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "über",
+      "answer": "rüber",
+      "table": "hin-her-richtung-alltag"
+    },
+    {
+      "id": "hin-her-richtung-w01",
+      "kind": "why",
+      "es": "Komm bitte die Treppe herunter!",
+      "target": "herunter",
+      "tr": {
+        "en": "Please come down the stairs!",
+        "es": "¡Baja las escaleras, por favor!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "hinunter would be needed as well: her only says that the stairs are long",
+            "es": "también haría falta hinunter: her solo dice que la escalera es larga"
+          },
+          "wrong": {
+            "en": "her has nothing to do with length. It shows that the movement comes towards the speaker.",
+            "es": "her no tiene nada que ver con la longitud. Muestra que el movimiento viene hacia quien habla."
+          }
+        },
+        {
+          "text": {
+            "en": "The movement goes down and towards the speaker",
+            "es": "El movimiento va hacia abajo y hacia quien habla"
+          }
+        },
+        {
+          "text": {
+            "en": "The speaker stands at the top and sends you away",
+            "es": "Quien habla está arriba y te manda lejos"
+          },
+          "wrong": {
+            "en": "A speaker at the top who sends you down would say hinunter, away from himself.",
+            "es": "Alguien arriba que te manda abajo diría hinunter, alejándose de él."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "hin-her-richtung-w02",
+      "kind": "why",
+      "es": "Es wird kalt, komm doch rein!",
+      "target": "rein",
+      "tr": {
+        "en": "It is getting cold, do come in!",
+        "es": "Está haciendo frío, ¡pásale!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "rein is the everyday short form and works for both directions",
+            "es": "rein es la forma corta diaria y sirve para las dos direcciones"
+          }
+        },
+        {
+          "text": {
+            "en": "rein can only replace hinein, so the speaker is outside",
+            "es": "rein solo puede sustituir a hinein, así que quien habla está afuera"
+          },
+          "wrong": {
+            "en": "rein replaces herein too. With komm the speaker is usually inside and calls you in.",
+            "es": "rein sustituye también a herein. Con komm quien habla suele estar adentro y te llama."
+          }
+        },
+        {
+          "text": {
+            "en": "rein means clean here, like a clean room",
+            "es": "rein significa limpio aquí, como un cuarto limpio"
+          },
+          "wrong": {
+            "en": "There is an adjective rein (pure), but together with komm it is the direction word: in.",
+            "es": "Existe el adjetivo rein (puro), pero con komm es la palabra de dirección: adentro."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "hin-her-richtung-w03",
+      "kind": "why",
+      "es": "Woher hast du diese Information?",
+      "target": "Woher",
+      "tr": {
+        "en": "Where did you get this information from?",
+        "es": "¿De dónde sacaste esta información?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It asks for the goal to which the information should go",
+            "es": "Pregunta por el destino al que debe ir la información"
+          },
+          "wrong": {
+            "en": "A goal would be asked with wohin. woher points back to the source.",
+            "es": "El destino se preguntaría con wohin. woher apunta a la fuente."
+          }
+        },
+        {
+          "text": {
+            "en": "It asks for the source of the information",
+            "es": "Pregunta por la fuente de la información"
+          }
+        },
+        {
+          "text": {
+            "en": "It asks for the place where the person is right now",
+            "es": "Pregunta por el lugar donde está la persona ahora"
+          },
+          "wrong": {
+            "en": "The current place is asked with wo. woher always asks about an origin.",
+            "es": "El lugar actual se pregunta con wo. woher siempre pregunta por un origen."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "hin-her-richtung-w04",
+      "kind": "why",
+      "es": "Er ist kurz hinausgegangen.",
+      "target": "hinausgegangen",
+      "tr": {
+        "en": "He has stepped out for a moment.",
+        "es": "Salió un momento."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The verb is inseparable, so it has no ge at all",
+            "es": "El verbo es inseparable, así que no lleva ge"
+          },
+          "wrong": {
+            "en": "You can see the ge in the middle of the word. hinausgehen is separable.",
+            "es": "Puedes ver la ge en medio de la palabra. hinausgehen es separable."
+          }
+        },
+        {
+          "text": {
+            "en": "ge in the middle shows a passive form",
+            "es": "la ge en medio indica una forma pasiva"
+          },
+          "wrong": {
+            "en": "This is the perfect tense with ist, not a passive. ge belongs to the participle.",
+            "es": "Esto es el perfecto con ist, no una pasiva. La ge es parte del participio."
+          }
+        },
+        {
+          "text": {
+            "en": "The verb is separable, so ge goes in the middle",
+            "es": "El verbo es separable, así que ge va en medio"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

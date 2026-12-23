@@ -1,0 +1,1069 @@
+{
+  "schema": 2,
+  "topic": "doppelter-infinitiv",
+  "level": "B2",
+  "title": {
+    "en": "Two infinitives: hat gehen müssen, hat reparieren lassen",
+    "es": "Dos infinitivos: hat gehen müssen, hat reparieren lassen"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "In the Perfekt, a modal verb that goes with another verb does not form a participle. It stays in the infinitive, so two infinitives stand at the end: Ich habe arbeiten müssen. The same happens with lassen, sehen and hören. The auxiliary is always haben, even if the main verb would take sein: Ich habe gehen müssen.",
+        "es": "En el Perfekt, un verbo modal que acompaña a otro verbo no forma participio. Se queda en infinitivo, así que al final quedan dos infinitivos: Ich habe arbeiten müssen. Lo mismo pasa con lassen, sehen y hören. El auxiliar siempre es haben, aunque el verbo principal pida sein: Ich habe gehen müssen."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "doppelter-infinitiv-allein",
+      "title": {
+        "en": "Without a second verb: a normal participle",
+        "es": "Sin segundo verbo: un participio normal"
+      },
+      "header": [
+        {
+          "en": "Infinitive",
+          "es": "Infinitivo"
+        },
+        {
+          "en": "Partizip II",
+          "es": "Partizip II"
+        }
+      ],
+      "rows": [
+        [
+          "müssen",
+          "gemusst"
+        ],
+        [
+          "können",
+          "gekonnt"
+        ],
+        [
+          "dürfen",
+          "gedurft"
+        ],
+        [
+          "wollen",
+          "gewollt"
+        ],
+        [
+          "mögen",
+          "gemocht"
+        ],
+        [
+          "lassen",
+          "gelassen"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Alone: meaning and example",
+        "es": "Solos: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Obligation and ability: müssen (must), können (can).",
+            "es": "Obligación y capacidad: müssen (tener que), können (poder)."
+          },
+          "examples": [
+            {
+              "es": "Das habe ich nicht gemusst.",
+              "tr": {
+                "en": "I did not have to do that.",
+                "es": "No tuve que hacerlo."
+              }
+            },
+            {
+              "es": "Er hat das früher gut gekonnt.",
+              "tr": {
+                "en": "He used to be good at that.",
+                "es": "Antes eso se le daba bien."
+              }
+            },
+            {
+              "es": "Als Kind habe ich das noch nicht gekonnt.",
+              "tr": {
+                "en": "As a child I could not do that yet.",
+                "es": "De niño todavía no sabía hacer eso."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Wish, liking and permission: wollen (want), mögen (like), dürfen (be allowed), lassen (leave).",
+            "es": "Deseo, gusto y permiso: wollen (querer), mögen (caer bien, gustar), dürfen (tener permiso), lassen (dejar)."
+          },
+          "examples": [
+            {
+              "es": "Das habe ich nicht gewollt.",
+              "tr": {
+                "en": "I did not mean for that to happen.",
+                "es": "Yo no quería eso."
+              }
+            },
+            {
+              "es": "Als Kind habe ich das nicht gedurft.",
+              "tr": {
+                "en": "As a child I was not allowed to do that.",
+                "es": "De niño no me dejaban hacer eso."
+              }
+            },
+            {
+              "es": "Ich habe den Schlüssel im Büro gelassen.",
+              "tr": {
+                "en": "I left the key at the office.",
+                "es": "Dejé la llave en la oficina."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "doppelter-infinitiv-perfekt",
+      "title": {
+        "en": "With a second verb: two infinitives",
+        "es": "Con un segundo verbo: dos infinitivos"
+      },
+      "header": [
+        {
+          "en": "Present",
+          "es": "Presente"
+        },
+        {
+          "en": "Perfekt",
+          "es": "Perfekt"
+        }
+      ],
+      "rows": [
+        [
+          "er muss warten",
+          "er hat warten müssen"
+        ],
+        [
+          "wir können kommen",
+          "wir haben kommen können"
+        ],
+        [
+          "du darfst bleiben",
+          "du hast bleiben dürfen"
+        ],
+        [
+          "sie will helfen",
+          "sie hat helfen wollen"
+        ],
+        [
+          "ich lasse es prüfen",
+          "ich habe es prüfen lassen"
+        ],
+        [
+          "sie sieht ihn gehen",
+          "sie hat ihn gehen sehen"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Two infinitives: meaning and example",
+        "es": "Dos infinitivos: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Modals: warten (wait) müssen, kommen (come) können, bleiben (stay) dürfen, helfen (help) wollen.",
+            "es": "Modales: warten (esperar) müssen, kommen (venir) können, bleiben (quedarse) dürfen, helfen (ayudar) wollen."
+          },
+          "examples": [
+            {
+              "es": "Wir haben eine Stunde warten müssen.",
+              "tr": {
+                "en": "We had to wait for an hour.",
+                "es": "Tuvimos que esperar una hora."
+              }
+            },
+            {
+              "es": "Er hat leider nicht kommen können.",
+              "tr": {
+                "en": "Unfortunately he could not come.",
+                "es": "Por desgracia no pudo venir."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "lassen (have something done), sehen (see), hören (hear): es prüfen lassen (have it checked), ihn gehen sehen (see him leave).",
+            "es": "lassen (mandar hacer algo), sehen (ver), hören (oír): es prüfen lassen (mandarlo revisar), ihn gehen sehen (verlo irse)."
+          },
+          "examples": [
+            {
+              "es": "Ich habe mein Auto reparieren lassen.",
+              "tr": {
+                "en": "I had my car repaired.",
+                "es": "Mandé reparar mi coche."
+              }
+            },
+            {
+              "es": "Ich habe ihn kommen hören.",
+              "tr": {
+                "en": "I heard him come.",
+                "es": "Lo oí llegar."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Everyday speech, subordinate clauses and more",
+        "es": "Habla cotidiana, subordinadas y más"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "With modals, Germans usually use the Präteritum instead: Ich musste arbeiten. It is shorter and sounds natural in speech and writing. The two-infinitive Perfekt is correct but less frequent.",
+            "es": "Con los modales, los alemanes suelen usar el Präteritum: Ich musste arbeiten. Es más corto y suena natural al hablar y al escribir. El Perfekt con dos infinitivos es correcto pero menos frecuente."
+          },
+          "examples": [
+            {
+              "es": "Gestern musste ich länger arbeiten.",
+              "tr": {
+                "en": "Yesterday I had to work late.",
+                "es": "Ayer tuve que trabajar hasta más tarde."
+              }
+            },
+            {
+              "es": "Wir konnten nicht früher kommen.",
+              "tr": {
+                "en": "We could not come earlier.",
+                "es": "No pudimos llegar antes."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In a subordinate clause, haben does not go to the very end. It stands before the two infinitives: weil ich habe arbeiten müssen.",
+            "es": "En una subordinada, haben no va al final. Se coloca antes de los dos infinitivos: weil ich habe arbeiten müssen."
+          },
+          "examples": [
+            {
+              "es": "Er ist müde, weil er hat arbeiten müssen.",
+              "tr": {
+                "en": "He is tired because he had to work.",
+                "es": "Está cansado porque tuvo que trabajar."
+              }
+            },
+            {
+              "es": "Ich weiß, dass sie das Auto hat reparieren lassen.",
+              "tr": {
+                "en": "I know that she had the car repaired.",
+                "es": "Sé que mandó reparar el coche."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "For regret and criticism about the past, use hätte with two infinitives: Das hättest du sagen sollen.",
+            "es": "Para lamentos y reproches sobre el pasado usa hätte con dos infinitivos: Das hättest du sagen sollen."
+          },
+          "examples": [
+            {
+              "es": "Das hättest du mir sagen sollen.",
+              "tr": {
+                "en": "You should have told me that.",
+                "es": "Me lo hubieras dicho."
+              }
+            },
+            {
+              "es": "Ich hätte früher gehen können.",
+              "tr": {
+                "en": "I could have left earlier.",
+                "es": "Podría haberme ido antes."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "helfen allows both forms: tragen helfen or tragen geholfen. brauchen with a negation works like a modal: nicht zu kommen brauchen.",
+            "es": "helfen admite las dos formas: tragen helfen o tragen geholfen. brauchen con negación funciona como un modal: nicht zu kommen brauchen."
+          },
+          "examples": [
+            {
+              "es": "Sie hat mir die Koffer tragen helfen.",
+              "tr": {
+                "en": "She helped me carry the suitcases.",
+                "es": "Me ayudó a cargar las maletas."
+              }
+            },
+            {
+              "es": "Du hättest nicht zu kommen brauchen.",
+              "tr": {
+                "en": "You need not have come.",
+                "es": "No hacía falta que vinieras."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "gewollt or wollen?",
+        "es": "¿gewollt o wollen?"
+      },
+      "pairs": [
+        {
+          "a": "Ich habe das nicht gewollt.",
+          "b": "Ich habe das nicht machen wollen.",
+          "note": {
+            "en": "Without a second verb the modal takes a participle. As soon as an infinitive joins it, the modal stays an infinitive too.",
+            "es": "Sin un segundo verbo, el modal lleva participio. En cuanto aparece un infinitivo, el modal también se queda en infinitivo."
+          },
+          "examples": [
+            {
+              "es": "Er hat nicht gekonnt.",
+              "tr": {
+                "en": "He was not able to.",
+                "es": "No pudo."
+              }
+            },
+            {
+              "es": "Er hat nicht schlafen können.",
+              "tr": {
+                "en": "He could not sleep.",
+                "es": "No pudo dormir."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Find the second verb first. If there is an infinitive next to the modal, do not add ge- to the modal. In a subordinate clause, put haben or hätte just before the pair.",
+        "es": "Busca primero el segundo verbo. Si hay un infinitivo junto al modal, no le pongas ge- al modal. En una subordinada, coloca haben o hätte justo antes de la pareja."
+      }
+    }
+  ],
+  "speak": {
+    "en": "In the Perfekt, a modal verb next to another verb stays in the infinitive. You say «Ich habe arbeiten müssen», not with a participle. Alone, the modal does take one, as in «Das habe ich nicht gewollt». The verb lassen works the same way: «Ich habe mein Auto reparieren lassen». In a subordinate clause, haben comes first: «weil ich habe warten müssen». In everyday speech you will often hear the simpler «Ich musste arbeiten».",
+    "es": "En el Perfekt, un verbo modal junto a otro verbo se queda en infinitivo. Se dice «Ich habe arbeiten müssen», sin participio. Solo, el modal sí lo lleva, como en «Das habe ich nicht gewollt». El verbo lassen funciona igual: «Ich habe mein Auto reparieren lassen». En una subordinada, haben va primero: «weil ich habe warten müssen». En el habla diaria vas a oír a menudo la forma más sencilla «Ich musste arbeiten»."
+  },
+  "items": [
+    {
+      "id": "doppelter-infinitiv-c01",
+      "sentence": "Ich habe gestern bis acht arbeiten ___.",
+      "options": [
+        "müssen",
+        "gemusst",
+        "musste"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Next to another verb, the Perfekt of müssen is the infinitive: arbeiten müssen.",
+        "es": "Junto a otro verbo, el Perfekt de müssen es el infinitivo: arbeiten müssen."
+      },
+      "wrong": {
+        "gemusst": {
+          "en": "gemusst is only used without a second verb. Next to arbeiten the modal stays an infinitive.",
+          "es": "gemusst solo se usa sin un segundo verbo. Junto a arbeiten, el modal se queda en infinitivo."
+        },
+        "musste": {
+          "en": "musste is a finite Präteritum form. The clause already has its finite verb, habe.",
+          "es": "musste es una forma conjugada del Präteritum. La oración ya tiene su verbo conjugado, habe."
+        }
+      },
+      "examples": [
+        "Wir haben lange warten müssen.",
+        "Er hat früh aufstehen müssen."
+      ],
+      "tr": {
+        "en": "Yesterday I had to work until eight.",
+        "es": "Ayer tuve que trabajar hasta las ocho."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c02",
+      "sentence": "Das habe ich wirklich nicht ___.",
+      "options": [
+        "wollen",
+        "gewollt",
+        "wollte"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "There is no second verb, so wollen forms the normal participle gewollt.",
+        "es": "No hay un segundo verbo, así que wollen forma el participio normal gewollt."
+      },
+      "wrong": {
+        "wollen": {
+          "en": "wollen would need a second verb in the sentence. Without one, the modal takes its participle.",
+          "es": "wollen necesitaría un segundo verbo en la oración. Sin él, el modal lleva participio."
+        },
+        "wollte": {
+          "en": "wollte is a finite past form and cannot stand at the end after habe.",
+          "es": "wollte es una forma conjugada del pasado y no puede ir al final después de habe."
+        }
+      },
+      "examples": [
+        "Er hat das so gewollt.",
+        "Das haben wir nie gewollt."
+      ],
+      "tr": {
+        "en": "I really did not want that.",
+        "es": "De verdad no quería eso."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c03",
+      "sentence": "Wir haben letzte Woche unsere Heizung reparieren ___.",
+      "options": [
+        "gelassen",
+        "ließen",
+        "lassen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "lassen with another verb forms the Perfekt with two infinitives: reparieren lassen.",
+        "es": "lassen con otro verbo forma el Perfekt con dos infinitivos: reparieren lassen."
+      },
+      "wrong": {
+        "gelassen": {
+          "en": "gelassen is the participle of lassen alone. After the infinitive reparieren it stays lassen.",
+          "es": "gelassen es el participio de lassen solo. Después del infinitivo reparieren se queda lassen."
+        },
+        "ließen": {
+          "en": "ließen is a finite Präteritum form, but haben is already the finite verb.",
+          "es": "ließen es una forma conjugada del Präteritum, pero haben ya es el verbo conjugado."
+        }
+      },
+      "examples": [
+        "Sie hat den Drucker prüfen lassen.",
+        "Ich habe mein Handy reparieren lassen."
+      ],
+      "tr": {
+        "en": "Last week we had our heating repaired.",
+        "es": "La semana pasada mandamos reparar la calefacción."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c04",
+      "sentence": "___ du gestern wegen des Streiks zu Hause bleiben müssen?",
+      "options": [
+        "Hast",
+        "Bist",
+        "Wurdest"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The Perfekt with two infinitives always takes haben, even if the main verb would take sein.",
+        "es": "El Perfekt con dos infinitivos siempre lleva haben, aunque el verbo principal pida sein."
+      },
+      "wrong": {
+        "Bist": {
+          "en": "bleiben alone takes sein, but with a modal the auxiliary is always haben.",
+          "es": "bleiben solo lleva sein, pero con un modal el auxiliar siempre es haben."
+        },
+        "Wurdest": {
+          "en": "Wurdest builds the passive or means became. Neither can take bleiben müssen here.",
+          "es": "Wurdest forma la pasiva o significa te volviste. Ninguno de los dos usos admite aquí bleiben müssen."
+        }
+      },
+      "examples": [
+        "Ich habe zu Fuß gehen müssen.",
+        "Hast du lange bleiben können?"
+      ],
+      "tr": {
+        "en": "Did you have to stay at home yesterday because of the strike?",
+        "es": "¿Tuviste que quedarte en casa ayer por la huelga?"
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c05",
+      "sentence": "Gestern habe ich meinen Chef laut lachen ___.",
+      "options": [
+        "hörte",
+        "hören",
+        "zu hören"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "hören with another verb keeps the infinitive in the Perfekt: lachen hören.",
+        "es": "hören con otro verbo se queda en infinitivo en el Perfekt: lachen hören."
+      },
+      "wrong": {
+        "hörte": {
+          "en": "hörte is a finite past form. The sentence already has habe as its finite verb.",
+          "es": "hörte es una forma conjugada del pasado. La oración ya tiene habe como verbo conjugado."
+        },
+        "zu hören": {
+          "en": "After hören there is no zu: the two infinitives stand side by side.",
+          "es": "Con hören no hay zu: los dos infinitivos van uno junto al otro."
+        }
+      },
+      "examples": [
+        "Ich habe das Baby weinen hören.",
+        "Wir haben die Nachbarn streiten hören."
+      ],
+      "tr": {
+        "en": "Yesterday I heard my boss laugh loudly.",
+        "es": "Ayer oí a mi jefe reírse a carcajadas."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c06",
+      "sentence": "Er hat leider nicht früher kommen ___.",
+      "options": [
+        "gekonnt",
+        "konnte",
+        "können"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "kommen is a second verb, so können stays in the infinitive.",
+        "es": "kommen es un segundo verbo, así que können se queda en infinitivo."
+      },
+      "wrong": {
+        "gekonnt": {
+          "en": "gekonnt would only stand without kommen. With kommen you need the infinitive.",
+          "es": "gekonnt solo iría sin kommen. Con kommen necesitas el infinitivo."
+        },
+        "konnte": {
+          "en": "konnte is the Präteritum. You could say Er konnte nicht kommen, but without hat.",
+          "es": "konnte es el Präteritum. Se puede decir Er konnte nicht kommen, pero sin hat."
+        }
+      },
+      "examples": [
+        "Ich habe nicht schlafen können.",
+        "Sie hat alles erklären können."
+      ],
+      "tr": {
+        "en": "Unfortunately he could not come earlier.",
+        "es": "Por desgracia no pudo venir antes."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c07",
+      "sentence": "Sie sagt, dass sie gestern lange ___ warten müssen.",
+      "options": [
+        "hat",
+        "ist",
+        "wurde"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "In a subordinate clause, hat stands before the two infinitives.",
+        "es": "En la subordinada, hat va antes de los dos infinitivos."
+      },
+      "wrong": {
+        "ist": {
+          "en": "warten and müssen do not take sein. The auxiliary of this construction is haben.",
+          "es": "warten y müssen no llevan sein. El auxiliar de esta construcción es haben."
+        },
+        "wurde": {
+          "en": "wurde would build a passive, which needs a participle and not two infinitives.",
+          "es": "wurde formaría una pasiva, que necesita participio y no dos infinitivos."
+        }
+      },
+      "examples": [
+        "Ich weiß, dass er hat gehen müssen.",
+        "Er sagt, dass er nicht hat kommen können."
+      ],
+      "tr": {
+        "en": "She says that she had to wait a long time yesterday.",
+        "es": "Dice que ayer tuvo que esperar mucho."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c08",
+      "sentence": "Ich bin sauer, weil ich am Sonntag ___.",
+      "options": [
+        "arbeiten müssen habe",
+        "habe arbeiten müssen",
+        "habe arbeiten gemusst"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "In a subordinate clause the order is haben, main verb, modal.",
+        "es": "En la subordinada el orden es haben, verbo principal, modal."
+      },
+      "wrong": {
+        "arbeiten müssen habe": {
+          "en": "With two infinitives, haben does not go to the end. It moves in front of them.",
+          "es": "Con dos infinitivos, haben no va al final. Pasa delante de ellos."
+        },
+        "habe arbeiten gemusst": {
+          "en": "gemusst cannot follow an infinitive. Next to arbeiten the modal is müssen.",
+          "es": "gemusst no puede ir tras un infinitivo. Junto a arbeiten, el modal es müssen."
+        }
+      },
+      "examples": [
+        "Er kam spät, weil er hat warten müssen.",
+        "Ich weiß, dass du hast lernen müssen."
+      ],
+      "tr": {
+        "en": "I am annoyed because I had to work on Sunday.",
+        "es": "Estoy molesto porque el domingo tuve que trabajar."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c09",
+      "sentence": "Das ___ du mir wirklich früher sagen sollen!",
+      "options": [
+        "würdest",
+        "wärst",
+        "hättest"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "hätte with two infinitives expresses what should have happened.",
+        "es": "hätte con dos infinitivos expresa lo que debió haber pasado."
+      },
+      "wrong": {
+        "würdest": {
+          "en": "würdest goes with one infinitive about now or later. It cannot carry sagen sollen for the past.",
+          "es": "würdest va con un infinitivo sobre ahora o después. No puede llevar sagen sollen para el pasado."
+        },
+        "wärst": {
+          "en": "wärst is from sein, but the construction with two infinitives takes haben.",
+          "es": "wärst es de sein, pero la construcción con dos infinitivos lleva haben."
+        }
+      },
+      "examples": [
+        "Du hättest mich anrufen sollen.",
+        "Wir hätten früher losfahren müssen."
+      ],
+      "tr": {
+        "en": "You really should have told me that earlier!",
+        "es": "¡De verdad me lo hubieras dicho antes!"
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c10",
+      "sentence": "Ich habe mir vor dem Urlaub die Haare ___.",
+      "options": [
+        "schneiden lassen",
+        "geschnitten lassen",
+        "schneiden gelassen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "To have something done is infinitive + lassen, also in the Perfekt.",
+        "es": "Mandar hacer algo es infinitivo + lassen, también en el Perfekt."
+      },
+      "wrong": {
+        "geschnitten lassen": {
+          "en": "The verb before lassen must be an infinitive, not the participle geschnitten.",
+          "es": "El verbo antes de lassen debe ir en infinitivo, no el participio geschnitten."
+        },
+        "schneiden gelassen": {
+          "en": "Next to schneiden, lassen does not become gelassen in this meaning.",
+          "es": "Junto a schneiden, lassen no se convierte en gelassen con este sentido."
+        }
+      },
+      "examples": [
+        "Er hat sein Fahrrad prüfen lassen.",
+        "Sie hat die Wohnung streichen lassen."
+      ],
+      "tr": {
+        "en": "I had my hair cut before the vacation.",
+        "es": "Me corté el pelo antes de las vacaciones."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c11",
+      "sentence": "Er hat mir beim Umzug die Kartons tragen ___.",
+      "options": [
+        "half",
+        "helfen",
+        "zu helfen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "helfen after an infinitive may stay an infinitive: tragen helfen.",
+        "es": "helfen después de un infinitivo puede quedarse en infinitivo: tragen helfen."
+      },
+      "wrong": {
+        "half": {
+          "en": "half is a finite past form, and hat is already the finite verb.",
+          "es": "half es una forma conjugada del pasado, y hat ya es el verbo conjugado."
+        },
+        "zu helfen": {
+          "en": "No zu stands in front of helfen in this Perfekt.",
+          "es": "En este Perfekt no va zu delante de helfen."
+        }
+      },
+      "examples": [
+        "Sie hat mir kochen helfen.",
+        "Wir haben ihm packen helfen."
+      ],
+      "tr": {
+        "en": "He helped me carry the boxes when I moved.",
+        "es": "En la mudanza me ayudó a cargar las cajas."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c12",
+      "sentence": "Du hättest gestern wirklich nicht zu kommen ___.",
+      "options": [
+        "brauchst",
+        "zu brauchen",
+        "brauchen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "brauchen with nicht and zu behaves like a modal: zu kommen brauchen.",
+        "es": "brauchen con nicht y zu funciona como un modal: zu kommen brauchen."
+      },
+      "wrong": {
+        "brauchst": {
+          "en": "brauchst is a present form for du. The finite verb here is already hättest.",
+          "es": "brauchst es un presente para du. El verbo conjugado aquí ya es hättest."
+        },
+        "zu brauchen": {
+          "en": "zu already stands before kommen and is not repeated before brauchen.",
+          "es": "zu ya está antes de kommen y no se repite antes de brauchen."
+        }
+      },
+      "examples": [
+        "Du hättest nicht zu warten brauchen.",
+        "Er hätte nichts zu bezahlen brauchen."
+      ],
+      "tr": {
+        "en": "You really did not need to come yesterday.",
+        "es": "De verdad no hacía falta que vinieras ayer."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c13",
+      "sentence": "Ich wollte mitfahren, aber ich habe nicht ___.",
+      "options": [
+        "gedurft",
+        "durfte",
+        "gedürft"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "No second verb follows, so dürfen takes the participle gedurft.",
+        "es": "No hay un segundo verbo, así que dürfen lleva el participio gedurft."
+      },
+      "wrong": {
+        "durfte": {
+          "en": "durfte is a finite past form and cannot follow habe.",
+          "es": "durfte es una forma conjugada del pasado y no puede ir con habe."
+        },
+        "gedürft": {
+          "en": "There is no form gedürft: the participle loses the umlaut.",
+          "es": "La forma gedürft no existe: el participio pierde la diéresis."
+        }
+      },
+      "examples": [
+        "Als Kind hat er das nicht gedurft.",
+        "Ich habe nicht gekonnt."
+      ],
+      "tr": {
+        "en": "I wanted to come along, but I was not allowed to.",
+        "es": "Quería ir con ellos, pero no me dejaron."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-c14",
+      "sentence": "Früher ___ ich auch jeden Samstag arbeiten.",
+      "options": [
+        "gemusst",
+        "musste",
+        "müssen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "For the past of a modal, everyday German usually takes the Präteritum: ich musste.",
+        "es": "Para el pasado de un modal, el alemán cotidiano suele usar el Präteritum: ich musste."
+      },
+      "wrong": {
+        "gemusst": {
+          "en": "gemusst is a participle and cannot be the finite verb in second position.",
+          "es": "gemusst es un participio y no puede ser el verbo conjugado en segunda posición."
+        },
+        "müssen": {
+          "en": "müssen does not agree with ich; the second position needs a finite form.",
+          "es": "müssen no concuerda con ich; la segunda posición pide una forma conjugada."
+        }
+      },
+      "examples": [
+        "Wir konnten leider nicht bleiben.",
+        "Er wollte nach Hause gehen."
+      ],
+      "tr": {
+        "en": "I used to have to work every Saturday too.",
+        "es": "Antes yo también tenía que trabajar todos los sábados."
+      }
+    },
+    {
+      "id": "doppelter-infinitiv-f01",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "müssen",
+      "answer": "gemusst",
+      "table": "doppelter-infinitiv-allein"
+    },
+    {
+      "id": "doppelter-infinitiv-f02",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "können",
+      "answer": "gekonnt",
+      "table": "doppelter-infinitiv-allein"
+    },
+    {
+      "id": "doppelter-infinitiv-f03",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "dürfen",
+      "answer": "gedurft",
+      "table": "doppelter-infinitiv-allein"
+    },
+    {
+      "id": "doppelter-infinitiv-f04",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "wollen",
+      "answer": "gewollt",
+      "table": "doppelter-infinitiv-allein"
+    },
+    {
+      "id": "doppelter-infinitiv-f05",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "mögen",
+      "answer": "gemocht",
+      "table": "doppelter-infinitiv-allein"
+    },
+    {
+      "id": "doppelter-infinitiv-f06",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "lassen",
+      "answer": "gelassen",
+      "table": "doppelter-infinitiv-allein"
+    },
+    {
+      "id": "doppelter-infinitiv-f07",
+      "kind": "form",
+      "verb": "Perfekt",
+      "person": "er muss warten",
+      "answer": "er hat warten müssen",
+      "table": "doppelter-infinitiv-perfekt"
+    },
+    {
+      "id": "doppelter-infinitiv-f08",
+      "kind": "form",
+      "verb": "Perfekt",
+      "person": "wir können kommen",
+      "answer": "wir haben kommen können",
+      "table": "doppelter-infinitiv-perfekt"
+    },
+    {
+      "id": "doppelter-infinitiv-f09",
+      "kind": "form",
+      "verb": "Perfekt",
+      "person": "du darfst bleiben",
+      "answer": "du hast bleiben dürfen",
+      "table": "doppelter-infinitiv-perfekt"
+    },
+    {
+      "id": "doppelter-infinitiv-f10",
+      "kind": "form",
+      "verb": "Perfekt",
+      "person": "sie will helfen",
+      "answer": "sie hat helfen wollen",
+      "table": "doppelter-infinitiv-perfekt"
+    },
+    {
+      "id": "doppelter-infinitiv-f11",
+      "kind": "form",
+      "verb": "Perfekt",
+      "person": "ich lasse es prüfen",
+      "answer": "ich habe es prüfen lassen",
+      "table": "doppelter-infinitiv-perfekt"
+    },
+    {
+      "id": "doppelter-infinitiv-f12",
+      "kind": "form",
+      "verb": "Perfekt",
+      "person": "sie sieht ihn gehen",
+      "answer": "sie hat ihn gehen sehen",
+      "table": "doppelter-infinitiv-perfekt"
+    },
+    {
+      "id": "doppelter-infinitiv-w01",
+      "kind": "why",
+      "es": "Ich habe heute länger bleiben müssen.",
+      "target": "müssen",
+      "tr": {
+        "en": "I had to stay longer today.",
+        "es": "Hoy tuve que quedarme más tiempo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "another verb goes with it, so it stays infinitive",
+            "es": "lo acompaña otro verbo, así que queda en infinitivo"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a present tense plural form in this sentence",
+            "es": "en esta oración es un presente en plural"
+          },
+          "wrong": {
+            "en": "The finite verb is habe; müssen at the end is not conjugated.",
+            "es": "El verbo conjugado es habe; müssen al final no está conjugado."
+          }
+        },
+        {
+          "text": {
+            "en": "the sentence speaks about the future",
+            "es": "la oración habla del futuro"
+          },
+          "wrong": {
+            "en": "habe with two infinitives is Perfekt, so it is about the past. The future would need werde.",
+            "es": "habe con dos infinitivos es Perfekt, o sea pasado. El futuro pediría werde."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "doppelter-infinitiv-w02",
+      "kind": "why",
+      "es": "Sie hat ihr Fahrrad reparieren lassen.",
+      "target": "lassen",
+      "tr": {
+        "en": "She had her bike repaired.",
+        "es": "Mandó reparar su bicicleta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "she has now stopped repairing the bike",
+            "es": "ella ya dejó de reparar la bicicleta"
+          },
+          "wrong": {
+            "en": "Infinitive + lassen means to have something done or to allow it, not to stop.",
+            "es": "Infinitivo + lassen significa mandar hacer o permitir, no dejar de hacer."
+          }
+        },
+        {
+          "text": {
+            "en": "someone else did the repair for her",
+            "es": "otra persona hizo la reparación por ella"
+          }
+        },
+        {
+          "text": {
+            "en": "she repaired the bike herself and then left it",
+            "es": "ella misma reparó la bicicleta y luego la dejó"
+          },
+          "wrong": {
+            "en": "Then you would say sie hat es repariert, without lassen.",
+            "es": "Entonces se diría sie hat es repariert, sin lassen."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "doppelter-infinitiv-w03",
+      "kind": "why",
+      "es": "Ich komme zu spät, weil ich habe warten müssen.",
+      "target": "habe",
+      "tr": {
+        "en": "I am late because I had to wait.",
+        "es": "Voy tarde porque tuve que esperar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "weil always puts the finite verb right after the subject",
+            "es": "weil siempre pone el verbo conjugado justo después del sujeto"
+          },
+          "wrong": {
+            "en": "weil sends the verb towards the end. haben only moves forward because two infinitives follow: compare weil ich gewartet habe.",
+            "es": "weil manda el verbo hacia el final. haben solo se adelanta porque siguen dos infinitivos: compara weil ich gewartet habe."
+          }
+        },
+        {
+          "text": {
+            "en": "habe belongs to warten as its Partizip II",
+            "es": "habe pertenece a warten como su Partizip II"
+          },
+          "wrong": {
+            "en": "habe is the finite auxiliary, not a participle.",
+            "es": "habe es el auxiliar conjugado, no un participio."
+          }
+        },
+        {
+          "text": {
+            "en": "with two infinitives, haben stands before them, not at the end",
+            "es": "con dos infinitivos, haben va antes de ellos y no al final"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "doppelter-infinitiv-w04",
+      "kind": "why",
+      "es": "Gestern musste ich lange auf den Bus warten.",
+      "target": "musste",
+      "tr": {
+        "en": "Yesterday I had to wait a long time for the bus.",
+        "es": "Ayer tuve que esperar mucho el autobús."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the Präteritum is usual for modal verbs",
+            "es": "el Präteritum es lo habitual en modales"
+          }
+        },
+        {
+          "text": {
+            "en": "the Präteritum is only allowed in books",
+            "es": "el Präteritum solo se permite en libros"
+          },
+          "wrong": {
+            "en": "With modals the Präteritum is normal in speech as well.",
+            "es": "Con los modales el Präteritum es normal también al hablar."
+          }
+        },
+        {
+          "text": {
+            "en": "musste is used because the waiting is still going on",
+            "es": "se usa musste porque la espera todavía continúa"
+          },
+          "wrong": {
+            "en": "gestern and musste place the waiting in the past.",
+            "es": "gestern y musste sitúan la espera en el pasado."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

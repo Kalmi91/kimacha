@@ -1,0 +1,1122 @@
+{
+  "schema": 2,
+  "topic": "adjektivsuffixe",
+  "level": "B2",
+  "title": {
+    "en": "Building adjectives: -bar, -lich, -los, -voll",
+    "es": "Formar adjetivos: -bar, -lich, -los, -voll"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "German builds many adjectives from a noun or a verb with a suffix. Once you know the suffix, you can often guess a new word: -bar says that something can be done, -los that something is missing, -voll and -reich that there is a lot of it. Other suffixes such as -lich, -ig and -isch are more general and simply mean related to or like. The prefix un- turns many of these adjectives into the opposite: unlesbar, unfreundlich.",
+        "es": "El alemán forma muchos adjetivos a partir de un sustantivo o un verbo con un sufijo. Si conoces el sufijo, a menudo puedes adivinar una palabra nueva: -bar indica que algo se puede hacer, -los que algo falta, -voll y -reich que hay mucho. Otros sufijos como -lich, -ig e -isch son más generales y simplemente significan relacionado con o parecido a. El prefijo un- convierte muchos de estos adjetivos en lo contrario: unlesbar, unfreundlich."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "adjektivsuffixe-bedeutung",
+      "title": {
+        "en": "Suffixes with a clear meaning",
+        "es": "Sufijos con significado claro"
+      },
+      "header": [
+        {
+          "en": "Meaning",
+          "es": "Significado"
+        },
+        {
+          "en": "Adjective",
+          "es": "Adjektiv"
+        }
+      ],
+      "rows": [
+        [
+          "man kann es essen",
+          "essbar"
+        ],
+        [
+          "man kann es bezahlen",
+          "bezahlbar"
+        ],
+        [
+          "man kann es machen",
+          "machbar"
+        ],
+        [
+          "ohne Arbeit",
+          "arbeitslos"
+        ],
+        [
+          "ohne Kosten",
+          "kostenlos"
+        ],
+        [
+          "mit Sinn",
+          "sinnvoll"
+        ],
+        [
+          "mit viel Erfolg",
+          "erfolgreich"
+        ],
+        [
+          "mit wenig Fett",
+          "fettarm"
+        ],
+        [
+          "ohne Alkohol",
+          "alkoholfrei"
+        ],
+        [
+          "mit Fehlern",
+          "fehlerhaft"
+        ],
+        [
+          "man sollte es sehen",
+          "sehenswert"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Meaning and example",
+        "es": "Significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "-bar, can be done: essbar (edible), bezahlbar (affordable), machbar (feasible), lesbar (readable).",
+            "es": "-bar, se puede hacer: essbar (comestible), bezahlbar (accesible), machbar (factible), lesbar (legible)."
+          },
+          "examples": [
+            {
+              "es": "Diese Blüten sind essbar.",
+              "tr": {
+                "en": "These blossoms are edible.",
+                "es": "Estas flores son comestibles."
+              }
+            },
+            {
+              "es": "Die Aufgabe ist für uns machbar.",
+              "tr": {
+                "en": "The task is doable for us.",
+                "es": "La tarea es factible para nosotros."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-los, without: arbeitslos (unemployed), kostenlos (free of charge).",
+            "es": "-los, sin: arbeitslos (desempleado), kostenlos (gratuito)."
+          },
+          "examples": [
+            {
+              "es": "Mein Nachbar ist seit Mai arbeitslos.",
+              "tr": {
+                "en": "My neighbour has been unemployed since May.",
+                "es": "Mi vecino está desempleado desde mayo."
+              }
+            },
+            {
+              "es": "Das WLAN im Hotel ist kostenlos.",
+              "tr": {
+                "en": "The Wi-Fi in the hotel is free.",
+                "es": "El wifi del hotel es gratis."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-voll and -reich, full of or with a lot of: sinnvoll (sensible), erfolgreich (successful).",
+            "es": "-voll y -reich, lleno de o con mucho: sinnvoll (con sentido), erfolgreich (exitoso)."
+          },
+          "examples": [
+            {
+              "es": "Der Vorschlag ist wirklich sinnvoll.",
+              "tr": {
+                "en": "The suggestion really makes sense.",
+                "es": "La propuesta tiene mucho sentido."
+              }
+            },
+            {
+              "es": "Sie hat eine erfolgreiche Firma.",
+              "tr": {
+                "en": "She has a successful company.",
+                "es": "Ella tiene una empresa exitosa."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-arm and -frei, little of or none of: fettarm (low in fat), alkoholfrei (alcohol-free).",
+            "es": "-arm y -frei, con poco o sin: fettarm (bajo en grasa), alkoholfrei (sin alcohol)."
+          },
+          "examples": [
+            {
+              "es": "Ich trinke heute alkoholfreies Bier.",
+              "tr": {
+                "en": "I am drinking alcohol-free beer today.",
+                "es": "Hoy tomo cerveza sin alcohol."
+              }
+            },
+            {
+              "es": "Der Joghurt ist fettarm.",
+              "tr": {
+                "en": "The yoghurt is low in fat.",
+                "es": "El yogur es bajo en grasa."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-haft, having the quality of: fehlerhaft (faulty), and -wert, worth doing: sehenswert (worth seeing).",
+            "es": "-haft, con la cualidad de: fehlerhaft (defectuoso), y -wert, que vale la pena: sehenswert (digno de ver)."
+          },
+          "examples": [
+            {
+              "es": "Die Rechnung war leider fehlerhaft.",
+              "tr": {
+                "en": "The bill was unfortunately faulty.",
+                "es": "Lamentablemente la factura tenía errores."
+              }
+            },
+            {
+              "es": "Das Museum ist sehenswert.",
+              "tr": {
+                "en": "The museum is worth seeing.",
+                "es": "Vale la pena ver el museo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "adjektivsuffixe-art",
+      "title": {
+        "en": "General suffixes: -lich, -ig, -isch",
+        "es": "Sufijos generales: -lich, -ig, -isch"
+      },
+      "header": [
+        {
+          "en": "Meaning",
+          "es": "Significado"
+        },
+        {
+          "en": "Adjective",
+          "es": "Adjektiv"
+        }
+      ],
+      "rows": [
+        [
+          "wie ein Freund",
+          "freundlich"
+        ],
+        [
+          "jeden Tag",
+          "täglich"
+        ],
+        [
+          "voller Gefahr",
+          "gefährlich"
+        ],
+        [
+          "mit viel Sonne",
+          "sonnig"
+        ],
+        [
+          "mit viel Salz",
+          "salzig"
+        ],
+        [
+          "voller Ruhe",
+          "ruhig"
+        ],
+        [
+          "in der Politik",
+          "politisch"
+        ],
+        [
+          "gut für die Praxis",
+          "praktisch"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Meaning and example",
+        "es": "Significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "-lich, related to, like, or how often: freundlich (friendly), täglich (daily), gefährlich (dangerous).",
+            "es": "-lich, relacionado, parecido o con qué frecuencia: freundlich (amable), täglich (diario), gefährlich (peligroso)."
+          },
+          "examples": [
+            {
+              "es": "Die Kellnerin war sehr freundlich.",
+              "tr": {
+                "en": "The waitress was very friendly.",
+                "es": "La mesera fue muy amable."
+              }
+            },
+            {
+              "es": "Die Straße ist nachts gefährlich.",
+              "tr": {
+                "en": "The road is dangerous at night.",
+                "es": "La calle es peligrosa de noche."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-ig, having something or lasting: sonnig (sunny), salzig (salty), ruhig (quiet), vierstündig (lasting four hours).",
+            "es": "-ig, que tiene algo o dura: sonnig (soleado), salzig (salado), ruhig (tranquilo), vierstündig (de cuatro horas)."
+          },
+          "examples": [
+            {
+              "es": "Morgen wird es sonnig.",
+              "tr": {
+                "en": "Tomorrow it will be sunny.",
+                "es": "Mañana estará soleado."
+              }
+            },
+            {
+              "es": "Wir machen eine vierstündige Wanderung.",
+              "tr": {
+                "en": "We are doing a four-hour hike.",
+                "es": "Haremos una caminata de cuatro horas."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-isch, belonging to a field, place or way: politisch (political), praktisch (practical).",
+            "es": "-isch, perteneciente a un campo, lugar o forma: politisch (político), praktisch (práctico)."
+          },
+          "examples": [
+            {
+              "es": "Das ist eine politische Frage.",
+              "tr": {
+                "en": "That is a political question.",
+                "es": "Esa es una cuestión política."
+              }
+            },
+            {
+              "es": "Der kleine Koffer ist sehr praktisch.",
+              "tr": {
+                "en": "The small suitcase is very practical.",
+                "es": "La maleta pequeña es muy práctica."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Look-alike pairs",
+        "es": "Parejas que se confunden"
+      },
+      "pairs": [
+        {
+          "a": "Sie hat ein kindliches Lächeln.",
+          "b": "Sein Verhalten ist kindisch.",
+          "note": {
+            "en": "kindlich describes something childlike, usually in a neutral or nice way. kindisch is childish: a criticism of an adult.",
+            "es": "kindlich describe algo propio de un niño, en sentido neutro o agradable. kindisch es infantil: una crítica a un adulto."
+          },
+          "examples": [
+            {
+              "es": "Er hat eine kindliche Freude an Zügen.",
+              "tr": {
+                "en": "He has a childlike joy in trains.",
+                "es": "Le encantan los trenes como a un niño."
+              }
+            },
+            {
+              "es": "Hör auf, das ist kindisch.",
+              "tr": {
+                "en": "Stop it, that is childish.",
+                "es": "Basta, eso es infantil."
+              }
+            }
+          ]
+        },
+        {
+          "a": "Wir machen eine vierstündige Pause.",
+          "b": "Der Zug fährt vierstündlich.",
+          "note": {
+            "en": "vierstündig says how long something lasts. vierstündlich says how often it happens: every four hours.",
+            "es": "vierstündig dice cuánto dura algo. vierstündlich dice con qué frecuencia ocurre: cada cuatro horas."
+          },
+          "examples": [
+            {
+              "es": "Die Prüfung ist dreistündig.",
+              "tr": {
+                "en": "The exam lasts three hours.",
+                "es": "El examen dura tres horas."
+              }
+            },
+            {
+              "es": "Nehmen Sie die Tropfen dreistündlich.",
+              "tr": {
+                "en": "Take the drops every three hours.",
+                "es": "Tome las gotas cada tres horas."
+              }
+            }
+          ]
+        },
+        {
+          "a": "Die zeitliche Planung ist schwierig.",
+          "b": "Wir sind zeitig losgefahren.",
+          "note": {
+            "en": "zeitlich means concerning time. zeitig means early, in good time.",
+            "es": "zeitlich significa relativo al tiempo. zeitig significa temprano, con tiempo."
+          },
+          "examples": [
+            {
+              "es": "Zeitlich passt mir der Freitag besser.",
+              "tr": {
+                "en": "Time-wise, Friday suits me better.",
+                "es": "En cuanto al horario, me conviene más el viernes."
+              }
+            },
+            {
+              "es": "Komm bitte zeitig zum Termin.",
+              "tr": {
+                "en": "Please come to the appointment early.",
+                "es": "Por favor, llega temprano a la cita."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "When you meet a new adjective, cut off the suffix and look for the noun or verb inside: bezahl-bar, kosten-los, erfolg-reich. Remember that -bar usually comes from a verb, -los often from a noun. Check the meaning before you invent a new word yourself, because not every combination exists.",
+        "es": "Cuando encuentres un adjetivo nuevo, quita el sufijo y busca dentro el sustantivo o el verbo: bezahl-bar, kosten-los, erfolg-reich. Recuerda que -bar suele venir de un verbo y -los a menudo de un sustantivo. Verifica el significado antes de inventar tú mismo una palabra, porque no todas las combinaciones existen."
+      }
+    }
+  ],
+  "speak": {
+    "en": "German adjectives often show their meaning through a suffix. «Essbar» means you can eat it, and «bezahlbar» means you can afford it. «Kostenlos» means without cost, while «erfolgreich» means full of success. A «kindliches» smile is sweet, but «kindisch» behaviour is annoying. With «vierstündig» you say how long, and with «vierstündlich» how often.",
+    "es": "Los adjetivos alemanes a menudo muestran su significado con un sufijo. «Essbar» significa que se puede comer, y «bezahlbar» que se puede pagar. «Kostenlos» significa sin costo, y «erfolgreich» con mucho éxito. Una sonrisa «kindlich» es tierna, pero un comportamiento «kindisch» molesta. Con «vierstündig» dices cuánto dura, y con «vierstündlich» con qué frecuencia."
+  },
+  "items": [
+    {
+      "id": "adjektivsuffixe-c01",
+      "sentence": "Die Pilze sehen schön aus, aber sind sie ___?",
+      "options": [
+        "essbar",
+        "essend",
+        "essig"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The question is whether you can eat them: -bar builds \"can be eaten\": essbar.",
+        "es": "La pregunta es si se pueden comer: -bar forma \"se puede comer\": essbar."
+      },
+      "wrong": {
+        "essend": {
+          "en": "essend is a participle and means eating. Mushrooms do not eat anything themselves.",
+          "es": "essend es un participio y significa que está comiendo. Los hongos no comen nada."
+        },
+        "essig": {
+          "en": "essig is not an adjective from essen; Essig is the noun for vinegar.",
+          "es": "essig no es un adjetivo de essen; Essig es un sustantivo que significa vinagre."
+        }
+      },
+      "examples": [
+        "Nicht jede Pflanze im Wald ist essbar.",
+        "Ist die Schale auch essbar?"
+      ],
+      "tr": {
+        "en": "The mushrooms look nice, but are they edible?",
+        "es": "Los hongos se ven bonitos, pero ¿se pueden comer?"
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c02",
+      "sentence": "In der Innenstadt sind die Mieten kaum noch ___.",
+      "options": [
+        "zahlreich",
+        "bezahlbar",
+        "zahlend"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The point is that hardly anyone can pay the rents: bezahlbar.",
+        "es": "Lo que importa es que casi nadie puede pagar las rentas: bezahlbar."
+      },
+      "wrong": {
+        "zahlreich": {
+          "en": "zahlreich means numerous. The sentence would say that there are hardly many rents, which misses the point.",
+          "es": "La oración diría que ya casi no quedan muchas rentas, y ese no es el punto."
+        },
+        "zahlend": {
+          "en": "zahlend means paying. Rents do not pay anything, the tenants do.",
+          "es": "zahlend significa que paga. Las rentas no pagan nada, pagan los inquilinos."
+        }
+      },
+      "examples": [
+        "Wir suchen eine bezahlbare Wohnung.",
+        "Ist ein Haus hier noch bezahlbar?"
+      ],
+      "tr": {
+        "en": "In the city centre the rents are hardly affordable any more.",
+        "es": "En el centro las rentas ya casi no se pueden pagar."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c03",
+      "sentence": "Der Eintritt ist heute ___, du brauchst kein Geld.",
+      "options": [
+        "kostbar",
+        "köstlich",
+        "kostenlos"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You need no money, so there are no costs: kostenlos.",
+        "es": "No necesitas dinero, así que no hay costos: kostenlos."
+      },
+      "wrong": {
+        "kostbar": {
+          "en": "kostbar means precious and very valuable, almost the opposite of free.",
+          "es": "kostbar significa valioso y muy preciado, casi lo contrario de gratis."
+        },
+        "köstlich": {
+          "en": "köstlich means delicious. An entrance fee cannot taste good.",
+          "es": "köstlich significa delicioso. Una entrada no puede saber bien."
+        }
+      },
+      "examples": [
+        "Die Führung im Museum ist kostenlos.",
+        "Kinder fahren hier kostenlos."
+      ],
+      "tr": {
+        "en": "Entry is free today, you do not need any money.",
+        "es": "Hoy la entrada es gratis, no necesitas dinero."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c04",
+      "sentence": "Seit die Firma geschlossen hat, ist er ___.",
+      "options": [
+        "arbeitsfrei",
+        "arbeitslos",
+        "arbeitsreich"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The company has closed and he has no job: arbeitslos.",
+        "es": "La empresa cerró y él no tiene empleo: arbeitslos."
+      },
+      "wrong": {
+        "arbeitsfrei": {
+          "en": "arbeitsfrei describes a day or time off, such as a holiday, not a person without a job.",
+          "es": "arbeitsfrei describe un día o rato libre, como un feriado, no a una persona sin empleo."
+        },
+        "arbeitsreich": {
+          "en": "arbeitsreich means full of work. After the company closed, he does not have more work.",
+          "es": "arbeitsreich significa lleno de trabajo. Tras el cierre no tiene más trabajo."
+        }
+      },
+      "examples": [
+        "Viele Menschen sind in der Krise arbeitslos.",
+        "Er war nur kurz arbeitslos."
+      ],
+      "tr": {
+        "en": "Since the company closed, he has been unemployed.",
+        "es": "Desde que cerró la empresa, está desempleado."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c05",
+      "sentence": "Das Training lohnt sich, ich finde es sehr ___.",
+      "options": [
+        "sinnvoll",
+        "sinnlich",
+        "sinnlos"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "If it is worth it, it makes sense: sinnvoll.",
+        "es": "Si vale la pena, tiene sentido: sinnvoll."
+      },
+      "wrong": {
+        "sinnlich": {
+          "en": "sinnlich means sensual, related to the senses. It does not describe whether a training is useful.",
+          "es": "sinnlich significa sensual, relacionado con los sentidos. No describe si un curso es útil."
+        },
+        "sinnlos": {
+          "en": "sinnlos means pointless. That contradicts the first part: it is worth it.",
+          "es": "sinnlos significa sin sentido. Contradice la primera parte: vale la pena."
+        }
+      },
+      "examples": [
+        "Eine kurze Pause ist sinnvoll.",
+        "Das Projekt finde ich sehr sinnvoll."
+      ],
+      "tr": {
+        "en": "The training is worth it, I find it very useful.",
+        "es": "El curso vale la pena, me parece muy útil."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c06",
+      "sentence": "Wir haben drei neue Kunden, der Tag war ___.",
+      "options": [
+        "folgend",
+        "erfolglos",
+        "erfolgreich"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Three new customers are a success: erfolgreich.",
+        "es": "Tres clientes nuevos son un éxito: erfolgreich."
+      },
+      "wrong": {
+        "folgend": {
+          "en": "folgend means following or next. It cannot describe how the day went.",
+          "es": "folgend significa siguiente. No puede describir cómo fue el día."
+        },
+        "erfolglos": {
+          "en": "erfolglos means without success, which does not fit three new customers.",
+          "es": "erfolglos significa sin éxito, y eso no cuadra con tres clientes nuevos."
+        }
+      },
+      "examples": [
+        "Unser Projekt war sehr erfolgreich.",
+        "Sie ist eine erfolgreiche Ärztin."
+      ],
+      "tr": {
+        "en": "We have three new customers, the day was successful.",
+        "es": "Tenemos tres clientes nuevos, el día fue exitoso."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c07",
+      "sentence": "Ich muss noch fahren, also ein ___ Bier, bitte.",
+      "options": [
+        "alkoholreiches",
+        "alkoholfreies",
+        "alkoholisches"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "You still have to drive, so the beer must have no alcohol: alkoholfrei.",
+        "es": "Todavía tienes que manejar, así que la cerveza no debe tener alcohol: alkoholfrei."
+      },
+      "wrong": {
+        "alkoholreiches": {
+          "en": "alkoholreich means full of alcohol, the wrong choice when you drive.",
+          "es": "alkoholreich significa con mucho alcohol, mala elección si vas a manejar."
+        },
+        "alkoholisches": {
+          "en": "alkoholisch means containing alcohol. Then you could not drive safely.",
+          "es": "alkoholisch significa que contiene alcohol. Así no podrías manejar con seguridad."
+        }
+      },
+      "examples": [
+        "Haben Sie auch alkoholfreien Wein?",
+        "Er trinkt nur alkoholfreie Getränke."
+      ],
+      "tr": {
+        "en": "I still have to drive, so an alcohol-free beer, please.",
+        "es": "Todavía tengo que manejar, así que una cerveza sin alcohol, por favor."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c08",
+      "sentence": "Der Text ist noch ___, ich korrigiere ihn heute.",
+      "options": [
+        "fehlerhaft",
+        "fehlerfrei",
+        "fehlbar"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It still has to be corrected, so it has mistakes: fehlerhaft.",
+        "es": "Todavía hay que corregirlo, así que tiene errores: fehlerhaft."
+      },
+      "wrong": {
+        "fehlerfrei": {
+          "en": "fehlerfrei means free of mistakes. Then there would be nothing to correct.",
+          "es": "fehlerfrei significa sin errores. Entonces no habría nada que corregir."
+        },
+        "fehlbar": {
+          "en": "fehlbar means able to make mistakes and describes people, not a text.",
+          "es": "fehlbar significa que puede equivocarse y describe a personas, no un texto."
+        }
+      },
+      "examples": [
+        "Die Übersetzung ist leider fehlerhaft.",
+        "Das Gerät war schon beim Kauf fehlerhaft."
+      ],
+      "tr": {
+        "en": "The text still has mistakes, I will correct it today.",
+        "es": "El texto todavía tiene errores, lo corrijo hoy."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c09",
+      "sentence": "Fahr unbedingt hin, die Altstadt ist wirklich ___.",
+      "options": [
+        "sehend",
+        "sichtbar",
+        "sehenswert"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A town that is worth a visit is sehenswert: -wert means worth doing.",
+        "es": "Un centro que vale la visita es sehenswert: -wert significa que vale la pena."
+      },
+      "wrong": {
+        "sehend": {
+          "en": "sehend means seeing. An old town does not look at anything.",
+          "es": "sehend significa que ve. Un centro histórico no mira nada."
+        },
+        "sichtbar": {
+          "en": "sichtbar only means that something can be seen, not that it is worth a visit.",
+          "es": "sichtbar solo significa que algo se puede ver, no que valga la visita."
+        }
+      },
+      "examples": [
+        "Der alte Hafen ist sehenswert.",
+        "In der Stadt gibt es viele sehenswerte Kirchen."
+      ],
+      "tr": {
+        "en": "Do go there, the old town is really worth seeing.",
+        "es": "Ve sin falta, el centro histórico de verdad vale la pena."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c10",
+      "sentence": "Die Zeitung erscheint ___, von Montag bis Sonntag.",
+      "options": [
+        "tagsüber",
+        "täglich",
+        "tagelang"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It appears every day of the week: täglich tells how often.",
+        "es": "Sale todos los días de la semana: täglich indica la frecuencia."
+      },
+      "wrong": {
+        "tagsüber": {
+          "en": "tagsüber means during the day, as opposed to at night. It does not say how often.",
+          "es": "tagsüber significa durante el día, en contraste con la noche. No dice con qué frecuencia."
+        },
+        "tagelang": {
+          "en": "tagelang means for days on end. A newspaper does not appear for days on end.",
+          "es": "tagelang significa durante días seguidos. Un periódico no aparece durante días."
+        }
+      },
+      "examples": [
+        "Er ruft seine Mutter täglich an.",
+        "Die Apotheke ist täglich geöffnet."
+      ],
+      "tr": {
+        "en": "The newspaper appears daily, from Monday to Sunday.",
+        "es": "El periódico sale a diario, de lunes a domingo."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c11",
+      "sentence": "Die Suppe ist viel zu ___, ich brauche Wasser.",
+      "options": [
+        "salzig",
+        "salzlos",
+        "salzarm"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You need water, so there is too much salt: salzig.",
+        "es": "Necesitas agua, así que hay demasiada sal: salzig."
+      },
+      "wrong": {
+        "salzlos": {
+          "en": "salzlos means without salt. Then you would not need water.",
+          "es": "salzlos significa sin sal. Entonces no necesitarías agua."
+        },
+        "salzarm": {
+          "en": "salzarm means low in salt. Too little salt would not make you thirsty.",
+          "es": "salzarm significa con poca sal. Poca sal no te daría sed."
+        }
+      },
+      "examples": [
+        "Der Käse ist mir zu salzig.",
+        "Das Meerwasser schmeckt salzig."
+      ],
+      "tr": {
+        "en": "The soup is far too salty, I need water.",
+        "es": "La sopa está demasiado salada, necesito agua."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c12",
+      "sentence": "Sei nicht so ___, du bist doch dreißig!",
+      "options": [
+        "kindlich",
+        "kinderlos",
+        "kindisch"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "This is a reproach to an adult who behaves like a child: kindisch.",
+        "es": "Es un reproche a un adulto que se porta como niño: kindisch."
+      },
+      "wrong": {
+        "kindlich": {
+          "en": "kindlich means childlike in a neutral or nice sense. You would not scold someone for that.",
+          "es": "kindlich significa propio de un niño, en sentido neutro o tierno. No se regaña a alguien por eso."
+        },
+        "kinderlos": {
+          "en": "kinderlos means without children. It has nothing to do with behaving badly.",
+          "es": "kinderlos significa sin hijos. No tiene nada que ver con portarse mal."
+        }
+      },
+      "examples": [
+        "Der Streit war wirklich kindisch.",
+        "Manchmal ist er richtig kindisch."
+      ],
+      "tr": {
+        "en": "Do not be so childish, you are thirty!",
+        "es": "¡No seas tan infantil, tienes treinta!"
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c13",
+      "sentence": "Der Bus fährt ___, also um acht, neun, zehn Uhr.",
+      "options": [
+        "stundenlang",
+        "stündlich",
+        "stündig"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Eight, nine, ten o'clock shows how often it runs: every hour, stündlich.",
+        "es": "Las ocho, las nueve, las diez muestran la frecuencia: cada hora, stündlich."
+      },
+      "wrong": {
+        "stundenlang": {
+          "en": "stundenlang means for hours without stopping. It does not say at which times the bus leaves.",
+          "es": "stundenlang significa durante horas sin parar. No dice a qué horas sale el autobús."
+        },
+        "stündig": {
+          "en": "stündig exists only as part of a longer word, such as vierstündig or mehrstündig, and says how long something lasts.",
+          "es": "stündig solo existe como parte de una palabra más larga, como vierstündig o mehrstündig, y dice cuánto dura algo."
+        }
+      },
+      "examples": [
+        "Die Fähre fährt stündlich.",
+        "Wir bekommen stündlich neue Nachrichten."
+      ],
+      "tr": {
+        "en": "The bus runs hourly, at eight, nine and ten.",
+        "es": "El autobús pasa cada hora, a las ocho, nueve y diez."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-c14",
+      "sentence": "Die Kinder dürfen da nicht spielen, das ist ___.",
+      "options": [
+        "gefährlich",
+        "gefahrlos",
+        "gefährdet"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A place where children may not play is dangerous: gefährlich.",
+        "es": "Un sitio donde los niños no pueden jugar es peligroso: gefährlich."
+      },
+      "wrong": {
+        "gefahrlos": {
+          "en": "gefahrlos means without danger. Then there would be no reason to forbid it.",
+          "es": "gefahrlos significa sin peligro. Entonces no habría motivo para prohibirlo."
+        },
+        "gefährdet": {
+          "en": "gefährdet means being in danger. It describes who is at risk, not why playing is forbidden.",
+          "es": "gefährdet significa que está en peligro. Describe quién corre riesgo, no por qué se prohíbe jugar."
+        }
+      },
+      "examples": [
+        "Die Kreuzung ist sehr gefährlich.",
+        "Das Messer ist gefährlich scharf."
+      ],
+      "tr": {
+        "en": "The children may not play there, it is dangerous.",
+        "es": "Los niños no pueden jugar ahí, es peligroso."
+      }
+    },
+    {
+      "id": "adjektivsuffixe-f01",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "man kann es essen",
+      "answer": "essbar",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f02",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "man kann es machen",
+      "answer": "machbar",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f03",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "ohne Arbeit",
+      "answer": "arbeitslos",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f04",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "ohne Kosten",
+      "answer": "kostenlos",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f05",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "mit viel Erfolg",
+      "answer": "erfolgreich",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f06",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "mit wenig Fett",
+      "answer": "fettarm",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f07",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "man sollte es sehen",
+      "answer": "sehenswert",
+      "table": "adjektivsuffixe-bedeutung"
+    },
+    {
+      "id": "adjektivsuffixe-f08",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "jeden Tag",
+      "answer": "täglich",
+      "table": "adjektivsuffixe-art"
+    },
+    {
+      "id": "adjektivsuffixe-f09",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "voller Gefahr",
+      "answer": "gefährlich",
+      "table": "adjektivsuffixe-art"
+    },
+    {
+      "id": "adjektivsuffixe-f10",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "mit viel Sonne",
+      "answer": "sonnig",
+      "table": "adjektivsuffixe-art"
+    },
+    {
+      "id": "adjektivsuffixe-f11",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "mit viel Salz",
+      "answer": "salzig",
+      "table": "adjektivsuffixe-art"
+    },
+    {
+      "id": "adjektivsuffixe-f12",
+      "kind": "form",
+      "verb": "Adjektiv",
+      "person": "gut für die Praxis",
+      "answer": "praktisch",
+      "table": "adjektivsuffixe-art"
+    },
+    {
+      "id": "adjektivsuffixe-w01",
+      "kind": "why",
+      "es": "Die Aufgabe ist in zwei Tagen machbar.",
+      "target": "machbar",
+      "tr": {
+        "en": "The task can be done in two days.",
+        "es": "La tarea se puede hacer en dos días."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-bar says that something can be done",
+            "es": "-bar dice que algo se puede hacer"
+          }
+        },
+        {
+          "text": {
+            "en": "-bar says that something has already been done",
+            "es": "-bar dice que algo ya se hizo"
+          },
+          "wrong": {
+            "en": "A finished task would be expressed with a participle like gemacht. -bar is about possibility.",
+            "es": "Una tarea terminada se diría con un participio como gemacht. -bar habla de posibilidad."
+          }
+        },
+        {
+          "text": {
+            "en": "-bar says that something is missing",
+            "es": "-bar dice que algo falta"
+          },
+          "wrong": {
+            "en": "Something missing is expressed with -los, as in arbeitslos, not with -bar.",
+            "es": "Lo que falta se expresa con -los, como en arbeitslos, no con -bar."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "adjektivsuffixe-w02",
+      "kind": "why",
+      "es": "Er ist seit dem Sommer arbeitslos.",
+      "target": "arbeitslos",
+      "tr": {
+        "en": "He has been unemployed since the summer.",
+        "es": "Está desempleado desde el verano."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-los means full of, so he has a lot of work",
+            "es": "-los significa lleno de, así que tiene mucho trabajo"
+          },
+          "wrong": {
+            "en": "That would be -reich or -voll. -los is the opposite: nothing is there.",
+            "es": "Eso sería -reich o -voll. -los es lo contrario: no hay nada."
+          }
+        },
+        {
+          "text": {
+            "en": "-los means without, so he has no job",
+            "es": "-los significa sin, así que no tiene empleo"
+          }
+        },
+        {
+          "text": {
+            "en": "-los means that work can be done",
+            "es": "-los significa que se puede trabajar"
+          },
+          "wrong": {
+            "en": "Possibility is expressed with -bar, as in machbar. -los has another meaning.",
+            "es": "La posibilidad se expresa con -bar, como en machbar. -los significa otra cosa."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "adjektivsuffixe-w03",
+      "kind": "why",
+      "es": "Sie hat ein kindliches Gesicht.",
+      "target": "kindliches",
+      "tr": {
+        "en": "She has a childlike face.",
+        "es": "Ella tiene cara de niña."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A criticism: the face is silly, like a child behaving badly",
+            "es": "Una crítica: la cara es tonta, como un niño que se porta mal"
+          },
+          "wrong": {
+            "en": "That critical tone belongs to kindisch. kindlich is neutral and simply describes the look.",
+            "es": "Ese tono crítico es de kindisch. kindlich es neutro y solo describe el aspecto."
+          }
+        },
+        {
+          "text": {
+            "en": "She has a face from her childhood, so the past is meant",
+            "es": "Tiene la cara de su niñez, así que se habla del pasado"
+          },
+          "wrong": {
+            "en": "The sentence is in the present and -lich describes how something is, not when it was.",
+            "es": "La oración está en presente y -lich describe cómo es algo, no cuándo fue."
+          }
+        },
+        {
+          "text": {
+            "en": "Neutral: the face looks like a child's face",
+            "es": "Neutro: la cara parece la de un niño"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "adjektivsuffixe-w04",
+      "kind": "why",
+      "es": "Der Ausflug war unvergesslich.",
+      "target": "unvergesslich",
+      "tr": {
+        "en": "The trip was unforgettable.",
+        "es": "La excursión fue inolvidable."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "un- turns it into the opposite: it cannot be forgotten",
+            "es": "un- lo convierte en lo contrario: no se puede olvidar"
+          }
+        },
+        {
+          "text": {
+            "en": "un- shows that the trip was quickly forgotten",
+            "es": "un- muestra que la excursión se olvidó pronto"
+          },
+          "wrong": {
+            "en": "un- negates the forgetting: unvergesslich is something that cannot be forgotten. On its own, vergesslich means forgetful.",
+            "es": "un- niega el olvido: unvergesslich es algo que no se puede olvidar. Solo, vergesslich significa olvidadizo."
+          }
+        },
+        {
+          "text": {
+            "en": "un- shows that the trip was not a good one",
+            "es": "un- muestra que la excursión no fue buena"
+          },
+          "wrong": {
+            "en": "The prefix negates forgetting, not the quality of the trip. It is praise here.",
+            "es": "El prefijo niega el olvido, no la calidad de la excursión. Aquí es un elogio."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

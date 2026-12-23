@@ -1,0 +1,1081 @@
+{
+  "schema": 2,
+  "topic": "partizipialsaetze",
+  "level": "C1",
+  "title": {
+    "en": "Participle clauses: Von der Arbeit erschöpft, ...",
+    "es": "Oraciones de participio: Von der Arbeit erschöpft, ..."
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A participle clause squeezes a whole clause into a few words. It has no conjunction, no subject and no conjugated verb, only a participle with its additions, usually at the end of the group: In Berlin angekommen, rief sie sofort an. The unspoken subject is always the subject of the main clause, so here it is she who has arrived. The Partizip II shows something finished or a state (angekommen, erschöpft), the Partizip I (infinitive plus -d) shows something that happens at the same time (singend). The participle takes no ending. This is mainly written style: in stories, reports and newspapers.",
+        "es": "Una oración de participio resume toda una oración en pocas palabras. No tiene conjunción, sujeto ni verbo conjugado, solo un participio con sus complementos, casi siempre al final del grupo: In Berlin angekommen, rief sie sofort an. El sujeto que no se dice es siempre el de la oración principal, así que aquí es ella quien ha llegado. El Partizip II muestra algo terminado o un estado (angekommen, erschöpft); el Partizip I (infinitivo más -d) muestra algo que pasa al mismo tiempo (singend). El participio no lleva terminación. Es sobre todo estilo escrito: en relatos, informes y periódicos."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "partizipialsaetze-formen",
+      "title": {
+        "en": "The two participles",
+        "es": "Los dos participios"
+      },
+      "header": [
+        {
+          "en": "Infinitive",
+          "es": "Infinitivo"
+        },
+        {
+          "en": "Partizip I",
+          "es": "Partizip I"
+        },
+        {
+          "en": "Partizip II",
+          "es": "Partizip II"
+        }
+      ],
+      "rows": [
+        [
+          "ankommen",
+          "ankommend",
+          "angekommen"
+        ],
+        [
+          "singen",
+          "singend",
+          "gesungen"
+        ],
+        [
+          "lächeln",
+          "lächelnd",
+          "gelächelt"
+        ],
+        [
+          "sitzen",
+          "sitzend",
+          "gesessen"
+        ],
+        [
+          "erschöpfen",
+          "erschöpfend",
+          "erschöpft"
+        ],
+        [
+          "überraschen",
+          "überraschend",
+          "überrascht"
+        ],
+        [
+          "enttäuschen",
+          "enttäuschend",
+          "enttäuscht"
+        ],
+        [
+          "vorbereiten",
+          "vorbereitend",
+          "vorbereitet"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What the verbs mean",
+        "es": "Qué significan los verbos"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Going on at the same time (Partizip I): singen (sing), lächeln (smile), sitzen (sit).",
+            "es": "Al mismo tiempo (Partizip I): singen (cantar), lächeln (sonreír), sitzen (estar sentado)."
+          },
+          "examples": [
+            {
+              "es": "Leise singend, räumte er die Küche auf.",
+              "tr": {
+                "en": "Singing quietly, he tidied up the kitchen.",
+                "es": "Cantando en voz baja, ordenó la cocina."
+              }
+            },
+            {
+              "es": "Lächelnd gab sie mir den Schlüssel.",
+              "tr": {
+                "en": "Smiling, she gave me the key.",
+                "es": "Sonriendo, me dio la llave."
+              }
+            },
+            {
+              "es": "Am Fenster sitzend, las er die Nachrichten.",
+              "tr": {
+                "en": "Sitting by the window, he read the news.",
+                "es": "Sentado junto a la ventana, leyó las noticias."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A finished action (Partizip II): ankommen (arrive), vorbereiten (prepare).",
+            "es": "Una acción terminada (Partizip II): ankommen (llegar), vorbereiten (preparar)."
+          },
+          "examples": [
+            {
+              "es": "Zu Hause angekommen, kochte er sofort Kaffee.",
+              "tr": {
+                "en": "Once home, he made coffee at once.",
+                "es": "Al llegar a casa, preparó café enseguida."
+              }
+            },
+            {
+              "es": "Gut vorbereitet, ging sie in die Prüfung.",
+              "tr": {
+                "en": "Well prepared, she went into the exam.",
+                "es": "Bien preparada, entró al examen."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A state or feeling (Partizip II): erschöpfen (exhaust), überraschen (surprise), enttäuschen (disappoint).",
+            "es": "Un estado o sentimiento (Partizip II): erschöpfen (agotar), überraschen (sorprender), enttäuschen (decepcionar)."
+          },
+          "examples": [
+            {
+              "es": "Von der Arbeit erschöpft, schlief er ein.",
+              "tr": {
+                "en": "Exhausted from work, he fell asleep.",
+                "es": "Agotado por el trabajo, se quedó dormido."
+              }
+            },
+            {
+              "es": "Vom Anruf überrascht, legte sie das Buch weg.",
+              "tr": {
+                "en": "Surprised by the call, she put the book away.",
+                "es": "Sorprendida por la llamada, dejó el libro."
+              }
+            },
+            {
+              "es": "Vom Service enttäuscht, gingen wir nach Hause.",
+              "tr": {
+                "en": "Disappointed by the service, we went home.",
+                "es": "Decepcionados con el servicio, nos fuimos a casa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "partizipialsaetze-wendungen",
+      "title": {
+        "en": "Fixed expressions",
+        "es": "Expresiones fijas"
+      },
+      "header": [
+        {
+          "en": "Start",
+          "es": "Inicio"
+        },
+        {
+          "en": "Ergänzung",
+          "es": "Ergänzung"
+        }
+      ],
+      "rows": [
+        [
+          "genau",
+          "genommen"
+        ],
+        [
+          "streng",
+          "genommen"
+        ],
+        [
+          "ehrlich",
+          "gesagt"
+        ],
+        [
+          "kurz",
+          "gesagt"
+        ],
+        [
+          "abgesehen",
+          "von"
+        ],
+        [
+          "verglichen",
+          "mit"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What the expressions mean",
+        "es": "Qué significan las expresiones"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Commenting on your own words: genau genommen (strictly speaking), streng genommen (technically), ehrlich gesagt (to be honest), kurz gesagt (in short). They may stand outside the sentence (Kurz gesagt, wir brauchen Zeit) or in first position (Ehrlich gesagt habe ich keine Lust).",
+            "es": "Para comentar lo que dices: genau genommen (en rigor), streng genommen (en sentido estricto), ehrlich gesagt (la verdad), kurz gesagt (en pocas palabras). Pueden quedar fuera de la oración (Kurz gesagt, wir brauchen Zeit) o en primera posición (Ehrlich gesagt habe ich keine Lust)."
+          },
+          "examples": [
+            {
+              "es": "Genau genommen ist das kein Fehler.",
+              "tr": {
+                "en": "Strictly speaking, that is not a mistake.",
+                "es": "En rigor, eso no es un error."
+              }
+            },
+            {
+              "es": "Streng genommen beginnt mein Urlaub erst morgen.",
+              "tr": {
+                "en": "Technically, my holiday only starts tomorrow.",
+                "es": "En sentido estricto, mis vacaciones no empiezan hasta mañana."
+              }
+            },
+            {
+              "es": "Ehrlich gesagt habe ich keine Lust.",
+              "tr": {
+                "en": "To be honest, I do not feel like it.",
+                "es": "La verdad, no tengo ganas."
+              }
+            },
+            {
+              "es": "Kurz gesagt, wir brauchen mehr Zeit.",
+              "tr": {
+                "en": "In short, we need more time.",
+                "es": "En pocas palabras, necesitamos más tiempo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Linking to something: abgesehen von + dative (apart from), verglichen mit + dative (compared with). These do not need to share the subject of the main clause.",
+            "es": "Para relacionar con algo: abgesehen von + dativo (aparte de), verglichen mit + dativo (comparado con). No necesitan compartir el sujeto de la oración principal."
+          },
+          "examples": [
+            {
+              "es": "Abgesehen vom Lärm ist das Hotel gut.",
+              "tr": {
+                "en": "Apart from the noise, the hotel is good.",
+                "es": "Aparte del ruido, el hotel es bueno."
+              }
+            },
+            {
+              "es": "Verglichen mit gestern ist es heute warm.",
+              "tr": {
+                "en": "Compared with yesterday, it is warm today.",
+                "es": "Comparado con ayer, hoy hace calor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Position, word order and subject",
+        "es": "Posición, orden y sujeto"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "When the participle group comes first, it fills position one, so the conjugated verb follows at once, then the subject. The comma after such a group is optional in many cases under the official rules, so you will see it both ways.",
+            "es": "Cuando el grupo de participio va al principio, ocupa la primera posición: enseguida viene el verbo conjugado y después el sujeto. Según las reglas oficiales, la coma después del grupo es opcional en muchos casos, así que la verás de las dos formas."
+          },
+          "examples": [
+            {
+              "es": "Im Hotel angekommen, duschte er zuerst.",
+              "tr": {
+                "en": "Having arrived at the hotel, he showered first.",
+                "es": "Ya en el hotel, primero se bañó."
+              }
+            },
+            {
+              "es": "Von allen gelobt, wurde sie ganz rot.",
+              "tr": {
+                "en": "Praised by everyone, she blushed.",
+                "es": "Elogiada por todos, se puso muy roja."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The participle group must fit the subject of the main clause. Am Bahnhof angekommen, war das Taxi weg is wrong, because the taxi did not arrive.",
+            "es": "El grupo de participio debe corresponder al sujeto de la principal. Am Bahnhof angekommen, war das Taxi weg está mal, porque no fue el taxi el que llegó."
+          },
+          "examples": [
+            {
+              "es": "Am Bahnhof angekommen, suchte ich ein Taxi.",
+              "tr": {
+                "en": "Having arrived at the station, I looked for a taxi.",
+                "es": "Al llegar a la estación, busqué un taxi."
+              }
+            },
+            {
+              "es": "Über den Preis erschrocken, verließ er den Laden.",
+              "tr": {
+                "en": "Shocked by the price, he left the shop.",
+                "es": "Asustado por el precio, salió de la tienda."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Participle clause or full clause?",
+        "es": "¿Oración de participio u oración completa?"
+      },
+      "pairs": [
+        {
+          "a": "Von der Arbeit erschöpft, schlief er ein.",
+          "b": "Weil er von der Arbeit erschöpft war, schlief er ein.",
+          "note": {
+            "en": "Both mean the same. The full clause names the link (weil, nachdem, während, wenn) and is what people say. The participle group leaves the link to the reader and sounds written.",
+            "es": "Las dos significan lo mismo. La oración completa nombra la relación (weil, nachdem, während, wenn) y es lo que se dice al hablar. El grupo de participio deja que el lector la deduzca y suena a texto escrito."
+          },
+          "examples": [
+            {
+              "es": "Nachdem sie in Berlin angekommen war, rief sie an.",
+              "tr": {
+                "en": "After she had arrived in Berlin, she called.",
+                "es": "Después de llegar a Berlín, llamó."
+              }
+            },
+            {
+              "es": "Während er laut sang, kam er die Treppe herunter.",
+              "tr": {
+                "en": "While he sang loudly, he came down the stairs.",
+                "es": "Mientras cantaba fuerte, bajó la escalera."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "In conversation use a full clause, except for the fixed expressions such as ehrlich gesagt or abgesehen davon, which are everyday German. In writing, check one thing: who is doing the action in the participle group? It must be the subject of the main clause.",
+        "es": "Al hablar usa una oración completa, salvo en las expresiones fijas como ehrlich gesagt o abgesehen davon, que son alemán de todos los días. Al escribir, revisa una cosa: ¿quién hace la acción del grupo de participio? Tiene que ser el sujeto de la principal."
+      }
+    }
+  ],
+  "speak": {
+    "en": "A participle clause shortens a whole clause. For a finished action or a state you use the second participle: «In Berlin angekommen, rief sie sofort an». For something at the same time you use the first participle: «Laut singend, kam er die Treppe herunter». The hidden subject is the subject of the main clause. Some expressions are fixed, such as «ehrlich gesagt» and «genau genommen». In speech Germans usually prefer a full clause with «weil», «nachdem» or «während».",
+    "es": "Una oración de participio acorta toda una oración. Para una acción terminada o un estado usas el segundo participio: «In Berlin angekommen, rief sie sofort an». Para algo simultáneo usas el primer participio: «Laut singend, kam er die Treppe herunter». El sujeto oculto es el de la oración principal. Algunas expresiones son fijas, como «ehrlich gesagt» y «genau genommen». Al hablar se suele preferir una oración completa con «weil», «nachdem» o «während»."
+  },
+  "items": [
+    {
+      "id": "partizipialsaetze-c01",
+      "sentence": "In Berlin ___, rief sie sofort ihre Mutter an.",
+      "options": [
+        "angekommen",
+        "angekommene",
+        "ankam"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A finished action before the main action takes the Partizip II, without an ending.",
+        "es": "Una acción terminada antes de la principal lleva Partizip II, sin terminación."
+      },
+      "wrong": {
+        "angekommene": {
+          "en": "angekommene has an adjective ending, but no noun follows. In a participle clause the participle stays without an ending.",
+          "es": "angekommene lleva terminación de adjetivo, pero no le sigue ningún sustantivo. En la oración de participio va sin terminación."
+        },
+        "ankam": {
+          "en": "ankam is a conjugated verb, so it would need a subject and a conjunction such as als.",
+          "es": "ankam es un verbo conjugado, así que necesitaría sujeto y una conjunción como als."
+        }
+      },
+      "tr": {
+        "en": "Having arrived in Berlin, she called her mother at once.",
+        "es": "Al llegar a Berlín, llamó enseguida a su mamá."
+      },
+      "examples": [
+        "Zu Hause angekommen, zog er die Schuhe aus.",
+        "In Wien gelandet, schrieb sie mir sofort."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c02",
+      "sentence": "Von der Reise ___, ging er früh ins Bett.",
+      "options": [
+        "erschöpfend",
+        "erschöpft",
+        "erschöpfte"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It is a state caused by the trip, so the Partizip II: von der Reise erschöpft.",
+        "es": "Es un estado causado por el viaje, así que va Partizip II: von der Reise erschöpft."
+      },
+      "wrong": {
+        "erschöpfend": {
+          "en": "erschöpfend means exhausting or exhaustive. He would be tiring someone out, and von der Reise would not fit.",
+          "es": "erschöpfend significa agotador o exhaustivo. Sería él quien cansa a alguien, y von der Reise no encajaría."
+        },
+        "erschöpfte": {
+          "en": "erschöpfte is an adjective with an ending or a past tense form. Neither can stand here without a noun or a subject.",
+          "es": "erschöpfte es un adjetivo con terminación o una forma de pasado. Ninguno cabe aquí sin sustantivo o sujeto."
+        }
+      },
+      "tr": {
+        "en": "Exhausted from the trip, he went to bed early.",
+        "es": "Agotado por el viaje, se acostó temprano."
+      },
+      "examples": [
+        "Vom Sport erschöpft, legte sie sich hin.",
+        "Vom langen Tag erschöpft, sagte er nichts mehr."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c03",
+      "sentence": "Laut ___, kam er die Treppe herunter.",
+      "options": [
+        "gesungen",
+        "singt",
+        "singend"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Singing happens at the same time as coming down, so the Partizip I.",
+        "es": "Cantar ocurre al mismo tiempo que bajar, por eso va Partizip I."
+      },
+      "wrong": {
+        "gesungen": {
+          "en": "gesungen is finished or passive: he would be something that has been sung, not someone who is singing.",
+          "es": "gesungen es algo terminado o pasivo: él sería algo cantado, no alguien que canta."
+        },
+        "singt": {
+          "en": "singt is a conjugated verb. A second conjugated verb cannot stand here without a subject and a conjunction.",
+          "es": "singt es un verbo conjugado. Un segundo verbo conjugado no cabe aquí sin sujeto y conjunción."
+        }
+      },
+      "tr": {
+        "en": "Singing loudly, he came down the stairs.",
+        "es": "Cantando fuerte, bajó la escalera."
+      },
+      "examples": [
+        "Leise pfeifend, öffnete er das Fenster.",
+        "Fröhlich lachend, liefen die Kinder in den Garten."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c04",
+      "sentence": "Freundlich ___, begrüßte die Chefin den neuen Kollegen.",
+      "options": [
+        "lächelnd",
+        "gelächelt",
+        "lächelt"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Two actions at once: the Partizip I shows the manner of greeting.",
+        "es": "Dos acciones a la vez: el Partizip I muestra la manera de saludar."
+      },
+      "wrong": {
+        "gelächelt": {
+          "en": "gelächelt would be a finished action or something passive, but she smiles while she greets him.",
+          "es": "gelächelt sería una acción terminada o pasiva, pero ella sonríe mientras lo saluda."
+        },
+        "lächelt": {
+          "en": "lächelt is a conjugated verb, and the sentence already has its conjugated verb in begrüßte.",
+          "es": "lächelt es un verbo conjugado, y la oración ya tiene su verbo conjugado en begrüßte."
+        }
+      },
+      "tr": {
+        "en": "Smiling warmly, the boss welcomed the new colleague.",
+        "es": "Sonriendo con amabilidad, la jefa saludó al nuevo colega."
+      },
+      "examples": [
+        "Freundlich grüßend, betrat er das Büro.",
+        "Höflich nickend, nahm sie das Paket an."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c05",
+      "sentence": "Vom Ergebnis ___, sagte er lange kein Wort.",
+      "options": [
+        "enttäuschend",
+        "enttäuscht",
+        "enttäuschen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "He is in the state of being disappointed by the result: Partizip II.",
+        "es": "Está en el estado de quien se ha decepcionado con el resultado: Partizip II."
+      },
+      "wrong": {
+        "enttäuschend": {
+          "en": "enttäuschend means disappointing: he would be the one who lets others down, and vom Ergebnis would not fit.",
+          "es": "enttäuschend significa decepcionante: sería él quien decepciona, y vom Ergebnis no encajaría."
+        },
+        "enttäuschen": {
+          "en": "A bare infinitive cannot form this kind of clause: you would need something like ohne zu enttäuschen.",
+          "es": "Un infinitivo solo no puede formar este tipo de oración: necesitaría algo como ohne zu enttäuschen."
+        }
+      },
+      "tr": {
+        "en": "Disappointed by the result, he did not say a word for a long time.",
+        "es": "Decepcionado con el resultado, no dijo nada en mucho rato."
+      },
+      "examples": [
+        "Vom Gehalt enttäuscht, suchte sie eine neue Stelle.",
+        "Vom Wetter enttäuscht, blieben wir im Hotel."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c06",
+      "sentence": "Gut ___, ging sie in das Gespräch mit dem Kunden.",
+      "options": [
+        "vorbereitend",
+        "vorbereitete",
+        "vorbereitet"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The preparation is finished before the talk, so the Partizip II.",
+        "es": "La preparación está terminada antes de la conversación, por eso Partizip II."
+      },
+      "wrong": {
+        "vorbereitend": {
+          "en": "vorbereitend means preparing: she would be preparing something while going in, and gut would not describe her state.",
+          "es": "vorbereitend significa preparando: estaría preparando algo al entrar, y gut no describiría su estado."
+        },
+        "vorbereitete": {
+          "en": "vorbereitete needs a noun after it or a subject next to it, and here there is neither.",
+          "es": "vorbereitete necesita un sustantivo detrás o un sujeto al lado, y aquí no hay ninguno."
+        }
+      },
+      "tr": {
+        "en": "Well prepared, she went into the talk with the client.",
+        "es": "Bien preparada, entró a la reunión con el cliente."
+      },
+      "examples": [
+        "Gut ausgeruht, fing er mit der Arbeit an.",
+        "Schlecht informiert, traf er eine falsche Entscheidung."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c07",
+      "sentence": "Ehrlich ___, habe ich den Termin völlig vergessen.",
+      "options": [
+        "gesagt",
+        "sagend",
+        "sagen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "ehrlich gesagt is a fixed expression meaning to be honest.",
+        "es": "ehrlich gesagt es una expresión fija que significa la verdad."
+      },
+      "wrong": {
+        "sagend": {
+          "en": "sagend would describe you doing something at the same time. The fixed expression uses the Partizip II.",
+          "es": "sagend describiría algo que haces al mismo tiempo. La expresión fija usa el Partizip II."
+        },
+        "sagen": {
+          "en": "With an infinitive the phrase is incomplete: you would need something like um ehrlich zu sein.",
+          "es": "Con un infinitivo la expresión queda incompleta: necesitarías algo como um ehrlich zu sein."
+        }
+      },
+      "tr": {
+        "en": "To be honest, I completely forgot the appointment.",
+        "es": "La verdad, se me olvidó por completo la cita."
+      },
+      "examples": [
+        "Ehrlich gesagt finde ich den Plan zu teuer.",
+        "Offen gesagt habe ich nichts verstanden."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c08",
+      "sentence": "Abgesehen ___ dem Preis ist die Wohnung perfekt.",
+      "options": [
+        "an",
+        "von",
+        "aus"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "abgesehen von + dative means apart from.",
+        "es": "abgesehen von + dativo significa aparte de."
+      },
+      "wrong": {
+        "an": {
+          "en": "an does not work here: when abgesehen means apart from, it always takes von.",
+          "es": "an no sirve aquí: cuando abgesehen significa aparte de, siempre lleva von."
+        },
+        "aus": {
+          "en": "The pattern of aus dem Grund does not work here: abgesehen is completed by von.",
+          "es": "El modelo de aus dem Grund no sirve aquí: abgesehen se completa con von."
+        }
+      },
+      "tr": {
+        "en": "Apart from the price, the flat is perfect.",
+        "es": "Aparte del precio, el departamento es perfecto."
+      },
+      "examples": [
+        "Abgesehen vom Regen war der Ausflug schön.",
+        "Abgesehen davon haben wir keine Probleme."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c09",
+      "sentence": "Verglichen ___ dem letzten Jahr reisen wir weniger.",
+      "options": [
+        "als",
+        "an",
+        "mit"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "vergleichen mit gives verglichen mit + dative.",
+        "es": "De vergleichen mit sale verglichen mit + dativo."
+      },
+      "wrong": {
+        "als": {
+          "en": "als follows a comparative such as weniger als. After verglichen it cannot introduce the thing compared.",
+          "es": "als va después de un comparativo, como en weniger als. Después de verglichen no puede introducir el término de comparación."
+        },
+        "an": {
+          "en": "an copies the pattern of gemessen an (measured by). The verb vergleichen takes mit, and so does its participle.",
+          "es": "an copia el modelo de gemessen an (medido por). El verbo vergleichen lleva mit, y su participio también."
+        }
+      },
+      "tr": {
+        "en": "Compared with last year, we travel less.",
+        "es": "Comparado con el año pasado, viajamos menos."
+      },
+      "examples": [
+        "Verglichen mit München ist die Stadt billig.",
+        "Verglichen mit früher arbeite ich heute weniger."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c10",
+      "sentence": "Im Büro angekommen, ___ den Computer ein.",
+      "options": [
+        "schaltete sie",
+        "sie schaltete",
+        "als sie schaltete"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The group counts as position one: verb second, then the subject.",
+        "es": "El grupo cuenta como primera posición: verbo en segundo lugar y luego el sujeto."
+      },
+      "wrong": {
+        "sie schaltete": {
+          "en": "The participle group already fills position one, so the verb must come next, before the subject.",
+          "es": "El grupo de participio ya ocupa la primera posición, así que el verbo va enseguida, antes del sujeto."
+        },
+        "als sie schaltete": {
+          "en": "With als you get two dependent parts and no main clause for the sentence.",
+          "es": "Con als quedan dos partes dependientes y la oración se queda sin principal."
+        }
+      },
+      "tr": {
+        "en": "Once in the office, she switched on the computer.",
+        "es": "Al llegar a la oficina, encendió la computadora."
+      },
+      "examples": [
+        "Am Ziel angekommen, machten wir eine Pause.",
+        "Vom Chef gefragt, antwortete er sofort."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c11",
+      "sentence": "___ er das Formular ausgefüllt hatte, ging er zum Schalter.",
+      "options": [
+        "Nach",
+        "Nachdem",
+        "Danach"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An action finished before another one takes nachdem and the verb at the end.",
+        "es": "Una acción terminada antes de otra lleva nachdem y el verbo al final."
+      },
+      "wrong": {
+        "Nach": {
+          "en": "Nach is a preposition and needs a noun, as in nach dem Ausfüllen. It cannot open a clause.",
+          "es": "Nach es una preposición y necesita un sustantivo, como en nach dem Ausfüllen. No puede abrir una oración."
+        },
+        "Danach": {
+          "en": "Danach is an adverb: the verb would have to follow it directly, not stand at the end.",
+          "es": "Danach es un adverbio: el verbo tendría que ir justo después, no al final."
+        }
+      },
+      "tr": {
+        "en": "After he had filled in the form, he went to the counter.",
+        "es": "Después de llenar el formulario, fue a la ventanilla."
+      },
+      "examples": [
+        "Nachdem sie gegessen hatte, rief sie den Kunden an.",
+        "Nachdem wir das Ticket gekauft hatten, warteten wir."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c12",
+      "sentence": "Von der Nachricht überrascht, ___.",
+      "options": [
+        "wurde sein Kaffee kalt",
+        "war das Zimmer ganz still",
+        "vergaß er seinen Kaffee"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The one who is surprised is er, so er must be the subject.",
+        "es": "El sorprendido es er, así que er debe ser el sujeto."
+      },
+      "wrong": {
+        "wurde sein Kaffee kalt": {
+          "en": "Then the coffee would be surprised by the news. The group must refer to the subject of the main clause.",
+          "es": "Entonces el café estaría sorprendido por la noticia. El grupo debe referirse al sujeto de la principal."
+        },
+        "war das Zimmer ganz still": {
+          "en": "Then the room would be surprised. A room cannot be, so the hidden subject does not fit.",
+          "es": "Entonces el cuarto estaría sorprendido. Un cuarto no puede estarlo, así que el sujeto oculto no encaja."
+        }
+      },
+      "tr": {
+        "en": "Surprised by the news, he forgot his coffee.",
+        "es": "Sorprendido por la noticia, se le olvidó su café."
+      },
+      "examples": [
+        "Vom Lärm geweckt, stand sie sofort auf.",
+        "Von der Idee begeistert, rief er sein Team an."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c13",
+      "sentence": "Streng ___, darf man hier gar nicht parken.",
+      "options": [
+        "genommen",
+        "nehmend",
+        "nahm"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "streng genommen means strictly speaking.",
+        "es": "streng genommen significa en sentido estricto."
+      },
+      "wrong": {
+        "nehmend": {
+          "en": "nehmend would mean that somebody is taking something at the same time. The fixed expression is streng genommen.",
+          "es": "nehmend significaría que alguien está tomando algo al mismo tiempo. La expresión fija es streng genommen."
+        },
+        "nahm": {
+          "en": "nahm is a past tense form and needs a subject, which this expression does not have.",
+          "es": "nahm es una forma de pasado y necesita sujeto, que esta expresión no tiene."
+        }
+      },
+      "tr": {
+        "en": "Strictly speaking, you are not allowed to park here at all.",
+        "es": "En sentido estricto, aquí no se puede estacionar para nada."
+      },
+      "examples": [
+        "Streng genommen ist das Büro schon geschlossen.",
+        "Genau genommen sind wir zu fünft."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-c14",
+      "sentence": "Am Schreibtisch ___, hörte er plötzlich eine Stimme.",
+      "options": [
+        "gesetzt",
+        "sitzend",
+        "saß"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "He is sitting while he hears the voice: Partizip I.",
+        "es": "Está sentado mientras oye la voz: Partizip I."
+      },
+      "wrong": {
+        "gesetzt": {
+          "en": "gesetzt belongs to setzen, an action of putting, and would need an den Schreibtisch, not am.",
+          "es": "gesetzt viene de setzen, la acción de poner, y pediría an den Schreibtisch, no am."
+        },
+        "saß": {
+          "en": "saß is a conjugated verb and would need a subject and a conjunction such as als.",
+          "es": "saß es un verbo conjugado y necesitaría sujeto y una conjunción como als."
+        }
+      },
+      "tr": {
+        "en": "Sitting at his desk, he suddenly heard a voice.",
+        "es": "Sentado en su escritorio, de pronto oyó una voz."
+      },
+      "examples": [
+        "Auf dem Sofa liegend, las sie ihre E-Mails.",
+        "Am Fenster stehend, wartete er auf das Taxi."
+      ]
+    },
+    {
+      "id": "partizipialsaetze-f01",
+      "kind": "form",
+      "verb": "Partizip I",
+      "person": "ankommen",
+      "answer": "ankommend",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f02",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "erschöpfen",
+      "answer": "erschöpft",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f03",
+      "kind": "form",
+      "verb": "Partizip I",
+      "person": "singen",
+      "answer": "singend",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f04",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "sitzen",
+      "answer": "gesessen",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f05",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "überraschen",
+      "answer": "überrascht",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f06",
+      "kind": "form",
+      "verb": "Partizip I",
+      "person": "lächeln",
+      "answer": "lächelnd",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f07",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "vorbereiten",
+      "answer": "vorbereitet",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f08",
+      "kind": "form",
+      "verb": "Partizip II",
+      "person": "ankommen",
+      "answer": "angekommen",
+      "table": "partizipialsaetze-formen"
+    },
+    {
+      "id": "partizipialsaetze-f09",
+      "kind": "form",
+      "verb": "Ergänzung",
+      "person": "streng",
+      "answer": "genommen",
+      "table": "partizipialsaetze-wendungen"
+    },
+    {
+      "id": "partizipialsaetze-f10",
+      "kind": "form",
+      "verb": "Ergänzung",
+      "person": "ehrlich",
+      "answer": "gesagt",
+      "table": "partizipialsaetze-wendungen"
+    },
+    {
+      "id": "partizipialsaetze-f11",
+      "kind": "form",
+      "verb": "Ergänzung",
+      "person": "abgesehen",
+      "answer": "von",
+      "table": "partizipialsaetze-wendungen"
+    },
+    {
+      "id": "partizipialsaetze-f12",
+      "kind": "form",
+      "verb": "Ergänzung",
+      "person": "verglichen",
+      "answer": "mit",
+      "table": "partizipialsaetze-wendungen"
+    },
+    {
+      "id": "partizipialsaetze-w01",
+      "kind": "why",
+      "es": "Von der Arbeit erschöpft, schlief er sofort ein.",
+      "target": "erschöpft",
+      "tr": {
+        "en": "Exhausted from work, he fell asleep at once.",
+        "es": "Agotado por el trabajo, se durmió enseguida."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a Partizip II without ending that describes the state of the subject",
+            "es": "un Partizip II sin terminación que describe el estado del sujeto"
+          }
+        },
+        {
+          "text": {
+            "en": "a past tense of erschöpfen with er as its subject",
+            "es": "un pasado de erschöpfen con er como sujeto"
+          },
+          "wrong": {
+            "en": "The only conjugated verb is schlief. erschöpft has no subject of its own.",
+            "es": "El único verbo conjugado es schlief. erschöpft no tiene sujeto propio."
+          }
+        },
+        {
+          "text": {
+            "en": "part of a passive with werden that was forgotten",
+            "es": "parte de una pasiva con werden que se olvidó"
+          },
+          "wrong": {
+            "en": "Nothing is missing. A participle clause works without any auxiliary verb.",
+            "es": "No falta nada. La oración de participio funciona sin verbo auxiliar."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "partizipialsaetze-w02",
+      "kind": "why",
+      "es": "Laut lachend, verließen die Gäste das Restaurant.",
+      "target": "lachend",
+      "tr": {
+        "en": "Laughing loudly, the guests left the restaurant.",
+        "es": "Riéndose fuerte, los invitados salieron del restaurante."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Partizip I, because they laughed only after leaving",
+            "es": "Partizip I, porque se rieron solo después de salir"
+          },
+          "wrong": {
+            "en": "The Partizip I never shows a later action. It runs alongside the main verb.",
+            "es": "El Partizip I nunca indica una acción posterior. Ocurre junto con el verbo principal."
+          }
+        },
+        {
+          "text": {
+            "en": "Partizip I, because both happen at once",
+            "es": "Partizip I, porque ambas cosas pasan a la vez"
+          }
+        },
+        {
+          "text": {
+            "en": "an adjective ending is missing, it should be lachende",
+            "es": "falta una terminación, debería ser lachende"
+          },
+          "wrong": {
+            "en": "No noun follows the participle, so it takes no ending.",
+            "es": "Al participio no le sigue un sustantivo, así que no lleva terminación."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "partizipialsaetze-w03",
+      "kind": "why",
+      "es": "In Hamburg angekommen, suchte sie zuerst ihr Hotel.",
+      "target": "suchte",
+      "tr": {
+        "en": "Having arrived in Hamburg, she first looked for her hotel.",
+        "es": "Al llegar a Hamburgo, primero buscó su hotel."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is a question, so the verb comes early",
+            "es": "es una pregunta, por eso el verbo va antes"
+          },
+          "wrong": {
+            "en": "The sentence is a statement. The verb is second because something else stands first.",
+            "es": "La oración es una afirmación. El verbo va segundo porque algo más ocupa el primer lugar."
+          }
+        },
+        {
+          "text": {
+            "en": "after angekommen the verb must always follow",
+            "es": "después de angekommen siempre debe ir el verbo"
+          },
+          "wrong": {
+            "en": "It is not the word angekommen that decides this, but the position of the whole group.",
+            "es": "No lo decide la palabra angekommen, sino la posición de todo el grupo."
+          }
+        },
+        {
+          "text": {
+            "en": "the whole group fills position one",
+            "es": "todo el grupo ocupa la primera posición"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "partizipialsaetze-w04",
+      "kind": "why",
+      "es": "Abgesehen vom Wetter war der Urlaub sehr schön.",
+      "target": "vom",
+      "tr": {
+        "en": "Apart from the weather, the holiday was very nice.",
+        "es": "Aparte del clima, las vacaciones estuvieron muy bien."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "vom is von plus dem, required by this expression",
+            "es": "vom es von más dem, lo exige esta expresión"
+          }
+        },
+        {
+          "text": {
+            "en": "vom shows that the weather is the one who looked away",
+            "es": "vom indica que el clima es quien dejó de mirar"
+          },
+          "wrong": {
+            "en": "This is a fixed expression. It links a thing that is left out, not somebody who acts.",
+            "es": "Es una expresión fija. Une algo que se deja fuera, no a alguien que actúa."
+          }
+        },
+        {
+          "text": {
+            "en": "vom is a genitive of possession for the holiday",
+            "es": "vom es un genitivo posesivo de las vacaciones"
+          },
+          "wrong": {
+            "en": "vom is von plus dem, a dative. It has nothing to do with possession here.",
+            "es": "vom es von más dem, un dativo. Aquí no tiene nada que ver con posesión."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,1076 @@
+{
+  "schema": 2,
+  "topic": "nachfeld-apposition",
+  "level": "C1",
+  "title": {
+    "en": "After the verb and in between: Nachfeld and apposition",
+    "es": "Después del verbo y en medio: Nachfeld y aposición"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A German main clause or subordinate clause often has a second verb part or a conjugated verb at the end. Most things stand before it, but some may follow it, in the so-called Nachfeld: Ich habe mehr gearbeitet als du. Added nouns are another extra: an apposition stands right after a noun, between commas, and describes the same person or thing: Wir sprechen mit Frau Klein, unserer neuen Chefin. The apposition takes the same case as its noun.",
+        "es": "Una oración principal o subordinada en alemán suele tener una segunda parte del verbo o un verbo conjugado al final. Casi todo va antes, pero algunas cosas pueden ir después, en el llamado Nachfeld: Ich habe mehr gearbeitet als du. Otro añadido son los sustantivos: una aposición va justo después de un sustantivo, entre comas, y describe a la misma persona o cosa: Wir sprechen mit Frau Klein, unserer neuen Chefin. La aposición lleva el mismo caso que su sustantivo."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "nachfeld-apposition-kasus",
+      "title": {
+        "en": "The apposition follows the case",
+        "es": "La aposición sigue el caso"
+      },
+      "header": [
+        {
+          "en": "Kasus",
+          "es": "Kasus"
+        },
+        {
+          "en": "unser + neu + Chef",
+          "es": "unser + neu + Chef"
+        },
+        {
+          "en": "unser + neu + Chefin",
+          "es": "unser + neu + Chefin"
+        }
+      ],
+      "rows": [
+        [
+          "Nominativ",
+          "unser neuer Chef",
+          "unsere neue Chefin"
+        ],
+        [
+          "Akkusativ",
+          "unseren neuen Chef",
+          "unsere neue Chefin"
+        ],
+        [
+          "Dativ",
+          "unserem neuen Chef",
+          "unserer neuen Chefin"
+        ],
+        [
+          "Genitiv",
+          "unseres neuen Chefs",
+          "unserer neuen Chefin"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "One example for each case",
+        "es": "Un ejemplo para cada caso"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Nominative and accusative with unser (our), neu (new), Chef (boss, man) and Chefin (boss, woman).",
+            "es": "Nominativo y acusativo con unser (nuestro), neu (nuevo), Chef (jefe) y Chefin (jefa)."
+          },
+          "examples": [
+            {
+              "es": "Das ist Herr Braun, unser neuer Chef.",
+              "tr": {
+                "en": "This is Mr Braun, our new boss.",
+                "es": "Él es el señor Braun, nuestro nuevo jefe."
+              }
+            },
+            {
+              "es": "Kennst du Herrn Braun, unseren neuen Chef?",
+              "tr": {
+                "en": "Do you know Mr Braun, our new boss?",
+                "es": "¿Conoces al señor Braun, nuestro nuevo jefe?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Dative and genitive: the apposition after the comma is in the same case as the noun before it.",
+            "es": "Dativo y genitivo: la aposición tras la coma va en el mismo caso que el sustantivo anterior."
+          },
+          "examples": [
+            {
+              "es": "Ich rede mit Frau Klein, unserer neuen Chefin.",
+              "tr": {
+                "en": "I am talking to Ms Klein, our new boss.",
+                "es": "Hablo con la señora Klein, nuestra nueva jefa."
+              }
+            },
+            {
+              "es": "Das ist das Büro von Herrn Braun, unserem neuen Chef.",
+              "tr": {
+                "en": "That is the office of Mr Braun, our new boss.",
+                "es": "Esa es la oficina del señor Braun, nuestro nuevo jefe."
+              }
+            },
+            {
+              "es": "Ich kenne die Pläne des Herrn Braun, unseres neuen Chefs.",
+              "tr": {
+                "en": "I know the plans of Mr Braun, our new boss.",
+                "es": "Conozco los planes del señor Braun, nuestro nuevo jefe."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "als + noun also takes the case of the word it refers to: als (as).",
+            "es": "als + sustantivo también toma el caso de la palabra a la que se refiere: als (como)."
+          },
+          "examples": [
+            {
+              "es": "Er arbeitet als Lehrer an einer Schule.",
+              "tr": {
+                "en": "He works as a teacher at a school.",
+                "es": "Trabaja como maestro en una escuela."
+              }
+            },
+            {
+              "es": "Ich kenne sie als gute Kollegin.",
+              "tr": {
+                "en": "I know her as a good colleague.",
+                "es": "La conozco como una buena colega."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What may follow the last verb",
+        "es": "Qué puede ir después del último verbo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Comparisons with als or wie, and dass clauses or zu-infinitives, usually stand after the verb.",
+            "es": "Las comparaciones con als o wie, y las oraciones con dass o los infinitivos con zu, suelen ir después del verbo."
+          },
+          "examples": [
+            {
+              "es": "Er hat schneller geantwortet als gestern.",
+              "tr": {
+                "en": "He answered faster than yesterday.",
+                "es": "Respondió más rápido que ayer."
+              }
+            },
+            {
+              "es": "Ich habe vergessen, die Tür zu schließen.",
+              "tr": {
+                "en": "I forgot to close the door.",
+                "es": "Se me olvidó cerrar la puerta."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Long prepositional phrases may follow for stress, mostly in speech.",
+            "es": "Los grupos preposicionales largos pueden ir después para enfatizar, sobre todo al hablar."
+          },
+          "examples": [
+            {
+              "es": "Wir haben lange gesprochen über die neuen Arbeitszeiten.",
+              "tr": {
+                "en": "We talked for a long time about the new working hours.",
+                "es": "Hablamos mucho rato sobre los nuevos horarios."
+              }
+            },
+            {
+              "es": "Ich habe mich sehr gefreut über deine nette Nachricht.",
+              "tr": {
+                "en": "I was very happy about your nice message.",
+                "es": "Me dio mucho gusto tu lindo mensaje."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Added information with und zwar (namely), nämlich (namely), zum Beispiel (for example) or also (that is) can follow.",
+            "es": "La información añadida con und zwar (concretamente), nämlich (es decir), zum Beispiel (por ejemplo) o also (o sea) puede ir después."
+          },
+          "examples": [
+            {
+              "es": "Wir müssen sparen, und zwar beim Strom.",
+              "tr": {
+                "en": "We have to save, namely on electricity.",
+                "es": "Tenemos que ahorrar, concretamente en luz."
+              }
+            },
+            {
+              "es": "Wir haben viel besichtigt, zum Beispiel die Museen.",
+              "tr": {
+                "en": "We saw a lot, for example the museums.",
+                "es": "Visitamos mucho, por ejemplo los museos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Short pronouns, a predicate adjective and nicht stay before the last verb. Say ihn angerufen, not angerufen ihn.",
+            "es": "Los pronombres cortos, el adjetivo predicativo y nicht se quedan antes del último verbo. Se dice ihn angerufen, no angerufen ihn."
+          },
+          "examples": [
+            {
+              "es": "Ich habe ihn gestern nicht gesehen.",
+              "tr": {
+                "en": "I did not see him yesterday.",
+                "es": "Ayer no lo vi."
+              }
+            },
+            {
+              "es": "Das Essen ist schnell kalt geworden.",
+              "tr": {
+                "en": "The food got cold quickly.",
+                "es": "La comida se enfrió rápido."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "nachfeld-apposition-vergleich",
+      "title": {
+        "en": "als or wie in comparisons",
+        "es": "als o wie en las comparaciones"
+      },
+      "header": [
+        {
+          "en": "Before it",
+          "es": "Antes"
+        },
+        {
+          "en": "Word",
+          "es": "Wort"
+        }
+      ],
+      "rows": [
+        [
+          "mehr",
+          "als"
+        ],
+        [
+          "so",
+          "wie"
+        ],
+        [
+          "anders",
+          "als"
+        ],
+        [
+          "genauso",
+          "wie"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What the comparisons mean",
+        "es": "Qué significan las comparaciones"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "als after a comparative and anders: mehr (more), anders (different).",
+            "es": "als después de un comparativo y de anders: mehr (más), anders (distinto)."
+          },
+          "examples": [
+            {
+              "es": "Heute ist mehr Verkehr als sonst.",
+              "tr": {
+                "en": "There is more traffic than usual today.",
+                "es": "Hoy hay más tráfico que de costumbre."
+              }
+            },
+            {
+              "es": "Das war anders als erwartet.",
+              "tr": {
+                "en": "That was different from what was expected.",
+                "es": "Fue distinto de lo esperado."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "wie for equality: so (as), genauso (just as).",
+            "es": "wie para la igualdad: so (tan), genauso (igual de)."
+          },
+          "examples": [
+            {
+              "es": "Er ist so groß wie sein Vater.",
+              "tr": {
+                "en": "He is as tall as his father.",
+                "es": "Es tan alto como su papá."
+              }
+            },
+            {
+              "es": "Die Reise war genauso teuer wie letztes Jahr.",
+              "tr": {
+                "en": "The trip was just as expensive as last year.",
+                "es": "El viaje fue igual de caro que el año pasado."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Before or after the verb?",
+        "es": "¿Antes o después del verbo?"
+      },
+      "pairs": [
+        {
+          "a": "Ich habe mehr gearbeitet als du.",
+          "b": "Ich habe mehr als du gearbeitet.",
+          "note": {
+            "en": "Both are correct. Putting the comparison after the participle keeps the sentence clear and is very common.",
+            "es": "Las dos son correctas. Poner la comparación después del participio hace la oración más clara y es muy común."
+          },
+          "examples": [
+            {
+              "es": "Er hat länger geschlafen als wir.",
+              "tr": {
+                "en": "He slept longer than we did.",
+                "es": "Durmió más que nosotros."
+              }
+            },
+            {
+              "es": "Er hat länger als wir geschlafen.",
+              "tr": {
+                "en": "He slept longer than we did.",
+                "es": "Durmió más que nosotros."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "To find the case of an apposition, look at the noun it describes, not at the verb. With a date after am you will see both am Montag, dem dritten März and am Montag, den dritten März: both are accepted.",
+        "es": "Para saber el caso de una aposición, mira el sustantivo que describe, no el verbo. Con una fecha después de am verás am Montag, dem dritten März y también am Montag, den dritten März: ambas se aceptan."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Some words may stand after the last verb. A comparison often goes there, as in «Ich habe mehr gearbeitet als du». The same goes for clauses with «dass» and for added information with «und zwar». A short pronoun stays before the verb: «Ich habe ihn angerufen». An apposition takes the same case as its noun, as in «mit Frau Klein, unserer neuen Chefin». A noun after «als» also takes the case of the word it refers to.",
+    "es": "Algunas cosas pueden ir después del último verbo. Una comparación suele ir ahí, como en «Ich habe mehr gearbeitet als du». Lo mismo pasa con las oraciones con «dass» y la información añadida con «und zwar». Un pronombre corto se queda antes del verbo: «Ich habe ihn angerufen». Una aposición lleva el mismo caso que su sustantivo, como en «mit Frau Klein, unserer neuen Chefin». El sustantivo que sigue a «als» también toma el caso de la palabra a la que se refiere."
+  },
+  "items": [
+    {
+      "id": "nachfeld-apposition-c01",
+      "sentence": "Wir fahren mit Frau Klein, ___ neuen Chefin, nach Köln.",
+      "options": [
+        "unserer",
+        "unsere",
+        "unseren"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "mit takes the dative, and the apposition keeps it: unserer neuen Chefin.",
+        "es": "mit lleva dativo y la aposición lo mantiene: unserer neuen Chefin."
+      },
+      "wrong": {
+        "unsere": {
+          "en": "unsere is nominative or accusative. After mit the first noun is dative, and the apposition follows it.",
+          "es": "unsere es nominativo o acusativo. Tras mit el primer sustantivo está en dativo y la aposición lo sigue."
+        },
+        "unseren": {
+          "en": "unseren is a masculine accusative or a plural dative. Chefin is feminine and singular.",
+          "es": "unseren es acusativo masculino o dativo plural. Chefin es femenino y singular."
+        }
+      },
+      "tr": {
+        "en": "We are going to Cologne with Ms Klein, our new boss.",
+        "es": "Vamos a Colonia con la señora Klein, nuestra nueva jefa."
+      },
+      "examples": [
+        "Er spricht mit Frau Weber, seiner Ärztin.",
+        "Sie wohnt bei Frau Lang, ihrer Tante."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c02",
+      "sentence": "Das Geschenk ist für Herrn Braun, ___ Nachbarn.",
+      "options": [
+        "meinem",
+        "meinen",
+        "mein"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "für + accusative, and Nachbar is masculine: meinen Nachbarn.",
+        "es": "für + acusativo, y Nachbar es masculino: meinen Nachbarn."
+      },
+      "wrong": {
+        "meinem": {
+          "en": "meinem is dative, but für always takes the accusative, and the apposition follows für too.",
+          "es": "meinem es dativo, pero für siempre lleva acusativo y la aposición también."
+        },
+        "mein": {
+          "en": "mein is nominative. The added noun cannot switch back to the nominative after für.",
+          "es": "mein es nominativo. El sustantivo añadido no puede volver al nominativo tras für."
+        }
+      },
+      "tr": {
+        "en": "The present is for Mr Braun, my neighbour.",
+        "es": "El regalo es para el señor Braun, mi vecino."
+      },
+      "examples": [
+        "Ich tue das für Paul, meinen Bruder.",
+        "Wir warten auf Herrn Kurz, unseren Fahrer."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c03",
+      "sentence": "Heute kommt Herr Weber, ___ neuer Kollege.",
+      "options": [
+        "unseren",
+        "unserem",
+        "unser"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The noun it describes is the subject, so nominative: unser neuer Kollege.",
+        "es": "El sustantivo descrito es el sujeto, así que nominativo: unser neuer Kollege."
+      },
+      "wrong": {
+        "unseren": {
+          "en": "unseren is accusative, but Herr Weber is the subject here, so the apposition is nominative.",
+          "es": "unseren es acusativo, pero Herr Weber es el sujeto aquí, así que la aposición va en nominativo."
+        },
+        "unserem": {
+          "en": "unserem is dative. Nothing in this sentence asks for the dative.",
+          "es": "unserem es dativo. Nada en esta oración pide dativo."
+        }
+      },
+      "tr": {
+        "en": "Mr Weber, our new colleague, is coming today.",
+        "es": "Hoy viene el señor Weber, nuestro nuevo colega."
+      },
+      "examples": [
+        "Das ist Frau Koch, unsere neue Lehrerin.",
+        "Dort steht Tom, mein alter Freund."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c04",
+      "sentence": "Ich habe mit Jonas, ___ alten Schulfreund, telefoniert.",
+      "options": [
+        "meinem",
+        "meinen",
+        "mein"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "mit + dative, and the apposition copies it: meinem alten Schulfreund.",
+        "es": "mit + dativo y la aposición lo copia: meinem alten Schulfreund."
+      },
+      "wrong": {
+        "meinen": {
+          "en": "meinen would be accusative, but mit takes the dative, and Jonas is in the dative.",
+          "es": "meinen sería acusativo, pero mit lleva dativo y Jonas está en dativo."
+        },
+        "mein": {
+          "en": "mein is nominative and clashes with the dative that mit has already set.",
+          "es": "mein es nominativo y choca con el dativo que mit ya fijó."
+        }
+      },
+      "tr": {
+        "en": "I talked on the phone with Jonas, my old school friend.",
+        "es": "Hablé por teléfono con Jonas, mi viejo amigo de la escuela."
+      },
+      "examples": [
+        "Sie tanzt mit Ben, ihrem neuen Nachbarn.",
+        "Er kommt von Anna, seiner alten Freundin."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c05",
+      "sentence": "Kennst du Frau Roth, ___ Ärztin aus unserem Haus?",
+      "options": [
+        "der",
+        "die",
+        "den"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Frau Roth is the direct object, so the apposition is accusative: die Ärztin.",
+        "es": "Frau Roth es el objeto directo, así que la aposición va en acusativo: die Ärztin."
+      },
+      "wrong": {
+        "der": {
+          "en": "der would be dative or genitive for a woman, but kennen takes the accusative.",
+          "es": "der sería dativo o genitivo para una mujer, pero kennen lleva acusativo."
+        },
+        "den": {
+          "en": "den is masculine accusative, and Ärztin is feminine.",
+          "es": "den es acusativo masculino y Ärztin es femenino."
+        }
+      },
+      "tr": {
+        "en": "Do you know Ms Roth, the doctor from our building?",
+        "es": "¿Conoces a la señora Roth, la doctora de nuestro edificio?"
+      },
+      "examples": [
+        "Ich sehe Frau Lange, die Chefin der Firma.",
+        "Er hat Maria, die Freundin meiner Schwester, getroffen."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c06",
+      "sentence": "Die Wohnung gehört Herrn Lang, ___ Vermieter meiner Schwester.",
+      "options": [
+        "der",
+        "den",
+        "dem"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "gehören + dative: Herrn Lang, dem Vermieter.",
+        "es": "gehören + dativo: Herrn Lang, dem Vermieter."
+      },
+      "wrong": {
+        "der": {
+          "en": "der is nominative here. gehören takes the dative, and the apposition must follow it.",
+          "es": "der sería nominativo aquí. gehören lleva dativo y la aposición debe seguirlo."
+        },
+        "den": {
+          "en": "den is accusative for a masculine noun, but gehören needs the dative.",
+          "es": "den es acusativo masculino, pero gehören pide dativo."
+        }
+      },
+      "tr": {
+        "en": "The flat belongs to Mr Lang, my sister's landlord.",
+        "es": "El departamento es del señor Lang, el arrendador de mi hermana."
+      },
+      "examples": [
+        "Ich helfe Herrn Kurz, dem Hausmeister.",
+        "Er dankt Frau Wolf, der Lehrerin seines Sohnes."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c07",
+      "sentence": "Ich kenne ihn nur als ___ netten Nachbarn.",
+      "options": [
+        "einen",
+        "ein",
+        "einem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "als takes the case of the word it describes: ihn, so einen.",
+        "es": "als toma el caso de la palabra que describe: ihn, por eso einen."
+      },
+      "wrong": {
+        "ein": {
+          "en": "ein netten does not fit: after ein the adjective would be netter, and ihn is accusative anyway.",
+          "es": "ein netten no encaja: tras ein el adjetivo sería netter, y además ihn está en acusativo."
+        },
+        "einem": {
+          "en": "einem is dative, but the phrase refers to ihn, which is accusative.",
+          "es": "einem es dativo, pero la frase se refiere a ihn, que está en acusativo."
+        }
+      },
+      "tr": {
+        "en": "I only know him as a nice neighbour.",
+        "es": "Solo lo conozco como un vecino amable."
+      },
+      "examples": [
+        "Er sieht mich als guten Freund.",
+        "Wir schätzen sie als erfahrene Kollegin."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c08",
+      "sentence": "Sie hat heute mehr E-Mails beantwortet ___ ich.",
+      "options": [
+        "so",
+        "als",
+        "ob"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "mehr is a comparative, so als, and the comparison may follow the participle.",
+        "es": "mehr es un comparativo, así que als, y la comparación puede ir tras el participio."
+      },
+      "wrong": {
+        "so": {
+          "en": "so compares equal things before wie. After mehr German needs als.",
+          "es": "so compara cosas iguales y va con wie. Después de mehr el alemán pide als."
+        },
+        "ob": {
+          "en": "ob means whether and opens a question clause. It cannot compare two people.",
+          "es": "ob significa si (duda) y abre una pregunta indirecta. No puede comparar a dos personas."
+        }
+      },
+      "tr": {
+        "en": "She has answered more e-mails than I have today.",
+        "es": "Hoy ella contestó más correos que yo."
+      },
+      "examples": [
+        "Er hat weniger verdient als sein Kollege.",
+        "Wir sind früher gegangen als die anderen."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c09",
+      "sentence": "Der Film war nicht so spannend ___ das Buch.",
+      "options": [
+        "ob",
+        "wenn",
+        "wie"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "so ... wie compares two equal or unequal things.",
+        "es": "so ... wie compara dos cosas como iguales o no."
+      },
+      "wrong": {
+        "ob": {
+          "en": "ob means whether and introduces an indirect question, not the second side of a comparison.",
+          "es": "ob significa si (duda) e introduce una pregunta indirecta, no el segundo término de una comparación."
+        },
+        "wenn": {
+          "en": "wenn means if or when and needs a clause with a verb. It does not compare.",
+          "es": "wenn significa si o cuando y necesita una oración con verbo. No compara."
+        }
+      },
+      "tr": {
+        "en": "The film was not as exciting as the book.",
+        "es": "La película no fue tan emocionante como el libro."
+      },
+      "examples": [
+        "Er ist nicht so groß wie sein Bruder.",
+        "Die Fahrt war so lang wie gestern."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c10",
+      "sentence": "Ich freue mich darauf, euch bald ___.",
+      "options": [
+        "wiederzusehen",
+        "wiedersehen",
+        "wiedergesehen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A zu-infinitive follows the main clause; separable verbs put zu inside.",
+        "es": "Un infinitivo con zu va tras la principal; los verbos separables ponen zu en medio."
+      },
+      "wrong": {
+        "wiedersehen": {
+          "en": "After darauf with its comma the infinitive needs zu, placed between wieder and sehen.",
+          "es": "Tras darauf y la coma, el infinitivo necesita zu, entre wieder y sehen."
+        },
+        "wiedergesehen": {
+          "en": "wiedergesehen is a participle and would need haben or sein, not stand alone here.",
+          "es": "wiedergesehen es un participio y necesitaría haben o sein; aquí no puede ir solo."
+        }
+      },
+      "tr": {
+        "en": "I am looking forward to seeing you again soon.",
+        "es": "Tengo muchas ganas de volver a verlos pronto."
+      },
+      "examples": [
+        "Ich versuche, dich morgen anzurufen.",
+        "Er hat vergessen, die Fenster zuzumachen."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c11",
+      "sentence": "Gestern habe ich ___.",
+      "options": [
+        "angerufen ihn",
+        "ihn angerufen",
+        "angerufen ihm"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A short pronoun belongs in the middle field, before the participle.",
+        "es": "Un pronombre corto va en el campo medio, antes del participio."
+      },
+      "wrong": {
+        "angerufen ihn": {
+          "en": "A short pronoun does not move behind the participle. ihn stays before angerufen.",
+          "es": "Un pronombre corto no pasa detrás del participio. ihn se queda antes de angerufen."
+        },
+        "angerufen ihm": {
+          "en": "Two errors: ihm is dative, but anrufen takes the accusative, and pronouns stay before.",
+          "es": "Dos errores: ihm es dativo, pero anrufen lleva acusativo, y los pronombres van antes."
+        }
+      },
+      "tr": {
+        "en": "I called him yesterday.",
+        "es": "Ayer lo llamé."
+      },
+      "examples": [
+        "Heute hat er mich besucht.",
+        "Morgen werde ich es ihr sagen."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c12",
+      "sentence": "Wir kennen die Pläne unseres Chefs, ___ erfahrenen Anwalts.",
+      "options": [
+        "dem",
+        "den",
+        "des"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "unseres Chefs is genitive, and the apposition matches: des Anwalts.",
+        "es": "unseres Chefs está en genitivo y la aposición concuerda: des Anwalts."
+      },
+      "wrong": {
+        "dem": {
+          "en": "dem is dative. The noun before is in the genitive, unseres Chefs, so the apposition is too.",
+          "es": "dem es dativo. El sustantivo anterior está en genitivo, unseres Chefs, y la aposición también."
+        },
+        "den": {
+          "en": "den is accusative singular or dative plural. It cannot repeat the genitive of one man.",
+          "es": "den es acusativo singular o dativo plural. No puede repetir el genitivo de un solo hombre."
+        }
+      },
+      "tr": {
+        "en": "We know the plans of our boss, the experienced lawyer.",
+        "es": "Conocemos los planes de nuestro jefe, el experimentado abogado."
+      },
+      "examples": [
+        "Das ist das Haus meines Onkels, des Arztes.",
+        "Er las den Brief seiner Frau, der Anwältin."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c13",
+      "sentence": "Wir treffen uns bald, ___ zwar am Freitagabend.",
+      "options": [
+        "und",
+        "aber",
+        "oder"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "und zwar adds the exact detail after the verb.",
+        "es": "und zwar añade el detalle exacto después del verbo."
+      },
+      "wrong": {
+        "aber": {
+          "en": "aber zwar is not used to add details. The fixed expression is und zwar.",
+          "es": "aber zwar no se usa para añadir detalles. La expresión fija es und zwar."
+        },
+        "oder": {
+          "en": "oder offers a choice, but here a detail is added to bald. The expression is und zwar.",
+          "es": "oder ofrece una alternativa, pero aquí se añade un detalle a bald. La expresión es und zwar."
+        }
+      },
+      "tr": {
+        "en": "We will meet soon, on Friday evening to be exact.",
+        "es": "Nos vemos pronto, concretamente el viernes por la noche."
+      },
+      "examples": [
+        "Er muss sofort los, und zwar zum Bahnhof.",
+        "Wir haben ein Problem, und zwar mit der Heizung."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-c14",
+      "sentence": "Wir sehen uns am Montag, ___ dritten März.",
+      "options": [
+        "der",
+        "dem",
+        "das"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "am contains the dative dem, and the date repeats it.",
+        "es": "am contiene el dativo dem y la fecha lo repite."
+      },
+      "wrong": {
+        "der": {
+          "en": "der is nominative. After am the date follows the dative, or the accusative den.",
+          "es": "der es nominativo. Tras am la fecha va en dativo, o en acusativo con den."
+        },
+        "das": {
+          "en": "das would be neuter, but the ordinal stands for der Tag, a masculine noun.",
+          "es": "das sería neutro, pero el ordinal se refiere a der Tag, que es masculino."
+        }
+      },
+      "tr": {
+        "en": "See you on Monday, the third of March.",
+        "es": "Nos vemos el lunes, tres de marzo."
+      },
+      "examples": [
+        "Die Messe beginnt am Freitag, dem zehnten Mai.",
+        "Er kommt am Sonntag, dem ersten Juni."
+      ]
+    },
+    {
+      "id": "nachfeld-apposition-f01",
+      "kind": "form",
+      "verb": "unser + neu + Chef",
+      "person": "Nominativ",
+      "answer": "unser neuer Chef",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f02",
+      "kind": "form",
+      "verb": "unser + neu + Chef",
+      "person": "Akkusativ",
+      "answer": "unseren neuen Chef",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f03",
+      "kind": "form",
+      "verb": "unser + neu + Chef",
+      "person": "Dativ",
+      "answer": "unserem neuen Chef",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f04",
+      "kind": "form",
+      "verb": "unser + neu + Chef",
+      "person": "Genitiv",
+      "answer": "unseres neuen Chefs",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f05",
+      "kind": "form",
+      "verb": "unser + neu + Chefin",
+      "person": "Nominativ",
+      "answer": "unsere neue Chefin",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f06",
+      "kind": "form",
+      "verb": "unser + neu + Chefin",
+      "person": "Akkusativ",
+      "answer": "unsere neue Chefin",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f07",
+      "kind": "form",
+      "verb": "unser + neu + Chefin",
+      "person": "Dativ",
+      "answer": "unserer neuen Chefin",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f08",
+      "kind": "form",
+      "verb": "unser + neu + Chefin",
+      "person": "Genitiv",
+      "answer": "unserer neuen Chefin",
+      "table": "nachfeld-apposition-kasus"
+    },
+    {
+      "id": "nachfeld-apposition-f09",
+      "kind": "form",
+      "verb": "als / wie",
+      "person": "mehr",
+      "answer": "als",
+      "table": "nachfeld-apposition-vergleich"
+    },
+    {
+      "id": "nachfeld-apposition-f10",
+      "kind": "form",
+      "verb": "als / wie",
+      "person": "so",
+      "answer": "wie",
+      "table": "nachfeld-apposition-vergleich"
+    },
+    {
+      "id": "nachfeld-apposition-f11",
+      "kind": "form",
+      "verb": "als / wie",
+      "person": "anders",
+      "answer": "als",
+      "table": "nachfeld-apposition-vergleich"
+    },
+    {
+      "id": "nachfeld-apposition-f12",
+      "kind": "form",
+      "verb": "als / wie",
+      "person": "genauso",
+      "answer": "wie",
+      "table": "nachfeld-apposition-vergleich"
+    },
+    {
+      "id": "nachfeld-apposition-w01",
+      "kind": "why",
+      "es": "Ich habe lange gewartet auf diese Chance.",
+      "target": "auf",
+      "tr": {
+        "en": "I have waited a long time for this chance.",
+        "es": "He esperado mucho tiempo esta oportunidad."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the phrase is moved back for stress",
+            "es": "el grupo va al final para dar énfasis"
+          }
+        },
+        {
+          "text": {
+            "en": "auf is a separable prefix of gewartet that moved to the end",
+            "es": "auf es un prefijo separable de gewartet que pasó al final"
+          },
+          "wrong": {
+            "en": "aufwarten is not meant here. auf belongs to warten auf and introduces diese Chance.",
+            "es": "Aquí no es aufwarten. auf pertenece a warten auf e introduce diese Chance."
+          }
+        },
+        {
+          "text": {
+            "en": "every phrase with a preposition must follow the participle",
+            "es": "todo grupo con preposición debe ir después del participio"
+          },
+          "wrong": {
+            "en": "The usual order is Ich habe lange auf diese Chance gewartet. Moving it is optional.",
+            "es": "El orden habitual es Ich habe lange auf diese Chance gewartet. Moverlo es opcional."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "nachfeld-apposition-w02",
+      "kind": "why",
+      "es": "Er hat mehr verdient als sein Bruder.",
+      "target": "als",
+      "tr": {
+        "en": "He earned more than his brother.",
+        "es": "Ganó más que su hermano."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "als opens a clause about the past, so the verb goes to the end",
+            "es": "als abre una oración sobre el pasado, así que el verbo va al final"
+          },
+          "wrong": {
+            "en": "als here compares. No verb follows it, it is not the time word when.",
+            "es": "Aquí als compara. No le sigue ningún verbo, no es el cuando temporal."
+          }
+        },
+        {
+          "text": {
+            "en": "a comparison often follows the last verb",
+            "es": "una comparación suele ir después del último verbo"
+          }
+        },
+        {
+          "text": {
+            "en": "the sentence is a question, so the comparison stands last",
+            "es": "la oración es una pregunta, así que la comparación va al final"
+          },
+          "wrong": {
+            "en": "It is a statement. The position after verdient is normal for comparisons.",
+            "es": "Es una afirmación. La posición tras verdient es normal en las comparaciones."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "nachfeld-apposition-w03",
+      "kind": "why",
+      "es": "Wir sprechen mit Herrn Koch, unserem Hausmeister.",
+      "target": "unserem",
+      "tr": {
+        "en": "We are talking to Mr Koch, our caretaker.",
+        "es": "Hablamos con el señor Koch, nuestro conserje."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "dative because this noun is the person who speaks",
+            "es": "dativo porque este sustantivo es quien habla"
+          },
+          "wrong": {
+            "en": "The speakers are wir. The case comes from the noun the apposition describes.",
+            "es": "Quienes hablan son wir. El caso viene del sustantivo que describe la aposición."
+          }
+        },
+        {
+          "text": {
+            "en": "accusative, as it is the second object of the verb",
+            "es": "acusativo, porque es el segundo objeto del verbo"
+          },
+          "wrong": {
+            "en": "unserem is dative, and sprechen mit has no accusative object here.",
+            "es": "unserem es dativo, y sprechen mit no tiene aquí objeto en acusativo."
+          }
+        },
+        {
+          "text": {
+            "en": "dative, the same case as the noun after mit",
+            "es": "dativo, el mismo caso que el sustantivo tras mit"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "nachfeld-apposition-w04",
+      "kind": "why",
+      "es": "Ich muss noch einkaufen, und zwar Brot und Milch.",
+      "target": "zwar",
+      "tr": {
+        "en": "I still have to go shopping, for bread and milk to be exact.",
+        "es": "Todavía tengo que comprar algunas cosas: pan y leche."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "und zwar adds details after the verb",
+            "es": "und zwar añade detalles después del verbo"
+          }
+        },
+        {
+          "text": {
+            "en": "zwar means although and contrasts with einkaufen",
+            "es": "zwar significa aunque y contrasta con einkaufen"
+          },
+          "wrong": {
+            "en": "zwar ... aber shows a contrast. In und zwar it names the detail.",
+            "es": "zwar ... aber marca un contraste. En und zwar nombra el detalle."
+          }
+        },
+        {
+          "text": {
+            "en": "und zwar starts a new main clause with a verb of its own",
+            "es": "und zwar empieza una principal nueva con su propio verbo"
+          },
+          "wrong": {
+            "en": "No new verb follows. The words Brot und Milch belong to einkaufen.",
+            "es": "No sigue ningún verbo nuevo. Brot und Milch pertenecen a einkaufen."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
