@@ -49,14 +49,14 @@ describe('listening data', () => {
     expect(GREETINGS.durationSec).toBeGreaterThanOrEqual(0);
   });
 
-  it('English: 12 unique pairs, its own id; Hungarian has the market story, German has none', () => {
+  it('English: 12 unique pairs, its own id; Hungarian has the market story, German has five stories', () => {
     expect(GREETINGS_EN.id).toBe('en-greetings');
     expect(GREETINGS_EN.pairs).toHaveLength(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.place)).size).toBe(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.greeting)).size).toBe(12);
     expect(listeningItems('en')).toEqual([GREETINGS_EN]);
     expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU]);
-    expect(listeningItems('de')).toEqual([]);
+    expect(listeningItems('de').map((d) => d.id)).toEqual(['de-kuchen', 'de-platz', 'de-trompete', 'de-gehalt', 'de-hecke']);
   });
 
   it('Spanish has the greetings, the taxi, the lo and the gustar, in that order', () => {
