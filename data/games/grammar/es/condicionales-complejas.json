@@ -1,0 +1,1229 @@
+{
+  "schema": 2,
+  "topic": "condicionales-complejas",
+  "level": "C1",
+  "title": {
+    "en": "Conditions without a simple si",
+    "es": "Condiciones más allá de si"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Spanish can set a condition in more ways than a plain si. Watch what each one takes after it.",
+        "es": "El español pone condiciones de más formas que con un simple si. Fíjate en lo que sigue a cada una."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "Past condition, result today: si + pluperfect subjunctive + conditional (Si hubiera ahorrado, ahora tendría casa.).",
+            "es": "Condición pasada, resultado hoy: si + pluscuamperfecto de subjuntivo + condicional (Si hubiera ahorrado, ahora tendría casa.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "De + infinitive can replace si (De haberlo sabido, no habría venido. In speech: no vengo.).",
+            "es": "De + infinitivo puede sustituir a si (De haberlo sabido, no habría venido. Hablando: no vengo.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "A menos que and a no ser que mean unless: subjunctive (No voy a menos que me inviten.).",
+            "es": "A menos que y a no ser que significan excepto si: subjuntivo (No voy a menos que me inviten.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Con tal de que and siempre y cuando mean only if: subjunctive (Voy siempre y cuando tú manejes.).",
+            "es": "Con tal de que y siempre y cuando significan solo si: subjuntivo (Voy siempre y cuando tú manejes.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "En caso de que means in case it happens: subjunctive (En caso de que llames, contesto.).",
+            "es": "En caso de que significa si llega a pasar: subjuntivo (En caso de que llames, contesto.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Como + present subjunctive, at the start, is a threat or warning (Como no llegues, me voy.).",
+            "es": "Como + presente de subjuntivo, al principio, amenaza o avisa (Como no llegues, me voy.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Por si means just in case and takes the indicative (Lleva paraguas por si llueve.).",
+            "es": "Por si indica precaución y lleva indicativo (Lleva paraguas por si llueve.)."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "condiciones",
+      "noTableDeck": true,
+      "title": {
+        "en": "Ways to set a condition",
+        "es": "Formas de poner una condición"
+      },
+      "header": [
+        {
+          "en": "Link word",
+          "es": "Nexo"
+        },
+        {
+          "en": "What follows",
+          "es": "Lo que sigue"
+        },
+        {
+          "en": "Meaning",
+          "es": "Sentido"
+        }
+      ],
+      "rows": [
+        [
+          "si hubiera..., ahora",
+          "condicional",
+          "resultado de hoy"
+        ],
+        [
+          "de",
+          "infinitivo",
+          "si"
+        ],
+        [
+          "a menos que",
+          "subjuntivo",
+          "excepto si"
+        ],
+        [
+          "a no ser que",
+          "subjuntivo",
+          "excepto si"
+        ],
+        [
+          "con tal de que",
+          "subjuntivo",
+          "solo si"
+        ],
+        [
+          "siempre y cuando",
+          "subjuntivo",
+          "solo si"
+        ],
+        [
+          "en caso de que",
+          "subjuntivo",
+          "si llega a pasar"
+        ],
+        [
+          "como",
+          "presente de subjuntivo",
+          "amenaza o aviso"
+        ],
+        [
+          "por si",
+          "indicativo",
+          "precaución"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "condiciones-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Si hubiera dormido anoche, ahora no ___ (yo, tener) tanto sueño.",
+          "tendría",
+          "resultado o condición: mezcla"
+        ],
+        [
+          "Si mi mamá ___ (aprender) a manejar de joven, hoy no dependería del camión.",
+          "hubiera aprendido",
+          "resultado o condición: mezcla"
+        ],
+        [
+          "Si no hubiéramos pedido ese préstamo, ahora ___ (nosotros, vivir) más tranquilos.",
+          "viviríamos",
+          "resultado o condición: mezcla"
+        ],
+        [
+          "De ___ (saber) que venías, habría hecho pozole.",
+          "haber sabido",
+          "de + infinitivo"
+        ],
+        [
+          "De ___ (seguir) así, vas a acabar con úlcera.",
+          "seguir",
+          "de + infinitivo"
+        ],
+        [
+          "No le abras a nadie a menos que ___ (enseñar) su credencial.",
+          "enseñe",
+          "nexo + subjuntivo"
+        ],
+        [
+          "El doctor te da de alta siempre y cuando ya no ___ (tú, tener) fiebre.",
+          "tengas",
+          "nexo + subjuntivo"
+        ],
+        [
+          "Mi jefa me deja salir temprano con tal de que ___ (yo, terminar) el reporte.",
+          "termine",
+          "nexo + subjuntivo"
+        ],
+        [
+          "Vamos a ir a la boda a no ser que la abuela ___ (empeorar).",
+          "empeore",
+          "nexo + subjuntivo"
+        ],
+        [
+          "En caso de que no ___ (yo, contestar), déjale el paquete al portero.",
+          "conteste",
+          "nexo + subjuntivo"
+        ],
+        [
+          "Como el lunes ___ (yo, ver) tu carro en mi entrada, llamo a la grúa.",
+          "vea",
+          "como: aviso o amenaza"
+        ],
+        [
+          "Como el perro ___ (morder) otro zapato, duerme en el patio.",
+          "muerda",
+          "como: aviso o amenaza"
+        ],
+        [
+          "Llevo cambio por si el taxista no ___ (traer).",
+          "trae",
+          "por si: precaución"
+        ],
+        [
+          "Márcale a tu hermano por si todavía ___ (estar) en el aeropuerto.",
+          "está",
+          "por si: precaución"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "In case: two ways",
+        "es": "Por si llega el caso: dos formas"
+      },
+      "pairs": [
+        {
+          "a": "en caso de que llueva",
+          "b": "por si llueve",
+          "note": {
+            "en": "En caso de que says what to do if it happens; por si explains a precaution taken now.",
+            "es": "En caso de que dice qué hacer si pasa; por si explica una precaución de ahora."
+          },
+          "examples": [
+            {
+              "es": "En caso de que llueva, la fiesta es adentro.",
+              "tr": {
+                "en": "If it rains, the party is indoors.",
+                "es": "En caso de que llueva, la fiesta es adentro."
+              }
+            },
+            {
+              "es": "Metí las sillas por si llueve.",
+              "tr": {
+                "en": "I brought the chairs in just in case it rains.",
+                "es": "Metí las sillas por si llueve."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Como with the indicative means since: Como no vienes, me voy. With the subjunctive it warns: Como no vengas, me voy.",
+        "es": "Como con indicativo significa ya que: Como no vienes, me voy. Con subjuntivo avisa: Como no vengas, me voy."
+      }
+    }
+  ],
+  "speak": {
+    "en": "A condition does not always need the plain word for if. An unreal condition in the past can have its result today, and then the result goes in the simple conditional. A short preposition with an infinitive can stand for the whole condition. The links that mean unless, only if or in the event that always take the subjunctive. At the start of a sentence, the word for as turns into a warning when the subjunctive follows. The phrase for just in case keeps the indicative.",
+    "es": "La condición no siempre necesita un simple si. Una condición irreal del pasado puede tener su resultado hoy, y entonces el resultado va en condicional simple. La preposición de con infinitivo puede sustituir a toda la condición. Los nexos que significan excepto si, solo si o si llega a pasar siempre llevan subjuntivo. Al principio de la oración, como con subjuntivo se vuelve una advertencia. La expresión de precaución por si mantiene el indicativo."
+  },
+  "glossary": [
+    {
+      "word": "poncha",
+      "gloss": {
+        "en": "goes flat (tyre)",
+        "es": "se poncha (se queda sin aire)"
+      }
+    },
+    {
+      "word": "refacción",
+      "gloss": {
+        "en": "spare part; spare (tyre)",
+        "es": "refacción (pieza de repuesto)"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "cc-ch-01",
+      "sentence": "Si hubiera comprado ese terreno, hoy ___ dueño de dos casas.",
+      "options": [
+        "seré",
+        "sería",
+        "soy"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The purchase never happened and hoy looks at the present: sería.",
+        "es": "La compra no ocurrió y hoy mira al presente: sería."
+      },
+      "wrong": {
+        "seré": {
+          "en": "Seré promises a real future, but hubiera comprado is unreal.",
+          "es": "Seré promete un futuro real, pero hubiera comprado es irreal."
+        },
+        "soy": {
+          "en": "Soy states a fact, but hubiera comprado says it did not happen.",
+          "es": "Soy afirma un hecho, pero hubiera comprado dice que no ocurrió."
+        }
+      },
+      "examples": [
+        "Si hubiera estudiado, hoy ganaría más.",
+        "Si no me hubiera mudado, ahora estaría cerca."
+      ],
+      "tr": {
+        "en": "If I had bought that land, today I would own two houses.",
+        "es": "Si hubiera comprado ese terreno, hoy sería dueño de dos casas."
+      }
+    },
+    {
+      "id": "cc-ch-02",
+      "sentence": "Si anoche no ___ tanto, ahorita no me dolería la cabeza.",
+      "options": [
+        "hubiera tomado",
+        "tomaría",
+        "he tomado"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Anoche is past and did not go that way: hubiera tomado.",
+        "es": "Anoche es pasado y no fue así: hubiera tomado."
+      },
+      "wrong": {
+        "tomaría": {
+          "en": "After si the conditional tomaría does not go.",
+          "es": "Después de si no va el condicional tomaría."
+        },
+        "he tomado": {
+          "en": "He tomado is a fact, but me dolería is unreal.",
+          "es": "He tomado es un hecho, pero me dolería es irreal."
+        }
+      },
+      "examples": [
+        "Si hubiera cenado, ahora no tendría hambre.",
+        "Si no hubiera corrido, hoy no me dolería la pierna."
+      ],
+      "tr": {
+        "en": "If I had not drunk so much last night, my head would not hurt now.",
+        "es": "Si anoche no hubiera tomado tanto, ahorita no me dolería la cabeza."
+      }
+    },
+    {
+      "id": "cc-ch-03",
+      "sentence": "Si mi papá no hubiera vendido la tienda, ahora yo ___ ahí.",
+      "options": [
+        "trabajaré",
+        "trabajo",
+        "trabajaría"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The sale did happen, so working there now is imaginary: trabajaría.",
+        "es": "La venta sí ocurrió, así que trabajar ahí es imaginario: trabajaría."
+      },
+      "wrong": {
+        "trabajaré": {
+          "en": "Trabajaré is a plan, but the shop is already sold.",
+          "es": "Trabajaré es un plan, pero la tienda ya se vendió."
+        },
+        "trabajo": {
+          "en": "Trabajo would be true today, but hubiera vendido makes it unreal.",
+          "es": "Trabajo sería verdad hoy, pero hubiera vendido lo hace irreal."
+        }
+      },
+      "examples": [
+        "Si no hubiera llovido, ahora estaríamos afuera.",
+        "Si hubiera dicho que sí, hoy viviría allá."
+      ],
+      "tr": {
+        "en": "If my dad had not sold the shop, I would be working there now.",
+        "es": "Si mi papá no hubiera vendido la tienda, ahora yo trabajaría ahí."
+      }
+    },
+    {
+      "id": "cc-ch-04",
+      "sentence": "De ___ que el boleto costaba tanto, me habría quedado.",
+      "options": [
+        "hubiera sabido",
+        "haber sabido",
+        "sé"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "De stands for si and takes an infinitive: haber sabido.",
+        "es": "De equivale a si y lleva infinitivo: haber sabido."
+      },
+      "wrong": {
+        "hubiera sabido": {
+          "en": "You may hear de hubiera in Mexico, but the norm after de is the infinitive.",
+          "es": "De hubiera se oye en México, pero la norma tras de es el infinitivo."
+        },
+        "sé": {
+          "en": "Sé is a present indicative; after de it cannot stand.",
+          "es": "Sé es presente de indicativo; no cabe después de de."
+        }
+      },
+      "examples": [
+        "De haber visto la fila, me habría ido.",
+        "De haberme avisado, habría llegado antes."
+      ],
+      "tr": {
+        "en": "Had I known the ticket cost so much, I would have stayed.",
+        "es": "De haber sabido que el boleto costaba tanto, me habría quedado."
+      }
+    },
+    {
+      "id": "cc-ch-05",
+      "sentence": "De ___ así las cosas, vamos a cambiar de plomero.",
+      "options": [
+        "seguir",
+        "sigan",
+        "siguiendo"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "De + infinitive means if this goes on: seguir.",
+        "es": "De + infinitivo significa si esto continúa: seguir."
+      },
+      "wrong": {
+        "sigan": {
+          "en": "After de alone there is no que, so sigan has no place.",
+          "es": "Tras de, sin que, no hay lugar para sigan."
+        },
+        "siguiendo": {
+          "en": "The preposition de does not take a gerund like siguiendo.",
+          "es": "La preposición de no admite un gerundio como siguiendo."
+        }
+      },
+      "examples": [
+        "De llover mañana, se cancela el partido.",
+        "De ser cierto, habrá problemas."
+      ],
+      "tr": {
+        "en": "If things go on like this, we are changing plumbers.",
+        "es": "De seguir así las cosas, vamos a cambiar de plomero."
+      }
+    },
+    {
+      "id": "cc-ch-06",
+      "sentence": "De no ___ sido por mi vecina, se me quema la cocina.",
+      "options": [
+        "hubiera",
+        "había",
+        "haber"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "De no + infinitive means if it had not been: haber.",
+        "es": "De no + infinitivo significa si no hubiera: haber."
+      },
+      "wrong": {
+        "hubiera": {
+          "en": "After de no comes the infinitive haber; hubiera needs si no instead.",
+          "es": "Tras de no va el infinitivo haber; hubiera necesita si no."
+        },
+        "había": {
+          "en": "Había is a conjugated past, and de needs the infinitive.",
+          "es": "Había es un pasado conjugado, y de pide infinitivo."
+        }
+      },
+      "examples": [
+        "De no haber sido por ti, pierdo el vuelo.",
+        "De no ser por el café, me duermo."
+      ],
+      "tr": {
+        "en": "Had it not been for my neighbour, my kitchen would have burned.",
+        "es": "De no haber sido por mi vecina, se me quema la cocina."
+      }
+    },
+    {
+      "id": "cc-ch-07",
+      "sentence": "No pienso firmar el contrato a menos que ___ esa cláusula.",
+      "options": [
+        "quitan",
+        "quiten",
+        "quitarán"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A menos que always takes the subjunctive: quiten.",
+        "es": "A menos que siempre lleva subjuntivo: quiten."
+      },
+      "wrong": {
+        "quitan": {
+          "en": "Quitan is indicative, which a menos que does not accept.",
+          "es": "Quitan es indicativo, y a menos que no lo admite."
+        },
+        "quitarán": {
+          "en": "It is in the future, but a menos que still blocks quitarán.",
+          "es": "Es futuro, pero a menos que no deja usar quitarán."
+        }
+      },
+      "examples": [
+        "No voy a menos que vaya mi hermana.",
+        "No compro nada a menos que haya descuento."
+      ],
+      "tr": {
+        "en": "I will not sign the contract unless they remove that clause.",
+        "es": "No pienso firmar el contrato a menos que quiten esa cláusula."
+      }
+    },
+    {
+      "id": "cc-ch-08",
+      "sentence": "Te presto la camioneta siempre y cuando la ___ con gasolina.",
+      "options": [
+        "devuelves",
+        "devolverás",
+        "devuelvas"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Siempre y cuando sets the requirement of the loan: devuelvas.",
+        "es": "Siempre y cuando pone el requisito del préstamo: devuelvas."
+      },
+      "wrong": {
+        "devuelves": {
+          "en": "Devuelves is indicative; a requirement takes the subjunctive.",
+          "es": "Devuelves es indicativo; un requisito pide subjuntivo."
+        },
+        "devolverás": {
+          "en": "After siempre y cuando the future devolverás does not go.",
+          "es": "Después de siempre y cuando no va el futuro devolverás."
+        }
+      },
+      "examples": [
+        "Acepto siempre y cuando me paguen hoy.",
+        "Puedes salir siempre y cuando avises."
+      ],
+      "tr": {
+        "en": "I will lend you the pickup as long as you return it with petrol.",
+        "es": "Te presto la camioneta siempre y cuando la devuelvas con gasolina."
+      }
+    },
+    {
+      "id": "cc-ch-09",
+      "sentence": "Mi hijo barre con tal de que no le ___ la tarea.",
+      "options": [
+        "revisen",
+        "revisan",
+        "revisar"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Con tal de que introduces the price of the deal: revisen.",
+        "es": "Con tal de que introduce el precio del trato: revisen."
+      },
+      "wrong": {
+        "revisan": {
+          "en": "Revisan is indicative, and con tal de que never takes it.",
+          "es": "Revisan es indicativo, y con tal de que no lo admite."
+        },
+        "revisar": {
+          "en": "With que and no le, a conjugated verb is needed, not revisar.",
+          "es": "Con que y no le hace falta un verbo conjugado, no revisar."
+        }
+      },
+      "examples": [
+        "Hago lo que sea con tal de que te calmes.",
+        "Pago yo con tal de que nos vayamos ya."
+      ],
+      "tr": {
+        "en": "My son sweeps as long as nobody checks his homework.",
+        "es": "Mi hijo barre con tal de que no le revisen la tarea."
+      }
+    },
+    {
+      "id": "cc-ch-10",
+      "sentence": "En caso de que ___ la luz, hay velas en el cajón.",
+      "options": [
+        "se va",
+        "se vaya",
+        "se irá"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "En caso de que prepares for something possible: se vaya.",
+        "es": "En caso de que prevé algo posible: se vaya."
+      },
+      "wrong": {
+        "se va": {
+          "en": "Se va is indicative; en caso de que needs the subjunctive.",
+          "es": "Se va es indicativo; en caso de que pide subjuntivo."
+        },
+        "se irá": {
+          "en": "Se irá predicts, but en caso de que only supposes.",
+          "es": "Se irá predice, pero en caso de que solo supone."
+        }
+      },
+      "examples": [
+        "En caso de que tiemble, salgan con calma.",
+        "En caso de que haya dudas, llámenme."
+      ],
+      "tr": {
+        "en": "In case the power goes out, there are candles in the drawer.",
+        "es": "En caso de que se vaya la luz, hay velas en el cajón."
+      }
+    },
+    {
+      "id": "cc-ch-11",
+      "sentence": "Como no ___ la renta antes del viernes, el casero nos corre.",
+      "options": [
+        "pagar",
+        "pagáramos",
+        "paguemos"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Como + present subjunctive warns about Friday: paguemos.",
+        "es": "Como + presente de subjuntivo avisa sobre el viernes: paguemos."
+      },
+      "wrong": {
+        "pagar": {
+          "en": "Como opens a clause here, so the bare infinitive pagar cannot do.",
+          "es": "Como abre una oración, no sirve el infinitivo pagar."
+        },
+        "pagáramos": {
+          "en": "Nos corre is present, so the past pagáramos does not match.",
+          "es": "Nos corre es presente, el pasado pagáramos no concuerda."
+        }
+      },
+      "examples": [
+        "Como llegues borracho, duermes afuera.",
+        "Como no estudies, no sales el sábado."
+      ],
+      "tr": {
+        "en": "If we do not pay the rent by Friday, the landlord will throw us out.",
+        "es": "Como no paguemos la renta antes del viernes, el casero nos corre."
+      }
+    },
+    {
+      "id": "cc-ch-12",
+      "sentence": "Como me ___ a despertar a las cinco, te quedas sin desayuno.",
+      "options": [
+        "vuelvas",
+        "volver",
+        "volvieras"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It is a threat about next time: vuelvas.",
+        "es": "Es una amenaza para la próxima vez: vuelvas."
+      },
+      "wrong": {
+        "volver": {
+          "en": "Volver has no person, but me and como ask for a conjugated verb.",
+          "es": "Volver no tiene persona, pero como pide un verbo conjugado."
+        },
+        "volvieras": {
+          "en": "Te quedas is present, so the warning cannot use volvieras.",
+          "es": "Te quedas es presente, el aviso no admite volvieras."
+        }
+      },
+      "examples": [
+        "Como toques mi pastel, me enojo.",
+        "Como se entere tu mamá, nos mata."
+      ],
+      "tr": {
+        "en": "Wake me at five again and you get no breakfast.",
+        "es": "Como me vuelvas a despertar a las cinco, te quedas sin desayuno."
+      }
+    },
+    {
+      "id": "cc-ch-13",
+      "sentence": "Te anoto la dirección por si se te ___ el celular.",
+      "options": [
+        "descargue",
+        "descargará",
+        "descarga"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Por si is a precaution and takes the indicative: descarga.",
+        "es": "Por si es precaución y lleva indicativo: descarga."
+      },
+      "wrong": {
+        "descargue": {
+          "en": "Por si does not take the present subjunctive descargue.",
+          "es": "Por si no admite el presente de subjuntivo descargue."
+        },
+        "descargará": {
+          "en": "After por si the future descargará is not used.",
+          "es": "Después de por si no se usa el futuro descargará."
+        }
+      },
+      "examples": [
+        "Llevo suéter por si hace frío.",
+        "Te dejo mi número por si necesitas algo."
+      ],
+      "tr": {
+        "en": "I am writing down the address in case your phone dies.",
+        "es": "Te anoto la dirección por si se te descarga el celular."
+      }
+    },
+    {
+      "id": "cc-ch-14",
+      "sentence": "Guardo el ticket por si la licuadora no ___.",
+      "options": [
+        "funcione",
+        "funciona",
+        "funcionará"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The ticket is a precaution, so por si takes funciona.",
+        "es": "El ticket es precaución: por si lleva funciona."
+      },
+      "wrong": {
+        "funcione": {
+          "en": "Funcione would follow en caso de que, not por si.",
+          "es": "Funcione iría con en caso de que, no con por si."
+        },
+        "funcionará": {
+          "en": "Por si already looks ahead and does not take funcionará.",
+          "es": "Por si ya mira al futuro y no admite funcionará."
+        }
+      },
+      "examples": [
+        "Cierro con llave por si viene alguien raro.",
+        "Anoto todo por si se me olvida."
+      ],
+      "tr": {
+        "en": "I keep the receipt in case the blender does not work.",
+        "es": "Guardo el ticket por si la licuadora no funciona."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "cc-match-01",
+      "pairs": [
+        {
+          "es": "a menos que",
+          "en": "unless"
+        },
+        {
+          "es": "siempre y cuando",
+          "en": "as long as"
+        },
+        {
+          "es": "por si acaso",
+          "en": "just in case"
+        },
+        {
+          "es": "de haberlo sabido",
+          "en": "had I known"
+        },
+        {
+          "es": "de ser así",
+          "en": "if so"
+        },
+        {
+          "es": "como no vengas",
+          "en": "if you don't come"
+        }
+      ]
+    },
+    {
+      "id": "cc-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Si hubiera dormido anoche, ahora no ___ (yo, tener) tanto sueño.",
+      "answer": "tendría",
+      "table": "condiciones-frases",
+      "wrong": {
+        "tuviera": {
+          "en": "You may hear it in Mexico, but the standard result is the conditional: tendría.",
+          "es": "Se oye en México, pero la norma para el resultado es el condicional: tendría."
+        }
+      }
+    },
+    {
+      "id": "cc-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Si mi mamá ___ (aprender) a manejar de joven, hoy no dependería del camión.",
+      "answer": "hubiera aprendido",
+      "accept": [
+        "hubiese aprendido"
+      ],
+      "table": "condiciones-frases",
+      "wrong": {
+        "aprendió": {
+          "en": "De joven is an unreal past here, so the indicative does not fit: hubiera aprendido.",
+          "es": "De joven es aquí un pasado irreal, no cabe el indicativo: hubiera aprendido."
+        }
+      }
+    },
+    {
+      "id": "cc-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Si no hubiéramos pedido ese préstamo, ahora ___ (nosotros, vivir) más tranquilos.",
+      "answer": "viviríamos",
+      "table": "condiciones-frases",
+      "wrong": {
+        "habríamos vivido": {
+          "en": "Ahora puts the result in the present, so the simple conditional: viviríamos.",
+          "es": "Ahora pone el resultado en el presente, va el condicional simple: viviríamos."
+        }
+      }
+    },
+    {
+      "id": "cc-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "De ___ (saber) que venías, habría hecho pozole.",
+      "answer": "haber sabido",
+      "accept": [
+        "saber"
+      ],
+      "table": "condiciones-frases",
+      "wrong": {
+        "hubiera sabido": {
+          "en": "Heard in Mexico, but the standard form after de is the infinitive: haber sabido.",
+          "es": "Se oye en México, pero la norma después de de es el infinitivo: haber sabido."
+        }
+      }
+    },
+    {
+      "id": "cc-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "De ___ (seguir) así, vas a acabar con úlcera.",
+      "answer": "seguir",
+      "table": "condiciones-frases",
+      "wrong": {
+        "sigues": {
+          "en": "Sigues would need si; after de the verb stays in the infinitive: seguir.",
+          "es": "Sigues pediría si; después de de el verbo queda en infinitivo: seguir."
+        }
+      }
+    },
+    {
+      "id": "cc-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "No le abras a nadie a menos que ___ (enseñar) su credencial.",
+      "answer": "enseñe",
+      "table": "condiciones-frases",
+      "wrong": {
+        "enseña": {
+          "en": "A menos que always takes the subjunctive: enseñe.",
+          "es": "A menos que siempre lleva subjuntivo: enseñe."
+        }
+      }
+    },
+    {
+      "id": "cc-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El doctor te da de alta siempre y cuando ya no ___ (tú, tener) fiebre.",
+      "answer": "tengas",
+      "table": "condiciones-frases",
+      "wrong": {
+        "tienes": {
+          "en": "Siempre y cuando states a requirement, so the subjunctive: tengas.",
+          "es": "Siempre y cuando pone un requisito, va el subjuntivo: tengas."
+        }
+      }
+    },
+    {
+      "id": "cc-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi jefa me deja salir temprano con tal de que ___ (yo, terminar) el reporte.",
+      "answer": "termine",
+      "table": "condiciones-frases",
+      "wrong": {
+        "terminar": {
+          "en": "Que opens a clause with its own verb, so it cannot be an infinitive: termine.",
+          "es": "Que abre una oración con verbo propio, no cabe el infinitivo: termine."
+        }
+      }
+    },
+    {
+      "id": "cc-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Vamos a ir a la boda a no ser que la abuela ___ (empeorar).",
+      "answer": "empeore",
+      "table": "condiciones-frases",
+      "wrong": {
+        "empeorará": {
+          "en": "It is about the future, but a no ser que wants the subjunctive: empeore.",
+          "es": "Habla del futuro, pero a no ser que pide subjuntivo: empeore."
+        }
+      }
+    },
+    {
+      "id": "cc-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "En caso de que no ___ (yo, contestar), déjale el paquete al portero.",
+      "answer": "conteste",
+      "accept": [
+        "contestara",
+        "contestase"
+      ],
+      "table": "condiciones-frases",
+      "wrong": {
+        "contesto": {
+          "en": "En caso de que does not take the indicative: conteste.",
+          "es": "En caso de que no admite indicativo: conteste."
+        }
+      }
+    },
+    {
+      "id": "cc-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Como el lunes ___ (yo, ver) tu carro en mi entrada, llamo a la grúa.",
+      "answer": "vea",
+      "table": "condiciones-frases",
+      "wrong": {
+        "veo": {
+          "en": "El lunes has not come yet and this is a warning, so the subjunctive: vea.",
+          "es": "El lunes no ha llegado y esto es un aviso, así que va el subjuntivo: vea."
+        }
+      }
+    },
+    {
+      "id": "cc-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Como el perro ___ (morder) otro zapato, duerme en el patio.",
+      "answer": "muerda",
+      "table": "condiciones-frases",
+      "wrong": {
+        "morderá": {
+          "en": "A warning with como uses the present subjunctive, not the future: muerda.",
+          "es": "El aviso con como usa presente de subjuntivo, no futuro: muerda."
+        }
+      }
+    },
+    {
+      "id": "cc-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Llevo cambio por si el taxista no ___ (traer).",
+      "answer": "trae",
+      "accept": [
+        "trajera",
+        "trajese"
+      ],
+      "table": "condiciones-frases",
+      "wrong": {
+        "traiga": {
+          "en": "Por si never takes the present subjunctive: trae.",
+          "es": "Por si nunca lleva presente de subjuntivo: trae."
+        }
+      }
+    },
+    {
+      "id": "cc-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Márcale a tu hermano por si todavía ___ (estar) en el aeropuerto.",
+      "answer": "está",
+      "accept": [
+        "estuviera",
+        "estuviese"
+      ],
+      "table": "condiciones-frases",
+      "wrong": {
+        "esté": {
+          "en": "Por si takes the indicative, even when you are not sure: está.",
+          "es": "Por si lleva indicativo, aunque no haya seguridad: está."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "cc-why-01",
+      "es": "Si hubiera ido al dentista a tiempo, hoy no me dolería la muela.",
+      "target": "dolería",
+      "tr": {
+        "en": "If I had seen the dentist in time, my tooth would not hurt today.",
+        "es": "Si hubiera ido al dentista a tiempo, hoy no me dolería la muela."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "something that was over before that visit",
+            "es": "algo que terminó antes de esa visita"
+          },
+          "wrong": {
+            "en": "Hoy is in the sentence: the pain is measured now.",
+            "es": "La frase dice hoy: el dolor se mide ahora."
+          }
+        },
+        {
+          "text": {
+            "en": "a present result of an unreal past",
+            "es": "consecuencia actual de un pasado irreal"
+          }
+        },
+        {
+          "text": {
+            "en": "a plan that will surely happen",
+            "es": "un plan que seguro se cumple"
+          },
+          "wrong": {
+            "en": "Si hubiera ido says the visit never took place.",
+            "es": "Si hubiera ido dice que la visita no ocurrió."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "cc-why-02",
+      "es": "De haber visto el letrero, no me habría estacionado ahí.",
+      "target": "De haber visto",
+      "tr": {
+        "en": "Had I seen the sign, I would not have parked there.",
+        "es": "De haber visto el letrero, no me habría estacionado ahí."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it stands for a condition about the past",
+            "es": "equivale a una condición sobre el pasado"
+          }
+        },
+        {
+          "text": {
+            "en": "it tells where the information comes from",
+            "es": "indica de dónde viene la información"
+          },
+          "wrong": {
+            "en": "No source is named: me habría estacionado asks for a condition.",
+            "es": "No se nombra fuente: me habría estacionado pide una condición."
+          }
+        },
+        {
+          "text": {
+            "en": "it says what happened right after",
+            "es": "cuenta lo que pasó enseguida"
+          },
+          "wrong": {
+            "en": "No habría shows the sign was never seen.",
+            "es": "No habría muestra que el letrero no se vio."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "cc-why-03",
+      "es": "No salimos hoy a menos que deje de llover.",
+      "target": "a menos que",
+      "tr": {
+        "en": "We are not going out today unless it stops raining.",
+        "es": "No salimos hoy a menos que deje de llover."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the reason why everyone is staying in",
+            "es": "el motivo por el que nadie sale"
+          },
+          "wrong": {
+            "en": "The rain has not stopped yet: deje names a possibility, not a cause.",
+            "es": "Todavía llueve: deje nombra una posibilidad, no una causa."
+          }
+        },
+        {
+          "text": {
+            "en": "the hour we will go out",
+            "es": "la hora exacta de la salida"
+          },
+          "wrong": {
+            "en": "No salimos depends on the rain, not on a clock.",
+            "es": "No salimos depende de la lluvia, no del reloj."
+          }
+        },
+        {
+          "text": {
+            "en": "the only exception to the plan",
+            "es": "la única excepción al plan"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "cc-why-04",
+      "es": "Te cuido al gato siempre y cuando me dejes su comida.",
+      "target": "siempre y cuando",
+      "tr": {
+        "en": "I will look after your cat as long as you leave me its food.",
+        "es": "Te cuido al gato siempre y cuando me dejes su comida."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a habit that repeats every time",
+            "es": "una costumbre que se repite cada vez"
+          },
+          "wrong": {
+            "en": "Dejes is subjunctive and asks for one favour, not a habit.",
+            "es": "Dejes es subjuntivo y pide un favor, no una costumbre."
+          }
+        },
+        {
+          "text": {
+            "en": "a requirement: without it, no deal",
+            "es": "un requisito: sin él no hay trato"
+          }
+        },
+        {
+          "text": {
+            "en": "a point in time that is already fixed",
+            "es": "un momento futuro ya fijado"
+          },
+          "wrong": {
+            "en": "No time is agreed: me dejes may or may not happen.",
+            "es": "No hay hora acordada: me dejes puede pasar o no."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "cc-why-05",
+      "es": "Como vuelvas a llegar tarde, te quedas sin cena.",
+      "target": "vuelvas",
+      "tr": {
+        "en": "Come home late again and you get no dinner.",
+        "es": "Como vuelvas a llegar tarde, te quedas sin cena."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a warning about what may happen",
+            "es": "una advertencia sobre lo que puede pasar"
+          }
+        },
+        {
+          "text": {
+            "en": "the cause of something that both people already know",
+            "es": "la causa de algo que ambos ya saben"
+          },
+          "wrong": {
+            "en": "A known cause would take vuelves, not vuelvas.",
+            "es": "Una causa sabida pediría vuelves, no vuelvas."
+          }
+        },
+        {
+          "text": {
+            "en": "a comparison with how another person behaves",
+            "es": "una comparación con la conducta de otro"
+          },
+          "wrong": {
+            "en": "Nobody else appears: te quedas speaks to one person.",
+            "es": "No aparece nadie más: te quedas habla a una persona."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "cc-why-06",
+      "es": "Cargo una llanta de refacción por si se poncha alguna.",
+      "target": "por si",
+      "tr": {
+        "en": "I carry a spare tyre in case one goes flat.",
+        "es": "Cargo una llanta de refacción por si se poncha alguna."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a requirement before anyone may start driving",
+            "es": "un requisito antes de poder manejar"
+          },
+          "wrong": {
+            "en": "Se poncha has not happened and nothing is demanded: cargo is a choice.",
+            "es": "Nadie exige nada: cargo es una decisión propia."
+          }
+        },
+        {
+          "text": {
+            "en": "what comes after a flat tyre",
+            "es": "lo que sigue a una ponchadura"
+          },
+          "wrong": {
+            "en": "Cargo happens now, before any tyre is flat.",
+            "es": "Cargo pasa ahora, antes de cualquier ponchadura."
+          }
+        },
+        {
+          "text": {
+            "en": "a precaution against something possible",
+            "es": "una precaución ante algo posible"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

@@ -1,0 +1,1647 @@
+{
+  "schema": 2,
+  "topic": "prefijos-sufijos",
+  "level": "C1",
+  "title": {
+    "en": "Building words: beginnings and endings",
+    "es": "Prefijos y sufijos"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Small pieces build new words. Learn them and you can guess many.",
+        "es": "Piezas pequeñas forman palabras nuevas. Con ellas adivinas muchas."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "des- and in- give the opposite: desordenado, injusto.",
+            "es": "des- e in- dan lo contrario: desordenado, injusto."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "in- changes before some letters: imposible, ilegal, irreal.",
+            "es": "in- cambia ante algunas letras: imposible, ilegal, irreal."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "re- again, sobre- too much, sub- under, ante- before.",
+            "es": "re- otra vez, sobre- de más, sub- debajo, ante- antes."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Nouns from adjectives: bondad, rapidez, tristeza, locura.",
+            "es": "Sustantivos de adjetivos: bondad, rapidez, tristeza, locura."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Nouns from verbs: crecimiento, reparación.",
+            "es": "Sustantivos de verbos: crecimiento, reparación."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "-ble: it can be done (lavable). -oso: full of it (lluvioso).",
+            "es": "-ble: se puede (lavable). -oso: lleno de (lluvioso)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "-ero is often the person, -ería the shop: zapatero, zapatería.",
+            "es": "-ero suele ser la persona, -ería la tienda: zapatero, zapatería."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "prefijos-terminaciones",
+      "noTableDeck": true,
+      "title": {
+        "en": "What an ending says",
+        "es": "Lo que dice la terminación"
+      },
+      "header": [
+        {
+          "en": "Ending",
+          "es": "Terminación"
+        },
+        {
+          "en": "Says",
+          "es": "Dice"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "-ito",
+          "pequeño o con cariño",
+          "un cafecito"
+        ],
+        [
+          "-ote",
+          "grande, sin elegancia",
+          "una narizota"
+        ],
+        [
+          "-zote",
+          "muy grande",
+          "un favorzote"
+        ],
+        [
+          "-azo",
+          "golpe o admiración",
+          "un portazo"
+        ],
+        [
+          "-ón",
+          "que lo hace mucho",
+          "un llorón"
+        ],
+        [
+          "-ucho",
+          "feo o malo",
+          "un cuartucho"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "prefijos-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Don Beto devolvió la cartera: su ___ (honesto, sustantivo) me sorprendió.",
+          "honestidad",
+          "-dad"
+        ],
+        [
+          "La ___ (oscuro, sustantivo) del pasillo asusta hasta al gato.",
+          "oscuridad",
+          "-dad"
+        ],
+        [
+          "Come con tanta ___ (rápido, sustantivo) que ni saborea la sopa.",
+          "rapidez",
+          "-ez"
+        ],
+        [
+          "Qué ___ (triste, sustantivo) ver cerrada la fonda de doña Lupe.",
+          "tristeza",
+          "-eza"
+        ],
+        [
+          "El ropero no entra: su ___ (alto, sustantivo) pasa de dos metros.",
+          "altura",
+          "-ura"
+        ],
+        [
+          "El ___ (crecer, sustantivo) del pueblo trajo tráfico y dos bancos.",
+          "crecimiento",
+          "-miento"
+        ],
+        [
+          "La ___ (reparar, sustantivo) del boiler cuesta casi como uno nuevo.",
+          "reparación",
+          "-ción"
+        ],
+        [
+          "Esta chamarra es ___ (lavar, que se puede): métela a la lavadora.",
+          "lavable",
+          "-ble"
+        ],
+        [
+          "Julio es muy ___ (lluvia, adjetivo): no salgas sin paraguas.",
+          "lluvioso",
+          "-oso"
+        ],
+        [
+          "Estacionarse en la rampa de la clínica es ___ (legal, contrario).",
+          "ilegal",
+          "i-"
+        ],
+        [
+          "Manejar de noche sin luces es muy ___ (prudente, contrario).",
+          "imprudente",
+          "im-"
+        ],
+        [
+          "El elevador no sube porque trae ___ (peso, de más).",
+          "sobrepeso",
+          "sobre-"
+        ],
+        [
+          "Los bolillos calientitos los compro en la ___ (pan, tienda) de la esquina.",
+          "panadería",
+          "-ería"
+        ],
+        [
+          "El ___ (zapato, oficio) me cambió las suelas en un día.",
+          "zapatero",
+          "-ero"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Person or place, fond or scornful?",
+        "es": "¿Persona o lugar, cariño o desprecio?"
+      },
+      "pairs": [
+        {
+          "a": "el panadero",
+          "b": "la panadería",
+          "note": {
+            "en": "El panadero bakes the bread. La panadería sells it.",
+            "es": "El panadero hace el pan. La panadería lo vende."
+          },
+          "examples": [
+            {
+              "es": "El panadero empieza a las cuatro.",
+              "tr": {
+                "en": "The baker starts at four.",
+                "es": "El panadero empieza a las cuatro."
+              }
+            },
+            {
+              "es": "La panadería abre a las siete.",
+              "tr": {
+                "en": "The bakery opens at seven.",
+                "es": "La panadería abre a las siete."
+              }
+            }
+          ]
+        },
+        {
+          "a": "una casita",
+          "b": "una casucha",
+          "note": {
+            "en": "Una casita is small and cosy. Una casucha is a poor shack.",
+            "es": "Una casita: pequeña y querida. Una casucha: pobre y fea."
+          },
+          "examples": [
+            {
+              "es": "Tienen una casita con jardín.",
+              "tr": {
+                "en": "They have a sweet little house with a garden.",
+                "es": "Tienen una casita con jardín."
+              }
+            },
+            {
+              "es": "Le rentaron una casucha sin agua.",
+              "tr": {
+                "en": "They rented him a shack with no water.",
+                "es": "Le rentaron una casucha sin agua."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Not every in- or re- is a prefix: interesante, regalo.",
+        "es": "No todo in- o re- es prefijo: interesante, regalo."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Spanish builds many words from smaller pieces. Some pieces at the start of a word give its opposite, and others mean again, too much, under or before. Endings can turn a quality or an action into a noun. One ending says that something can be done, another that something is full of it. Other endings name the person who does a job and the place where it is sold. Endings can also show size, affection, admiration or scorn.",
+    "es": "El español forma muchas palabras con piezas pequeñas. Unas al principio dan lo contrario, y otras dicen otra vez, de más, debajo o antes. Las terminaciones convierten una cualidad o una acción en sustantivo. Una dice que algo se puede hacer y otra que algo está lleno de eso. Otras nombran a la persona que hace un oficio y el lugar donde se vende. También muestran tamaño, cariño, admiración o desprecio."
+  },
+  "glossary": [
+    {
+      "word": "aventó",
+      "gloss": {
+        "en": "threw",
+        "es": "tiró"
+      }
+    },
+    {
+      "word": "toluca",
+      "gloss": {
+        "en": "a city near Mexico City",
+        "es": "ciudad cerca de la Ciudad de México"
+      }
+    },
+    {
+      "word": "irresponsable",
+      "gloss": {
+        "en": "irresponsible",
+        "es": "que no es responsable"
+      }
+    },
+    {
+      "word": "reescribir",
+      "gloss": {
+        "en": "to rewrite",
+        "es": "escribir otra vez"
+      }
+    },
+    {
+      "word": "releer",
+      "gloss": {
+        "en": "to reread",
+        "es": "leer otra vez"
+      }
+    },
+    {
+      "word": "recalentar",
+      "gloss": {
+        "en": "to reheat",
+        "es": "calentar otra vez"
+      }
+    },
+    {
+      "word": "sobrecargado",
+      "gloss": {
+        "en": "overloaded",
+        "es": "con demasiada carga"
+      }
+    },
+    {
+      "word": "subterráneo",
+      "gloss": {
+        "en": "underground",
+        "es": "debajo de la tierra"
+      }
+    },
+    {
+      "word": "subterránea",
+      "gloss": {
+        "en": "underground",
+        "es": "debajo de la tierra"
+      }
+    },
+    {
+      "word": "anteanoche",
+      "gloss": {
+        "en": "the night before last",
+        "es": "la noche de anteayer"
+      }
+    },
+    {
+      "word": "ponte",
+      "gloss": {
+        "en": "put on (command)",
+        "es": "colócate"
+      }
+    },
+    {
+      "word": "locura",
+      "gloss": {
+        "en": "madness, a crazy thing",
+        "es": "algo sin sentido"
+      }
+    },
+    {
+      "word": "locuras",
+      "gloss": {
+        "en": "crazy things",
+        "es": "cosas sin sentido"
+      }
+    },
+    {
+      "word": "intomable",
+      "gloss": {
+        "en": "undrinkable",
+        "es": "que no se puede tomar"
+      }
+    },
+    {
+      "word": "insoportable",
+      "gloss": {
+        "en": "unbearable",
+        "es": "que no se aguanta"
+      }
+    },
+    {
+      "word": "incomible",
+      "gloss": {
+        "en": "inedible",
+        "es": "que no se puede comer"
+      }
+    },
+    {
+      "word": "portazo",
+      "gloss": {
+        "en": "a slam of the door",
+        "es": "golpe fuerte de puerta"
+      }
+    },
+    {
+      "word": "puertota",
+      "gloss": {
+        "en": "a huge door",
+        "es": "puerta muy grande"
+      }
+    },
+    {
+      "word": "oyó",
+      "gloss": {
+        "en": "was heard, heard",
+        "es": "del verbo oír"
+      }
+    },
+    {
+      "word": "frenazo",
+      "gloss": {
+        "en": "a sudden braking",
+        "es": "frenada brusca"
+      }
+    },
+    {
+      "word": "codazo",
+      "gloss": {
+        "en": "a nudge with the elbow",
+        "es": "golpe con el codo"
+      }
+    },
+    {
+      "word": "cuarteto",
+      "gloss": {
+        "en": "a quartet",
+        "es": "grupo de cuatro"
+      }
+    },
+    {
+      "word": "cuartucho",
+      "gloss": {
+        "en": "a dingy room",
+        "es": "cuarto pobre y feo"
+      }
+    },
+    {
+      "word": "cuartilla",
+      "gloss": {
+        "en": "a sheet of paper",
+        "es": "hoja de papel"
+      }
+    },
+    {
+      "word": "restaurantucho",
+      "gloss": {
+        "en": "a cheap, poor restaurant",
+        "es": "restaurante malo"
+      }
+    },
+    {
+      "word": "grandeza",
+      "gloss": {
+        "en": "greatness",
+        "es": "cualidad de grande"
+      }
+    },
+    {
+      "word": "grandiosidad",
+      "gloss": {
+        "en": "grandeur",
+        "es": "esplendor"
+      }
+    },
+    {
+      "word": "ojotes",
+      "gloss": {
+        "en": "big eyes",
+        "es": "ojos muy grandes"
+      }
+    },
+    {
+      "word": "carrazo",
+      "gloss": {
+        "en": "a fantastic car",
+        "es": "carro muy bueno"
+      }
+    },
+    {
+      "word": "casucha",
+      "gloss": {
+        "en": "a shabby house",
+        "es": "casa pobre y fea"
+      }
+    },
+    {
+      "word": "favorzote",
+      "gloss": {
+        "en": "a big favour (warm)",
+        "es": "favor muy grande"
+      }
+    },
+    {
+      "word": "grandote",
+      "gloss": {
+        "en": "very big",
+        "es": "muy grande"
+      }
+    },
+    {
+      "word": "hotelucho",
+      "gloss": {
+        "en": "a crummy hotel",
+        "es": "hotel malo"
+      }
+    },
+    {
+      "word": "imprudente",
+      "gloss": {
+        "en": "reckless",
+        "es": "que no es prudente"
+      }
+    },
+    {
+      "word": "irrompible",
+      "gloss": {
+        "en": "unbreakable",
+        "es": "que no se puede romper"
+      }
+    },
+    {
+      "word": "lavable",
+      "gloss": {
+        "en": "washable",
+        "es": "que se puede lavar"
+      }
+    },
+    {
+      "word": "relojero",
+      "gloss": {
+        "en": "a watchmaker",
+        "es": "persona que arregla relojes"
+      }
+    },
+    {
+      "word": "reparación",
+      "gloss": {
+        "en": "a repair",
+        "es": "acción de arreglar"
+      }
+    },
+    {
+      "word": "sobrepeso",
+      "gloss": {
+        "en": "excess weight",
+        "es": "peso de más"
+      }
+    },
+    {
+      "word": "sobrevalorada",
+      "gloss": {
+        "en": "overrated",
+        "es": "alabada de más"
+      }
+    },
+    {
+      "word": "taquería",
+      "gloss": {
+        "en": "a taco place",
+        "es": "lugar donde venden tacos"
+      }
+    },
+    {
+      "word": "inordenado",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "inposible",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "desposible",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "inresponsable",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "incargado",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "anteterráneo",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "reayer",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "segurez",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "segureza",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "loqueces",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "loquedades",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "nacidura",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "destomable",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    },
+    {
+      "word": "tomoso",
+      "gloss": {
+        "en": "not a Spanish word",
+        "es": "esa palabra no existe"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ps-ch-01",
+      "sentence": "Mi hijo aventó toda su ropa al piso: el cuarto quedó ___.",
+      "options": [
+        "ordenado",
+        "desordenado",
+        "inordenado"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Clothes on the floor: des- gives the opposite of ordenado.",
+        "es": "Ropa en el piso: des- da lo contrario."
+      },
+      "wrong": {
+        "ordenado": {
+          "en": "Toda su ropa al piso is the opposite of tidy.",
+          "es": "Toda su ropa al piso es lo contrario de un cuarto ordenado."
+        },
+        "inordenado": {
+          "en": "Everyday Spanish gives ordenado des-, not in-.",
+          "es": "En el habla de todos los días, ordenado lleva des-, no in-."
+        }
+      },
+      "examples": [
+        "Dejó la maleta desordenada.",
+        "Tengo el escritorio desordenado."
+      ],
+      "tr": {
+        "en": "My son threw all his clothes on the floor: the room ended up messy.",
+        "es": "Mi hijo aventó toda su ropa al piso: el cuarto quedó desordenado."
+      }
+    },
+    {
+      "id": "ps-ch-02",
+      "sentence": "Con la carretera cerrada, llegar hoy a Toluca es ___.",
+      "options": [
+        "inposible",
+        "desposible",
+        "imposible"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The road is closed, and before p in- becomes im-.",
+        "es": "Carretera cerrada; ante p, in- es im-."
+      },
+      "wrong": {
+        "inposible": {
+          "en": "Before the p of posible, the prefix in- is written im-.",
+          "es": "Delante de la p de posible, el prefijo in- se escribe im-."
+        },
+        "desposible": {
+          "en": "Posible makes its opposite with im-, not des-.",
+          "es": "Posible forma lo contrario con im-, no des-."
+        }
+      },
+      "examples": [
+        "Es imposible dormir con tanto ruido.",
+        "Nada es imposible con paciencia."
+      ],
+      "tr": {
+        "en": "With the road closed, getting to Toluca today is impossible.",
+        "es": "Con la carretera cerrada, llegar hoy a Toluca es imposible."
+      }
+    },
+    {
+      "id": "ps-ch-03",
+      "sentence": "El maestro dejó solos a treinta niños junto a la alberca: qué ___.",
+      "options": [
+        "irresponsable",
+        "inresponsable",
+        "responsable"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Children left alone by a pool: before r, in- becomes ir-.",
+        "es": "Niños solos en la alberca; ante r, ir-."
+      },
+      "wrong": {
+        "inresponsable": {
+          "en": "Before the r of responsable, in- turns into ir-.",
+          "es": "Delante de la r de responsable, in- se convierte en ir-."
+        },
+        "responsable": {
+          "en": "Leaving thirty children alone is not responsible.",
+          "es": "Dejar solos a treinta niños no es responsable."
+        }
+      },
+      "examples": [
+        "Fue una decisión irresponsable.",
+        "No seas irresponsable con el gas."
+      ],
+      "tr": {
+        "en": "The teacher left thirty children alone by the pool: how irresponsible.",
+        "es": "El maestro dejó solos a treinta niños junto a la alberca: qué irresponsable."
+      }
+    },
+    {
+      "id": "ps-ch-04",
+      "sentence": "Se me borró el archivo y tuve que ___ toda la carta.",
+      "options": [
+        "describir",
+        "reescribir",
+        "suscribir"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The file is gone, so you write it again: re-.",
+        "es": "Se borró: hay que escribir otra vez, re-."
+      },
+      "wrong": {
+        "describir": {
+          "en": "Describir tells what something is like; the letter was lost.",
+          "es": "Describir es decir cómo es, y la carta se borró."
+        },
+        "suscribir": {
+          "en": "Suscribir is to sign up, not to write a lost letter again.",
+          "es": "Suscribir es firmar o abonarse, no escribir otra vez."
+        }
+      },
+      "examples": [
+        "Voy a releer el contrato.",
+        "Hay que recalentar la sopa."
+      ],
+      "tr": {
+        "en": "My file got deleted and I had to rewrite the whole letter.",
+        "es": "Se me borró el archivo y tuve que reescribir toda la carta."
+      }
+    },
+    {
+      "id": "ps-ch-05",
+      "sentence": "Hace su trabajo y el de dos compañeros: está ___.",
+      "options": [
+        "encargado",
+        "incargado",
+        "sobrecargado"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Three people’s work is too much: sobre-.",
+        "es": "Trabajo de tres: es demasiado, sobre-."
+      },
+      "wrong": {
+        "encargado": {
+          "en": "Encargado means in charge and does not say it is too much.",
+          "es": "Encargado es responsable de algo, no con exceso."
+        },
+        "incargado": {
+          "en": "Nobody says incargado: too much is built with sobre-.",
+          "es": "Nadie dice incargado: el exceso lleva sobre-."
+        }
+      },
+      "examples": [
+        "El camión va sobrecargado.",
+        "Estoy sobrecargado de tareas."
+      ],
+      "tr": {
+        "en": "He does his work and that of two colleagues: he is overloaded.",
+        "es": "Hace su trabajo y el de dos compañeros: está sobrecargado."
+      }
+    },
+    {
+      "id": "ps-ch-06",
+      "sentence": "Ese estacionamiento está debajo del parque: es un estacionamiento ___.",
+      "options": [
+        "subterráneo",
+        "anteterráneo",
+        "enterrado"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It lies under the park: sub- means under.",
+        "es": "Está debajo del parque: sub- es debajo."
+      },
+      "wrong": {
+        "anteterráneo": {
+          "en": "Ante- means before, but debajo del parque means under it.",
+          "es": "Ante- significa antes, pero debajo del parque pide sub-."
+        },
+        "enterrado": {
+          "en": "Enterrado is buried, which a car park in use is not.",
+          "es": "Enterrado es cubierto de tierra, y este se usa."
+        }
+      },
+      "examples": [
+        "Hay un paso subterráneo junto al mercado.",
+        "El agua subterránea se está acabando."
+      ],
+      "tr": {
+        "en": "That car park is below the park: it is an underground car park.",
+        "es": "Ese estacionamiento está debajo del parque: es un estacionamiento subterráneo."
+      }
+    },
+    {
+      "id": "ps-ch-07",
+      "sentence": "Hoy es viernes, así que el miércoles fue ___.",
+      "options": [
+        "anteanoche",
+        "anteayer",
+        "reayer"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Two days back from Friday: ante- before ayer.",
+        "es": "Dos días antes del viernes: ante- más ayer."
+      },
+      "wrong": {
+        "anteanoche": {
+          "en": "Anteanoche is a night, and el miércoles is a whole day.",
+          "es": "Anteanoche es una noche, y el miércoles es un día."
+        },
+        "reayer": {
+          "en": "Nobody says reayer: the day before yesterday takes ante-.",
+          "es": "Nadie dice reayer: el día previo lleva ante-."
+        }
+      },
+      "examples": [
+        "Anteayer no hubo agua en la colonia.",
+        "Llegaron anteayer de Oaxaca."
+      ],
+      "tr": {
+        "en": "Today is Friday, so Wednesday was the day before yesterday.",
+        "es": "Hoy es viernes, así que el miércoles fue anteayer."
+      }
+    },
+    {
+      "id": "ps-ch-08",
+      "sentence": "Guardo las escrituras en el banco por ___: en mi casa ya robaron.",
+      "options": [
+        "segurez",
+        "segureza",
+        "seguridad"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The noun made from seguro is seguridad.",
+        "es": "El sustantivo de seguro es seguridad."
+      },
+      "wrong": {
+        "segurez": {
+          "en": "Seguro does not take -ez: por asks for seguridad.",
+          "es": "Seguro no forma un nombre con -ez: después de por va seguridad."
+        },
+        "segureza": {
+          "en": "Seguro does not take -eza, whatever tristeza does.",
+          "es": "Seguro no forma un nombre con -eza, aunque triste dé tristeza."
+        }
+      },
+      "examples": [
+        "Ponte el cinturón por seguridad.",
+        "La seguridad del edificio es mala."
+      ],
+      "tr": {
+        "en": "I keep the deeds at the bank for safety: my house was already burgled.",
+        "es": "Guardo las escrituras en el banco por seguridad: en mi casa ya robaron."
+      }
+    },
+    {
+      "id": "ps-ch-09",
+      "sentence": "¿Vender el carro para pagar la fiesta? No digas ___.",
+      "options": [
+        "locuras",
+        "loqueces",
+        "loquedades"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The everyday noun from loco is locura, with -ura.",
+        "es": "De loco sale locura, con -ura."
+      },
+      "wrong": {
+        "loqueces": {
+          "en": "Loco does not take -ez, so no digas needs locuras.",
+          "es": "Loco no forma un nombre con -ez: lo que se dice es locuras."
+        },
+        "loquedades": {
+          "en": "Loco does not take -dad: the word is locura.",
+          "es": "Loco no lleva -dad: la palabra es locura."
+        }
+      },
+      "examples": [
+        "Fue una locura salir sin suéter.",
+        "Hizo muchas locuras de joven."
+      ],
+      "tr": {
+        "en": "Sell the car to pay for the party? Don’t talk nonsense.",
+        "es": "¿Vender el carro para pagar la fiesta? No digas locuras."
+      }
+    },
+    {
+      "id": "ps-ch-10",
+      "sentence": "Desde el ___ de la niña, en esta casa nadie duerme.",
+      "options": [
+        "nación",
+        "nacimiento",
+        "nacidura"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The noun for being born is nacimiento, with -miento.",
+        "es": "De nacer sale nacimiento, con -miento."
+      },
+      "wrong": {
+        "nación": {
+          "en": "Nación is a country, and el does not go with it.",
+          "es": "Nación es un país y además es femenino: no va con el."
+        },
+        "nacidura": {
+          "en": "Nobody says nacidura: nacer takes -miento.",
+          "es": "Nadie dice nacidura: nacer lleva -miento."
+        }
+      },
+      "examples": [
+        "Trajo el acta de nacimiento.",
+        "Festejamos el nacimiento de mi sobrino."
+      ],
+      "tr": {
+        "en": "Since the girl’s birth, nobody in this house sleeps.",
+        "es": "Desde el nacimiento de la niña, en esta casa nadie duerme."
+      }
+    },
+    {
+      "id": "ps-ch-11",
+      "sentence": "El café de la oficina está tan feo que es ___.",
+      "options": [
+        "destomable",
+        "tomoso",
+        "intomable"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It cannot be drunk: in- plus tomar plus -ble.",
+        "es": "No se puede tomar: in- y -ble."
+      },
+      "wrong": {
+        "destomable": {
+          "en": "Cannot be done is in- with -ble, not des-.",
+          "es": "Lo que no se puede hacer lleva in- con -ble, no des-."
+        },
+        "tomoso": {
+          "en": "The ending -oso says full of, not can be drunk.",
+          "es": "La terminación -oso es lleno de, no posible."
+        }
+      },
+      "examples": [
+        "Ese ruido es insoportable.",
+        "La sopa quedó incomible."
+      ],
+      "tr": {
+        "en": "The office coffee is so awful that it is undrinkable.",
+        "es": "El café de la oficina está tan feo que es intomable."
+      }
+    },
+    {
+      "id": "ps-ch-12",
+      "sentence": "Salió furioso y dio un ___ que rompió el vidrio.",
+      "options": [
+        "portazo",
+        "puertota",
+        "portero"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A blow with the door is built with -azo.",
+        "es": "Un golpe de puerta se forma con -azo."
+      },
+      "wrong": {
+        "puertota": {
+          "en": "A puertota is a huge door, and un is masculine.",
+          "es": "Puertota es una puerta enorme, y es femenina."
+        },
+        "portero": {
+          "en": "A portero is a person at a door, not the slam that broke the glass.",
+          "es": "El portero es una persona de una puerta, no el golpe que rompió el vidrio."
+        }
+      },
+      "examples": [
+        "Se oyó un frenazo en la esquina.",
+        "Me dio un codazo para callarme."
+      ],
+      "tr": {
+        "en": "He left furious and slammed the door so hard the glass broke.",
+        "es": "Salió furioso y dio un portazo que rompió el vidrio."
+      }
+    },
+    {
+      "id": "ps-ch-13",
+      "sentence": "Cobran ocho mil al mes por un ___ sin ventana y con goteras.",
+      "options": [
+        "cuarteto",
+        "cuartucho",
+        "cuartilla"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "No window and leaks: -ucho says a poor room.",
+        "es": "Sin ventana y con goteras: -ucho desprecia."
+      },
+      "wrong": {
+        "cuarteto": {
+          "en": "A cuarteto is a group of four, with no goteras.",
+          "es": "Un cuarteto es un grupo de cuatro, y no tiene goteras."
+        },
+        "cuartilla": {
+          "en": "A cuartilla is a sheet of paper, and un is masculine.",
+          "es": "Una cuartilla es una hoja de papel, y es femenina: no va un."
+        }
+      },
+      "examples": [
+        "Vivía en un cuartucho junto al mercado.",
+        "Comimos en un restaurantucho sin nombre."
+      ],
+      "tr": {
+        "en": "They charge eight thousand a month for a dingy room with no window and leaks.",
+        "es": "Cobran ocho mil al mes por un cuartucho sin ventana y con goteras."
+      }
+    },
+    {
+      "id": "ps-ch-14",
+      "sentence": "Mi cuñado mide dos metros y come por tres: está ___.",
+      "options": [
+        "grandeza",
+        "grandiosidad",
+        "grandote"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Two metres tall: -ote says big, in a familiar way.",
+        "es": "Mide dos metros: -ote es muy grande."
+      },
+      "wrong": {
+        "grandeza": {
+          "en": "Grandeza is a noun for greatness, and está needs a description.",
+          "es": "Grandeza es un sustantivo, y está pide adjetivo."
+        },
+        "grandiosidad": {
+          "en": "Grandiosidad is splendour, not the size of a brother-in-law.",
+          "es": "Grandiosidad es esplendor, no el tamaño de un cuñado."
+        }
+      },
+      "examples": [
+        "Tu perro ya está grandote.",
+        "Trae unos ojotes de sueño."
+      ],
+      "tr": {
+        "en": "My brother-in-law is two metres tall and eats for three: he is a big guy.",
+        "es": "Mi cuñado mide dos metros y come por tres: está grandote."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "ps-match-01",
+      "pairs": [
+        {
+          "es": "un portazo",
+          "en": "a door slam"
+        },
+        {
+          "es": "un llorón",
+          "en": "a crybaby"
+        },
+        {
+          "es": "un favorzote",
+          "en": "a huge favour"
+        },
+        {
+          "es": "una casucha",
+          "en": "a shabby house"
+        },
+        {
+          "es": "una heladería",
+          "en": "an ice cream shop"
+        },
+        {
+          "es": "un heladero",
+          "en": "an ice cream seller"
+        }
+      ]
+    },
+    {
+      "id": "ps-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Don Beto devolvió la cartera: su ___ (honesto, sustantivo) me sorprendió.",
+      "answer": "honestidad",
+      "table": "prefijos-frases",
+      "wrong": {
+        "honesto": {
+          "en": "After su the sentence needs a noun, not honesto.",
+          "es": "Tras su falta un sustantivo, no honesto."
+        },
+        "honesteza": {
+          "en": "Honesto takes -idad, not -eza.",
+          "es": "Honesto pide -idad, no -eza."
+        }
+      }
+    },
+    {
+      "id": "ps-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "La ___ (oscuro, sustantivo) del pasillo asusta hasta al gato.",
+      "answer": "oscuridad",
+      "table": "prefijos-frases",
+      "wrong": {
+        "oscureza": {
+          "en": "Oscuro takes -idad, not -eza.",
+          "es": "Oscuro pide -idad, no -eza."
+        },
+        "oscuro": {
+          "en": "La and del pasillo ask for a noun.",
+          "es": "La y del pasillo piden un sustantivo."
+        }
+      }
+    },
+    {
+      "id": "ps-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Come con tanta ___ (rápido, sustantivo) que ni saborea la sopa.",
+      "answer": "rapidez",
+      "table": "prefijos-frases",
+      "wrong": {
+        "rapideza": {
+          "en": "Rápido takes the short ending -ez.",
+          "es": "Rápido lleva la terminación corta -ez."
+        },
+        "rápido": {
+          "en": "Tanta asks for a feminine noun.",
+          "es": "Tanta pide un sustantivo femenino."
+        }
+      }
+    },
+    {
+      "id": "ps-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Qué ___ (triste, sustantivo) ver cerrada la fonda de doña Lupe.",
+      "answer": "tristeza",
+      "table": "prefijos-frases",
+      "wrong": {
+        "tristura": {
+          "en": "Everyday speech builds it with -eza, not -ura.",
+          "es": "Se forma con -eza, no con -ura."
+        },
+        "tristez": {
+          "en": "Triste takes -eza with a final a.",
+          "es": "Triste lleva -eza, con a final."
+        }
+      }
+    },
+    {
+      "id": "ps-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El ropero no entra: su ___ (alto, sustantivo) pasa de dos metros.",
+      "answer": "altura",
+      "table": "prefijos-frases",
+      "wrong": {
+        "alteza": {
+          "en": "Alteza is a royal title, not the size of a wardrobe.",
+          "es": "Alteza es un título real, no una medida."
+        },
+        "altidad": {
+          "en": "Alto takes -ura, not -dad.",
+          "es": "Alto lleva -ura, no -dad."
+        }
+      }
+    },
+    {
+      "id": "ps-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El ___ (crecer, sustantivo) del pueblo trajo tráfico y dos bancos.",
+      "answer": "crecimiento",
+      "table": "prefijos-frases",
+      "wrong": {
+        "creción": {
+          "en": "Crecer builds its noun with -miento.",
+          "es": "Crecer forma el sustantivo con -miento."
+        },
+        "crecida": {
+          "en": "Una crecida is a rise of water, and el is masculine.",
+          "es": "La crecida es del río, y el es masculino."
+        }
+      }
+    },
+    {
+      "id": "ps-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "La ___ (reparar, sustantivo) del boiler cuesta casi como uno nuevo.",
+      "answer": "reparación",
+      "table": "prefijos-frases",
+      "wrong": {
+        "reparamiento": {
+          "en": "Reparar builds its noun with -ción.",
+          "es": "Reparar forma el sustantivo con -ción."
+        },
+        "reparada": {
+          "en": "La ... del boiler asks for the usual noun in -ción.",
+          "es": "La ... del boiler pide el sustantivo en -ción."
+        }
+      }
+    },
+    {
+      "id": "ps-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Esta chamarra es ___ (lavar, que se puede): métela a la lavadora.",
+      "answer": "lavable",
+      "table": "prefijos-frases",
+      "wrong": {
+        "lavoso": {
+          "en": "Can be washed is -ble, not -oso.",
+          "es": "Que se puede lavar es -ble, no -oso."
+        },
+        "lavado": {
+          "en": "Lavado means already washed, but you are told to wash it.",
+          "es": "Lavado ya está limpio, y aún va a la lavadora."
+        }
+      }
+    },
+    {
+      "id": "ps-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Julio es muy ___ (lluvia, adjetivo): no salgas sin paraguas.",
+      "answer": "lluvioso",
+      "table": "prefijos-frases",
+      "wrong": {
+        "lluviable": {
+          "en": "Full of rain is -oso, not -ble.",
+          "es": "Lleno de lluvia es -oso, no -ble."
+        },
+        "lluviosa": {
+          "en": "Julio is masculine, so the ending is -oso.",
+          "es": "Julio es masculino: termina en -oso."
+        }
+      }
+    },
+    {
+      "id": "ps-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Estacionarse en la rampa de la clínica es ___ (legal, contrario).",
+      "answer": "ilegal",
+      "table": "prefijos-frases",
+      "wrong": {
+        "inlegal": {
+          "en": "Before the l of legal, in- shrinks to i-.",
+          "es": "Ante la l de legal, in- queda en i-."
+        },
+        "deslegal": {
+          "en": "Legal takes i- for its opposite, not des-.",
+          "es": "Lo contrario de legal lleva i-, no des-."
+        }
+      }
+    },
+    {
+      "id": "ps-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Manejar de noche sin luces es muy ___ (prudente, contrario).",
+      "answer": "imprudente",
+      "table": "prefijos-frases",
+      "wrong": {
+        "inprudente": {
+          "en": "Before the p of prudente, in- becomes im-.",
+          "es": "Ante la p de prudente, in- cambia a im-."
+        },
+        "desprudente": {
+          "en": "Prudente takes im- for its opposite, not des-.",
+          "es": "Lo contrario de prudente lleva im-, no des-."
+        }
+      }
+    },
+    {
+      "id": "ps-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El elevador no sube porque trae ___ (peso, de más).",
+      "answer": "sobrepeso",
+      "table": "prefijos-frases",
+      "wrong": {
+        "subpeso": {
+          "en": "Sub- means under, but this load is too much.",
+          "es": "Sub- es debajo, y aquí hay de más."
+        },
+        "repeso": {
+          "en": "Re- means again, not too much weight.",
+          "es": "Re- es otra vez, no peso de más."
+        }
+      }
+    },
+    {
+      "id": "ps-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Los bolillos calientitos los compro en la ___ (pan, tienda) de la esquina.",
+      "answer": "panadería",
+      "table": "prefijos-frases",
+      "wrong": {
+        "panería": {
+          "en": "The shop for bread is built on panadero: -ería.",
+          "es": "La tienda sale de panadero, con -ería."
+        },
+        "panadero": {
+          "en": "Panadero is the person, and you buy in a place.",
+          "es": "El panadero es la persona, no el lugar."
+        }
+      }
+    },
+    {
+      "id": "ps-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El ___ (zapato, oficio) me cambió las suelas en un día.",
+      "answer": "zapatero",
+      "table": "prefijos-frases",
+      "wrong": {
+        "zapatería": {
+          "en": "The shop is zapatería, but el asks for the man.",
+          "es": "La zapatería es el local, y el pide persona."
+        },
+        "zapatista": {
+          "en": "A zapatista follows Zapata and fixes no soles.",
+          "es": "Un zapatista sigue a Zapata, no arregla suelas."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ps-why-01",
+      "es": "El cierre de mi maleta es irrompible, según el vendedor.",
+      "target": "irrompible",
+      "tr": {
+        "en": "My suitcase zip is unbreakable, according to the seller.",
+        "es": "El cierre de mi maleta es irrompible, según el vendedor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "that it cannot be broken",
+            "es": "que no se puede romper"
+          }
+        },
+        {
+          "text": {
+            "en": "that it breaks again and again",
+            "es": "que se rompe una y otra vez"
+          },
+          "wrong": {
+            "en": "Again would be re-, and ir- denies.",
+            "es": "Otra vez sería re-; ir- niega."
+          }
+        },
+        {
+          "text": {
+            "en": "that it is already broken",
+            "es": "que ya está roto"
+          },
+          "wrong": {
+            "en": "The ending -ble talks about what can happen.",
+            "es": "La terminación -ble habla de lo posible."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ps-why-02",
+      "es": "Dormimos en un hotelucho junto a la terminal.",
+      "target": "hotelucho",
+      "tr": {
+        "en": "We slept in a crummy hotel next to the bus station.",
+        "es": "Dormimos en un hotelucho junto a la terminal."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "that the hotel was charming and small",
+            "es": "que el hotel era pequeño y bonito"
+          },
+          "wrong": {
+            "en": "Charm would be hotelito, and -ucho looks down.",
+            "es": "Con cariño sería hotelito; -ucho desprecia."
+          }
+        },
+        {
+          "text": {
+            "en": "that the speaker thinks little of it",
+            "es": "que el hotel le pareció malo"
+          }
+        },
+        {
+          "text": {
+            "en": "that the hotel was huge",
+            "es": "que el hotel era enorme"
+          },
+          "wrong": {
+            "en": "Size up would be -ote, not -ucho.",
+            "es": "Lo enorme sería -ote, no -ucho."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "ps-why-03",
+      "es": "¡Qué carrazo se compró tu jefe!",
+      "target": "carrazo",
+      "tr": {
+        "en": "What a car your boss bought!",
+        "es": "¡Qué carrazo se compró tu jefe!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a crash with the car",
+            "es": "un choque con el carro"
+          },
+          "wrong": {
+            "en": "Se compró shows a thing bought, not a blow.",
+            "es": "Se compró: es algo que se compra."
+          }
+        },
+        {
+          "text": {
+            "en": "an old and worthless car",
+            "es": "un carro viejo y sin valor"
+          },
+          "wrong": {
+            "en": "Scorn would be -ucho, and ¡qué! admires here.",
+            "es": "El desprecio sería -ucho; aquí admira."
+          }
+        },
+        {
+          "text": {
+            "en": "admiration for a very good car",
+            "es": "admiración por un carro muy bueno"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ps-why-04",
+      "es": "Vecina, hágame un favorzote: écheles agua a mis macetas.",
+      "target": "favorzote",
+      "tr": {
+        "en": "Neighbour, do me a huge favour: water my pots.",
+        "es": "Vecina, hágame un favorzote: écheles agua a mis macetas."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a big favour, asked warmly",
+            "es": "un favor grande, pedido con confianza"
+          }
+        },
+        {
+          "text": {
+            "en": "a favour that annoys the speaker",
+            "es": "un favor que le molesta"
+          },
+          "wrong": {
+            "en": "The speaker is the one asking for it.",
+            "es": "Quien habla es quien lo pide."
+          }
+        },
+        {
+          "text": {
+            "en": "a tiny favour",
+            "es": "un favor chiquito"
+          },
+          "wrong": {
+            "en": "A tiny one would be favorcito, with -cito.",
+            "es": "Chiquito sería favorcito."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ps-why-05",
+      "es": "Para mí, esa taquería está sobrevalorada.",
+      "target": "sobrevalorada",
+      "tr": {
+        "en": "To me, that taco place is overrated.",
+        "es": "Para mí, esa taquería está sobrevalorada."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "that it is very expensive to buy",
+            "es": "que cuesta mucho comprar el local"
+          },
+          "wrong": {
+            "en": "Para mí gives an opinion on how good it is.",
+            "es": "Para mí opina sobre lo buena que es."
+          }
+        },
+        {
+          "text": {
+            "en": "that people praise it too much",
+            "es": "que la alaban más de lo que merece"
+          }
+        },
+        {
+          "text": {
+            "en": "that it has been rated again",
+            "es": "que la calificaron otra vez"
+          },
+          "wrong": {
+            "en": "Again is re-, and sobre- means too much.",
+            "es": "Otra vez es re-; sobre- es de más."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "ps-why-06",
+      "es": "Mi tío es relojero en el centro desde hace años.",
+      "target": "relojero",
+      "tr": {
+        "en": "My uncle has been a watchmaker downtown for years.",
+        "es": "Mi tío es relojero en el centro desde hace años."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the shop where watches are sold",
+            "es": "la tienda donde venden relojes"
+          },
+          "wrong": {
+            "en": "The shop would be relojería, and es says who he is.",
+            "es": "La tienda sería relojería."
+          }
+        },
+        {
+          "text": {
+            "en": "a very large watch",
+            "es": "un reloj muy grande"
+          },
+          "wrong": {
+            "en": "Mi tío is a person, and a big watch is relojote.",
+            "es": "Mi tío es persona; el grande es relojote."
+          }
+        },
+        {
+          "text": {
+            "en": "his trade with watches",
+            "es": "su oficio con los relojes"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

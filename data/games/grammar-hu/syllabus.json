@@ -18,7 +18,8 @@
    "b1-estructuras": "Vonatkozók, személytelen szerkezetek, igei körülírások",
    "b2-subjuntivo": "Haladó kötőmód",
    "b2-oraciones": "Mondatkapcsolás és szenvedő szerkezet",
-   "c1-matices": "Árnyalatok és stílusréteg"
+   "c1-matices": "Árnyalatok és stílusréteg",
+   "c1-subjuntivo": "A kötőmód alaposabban"
   },
   "topics": {
    "clases-de-palabras": {
@@ -337,9 +338,41 @@
     "title": "A változást kifejező igék",
     "blurb": "Ponerse, volverse, hacerse, quedarse, llegar a ser: hogyan lesz valami valamivé."
    },
+   "comparativas-complejas": {
+    "title": "Több, mint gondoltam: hosszabb hasonlítások",
+    "blurb": "Más de lo que crees, cuanto más, no más que."
+   },
+   "tiempos-narrativos": {
+    "title": "Történetmesélés: melyik múlt idő",
+    "blurb": "Llovía, sonó el timbre, ya había salido, iba a llamar."
+   },
+   "perifrasis-avanzadas": {
+    "title": "Llevar, andar, ir és venir segédigeként",
+    "blurb": "Llevo sin dormir, ando buscando, voy entendiendo, lo doy por hecho."
+   },
+    "enfasis-orden": {
+      "title": "Nyomaték: szórend és ismétlés",
+      "blurb": "El carro ya lo vendí, fue Marta quien llamó, yo sí fui."
+    },
+    "posicion-adjetivo": {
+      "title": "Un viejo amigo vagy un amigo viejo?",
+      "blurb": "Un viejo amigo, un pobre hombre, un carro nuevo, ningún plan."
+    },
    "futuro-condicional-perfecto": {
     "title": "Befejezett jövő idő és múlt idejű feltételes mód",
     "blurb": "Habré terminado, habría dicho."
+   },
+   "concordancia-tiempos": {
+    "title": "Melyik kötőmód: az igeidők egyeztetése",
+    "blurb": "Quiero que vengas, quería que vinieras."
+   },
+   "condicionales-complejas": {
+    "title": "Feltétel sima si nélkül",
+    "blurb": "De haberlo sabido, como no vengas, por si llueve."
+   },
+   "subjuntivo-independiente": {
+    "title": "Kötőmód főige nélkül: állandó fordulatok",
+    "blurb": "Que descanses, pase lo que pase, ni que fuera rey."
    },
    "probabilidad-con-tiempos": {
     "title": "Valószínűség igeidőkkel",
@@ -348,6 +381,14 @@
    "relativos-complejos": {
     "title": "Összetett vonatkozó mellékmondatok",
     "blurb": "El cual, cuyo, en el que: az írott nyelv rétege."
+   },
+   "infinitivo-construcciones": {
+    "title": "Főnévi igenév egy egész mellékmondat helyett",
+    "blurb": "Al llegar, por no avisar, me hizo esperar."
+   },
+   "prefijos-sufijos": {
+     "title": "Szóépítés: előtagok és végződések",
+     "blurb": "Imposible, rapidez, lavable, panadería, portazo, cuartucho."
    },
    "leismo-laismo": {
     "title": "Leísmo és laísmo",

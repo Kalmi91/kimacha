@@ -132,9 +132,9 @@ describe('Spanish grammar syllabus (default lang) is unchanged', () => {
     const withoutHu = JSON.stringify([GRAMMAR_UNITS, GRAMMAR_SYLLABUS], (key, value) => (key === 'hu' || key === 'de' ? undefined : value));
     const fingerprint = createHash('sha1').update(withoutHu).digest('hex');
     expect({ units: GRAMMAR_UNITS.length, topics: GRAMMAR_SYLLABUS.length, fingerprint }).toEqual({
-      units: 18,
-      topics: 85,
-      fingerprint: '9c5f9b844a9e30fc82840a2a00f417682dd8f8c4', // numerales-ordinales: tercero in its title
+      units: 19,
+      topics: 95,
+      fingerprint: '52d9be793690cef1ad231e711e38688fff186d72', // ten more B2 and C1 lessons, new unit c1-subjuntivo
     });
   });
 });

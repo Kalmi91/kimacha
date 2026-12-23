@@ -17,7 +17,8 @@
     { "id": "b1-estructuras", "level": "B1", "title": { "en": "Relatives, impersonal, verb phrases", "es": "Relativos, impersonal, perífrasis" } },
     { "id": "b2-subjuntivo", "level": "B2", "title": { "en": "Advanced subjunctive", "es": "Subjuntivo avanzado" } },
     { "id": "b2-oraciones", "level": "B2", "title": { "en": "Clause linking and the passive", "es": "Conexión de oraciones y pasiva" } },
-    { "id": "c1-matices", "level": "C1", "title": { "en": "Nuance and register", "es": "Matices y registro" } }
+    { "id": "c1-matices", "level": "C1", "title": { "en": "Nuance and register", "es": "Matices y registro" } },
+    { "id": "c1-subjuntivo", "level": "C1", "title": { "en": "The subjunctive in depth", "es": "El subjuntivo a fondo" } }
   ],
   "topics": [
     {
@@ -581,6 +582,41 @@
       "blurb": { "en": "Ponerse, volverse, hacerse, quedarse, llegar a ser: how something becomes something else.", "es": "Ponerse, volverse, hacerse, quedarse, llegar a ser: cómo algo pasa a ser otra cosa." }
     },
     {
+      "id": "comparativas-complejas",
+      "level": "B2",
+      "unit": "b2-oraciones",
+      "title": { "en": "More than I thought: longer comparisons", "es": "Comparaciones con de lo que y cuanto más" },
+      "blurb": { "en": "Más de lo que crees, cuanto más, no más que.", "es": "Más de lo que crees, cuanto más, no más que." }
+    },
+    {
+      "id": "tiempos-narrativos",
+      "level": "B2",
+      "unit": "b2-oraciones",
+      "title": { "en": "Telling a story: which past tense", "es": "Contar una historia: los pasados juntos" },
+      "blurb": { "en": "Llovía, sonó el timbre, ya había salido, iba a llamar.", "es": "Llovía, sonó el timbre, ya había salido, iba a llamar." }
+    },
+    {
+      "id": "perifrasis-avanzadas",
+      "level": "B2",
+      "unit": "b2-oraciones",
+      "title": { "en": "Llevar, andar, ir and venir as helper verbs", "es": "Perífrasis con llevar, andar, ir y venir" },
+      "blurb": { "en": "Llevo sin dormir, ando buscando, voy entendiendo, lo doy por hecho.", "es": "Llevo sin dormir, ando buscando, voy entendiendo, lo doy por hecho." }
+    },
+    {
+      "id": "enfasis-orden",
+      "level": "B2",
+      "unit": "b2-oraciones",
+      "title": { "en": "Putting weight on a word: order and repetition", "es": "Énfasis y orden de la frase" },
+      "blurb": { "en": "El carro ya lo vendí, fue Marta quien llamó, yo sí fui.", "es": "El carro ya lo vendí, fue Marta quien llamó, yo sí fui." }
+    },
+    {
+      "id": "posicion-adjetivo",
+      "level": "B2",
+      "unit": "b2-oraciones",
+      "title": { "en": "Un viejo amigo or un amigo viejo?", "es": "El adjetivo antes o después" },
+      "blurb": { "en": "Un viejo amigo, un pobre hombre, un carro nuevo, ningún plan.", "es": "Un viejo amigo, un pobre hombre, un carro nuevo, ningún plan." }
+    },
+    {
       "id": "futuro-condicional-perfecto",
       "level": "C1",
       "unit": "c1-matices",
@@ -614,6 +650,41 @@
       "unit": "c1-matices",
       "title": { "en": "Complex relative clauses", "es": "Relativos complejos" },
       "blurb": { "en": "El cual, cuyo, en el que: the written register.", "es": "El cual, cuyo, en el que: registro escrito." }
+    },
+    {
+      "id": "infinitivo-construcciones",
+      "level": "C1",
+      "unit": "c1-matices",
+      "title": { "en": "The infinitive instead of a whole clause", "es": "El infinitivo en lugar de una oración" },
+      "blurb": { "en": "Al llegar, por no avisar, me hizo esperar.", "es": "Al llegar, por no avisar, me hizo esperar." }
+    },
+    {
+      "id": "prefijos-sufijos",
+      "level": "C1",
+      "unit": "c1-matices",
+      "title": { "en": "Building words: beginnings and endings", "es": "Prefijos y sufijos" },
+      "blurb": { "en": "Imposible, rapidez, lavable, panadería, portazo, cuartucho.", "es": "Imposible, rapidez, lavable, panadería, portazo, cuartucho." }
+    },
+    {
+      "id": "concordancia-tiempos",
+      "level": "C1",
+      "unit": "c1-subjuntivo",
+      "title": { "en": "Which past or present subjunctive: matching the tenses", "es": "La concordancia de tiempos" },
+      "blurb": { "en": "Quiero que vengas, quería que vinieras.", "es": "Quiero que vengas, quería que vinieras." }
+    },
+    {
+      "id": "condicionales-complejas",
+      "level": "C1",
+      "unit": "c1-subjuntivo",
+      "title": { "en": "Conditions without a simple si", "es": "Condiciones más allá de si" },
+      "blurb": { "en": "De haberlo sabido, como no vengas, por si llueve.", "es": "De haberlo sabido, como no vengas, por si llueve." }
+    },
+    {
+      "id": "subjuntivo-independiente",
+      "level": "C1",
+      "unit": "c1-subjuntivo",
+      "title": { "en": "The subjunctive on its own: set turns of phrase", "es": "El subjuntivo sin verbo principal" },
+      "blurb": { "en": "Que descanses, pase lo que pase, ni que fuera rey.", "es": "Que descanses, pase lo que pase, ni que fuera rey." }
     }
   ]
 }

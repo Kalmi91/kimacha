@@ -1,0 +1,1193 @@
+{
+  "schema": 2,
+  "topic": "perifrasis-avanzadas",
+  "level": "B2",
+  "title": {
+    "en": "Llevar, andar, ir and venir as helper verbs",
+    "es": "Perífrasis con llevar, andar, ir y venir"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A helper verb plus a second verb says how an action is going.",
+        "es": "Un verbo auxiliar y otro verbo dicen cómo va una acción."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "Time already spent: llevar + time + gerund (Llevo dos años viviendo aquí.).",
+            "es": "Tiempo que ya dura: llevar + tiempo + gerundio (Llevo dos años viviendo aquí.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Missing for a while: llevar + time + sin + infinitive (Llevo días sin dormir.).",
+            "es": "Lo que falta hace rato: llevar + tiempo + sin + infinitivo (Llevo días sin dormir.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Here and there, or lately: andar + gerund (Anda vendiendo su carro.).",
+            "es": "Por todos lados o últimamente: andar + gerundio (Anda vendiendo su carro.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Little by little: ir + gerund (Voy entendiendo.).",
+            "es": "Poco a poco: ir + gerundio (Voy entendiendo.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "From the past up to now: venir + gerund (Vengo pensándolo desde enero.).",
+            "es": "Del pasado hasta hoy: venir + gerundio (Vengo pensándolo desde enero.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "About to happen: estar por + infinitive (Está por llover.).",
+            "es": "A punto de pasar: estar por + infinitivo (Está por llover.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Getting that far: llegar a + infinitive (Llegó a ser jefe.).",
+            "es": "Alcanzar ese punto: llegar a + infinitivo (Llegó a ser jefe.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Counted as settled: dar por + participle, which agrees (Lo doy por hecho.).",
+            "es": "Considerar resuelto: dar por + participio, que concuerda (Lo doy por hecho.)."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "perifrasis-ideas",
+      "noTableDeck": true,
+      "title": {
+        "en": "Seven helpers, seven ideas",
+        "es": "Siete perífrasis, siete ideas"
+      },
+      "header": [
+        {
+          "en": "Structure",
+          "es": "Perífrasis"
+        },
+        {
+          "en": "Idea",
+          "es": "Idea"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "llevar sin + infinitivo",
+          "lo que falta",
+          "llevo días sin salir"
+        ],
+        [
+          "andar + gerundio",
+          "por todos lados",
+          "anda pidiendo prestado"
+        ],
+        [
+          "ir + gerundio",
+          "poco a poco",
+          "voy aprendiendo"
+        ],
+        [
+          "venir + gerundio",
+          "hasta hoy",
+          "viene subiendo"
+        ],
+        [
+          "estar por + infinitivo",
+          "casi ya",
+          "está por llegar"
+        ],
+        [
+          "llegar a + infinitivo",
+          "alcanzar",
+          "llegué a pensarlo"
+        ],
+        [
+          "dar por + participio",
+          "por resuelto",
+          "lo doy por visto"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "perifrasis-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Llevo tres días sin ___ (cocinar) porque no hay gas.",
+          "cocinar",
+          "lo que falta"
+        ],
+        [
+          "Mi compadre lleva un año sin ___ (fumar), o eso dice.",
+          "fumar",
+          "lo que falta"
+        ],
+        [
+          "Llevamos veinte minutos ___ (esperar) la cuenta.",
+          "esperando",
+          "lo que dura"
+        ],
+        [
+          "Ando ___ (buscar) quién me preste una escalera.",
+          "buscando",
+          "por todos lados"
+        ],
+        [
+          "Los niños andan ___ (pedir) dulces por toda la cuadra.",
+          "pidiendo",
+          "por todos lados"
+        ],
+        [
+          "Con el nuevo horario, me voy ___ (acostumbrar) poco a poco.",
+          "acostumbrando",
+          "poco a poco"
+        ],
+        [
+          "Vaya ___ (pasar) a la sala, que el doctor ya viene.",
+          "pasando",
+          "poco a poco"
+        ],
+        [
+          "Vengo ___ (decir) lo mismo desde la primera junta.",
+          "diciendo",
+          "hasta hoy"
+        ],
+        [
+          "La presa viene ___ (bajar) desde marzo y ya se ve el fondo.",
+          "bajando",
+          "hasta hoy"
+        ],
+        [
+          "Estaba por ___ (salir) cuando me cayó una visita.",
+          "salir",
+          "casi ya"
+        ],
+        [
+          "Empezó lavando platos y llegó a ___ (ser) la dueña.",
+          "ser",
+          "alcanzar"
+        ],
+        [
+          "Nunca llegué a ___ (conocer) a mi abuelo.",
+          "conocer",
+          "alcanzar"
+        ],
+        [
+          "Di el dinero por ___ (perder) cuando mi primo se mudó.",
+          "perdido",
+          "por resuelto"
+        ],
+        [
+          "Vimos el presupuesto y dimos las vacaciones por ___ (cancelar).",
+          "canceladas",
+          "por resuelto"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Looking ahead or looking back?",
+        "es": "¿Hacia delante o hacia atrás?"
+      },
+      "pairs": [
+        {
+          "a": "voy juntando",
+          "b": "vengo juntando",
+          "note": {
+            "en": "Voy juntando: bit by bit from here on. Vengo juntando: since earlier, up to today.",
+            "es": "Voy juntando: poco a poco en adelante. Vengo juntando: desde antes hasta hoy."
+          },
+          "examples": [
+            {
+              "es": "Voy juntando para una lavadora.",
+              "tr": {
+                "en": "I am slowly saving up for a washing machine.",
+                "es": "Voy juntando para una lavadora."
+              }
+            },
+            {
+              "es": "Vengo juntando desde hace un año.",
+              "tr": {
+                "en": "I have been saving up for a year now.",
+                "es": "Vengo juntando desde hace un año."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "In Mexico you also hear Tengo dos horas esperando for Llevo dos horas esperando.",
+        "es": "En México también se oye Tengo dos horas esperando por Llevo dos horas esperando."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Spanish adds a helper verb to show how an action is going. Llevar with a time and a gerund says how long it has lasted, and with sin and the infinitive what has been missing. Andar is for something done here and there or lately. Ir moves little by little, venir comes from the past up to now. Estar por is about to happen, llegar a gets that far, and dar por counts something as settled.",
+    "es": "El español usa un verbo auxiliar para decir cómo va una acción. Llevar con tiempo y gerundio dice cuánto dura, y con sin e infinitivo lo que falta. Andar es para lo que se hace por todos lados o últimamente. Ir avanza poco a poco, venir llega del pasado hasta hoy. Estar por es a punto de pasar, llegar a es alcanzar ese punto, y dar por es considerar algo resuelto."
+  },
+  "glossary": [],
+  "items": [
+    {
+      "id": "pa-ch-01",
+      "sentence": "Llevo tres noches sin ___ por culpa del gallo del vecino.",
+      "options": [
+        "durmiendo",
+        "dormir",
+        "dormido"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Sin is a preposition, so the infinitive: sin dormir.",
+        "es": "Sin es preposición: infinitivo, sin dormir."
+      },
+      "wrong": {
+        "durmiendo": {
+          "en": "Sin blocks the gerund, even after llevo tres noches.",
+          "es": "Sin no admite gerundio, aunque haya llevo tres noches."
+        },
+        "dormido": {
+          "en": "Dormido is a participle; sin asks for an infinitive.",
+          "es": "Dormido es participio; sin pide infinitivo."
+        }
+      },
+      "examples": [
+        "Llevo horas sin comer.",
+        "Lleva un mes sin llamar."
+      ],
+      "tr": {
+        "en": "I have not slept for three nights thanks to the neighbour’s rooster.",
+        "es": "Llevo tres noches sin dormir por culpa del gallo del vecino."
+      }
+    },
+    {
+      "id": "pa-ch-02",
+      "sentence": "Llevamos un mes ___ garrafones porque el agua sale café.",
+      "options": [
+        "comprar",
+        "comprado",
+        "comprando"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Llevamos un mes counts the time: gerund, comprando.",
+        "es": "Llevamos un mes cuenta el tiempo: gerundio, comprando."
+      },
+      "wrong": {
+        "comprar": {
+          "en": "Comprar would need sin before it; there is no sin here.",
+          "es": "Comprar pediría sin delante; aquí no hay sin."
+        },
+        "comprado": {
+          "en": "Un mes is time, not things bought, so no participle.",
+          "es": "Un mes es tiempo, no cosas compradas: no va participio."
+        }
+      },
+      "examples": [
+        "Llevo un rato llamando.",
+        "Llevan semanas arreglando la calle."
+      ],
+      "tr": {
+        "en": "We have been buying water jugs for a month because the tap water is brown.",
+        "es": "Llevamos un mes comprando garrafones porque el agua sale café."
+      }
+    },
+    {
+      "id": "pa-ch-03",
+      "sentence": "Mi hermana anda ___ departamento por toda la colonia.",
+      "options": [
+        "buscando",
+        "buscar",
+        "buscado"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Anda ... por toda la colonia: here and there, buscando.",
+        "es": "Anda por toda la colonia: de un lado a otro, buscando."
+      },
+      "wrong": {
+        "buscar": {
+          "en": "Anda needs a gerund; buscar alone cannot follow it.",
+          "es": "Anda pide gerundio; buscar no puede seguirlo."
+        },
+        "buscado": {
+          "en": "Buscado would not take departamento here; anda wants the gerund.",
+          "es": "Buscado no puede llevar departamento aquí; anda pide gerundio."
+        }
+      },
+      "examples": [
+        "Ando juntando firmas.",
+        "Andan preguntando por ti."
+      ],
+      "tr": {
+        "en": "My sister is going all round the neighbourhood looking for a flat.",
+        "es": "Mi hermana anda buscando departamento por toda la colonia."
+      }
+    },
+    {
+      "id": "pa-ch-04",
+      "sentence": "Desde que lo ascendieron, mi primo ___ presumiendo por todo el edificio.",
+      "options": [
+        "da",
+        "anda",
+        "queda"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Por todo el edificio: he does it everywhere, anda.",
+        "es": "Por todo el edificio: lo hace en todas partes, anda."
+      },
+      "wrong": {
+        "da": {
+          "en": "Dar goes with por and a participle, not with presumiendo.",
+          "es": "Dar va con por y participio, no con presumiendo."
+        },
+        "queda": {
+          "en": "Queda without se cannot help presumiendo here.",
+          "es": "Queda sin se no puede acompañar a presumiendo."
+        }
+      },
+      "examples": [
+        "Anda contando el chisme.",
+        "Andas pidiendo dinero."
+      ],
+      "tr": {
+        "en": "Since his promotion, my cousin has been showing off all over the building.",
+        "es": "Desde que lo ascendieron, mi primo anda presumiendo por todo el edificio."
+      }
+    },
+    {
+      "id": "pa-ch-05",
+      "sentence": "Con práctica, poco a poco le ___ perdiendo el miedo al volante.",
+      "options": [
+        "vendrás",
+        "llegarás",
+        "irás"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Poco a poco from here on: irás.",
+        "es": "Poco a poco y hacia delante: irás."
+      },
+      "wrong": {
+        "vendrás": {
+          "en": "Venir looks back to the past; con práctica looks ahead.",
+          "es": "Venir mira al pasado; con práctica mira adelante."
+        },
+        "llegarás": {
+          "en": "Llegar needs a and an infinitive, not perdiendo.",
+          "es": "Llegar pide a e infinitivo, no perdiendo."
+        }
+      },
+      "examples": [
+        "Ya irás conociendo a todos.",
+        "Vamos pagando la deuda."
+      ],
+      "tr": {
+        "en": "With practice you will gradually lose your fear of driving.",
+        "es": "Con práctica, poco a poco le irás perdiendo el miedo al volante."
+      }
+    },
+    {
+      "id": "pa-ch-06",
+      "sentence": "Por no practicarlo, el francés se me fue ___.",
+      "options": [
+        "olvidar",
+        "olvidando",
+        "olvidado"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Se me fue plus gerund: forgotten little by little.",
+        "es": "Se me fue con gerundio: olvidar poco a poco."
+      },
+      "wrong": {
+        "olvidar": {
+          "en": "Fue cannot take a bare olvidar for a slow process.",
+          "es": "Fue no admite olvidar solo para un proceso lento."
+        },
+        "olvidado": {
+          "en": "Se me fue olvidado is not built; the process needs a gerund.",
+          "es": "Se me fue olvidado no existe; el proceso pide gerundio."
+        }
+      },
+      "examples": [
+        "El café se fue enfriando.",
+        "La sala se fue llenando."
+      ],
+      "tr": {
+        "en": "Because I never practised it, I gradually forgot my French.",
+        "es": "Por no practicarlo, el francés se me fue olvidando."
+      }
+    },
+    {
+      "id": "pa-ch-07",
+      "sentence": "Este problema lo ___ arrastrando desde el año pasado.",
+      "options": [
+        "venimos",
+        "llegamos",
+        "damos"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Desde el año pasado up to now: venimos.",
+        "es": "Desde el año pasado hasta hoy: venimos."
+      },
+      "wrong": {
+        "llegamos": {
+          "en": "Llegar takes a and an infinitive, not arrastrando.",
+          "es": "Llegar lleva a e infinitivo, no arrastrando."
+        },
+        "damos": {
+          "en": "Damos would need por and a participle, not arrastrando.",
+          "es": "Damos pediría por y participio, no arrastrando."
+        }
+      },
+      "examples": [
+        "Vengo pidiendo ese cambio.",
+        "La renta viene subiendo."
+      ],
+      "tr": {
+        "en": "We have been dragging this problem along since last year.",
+        "es": "Este problema lo venimos arrastrando desde el año pasado."
+      }
+    },
+    {
+      "id": "pa-ch-08",
+      "sentence": "Córrele, que el camión está ___ salir.",
+      "options": [
+        "a",
+        "de",
+        "por"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Córrele: it is about to leave, está por salir.",
+        "es": "Córrele: ya casi sale, está por salir."
+      },
+      "wrong": {
+        "a": {
+          "en": "Está a does not join salir; about to leave takes por.",
+          "es": "Estar a no se une con salir; para algo inminente va por."
+        },
+        "de": {
+          "en": "Estar de does not take an infinitive such as salir.",
+          "es": "Estar de no va seguido de un infinitivo como salir."
+        }
+      },
+      "examples": [
+        "La tienda está por cerrar.",
+        "Estoy por terminar."
+      ],
+      "tr": {
+        "en": "Run, the bus is about to leave.",
+        "es": "Córrele, que el camión está por salir."
+      }
+    },
+    {
+      "id": "pa-ch-09",
+      "sentence": "Empezó de cajero y con los años llegó ___ ser gerente.",
+      "options": [
+        "a",
+        "de",
+        "por"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Getting that far after years: llegó a ser.",
+        "es": "Alcanzar ese puesto con los años: llegó a ser."
+      },
+      "wrong": {
+        "de": {
+          "en": "Llegó de would say where he came from, not what he became.",
+          "es": "Llegó de diría de dónde vino, no lo que alcanzó."
+        },
+        "por": {
+          "en": "Por belongs to estar por; after llegó goes a.",
+          "es": "Por es de estar por; después de llegó se usa a."
+        }
+      },
+      "examples": [
+        "Llegó a tener tres tiendas.",
+        "Llegué a pensar en renunciar."
+      ],
+      "tr": {
+        "en": "He started as a cashier and over the years made it to manager.",
+        "es": "Empezó de cajero y con los años llegó a ser gerente."
+      }
+    },
+    {
+      "id": "pa-ch-10",
+      "sentence": "Nunca ___ a entender el control de la tele nueva.",
+      "options": [
+        "tuve",
+        "llegué",
+        "di"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A entender after the gap: only llegué fits.",
+        "es": "Con a entender detrás solo cabe llegué."
+      },
+      "wrong": {
+        "tuve": {
+          "en": "Tener takes que before an infinitive, not a entender.",
+          "es": "Tener pide que ante infinitivo, no a entender."
+        },
+        "di": {
+          "en": "Dar goes with por and a participle, not a entender.",
+          "es": "Dar va con por y participio, no con a entender."
+        }
+      },
+      "examples": [
+        "Nunca llegué a verlo.",
+        "No llegó a firmar."
+      ],
+      "tr": {
+        "en": "I never managed to understand the new TV remote.",
+        "es": "Nunca llegué a entender el control de la tele nueva."
+      }
+    },
+    {
+      "id": "pa-ch-11",
+      "sentence": "Si no contestan hoy, doy el trato por ___.",
+      "options": [
+        "cerrar",
+        "cerrando",
+        "cerrado"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Doy por plus participle agreeing with trato: cerrado.",
+        "es": "Doy por y participio que concuerda con trato: cerrado."
+      },
+      "wrong": {
+        "cerrar": {
+          "en": "Doy el trato por needs a finished state, not cerrar.",
+          "es": "Doy el trato por pide un estado, no cerrar."
+        },
+        "cerrando": {
+          "en": "No gerund comes after por in this structure.",
+          "es": "Tras por no va gerundio en esta perífrasis."
+        }
+      },
+      "examples": [
+        "Lo doy por hecho.",
+        "Damos por buena la cuenta."
+      ],
+      "tr": {
+        "en": "If they do not answer today, I will consider the deal closed.",
+        "es": "Si no contestan hoy, doy el trato por cerrado."
+      }
+    },
+    {
+      "id": "pa-ch-12",
+      "sentence": "A las diez de la noche dimos la junta por ___.",
+      "options": [
+        "terminado",
+        "terminada",
+        "terminando"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "La junta is feminine: por terminada.",
+        "es": "La junta es femenina: por terminada."
+      },
+      "wrong": {
+        "terminado": {
+          "en": "Terminado is masculine, but la junta is feminine.",
+          "es": "Terminado es masculino, pero la junta es femenina."
+        },
+        "terminando": {
+          "en": "After dimos la junta por comes a participle.",
+          "es": "Después de dimos la junta por se usa el participio."
+        }
+      },
+      "examples": [
+        "Dieron la fiesta por cancelada.",
+        "Doy la carta por enviada."
+      ],
+      "tr": {
+        "en": "At ten at night we declared the meeting over.",
+        "es": "A las diez de la noche dimos la junta por terminada."
+      }
+    },
+    {
+      "id": "pa-ch-13",
+      "sentence": "Últimamente ando ___ las llaves en todos lados.",
+      "options": [
+        "dejando",
+        "dejar",
+        "dejadas"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Últimamente with ando: it keeps happening, dejando.",
+        "es": "Últimamente con ando: pasa seguido, dejando."
+      },
+      "wrong": {
+        "dejar": {
+          "en": "Ando cannot be followed by the infinitive dejar.",
+          "es": "Después de ando no se puede poner el infinitivo dejar."
+        },
+        "dejadas": {
+          "en": "Dejadas would describe me, but las llaves follows as object.",
+          "es": "Dejadas me describiría, pero las llaves es objeto."
+        }
+      },
+      "examples": [
+        "Ando olvidando todo.",
+        "Anda llegando tarde."
+      ],
+      "tr": {
+        "en": "Lately I keep leaving my keys all over the place.",
+        "es": "Últimamente ando dejando las llaves en todos lados."
+      }
+    },
+    {
+      "id": "pa-ch-14",
+      "sentence": "El vecino lleva una semana ___ sacar la basura y ya huele.",
+      "options": [
+        "no",
+        "sin",
+        "ni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Lleva una semana plus infinitive needs sin.",
+        "es": "Lleva una semana con infinitivo pide sin."
+      },
+      "wrong": {
+        "no": {
+          "en": "No cannot stand before sacar inside lleva una semana.",
+          "es": "No no puede ir ante sacar tras lleva una semana."
+        },
+        "ni": {
+          "en": "Ni needs another negative; lleva una semana has none.",
+          "es": "Ni necesita otra negación y aquí no la hay."
+        }
+      },
+      "examples": [
+        "Lleva días sin salir.",
+        "Llevo rato sin verlo."
+      ],
+      "tr": {
+        "en": "The neighbour has not taken the rubbish out for a week and it stinks.",
+        "es": "El vecino lleva una semana sin sacar la basura y ya huele."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "pa-match-01",
+      "pairs": [
+        {
+          "es": "estar por salir",
+          "en": "be about to leave"
+        },
+        {
+          "es": "llegar a ser",
+          "en": "end up becoming"
+        },
+        {
+          "es": "dar por hecho",
+          "en": "take for granted"
+        },
+        {
+          "es": "andar buscando",
+          "en": "be looking around"
+        },
+        {
+          "es": "ir entendiendo",
+          "en": "understand bit by bit"
+        },
+        {
+          "es": "llevar sin dormir",
+          "en": "go without sleep"
+        }
+      ]
+    },
+    {
+      "id": "pa-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Llevo tres días sin ___ (cocinar) porque no hay gas.",
+      "answer": "cocinar",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "cocinando": {
+          "en": "After sin comes the infinitive: sin cocinar.",
+          "es": "Tras sin va el infinitivo: sin cocinar."
+        }
+      }
+    },
+    {
+      "id": "pa-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi compadre lleva un año sin ___ (fumar), o eso dice.",
+      "answer": "fumar",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "fumando": {
+          "en": "Sin never takes a gerund: sin fumar.",
+          "es": "Sin nunca lleva gerundio: sin fumar."
+        }
+      }
+    },
+    {
+      "id": "pa-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Llevamos veinte minutos ___ (esperar) la cuenta.",
+      "answer": "esperando",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "esperar": {
+          "en": "Llevar plus a time takes the gerund: esperando.",
+          "es": "Llevar con tiempo pide gerundio: esperando."
+        }
+      }
+    },
+    {
+      "id": "pa-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Ando ___ (buscar) quién me preste una escalera.",
+      "answer": "buscando",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "buscar": {
+          "en": "Andar takes the gerund: ando buscando.",
+          "es": "Andar pide gerundio: ando buscando."
+        }
+      }
+    },
+    {
+      "id": "pa-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Los niños andan ___ (pedir) dulces por toda la cuadra.",
+      "answer": "pidiendo",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "pediendo": {
+          "en": "Pedir changes e to i in the gerund: pidiendo.",
+          "es": "Pedir cambia e por i en el gerundio: pidiendo."
+        }
+      }
+    },
+    {
+      "id": "pa-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Con el nuevo horario, me voy ___ (acostumbrar) poco a poco.",
+      "answer": "acostumbrando",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "acostumbrar": {
+          "en": "Poco a poco with voy: the gerund acostumbrando.",
+          "es": "Poco a poco con voy: gerundio, acostumbrando."
+        }
+      }
+    },
+    {
+      "id": "pa-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Vaya ___ (pasar) a la sala, que el doctor ya viene.",
+      "answer": "pasando",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "pasar": {
+          "en": "Vaya pasando is a polite way to say go ahead in.",
+          "es": "Vaya pasando es una forma amable de invitar a entrar."
+        }
+      }
+    },
+    {
+      "id": "pa-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Vengo ___ (decir) lo mismo desde la primera junta.",
+      "answer": "diciendo",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "dicho": {
+          "en": "Venir takes the gerund, not the participle: diciendo.",
+          "es": "Venir pide gerundio, no participio: diciendo."
+        }
+      }
+    },
+    {
+      "id": "pa-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "La presa viene ___ (bajar) desde marzo y ya se ve el fondo.",
+      "answer": "bajando",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "bajar": {
+          "en": "Viene plus desde marzo: the gerund bajando.",
+          "es": "Viene con desde marzo: gerundio, bajando."
+        }
+      }
+    },
+    {
+      "id": "pa-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Estaba por ___ (salir) cuando me cayó una visita.",
+      "answer": "salir",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "saliendo": {
+          "en": "Por is a preposition, so the infinitive salir follows.",
+          "es": "Por es preposición: le sigue el infinitivo salir."
+        }
+      }
+    },
+    {
+      "id": "pa-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Empezó lavando platos y llegó a ___ (ser) la dueña.",
+      "answer": "ser",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "siendo": {
+          "en": "Llegar a takes the infinitive: llegó a ser.",
+          "es": "Llegar a pide infinitivo: llegó a ser."
+        }
+      }
+    },
+    {
+      "id": "pa-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Nunca llegué a ___ (conocer) a mi abuelo.",
+      "answer": "conocer",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "conocido": {
+          "en": "After llegar a comes the infinitive, not the participle.",
+          "es": "Después de llegar a va el infinitivo, no el participio."
+        }
+      }
+    },
+    {
+      "id": "pa-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Di el dinero por ___ (perder) cuando mi primo se mudó.",
+      "answer": "perdido",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "perder": {
+          "en": "Dar por takes a participle that agrees with dinero: perdido.",
+          "es": "Dar por pide participio que concuerda con dinero: perdido."
+        }
+      }
+    },
+    {
+      "id": "pa-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Vimos el presupuesto y dimos las vacaciones por ___ (cancelar).",
+      "answer": "canceladas",
+      "table": "perifrasis-frases",
+      "wrong": {
+        "cancelado": {
+          "en": "Vacaciones is feminine plural, so canceladas.",
+          "es": "Vacaciones es femenino plural: canceladas."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-01",
+      "es": "Llevo una semana sin ver a mi novio.",
+      "target": "sin ver",
+      "tr": {
+        "en": "I have not seen my boyfriend for a week.",
+        "es": "Llevo una semana sin ver a mi novio."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "something about to happen",
+            "es": "algo a punto de pasar"
+          },
+          "wrong": {
+            "en": "Nothing is coming: una semana looks back at an absence.",
+            "es": "No viene nada: una semana cuenta una ausencia."
+          }
+        },
+        {
+          "text": {
+            "en": "something missing for a while",
+            "es": "algo que falta hace rato"
+          }
+        },
+        {
+          "text": {
+            "en": "something counted as settled",
+            "es": "algo que ya cuenta como resuelto"
+          },
+          "wrong": {
+            "en": "Nothing is closed here; sin ver still goes on.",
+            "es": "Nada queda cerrado; el sin ver continúa."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-02",
+      "es": "Mi tío anda vendiendo seguros.",
+      "target": "anda vendiendo",
+      "tr": {
+        "en": "My uncle is going around selling insurance these days.",
+        "es": "Mi tío anda vendiendo seguros."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "what someone is up to lately",
+            "es": "lo que alguien hace últimamente"
+          }
+        },
+        {
+          "text": {
+            "en": "something counted as settled",
+            "es": "algo que ya cuenta como resuelto"
+          },
+          "wrong": {
+            "en": "Nothing is settled: anda shows ongoing activity.",
+            "es": "Nada está resuelto: anda muestra actividad en marcha."
+          }
+        },
+        {
+          "text": {
+            "en": "something about to happen",
+            "es": "algo a punto de pasar"
+          },
+          "wrong": {
+            "en": "About to sell would be está por vender.",
+            "es": "A punto de vender sería está por vender."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-03",
+      "es": "Poco a poco vamos juntando para el enganche.",
+      "target": "vamos juntando",
+      "tr": {
+        "en": "Little by little we are saving up the down payment.",
+        "es": "Poco a poco vamos juntando para el enganche."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "something missing for a while",
+            "es": "algo que falta hace rato"
+          },
+          "wrong": {
+            "en": "Money is piling up, nothing is missing with sin.",
+            "es": "El dinero se acumula; no hay un sin."
+          }
+        },
+        {
+          "text": {
+            "en": "something counted as settled",
+            "es": "algo que ya cuenta como resuelto"
+          },
+          "wrong": {
+            "en": "Not settled yet: poco a poco shows it is growing.",
+            "es": "Aún no está resuelto: poco a poco lo muestra creciendo."
+          }
+        },
+        {
+          "text": {
+            "en": "progress little by little",
+            "es": "un avance lento y constante"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-04",
+      "es": "Vengo arrastrando esta tos desde diciembre.",
+      "target": "Vengo arrastrando",
+      "tr": {
+        "en": "I have had this cough hanging on since December.",
+        "es": "Vengo arrastrando esta tos desde diciembre."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "from the past up to now",
+            "es": "del pasado hasta hoy"
+          }
+        },
+        {
+          "text": {
+            "en": "something about to happen",
+            "es": "algo a punto de pasar"
+          },
+          "wrong": {
+            "en": "Desde diciembre shows the cough started long ago.",
+            "es": "Desde diciembre muestra que la tos empezó hace mucho."
+          }
+        },
+        {
+          "text": {
+            "en": "something counted as settled",
+            "es": "algo que ya cuenta como resuelto"
+          },
+          "wrong": {
+            "en": "The cough is still there, so nothing is settled.",
+            "es": "La tos sigue, así que nada está resuelto."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-05",
+      "es": "El agua está por hervir.",
+      "target": "está por hervir",
+      "tr": {
+        "en": "The water is about to boil.",
+        "es": "El agua está por hervir."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "from the past up to now",
+            "es": "del pasado hasta hoy"
+          },
+          "wrong": {
+            "en": "Nothing counts time from the past here.",
+            "es": "Aquí nada cuenta tiempo desde el pasado."
+          }
+        },
+        {
+          "text": {
+            "en": "progress little by little",
+            "es": "un avance lento y constante"
+          },
+          "wrong": {
+            "en": "Little by little would be se va calentando.",
+            "es": "Poco a poco sería se va calentando."
+          }
+        },
+        {
+          "text": {
+            "en": "something about to happen",
+            "es": "algo a punto de pasar"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-06",
+      "es": "Si es para el sábado, lo doy por hecho.",
+      "target": "doy por hecho",
+      "tr": {
+        "en": "If it is for Saturday, I consider it done.",
+        "es": "Si es para el sábado, lo doy por hecho."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "what someone is up to lately",
+            "es": "lo que alguien hace últimamente"
+          },
+          "wrong": {
+            "en": "Doy por hecho is about a result, not recent goings-on.",
+            "es": "Doy por hecho habla de un resultado, no de andanzas recientes."
+          }
+        },
+        {
+          "text": {
+            "en": "something counted as settled",
+            "es": "algo que ya cuenta como resuelto"
+          }
+        },
+        {
+          "text": {
+            "en": "progress little by little",
+            "es": "un avance lento y constante"
+          },
+          "wrong": {
+            "en": "No slow progress: hecho presents it as finished.",
+            "es": "No hay avance lento: hecho lo da por terminado."
+          }
+        }
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

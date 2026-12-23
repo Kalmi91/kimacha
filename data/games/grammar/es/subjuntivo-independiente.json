@@ -1,0 +1,1187 @@
+{
+  "schema": 2,
+  "topic": "subjuntivo-independiente",
+  "level": "C1",
+  "title": {
+    "en": "The subjunctive on its own: set turns of phrase",
+    "es": "El subjuntivo sin verbo principal"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The subjunctive can stand without a main verb. These turns are fixed: learn them whole.",
+        "es": "El subjuntivo puede ir sin verbo principal. Son giros fijos: se aprenden enteros."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "A wish for somebody: que + present subjunctive (¡Que te vaya bien!).",
+            "es": "Deseo para alguien: que + presente de subjuntivo (¡Que te vaya bien!)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "No matter what: the same verb twice (Pase lo que pase, voy.).",
+            "es": "Da igual qué: el mismo verbo dos veces (Pase lo que pase, voy.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "As far as I know or remember: que yo sepa, que yo recuerde.",
+            "es": "Según lo que sé o recuerdo: que yo sepa, que yo recuerde."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Ironic protest: ni que + imperfect subjunctive (¡Ni que fuera rey!).",
+            "es": "Protesta irónica: ni que + imperfecto de subjuntivo (¡Ni que fuera rey!)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "A wish for yourself: quién + imperfect subjunctive (¡Quién pudiera viajar!).",
+            "es": "Deseo propio: quién + imperfecto de subjuntivo (¡Quién pudiera viajar!)."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "independiente-giros",
+      "noTableDeck": true,
+      "title": {
+        "en": "The set turns",
+        "es": "Los giros fijos"
+      },
+      "header": [
+        {
+          "en": "Turn",
+          "es": "Giro"
+        },
+        {
+          "en": "Meaning",
+          "es": "Sentido"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "que + presente",
+          "deseo para otro",
+          "que te vaya bien"
+        ],
+        [
+          "verbo + lo que + verbo",
+          "da igual",
+          "pase lo que pase"
+        ],
+        [
+          "sea como sea",
+          "de cualquier manera",
+          "sea como sea, voy"
+        ],
+        [
+          "que yo sepa",
+          "según sé",
+          "que yo sepa, no"
+        ],
+        [
+          "que yo recuerde",
+          "según recuerdo",
+          "que yo recuerde, nunca"
+        ],
+        [
+          "ni que + imperfecto",
+          "protesta irónica",
+          "ni que fuera rey"
+        ],
+        [
+          "quién + imperfecto",
+          "deseo difícil",
+          "quién pudiera volar"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "independiente-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Suerte mañana en el examen. ¡Que te ___ (ir) muy bien!",
+          "vaya",
+          "deseo"
+        ],
+        [
+          "Ya son las once. Buenas noches, ¡y que ___ (descansar, tú)!",
+          "descanses",
+          "deseo"
+        ],
+        [
+          "¡Feliz cumpleaños, abuelo! ¡Que ___ (cumplir, usted) muchos más!",
+          "cumpla",
+          "deseo"
+        ],
+        [
+          "Tienes una gripa horrible. ¡Que te ___ (mejorar, tú) pronto!",
+          "mejores",
+          "deseo"
+        ],
+        [
+          "El sábado se casa mi hija, ___ (pasar dos veces).",
+          "pase lo que pase",
+          "da igual"
+        ],
+        [
+          "El mole lo hago yo, ___ (decir dos veces) mis cuñados.",
+          "digan lo que digan",
+          "da igual"
+        ],
+        [
+          "No sé cuánto saldrá, pero arreglo el techo, ___ (costar dos veces).",
+          "cueste lo que cueste",
+          "da igual"
+        ],
+        [
+          "Sea como ___ (ser), el viernes hay que pagar la renta.",
+          "sea",
+          "da igual"
+        ],
+        [
+          "Que yo ___ (saber), la junta sigue siendo a las diez.",
+          "sepa",
+          "según sé"
+        ],
+        [
+          "Que yo ___ (recordar), mi papá nunca ha lavado un plato.",
+          "recuerde",
+          "según recuerdo"
+        ],
+        [
+          "¿Langosta en martes? ¡Ni que ___ (ser, nosotros) ricos!",
+          "fuéramos",
+          "protesta irónica"
+        ],
+        [
+          "¡Cómo grita por una vacuna! ¡Ni que le ___ (ir, ellos) a cortar la pierna!",
+          "fueran",
+          "protesta irónica"
+        ],
+        [
+          "¡Ay, quién ___ (ser) tu gato, que come y duerme todo el día!",
+          "fuera",
+          "deseo difícil"
+        ],
+        [
+          "Yo salgo a las nueve y tú a las tres. ¡Quién ___ (tener) tu horario!",
+          "tuviera",
+          "deseo difícil"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "For you or for me?",
+        "es": "¿Para ti o para mí?"
+      },
+      "pairs": [
+        {
+          "a": "que tengas",
+          "b": "quién tuviera",
+          "note": {
+            "en": "Que tengas wishes you something. Quién tuviera is what I would like for myself.",
+            "es": "Que tengas te desea algo a ti. Quién tuviera es lo que yo quisiera para mí."
+          },
+          "examples": [
+            {
+              "es": "¡Que tengas buenas vacaciones!",
+              "tr": {
+                "en": "Have a good holiday!",
+                "es": "¡Que tengas buenas vacaciones!"
+              }
+            },
+            {
+              "es": "¡Quién tuviera vacaciones!",
+              "tr": {
+                "en": "If only I had a holiday!",
+                "es": "¡Quién tuviera vacaciones!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Que descanses is a wish. Without que, descansa is an order.",
+        "es": "Que descanses es un deseo. Sin que, descansa es una orden."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Spanish often uses the subjunctive with no main verb in front of it. A sentence that opens with que can be a good wish for somebody else. A verb said twice means that it makes no difference what happens. Two short turns limit a statement to what you know or remember. Another turn protests, with some irony, at the way somebody acts. And a question word for a person opens a wish for yourself that will hardly come true.",
+    "es": "El español usa a menudo el subjuntivo sin un verbo principal delante. Una frase que empieza con que puede ser un buen deseo para otra persona. Un verbo dicho dos veces significa que da igual lo que pase. Dos giros cortos limitan lo dicho a lo que uno sabe o recuerda. Otro giro protesta con ironía por la manera de actuar de alguien. Y la palabra quién abre un deseo propio que difícilmente se cumple."
+  },
+  "glossary": [],
+  "items": [
+    {
+      "id": "si-ch-01",
+      "sentence": "Ya apaga la tele, que es tarde. ¡Que ___ bien!",
+      "options": [
+        "duermes",
+        "duermas",
+        "dormirás"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A good-night wish: que + subjunctive, duermas.",
+        "es": "Deseo de buenas noches: que + subjuntivo, duermas."
+      },
+      "wrong": {
+        "duermes": {
+          "en": "Duermes states a fact, but ¡que ... bien! is a wish.",
+          "es": "Duermes afirma un hecho, pero ¡que ... bien! es un deseo."
+        },
+        "dormirás": {
+          "en": "The exclamation with que is a wish, not the forecast dormirás.",
+          "es": "La exclamación con que es un deseo, no el pronóstico dormirás."
+        }
+      },
+      "examples": [
+        "¡Que sueñes bonito!",
+        "¡Que duermas mucho!"
+      ],
+      "tr": {
+        "en": "Turn off the TV, it is late. Sleep well!",
+        "es": "Ya apaga la tele, que es tarde. ¡Que duermas bien!"
+      }
+    },
+    {
+      "id": "si-ch-02",
+      "sentence": "¿Se van a Oaxaca toda la semana? ¡Que se la ___ muy bien!",
+      "options": [
+        "pasan",
+        "pasar",
+        "pasen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A wish for their trip: que se la pasen.",
+        "es": "Deseo para su viaje: que se la pasen."
+      },
+      "wrong": {
+        "pasan": {
+          "en": "Pasan reports what happens; this wish needs the subjunctive.",
+          "es": "Pasan cuenta lo que pasa; este deseo pide subjuntivo."
+        },
+        "pasar": {
+          "en": "After que se la the verb is conjugated, not pasar.",
+          "es": "Tras que se la el verbo va conjugado, no pasar."
+        }
+      },
+      "examples": [
+        "¡Que les vaya muy bien!",
+        "¡Que se diviertan!"
+      ],
+      "tr": {
+        "en": "Off to Oaxaca for the whole week? Have a great time!",
+        "es": "¿Se van a Oaxaca toda la semana? ¡Que se la pasen muy bien!"
+      }
+    },
+    {
+      "id": "si-ch-03",
+      "sentence": "Aquí tiene sus tacos, señor. ¡Que los ___!",
+      "options": [
+        "disfrute",
+        "disfruta",
+        "disfrutará"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The waiter wishes usted something: que los disfrute.",
+        "es": "El mesero le desea algo a usted: que los disfrute."
+      },
+      "wrong": {
+        "disfruta": {
+          "en": "Disfruta is indicative, but the waiter wishes with que.",
+          "es": "Disfruta es indicativo, pero el mesero desea con que."
+        },
+        "disfrutará": {
+          "en": "Disfrutará predicts; que and the exclamation make a wish.",
+          "es": "Disfrutará predice; que y la exclamación forman un deseo."
+        }
+      },
+      "examples": [
+        "¡Que le aproveche!",
+        "¡Que tenga un bonito día!"
+      ],
+      "tr": {
+        "en": "Here are your tacos, sir. Enjoy them!",
+        "es": "Aquí tiene sus tacos, señor. ¡Que los disfrute!"
+      }
+    },
+    {
+      "id": "si-ch-04",
+      "sentence": "___ en la tele, yo sí voy a salir.",
+      "options": [
+        "Dicen lo que digan",
+        "Digan lo que digan",
+        "Digan lo que dirán"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Whatever they say: digan lo que digan.",
+        "es": "Da igual lo que digan: digan lo que digan."
+      },
+      "wrong": {
+        "Dicen lo que digan": {
+          "en": "Dicen reports a fact; with lo que digan it must be Digan.",
+          "es": "Dicen informa de un hecho; con lo que digan va Digan."
+        },
+        "Digan lo que dirán": {
+          "en": "The turn repeats digan, so the future Dirán breaks it.",
+          "es": "El giro repite digan, así que el futuro Dirán lo rompe."
+        }
+      },
+      "examples": [
+        "Hagan lo que hagan, el perro entra.",
+        "Vengan quienes vengan, hay comida."
+      ],
+      "tr": {
+        "en": "Whatever they say on TV, I am going out.",
+        "es": "Digan lo que digan en la tele, yo sí voy a salir."
+      }
+    },
+    {
+      "id": "si-ch-05",
+      "sentence": "Voy a terminar la carrera, ___.",
+      "options": [
+        "cuesta lo que costará",
+        "costará lo que cueste",
+        "cueste lo que cueste"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "At any price is cueste lo que cueste.",
+        "es": "A cualquier precio es cueste lo que cueste."
+      },
+      "wrong": {
+        "cuesta lo que costará": {
+          "en": "Cueste opens the turn, so the same form closes it, not cuesta.",
+          "es": "Cueste abre el giro y la misma forma lo cierra, no cuesta."
+        },
+        "costará lo que cueste": {
+          "en": "After cueste lo que the future costará does not go.",
+          "es": "Tras cueste lo que no cabe el futuro costará."
+        }
+      },
+      "examples": [
+        "Quiera o no quiera, viene.",
+        "Con lluvia o sin ella, voy."
+      ],
+      "tr": {
+        "en": "I am going to finish my degree, whatever it takes.",
+        "es": "Voy a terminar la carrera, cueste lo que cueste."
+      }
+    },
+    {
+      "id": "si-ch-06",
+      "sentence": "___, mi suegra siempre le encuentra un pero.",
+      "options": [
+        "Haga lo que haga",
+        "Hago lo que haga",
+        "Haga lo que haré"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "No matter what I do: haga lo que haga.",
+        "es": "Da igual lo que yo haga: haga lo que haga."
+      },
+      "wrong": {
+        "Hago lo que haga": {
+          "en": "Hago is indicative; the turn that opens with Haga repeats haga.",
+          "es": "Hago es indicativo; el giro que abre con Haga repite haga."
+        },
+        "Haga lo que haré": {
+          "en": "Haré would break the double haga of the fixed turn.",
+          "es": "Haré rompería el doble haga del giro fijo."
+        }
+      },
+      "examples": [
+        "Ponga lo que ponga, no le gusta.",
+        "Vaya donde vaya, me lo encuentro."
+      ],
+      "tr": {
+        "en": "Whatever I do, my mother-in-law always finds fault.",
+        "es": "Haga lo que haga, mi suegra siempre le encuentra un pero."
+      }
+    },
+    {
+      "id": "si-ch-07",
+      "sentence": "___, hoy mismo hay que tapar esa fuga.",
+      "options": [
+        "Es como sea",
+        "Sea como sea",
+        "Será como sea"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Somehow or other is sea como sea.",
+        "es": "De un modo u otro es sea como sea."
+      },
+      "wrong": {
+        "Es como sea": {
+          "en": "Es would state a fact; como sea needs Sea in front.",
+          "es": "Es afirmaría un hecho; como sea pide Sea delante."
+        },
+        "Será como sea": {
+          "en": "The fixed turn has no future: not Será como sea.",
+          "es": "El giro fijo no lleva futuro: no Será como sea."
+        }
+      },
+      "examples": [
+        "Sea como sea, llegamos a la boda.",
+        "Sea quien sea, no abras."
+      ],
+      "tr": {
+        "en": "One way or another, that leak has to be fixed today.",
+        "es": "Sea como sea, hoy mismo hay que tapar esa fuga."
+      }
+    },
+    {
+      "id": "si-ch-08",
+      "sentence": "¿Ya pasó el camión del gas? Que yo ___, no.",
+      "options": [
+        "sé",
+        "sabré",
+        "sepa"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "As far as I know is que yo sepa.",
+        "es": "Según lo que sé es que yo sepa."
+      },
+      "wrong": {
+        "sé": {
+          "en": "After this que yo, saber goes in the subjunctive, not sé.",
+          "es": "Tras este que yo, saber va en subjuntivo, no sé."
+        },
+        "sabré": {
+          "en": "The answer is about what I know now, not sabré.",
+          "es": "La respuesta habla de lo que sé ahora, no sabré."
+        }
+      },
+      "examples": [
+        "Que yo sepa, sigue soltero.",
+        "Aquí, que yo sepa, no aceptan tarjeta."
+      ],
+      "tr": {
+        "en": "Has the gas truck come by? Not as far as I know.",
+        "es": "¿Ya pasó el camión del gas? Que yo sepa, no."
+      }
+    },
+    {
+      "id": "si-ch-09",
+      "sentence": "Que yo ___, ese vecino nunca ha saludado a nadie.",
+      "options": [
+        "recuerde",
+        "recordar",
+        "recordaré"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "As far as I remember is que yo recuerde.",
+        "es": "Según lo que recuerdo es que yo recuerde."
+      },
+      "wrong": {
+        "recordar": {
+          "en": "Yo needs a conjugated verb, not the infinitive recordar.",
+          "es": "Yo pide un verbo conjugado, no el infinitivo recordar."
+        },
+        "recordaré": {
+          "en": "Nunca ha saludado looks back, so recordaré does not fit.",
+          "es": "Nunca ha saludado mira atrás, así que no cabe recordaré."
+        }
+      },
+      "examples": [
+        "Que yo recuerde, no firmé nada.",
+        "Que yo vea, no falta nada."
+      ],
+      "tr": {
+        "en": "As far as I remember, that neighbour has never greeted anyone.",
+        "es": "Que yo recuerde, ese vecino nunca ha saludado a nadie."
+      }
+    },
+    {
+      "id": "si-ch-10",
+      "sentence": "¿Cien pesos por un café? ¡Ni que ___ de oro!",
+      "options": [
+        "es",
+        "fuera",
+        "sea"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Ni que takes the imperfect subjunctive: fuera.",
+        "es": "Ni que pide imperfecto de subjuntivo: fuera."
+      },
+      "wrong": {
+        "es": {
+          "en": "The coffee is not made of gold, so ni que rejects es.",
+          "es": "El café no es de oro, así que ni que rechaza es."
+        },
+        "sea": {
+          "en": "Ni que does not take the present sea, even about today.",
+          "es": "Ni que no lleva el presente sea, ni hablando de hoy."
+        }
+      },
+      "examples": [
+        "¡Ni que estuviéramos en un palacio!",
+        "¡Ni que me pagaran por eso!"
+      ],
+      "tr": {
+        "en": "A hundred pesos for a coffee? As if it were made of gold!",
+        "es": "¿Cien pesos por un café? ¡Ni que fuera de oro!"
+      }
+    },
+    {
+      "id": "si-ch-11",
+      "sentence": "Revisas mi celular a cada rato. ¡Ni que yo ___ policía!",
+      "options": [
+        "soy",
+        "seré",
+        "fuera"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "I am no policeman: ni que yo fuera.",
+        "es": "No soy policía: ni que yo fuera."
+      },
+      "wrong": {
+        "soy": {
+          "en": "Soy would admit it; the protest after ni que is fuera.",
+          "es": "Soy lo admitiría; la protesta tras ni que es fuera."
+        },
+        "seré": {
+          "en": "Ni que never takes a future such as seré.",
+          "es": "Después de ni que nunca va un futuro como seré."
+        }
+      },
+      "examples": [
+        "¡Ni que fuera tu chofer!",
+        "¡Ni que tuviera una fábrica de billetes!"
+      ],
+      "tr": {
+        "en": "You check my phone all the time. As if I were the police!",
+        "es": "Revisas mi celular a cada rato. ¡Ni que yo fuera policía!"
+      }
+    },
+    {
+      "id": "si-ch-12",
+      "sentence": "Te quejas de todo desde temprano. ¡Ni que ___ ochenta años!",
+      "options": [
+        "tuvieras",
+        "tienes",
+        "tendrás"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You are not eighty: ni que tuvieras.",
+        "es": "No tienes ochenta: ni que tuvieras."
+      },
+      "wrong": {
+        "tienes": {
+          "en": "Tienes would state a real age; ni que mocks an unreal one.",
+          "es": "Tienes daría una edad real; ni que se burla de una irreal."
+        },
+        "tendrás": {
+          "en": "Ni que does not go with the future tendrás.",
+          "es": "Después de ni que no se usa un futuro como tendrás."
+        }
+      },
+      "examples": [
+        "¡Ni que estuvieras ciego!",
+        "¡Ni que vivieras en otro país!"
+      ],
+      "tr": {
+        "en": "You have been complaining since early on. As if you were eighty!",
+        "es": "Te quejas de todo desde temprano. ¡Ni que tuvieras ochenta años!"
+      }
+    },
+    {
+      "id": "si-ch-13",
+      "sentence": "Con este calor y sin agua... ¡Quién ___ una alberca en la azotea!",
+      "options": [
+        "tenga",
+        "tuviera",
+        "tenido"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A wish that will hardly come true: quién tuviera.",
+        "es": "Un deseo difícil de cumplir: quién tuviera."
+      },
+      "wrong": {
+        "tenga": {
+          "en": "Quién opens a wish with the imperfect, not the present tenga.",
+          "es": "Quién abre un deseo con imperfecto, no con tenga."
+        },
+        "tenido": {
+          "en": "Tenido is a participle and cannot follow quién alone.",
+          "es": "Tenido es participio y no puede ir solo tras quién."
+        }
+      },
+      "examples": [
+        "¡Quién tuviera tu pelo!",
+        "¡Quién supiera cantar así!"
+      ],
+      "tr": {
+        "en": "In this heat and with no water... If only I had a pool on the roof!",
+        "es": "Con este calor y sin agua... ¡Quién tuviera una alberca en la azotea!"
+      }
+    },
+    {
+      "id": "si-ch-14",
+      "sentence": "Tengo junta a las siete. ¡Quién ___ quedarse en la cama!",
+      "options": [
+        "pueda",
+        "poder",
+        "pudiera"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "I cannot stay, but I wish: quién pudiera.",
+        "es": "No puedo, pero lo deseo: quién pudiera."
+      },
+      "wrong": {
+        "pueda": {
+          "en": "The meeting rules it out, so the wish is imperfect, not pueda.",
+          "es": "La junta lo impide: el deseo va en imperfecto, no pueda."
+        },
+        "poder": {
+          "en": "After quién this wish needs a conjugated verb, not poder.",
+          "es": "Tras quién este deseo pide verbo conjugado, no poder."
+        }
+      },
+      "examples": [
+        "¡Quién pudiera comer así sin engordar!",
+        "¡Quién viviera cerca del mar!"
+      ],
+      "tr": {
+        "en": "I have a meeting at seven. If only I could stay in bed!",
+        "es": "Tengo junta a las siete. ¡Quién pudiera quedarse en la cama!"
+      }
+    },
+    {
+      "kind": "match",
+      "id": "si-match-01",
+      "pairs": [
+        {
+          "es": "que te mejores",
+          "en": "get well soon"
+        },
+        {
+          "es": "que descanses",
+          "en": "rest well"
+        },
+        {
+          "es": "que yo sepa",
+          "en": "to my knowledge"
+        },
+        {
+          "es": "ni que fuera",
+          "en": "as if it were"
+        },
+        {
+          "es": "quién pudiera",
+          "en": "if only I could"
+        },
+        {
+          "es": "sea como sea",
+          "en": "one way or another"
+        }
+      ]
+    },
+    {
+      "id": "si-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Suerte mañana en el examen. ¡Que te ___ (ir) muy bien!",
+      "answer": "vaya",
+      "table": "independiente-frases",
+      "wrong": {
+        "va": {
+          "en": "A wish for tomorrow after que takes the subjunctive: vaya.",
+          "es": "Un deseo para mañana tras que pide subjuntivo: vaya."
+        }
+      }
+    },
+    {
+      "id": "si-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Ya son las once. Buenas noches, ¡y que ___ (descansar, tú)!",
+      "answer": "descanses",
+      "table": "independiente-frases",
+      "wrong": {
+        "descansa": {
+          "en": "Descansa would be an order; after que the wish is descanses.",
+          "es": "Descansa sería una orden; tras que el deseo es descanses."
+        }
+      }
+    },
+    {
+      "id": "si-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "¡Feliz cumpleaños, abuelo! ¡Que ___ (cumplir, usted) muchos más!",
+      "answer": "cumpla",
+      "table": "independiente-frases",
+      "wrong": {
+        "cumple": {
+          "en": "The birthday wish to usted is in the subjunctive: cumpla.",
+          "es": "El deseo de cumpleaños a usted va en subjuntivo: cumpla."
+        }
+      }
+    },
+    {
+      "id": "si-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Tienes una gripa horrible. ¡Que te ___ (mejorar, tú) pronto!",
+      "answer": "mejores",
+      "table": "independiente-frases",
+      "wrong": {
+        "mejoras": {
+          "en": "You are still sick, so this is a wish: mejores.",
+          "es": "Sigues enfermo, así que es un deseo: mejores."
+        }
+      }
+    },
+    {
+      "id": "si-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El sábado se casa mi hija, ___ (pasar dos veces).",
+      "answer": "pase lo que pase",
+      "table": "independiente-frases",
+      "wrong": {
+        "pasa lo que pasa": {
+          "en": "The turn repeats the same subjunctive: pase lo que pase.",
+          "es": "El giro repite el mismo subjuntivo: pase lo que pase."
+        }
+      }
+    },
+    {
+      "id": "si-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El mole lo hago yo, ___ (decir dos veces) mis cuñados.",
+      "answer": "digan lo que digan",
+      "table": "independiente-frases",
+      "wrong": {
+        "dicen lo que dicen": {
+          "en": "Whatever they may say: digan lo que digan.",
+          "es": "Da igual lo que digan: digan lo que digan."
+        }
+      }
+    },
+    {
+      "id": "si-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "No sé cuánto saldrá, pero arreglo el techo, ___ (costar dos veces).",
+      "answer": "cueste lo que cueste",
+      "table": "independiente-frases",
+      "wrong": {
+        "cuesta lo que cuesta": {
+          "en": "The price is unknown; the phrase is cueste lo que cueste.",
+          "es": "No se sabe el precio; la frase es cueste lo que cueste."
+        }
+      }
+    },
+    {
+      "id": "si-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Sea como ___ (ser), el viernes hay que pagar la renta.",
+      "answer": "sea",
+      "accept": [
+        "fuere"
+      ],
+      "table": "independiente-frases",
+      "wrong": {
+        "es": {
+          "en": "One way or another is sea como sea, with sea twice.",
+          "es": "De una manera u otra es sea como sea, con sea dos veces."
+        }
+      }
+    },
+    {
+      "id": "si-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Que yo ___ (saber), la junta sigue siendo a las diez.",
+      "answer": "sepa",
+      "table": "independiente-frases",
+      "wrong": {
+        "sé": {
+          "en": "In this turn saber is subjunctive: que yo sepa.",
+          "es": "En este giro saber va en subjuntivo: que yo sepa."
+        }
+      }
+    },
+    {
+      "id": "si-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Que yo ___ (recordar), mi papá nunca ha lavado un plato.",
+      "answer": "recuerde",
+      "table": "independiente-frases",
+      "wrong": {
+        "recuerdo": {
+          "en": "As far as I remember is que yo recuerde, subjunctive.",
+          "es": "Según lo que recuerdo es que yo recuerde, en subjuntivo."
+        }
+      }
+    },
+    {
+      "id": "si-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "¿Langosta en martes? ¡Ni que ___ (ser, nosotros) ricos!",
+      "answer": "fuéramos",
+      "accept": [
+        "fuésemos"
+      ],
+      "table": "independiente-frases",
+      "wrong": {
+        "somos": {
+          "en": "We are not rich, and ni que takes the imperfect subjunctive.",
+          "es": "No somos ricos, y ni que pide imperfecto de subjuntivo."
+        }
+      }
+    },
+    {
+      "id": "si-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "¡Cómo grita por una vacuna! ¡Ni que le ___ (ir, ellos) a cortar la pierna!",
+      "answer": "fueran",
+      "accept": [
+        "fuesen"
+      ],
+      "table": "independiente-frases",
+      "wrong": {
+        "van": {
+          "en": "Nobody will cut anything: ni que + fueran.",
+          "es": "Nadie va a cortar nada: ni que + fueran."
+        }
+      }
+    },
+    {
+      "id": "si-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "¡Ay, quién ___ (ser) tu gato, que come y duerme todo el día!",
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "table": "independiente-frases",
+      "wrong": {
+        "es": {
+          "en": "I cannot be the cat, so the wish is quién fuera.",
+          "es": "No puedo ser el gato, así que el deseo es quién fuera."
+        }
+      }
+    },
+    {
+      "id": "si-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Yo salgo a las nueve y tú a las tres. ¡Quién ___ (tener) tu horario!",
+      "answer": "tuviera",
+      "accept": [
+        "tuviese"
+      ],
+      "table": "independiente-frases",
+      "wrong": {
+        "tiene": {
+          "en": "I wish it were mine: quién takes the imperfect subjunctive.",
+          "es": "Ojalá fuera mío: quién pide imperfecto de subjuntivo."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "si-why-01",
+      "es": "¡Que te vaya bien en la entrevista!",
+      "target": "Que te vaya",
+      "tr": {
+        "en": "Good luck at the interview!",
+        "es": "¡Que te vaya bien en la entrevista!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a good wish",
+            "es": "un buen deseo"
+          }
+        },
+        {
+          "text": {
+            "en": "a report of success",
+            "es": "un informe de éxito"
+          },
+          "wrong": {
+            "en": "A report would be te fue bien; que te vaya looks ahead.",
+            "es": "El informe sería te fue bien; que te vaya mira adelante."
+          }
+        },
+        {
+          "text": {
+            "en": "an order to leave",
+            "es": "una orden de irse"
+          },
+          "wrong": {
+            "en": "The order to leave is vete; here vaya says how it goes.",
+            "es": "La orden de irse es vete; aquí vaya dice cómo resulta."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "si-why-02",
+      "es": "Pase lo que pase, el domingo hay carne asada.",
+      "target": "Pase lo que pase",
+      "tr": {
+        "en": "Whatever happens, there is a barbecue on Sunday.",
+        "es": "Pase lo que pase, el domingo hay carne asada."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it depends on the news",
+            "es": "depende de las noticias"
+          },
+          "wrong": {
+            "en": "The double pase says nothing can change the plan.",
+            "es": "El doble pase dice que nada cambia el plan."
+          }
+        },
+        {
+          "text": {
+            "en": "nothing will stop it",
+            "es": "nada lo va a impedir"
+          }
+        },
+        {
+          "text": {
+            "en": "something bad already happened",
+            "es": "ya pasó algo malo"
+          },
+          "wrong": {
+            "en": "A past event would be pasó; pase looks to what may come.",
+            "es": "Un hecho pasado sería pasó; pase mira lo que venga."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "si-why-03",
+      "es": "Que yo sepa, la farmacia no abre los domingos.",
+      "target": "Que yo sepa",
+      "tr": {
+        "en": "As far as I know, the pharmacy is closed on Sundays.",
+        "es": "Que yo sepa, la farmacia no abre los domingos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "I want to find out",
+            "es": "quiero enterarme"
+          },
+          "wrong": {
+            "en": "Wanting to know would be quiero saber; this only limits the claim.",
+            "es": "Querer saber sería quiero saber; esto solo limita lo dicho."
+          }
+        },
+        {
+          "text": {
+            "en": "I am completely sure",
+            "es": "estoy completamente seguro"
+          },
+          "wrong": {
+            "en": "Que yo sepa leaves room for a mistake.",
+            "es": "Que yo sepa deja lugar a un error."
+          }
+        },
+        {
+          "text": {
+            "en": "as much as I have heard",
+            "es": "hasta donde tengo noticia"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "si-why-04",
+      "es": "¿Me cobras el vaso de agua? ¡Ni que fuera tequila!",
+      "target": "Ni que fuera",
+      "tr": {
+        "en": "You charge me for a glass of water? As if it were tequila!",
+        "es": "¿Me cobras el vaso de agua? ¡Ni que fuera tequila!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "mocking the high price",
+            "es": "burla del precio"
+          }
+        },
+        {
+          "text": {
+            "en": "a wish to get tequila",
+            "es": "ganas de un tequila"
+          },
+          "wrong": {
+            "en": "A wish would be quién tuviera; ni que protests.",
+            "es": "El deseo sería quién tuviera; ni que protesta."
+          }
+        },
+        {
+          "text": {
+            "en": "doubt about the drink",
+            "es": "duda sobre la bebida"
+          },
+          "wrong": {
+            "en": "The speaker knows it is water; this is no doubt.",
+            "es": "El hablante sabe que es agua; no hay duda."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "si-why-05",
+      "es": "¡Quién pudiera jubilarse a los cuarenta!",
+      "target": "Quién pudiera",
+      "tr": {
+        "en": "If only one could retire at forty!",
+        "es": "¡Quién pudiera jubilarse a los cuarenta!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a question about a name",
+            "es": "una pregunta por un nombre"
+          },
+          "wrong": {
+            "en": "A real question would be ¿quién puede?; this exclaims.",
+            "es": "La pregunta real sería ¿quién puede?; esto exclama."
+          }
+        },
+        {
+          "text": {
+            "en": "the speaker would love to",
+            "es": "al hablante le encantaría"
+          }
+        },
+        {
+          "text": {
+            "en": "somebody already did it",
+            "es": "alguien ya lo logró"
+          },
+          "wrong": {
+            "en": "A fact would be pudo; pudiera is only a wish.",
+            "es": "Un hecho sería pudo; pudiera es solo un deseo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "si-why-06",
+      "es": "Sea como sea, mañana entrego el informe.",
+      "target": "Sea como sea",
+      "tr": {
+        "en": "One way or another, I hand in the report tomorrow.",
+        "es": "Sea como sea, mañana entrego el informe."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "only if it turns out well",
+            "es": "solo si sale bien"
+          },
+          "wrong": {
+            "en": "A condition would need si; this sets none.",
+            "es": "Una condición llevaría si; aquí no hay ninguna."
+          }
+        },
+        {
+          "text": {
+            "en": "the way you want it",
+            "es": "como tú quieras"
+          },
+          "wrong": {
+            "en": "Your taste would be como quieras; sea como sea names no one.",
+            "es": "Tu gusto sería como quieras; sea como sea no nombra a nadie."
+          }
+        },
+        {
+          "text": {
+            "en": "no matter how I manage",
+            "es": "de cualquier manera que pueda"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

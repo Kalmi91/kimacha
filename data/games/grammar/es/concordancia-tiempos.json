@@ -1,0 +1,1229 @@
+{
+  "schema": 2,
+  "topic": "concordancia-tiempos",
+  "level": "C1",
+  "title": {
+    "en": "Which past or present subjunctive: matching the tenses",
+    "es": "La concordancia de tiempos"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The main verb decides which subjunctive follows. Look at its tense, then at when the other action happens.",
+        "es": "El verbo principal decide qué subjuntivo sigue. Mira su tiempo y luego cuándo pasa la otra acción."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "Present, future, perfect or command + same time or later: present subjunctive (Quiero que vengas.).",
+            "es": "Presente, futuro, perfecto o imperativo + al mismo tiempo o después: presente de subjuntivo (Quiero que vengas.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "The same main verbs + the other action is already over: perfect subjunctive (Me alegro de que hayas venido.).",
+            "es": "Los mismos verbos principales + la otra acción ya terminó: perfecto de subjuntivo (Me alegro de que hayas venido.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Past tense or conditional + same time or later: imperfect subjunctive (Quería que vinieras. Me gustaría que vinieras.).",
+            "es": "Pasado o condicional + al mismo tiempo o después: imperfecto de subjuntivo (Quería que vinieras. Me gustaría que vinieras.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Past main verb + the other action happened before it: pluperfect subjunctive (Me extrañó que no hubieras llamado.).",
+            "es": "Verbo principal en pasado + la otra acción fue anterior: pluscuamperfecto de subjuntivo (Me extrañó que no hubieras llamado.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Present main verb about a closed past moment: the imperfect subjunctive is possible (No creo que estuviera en casa anoche.).",
+            "es": "Verbo principal en presente sobre un momento pasado y cerrado: cabe el imperfecto de subjuntivo (No creo que estuviera en casa anoche.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "After como si, only the imperfect or the pluperfect, whatever the main verb (Habla como si fuera el dueño.).",
+            "es": "Después de como si, solo imperfecto o pluscuamperfecto, sea cual sea el verbo principal (Habla como si fuera el dueño.)."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "concordancia",
+      "noTableDeck": true,
+      "title": {
+        "en": "Main verb and subjunctive tense",
+        "es": "Verbo principal y tiempo del subjuntivo"
+      },
+      "header": [
+        {
+          "en": "Main verb",
+          "es": "Verbo principal"
+        },
+        {
+          "en": "The other action",
+          "es": "La otra acción"
+        },
+        {
+          "en": "Subjunctive",
+          "es": "Subjuntivo"
+        }
+      ],
+      "rows": [
+        [
+          "quiero, he pedido, diré, dile",
+          "al mismo tiempo o después",
+          "venga"
+        ],
+        [
+          "me alegro, no creo",
+          "antes",
+          "haya venido"
+        ],
+        [
+          "quería, pedí, me gustaría",
+          "al mismo tiempo o después",
+          "viniera"
+        ],
+        [
+          "me extrañó, no creía",
+          "antes",
+          "hubiera venido"
+        ],
+        [
+          "no creo",
+          "pasado cerrado: anoche",
+          "viniera"
+        ],
+        [
+          "como si",
+          "siempre",
+          "viniera, hubiera venido"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "concordancia-frases",
+      "title": {
+        "en": "Sentence + subjunctive form",
+        "es": "Frase + forma del subjuntivo"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Mi jefe quiere que yo ___ (entregar) el informe mañana.",
+          "entregue",
+          "presente: igual o después"
+        ],
+        [
+          "Llámale a tu mamá para que no se ___ (preocupar).",
+          "preocupe",
+          "presente: igual o después"
+        ],
+        [
+          "Vamos a pedir que el plomero ___ (venir) antes del viernes.",
+          "venga",
+          "presente: igual o después"
+        ],
+        [
+          "Me alegra que por fin ___ (tú, terminar) la declaración de impuestos.",
+          "hayas terminado",
+          "perfecto: ya terminado"
+        ],
+        [
+          "Es posible que el banco ya ___ (cobrar) la comisión de este mes.",
+          "haya cobrado",
+          "perfecto: ya terminado"
+        ],
+        [
+          "Ojalá que los vecinos ya ___ (sacar) la basura.",
+          "hayan sacado",
+          "perfecto: ya terminado"
+        ],
+        [
+          "El dentista me pidió que no ___ (yo, comer) nada durante dos horas.",
+          "comiera",
+          "imperfecto: pasado o condicional"
+        ],
+        [
+          "Me gustaría que mi suegra ___ (venir) a comer, pero sin opinar.",
+          "viniera",
+          "imperfecto: pasado o condicional"
+        ],
+        [
+          "En la junta nadie quería que el director ___ (hablar) otra hora.",
+          "hablara",
+          "imperfecto: pasado o condicional"
+        ],
+        [
+          "Al abrir el recibo, me sorprendió que ya lo ___ (tú, pagar).",
+          "hubieras pagado",
+          "pluscuamperfecto: anterior a un pasado"
+        ],
+        [
+          "La aerolínea no creía que nosotros ___ (documentar) las maletas antes.",
+          "hubiéramos documentado",
+          "pluscuamperfecto: anterior a un pasado"
+        ],
+        [
+          "Mi vecino opina de fútbol como si ___ (ser) el entrenador nacional.",
+          "fuera",
+          "imperfecto o pluscuamperfecto: los casos especiales"
+        ],
+        [
+          "Llegó tranquilo a la oficina, como si no ___ (pasar) nada ayer.",
+          "hubiera pasado",
+          "imperfecto o pluscuamperfecto: los casos especiales"
+        ],
+        [
+          "No creo que mi jefe ___ (ser) tan serio cuando tenía diez años.",
+          "fuera",
+          "imperfecto o pluscuamperfecto: los casos especiales"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Present main verb, two different moments",
+        "es": "Verbo en presente, dos momentos"
+      },
+      "pairs": [
+        {
+          "a": "no creo que esté",
+          "b": "no creo que estuviera",
+          "note": {
+            "en": "Esté is about now or later; estuviera looks back at a closed moment such as anoche.",
+            "es": "Esté habla de ahora o después; estuviera mira un momento cerrado, como anoche."
+          },
+          "examples": [
+            {
+              "es": "No creo que mi hermana esté despierta ahora.",
+              "tr": {
+                "en": "I don't think my sister is awake now.",
+                "es": "No creo que mi hermana esté despierta ahora."
+              }
+            },
+            {
+              "es": "No creo que mi hermana estuviera despierta anoche.",
+              "tr": {
+                "en": "I don't think my sister was awake last night.",
+                "es": "No creo que mi hermana estuviera despierta anoche."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Ask two things: what tense is the main verb, and does the other action come before it? Como si skips the first question.",
+        "es": "Pregunta dos cosas: en qué tiempo está el verbo principal y si la otra acción es anterior. Como si se salta la primera."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The main verb decides which subjunctive comes next. After a present, a future, a perfect or a command, use the present subjunctive for the same time or later, and the perfect subjunctive for something already over. After a past tense or a conditional, use the imperfect subjunctive for the same time or later, and the pluperfect for something earlier. A present verb can also judge a closed past moment with the imperfect. A comparison that means as if always takes the imperfect or the pluperfect.",
+    "es": "El verbo principal decide qué subjuntivo sigue. Después de un presente, un futuro, un perfecto o una orden, va el presente de subjuntivo para lo simultáneo o posterior, y el perfecto de subjuntivo para lo ya terminado. Después de un pasado o un condicional, va el imperfecto para lo simultáneo o posterior, y el pluscuamperfecto para lo anterior. Un verbo en presente también puede juzgar con imperfecto un momento pasado y cerrado. La comparación irreal siempre lleva imperfecto o pluscuamperfecto."
+  },
+  "glossary": [
+    {
+      "word": "dile",
+      "gloss": {
+        "en": "tell him, tell her",
+        "es": "dile (imperativo de decir + le)"
+      }
+    },
+    {
+      "word": "compañera",
+      "gloss": {
+        "en": "female colleague",
+        "es": "compañera (de trabajo)"
+      }
+    },
+    {
+      "word": "documentado",
+      "gloss": {
+        "en": "checked in (luggage)",
+        "es": "documentado (participio de documentar)"
+      }
+    },
+    {
+      "word": "dueña",
+      "gloss": {
+        "en": "owner (female)",
+        "es": "dueña (la propietaria)"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ct-ch-01",
+      "sentence": "El doctor quiere que ___ menos sal desde hoy.",
+      "options": [
+        "comieras",
+        "comas",
+        "hayas comido"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Quiere is present and the change starts today, so: comas.",
+        "es": "Quiere es presente y el cambio empieza hoy: comas."
+      },
+      "wrong": {
+        "comieras": {
+          "en": "Quiere is present, so the imperfect comieras has nothing past to hang on.",
+          "es": "Quiere es presente, así que comieras no tiene un pasado del que colgarse."
+        },
+        "hayas comido": {
+          "en": "Desde hoy points forward, but hayas comido is something already finished.",
+          "es": "Desde hoy mira adelante, pero hayas comido es algo ya terminado."
+        }
+      },
+      "examples": [
+        "Quiero que comas algo.",
+        "Me pide que no fume."
+      ],
+      "tr": {
+        "en": "The doctor wants you to eat less salt from today.",
+        "es": "El doctor quiere que comas menos sal desde hoy."
+      }
+    },
+    {
+      "id": "ct-ch-02",
+      "sentence": "Dile al jardinero que no ___ las rosas de mi mamá.",
+      "options": [
+        "corte",
+        "cortara",
+        "haya cortado"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Dile is a command and the cutting has not happened yet: corte.",
+        "es": "Dile es imperativo y el corte aún no ha pasado: corte."
+      },
+      "wrong": {
+        "cortara": {
+          "en": "Dile is a command given now, not a past verb, so cortara does not follow it.",
+          "es": "Dile es una orden de ahora, no un verbo en pasado; no le sigue cortara."
+        },
+        "haya cortado": {
+          "en": "An order cannot reach into the past: dile looks ahead, haya cortado looks back.",
+          "es": "Una orden no llega al pasado: dile mira adelante y haya cortado mira atrás."
+        }
+      },
+      "examples": [
+        "Dile que me llame.",
+        "Pídele que no grite."
+      ],
+      "tr": {
+        "en": "Tell the gardener not to cut my mom's roses.",
+        "es": "Dile al jardinero que no corte las rosas de mi mamá."
+      }
+    },
+    {
+      "id": "ct-ch-03",
+      "sentence": "No voy a permitir que mi equipo ___ sin cobrar las horas extra.",
+      "options": [
+        "trabajara",
+        "haya trabajado",
+        "trabaje"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "No voy a permitir is about the future: trabaje.",
+        "es": "No voy a permitir habla del futuro: trabaje."
+      },
+      "wrong": {
+        "trabajara": {
+          "en": "Voy a is a future, so the past form trabajara does not fit.",
+          "es": "Voy a es futuro, así que no cabe la forma pasada trabajara."
+        },
+        "haya trabajado": {
+          "en": "You can only forbid what is still to come, not what is already done: voy a looks ahead.",
+          "es": "Solo se puede prohibir lo que está por venir: voy a mira adelante."
+        }
+      },
+      "examples": [
+        "No voy a dejar que pagues tú.",
+        "No permitirá que salgamos tarde."
+      ],
+      "tr": {
+        "en": "I will not allow my team to work overtime without pay.",
+        "es": "No voy a permitir que mi equipo trabaje sin cobrar las horas extra."
+      }
+    },
+    {
+      "id": "ct-ch-04",
+      "sentence": "Qué bueno que ya ___ el recibo de la luz.",
+      "options": [
+        "hayas pagado",
+        "pagues",
+        "hubieras pagado"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Ya says the bill is paid and qué bueno is said now: hayas pagado.",
+        "es": "Ya dice que está pagado y qué bueno se dice ahora: hayas pagado."
+      },
+      "wrong": {
+        "pagues": {
+          "en": "Ya says it is done, but pagues is still to be done.",
+          "es": "Ya dice que está hecho, pero pagues está por hacerse."
+        },
+        "hubieras pagado": {
+          "en": "There is no past main verb, qué bueno is about now, so no pluperfect.",
+          "es": "No hay verbo principal en pasado, qué bueno es de ahora: sin pluscuamperfecto."
+        }
+      },
+      "examples": [
+        "Qué bueno que hayas llegado.",
+        "Me alegra que ya hayan comido."
+      ],
+      "tr": {
+        "en": "Good thing you have already paid the electricity bill.",
+        "es": "Qué bueno que ya hayas pagado el recibo de la luz."
+      }
+    },
+    {
+      "id": "ct-ch-05",
+      "sentence": "Lamento que ya ___ el último vuelo a Oaxaca.",
+      "options": [
+        "pierdas",
+        "hayas perdido",
+        "hubieras perdido"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Lamento is present and ya says the flight is gone: hayas perdido.",
+        "es": "Lamento es presente y ya dice que el vuelo se fue: hayas perdido."
+      },
+      "wrong": {
+        "pierdas": {
+          "en": "Ya says it has happened, but pierdas is something still to come.",
+          "es": "Ya dice que ya pasó, pero pierdas es algo por venir."
+        },
+        "hubieras perdido": {
+          "en": "Lamento is present; the pluperfect needs a past main verb.",
+          "es": "Lamento es presente; el pluscuamperfecto pide un verbo principal en pasado."
+        }
+      },
+      "examples": [
+        "Lamento que hayas esperado tanto.",
+        "Siento que hayas tenido fiebre."
+      ],
+      "tr": {
+        "en": "I am sorry you have already missed the last flight to Oaxaca.",
+        "es": "Lamento que ya hayas perdido el último vuelo a Oaxaca."
+      }
+    },
+    {
+      "id": "ct-ch-06",
+      "sentence": "Es raro que el mecánico todavía no ___: le dejé dos mensajes.",
+      "options": [
+        "contestara",
+        "hubiera contestado",
+        "haya contestado"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Es raro is present and todavía no covers the time up to now: haya contestado.",
+        "es": "Es raro es presente y todavía no llega hasta ahora: haya contestado."
+      },
+      "wrong": {
+        "contestara": {
+          "en": "Todavía no reaches up to now, but contestara belongs to a past story.",
+          "es": "Todavía no llega hasta ahora, pero contestara pertenece a un relato pasado."
+        },
+        "hubiera contestado": {
+          "en": "Es raro is present, not era raro, so no pluperfect.",
+          "es": "Es raro es presente, no era raro: sin pluscuamperfecto."
+        }
+      },
+      "examples": [
+        "Es raro que no haya llamado.",
+        "Me extraña que todavía no hayan abierto."
+      ],
+      "tr": {
+        "en": "It is strange that the mechanic has not answered yet: I left two messages.",
+        "es": "Es raro que el mecánico todavía no haya contestado: le dejé dos mensajes."
+      }
+    },
+    {
+      "id": "ct-ch-07",
+      "sentence": "El casero nos exigió que ___ la renta aquel mismo día.",
+      "options": [
+        "paguemos",
+        "pagáramos",
+        "hayamos pagado"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Exigió is past and the payment was wanted that same day: pagáramos.",
+        "es": "Exigió es pasado y el pago era para aquel mismo día: pagáramos."
+      },
+      "wrong": {
+        "paguemos": {
+          "en": "Aquel mismo día is long gone, so paguemos, a present, cannot reach it.",
+          "es": "Aquel mismo día ya pasó, así que paguemos, un presente, no llega allí."
+        },
+        "hayamos pagado": {
+          "en": "Exigió is past; hayamos pagado is measured from the present.",
+          "es": "Exigió es pasado; hayamos pagado se mide desde el presente."
+        }
+      },
+      "examples": [
+        "Nos pidió que saliéramos.",
+        "Exigieron que firmara ahí."
+      ],
+      "tr": {
+        "en": "The landlord demanded that we pay the rent that very day.",
+        "es": "El casero nos exigió que pagáramos la renta aquel mismo día."
+      }
+    },
+    {
+      "id": "ct-ch-08",
+      "sentence": "Sería bueno que tu hermano ___ sus llaves de vez en cuando.",
+      "options": [
+        "cargara",
+        "cargaría",
+        "haya cargado"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Sería is conditional and the wish is for now or later: cargara.",
+        "es": "Sería es condicional y el deseo es para ahora o después: cargara."
+      },
+      "wrong": {
+        "cargaría": {
+          "en": "After que the conditional is not repeated: the wish needs the subjunctive.",
+          "es": "Después de que no se repite el condicional: el deseo pide subjuntivo."
+        },
+        "haya cargado": {
+          "en": "Sería is conditional, and de vez en cuando is a habit to come, not a finished act.",
+          "es": "Sería es condicional y de vez en cuando es una costumbre futura, no algo terminado."
+        }
+      },
+      "examples": [
+        "Sería mejor que te quedaras.",
+        "Estaría bien que avisaran antes."
+      ],
+      "tr": {
+        "en": "It would be nice if your brother carried his keys once in a while.",
+        "es": "Sería bueno que tu hermano cargara sus llaves de vez en cuando."
+      }
+    },
+    {
+      "id": "ct-ch-09",
+      "sentence": "En el aeropuerto no había nadie que ___ explicarnos el retraso.",
+      "options": [
+        "pueda",
+        "haya podido",
+        "pudiera"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "No había is past and the explaining belongs to that moment: pudiera.",
+        "es": "No había es pasado y explicar era en ese momento: pudiera."
+      },
+      "wrong": {
+        "pueda": {
+          "en": "Había is past, so the present pueda does not match it.",
+          "es": "Había es pasado, así que el presente pueda no concuerda."
+        },
+        "haya podido": {
+          "en": "Haya podido looks back from today, but the scene is anchored by había.",
+          "es": "Haya podido mira desde hoy, pero la escena está anclada por había."
+        }
+      },
+      "examples": [
+        "No había nadie que supiera.",
+        "Buscaban a alguien que hablara inglés."
+      ],
+      "tr": {
+        "en": "At the airport there was nobody who could explain the delay to us.",
+        "es": "En el aeropuerto no había nadie que pudiera explicarnos el retraso."
+      }
+    },
+    {
+      "id": "ct-ch-10",
+      "sentence": "Ayer me molestó que el banco ___ dos veces.",
+      "options": [
+        "me hubiera cobrado",
+        "me cobrará",
+        "me cobre"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Molestó is past and the double charge came even before that: me hubiera cobrado.",
+        "es": "Molestó es pasado y el cobro fue todavía anterior: me hubiera cobrado."
+      },
+      "wrong": {
+        "me cobrará": {
+          "en": "Me cobrará is a future indicative, but molestó que asks for the subjunctive.",
+          "es": "Me cobrará es futuro de indicativo, y molestó que pide subjuntivo."
+        },
+        "me cobre": {
+          "en": "Me cobre is now or later, but the charge was already on the statement.",
+          "es": "Me cobre es ahora o después, pero el cobro ya estaba en la cuenta."
+        }
+      },
+      "examples": [
+        "Me dolió que no me hubieran invitado.",
+        "Le extrañó que ya hubieran cerrado."
+      ],
+      "tr": {
+        "en": "Yesterday it annoyed me that the bank had charged me twice.",
+        "es": "Ayer me molestó que el banco me hubiera cobrado dos veces."
+      }
+    },
+    {
+      "id": "ct-ch-11",
+      "sentence": "Papá no creía que yo ___ la cena de anoche.",
+      "options": [
+        "haya preparado",
+        "hubiera preparado",
+        "prepare"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "No creía is past and last night's cooking is judged from there: hubiera preparado.",
+        "es": "No creía es pasado y la cena de anoche ya estaba hecha: hubiera preparado."
+      },
+      "wrong": {
+        "haya preparado": {
+          "en": "Creía is past, so haya preparado, which hangs on a present, does not fit.",
+          "es": "Creía es pasado, así que no cabe haya preparado, que depende de un presente."
+        },
+        "prepare": {
+          "en": "La cena de anoche is finished, and prepare is still to come.",
+          "es": "La cena de anoche ya pasó y prepare está por venir."
+        }
+      },
+      "examples": [
+        "No creía que hubieras cocinado.",
+        "Dudaban que hubiéramos terminado."
+      ],
+      "tr": {
+        "en": "Dad did not believe that I had made last night's dinner.",
+        "es": "Papá no creía que yo hubiera preparado la cena de anoche."
+      }
+    },
+    {
+      "id": "ct-ch-12",
+      "sentence": "Dudo que tu primo ___ casa propia el año pasado.",
+      "options": [
+        "tenga",
+        "tiene",
+        "tuviera"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Dudo is present, but el año pasado is closed: tuviera.",
+        "es": "Dudo es presente, pero el año pasado está cerrado: tuviera."
+      },
+      "wrong": {
+        "tenga": {
+          "en": "El año pasado is over, and tenga speaks of now or later.",
+          "es": "El año pasado ya terminó y tenga habla de ahora o después."
+        },
+        "tiene": {
+          "en": "Dudo asks for the subjunctive, and tiene is an indicative about today.",
+          "es": "Dudo pide subjuntivo y tiene es un indicativo sobre hoy."
+        }
+      },
+      "examples": [
+        "Dudo que ayer estuviera abierto.",
+        "No creo que de niño fuera tímido."
+      ],
+      "tr": {
+        "en": "I doubt your cousin had a house of his own last year.",
+        "es": "Dudo que tu primo tuviera casa propia el año pasado."
+      }
+    },
+    {
+      "id": "ct-ch-13",
+      "sentence": "Mi compañera da órdenes como si ___ la dueña de la empresa.",
+      "options": [
+        "fuera",
+        "sea",
+        "es"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Como si takes the imperfect subjunctive even after a present verb: fuera.",
+        "es": "Como si lleva imperfecto de subjuntivo aun tras un presente: fuera."
+      },
+      "wrong": {
+        "sea": {
+          "en": "Da is present, but como si still never takes the present subjunctive.",
+          "es": "Da es presente, pero como si nunca lleva presente de subjuntivo."
+        },
+        "es": {
+          "en": "Como si describes something unreal, so the indicative es does not fit.",
+          "es": "Como si describe algo irreal, así que no cabe el indicativo es."
+        }
+      },
+      "examples": [
+        "Me mira como si estuviera loco.",
+        "Gasta como si fuera rico."
+      ],
+      "tr": {
+        "en": "My colleague gives orders as if she owned the company.",
+        "es": "Mi compañera da órdenes como si fuera la dueña de la empresa."
+      }
+    },
+    {
+      "id": "ct-ch-14",
+      "sentence": "El niño llora como si no ___ nada en todo el día.",
+      "options": [
+        "haya comido",
+        "hubiera comido",
+        "coma"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Como si plus something before the crying: the pluperfect, hubiera comido.",
+        "es": "Como si con algo anterior al llanto: pluscuamperfecto, hubiera comido."
+      },
+      "wrong": {
+        "haya comido": {
+          "en": "Como si never takes the perfect subjunctive, even though llora is present.",
+          "es": "Como si nunca lleva perfecto de subjuntivo, aunque llora sea presente."
+        },
+        "coma": {
+          "en": "En todo el día looks back, and coma is a present form that como si rejects.",
+          "es": "En todo el día mira atrás y como si rechaza el presente coma."
+        }
+      },
+      "examples": [
+        "Corre como si hubiera visto un perro.",
+        "Habla como si nada hubiera pasado."
+      ],
+      "tr": {
+        "en": "The boy is crying as if he had not eaten all day.",
+        "es": "El niño llora como si no hubiera comido nada en todo el día."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "ct-match-01",
+      "pairs": [
+        {
+          "es": "Espero que llueva",
+          "en": "I hope it rains"
+        },
+        {
+          "es": "que haya llovido",
+          "en": "that it has rained"
+        },
+        {
+          "es": "Esperaba que lloviera",
+          "en": "I hoped it'd rain"
+        },
+        {
+          "es": "que hubiera llovido",
+          "en": "that it had rained"
+        },
+        {
+          "es": "como si lloviera",
+          "en": "as if raining"
+        },
+        {
+          "es": "Dile que venga",
+          "en": "tell him to come"
+        }
+      ]
+    },
+    {
+      "id": "ct-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi jefe quiere que yo ___ (entregar) el informe mañana.",
+      "answer": "entregue",
+      "table": "concordancia-frases",
+      "wrong": {
+        "entregara": {
+          "en": "Quiere is present, so the imperfect subjunctive does not fit: entregue.",
+          "es": "Quiere es presente, así que no cabe el imperfecto: entregue."
+        }
+      }
+    },
+    {
+      "id": "ct-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Llámale a tu mamá para que no se ___ (preocupar).",
+      "answer": "preocupe",
+      "table": "concordancia-frases",
+      "wrong": {
+        "preocupara": {
+          "en": "Llámale is a command given now and the worry comes later: preocupe.",
+          "es": "Llámale es una orden de ahora y la preocupación vendría después: preocupe."
+        }
+      }
+    },
+    {
+      "id": "ct-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Vamos a pedir que el plomero ___ (venir) antes del viernes.",
+      "answer": "venga",
+      "table": "concordancia-frases",
+      "wrong": {
+        "viniera": {
+          "en": "Vamos a pedir looks to the future, not the past: venga.",
+          "es": "Vamos a pedir mira al futuro, no al pasado: venga."
+        }
+      }
+    },
+    {
+      "id": "ct-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Me alegra que por fin ___ (tú, terminar) la declaración de impuestos.",
+      "answer": "hayas terminado",
+      "table": "concordancia-frases",
+      "wrong": {
+        "termines": {
+          "en": "Por fin says it is done already, so you need the perfect: hayas terminado.",
+          "es": "Por fin dice que ya está hecho, así que va el perfecto: hayas terminado."
+        }
+      }
+    },
+    {
+      "id": "ct-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Es posible que el banco ya ___ (cobrar) la comisión de este mes.",
+      "answer": "haya cobrado",
+      "table": "concordancia-frases",
+      "wrong": {
+        "cobre": {
+          "en": "Ya asks about something done before now: haya cobrado.",
+          "es": "Ya pregunta por algo hecho antes de ahora: haya cobrado."
+        }
+      }
+    },
+    {
+      "id": "ct-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Ojalá que los vecinos ya ___ (sacar) la basura.",
+      "answer": "hayan sacado",
+      "table": "concordancia-frases",
+      "wrong": {
+        "saquen": {
+          "en": "Ya asks whether it is done by now: hayan sacado.",
+          "es": "Ya pregunta si a estas alturas está hecho: hayan sacado."
+        }
+      }
+    },
+    {
+      "id": "ct-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El dentista me pidió que no ___ (yo, comer) nada durante dos horas.",
+      "answer": "comiera",
+      "accept": [
+        "comiese"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "coma": {
+          "en": "Pidió is past, so the request takes the imperfect: comiera.",
+          "es": "Pidió es pasado, así que la petición va en imperfecto: comiera."
+        }
+      }
+    },
+    {
+      "id": "ct-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Me gustaría que mi suegra ___ (venir) a comer, pero sin opinar.",
+      "answer": "viniera",
+      "accept": [
+        "viniese"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "venga": {
+          "en": "You may hear venga in speech, but after the conditional me gustaría the norm is viniera.",
+          "es": "En el habla puede oírse venga, pero tras el condicional me gustaría la norma es viniera."
+        }
+      }
+    },
+    {
+      "id": "ct-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "En la junta nadie quería que el director ___ (hablar) otra hora.",
+      "answer": "hablara",
+      "accept": [
+        "hablase"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "hable": {
+          "en": "Quería is past, so the present subjunctive does not fit: hablara.",
+          "es": "Quería es pasado, así que no cabe el presente: hablara."
+        }
+      }
+    },
+    {
+      "id": "ct-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Al abrir el recibo, me sorprendió que ya lo ___ (tú, pagar).",
+      "answer": "hubieras pagado",
+      "accept": [
+        "hubieses pagado",
+        "hayas pagado"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "habías pagado": {
+          "en": "Sorprendió que asks for the subjunctive, not the indicative habías pagado.",
+          "es": "Sorprendió que pide subjuntivo, no el indicativo habías pagado."
+        }
+      }
+    },
+    {
+      "id": "ct-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "La aerolínea no creía que nosotros ___ (documentar) las maletas antes.",
+      "answer": "hubiéramos documentado",
+      "accept": [
+        "hubiésemos documentado"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "hayamos documentado": {
+          "en": "Creía is past and antes puts the action earlier still: hubiéramos documentado.",
+          "es": "Creía es pasado y antes sitúa la acción aún más atrás: hubiéramos documentado."
+        }
+      }
+    },
+    {
+      "id": "ct-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi vecino opina de fútbol como si ___ (ser) el entrenador nacional.",
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "sea": {
+          "en": "Como si never takes the present subjunctive: fuera.",
+          "es": "Como si nunca lleva presente de subjuntivo: fuera."
+        }
+      }
+    },
+    {
+      "id": "ct-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Llegó tranquilo a la oficina, como si no ___ (pasar) nada ayer.",
+      "answer": "hubiera pasado",
+      "accept": [
+        "hubiese pasado"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "haya pasado": {
+          "en": "After como si an earlier action takes the pluperfect: hubiera pasado.",
+          "es": "Tras como si, lo anterior va en pluscuamperfecto: hubiera pasado."
+        }
+      }
+    },
+    {
+      "id": "ct-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "No creo que mi jefe ___ (ser) tan serio cuando tenía diez años.",
+      "answer": "fuera",
+      "accept": [
+        "fuese",
+        "haya sido"
+      ],
+      "table": "concordancia-frases",
+      "wrong": {
+        "sea": {
+          "en": "Cuando tenía diez años is a closed past moment, so the present sea does not fit: fuera.",
+          "es": "Cuando tenía diez años es un pasado cerrado, así que no cabe sea: fuera."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ct-why-01",
+      "es": "El contador pide que le mandemos las facturas hoy.",
+      "target": "mandemos",
+      "tr": {
+        "en": "The accountant asks us to send him the invoices today.",
+        "es": "El contador pide que le mandemos las facturas hoy."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "now or later, seen from the present",
+            "es": "ahora o después, visto desde el presente"
+          }
+        },
+        {
+          "text": {
+            "en": "already over, seen from the present",
+            "es": "ya terminado, visto desde el presente"
+          },
+          "wrong": {
+            "en": "Nothing has been sent yet: the request is for today.",
+            "es": "Aún no se ha mandado nada: la petición es para hoy."
+          }
+        },
+        {
+          "text": {
+            "en": "tied to a past or conditional verb, same time or later",
+            "es": "ligado a un verbo pasado o condicional, igual o después"
+          },
+          "wrong": {
+            "en": "Pide is present, there is no past verb to tie it to.",
+            "es": "Pide es presente, no hay verbo pasado al que ligarlo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ct-why-02",
+      "es": "Me preocupa que mi mamá haya salido sin suéter.",
+      "target": "haya salido",
+      "tr": {
+        "en": "It worries me that my mom has gone out without a sweater.",
+        "es": "Me preocupa que mi mamá haya salido sin suéter."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "now or later, seen from the present",
+            "es": "ahora o después, visto desde el presente"
+          },
+          "wrong": {
+            "en": "She is not about to leave, she has already left.",
+            "es": "No está por salir, ya salió."
+          }
+        },
+        {
+          "text": {
+            "en": "already over, seen from the present",
+            "es": "ya terminado, visto desde el presente"
+          }
+        },
+        {
+          "text": {
+            "en": "earlier than another moment in the past",
+            "es": "anterior a otro momento del pasado"
+          },
+          "wrong": {
+            "en": "Preocupa is present, so there is no past moment to be earlier than.",
+            "es": "Preocupa es presente, no hay un momento pasado anterior."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "ct-why-03",
+      "es": "La maestra quería que los papás llegaran temprano.",
+      "target": "llegaran",
+      "tr": {
+        "en": "The teacher wanted the parents to arrive early.",
+        "es": "La maestra quería que los papás llegaran temprano."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "an unreal comparison, not a real fact",
+            "es": "una comparación irreal, no un hecho"
+          },
+          "wrong": {
+            "en": "This is a real wish, not a comparison with como si.",
+            "es": "Es un deseo real, no una comparación con como si."
+          }
+        },
+        {
+          "text": {
+            "en": "earlier than another moment in the past",
+            "es": "anterior a otro momento del pasado"
+          },
+          "wrong": {
+            "en": "The arriving was wanted afterwards, not before the wish.",
+            "es": "La llegada se quería después, no antes del deseo."
+          }
+        },
+        {
+          "text": {
+            "en": "tied to a past or conditional verb, same time or later",
+            "es": "ligado a un verbo pasado o condicional, igual o después"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ct-why-04",
+      "es": "Nos sorprendió que el técnico ya hubiera cambiado la pieza.",
+      "target": "hubiera cambiado",
+      "tr": {
+        "en": "We were surprised that the technician had already replaced the part.",
+        "es": "Nos sorprendió que el técnico ya hubiera cambiado la pieza."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "earlier than another moment in the past",
+            "es": "anterior a otro momento del pasado"
+          }
+        },
+        {
+          "text": {
+            "en": "already over, seen from the present",
+            "es": "ya terminado, visto desde el presente"
+          },
+          "wrong": {
+            "en": "Sorprendió is past, so the viewpoint is not the present.",
+            "es": "Sorprendió es pasado, así que no se mira desde el presente."
+          }
+        },
+        {
+          "text": {
+            "en": "tied to a past or conditional verb, same time or later",
+            "es": "ligado a un verbo pasado o condicional, igual o después"
+          },
+          "wrong": {
+            "en": "Ya shows the change was done earlier, not at the same time.",
+            "es": "Ya indica que el cambio fue anterior, no simultáneo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "ct-why-05",
+      "es": "Me parece imposible que anoche hubiera tanto tráfico.",
+      "target": "hubiera",
+      "tr": {
+        "en": "I find it impossible that there was that much traffic last night.",
+        "es": "Me parece imposible que anoche hubiera tanto tráfico."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "now or later, seen from the present",
+            "es": "ahora o después, visto desde el presente"
+          },
+          "wrong": {
+            "en": "Anoche is over, it is neither now nor later.",
+            "es": "Anoche ya pasó, no es ahora ni después."
+          }
+        },
+        {
+          "text": {
+            "en": "a closed past moment judged from today",
+            "es": "un momento pasado y cerrado, juzgado desde hoy"
+          }
+        },
+        {
+          "text": {
+            "en": "tied to a past or conditional verb, same time or later",
+            "es": "ligado a un verbo pasado o condicional, igual o después"
+          },
+          "wrong": {
+            "en": "Parece is present, no past or conditional verb leads here.",
+            "es": "Parece es presente, aquí no manda un pasado ni un condicional."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "ct-why-06",
+      "es": "El vendedor habla como si conociera a toda mi familia.",
+      "target": "conociera",
+      "tr": {
+        "en": "The salesman talks as if he knew my whole family.",
+        "es": "El vendedor habla como si conociera a toda mi familia."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "already over, seen from the present",
+            "es": "ya terminado, visto desde el presente"
+          },
+          "wrong": {
+            "en": "Nothing finished is reported here, he does not know the family.",
+            "es": "No se cuenta nada terminado, no conoce a la familia."
+          }
+        },
+        {
+          "text": {
+            "en": "tied to a past or conditional verb, same time or later",
+            "es": "ligado a un verbo pasado o condicional, igual o después"
+          },
+          "wrong": {
+            "en": "Habla is present, so no past verb asks for this form.",
+            "es": "Habla es presente, ningún pasado pide esta forma."
+          }
+        },
+        {
+          "text": {
+            "en": "an unreal comparison, not a real fact",
+            "es": "una comparación irreal, no un hecho"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}
