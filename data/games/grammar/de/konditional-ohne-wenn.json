@@ -1,0 +1,1028 @@
+{
+  "schema": 2,
+  "topic": "konditional-ohne-wenn",
+  "level": "C1",
+  "title": {
+    "en": "Conditions without wenn: Sollte es regnen, ...",
+    "es": "Condiciones sin wenn: Sollte es regnen, ..."
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A condition does not need wenn. You can put the conjugated verb first: Regnet es, bleiben wir zu Hause. The main clause then starts with its verb, or with so or dann. This sounds more careful than wenn and is typical of written German, contracts and notices. With sollte it expresses a case that is possible but not expected: Sollte es regnen, bleiben wir zu Hause. There are also connectors such as es sei denn, vorausgesetzt and sofern.",
+        "es": "Una condición no necesita wenn. Puedes poner el verbo conjugado al principio: Regnet es, bleiben wir zu Hause. La oración principal empieza entonces con su verbo, o con so o dann. Suena más cuidado que wenn y es típico del alemán escrito, de contratos y avisos. Con sollte expresa un caso posible pero no esperado: Sollte es regnen, bleiben wir zu Hause. También hay conectores como es sei denn, vorausgesetzt y sofern."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "konditional-ohne-wenn-verb",
+      "title": {
+        "en": "Verb first instead of wenn",
+        "es": "El verbo primero en lugar de wenn"
+      },
+      "header": [
+        {
+          "en": "With wenn",
+          "es": "Con wenn"
+        },
+        {
+          "en": "Without wenn",
+          "es": "Sin wenn"
+        }
+      ],
+      "rows": [
+        [
+          "wenn es regnet",
+          "regnet es"
+        ],
+        [
+          "wenn es regnen sollte",
+          "sollte es regnen"
+        ],
+        [
+          "wenn ich Zeit hätte",
+          "hätte ich Zeit"
+        ],
+        [
+          "wenn er hier wäre",
+          "wäre er hier"
+        ],
+        [
+          "wenn du nicht kommst",
+          "kommst du nicht"
+        ],
+        [
+          "wenn ich das gewusst hätte",
+          "hätte ich das gewusst"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Verb first: meaning and example",
+        "es": "Verbo primero: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Open conditions: regnet es (if it rains), sollte es regnen (should it rain), kommst du nicht (if you do not come).",
+            "es": "Condiciones abiertas: regnet es (si llueve), sollte es regnen (en caso de que llueva), kommst du nicht (si no vienes)."
+          },
+          "examples": [
+            {
+              "es": "Regnet es morgen, fällt das Fest aus.",
+              "tr": {
+                "en": "If it rains tomorrow, the party is off.",
+                "es": "Si llueve mañana, se cancela la fiesta."
+              }
+            },
+            {
+              "es": "Sollten Sie Fragen haben, rufen Sie uns an.",
+              "tr": {
+                "en": "Should you have any questions, call us.",
+                "es": "Si tiene alguna pregunta, llámenos."
+              }
+            },
+            {
+              "es": "Kommst du nicht, gehe ich allein.",
+              "tr": {
+                "en": "If you do not come, I will go alone.",
+                "es": "Si no vienes, voy solo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Unreal conditions: hätte ich Zeit (if I had time), wäre er hier (if he were here), hätte ich das gewusst (if I had known that).",
+            "es": "Condiciones irreales: hätte ich Zeit (si tuviera tiempo), wäre er hier (si él estuviera aquí), hätte ich das gewusst (si lo hubiera sabido)."
+          },
+          "examples": [
+            {
+              "es": "Hätte ich Zeit, würde ich mitkommen.",
+              "tr": {
+                "en": "If I had time, I would come along.",
+                "es": "Si tuviera tiempo, los acompañaría."
+              }
+            },
+            {
+              "es": "Wäre er hier, könnte er helfen.",
+              "tr": {
+                "en": "If he were here, he could help.",
+                "es": "Si él estuviera aquí, podría ayudar."
+              }
+            },
+            {
+              "es": "Hätte ich das gewusst, wäre ich gekommen.",
+              "tr": {
+                "en": "Had I known that, I would have come.",
+                "es": "Si lo hubiera sabido, habría venido."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "konditional-ohne-wenn-konnektoren",
+      "title": {
+        "en": "Connectors of condition",
+        "es": "Conectores de condición"
+      },
+      "header": [
+        {
+          "en": "Paraphrase",
+          "es": "Paráfrasis"
+        },
+        {
+          "en": "Connector",
+          "es": "Conector"
+        }
+      ],
+      "rows": [
+        [
+          "außer wenn",
+          "es sei denn"
+        ],
+        [
+          "unter der Bedingung, dass",
+          "vorausgesetzt, dass"
+        ],
+        [
+          "nehmen wir an, dass",
+          "angenommen, dass"
+        ],
+        [
+          "abhängig davon, ob",
+          "je nachdem, ob"
+        ],
+        [
+          "wenn (formeller)",
+          "sofern"
+        ],
+        [
+          "wenn nicht, dann",
+          "andernfalls"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Connectors: meaning and example",
+        "es": "Conectores: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Verb in second position or dass with the verb at the end: es sei denn (unless), vorausgesetzt (provided), angenommen (assuming).",
+            "es": "Verbo en segunda posición, o dass con el verbo al final: es sei denn (a menos que), vorausgesetzt (siempre que), angenommen (suponiendo que)."
+          },
+          "examples": [
+            {
+              "es": "Ich komme, es sei denn, ich muss arbeiten.",
+              "tr": {
+                "en": "I will come unless I have to work.",
+                "es": "Voy, a menos que tenga que trabajar."
+              }
+            },
+            {
+              "es": "Wir kommen, vorausgesetzt, dass wir Urlaub bekommen.",
+              "tr": {
+                "en": "We will come, provided we get time off.",
+                "es": "Vamos, siempre que nos den vacaciones."
+              }
+            },
+            {
+              "es": "Angenommen, der Flug fällt aus: Was tun wir?",
+              "tr": {
+                "en": "Suppose the flight is cancelled: what do we do?",
+                "es": "Supongamos que cancelan el vuelo: ¿qué hacemos?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Verb at the end: je nachdem (depending on whether or how), sofern (provided that, as long as), im Falle, dass (in the event that).",
+            "es": "Verbo al final: je nachdem (según si o cómo), sofern (siempre que), im Falle, dass (en caso de que)."
+          },
+          "examples": [
+            {
+              "es": "Wir essen drinnen oder draußen, je nachdem, wie das Wetter wird.",
+              "tr": {
+                "en": "We eat inside or outside, depending on the weather.",
+                "es": "Comemos adentro o afuera, según cómo esté el clima."
+              }
+            },
+            {
+              "es": "Sofern nichts dazwischenkommt, sind wir um sechs da.",
+              "tr": {
+                "en": "Provided nothing comes up, we will be there at six.",
+                "es": "Si no surge nada, llegamos a las seis."
+              }
+            },
+            {
+              "es": "Im Falle, dass Sie absagen, schreiben Sie uns bitte.",
+              "tr": {
+                "en": "In case you cancel, please write to us.",
+                "es": "En caso de que cancele, escríbanos, por favor."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "sonst, ansonsten and andernfalls mean otherwise. At the start of a clause they take first position, so the verb follows at once.",
+            "es": "sonst, ansonsten y andernfalls significan de lo contrario. Al inicio de la oración ocupan la primera posición, así que el verbo va enseguida."
+          },
+          "examples": [
+            {
+              "es": "Beeil dich, sonst kommen wir zu spät.",
+              "tr": {
+                "en": "Hurry up, otherwise we will be late.",
+                "es": "Apúrate, si no, vamos a llegar tarde."
+              }
+            },
+            {
+              "es": "Bitte zahlen Sie heute, andernfalls wird das Konto gesperrt.",
+              "tr": {
+                "en": "Please pay today, otherwise the account will be blocked.",
+                "es": "Pague hoy, de lo contrario se bloqueará la cuenta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "wenn or verb first?",
+        "es": "¿wenn o el verbo primero?"
+      },
+      "pairs": [
+        {
+          "a": "Wenn du Hilfe brauchst, ruf mich an.",
+          "b": "Solltest du Hilfe brauchen, ruf mich an.",
+          "note": {
+            "en": "Both are correct. wenn is neutral and normal in speech. The version with sollte sounds more polite and careful and suggests that help may well not be needed.",
+            "es": "Las dos son correctas. wenn es neutro y normal al hablar. La versión con sollte suena más cortés y cuidada, y sugiere que quizá no haga falta ayuda."
+          },
+          "examples": [
+            {
+              "es": "Wenn es klingelt, mach bitte auf.",
+              "tr": {
+                "en": "When the bell rings, please open the door.",
+                "es": "Cuando toquen el timbre, abre, por favor."
+              }
+            },
+            {
+              "es": "Sollte jemand klingeln, mach bitte nicht auf.",
+              "tr": {
+                "en": "Should anyone ring, please do not open.",
+                "es": "Si alguien llegara a tocar, no abras, por favor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "If a sentence starts with a verb and is not a question or a command, read it as an if clause. After it, the main clause starts with the verb: bleiben wir, not wir bleiben.",
+        "es": "Si una oración empieza con un verbo y no es pregunta ni orden, léela como una oración con si. Después, la principal empieza con el verbo: bleiben wir, no wir bleiben."
+      }
+    }
+  ],
+  "speak": {
+    "en": "A condition can do without «wenn». You put the verb first, as in «Regnet es, bleiben wir zu Hause». With «sollte» the case sounds possible but unlikely. For unreal conditions you say «Hätte ich Zeit, käme ich mit». The phrase «es sei denn» means unless. With «sonst» or «andernfalls» the verb comes right after. These forms sound careful and are common in writing.",
+    "es": "Una condición puede prescindir de «wenn». Pones el verbo primero, como en «Regnet es, bleiben wir zu Hause». Con «sollte» el caso suena posible pero poco probable. Para condiciones irreales se dice «Hätte ich Zeit, käme ich mit». La expresión «es sei denn» significa a menos que. Con «sonst» o «andernfalls» el verbo va justo después. Estas formas suenan cuidadas y son comunes al escribir."
+  },
+  "items": [
+    {
+      "id": "konditional-ohne-wenn-c01",
+      "sentence": "___ es morgen regnen, bleiben wir einfach zu Hause.",
+      "options": [
+        "Sollte",
+        "Wenn",
+        "Falls"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "sollte stands first and replaces wenn; the infinitive closes the clause.",
+        "es": "sollte va primero y sustituye a wenn; el infinitivo cierra la oración."
+      },
+      "wrong": {
+        "Wenn": {
+          "en": "wenn needs the conjugated verb at the end: wenn es regnet. Here only the infinitive regnen is there.",
+          "es": "wenn pide el verbo conjugado al final: wenn es regnet. Aquí solo está el infinitivo regnen."
+        },
+        "Falls": {
+          "en": "falls is a conjunction like wenn and needs a conjugated verb at the end, which is missing here.",
+          "es": "falls es una conjunción como wenn y pide un verbo conjugado al final, que aquí falta."
+        }
+      },
+      "examples": [
+        "Sollte der Bus ausfallen, nehmen wir ein Taxi.",
+        "Sollte er anrufen, sag mir Bescheid."
+      ],
+      "tr": {
+        "en": "Should it rain tomorrow, we will simply stay at home.",
+        "es": "Si llegara a llover mañana, simplemente nos quedamos en casa."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c02",
+      "sentence": "___ ich das früher gewusst, wäre ich sofort gekommen.",
+      "options": [
+        "Wäre",
+        "Hätte",
+        "Würde"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An unreal past condition takes hätte plus the participle, with hätte first.",
+        "es": "Una condición irreal en pasado lleva hätte más participio, con hätte al principio."
+      },
+      "wrong": {
+        "Wäre": {
+          "en": "wissen forms its past with haben, so wäre gewusst does not exist.",
+          "es": "wissen forma el pasado con haben, así que wäre gewusst no existe."
+        },
+        "Würde": {
+          "en": "würde needs an infinitive, but gewusst is a participle.",
+          "es": "würde pide un infinitivo, pero gewusst es un participio."
+        }
+      },
+      "examples": [
+        "Hätte er angerufen, wäre alles klar gewesen.",
+        "Hätten wir gebucht, säßen wir jetzt im Zug."
+      ],
+      "tr": {
+        "en": "Had I known that earlier, I would have come at once.",
+        "es": "Si lo hubiera sabido antes, habría venido de inmediato."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c03",
+      "sentence": "___ du heute nicht, rufe ich dich später an.",
+      "options": [
+        "Kommt",
+        "Wenn",
+        "Kommst"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The verb comes first and agrees with du: Kommst du nicht.",
+        "es": "El verbo va primero y concuerda con du: Kommst du nicht."
+      },
+      "wrong": {
+        "Kommt": {
+          "en": "Kommt is the form for er or ihr, but the subject here is du.",
+          "es": "Kommt es la forma para er o ihr, pero aquí el sujeto es du."
+        },
+        "Wenn": {
+          "en": "With wenn the verb would have to stand at the end, but the clause has no verb left.",
+          "es": "Con wenn el verbo tendría que ir al final, pero la oración no tiene verbo."
+        }
+      },
+      "examples": [
+        "Brauchst du Hilfe, melde dich.",
+        "Fährst du mit, sparst du Geld."
+      ],
+      "tr": {
+        "en": "If you do not come today, I will call you later.",
+        "es": "Si hoy no vienes, te llamo más tarde."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c04",
+      "sentence": "Hätte ich abends mehr Zeit, ___.",
+      "options": [
+        "würde ich öfter kochen",
+        "ich würde öfter kochen",
+        "ich öfter kochen würde"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The whole if clause fills the first position, so würde follows directly.",
+        "es": "Toda la condición ocupa la primera posición, así que würde va enseguida."
+      },
+      "wrong": {
+        "ich würde öfter kochen": {
+          "en": "After the condition clause the verb of the main clause comes first, not the subject.",
+          "es": "Después de la condición, la principal empieza con el verbo, no con el sujeto."
+        },
+        "ich öfter kochen würde": {
+          "en": "This is the order of a subordinate clause, but this is the main clause.",
+          "es": "Este es el orden de una subordinada, pero esta es la oración principal."
+        }
+      },
+      "examples": [
+        "Wäre das Wetter besser, gingen wir spazieren.",
+        "Hätte ich ein Auto, käme ich vorbei."
+      ],
+      "tr": {
+        "en": "If I had more time in the evenings, I would cook more often.",
+        "es": "Si tuviera más tiempo en las noches, cocinaría más seguido."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c05",
+      "sentence": "Wir treffen uns im Park, es ___ denn, es regnet.",
+      "options": [
+        "ist",
+        "sei",
+        "sein"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "es sei denn is a fixed phrase meaning unless.",
+        "es": "es sei denn es una expresión fija que significa a menos que."
+      },
+      "wrong": {
+        "ist": {
+          "en": "The fixed phrase is es sei denn, with the subjunctive sei, not ist.",
+          "es": "La expresión fija es es sei denn, con el subjuntivo sei, no ist."
+        },
+        "sein": {
+          "en": "sein is the infinitive. es needs a finite form in this phrase.",
+          "es": "sein es el infinitivo. En esta expresión es necesita una forma conjugada."
+        }
+      },
+      "examples": [
+        "Er kommt nicht, es sei denn, du bittest ihn.",
+        "Ich bleibe hier, es sei denn, du brauchst mich."
+      ],
+      "tr": {
+        "en": "We will meet in the park unless it rains.",
+        "es": "Nos vemos en el parque, a menos que llueva."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c06",
+      "sentence": "Ich komme heute Abend mit, es sei denn, ___.",
+      "options": [
+        "ich länger arbeiten muss",
+        "muss ich länger arbeiten",
+        "ich muss länger arbeiten"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "es sei denn without dass takes normal main clause order.",
+        "es": "es sei denn sin dass lleva el orden normal de una principal."
+      },
+      "wrong": {
+        "ich länger arbeiten muss": {
+          "en": "Without dass, es sei denn is followed by a main clause, so the verb comes second.",
+          "es": "Sin dass, después de es sei denn viene una oración principal, con el verbo en segunda posición."
+        },
+        "muss ich länger arbeiten": {
+          "en": "The verb does not come first here. After es sei denn the subject comes, then the verb.",
+          "es": "Aquí el verbo no va primero. Después de es sei denn va el sujeto y luego el verbo."
+        }
+      },
+      "examples": [
+        "Wir fahren, es sei denn, der Zug fällt aus.",
+        "Ich helfe dir, es sei denn, du willst nicht."
+      ],
+      "tr": {
+        "en": "I will come along tonight unless I have to work late.",
+        "es": "Hoy en la noche voy con ustedes, a menos que tenga que trabajar hasta tarde."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c07",
+      "sentence": "Am Samstag machen wir den Ausflug, ___, das Auto ist repariert.",
+      "options": [
+        "vorausgesetzt",
+        "sofern",
+        "je nachdem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "vorausgesetzt can be followed by a main clause and means provided that.",
+        "es": "vorausgesetzt puede ir seguido de una oración principal y significa siempre que."
+      },
+      "wrong": {
+        "sofern": {
+          "en": "sofern sends the verb to the end. Here the verb ist comes second.",
+          "es": "sofern manda el verbo al final. Aquí el verbo ist va en segunda posición."
+        },
+        "je nachdem": {
+          "en": "je nachdem needs ob or a question word after it, and the meaning is depending on.",
+          "es": "je nachdem pide después ob o una palabra interrogativa, y significa según."
+        }
+      },
+      "examples": [
+        "Er hilft uns, vorausgesetzt, er hat Zeit.",
+        "Ich komme mit, vorausgesetzt, die Karten sind billig."
+      ],
+      "tr": {
+        "en": "On Saturday we will go on the trip, provided the car is repaired.",
+        "es": "El sábado hacemos la excursión, siempre que el coche esté reparado."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c08",
+      "sentence": "Die Preise sinken nicht, ___ die Nachfrage so hoch bleibt.",
+      "options": [
+        "es sei denn",
+        "sofern",
+        "angenommen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "sofern is a conjunction and sends the verb to the end.",
+        "es": "sofern es una conjunción y manda el verbo al final."
+      },
+      "wrong": {
+        "es sei denn": {
+          "en": "es sei denn needs main clause order or dass, but bleibt stands at the end.",
+          "es": "es sei denn pide orden de principal o dass, pero bleibt está al final."
+        },
+        "angenommen": {
+          "en": "angenommen needs dass or main clause order, but the verb bleibt is at the end.",
+          "es": "angenommen pide dass u orden de principal, pero el verbo bleibt está al final."
+        }
+      },
+      "examples": [
+        "Sofern es nicht schneit, fahren wir los.",
+        "Du kannst bleiben, sofern du leise bist."
+      ],
+      "tr": {
+        "en": "Prices will not fall as long as demand stays this high.",
+        "es": "Los precios no van a bajar mientras la demanda siga tan alta."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c09",
+      "sentence": "___, dass der Zug ausfällt: Wie kommen wir dann hin?",
+      "options": [
+        "Sofern",
+        "Sollte",
+        "Angenommen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Angenommen, dass introduces a case we only suppose.",
+        "es": "Angenommen, dass introduce un caso que solo suponemos."
+      },
+      "wrong": {
+        "Sofern": {
+          "en": "sofern is itself the conjunction and is not followed by dass.",
+          "es": "sofern ya es la conjunción y no va seguido de dass."
+        },
+        "Sollte": {
+          "en": "sollte first would need an infinitive at the end, not dass.",
+          "es": "sollte al principio pediría un infinitivo al final, no dass."
+        }
+      },
+      "examples": [
+        "Angenommen, du gewinnst, was machst du dann?",
+        "Angenommen, dass er recht hat, müssen wir umplanen."
+      ],
+      "tr": {
+        "en": "Suppose the train is cancelled: how do we get there then?",
+        "es": "Suponiendo que cancelan el tren, ¿cómo llegamos entonces?"
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c10",
+      "sentence": "Wir essen drinnen oder draußen, ___, wie das Wetter wird.",
+      "options": [
+        "je nachdem",
+        "vorausgesetzt",
+        "es sei denn"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "je nachdem plus a question word means depending on.",
+        "es": "je nachdem más una palabra interrogativa significa según."
+      },
+      "wrong": {
+        "vorausgesetzt": {
+          "en": "vorausgesetzt states a condition and cannot be followed by the question word wie.",
+          "es": "vorausgesetzt expresa una condición y no puede ir seguido de wie."
+        },
+        "es sei denn": {
+          "en": "es sei denn means unless and needs a clause or dass, not wie.",
+          "es": "es sei denn significa a menos que y pide una oración o dass, no wie."
+        }
+      },
+      "examples": [
+        "Ich nehme den Bus oder das Rad, je nachdem, wie spät es ist.",
+        "Er bleibt, je nachdem, ob er Zeit hat."
+      ],
+      "tr": {
+        "en": "We will eat inside or outside, depending on the weather.",
+        "es": "Comemos adentro o afuera, según cómo esté el clima."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c11",
+      "sentence": "___ eines Brandes benutzen Sie bitte die Treppe.",
+      "options": [
+        "Je nachdem",
+        "Im Falle",
+        "Sofern"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Im Falle plus genitive means in the event of.",
+        "es": "Im Falle más genitivo significa en caso de."
+      },
+      "wrong": {
+        "Je nachdem": {
+          "en": "Je nachdem needs ob or a question word, not a genitive noun.",
+          "es": "Je nachdem pide ob o una palabra interrogativa, no un sustantivo en genitivo."
+        },
+        "Sofern": {
+          "en": "Sofern introduces a clause with a verb, not a noun in the genitive.",
+          "es": "Sofern introduce una oración con verbo, no un sustantivo en genitivo."
+        }
+      },
+      "examples": [
+        "Im Falle eines Unfalls rufen Sie die Polizei.",
+        "Im Falle einer Absage melden wir uns."
+      ],
+      "tr": {
+        "en": "In the event of a fire, please use the stairs.",
+        "es": "En caso de incendio, utilice las escaleras."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c12",
+      "sentence": "Wir müssen jetzt los, ___ verpassen wir den Zug.",
+      "options": [
+        "sofern",
+        "es sei denn",
+        "sonst"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "sonst means otherwise and fills first position, so the verb follows.",
+        "es": "sonst significa «si no» y ocupa la primera posición, así que sigue el verbo."
+      },
+      "wrong": {
+        "sofern": {
+          "en": "sofern is a conjunction and would send verpassen to the end.",
+          "es": "sofern es una conjunción y mandaría verpassen al final."
+        },
+        "es sei denn": {
+          "en": "es sei denn means unless and cannot be followed directly by the verb.",
+          "es": "es sei denn significa a menos que y no puede ir seguido directamente del verbo."
+        }
+      },
+      "examples": [
+        "Zieh dich warm an, sonst wirst du krank.",
+        "Schreib es auf, sonst vergisst du es."
+      ],
+      "tr": {
+        "en": "We have to leave now, or else we will miss the train.",
+        "es": "Tenemos que irnos ya; si no, perdemos el tren."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c13",
+      "sentence": "Bitte zahlen Sie bis Freitag, andernfalls ___.",
+      "options": [
+        "wird Ihr Konto gesperrt",
+        "Ihr Konto wird gesperrt",
+        "Ihr Konto gesperrt wird"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After andernfalls comes the verb, then the subject.",
+        "es": "Después de andernfalls va el verbo y luego el sujeto."
+      },
+      "wrong": {
+        "Ihr Konto wird gesperrt": {
+          "en": "andernfalls already fills first position, so the verb must come next.",
+          "es": "andernfalls ya ocupa la primera posición, así que sigue el verbo."
+        },
+        "Ihr Konto gesperrt wird": {
+          "en": "This is subordinate clause order, but andernfalls does not introduce a subordinate clause.",
+          "es": "Ese es el orden de subordinada, pero andernfalls no introduce una subordinada."
+        }
+      },
+      "examples": [
+        "Melden Sie sich an, andernfalls bekommen Sie keinen Platz.",
+        "Bitte kommen Sie pünktlich, ansonsten beginnen wir ohne Sie."
+      ],
+      "tr": {
+        "en": "Please pay by Friday, otherwise your account will be blocked.",
+        "es": "Pague a más tardar el viernes, de lo contrario su cuenta será bloqueada."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-c14",
+      "sentence": "___ du etwas früher losgefahren, hättest du den Zug erreicht.",
+      "options": [
+        "Hättest",
+        "Wärst",
+        "Würdest"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A verb of movement takes sein: wärst losgefahren, with wärst first.",
+        "es": "Un verbo de movimiento lleva sein: wärst losgefahren, con wärst primero."
+      },
+      "wrong": {
+        "Hättest": {
+          "en": "losfahren forms its past with sein, so hättest losgefahren is wrong.",
+          "es": "losfahren forma el pasado con sein, así que hättest losgefahren está mal."
+        },
+        "Würdest": {
+          "en": "würdest needs an infinitive, but losgefahren is a participle.",
+          "es": "würdest pide un infinitivo, pero losgefahren es un participio."
+        }
+      },
+      "examples": [
+        "Wäre ich früher aufgestanden, hätte ich gefrühstückt.",
+        "Wären Sie gekommen, hätten wir uns gefreut."
+      ],
+      "tr": {
+        "en": "Had you left a little earlier, you would have caught the train.",
+        "es": "Si hubieras salido un poco antes, habrías alcanzado el tren."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn-f01",
+      "kind": "form",
+      "verb": "Sin wenn",
+      "person": "wenn es regnet",
+      "answer": "regnet es",
+      "table": "konditional-ohne-wenn-verb"
+    },
+    {
+      "id": "konditional-ohne-wenn-f02",
+      "kind": "form",
+      "verb": "Sin wenn",
+      "person": "wenn es regnen sollte",
+      "answer": "sollte es regnen",
+      "table": "konditional-ohne-wenn-verb"
+    },
+    {
+      "id": "konditional-ohne-wenn-f03",
+      "kind": "form",
+      "verb": "Sin wenn",
+      "person": "wenn ich Zeit hätte",
+      "answer": "hätte ich Zeit",
+      "table": "konditional-ohne-wenn-verb"
+    },
+    {
+      "id": "konditional-ohne-wenn-f04",
+      "kind": "form",
+      "verb": "Sin wenn",
+      "person": "wenn er hier wäre",
+      "answer": "wäre er hier",
+      "table": "konditional-ohne-wenn-verb"
+    },
+    {
+      "id": "konditional-ohne-wenn-f05",
+      "kind": "form",
+      "verb": "Sin wenn",
+      "person": "wenn du nicht kommst",
+      "answer": "kommst du nicht",
+      "table": "konditional-ohne-wenn-verb"
+    },
+    {
+      "id": "konditional-ohne-wenn-f06",
+      "kind": "form",
+      "verb": "Sin wenn",
+      "person": "wenn ich das gewusst hätte",
+      "answer": "hätte ich das gewusst",
+      "table": "konditional-ohne-wenn-verb"
+    },
+    {
+      "id": "konditional-ohne-wenn-f07",
+      "kind": "form",
+      "verb": "Conector",
+      "person": "außer wenn",
+      "answer": "es sei denn",
+      "table": "konditional-ohne-wenn-konnektoren"
+    },
+    {
+      "id": "konditional-ohne-wenn-f08",
+      "kind": "form",
+      "verb": "Conector",
+      "person": "unter der Bedingung, dass",
+      "answer": "vorausgesetzt, dass",
+      "accept": [
+        "vorausgesetzt dass",
+        "sofern",
+        "falls"
+      ],
+      "table": "konditional-ohne-wenn-konnektoren"
+    },
+    {
+      "id": "konditional-ohne-wenn-f09",
+      "kind": "form",
+      "verb": "Conector",
+      "person": "nehmen wir an, dass",
+      "answer": "angenommen, dass",
+      "accept": [
+        "angenommen dass"
+      ],
+      "table": "konditional-ohne-wenn-konnektoren"
+    },
+    {
+      "id": "konditional-ohne-wenn-f10",
+      "kind": "form",
+      "verb": "Conector",
+      "person": "abhängig davon, ob",
+      "answer": "je nachdem, ob",
+      "accept": [
+        "je nachdem ob"
+      ],
+      "table": "konditional-ohne-wenn-konnektoren"
+    },
+    {
+      "id": "konditional-ohne-wenn-f11",
+      "kind": "form",
+      "verb": "Conector",
+      "person": "wenn (formeller)",
+      "answer": "sofern",
+      "accept": [
+        "falls",
+        "im Falle, dass",
+        "im Falle dass"
+      ],
+      "table": "konditional-ohne-wenn-konnektoren"
+    },
+    {
+      "id": "konditional-ohne-wenn-f12",
+      "kind": "form",
+      "verb": "Conector",
+      "person": "wenn nicht, dann",
+      "answer": "andernfalls",
+      "accept": [
+        "sonst",
+        "ansonsten"
+      ],
+      "table": "konditional-ohne-wenn-konnektoren"
+    },
+    {
+      "id": "konditional-ohne-wenn-w01",
+      "kind": "why",
+      "es": "Sollte der Aufzug ausfallen, rufen Sie bitte diese Nummer an.",
+      "target": "Sollte",
+      "tr": {
+        "en": "Should the lift break down, please call this number.",
+        "es": "En caso de que falle el elevador, llame a este número."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "sollte at the start replaces wenn and marks a possible but unlikely case",
+            "es": "sollte al principio sustituye a wenn y marca un caso posible pero poco probable"
+          }
+        },
+        {
+          "text": {
+            "en": "sollte says that the lift has a duty to break down",
+            "es": "sollte dice que el elevador tiene la obligación de fallar"
+          },
+          "wrong": {
+            "en": "Here sollte has no sense of duty. It only marks a condition.",
+            "es": "Aquí sollte no indica obligación. Solo marca una condición."
+          }
+        },
+        {
+          "text": {
+            "en": "it is a question asking whether the lift will break down",
+            "es": "es una pregunta sobre si el elevador fallará"
+          },
+          "wrong": {
+            "en": "The comma and the command after it show a condition, not a question.",
+            "es": "La coma y la petición que sigue muestran una condición, no una pregunta."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "konditional-ohne-wenn-w02",
+      "kind": "why",
+      "es": "Hätte ich Urlaub, würde ich ans Meer fahren.",
+      "target": "Hätte",
+      "tr": {
+        "en": "If I were on vacation, I would go to the sea.",
+        "es": "Si tuviera vacaciones, me iría al mar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the sentence says that I had vacation last year",
+            "es": "la oración dice que tuve vacaciones el año pasado"
+          },
+          "wrong": {
+            "en": "hätte is Konjunktiv II, not a past tense. The speaker has no vacation now.",
+            "es": "hätte es Konjunktiv II, no un pasado. Quien habla no tiene vacaciones ahora."
+          }
+        },
+        {
+          "text": {
+            "en": "the verb first replaces wenn, and Konjunktiv II makes it unreal",
+            "es": "el verbo primero sustituye a wenn y el Konjunktiv II la vuelve irreal"
+          }
+        },
+        {
+          "text": {
+            "en": "the verb stands first because it is a command",
+            "es": "el verbo va primero porque es una orden"
+          },
+          "wrong": {
+            "en": "A command would not use hätte ich. This is a condition.",
+            "es": "Una orden no usaría hätte ich. Es una condición."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "konditional-ohne-wenn-w03",
+      "kind": "why",
+      "es": "Ich helfe dir gern, es sei denn, du willst es allein machen.",
+      "target": "sei",
+      "tr": {
+        "en": "I am happy to help you unless you want to do it alone.",
+        "es": "Con gusto te ayudo, a menos que quieras hacerlo solo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is an order to be someone",
+            "es": "es una orden de ser alguien"
+          },
+          "wrong": {
+            "en": "sei is also an imperative, but here the subject es makes it part of the phrase.",
+            "es": "sei también es imperativo, pero aquí el sujeto es muestra que es parte de la expresión."
+          }
+        },
+        {
+          "text": {
+            "en": "it reports what another person said",
+            "es": "transmite lo que dijo otra persona"
+          },
+          "wrong": {
+            "en": "sei does appear in reported speech, but nobody is quoted here.",
+            "es": "sei aparece en el estilo indirecto, pero aquí no se cita a nadie."
+          }
+        },
+        {
+          "text": {
+            "en": "it is part of the fixed phrase es sei denn, which means unless",
+            "es": "es parte de la expresión fija es sei denn, que significa a menos que"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "konditional-ohne-wenn-w04",
+      "kind": "why",
+      "es": "Beeil dich bitte, sonst ist der Laden schon zu.",
+      "target": "sonst",
+      "tr": {
+        "en": "Please hurry, otherwise the shop will already be closed.",
+        "es": "Apúrate; si no, la tienda ya va a estar cerrada."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "sonst means if you do not, so it carries the condition itself",
+            "es": "sonst significa si no lo haces, así que lleva la condición en sí"
+          }
+        },
+        {
+          "text": {
+            "en": "sonst means usually, as in other days",
+            "es": "sonst significa normalmente, como otros días"
+          },
+          "wrong": {
+            "en": "sonst can mean usually, but after a command it means otherwise.",
+            "es": "sonst puede significar normalmente, pero tras una orden significa «si no»."
+          }
+        },
+        {
+          "text": {
+            "en": "sonst sends the verb to the end of the clause",
+            "es": "sonst manda el verbo al final de la oración"
+          },
+          "wrong": {
+            "en": "sonst takes first position and the verb comes right after it.",
+            "es": "sonst ocupa la primera posición y el verbo va enseguida."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

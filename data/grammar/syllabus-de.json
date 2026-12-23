@@ -1092,6 +1092,21 @@
       }
     },
     {
+      "id": "hin-her-richtung",
+      "level": "B1",
+      "unit": "nomen-verben",
+      "title": {
+        "en": "Direction words: hin, her, hinein, raus",
+        "es": "Palabras de dirección: hin, her, hinein, raus",
+        "hu": "Irányt jelölő szavak: hin, her, hinein, raus"
+      },
+      "blurb": {
+        "en": "Komm rein, geh hinaus, wohin gehst du, woher kommst du: towards the speaker or away, and the short spoken forms rein, raus, rauf, runter.",
+        "es": "Komm rein, geh hinaus, wohin gehst du, woher kommst du: hacia el hablante o lejos de él, y las formas cortas habladas rein, raus, rauf, runter.",
+        "hu": "Komm rein, geh hinaus, wohin gehst du, woher kommst du: a beszélő felé vagy tőle el, és a rövid beszélt alakok: rein, raus, rauf, runter."
+      }
+    },
+    {
       "id": "konnektoren-adverbial",
       "level": "B1",
       "unit": "satzbau-b1",
@@ -1197,6 +1212,21 @@
       }
     },
     {
+      "id": "doppelter-infinitiv",
+      "level": "B2",
+      "unit": "vergangenheit-passiv",
+      "title": {
+        "en": "Two infinitives: hat gehen müssen, hat reparieren lassen",
+        "es": "Dos infinitivos: hat gehen müssen, hat reparieren lassen",
+        "hu": "Két főnévi igenév: hat gehen müssen, hat reparieren lassen"
+      },
+      "blurb": {
+        "en": "Ich habe arbeiten müssen, sie hat das Auto reparieren lassen, ich habe ihn kommen hören: the Perfekt without a participle, and the word order.",
+        "es": "Ich habe arbeiten müssen, sie hat das Auto reparieren lassen, ich habe ihn kommen hören: el Perfekt sin participio y el orden de las palabras.",
+        "hu": "Ich habe arbeiten müssen, sie hat das Auto reparieren lassen, ich habe ihn kommen hören: Perfekt igenév nélkül, és a szórend."
+      }
+    },
+    {
       "id": "konjunktiv-i-indirekte-rede",
       "level": "B2",
       "unit": "konjunktiv-b2",
@@ -1287,6 +1317,36 @@
       }
     },
     {
+      "id": "praefixe-untrennbar",
+      "level": "B2",
+      "unit": "nomen-partizip",
+      "title": {
+        "en": "Verb prefixes: be-, ver-, zer-, um-, über-",
+        "es": "Prefijos verbales: be-, ver-, zer-, um-, über-",
+        "hu": "Igekötők: be-, ver-, zer-, um-, über-"
+      },
+      "blurb": {
+        "en": "besprechen, verlaufen, zerreißen, umfahren and umfahren: what the inseparable prefixes add, and which prefixes can be both.",
+        "es": "besprechen, verlaufen, zerreißen, umfahren: qué añaden los prefijos inseparables y cuáles pueden ser separables o inseparables.",
+        "hu": "besprechen, verlaufen, zerreißen, umfahren: mit tesznek hozzá az el nem váló igekötők, és melyik lehet elváló és el nem váló is."
+      }
+    },
+    {
+      "id": "adjektivsuffixe",
+      "level": "B2",
+      "unit": "nomen-partizip",
+      "title": {
+        "en": "Building adjectives: -bar, -lich, -los, -voll",
+        "es": "Formar adjetivos: -bar, -lich, -los, -voll",
+        "hu": "Melléknévképzés: -bar, -lich, -los, -voll"
+      },
+      "blurb": {
+        "en": "essbar, freundlich, arbeitslos, sinnvoll, fettarm: what each ending means and how to understand new adjectives.",
+        "es": "essbar, freundlich, arbeitslos, sinnvoll, fettarm: qué significa cada terminación y cómo entender adjetivos nuevos.",
+        "hu": "essbar, freundlich, arbeitslos, sinnvoll, fettarm: mit jelentenek a képzők, és hogyan érted meg az új mellékneveket."
+      }
+    },
+    {
       "id": "nebensaetze-b2",
       "level": "B2",
       "unit": "satzgefuege",
@@ -1329,6 +1389,21 @@
         "en": "Es regnet, es geht um..., es freut mich, dass..., ich habe es eilig: when es must stay and when it disappears.",
         "es": "Es regnet, es geht um..., es freut mich, dass..., ich habe es eilig: cuándo es se queda y cuándo desaparece.",
         "hu": "Es regnet, es geht um..., es freut mich, dass..., ich habe es eilig: mikor marad meg az es, és mikor tűnik el."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend",
+      "level": "B2",
+      "unit": "satzgefuege",
+      "title": {
+        "en": "derselbe, derjenige, irgendein, einander",
+        "es": "derselbe, derjenige, irgendein, einander",
+        "hu": "derselbe, derjenige, irgendein, einander"
+      },
+      "blurb": {
+        "en": "derselbe or der gleiche, derjenige, der..., irgendjemand, irgendwo, miteinander: exact and vague ways to point at people and things.",
+        "es": "derselbe o der gleiche, derjenige, der..., irgendjemand, irgendwo, miteinander: formas exactas y vagas de señalar personas y cosas.",
+        "hu": "derselbe vagy der gleiche, derjenige, der..., irgendjemand, irgendwo, miteinander: pontos és bizonytalan utalás emberekre és dolgokra."
       }
     },
     {
@@ -1392,6 +1467,51 @@
       }
     },
     {
+      "id": "partizipialsaetze",
+      "level": "C1",
+      "unit": "stil",
+      "title": {
+        "en": "Participle clauses: Von der Arbeit erschöpft, ...",
+        "es": "Oraciones de participio: Von der Arbeit erschöpft, ...",
+        "hu": "Igeneves mellékmondatok: Von der Arbeit erschöpft, ..."
+      },
+      "blurb": {
+        "en": "In Berlin angekommen, rief sie an; genau genommen, abgesehen davon: short clauses with Partizip I and II in place of a full clause.",
+        "es": "In Berlin angekommen, rief sie an; genau genommen, abgesehen davon: oraciones cortas con Partizip I y II en lugar de una oración completa.",
+        "hu": "In Berlin angekommen, rief sie an; genau genommen, abgesehen davon: rövid szerkezetek Partizip I-gyel és II-vel egy teljes mellékmondat helyett."
+      }
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze",
+      "level": "C1",
+      "unit": "stil",
+      "title": {
+        "en": "Clauses that comment: weshalb, wobei, was",
+        "es": "Oraciones que comentan: weshalb, wobei, was",
+        "hu": "Megjegyzést fűző mellékmondatok: weshalb, wobei, was"
+      },
+      "blurb": {
+        "en": "..., weshalb ich zu spät kam; ..., wobei das nicht sicher ist; ..., was mich freut; geschweige denn: adding a result, a limit or a comment.",
+        "es": "..., weshalb ich zu spät kam; ..., wobei das nicht sicher ist; ..., was mich freut; geschweige denn: añadir un resultado, un límite o un comentario.",
+        "hu": "..., weshalb ich zu spät kam; ..., wobei das nicht sicher ist; ..., was mich freut; geschweige denn: következmény, megszorítás vagy megjegyzés hozzáfűzése."
+      }
+    },
+    {
+      "id": "nachfeld-apposition",
+      "level": "C1",
+      "unit": "stil",
+      "title": {
+        "en": "After the verb and in between: Nachfeld and apposition",
+        "es": "Después del verbo y en medio: Nachfeld y aposición",
+        "hu": "Az ige után és közbevetve: Nachfeld és értelmező"
+      },
+      "blurb": {
+        "en": "Ich habe mehr gearbeitet als du; Berlin, die Hauptstadt, ...; mit Frau Klein, unserer Chefin: what may stand after the last verb, and the case of an added noun.",
+        "es": "Ich habe mehr gearbeitet als du; Berlin, die Hauptstadt, ...; mit Frau Klein, unserer Chefin: qué puede ir después del último verbo y el caso de un sustantivo añadido.",
+        "hu": "Ich habe mehr gearbeitet als du; Berlin, die Hauptstadt, ...; mit Frau Klein, unserer Chefin: mi állhat az utolsó ige után, és milyen esetben van a hozzátett főnév."
+      }
+    },
+    {
       "id": "modalpartikeln",
       "level": "C1",
       "unit": "haltung",
@@ -1434,6 +1554,21 @@
         "en": "als ob, als wenn, als + Konjunktiv II, so tun als ob, ohne dass; Konjunktiv I and II in complex reports and nuance.",
         "es": "als ob, als wenn, als + Konjunktiv II, so tun als ob, ohne dass; Konjunktiv I y II en informes complejos y matices.",
         "hu": "als ob, als wenn, als + Konjunktiv II, so tun als ob, ohne dass; Konjunktiv I és II összetett közvetítésben és árnyalásban."
+      }
+    },
+    {
+      "id": "konditional-ohne-wenn",
+      "level": "C1",
+      "unit": "haltung",
+      "title": {
+        "en": "Conditions without wenn: Sollte es regnen, ...",
+        "es": "Condiciones sin wenn: Sollte es regnen, ...",
+        "hu": "Feltétel wenn nélkül: Sollte es regnen, ..."
+      },
+      "blurb": {
+        "en": "Sollte es regnen, hätte ich das gewusst, es sei denn, vorausgesetzt, je nachdem: conditions in formal and careful German.",
+        "es": "Sollte es regnen, hätte ich das gewusst, es sei denn, vorausgesetzt, je nachdem: condiciones en un alemán formal y cuidado.",
+        "hu": "Sollte es regnen, hätte ich das gewusst, es sei denn, vorausgesetzt, je nachdem: feltételek hivatalos és igényes németben."
       }
     }
   ]

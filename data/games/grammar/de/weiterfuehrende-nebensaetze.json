@@ -1,0 +1,1094 @@
+{
+  "schema": 2,
+  "topic": "weiterfuehrende-nebensaetze",
+  "level": "C1",
+  "title": {
+    "en": "Clauses that comment: weshalb, wobei, was",
+    "es": "Oraciones que comentan: weshalb, wobei, was"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Some subordinate clauses do not describe one noun but comment on the whole main clause: Er hat sofort geholfen, was mich sehr freut. They add a comment, a result, a limit or a reaction. They usually come after the main clause, start after a comma, and the conjugated verb goes to the end. The word was stands for the whole statement; if the verb or adjective needs a preposition, you use wo(r)- + preposition: worüber, womit, worauf.",
+        "es": "Algunas oraciones subordinadas no describen un sustantivo, sino que comentan toda la oración principal: Er hat sofort geholfen, was mich sehr freut. Añaden un comentario, un resultado, un límite o una reacción. Normalmente van después de la principal, empiezan tras una coma y el verbo conjugado va al final. La palabra was se refiere a toda la afirmación; si el verbo o el adjetivo pide una preposición, usas wo(r)- + preposición: worüber, womit, worauf."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "weiterfuehrende-verben",
+      "title": {
+        "en": "Verbs with a preposition",
+        "es": "Verbos con preposición"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "Relative word",
+          "es": "Relativwort"
+        }
+      ],
+      "rows": [
+        [
+          "sich freuen über",
+          "worüber"
+        ],
+        [
+          "sich ärgern über",
+          "worüber"
+        ],
+        [
+          "rechnen mit",
+          "womit"
+        ],
+        [
+          "warten auf",
+          "worauf"
+        ],
+        [
+          "sich gewöhnen an",
+          "woran"
+        ],
+        [
+          "sprechen von",
+          "wovon"
+        ],
+        [
+          "Angst haben vor",
+          "wovor"
+        ],
+        [
+          "sich interessieren für",
+          "wofür"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What the verbs mean",
+        "es": "Qué significan los verbos"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "über + accusative: sich freuen über (be glad about), sich ärgern über (be annoyed about).",
+            "es": "über + acusativo: sich freuen über (alegrarse de), sich ärgern über (enojarse por)."
+          },
+          "examples": [
+            {
+              "es": "Er bekam die Stelle, worüber sich alle freuten.",
+              "tr": {
+                "en": "He got the job, which everyone was glad about.",
+                "es": "Consiguió el puesto, de lo cual todos se alegraron."
+              }
+            },
+            {
+              "es": "Der Zug ist ausgefallen, worüber ich mich ärgere.",
+              "tr": {
+                "en": "The train was cancelled, which annoys me.",
+                "es": "Cancelaron el tren, lo cual me enoja."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "mit, auf and an: rechnen mit (expect), warten auf (wait for), sich gewöhnen an (get used to).",
+            "es": "mit, auf y an: rechnen mit (contar con), warten auf (esperar), sich gewöhnen an (acostumbrarse a)."
+          },
+          "examples": [
+            {
+              "es": "Sie kam pünktlich, womit keiner gerechnet hatte.",
+              "tr": {
+                "en": "She came on time, which nobody had expected.",
+                "es": "Llegó puntual, algo con lo que nadie contaba."
+              }
+            },
+            {
+              "es": "Endlich hat die Firma zugesagt, worauf er lange gewartet hatte.",
+              "tr": {
+                "en": "At last the company accepted, which he had long been waiting for.",
+                "es": "Por fin la empresa aceptó, algo que llevaba mucho tiempo esperando."
+              }
+            },
+            {
+              "es": "Jetzt beginnt alles um sieben, woran ich mich gewöhnen muss.",
+              "tr": {
+                "en": "Now everything starts at seven, which I have to get used to.",
+                "es": "Ahora todo empieza a las siete, algo a lo que tengo que acostumbrarme."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "von, vor and für: sprechen von (talk about), Angst haben vor (be afraid of), sich interessieren für (be interested in).",
+            "es": "von, vor y für: sprechen von (hablar de), Angst haben vor (tener miedo de), sich interessieren für (interesarse por)."
+          },
+          "examples": [
+            {
+              "es": "Morgen muss ich zum Zahnarzt, wovor ich große Angst habe.",
+              "tr": {
+                "en": "I have to go to the dentist tomorrow, which I am very scared of.",
+                "es": "Mañana tengo que ir al dentista, a lo que le tengo mucho miedo."
+              }
+            },
+            {
+              "es": "Er will um die Welt reisen, wovon er oft spricht.",
+              "tr": {
+                "en": "He wants to travel around the world, which he often talks about.",
+                "es": "Quiere dar la vuelta al mundo, de lo cual habla seguido."
+              }
+            },
+            {
+              "es": "Er kocht jetzt selbst, wofür er sich früher nie interessiert hat.",
+              "tr": {
+                "en": "He now cooks himself, which he never used to be interested in.",
+                "es": "Ahora él mismo cocina, algo que antes nunca le había interesado."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "weiterfuehrende-funktionen",
+      "title": {
+        "en": "What the clause does",
+        "es": "Qué hace la oración"
+      },
+      "header": [
+        {
+          "en": "Function",
+          "es": "Función"
+        },
+        {
+          "en": "Word",
+          "es": "Wort"
+        }
+      ],
+      "rows": [
+        [
+          "Kommentar",
+          "was"
+        ],
+        [
+          "Folge",
+          "weshalb"
+        ],
+        [
+          "Reaktion",
+          "woraufhin"
+        ],
+        [
+          "Einschränkung",
+          "wobei"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What the words mean",
+        "es": "Qué significan las palabras"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Comment (Kommentar): was (which), the speaker judges the whole fact.",
+            "es": "Comentario (Kommentar): was (lo cual); el hablante valora todo el hecho."
+          },
+          "examples": [
+            {
+              "es": "Alle waren pünktlich, was selten ist.",
+              "tr": {
+                "en": "Everyone was on time, which is rare.",
+                "es": "Todos llegaron puntuales, lo cual es raro."
+              }
+            },
+            {
+              "es": "Er hat nicht angerufen, was mich wundert.",
+              "tr": {
+                "en": "He has not called, which surprises me.",
+                "es": "No ha llamado, lo cual me extraña."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Result (Folge): weshalb or weswegen (which is why). Both mean the same.",
+            "es": "Consecuencia (Folge): weshalb o weswegen (por lo cual). Los dos significan lo mismo."
+          },
+          "examples": [
+            {
+              "es": "Es schneit stark, weshalb die Busse langsam fahren.",
+              "tr": {
+                "en": "It is snowing hard, which is why the buses are slow.",
+                "es": "Está nevando fuerte, por lo cual los autobuses van lentos."
+              }
+            },
+            {
+              "es": "Sie war krank, weswegen das Treffen ausfiel.",
+              "tr": {
+                "en": "She was ill, which is why the meeting was cancelled.",
+                "es": "Estuvo enferma, por lo cual se canceló la reunión."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Reaction (Reaktion): woraufhin (whereupon), something happens right after and because of it.",
+            "es": "Reacción (Reaktion): woraufhin (tras lo cual); algo pasa justo después y a causa de eso."
+          },
+          "examples": [
+            {
+              "es": "Der Alarm ging los, woraufhin alle rausgingen.",
+              "tr": {
+                "en": "The alarm went off, whereupon everyone went out.",
+                "es": "Sonó la alarma, tras lo cual todos salieron."
+              }
+            },
+            {
+              "es": "Er kritisierte den Plan, woraufhin sie das Zimmer verließ.",
+              "tr": {
+                "en": "He criticized the plan, whereupon she left the room.",
+                "es": "Criticó el plan, tras lo cual ella salió del cuarto."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Limit (Einschränkung): wobei (although, mind you) restricts what was said or adds a circumstance.",
+            "es": "Límite (Einschränkung): wobei (aunque, eso sí) limita lo dicho o añade una circunstancia."
+          },
+          "examples": [
+            {
+              "es": "Das Hotel ist gut, wobei das Frühstück teuer ist.",
+              "tr": {
+                "en": "The hotel is good, although breakfast is expensive.",
+                "es": "El hotel es bueno, aunque el desayuno es caro."
+              }
+            },
+            {
+              "es": "Wir haben alles geschafft, wobei Paul uns geholfen hat.",
+              "tr": {
+                "en": "We got everything done, with Paul helping us.",
+                "es": "Terminamos todo, con la ayuda de Paul."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "geschweige denn: even less",
+        "es": "geschweige denn: y mucho menos"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "geschweige denn follows a negation and means let alone: the second thing is even less likely. It is not a relative word: usually only a few words follow, without a conjugated verb.",
+            "es": "geschweige denn va después de una negación y significa y mucho menos: lo segundo es aún menos probable. No es un relativo: normalmente le siguen solo unas palabras, sin verbo conjugado."
+          },
+          "examples": [
+            {
+              "es": "Er kann kaum kochen, geschweige denn backen.",
+              "tr": {
+                "en": "He can hardly cook, let alone bake.",
+                "es": "Casi no sabe cocinar, y mucho menos hornear."
+              }
+            },
+            {
+              "es": "Ich habe keine Zeit zu lesen, geschweige denn zu schreiben.",
+              "tr": {
+                "en": "I have no time to read, let alone to write.",
+                "es": "No tengo tiempo de leer, y mucho menos de escribir."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In speech, Wobei can start a new main clause when you correct yourself. This is colloquial: the verb then stays in second position. In writing, use the normal subordinate clause.",
+            "es": "Al hablar, Wobei puede empezar una oración principal nueva cuando te corriges. Es coloquial: entonces el verbo se queda en segunda posición. Al escribir usa la subordinada normal."
+          },
+          "examples": [
+            {
+              "es": "Ich komme um acht. Wobei, es wird wohl später.",
+              "tr": {
+                "en": "I will come at eight. Then again, it will probably be later.",
+                "es": "Llego a las ocho. Aunque, pensándolo bien, seguro llego más tarde."
+              }
+            },
+            {
+              "es": "Das war ein guter Film. Wobei, das Ende war schwach.",
+              "tr": {
+                "en": "That was a good film. Mind you, the ending was weak.",
+                "es": "Fue una buena película. Aunque el final fue flojo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "deshalb or weshalb?",
+        "es": "¿deshalb o weshalb?"
+      },
+      "pairs": [
+        {
+          "a": "Der Bus kam nicht, weshalb ich zu Fuß ging.",
+          "b": "Der Bus kam nicht, deshalb ging ich zu Fuß.",
+          "note": {
+            "en": "The meaning is the same. weshalb opens a subordinate clause, so the verb goes to the end. deshalb is an adverb in a main clause: here it takes position one, so the verb comes second.",
+            "es": "El significado es el mismo. weshalb abre una subordinada, así que el verbo va al final. deshalb es un adverbio de una oración principal: aquí ocupa la primera posición y el verbo va segundo."
+          },
+          "examples": [
+            {
+              "es": "Sie hat viel Arbeit, weshalb sie heute länger bleibt.",
+              "tr": {
+                "en": "She has a lot of work, which is why she is staying late today.",
+                "es": "Tiene mucho trabajo, por lo cual hoy se queda más tarde."
+              }
+            },
+            {
+              "es": "Sie hat viel Arbeit, deshalb bleibt sie heute länger.",
+              "tr": {
+                "en": "She has a lot of work, so she is staying late today.",
+                "es": "Tiene mucho trabajo, por eso hoy se queda más tarde."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "When the clause comments on the whole sentence, use was, never das or welches: Er kommt nicht, was schade ist. When the verb brings a preposition, move it into the wo-word: Er kommt nicht, worüber ich traurig bin.",
+        "es": "Cuando la oración comenta toda la frase, usa was, nunca das ni welches: Er kommt nicht, was schade ist. Si el verbo trae una preposición, métela en la palabra con wo-: Er kommt nicht, worüber ich traurig bin."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Some clauses comment on the whole sentence before them. The simplest word is «was», as in «Er hat sofort geholfen, was mich freut». For a result you use «weshalb» or «weswegen», and for a reaction «woraufhin». With «wobei» you limit what you said. If the verb needs a preposition, you get words such as «worüber» and «womit». The verb always goes to the end. After a negation, «geschweige denn» means let alone.",
+    "es": "Algunas oraciones comentan toda la frase anterior. La palabra más sencilla es «was», como en «Er hat sofort geholfen, was mich freut». Para una consecuencia usas «weshalb» o «weswegen», y para una reacción «woraufhin». Con «wobei» limitas lo que dijiste. Si el verbo pide una preposición, salen palabras como «worüber» y «womit». El verbo siempre va al final. Después de una negación, «geschweige denn» significa y mucho menos."
+  },
+  "items": [
+    {
+      "id": "weiterfuehrende-nebensaetze-c01",
+      "sentence": "Mein Zug war pünktlich, ___ mich wirklich überrascht hat.",
+      "options": [
+        "was",
+        "das",
+        "wer"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "was refers to the whole statement before it.",
+        "es": "was se refiere a toda la afirmación anterior."
+      },
+      "wrong": {
+        "das": {
+          "en": "das would start a new main clause, and then hat would have to come second, not at the end.",
+          "es": "das empezaría una oración principal nueva y entonces hat tendría que ir en segundo lugar, no al final."
+        },
+        "wer": {
+          "en": "wer means whoever and refers to a person. Here the whole fact surprised me, not a person.",
+          "es": "wer significa quien y se refiere a una persona. Aquí sorprendió todo el hecho, no una persona."
+        }
+      },
+      "tr": {
+        "en": "My train was on time, which really surprised me.",
+        "es": "Mi tren llegó puntual, lo cual de verdad me sorprendió."
+      },
+      "examples": [
+        "Er hat sofort geantwortet, was ich nett fand.",
+        "Alle waren zufrieden, was uns sehr freut."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c02",
+      "sentence": "Die Autobahn war gesperrt, ___ ich zu spät kam.",
+      "options": [
+        "deshalb",
+        "weshalb",
+        "denn"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It is the result, and the verb kam is at the end, so weshalb.",
+        "es": "Es la consecuencia y el verbo kam está al final, así que weshalb."
+      },
+      "wrong": {
+        "deshalb": {
+          "en": "deshalb is an adverb of a main clause: the verb would have to follow it directly.",
+          "es": "deshalb es un adverbio de oración principal: el verbo tendría que ir justo después."
+        },
+        "denn": {
+          "en": "denn gives a reason and takes normal word order, so ich kam would stand together.",
+          "es": "denn da una causa y lleva orden normal, así que ich kam irían juntos."
+        }
+      },
+      "tr": {
+        "en": "The motorway was closed, which is why I was late.",
+        "es": "La autopista estaba cerrada, por lo cual llegué tarde."
+      },
+      "examples": [
+        "Er hatte Fieber, weshalb er zu Hause blieb.",
+        "Der Server ist kaputt, weshalb wir heute nichts speichern können."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c03",
+      "sentence": "Der Strom fiel aus, ___ alle das Büro verließen.",
+      "options": [
+        "daraufhin",
+        "dann",
+        "woraufhin"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The reaction follows at once and the verb is at the end: woraufhin.",
+        "es": "La reacción sigue enseguida y el verbo está al final: woraufhin."
+      },
+      "wrong": {
+        "daraufhin": {
+          "en": "daraufhin is an adverb for a main clause, so verließen would have to come right after it.",
+          "es": "daraufhin es un adverbio de oración principal, así que verließen tendría que ir justo después."
+        },
+        "dann": {
+          "en": "dann does not open a subordinate clause. With dann you would need the verb in second position.",
+          "es": "dann no abre una subordinada. Con dann necesitarías el verbo en segunda posición."
+        }
+      },
+      "tr": {
+        "en": "The power went out, whereupon everyone left the office.",
+        "es": "Se fue la luz, tras lo cual todos salieron de la oficina."
+      },
+      "examples": [
+        "Er stellte eine Frage, woraufhin es still wurde.",
+        "Sie rief die Polizei, woraufhin die Männer weggingen."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c04",
+      "sentence": "Er hat die Prüfung bestanden, ___ niemand gerechnet hatte.",
+      "options": [
+        "womit",
+        "woran",
+        "wofür"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "rechnen mit gives womit: nobody had expected it.",
+        "es": "De rechnen mit sale womit: nadie contaba con eso."
+      },
+      "wrong": {
+        "woran": {
+          "en": "woran belongs to verbs with an, such as denken an. The expression here is rechnen mit, so the preposition is mit.",
+          "es": "woran es de verbos con an, como denken an. La expresión aquí es rechnen mit, así que la preposición es mit."
+        },
+        "wofür": {
+          "en": "wofür means for which. rechnen für would be about calculating for someone, not expecting.",
+          "es": "wofür significa para lo cual. rechnen für sería calcular para alguien, no esperar algo."
+        }
+      },
+      "tr": {
+        "en": "He passed the exam, which nobody had expected.",
+        "es": "Aprobó el examen, algo con lo que nadie contaba."
+      },
+      "examples": [
+        "Sie ist früher gekommen, womit ich nicht gerechnet habe.",
+        "Der Preis ist gefallen, womit keiner gerechnet hatte."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c05",
+      "sentence": "Wir bekommen zwei Tage frei, ___ ich mich sehr freue.",
+      "options": [
+        "wovon",
+        "worüber",
+        "wofür"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "sich freuen über gives worüber.",
+        "es": "De sich freuen über sale worüber."
+      },
+      "wrong": {
+        "wovon": {
+          "en": "sich freuen does not take von. To name what you are glad about, German uses über or auf.",
+          "es": "sich freuen no lleva von. Para decir de qué te alegras, el alemán usa über o auf."
+        },
+        "wofür": {
+          "en": "sich freuen für means being happy on behalf of a person, as in ich freue mich für dich, not about two free days.",
+          "es": "sich freuen für significa alegrarse por una persona, como en ich freue mich für dich, no por dos días libres."
+        }
+      },
+      "tr": {
+        "en": "We are getting two days off, which I am very glad about.",
+        "es": "Nos dan dos días libres, de lo cual me alegro mucho."
+      },
+      "examples": [
+        "Er hat uns eingeladen, worüber wir uns freuen.",
+        "Das Gehalt steigt, worüber sich alle freuen."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c06",
+      "sentence": "Die Miete steigt wieder, ___ sich viele Mieter ärgern.",
+      "options": [
+        "woraus",
+        "wonach",
+        "worüber"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "sich ärgern über gives worüber.",
+        "es": "De sich ärgern über sale worüber."
+      },
+      "wrong": {
+        "woraus": {
+          "en": "woraus means out of which and belongs to verbs like bestehen aus, not to sich ärgern.",
+          "es": "woraus significa de lo cual, en el sentido de estar hecho, y va con bestehen aus, no con sich ärgern."
+        },
+        "wonach": {
+          "en": "wonach means after which or about which you ask. sich ärgern takes über.",
+          "es": "wonach significa después de lo cual o por lo que preguntas. sich ärgern lleva über."
+        }
+      },
+      "tr": {
+        "en": "The rent is going up again, which annoys many tenants.",
+        "es": "La renta vuelve a subir, lo cual enoja a muchos inquilinos."
+      },
+      "examples": [
+        "Der Flug hat Verspätung, worüber sich alle ärgern.",
+        "Er kommt immer zu spät, worüber ich mich ärgere."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c07",
+      "sentence": "Ich nehme den Job, ___ ich noch nicht alles weiß.",
+      "options": [
+        "wobei",
+        "dabei",
+        "jedoch"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "wobei adds a limit, and the verb stands at the end.",
+        "es": "wobei añade un límite y el verbo va al final."
+      },
+      "wrong": {
+        "dabei": {
+          "en": "dabei is an adverb in a main clause: the verb weiß would have to follow it directly.",
+          "es": "dabei es un adverbio de oración principal: el verbo weiß tendría que ir justo después."
+        },
+        "jedoch": {
+          "en": "jedoch joins main clauses, so the verb would not move to the end of the clause.",
+          "es": "jedoch une oraciones principales, así que el verbo no iría al final."
+        }
+      },
+      "tr": {
+        "en": "I am taking the job, although I do not know everything yet.",
+        "es": "Acepto el trabajo, aunque todavía no sé todo."
+      },
+      "examples": [
+        "Die Wohnung ist toll, wobei die Küche sehr klein ist.",
+        "Wir sind fertig, wobei noch ein paar Fotos fehlen."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c08",
+      "sentence": "Sie spricht kaum Englisch, geschweige ___ Chinesisch.",
+      "options": [
+        "dann",
+        "denn",
+        "als"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "geschweige denn means let alone after a negative word such as kaum.",
+        "es": "geschweige denn significa y mucho menos tras una palabra negativa como kaum."
+      },
+      "wrong": {
+        "dann": {
+          "en": "dann means then. The fixed expression is geschweige denn, with denn.",
+          "es": "dann significa entonces. La expresión fija es geschweige denn, con denn."
+        },
+        "als": {
+          "en": "als follows a comparative. There is no comparative here, only the fixed expression geschweige denn.",
+          "es": "als va después de un comparativo. Aquí no hay comparativo, solo la expresión fija geschweige denn."
+        }
+      },
+      "tr": {
+        "en": "She hardly speaks English, let alone Chinese.",
+        "es": "Casi no habla inglés, y mucho menos chino."
+      },
+      "examples": [
+        "Er kann nicht schwimmen, geschweige denn tauchen.",
+        "Ich kenne die Straße nicht, geschweige denn die Hausnummer."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c09",
+      "sentence": "Ich habe keine Zeit zum Kochen, ___ denn zum Backen.",
+      "options": [
+        "schweige",
+        "geschwiegen",
+        "geschweige"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The fixed expression is geschweige denn.",
+        "es": "La expresión fija es geschweige denn."
+      },
+      "wrong": {
+        "schweige": {
+          "en": "schweige is the imperative of schweigen, be silent. The fixed expression begins with geschweige.",
+          "es": "schweige es el imperativo de schweigen, callar. La expresión fija empieza con geschweige."
+        },
+        "geschwiegen": {
+          "en": "geschwiegen is the Partizip II of schweigen, been silent. It does not form this expression.",
+          "es": "geschwiegen es el participio de schweigen, callado. No forma esta expresión."
+        }
+      },
+      "tr": {
+        "en": "I have no time to cook, let alone to bake.",
+        "es": "No tengo tiempo para cocinar, y mucho menos para hornear."
+      },
+      "examples": [
+        "Er hat kein Fahrrad, geschweige denn ein Auto.",
+        "Wir haben nicht angefangen, geschweige denn das Ziel erreicht."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c10",
+      "sentence": "Der Aufzug ist kaputt, weshalb wir die Treppe ___.",
+      "options": [
+        "nehmen müssen",
+        "müssen nehmen",
+        "müssen zu nehmen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "weshalb sends the conjugated verb to the end: nehmen müssen.",
+        "es": "weshalb manda el verbo conjugado al final: nehmen müssen."
+      },
+      "wrong": {
+        "müssen nehmen": {
+          "en": "In a subordinate clause the conjugated verb müssen goes to the very end, after nehmen.",
+          "es": "En una subordinada el verbo conjugado müssen va al final de todo, después de nehmen."
+        },
+        "müssen zu nehmen": {
+          "en": "A modal verb takes a bare infinitive, without zu, and the modal stands last here.",
+          "es": "Un verbo modal lleva infinitivo sin zu, y aquí además va al final."
+        }
+      },
+      "tr": {
+        "en": "The lift is broken, which is why we have to take the stairs.",
+        "es": "El elevador no sirve, por lo cual tenemos que usar la escalera."
+      },
+      "examples": [
+        "Ich habe Besuch, weshalb ich früher gehen muss.",
+        "Es regnet, weshalb wir drinnen essen wollen."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c11",
+      "sentence": "Die Firma zieht um, was für uns viel Arbeit ___.",
+      "options": [
+        "bedeuten",
+        "bedeutet",
+        "zu bedeuten"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "was takes the third person singular.",
+        "es": "was lleva la tercera persona del singular."
+      },
+      "wrong": {
+        "bedeuten": {
+          "en": "was is singular, even when it stands for a whole fact, so the plural form bedeuten does not agree.",
+          "es": "was es singular, aunque represente todo un hecho, así que el plural bedeuten no concuerda."
+        },
+        "zu bedeuten": {
+          "en": "An infinitive with zu cannot be the only verb of the clause after was.",
+          "es": "Un infinitivo con zu no puede ser el único verbo de la oración con was."
+        }
+      },
+      "tr": {
+        "en": "The company is moving, which means a lot of work for us.",
+        "es": "La empresa se muda, lo cual significa mucho trabajo para nosotros."
+      },
+      "examples": [
+        "Er arbeitet nachts, was für die Familie schwer ist.",
+        "Die Preise sinken, was viele Kunden freut."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c12",
+      "sentence": "Er kam ohne Einladung, ___ alle sehr unhöflich fanden.",
+      "options": [
+        "wer",
+        "wozu",
+        "was"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "was is the object of fanden and points back to the whole clause.",
+        "es": "was es el objeto de fanden y remite a toda la oración."
+      },
+      "wrong": {
+        "wer": {
+          "en": "wer refers to a person who does something. alle found the whole behaviour rude.",
+          "es": "wer se refiere a una persona que hace algo. A todos les pareció grosera toda la conducta."
+        },
+        "wozu": {
+          "en": "wozu means to which or what for, but finden takes a direct object with no preposition.",
+          "es": "wozu significa a lo cual o para qué, pero finden lleva objeto directo sin preposición."
+        }
+      },
+      "tr": {
+        "en": "He came without an invitation, which everyone found very rude.",
+        "es": "Llegó sin invitación, lo cual a todos les pareció muy grosero."
+      },
+      "examples": [
+        "Sie hat abgesagt, was ich gut verstehen kann.",
+        "Er hat gelogen, was niemand vergessen wird."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c13",
+      "sentence": "Der Drucker streikt schon wieder, ___ ich allmählich genug habe.",
+      "options": [
+        "wovon",
+        "worauf",
+        "woran"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "genug haben von gives wovon.",
+        "es": "De genug haben von sale wovon."
+      },
+      "wrong": {
+        "worauf": {
+          "en": "worauf belongs to verbs with auf, such as warten auf. When you are fed up with something, genug haben takes von.",
+          "es": "worauf va con verbos con auf, como warten auf. Cuando estás harto de algo, genug haben lleva von."
+        },
+        "woran": {
+          "en": "woran belongs to verbs with an, such as denken an. genug haben takes von.",
+          "es": "woran va con verbos con an, como denken an. genug haben lleva von."
+        }
+      },
+      "tr": {
+        "en": "The printer is acting up again, which I am getting fed up with.",
+        "es": "La impresora vuelve a fallar, de lo cual ya me estoy hartando."
+      },
+      "examples": [
+        "Er unterbricht mich ständig, wovon ich genug habe.",
+        "Sie ist letzte Woche umgezogen, wovon ich nichts wusste."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-c14",
+      "sentence": "Die Bahn streikt, ___ ich heute von zu Hause arbeite.",
+      "options": [
+        "deswegen",
+        "weswegen",
+        "wegen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "weswegen means the same as weshalb and sends the verb to the end.",
+        "es": "weswegen significa lo mismo que weshalb y manda el verbo al final."
+      },
+      "wrong": {
+        "deswegen": {
+          "en": "deswegen is an adverb of a main clause: arbeite would have to come right after it.",
+          "es": "deswegen es un adverbio de oración principal: arbeite tendría que ir justo después."
+        },
+        "wegen": {
+          "en": "wegen is a preposition and needs a noun, for example wegen des Streiks.",
+          "es": "wegen es una preposición y necesita un sustantivo, por ejemplo wegen des Streiks."
+        }
+      },
+      "tr": {
+        "en": "The railway is on strike, which is why I am working from home today.",
+        "es": "Hay huelga de trenes, por lo cual hoy trabajo desde casa."
+      },
+      "examples": [
+        "Die Kita ist zu, weswegen er heute frei nimmt.",
+        "Mein Handy war leer, weswegen ich nicht angerufen habe."
+      ]
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f01",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "sich freuen über",
+      "answer": "worüber",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f02",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "rechnen mit",
+      "answer": "womit",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f03",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "warten auf",
+      "answer": "worauf",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f04",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "sich gewöhnen an",
+      "answer": "woran",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f05",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "sprechen von",
+      "answer": "wovon",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f06",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "Angst haben vor",
+      "answer": "wovor",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f07",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "sich interessieren für",
+      "answer": "wofür",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f08",
+      "kind": "form",
+      "verb": "Relativwort",
+      "person": "sich ärgern über",
+      "answer": "worüber",
+      "table": "weiterfuehrende-verben"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f09",
+      "kind": "form",
+      "verb": "Wort",
+      "person": "Kommentar",
+      "answer": "was",
+      "table": "weiterfuehrende-funktionen"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f10",
+      "kind": "form",
+      "verb": "Wort",
+      "person": "Folge",
+      "answer": "weshalb",
+      "accept": [
+        "weswegen"
+      ],
+      "table": "weiterfuehrende-funktionen"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f11",
+      "kind": "form",
+      "verb": "Wort",
+      "person": "Reaktion",
+      "answer": "woraufhin",
+      "table": "weiterfuehrende-funktionen"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-f12",
+      "kind": "form",
+      "verb": "Wort",
+      "person": "Einschränkung",
+      "answer": "wobei",
+      "table": "weiterfuehrende-funktionen"
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-w01",
+      "kind": "why",
+      "es": "Er hat sofort geholfen, was ich sehr nett fand.",
+      "target": "was",
+      "tr": {
+        "en": "He helped at once, which I found very kind.",
+        "es": "Ayudó enseguida, lo cual me pareció muy amable."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "was refers to the whole main clause, the fact that he helped",
+            "es": "was se refiere a toda la principal, al hecho de que ayudó"
+          }
+        },
+        {
+          "text": {
+            "en": "was refers to er, the person who helped",
+            "es": "was se refiere a er, la persona que ayudó"
+          },
+          "wrong": {
+            "en": "A person would be picked up by der, not by was. Here the kind thing is the helping.",
+            "es": "Una persona se retomaría con der, no con was. Aquí lo amable es el haber ayudado."
+          }
+        },
+        {
+          "text": {
+            "en": "was is a question word asking what he did",
+            "es": "was es un interrogativo que pregunta qué hizo"
+          },
+          "wrong": {
+            "en": "Nothing is asked. The clause comments on what has just been said.",
+            "es": "No se pregunta nada. La oración comenta lo que se acaba de decir."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-w02",
+      "kind": "why",
+      "es": "Mein Flug wurde gestrichen, weshalb ich im Hotel übernachten musste.",
+      "target": "musste",
+      "tr": {
+        "en": "My flight was cancelled, which is why I had to stay overnight in a hotel.",
+        "es": "Cancelaron mi vuelo, por lo cual tuve que dormir en un hotel."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "modal verbs always stand at the end of any sentence",
+            "es": "los verbos modales siempre van al final de cualquier oración"
+          },
+          "wrong": {
+            "en": "In a main clause the modal stands second, as in Ich musste im Hotel übernachten.",
+            "es": "En una principal el modal va segundo, como en Ich musste im Hotel übernachten."
+          }
+        },
+        {
+          "text": {
+            "en": "weshalb opens a subordinate clause, so the conjugated verb goes last",
+            "es": "weshalb abre una subordinada, así que el verbo conjugado va al final"
+          }
+        },
+        {
+          "text": {
+            "en": "the past tense moves the verb to the end",
+            "es": "el pasado manda el verbo al final"
+          },
+          "wrong": {
+            "en": "Tense does not change the position. The word weshalb does.",
+            "es": "El tiempo verbal no cambia la posición. La cambia weshalb."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-w03",
+      "kind": "why",
+      "es": "Die Wohnung ist schön, wobei die Küche etwas klein ist.",
+      "target": "wobei",
+      "tr": {
+        "en": "The flat is nice, although the kitchen is rather small.",
+        "es": "El departamento es bonito, aunque la cocina es algo pequeña."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it says that the flat is nice because of the kitchen",
+            "es": "dice que el departamento es bonito por la cocina"
+          },
+          "wrong": {
+            "en": "wobei gives no cause. It puts a restriction next to the first statement.",
+            "es": "wobei no da una causa. Pone una restricción junto a lo primero."
+          }
+        },
+        {
+          "text": {
+            "en": "it asks where the small kitchen is",
+            "es": "pregunta dónde está la cocina pequeña"
+          },
+          "wrong": {
+            "en": "wo- is not a question of place here. wobei joins a comment to a sentence.",
+            "es": "wo- no pregunta aquí por un lugar. wobei une un comentario a una oración."
+          }
+        },
+        {
+          "text": {
+            "en": "it limits the praise with a drawback",
+            "es": "limita el elogio con una desventaja"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "weiterfuehrende-nebensaetze-w04",
+      "kind": "why",
+      "es": "Er kann nicht einmal Spaghetti kochen, geschweige denn ein Menü.",
+      "target": "geschweige",
+      "tr": {
+        "en": "He cannot even cook spaghetti, let alone a whole meal.",
+        "es": "Ni siquiera sabe cocinar espagueti, y mucho menos una comida completa."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "after a negation it names something even less possible",
+            "es": "después de una negación nombra algo aún menos posible"
+          }
+        },
+        {
+          "text": {
+            "en": "it asks the listener to be silent about the menu",
+            "es": "pide al oyente que calle sobre el menú"
+          },
+          "wrong": {
+            "en": "Today geschweige is only part of this expression, not a request to be silent.",
+            "es": "Hoy geschweige solo forma parte de esta expresión, no pide callar."
+          }
+        },
+        {
+          "text": {
+            "en": "it means that he can cook a meal instead",
+            "es": "significa que en cambio sí sabe hacer un menú"
+          },
+          "wrong": {
+            "en": "It goes the other way: if even the easy thing fails, the hard one is out of the question.",
+            "es": "Es al revés: si ni lo fácil le sale, lo difícil ni pensarlo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

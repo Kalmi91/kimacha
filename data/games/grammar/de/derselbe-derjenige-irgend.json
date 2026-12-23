@@ -1,0 +1,1112 @@
+{
+  "schema": 2,
+  "topic": "derselbe-derjenige-irgend",
+  "level": "B2",
+  "title": {
+    "en": "derselbe, derjenige, irgendein, einander",
+    "es": "derselbe, derjenige, irgendein, einander"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "derselbe, dieselbe, dasselbe mean the very same one. der gleiche means one of the same kind. derjenige, der ... means the one who. In derselbe and derjenige both halves change: the first like der, die, das, the second like an adjective after der. irgend- makes something vague, and einander means each other.",
+        "es": "derselbe, dieselbe, dasselbe significan exactamente «el mismo». der gleiche significa uno del mismo tipo. derjenige, der ... significa aquel que. En derselbe y derjenige cambian las dos partes: la primera como der, die, das, y la segunda como un adjetivo después de der. irgend- vuelve algo impreciso y einander significa uno a otro."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "derselbe-derjenige-irgend-selbe",
+      "title": {
+        "en": "derselbe: both halves change",
+        "es": "derselbe: cambian las dos partes"
+      },
+      "header": [
+        {
+          "en": "Gender",
+          "es": "Género"
+        },
+        {
+          "en": "-selbe (Nominativ)",
+          "es": "-selbe (Nominativ)"
+        },
+        {
+          "en": "-selbe (Dativ)",
+          "es": "-selbe (Dativ)"
+        }
+      ],
+      "rows": [
+        [
+          "maskulin",
+          "derselbe",
+          "demselben"
+        ],
+        [
+          "feminin",
+          "dieselbe",
+          "derselben"
+        ],
+        [
+          "neutral",
+          "dasselbe",
+          "demselben"
+        ],
+        [
+          "Plural",
+          "dieselben",
+          "denselben"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "derselbe: meaning and example",
+        "es": "derselbe: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "The forms mean the same: derselbe (the same, masculine), dieselbe (feminine), dasselbe (neuter), dieselben (plural).",
+            "es": "Todas las formas quieren decir «el mismo»: derselbe (masculino), dieselbe (femenino), dasselbe (neutro), dieselben (plural)."
+          },
+          "examples": [
+            {
+              "es": "Das ist derselbe Kollege wie gestern.",
+              "tr": {
+                "en": "That is the same colleague as yesterday.",
+                "es": "Es el mismo compañero de ayer."
+              }
+            },
+            {
+              "es": "Wir haben dasselbe Problem.",
+              "tr": {
+                "en": "We have the same problem.",
+                "es": "Tenemos el mismo problema."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After a preposition that merges with the article, selb stands alone: am selben Tag, im selben Haus, zur selben Zeit.",
+            "es": "Cuando la preposición se une al artículo, selb va suelto: am selben Tag, im selben Haus, zur selben Zeit."
+          },
+          "examples": [
+            {
+              "es": "Wir sind am selben Tag angekommen.",
+              "tr": {
+                "en": "We arrived on the same day.",
+                "es": "Llegamos el mismo día."
+              }
+            },
+            {
+              "es": "Sie arbeiten im selben Büro.",
+              "tr": {
+                "en": "They work in the same office.",
+                "es": "Trabajan en la misma oficina."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "derselbe-derjenige-irgend-jenige",
+      "title": {
+        "en": "derjenige: the one who",
+        "es": "derjenige: aquel que"
+      },
+      "header": [
+        {
+          "en": "Gender",
+          "es": "Género"
+        },
+        {
+          "en": "-jenige (Nominativ)",
+          "es": "-jenige (Nominativ)"
+        },
+        {
+          "en": "-jenige (Akkusativ)",
+          "es": "-jenige (Akkusativ)"
+        }
+      ],
+      "rows": [
+        [
+          "maskulin",
+          "derjenige",
+          "denjenigen"
+        ],
+        [
+          "feminin",
+          "diejenige",
+          "diejenige"
+        ],
+        [
+          "neutral",
+          "dasjenige",
+          "dasjenige"
+        ],
+        [
+          "Plural",
+          "diejenigen",
+          "diejenigen"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "derjenige: meaning and example",
+        "es": "derjenige: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "derjenige (he who), diejenige (she who), dasjenige (that which), diejenigen (those who). A relative clause follows.",
+            "es": "derjenige (aquel que), diejenige (aquella que), dasjenige (aquello que), diejenigen (aquellos que). Después viene una relativa."
+          },
+          "examples": [
+            {
+              "es": "Diejenigen, die fertig sind, können gehen.",
+              "tr": {
+                "en": "Those who are finished may leave.",
+                "es": "Los que ya terminaron pueden irse."
+              }
+            },
+            {
+              "es": "Ich suche denjenigen, der das Auto geparkt hat.",
+              "tr": {
+                "en": "I am looking for the person who parked the car.",
+                "es": "Busco al que estacionó el coche."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In speech a plain der or die is often enough: Der, der zuletzt geht, macht das Licht aus.",
+            "es": "Al hablar, a menudo basta con der o die: Der, der zuletzt geht, macht das Licht aus."
+          },
+          "examples": [
+            {
+              "es": "Der, der zuletzt geht, macht das Licht aus.",
+              "tr": {
+                "en": "Whoever leaves last turns off the light.",
+                "es": "El último en irse apaga la luz."
+              }
+            },
+            {
+              "es": "Die, die Zeit haben, helfen beim Umzug.",
+              "tr": {
+                "en": "Those who have time help with the move.",
+                "es": "Los que tengan tiempo ayudan con la mudanza."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "derselbe-derjenige-irgend-irgend",
+      "title": {
+        "en": "irgend- makes it vague",
+        "es": "irgend- lo vuelve impreciso"
+      },
+      "header": [
+        {
+          "en": "Basic word",
+          "es": "Palabra base"
+        },
+        {
+          "en": "irgend-",
+          "es": "irgend-"
+        }
+      ],
+      "rows": [
+        [
+          "ein",
+          "irgendein"
+        ],
+        [
+          "welche",
+          "irgendwelche"
+        ],
+        [
+          "jemand",
+          "irgendjemand"
+        ],
+        [
+          "etwas",
+          "irgendetwas"
+        ],
+        [
+          "wo",
+          "irgendwo"
+        ],
+        [
+          "wann",
+          "irgendwann"
+        ],
+        [
+          "wie",
+          "irgendwie"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "irgend-: meaning and example",
+        "es": "irgend-: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "People and things: irgendein (some or any one), irgendwelche (any, plural), irgendjemand (someone), irgendetwas (something).",
+            "es": "Personas y cosas: irgendein (algún, cualquiera), irgendwelche (algunos, plural), irgendjemand (alguien), irgendetwas (algo)."
+          },
+          "examples": [
+            {
+              "es": "Hat irgendjemand meine Brille gesehen?",
+              "tr": {
+                "en": "Has anyone seen my glasses?",
+                "es": "¿Alguien ha visto mis lentes?"
+              }
+            },
+            {
+              "es": "Gibt es irgendwelche Fragen?",
+              "tr": {
+                "en": "Are there any questions?",
+                "es": "¿Hay alguna pregunta?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Place, time and manner: irgendwo (somewhere), irgendwann (sometime), irgendwie (somehow).",
+            "es": "Lugar, tiempo y modo: irgendwo (en algún lugar), irgendwann (algún día), irgendwie (de algún modo)."
+          },
+          "examples": [
+            {
+              "es": "Irgendwann fahre ich nach Japan.",
+              "tr": {
+                "en": "Someday I will go to Japan.",
+                "es": "Algún día iré a Japón."
+              }
+            },
+            {
+              "es": "Wir schaffen das irgendwie.",
+              "tr": {
+                "en": "We will manage somehow.",
+                "es": "De algún modo lo lograremos."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "einander and its compounds",
+        "es": "einander y sus compuestos"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "einander means each other and does not change. In everyday speech people often use uns, euch or sich instead: Wir helfen uns.",
+            "es": "einander significa uno a otro y no cambia. En el habla diaria a menudo se usa uns, euch o sich: Wir helfen uns."
+          },
+          "examples": [
+            {
+              "es": "Die Nachbarn helfen einander.",
+              "tr": {
+                "en": "The neighbours help each other.",
+                "es": "Los vecinos se ayudan entre sí."
+              }
+            },
+            {
+              "es": "Wir kennen einander schon lange.",
+              "tr": {
+                "en": "We have known each other for a long time.",
+                "es": "Nos conocemos desde hace mucho."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With a preposition it is one word: miteinander (with each other), voneinander (from each other), nebeneinander (next to each other).",
+            "es": "Con una preposición se escribe en una palabra: miteinander (uno con otro), voneinander (uno de otro), nebeneinander (uno junto a otro)."
+          },
+          "examples": [
+            {
+              "es": "Wir lernen viel voneinander.",
+              "tr": {
+                "en": "We learn a lot from each other.",
+                "es": "Aprendemos mucho unos de otros."
+              }
+            },
+            {
+              "es": "Sie sitzen im Kino nebeneinander.",
+              "tr": {
+                "en": "They sit next to each other at the cinema.",
+                "es": "En el cine se sientan juntos."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "derselbe or der gleiche?",
+        "es": "¿derselbe o der gleiche?"
+      },
+      "pairs": [
+        {
+          "a": "Wir fahren mit demselben Auto.",
+          "b": "Wir haben das gleiche Auto.",
+          "note": {
+            "en": "Strictly, derselbe is one single thing and der gleiche is another one of the same kind. In everyday speech many people use both without distinction, so rely on the context.",
+            "es": "En sentido estricto, derselbe es una sola cosa y der gleiche es otra igual. En el habla diaria muchos usan las dos sin distinguir, así que guíate por el contexto."
+          },
+          "examples": [
+            {
+              "es": "Er trägt jeden Tag dieselbe Uhr.",
+              "tr": {
+                "en": "He wears the same watch every day.",
+                "es": "Lleva el mismo reloj todos los días."
+              }
+            },
+            {
+              "es": "Sie hat die gleiche Tasche wie ich.",
+              "tr": {
+                "en": "She has a bag like mine.",
+                "es": "Ella tiene una bolsa igual a la mía."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "In derselbe, derjenige and their forms, the ending of selb and jenig follows the article: dem-selb-en, den-jenig-en. You may also meet jeglich (any at all), which is formal: ohne jeglichen Grund.",
+        "es": "En derselbe, derjenige y sus formas, la terminación de selb y jenig depende del artículo: dem-selb-en, den-jenig-en. También puedes encontrar jeglich (cualquiera), que es formal: ohne jeglichen Grund."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The words «derselbe», «dieselbe» and «dasselbe» mean the very same one. Both halves change, for example «mit demselben Bus». After a merged preposition you say «am selben Tag». With «derjenige, der» you pick out the one who. The word «irgend» makes things vague, as in «irgendwann» or «irgendjemand». For each other you use «einander», also in «miteinander».",
+    "es": "Las palabras «derselbe», «dieselbe» y «dasselbe» quieren decir exactamente el mismo o la misma. Cambian las dos partes, por ejemplo «mit demselben Bus». Cuando la preposición se une al artículo se dice «am selben Tag». Con «derjenige, der» señalas a aquel que. La partícula «irgend» vuelve las cosas imprecisas, como en «irgendwann» o «irgendjemand». Para decir uno a otro usas «einander», también en «miteinander»."
+  },
+  "items": [
+    {
+      "id": "derselbe-derjenige-irgend-c01",
+      "sentence": "Meine Chefin und ich wohnen zufällig in ___ Haus.",
+      "options": [
+        "demselben",
+        "dasselbe",
+        "denselben"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Haus is neuter and the place needs the dative: in demselben Haus.",
+        "es": "Haus es neutro y el lugar pide dativo: in demselben Haus."
+      },
+      "wrong": {
+        "dasselbe": {
+          "en": "dasselbe is nominative or accusative. After in for a place you need the dative.",
+          "es": "dasselbe es nominativo o acusativo. Con in para un lugar necesitas dativo."
+        },
+        "denselben": {
+          "en": "denselben is masculine accusative or plural dative, but Haus is neuter singular.",
+          "es": "denselben es acusativo masculino o dativo plural, pero Haus es neutro singular."
+        }
+      },
+      "examples": [
+        "Wir sitzen in demselben Zimmer.",
+        "Sie arbeiten in demselben Hotel."
+      ],
+      "tr": {
+        "en": "My boss and I happen to live in the same building.",
+        "es": "Mi jefa y yo, casualmente, vivimos en el mismo edificio."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c02",
+      "sentence": "Morgens fahren wir oft mit ___ Bus.",
+      "options": [
+        "denselben",
+        "demselben",
+        "derselben"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "mit takes the dative, and the masculine dative is demselben.",
+        "es": "mit lleva dativo y el dativo masculino es demselben."
+      },
+      "wrong": {
+        "denselben": {
+          "en": "denselben is accusative here, but mit always takes the dative.",
+          "es": "denselben es acusativo aquí, pero mit siempre pide dativo."
+        },
+        "derselben": {
+          "en": "derselben is the feminine dative, but Bus is masculine.",
+          "es": "derselben es dativo femenino, pero Bus es masculino."
+        }
+      },
+      "examples": [
+        "Er kommt mit demselben Zug.",
+        "Ich rede mit demselben Arzt."
+      ],
+      "tr": {
+        "en": "We often take the same bus in the morning.",
+        "es": "Por las mañanas a menudo tomamos el mismo camión."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c03",
+      "sentence": "Am ___ Tag kam schon die Antwort von der Versicherung.",
+      "options": [
+        "selbe",
+        "derselbe",
+        "selben"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "am = an dem, so only selben remains: am selben Tag.",
+        "es": "am = an dem, así que solo queda selben: am selben Tag."
+      },
+      "wrong": {
+        "selbe": {
+          "en": "selbe has the wrong ending: after am, a dative, the word takes -en.",
+          "es": "selbe tiene la terminación equivocada: después de am, dativo, lleva -en."
+        },
+        "derselbe": {
+          "en": "am already contains the article dem, so a second article cannot follow.",
+          "es": "am ya contiene el artículo dem, así que no puede venir otro artículo."
+        }
+      },
+      "examples": [
+        "Wir treffen uns zur selben Zeit.",
+        "Er wohnt im selben Haus."
+      ],
+      "tr": {
+        "en": "The answer from the insurer came the same day.",
+        "es": "La respuesta del seguro llegó el mismo día."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c04",
+      "sentence": "Unser Praktikant macht leider jeden Morgen ___ Fehler.",
+      "options": [
+        "denselben",
+        "derselbe",
+        "demselben"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The object is masculine accusative: denselben Fehler.",
+        "es": "El objeto es acusativo masculino: denselben Fehler."
+      },
+      "wrong": {
+        "derselbe": {
+          "en": "derselbe is nominative. Fehler is the object here and needs the accusative.",
+          "es": "derselbe es nominativo. Fehler es aquí el objeto y pide acusativo."
+        },
+        "demselben": {
+          "en": "demselben is dative, but macht takes an accusative object.",
+          "es": "demselben es dativo, pero macht lleva objeto en acusativo."
+        }
+      },
+      "examples": [
+        "Er bestellt jeden Tag denselben Kaffee.",
+        "Wir nehmen denselben Weg."
+      ],
+      "tr": {
+        "en": "Unfortunately our intern makes the same mistake every morning.",
+        "es": "Lamentablemente nuestro practicante comete el mismo error cada mañana."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c05",
+      "sentence": "Das ist doch genau ___ Frau wie gestern am Empfang.",
+      "options": [
+        "derselbe",
+        "dieselbe",
+        "dasselbe"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Frau is feminine, so the nominative is dieselbe.",
+        "es": "Frau es femenino, así que el nominativo es dieselbe."
+      },
+      "wrong": {
+        "derselbe": {
+          "en": "derselbe is masculine, but Frau is feminine.",
+          "es": "derselbe es masculino, pero Frau es femenino."
+        },
+        "dasselbe": {
+          "en": "dasselbe is neuter and does not agree with the feminine noun Frau.",
+          "es": "dasselbe es neutro y no concuerda con el sustantivo femenino Frau."
+        }
+      },
+      "examples": [
+        "Das ist dieselbe Stimme.",
+        "Sie hat dieselbe Adresse."
+      ],
+      "tr": {
+        "en": "That is exactly the same woman as yesterday at reception.",
+        "es": "Es exactamente la misma mujer de ayer en la recepción."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c06",
+      "sentence": "___, der zuletzt geht, macht bitte das Licht aus.",
+      "options": [
+        "Diejenigen",
+        "Denjenigen",
+        "Derjenige"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The subject is one person, so the nominative is Derjenige, der.",
+        "es": "El sujeto es una persona, así que el nominativo es Derjenige, der."
+      },
+      "wrong": {
+        "Diejenigen": {
+          "en": "Diejenigen is plural, but macht and der show one person.",
+          "es": "Diejenigen es plural, pero macht y der muestran una sola persona."
+        },
+        "Denjenigen": {
+          "en": "Denjenigen is accusative. Here the word is the subject of macht.",
+          "es": "Denjenigen es acusativo. Aquí la palabra es el sujeto de macht."
+        }
+      },
+      "examples": [
+        "Derjenige, der Zeit hat, kann mitkommen.",
+        "Diejenige, die fragt, bekommt eine Antwort."
+      ],
+      "tr": {
+        "en": "Whoever leaves last, please turn off the light.",
+        "es": "El último en irse, que apague la luz, por favor."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c07",
+      "sentence": "Wir informieren nur ___, die am Samstag helfen können.",
+      "options": [
+        "diejenigen",
+        "denjenigen",
+        "derjenige"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "informieren takes the accusative, and the plural is diejenigen.",
+        "es": "informieren lleva acusativo y el plural es diejenigen."
+      },
+      "wrong": {
+        "denjenigen": {
+          "en": "denjenigen is dative plural or masculine accusative. informieren needs the plural accusative.",
+          "es": "denjenigen es dativo plural o acusativo masculino. informieren pide acusativo plural."
+        },
+        "derjenige": {
+          "en": "derjenige is singular nominative, but die ... können is plural.",
+          "es": "derjenige es nominativo singular, pero die ... können está en plural."
+        }
+      },
+      "examples": [
+        "Ich rufe diejenigen an, die fehlen.",
+        "Wir warten auf diejenigen, die später kommen."
+      ],
+      "tr": {
+        "en": "We will only inform those who can help on Saturday.",
+        "es": "Solo avisaremos a quienes puedan ayudar el sábado."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c08",
+      "sentence": "Kennst du den Namen ___, der gerade angerufen hat?",
+      "options": [
+        "derjenige",
+        "desjenigen",
+        "demjenigen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The name belongs to someone, so you need the genitive desjenigen.",
+        "es": "El nombre es de alguien, así que necesitas el genitivo desjenigen."
+      },
+      "wrong": {
+        "derjenige": {
+          "en": "derjenige is nominative. After den Namen the person who owns the name is in the genitive.",
+          "es": "derjenige es nominativo. Después de den Namen, la persona dueña del nombre va en genitivo."
+        },
+        "demjenigen": {
+          "en": "demjenigen is dative and cannot show whose name it is here.",
+          "es": "demjenigen es dativo y aquí no puede indicar de quién es el nombre."
+        }
+      },
+      "examples": [
+        "Die Adresse derjenigen, die gewonnen hat, fehlt.",
+        "Das ist das Auto desjenigen, der dort steht."
+      ],
+      "tr": {
+        "en": "Do you know the name of the person who just called?",
+        "es": "¿Sabes el nombre de quien acaba de llamar?"
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c09",
+      "sentence": "Ruf mich doch ___ nächste Woche an.",
+      "options": [
+        "irgendwo",
+        "irgendwen",
+        "irgendwann"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "irgendwann means at some time: any moment next week.",
+        "es": "irgendwann significa en algún momento: cuando sea la próxima semana."
+      },
+      "wrong": {
+        "irgendwo": {
+          "en": "irgendwo is a place. The phrase nächste Woche asks for a time word.",
+          "es": "irgendwo indica un lugar. La expresión nächste Woche pide una palabra de tiempo."
+        },
+        "irgendwen": {
+          "en": "irgendwen is a person as an object, but mich is already the object of anrufen.",
+          "es": "irgendwen es una persona como objeto, pero mich ya es el objeto de anrufen."
+        }
+      },
+      "examples": [
+        "Komm doch irgendwann vorbei.",
+        "Irgendwann machen wir Urlaub in Italien."
+      ],
+      "tr": {
+        "en": "Give me a call sometime next week.",
+        "es": "Llámame algún día de la próxima semana."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c10",
+      "sentence": "Hat ___ für mich angerufen, während ich weg war?",
+      "options": [
+        "irgendjemand",
+        "irgendwo",
+        "irgendwen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A person is calling, so irgendjemand is the subject.",
+        "es": "Quien llama es una persona, así que irgendjemand es el sujeto."
+      },
+      "wrong": {
+        "irgendwo": {
+          "en": "irgendwo is a place word and cannot be the subject of hat angerufen.",
+          "es": "irgendwo indica lugar y no puede ser el sujeto de hat angerufen."
+        },
+        "irgendwen": {
+          "en": "irgendwen is accusative. The one who calls is the subject and needs the nominative.",
+          "es": "irgendwen es acusativo. Quien llama es el sujeto y pide nominativo."
+        }
+      },
+      "examples": [
+        "Kann mir irgendjemand helfen?",
+        "Irgendjemand hat die Tür offen gelassen."
+      ],
+      "tr": {
+        "en": "Did anyone call for me while I was away?",
+        "es": "¿Alguien preguntó por mí por teléfono mientras no estaba?"
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c11",
+      "sentence": "Ich habe keine Lust, mir ___ Ausreden anzuhören.",
+      "options": [
+        "irgendein",
+        "irgendwelche",
+        "irgendwelchen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Ausreden is plural and the object, so irgendwelche.",
+        "es": "Ausreden es plural y objeto, así que irgendwelche."
+      },
+      "wrong": {
+        "irgendein": {
+          "en": "irgendein is singular, but Ausreden is plural.",
+          "es": "irgendein es singular, pero Ausreden es plural."
+        },
+        "irgendwelchen": {
+          "en": "irgendwelchen is dative plural. anhören takes the accusative.",
+          "es": "irgendwelchen es dativo plural. anhören lleva acusativo."
+        }
+      },
+      "examples": [
+        "Hast du irgendwelche Pläne?",
+        "Er stellt immer irgendwelche Fragen."
+      ],
+      "tr": {
+        "en": "I do not feel like listening to any excuses.",
+        "es": "No tengo ganas de escuchar excusas de ningún tipo."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c12",
+      "sentence": "Wenn du ___ Problem hast, ruf mich einfach an.",
+      "options": [
+        "irgendeinen",
+        "irgendwelche",
+        "irgendein"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Problem is neuter singular, so irgendein without an ending.",
+        "es": "Problem es neutro singular, así que irgendein sin terminación."
+      },
+      "wrong": {
+        "irgendeinen": {
+          "en": "irgendeinen is masculine accusative, but Problem is neuter.",
+          "es": "irgendeinen es acusativo masculino, pero Problem es neutro."
+        },
+        "irgendwelche": {
+          "en": "irgendwelche needs a plural noun, but Problem is singular.",
+          "es": "irgendwelche pide un sustantivo plural, pero Problem está en singular."
+        }
+      },
+      "examples": [
+        "Hast du irgendein Buch für mich?",
+        "Ich brauche irgendein Werkzeug."
+      ],
+      "tr": {
+        "en": "If you have any problem, just call me.",
+        "es": "Si tienes algún problema, solo llámame."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c13",
+      "sentence": "Die beiden Kolleginnen vertrauen ___ seit vielen Jahren.",
+      "options": [
+        "einander",
+        "miteinander",
+        "voneinander"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "vertrauen needs a dative object, and einander can be it without a preposition.",
+        "es": "vertrauen necesita un objeto en dativo y einander puede serlo sin preposición."
+      },
+      "wrong": {
+        "miteinander": {
+          "en": "miteinander means with each other, but vertrauen takes a plain dative object, not mit.",
+          "es": "miteinander significa uno con otro, pero vertrauen lleva dativo simple, no mit."
+        },
+        "voneinander": {
+          "en": "voneinander means from each other. vertrauen does not take von.",
+          "es": "voneinander significa uno de otro. vertrauen no lleva von."
+        }
+      },
+      "examples": [
+        "Wir helfen einander oft.",
+        "Sie verstehen einander gut."
+      ],
+      "tr": {
+        "en": "The two colleagues have trusted each other for many years.",
+        "es": "Las dos compañeras confían una en la otra desde hace muchos años."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-c14",
+      "sentence": "Wir haben gestern eine Stunde lang ___ telefoniert.",
+      "options": [
+        "einander",
+        "miteinander",
+        "voneinander"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "telefonieren mit becomes miteinander telefonieren.",
+        "es": "telefonieren mit se convierte en miteinander telefonieren."
+      },
+      "wrong": {
+        "einander": {
+          "en": "telefonieren needs the preposition mit, so the bare einander does not work.",
+          "es": "telefonieren pide la preposición mit, así que einander solo no sirve."
+        },
+        "voneinander": {
+          "en": "voneinander means from each other. You phone with someone, not from them.",
+          "es": "voneinander significa uno de otro. Se habla por teléfono con alguien, no de él."
+        }
+      },
+      "examples": [
+        "Wir sprechen oft miteinander.",
+        "Die Kinder spielen friedlich miteinander."
+      ],
+      "tr": {
+        "en": "Yesterday we talked on the phone for an hour.",
+        "es": "Ayer hablamos por teléfono una hora."
+      }
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f01",
+      "kind": "form",
+      "verb": "-selbe (Dativ)",
+      "person": "maskulin",
+      "answer": "demselben",
+      "table": "derselbe-derjenige-irgend-selbe"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f02",
+      "kind": "form",
+      "verb": "-selbe (Dativ)",
+      "person": "feminin",
+      "answer": "derselben",
+      "table": "derselbe-derjenige-irgend-selbe"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f03",
+      "kind": "form",
+      "verb": "-selbe (Dativ)",
+      "person": "Plural",
+      "answer": "denselben",
+      "table": "derselbe-derjenige-irgend-selbe"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f04",
+      "kind": "form",
+      "verb": "-selbe (Nominativ)",
+      "person": "feminin",
+      "answer": "dieselbe",
+      "table": "derselbe-derjenige-irgend-selbe"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f05",
+      "kind": "form",
+      "verb": "-selbe (Nominativ)",
+      "person": "neutral",
+      "answer": "dasselbe",
+      "table": "derselbe-derjenige-irgend-selbe"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f06",
+      "kind": "form",
+      "verb": "-jenige (Akkusativ)",
+      "person": "maskulin",
+      "answer": "denjenigen",
+      "table": "derselbe-derjenige-irgend-jenige"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f07",
+      "kind": "form",
+      "verb": "-jenige (Akkusativ)",
+      "person": "Plural",
+      "answer": "diejenigen",
+      "table": "derselbe-derjenige-irgend-jenige"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f08",
+      "kind": "form",
+      "verb": "-jenige (Nominativ)",
+      "person": "maskulin",
+      "answer": "derjenige",
+      "table": "derselbe-derjenige-irgend-jenige"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f09",
+      "kind": "form",
+      "verb": "irgend-",
+      "person": "jemand",
+      "answer": "irgendjemand",
+      "table": "derselbe-derjenige-irgend-irgend"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f10",
+      "kind": "form",
+      "verb": "irgend-",
+      "person": "etwas",
+      "answer": "irgendetwas",
+      "table": "derselbe-derjenige-irgend-irgend"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f11",
+      "kind": "form",
+      "verb": "irgend-",
+      "person": "wo",
+      "answer": "irgendwo",
+      "table": "derselbe-derjenige-irgend-irgend"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-f12",
+      "kind": "form",
+      "verb": "irgend-",
+      "person": "welche",
+      "answer": "irgendwelche",
+      "table": "derselbe-derjenige-irgend-irgend"
+    },
+    {
+      "id": "derselbe-derjenige-irgend-w01",
+      "kind": "why",
+      "es": "Wir hatten am selben Tag Geburtstag.",
+      "target": "selben",
+      "tr": {
+        "en": "We had our birthday on the same day.",
+        "es": "Cumplíamos años el mismo día."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "am already contains the article, so selben stands on its own",
+            "es": "am ya contiene el artículo, así que selben va solo"
+          }
+        },
+        {
+          "text": {
+            "en": "selben is a plural form because two people are meant",
+            "es": "selben es plural porque se trata de dos personas"
+          },
+          "wrong": {
+            "en": "selben agrees with Tag, which is singular.",
+            "es": "selben concuerda con Tag, que está en singular."
+          }
+        },
+        {
+          "text": {
+            "en": "selben is a form of selbst, which means even",
+            "es": "selben es una forma de selbst, que significa incluso"
+          },
+          "wrong": {
+            "en": "selb belongs to derselbe (the same), not to selbst.",
+            "es": "selb pertenece a derselbe (el mismo), no a selbst."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "derselbe-derjenige-irgend-w02",
+      "kind": "why",
+      "es": "Diejenigen, die angemeldet sind, bekommen eine Mail.",
+      "target": "Diejenigen",
+      "tr": {
+        "en": "Those who are registered will get an email.",
+        "es": "Los que estén inscritos recibirán un correo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it means the same people as before",
+            "es": "significa las mismas personas de antes"
+          },
+          "wrong": {
+            "en": "That would be dieselben. diejenigen means those who.",
+            "es": "Eso sería dieselben. diejenigen significa aquellos que."
+          }
+        },
+        {
+          "text": {
+            "en": "it points ahead to the relative clause and picks out certain people",
+            "es": "anuncia la relativa y selecciona a ciertas personas"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a question word asking who got the mail",
+            "es": "es un pronombre interrogativo que pregunta quién recibió el correo"
+          },
+          "wrong": {
+            "en": "The sentence is a statement and diejenigen is not a question word.",
+            "es": "La oración es afirmativa y diejenigen no es interrogativo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "derselbe-derjenige-irgend-w03",
+      "kind": "why",
+      "es": "Hast du irgendetwas von dem Unfall gehört?",
+      "target": "irgendetwas",
+      "tr": {
+        "en": "Have you heard anything about the accident?",
+        "es": "¿Has oído algo del accidente?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it asks about one special piece of news that both know",
+            "es": "pregunta por una noticia concreta que ambos conocen"
+          },
+          "wrong": {
+            "en": "irgend- leaves the thing open. A known thing would be das.",
+            "es": "irgend- deja la cosa abierta. Algo conocido sería das."
+          }
+        },
+        {
+          "text": {
+            "en": "irgendetwas means nothing in questions",
+            "es": "irgendetwas significa nada en las preguntas"
+          },
+          "wrong": {
+            "en": "Nothing would be nichts. irgendetwas means something or anything.",
+            "es": "Nada sería nichts. irgendetwas significa algo."
+          }
+        },
+        {
+          "text": {
+            "en": "it asks about anything at all, without naming a particular thing",
+            "es": "pregunta por cualquier cosa, sin nombrar una en particular"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "derselbe-derjenige-irgend-w04",
+      "kind": "why",
+      "es": "Die Nachbarn reden seit Wochen nicht mehr miteinander.",
+      "target": "miteinander",
+      "tr": {
+        "en": "The neighbours have not been talking to each other for weeks.",
+        "es": "Los vecinos llevan semanas sin hablarse."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it combines mit with each other: reden mit becomes miteinander reden",
+            "es": "une mit con uno a otro: reden mit pasa a miteinander reden"
+          }
+        },
+        {
+          "text": {
+            "en": "it means that they speak at the same time",
+            "es": "significa que hablan al mismo tiempo"
+          },
+          "wrong": {
+            "en": "miteinander is about who talks to whom, not about timing.",
+            "es": "miteinander indica quién habla con quién, no el momento."
+          }
+        },
+        {
+          "text": {
+            "en": "it means they talk about each other",
+            "es": "significa que hablan uno del otro"
+          },
+          "wrong": {
+            "en": "Talking about each other would be übereinander.",
+            "es": "Hablar uno del otro sería übereinander."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
