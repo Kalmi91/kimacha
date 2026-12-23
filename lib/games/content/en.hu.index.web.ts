@@ -79,4 +79,12 @@ export const EN_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'some_any': () => packEntry('grammar-hu-en', 'some_any'),
   'subject_questions': () => packEntry('grammar-hu-en', 'subject_questions'),
   'would_like': () => packEntry('grammar-hu-en', 'would_like'),
+  'possessive_pronouns': () => packEntry('grammar-hu-en', 'possessive_pronouns'),
+  'zero_conditional': () => packEntry('grammar-hu-en', 'zero_conditional'),
+  'adjective_order': () => packEntry('grammar-hu-en', 'adjective_order'),
+  'so_do_i': () => packEntry('grammar-hu-en', 'so_do_i'),
+  'too_enough': () => packEntry('grammar-hu-en', 'too_enough'),
+  'was_going_to': () => packEntry('grammar-hu-en', 'was_going_to'),
+  'adjective_verb_prepositions': () => packEntry('grammar-hu-en', 'adjective_verb_prepositions'),
+  'the_or_no_article': () => packEntry('grammar-hu-en', 'the_or_no_article'),
 };

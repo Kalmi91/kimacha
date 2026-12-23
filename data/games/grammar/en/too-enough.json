@@ -1,0 +1,1503 @@
+{
+  "schema": 2,
+  "topic": "too_enough",
+  "level": "B1",
+  "title": {
+    "en": "Too and Enough",
+    "es": "Too y enough"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Spanish “demasiado” and “suficiente” become “too” and “enough”. “Too” goes before an adjective: “too expensive”. “Enough” goes after an adjective and before a noun: “cheap enough”, “enough time”. After both you can add “to” + verb.",
+        "es": "El «demasiado» y el «suficiente» del español son «too» y «enough». «Too» va antes del adjetivo: «too expensive». «Enough» va después del adjetivo y antes del sustantivo: «cheap enough», «enough time». Con los dos puedes agregar «to» + verbo."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "te-forms",
+      "title": {
+        "en": "Where each word goes",
+        "es": "Dónde va cada palabra"
+      },
+      "header": [
+        {
+          "en": "pattern",
+          "es": "estructura"
+        },
+        {
+          "en": "example",
+          "es": "ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "too + adjective",
+          "too cold to swim"
+        ],
+        [
+          "adjective + enough",
+          "warm enough to swim"
+        ],
+        [
+          "enough + noun",
+          "enough chairs"
+        ],
+        [
+          "too much + noun",
+          "too much noise"
+        ],
+        [
+          "too many + plural",
+          "too many cars"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to use them",
+        "es": "Cómo se usan"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Too + adjective: more than is good.",
+            "es": "Too + adjetivo: más de lo que conviene."
+          },
+          "examples": [
+            {
+              "es": "This tea is too hot to drink.",
+              "tr": {
+                "en": "This tea is too hot to drink.",
+                "es": "Este té está demasiado caliente para tomarlo."
+              }
+            },
+            {
+              "es": "The shoes are too small.",
+              "tr": {
+                "en": "The shoes are too small.",
+                "es": "Los zapatos me quedan demasiado chicos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Adjective + enough, but enough + noun.",
+            "es": "Adjetivo + enough, pero enough + sustantivo."
+          },
+          "examples": [
+            {
+              "es": "She is old enough to vote.",
+              "tr": {
+                "en": "She is old enough to vote.",
+                "es": "Ella ya tiene edad para votar."
+              }
+            },
+            {
+              "es": "We have enough food for everyone.",
+              "tr": {
+                "en": "We have enough food for everyone.",
+                "es": "Tenemos suficiente comida para todos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Too much for uncountable, too many for plurals.",
+            "es": "Too much para lo incontable, too many para plurales."
+          },
+          "examples": [
+            {
+              "es": "I drank too much coffee.",
+              "tr": {
+                "en": "I drank too much coffee.",
+                "es": "Tomé demasiado café."
+              }
+            },
+            {
+              "es": "There are too many people here.",
+              "tr": {
+                "en": "There are too many people here.",
+                "es": "Aquí hay demasiada gente."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Too is not very",
+        "es": "Too no es very"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Very: a lot, but still fine. Too: a problem.",
+            "es": "Very: mucho, pero está bien. Too: hay un problema."
+          },
+          "examples": [
+            {
+              "es": "It’s very cold, but I like it.",
+              "tr": {
+                "en": "It’s very cold, but I like it.",
+                "es": "Hace mucho frío, pero me gusta."
+              }
+            },
+            {
+              "es": "It’s too cold to go out.",
+              "tr": {
+                "en": "It’s too cold to go out.",
+                "es": "Hace demasiado frío para salir."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “enough big”; say “big enough”.",
+        "es": "No digas «enough big», di «big enough»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “too much hot”; say “too hot”.",
+        "es": "No digas «too much hot», di «too hot»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Before a verb use “to”, not “for”: “too tired to drive”.",
+        "es": "Antes de un verbo usa «to», no «for»: «too tired to drive»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "«Too» means more than is good: «It’s too hot to drink». «Enough» means as much as you need. It goes after an adjective but before a noun: «old enough», «enough money». «Not» + adjective + «enough» says something is missing: «He isn’t tall enough». With nouns use «too much» for what you cannot count and «too many» for what you can count. «Very» only makes it stronger, and «too» is a problem.",
+    "es": "«Too» significa más de lo que conviene: «It’s too hot to drink». «Enough» significa lo que se necesita. Va después del adjetivo pero antes del sustantivo: «old enough», «enough money». «Not» + adjetivo + «enough» dice que algo falta: «He isn’t tall enough». Con sustantivos usa «too much» para lo que no se cuenta y «too many» para lo que se cuenta. «Very» solo refuerza, y «too» indica un problema."
+  },
+  "glossary": [
+    {
+      "word": "drive",
+      "gloss": {
+        "en": "to control a car",
+        "es": "manejar"
+      }
+    },
+    {
+      "word": "noise",
+      "gloss": {
+        "en": "loud sound",
+        "es": "ruido"
+      }
+    },
+    {
+      "word": "let’s",
+      "gloss": {
+        "en": "let us (a suggestion)",
+        "es": "vamos a"
+      }
+    },
+    {
+      "word": "tight",
+      "gloss": {
+        "en": "too close to the body",
+        "es": "apretado"
+      }
+    },
+    {
+      "word": "sit",
+      "gloss": {
+        "en": "to rest on a chair",
+        "es": "sentarse"
+      }
+    },
+    {
+      "word": "candy",
+      "gloss": {
+        "en": "sweet food",
+        "es": "dulces"
+      }
+    },
+    {
+      "word": "information",
+      "gloss": {
+        "en": "facts about something",
+        "es": "información"
+      }
+    },
+    {
+      "word": "spent",
+      "gloss": {
+        "en": "paid (past of spend)",
+        "es": "gastó"
+      }
+    },
+    {
+      "word": "grandma",
+      "gloss": {
+        "en": "grandmother",
+        "es": "abuela"
+      }
+    },
+    {
+      "word": "runs",
+      "gloss": {
+        "en": "moves fast on foot (he/she)",
+        "es": "corre"
+      }
+    },
+    {
+      "word": "active",
+      "gloss": {
+        "en": "always doing things",
+        "es": "activo"
+      }
+    },
+    {
+      "word": "asks",
+      "gloss": {
+        "en": "puts a question to someone",
+        "es": "pide, pregunta"
+      }
+    },
+    {
+      "word": "eggs",
+      "gloss": {
+        "en": "more than one egg",
+        "es": "huevos"
+      }
+    },
+    {
+      "word": "plates",
+      "gloss": {
+        "en": "flat dishes for food",
+        "es": "platos"
+      }
+    },
+    {
+      "word": "questions",
+      "gloss": {
+        "en": "things you ask",
+        "es": "preguntas"
+      }
+    },
+    {
+      "word": "reach",
+      "gloss": {
+        "en": "to get a hand to something",
+        "es": "alcanzar"
+      }
+    },
+    {
+      "word": "scared",
+      "gloss": {
+        "en": "afraid",
+        "es": "asustado"
+      }
+    },
+    {
+      "word": "seats",
+      "gloss": {
+        "en": "places to sit",
+        "es": "asientos"
+      }
+    },
+    {
+      "word": "things",
+      "gloss": {
+        "en": "objects",
+        "es": "cosas"
+      }
+    },
+    {
+      "word": "videos",
+      "gloss": {
+        "en": "short films",
+        "es": "videos"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "te-01",
+      "sentence": "This bag is ___ heavy to carry.",
+      "options": [
+        "too",
+        "too much",
+        "enough"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It is more than is good: “too”.",
+        "es": "Es más de lo que conviene: «too»."
+      },
+      "wrong": {
+        "enough": {
+          "en": "“enough” cannot go before an adjective.",
+          "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too much": {
+          "en": "“too much” cannot go before an adjective.",
+          "es": "«too much» no puede ir antes de un adjetivo."
+        }
+      },
+      "examples": [
+        "I’m too busy to talk.",
+        "It’s too late to call."
+      ],
+      "tr": {
+        "en": "This bag is too heavy to carry.",
+        "es": "Esta bolsa pesa demasiado para cargarla."
+      }
+    },
+    {
+      "id": "te-02",
+      "sentence": "He is only ten. He isn’t ___ to drive.",
+      "options": [
+        "enough old",
+        "old enough",
+        "too much old"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“enough” goes after the adjective.",
+        "es": "«enough» va después del adjetivo."
+      },
+      "wrong": {
+        "enough old": {
+          "en": "“enough” cannot go before an adjective.",
+          "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too much old": {
+          "en": "“too much” cannot go before an adjective.",
+          "es": "«too much» no puede ir antes de un adjetivo."
+        }
+      },
+      "examples": [
+        "She is tall enough.",
+        "Is it warm enough?"
+      ],
+      "tr": {
+        "en": "He is only ten. He isn’t old enough to drive.",
+        "es": "Solo tiene diez años. No tiene edad para manejar."
+      }
+    },
+    {
+      "id": "te-03",
+      "sentence": "We can’t buy it. We don’t have ___.",
+      "options": [
+        "enough of money",
+        "too money",
+        "enough money"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“enough” goes before the noun.",
+        "es": "«enough» va antes del sustantivo."
+      },
+      "wrong": {
+        "enough of money": {
+          "en": "No “of” before a noun without “the” or “this”.",
+          "es": "No va «of» antes de un sustantivo sin «the» o «this»."
+        },
+        "too money": {
+          "en": "“too” alone does not go straight before this noun.",
+          "es": "«too» solo no va directo antes de este sustantivo."
+        }
+      },
+      "examples": [
+        "We need enough time.",
+        "There is enough bread."
+      ],
+      "tr": {
+        "en": "We can’t buy it. We don’t have enough money.",
+        "es": "No podemos comprarlo. No tenemos suficiente dinero."
+      }
+    },
+    {
+      "id": "te-04",
+      "sentence": "I can’t sleep. There is ___ noise.",
+      "options": [
+        "too much",
+        "too many",
+        "too"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You cannot count it: “too much”.",
+        "es": "No se puede contar: «too much»."
+      },
+      "wrong": {
+        "too many": {
+          "en": "“too many” needs a plural noun.",
+          "es": "«too many» pide un sustantivo plural."
+        },
+        "too": {
+          "en": "“too” alone does not go straight before this noun.",
+          "es": "«too» solo no va directo antes de este sustantivo."
+        }
+      },
+      "examples": [
+        "There is too much sugar.",
+        "You spend too much time online."
+      ],
+      "tr": {
+        "en": "I can’t sleep. There is too much noise.",
+        "es": "No puedo dormir. Hay demasiado ruido."
+      }
+    },
+    {
+      "id": "te-05",
+      "kind": "why",
+      "es": "The soup is too hot to eat.",
+      "target": "too",
+      "tr": {
+        "en": "The soup is too hot to eat.",
+        "es": "La sopa está demasiado caliente para comerla."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it means “also”",
+            "es": "significa «también»"
+          },
+          "wrong": {
+            "en": "“also” comes at the end of a sentence.",
+            "es": "El «too» de «también» va al final."
+          }
+        },
+        {
+          "text": {
+            "en": "the heat is a problem: we cannot eat it",
+            "es": "el calor es un problema: no se puede comer"
+          }
+        },
+        {
+          "text": {
+            "en": "the soup is very tasty",
+            "es": "la sopa está muy rica"
+          },
+          "wrong": {
+            "en": "The sentence says nothing about the taste.",
+            "es": "La oración no dice nada del sabor."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "te-06",
+      "sentence": "I can’t finish. I have ___ emails today.",
+      "options": [
+        "too much",
+        "too many",
+        "too"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "You can count them: “too many”.",
+        "es": "Se pueden contar: «too many»."
+      },
+      "wrong": {
+        "too much": {
+          "en": "“too much” does not go with a plural noun.",
+          "es": "«too much» no va con un sustantivo plural."
+        },
+        "too": {
+          "en": "“too” alone does not go straight before this noun.",
+          "es": "«too» solo no va directo antes de este sustantivo."
+        }
+      },
+      "examples": [
+        "He asks too many questions.",
+        "There are too many cars."
+      ],
+      "tr": {
+        "en": "I can’t finish. I have too many emails today.",
+        "es": "No puedo terminar. Hoy tengo demasiados correos."
+      }
+    },
+    {
+      "id": "te-07",
+      "sentence": "The water is ___ to swim. Let’s go in!",
+      "options": [
+        "enough warm",
+        "too warm",
+        "warm enough"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“enough” goes after the adjective.",
+        "es": "«enough» va después del adjetivo."
+      },
+      "wrong": {
+        "enough warm": {
+          "en": "“enough” cannot go before an adjective.",
+          "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too warm": {
+          "en": "“too warm” would stop us from swimming.",
+          "es": "«too warm» impediría nadar."
+        }
+      },
+      "examples": [
+        "The box is light enough.",
+        "He is strong enough to help."
+      ],
+      "tr": {
+        "en": "The water is warm enough to swim. Let’s go in!",
+        "es": "El agua está lo bastante tibia para nadar. ¡Vamos a meternos!"
+      }
+    },
+    {
+      "id": "te-08",
+      "sentence": "These jeans are ___ tight. I can’t sit down.",
+      "options": [
+        "too",
+        "enough",
+        "too many"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It is more than is good: “too”.",
+        "es": "Es más de lo que conviene: «too»."
+      },
+      "wrong": {
+        "enough": {
+          "en": "“enough” cannot go before an adjective.",
+          "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too many": {
+          "en": "“too many” goes with plural nouns, not adjectives.",
+          "es": "«too many» va con sustantivos plurales, no con adjetivos."
+        }
+      },
+      "examples": [
+        "This room is too dark.",
+        "The music is too loud."
+      ],
+      "tr": {
+        "en": "These jeans are too tight. I can’t sit down.",
+        "es": "Estos jeans me quedan demasiado apretados. No puedo sentarme."
+      }
+    },
+    {
+      "id": "te-09",
+      "sentence": "There aren’t ___ for all of us.",
+      "options": [
+        "enough chair",
+        "enough chairs",
+        "too much chairs"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“enough” goes before the noun.",
+        "es": "«enough» va antes del sustantivo."
+      },
+      "wrong": {
+        "enough chair": {
+          "en": "A countable noun is plural after “enough”.",
+          "es": "Un sustantivo contable va en plural después de «enough»."
+        },
+        "too much chairs": {
+          "en": "“too much” does not go with a plural noun.",
+          "es": "«too much» no va con un sustantivo plural."
+        }
+      },
+      "examples": [
+        "There aren’t enough beds.",
+        "We have enough plates."
+      ],
+      "tr": {
+        "en": "There aren’t enough chairs for all of us.",
+        "es": "No hay suficientes sillas para todos nosotros."
+      }
+    },
+    {
+      "id": "te-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "demasiado caro",
+          "en": "too expensive"
+        },
+        {
+          "es": "lo bastante grande",
+          "en": "big enough"
+        },
+        {
+          "es": "suficiente dinero",
+          "en": "enough money"
+        },
+        {
+          "es": "demasiado ruido",
+          "en": "too much noise"
+        },
+        {
+          "es": "demasiados carros",
+          "en": "too many cars"
+        },
+        {
+          "es": "muy caro",
+          "en": "very expensive"
+        }
+      ]
+    },
+    {
+      "id": "te-11",
+      "sentence": "I’m ___ tired to cook tonight.",
+      "options": [
+        "very",
+        "too much",
+        "too"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It is more than is good: “too”.",
+        "es": "Es más de lo que conviene: «too»."
+      },
+      "wrong": {
+        "very": {
+          "en": "“very” only makes it stronger; it does not show a problem.",
+          "es": "«very» solo refuerza; no indica un problema."
+        },
+        "too much": {
+          "en": "“too much” cannot go before an adjective.",
+          "es": "«too much» no puede ir antes de un adjetivo."
+        }
+      },
+      "examples": [
+        "He is too sick to work.",
+        "We were too late to see it."
+      ],
+      "tr": {
+        "en": "I’m too tired to cook tonight.",
+        "es": "Estoy demasiado cansado para cocinar esta noche."
+      }
+    },
+    {
+      "id": "te-12",
+      "sentence": "Thanks for the gift. It’s ___ nice!",
+      "options": [
+        "very",
+        "enough",
+        "too much"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It is only strong praise, not a problem: “very”.",
+        "es": "Es un elogio, no un problema: «very»."
+      },
+      "wrong": {
+        "enough": {
+          "en": "“enough” cannot go before an adjective.",
+          "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too much": {
+          "en": "“too much” cannot go before an adjective.",
+          "es": "«too much» no puede ir antes de un adjetivo."
+        }
+      },
+      "examples": [
+        "The food was very good.",
+        "She is very kind."
+      ],
+      "tr": {
+        "en": "Thanks for the gift. It’s very nice!",
+        "es": "Gracias por el regalo. ¡Está muy bonito!"
+      }
+    },
+    {
+      "id": "te-13",
+      "sentence": "Don’t put ___ salt in the soup.",
+      "options": [
+        "too many",
+        "too much",
+        "too"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "You cannot count it: “too much”.",
+        "es": "No se puede contar: «too much»."
+      },
+      "wrong": {
+        "too many": {
+          "en": "“too many” needs a plural noun.",
+          "es": "«too many» pide un sustantivo plural."
+        },
+        "too": {
+          "en": "“too” alone does not go straight before this noun.",
+          "es": "«too» solo no va directo antes de este sustantivo."
+        }
+      },
+      "examples": [
+        "Don’t eat too much candy.",
+        "I put too much milk in it."
+      ],
+      "tr": {
+        "en": "Don’t put too much salt in the soup.",
+        "es": "No le pongas demasiada sal a la sopa."
+      }
+    },
+    {
+      "id": "te-14",
+      "kind": "why",
+      "es": "My son is tall enough to ride.",
+      "target": "enough",
+      "tr": {
+        "en": "My son is tall enough to ride.",
+        "es": "Mi hijo ya tiene la estatura para subirse."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it follows the adjective",
+            "es": "va después del adjetivo"
+          }
+        },
+        {
+          "text": {
+            "en": "it goes before the adjective",
+            "es": "va antes del adjetivo"
+          },
+          "wrong": {
+            "en": "Here it stands after “tall”.",
+            "es": "Aquí está después de «tall»."
+          }
+        },
+        {
+          "text": {
+            "en": "it means he is taller than needed",
+            "es": "significa que es más alto de lo debido"
+          },
+          "wrong": {
+            "en": "It means his height is all right.",
+            "es": "Significa que su estatura está bien."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "te-15",
+      "kind": "why",
+      "es": "We have enough chairs.",
+      "target": "enough",
+      "tr": {
+        "en": "We have enough chairs.",
+        "es": "Tenemos suficientes sillas."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it always follows the word it describes",
+            "es": "siempre va después de lo que describe"
+          },
+          "wrong": {
+            "en": "Only adjectives and adverbs come before it.",
+            "es": "Solo los adjetivos y adverbios van antes."
+          }
+        },
+        {
+          "text": {
+            "en": "it means we have too many",
+            "es": "significa que tenemos de más"
+          },
+          "wrong": {
+            "en": "It only says nobody has to stand.",
+            "es": "Solo dice que nadie se queda de pie."
+          }
+        },
+        {
+          "text": {
+            "en": "it goes before the noun",
+            "es": "va antes del sustantivo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "te-16",
+      "sentence": "Is your apartment ___ for two people?",
+      "options": [
+        "enough big",
+        "too much big",
+        "big enough"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“enough” goes after the adjective.",
+        "es": "«enough» va después del adjetivo."
+      },
+      "wrong": {
+        "enough big": {
+          "en": "“enough” cannot go before an adjective.",
+          "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too much big": {
+          "en": "“too much” cannot go before an adjective.",
+          "es": "«too much» no puede ir antes de un adjetivo."
+        }
+      },
+      "examples": [
+        "Is this box large enough?",
+        "Is the bed long enough?"
+      ],
+      "tr": {
+        "en": "Is your apartment big enough for two people?",
+        "es": "¿Tu departamento es lo bastante grande para dos personas?"
+      }
+    },
+    {
+      "id": "te-17",
+      "sentence": "I didn’t get the job. I didn’t have ___ experience.",
+      "options": [
+        "enough",
+        "too",
+        "very"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“enough” goes before the noun.",
+        "es": "«enough» va antes del sustantivo."
+      },
+      "wrong": {
+        "too": {
+          "en": "“too” alone does not go straight before this noun.",
+          "es": "«too» solo no va directo antes de este sustantivo."
+        },
+        "very": {
+          "en": "“very” cannot go before a noun like this.",
+          "es": "«very» no puede ir antes de este sustantivo."
+        }
+      },
+      "examples": [
+        "Do you have enough information?",
+        "She has enough practice."
+      ],
+      "tr": {
+        "en": "I didn’t get the job. I didn’t have enough experience.",
+        "es": "No me dieron el trabajo. No tenía suficiente experiencia."
+      }
+    },
+    {
+      "id": "te-18",
+      "sentence": "She is too young ___ this movie.",
+      "options": [
+        "for watch",
+        "to watch",
+        "watching"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "After “too” + adjective comes “to” + verb.",
+        "es": "Después de «too» + adjetivo va «to» + verbo."
+      },
+      "wrong": {
+        "for watch": {
+          "en": "“for” cannot go before the base verb.",
+          "es": "«for» no puede ir antes del verbo base."
+        },
+        "watching": {
+          "en": "“watching” does not follow “too young”.",
+          "es": "«watching» no va después de «too young»."
+        }
+      },
+      "examples": [
+        "He is too short to reach it.",
+        "I was too scared to move."
+      ],
+      "tr": {
+        "en": "She is too young to watch this movie.",
+        "es": "Ella es demasiado chica para ver esta película."
+      }
+    },
+    {
+      "id": "te-19",
+      "sentence": "The test was easy. We had ___ time.",
+      "options": [
+        "too many",
+        "enough of",
+        "enough"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It was as much as we needed: “enough”.",
+        "es": "Fue lo que necesitábamos: «enough»."
+      },
+      "wrong": {
+        "too many": {
+          "en": "“too many” needs a plural noun.",
+          "es": "«too many» pide un sustantivo plural."
+        },
+        "enough of": {
+          "en": "No “of” before a noun without “the” or “this”.",
+          "es": "No va «of» antes de un sustantivo sin «the» o «this»."
+        }
+      },
+      "examples": [
+        "We had enough water.",
+        "They had enough seats."
+      ],
+      "tr": {
+        "en": "The test was easy. We had enough time.",
+        "es": "El examen estuvo fácil. Tuvimos suficiente tiempo."
+      }
+    },
+    {
+      "id": "te-20",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "demasiado tarde",
+          "en": "too late"
+        },
+        {
+          "es": "no tan alto",
+          "en": "not tall enough"
+        },
+        {
+          "es": "suficientes sillas",
+          "en": "enough chairs"
+        },
+        {
+          "es": "demasiada tarea",
+          "en": "too much homework"
+        },
+        {
+          "es": "demasiadas cosas",
+          "en": "too many things"
+        },
+        {
+          "es": "demasiado lejos",
+          "en": "too far"
+        }
+      ]
+    },
+    {
+      "id": "te-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "It’s ___ dark to read here. Turn on a light.",
+      "answers": [
+        "too"
+      ],
+      "tr": {
+        "en": "It’s too dark to read here. Turn on a light.",
+        "es": "Está demasiado oscuro para leer aquí. Prende una luz."
+      },
+      "why": {
+        "en": "It is more than is good: “too”.",
+        "es": "Es más de lo que conviene: «too»."
+      }
+    },
+    {
+      "id": "te-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "He can’t reach the top shelf. He isn’t tall ___.",
+      "answers": [
+        "enough"
+      ],
+      "tr": {
+        "en": "He can’t reach the top shelf. He isn’t tall enough.",
+        "es": "No alcanza el estante de arriba. No es lo bastante alto."
+      },
+      "why": {
+        "en": "“enough” goes after the adjective.",
+        "es": "«enough» va después del adjetivo."
+      }
+    },
+    {
+      "id": "te-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "She has too ___ bags. She can’t carry them all.",
+      "answers": [
+        "many"
+      ],
+      "tr": {
+        "en": "She has too many bags. She can’t carry them all.",
+        "es": "Tiene demasiadas bolsas. No puede cargarlas todas."
+      },
+      "why": {
+        "en": "You can count them: “too many”.",
+        "es": "Se pueden contar: «too many»."
+      }
+    },
+    {
+      "id": "te-21",
+      "kind": "why",
+      "es": "There are too many dishes to wash.",
+      "target": "many",
+      "tr": {
+        "en": "There are too many dishes to wash.",
+        "es": "Hay demasiados platos que lavar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the noun after it can be counted",
+            "es": "el sustantivo que sigue se puede contar"
+          }
+        },
+        {
+          "text": {
+            "en": "water is uncountable",
+            "es": "el agua es incontable"
+          },
+          "wrong": {
+            "en": "The word after it is “dishes”, not water.",
+            "es": "Después va «dishes», no agua."
+          }
+        },
+        {
+          "text": {
+            "en": "it goes before every adjective",
+            "es": "va antes de cualquier adjetivo"
+          },
+          "wrong": {
+            "en": "Before adjectives we use only “too”.",
+            "es": "Antes de adjetivos va solo «too»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "te-22",
+      "kind": "why",
+      "es": "It’s very hot, but we are fine.",
+      "target": "very",
+      "tr": {
+        "en": "It’s very hot, but we are fine.",
+        "es": "Hace mucho calor, pero estamos bien."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "we cannot stand the heat",
+            "es": "no aguantamos el calor"
+          },
+          "wrong": {
+            "en": "“we are fine” says the opposite.",
+            "es": "«we are fine» dice lo contrario."
+          }
+        },
+        {
+          "text": {
+            "en": "it is strong, but not a problem",
+            "es": "es intenso, pero no es un problema"
+          }
+        },
+        {
+          "text": {
+            "en": "it is the same as “too”",
+            "es": "es igual que «too»"
+          },
+          "wrong": {
+            "en": "“too hot” would mean a problem.",
+            "es": "«too hot» indicaría un problema."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "te-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I ate too ___ rice, and now I feel sick.",
+      "answers": [
+        "much"
+      ],
+      "tr": {
+        "en": "I ate too much rice, and now I feel sick.",
+        "es": "Comí demasiado arroz y ahora me siento mal."
+      },
+      "why": {
+        "en": "You cannot count it: “too much”.",
+        "es": "No se puede contar: «too much»."
+      }
+    },
+    {
+      "id": "te-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Is there ___ milk for my coffee?",
+      "answers": [
+        "enough"
+      ],
+      "tr": {
+        "en": "Is there enough milk for my coffee?",
+        "es": "¿Hay suficiente leche para mi café?"
+      },
+      "why": {
+        "en": "“enough” goes before the noun.",
+        "es": "«enough» va antes del sustantivo."
+      },
+      "accept": [
+        [
+          "any",
+          "some"
+        ]
+      ]
+    },
+    {
+      "id": "te-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "I am very short to reach that shelf.",
+      "wrongIndex": 2,
+      "answer": "too",
+      "explain": {
+        "en": "It is more than is good: “too”.",
+        "es": "Es más de lo que conviene: «too»."
+      },
+      "tr": {
+        "en": "I am too short to reach that shelf.",
+        "es": "Soy demasiado bajo para alcanzar ese estante."
+      }
+    },
+    {
+      "id": "te-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "There are too much people on the bus.",
+      "wrongIndex": 3,
+      "answer": "many",
+      "explain": {
+        "en": "“people” is plural: “too many”.",
+        "es": "«people» es plural: «too many»."
+      },
+      "tr": {
+        "en": "There are too many people on the bus.",
+        "es": "Hay demasiada gente en el camión."
+      }
+    },
+    {
+      "id": "te-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "I have too many homework today.",
+      "wrongIndex": 3,
+      "answer": "much",
+      "explain": {
+        "en": "“homework” is uncountable.",
+        "es": "«homework» es incontable."
+      },
+      "tr": {
+        "en": "I have too much homework today.",
+        "es": "Hoy tengo demasiada tarea."
+      }
+    },
+    {
+      "id": "te-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "He is too tired for work late.",
+      "wrongIndex": 4,
+      "answer": "to",
+      "explain": {
+        "en": "Before a verb use “to”.",
+        "es": "Antes de un verbo va «to»."
+      },
+      "tr": {
+        "en": "He is too tired to work late.",
+        "es": "Está demasiado cansado para trabajar hasta tarde."
+      }
+    },
+    {
+      "id": "te-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "There is enough eggs for breakfast.",
+      "wrongIndex": 1,
+      "answer": "are",
+      "explain": {
+        "en": "“eggs” is plural: “There are”.",
+        "es": "«eggs» es plural: «There are»."
+      },
+      "tr": {
+        "en": "There are enough eggs for breakfast.",
+        "es": "Hay suficientes huevos para el desayuno."
+      }
+    },
+    {
+      "id": "te-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "too",
+        "very",
+        "enough"
+      ],
+      "es": "These boots are ___ big to wear.",
+      "word": "too",
+      "answer": "too",
+      "accept": [
+        "way too",
+        "far too",
+        "much too"
+      ],
+      "tr": {
+        "en": "These boots are too big to wear.",
+        "es": "Estas botas están demasiado grandes para usarlas."
+      },
+      "why": {
+        "en": "It is more than is good: “too”.",
+        "es": "Es más de lo que conviene: «too»."
+      }
+    },
+    {
+      "id": "te-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "too",
+        "much",
+        "enough"
+      ],
+      "es": "My soup isn’t hot ___. Can you heat it?",
+      "word": "enough",
+      "answer": "enough",
+      "tr": {
+        "en": "My soup isn’t hot enough. Can you heat it?",
+        "es": "Mi sopa no está lo bastante caliente. ¿La puedes calentar?"
+      },
+      "why": {
+        "en": "“enough” goes after the adjective.",
+        "es": "«enough» va después del adjetivo."
+      }
+    },
+    {
+      "id": "te-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "much",
+        "many",
+        "enough"
+      ],
+      "es": "You watch too ___ videos.",
+      "word": "many",
+      "answer": "many",
+      "tr": {
+        "en": "You watch too many videos.",
+        "es": "Ves demasiados videos."
+      },
+      "why": {
+        "en": "You can count them: “too many”.",
+        "es": "Se pueden contar: «too many»."
+      }
+    },
+    {
+      "id": "te-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "much",
+        "many",
+        "very"
+      ],
+      "es": "We spent too ___ money on vacation.",
+      "word": "much",
+      "answer": "much",
+      "tr": {
+        "en": "We spent too much money on vacation.",
+        "es": "Gastamos demasiado dinero en las vacaciones."
+      },
+      "why": {
+        "en": "You cannot count it: “too much”.",
+        "es": "No se puede contar: «too much»."
+      }
+    },
+    {
+      "id": "te-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "too",
+        "very",
+        "enough"
+      ],
+      "es": "My grandma is 90 and runs every day. She is ___ active.",
+      "word": "very",
+      "answer": "very",
+      "accept": [
+        "really",
+        "so"
+      ],
+      "tr": {
+        "en": "My grandma is 90 and runs every day. She is very active.",
+        "es": "Mi abuela tiene 90 años y corre todos los días. Es muy activa."
+      },
+      "why": {
+        "en": "A good thing, so not “too”.",
+        "es": "Es algo bueno, así que no va «too»."
+      }
+    },
+    {
+      "id": "te-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Are you strong enough to lift this?",
+        "es": "¿Eres lo bastante fuerte para levantar esto?"
+      },
+      "es": "Are you strong enough to lift this?"
+    },
+    {
+      "id": "te-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It’s too early to go to bed.",
+        "es": "Es demasiado temprano para irse a la cama."
+      },
+      "es": "It’s too early to go to bed."
+    },
+    {
+      "id": "te-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don’t have enough time to help.",
+        "es": "No tengo suficiente tiempo para ayudar."
+      },
+      "es": "I don’t have enough time to help."
+    },
+    {
+      "id": "te-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is too much water on the floor.",
+        "es": "Hay demasiada agua en el piso."
+      },
+      "es": "There is too much water on the floor."
+    },
+    {
+      "id": "te-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This car isn’t big enough for us.",
+        "es": "Este carro no es lo bastante grande para nosotros."
+      },
+      "es": "This car isn’t big enough for us."
+    },
+    {
+      "id": "te-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "It is warm enough to eat outside.",
+        "es": "Hace suficiente calor para comer afuera."
+      },
+      "answer": "It isn’t warm enough to eat outside.",
+      "accept": [
+        "It isn't warm enough to eat outside.",
+        "It is not warm enough to eat outside.",
+        "It’s not warm enough to eat outside."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative goes on the verb; “enough” stays.",
+        "es": "La negación va en el verbo; «enough» se queda."
+      }
+    },
+    {
+      "id": "te-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "He is old enough to vote.",
+        "es": "Ya tiene edad para votar."
+      },
+      "answer": "Is he old enough to vote?",
+      "wordIds": [],
+      "why": {
+        "en": "In a question the verb moves; the pattern stays.",
+        "es": "En la pregunta se mueve el verbo; la estructura sigue igual."
+      }
+    },
+    {
+      "id": "te-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I have enough money to travel. (she)",
+        "es": "Tengo suficiente dinero para viajar."
+      },
+      "answer": "She has enough money to travel.",
+      "wordIds": [],
+      "why": {
+        "en": "With “she” the verb changes; “enough” stays before the noun.",
+        "es": "Con «she» cambia el verbo; «enough» sigue antes del sustantivo."
+      }
+    },
+    {
+      "id": "te-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "We have enough plates.",
+        "es": "Tenemos suficientes platos."
+      },
+      "answer": "We don’t have enough plates.",
+      "accept": [
+        "We don't have enough plates.",
+        "We do not have enough plates.",
+        "We haven’t got enough plates."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative goes on the verb; “enough” stays.",
+        "es": "La negación va en el verbo; «enough» se queda."
+      }
+    },
+    {
+      "id": "te-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "The music is too loud.",
+        "es": "La música está demasiado fuerte."
+      },
+      "answer": "Is the music too loud?",
+      "wordIds": [],
+      "why": {
+        "en": "In a question the verb moves; the pattern stays.",
+        "es": "En la pregunta se mueve el verbo; la estructura sigue igual."
+      }
+    }
+  ]
+}

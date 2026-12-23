@@ -79,4 +79,12 @@ export const EN_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'some_any', load: () => require('@/data/games/grammar/en/some-any.json') },
   { id: 'subject_questions', load: () => require('@/data/games/grammar/en/subject-questions.json') },
   { id: 'would_like', load: () => require('@/data/games/grammar/en/would-like.json') },
+  { id: 'possessive_pronouns', load: () => require('@/data/games/grammar/en/possessive-pronouns.json') },
+  { id: 'zero_conditional', load: () => require('@/data/games/grammar/en/zero-conditional.json') },
+  { id: 'adjective_order', load: () => require('@/data/games/grammar/en/adjective-order.json') },
+  { id: 'so_do_i', load: () => require('@/data/games/grammar/en/so-do-i.json') },
+  { id: 'too_enough', load: () => require('@/data/games/grammar/en/too-enough.json') },
+  { id: 'was_going_to', load: () => require('@/data/games/grammar/en/was-going-to.json') },
+  { id: 'adjective_verb_prepositions', load: () => require('@/data/games/grammar/en/adjective-verb-prepositions.json') },
+  { id: 'the_or_no_article', load: () => require('@/data/games/grammar/en/the-or-no-article.json') },
 ];

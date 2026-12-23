@@ -1,0 +1,1634 @@
+{
+  "schema": 2,
+  "topic": "zero_conditional",
+  "level": "B1",
+  "title": {
+    "en": "Zero Conditional",
+    "es": "Condicional cero"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The zero conditional says what happens every time: “If” or “when” + present simple, then the present simple. Spanish works much the same: “Si calientas hielo, se derrite”. The two parts can change places; with “if” first, put a comma between them.",
+        "es": "El condicional cero dice lo que pasa cada vez: «if» o «when» + presente simple, y después presente simple. El español funciona casi igual: «Si calientas hielo, se derrite». Las dos partes pueden cambiar de lugar; si «if» va primero, pon una coma entre ellas."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "zc-forms",
+      "title": {
+        "en": "Both parts in the present",
+        "es": "Las dos partes en presente"
+      },
+      "header": [
+        {
+          "en": "if / when part",
+          "es": "parte con if / when"
+        },
+        {
+          "en": "result",
+          "es": "resultado"
+        }
+      ],
+      "rows": [
+        [
+          "If you heat ice,",
+          "it melts."
+        ],
+        [
+          "If I drink coffee late,",
+          "I can’t sleep."
+        ],
+        [
+          "When she is busy,",
+          "she doesn’t answer."
+        ],
+        [
+          "If the light is red,",
+          "stop."
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "When to use it",
+        "es": "Cuándo se usa"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Facts that are always true.",
+            "es": "Hechos que siempre son verdad."
+          },
+          "examples": [
+            {
+              "es": "If you mix red and white, you get pink.",
+              "tr": {
+                "en": "If you mix red and white, you get pink.",
+                "es": "Si mezclas rojo y blanco, sale rosa."
+              }
+            },
+            {
+              "es": "Water boils if you heat it enough.",
+              "tr": {
+                "en": "Water boils if you heat it enough.",
+                "es": "El agua hierve si la calientas lo suficiente."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Habits: what somebody always does.",
+            "es": "Costumbres: lo que alguien hace siempre."
+          },
+          "examples": [
+            {
+              "es": "When I get home, I take off my shoes.",
+              "tr": {
+                "en": "When I get home, I take off my shoes.",
+                "es": "Cuando llego a casa, me quito los zapatos."
+              }
+            },
+            {
+              "es": "If he works late, he orders dinner.",
+              "tr": {
+                "en": "If he works late, he orders dinner.",
+                "es": "Si trabaja hasta tarde, pide la cena."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Instructions: the result is an imperative.",
+            "es": "Instrucciones: el resultado va en imperativo."
+          },
+          "examples": [
+            {
+              "es": "If you are cold, close the window.",
+              "tr": {
+                "en": "If you are cold, close the window.",
+                "es": "Si tienes frío, cierra la ventana."
+              }
+            },
+            {
+              "es": "If the phone rings, don’t answer it.",
+              "tr": {
+                "en": "If the phone rings, don’t answer it.",
+                "es": "Si suena el teléfono, no contestes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Not the same",
+        "es": "No es lo mismo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Every time: present + present. One time in the future: present + will.",
+            "es": "Cada vez: presente + presente. Una vez en el futuro: presente + will."
+          },
+          "examples": [
+            {
+              "es": "If it rains, I take the bus.",
+              "tr": {
+                "en": "If it rains, I take the bus.",
+                "es": "Si llueve, tomo el camión."
+              }
+            },
+            {
+              "es": "If it rains tonight, I will take the bus.",
+              "tr": {
+                "en": "If it rains tonight, I will take the bus.",
+                "es": "Si llueve esta noche, tomaré el camión."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “If you will heat it”; say “If you heat it”.",
+        "es": "No digas «If you will heat it», di «If you heat it»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not forget the -s: “it melts”, “she goes”.",
+        "es": "No olvides la -s: «it melts», «she goes»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not drop “it”: “If you freeze water, it turns into ice”.",
+        "es": "No quites «it»: «If you freeze water, it turns into ice»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "We use the zero conditional for things that are always true, for habits and for instructions. Both parts are in the present: «If you heat ice, it melts». «When» often means the same: «When I’m tired, I go to bed». With he, she and it the verb takes -s. Do not put «will» in either part. For one real case in the future use the first conditional: «If it rains tomorrow, I’ll stay home».",
+    "es": "Usamos el condicional cero para cosas que siempre son verdad, para costumbres e instrucciones. Las dos partes van en presente: «If you heat ice, it melts». «When» suele significar lo mismo: «When I’m tired, I go to bed». Con he, she e it el verbo lleva -s. No pongas «will» en ninguna parte. Para un caso real del futuro usa el primer condicional: «If it rains tomorrow, I’ll stay home»."
+  },
+  "glossary": [
+    {
+      "word": "melt",
+      "gloss": {
+        "en": "to turn into liquid with heat",
+        "es": "derretirse"
+      }
+    },
+    {
+      "word": "melts",
+      "gloss": {
+        "en": "turns into liquid with heat",
+        "es": "se derrite"
+      }
+    },
+    {
+      "word": "melted",
+      "gloss": {
+        "en": "turned into liquid with heat",
+        "es": "se derritió"
+      }
+    },
+    {
+      "word": "die",
+      "gloss": {
+        "en": "to stop living",
+        "es": "morir"
+      }
+    },
+    {
+      "word": "barks",
+      "gloss": {
+        "en": "makes the noise of a dog",
+        "es": "ladra"
+      }
+    },
+    {
+      "word": "sit",
+      "gloss": {
+        "en": "to rest on a chair",
+        "es": "sentarse"
+      }
+    },
+    {
+      "word": "mixes",
+      "gloss": {
+        "en": "puts two things together (he/she)",
+        "es": "mezcla"
+      }
+    },
+    {
+      "word": "mix",
+      "gloss": {
+        "en": "to put two things together",
+        "es": "mezclar"
+      }
+    },
+    {
+      "word": "paint",
+      "gloss": {
+        "en": "color for walls or pictures",
+        "es": "pintura"
+      }
+    },
+    {
+      "word": "mom",
+      "gloss": {
+        "en": "mother",
+        "es": "mamá"
+      }
+    },
+    {
+      "word": "getting",
+      "gloss": {
+        "en": "becoming",
+        "es": "poniéndose"
+      }
+    },
+    {
+      "word": "freeze",
+      "gloss": {
+        "en": "to make very cold and hard",
+        "es": "congelar"
+      }
+    },
+    {
+      "word": "dad",
+      "gloss": {
+        "en": "father",
+        "es": "papá"
+      }
+    },
+    {
+      "word": "pill",
+      "gloss": {
+        "en": "medicine that you swallow",
+        "es": "pastilla"
+      }
+    },
+    {
+      "word": "freezer",
+      "gloss": {
+        "en": "a box that keeps food frozen",
+        "es": "congelador"
+      }
+    },
+    {
+      "word": "negative",
+      "gloss": {
+        "en": "with “not”",
+        "es": "negativo"
+      }
+    },
+    {
+      "word": "wood",
+      "gloss": {
+        "en": "material from trees",
+        "es": "madera"
+      }
+    },
+    {
+      "word": "boil",
+      "gloss": {
+        "en": "to get so hot that bubbles appear",
+        "es": "hervir"
+      }
+    },
+    {
+      "word": "drop",
+      "gloss": {
+        "en": "to let something fall",
+        "es": "dejar caer"
+      }
+    },
+    {
+      "word": "grow",
+      "gloss": {
+        "en": "to get bigger",
+        "es": "crecer"
+      }
+    },
+    {
+      "word": "grows",
+      "gloss": {
+        "en": "gets bigger",
+        "es": "crece"
+      }
+    },
+    {
+      "word": "cry",
+      "gloss": {
+        "en": "to have tears",
+        "es": "llorar"
+      }
+    },
+    {
+      "word": "cries",
+      "gloss": {
+        "en": "has tears",
+        "es": "llora"
+      }
+    },
+    {
+      "word": "metal",
+      "gloss": {
+        "en": "iron, gold and similar materials",
+        "es": "metal"
+      }
+    },
+    {
+      "word": "arrives",
+      "gloss": {
+        "en": "gets to a place",
+        "es": "llega"
+      }
+    },
+    {
+      "word": "boils",
+      "gloss": {
+        "en": "gets very hot with bubbles",
+        "es": "hierve"
+      }
+    },
+    {
+      "word": "breaks",
+      "gloss": {
+        "en": "goes into pieces",
+        "es": "se rompe"
+      }
+    },
+    {
+      "word": "floats",
+      "gloss": {
+        "en": "stays on top of water",
+        "es": "flota"
+      }
+    },
+    {
+      "word": "happens",
+      "gloss": {
+        "en": "takes place",
+        "es": "pasa, ocurre"
+      }
+    },
+    {
+      "word": "headache",
+      "gloss": {
+        "en": "pain in the head",
+        "es": "dolor de cabeza"
+      }
+    },
+    {
+      "word": "rings",
+      "gloss": {
+        "en": "makes a sound (a phone)",
+        "es": "suena"
+      }
+    },
+    {
+      "word": "skip",
+      "gloss": {
+        "en": "to not do or eat",
+        "es": "saltarse"
+      }
+    },
+    {
+      "word": "smells",
+      "gloss": {
+        "en": "has an odor",
+        "es": "huele"
+      }
+    },
+    {
+      "word": "starts",
+      "gloss": {
+        "en": "begins",
+        "es": "empieza"
+      }
+    },
+    {
+      "word": "turns",
+      "gloss": {
+        "en": "changes into",
+        "es": "se vuelve"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "zc-01",
+      "sentence": "If you heat ice, it ___.",
+      "options": [
+        "melts",
+        "melt",
+        "melted"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "wrong": {
+        "melt": {
+          "en": "“melt” lacks the -s for he, she or it.",
+          "es": "A «melt» le falta la -s de he, she o it."
+        },
+        "melted": {
+          "en": "“melted” is past; this is true now and always.",
+          "es": "«melted» es pasado; esto es verdad ahora y siempre."
+        }
+      },
+      "examples": [
+        "Ice melts in the sun.",
+        "Butter melts fast."
+      ],
+      "tr": {
+        "en": "If you heat ice, it melts.",
+        "es": "Si calientas hielo, se derrite."
+      }
+    },
+    {
+      "id": "zc-02",
+      "sentence": "Plants die if they ___ get water.",
+      "options": [
+        "aren’t",
+        "don’t",
+        "doesn’t"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Present simple in both parts.",
+        "es": "Presente simple en las dos partes."
+      },
+      "wrong": {
+        "doesn’t": {
+          "en": "“they” takes “don’t”, not “doesn’t”.",
+          "es": "«they» lleva «don’t», no «doesn’t»."
+        },
+        "aren’t": {
+          "en": "“aren’t” cannot stand before the base verb “get”.",
+          "es": "«aren’t» no puede ir antes del verbo base «get»."
+        }
+      },
+      "examples": [
+        "Fish die without water.",
+        "They don’t like the cold."
+      ],
+      "tr": {
+        "en": "Plants die if they don’t get water.",
+        "es": "Las plantas se mueren si no reciben agua."
+      }
+    },
+    {
+      "id": "zc-03",
+      "sentence": "When my dog ___ a cat, he barks.",
+      "options": [
+        "see",
+        "will see",
+        "sees"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "wrong": {
+        "see": {
+          "en": "“see” lacks the -s for he, she or it.",
+          "es": "A «see» le falta la -s de he, she o it."
+        },
+        "will see": {
+          "en": "This is always true, so no “will”.",
+          "es": "Esto siempre es verdad, así que no va «will»."
+        }
+      },
+      "examples": [
+        "He sees us and runs.",
+        "She barks at night."
+      ],
+      "tr": {
+        "en": "When my dog sees a cat, he barks.",
+        "es": "Cuando mi perro ve un gato, ladra."
+      }
+    },
+    {
+      "id": "zc-04",
+      "sentence": "If you press this button, the light ___ on.",
+      "options": [
+        "comes",
+        "come",
+        "came"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "wrong": {
+        "come": {
+          "en": "“come” lacks the -s for he, she or it.",
+          "es": "A «come» le falta la -s de he, she o it."
+        },
+        "came": {
+          "en": "“came” is past; this is true now and always.",
+          "es": "«came» es pasado; esto es verdad ahora y siempre."
+        }
+      },
+      "examples": [
+        "The screen comes on slowly.",
+        "Press here to stop."
+      ],
+      "tr": {
+        "en": "If you press this button, the light comes on.",
+        "es": "Si aprietas este botón, se enciende la luz."
+      }
+    },
+    {
+      "id": "zc-05",
+      "kind": "why",
+      "es": "If you heat butter, it melts.",
+      "target": "melts",
+      "tr": {
+        "en": "If you heat butter, it melts.",
+        "es": "Si calientas mantequilla, se derrite."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is a plan for tomorrow",
+            "es": "es un plan para mañana"
+          },
+          "wrong": {
+            "en": "Nothing in the sentence points to one day.",
+            "es": "Nada en la oración señala un día."
+          }
+        },
+        {
+          "text": {
+            "en": "it happens every time, so it is a fact",
+            "es": "pasa cada vez, así que es un hecho"
+          }
+        },
+        {
+          "text": {
+            "en": "it is happening right now",
+            "es": "está pasando ahora mismo"
+          },
+          "wrong": {
+            "en": "Right now would be “is melting”.",
+            "es": "Ahora mismo sería «is melting»."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "zc-06",
+      "sentence": "If you are tired, ___ to bed.",
+      "options": [
+        "you will going",
+        "go",
+        "goes"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An instruction: the base verb alone.",
+        "es": "Es una instrucción: el verbo base solo."
+      },
+      "wrong": {
+        "you will going": {
+          "en": "“will going” is not an English form.",
+          "es": "«will going» no existe en inglés."
+        },
+        "goes": {
+          "en": "“goes” needs a subject like “he”.",
+          "es": "«goes» necesita un sujeto como «he»."
+        }
+      },
+      "examples": [
+        "Go to bed early.",
+        "Sit down and rest."
+      ],
+      "tr": {
+        "en": "If you are tired, go to bed.",
+        "es": "Si estás cansado, vete a la cama."
+      }
+    },
+    {
+      "id": "zc-07",
+      "sentence": "My sister can’t sleep if she ___ coffee at night.",
+      "options": [
+        "drink",
+        "drinks",
+        "will drink"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "wrong": {
+        "drink": {
+          "en": "“drink” lacks the -s for he, she or it.",
+          "es": "A «drink» le falta la -s de he, she o it."
+        },
+        "will drink": {
+          "en": "This is always true, so no “will”.",
+          "es": "Esto siempre es verdad, así que no va «will»."
+        }
+      },
+      "examples": [
+        "He drinks tea at night.",
+        "She can’t work without music."
+      ],
+      "tr": {
+        "en": "My sister can’t sleep if she drinks coffee at night.",
+        "es": "Mi hermana no puede dormir si toma café en la noche."
+      }
+    },
+    {
+      "id": "zc-08",
+      "sentence": "If you ___ blue and yellow, you get green.",
+      "options": [
+        "mixes",
+        "will mix",
+        "mix"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Present simple in both parts.",
+        "es": "Presente simple en las dos partes."
+      },
+      "wrong": {
+        "mixes": {
+          "en": "“mixes” has an -s, but the subject does not take it.",
+          "es": "«mixes» lleva -s, pero el sujeto no la pide."
+        },
+        "will mix": {
+          "en": "This is always true, so no “will”.",
+          "es": "Esto siempre es verdad, así que no va «will»."
+        }
+      },
+      "examples": [
+        "You get orange from red and yellow.",
+        "We mix the paint here."
+      ],
+      "tr": {
+        "en": "If you mix blue and yellow, you get green.",
+        "es": "Si mezclas azul y amarillo, sale verde."
+      }
+    },
+    {
+      "id": "zc-09",
+      "sentence": "When it snows, the kids ___ outside.",
+      "options": [
+        "play",
+        "plays",
+        "played"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“the kids” is plural, so no -s.",
+        "es": "«the kids» es plural, así que sin -s."
+      },
+      "wrong": {
+        "plays": {
+          "en": "“plays” has an -s, but the subject does not take it.",
+          "es": "«plays» lleva -s, pero el sujeto no la pide."
+        },
+        "played": {
+          "en": "“played” is past; this is true now and always.",
+          "es": "«played» es pasado; esto es verdad ahora y siempre."
+        }
+      },
+      "examples": [
+        "Kids play in the park.",
+        "They play after school."
+      ],
+      "tr": {
+        "en": "When it snows, the kids play outside.",
+        "es": "Cuando nieva, los niños juegan afuera."
+      }
+    },
+    {
+      "id": "zc-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "si llueve",
+          "en": "if it rains"
+        },
+        {
+          "es": "cuando hace frío",
+          "en": "when it’s cold"
+        },
+        {
+          "es": "se derrite",
+          "en": "it melts"
+        },
+        {
+          "es": "hierve",
+          "en": "it boils"
+        },
+        {
+          "es": "me canso",
+          "en": "I get tired"
+        },
+        {
+          "es": "cierra la puerta",
+          "en": "close the door"
+        }
+      ]
+    },
+    {
+      "id": "zc-11",
+      "sentence": "If the alarm ___, leave the building.",
+      "options": [
+        "will ring",
+        "rings",
+        "ring"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "wrong": {
+        "will ring": {
+          "en": "This is always true, so no “will”.",
+          "es": "Esto siempre es verdad, así que no va «will»."
+        },
+        "ring": {
+          "en": "“ring” lacks the -s for he, she or it.",
+          "es": "A «ring» le falta la -s de he, she o it."
+        }
+      },
+      "examples": [
+        "The alarm rings at six.",
+        "Leave your bags here."
+      ],
+      "tr": {
+        "en": "If the alarm rings, leave the building.",
+        "es": "Si suena la alarma, sal del edificio."
+      }
+    },
+    {
+      "id": "zc-12",
+      "sentence": "I always call my mom when I ___ late.",
+      "options": [
+        "am",
+        "will be",
+        "being"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Present simple in both parts.",
+        "es": "Presente simple en las dos partes."
+      },
+      "wrong": {
+        "will be": {
+          "en": "This is always true, so no “will”.",
+          "es": "Esto siempre es verdad, así que no va «will»."
+        },
+        "being": {
+          "en": "“being” is not a full verb on its own.",
+          "es": "«being» solo no forma un verbo completo."
+        }
+      },
+      "examples": [
+        "I am never late.",
+        "Call me when you arrive."
+      ],
+      "tr": {
+        "en": "I always call my mom when I am late.",
+        "es": "Siempre llamo a mi mamá cuando se me hace tarde."
+      }
+    },
+    {
+      "id": "zc-13",
+      "sentence": "If you don’t eat, you ___ hungry.",
+      "options": [
+        "gets",
+        "got",
+        "get"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Present simple in both parts.",
+        "es": "Presente simple en las dos partes."
+      },
+      "wrong": {
+        "gets": {
+          "en": "“gets” has an -s, but the subject does not take it.",
+          "es": "«gets» lleva -s, pero el sujeto no la pide."
+        },
+        "got": {
+          "en": "“got” is past; this is true now and always.",
+          "es": "«got» es pasado; esto es verdad ahora y siempre."
+        }
+      },
+      "examples": [
+        "I get hungry at noon.",
+        "You get cold without a coat."
+      ],
+      "tr": {
+        "en": "If you don’t eat, you get hungry.",
+        "es": "Si no comes, te da hambre."
+      }
+    },
+    {
+      "id": "zc-14",
+      "kind": "why",
+      "es": "When I travel, I take a small bag.",
+      "target": "When",
+      "tr": {
+        "en": "When I travel, I take a small bag.",
+        "es": "Cuando viajo, llevo una bolsa chica."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it means every time, a habit",
+            "es": "significa cada vez, una costumbre"
+          }
+        },
+        {
+          "text": {
+            "en": "it asks about the time",
+            "es": "pregunta por la hora"
+          },
+          "wrong": {
+            "en": "This is not a question.",
+            "es": "No es una pregunta."
+          }
+        },
+        {
+          "text": {
+            "en": "it talks about one trip in the past",
+            "es": "habla de un viaje del pasado"
+          },
+          "wrong": {
+            "en": "Both verbs are in the present.",
+            "es": "Los dos verbos están en presente."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "zc-15",
+      "kind": "why",
+      "es": "If you see smoke, call for help.",
+      "target": "call",
+      "tr": {
+        "en": "If you see smoke, call for help.",
+        "es": "Si ves humo, pide ayuda."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the subject “he” is missing",
+            "es": "falta el sujeto «he»"
+          },
+          "wrong": {
+            "en": "An imperative has no subject.",
+            "es": "El imperativo no lleva sujeto."
+          }
+        },
+        {
+          "text": {
+            "en": "it describes what I usually do",
+            "es": "describe lo que yo suelo hacer"
+          },
+          "wrong": {
+            "en": "The sentence tells “you” what to do.",
+            "es": "La oración le dice a «you» qué hacer."
+          }
+        },
+        {
+          "text": {
+            "en": "the result is an instruction",
+            "es": "el resultado es una instrucción"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "zc-16",
+      "sentence": "___ the battery is low, the phone turns off.",
+      "options": [
+        "When",
+        "Will",
+        "Than"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“When” here means every time.",
+        "es": "Aquí «When» significa cada vez que."
+      },
+      "wrong": {
+        "Will": {
+          "en": "“Will” cannot join two sentences.",
+          "es": "«Will» no puede unir dos oraciones."
+        },
+        "Than": {
+          "en": "“Than” is for comparing, not for conditions.",
+          "es": "«Than» sirve para comparar, no para condiciones."
+        }
+      },
+      "examples": [
+        "When it is dark, we turn on the lamp.",
+        "The screen turns off at night."
+      ],
+      "tr": {
+        "en": "When the battery is low, the phone turns off.",
+        "es": "Cuando la batería está baja, el celular se apaga."
+      }
+    },
+    {
+      "id": "zc-17",
+      "sentence": "If people don’t sleep, they ___ sick.",
+      "options": [
+        "will to get",
+        "get",
+        "getting"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Present simple in both parts.",
+        "es": "Presente simple en las dos partes."
+      },
+      "wrong": {
+        "will to get": {
+          "en": "After “will” there is no “to”, and this is a general fact.",
+          "es": "Después de «will» no va «to», y es un hecho general."
+        },
+        "getting": {
+          "en": "“getting” needs “are” before it.",
+          "es": "«getting» necesita «are» antes."
+        }
+      },
+      "examples": [
+        "Some people get sick in winter.",
+        "We get tired at night."
+      ],
+      "tr": {
+        "en": "If people don’t sleep, they get sick.",
+        "es": "Si la gente no duerme, se enferma."
+      }
+    },
+    {
+      "id": "zc-18",
+      "sentence": "The door doesn’t open if you ___ use the key.",
+      "options": [
+        "doesn’t",
+        "aren’t",
+        "don’t"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Present simple in both parts.",
+        "es": "Presente simple en las dos partes."
+      },
+      "wrong": {
+        "doesn’t": {
+          "en": "“you” takes “don’t”, not “doesn’t”.",
+          "es": "«you» lleva «don’t», no «doesn’t»."
+        },
+        "aren’t": {
+          "en": "“aren’t” cannot stand before the base verb “use”.",
+          "es": "«aren’t» no puede ir antes del verbo base «use»."
+        }
+      },
+      "examples": [
+        "Use the key, please.",
+        "This window doesn’t open."
+      ],
+      "tr": {
+        "en": "The door doesn’t open if you don’t use the key.",
+        "es": "La puerta no se abre si no usas la llave."
+      }
+    },
+    {
+      "id": "zc-19",
+      "sentence": "If he ___ time, he cooks dinner.",
+      "options": [
+        "have",
+        "has",
+        "will have"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "wrong": {
+        "have": {
+          "en": "With “he” the form is “has”.",
+          "es": "Con «he» la forma es «has»."
+        },
+        "will have": {
+          "en": "This is always true, so no “will”.",
+          "es": "Esto siempre es verdad, así que no va «will»."
+        }
+      },
+      "examples": [
+        "She has a lot of work.",
+        "He cooks very well."
+      ],
+      "tr": {
+        "en": "If he has time, he cooks dinner.",
+        "es": "Si tiene tiempo, él hace la cena."
+      }
+    },
+    {
+      "id": "zc-20",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "si tengo tiempo",
+          "en": "if I have time"
+        },
+        {
+          "es": "si ella puede",
+          "en": "if she can"
+        },
+        {
+          "es": "cuando él llega",
+          "en": "when he arrives"
+        },
+        {
+          "es": "no funciona",
+          "en": "it doesn’t work"
+        },
+        {
+          "es": "siempre pasa",
+          "en": "it always happens"
+        },
+        {
+          "es": "llámame",
+          "en": "call me"
+        }
+      ]
+    },
+    {
+      "id": "zc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "If you freeze water, it ___ into ice. (turn)",
+      "answers": [
+        "turns"
+      ],
+      "tr": {
+        "en": "If you freeze water, it turns into ice. (turn)",
+        "es": "Si congelas agua, se convierte en hielo."
+      },
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      }
+    },
+    {
+      "id": "zc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "My dad gets angry if I ___ late. (be)",
+      "answers": [
+        "am"
+      ],
+      "accept": [
+        [
+          "’m",
+          "'m"
+        ]
+      ],
+      "tr": {
+        "en": "My dad gets angry if I am late. (be)",
+        "es": "Mi papá se enoja si llego tarde."
+      },
+      "why": {
+        "en": "“I” goes with “am” in the present.",
+        "es": "Con «I» el presente es «am»."
+      }
+    },
+    {
+      "id": "zc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "If she ___ a headache, she takes a pill. (have)",
+      "answers": [
+        "has"
+      ],
+      "tr": {
+        "en": "If she has a headache, she takes a pill. (have)",
+        "es": "Si le duele la cabeza, se toma una pastilla."
+      },
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      }
+    },
+    {
+      "id": "zc-21",
+      "kind": "why",
+      "es": "If the milk smells bad, I throw it out.",
+      "target": "smells",
+      "tr": {
+        "en": "If the milk smells bad, I throw it out.",
+        "es": "Si la leche huele mal, la tiro."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "present simple, because it is a general rule",
+            "es": "presente simple, porque es una regla general"
+          }
+        },
+        {
+          "text": {
+            "en": "past, because the milk is old",
+            "es": "pasado, porque la leche es vieja"
+          },
+          "wrong": {
+            "en": "The -s form here is present, not past.",
+            "es": "La forma con -s es presente, no pasado."
+          }
+        },
+        {
+          "text": {
+            "en": "future, so it needs “will”",
+            "es": "futuro, así que necesita «will»"
+          },
+          "wrong": {
+            "en": "The if part never takes “will” here.",
+            "es": "Aquí la parte con «if» nunca lleva «will»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "zc-22",
+      "kind": "why",
+      "es": "If I skip breakfast, I feel weak.",
+      "target": "If",
+      "tr": {
+        "en": "If I skip breakfast, I feel weak.",
+        "es": "Si no desayuno, me siento débil."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it shows that this never happens",
+            "es": "muestra que esto nunca pasa"
+          },
+          "wrong": {
+            "en": "It happens; that is why we know the result.",
+            "es": "Sí pasa; por eso se conoce el resultado."
+          }
+        },
+        {
+          "text": {
+            "en": "it gives the condition for a usual result",
+            "es": "da la condición de un resultado habitual"
+          }
+        },
+        {
+          "text": {
+            "en": "it asks another person a question",
+            "es": "le hace una pregunta a otra persona"
+          },
+          "wrong": {
+            "en": "There is no question mark.",
+            "es": "No hay signo de pregunta."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "zc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ice cream melts if you ___ put it in the freezer. (negative)",
+      "answers": [
+        "don’t"
+      ],
+      "accept": [
+        [
+          "don't",
+          "do not"
+        ]
+      ],
+      "tr": {
+        "en": "Ice cream melts if you don’t put it in the freezer. (negative)",
+        "es": "El helado se derrite si no lo metes al congelador."
+      },
+      "why": {
+        "en": "Negative present with “you”: “don’t”.",
+        "es": "Presente negativo con «you»: «don’t»."
+      }
+    },
+    {
+      "id": "zc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "When the sun ___ down, it gets cold. (go)",
+      "answers": [
+        "goes"
+      ],
+      "tr": {
+        "en": "When the sun goes down, it gets cold. (go)",
+        "es": "Cuando se mete el sol, hace frío."
+      },
+      "why": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      }
+    },
+    {
+      "id": "zc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "If you heat snow, it melt.",
+      "wrongIndex": 5,
+      "answer": "melts",
+      "explain": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "tr": {
+        "en": "If you heat snow, it melts.",
+        "es": "Si calientas nieve, se derrite."
+      }
+    },
+    {
+      "id": "zc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Wood floats if you puts it in water.",
+      "wrongIndex": 4,
+      "answer": "put",
+      "explain": {
+        "en": "“you” never takes -s.",
+        "es": "«you» nunca lleva -s."
+      },
+      "tr": {
+        "en": "Wood floats if you put it in water.",
+        "es": "La madera flota si la pones en agua."
+      }
+    },
+    {
+      "id": "zc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "When my brother sing, the dog barks.",
+      "wrongIndex": 3,
+      "answer": "sings",
+      "explain": {
+        "en": "“it”, “he” and “she” take the -s.",
+        "es": "«it», «he» y «she» llevan -s."
+      },
+      "tr": {
+        "en": "When my brother sings, the dog barks.",
+        "es": "Cuando mi hermano canta, el perro ladra."
+      }
+    },
+    {
+      "id": "zc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "If it is sunny, we usually ate outside.",
+      "wrongIndex": 6,
+      "answer": "eat",
+      "explain": {
+        "en": "A habit stays in the present: “eat”.",
+        "es": "Una costumbre va en presente: «eat»."
+      },
+      "tr": {
+        "en": "If it is sunny, we usually eat outside.",
+        "es": "Si hace sol, normalmente comemos afuera."
+      }
+    },
+    {
+      "id": "zc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "If you feel sick, seeing a doctor.",
+      "wrongIndex": 4,
+      "answer": "see",
+      "explain": {
+        "en": "An instruction: the base verb alone.",
+        "es": "Es una instrucción: el verbo base solo."
+      },
+      "tr": {
+        "en": "If you feel sick, see a doctor.",
+        "es": "Si te sientes mal, ve al doctor."
+      }
+    },
+    {
+      "id": "zc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "melt",
+        "boil",
+        "break"
+      ],
+      "es": "If you drop a glass, it usually ___.",
+      "word": "break",
+      "answer": "breaks",
+      "tr": {
+        "en": "If you drop a glass, it usually breaks.",
+        "es": "Si se te cae un vaso, normalmente se rompe."
+      },
+      "why": {
+        "en": "“break” takes the -s after “it” or a single thing.",
+        "es": "«break» lleva -s con «it» o una sola cosa."
+      }
+    },
+    {
+      "id": "zc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "boil",
+        "grow",
+        "ring"
+      ],
+      "es": "If you water a plant, it ___.",
+      "word": "grow",
+      "answer": "grows",
+      "tr": {
+        "en": "If you water a plant, it grows.",
+        "es": "Si riegas una planta, crece."
+      },
+      "why": {
+        "en": "“grow” takes the -s after “it” or a single thing.",
+        "es": "«grow» lleva -s con «it» o una sola cosa."
+      }
+    },
+    {
+      "id": "zc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "open",
+        "close",
+        "stop"
+      ],
+      "es": "If the light is red, the cars ___.",
+      "word": "stop",
+      "answer": "stop",
+      "tr": {
+        "en": "If the light is red, the cars stop.",
+        "es": "Si la luz está en rojo, los carros se detienen."
+      },
+      "why": {
+        "en": "“the cars” is plural: no -s.",
+        "es": "«the cars» es plural: sin -s."
+      }
+    },
+    {
+      "id": "zc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cry",
+        "sleep",
+        "eat"
+      ],
+      "es": "When the baby is hungry, she ___.",
+      "word": "cry",
+      "answer": "cries",
+      "tr": {
+        "en": "When the baby is hungry, she cries.",
+        "es": "Cuando la bebé tiene hambre, llora."
+      },
+      "why": {
+        "en": "“cry” becomes “cries” with “she”.",
+        "es": "«cry» cambia a «cries» con «she»."
+      }
+    },
+    {
+      "id": "zc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "come",
+        "go",
+        "do"
+      ],
+      "es": "If he doesn’t ___ his homework, he can’t play.",
+      "word": "do",
+      "answer": "do",
+      "tr": {
+        "en": "If he doesn’t do his homework, he can’t play.",
+        "es": "Si no hace su tarea, no puede jugar."
+      },
+      "why": {
+        "en": "After “doesn’t” the verb has its base form.",
+        "es": "Después de «doesn’t» el verbo va en forma base."
+      }
+    },
+    {
+      "id": "zc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you read a lot, you learn words.",
+        "es": "Si lees mucho, aprendes palabras."
+      },
+      "es": "If you read a lot, you learn words.",
+      "accept": [
+        "You learn words if you read a lot."
+      ]
+    },
+    {
+      "id": "zc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What do you do if you can’t sleep?",
+        "es": "¿Qué haces si no puedes dormir?"
+      },
+      "es": "What do you do if you can’t sleep?",
+      "accept": [
+        "If you can’t sleep, what do you do?"
+      ]
+    },
+    {
+      "id": "zc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When she is nervous, she talks fast.",
+        "es": "Cuando está nerviosa, habla rápido."
+      },
+      "es": "When she is nervous, she talks fast.",
+      "accept": [
+        "She talks fast when she is nervous."
+      ]
+    },
+    {
+      "id": "zc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you don’t know a word, ask me.",
+        "es": "Si no sabes una palabra, pregúntame."
+      },
+      "es": "If you don’t know a word, ask me.",
+      "accept": [
+        "Ask me if you don’t know a word."
+      ]
+    },
+    {
+      "id": "zc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Metal gets hot if you leave it outside.",
+        "es": "El metal se calienta si lo dejas afuera."
+      },
+      "es": "Metal gets hot if you leave it outside.",
+      "accept": [
+        "If you leave it outside, metal gets hot."
+      ]
+    },
+    {
+      "id": "zc-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "If you heat sugar, it melts.",
+        "es": "Si calientas azúcar, se derrite."
+      },
+      "answer": "If you heat sugar, does it melt?",
+      "accept": [
+        "Does sugar melt if you heat it?",
+        "Does it melt if you heat sugar?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The question goes in the result part: “does it …?”.",
+        "es": "La pregunta va en el resultado: «does it …?»."
+      }
+    },
+    {
+      "id": "zc-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "If you press this key, it works.",
+        "es": "Si aprietas esta tecla, funciona."
+      },
+      "answer": "If you press this key, it doesn’t work.",
+      "accept": [
+        "If you press this key, it doesn't work.",
+        "If you press this key, it does not work.",
+        "It doesn’t work if you press this key.",
+        "It doesn't work if you press this key.",
+        "It does not work if you press this key."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The result becomes negative; the if part stays.",
+        "es": "Se niega el resultado; la parte con «if» queda igual."
+      }
+    },
+    {
+      "id": "zc-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "If I miss the bus, I walk. (he)",
+        "es": "Si pierdo el camión, camino."
+      },
+      "answer": "If he misses the bus, he walks.",
+      "accept": [
+        "He walks if he misses the bus."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "With “he” both verbs take the third person form.",
+        "es": "Con «he» los dos verbos van en tercera persona."
+      }
+    },
+    {
+      "id": "zc-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "When it is cold, my car starts.",
+        "es": "Cuando hace frío, mi carro arranca."
+      },
+      "answer": "When it is cold, my car doesn’t start.",
+      "accept": [
+        "When it is cold, my car doesn't start.",
+        "When it is cold, my car does not start.",
+        "When it’s cold, my car doesn’t start.",
+        "When it's cold, my car doesn't start.",
+        "My car doesn’t start when it is cold.",
+        "My car doesn't start when it is cold.",
+        "My car does not start when it is cold.",
+        "My car doesn’t start when it’s cold.",
+        "My car doesn't start when it's cold."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The result becomes negative; the if part stays.",
+        "es": "Se niega el resultado; la parte con «if» queda igual."
+      }
+    },
+    {
+      "id": "zc-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "If she sings, the baby sleeps.",
+        "es": "Si ella canta, el bebé se duerme."
+      },
+      "answer": "If she sings, does the baby sleep?",
+      "accept": [
+        "Does the baby sleep if she sings?"
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The question goes in the result part: “does it …?”.",
+        "es": "La pregunta va en el resultado: «does it …?»."
+      }
+    }
+  ]
+}

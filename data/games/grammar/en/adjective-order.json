@@ -1,0 +1,1667 @@
+{
+  "schema": 2,
+  "topic": "adjective_order",
+  "level": "B1",
+  "title": {
+    "en": "Order of Adjectives",
+    "es": "Orden de los adjetivos"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Spanish usually puts the adjective after the noun (“una mesa vieja”). English puts it before the noun (“an old table”). When there are several, they follow a fixed order: what you think comes first, what the thing is made of comes last, right next to the noun.",
+        "es": "El español suele poner el adjetivo después del sustantivo («una mesa vieja»). El inglés lo pone antes («an old table»). Cuando hay varios, siguen un orden fijo: lo que opinas va primero y el material va al final, junto al sustantivo."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ao-order",
+      "title": {
+        "en": "The usual order",
+        "es": "El orden normal"
+      },
+      "header": [
+        {
+          "en": "kind",
+          "es": "tipo"
+        },
+        {
+          "en": "example",
+          "es": "ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "1 opinion",
+          "nice, ugly"
+        ],
+        [
+          "2 size",
+          "big, small"
+        ],
+        [
+          "3 age",
+          "old, new"
+        ],
+        [
+          "4 color",
+          "red, black"
+        ],
+        [
+          "5 origin",
+          "Mexican, Italian"
+        ],
+        [
+          "6 material",
+          "wooden, leather"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to build it",
+        "es": "Cómo se arma"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Opinion comes before all the facts.",
+            "es": "La opinión va antes de todos los datos."
+          },
+          "examples": [
+            {
+              "es": "It’s a nice small room.",
+              "tr": {
+                "en": "It’s a nice small room.",
+                "es": "Es un cuarto chico y bonito."
+              }
+            },
+            {
+              "es": "He has an ugly old hat.",
+              "tr": {
+                "en": "He has an ugly old hat.",
+                "es": "Él tiene un sombrero viejo y feo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Size, then age, then color.",
+            "es": "Tamaño, luego edad, luego color."
+          },
+          "examples": [
+            {
+              "es": "She drives a big red truck.",
+              "tr": {
+                "en": "She drives a big red truck.",
+                "es": "Ella maneja una camioneta roja grande."
+              }
+            },
+            {
+              "es": "I found an old blue key.",
+              "tr": {
+                "en": "I found an old blue key.",
+                "es": "Encontré una llave azul vieja."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Origin and material stay next to the noun.",
+            "es": "El origen y el material van junto al sustantivo."
+          },
+          "examples": [
+            {
+              "es": "It’s a black leather jacket.",
+              "tr": {
+                "en": "It’s a black leather jacket.",
+                "es": "Es una chamarra negra de piel."
+              }
+            },
+            {
+              "es": "We bought an Italian wooden chair.",
+              "tr": {
+                "en": "We bought an Italian wooden chair.",
+                "es": "Compramos una silla italiana de madera."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Do not forget",
+        "es": "No lo olvides"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "No -s on the adjective; no “and”, except between colors.",
+            "es": "El adjetivo no lleva -s; no va «and», salvo entre colores."
+          },
+          "examples": [
+            {
+              "es": "They have two small dogs.",
+              "tr": {
+                "en": "They have two small dogs.",
+                "es": "Tienen dos perros chicos."
+              }
+            },
+            {
+              "es": "I want the green and white shirt.",
+              "tr": {
+                "en": "I want the green and white shirt.",
+                "es": "Quiero la camisa verde con blanco."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “a car red”; say “a red car”.",
+        "es": "No digas «a car red», di «a red car»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “two bigs houses”; say “two big houses”.",
+        "es": "No digas «two bigs houses», di «two big houses»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Three adjectives are usually enough.",
+        "es": "Normalmente bastan tres adjetivos."
+      }
+    }
+  ],
+  "speak": {
+    "en": "In English adjectives go before the noun: «a red car». With more than one, the usual order is opinion, size, age, color, origin, material: «a beautiful old wooden table», «a small black Italian bag». Adjectives never take -s: «two big dogs». Do not put «and» between them: «a big red ball». Use «and» only with two colors: «a black and white cat».",
+    "es": "En inglés los adjetivos van antes del sustantivo: «a red car». Con más de uno, el orden normal es opinión, tamaño, edad, color, origen, material: «a beautiful old wooden table», «a small black Italian bag». Los adjetivos nunca llevan -s: «two big dogs». No pongas «and» entre ellos: «a big red ball». Usa «and» solo con dos colores: «a black and white cat»."
+  },
+  "glossary": [
+    {
+      "word": "lovely",
+      "gloss": {
+        "en": "very pretty",
+        "es": "precioso"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "genial"
+      }
+    },
+    {
+      "word": "wooden",
+      "gloss": {
+        "en": "made of wood",
+        "es": "de madera"
+      }
+    },
+    {
+      "word": "grandpa",
+      "gloss": {
+        "en": "grandfather",
+        "es": "abuelo"
+      }
+    },
+    {
+      "word": "leather",
+      "gloss": {
+        "en": "material made from animal skin",
+        "es": "piel, cuero"
+      }
+    },
+    {
+      "word": "french",
+      "gloss": {
+        "en": "from France",
+        "es": "francés"
+      }
+    },
+    {
+      "word": "mexican",
+      "gloss": {
+        "en": "from Mexico",
+        "es": "mexicano"
+      }
+    },
+    {
+      "word": "song",
+      "gloss": {
+        "en": "music with words",
+        "es": "canción"
+      }
+    },
+    {
+      "word": "famous",
+      "gloss": {
+        "en": "known by many people",
+        "es": "famoso"
+      }
+    },
+    {
+      "word": "japanese",
+      "gloss": {
+        "en": "from Japan",
+        "es": "japonés"
+      }
+    },
+    {
+      "word": "flag",
+      "gloss": {
+        "en": "cloth with the colors of a country",
+        "es": "bandera"
+      }
+    },
+    {
+      "word": "italian",
+      "gloss": {
+        "en": "from Italy",
+        "es": "italiano"
+      }
+    },
+    {
+      "word": "german",
+      "gloss": {
+        "en": "from Germany",
+        "es": "alemán"
+      }
+    },
+    {
+      "word": "sell",
+      "gloss": {
+        "en": "to give for money",
+        "es": "vender"
+      }
+    },
+    {
+      "word": "rugs",
+      "gloss": {
+        "en": "small carpets",
+        "es": "tapetes"
+      }
+    },
+    {
+      "word": "chinese",
+      "gloss": {
+        "en": "from China",
+        "es": "chino"
+      }
+    },
+    {
+      "word": "toys",
+      "gloss": {
+        "en": "things children play with",
+        "es": "juguetes"
+      }
+    },
+    {
+      "word": "wool",
+      "gloss": {
+        "en": "material from sheep",
+        "es": "lana"
+      }
+    },
+    {
+      "word": "metal",
+      "gloss": {
+        "en": "iron, gold and similar materials",
+        "es": "metal"
+      }
+    },
+    {
+      "word": "wonderful",
+      "gloss": {
+        "en": "very good and pleasant",
+        "es": "maravilloso"
+      }
+    },
+    {
+      "word": "terrible",
+      "gloss": {
+        "en": "very bad",
+        "es": "terrible"
+      }
+    },
+    {
+      "word": "blond",
+      "gloss": {
+        "en": "light yellow (hair)",
+        "es": "rubio"
+      }
+    },
+    {
+      "word": "drives",
+      "gloss": {
+        "en": "controls a car (he/she)",
+        "es": "maneja"
+      }
+    },
+    {
+      "word": "truck",
+      "gloss": {
+        "en": "a big vehicle for carrying things",
+        "es": "camioneta, camión"
+      }
+    },
+    {
+      "word": "japan",
+      "gloss": {
+        "en": "a country in Asia",
+        "es": "Japón"
+      }
+    },
+    {
+      "word": "china",
+      "gloss": {
+        "en": "a big country in Asia",
+        "es": "China"
+      }
+    },
+    {
+      "word": "brazil",
+      "gloss": {
+        "en": "a country in South America",
+        "es": "Brasil"
+      }
+    },
+    {
+      "word": "italy",
+      "gloss": {
+        "en": "a country in Europe",
+        "es": "Italia"
+      }
+    },
+    {
+      "word": "france",
+      "gloss": {
+        "en": "the country of Paris",
+        "es": "Francia"
+      }
+    },
+    {
+      "word": "spain",
+      "gloss": {
+        "en": "the country of Madrid",
+        "es": "España"
+      }
+    },
+    {
+      "word": "real",
+      "gloss": {
+        "en": "true, not a copy",
+        "es": "de verdad"
+      }
+    },
+    {
+      "word": "pizza",
+      "gloss": {
+        "en": "a round Italian food",
+        "es": "pizza"
+      }
+    },
+    {
+      "word": "wood",
+      "gloss": {
+        "en": "material from trees",
+        "es": "madera"
+      }
+    },
+    {
+      "word": "carpenter",
+      "gloss": {
+        "en": "a person who works with wood",
+        "es": "carpintero"
+      }
+    },
+    {
+      "word": "canada",
+      "gloss": {
+        "en": "a country in North America",
+        "es": "Canadá"
+      }
+    },
+    {
+      "word": "medal",
+      "gloss": {
+        "en": "a prize made of metal",
+        "es": "medalla"
+      }
+    },
+    {
+      "word": "cool",
+      "gloss": {
+        "en": "very nice, modern",
+        "es": "padre, chido"
+      }
+    },
+    {
+      "word": "pretty",
+      "gloss": {
+        "en": "nice to look at",
+        "es": "bonito"
+      }
+    },
+    {
+      "word": "boat",
+      "gloss": {
+        "en": "a small ship",
+        "es": "barco, lancha"
+      }
+    },
+    {
+      "word": "boys",
+      "gloss": {
+        "en": "more than one boy",
+        "es": "niños, muchachos"
+      }
+    },
+    {
+      "word": "cups",
+      "gloss": {
+        "en": "more than one cup",
+        "es": "tazas"
+      }
+    },
+    {
+      "word": "shirts",
+      "gloss": {
+        "en": "more than one shirt",
+        "es": "camisas"
+      }
+    },
+    {
+      "word": "wearing",
+      "gloss": {
+        "en": "having clothes on",
+        "es": "vistiendo, llevando puesto"
+      }
+    },
+    {
+      "word": "wears",
+      "gloss": {
+        "en": "has clothes on (he/she)",
+        "es": "usa, lleva puesto"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ao-01",
+      "sentence": "She has a ___ dog.",
+      "options": [
+        "big black",
+        "black big",
+        "big and black"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Size comes before color.",
+        "es": "El tamaño va antes del color."
+      },
+      "wrong": {
+        "black big": {
+          "en": "Color cannot come before size.",
+          "es": "El color no puede ir antes del tamaño."
+        },
+        "big and black": {
+          "en": "Do not add “and” between size and color.",
+          "es": "No pongas «and» entre tamaño y color."
+        }
+      },
+      "examples": [
+        "a small white cat",
+        "a long red dress"
+      ],
+      "tr": {
+        "en": "She has a big black dog.",
+        "es": "Ella tiene un perro negro grande."
+      }
+    },
+    {
+      "id": "ao-02",
+      "sentence": "We live in a ___ house.",
+      "options": [
+        "old lovely",
+        "lovely old",
+        "lovely olds"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Opinion comes first.",
+        "es": "La opinión va primero."
+      },
+      "wrong": {
+        "old lovely": {
+          "en": "The opinion word is too late here.",
+          "es": "Aquí la opinión va demasiado atrás."
+        },
+        "lovely olds": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        }
+      },
+      "examples": [
+        "a nice new phone",
+        "a great old movie"
+      ],
+      "tr": {
+        "en": "We live in a lovely old house.",
+        "es": "Vivimos en una casa vieja preciosa."
+      }
+    },
+    {
+      "id": "ao-03",
+      "sentence": "He has two ___.",
+      "options": [
+        "cars new",
+        "news cars",
+        "new cars"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Adjectives have no plural form.",
+        "es": "Los adjetivos no tienen plural."
+      },
+      "wrong": {
+        "cars new": {
+          "en": "The adjective goes before the noun.",
+          "es": "El adjetivo va antes del sustantivo."
+        },
+        "news cars": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        }
+      },
+      "examples": [
+        "two small rooms",
+        "three red apples"
+      ],
+      "tr": {
+        "en": "He has two new cars.",
+        "es": "Él tiene dos carros nuevos."
+      }
+    },
+    {
+      "id": "ao-04",
+      "sentence": "I need a ___ box.",
+      "options": [
+        "small wooden",
+        "wooden small",
+        "box small wooden"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Material goes last, next to the noun.",
+        "es": "El material va al final, junto al sustantivo."
+      },
+      "wrong": {
+        "wooden small": {
+          "en": "Size comes before material.",
+          "es": "El tamaño va antes del material."
+        },
+        "box small wooden": {
+          "en": "The adjective cannot follow the noun here.",
+          "es": "Aquí el adjetivo no puede ir después del sustantivo."
+        }
+      },
+      "examples": [
+        "a big glass table",
+        "a little paper boat"
+      ],
+      "tr": {
+        "en": "I need a small wooden box.",
+        "es": "Necesito una caja chica de madera."
+      }
+    },
+    {
+      "id": "ao-05",
+      "kind": "why",
+      "es": "It’s a beautiful old clock.",
+      "target": "beautiful",
+      "tr": {
+        "en": "It’s a beautiful old clock.",
+        "es": "Es un reloj antiguo precioso."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is the material of the clock",
+            "es": "es el material del reloj"
+          },
+          "wrong": {
+            "en": "It says what the speaker thinks, not the material.",
+            "es": "Dice lo que piensa la persona, no el material."
+          }
+        },
+        {
+          "text": {
+            "en": "an opinion goes before the age",
+            "es": "la opinión va antes de la edad"
+          }
+        },
+        {
+          "text": {
+            "en": "the longer word always goes first",
+            "es": "la palabra más larga siempre va primero"
+          },
+          "wrong": {
+            "en": "Word length does not decide the order.",
+            "es": "El largo de la palabra no decide el orden."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ao-06",
+      "sentence": "My grandpa has an ___ car.",
+      "options": [
+        "red old",
+        "old red",
+        "olds red"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Age comes before color.",
+        "es": "La edad va antes del color."
+      },
+      "wrong": {
+        "red old": {
+          "en": "Color cannot come before age.",
+          "es": "El color no puede ir antes de la edad."
+        },
+        "olds red": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        }
+      },
+      "examples": [
+        "a new green bike",
+        "an old white wall"
+      ],
+      "tr": {
+        "en": "My grandpa has an old red car.",
+        "es": "Mi abuelo tiene un carro rojo viejo."
+      }
+    },
+    {
+      "id": "ao-07",
+      "sentence": "She bought a ___ jacket.",
+      "options": [
+        "leather black",
+        "black and leather",
+        "black leather"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Color comes before material.",
+        "es": "El color va antes del material."
+      },
+      "wrong": {
+        "leather black": {
+          "en": "Material goes last, next to the noun.",
+          "es": "El material va al final, junto al sustantivo."
+        },
+        "black and leather": {
+          "en": "“and” does not join a color and a material.",
+          "es": "«and» no une color y material."
+        }
+      },
+      "examples": [
+        "a white cotton shirt",
+        "a brown paper bag"
+      ],
+      "tr": {
+        "en": "She bought a black leather jacket.",
+        "es": "Ella compró una chamarra de piel negra."
+      }
+    },
+    {
+      "id": "ao-08",
+      "sentence": "It’s a ___ movie.",
+      "options": [
+        "great French",
+        "French great",
+        "great and French"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Opinion comes first.",
+        "es": "La opinión va primero."
+      },
+      "wrong": {
+        "French great": {
+          "en": "The opinion word is too late here.",
+          "es": "Aquí la opinión va demasiado atrás."
+        },
+        "great and French": {
+          "en": "No “and” between opinion and origin.",
+          "es": "No va «and» entre opinión y origen."
+        }
+      },
+      "examples": [
+        "a good Mexican song",
+        "a famous Japanese car"
+      ],
+      "tr": {
+        "en": "It’s a great French movie.",
+        "es": "Es una gran película francesa."
+      }
+    },
+    {
+      "id": "ao-09",
+      "sentence": "The team wears ___ shirts.",
+      "options": [
+        "blues and whites",
+        "blue and white",
+        "blue white and"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Two colors take “and”, without -s.",
+        "es": "Dos colores llevan «and», sin -s."
+      },
+      "wrong": {
+        "blues and whites": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        },
+        "blue white and": {
+          "en": "“and” goes between the two colors.",
+          "es": "«and» va entre los dos colores."
+        }
+      },
+      "examples": [
+        "a red and yellow flag",
+        "a black and white photo"
+      ],
+      "tr": {
+        "en": "The team wears blue and white shirts.",
+        "es": "El equipo usa playeras azules con blanco."
+      }
+    },
+    {
+      "id": "ao-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "un perro negro grande",
+          "en": "a big black dog"
+        },
+        {
+          "es": "un carro rojo viejo",
+          "en": "an old red car"
+        },
+        {
+          "es": "una casa chica bonita",
+          "en": "a nice small house"
+        },
+        {
+          "es": "una mesa de madera",
+          "en": "a wooden table"
+        },
+        {
+          "es": "una bolsa italiana",
+          "en": "an Italian bag"
+        },
+        {
+          "es": "blanco y negro",
+          "en": "black and white"
+        }
+      ]
+    },
+    {
+      "id": "ao-11",
+      "sentence": "There is a ___ bird in the garden.",
+      "options": [
+        "yellow little",
+        "bird little yellow",
+        "little yellow"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Size comes before color.",
+        "es": "El tamaño va antes del color."
+      },
+      "wrong": {
+        "yellow little": {
+          "en": "Color cannot come before size.",
+          "es": "El color no puede ir antes del tamaño."
+        },
+        "bird little yellow": {
+          "en": "The adjective cannot follow the noun here.",
+          "es": "Aquí el adjetivo no puede ir después del sustantivo."
+        }
+      },
+      "examples": [
+        "a tiny green frog",
+        "a huge gray rock"
+      ],
+      "tr": {
+        "en": "There is a little yellow bird in the garden.",
+        "es": "Hay un pajarito amarillo en el jardín."
+      }
+    },
+    {
+      "id": "ao-12",
+      "sentence": "I love your ___ bag.",
+      "options": [
+        "new Italian",
+        "Italian new",
+        "news Italian"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Age comes before origin.",
+        "es": "La edad va antes del origen."
+      },
+      "wrong": {
+        "Italian new": {
+          "en": "Origin cannot come before age.",
+          "es": "El origen no puede ir antes de la edad."
+        },
+        "news Italian": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        }
+      },
+      "examples": [
+        "an old English song",
+        "a new German phone"
+      ],
+      "tr": {
+        "en": "I love your new Italian bag.",
+        "es": "Me encanta tu bolsa italiana nueva."
+      }
+    },
+    {
+      "id": "ao-13",
+      "sentence": "They sell ___ rugs.",
+      "options": [
+        "Mexican beautiful",
+        "beautiful Mexican",
+        "beautifuls Mexican"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Opinion comes first.",
+        "es": "La opinión va primero."
+      },
+      "wrong": {
+        "Mexican beautiful": {
+          "en": "The opinion word is too late here.",
+          "es": "Aquí la opinión va demasiado atrás."
+        },
+        "beautifuls Mexican": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        }
+      },
+      "examples": [
+        "nice Japanese cups",
+        "cheap Chinese toys"
+      ],
+      "tr": {
+        "en": "They sell beautiful Mexican rugs.",
+        "es": "Venden tapetes mexicanos preciosos."
+      }
+    },
+    {
+      "id": "ao-14",
+      "kind": "why",
+      "es": "I have a small black phone.",
+      "target": "small",
+      "tr": {
+        "en": "I have a small black phone.",
+        "es": "Tengo un celular negro chico."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "size goes before color",
+            "es": "el tamaño va antes del color"
+          }
+        },
+        {
+          "text": {
+            "en": "color goes before size",
+            "es": "el color va antes del tamaño"
+          },
+          "wrong": {
+            "en": "The sentence shows the opposite order.",
+            "es": "La oración muestra el orden contrario."
+          }
+        },
+        {
+          "text": {
+            "en": "it is an opinion about the phone",
+            "es": "es una opinión sobre el celular"
+          },
+          "wrong": {
+            "en": "It is a fact about size.",
+            "es": "Es un dato sobre el tamaño."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ao-15",
+      "kind": "why",
+      "es": "He bought two cheap shirts.",
+      "target": "cheap",
+      "tr": {
+        "en": "He bought two cheap shirts.",
+        "es": "Compró dos camisas baratas."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it should be “cheaps”",
+            "es": "debería ser «cheaps»"
+          },
+          "wrong": {
+            "en": "English adjectives never take a plural -s.",
+            "es": "Los adjetivos en inglés nunca llevan -s de plural."
+          }
+        },
+        {
+          "text": {
+            "en": "there is only one shirt",
+            "es": "solo hay una camisa"
+          },
+          "wrong": {
+            "en": "“two shirts” is plural.",
+            "es": "«two shirts» es plural."
+          }
+        },
+        {
+          "text": {
+            "en": "an adjective stays the same with a plural noun",
+            "es": "el adjetivo no cambia con un sustantivo plural"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "ao-16",
+      "sentence": "He is wearing a ___ sweater.",
+      "options": [
+        "wool gray",
+        "gray and wool",
+        "gray wool"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Color comes before material.",
+        "es": "El color va antes del material."
+      },
+      "wrong": {
+        "wool gray": {
+          "en": "Material goes last, next to the noun.",
+          "es": "El material va al final, junto al sustantivo."
+        },
+        "gray and wool": {
+          "en": "“and” does not belong between color and material.",
+          "es": "Entre color y material no va «and»."
+        }
+      },
+      "examples": [
+        "a green silk scarf",
+        "a blue plastic cup"
+      ],
+      "tr": {
+        "en": "He is wearing a gray wool sweater.",
+        "es": "Él trae puesto un suéter gris de lana."
+      }
+    },
+    {
+      "id": "ao-17",
+      "sentence": "We sat at a ___ table.",
+      "options": [
+        "long wooden",
+        "wooden long",
+        "longs wooden"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Size or length comes before material.",
+        "es": "El tamaño o el largo va antes del material."
+      },
+      "wrong": {
+        "wooden long": {
+          "en": "Material goes last, next to the noun.",
+          "es": "El material va al final, junto al sustantivo."
+        },
+        "longs wooden": {
+          "en": "An adjective never takes -s.",
+          "es": "Un adjetivo nunca lleva -s."
+        }
+      },
+      "examples": [
+        "a short metal pipe",
+        "a round glass table"
+      ],
+      "tr": {
+        "en": "We sat at a long wooden table.",
+        "es": "Nos sentamos en una mesa larga de madera."
+      }
+    },
+    {
+      "id": "ao-18",
+      "sentence": "He has a ___ bike.",
+      "options": [
+        "red cool",
+        "cool red",
+        "cool and red"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Opinion comes first.",
+        "es": "La opinión va primero."
+      },
+      "wrong": {
+        "red cool": {
+          "en": "The opinion word is too late here.",
+          "es": "Aquí la opinión va demasiado atrás."
+        },
+        "cool and red": {
+          "en": "No “and” between opinion and color.",
+          "es": "No va «and» entre opinión y color."
+        }
+      },
+      "examples": [
+        "a pretty pink dress",
+        "a nice little man"
+      ],
+      "tr": {
+        "en": "He has a cool red bike.",
+        "es": "Él tiene una bici roja muy padre."
+      }
+    },
+    {
+      "id": "ao-19",
+      "sentence": "She has ___ hair.",
+      "options": [
+        "black short",
+        "hair short black",
+        "short black"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Size comes before color.",
+        "es": "El tamaño va antes del color."
+      },
+      "wrong": {
+        "black short": {
+          "en": "Color cannot come before size.",
+          "es": "El color no puede ir antes del tamaño."
+        },
+        "hair short black": {
+          "en": "The adjective cannot follow the noun here.",
+          "es": "Aquí el adjetivo no puede ir después del sustantivo."
+        }
+      },
+      "examples": [
+        "long brown hair",
+        "big green eyes"
+      ],
+      "tr": {
+        "en": "She has short black hair.",
+        "es": "Ella tiene el pelo corto y negro."
+      }
+    },
+    {
+      "id": "ao-20",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "zapatos negros nuevos",
+          "en": "new black shoes"
+        },
+        {
+          "es": "ojos azules grandes",
+          "en": "big blue eyes"
+        },
+        {
+          "es": "una chamarra de piel",
+          "en": "a leather jacket"
+        },
+        {
+          "es": "un reloj viejo precioso",
+          "en": "a beautiful old clock"
+        },
+        {
+          "es": "dos niños altos",
+          "en": "two tall boys"
+        },
+        {
+          "es": "pelo café largo",
+          "en": "long brown hair"
+        }
+      ]
+    },
+    {
+      "id": "ao-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I want a ___ bike. (red, new)",
+      "answers": [
+        "new red"
+      ],
+      "tr": {
+        "en": "I want a new red bike. (red, new)",
+        "es": "Quiero una bici roja nueva."
+      },
+      "why": {
+        "en": "Age comes before color.",
+        "es": "La edad va antes del color."
+      }
+    },
+    {
+      "id": "ao-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "They have an ___ table. (wooden, old)",
+      "answers": [
+        "old wooden"
+      ],
+      "tr": {
+        "en": "They have an old wooden table. (wooden, old)",
+        "es": "Tienen una mesa vieja de madera."
+      },
+      "why": {
+        "en": "Size or age first, then color or material.",
+        "es": "Primero tamaño o edad, luego color o material."
+      }
+    },
+    {
+      "id": "ao-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "She has ___ hair. (blond, long)",
+      "answers": [
+        "long blond"
+      ],
+      "tr": {
+        "en": "She has long blond hair. (blond, long)",
+        "es": "Ella tiene el pelo largo y rubio."
+      },
+      "why": {
+        "en": "Size comes before color.",
+        "es": "El tamaño va antes del color."
+      }
+    },
+    {
+      "id": "ao-21",
+      "kind": "why",
+      "es": "She has a red and white umbrella.",
+      "target": "and",
+      "tr": {
+        "en": "She has a red and white umbrella.",
+        "es": "Ella tiene un paraguas rojo con blanco."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "every two adjectives need it",
+            "es": "va siempre entre dos adjetivos"
+          },
+          "wrong": {
+            "en": "“a big red ball” has no “and”.",
+            "es": "«a big red ball» no lleva «and»."
+          }
+        },
+        {
+          "text": {
+            "en": "it joins two colors of one thing",
+            "es": "une dos colores de una misma cosa"
+          }
+        },
+        {
+          "text": {
+            "en": "there are two umbrellas",
+            "es": "hay dos paraguas"
+          },
+          "wrong": {
+            "en": "“a” shows that there is one.",
+            "es": "«a» muestra que hay uno."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ao-22",
+      "kind": "why",
+      "es": "We have a new Japanese car.",
+      "target": "Japanese",
+      "tr": {
+        "en": "We have a new Japanese car.",
+        "es": "Tenemos un carro japonés nuevo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "origin comes after age, close to the noun",
+            "es": "el origen va después de la edad, cerca del sustantivo"
+          }
+        },
+        {
+          "text": {
+            "en": "origin is always the first word",
+            "es": "el origen siempre va primero"
+          },
+          "wrong": {
+            "en": "Here “new” comes before it.",
+            "es": "Aquí «new» va antes."
+          }
+        },
+        {
+          "text": {
+            "en": "it tells us what the car is made of",
+            "es": "dice de qué está hecho el carro"
+          },
+          "wrong": {
+            "en": "It names the country, not a material.",
+            "es": "Nombra el país, no un material."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ao-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "It’s a ___ cat. (black, white)",
+      "answers": [
+        "black and white"
+      ],
+      "accept": [
+        [
+          "white and black"
+        ]
+      ],
+      "tr": {
+        "en": "It’s a black and white cat. (black, white)",
+        "es": "Es un gato blanco y negro."
+      },
+      "why": {
+        "en": "Two colors are joined with “and”.",
+        "es": "Dos colores se unen con «and»."
+      }
+    },
+    {
+      "id": "ao-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "He drives a ___ truck. (white, big)",
+      "answers": [
+        "big white"
+      ],
+      "tr": {
+        "en": "He drives a big white truck. (white, big)",
+        "es": "Él maneja una camioneta blanca grande."
+      },
+      "why": {
+        "en": "Size comes before color.",
+        "es": "El tamaño va antes del color."
+      }
+    },
+    {
+      "id": "ao-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "My aunt has two olds cats.",
+      "wrongIndex": 4,
+      "answer": "old",
+      "explain": {
+        "en": "An adjective never takes -s.",
+        "es": "Un adjetivo nunca lleva -s."
+      },
+      "tr": {
+        "en": "My aunt has two old cats.",
+        "es": "Mi tía tiene dos gatos viejos."
+      }
+    },
+    {
+      "id": "ao-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Those are very bigs shoes.",
+      "wrongIndex": 3,
+      "answer": "big",
+      "explain": {
+        "en": "An adjective never takes -s.",
+        "es": "Un adjetivo nunca lleva -s."
+      },
+      "tr": {
+        "en": "Those are very big shoes.",
+        "es": "Esos son unos zapatos muy grandes."
+      }
+    },
+    {
+      "id": "ao-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "The flag is green and whites.",
+      "wrongIndex": 5,
+      "answer": "white",
+      "explain": {
+        "en": "An adjective never takes -s.",
+        "es": "Un adjetivo nunca lleva -s."
+      },
+      "tr": {
+        "en": "The flag is green and white.",
+        "es": "La bandera es verde y blanca."
+      }
+    },
+    {
+      "id": "ao-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "I have a Mexico friend.",
+      "wrongIndex": 3,
+      "answer": "Mexican",
+      "explain": {
+        "en": "Before a noun we need the adjective of the country.",
+        "es": "Antes del sustantivo va el adjetivo del país."
+      },
+      "tr": {
+        "en": "I have a Mexican friend.",
+        "es": "Tengo un amigo mexicano."
+      }
+    },
+    {
+      "id": "ao-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "She wants a news phone.",
+      "wrongIndex": 3,
+      "answer": "new",
+      "explain": {
+        "en": "An adjective never takes -s.",
+        "es": "Un adjetivo nunca lleva -s."
+      },
+      "tr": {
+        "en": "She wants a new phone.",
+        "es": "Ella quiere un celular nuevo."
+      }
+    },
+    {
+      "id": "ao-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "Japan",
+        "China",
+        "Brazil"
+      ],
+      "es": "This car is from Japan. It’s a small ___ car.",
+      "word": "Japan",
+      "answer": "Japanese",
+      "tr": {
+        "en": "This car is from Japan. It’s a small Japanese car.",
+        "es": "Este carro es de Japón. Es un carro japonés chico."
+      },
+      "why": {
+        "en": "Before a noun “Japan” becomes “Japanese”.",
+        "es": "Antes del sustantivo, «Japan» pasa a «Japanese»."
+      }
+    },
+    {
+      "id": "ao-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "Italy",
+        "France",
+        "Spain"
+      ],
+      "es": "We ate in Italy. I love real ___ pizza.",
+      "word": "Italy",
+      "answer": "Italian",
+      "tr": {
+        "en": "We ate in Italy. I love real Italian pizza.",
+        "es": "Comimos en Italia. Me encanta la pizza italiana de verdad."
+      },
+      "why": {
+        "en": "Before a noun “Italy” becomes “Italian”.",
+        "es": "Antes del sustantivo, «Italy» pasa a «Italian»."
+      }
+    },
+    {
+      "id": "ao-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "wood",
+        "glass",
+        "paper"
+      ],
+      "es": "A carpenter made it. It’s an old ___ chair.",
+      "word": "wood",
+      "answer": "wooden",
+      "accept": [
+        "wood"
+      ],
+      "tr": {
+        "en": "A carpenter made it. It’s an old wooden chair.",
+        "es": "La hizo un carpintero. Es una silla vieja de madera."
+      },
+      "why": {
+        "en": "Material goes right before the noun.",
+        "es": "El material va justo antes del sustantivo."
+      }
+    },
+    {
+      "id": "ao-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "gold",
+        "wool",
+        "paper"
+      ],
+      "es": "She won the race and got a ___ medal.",
+      "word": "gold",
+      "answer": "gold",
+      "tr": {
+        "en": "She won the race and got a gold medal.",
+        "es": "Ganó la carrera y le dieron una medalla de oro."
+      },
+      "why": {
+        "en": "Material goes right before the noun.",
+        "es": "El material va justo antes del sustantivo."
+      }
+    },
+    {
+      "id": "ao-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "China",
+        "Canada",
+        "Peru"
+      ],
+      "es": "These cups come from China. They are nice ___ cups.",
+      "word": "China",
+      "answer": "Chinese",
+      "tr": {
+        "en": "These cups come from China. They are nice Chinese cups.",
+        "es": "Estas tazas vienen de China. Son unas tazas chinas bonitas."
+      },
+      "why": {
+        "en": "Before a noun “China” becomes “Chinese”.",
+        "es": "Antes del sustantivo, «China» pasa a «Chinese»."
+      }
+    },
+    {
+      "id": "ao-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She has a small brown dog.",
+        "es": "Ella tiene un perrito café."
+      },
+      "es": "She has a small brown dog."
+    },
+    {
+      "id": "ao-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is a nice old city.",
+        "es": "Es una bonita ciudad antigua."
+      },
+      "es": "It is a nice old city."
+    },
+    {
+      "id": "ao-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I lost my new blue scarf.",
+        "es": "Perdí mi bufanda azul nueva."
+      },
+      "es": "I lost my new blue scarf."
+    },
+    {
+      "id": "ao-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They bought a big Italian sofa.",
+        "es": "Compraron un gran sofá italiano."
+      },
+      "es": "They bought a big Italian sofa."
+    },
+    {
+      "id": "ao-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you like my black leather boots?",
+        "es": "¿Te gustan mis botas negras de piel?"
+      },
+      "es": "Do you like my black leather boots?"
+    },
+    {
+      "id": "ao-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "It is a big old house.",
+        "es": "Es una casa grande y vieja."
+      },
+      "answer": "Is it a big old house?",
+      "wordIds": [],
+      "why": {
+        "en": "In a question “be” moves; the adjectives stay together.",
+        "es": "En la pregunta se mueve «be»; los adjetivos siguen juntos."
+      }
+    },
+    {
+      "id": "ao-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "This is a new German car.",
+        "es": "Este es un carro alemán nuevo."
+      },
+      "answer": "This isn’t a new German car.",
+      "accept": [
+        "This isn't a new German car.",
+        "This is not a new German car."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only the verb becomes negative; the order stays.",
+        "es": "Solo se niega el verbo; el orden no cambia."
+      }
+    },
+    {
+      "id": "ao-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I wear a long black coat. (he)",
+        "es": "Uso un abrigo negro largo."
+      },
+      "answer": "He wears a long black coat.",
+      "wordIds": [],
+      "why": {
+        "en": "With “he” the verb takes -s; the order stays.",
+        "es": "Con «he» el verbo lleva -s; el orden no cambia."
+      }
+    },
+    {
+      "id": "ao-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "They are cheap plastic toys.",
+        "es": "Son juguetes baratos de plástico."
+      },
+      "answer": "Are they cheap plastic toys?",
+      "wordIds": [],
+      "why": {
+        "en": "In a question “be” moves; the adjectives stay together.",
+        "es": "En la pregunta se mueve «be»; los adjetivos siguen juntos."
+      }
+    },
+    {
+      "id": "ao-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I have a small white cat.",
+        "es": "Tengo un gatito blanco."
+      },
+      "answer": "I don’t have a small white cat.",
+      "accept": [
+        "I don't have a small white cat.",
+        "I do not have a small white cat.",
+        "I haven’t got a small white cat."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only the verb becomes negative; the order stays.",
+        "es": "Solo se niega el verbo; el orden no cambia."
+      }
+    }
+  ]
+}

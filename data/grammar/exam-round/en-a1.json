@@ -737,7 +737,7 @@
     {
       "id": "en-a1-13",
       "title": "Tea with Grandma",
-      "text": "Hello, Emma! Come in and {{1}} down here, next to Grandma. {{2}} you like a cup of tea? We don't have {{3}} milk today, sorry, but there is {{4}} chocolate cake. My brother loves cakes, and he makes {{5}} every weekend. Where is he now? He is in the kitchen. He {{6}} washing the plates. Dinner is at seven, and everybody in the family is hungry.",
+      "text": "Hello, Emma! Come in and {{1}} down here, next to Grandma. {{2}} you like a cup of tea? We don't have {{3}} milk today, sorry, but there is {{4}} chocolate cake. My brother loves cakes, and he makes {{5}} every weekend. Where is he now? He is in the kitchen. He is washing the plates. This red cup is for Grandma, and the blue cup is {{6}}, so take it. Dinner is at seven, and everybody in the family is hungry.",
       "gaps": [
         {
           "options": [
@@ -786,19 +786,19 @@
         },
         {
           "options": [
-            "are",
-            "is",
-            "does"
+            "you",
+            "your",
+            "yours"
           ],
-          "correct": 1,
-          "topic": "present_continuous"
+          "correct": 2,
+          "topic": "possessive_pronouns"
         }
       ]
     },
     {
       "id": "en-a1-14",
       "title": "A message from Dad",
-      "text": "Hi, Sam! I am at work and I need your help. Please {{1}} the door, and don't open {{2}} for anybody. Your sister is at school. Can you call {{3}} at four o'clock? There are two pizzas {{4}} the fridge. {{5}} eat the big one, it is for Mom. After dinner I {{6}} like to watch a movie with you and your sister. See you at six! Dad",
+      "text": "Hi, Sam! I am at work and I need your help. Please {{1}} the door, and don't open {{2}} for anybody. Your sister is at school. Can you call her at four o'clock? There are two pizzas {{3}} the fridge. {{4}} eat the big one, it is for Mom. The small one is {{5}}. After dinner I {{6}} like to watch a movie with you and your sister. See you at six! Dad",
       "gaps": [
         {
           "options": [
@@ -820,15 +820,6 @@
         },
         {
           "options": [
-            "she",
-            "her",
-            "hers"
-          ],
-          "correct": 1,
-          "topic": "object_pronouns"
-        },
-        {
-          "options": [
             "in",
             "at",
             "to"
@@ -844,6 +835,15 @@
           ],
           "correct": 1,
           "topic": "imperatives"
+        },
+        {
+          "options": [
+            "yours",
+            "your",
+            "you're"
+          ],
+          "correct": 0,
+          "topic": "possessive_pronouns"
         },
         {
           "options": [
