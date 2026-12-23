@@ -71,6 +71,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'tiempos-narrativos', load: () => packEntry('grammar-es', 'tiempos-narrativos') },
   { id: 'perifrasis-avanzadas', load: () => packEntry('grammar-es', 'perifrasis-avanzadas') },
   { id: 'enfasis-orden', load: () => packEntry('grammar-es', 'enfasis-orden') },
+  { id: 'posicion-adjetivo', load: () => packEntry('grammar-es', 'posicion-adjetivo') },
   { id: 'estar-participio', load: () => packEntry('grammar-es', 'estar-participio') },
   { id: 'imperativo-pronombres', load: () => packEntry('grammar-es', 'imperativo-pronombres') },
   { id: 'hace-desde-hace', load: () => packEntry('grammar-es', 'hace-desde-hace') },

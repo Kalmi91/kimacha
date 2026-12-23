@@ -70,6 +70,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'tiempos-narrativos', load: () => require('@/data/games/grammar/es/tiempos-narrativos.json') },
   { id: 'perifrasis-avanzadas', load: () => require('@/data/games/grammar/es/perifrasis-avanzadas.json') },
   { id: 'enfasis-orden', load: () => require('@/data/games/grammar/es/enfasis-orden.json') },
+  { id: 'posicion-adjetivo', load: () => require('@/data/games/grammar/es/posicion-adjetivo.json') },
   { id: 'estar-participio', load: () => require('@/data/games/grammar/es/estar-participio.json') },
   { id: 'imperativo-pronombres', load: () => require('@/data/games/grammar/es/imperativo-pronombres.json') },
   { id: 'hace-desde-hace', load: () => require('@/data/games/grammar/es/hace-desde-hace.json') },

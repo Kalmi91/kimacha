@@ -70,6 +70,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'tiempos-narrativos': () => packEntry('grammar-hu-es', 'tiempos-narrativos'),
   'perifrasis-avanzadas': () => packEntry('grammar-hu-es', 'perifrasis-avanzadas'),
   'enfasis-orden': () => packEntry('grammar-hu-es', 'enfasis-orden'),
+  'posicion-adjetivo': () => packEntry('grammar-hu-es', 'posicion-adjetivo'),
   'estar-participio': () => packEntry('grammar-hu-es', 'estar-participio'),
   'imperativo-pronombres': () => packEntry('grammar-hu-es', 'imperativo-pronombres'),
   'hace-desde-hace': () => packEntry('grammar-hu-es', 'hace-desde-hace'),

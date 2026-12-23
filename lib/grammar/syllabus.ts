@@ -142,6 +142,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'tiempos-narrativos': 'exam',
   'perifrasis-avanzadas': 'exam',
   'enfasis-orden': 'exam',
+  'posicion-adjetivo': 'exam',
   'oraciones-consecutivas': 'full',
   // --- C1 ---
   'futuro-condicional-perfecto': 'exam',

@@ -68,6 +68,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'tiempos-narrativos': () => require('@/data/games/grammar-hu/es/tiempos-narrativos.json'),
   'perifrasis-avanzadas': () => require('@/data/games/grammar-hu/es/perifrasis-avanzadas.json'),
   'enfasis-orden': () => require('@/data/games/grammar-hu/es/enfasis-orden.json'),
+  'posicion-adjetivo': () => require('@/data/games/grammar-hu/es/posicion-adjetivo.json'),
   'estar-participio': () => require('@/data/games/grammar-hu/es/estar-participio.json'),
   'imperativo-pronombres': () => require('@/data/games/grammar-hu/es/imperativo-pronombres.json'),
   'hace-desde-hace': () => require('@/data/games/grammar-hu/es/hace-desde-hace.json'),

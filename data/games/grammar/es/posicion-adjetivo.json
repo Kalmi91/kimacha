@@ -1,0 +1,1221 @@
+{
+  "schema": 2,
+  "topic": "posicion-adjetivo",
+  "level": "B2",
+  "title": {
+    "en": "Un viejo amigo or un amigo viejo?",
+    "es": "El adjetivo antes o después"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The place of an adjective can change what you say.",
+        "es": "El lugar del adjetivo puede cambiar lo que dices."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "After the noun it tells which one: Pásame la taza verde.",
+            "es": "Detrás dice cuál: Pásame la taza verde."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Before the noun it is a quality we take for granted: mi querida abuela.",
+            "es": "Delante, una cualidad que se da por hecha: mi querida abuela."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Some adjectives change meaning with their place. See the table.",
+            "es": "Algunos cambian de significado según el lugar. Mira la tabla."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Before a masculine singular noun: buen, mal, primer, tercer, algún, ningún.",
+            "es": "Ante masculino singular: buen, mal, primer, tercer, algún, ningún."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Gran goes before any singular noun: un gran día, una gran idea.",
+            "es": "Gran va ante cualquier singular: un gran día, una gran idea."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Colour, nationality, shape and type stay after: una mesa redonda.",
+            "es": "Color, nacionalidad, forma y tipo van detrás: una mesa redonda."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "posicion-parejas",
+      "noTableDeck": true,
+      "title": {
+        "en": "Two places, two meanings",
+        "es": "Dos lugares, dos significados"
+      },
+      "header": [
+        {
+          "en": "Adjective",
+          "es": "Adjetivo"
+        },
+        {
+          "en": "Before",
+          "es": "Antes"
+        },
+        {
+          "en": "After",
+          "es": "Después"
+        }
+      ],
+      "rows": [
+        [
+          "viejo",
+          "de hace mucho",
+          "con muchos años"
+        ],
+        [
+          "pobre",
+          "que da lástima",
+          "sin dinero"
+        ],
+        [
+          "gran / grande",
+          "admirable, importante",
+          "de mucho tamaño"
+        ],
+        [
+          "nuevo",
+          "otro, distinto",
+          "recién hecho"
+        ],
+        [
+          "único",
+          "solo hay uno",
+          "sin igual"
+        ],
+        [
+          "cierto",
+          "uno, sin decir cuál",
+          "verdadero"
+        ],
+        [
+          "medio",
+          "la mitad",
+          "promedio"
+        ],
+        [
+          "mismo",
+          "igual, el de antes",
+          "él en persona"
+        ],
+        [
+          "puro",
+          "solamente",
+          "limpio, sin mezcla"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "posicion-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Don Chema riega mis plantas cuando viajo: es un ___ (bueno) vecino.",
+          "buen",
+          "forma corta"
+        ],
+        [
+          "Mi papá llegó de ___ (malo) humor porque no había agua.",
+          "mal",
+          "forma corta"
+        ],
+        [
+          "El ___ (primero) día en la oficina me perdí dos veces.",
+          "primer",
+          "forma corta"
+        ],
+        [
+          "Vivimos en el ___ (tercero) piso y el elevador nunca sirve.",
+          "tercer",
+          "forma corta"
+        ],
+        [
+          "¿Tienes ___ (alguno) problema con que mi suegra llegue el sábado?",
+          "algún",
+          "forma corta"
+        ],
+        [
+          "Los domingos no hay ___ (ninguno) taller abierto en mi colonia.",
+          "ningún",
+          "forma corta"
+        ],
+        [
+          "Mi abuela crió sola a ocho hijos: fue una ___ (grande) mujer.",
+          "gran",
+          "admirable"
+        ],
+        [
+          "El perro de al lado pesa setenta kilos: es un perro ___ (grande).",
+          "grande",
+          "tamaño"
+        ],
+        [
+          "Tiene treinta años, diez trabajando conmigo: es un ___ (compañero, viejo).",
+          "viejo compañero",
+          "de hace mucho"
+        ],
+        [
+          "A la niña se le cayó el helado: ¡___ (niña, pobre)!",
+          "pobre niña",
+          "da lástima"
+        ],
+        [
+          "De su viaje a Chiapas me trajo un kilo de ___ (mexicano, café).",
+          "café mexicano",
+          "nacionalidad"
+        ],
+        [
+          "Hay dos pares junto a la puerta: pásame los ___ (rojos, zapatos).",
+          "zapatos rojos",
+          "color"
+        ],
+        [
+          "Estoy a dieta, así que solo me comí ___ (torta, media).",
+          "media torta",
+          "la mitad"
+        ],
+        [
+          "Ya no es chisme, hay acta y fotos: es una ___ (noticia, cierta).",
+          "noticia cierta",
+          "verdadero"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Old, or poor, in which sense?",
+        "es": "¿Viejo o pobre en qué sentido?"
+      },
+      "pairs": [
+        {
+          "a": "un viejo amigo",
+          "b": "un amigo viejo",
+          "note": {
+            "en": "Un viejo amigo: a friend for years. Un amigo viejo: a friend who is old.",
+            "es": "Un viejo amigo: amigo de años. Un amigo viejo: de mucha edad."
+          },
+          "examples": [
+            {
+              "es": "Beto es un viejo amigo.",
+              "tr": {
+                "en": "Beto is an old friend of mine.",
+                "es": "Beto es un viejo amigo."
+              }
+            },
+            {
+              "es": "Tengo un amigo viejo que juega ajedrez.",
+              "tr": {
+                "en": "I have an elderly friend who plays chess.",
+                "es": "Tengo un amigo viejo que juega ajedrez."
+              }
+            }
+          ]
+        },
+        {
+          "a": "un pobre hombre",
+          "b": "un hombre pobre",
+          "note": {
+            "en": "Un pobre hombre: you feel sorry for him. Un hombre pobre: he has no money.",
+            "es": "Un pobre hombre: da lástima. Un hombre pobre: no tiene dinero."
+          },
+          "examples": [
+            {
+              "es": "El pobre hombre perdió sus lentes.",
+              "tr": {
+                "en": "The poor man lost his glasses.",
+                "es": "El pobre hombre perdió sus lentes."
+              }
+            },
+            {
+              "es": "Fue un hombre pobre y muy generoso.",
+              "tr": {
+                "en": "He was a man with little money and very generous.",
+                "es": "Fue un hombre pobre y muy generoso."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Mexicans often put puro before a noun to mean nothing but: puras deudas.",
+        "es": "En México, puro delante es solamente: puras deudas."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Most Spanish adjectives follow the noun and tell you which one is meant. Placed before the noun, they give a quality that we take for granted. A handful change their meaning with the place, such as the words for old, poor, great, new, only, certain, half, same and pure. Some get a shorter form before a masculine singular noun, like the words for good, bad, first and third. The short form of big goes before nouns of either gender. Colour, nationality, shape and type stay after the noun.",
+    "es": "En español el adjetivo suele ir detrás del sustantivo y dice cuál es. Delante da una cualidad que se da por hecha. Algunos cambian de significado según el lugar, como viejo, pobre, grande, nuevo, único, cierto, medio, mismo y puro. Ante un masculino singular algunos se acortan, como buen, mal, primer y tercer. Gran va ante masculino y femenino. El color, la nacionalidad, la forma y el tipo van detrás."
+  },
+  "glossary": [
+    {
+      "word": "gran",
+      "gloss": {
+        "en": "great; the short form of grande",
+        "es": "grande delante de un sustantivo"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "pa-ch-01",
+      "sentence": "Tiene veinticinco años y lo conozco desde el kínder: es un ___.",
+      "options": [
+        "amigo viejo",
+        "viejo amigo",
+        "amigo anciano"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Since kínder means a long friendship: viejo goes before amigo.",
+        "es": "Desde el kínder: amistad larga, viejo va antes."
+      },
+      "wrong": {
+        "amigo viejo": {
+          "en": "After amigo it means aged, but he is twenty-five.",
+          "es": "Detrás sería de mucha edad, y tiene veinticinco."
+        },
+        "amigo anciano": {
+          "en": "Anciano is very old, and he is twenty-five.",
+          "es": "Anciano es muy mayor, y tiene veinticinco."
+        }
+      },
+      "examples": [
+        "Ana es una vieja amiga de mi mamá.",
+        "Fui a ver a un viejo maestro."
+      ],
+      "tr": {
+        "en": "He is twenty-five and I have known him since kindergarten: an old friend.",
+        "es": "Tiene veinticinco años y lo conozco desde el kínder: es un viejo amigo."
+      }
+    },
+    {
+      "id": "pa-ch-02",
+      "sentence": "Lo conocí el lunes y ya cumplió noventa: es un ___.",
+      "options": [
+        "viejo amigo",
+        "viejo amigos",
+        "amigo viejo"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Met on Monday, aged ninety: viejo after amigo means age.",
+        "es": "Lo conocí el lunes: viejo detrás es la edad."
+      },
+      "wrong": {
+        "viejo amigo": {
+          "en": "Before amigo it means long-time, but they met on Monday.",
+          "es": "Delante sería de años, y lo conoció el lunes."
+        },
+        "viejo amigos": {
+          "en": "Es un is singular, so amigos does not fit.",
+          "es": "Es un es singular: amigos no va."
+        }
+      },
+      "examples": [
+        "Mi vecino es un señor viejo y muy simpático.",
+        "Adoptamos un perro viejo."
+      ],
+      "tr": {
+        "en": "I met him on Monday and he has turned ninety: an elderly friend.",
+        "es": "Lo conocí el lunes y ya cumplió noventa: es un amigo viejo."
+      }
+    },
+    {
+      "id": "pa-ch-03",
+      "sentence": "El dueño de tres hoteles se rompió las piernas. ¡___!",
+      "options": [
+        "Pobre hombre",
+        "Hombre pobre",
+        "Pobres hombre"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "He owns three hotels, so pobre is pity and goes before.",
+        "es": "Tiene tres hoteles: pobre es lástima y va antes."
+      },
+      "wrong": {
+        "Hombre pobre": {
+          "en": "After hombre it means without money, but he owns three hotels.",
+          "es": "Detrás es sin dinero, y tiene hoteles."
+        },
+        "Pobres hombre": {
+          "en": "El dueño is one man, so pobre stays singular.",
+          "es": "El dueño es uno solo: pobre en singular."
+        }
+      },
+      "examples": [
+        "Pobre señora, le robaron el bolso.",
+        "Pobre gato, está mojado."
+      ],
+      "tr": {
+        "en": "The owner of three hotels broke his legs. Poor man!",
+        "es": "El dueño de tres hoteles se rompió las piernas. ¡Pobre hombre!"
+      }
+    },
+    {
+      "id": "pa-ch-04",
+      "sentence": "Mi abuelo era muy feliz, pero nunca tuvo dinero: era un ___.",
+      "options": [
+        "pobre hombre",
+        "hombre pobre",
+        "hombre pobres"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Never had money: pobre goes after hombre.",
+        "es": "Nunca tuvo dinero: pobre va detrás de hombre."
+      },
+      "wrong": {
+        "pobre hombre": {
+          "en": "Before hombre it means pitiable, but he was very happy.",
+          "es": "Delante da lástima, y él era muy feliz."
+        },
+        "hombre pobres": {
+          "en": "Era un is singular, so pobres does not fit.",
+          "es": "Era un es singular: pobres no va."
+        }
+      },
+      "examples": [
+        "Es una familia pobre.",
+        "Creció en un pueblo pobre."
+      ],
+      "tr": {
+        "en": "My grandpa was very happy but never had money: a poor man.",
+        "es": "Mi abuelo era muy feliz, pero nunca tuvo dinero: era un hombre pobre."
+      }
+    },
+    {
+      "id": "pa-ch-05",
+      "sentence": "El maestro mide uno cincuenta, pero cambió a todo el pueblo: un ___.",
+      "options": [
+        "hombre grande",
+        "grande hombre",
+        "gran hombre"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "He is short, so this is admiration: gran before hombre.",
+        "es": "Es bajito: es admiración, gran va antes."
+      },
+      "wrong": {
+        "hombre grande": {
+          "en": "After hombre it means big or elderly, but he is short.",
+          "es": "Detrás es corpulento o mayor, y es bajito."
+        },
+        "grande hombre": {
+          "en": "Before a singular noun, grande shortens to gran.",
+          "es": "Ante sustantivo singular, grande queda en gran."
+        }
+      },
+      "examples": [
+        "Fue un gran presidente.",
+        "Es un gran médico."
+      ],
+      "tr": {
+        "en": "The teacher is one metre fifty but changed the whole village: a great man.",
+        "es": "El maestro mide uno cincuenta, pero cambió a todo el pueblo: un gran hombre."
+      }
+    },
+    {
+      "id": "pa-ch-06",
+      "sentence": "El refrigerador nuevo no pasa por la puerta: viene en una ___.",
+      "options": [
+        "caja grande",
+        "gran caja",
+        "caja gran"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It does not fit through the door: size, so grande goes after.",
+        "es": "No pasa por la puerta: es tamaño, grande detrás."
+      },
+      "wrong": {
+        "gran caja": {
+          "en": "Gran praises the box, but here the trouble is size.",
+          "es": "Gran alaba la caja, y aquí el problema es el tamaño."
+        },
+        "caja gran": {
+          "en": "Gran only stands before the noun, never after caja.",
+          "es": "Gran solo va antes del sustantivo, no tras caja."
+        }
+      },
+      "examples": [
+        "Vivimos en una casa grande.",
+        "Trae una maleta grande."
+      ],
+      "tr": {
+        "en": "The new fridge does not fit through the door: it comes in a big box.",
+        "es": "El refrigerador nuevo no pasa por la puerta: viene en una caja grande."
+      }
+    },
+    {
+      "id": "pa-ch-07",
+      "sentence": "Nadie más en el mundo pinta así: ella tiene ___.",
+      "options": [
+        "un único estilo",
+        "un estilo única",
+        "un estilo único"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Nobody else paints like that: único goes after, matchless.",
+        "es": "Nadie más pinta así: único va detrás, sin igual."
+      },
+      "wrong": {
+        "un único estilo": {
+          "en": "Before estilo it counts: only one style, not a matchless one.",
+          "es": "Delante cuenta: un solo estilo, no sin igual."
+        },
+        "un estilo única": {
+          "en": "Estilo is masculine, so única does not agree.",
+          "es": "Estilo es masculino: única no concuerda."
+        }
+      },
+      "examples": [
+        "Tiene una voz única.",
+        "Es un lugar único."
+      ],
+      "tr": {
+        "en": "Nobody else in the world paints like that: she has a unique style.",
+        "es": "Nadie más en el mundo pinta así: ella tiene un estilo único."
+      }
+    },
+    {
+      "id": "pa-ch-08",
+      "sentence": "Nunca he tenido carro y no quiero uno usado: quiero un ___.",
+      "options": [
+        "nuevo carro",
+        "carro nueva",
+        "carro nuevo"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "No used one and no earlier car: unused, so after carro.",
+        "es": "Ni usado ni otro anterior: sin usar, detrás."
+      },
+      "wrong": {
+        "nuevo carro": {
+          "en": "Before carro it means another one, but there was never a first.",
+          "es": "Delante es otro, y nunca tuvo uno."
+        },
+        "carro nueva": {
+          "en": "Carro is masculine, so nueva does not agree.",
+          "es": "Carro es masculino: nueva no concuerda."
+        }
+      },
+      "examples": [
+        "Huele a zapato nuevo.",
+        "Compramos un colchón nuevo."
+      ],
+      "tr": {
+        "en": "I have never had a car and I do not want a used one: a brand new car.",
+        "es": "Nunca he tenido carro y no quiero uno usado: quiero un carro nuevo."
+      }
+    },
+    {
+      "id": "pa-ch-09",
+      "sentence": "En el taller hay once señores y Rosa: es la ___.",
+      "options": [
+        "única mujer",
+        "mujer única",
+        "único mujer"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Eleven men and Rosa: única before means the only one.",
+        "es": "Once señores y Rosa: única antes es la sola."
+      },
+      "wrong": {
+        "mujer única": {
+          "en": "After mujer it praises her as special, not counts her.",
+          "es": "Detrás la alaba como sin igual, no la cuenta."
+        },
+        "único mujer": {
+          "en": "Mujer is feminine, so it needs única.",
+          "es": "Mujer es femenino: pide única."
+        }
+      },
+      "examples": [
+        "Es mi único par de zapatos.",
+        "Fue la única vez."
+      ],
+      "tr": {
+        "en": "The workshop has eleven men and Rosa: she is the only woman.",
+        "es": "En el taller hay once señores y Rosa: es la única mujer."
+      }
+    },
+    {
+      "id": "pa-ch-10",
+      "sentence": "Me lo contó ___, y no voy a decir su nombre.",
+      "options": [
+        "una persona cierta",
+        "cierta persona",
+        "persona cierta"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The name stays hidden: cierta before means some person.",
+        "es": "El nombre se calla: cierta antes es alguna."
+      },
+      "wrong": {
+        "una persona cierta": {
+          "en": "After persona it means sure or true, which fits nobody here.",
+          "es": "Detrás es segura o verdadera, y aquí no cabe."
+        },
+        "persona cierta": {
+          "en": "The speaker hides who it is, so cierta goes first.",
+          "es": "Se oculta quién es: cierta va primero."
+        }
+      },
+      "examples": [
+        "Cierto vecino se llevó mi periódico.",
+        "Hay cierto olor a gas."
+      ],
+      "tr": {
+        "en": "A certain person told me, and I will not say the name.",
+        "es": "Me lo contó cierta persona, y no voy a decir su nombre."
+      }
+    },
+    {
+      "id": "pa-ch-11",
+      "sentence": "Me descontaron la mitad: este mes cobro ___.",
+      "options": [
+        "un sueldo medio",
+        "sueldo medio",
+        "medio sueldo"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Half was taken off, so medio goes before: half a salary.",
+        "es": "Quitaron la mitad: medio va antes."
+      },
+      "wrong": {
+        "un sueldo medio": {
+          "en": "After sueldo it means average, not cut in half.",
+          "es": "Detrás es promedio, no la mitad."
+        },
+        "sueldo medio": {
+          "en": "Sueldo medio is the average pay, but half is missing here.",
+          "es": "Sueldo medio es el promedio, y aquí falta la mitad."
+        }
+      },
+      "examples": [
+        "Me tomé medio litro.",
+        "Esperé media hora."
+      ],
+      "tr": {
+        "en": "They docked half: this month I get half a salary.",
+        "es": "Me descontaron la mitad: este mes cobro medio sueldo."
+      }
+    },
+    {
+      "id": "pa-ch-12",
+      "sentence": "Ayer me atendió una doctora y hoy me tocó la ___.",
+      "options": [
+        "misma doctora",
+        "doctora misma",
+        "mismo doctora"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Yesterday and today one person: misma goes before.",
+        "es": "Ayer y hoy la de antes: misma va antes."
+      },
+      "wrong": {
+        "doctora misma": {
+          "en": "After doctora it means the doctor in person, not as yesterday.",
+          "es": "Detrás es ella en persona, no la de ayer."
+        },
+        "mismo doctora": {
+          "en": "Doctora is feminine, so it needs misma.",
+          "es": "Doctora es femenino: pide misma."
+        }
+      },
+      "examples": [
+        "Vivimos en la misma calle.",
+        "Pidió lo del mismo día."
+      ],
+      "tr": {
+        "en": "A doctor saw me yesterday and today I got the same doctor.",
+        "es": "Ayer me atendió una doctora y hoy me tocó la misma doctora."
+      }
+    },
+    {
+      "id": "pa-ch-13",
+      "sentence": "Pedí sopa de fideo y me trajeron ___: ni un fideo.",
+      "options": [
+        "agua pura",
+        "pura agua",
+        "puro agua"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Not one noodle: nothing but water, so puro goes before.",
+        "es": "Ni un fideo: solamente agua, puro va antes."
+      },
+      "wrong": {
+        "agua pura": {
+          "en": "After agua it means clean water, not a soup without noodles.",
+          "es": "Detrás es agua limpia, no una sopa sin fideos."
+        },
+        "puro agua": {
+          "en": "Agua is feminine, so before it you say pura.",
+          "es": "Agua es femenino: se dice pura agua."
+        }
+      },
+      "examples": [
+        "En la fila había puras señoras.",
+        "Me dio puro cambio."
+      ],
+      "tr": {
+        "en": "I ordered noodle soup and got nothing but water: not one noodle.",
+        "es": "Pedí sopa de fideo y me trajeron pura agua: ni un fideo."
+      }
+    },
+    {
+      "id": "pa-ch-14",
+      "sentence": "En la sala hay dos mesas. Deja las flores en la ___.",
+      "options": [
+        "redonda mesa",
+        "mesa redondo",
+        "mesa redonda"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The shape says which table, so it goes after mesa.",
+        "es": "La forma dice cuál mesa: va detrás."
+      },
+      "wrong": {
+        "redonda mesa": {
+          "en": "Dos mesas asks which one, and shape then goes after.",
+          "es": "Dos mesas pide decir cuál: la forma va detrás."
+        },
+        "mesa redondo": {
+          "en": "Mesa is feminine, so redondo does not agree.",
+          "es": "Mesa es femenino: redondo no concuerda."
+        }
+      },
+      "examples": [
+        "Quiero la camisa blanca.",
+        "Usa la puerta principal."
+      ],
+      "tr": {
+        "en": "There are two tables in the living room. Put the flowers on the round one.",
+        "es": "En la sala hay dos mesas. Deja las flores en la mesa redonda."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "pa-match-01",
+      "pairs": [
+        {
+          "es": "un viejo amigo",
+          "en": "a long-time friend"
+        },
+        {
+          "es": "un amigo viejo",
+          "en": "an elderly friend"
+        },
+        {
+          "es": "una gran casa",
+          "en": "a splendid house"
+        },
+        {
+          "es": "una casa grande",
+          "en": "a big house"
+        },
+        {
+          "es": "un talento único",
+          "en": "a unique talent"
+        },
+        {
+          "es": "puro chisme",
+          "en": "nothing but gossip"
+        }
+      ]
+    },
+    {
+      "id": "pa-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Don Chema riega mis plantas cuando viajo: es un ___ (bueno) vecino.",
+      "answer": "buen",
+      "table": "posicion-frases",
+      "wrong": {
+        "bueno": {
+          "en": "Vecino is masculine singular and comes next: buen.",
+          "es": "Vecino es masculino singular y va después: buen."
+        }
+      }
+    },
+    {
+      "id": "pa-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi papá llegó de ___ (malo) humor porque no había agua.",
+      "answer": "mal",
+      "table": "posicion-frases",
+      "wrong": {
+        "malo": {
+          "en": "Humor is masculine singular and follows: mal.",
+          "es": "Humor es masculino singular y va después: mal."
+        }
+      }
+    },
+    {
+      "id": "pa-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El ___ (primero) día en la oficina me perdí dos veces.",
+      "answer": "primer",
+      "table": "posicion-frases",
+      "wrong": {
+        "primero": {
+          "en": "Primero loses the o before día.",
+          "es": "Primero pierde la o ante día."
+        }
+      }
+    },
+    {
+      "id": "pa-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Vivimos en el ___ (tercero) piso y el elevador nunca sirve.",
+      "answer": "tercer",
+      "table": "posicion-frases",
+      "wrong": {
+        "tercero": {
+          "en": "Tercero loses the o before piso.",
+          "es": "Tercero pierde la o ante piso."
+        }
+      }
+    },
+    {
+      "id": "pa-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "¿Tienes ___ (alguno) problema con que mi suegra llegue el sábado?",
+      "answer": "algún",
+      "table": "posicion-frases",
+      "wrong": {
+        "alguno": {
+          "en": "Before problema, masculine, alguno becomes algún.",
+          "es": "Ante problema, masculino, alguno queda en algún."
+        }
+      }
+    },
+    {
+      "id": "pa-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Los domingos no hay ___ (ninguno) taller abierto en mi colonia.",
+      "answer": "ningún",
+      "table": "posicion-frases",
+      "wrong": {
+        "ninguno": {
+          "en": "Before taller, masculine, ninguno becomes ningún.",
+          "es": "Ante taller, masculino, ninguno queda en ningún."
+        }
+      }
+    },
+    {
+      "id": "pa-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi abuela crió sola a ocho hijos: fue una ___ (grande) mujer.",
+      "answer": "gran",
+      "table": "posicion-frases",
+      "wrong": {
+        "grande": {
+          "en": "Raising eight alone is admirable, not size: gran before mujer.",
+          "es": "Criar sola a ocho es admirable, no tamaño: gran."
+        }
+      }
+    },
+    {
+      "id": "pa-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El perro de al lado pesa setenta kilos: es un perro ___ (grande).",
+      "answer": "grande",
+      "table": "posicion-frases",
+      "wrong": {
+        "gran": {
+          "en": "Seventy kilos is size, and it comes after perro: grande.",
+          "es": "Setenta kilos es tamaño, y va detrás de perro: grande."
+        }
+      }
+    },
+    {
+      "id": "pa-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Tiene treinta años, diez trabajando conmigo: es un ___ (compañero, viejo).",
+      "answer": "viejo compañero",
+      "table": "posicion-frases",
+      "wrong": {
+        "compañero viejo": {
+          "en": "He is only thirty: viejo means long-time, so before.",
+          "es": "Tiene treinta: viejo es de hace mucho, va antes."
+        }
+      }
+    },
+    {
+      "id": "pa-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "A la niña se le cayó el helado: ¡___ (niña, pobre)!",
+      "answer": "pobre niña",
+      "table": "posicion-frases",
+      "wrong": {
+        "niña pobre": {
+          "en": "A fallen ice cream is about pity, not money.",
+          "es": "Un helado caído da lástima; no habla de dinero."
+        }
+      }
+    },
+    {
+      "id": "pa-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "De su viaje a Chiapas me trajo un kilo de ___ (mexicano, café).",
+      "answer": "café mexicano",
+      "table": "posicion-frases",
+      "wrong": {
+        "mexicano café": {
+          "en": "Mexicano is a nationality: it goes after café.",
+          "es": "Mexicano es nacionalidad: va detrás de café."
+        }
+      }
+    },
+    {
+      "id": "pa-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Hay dos pares junto a la puerta: pásame los ___ (rojos, zapatos).",
+      "answer": "zapatos rojos",
+      "table": "posicion-frases",
+      "wrong": {
+        "rojos zapatos": {
+          "en": "The colour says which pair, so it goes after zapatos.",
+          "es": "El color dice cuál par: va detrás de zapatos."
+        }
+      }
+    },
+    {
+      "id": "pa-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Estoy a dieta, así que solo me comí ___ (torta, media).",
+      "answer": "media torta",
+      "table": "posicion-frases",
+      "wrong": {
+        "torta media": {
+          "en": "On a diet means half of it: media goes before.",
+          "es": "A dieta es la mitad: media va antes."
+        }
+      }
+    },
+    {
+      "id": "pa-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Ya no es chisme, hay acta y fotos: es una ___ (noticia, cierta).",
+      "answer": "noticia cierta",
+      "table": "posicion-frases",
+      "wrong": {
+        "cierta noticia": {
+          "en": "Proof makes it true, so cierta goes after.",
+          "es": "Con pruebas es verdadera: cierta va detrás."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-01",
+      "es": "Mi querida abuela cumple noventa.",
+      "target": "querida",
+      "tr": {
+        "en": "My dear grandma turns ninety.",
+        "es": "Mi querida abuela cumple noventa."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a quality we already take for granted",
+            "es": "una cualidad que ya se da por hecha"
+          }
+        },
+        {
+          "text": {
+            "en": "which of two grandmothers is meant",
+            "es": "cuál de dos abuelas es"
+          },
+          "wrong": {
+            "en": "To pick one out, the adjective would follow abuela.",
+            "es": "Para distinguir, iría detrás de abuela."
+          }
+        },
+        {
+          "text": {
+            "en": "that she cost a lot of money",
+            "es": "que costó mucho dinero"
+          },
+          "wrong": {
+            "en": "With a relative, querida means loved, not expensive.",
+            "es": "Con un pariente es amada, no cara."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-02",
+      "es": "Pásame la camisa azul.",
+      "target": "azul",
+      "tr": {
+        "en": "Pass me the blue shirt.",
+        "es": "Pásame la camisa azul."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a compliment to the shirt",
+            "es": "un elogio a la camisa"
+          },
+          "wrong": {
+            "en": "A colour after the noun describes, it does not praise.",
+            "es": "Un color detrás describe, no elogia."
+          }
+        },
+        {
+          "text": {
+            "en": "which shirt the speaker wants",
+            "es": "cuál camisa quiere"
+          }
+        },
+        {
+          "text": {
+            "en": "that every shirt is blue",
+            "es": "que todas las camisas son azules"
+          },
+          "wrong": {
+            "en": "After camisa, azul singles one out from others.",
+            "es": "Detrás de camisa, azul separa una de otras."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-03",
+      "es": "Es un pobre hombre.",
+      "target": "pobre",
+      "tr": {
+        "en": "He is a poor soul.",
+        "es": "Es un pobre hombre."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "he has very little money",
+            "es": "tiene muy poco dinero"
+          },
+          "wrong": {
+            "en": "For money, pobre would follow hombre.",
+            "es": "Para el dinero, pobre iría detrás."
+          }
+        },
+        {
+          "text": {
+            "en": "he works for the poor",
+            "es": "trabaja para los pobres"
+          },
+          "wrong": {
+            "en": "Pobre describes him here; no work is mentioned.",
+            "es": "Pobre lo describe; no hay ningún trabajo."
+          }
+        },
+        {
+          "text": {
+            "en": "the speaker feels sorry for him",
+            "es": "al que habla le da lástima"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-04",
+      "es": "Hoy es un gran día.",
+      "target": "gran",
+      "tr": {
+        "en": "Today is a great day.",
+        "es": "Hoy es un gran día."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "an important and happy day",
+            "es": "un día importante y feliz"
+          }
+        },
+        {
+          "text": {
+            "en": "a day with many hours",
+            "es": "un día de muchas horas"
+          },
+          "wrong": {
+            "en": "Before día, gran is about worth, not length.",
+            "es": "Antes de día, gran es valor, no duración."
+          }
+        },
+        {
+          "text": {
+            "en": "a day that came before",
+            "es": "un día que ya pasó"
+          },
+          "wrong": {
+            "en": "Hoy and es show the day is today.",
+            "es": "Hoy y es indican que es ahora."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-05",
+      "es": "Necesito una nueva llave.",
+      "target": "nueva",
+      "tr": {
+        "en": "I need a new key.",
+        "es": "Necesito una nueva llave."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "one that nobody has ever used",
+            "es": "una que nadie ha usado"
+          },
+          "wrong": {
+            "en": "Unused would put nueva after llave.",
+            "es": "Sin usar iría detrás de llave."
+          }
+        },
+        {
+          "text": {
+            "en": "another one, to replace the old",
+            "es": "otra, en lugar de la anterior"
+          }
+        },
+        {
+          "text": {
+            "en": "the last one left",
+            "es": "la última que queda"
+          },
+          "wrong": {
+            "en": "Última would say last; nueva means another.",
+            "es": "Última diría eso; nueva es otra."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "pa-why-06",
+      "es": "Llegó el primer camión.",
+      "target": "primer",
+      "tr": {
+        "en": "The first bus has arrived.",
+        "es": "Llegó el primer camión."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the main and best truck",
+            "es": "el principal y el mejor"
+          },
+          "wrong": {
+            "en": "Primer counts order in line, not quality.",
+            "es": "Primer cuenta el orden, no la calidad."
+          }
+        },
+        {
+          "text": {
+            "en": "a short form used before every noun",
+            "es": "forma corta ante cualquier sustantivo"
+          },
+          "wrong": {
+            "en": "Before a feminine noun it stays primera.",
+            "es": "Ante femenino queda primera."
+          }
+        },
+        {
+          "text": {
+            "en": "a short form before a masculine noun",
+            "es": "forma corta ante masculino"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}
