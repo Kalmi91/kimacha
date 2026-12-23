@@ -11,6 +11,7 @@ import { isMicOffError, isNothingHeardError, recognitionAvailable, useRecognizer
 import { localDateString } from '@/lib/usageStats';
 
 import { sendTalk, type TalkFail, type TalkRequest } from './client';
+import { makeEasier } from './easier';
 import { loadTalkMaterial } from './focus';
 import { guardRepeat } from './guard';
 import { buildDirective, buildMessages, buildSystem } from './prompt';
@@ -165,7 +166,11 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       commit(next);
       void flushLog(next);
       sayMaria(reply.say, !typingRef.current);
-    }, async (reply) => guardRepeat(s, reply));
+    }, async (reply, signal) => {
+      const guarded = guardRepeat(s, reply);
+      if (guarded !== reply) return guarded;
+      return makeEasier(req, reply, { level: task.level }, sendTalk, signal);
+    });
   }, [commit, dispatch, flushLog, sayMaria, source, target]);
 
   const hear = useCallback((text: string, typed: boolean) => {
