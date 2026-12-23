@@ -1,0 +1,1396 @@
+{
+  "schema": 2,
+  "topic": "possessive_pronouns",
+  "level": "A1",
+  "title": {
+    "en": "Mine, Yours, Whose",
+    "es": "Mine, yours, whose"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A word like “mine” replaces “my” + noun: “my phone” becomes “mine”. Spanish says “el mío” or “la mía”, but English uses no article. The form never changes for gender or plural. “His” is the same before a noun and alone. To ask who owns something, use “whose”.",
+        "es": "Una palabra como «mine» sustituye a «my» + sustantivo: «my phone» cambia a «mine». El español dice «el mío» o «la mía», pero el inglés no usa artículo. La forma nunca cambia por género ni por plural. «His» es igual antes de un sustantivo y solo. Para preguntar de quién es algo, usa «whose»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "pp-forms",
+      "title": {
+        "en": "Before a noun and alone",
+        "es": "Antes de un sustantivo y solo"
+      },
+      "header": [
+        {
+          "en": "before a noun",
+          "es": "antes de un sustantivo"
+        },
+        {
+          "en": "alone",
+          "es": "solo"
+        }
+      ],
+      "rows": [
+        [
+          "my",
+          "mine"
+        ],
+        [
+          "your",
+          "yours"
+        ],
+        [
+          "his",
+          "his"
+        ],
+        [
+          "her",
+          "hers"
+        ],
+        [
+          "our",
+          "ours"
+        ],
+        [
+          "their",
+          "theirs"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to use it",
+        "es": "Cómo se usa"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "With a noun: my. Without a noun: mine.",
+            "es": "Con sustantivo: my. Sin sustantivo: mine."
+          },
+          "examples": [
+            {
+              "es": "This is my seat.",
+              "tr": {
+                "en": "This is my seat.",
+                "es": "Este es mi asiento."
+              }
+            },
+            {
+              "es": "This seat is mine.",
+              "tr": {
+                "en": "This seat is mine.",
+                "es": "Este asiento es mío."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Ask about the owner with whose, with or without a noun.",
+            "es": "Pregunta por el dueño con whose, con o sin sustantivo."
+          },
+          "examples": [
+            {
+              "es": "Whose is this?",
+              "tr": {
+                "en": "Whose is this?",
+                "es": "¿De quién es esto?"
+              }
+            },
+            {
+              "es": "Whose bag is this?",
+              "tr": {
+                "en": "Whose bag is this?",
+                "es": "¿De quién es esta bolsa?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After “of”: a friend of mine, a cousin of hers.",
+            "es": "Después de «of»: a friend of mine, a cousin of hers."
+          },
+          "examples": [
+            {
+              "es": "Leo is a friend of mine.",
+              "tr": {
+                "en": "Leo is a friend of mine.",
+                "es": "Leo es un amigo mío."
+              }
+            },
+            {
+              "es": "Mia is a cousin of hers.",
+              "tr": {
+                "en": "Mia is a cousin of hers.",
+                "es": "Mia es una prima suya (de ella)."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Do not forget",
+        "es": "No lo olvides"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "No apostrophe: yours, hers, ours, theirs.",
+            "es": "Sin apóstrofo: yours, hers, ours, theirs."
+          },
+          "examples": [
+            {
+              "es": "That car is theirs.",
+              "tr": {
+                "en": "That car is theirs.",
+                "es": "Ese carro es de ellos."
+              }
+            },
+            {
+              "es": "The blue one is hers.",
+              "tr": {
+                "en": "The blue one is hers.",
+                "es": "El azul es de ella."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “the mine”; say “mine”.",
+        "es": "No digas «the mine», di «mine»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “mines”: “These are mine”.",
+        "es": "No digas «mines»: «These are mine»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “Of who is this?”; say “Whose is this?”.",
+        "es": "No digas «Of who is this?», di «Whose is this?»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Spanish “suyo” has many meanings: use “hers” for a woman, “his” for a man.",
+        "es": "El «suyo» del español tiene varios sentidos: usa «hers» para una mujer y «his» para un hombre."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The words «mine», «yours», «his», «hers», «ours» and «theirs» stand alone, with no noun after them: «It’s mine». Before a noun use «my»: «my bag», but «The bag is mine». Never put «the» before them, and never add -s for plural things: «These are mine». There is no apostrophe in «yours», «hers», «ours», «theirs». To ask about the owner use «whose»: «Whose is this?», «Whose bag is this?». We also say «a friend of mine».",
+    "es": "Las palabras «mine», «yours», «his», «hers», «ours» y «theirs» van solas, sin sustantivo después: «It’s mine». Antes de un sustantivo usa «my»: «my bag», pero «The bag is mine». Nunca pongas «the» antes de ellas ni agregues -s para cosas en plural: «These are mine». No hay apóstrofo en «yours», «hers», «ours», «theirs». Para preguntar por el dueño usa «whose»: «Whose is this?», «Whose bag is this?». También decimos «a friend of mine»."
+  },
+  "glossary": [
+    {
+      "word": "who’s",
+      "gloss": {
+        "en": "who is",
+        "es": "quién es (who is)"
+      }
+    },
+    {
+      "word": "theirs",
+      "gloss": {
+        "en": "belonging to them",
+        "es": "de ellos / de ellas"
+      }
+    },
+    {
+      "word": "they’re",
+      "gloss": {
+        "en": "they are",
+        "es": "ellos son / están"
+      }
+    },
+    {
+      "word": "gloves",
+      "gloss": {
+        "en": "clothing for the hands",
+        "es": "guantes"
+      }
+    },
+    {
+      "word": "father’s",
+      "gloss": {
+        "en": "of my father",
+        "es": "de (mi) papá"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "pp-01",
+      "sentence": "That’s my phone. It’s ___.",
+      "options": [
+        "mine",
+        "my",
+        "me"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "wrong": {
+        "my": {
+          "en": "“my” needs a noun after it.",
+          "es": "«my» necesita un sustantivo después."
+        },
+        "me": {
+          "en": "“me” names a person, not what a person owns.",
+          "es": "«me» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "The hat is mine.",
+        "This one is mine."
+      ],
+      "tr": {
+        "en": "That’s my phone. It’s mine.",
+        "es": "Ese es mi celular. Es mío."
+      }
+    },
+    {
+      "id": "pp-02",
+      "sentence": "I can’t find my pen. Can I use ___?",
+      "options": [
+        "your",
+        "yours",
+        "you"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“yours” means “your pen” here.",
+        "es": "Aquí «yours» significa «your pen»."
+      },
+      "wrong": {
+        "your": {
+          "en": "“your” needs a noun after it.",
+          "es": "«your» necesita un sustantivo después."
+        },
+        "you": {
+          "en": "“you” names a person, not what a person owns.",
+          "es": "«you» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "I like yours.",
+        "Is this one yours?"
+      ],
+      "tr": {
+        "en": "I can’t find my pen. Can I use yours?",
+        "es": "No encuentro mi pluma. ¿Puedo usar la tuya?"
+      }
+    },
+    {
+      "id": "pp-03",
+      "sentence": "My uncle has a blue car. The red one isn’t ___.",
+      "options": [
+        "him",
+        "he",
+        "his"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“his” can stand alone: it is the same before a noun.",
+        "es": "«his» puede ir solo: es igual que antes de un sustantivo."
+      },
+      "wrong": {
+        "him": {
+          "en": "“him” names a person, not what a person owns.",
+          "es": "«him» nombra a una persona, no lo que tiene."
+        },
+        "he": {
+          "en": "“he” names a person, not what a person owns.",
+          "es": "«he» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "The money is his.",
+        "Is that book his?"
+      ],
+      "tr": {
+        "en": "My uncle has a blue car. The red one isn’t his.",
+        "es": "Mi tío tiene un carro azul. El rojo no es suyo."
+      }
+    },
+    {
+      "id": "pp-04",
+      "sentence": "Ana says the green jacket is ___.",
+      "options": [
+        "she",
+        "hers",
+        "her"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "wrong": {
+        "she": {
+          "en": "“she” names a person, not what a person owns.",
+          "es": "«she» nombra a una persona, no lo que tiene."
+        },
+        "her": {
+          "en": "“her” needs a noun after it.",
+          "es": "«her» necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "The ring is hers.",
+        "Those boots are hers."
+      ],
+      "tr": {
+        "en": "Ana says the green jacket is hers.",
+        "es": "Ana dice que la chamarra verde es suya."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "pp-05",
+      "es": "This pen is mine.",
+      "target": "mine",
+      "tr": {
+        "en": "This pen is mine.",
+        "es": "Esta pluma es mía."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it goes before a noun",
+            "es": "va antes de un sustantivo"
+          },
+          "wrong": {
+            "en": "No noun follows “mine” in this sentence.",
+            "es": "En esta oración no hay sustantivo después de «mine»."
+          }
+        },
+        {
+          "text": {
+            "en": "it stands alone, with no noun after it",
+            "es": "va solo, sin sustantivo después"
+          }
+        },
+        {
+          "text": {
+            "en": "it is the person who does something",
+            "es": "es la persona que hace algo"
+          },
+          "wrong": {
+            "en": "The subject is “This pen”; “mine” tells the owner.",
+            "es": "El sujeto es «This pen»; «mine» dice de quién es."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "pp-06",
+      "sentence": "We live here. This house is ___.",
+      "options": [
+        "our",
+        "us",
+        "ours"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "wrong": {
+        "our": {
+          "en": "“our” needs a noun after it.",
+          "es": "«our» necesita un sustantivo después."
+        },
+        "us": {
+          "en": "“us” names a person, not what a person owns.",
+          "es": "«us» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "The garden is ours.",
+        "The big room is ours."
+      ],
+      "tr": {
+        "en": "We live here. This house is ours.",
+        "es": "Vivimos aquí. Esta casa es nuestra."
+      }
+    },
+    {
+      "id": "pp-07",
+      "sentence": "My parents have that house. It’s ___.",
+      "options": [
+        "theirs",
+        "their",
+        "them"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "wrong": {
+        "their": {
+          "en": "“their” needs a noun after it.",
+          "es": "«their» necesita un sustantivo después."
+        },
+        "them": {
+          "en": "“them” names a person, not what a person owns.",
+          "es": "«them» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "The car is theirs.",
+        "Theirs is white."
+      ],
+      "tr": {
+        "en": "My parents have that house. It’s theirs.",
+        "es": "Mis papás tienen esa casa. Es de ellos."
+      }
+    },
+    {
+      "id": "pp-08",
+      "sentence": "These shoes are ___, not yours.",
+      "options": [
+        "mines",
+        "mine",
+        "my"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“mine” stays the same with plural things.",
+        "es": "«mine» no cambia con cosas en plural."
+      },
+      "wrong": {
+        "mines": {
+          "en": "“mines” is wrong here: no -s, even for plural things.",
+          "es": "«mines» está mal aquí: no lleva -s, ni con cosas en plural."
+        },
+        "my": {
+          "en": "“my” needs a noun after it.",
+          "es": "«my» necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "The gloves are mine.",
+        "Those two are mine."
+      ],
+      "tr": {
+        "en": "These shoes are mine, not yours.",
+        "es": "Estos zapatos son míos, no tuyos."
+      }
+    },
+    {
+      "id": "pp-09",
+      "sentence": "Your room is big, but ___ is small.",
+      "options": [
+        "my",
+        "the mine",
+        "mine"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“mine” means “my room” and takes no article.",
+        "es": "«mine» significa «my room» y no lleva artículo."
+      },
+      "wrong": {
+        "my": {
+          "en": "“my” needs a noun after it.",
+          "es": "«my» necesita un sustantivo después."
+        },
+        "the mine": {
+          "en": "No article goes before “mine”, unlike Spanish “el mío”.",
+          "es": "Antes de «mine» no va artículo, a diferencia de «el mío»."
+        }
+      },
+      "examples": [
+        "Mine is very small.",
+        "Is yours small too?"
+      ],
+      "tr": {
+        "en": "Your room is big, but mine is small.",
+        "es": "Tu cuarto es grande, pero el mío es chico."
+      }
+    },
+    {
+      "id": "pp-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Es mío.",
+          "en": "It’s mine."
+        },
+        {
+          "es": "Es tuyo.",
+          "en": "It’s yours."
+        },
+        {
+          "es": "Es de él.",
+          "en": "It’s his."
+        },
+        {
+          "es": "Es de ella.",
+          "en": "It’s hers."
+        },
+        {
+          "es": "Es nuestro.",
+          "en": "It’s ours."
+        },
+        {
+          "es": "Es de ellos.",
+          "en": "It’s theirs."
+        }
+      ]
+    },
+    {
+      "id": "pp-11",
+      "sentence": "___ bag is this?",
+      "options": [
+        "Whose",
+        "Who’s",
+        "Who"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“Whose” + noun asks who owns it.",
+        "es": "«Whose» + sustantivo pregunta de quién es."
+      },
+      "wrong": {
+        "Who’s": {
+          "en": "“Who’s” means “who is”.",
+          "es": "«Who’s» significa «who is»."
+        },
+        "Who": {
+          "en": "“Who” asks about a person, not about the owner.",
+          "es": "«Who» pregunta por una persona, no por el dueño."
+        }
+      },
+      "examples": [
+        "Whose coat is that?",
+        "Whose dog is that?"
+      ],
+      "tr": {
+        "en": "Whose bag is this?",
+        "es": "¿De quién es esta bolsa?"
+      }
+    },
+    {
+      "id": "pp-12",
+      "sentence": "___ are these keys?",
+      "options": [
+        "Who",
+        "Whose",
+        "Of who"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“Whose” can stand alone before “are these”.",
+        "es": "«Whose» puede ir solo antes de «are these»."
+      },
+      "wrong": {
+        "Who": {
+          "en": "“Who” would ask which people the keys are.",
+          "es": "«Who» preguntaría qué personas son las llaves."
+        },
+        "Of who": {
+          "en": "English does not copy “¿De quién?” word for word.",
+          "es": "El inglés no copia «¿De quién?» palabra por palabra."
+        }
+      },
+      "examples": [
+        "Whose are those boots?",
+        "Whose is that dog?"
+      ],
+      "tr": {
+        "en": "Whose are these keys?",
+        "es": "¿De quién son estas llaves?"
+      }
+    },
+    {
+      "id": "pp-13",
+      "sentence": "Luis is a good friend of ___.",
+      "options": [
+        "me",
+        "my",
+        "mine"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "We say “a friend of mine”.",
+        "es": "Se dice «a friend of mine»."
+      },
+      "wrong": {
+        "me": {
+          "en": "“a friend of me” copies Spanish; English needs “mine”.",
+          "es": "«a friend of me» copia al español; el inglés pide «mine»."
+        },
+        "my": {
+          "en": "“my” needs a noun after it.",
+          "es": "«my» necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "She is a neighbor of mine.",
+        "He is a cousin of mine."
+      ],
+      "tr": {
+        "en": "Luis is a good friend of mine.",
+        "es": "Luis es un buen amigo mío."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "pp-14",
+      "es": "These books are mine.",
+      "target": "mine",
+      "tr": {
+        "en": "These books are mine.",
+        "es": "Estos libros son míos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the form stays the same for plural things",
+            "es": "la forma no cambia con cosas en plural"
+          }
+        },
+        {
+          "text": {
+            "en": "there is only one book",
+            "es": "solo hay un libro"
+          },
+          "wrong": {
+            "en": "“These books” is plural.",
+            "es": "«These books» es plural."
+          }
+        },
+        {
+          "text": {
+            "en": "plural things need “mines”",
+            "es": "las cosas en plural piden «mines»"
+          },
+          "wrong": {
+            "en": "English does not add -s here, unlike “los míos”.",
+            "es": "El inglés no agrega -s aquí, a diferencia de «los míos»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "pp-15",
+      "es": "Whose jacket is this?",
+      "target": "Whose",
+      "tr": {
+        "en": "Whose jacket is this?",
+        "es": "¿De quién es esta chamarra?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it means “who is”",
+            "es": "significa «who is»"
+          },
+          "wrong": {
+            "en": "“who is” is written “Who’s”, not “Whose”.",
+            "es": "«who is» se escribe «Who’s», no «Whose»."
+          }
+        },
+        {
+          "text": {
+            "en": "it asks where something is",
+            "es": "pregunta dónde está algo"
+          },
+          "wrong": {
+            "en": "A question about place starts with “where”.",
+            "es": "La pregunta de lugar empieza con «where»."
+          }
+        },
+        {
+          "text": {
+            "en": "it asks who owns something",
+            "es": "pregunta de quién es algo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "pp-16",
+      "sentence": "My sister has a new computer. This one is ___.",
+      "options": [
+        "hers",
+        "his",
+        "she"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The owner is a woman: “hers”.",
+        "es": "La dueña es una mujer: «hers»."
+      },
+      "wrong": {
+        "his": {
+          "en": "“his” is for a man; the owner here is “my sister”.",
+          "es": "«his» es para un hombre; aquí la dueña es «my sister»."
+        },
+        "she": {
+          "en": "“she” names a person, not what a person owns.",
+          "es": "«she» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "That desk is hers.",
+        "Hers is on the table."
+      ],
+      "tr": {
+        "en": "My sister has a new computer. This one is hers.",
+        "es": "Mi hermana tiene una computadora nueva. Esta es suya."
+      }
+    },
+    {
+      "id": "pp-17",
+      "sentence": "Excuse me, is this umbrella ___?",
+      "options": [
+        "your",
+        "you’re",
+        "yours"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "wrong": {
+        "your": {
+          "en": "“your” needs a noun after it.",
+          "es": "«your» necesita un sustantivo después."
+        },
+        "you’re": {
+          "en": "“you’re” means “you are”.",
+          "es": "«you’re» significa «you are»."
+        }
+      },
+      "examples": [
+        "Is that pen yours?",
+        "Are these glasses yours?"
+      ],
+      "tr": {
+        "en": "Excuse me, is this umbrella yours?",
+        "es": "Disculpa, ¿este paraguas es tuyo?"
+      }
+    },
+    {
+      "id": "pp-18",
+      "sentence": "Our dog is small, but ___ is big.",
+      "options": [
+        "their",
+        "them",
+        "theirs"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“theirs” means “their dog”.",
+        "es": "«theirs» significa «their dog»."
+      },
+      "wrong": {
+        "their": {
+          "en": "“their” needs a noun after it.",
+          "es": "«their» necesita un sustantivo después."
+        },
+        "them": {
+          "en": "“them” names a person, not what a person owns.",
+          "es": "«them» nombra a una persona, no lo que tiene."
+        }
+      },
+      "examples": [
+        "Theirs is very old.",
+        "I like theirs."
+      ],
+      "tr": {
+        "en": "Our dog is small, but theirs is big.",
+        "es": "Nuestro perro es chico, pero el de ellos es grande."
+      }
+    },
+    {
+      "id": "pp-19",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿De quién es?",
+          "en": "Whose is it?"
+        },
+        {
+          "es": "¿Es tuyo?",
+          "en": "Is it yours?"
+        },
+        {
+          "es": "un amigo mío",
+          "en": "a friend of mine"
+        },
+        {
+          "es": "una prima nuestra",
+          "en": "a cousin of ours"
+        },
+        {
+          "es": "¿Y el tuyo?",
+          "en": "And yours?"
+        },
+        {
+          "es": "las llaves de ella",
+          "en": "her keys"
+        }
+      ]
+    },
+    {
+      "id": "pp-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "That hat is not yours. I have it, it’s ___.",
+      "answers": [
+        "mine"
+      ],
+      "tr": {
+        "en": "That hat is not yours. I have it, it’s mine.",
+        "es": "Ese sombrero no es tuyo. Yo lo tengo, es mío."
+      },
+      "why": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      }
+    },
+    {
+      "id": "pp-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "My mother has that ring. The ring is ___, not mine.",
+      "answers": [
+        "hers"
+      ],
+      "tr": {
+        "en": "My mother has that ring. The ring is hers, not mine.",
+        "es": "Mi mamá tiene ese anillo. El anillo es suyo, no mío."
+      },
+      "why": {
+        "en": "One woman owns it: “hers”.",
+        "es": "La dueña es una mujer: «hers»."
+      }
+    },
+    {
+      "id": "pp-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "We have two beds. These beds are ___, not theirs.",
+      "answers": [
+        "ours"
+      ],
+      "tr": {
+        "en": "We have two beds. These beds are ours, not theirs.",
+        "es": "Tenemos dos camas. Estas camas son nuestras, no de ellos."
+      },
+      "why": {
+        "en": "“we” owns them: “ours”.",
+        "es": "Los dueños son «we»: «ours»."
+      }
+    },
+    {
+      "id": "pp-20",
+      "sentence": "Their apartment is small. ___ is big.",
+      "options": [
+        "Our",
+        "The our",
+        "Ours"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“Ours” means “our apartment”.",
+        "es": "«Ours» significa «our apartment»."
+      },
+      "wrong": {
+        "Our": {
+          "en": "“Our” needs a noun after it.",
+          "es": "«Our» necesita un sustantivo después."
+        },
+        "The our": {
+          "en": "No article, and “our” cannot stand alone.",
+          "es": "No lleva artículo, y «our» no puede ir solo."
+        }
+      },
+      "examples": [
+        "Ours is on the second floor.",
+        "Ours has two windows."
+      ],
+      "tr": {
+        "en": "Their apartment is small. Ours is big.",
+        "es": "El departamento de ellos es chico. El nuestro es grande."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "pp-21",
+      "es": "Ana is a teacher of mine.",
+      "target": "mine",
+      "tr": {
+        "en": "Ana is a teacher of mine.",
+        "es": "Ana es una maestra mía."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "after “of” we always use “me”",
+            "es": "después de «of» siempre va «me»"
+          },
+          "wrong": {
+            "en": "“a teacher of me” is not natural English.",
+            "es": "«a teacher of me» no es inglés natural."
+          }
+        },
+        {
+          "text": {
+            "en": "after “of” we use the form that stands alone",
+            "es": "después de «of» va la forma que se usa sola"
+          }
+        },
+        {
+          "text": {
+            "en": "a noun is missing after “mine”",
+            "es": "falta un sustantivo después de «mine»"
+          },
+          "wrong": {
+            "en": "“mine” never takes a noun after it here.",
+            "es": "Aquí «mine» nunca lleva sustantivo después."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "pp-22",
+      "es": "That red bag is hers.",
+      "target": "hers",
+      "tr": {
+        "en": "That red bag is hers.",
+        "es": "Esa bolsa roja es de ella."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the -s needs an apostrophe: “her’s”",
+            "es": "la -s necesita apóstrofo: «her’s»"
+          },
+          "wrong": {
+            "en": "“her’s” does not exist in English.",
+            "es": "«her’s» no existe en inglés."
+          }
+        },
+        {
+          "text": {
+            "en": "the -s shows that there are several bags",
+            "es": "la -s indica que hay varias bolsas"
+          },
+          "wrong": {
+            "en": "The -s is not a plural: there is one bag.",
+            "es": "La -s no es plural: hay una sola bolsa."
+          }
+        },
+        {
+          "text": {
+            "en": "the -s is part of the word, with no apostrophe",
+            "es": "la -s es parte de la palabra, sin apóstrofo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "pp-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "My friends have a house. It’s ___, not ours.",
+      "answers": [
+        "theirs"
+      ],
+      "tr": {
+        "en": "My friends have a house. It’s theirs, not ours.",
+        "es": "Mis amigos tienen una casa. Es de ellos, no nuestra."
+      },
+      "why": {
+        "en": "“My friends” are several people: “theirs”.",
+        "es": "«My friends» son varias personas: «theirs»."
+      }
+    },
+    {
+      "id": "pp-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ glasses are these? They’re my father’s.",
+      "answers": [
+        "Whose"
+      ],
+      "tr": {
+        "en": "Whose glasses are these? They’re my father’s.",
+        "es": "¿De quién son estos lentes? Son de mi papá."
+      },
+      "why": {
+        "en": "The answer names the owner, so ask with “whose”.",
+        "es": "La respuesta dice quién es el dueño, así que pregunta con «whose»."
+      }
+    },
+    {
+      "id": "pp-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "These keys are mines.",
+      "wrongIndex": 3,
+      "answer": "mine",
+      "explain": {
+        "en": "“mine” never takes -s here.",
+        "es": "Aquí «mine» nunca lleva -s."
+      },
+      "tr": {
+        "en": "These keys are mine.",
+        "es": "Estas llaves son mías."
+      }
+    },
+    {
+      "id": "pp-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "That yellow scarf is her.",
+      "wrongIndex": 4,
+      "answer": "hers",
+      "explain": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "tr": {
+        "en": "That yellow scarf is hers.",
+        "es": "Esa bufanda amarilla es de ella."
+      }
+    },
+    {
+      "id": "pp-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Who’s pen is this?",
+      "wrongIndex": 0,
+      "answer": "Whose",
+      "explain": {
+        "en": "“Who’s” means “who is”.",
+        "es": "«Who’s» significa «who is»."
+      },
+      "tr": {
+        "en": "Whose pen is this?",
+        "es": "¿De quién es esta pluma?"
+      }
+    },
+    {
+      "id": "pp-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Carlos is a neighbor of me.",
+      "wrongIndex": 5,
+      "answer": "mine",
+      "explain": {
+        "en": "After “of” we use “mine”, not “me”.",
+        "es": "Después de «of» va «mine», no «me»."
+      },
+      "tr": {
+        "en": "Carlos is a neighbor of mine.",
+        "es": "Carlos es un vecino mío."
+      }
+    },
+    {
+      "id": "pp-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Is this glass your?",
+      "wrongIndex": 3,
+      "answer": "yours",
+      "explain": {
+        "en": "No noun follows, so use the form that stands alone.",
+        "es": "No sigue un sustantivo, así que va la forma que se usa sola."
+      },
+      "tr": {
+        "en": "Is this glass yours?",
+        "es": "¿Este vaso es tuyo?"
+      }
+    },
+    {
+      "id": "pp-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "my",
+        "your",
+        "their"
+      ],
+      "es": "This is my room. The bed is ___ too.",
+      "word": "my",
+      "answer": "mine",
+      "tr": {
+        "en": "This is my room. The bed is mine too.",
+        "es": "Este es mi cuarto. La cama también es mía."
+      },
+      "why": {
+        "en": "“my” alone becomes “mine”.",
+        "es": "«my», cuando va solo, cambia a «mine»."
+      }
+    },
+    {
+      "id": "pp-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "my",
+        "your",
+        "her"
+      ],
+      "es": "You have a salad, so this plate is ___.",
+      "word": "your",
+      "answer": "yours",
+      "tr": {
+        "en": "You have a salad, so this plate is yours.",
+        "es": "Tú tienes una ensalada, así que este plato es tuyo."
+      },
+      "why": {
+        "en": "“your” alone becomes “yours”.",
+        "es": "«your», cuando va solo, cambia a «yours»."
+      }
+    },
+    {
+      "id": "pp-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "my",
+        "our",
+        "her"
+      ],
+      "es": "My sister has a bike. The red one is ___.",
+      "word": "her",
+      "answer": "hers",
+      "tr": {
+        "en": "My sister has a bike. The red one is hers.",
+        "es": "Mi hermana tiene una bici. La roja es suya."
+      },
+      "why": {
+        "en": "“her” alone becomes “hers”.",
+        "es": "«her», cuando va solo, cambia a «hers»."
+      }
+    },
+    {
+      "id": "pp-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "your",
+        "his",
+        "our"
+      ],
+      "es": "We live here. The garden is ___.",
+      "word": "our",
+      "answer": "ours",
+      "tr": {
+        "en": "We live here. The garden is ours.",
+        "es": "Vivimos aquí. El jardín es nuestro."
+      },
+      "why": {
+        "en": "“our” alone becomes “ours”.",
+        "es": "«our», cuando va solo, cambia a «ours»."
+      }
+    },
+    {
+      "id": "pp-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "my",
+        "our",
+        "their"
+      ],
+      "es": "The neighbors have a dog. That dog is ___.",
+      "word": "their",
+      "answer": "theirs",
+      "tr": {
+        "en": "The neighbors have a dog. That dog is theirs.",
+        "es": "Los vecinos tienen un perro. Ese perro es de ellos."
+      },
+      "why": {
+        "en": "“their” alone becomes “theirs”.",
+        "es": "«their», cuando va solo, cambia a «theirs»."
+      }
+    },
+    {
+      "id": "pp-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Whose keys are these?",
+        "es": "¿De quién son estas llaves?"
+      },
+      "es": "Whose keys are these?",
+      "accept": [
+        "Whose are these keys?"
+      ]
+    },
+    {
+      "id": "pp-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Is this chair yours?",
+        "es": "¿Esta silla es tuya?"
+      },
+      "es": "Is this chair yours?"
+    },
+    {
+      "id": "pp-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Your phone is new, but mine is old.",
+        "es": "Tu celular es nuevo, pero el mío es viejo."
+      },
+      "es": "Your phone is new, but mine is old."
+    },
+    {
+      "id": "pp-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "A friend of mine works here.",
+        "es": "Un amigo mío trabaja aquí."
+      },
+      "es": "A friend of mine works here."
+    },
+    {
+      "id": "pp-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My house is white and theirs is green.",
+        "es": "Mi casa es blanca y la de ellos es verde."
+      },
+      "es": "My house is white and theirs is green.",
+      "accept": [
+        "Theirs is green and my house is white."
+      ]
+    },
+    {
+      "id": "pp-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "This suitcase is mine.",
+        "es": "Esta maleta es mía."
+      },
+      "answer": "This suitcase isn't mine.",
+      "accept": [
+        "This suitcase is not mine."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only the verb becomes negative; the owner word stays.",
+        "es": "Solo el verbo se niega; la palabra del dueño se queda."
+      }
+    },
+    {
+      "id": "pp-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "These gloves are yours.",
+        "es": "Estos guantes son tuyos."
+      },
+      "answer": "Are these gloves yours?",
+      "wordIds": [],
+      "why": {
+        "en": "The verb “be” goes first; the owner word stays at the end.",
+        "es": "El verbo «be» va primero; la palabra del dueño se queda al final."
+      }
+    },
+    {
+      "id": "pp-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "Those chairs are ours.",
+        "es": "Esas sillas son nuestras."
+      },
+      "answer": "Those chairs aren't ours.",
+      "accept": [
+        "Those chairs are not ours."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only the verb becomes negative; the owner word stays.",
+        "es": "Solo el verbo se niega; la palabra del dueño se queda."
+      }
+    },
+    {
+      "id": "pp-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "That cat is theirs.",
+        "es": "Ese gato es de ellos."
+      },
+      "answer": "Is that cat theirs?",
+      "wordIds": [],
+      "why": {
+        "en": "The verb “be” goes first; the owner word stays at the end.",
+        "es": "El verbo «be» va primero; la palabra del dueño se queda al final."
+      }
+    },
+    {
+      "id": "pp-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "He is a friend of yours.",
+        "es": "Él es un amigo tuyo."
+      },
+      "answer": "Is he a friend of yours?",
+      "wordIds": [],
+      "why": {
+        "en": "The verb “be” goes first; the owner word stays at the end.",
+        "es": "El verbo «be» va primero; la palabra del dueño se queda al final."
+      }
+    }
+  ]
+}

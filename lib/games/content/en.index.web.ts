@@ -80,4 +80,5 @@ export const EN_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'some_any', load: () => packEntry('grammar-en', 'some_any') },
   { id: 'subject_questions', load: () => packEntry('grammar-en', 'subject_questions') },
   { id: 'would_like', load: () => packEntry('grammar-en', 'would_like') },
+  { id: 'possessive_pronouns', load: () => packEntry('grammar-en', 'possessive_pronouns') },
 ];

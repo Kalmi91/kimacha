@@ -79,4 +79,5 @@ export const EN_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'some_any': () => packEntry('grammar-de-en', 'some_any'),
   'subject_questions': () => packEntry('grammar-de-en', 'subject_questions'),
   'would_like': () => packEntry('grammar-de-en', 'would_like'),
+  'possessive_pronouns': () => packEntry('grammar-de-en', 'possessive_pronouns'),
 };

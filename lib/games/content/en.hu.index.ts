@@ -77,4 +77,5 @@ export const EN_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'some_any': () => require('@/data/games/grammar-hu/en/some-any.json'),
   'subject_questions': () => require('@/data/games/grammar-hu/en/subject-questions.json'),
   'would_like': () => require('@/data/games/grammar-hu/en/would-like.json'),
+  'possessive_pronouns': () => require('@/data/games/grammar-hu/en/possessive-pronouns.json'),
 };

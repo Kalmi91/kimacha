@@ -79,4 +79,5 @@ export const EN_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'some_any', load: () => require('@/data/games/grammar/en/some-any.json') },
   { id: 'subject_questions', load: () => require('@/data/games/grammar/en/subject-questions.json') },
   { id: 'would_like', load: () => require('@/data/games/grammar/en/would-like.json') },
+  { id: 'possessive_pronouns', load: () => require('@/data/games/grammar/en/possessive-pronouns.json') },
 ];

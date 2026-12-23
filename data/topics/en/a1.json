@@ -26,5 +26,6 @@
   {"id": "object_pronouns", "order": 25, "subLevel": "A1.6", "type": "grammar", "icon": "🫵", "name_en": "Object Pronouns", "name_es": "Pronombres de objeto"},
   {"id": "imperatives", "order": 26, "subLevel": "A1.6", "type": "grammar", "icon": "📣", "name_en": "Imperatives", "name_es": "El imperativo"},
   {"id": "some_any", "order": 27, "subLevel": "A1.6", "type": "grammar", "icon": "🥄", "name_en": "Some & Any", "name_es": "Some y Any"},
-  {"id": "would_like", "order": 28, "subLevel": "A1.6", "type": "grammar", "icon": "🍽️", "name_en": "Would Like", "name_es": "Would like (quisiera)"}
+  {"id": "would_like", "order": 28, "subLevel": "A1.6", "type": "grammar", "icon": "🍽️", "name_en": "Would Like", "name_es": "Would like (quisiera)"},
+  {"id": "possessive_pronouns", "order": 29, "subLevel": "A1.6", "type": "grammar", "icon": "🙋", "name_en": "Mine, Yours, Whose", "name_es": "Mine, yours, whose"}
 ]

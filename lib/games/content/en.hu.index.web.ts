@@ -79,4 +79,5 @@ export const EN_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'some_any': () => packEntry('grammar-hu-en', 'some_any'),
   'subject_questions': () => packEntry('grammar-hu-en', 'subject_questions'),
   'would_like': () => packEntry('grammar-hu-en', 'would_like'),
+  'possessive_pronouns': () => packEntry('grammar-hu-en', 'possessive_pronouns'),
 };
