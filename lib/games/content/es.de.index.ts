@@ -67,6 +67,7 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'comparativas-complejas': () => require('@/data/games/grammar-de/es/comparativas-complejas.json'),
   'tiempos-narrativos': () => require('@/data/games/grammar-de/es/tiempos-narrativos.json'),
   'perifrasis-avanzadas': () => require('@/data/games/grammar-de/es/perifrasis-avanzadas.json'),
+  'enfasis-orden': () => require('@/data/games/grammar-de/es/enfasis-orden.json'),
   'estar-participio': () => require('@/data/games/grammar-de/es/estar-participio.json'),
   'imperativo-pronombres': () => require('@/data/games/grammar-de/es/imperativo-pronombres.json'),
   'hace-desde-hace': () => require('@/data/games/grammar-de/es/hace-desde-hace.json'),

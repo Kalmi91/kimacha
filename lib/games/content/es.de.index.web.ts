@@ -69,6 +69,7 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'comparativas-complejas': () => packEntry('grammar-de-es', 'comparativas-complejas'),
   'tiempos-narrativos': () => packEntry('grammar-de-es', 'tiempos-narrativos'),
   'perifrasis-avanzadas': () => packEntry('grammar-de-es', 'perifrasis-avanzadas'),
+  'enfasis-orden': () => packEntry('grammar-de-es', 'enfasis-orden'),
   'estar-participio': () => packEntry('grammar-de-es', 'estar-participio'),
   'imperativo-pronombres': () => packEntry('grammar-de-es', 'imperativo-pronombres'),
   'hace-desde-hace': () => packEntry('grammar-de-es', 'hace-desde-hace'),

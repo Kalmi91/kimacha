@@ -1,0 +1,1211 @@
+{
+  "schema": 2,
+  "topic": "enfasis-orden",
+  "level": "B2",
+  "title": {
+    "en": "Putting weight on a word: order and repetition",
+    "es": "Énfasis y orden de la frase"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Spanish moves words around to show what matters.",
+        "es": "El español mueve las palabras para marcar lo que importa."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "Thing first, then its pronoun again: El carro ya lo vendí.",
+            "es": "La cosa primero y su pronombre: El carro ya lo vendí."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Person first, with a, then the pronoun: A Lupe le dije todo.",
+            "es": "La persona primero, con a, y pronombre: A Lupe le dije todo."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Point at one thing: fue + quien, donde, cuando or lo que.",
+            "es": "Para señalar algo: fue + quien, donde, cuando o lo que."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Contrast with sí: No vino Ana, pero yo sí fui.",
+            "es": "Contraste con sí: No vino Ana, pero yo sí fui."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Surprising extra, hasta: Hasta mi abuelo bailó.",
+            "es": "Algo que sorprende, hasta: Hasta mi abuelo bailó."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Not even the minimum, ni siquiera: Ni siquiera llamó.",
+            "es": "Ni lo mínimo, ni siquiera: Ni siquiera llamó."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "News: the verb often goes before the subject: Llegó el camión.",
+            "es": "En noticias, el verbo suele ir antes del sujeto: Llegó el camión."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "enfasis-ideas",
+      "noTableDeck": true,
+      "title": {
+        "en": "Five ways to add weight",
+        "es": "Cinco maneras de dar peso"
+      },
+      "header": [
+        {
+          "en": "Structure",
+          "es": "Recurso"
+        },
+        {
+          "en": "Idea",
+          "es": "Idea"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "cosa + pronombre",
+          "el tema primero",
+          "la cena la pago"
+        ],
+        [
+          "fue ... quien",
+          "esa persona, no otra",
+          "fue Luis quien ganó"
+        ],
+        [
+          "sí + verbo",
+          "contraste",
+          "ella sí sabe"
+        ],
+        [
+          "hasta / ni siquiera",
+          "sorpresa",
+          "hasta él lloró"
+        ],
+        [
+          "verbo + sujeto",
+          "noticia",
+          "se fue el agua"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "enfasis-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "El recibo de la luz ya ___ (pronombre) pagué.",
+          "lo",
+          "repite la cosa"
+        ],
+        [
+          "Las llaves ___ (pronombre) dejé pegadas en la puerta.",
+          "las",
+          "repite la cosa"
+        ],
+        [
+          "A mi suegra no ___ (pronombre) digas nada de la multa.",
+          "le",
+          "repite la persona"
+        ],
+        [
+          "A los niños ___ (pronombre) prometí un helado y no se les olvida.",
+          "les",
+          "repite la persona"
+        ],
+        [
+          "Fue mi vecina ___ (relativo) me avisó de la fuga de gas.",
+          "quien",
+          "señala a la persona"
+        ],
+        [
+          "Fue en esa taquería ___ (relativo) me propuso matrimonio.",
+          "donde",
+          "señala el lugar"
+        ],
+        [
+          "Fue el lunes ___ (relativo) se descompuso el refrigerador.",
+          "cuando",
+          "señala el momento"
+        ],
+        [
+          "Fueron mis papás ___ (relativo) pagaron la fiesta.",
+          "quienes",
+          "señala a las personas"
+        ],
+        [
+          "Fue tu silencio ___ (relativo) me preocupó.",
+          "lo que",
+          "señala la cosa"
+        ],
+        [
+          "Yo no fui a la boda, pero mi esposo ___ (contraste).",
+          "sí",
+          "contraste"
+        ],
+        [
+          "Todos se durmieron en la película, ___ (hasta o ni siquiera) el perro.",
+          "hasta",
+          "sorpresa"
+        ],
+        [
+          "No me devolvió el dinero y ___ (hasta o ni siquiera) me contestó.",
+          "ni siquiera",
+          "ni lo mínimo"
+        ],
+        [
+          "Anoche, a media cena, ___ (irse) la luz.",
+          "se fue",
+          "noticia"
+        ],
+        [
+          "Ayer por fin ___ (llegar) los muebles que pedimos en enero.",
+          "llegaron",
+          "noticia"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Plain news or the known topic?",
+        "es": "¿Noticia simple o tema conocido?"
+      },
+      "pairs": [
+        {
+          "a": "ya vendí el carro",
+          "b": "el carro ya lo vendí",
+          "note": {
+            "en": "Ya vendí el carro: plain news. El carro ya lo vendí: about the car in question.",
+            "es": "Ya vendí el carro: noticia simple. El carro ya lo vendí: hablando de ese carro."
+          },
+          "examples": [
+            {
+              "es": "Ya vendí el carro.",
+              "tr": {
+                "en": "I already sold the car.",
+                "es": "Ya vendí el carro."
+              }
+            },
+            {
+              "es": "El carro ya lo vendí.",
+              "tr": {
+                "en": "The car? I already sold it.",
+                "es": "El carro ya lo vendí."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "In Mexico you also hear Fue Marta la que llamó for Fue Marta quien llamó.",
+        "es": "En México también se oye Fue Marta la que llamó por Fue Marta quien llamó."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Spanish can move a word to the front or add a small one to give it weight. When the thing or the person comes first, a pronoun repeats it before the verb. To single out one person, place, time or thing, the sentence opens with the past of to be and then a word for who, where, when or what. A stressed yes marks a contrast, another small word adds a surprise, and a two-word phrase means not even. With fresh news the verb often comes before the subject.",
+    "es": "El español puede adelantar una palabra o añadir una pequeña para darle peso. Cuando la cosa o la persona va primero, un pronombre la repite antes del verbo. Para señalar una persona, un lugar, un momento o una cosa se usa fue con quien, donde, cuando o lo que. Sí marca un contraste, hasta añade una sorpresa y ni siquiera niega lo mínimo. En las noticias el verbo suele ir antes del sujeto."
+  },
+  "glossary": [
+    {
+      "word": "siquiera",
+      "gloss": {
+        "en": "at least, even",
+        "es": "ni siquiera: ni lo mínimo"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "eo-ch-01",
+      "sentence": "La carne ya ___ metí al refri.",
+      "options": [
+        "lo",
+        "la",
+        "le"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "La carne comes first and is feminine: la.",
+        "es": "La carne va primero y es femenina: la."
+      },
+      "wrong": {
+        "lo": {
+          "en": "Lo is masculine, but la carne is feminine.",
+          "es": "Lo es masculino, pero la carne es femenina."
+        },
+        "le": {
+          "en": "La carne is what gets moved, so not le.",
+          "es": "La carne es lo que se mete: no va le."
+        }
+      },
+      "examples": [
+        "La sopa la hice ayer.",
+        "La ropa ya la lavé."
+      ],
+      "tr": {
+        "en": "I already put the meat in the fridge.",
+        "es": "La carne ya la metí al refri."
+      }
+    },
+    {
+      "id": "eo-ch-02",
+      "sentence": "Esos zapatos ___ compré para la boda de mi prima.",
+      "options": [
+        "los",
+        "las",
+        "lo"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Esos zapatos comes first, masculine plural: los.",
+        "es": "Esos zapatos va primero, masculino plural: los."
+      },
+      "wrong": {
+        "las": {
+          "en": "Las is feminine, but esos zapatos is masculine.",
+          "es": "Las es femenino, pero esos zapatos es masculino."
+        },
+        "lo": {
+          "en": "Lo is singular, but esos zapatos is plural.",
+          "es": "Lo es singular, pero esos zapatos es plural."
+        }
+      },
+      "examples": [
+        "Esos libros los leí en la escuela.",
+        "Los platos los lavas tú."
+      ],
+      "tr": {
+        "en": "I bought those shoes for my cousin’s wedding.",
+        "es": "Esos zapatos los compré para la boda de mi prima."
+      }
+    },
+    {
+      "id": "eo-ch-03",
+      "sentence": "La contraseña del internet ___ ayer.",
+      "options": [
+        "lo cambié",
+        "las cambié",
+        "la cambié"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "La contraseña comes first, so la repeats it.",
+        "es": "La contraseña va primero: la repite con la."
+      },
+      "wrong": {
+        "lo cambié": {
+          "en": "Lo is masculine, but la contraseña is feminine.",
+          "es": "Lo es masculino, pero la contraseña es femenina."
+        },
+        "las cambié": {
+          "en": "Las is plural, but la contraseña is one thing.",
+          "es": "Las es plural, pero la contraseña es una sola."
+        }
+      },
+      "examples": [
+        "La cita la cancelé hoy.",
+        "La tarea ya la entregué."
+      ],
+      "tr": {
+        "en": "I changed the internet password yesterday.",
+        "es": "La contraseña del internet la cambié ayer."
+      }
+    },
+    {
+      "id": "eo-ch-04",
+      "sentence": "A mi jefe ya ___ expliqué por qué llegué tarde.",
+      "options": [
+        "le",
+        "lo",
+        "se"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A mi jefe receives the explanation: le.",
+        "es": "A mi jefe recibe la explicación: le."
+      },
+      "wrong": {
+        "lo": {
+          "en": "The thing explained is por qué llegué tarde, not my boss.",
+          "es": "Lo explicado es por qué llegué tarde, no mi jefe."
+        },
+        "se": {
+          "en": "Se replaces le only before lo or la.",
+          "es": "Se sustituye a le solo ante lo o la."
+        }
+      },
+      "examples": [
+        "A mi mamá le conté todo.",
+        "A mi primo le presté la escalera."
+      ],
+      "tr": {
+        "en": "I already explained to my boss why I was late.",
+        "es": "A mi jefe ya le expliqué por qué llegué tarde."
+      }
+    },
+    {
+      "id": "eo-ch-05",
+      "sentence": "Fue la vecina del dos ___ llamó a la policía.",
+      "options": [
+        "donde",
+        "quien",
+        "cuando"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "La vecina is a person: quien.",
+        "es": "La vecina es una persona: quien."
+      },
+      "wrong": {
+        "donde": {
+          "en": "Donde points at a place, but la vecina is a person.",
+          "es": "Donde señala un lugar, pero la vecina es persona."
+        },
+        "cuando": {
+          "en": "Cuando points at a time, not at la vecina.",
+          "es": "Cuando señala un momento, no a la vecina."
+        }
+      },
+      "examples": [
+        "Fue mi primo quien rompió el vaso.",
+        "Fue mi abuela quien me enseñó."
+      ],
+      "tr": {
+        "en": "It was the neighbour from number two who called the police.",
+        "es": "Fue la vecina del dos quien llamó a la policía."
+      }
+    },
+    {
+      "id": "eo-ch-06",
+      "sentence": "Fue en la fila del banco ___ me enteré del chisme.",
+      "options": [
+        "quien",
+        "lo que",
+        "donde"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "En la fila is a place: donde.",
+        "es": "En la fila es un lugar: donde."
+      },
+      "wrong": {
+        "quien": {
+          "en": "Quien is for people; en la fila is a place.",
+          "es": "Quien es para personas; en la fila es un lugar."
+        },
+        "lo que": {
+          "en": "Lo que points at a thing, not at en la fila.",
+          "es": "Lo que señala una cosa, no en la fila."
+        }
+      },
+      "examples": [
+        "Fue en la playa donde nos conocimos.",
+        "Fue ahí donde perdí las llaves."
+      ],
+      "tr": {
+        "en": "It was in the queue at the bank that I heard the gossip.",
+        "es": "Fue en la fila del banco donde me enteré del chisme."
+      }
+    },
+    {
+      "id": "eo-ch-07",
+      "sentence": "___ mis cuñados quienes se acabaron el mole.",
+      "options": [
+        "Fue",
+        "Fueron",
+        "Fuimos"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Mis cuñados is plural, they: fueron.",
+        "es": "Mis cuñados es plural, ellos: fueron."
+      },
+      "wrong": {
+        "Fue": {
+          "en": "Fue is singular, but mis cuñados is plural.",
+          "es": "Fue es singular, pero mis cuñados es plural."
+        },
+        "Fuimos": {
+          "en": "Fuimos means we, but mis cuñados are they.",
+          "es": "Fuimos es nosotros, pero mis cuñados son ellos."
+        }
+      },
+      "examples": [
+        "Fueron los niños quienes pintaron la pared.",
+        "Fueron ellos quienes avisaron."
+      ],
+      "tr": {
+        "en": "It was my brothers-in-law who finished off the mole.",
+        "es": "Fueron mis cuñados quienes se acabaron el mole."
+      }
+    },
+    {
+      "id": "eo-ch-08",
+      "sentence": "No fue el precio ___ nos convenció, sino el jardín.",
+      "options": [
+        "lo que",
+        "donde",
+        "cuando"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "El precio is a thing that convinces: lo que.",
+        "es": "El precio es algo que convence: lo que."
+      },
+      "wrong": {
+        "donde": {
+          "en": "Donde needs a place; el precio is not one.",
+          "es": "Donde pide un lugar; el precio no lo es."
+        },
+        "cuando": {
+          "en": "Cuando needs a time; el precio is not one.",
+          "es": "Cuando pide un momento; el precio no lo es."
+        }
+      },
+      "examples": [
+        "Fue el calor lo que nos cansó.",
+        "Fue su risa lo que me gustó."
+      ],
+      "tr": {
+        "en": "It was not the price that convinced us, but the garden.",
+        "es": "No fue el precio lo que nos convenció, sino el jardín."
+      }
+    },
+    {
+      "id": "eo-ch-09",
+      "sentence": "Mi esposo olvidó el aniversario, pero mi suegra ___ se acordó.",
+      "options": [
+        "tampoco",
+        "si",
+        "sí"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Pero sets her against mi marido: sí.",
+        "es": "Pero la opone a mi marido: sí."
+      },
+      "wrong": {
+        "tampoco": {
+          "en": "Tampoco needs an earlier no; olvidó is not one.",
+          "es": "Tampoco pide un no anterior; olvidó no lo es."
+        },
+        "si": {
+          "en": "Without an accent si means if; here nothing is conditional.",
+          "es": "Sin tilde, si es condición; aquí no la hay."
+        }
+      },
+      "examples": [
+        "Él no fue, pero yo sí fui.",
+        "A mí sí me gustó."
+      ],
+      "tr": {
+        "en": "My husband forgot the anniversary, but my mother-in-law did remember.",
+        "es": "Mi esposo olvidó el aniversario, pero mi suegra sí se acordó."
+      }
+    },
+    {
+      "id": "eo-ch-10",
+      "sentence": "El doctor me prohibió el café, pero el chocolate ___ me lo permite.",
+      "options": [
+        "sí",
+        "también",
+        "si"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Prohibió and then permite: a contrast, sí.",
+        "es": "Prohibió y luego permite: contraste, sí."
+      },
+      "wrong": {
+        "también": {
+          "en": "También adds more of the same, but permite is the opposite.",
+          "es": "También suma algo igual, pero permite es lo contrario."
+        },
+        "si": {
+          "en": "Si without an accent means if and breaks the sentence.",
+          "es": "Si sin tilde es condición y rompe la frase."
+        }
+      },
+      "examples": [
+        "Carne no como, pero pescado sí.",
+        "Eso sí lo sé."
+      ],
+      "tr": {
+        "en": "The doctor banned coffee for me, but he does let me have chocolate.",
+        "es": "El doctor me prohibió el café, pero el chocolate sí me lo permite."
+      }
+    },
+    {
+      "id": "eo-ch-11",
+      "sentence": "En la oficina todos cooperaron para el regalo, ___ el becario.",
+      "options": [
+        "ni siquiera",
+        "hasta",
+        "tampoco"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Todos cooperaron, and he too, surprisingly: hasta.",
+        "es": "Todos cooperaron, y él también, qué sorpresa: hasta."
+      },
+      "wrong": {
+        "ni siquiera": {
+          "en": "Ni siquiera denies, but todos cooperaron is positive.",
+          "es": "Ni siquiera niega, pero todos cooperaron afirma."
+        },
+        "tampoco": {
+          "en": "Tampoco needs an earlier no, and todos cooperaron has none.",
+          "es": "Tampoco pide un no anterior y todos cooperaron no lo tiene."
+        }
+      },
+      "examples": [
+        "Hasta el perro quería pastel.",
+        "Vinieron todos, hasta mi tío."
+      ],
+      "tr": {
+        "en": "Everyone at the office chipped in for the present, even the intern.",
+        "es": "En la oficina todos cooperaron para el regalo, hasta el becario."
+      }
+    },
+    {
+      "id": "eo-ch-12",
+      "sentence": "Estaba tan cansado que ___ cené.",
+      "options": [
+        "hasta",
+        "ni siquiera no",
+        "ni siquiera"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "So tired that the minimum did not happen: ni siquiera.",
+        "es": "Tan cansado que ni lo mínimo pasó: ni siquiera."
+      },
+      "wrong": {
+        "hasta": {
+          "en": "Tan cansado explains not eating; hasta would say he ate.",
+          "es": "Tan cansado explica no cenar; hasta diría que cenó."
+        },
+        "ni siquiera no": {
+          "en": "Ni siquiera before the verb already negates; no is extra.",
+          "es": "Ni siquiera antes del verbo ya niega; sobra no."
+        }
+      },
+      "examples": [
+        "Ni siquiera me saludó.",
+        "Ni siquiera tengo cambio."
+      ],
+      "tr": {
+        "en": "I was so tired that I did not even have dinner.",
+        "es": "Estaba tan cansado que ni siquiera cené."
+      }
+    },
+    {
+      "id": "eo-ch-13",
+      "sentence": "Acaban de tocar: ___ los del gas.",
+      "options": [
+        "llegaron",
+        "llegó",
+        "llegaste"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The subject los del gas comes after: llegaron.",
+        "es": "El sujeto los del gas va después: llegaron."
+      },
+      "wrong": {
+        "llegó": {
+          "en": "Llegó is singular, but los del gas are several.",
+          "es": "Llegó es singular, pero los del gas son varios."
+        },
+        "llegaste": {
+          "en": "Llegaste means you, but los del gas are they.",
+          "es": "Llegaste es tú, pero los del gas son ellos."
+        }
+      },
+      "examples": [
+        "Ya vinieron los plomeros.",
+        "Ya salieron las tortillas."
+      ],
+      "tr": {
+        "en": "Someone just knocked: the gas men are here.",
+        "es": "Acaban de tocar: llegaron los del gas."
+      }
+    },
+    {
+      "id": "eo-ch-14",
+      "sentence": "Mientras no estabas, te ___ dos paquetes.",
+      "options": [
+        "llegó",
+        "llegaron",
+        "llegaste"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Dos paquetes, after the verb, is the subject: llegaron.",
+        "es": "Dos paquetes, detrás del verbo, es el sujeto: llegaron."
+      },
+      "wrong": {
+        "llegó": {
+          "en": "Llegó is singular, but dos paquetes is plural.",
+          "es": "Llegó es singular, pero dos paquetes es plural."
+        },
+        "llegaste": {
+          "en": "Mientras no estabas: you were away, the parcels arrived.",
+          "es": "Mientras no estabas: tú faltabas, llegaron los paquetes."
+        }
+      },
+      "examples": [
+        "Me faltan dos pesos.",
+        "Nos tocaron buenos lugares."
+      ],
+      "tr": {
+        "en": "While you were out, two parcels came for you.",
+        "es": "Mientras no estabas, te llegaron dos paquetes."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "eo-match-01",
+      "pairs": [
+        {
+          "es": "ya lo vendí",
+          "en": "I sold it already"
+        },
+        {
+          "es": "fue ella quien",
+          "en": "she was the one"
+        },
+        {
+          "es": "yo sí fui",
+          "en": "I did go"
+        },
+        {
+          "es": "hasta el perro",
+          "en": "even the dog"
+        },
+        {
+          "es": "ni siquiera llamó",
+          "en": "did not even call"
+        },
+        {
+          "es": "llegó el gas",
+          "en": "the gas came"
+        }
+      ]
+    },
+    {
+      "id": "eo-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "El recibo de la luz ya ___ (pronombre) pagué.",
+      "answer": "lo",
+      "table": "enfasis-frases",
+      "wrong": {
+        "la": {
+          "en": "El recibo is masculine: lo.",
+          "es": "El recibo es masculino: lo."
+        }
+      }
+    },
+    {
+      "id": "eo-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Las llaves ___ (pronombre) dejé pegadas en la puerta.",
+      "answer": "las",
+      "table": "enfasis-frases",
+      "wrong": {
+        "los": {
+          "en": "Las llaves is feminine plural: las.",
+          "es": "Las llaves es femenino plural: las."
+        }
+      }
+    },
+    {
+      "id": "eo-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "A mi suegra no ___ (pronombre) digas nada de la multa.",
+      "answer": "le",
+      "table": "enfasis-frases",
+      "wrong": {
+        "la": {
+          "en": "Mi suegra hears it; the thing said is nada: le.",
+          "es": "Mi suegra lo oye; lo dicho es nada: le."
+        }
+      }
+    },
+    {
+      "id": "eo-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "A los niños ___ (pronombre) prometí un helado y no se les olvida.",
+      "answer": "les",
+      "table": "enfasis-frases",
+      "wrong": {
+        "los": {
+          "en": "Los niños receive the promise, several of them: les.",
+          "es": "Los niños reciben la promesa y son varios: les."
+        }
+      }
+    },
+    {
+      "id": "eo-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Fue mi vecina ___ (relativo) me avisó de la fuga de gas.",
+      "answer": "quien",
+      "accept": [
+        "la que",
+        "que"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "donde": {
+          "en": "A person is singled out: quien.",
+          "es": "Se señala a una persona: quien."
+        }
+      }
+    },
+    {
+      "id": "eo-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Fue en esa taquería ___ (relativo) me propuso matrimonio.",
+      "answer": "donde",
+      "accept": [
+        "en donde",
+        "en la que",
+        "que"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "quien": {
+          "en": "A place is singled out: donde.",
+          "es": "Se señala un lugar: donde."
+        }
+      }
+    },
+    {
+      "id": "eo-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Fue el lunes ___ (relativo) se descompuso el refrigerador.",
+      "answer": "cuando",
+      "accept": [
+        "que",
+        "en que"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "donde": {
+          "en": "A day is singled out: cuando.",
+          "es": "Se señala un día: cuando."
+        }
+      }
+    },
+    {
+      "id": "eo-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Fueron mis papás ___ (relativo) pagaron la fiesta.",
+      "answer": "quienes",
+      "accept": [
+        "los que",
+        "que"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "quien": {
+          "en": "Mis papás are two people: quienes.",
+          "es": "Mis papás son dos personas: quienes."
+        }
+      }
+    },
+    {
+      "id": "eo-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Fue tu silencio ___ (relativo) me preocupó.",
+      "answer": "lo que",
+      "accept": [
+        "el que",
+        "que"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "quien": {
+          "en": "Silence is not a person: lo que.",
+          "es": "El silencio no es persona: lo que."
+        }
+      }
+    },
+    {
+      "id": "eo-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Yo no fui a la boda, pero mi esposo ___ (contraste).",
+      "answer": "sí",
+      "accept": [
+        "sí fue"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "no": {
+          "en": "After pero he does the opposite of no fui: sí.",
+          "es": "Tras pero él hace lo contrario de no fui: sí."
+        }
+      }
+    },
+    {
+      "id": "eo-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Todos se durmieron en la película, ___ (hasta o ni siquiera) el perro.",
+      "answer": "hasta",
+      "accept": [
+        "incluso"
+      ],
+      "table": "enfasis-frases",
+      "wrong": {
+        "ni siquiera": {
+          "en": "Todos se durmieron is positive: hasta.",
+          "es": "Todos se durmieron afirma: hasta."
+        }
+      }
+    },
+    {
+      "id": "eo-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "No me devolvió el dinero y ___ (hasta o ni siquiera) me contestó.",
+      "answer": "ni siquiera",
+      "table": "enfasis-frases",
+      "wrong": {
+        "hasta": {
+          "en": "After no, the missing minimum: ni siquiera.",
+          "es": "Tras no, falta lo mínimo: ni siquiera."
+        }
+      }
+    },
+    {
+      "id": "eo-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Anoche, a media cena, ___ (irse) la luz.",
+      "answer": "se fue",
+      "table": "enfasis-frases",
+      "wrong": {
+        "se fueron": {
+          "en": "La luz is singular and follows the verb: se fue.",
+          "es": "La luz es singular y va detrás: se fue."
+        }
+      }
+    },
+    {
+      "id": "eo-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Ayer por fin ___ (llegar) los muebles que pedimos en enero.",
+      "answer": "llegaron",
+      "table": "enfasis-frases",
+      "wrong": {
+        "llegó": {
+          "en": "Los muebles, after the verb, is plural: llegaron.",
+          "es": "Los muebles, detrás, es plural: llegaron."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "eo-why-01",
+      "es": "El carro ya lo vendí.",
+      "target": "lo",
+      "tr": {
+        "en": "The car? I already sold it.",
+        "es": "El carro ya lo vendí."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it repeats what was named first",
+            "es": "repite la cosa nombrada primero"
+          }
+        },
+        {
+          "text": {
+            "en": "it names who bought the car",
+            "es": "dice quién compró el carro"
+          },
+          "wrong": {
+            "en": "Nobody who buys is named; the car is.",
+            "es": "No se nombra comprador, sino el carro."
+          }
+        },
+        {
+          "text": {
+            "en": "it turns the sentence into a question",
+            "es": "convierte la frase en pregunta"
+          },
+          "wrong": {
+            "en": "The sentence states a fact; nothing is asked.",
+            "es": "La frase afirma un hecho; no pregunta."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "eo-why-02",
+      "es": "Fue Marta quien llamó.",
+      "target": "Fue Marta quien",
+      "tr": {
+        "en": "It was Marta who called.",
+        "es": "Fue Marta quien llamó."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "doubt about whether anyone called",
+            "es": "duda sobre si alguien llamó"
+          },
+          "wrong": {
+            "en": "Llamó is stated as a fact, without doubt.",
+            "es": "Llamó se da por hecho, sin duda."
+          }
+        },
+        {
+          "text": {
+            "en": "her and not somebody else",
+            "es": "ella y no otra persona"
+          }
+        },
+        {
+          "text": {
+            "en": "the moment of the call",
+            "es": "el momento de la llamada"
+          },
+          "wrong": {
+            "en": "A time would take cuando, not quien.",
+            "es": "Un momento pediría cuando, no quien."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "eo-why-03",
+      "es": "Yo sí traje mi parte.",
+      "target": "sí",
+      "tr": {
+        "en": "I did bring my share.",
+        "es": "Yo sí traje mi parte."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a condition for bringing it",
+            "es": "una condición para traerlo"
+          },
+          "wrong": {
+            "en": "A condition takes si without an accent.",
+            "es": "La condición lleva si sin tilde."
+          }
+        },
+        {
+          "text": {
+            "en": "a polite yes to a question",
+            "es": "un sí cortés a una pregunta"
+          },
+          "wrong": {
+            "en": "It sits inside the sentence, between yo and traje.",
+            "es": "Va dentro de la frase, entre yo y traje."
+          }
+        },
+        {
+          "text": {
+            "en": "a contrast with someone who did not",
+            "es": "contraste con quien no lo hizo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "eo-why-04",
+      "es": "Hasta mi abuela tiene celular nuevo.",
+      "target": "Hasta",
+      "tr": {
+        "en": "Even my grandma has a new phone.",
+        "es": "Hasta mi abuela tiene celular nuevo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the last moment of something",
+            "es": "el último momento de algo"
+          },
+          "wrong": {
+            "en": "No time follows hasta here; mi abuela does.",
+            "es": "Tras hasta no hay tiempo, sino mi abuela."
+          }
+        },
+        {
+          "text": {
+            "en": "a surprising extra case",
+            "es": "un caso más que sorprende"
+          }
+        },
+        {
+          "text": {
+            "en": "that nobody else has one",
+            "es": "que nadie más tiene uno"
+          },
+          "wrong": {
+            "en": "It suggests others have one already.",
+            "es": "Sugiere que otros ya tienen uno."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "eo-why-05",
+      "es": "Ni siquiera abrió la carta.",
+      "target": "Ni siquiera",
+      "tr": {
+        "en": "He did not even open the letter.",
+        "es": "Ni siquiera abrió la carta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "not even the smallest step happened",
+            "es": "no pasó ni el paso mínimo"
+          }
+        },
+        {
+          "text": {
+            "en": "the letter was opened twice",
+            "es": "la carta se abrió dos veces"
+          },
+          "wrong": {
+            "en": "Ni makes it negative; nothing was opened.",
+            "es": "Ni niega; nada se abrió."
+          }
+        },
+        {
+          "text": {
+            "en": "the letter was opened at last",
+            "es": "la carta se abrió por fin"
+          },
+          "wrong": {
+            "en": "Por fin would say that, and it is missing.",
+            "es": "Eso lo diría por fin, que no está."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "eo-why-06",
+      "es": "Se fue el agua.",
+      "target": "Se fue el agua",
+      "tr": {
+        "en": "The water has gone off.",
+        "es": "Se fue el agua."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a farewell to a person",
+            "es": "una despedida a una persona"
+          },
+          "wrong": {
+            "en": "El agua is the subject, not a person.",
+            "es": "El sujeto es el agua, no una persona."
+          }
+        },
+        {
+          "text": {
+            "en": "a plan for later",
+            "es": "un plan para más tarde"
+          },
+          "wrong": {
+            "en": "Fue is past; it has already happened.",
+            "es": "Fue es pasado; ya ocurrió."
+          }
+        },
+        {
+          "text": {
+            "en": "fresh news, with the event first",
+            "es": "una noticia, con el hecho primero"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}
