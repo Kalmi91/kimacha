@@ -17,7 +17,7 @@ import { useTheme } from '@/lib/ThemeContext';
 
 // The first screen of the Speak tab: the level row, one card per story of the level, the talk and the drill, then the recordings of
 // the level (speaking comes first; without a level row every recording is listed). A finished story shows its best score, the
-// story of an open run says "Continue". Nothing is locked: every story can be opened. A direction without stories says so.
+// story of an open run says "Continue". Nothing is locked: every story can be opened. A direction with no card at all says so.
 
 interface Props {
   target: PcicTarget;
@@ -88,16 +88,20 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   const frame = { testID: 'speech-screen', target, currentCard: 'speech-list', hideLevelCounter: true } as const;
 
   if (!hasStories) {
-    const coming = <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>;
     // The centered frame shrinks its children, so a card there becomes a narrow blank column: with cards the list layout is used.
-    if (listenCard.length === 0 && !drillCard && !talkCard) return <GameFrame {...frame} centered>{coming}</GameFrame>;
+    if (listenCard.length === 0 && !drillCard && !talkCard) {
+      return (
+        <GameFrame {...frame} centered>
+          <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>
+        </GameFrame>
+      );
+    }
     return (
       <GameFrame {...frame}>
         <View style={styles.box}>
           {listenCard}
           {drillCard}
           {talkCard}
-          {coming}
         </View>
       </GameFrame>
     );

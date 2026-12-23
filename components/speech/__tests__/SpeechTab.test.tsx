@@ -217,7 +217,7 @@ describe('Speak tab: the list', () => {
   });
 
   it('a direction without stories: one muted line and no level row', async () => {
-    await getDb().setOnboarding('es', 'en');
+    await getDb().setOnboarding('es', 'de');
     const view = await mount();
     expect(view.getByTestId('speech-empty-language').props.children).toBe('Stories for this language are coming.');
     expect(view.queryByTestId('speech-levels')).toBeNull();
