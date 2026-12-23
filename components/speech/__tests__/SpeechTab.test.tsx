@@ -185,7 +185,7 @@ afterEach(() => {
 });
 
 describe('Speak tab: the list', () => {
-  it('the level row and the story of the level; an empty level says so; the level is kept', async () => {
+  it('the level row and the story of the level; a level without stories shows its recordings; the level is kept', async () => {
     const view = await mount();
     expect(view.getByTestId('speech-screen')).toBeTruthy();
     expect(feedbackButton(view)).toBeTruthy();
@@ -194,13 +194,16 @@ describe('Speak tab: the list', () => {
     expect(view.getByText('The new neighbor')).toBeTruthy();
     expect(view.queryByTestId('speech-empty-level')).toBeNull();
     await press(view, 'speech-level-B1');
-    expect(view.getByTestId('speech-empty-level').props.children).toBe('No stories at this level yet.');
+    // B1 has recordings, so the list is not empty and does not say so
+    expect(view.queryByTestId('speech-empty-level')).toBeNull();
+    expect(view.getByTestId('speech-listen-card-es-lo')).toBeTruthy();
     expect(view.queryByTestId(`speech-story-${story.id}`)).toBeNull();
     expect(await loadResumeValue(getDb(), SPEECH_LEVEL_KEY)).toBe('B1');
     view.unmount();
     // the next visit opens on the chosen level
     const again = await mount();
-    expect(again.getByTestId('speech-empty-level')).toBeTruthy();
+    expect(again.getByTestId('speech-listen-card-es-lo')).toBeTruthy();
+    expect(again.queryByTestId(`speech-story-${story.id}`)).toBeNull();
     again.unmount();
   });
 

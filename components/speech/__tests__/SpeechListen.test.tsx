@@ -27,7 +27,8 @@ import { getDb } from '@/lib/database';
 import { setLanguage, t } from '@/lib/i18n';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { getXp } from '@/lib/dailyXp';
-import { GREETINGS, GREETINGS_EN, PIAC_HU, LISTENING_PROGRESS_KEY, LISTENING_RATE_KEY, TAXI, quizKeyFor, runKeyFor, type ListeningData } from '@/lib/speech/listening';
+import { GREETINGS, GREETINGS_EN, PIAC_HU, LISTENING_PROGRESS_KEY, LISTENING_RATE_KEY, TAXI, quizKeyFor, runKeyFor, type ListeningData, listeningItems } from '@/lib/speech/listening';
+import { SPEECH_LEVEL_KEY } from '@/lib/speech/stories';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { XP_ITEMS_GAME } from '@/lib/xpAward';
 import { makeFlush } from '@/test-utils/flush';
@@ -54,6 +55,8 @@ const press = async (view: View, testID: string) => {
 };
 const open = async (item: ListeningData = GREETINGS) => {
   const view = await mount();
+  // with a level row (Spanish) the list shows the recordings of the chosen level
+  if (view.queryByTestId('speech-levels')) await press(view, `speech-level-${item.level}`);
   await press(view, `speech-listen-card-${item.id}`);
   return view;
 };
@@ -85,7 +88,7 @@ beforeEach(async () => {
   await getDb().setOnboarding('en', 'es');
   await getDb().resetGameProgress(LISTENING_PROGRESS_KEY);
   await getDb().resetGameProgress(XP_ITEMS_GAME);
-  for (const key of [LISTENING_RATE_KEY, runKeyFor(GREETINGS), runKeyFor(GREETINGS_EN), quizKeyFor(GREETINGS), quizKeyFor(TAXI)]) await saveResumeValue(getDb(), key, null);
+  for (const key of [SPEECH_LEVEL_KEY, LISTENING_RATE_KEY, runKeyFor(GREETINGS), runKeyFor(GREETINGS_EN), quizKeyFor(GREETINGS), quizKeyFor(TAXI)]) await saveResumeValue(getDb(), key, null);
 });
 afterEach(() => {
   jest.useRealTimers();
@@ -96,6 +99,7 @@ afterEach(() => {
 describe('Speak tab: greetings listening', () => {
   it('Spanish also shows the history 2-5 cards', async () => {
     const view = await mount();
+    await press(view, 'speech-level-A2');
     const titles = [sx.historia2Title, sx.historia3Title, sx.historia4Title, sx.historia5Title];
     for (const n of [2, 3, 4, 5]) {
       expect(view.getByText(titles[n - 2])).toBeTruthy();
@@ -104,21 +108,27 @@ describe('Speak tab: greetings listening', () => {
     view.unmount();
   });
 
-  it('Spanish shows two cards, English one, other targets none', async () => {
+  it('Spanish lists the recordings of the chosen level only, after the stories; English lists all, other targets none of these', async () => {
     const view = await mount();
+    const shown = () => view.queryAllByTestId(/^speech-listen-card-/).map((x) => String(x.props.testID).replace('speech-listen-card-', ''));
+    const all: string[] = [];
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+      await press(view, `speech-level-${level}`);
+      const wanted = listeningItems('es').filter((x) => x.level === level).map((x) => x.id);
+      expect(wanted.length).toBeGreaterThan(0);
+      expect(shown()).toEqual(wanted);
+      expect(view.queryByTestId('speech-empty-level')).toBeNull();
+      all.push(...shown());
+    }
+    // no recording is lost between the levels
+    expect(all.sort()).toEqual(listeningItems('es').map((x) => x.id).sort());
+    await press(view, 'speech-level-A1');
     expect(view.getByText(sx.greetTitle)).toBeTruthy();
-    expect(view.getByText(sx.taxiTitle)).toBeTruthy();
-    expect(view.getByText(sx.loTitle)).toBeTruthy();
-    expect(view.getByText(sx.gustarTitle)).toBeTruthy();
-    expect(view.getByTestId('speech-listen-card-es-gustar')).toBeTruthy();
-    expect(view.getByText(sx.tacoTitle)).toBeTruthy();
-    expect(view.getByTestId('speech-listen-card-es-taco')).toBeTruthy();
-    expect(view.getByText(sx.historia1Title)).toBeTruthy();
-    expect(view.getByTestId('speech-listen-card-es-historia-1')).toBeTruthy();
-    expect(view.getByTestId(`speech-listen-card-${TAXI.id}`)).toBeTruthy();
-    expect(view.getByTestId('speech-listen-card-es-lo')).toBeTruthy();
     expect(view.queryByTestId(`speech-listen-done-${GREETINGS.id}`)).toBeNull();
     if (GREETINGS.durationSec > 0) expect(view.getByTestId(`speech-listen-length-${GREETINGS.id}`)).toBeTruthy();
+    const tree = JSON.stringify(view.toJSON());
+    expect(tree.indexOf('speech-story-')).toBeGreaterThan(-1);
+    expect(tree.indexOf('speech-story-')).toBeLessThan(tree.indexOf('speech-listen-card-'));
     view.unmount();
     await getDb().setOnboarding('es', 'en');
     const en = await mount();
