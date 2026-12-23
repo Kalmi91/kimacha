@@ -73,6 +73,10 @@ const hu: typeof en = {
     backToRule: 'Szabály újraolvasása',
     practiceAgain: 'Gyakorlás újra',
     nextTopic: 'Következő téma',
+    // the button of the tab that opens the next lesson of the level, and the lesson's jump to its exercises
+    nextLesson: (title: string) => `Következő lecke: ${title}`,
+    resumeLesson: (title: string) => `Folytatás: ${title}`,
+    toExercises: 'Feladatok ↓',
     backToSyllabus: 'Vissza a tanfolyamhoz',
     retakeTest: 'Teszt újra',
     nextWords: (n: number) => `Következő ${n} szó`,

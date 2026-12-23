@@ -78,6 +78,10 @@ export default {
     backToRule: 'Read the rule again',
     practiceAgain: 'Practice again',
     nextTopic: 'Next topic',
+    // the button of the tab that opens the next lesson of the level, and the lesson's jump to its exercises
+    nextLesson: (title: string) => `Next lesson: ${title}`,
+    resumeLesson: (title: string) => `Continue: ${title}`,
+    toExercises: 'Exercises ↓',
     backToSyllabus: 'Back to the course',
     retakeTest: 'Retake the test',
     nextWords: (n: number) => n === 1 ? 'Next word' : `Next ${n} words`,

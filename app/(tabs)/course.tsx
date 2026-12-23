@@ -33,6 +33,7 @@ import {
   overallScore,
   type TopicEvidence,
 } from '@/lib/grammar/randomRound';
+import { nextLesson } from '@/lib/grammar/nextLesson';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { hasBigTest, loadBigTestCard, loadBigTestKnownTopics } from '@/lib/grammar/bigTest';
 import { bigTestStartRoute } from '@/lib/grammar/bigTestRoute';
@@ -40,6 +41,7 @@ import { grammarTabLevelKey, parseTabLevel } from '@/lib/grammar/levelTestRoute'
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import BigTestCard from '@/components/grammar/BigTestCard';
 import { LevelButtons, LevelTestRow, OverallBar } from '@/components/grammar/GrammarLevelPanel';
+import NextLessonButton from '@/components/grammar/NextLessonButton';
 import LessonSearch from '@/components/grammar/LessonSearch';
 import { styles } from '@/components/grammar/courseStyles';
 import { filterTopicsBySearch, normalizeSearch } from '@/lib/grammar/lessonSearch';
@@ -185,6 +187,28 @@ export default function GrammarSyllabusScreen() {
         name: unit.title[contentLang] ?? unit.title.en,
         topics: topicsForUnit(unit.id, learnedLang),
       }));
+  // one button to the next lesson of the selected level; a lesson known from a test counts as done here
+  const levelTopics = searching ? [] : groups.flatMap((unit) => unit.topics).filter((tp) => hasLesson(learnedLang, tp.id));
+  const next = nextLesson(
+    levelTopics.map((tp) => ({
+      id: tp.id,
+      done:
+        progress.get(tp.id)?.state === 'done' ||
+        testPassed.has(tp.id) ||
+        knownFromTest.has(tp.id) ||
+        badgeForTopic(null, evidence.get(tp.id), () => topicKindCount(learnedLang, contentLang, tp.id)).ticked,
+      started: percents.has(tp.id) || progress.has(tp.id),
+    }))
+  );
+  const nextTopic = next ? levelTopics.find((tp) => tp.id === next.id) : undefined;
+  const nextButton =
+    next && nextTopic ? (
+      <NextLessonButton
+        title={nextTopic.title[contentLang] ?? nextTopic.title.en}
+        resume={next.resume}
+        onPress={() => router.push(`/grammar/${next.id}` as never)}
+      />
+    ) : null;
   const noMatch = searching && groups[0].topics.length === 0;
   const levelTag = (topic: { level: string }) => (searching ? ` · ${topic.level}` : '');
 
@@ -223,6 +247,7 @@ export default function GrammarSyllabusScreen() {
           {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null}
           {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
           {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
+          {nextButton}
           {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
           <LessonSearch value={query} onChange={setQuery} />
           {noMatch ? <Text testID="grammar-search-none" style={[styles.brutalSmall, { color: g.mu }]}>{s.grammar.searchNone}</Text> : null}
@@ -326,6 +351,7 @@ export default function GrammarSyllabusScreen() {
         {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null}
         {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
         {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
+        {nextButton}
         {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
         <LessonSearch value={query} onChange={setQuery} />
         {noMatch ? <Text testID="grammar-search-none" style={[styles.levelMeta, { color: colors.tabIconDefault }]}>{s.grammar.searchNone}</Text> : null}

@@ -22,6 +22,7 @@ import XpChip from '@/components/XpChip';
 import { awardReadingXp, awardXpThen } from '@/lib/xpAward';
 import { onActiveMinute } from '@/lib/usageTimer';
 import GrammarRoundEnd from '@/components/grammar/GrammarRoundEnd';
+import ToExercisesButton from '@/components/grammar/ToExercisesButton';
 import LessonBody from '@/components/grammar/LessonBody';
 import LessonTest from '@/components/grammar/LessonTest';
 import A2Lesson from '@/components/grammar/practice/A2Lesson';
@@ -37,6 +38,9 @@ import { accentColor } from '@/components/grammar/Themed';
 import { DockSlotProvider } from '@/components/learn/DockSlot';
 import { styles } from '@/components/grammar/GrammarTopic.styles';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
+
+// How much of the first exercise button must be in view before the jump button goes away.
+const JUMP_MARGIN = 40;
 
 // One grammar lesson: the rule first, then the practice.
 //
@@ -110,6 +114,11 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   // the XP the last right drill answer gave (FB591), shown while that item is on screen
   const [, setEarned] = useState<{ id: string; points: number } | null>(null);
   // FB750: 0.5 XP for every active minute spent on the lesson (reading) view, only while this screen is focused
+  // where the exercises start on the lesson page: until they are in view, a docked button jumps there
+  const [exercisesY, setExercisesY] = useState<number | null>(null);
+  const [viewHeight, setViewHeight] = useState(0);
+  const [exercisesSeen, setExercisesSeen] = useState(false);
+  const seenAt = (y: number, top: number | null, height: number) => top !== null && y + height > top + JUMP_MARGIN;
   const reading = phase === 'lesson' && !!lesson;
   useFocusEffect(
     useCallback(() => {
@@ -383,6 +392,12 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     );
   }
 
+  // only the next exercise is a filled button: the first kind that has no finished round yet
+  const nextKind = availableKinds.find((k) => {
+    const p = kindProgressFromRows(progressRows, String(topicId), k);
+    return p.best === null && p.legacy === null;
+  });
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {header}
@@ -392,7 +407,16 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={[styles.body, themedDockPad(g)]}
-        onScroll={(e) => setScrollY(String(topicId), e.nativeEvent.contentOffset.y)}
+        onLayout={(e) => {
+          const h = e.nativeEvent.layout.height;
+          setViewHeight(h);
+          setExercisesSeen(seenAt(getScrollY(String(topicId)), exercisesY, h));
+        }}
+        onScroll={(e) => {
+          const y = e.nativeEvent.contentOffset.y;
+          setScrollY(String(topicId), y);
+          setExercisesSeen(seenAt(y, exercisesY, viewHeight));
+        }}
         scrollEventThrottle={100}
         onContentSizeChange={() => scrollRef.current?.scrollTo({ y: getScrollY(String(topicId)), animated: false })}
       >
@@ -432,60 +456,70 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             Under the button the kind's OWN %, with the same lessonPercent
             logic that gives the cumulative number on the Done screen. */}
         {testBlock}
-        {availableKinds.map((kind, i) => {
-          // for an abandoned round "3/10 · 30%" (an unanswered item counts 0), otherwise the
-          // kind's best round; the better result overwrites the old one (lib/grammar/lessonScore.ts).
-          const kindProg = kindProgressFromRows(progressRows, String(topicId), kind);
-          const runInfo = kindProg.run ? runSummary(kindProg.run) : null;
-          const kindPct = kindPercent(kindProg);
-          return (
-            <View key={kind}>
-              {lessonButton(
-                `grammar-start-${kind}`,
-                kind === 'choice'
-                    ? s.grammar.startChoice(kindCounts.choice)
-                    : kind === 'article'
-                      ? (learnedLang === 'de' ? s.grammar.startArticleDe : s.grammar.startArticle)(isArticleLesson(String(topicId)) ? Math.min(kindCounts.article, ARTICLE_ROUND_SIZE) : kindCounts.article)
-                    : kind === 'match'
-                      ? s.grammar.startMatch(kindCounts.match)
-                      : kind === 'form'
-                        ? s.grammar.startForm(kindCounts.form)
-                        : kind === 'why'
-                          ? s.grammar.startWhy(kindCounts.why)
-                          : kind === 'spot'
-                            ? s.grammar.startSpot(kindCounts.spot)
-                            : kind === 'order'
-                              ? s.grammar.startOrder(kindCounts.order)
-                              : kind === 'dictation'
-                                ? s.grammar.startDictation(kindCounts.dictation)
-                                : kind === 'write'
-                                  ? s.grammar.startWrite(kindCounts.write)
-                                  : kind === 'noun'
-                                    ? s.grammar.startNoun(kindCounts.noun)
-                                    : kind === 'opencloze'
-                                      ? s.grammar.startCloze(kindCounts.opencloze)
-                                      : kind === 'fix'
-                                        ? s.grammar.startFix(kindCounts.fix)
-                                        : kind === 'bank'
-                                          ? s.grammar.startBank(kindCounts.bank)
-                                          : kindCounts.transform > TRANSFORM_ROUND_SIZE
-                                    ? s.grammar.startTransformRound(TRANSFORM_ROUND_SIZE, kindCounts.transform)
-                                    : s.grammar.startTransform(kindCounts.transform),
-                () => {
-                  setDrillKind(kind);
-                  setPhase('drill');
-                },
-                true,
-                i === 0
-              )}
-              {runInfo || kindPct !== null ? (
-                <Text testID={`grammar-kind-percent-${kind}`} style={[styles.kindPercentNote, { color: colors.tabIconDefault }]}>
-                  {runInfo ? s.grammar.runProgress(runInfo.answered, runInfo.of, runInfo.percent) : s.grammar.lessonPercent(kindPct as number)}
-                </Text>
-              ) : null}
-            </View>
-          );
-        })}
+        <View
+          testID="lesson-exercises"
+          style={styles.exercises}
+          onLayout={(e) => {
+            const top = e.nativeEvent.layout.y;
+            setExercisesY(top);
+            setExercisesSeen(seenAt(getScrollY(String(topicId)), top, viewHeight));
+          }}
+        >
+          {availableKinds.map((kind, i) => {
+            // for an abandoned round "3/10 · 30%" (an unanswered item counts 0), otherwise the
+            // kind's best round; the better result overwrites the old one (lib/grammar/lessonScore.ts).
+            const kindProg = kindProgressFromRows(progressRows, String(topicId), kind);
+            const runInfo = kindProg.run ? runSummary(kindProg.run) : null;
+            const kindPct = kindPercent(kindProg);
+            return (
+              <View key={kind}>
+                {lessonButton(
+                  `grammar-start-${kind}`,
+                  kind === 'choice'
+                      ? s.grammar.startChoice(kindCounts.choice)
+                      : kind === 'article'
+                        ? (learnedLang === 'de' ? s.grammar.startArticleDe : s.grammar.startArticle)(isArticleLesson(String(topicId)) ? Math.min(kindCounts.article, ARTICLE_ROUND_SIZE) : kindCounts.article)
+                      : kind === 'match'
+                        ? s.grammar.startMatch(kindCounts.match)
+                        : kind === 'form'
+                          ? s.grammar.startForm(kindCounts.form)
+                          : kind === 'why'
+                            ? s.grammar.startWhy(kindCounts.why)
+                            : kind === 'spot'
+                              ? s.grammar.startSpot(kindCounts.spot)
+                              : kind === 'order'
+                                ? s.grammar.startOrder(kindCounts.order)
+                                : kind === 'dictation'
+                                  ? s.grammar.startDictation(kindCounts.dictation)
+                                  : kind === 'write'
+                                    ? s.grammar.startWrite(kindCounts.write)
+                                    : kind === 'noun'
+                                      ? s.grammar.startNoun(kindCounts.noun)
+                                      : kind === 'opencloze'
+                                        ? s.grammar.startCloze(kindCounts.opencloze)
+                                        : kind === 'fix'
+                                          ? s.grammar.startFix(kindCounts.fix)
+                                          : kind === 'bank'
+                                            ? s.grammar.startBank(kindCounts.bank)
+                                            : kindCounts.transform > TRANSFORM_ROUND_SIZE
+                                      ? s.grammar.startTransformRound(TRANSFORM_ROUND_SIZE, kindCounts.transform)
+                                      : s.grammar.startTransform(kindCounts.transform),
+                  () => {
+                    setDrillKind(kind);
+                    setPhase('drill');
+                  },
+                  kind === nextKind,
+                  i === 0
+                )}
+                {runInfo || kindPct !== null ? (
+                  <Text testID={`grammar-kind-percent-${kind}`} style={[styles.kindPercentNote, { color: colors.tabIconDefault }]}>
+                    {runInfo ? s.grammar.runProgress(runInfo.answered, runInfo.of, runInfo.percent) : s.grammar.lessonPercent(kindPct as number)}
+                  </Text>
+                ) : null}
+              </View>
+            );
+          })}
+        </View>
 
         {/* the deck button only where the lesson has
             a conjugation table; outlined, to read as an optional extra next
@@ -509,6 +543,9 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           )
         ) : null}
       </ScrollView>
+      {exercisesY !== null && viewHeight > 0 && !exercisesSeen && availableKinds.length > 0 ? (
+        <ToExercisesButton scrollRef={scrollRef} y={exercisesY - JUMP_MARGIN} />
+      ) : null}
     </View>
   );
 }
