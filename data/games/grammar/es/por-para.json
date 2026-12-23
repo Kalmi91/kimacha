@@ -177,7 +177,7 @@
         ["Te llamo ___, no te escribo.", "por teléfono"],
         ["Trabajo ___; por la tarde estudio.", "por la mañana"],
         ["___, está bien, pero otros dicen que no.", "Para mí"],
-        ["La tarea es ___.", "para mañana"],
+        ["La tarea es ___ mañana.", "para"],
         ["___, ¿sabes que llueve mucho hoy?", "Por cierto"],
         ["Me gustan los idiomas, ___ el francés.", "Por ejemplo"]
       ]
@@ -566,11 +566,11 @@
       "id": "pp-form-10",
       "kind": "form",
       "verb": "expresión",
-      "person": "La tarea es ___.",
-      "answer": "para mañana",
+      "person": "La tarea es ___ mañana.",
+      "answer": "para",
       "table": "por-para",
       "wrong": {
-        "por mañana": {
+        "por": {
           "en": "Para sets a deadline: para mañana means \"due tomorrow\". Por mañana does not express that.",
           "es": "Para marca un plazo: para mañana significa \"debe estar listo mañana\". Por mañana no expresa eso."
         }
