@@ -140,7 +140,7 @@ describe('Spanish grammar syllabus (default lang) is unchanged', () => {
 });
 
 describe('Hungarian grammar syllabus (lang = hu) keeps its size and content fingerprint', () => {
-  it('has 18 units and 76 topics, A1 to C1, and the other syllabi are not touched by it', () => {
+  it('has 18 units and 90 topics, A1 to C1, and the other syllabi are not touched by it', () => {
     expect(syllabusLevels('hu')).toEqual(['A1', 'A2', 'B1', 'B2', 'C1']);
     const units = syllabusLevels('hu').flatMap((l) => unitsForLevel(l, 'hu'));
     const topics = syllabusLevels('hu').flatMap((l) => syllabusForLevel(l, 'hu'));
@@ -148,7 +148,7 @@ describe('Hungarian grammar syllabus (lang = hu) keeps its size and content fing
     const fingerprint = createHash('sha1')
       .update(JSON.stringify([units, topics], (key, value) => (key === 'de' ? undefined : value)))
       .digest('hex');
-    expect({ units: units.length, topics: topics.length, fingerprint }).toEqual({ units: 18, topics: 76, fingerprint: 'b224f2e19c9dbffd42a7c8c1717690d2fbc6421d' });
+    expect({ units: units.length, topics: topics.length, fingerprint }).toEqual({ units: 18, topics: 90, fingerprint: '96828d07beb2fddc53e98c1b4fca0e1ca4e7b07e' });
     expect(syllabusTopic('lenni-van')).toBeUndefined();
     expect(syllabusTopic('lenni-van', 'en')).toBeUndefined();
     expect(syllabusTopic('lenni-van', 'hu')?.level).toBe('A1');
