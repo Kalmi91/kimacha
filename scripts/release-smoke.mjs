@@ -73,6 +73,22 @@ function crashOf() {
   return why.replace(/^.*?: /, '').slice(0, 200);
 }
 
+// The one-time "Four new looks" sheet (since 4.3.0) covers the learn card after an upgrade: tap its Close when it is
+// there. A build without the sheet, or a dump that fails, is no error.
+function closeLooksSheet() {
+  try {
+    const xml = adb(['exec-out', 'uiautomator', 'dump', '/dev/tty'], 45000);
+    const node = (xml.match(/<node [^>]*>/g) || []).find(n => /resource-id="(?:[^"]*:id\/)?looks-sheet-close"/.test(n));
+    const b = node && /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(node);
+    if (!b) return false;
+    adb(['shell', 'input', 'tap', String((+b[1] + +b[3]) >> 1), String((+b[2] + +b[4]) >> 1)]);
+    console.log('closed the "Four new looks" sheet');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const devices = (() => {
   try {
     return adb(['devices']).split(/\r?\n/).slice(1).filter(line => /\tdevice$/.test(line)).map(line => line.split('\t')[0]);
@@ -109,6 +125,8 @@ adb(['logcat', '-b', 'all', '-c']);
 adb(['shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1']);
 
 let started = false;
+let sheetClosed = false;
+let sheetLooks = 5; // the sheet comes with the first screen; after a few looks there is none
 let loaded = null;
 let spoke = null;
 const deadline = Date.now() + seconds * 1000;
@@ -123,6 +141,7 @@ while (Date.now() < deadline) {
   if (pid && !started) console.log('the app is up and silent: tap the speaker button of the word on the learn card');
   if (pid) started = true;
   else if (started) fail('the app process is gone (no crash log line)');
+  if (pid && !sheetClosed && sheetLooks-- > 0) sheetClosed = closeLooksSheet();
   const log = adb(['logcat', '-d', '-b', 'main', '-s', 'ReactNativeJS']);
   if (!loaded) {
     loaded = /\[neural\] loaded [^\r\n]*/.exec(log)?.[0] ?? null;

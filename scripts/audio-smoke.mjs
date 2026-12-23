@@ -440,6 +440,10 @@ async function dismissNotificationPromo(device) {
   return false;
 }
 
+// The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
+// set its once flag before the app loads. An older build does not know the flag.
+const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1')}catch(e){}";
+
 function connectCdp(url) {
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(url);
@@ -503,6 +507,7 @@ async function openTab(device, devtoolsPort, base) {
   await clearSiteData();
   addCleanup('clear the site data', clearSiteData);
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: PAGE_SCRIPT });
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_LOOKS_SHEET });
   return cdp;
 }
 
