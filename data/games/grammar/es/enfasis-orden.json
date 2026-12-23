@@ -291,8 +291,8 @@
           "es": "Lo es masculino, pero la carne es femenina."
         },
         "le": {
-          "en": "La carne is what gets moved, so not le.",
-          "es": "La carne es lo que se mete: no va le."
+          "en": "La carne is the thing you put in the fridge, so it takes la, not le.",
+          "es": "La carne es la cosa que se mete al refri: pide la, no le."
         }
       },
       "examples": [
@@ -387,8 +387,8 @@
           "es": "Lo explicado es por qué llegué tarde, no mi jefe."
         },
         "se": {
-          "en": "Se replaces le only before lo or la.",
-          "es": "Se sustituye a le solo ante lo o la."
+          "en": "Se replaces le only before lo or la, and here expliqué has neither.",
+          "es": "Se sustituye a le solo ante lo o la, y ante expliqué no hay ninguno."
         }
       },
       "examples": [
@@ -452,7 +452,7 @@
         },
         "lo que": {
           "en": "Lo que points at a thing, not at en la fila.",
-          "es": "Lo que señala una cosa, no en la fila."
+          "es": "Lo que señala una cosa, no un lugar como en la fila."
         }
       },
       "examples": [
@@ -512,7 +512,7 @@
       "wrong": {
         "donde": {
           "en": "Donde needs a place; el precio is not one.",
-          "es": "Donde pide un lugar; el precio no lo es."
+          "es": "Donde pide un lugar, y el precio no es un lugar."
         },
         "cuando": {
           "en": "Cuando needs a time; el precio is not one.",

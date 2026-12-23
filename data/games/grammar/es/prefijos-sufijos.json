@@ -695,7 +695,7 @@
       "wrong": {
         "ordenado": {
           "en": "Toda su ropa al piso is the opposite of tidy.",
-          "es": "Con la ropa en el piso no hay orden."
+          "es": "Toda su ropa al piso es lo contrario de un cuarto ordenado."
         },
         "inordenado": {
           "en": "Everyday Spanish gives ordenado des-, not in-.",
@@ -726,8 +726,8 @@
       },
       "wrong": {
         "inposible": {
-          "en": "The p of posible turns in- into im-.",
-          "es": "La p de posible cambia in- en im-."
+          "en": "Before the p of posible, the prefix in- is written im-.",
+          "es": "Delante de la p de posible, el prefijo in- se escribe im-."
         },
         "desposible": {
           "en": "Posible makes its opposite with im-, not des-.",
@@ -759,7 +759,7 @@
       "wrong": {
         "inresponsable": {
           "en": "Before the r of responsable, in- turns into ir-.",
-          "es": "Ante la r de responsable va ir-, no in-."
+          "es": "Delante de la r de responsable, in- se convierte en ir-."
         },
         "responsable": {
           "en": "Leaving thirty children alone is not responsible.",
@@ -854,8 +854,8 @@
       },
       "wrong": {
         "anteterráneo": {
-          "en": "Ante- means before, and this is debajo.",
-          "es": "Ante- es antes, y aquí es debajo."
+          "en": "Ante- means before, but debajo del parque means under it.",
+          "es": "Ante- significa antes, pero debajo del parque pide sub-."
         },
         "enterrado": {
           "en": "Enterrado is buried, which a car park in use is not.",
@@ -919,11 +919,11 @@
       "wrong": {
         "segurez": {
           "en": "Seguro does not take -ez: por asks for seguridad.",
-          "es": "Seguro no lleva -ez: por pide seguridad."
+          "es": "Seguro no forma un nombre con -ez: después de por va seguridad."
         },
         "segureza": {
           "en": "Seguro does not take -eza, whatever tristeza does.",
-          "es": "Seguro no lleva -eza, aunque triste sí."
+          "es": "Seguro no forma un nombre con -eza, aunque triste dé tristeza."
         }
       },
       "examples": [
@@ -951,7 +951,7 @@
       "wrong": {
         "loqueces": {
           "en": "Loco does not take -ez, so no digas needs locuras.",
-          "es": "Loco no lleva -ez: se dice locuras."
+          "es": "Loco no forma un nombre con -ez: lo que se dice es locuras."
         },
         "loquedades": {
           "en": "Loco does not take -dad: the word is locura.",
@@ -983,7 +983,7 @@
       "wrong": {
         "nación": {
           "en": "Nación is a country, and el does not go with it.",
-          "es": "Nación es un país, y además es femenino."
+          "es": "Nación es un país y además es femenino: no va con el."
         },
         "nacidura": {
           "en": "Nobody says nacidura: nacer takes -miento.",
@@ -1015,7 +1015,7 @@
       "wrong": {
         "destomable": {
           "en": "Cannot be done is in- with -ble, not des-.",
-          "es": "Lo que no se puede lleva in-, no des-."
+          "es": "Lo que no se puede hacer lleva in- con -ble, no des-."
         },
         "tomoso": {
           "en": "The ending -oso says full of, not can be drunk.",
@@ -1050,8 +1050,8 @@
           "es": "Puertota es una puerta enorme, y es femenina."
         },
         "portero": {
-          "en": "A portero is a person, not a blow.",
-          "es": "El portero es una persona, no un golpe."
+          "en": "A portero is a person at a door, not the slam that broke the glass.",
+          "es": "El portero es una persona de una puerta, no el golpe que rompió el vidrio."
         }
       },
       "examples": [
@@ -1079,11 +1079,11 @@
       "wrong": {
         "cuarteto": {
           "en": "A cuarteto is a group of four, with no goteras.",
-          "es": "Un cuarteto es un grupo de cuatro."
+          "es": "Un cuarteto es un grupo de cuatro, y no tiene goteras."
         },
         "cuartilla": {
           "en": "A cuartilla is a sheet of paper, and un is masculine.",
-          "es": "La cuartilla es una hoja, y es femenina."
+          "es": "Una cuartilla es una hoja de papel, y es femenina: no va un."
         }
       },
       "examples": [
@@ -1115,7 +1115,7 @@
         },
         "grandiosidad": {
           "en": "Grandiosidad is splendour, not the size of a brother-in-law.",
-          "es": "Grandiosidad es esplendor, no estatura."
+          "es": "Grandiosidad es esplendor, no el tamaño de un cuñado."
         }
       },
       "examples": [

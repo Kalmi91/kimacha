@@ -521,11 +521,11 @@
       "wrong": {
         "a": {
           "en": "Está a does not join salir; about to leave takes por.",
-          "es": "Está a no se une con salir; va por."
+          "es": "Estar a no se une con salir; para algo inminente va por."
         },
         "de": {
           "en": "Estar de does not take an infinitive such as salir.",
-          "es": "Estar de no lleva infinitivo como salir."
+          "es": "Estar de no va seguido de un infinitivo como salir."
         }
       },
       "examples": [
@@ -557,7 +557,7 @@
         },
         "por": {
           "en": "Por belongs to estar por; after llegó goes a.",
-          "es": "Por es de estar por; tras llegó va a."
+          "es": "Por es de estar por; después de llegó se usa a."
         }
       },
       "examples": [
@@ -653,7 +653,7 @@
         },
         "terminando": {
           "en": "After dimos la junta por comes a participle.",
-          "es": "Tras dimos la junta por va participio."
+          "es": "Después de dimos la junta por se usa el participio."
         }
       },
       "examples": [
@@ -681,7 +681,7 @@
       "wrong": {
         "dejar": {
           "en": "Ando cannot be followed by the infinitive dejar.",
-          "es": "Ando no admite el infinitivo dejar."
+          "es": "Después de ando no se puede poner el infinitivo dejar."
         },
         "dejadas": {
           "en": "Dejadas would describe me, but las llaves follows as object.",

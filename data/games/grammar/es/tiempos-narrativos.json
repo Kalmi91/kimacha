@@ -301,7 +301,7 @@
           "es": "Tras abrí y vi viene otro hecho, no una costumbre como sentaba."
         },
         "siento": {
-          "en": "Siento is present; abrí and vi are past.",
+          "en": "Siento is in the present, but abrí and vi tell us this is the past.",
           "es": "Siento es presente; abrí y vi son pasado."
         }
       },
@@ -334,7 +334,7 @@
         },
         "salta": {
           "en": "Salta is present, while se llevó is past.",
-          "es": "Salta es presente y se llevó es pasado."
+          "es": "Salta está en presente, pero se llevó muestra que es pasado."
         }
       },
       "examples": [
@@ -429,8 +429,8 @@
           "es": "Las dos es el fondo de llegó; fueron no sirve para la hora."
         },
         "Son": {
-          "en": "Son is present, but llegó is past.",
-          "es": "Son es presente, pero llegó es pasado."
+          "en": "Son is in the present, but llegó shows the story is in the past.",
+          "es": "Son está en presente, pero llegó muestra que la historia es pasada."
         }
       },
       "examples": [
@@ -494,7 +494,7 @@
         },
         "dictaré": {
           "en": "Dictaré is future, while se cortó is past.",
-          "es": "Dictaré es futuro y se cortó es pasado."
+          "es": "Dictaré es futuro, pero se cortó dice que ya había pasado."
         }
       },
       "examples": [
@@ -622,7 +622,7 @@
         },
         "Voy a pagar": {
           "en": "Voy a pagar looks ahead; ayer is already gone.",
-          "es": "Voy a pagar mira adelante; ayer ya pasó."
+          "es": "Voy a pagar mira al futuro, pero ayer ya pasó."
         }
       },
       "examples": [
@@ -685,8 +685,8 @@
           "es": "Fue haría del desorden un suceso; cuando llegó pide el escenario."
         },
         "es": {
-          "en": "Es is present, but llegó is past.",
-          "es": "Es es presente, pero llegó es pasado."
+          "en": "Es is in the present, but llegó shows the visit is already past.",
+          "es": "Es está en presente, pero llegó muestra que la visita ya pasó."
         }
       },
       "examples": [

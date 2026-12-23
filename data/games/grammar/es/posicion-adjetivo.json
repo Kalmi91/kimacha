@@ -361,7 +361,7 @@
         },
         "viejo amigos": {
           "en": "Es un is singular, so amigos does not fit.",
-          "es": "Es un es singular: amigos no va."
+          "es": "Es un está en singular, así que amigos no va."
         }
       },
       "examples": [
@@ -389,11 +389,11 @@
       "wrong": {
         "Hombre pobre": {
           "en": "After hombre it means without money, but he owns three hotels.",
-          "es": "Detrás es sin dinero, y tiene hoteles."
+          "es": "Detrás de hombre significa sin dinero, y él tiene tres hoteles."
         },
         "Pobres hombre": {
           "en": "El dueño is one man, so pobre stays singular.",
-          "es": "El dueño es uno solo: pobre en singular."
+          "es": "El dueño es un solo hombre, así que pobre va en singular."
         }
       },
       "examples": [
@@ -421,11 +421,11 @@
       "wrong": {
         "pobre hombre": {
           "en": "Before hombre it means pitiable, but he was very happy.",
-          "es": "Delante da lástima, y él era muy feliz."
+          "es": "Delante de hombre significa que da lástima, y él era muy feliz."
         },
         "hombre pobres": {
           "en": "Era un is singular, so pobres does not fit.",
-          "es": "Era un es singular: pobres no va."
+          "es": "Era un está en singular, así que pobres no va."
         }
       },
       "examples": [
@@ -521,7 +521,7 @@
         },
         "un estilo única": {
           "en": "Estilo is masculine, so única does not agree.",
-          "es": "Estilo es masculino: única no concuerda."
+          "es": "Estilo es masculino, así que única no concuerda."
         }
       },
       "examples": [
@@ -549,11 +549,11 @@
       "wrong": {
         "nuevo carro": {
           "en": "Before carro it means another one, but there was never a first.",
-          "es": "Delante es otro, y nunca tuvo uno."
+          "es": "Delante de carro significa otro, pero nunca tuvo un primero."
         },
         "carro nueva": {
           "en": "Carro is masculine, so nueva does not agree.",
-          "es": "Carro es masculino: nueva no concuerda."
+          "es": "Carro es masculino, así que nueva no concuerda."
         }
       },
       "examples": [
@@ -584,8 +584,8 @@
           "es": "Detrás la alaba como sin igual, no la cuenta."
         },
         "único mujer": {
-          "en": "Mujer is feminine, so it needs única.",
-          "es": "Mujer es femenino: pide única."
+          "en": "Mujer is a feminine noun, so the adjective has to be única.",
+          "es": "Mujer es un sustantivo femenino, así que va única."
         }
       },
       "examples": [
@@ -617,7 +617,7 @@
         },
         "persona cierta": {
           "en": "The speaker hides who it is, so cierta goes first.",
-          "es": "Se oculta quién es: cierta va primero."
+          "es": "Se oculta quién es la persona, así que cierta va primero."
         }
       },
       "examples": [
@@ -645,7 +645,7 @@
       "wrong": {
         "un sueldo medio": {
           "en": "After sueldo it means average, not cut in half.",
-          "es": "Detrás es promedio, no la mitad."
+          "es": "Detrás de sueldo significa promedio, no cortado a la mitad."
         },
         "sueldo medio": {
           "en": "Sueldo medio is the average pay, but half is missing here.",
@@ -680,8 +680,8 @@
           "es": "Detrás es ella en persona, no la de ayer."
         },
         "mismo doctora": {
-          "en": "Doctora is feminine, so it needs misma.",
-          "es": "Doctora es femenino: pide misma."
+          "en": "Doctora is a feminine noun, so the adjective has to be misma.",
+          "es": "Doctora es un sustantivo femenino, así que va misma."
         }
       },
       "examples": [
@@ -713,7 +713,7 @@
         },
         "puro agua": {
           "en": "Agua is feminine, so before it you say pura.",
-          "es": "Agua es femenino: se dice pura agua."
+          "es": "Agua es femenino, así que delante se dice pura."
         }
       },
       "examples": [
@@ -745,7 +745,7 @@
         },
         "mesa redondo": {
           "en": "Mesa is feminine, so redondo does not agree.",
-          "es": "Mesa es femenino: redondo no concuerda."
+          "es": "Mesa es femenino, así que redondo no concuerda."
         }
       },
       "examples": [

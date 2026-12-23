@@ -289,7 +289,7 @@
       "wrong": {
         "que": {
           "en": "Cuarenta is a number, so que does not fit: de.",
-          "es": "Cuarenta es un número, no cabe que: de."
+          "es": "Cuarenta es un número, y antes de un número se usa de, no que."
         },
         "de los que": {
           "en": "De los que needs a verb; after the number there is only vecinos.",
@@ -324,8 +324,8 @@
           "es": "Media hora es una cantidad, no otra cosa: de."
         },
         "de lo que": {
-          "en": "No verb follows, only media hora.",
-          "es": "No sigue ningún verbo, solo media hora."
+          "en": "No verb follows, only media hora, so plain de is enough here.",
+          "es": "No sigue ningún verbo, solo media hora, así que basta con de."
         }
       },
       "examples": [
@@ -385,7 +385,7 @@
       "wrong": {
         "que": {
           "en": "Before the verb crees, que alone does not work.",
-          "es": "Antes del verbo crees no basta que."
+          "es": "Antes del verbo conjugado crees no basta con que solo."
         },
         "del que": {
           "en": "Del que needs a masculine noun; mejor refers to how he cooks.",
@@ -449,7 +449,7 @@
       "wrong": {
         "que": {
           "en": "Before the verb debería it takes de lo que.",
-          "es": "Antes del verbo debería va de lo que."
+          "es": "Antes del verbo conjugado debería se necesita de lo que."
         },
         "de la que": {
           "en": "La operación is not what is measured: menos is about how much he walks.",
