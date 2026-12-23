@@ -1642,7 +1642,7 @@
   {"k":5035,"hu":"félős, ijedős","sentence_hu":"A kutyánk olyan ijedős, hogy elbújik a macska elől."},
   {"k":5036,"hu":"hasonló","sentence_hu":"A két bőrönd annyira hasonló, hogy majdnem az övét vittem el."},
   {"k":5037,"hu":"szégyenlős; kínos","sentence_hu":"Gyerekként nagyon szégyenlős volt, sosem jelentkezett."},
-  {"k":5038,"hu":"egyenes; egyenes jellemű","sentence_hu":"Ülj egyenesen, különben holnap fájni fog a hátad."},
+  {"k":5038,"hu":"egyenes; egyenes jellemű","sentence_hu":"Ülj egyenes háttal, különben holnap fájni fog."},
   {"k":5039,"hu":"balkezes","sentence_hu":"Mivel balkezes vagyok, az irodában minden olló utál."},
   {"k":5040,"hu":"csak, csupán","sentence_hu":"Csak köszönni jöttem, és már három órája itt vagyok."},
   {"k":5041,"hu":"gyakran, sűrűn","sentence_hu":"Sűrűn jársz ehhez a tacóshoz, ugye?"},
@@ -1659,7 +1659,7 @@
   {"k":5052,"hu":"antibiotikum","sentence_hu":"Az antibiotikumot végig kell szedni, akkor is, ha már jól vagy."},
   {"k":5053,"hu":"keresztelő","sentence_hu":"A keresztelőn a baba sírt, a keresztapa meg elaludt."},
   {"k":5054,"hu":"rokon","sentence_hu":"Amióta pénze lett, mindenhonnan előkerülnek a rokonok."},
-  {"k":5055,"hu":"tizenöt éves ünnepelt; a bulija","sentence_hu":"Az ünnepelt táncolt az apukájával, és az apja jobban sírt, mint ő."},
+  {"k":5055,"hu":"tizenöt éves ünnepelt; a bulija","sentence_hu":"Az ünnepelt táncolt az apukájával, aki még nála is jobban sírt."},
   {"k":5056,"hu":"undor","sentence_hu":"Undorodom, ha hajszálat találok a levesben."},
   {"k":5057,"hu":"kár, sajnálat","sentence_hu":"Kár, hogy akkor mész el, amikor még csak most hozzák a tortát."},
   {"k":5058,"hu":"féltékenység","sentence_hu":"A férfi féltékenysége akkor kezdődött, amikor a nő macskát vett."},
@@ -1671,8 +1671,8 @@
   {"k":5064,"hu":"habverő, mixer","sentence_hu":"A mixer olyan hangos, hogy a kutya kimegy a konyhából."},
   {"k":5065,"hu":"fűszer","sentence_hu":"A mole titka a fűszerekben és a rengeteg türelemben van."},
   {"k":5066,"hu":"teáskanna, vízforraló","sentence_hu":"A teáskanna már egy ideje fütyül, senki nem hallja?"},
-  {"k":5067,"hu":"PIN-kód","sentence_hu":"Háromszor ütöttem be rosszul a PIN-kódot, és az automata elnyelte a kártyámat."},
-  {"k":5068,"hu":"híradó","sentence_hu":"Apám minden este kiabál a híradónak, és senki sem felel neki."},
+  {"k":5067,"hu":"PIN-kód","sentence_hu":"Rosszul ütöttem be a PIN-kódot, és az automata elnyelte a kártyámat."},
+  {"k":5068,"hu":"híradó","sentence_hu":"Apám minden este a híradóval kiabál, és senki sem felel neki."},
   {"k":5069,"hu":"szappanopera","sentence_hu":"A nagymamám nem nyit ajtót, amikor kezdődik a sorozata."},
   {"k":5070,"hu":"felirat","sentence_hu":"Felirattal nézem a filmet, mert túl gyorsan beszélnek."},
   {"k":5071,"hu":"szikla","sentence_hu":"A gyerekek leültek egy sziklára a hullámokat nézni."},
@@ -1689,5 +1689,5 @@
   {"k":5082,"hu":"napernyő","sentence_hu":"Felállítottuk a napernyőt, és a szél rögtön elvitte."},
   {"k":5083,"hu":"hajítani, odavágni","sentence_hu":"Nem szabad odavágni a hátizsákot, ahol a macska alszik."},
   {"k":5084,"hu":"elhelyezni, odatenni","sentence_hu":"Segíts elrendezni a székeket, mielőtt megjönnek."},
-  {"k":5085,"hu":"bepiszkítani, foltot ejteni","sentence_hu":"Interjú előtt mindig képes vagyok leenni az ingemet."}
+  {"k":5085,"hu":"bepiszkítani, foltot ejteni","sentence_hu":"Nem akarok foltot ejteni az ingemen az interjú előtt."}
 ]

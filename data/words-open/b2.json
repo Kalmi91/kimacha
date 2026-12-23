@@ -6399,6 +6399,7 @@
     "lemma": "relativo",
     "es": "relativo",
     "en": "relative",
+    "hint_en": "Success is always *relative*.",
     "sentence_es": "Lo caro es relativo, depende de cuánto ganas.",
     "sentence_en": "What is expensive is relative, it depends on how much you earn.",
     "sentence_lemmas": ["lo", "caro", "ser", "relativo", "depender", "de", "cuánto", "ganas"]
@@ -6520,6 +6521,7 @@
     "lemma": "sólido",
     "es": "sólido",
     "en": "solid",
+    "hint_en": "The walls of the fort are *solid*.",
     "sentence_es": "¿Es sólido este puente? Pasan muchos carros por aquí.",
     "sentence_en": "Is this bridge solid? Many cars pass over it.",
     "sentence_lemmas": ["ser", "sólido", "este", "puente", "pasar", "mucho", "carro", "por", "aquí"]
@@ -9852,9 +9854,10 @@
     "pos": "adj",
     "lemma": "bruto",
     "es": "bruto",
-    "en": "brutish",
+    "en": "rough, heavy-handed",
+    "hint_en": "He is very *rough* with his toys.",
     "sentence_es": "No seas bruto, así vas a romper la cerradura.",
-    "sentence_en": "Don't be so brutish, you'll break the lock that way.",
+    "sentence_en": "Don't be so rough, you'll break the lock that way.",
     "sentence_lemmas": ["no", "ser", "bruto", "así", "ir", "a", "romper", "el", "cerradura"]
   },
   {
@@ -9930,9 +9933,9 @@
     "lemma": "hipócrita",
     "es": "hipócrita",
     "en": "hypocritical; a hypocrite",
-    "sentence_es": "Me parece hipócrita que critique el humo y fume cuando nadie lo ve.",
-    "sentence_en": "I find it hypocritical that he criticises smoke and smokes when nobody sees him.",
-    "sentence_lemmas": ["me", "parecer", "hipócrita", "que", "criticar", "el", "humo", "y", "fumar", "cuando", "nadie", "lo", "ver"]
+    "sentence_es": "Qué hipócrita: critica a quien fuma y fuma cuando nadie lo ve.",
+    "sentence_en": "What a hypocrite: he criticises people who smoke and smokes when nobody sees him.",
+    "sentence_lemmas": ["qué", "hipócrita", "criticar", "a", "quien", "fumar", "y", "fumar", "cuando", "nadie", "lo", "ver"]
   },
   {
     "order": 5095,
@@ -10117,9 +10120,10 @@
     "pos": "noun",
     "lemma": "discapacidad",
     "es": "la discapacidad",
-    "en": "impairment, handicap",
+    "en": "disability",
+    "hint_en": "The law protects people with a *disability*.",
     "sentence_es": "¿Cómo suben aquí las personas con discapacidad si no hay elevador?",
-    "sentence_en": "How do people with an impairment get up here if there's no lift?",
+    "sentence_en": "How do people with a disability get up here if there's no lift?",
     "sentence_lemmas": ["cómo", "subir", "aquí", "el", "persona", "con", "discapacidad", "si", "no", "haber", "elevador"]
   },
   {
@@ -10162,9 +10166,9 @@
     "lemma": "acelerador",
     "es": "el acelerador",
     "en": "accelerator",
-    "sentence_es": "El acelerador no funcionaba y frené con todo el susto del mundo.",
-    "sentence_en": "The accelerator wasn't working and I braked, scared out of my wits.",
-    "sentence_lemmas": ["el", "acelerador", "no", "funcionar", "y", "frenar", "con", "todo", "el", "susto", "de", "mundo"]
+    "sentence_es": "El acelerador se trabó y frené con todo el susto del mundo.",
+    "sentence_en": "The accelerator got stuck and I braked, scared out of my wits.",
+    "sentence_lemmas": ["el", "acelerador", "se", "trabarse", "y", "frenar", "con", "todo", "el", "susto", "de", "mundo"]
   },
   {
     "order": 5116,
@@ -10469,9 +10473,10 @@
     "pos": "noun",
     "lemma": "mordida",
     "es": "la mordida",
-    "en": "mouthful; kickback",
+    "en": "bribe; bite",
+    "hint_en": "The officer asked him for a *bribe*.",
     "sentence_es": "El policía quería mordida y yo solo traía una torta.",
-    "sentence_en": "The policeman wanted a kickback and all I had was a sandwich.",
+    "sentence_en": "The policeman wanted a bribe and all I had was a sandwich.",
     "sentence_lemmas": ["el", "policía", "querer", "mordida", "y", "yo", "solo", "traer", "un", "torta"]
   },
   {
@@ -10767,7 +10772,8 @@
     "pos": "noun",
     "lemma": "personalidad",
     "es": "la personalidad",
-    "en": "individuality, strong personality",
+    "en": "personality",
+    "hint_en": "Her *personality* fills the whole room.",
     "sentence_es": "Tiene tanta personalidad que hasta el gato le hace caso.",
     "sentence_en": "She has so much personality that even the cat obeys her.",
     "sentence_lemmas": ["tener", "tanto", "personalidad", "que", "hasta", "el", "gato", "le", "hacer", "caso"]
@@ -10911,9 +10917,9 @@
     "lemma": "advertencia",
     "es": "la advertencia",
     "en": "warning",
-    "sentence_es": "A pesar de la advertencia, mi papá tocó la pared con el dedo.",
-    "sentence_en": "Despite the warning, my dad touched the wall with his finger.",
-    "sentence_lemmas": ["a", "pesar", "de", "el", "advertencia", "mi", "papá", "tocar", "el", "pared", "con", "el", "dedo"]
+    "sentence_es": "A pesar de la advertencia de pintura fresca, mi papá tocó la pared.",
+    "sentence_en": "Despite the wet paint warning, my dad touched the wall.",
+    "sentence_lemmas": ["a", "pesar", "de", "el", "advertencia", "de", "pintura", "fresco", "mi", "papá", "tocar", "el", "pared"]
   },
   {
     "order": 5184,
@@ -10987,9 +10993,10 @@
     "pos": "noun",
     "lemma": "recipiente",
     "es": "el recipiente",
-    "en": "receptacle, vessel",
+    "en": "container",
+    "hint_en": "Put the leftover sauce in a *container*.",
     "sentence_es": "Guarda el mole en un recipiente con tapa antes de meterlo al refrigerador.",
-    "sentence_en": "Keep the mole in a lidded vessel before putting it in the fridge.",
+    "sentence_en": "Put the mole in a container with a lid before putting it in the fridge.",
     "sentence_lemmas": ["guardar", "el", "mole", "en", "un", "recipiente", "con", "tapa", "antes", "de", "meter", "a", "refrigerador"]
   },
   {
@@ -11186,9 +11193,9 @@
     "lemma": "municipio",
     "es": "el municipio",
     "en": "municipality",
-    "sentence_es": "Desde hace tres años promete el municipio arreglar la calle.",
+    "sentence_es": "El municipio promete arreglar la calle desde hace tres años.",
     "sentence_en": "The municipality has been promising to fix the street for three years.",
-    "sentence_lemmas": ["desde", "hacer", "tres", "año", "prometer", "el", "municipio", "arreglar", "el", "calle"]
+    "sentence_lemmas": ["el", "municipio", "prometer", "arreglar", "el", "calle", "desde", "hacer", "tres", "año"]
   },
   {
     "order": 5209,
@@ -11340,7 +11347,7 @@
     "lemma": "virgen",
     "es": "la virgen",
     "en": "virgin; the Virgin",
-    "sentence_es": "En diciembre todo el barrio camina a ver a la virgen.",
+    "sentence_es": "En diciembre todo el barrio camina a ver a la Virgen.",
     "sentence_en": "In December the whole neighbourhood walks to see the Virgin.",
     "sentence_lemmas": ["en", "diciembre", "todo", "el", "barrio", "caminar", "a", "ver", "a", "el", "virgen"]
   },
@@ -11515,9 +11522,10 @@
     "pos": "noun",
     "lemma": "brocha",
     "es": "la brocha",
-    "en": "decorator's brush",
+    "en": "paintbrush",
+    "hint_en": "Paint the wall with a wide *paintbrush*.",
     "sentence_es": "Lava bien la brocha o mañana estará dura como piedra.",
-    "sentence_en": "Wash the decorator's brush well or tomorrow it will be as hard as stone.",
+    "sentence_en": "Wash the paintbrush well or tomorrow it will be as hard as stone.",
     "sentence_lemmas": ["lavar", "bien", "el", "brocha", "o", "mañana", "estar", "duro", "como", "piedra"]
   },
   {
@@ -11605,6 +11613,7 @@
     "lemma": "avergonzar",
     "es": "avergonzar",
     "en": "to shame, to embarrass",
+    "hint_en": "You *embarrass* me in front of everyone.",
     "sentence_es": "Mi papá canta en el supermercado solo para avergonzar a sus hijos.",
     "sentence_en": "My dad sings in the supermarket just to embarrass his children.",
     "sentence_lemmas": ["mi", "papá", "cantar", "en", "el", "supermercado", "solo", "para", "avergonzar", "a", "su", "hijo"]
@@ -11616,9 +11625,9 @@
     "lemma": "clavar",
     "es": "clavar",
     "en": "to nail; to hammer in",
-    "sentence_es": "Al clavar el cuadro, hizo un agujero hasta la otra habitación.",
-    "sentence_en": "While nailing the picture up, he made a hole right through to the other room.",
-    "sentence_lemmas": ["a", "clavar", "el", "cuadro", "hacer", "un", "agujero", "hasta", "el", "otro", "habitación"]
+    "sentence_es": "Al clavar un clavo para el cuadro, hizo un agujero hasta la otra habitación.",
+    "sentence_en": "While hammering in a nail for the picture, he made a hole right through to the other room.",
+    "sentence_lemmas": ["a", "clavar", "un", "clavo", "para", "el", "cuadro", "hacer", "un", "agujero", "hasta", "el", "otro", "habitación"]
   },
   {
     "order": 5248,

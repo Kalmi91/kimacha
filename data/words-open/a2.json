@@ -302,6 +302,7 @@
     "lemma": "poner",
     "es": "poner",
     "en": "to put, to place",
+    "hint_en": "*Put* the plate on the table.",
     "sentence_es": "¿Pones flores en la mesa, pones pan para dos?",
     "sentence_en": "Do you put flowers on the table, put out bread for two?",
     "sentence_lemmas": ["poner", "flor", "en", "el", "mesa", "poner", "pan", "para", "dos"]
@@ -5580,6 +5581,7 @@
     "lemma": "piedra",
     "es": "la piedra",
     "en": "stone, rock",
+    "hint_en": "There is a small *stone* in my shoe.",
     "sentence_es": "¿Ves esa piedra grande cerca del lago?",
     "sentence_en": "Do you see that big stone near the lake?",
     "sentence_lemmas": ["ver", "ese", "piedra", "grande", "cerca", "de", "lago"]
@@ -5656,7 +5658,7 @@
     "level": "A2",
     "pos": "verb",
     "lemma": "detener",
-    "es": "detener / arrestar",
+    "es": "detener",
     "en": "to stop (someone); to arrest",
     "hint_en": "The police officer *stops* the car",
     "sentence_es": "La policía quiere detener al ladrón.",
@@ -6356,7 +6358,7 @@
     "level": "A2",
     "pos": "noun",
     "lemma": "bocina",
-    "es": "la bocina / el altavoz",
+    "es": "la bocina",
     "en": "speaker; car horn (MX)",
     "sentence_es": "La bocina de mi teléfono suena muy fuerte.",
     "sentence_en": "The speaker of my phone sounds very loud.",
@@ -8146,6 +8148,7 @@
     "lemma": "pincel",
     "es": "el pincel",
     "en": "paintbrush",
+    "hint_en": "The artist picks a thin *paintbrush*.",
     "sentence_es": "Necesitamos un pincel para pintar la pared.",
     "sentence_en": "We need a paintbrush to paint the wall.",
     "sentence_lemmas": ["necesitar", "un", "pincel", "para", "pintar", "el", "pared"]
@@ -8487,7 +8490,7 @@
     "level": "A2",
     "pos": "noun",
     "lemma": "hierro",
-    "es": "el hierro / el fierro",
+    "es": "el hierro",
     "en": "iron (metal)",
     "hint_en": "The door is made of *iron*",
     "sentence_es": "El hierro es más fuerte que la madera.",
@@ -12329,6 +12332,7 @@
     "lemma": "envase",
     "es": "el envase",
     "en": "container",
+    "hint_en": "Recycle the empty yoghurt *container*.",
     "sentence_es": "Reciclo los envases de plástico.",
     "sentence_en": "I recycle the plastic containers.",
     "sentence_lemmas": ["reciclar", "el", "envase", "de", "plástico"]

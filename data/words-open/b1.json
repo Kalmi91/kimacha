@@ -1781,6 +1781,7 @@
     "lemma": "ayuda",
     "es": "la ayuda",
     "en": "help",
+    "hint_en": "Thank you very much for your *help*.",
     "sentence_es": "¿Necesitas ayuda con las bolsas del mercado?",
     "sentence_en": "Do you need help with the market bags?",
     "sentence_lemmas": ["necesitar", "ayuda", "con", "el", "bolsa", "de", "mercado"]
@@ -2113,6 +2114,7 @@
     "lemma": "esconder",
     "es": "esconder",
     "en": "to hide",
+    "hint_en": "I want to *hide* the present.",
     "sentence_es": "Escondo flores en tu libro, escondo regalos en tu mochila.",
     "sentence_en": "I hide flowers in your book, hide gifts in your backpack.",
     "sentence_lemmas": ["esconder", "flor", "en", "tu", "libro", "esconder", "regalo", "en", "tu", "mochila"]
@@ -2633,6 +2635,7 @@
     "lemma": "carácter",
     "es": "el carácter",
     "en": "personality, temperament",
+    "hint_en": "He has a difficult *temperament*.",
     "sentence_es": "Tiene buen carácter y nunca se enoja.",
     "sentence_en": "He has a good temperament and never gets angry.",
     "sentence_lemmas": ["tener", "bueno", "carácter", "y", "nunca", "se", "enojarse"]
@@ -5457,6 +5460,7 @@
     "lemma": "pantorrilla",
     "es": "la pantorrilla",
     "en": "calf (leg)",
+    "hint_en": "My left *calf* hurts after running.",
     "sentence_es": "Corrí diez kilómetros y me duele la pantorrilla.",
     "sentence_en": "I ran ten kilometers and my calf hurts.",
     "sentence_lemmas": ["correr", "diez", "kilómetro", "y", "me", "doler", "el", "pantorrilla"]
@@ -5578,6 +5582,7 @@
     "lemma": "canica",
     "es": "la canica",
     "en": "marble (toy)",
+    "hint_en": "The boy lost his blue *marble*.",
     "sentence_es": "Los niños juegan con canicas en el patio de la escuela.",
     "sentence_en": "The children play with marbles in the schoolyard.",
     "sentence_lemmas": ["el", "niño", "jugar", "con", "canica", "en", "el", "patio", "de", "el", "escuela"]
@@ -5623,6 +5628,7 @@
     "lemma": "áspero",
     "es": "áspero",
     "en": "rough",
+    "hint_en": "This towel feels *rough* on my skin.",
     "sentence_es": "No toques esa piedra: es áspera y lastima la mano.",
     "sentence_en": "Don't touch that stone: it is rough and hurts your hand.",
     "sentence_lemmas": ["no", "tocar", "ese", "piedra", "ser", "áspero", "y", "lastimarse", "el", "mano"]
@@ -7317,6 +7323,7 @@
     "lemma": "frecuentemente",
     "es": "frecuentemente",
     "en": "frequently, often",
+    "hint_en": "We *often* travel in summer.",
     "sentence_es": "Frecuentemente voy al mercado por las mañanas.",
     "sentence_en": "I often go to the market in the mornings.",
     "sentence_lemmas": ["frecuentemente", "ir", "a", "mercado", "por", "el", "mañana"]
@@ -16758,6 +16765,7 @@
     "lemma": "cocido",
     "es": "cocido",
     "en": "cooked, boiled",
+    "hint_en": "The beans are already *cooked*.",
     "sentence_es": "Este huevo ya está cocido; puedes comerlo.",
     "sentence_en": "This egg is already cooked; you can eat it.",
     "sentence_lemmas": ["este", "huevo", "ya", "estar", "cocido", "poder", "comer"]
@@ -17539,6 +17547,7 @@
     "lemma": "incapacidad",
     "es": "la incapacidad",
     "en": "sick leave (MX), disability",
+    "hint_en": "The doctor gave me *sick leave*.",
     "sentence_es": "Con la incapacidad del doctor no voy a trabajar una semana.",
     "sentence_en": "With the doctor's sick leave I will not work for a week.",
     "sentence_lemmas": ["con", "el", "incapacidad", "de", "doctora", "no", "ir", "a", "trabajar", "un", "semana"]
@@ -18077,7 +18086,8 @@
     "pos": "adj",
     "lemma": "hervido",
     "es": "hervido",
-    "en": "brought to the boil",
+    "en": "boiled",
+    "hint_en": "Drink only *boiled* water there.",
     "sentence_es": "El médico me pidió arroz blanco y agua hervida.",
     "sentence_en": "The doctor told me to have white rice and boiled water.",
     "sentence_lemmas": ["el", "médico", "me", "pedir", "arroz", "blanco", "y", "agua", "hervido"]
@@ -18088,7 +18098,8 @@
     "pos": "adj",
     "lemma": "lacio",
     "es": "lacio",
-    "en": "sleek, not curly",
+    "en": "straight (hair)",
+    "hint_en": "Her long hair is completely *straight*.",
     "sentence_es": "Ella quiere el pelo chino y yo quiero el suyo, tan lacio.",
     "sentence_en": "She wants curly hair and I want hers, so straight.",
     "sentence_lemmas": ["ella", "querer", "el", "pelo", "chino", "y", "yo", "querer", "el", "suyo", "tanto", "lacio"]
@@ -18154,10 +18165,11 @@
     "pos": "adj",
     "lemma": "recto",
     "es": "recto",
-    "en": "erect; morally strict",
-    "sentence_es": "Siéntate recto o mañana te va a doler la espalda.",
-    "sentence_en": "Sit erect or your back will hurt tomorrow.",
-    "sentence_lemmas": ["sentarse", "recto", "o", "mañana", "te", "ir", "a", "doler", "el", "espalda"]
+    "en": "straight, upright",
+    "hint_en": "Keep your back *straight*.",
+    "sentence_es": "Siéntate con la espalda recta o mañana te va a doler.",
+    "sentence_en": "Sit with your back straight or it will hurt tomorrow.",
+    "sentence_lemmas": ["sentarse", "con", "el", "espalda", "recto", "o", "mañana", "te", "ir", "a", "doler"]
   },
   {
     "order": 5039,
@@ -18176,9 +18188,10 @@
     "pos": "adv",
     "lemma": "nomás",
     "es": "nomás",
-    "en": "no more than (colloquial)",
+    "en": "just (colloquial)",
+    "hint_en": "I am *just* looking, thank you.",
     "sentence_es": "Nomás vine a saludar y ya llevo tres horas aquí.",
-    "sentence_en": "I meant to do no more than say hello, and I've already been here three hours.",
+    "sentence_en": "I just came to say hello, and I've already been here three hours.",
     "sentence_lemmas": ["nomás", "venir", "a", "saludar", "y", "ya", "llevar", "tres", "hora", "aquí"]
   },
   {
@@ -18187,10 +18200,10 @@
     "pos": "adv",
     "lemma": "seguido",
     "es": "seguido",
-    "en": "a lot, time and again",
-    "hint_en": "She calls her mother a *lot*.",
+    "en": "often",
+    "hint_en": "My aunt calls me very *often*.",
     "sentence_es": "Vienes muy seguido a este puesto de tacos, ¿verdad?",
-    "sentence_en": "You come to this taco stand a lot, don't you?",
+    "sentence_en": "You come to this taco stand very often, don't you?",
     "sentence_lemmas": ["venir", "muy", "seguido", "a", "este", "puesto", "de", "taco", "verdad"]
   },
   {
@@ -18199,9 +18212,9 @@
     "pos": "interj",
     "lemma": "ándale",
     "es": "ándale",
-    "en": "keep going; that's it",
+    "en": "come on; that's right",
     "sentence_es": "¡Ándale, que se va el camión y el otro tarda mucho!",
-    "sentence_en": "Get going, the bus is leaving and the next one takes ages!",
+    "sentence_en": "Come on, the bus is leaving and the next one takes ages!",
     "sentence_lemmas": ["ándale", "que", "se", "ir", "el", "camión", "y", "el", "otro", "tardar", "mucho"]
   },
   {
@@ -18232,9 +18245,10 @@
     "pos": "interj",
     "lemma": "socorro",
     "es": "socorro",
-    "en": "save me!",
+    "en": "help!",
+    "hint_en": "*Help*! I cannot swim!",
     "sentence_es": "¡Socorro, hay una araña enorme en la regadera!",
-    "sentence_en": "Save me, there's a huge spider in the shower!",
+    "sentence_en": "Help, there's a huge spider in the shower!",
     "sentence_lemmas": ["socorro", "haber", "un", "araña", "enorme", "en", "el", "regadera"]
   },
   {
@@ -18243,7 +18257,8 @@
     "pos": "noun",
     "lemma": "ave",
     "es": "el ave",
-    "en": "fowl, poultry; winged animal",
+    "en": "bird; poultry",
+    "hint_en": "They sell *poultry* at the market.",
     "sentence_es": "En el mercado venden aves, huevos y un queso muy bueno.",
     "sentence_en": "At the market they sell poultry, eggs and a very good cheese.",
     "sentence_lemmas": ["en", "el", "mercado", "vender", "ave", "huevo", "y", "un", "queso", "muy", "bueno"]
@@ -18332,9 +18347,10 @@
     "pos": "noun",
     "lemma": "pariente",
     "es": "el pariente",
-    "en": "family member, kin",
+    "en": "relative",
+    "hint_en": "A distant *relative* left him money.",
     "sentence_es": "Desde que ganó dinero, le salen parientes por todas partes.",
-    "sentence_en": "Since he made money, long-lost kin have been popping up everywhere.",
+    "sentence_en": "Since he made money, relatives have been popping up everywhere.",
     "sentence_lemmas": ["desde", "que", "ganar", "dinero", "le", "salir", "pariente", "por", "todo", "parte"]
   },
   {
@@ -18476,9 +18492,9 @@
     "lemma": "nip",
     "es": "el nip",
     "en": "PIN code",
-    "sentence_es": "Metí mal el nip tres veces y el cajero guardó mi tarjeta.",
-    "sentence_en": "I entered the wrong PIN code three times and the cash machine kept my card.",
-    "sentence_lemmas": ["meter", "mal", "el", "nip", "tres", "vez", "y", "el", "cajero", "guardar", "mi", "tarjeta"]
+    "sentence_es": "Metí mal el nip y el cajero se quedó con mi tarjeta.",
+    "sentence_en": "I entered the wrong PIN code and the cash machine kept my card.",
+    "sentence_lemmas": ["meter", "mal", "el", "nip", "y", "el", "cajero", "se", "quedar", "con", "mi", "tarjeta"]
   },
   {
     "order": 5068,
@@ -18487,9 +18503,9 @@
     "lemma": "noticiero",
     "es": "el noticiero",
     "en": "news programme, newscast",
-    "sentence_es": "Mi papá grita al noticiero todas las noches y nadie le responde.",
+    "sentence_es": "Mi papá le grita al noticiero cada noche y nadie le responde.",
     "sentence_en": "My dad shouts at the newscast every night and nobody answers him.",
-    "sentence_lemmas": ["mi", "papá", "gritar", "a", "noticiero", "todo", "el", "noche", "y", "nadie", "le", "responder"]
+    "sentence_lemmas": ["mi", "papá", "le", "gritar", "a", "noticiero", "cada", "noche", "y", "nadie", "le", "responder"]
   },
   {
     "order": 5069,
@@ -18519,7 +18535,8 @@
     "pos": "noun",
     "lemma": "roca",
     "es": "la roca",
-    "en": "boulder, large rock",
+    "en": "rock, boulder",
+    "hint_en": "Waves break against the big *rock*.",
     "sentence_es": "Los niños se sentaron en una roca para ver las olas.",
     "sentence_en": "The children sat on a rock to watch the waves.",
     "sentence_lemmas": ["el", "niño", "se", "sentarse", "en", "un", "roca", "para", "ver", "el", "ola"]
@@ -18662,9 +18679,10 @@
     "pos": "verb",
     "lemma": "colocar",
     "es": "colocar",
-    "en": "to set in place",
+    "en": "to place",
+    "hint_en": "*Place* each chair where it belongs.",
     "sentence_es": "Ayúdame a colocar las sillas antes de que lleguen.",
-    "sentence_en": "Help me set the chairs in place before they arrive.",
+    "sentence_en": "Help me place the chairs before they arrive.",
     "sentence_lemmas": ["ayudar", "a", "colocar", "el", "silla", "antes", "de", "que", "llegar"]
   },
   {
@@ -18673,9 +18691,9 @@
     "pos": "verb",
     "lemma": "manchar",
     "es": "manchar",
-    "en": "to get a mark on",
-    "sentence_es": "Antes de una entrevista siempre puedo manchar la camisa.",
-    "sentence_en": "Before an interview I can always get a mark on my shirt.",
-    "sentence_lemmas": ["antes", "de", "un", "entrevista", "siempre", "poder", "manchar", "el", "camisa"]
+    "en": "to stain",
+    "sentence_es": "No quiero manchar la camisa antes de la entrevista.",
+    "sentence_en": "I don't want to stain my shirt before the interview.",
+    "sentence_lemmas": ["no", "querer", "manchar", "el", "camisa", "antes", "de", "el", "entrevista"]
   }
 ]

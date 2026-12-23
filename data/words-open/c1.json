@@ -4029,6 +4029,7 @@
     "lemma": "soborno",
     "es": "el soborno",
     "en": "bribe",
+    "hint_en": "The company paid a *bribe* to win.",
     "sentence_es": "¿Qué harías si alguien te ofreciera un soborno en el trabajo?",
     "sentence_en": "What would you do if someone offered you a bribe at work?",
     "sentence_lemmas": ["qué", "hacer", "si", "alguien", "te", "ofrecer", "un", "soborno", "en", "el", "trabajo"]
@@ -5459,6 +5460,7 @@
     "lemma": "íntegro",
     "es": "íntegro",
     "en": "upright, incorruptible",
+    "hint_en": "An *upright* judge cannot be bought.",
     "sentence_es": "Todos lo consideran un funcionario íntegro que nunca aceptaría dinero a cambio de favores.",
     "sentence_en": "Everyone considers him an upright official who would never take money for favors.",
     "sentence_lemmas": ["todo", "lo", "considerar", "un", "funcionario", "íntegro", "que", "nunca", "aceptar", "dinero", "a", "cambio", "de", "favor"]
@@ -6745,9 +6747,9 @@
     "pos": "adj",
     "lemma": "cojo",
     "es": "cojo",
-    "en": "lame, limping",
+    "en": "lame; wobbly (furniture)",
     "sentence_es": "La silla coja siempre le toca al que llega tarde.",
-    "sentence_en": "Whoever arrives late always gets the lame chair.",
+    "sentence_en": "Whoever arrives late always gets the wobbly chair.",
     "sentence_lemmas": ["el", "silla", "cojo", "siempre", "le", "tocar", "a", "que", "llegar", "tarde"]
   },
   {
@@ -6800,9 +6802,10 @@
     "pos": "adj",
     "lemma": "macizo",
     "es": "macizo",
-    "en": "sturdy, not hollow",
+    "en": "solid (not hollow)",
+    "hint_en": "This chocolate egg is *solid* inside.",
     "sentence_es": "La puerta es de madera maciza y no la abre ni el viento.",
-    "sentence_en": "The door is sturdy wood and not even the wind can open it.",
+    "sentence_en": "The door is solid wood and not even the wind can open it.",
     "sentence_lemmas": ["el", "puerta", "ser", "de", "madera", "macizo", "y", "no", "el", "abrir", "ni", "el", "viento"]
   },
   {
@@ -6855,9 +6858,10 @@
     "pos": "noun",
     "lemma": "becerro",
     "es": "el becerro",
-    "en": "young cow or bull",
+    "en": "calf",
+    "hint_en": "The *calf* drinks milk from its mother.",
     "sentence_es": "El becerro sigue a la vaca por todo el rancho.",
-    "sentence_en": "The young bull follows the cow all over the ranch.",
+    "sentence_en": "The calf follows the cow all over the ranch.",
     "sentence_lemmas": ["el", "becerro", "seguir", "a", "el", "vaca", "por", "todo", "el", "rancho"]
   },
   {
@@ -6911,9 +6915,9 @@
     "lemma": "esguince",
     "es": "el esguince",
     "en": "sprain",
-    "sentence_es": "No es fractura, es un esguince, así que igual duele.",
-    "sentence_en": "It's not a fracture, it's a sprain, so it still hurts.",
-    "sentence_lemmas": ["no", "ser", "fractura", "ser", "un", "esguince", "así", "que", "igual", "doler"]
+    "sentence_es": "No es fractura, es un esguince, pero duele igual.",
+    "sentence_en": "It's not a fracture, it's a sprain, but it hurts just the same.",
+    "sentence_lemmas": ["no", "ser", "fractura", "ser", "un", "esguince", "pero", "doler", "igual"]
   },
   {
     "order": 5285,
@@ -6933,9 +6937,9 @@
     "lemma": "intestino",
     "es": "el intestino",
     "en": "intestine",
-    "sentence_es": "Dice la médica que el intestino también se pone nervioso.",
+    "sentence_es": "Dice la doctora que el intestino también se pone nervioso.",
     "sentence_en": "The doctor says the intestine gets nervous too.",
-    "sentence_lemmas": ["decir", "el", "médico", "que", "el", "intestino", "también", "se", "poner", "nervioso"]
+    "sentence_lemmas": ["decir", "el", "doctora", "que", "el", "intestino", "también", "se", "poner", "nervioso"]
   },
   {
     "order": 5287,
@@ -7043,7 +7047,6 @@
     "lemma": "predio",
     "es": "el predio",
     "en": "lot, parcel of land",
-    "hint_en": "They bought an empty *lot* on the corner.",
     "sentence_es": "El predio está en juicio desde que murieron los dueños.",
     "sentence_en": "The parcel of land has been in litigation since the owners died.",
     "sentence_lemmas": ["el", "predio", "estar", "en", "juicio", "desde", "que", "morir", "el", "dueño"]
@@ -7154,9 +7157,10 @@
     "pos": "noun",
     "lemma": "mármol",
     "es": "el mármol",
-    "en": "marble stone",
+    "en": "marble",
+    "hint_en": "The statue is made of white *marble*.",
     "sentence_es": "El piso de mármol se ve elegante y es una pista de hielo.",
-    "sentence_en": "The marble stone floor looks elegant and is an ice rink.",
+    "sentence_en": "The marble floor looks elegant and is an ice rink.",
     "sentence_lemmas": ["el", "piso", "de", "mármol", "se", "ver", "elegante", "y", "ser", "un", "pista", "de", "hielo"]
   },
   {
@@ -7597,7 +7601,7 @@
     "es": "la cuaresma",
     "en": "Lent",
     "sentence_es": "En cuaresma mi papá deja el refresco y se pone de mal humor.",
-    "sentence_en": "At Lent my dad gives up soft drinks and gets grumpy.",
+    "sentence_en": "During Lent my dad gives up soft drinks and gets grumpy.",
     "sentence_lemmas": ["en", "cuaresma", "mi", "papá", "dejar", "el", "refresco", "y", "se", "poner", "de", "mal", "humor"]
   },
   {
@@ -7772,9 +7776,9 @@
     "lemma": "carretilla",
     "es": "la carretilla",
     "en": "wheelbarrow",
-    "sentence_es": "Llevó a su hijo en la carretilla y ahora quiere ese viaje diario.",
+    "sentence_es": "Llevó a su hijo en la carretilla y ahora el niño quiere paseo diario.",
     "sentence_en": "He gave his son a ride in the wheelbarrow and now the boy wants it daily.",
-    "sentence_lemmas": ["llevar", "a", "su", "hijo", "en", "el", "carretilla", "y", "ahora", "querer", "ese", "viaje", "diario"]
+    "sentence_lemmas": ["llevar", "a", "su", "hijo", "en", "el", "carretilla", "y", "ahora", "el", "niño", "querer", "paseo", "diario"]
   },
   {
     "order": 5363,
@@ -7793,9 +7797,10 @@
     "pos": "verb",
     "lemma": "apenar",
     "es": "apenar",
-    "en": "to sadden",
+    "en": "to embarrass; to sadden",
+    "hint_en": "I did not mean to *embarrass* you.",
     "sentence_es": "No quiero apenar a nadie, pero el pastel está crudo.",
-    "sentence_en": "I don't want to sadden anyone, but the cake is raw.",
+    "sentence_en": "I don't want to embarrass anyone, but the cake is raw.",
     "sentence_lemmas": ["no", "querer", "apenar", "a", "nadie", "pero", "el", "pastel", "estar", "crudo"]
   },
   {
@@ -7837,9 +7842,10 @@
     "pos": "verb",
     "lemma": "disimular",
     "es": "disimular",
-    "en": "to pretend not to notice",
+    "en": "to hide, to disguise",
+    "hint_en": "He tries to *disguise* his accent.",
     "sentence_es": "Trató de disimular el bostezo con una tos muy falsa.",
-    "sentence_en": "He tried to pretend the yawn was a cough, a very fake one.",
+    "sentence_en": "He tried to disguise the yawn with a very fake cough.",
     "sentence_lemmas": ["tratar", "de", "disimular", "el", "bostezo", "con", "un", "tos", "muy", "falso"]
   },
   {
