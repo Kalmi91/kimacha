@@ -4,6 +4,7 @@ import { Text } from '@/components/KText';
 
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import ClozeFix from '@/components/grammar/ClozeFix';
 import { BrutalBox, inkButtonText, softCaseStyle } from '@/components/grammar/Brutal';
 import MistypedButton, { mistypedDock } from '@/components/grammar/MistypedButton';
 import Colors from '@/constants/Colors';
@@ -21,6 +22,7 @@ import { fixedSentence } from '@/lib/grammar/fixedSentence';
 import type { BankItem, ClozeItem, ContentLang, FixItem, LessonBlock, NounItem } from '@/lib/grammar/lessonTypes';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
 import { clozeParts, filledCloze, filledSentence, gradeCloze, isBankAnswerRight, isFixAnswerRight, isNounAnswerRight } from '@/lib/grammar/typedKinds';
+import { takesSetWords } from '@/lib/grammar/setWords';
 import { hashString, shuffleArray } from '@/lib/shuffle';
 import { speak } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
@@ -346,6 +348,8 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
               <Text testID="cloze-sentence" style={[styles.writeSentence, { color: g.ink }]}>
                 <GlossRuns text={filledCloze(item.text, item.answers)} />
               </Text>
+            ) : takesSetWords(item) ? (
+              <ClozeFix text={item.text} answers={item.answers} typed={typed} right={result} />
             ) : (
               <AnswerCompare typed={filledCloze(item.text, typed)} correct={filledCloze(item.text, item.answers)} g={g} />
             )}
