@@ -6,6 +6,7 @@ import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
 import { ProgressBar } from '@/components/grammar/Themed';
+import { useSkin } from '@/lib/useSkin';
 import { ON_FILL } from '@/constants/GrammarPalettes';
 import type { PcicLevel } from '@/data/pcic';
 
@@ -33,24 +34,34 @@ export default function LevelRow({ level, name = level, label, introduced, total
   // stayed English on a Spanish UI too.
   const s = t();
   const g = useGrammarColors();
+  const { look } = useSkin().skin;
   // brutalist palette: a box (active = the fill) + the progress bar.
   if (g.brutal) {
-    const ink = done ? ON_FILL : active ? g.onFill : g.ink;
+    // Night, Kitchen radio: their bar has the colour of the filled row and vanished on it, so the active and the done
+    // row stay on paper, and the frame, the name, the check and the bar carry the colour.
+    const outlined = look === 'night' || look === 'radio';
+    const tone = !outlined ? undefined : done ? (look === 'night' ? colors.successFill : colors.success) : active ? g.a : undefined;
+    const ink = outlined ? tone ?? g.ink : done ? ON_FILL : active ? g.onFill : g.ink;
+    const muted = outlined ? g.mu : done ? ON_FILL : active ? g.onFill : g.mu;
     return (
       <BrutalBox
         testID={`level-row-${name}`}
-        fill={active ? 'a' : 'paper'}
+        fill={active && !outlined ? 'a' : 'paper'}
         offset={2}
         style={styles.brutalRow}
-        boxStyle={[styles.brutalBox, done && { backgroundColor: colors.successFill }]}
+        boxStyle={[
+          styles.brutalBox,
+          done && !outlined && { backgroundColor: colors.successFill },
+          tone ? { borderColor: tone, borderWidth: look === 'radio' ? 3 : 2 } : null,
+        ]}
         onPress={onPress}
       >
         <View style={styles.topLine}>
           <Text style={[styles.label, { color: ink, fontWeight: '500', textTransform: 'uppercase' }, softTitleStyle(g)]}>{`${name} · ${label}`}</Text>
           {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: ink }]}>✓</Text>}
         </View>
-        <ProgressBar testID={`level-row-bar-${name}`} pct={pct} brutalStyle={styles.bar} trackStyle={styles.bar} trackColor={colors.background} fillStyle={styles.fill} fillColor={colors.tint} />
-        <Text style={[styles.progress, { color: done ? ON_FILL : active ? g.onFill : g.mu }]}>
+        <ProgressBar testID={`level-row-bar-${name}`} pct={pct} brutalStyle={styles.bar} brutalTone={tone} trackStyle={styles.bar} trackColor={colors.background} fillStyle={styles.fill} fillColor={colors.tint} />
+        <Text style={[styles.progress, { color: muted }]}>
           {introduced > 0 ? s.pcic.levelRowIntroduced(introduced, total) : s.pcic.levelNotStarted}
         </Text>
       </BrutalBox>

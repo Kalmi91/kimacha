@@ -429,15 +429,19 @@ export function ContinuousBar({
   style,
   testID,
   fillTestID,
+  tone,
 }: {
   pct: number;
   style?: StyleProp<ViewStyle>;
   testID?: string;
   fillTestID?: string;
+  /** One plain fill colour instead of the theme's own fill (the level rows). */
+  tone?: string;
 }) {
   const g = useGrammarColors();
   const { shape } = useSkin().skin;
   const track = g.extra.progressTrack;
+  const gradient = !tone && g.extra.progressFill && g.extra.progressFill2 ? { from: g.extra.progressFill, to: g.extra.progressFill2 } : null;
   const height = (track && shape.barHeight) || BAR_HEIGHT;
   return (
     <View
@@ -454,16 +458,16 @@ export function ContinuousBar({
       <View
         testID={fillTestID}
         style={[
-          { width: `${Math.max(0, Math.min(100, pct))}%`, height: '100%', backgroundColor: g.extra.progressFill ?? g.ink },
-          g.extra.progressFill2 && g.extra.progressFill ? gradientStyle(g.extra.progressFill, g.extra.progressFill2) : null,
+          { width: `${Math.max(0, Math.min(100, pct))}%`, height: '100%', backgroundColor: tone ?? g.extra.progressFill ?? g.ink },
+          gradient ? gradientStyle(gradient.from, gradient.to) : null,
           g.extra.progressFill2 || (shape.barRadius && track) ? radiusStyle(shape.barRadius ?? 0) : null,
-          g.extra.progressFill2 && g.extra.progressFill ? { overflow: 'hidden' } : null,
+          gradient ? { overflow: 'hidden' } : null,
         ]}
       >
-        {g.extra.progressFill2 && g.extra.progressFill ? (
+        {gradient ? (
           <GradientFill
-            from={g.extra.progressFill}
-            to={g.extra.progressFill2}
+            from={gradient.from}
+            to={gradient.to}
             testID={fillTestID ? `${fillTestID}-gradient` : undefined}
           />
         ) : null}

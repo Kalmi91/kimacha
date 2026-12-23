@@ -176,6 +176,7 @@ export function ProgressBar({
   fillWidth,
   trackProps,
   fillProps,
+  brutalTone,
 }: {
   pct: number;
   testID?: string;
@@ -187,10 +188,12 @@ export function ProgressBar({
   fillWidth?: number;
   trackProps?: ViewProps;
   fillProps?: ViewProps;
+  /** One plain fill colour instead of the theme's own fill. */
+  brutalTone?: string;
 }) {
   const g = useGrammarColors();
   const fillTestID = fillProps?.testID ?? (testID ? `${testID}-fill` : undefined);
-  if (g.brutal) return <ContinuousBar testID={testID} pct={fillWidth ?? pct} style={brutalStyle} fillTestID={fillTestID} />;
+  if (g.brutal) return <ContinuousBar testID={testID} pct={fillWidth ?? pct} style={brutalStyle} fillTestID={fillTestID} tone={brutalTone} />;
   return (
     <View {...trackProps} style={[trackStyle, CLASSIC_BAR, { backgroundColor: trackColor }]}>
       <View {...fillProps} testID={fillTestID} style={[fillStyle, { backgroundColor: fillColor, width: `${fillWidth ?? pct}%` }]} />
