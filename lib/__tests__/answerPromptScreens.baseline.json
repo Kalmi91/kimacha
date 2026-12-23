@@ -24,5 +24,6 @@
   "components/practice/SmallTalkGame.tsx": "small talk: questions and answers of a phrase pack, sentences",
   "components/speech/SpeechDrill.tsx": "speech drill: the typed answer is the model sentence repeated, not the word",
   "components/speech/SpeechPlay.tsx": "story chat: the learner answers a character's line, not a word card",
+  "components/speech/SpeechReview.tsx": "mistakes of a story chat: the learner answers a character's line again, not a word card",
   "components/speech/SpeechTalkChat.tsx": "AI conversation: a free typed message, not a word card"
 }

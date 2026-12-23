@@ -8,6 +8,7 @@ import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
 import AnswerInput from '@/components/learn/AnswerInput';
 import GameFrame from '@/components/practice/GameFrame';
 import SpeakButton from '@/components/SpeakButton';
+import MicButton from '@/components/speech/MicButton';
 import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -253,25 +254,16 @@ export default function SpeechDrill({ target, source, strictAccents, micOk, onBa
         )}
 
         {judging && (voice ? (
-          <View style={styles.micBox}>
-            <Pressable
-              testID="speech-drill-mic"
-              accessibilityRole="button"
-              accessibilityLabel={rec.listening ? sx.listening : sx.pressToSpeak}
-              onPress={() => {
-                if (rec.listening) rec.stop();
-                else {
-                  stopSpeaking();
-                  setHeard(null);
-                  void rec.start();
-                }
-              }}
-              style={[styles.mic, { backgroundColor: rec.listening ? colors.danger : colors.tint }]}
-            >
-              <Text style={styles.micIcon}>🎤</Text>
-            </Pressable>
-            <Text style={[styles.micLabel, { color: colors.text }]}>{rec.listening ? sx.listening : sx.pressToSpeak}</Text>
-          </View>
+          <MicButton
+            testID="speech-drill-mic"
+            listening={rec.listening}
+            onStop={rec.stop}
+            onStart={() => {
+              stopSpeaking();
+              setHeard(null);
+              void rec.start();
+            }}
+          />
         ) : (
           <AnswerInput
             testID="speech-drill-input"
@@ -303,8 +295,6 @@ export default function SpeechDrill({ target, source, strictAccents, micOk, onBa
   );
 }
 
-const BIG = tapTarget * 2;
-
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
   backPress: { minHeight: tapTarget, minWidth: tapTarget, justifyContent: 'center' },
@@ -332,10 +322,6 @@ const styles = StyleSheet.create({
   retry: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
   note: { fontSize: fontSize.sm, textAlign: 'center' },
   input: { marginBottom: spacing.xs },
-  micBox: { alignItems: 'center', gap: spacing.xs },
-  mic: { width: BIG, height: BIG, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
-  micIcon: { fontSize: fontSize.xxl },
-  micLabel: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold, textTransform: 'uppercase' },
   links: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   link: { minHeight: tapTarget, justifyContent: 'center' },
   linkText: { fontSize: fontSize.sm, textDecorationLine: 'underline' },

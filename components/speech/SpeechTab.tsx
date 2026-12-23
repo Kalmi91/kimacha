@@ -9,6 +9,7 @@ import SpeechListen from '@/components/speech/SpeechListen';
 import SpeechList from '@/components/speech/SpeechList';
 import SpeechPlay from '@/components/speech/SpeechPlay';
 import SpeechPrep from '@/components/speech/SpeechPrep';
+import SpeechReview from '@/components/speech/SpeechReview';
 import SpeechTalk from '@/components/speech/SpeechTalk';
 import { PCIC_LEVELS, findPcicItem, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -31,6 +32,7 @@ import {
   finishedProgress,
   parseRun,
   progressById,
+  reviewItems,
   savedRun,
   setMode as withMode,
   startStory,
@@ -47,12 +49,12 @@ import { localDateString } from '@/lib/usageStats';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 
-// The Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into. Five screens, one component each: the list (level and
-// stories), the intro (new words, voice or typing), the preparation (what she will ask, what can be said), the story itself, and the end. This component holds what they share: the
+// The Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into. Six screens, one component each: the list (level and
+// stories), the intro (new words, voice or typing), the preparation (what she will ask, what can be said), the story itself, the end, and its mistakes once more. This component holds what they share: the
 // direction, the open run (kept in the resume store after every answer, so leaving the tab and coming back, also after the app was
 // killed, continues where the learner was) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'listen' | 'drill' | 'talk';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk';
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
@@ -87,6 +89,8 @@ export default function SpeechTab() {
   const [run, setRun] = useState<StoryRun | null>(null);
   // the XP the story just finished gave (FB606), paid when the last answer lands, shown on the end screen
   const [earned, setEarned] = useState(0);
+  // the turns of the finished run answered right in its review
+  const [fixed, setFixed] = useState<ReadonlySet<number>>(new Set());
   // how the learner answers; the intro changes it, the next story starts with it
   const [mode, setAnswerMode] = useState<AnswerMode>('voice');
   const [micOk, setMicOk] = useState(true);
@@ -167,6 +171,10 @@ export default function SpeechTab() {
         return true;
       }
       if (!story || screen === 'list') return false;
+      if (screen === 'review') {
+        setScreen('done');
+        return true;
+      }
       if (screen === 'done') setRun(null);
       setScreen(screen === 'prep' ? 'intro' : 'list');
       return true;
@@ -229,6 +237,7 @@ export default function SpeechTab() {
   const showDone = (s: SpeechStory, done: StoryRun) => {
     setStoryId(s.id);
     setRun(done);
+    setFixed(new Set());
     setScreen('done');
   };
 
@@ -281,6 +290,25 @@ export default function SpeechTab() {
   if (screen === 'prep') {
     return <SpeechPrep story={story} target={target} source={source} onStart={() => startRun(story, way)} onBack={() => setScreen('intro')} />;
   }
+  if (screen === 'review' && run) {
+    return (
+      <SpeechReview
+        story={story}
+        items={reviewItems(story, run).filter((x) => !fixed.has(x.at))}
+        target={target}
+        source={source}
+        mode={run.mode}
+        strictAccents={strictAccents}
+        micOk={micOk}
+        onMode={(next) => {
+          setRun(withMode(run, next));
+          chooseMode(next);
+        }}
+        onFixed={(at) => setFixed((all) => new Set(all).add(at))}
+        onClose={() => setScreen('done')}
+      />
+    );
+  }
   if (screen === 'done' && run) {
     return (
       <SpeechDone
@@ -289,6 +317,8 @@ export default function SpeechTab() {
         target={target}
         source={source}
         earned={earned}
+        fixed={fixed}
+        onReview={() => setScreen('review')}
         onAgain={() => startRun(story, run.mode)}
         onList={() => {
           setRun(null);

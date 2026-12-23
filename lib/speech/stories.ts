@@ -143,6 +143,13 @@ export interface StoryBack {
   branch: number;
 }
 
+/** A wrong try: what was said or typed, on which turn of the path. The end screen shows them. */
+export interface StoryMiss {
+  /** The index of the turn in `path`. */
+  at: number;
+  text: string;
+}
+
 export interface StoryRun {
   /** The story. */
   id: string;
@@ -157,6 +164,8 @@ export interface StoryRun {
   answers: StoryAnswer[];
   /** The ask-backs so far, in order (they are not answers: no point, no try). */
   backs: StoryBack[];
+  /** The wrong tries so far, in order. */
+  misses: StoryMiss[];
   done: boolean;
 }
 
@@ -232,7 +241,7 @@ export const speakable = (text: string): string => text.replace(/_{3}/g, '').tri
 
 /** A fresh run of the story. */
 export function startStory(s: SpeechStory, mode: AnswerMode): StoryRun {
-  return { id: s.id, mode, path: [s.turns[0].id], tries: 0, firstTry: 0, answers: [], backs: [], done: false };
+  return { id: s.id, mode, path: [s.turns[0].id], tries: 0, firstTry: 0, answers: [], backs: [], misses: [], done: false };
 }
 
 /** The ask-backs made on the turn on screen. */
@@ -279,10 +288,11 @@ function advance(state: StoryRun, s: SpeechStory, answer: StoryAnswer, firstTry:
  */
 export function answerTurn(state: StoryRun, s: SpeechStory, { branch, text }: { branch: number | null; text: string }): StoryRun {
   if (state.done) return state;
-  if (branch === null) return { ...state, tries: state.tries + 1 };
+  const missed = { ...state, tries: state.tries + 1, misses: [...state.misses, { at: state.path.length - 1, text }] };
+  if (branch === null) return missed;
   if (currentTurn(s, state).branches[branch]?.back) {
     // asking back: she answers and the turn stands; over MAX_BACKS it is not an answer (one more wrong try)
-    if (backsOn(state) >= MAX_BACKS) return { ...state, tries: state.tries + 1 };
+    if (backsOn(state) >= MAX_BACKS) return missed;
     return { ...state, backs: [...state.backs, { at: state.path.length - 1, text, branch }] };
   }
   return advance(state, s, { text, ok: true, branch }, state.firstTry + (state.tries === 0 ? 1 : 0));
@@ -294,6 +304,34 @@ export function skipTurn(state: StoryRun, s: SpeechStory): StoryRun {
   const turn = currentTurn(s, state);
   const branch = turn.main ?? Math.max(0, turn.branches.findIndex((b) => !b.back));
   return advance(state, s, { text: turn.branches[branch].say[0][s.target], ok: false, branch }, state.firstTry);
+}
+
+/** A turn of a finished run that was not right at the first try, as the end screen shows it. */
+export interface ReviewItem {
+  /** The index of the turn in the run's path. */
+  at: number;
+  turn: StoryTurn;
+  /** The last wrong tries, each text once. */
+  wrong: string[];
+  /** The model: the `say` line closest to the answer the story followed. */
+  model: StoryText;
+}
+
+/** How many wrong tries of one turn the end screen shows. */
+const SHOWN_MISSES = 2;
+
+/** The turns to look at again, in the order of the story. */
+export function reviewItems(s: SpeechStory, run: Pick<StoryRun, 'path' | 'answers' | 'misses'>): ReviewItem[] {
+  return run.path.flatMap((id, at) => {
+    const turn = turnById(s, id);
+    const answer = run.answers[at];
+    const texts = run.misses.filter((m) => m.at === at).map((m) => m.text);
+    if (!turn || !answer || texts.length === 0) return [];
+    const { say, anyNumber } = turn.branches[answer.branch];
+    const best = matchSpoken(answer.text, say.map((x) => x[s.target].replace(/_{3}/g, '*')), { lang: s.target, anyNumber }).best;
+    const model = say.find((x) => x[s.target].replace(/_{3}/g, '*') === best) ?? say[0];
+    return [{ at, turn, wrong: [...new Set(texts)].slice(-SHOWN_MISSES), model }];
+  });
 }
 
 /** How the learner answers: the run changes, nothing else does. */
@@ -343,7 +381,17 @@ export function parseRun(raw: unknown, stories: readonly SpeechStory[]): StoryRu
     }
     if (backs.some((b) => backs.filter((o) => o.at === b.at).length > MAX_BACKS)) return null;
   }
-  return { id: s.id, mode: r.mode, path: path as string[], tries: r.tries, firstTry: r.firstTry, answers, backs, done: r.done };
+  // the wrong tries (a run saved before them has none): each on a turn of the path
+  const misses: StoryMiss[] = [];
+  if (r.misses !== undefined) {
+    if (!Array.isArray(r.misses)) return null;
+    for (const raw of r.misses as unknown[]) {
+      const x = raw as Record<string, unknown> | null;
+      if (typeof x !== 'object' || x === null || typeof x.text !== 'string' || !isCount(x.at, path.length - 1)) return null;
+      misses.push({ at: x.at, text: x.text });
+    }
+  }
+  return { id: s.id, mode: r.mode, path: path as string[], tries: r.tries, firstTry: r.firstTry, answers, backs, misses, done: r.done };
 }
 
 /** What the `game_progress` row of a finished story holds. */
