@@ -39,6 +39,8 @@ interface BigTestData {
 const LOADERS: Record<string, () => BigTestData> = {
   es: () => require('@/data/grammar/big-test/es.json'),
   en: () => require('@/data/grammar/big-test/en.json'),
+  de: () => require('@/data/grammar/big-test/de.json'),
+  hu: () => require('@/data/grammar/big-test/hu.json'),
 };
 
 export function hasBigTest(learnedLang: string): boolean {
