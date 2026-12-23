@@ -31,7 +31,7 @@ const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
 // out in sub-batches after the original blocks, and 10798-10999 (the tail of the B1 block) is one shared
 // counter used by A1, A2 and B1. Card ids are persisted as word_id in the learner's progress tables,
 // so never renumber: extend these ranges instead.
-const ID_RANGE = { A0: [[5800, 5999]], A1: [[5001, 5399], [7600, 8799], [10798, 10999]], A2: [[5400, 5799], [8800, 9399], [10798, 10999]], B1: [[10000, 10999]], B2: [[11000, 11999]], C1: [[12000, 12999]] };
+const ID_RANGE = { A0: [[5800, 5999]], A1: [[5001, 5399], [7600, 8799], [10798, 10999]], A2: [[5400, 5799], [8800, 9399], [10798, 10999]], B1: [[10000, 10999]], B2: [[11000, 11999], [13000, 13999]], C1: [[12000, 12999]] };
 
 const errors = [];
 const err = (m) => errors.push(m);
