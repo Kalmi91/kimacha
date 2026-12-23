@@ -188,6 +188,15 @@ describe('the counter, the bubbles and the voice', () => {
     expect(longestPath(story, 'recall2')).toBe(1);
   });
 
+  it('the longest way looks at each turn once: the restaurant story took millions of steps and froze the screen', () => {
+    for (const s of STORIES) {
+      let looked = 0;
+      const turns = s.turns.map((turn) => new Proxy(turn, { get: (o, key) => (key === 'branches' && looked++, Reflect.get(o, key)) }));
+      longestPath({ ...s, turns }, s.turns[0].id);
+      expect(looked).toBeLessThanOrEqual(s.turns.length);
+    }
+  });
+
   it('answered + 1 over answered + the longest way ahead (6/14 on the work turn), a finished run: all of it', () => {
     expect(progressOf(story, startStory(story, 'voice'))).toEqual({ n: 1, total: 14 });
     expect(progressOf(story, at('work'))).toEqual({ n: 6, total: 14 });

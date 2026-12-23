@@ -168,11 +168,24 @@ export function currentTurn(s: SpeechStory, run: Pick<StoryRun, 'path'>): StoryT
   return turnById(s, run.path[run.path.length - 1]) ?? s.turns[0];
 }
 
-/** The number of turns on the longest way from this turn to an end, this turn included. */
-export function longestPath(s: SpeechStory, id: string, seen: readonly string[] = []): number {
-  const turn = turnById(s, id);
-  if (!turn || seen.includes(id)) return 0;
-  return 1 + Math.max(0, ...turn.branches.map((b) => (b.next ? longestPath(s, b.next, [...seen, id]) : 0)));
+/**
+ * The number of turns on the longest way from this turn to an end, this turn included. Each turn is counted once and remembered:
+ * most branches of a turn lead to the same next one, so walking every branch again took millions of steps in a longer story and froze the screen.
+ */
+export function longestPath(s: SpeechStory, id: string): number {
+  const lengths = new Map<string, number>();
+  const from = (at: string): number => {
+    const known = lengths.get(at);
+    if (known !== undefined) return known;
+    const turn = turnById(s, at);
+    if (!turn) return 0;
+    // a turn that leads back to itself counts 0 there (the story check allows no such story)
+    lengths.set(at, 0);
+    const length = 1 + Math.max(0, ...turn.branches.map((b) => (b.next ? from(b.next) : 0)));
+    lengths.set(at, length);
+    return length;
+  };
+  return from(id);
 }
 
 /** The header counter: this turn over what was answered plus the longest way still ahead (a finished run: all of it). */

@@ -15,7 +15,8 @@ import { clock, listenTeaser, listenTitle, listeningItems } from '@/lib/speech/l
 import { storiesOfLevel, type SpeechStory, type StoryProgress } from '@/lib/speech/stories';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The first screen of the Speak tab: the level row and one card per story of the level. A finished story shows its best score, the
+// The first screen of the Speak tab: the level row, one card per story of the level, the talk and the drill, then the recordings of
+// the level (speaking comes first; without a level row every recording is listed). A finished story shows its best score, the
 // story of an open run says "Continue". Nothing is locked: every story can be opened. A direction without stories says so.
 
 interface Props {
@@ -43,7 +44,8 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   const colors = Colors[theme];
   const g = useGrammarColors();
   const sx = t().speechTab;
-  const listenCard = listeningItems(target).map((listening) => (
+  const recordings = listeningItems(target).filter((x) => !hasStories || x.level === level);
+  const listenCard = recordings.map((listening) => (
         <Pressable key={listening.id} testID={`speech-listen-card-${listening.id}`} accessibilityRole="button" onPress={() => onListen(listening.id)}>
           <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
             <View style={styles.cardText}>
@@ -127,10 +129,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
             );
           })}
         </View>
-        {listenCard}
-        {drillCard}
-        {talkCard}
-        {stories.length === 0 && <Text testID="speech-empty-level" style={[styles.emptyLevel, { color: colors.textMuted }]}>{sx.emptyLevel}</Text>}
+        {stories.length === 0 && recordings.length === 0 && <Text testID="speech-empty-level" style={[styles.emptyLevel, { color: colors.textMuted }]}>{sx.emptyLevel}</Text>}
         {stories.map((story) => {
           const best = progress.get(story.id);
           return (
@@ -155,6 +154,9 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
             </Pressable>
           );
         })}
+        {talkCard}
+        {drillCard}
+        {listenCard}
       </View>
     </GameFrame>
   );
