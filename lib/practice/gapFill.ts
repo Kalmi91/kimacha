@@ -76,8 +76,10 @@ export function gapByLemma(sentence: string, info: GapSourceInfo): Gap | null {
   if (words.length !== info.sentenceLemmas.length) return null;
   const at = info.sentenceLemmas.indexOf(info.lemma);
   if (at === -1) return null;
-  const word = words[at];
-  return cut(sentence, word.index!, word.index! + word[0].length);
+  // a set phrase: each of its words carries the phrase as lemma, and the gap is the whole phrase
+  let last = at;
+  if (info.lemma.includes(' ')) while (info.sentenceLemmas[last + 1] === info.lemma) last++;
+  return cut(sentence, words[at].index!, words[last].index! + words[last][0].length);
 }
 
 /** The word by the headword itself (no lemma data): the first sentence word equal to it, case-insensitive. */

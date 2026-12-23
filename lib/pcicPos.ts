@@ -47,6 +47,7 @@ const CORPUS_POS_TO_PCIC: Partial<Record<string, Pos>> = {
   conj: 'conj',
   det: 'det',
   interj: 'interj',
+  phrase: 'phrase',
 };
 
 function normalizeLemma(es: string): string {

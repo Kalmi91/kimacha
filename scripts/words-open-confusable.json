@@ -13,6 +13,20 @@
     { "name": "belly / stomach", "orders": [1492, 770] },
     { "name": "something / someone / some", "orders": [99, 163, 701] },
     { "name": "laugh / smile", "orders": [1026, 1054] },
-    { "name": "shirt / jacket", "orders": [603, 969] }
+    { "name": "shirt / jacket", "orders": [603, 969] },
+    { "name": "from time to time / occasionally", "orders": [5385, 3107] },
+    { "name": "generally / normally", "orders": [5405, 1769] },
+    { "name": "out loud / loud", "orders": [5409, 5102] },
+    { "name": "in a low voice / softly", "orders": [5410, 5101] },
+    { "name": "luckily / fortunately", "orders": [5411, 3104] },
+    { "name": "at the same time / simultaneous", "orders": [5414, 3275] },
+    { "name": "all the time / constantly", "orders": [5425, 3114] },
+    { "name": "in the end / finally", "orders": [5402, 1772] },
+    { "name": "without a doubt / undoubtedly", "orders": [5489, 4843] },
+    { "name": "that is / I mean", "orders": [5420, 5421] },
+    { "name": "on time / on the dot", "orders": [5390, 5391] },
+    { "name": "reluctantly / grudgingly", "orders": [5455, 5493] },
+    { "name": "in short / when all is said and done", "orders": [5476, 5482] },
+    { "name": "in a flash / in no time", "orders": [5441, 5501] }
   ]
 }

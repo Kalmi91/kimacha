@@ -22,6 +22,7 @@ import { learnedEntries, learnedEntryOf, learnerLevel, sentenceLevel, sentencePa
 import type { DeLevel } from '@/lib/deForms';
 import { activeSourceFor } from '@/lib/languagePair';
 import { wordIn } from '@/lib/pcicItemText';
+import { phraseDistractorsOf } from '@/lib/phraseDistractors';
 import type { Sm2Card } from '@/lib/sm2';
 import { gapTaskFor, practiceCandidates, type GapSourceInfo, type GapTask } from './gapFill';
 import { bridgesIn, falseIn, pickStory, type Story } from './stories';
@@ -181,7 +182,8 @@ function meaningOptions(word: ReadingWord, pool: PcicItem[], words: ReadingWord[
   const inText = new Set(words.map((w) => w.itemId));
   const taken = [word.meaning];
   const picks: string[] = [];
-  const ranked = shuffled(pool, random)
+  // a set phrase takes its wrong meanings from other phrases or short adverbs, not from the learned words
+  const ranked = shuffled(phraseDistractorsOf(own) ?? pool, random)
     .filter((item) => item.id !== word.itemId)
     .map((item) => ({ item, rank: (inText.has(item.id) ? 2 : 0) + (own.pos && item.pos === own.pos ? 0 : 1) }))
     .sort((a, b) => a.rank - b.rank);

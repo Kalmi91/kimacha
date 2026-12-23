@@ -1598,6 +1598,7 @@
     "lemma": "solo",
     "es": "solo",
     "en": "alone",
+    "hint_en": "She lives *alone*.",
     "sentence_es": "Vivo solo en una casa pequeña.",
     "sentence_en": "I live alone in a small house.",
     "sentence_lemmas": ["vivir", "solo", "en", "un", "casa", "pequeño"]
@@ -2547,6 +2548,7 @@
     "lemma": "espalda",
     "es": "la espalda",
     "en": "back",
+    "hint_en": "My *back* hurts.",
     "sentence_es": "Tengo la mochila en la espalda.",
     "sentence_en": "I have the backpack on my back.",
     "sentence_lemmas": ["tener", "el", "mochila", "en", "el", "espalda"]

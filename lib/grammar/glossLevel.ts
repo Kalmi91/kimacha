@@ -3,7 +3,7 @@
 // The rule is language-agnostic; a language plugs in its word-level lookup (`LEVEL_OF`), so the Hungarian / German tracks
 // can reuse it by adding an entry. Without an entry for the learned language nothing is tappable.
 import { LEVELS, findWordByText, normalizeWordToken, type Level } from '@/data/words';
-import { resolveGloss, type GlossInfo } from '@/lib/games/gloss';
+import { glossPhrases, resolveGloss, type GlossInfo } from '@/lib/games/gloss';
 import { huCardOf, huLevelOf } from '@/lib/grammar/huLevel';
 
 export type Tap = 'tappable' | 'plain';
@@ -142,5 +142,8 @@ export function buildLevelGlossMap(text: string, opts: LevelGlossOptions): Map<s
     });
     if (info && info.native) map.set(norm, info);
   }
+  if (opts.learnedLang === 'es') glossPhrases(text, map, { learnedLang: opts.learnedLang, nativeLang: opts.nativeLang, knownWordIds: opts.knownWordIds, overrides });
+  // a phrase does not make a word tappable that the level rule keeps plain
+  for (const norm of map.keys()) if (classifyToken(level, facts.get(norm)!) !== 'tappable') map.delete(norm);
   return map;
 }

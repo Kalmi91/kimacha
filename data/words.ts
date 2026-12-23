@@ -142,7 +142,8 @@ export function findWordByText(token: string, field: string, lang: string = 'es'
   // A sentence writes "hablas", the card is headed "tú hablas": a token that is
   // the last word of a multi-word headword still belongs to that card.
   for (const [key, entry] of tailIndexFor(lang, field).get(norm.slice(norm.lastIndexOf(' ') + 1)) ?? []) {
-    if (key.endsWith(` ${norm}`) && tailBelongsToCard(key, norm, lang)) return entry;
+    // a set phrase card ("en voz alta") is no meaning of its last word either: glossPhrases shows it where it stands
+    if (key.endsWith(` ${norm}`) && entry.openPos !== 'phrase' && tailBelongsToCard(key, norm, lang)) return entry;
   }
   // An inflected/plural/gendered form belongs to the base-form words-open card (Spanish only, never in the German course).
   if (field === 'es' && lang !== 'de') return findOpenWordByForm(norm);
