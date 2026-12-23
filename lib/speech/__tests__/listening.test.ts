@@ -1,6 +1,11 @@
 import {
   GREETINGS,
   GREETINGS_EN,
+  CAFE_EN,
+  SUITCASE_EN,
+  UPSTAIRS_EN,
+  CAR_EN,
+  SPEECH_EN,
   RATES,
   TAXI,
   LO,
@@ -61,7 +66,7 @@ describe('listening data', () => {
     expect(GREETINGS_EN.pairs).toHaveLength(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.place)).size).toBe(12);
     expect(new Set(GREETINGS_EN.pairs.map((p) => p.greeting)).size).toBe(12);
-    expect(listeningItems('en')).toEqual([GREETINGS_EN]);
+    expect(listeningItems('en')).toEqual([GREETINGS_EN, CAFE_EN, SUITCASE_EN, UPSTAIRS_EN, CAR_EN, SPEECH_EN]);
     expect(listeningItems('hu')).toEqual([PIAC_HU, ALBERLET_HU]);
     expect(listeningItems('de')).toEqual([]);
   });
