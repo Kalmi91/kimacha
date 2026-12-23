@@ -31,9 +31,9 @@ function tablesById(lesson: LessonV2): Record<string, TableBlock> {
 }
 
 describe('German course lessons', () => {
-  it('are lessons of the syllabus (at most 79), and the first A1 lessons exist', () => {
+  it('are lessons of the syllabus (at most 89), and the first A1 lessons exist', () => {
     expect(deLessons.length).toBeGreaterThanOrEqual(6);
-    expect(deLessons.length).toBeLessThanOrEqual(79);
+    expect(deLessons.length).toBeLessThanOrEqual(89);
     const names = deLessons.map(([f]) => f);
     expect(names).toContain('aussprache-umlaute.json');
     expect(names).toContain('artikel-genus.json');

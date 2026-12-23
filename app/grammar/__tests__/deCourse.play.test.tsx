@@ -63,7 +63,7 @@ describe.each([
   });
   afterEach(() => setLanguage('en'));
 
-  it('the grammar tab lists the course, A1 with 24 topics, A2 19, B1 16, B2 13, C1 7, units titled in the learner\'s language', async () => {
+  it('the grammar tab lists the course, A1 with 24 topics, A2 19, B1 17, B2 18, C1 11, units titled in the learner\'s language', async () => {
     const view = render(<GrammarSyllabusScreen />);
     await flush(4);
 
@@ -79,7 +79,7 @@ describe.each([
     expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(19);
     expect(screen.queryByTestId('grammar-topic-dativ-artikel')).toBeTruthy();
 
-    for (const [lvl, count, first] of [['B1', 16, 'praeteritum-schwache-starke'], ['B2', 13, 'plusquamperfekt'], ['C1', 7, 'nominalstil-verbalstil']] as const) {
+    for (const [lvl, count, first] of [['B1', 17, 'praeteritum-schwache-starke'], ['B2', 18, 'plusquamperfekt'], ['C1', 11, 'nominalstil-verbalstil']] as const) {
       fireEvent.press(screen.getByTestId(`grammar-level-${lvl}`));
       await flush(1);
       expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(count);
@@ -112,7 +112,7 @@ describe.each([
     (getDb() as any).__setLevelForTest('B1');
     const view = render(<GrammarSyllabusScreen />);
     await flush(4);
-    expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(16);
+    expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(17);
     expect(screen.queryByTestId('grammar-topic-relativsaetze-nom-akk')).toBeTruthy();
     view.unmount();
   });

@@ -39,15 +39,15 @@ const topics = () => syllabusLevels('de').flatMap((l) => syllabusForLevel(l, 'de
 const written = () => topics().filter((t) => files.includes(t.id));
 
 describe('German grammar syllabus (lang = de)', () => {
-  it('has the levels A1 to C1, 24 + 19 + 16 + 13 + 7 topics, 26 units', () => {
+  it('has the levels A1 to C1, 24 + 19 + 17 + 18 + 11 topics, 26 units', () => {
     expect(syllabusLevels('de')).toEqual(['A1', 'A2', 'B1', 'B2', 'C1']);
     expect(syllabusForLevel('A1', 'de')).toHaveLength(24);
     expect(syllabusForLevel('A2', 'de')).toHaveLength(19);
-    expect(syllabusForLevel('B1', 'de')).toHaveLength(16);
-    expect(syllabusForLevel('B2', 'de')).toHaveLength(13);
-    expect(syllabusForLevel('C1', 'de')).toHaveLength(7);
+    expect(syllabusForLevel('B1', 'de')).toHaveLength(17);
+    expect(syllabusForLevel('B2', 'de')).toHaveLength(18);
+    expect(syllabusForLevel('C1', 'de')).toHaveLength(11);
     expect(syllabusLevels('de').flatMap((l) => unitsForLevel(l, 'de'))).toHaveLength(26);
-    expect(lessonCoverage('de')).toEqual({ written: files.length, planned: 79 });
+    expect(lessonCoverage('de')).toEqual({ written: files.length, planned: 89 });
   });
 
   it('puts every topic in a unit of its level, with a title in en, es and hu (and a blurb for every topic)', () => {
