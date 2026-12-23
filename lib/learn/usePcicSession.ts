@@ -3,6 +3,7 @@ import { Keyboard, TextInput } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { speak, speakAuto, speakerGenderFor, stopSpeaking } from '@/lib/speech';
 import { speakRevealed as speakRevealedShared } from '@/lib/learn/speakRevealed';
+import { otherCardWord } from '@/lib/learn/otherCardWord';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -213,6 +214,9 @@ export function usePcicSession() {
   // a fresh InputConnection, and the focus effect below opens the keyboard on every mount.
   // The counter also covers the case when the same card comes back (again).
   const [cardSeq, setCardSeq] = useState(0);
+  // The notice after another card's right word, keyed to the card it was typed on.
+  const [otherWordFor, setOtherWordFor] = useState<{ key: string; word: string } | null>(null);
+  const [retrySeq, setRetrySeq] = useState(0); // asks for the focus again after the blur that follows Enter
   // Bumped by "Not yet" on the A1 intro card: the same card can be the next one again (a one-card queue), and its word is spoken again.
   const [introSeq, setIntroSeq] = useState(0);
   // The A1 beginner flow (lib/learn/a1Flow.ts): the stage rows of the words that were marked learned (empty with the intro
@@ -581,7 +585,7 @@ export function usePcicSession() {
   }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq, introSeq, matchOpen, recallOpen]);
   // Not under a tip: its window takes the keyboard, and closing it gives none back (row 408).
   const tipOpen = useLearnTipOpen();
-  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen && !tipOpen, `${current?.itemId}-${cardSeq}-${loadSeq}`);
+  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen && !tipOpen, `${current?.itemId}-${cardSeq}-${loadSeq}-${retrySeq}`);
 
   const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen;
   const answerKey = `${current?.itemId}-${cardSeq}-${loadSeq}`;
@@ -774,9 +778,26 @@ export function usePcicSession() {
     if (!current || !currentItem || !answerText) return;
     // A stale Check (old render after the card was graded) or one during a grade/undo/skip does nothing (C41).
     if (actedRef.current === `${cardSeq}|${loadSeq}` || gradingRef.current || undoingRef.current || pendingSkipRef.current > 0) return;
-    captureThinkMs();
     const answer = composeAnswer(pickerOnRef.current ? articlePick : '', typedAnswer);
-    if (answer.trim().length === 0) {
+    // On reveal the correct target-language form is always spoken.
+    // For a sentence item, an answer without the pronoun is also accepted.
+    // Hungarian sentences also accept the curated other word orders (this path has no dictation mode).
+    const typedGrade = answer.trim().length === 0 ? null : currentItem.kind === 'sentence'
+      ? gradeSentenceAnswer(answer, answerText, strictAccents, target, { altOrders: target === 'hu' })
+      : preferExampleForm(gradePcicAnswer(answer, answerText, strictAccents, target), answerText, exampleIn(currentItem, target));
+    // Another card's right word with the same translation: a free retry, nothing is graded, stored or timed.
+    const other = typedGrade && currentItem.kind !== 'sentence' && suggestedGrade(typedGrade) !== 'good'
+      ? otherCardWord(answer, currentItem, sourceLang, target, strictAccents) : null;
+    setOtherWordFor(other ? { key: `${current.itemId}-${cardSeq}`, word: other } : null);
+    if (other) {
+      setTypedAnswer('');
+      setArticlePick('');
+      inputRef.current?.focus();
+      setRetrySeq((n) => n + 1);
+      return;
+    }
+    captureThinkMs();
+    if (!typedGrade) {
       // An empty submission also reveals the correct form and
       // reads it aloud, but does not grade automatically; the tap decides, as with
       // any reveal.
@@ -788,12 +809,7 @@ export function usePcicSession() {
       speakRevealed(g.best);
       return;
     }
-    // On reveal the correct target-language form is always spoken.
-    // For a sentence item, an answer without the pronoun is also accepted.
-    // Hungarian sentences also accept the curated other word orders (this path has no dictation mode).
-    const g = currentItem.kind === 'sentence'
-      ? gradeSentenceAnswer(answer, answerText, strictAccents, target, { altOrders: target === 'hu' })
-      : preferExampleForm(gradePcicAnswer(answer, answerText, strictAccents, target), answerText, exampleIn(currentItem, target));
+    const g = typedGrade;
     setTypedAnswer(answer);
     setGrade(g);
     if (g.accentOnly && target === 'hu') noteHuAccentForgiven();
@@ -1097,6 +1113,7 @@ export function usePcicSession() {
     promptSource,
     noteOpenFor,
     setNoteOpenFor,
+    otherWord: !grade && otherWordFor?.key === `${current?.itemId}-${cardSeq}` ? otherWordFor.word : null,
     grade,
     articlePick,
     setArticlePick,
