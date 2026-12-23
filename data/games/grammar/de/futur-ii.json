@@ -1,0 +1,991 @@
+{
+  "schema": 2,
+  "topic": "futur-ii",
+  "level": "B2",
+  "title": {
+    "en": "Futur II: wird es geschafft haben",
+    "es": "Futur II: wird es geschafft haben"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The Futur II is built from three parts: a present form of werden in position two, then the Partizip II and, at the very end, haben or sein. It has two uses. It says that something will be finished by a point in the future (Bis Freitag werde ich den Bericht geschrieben haben). Much more often it is a guess about something that has already happened (Er wird den Zug verpasst haben).",
+        "es": "El Futur II se forma con tres partes: una forma en presente de werden en la posición dos, después el Partizip II y, al final del todo, haben o sein. Tiene dos usos. Dice que algo estará terminado en cierto momento del futuro (Bis Freitag werde ich den Bericht geschrieben haben). Con mucha más frecuencia es una suposición sobre algo que ya pasó (Er wird den Zug verpasst haben)."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "futur-ii-formen",
+      "title": {
+        "en": "The Futur II with three verbs",
+        "es": "El Futur II con tres verbos"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "schreiben",
+          "es": "schreiben"
+        },
+        {
+          "en": "ankommen",
+          "es": "ankommen"
+        },
+        {
+          "en": "vergessen",
+          "es": "vergessen"
+        }
+      ],
+      "rows": [
+        [
+          "ich",
+          "werde geschrieben haben",
+          "werde angekommen sein",
+          "werde vergessen haben"
+        ],
+        [
+          "du",
+          "wirst geschrieben haben",
+          "wirst angekommen sein",
+          "wirst vergessen haben"
+        ],
+        [
+          "er/sie/es",
+          "wird geschrieben haben",
+          "wird angekommen sein",
+          "wird vergessen haben"
+        ],
+        [
+          "wir",
+          "werden geschrieben haben",
+          "werden angekommen sein",
+          "werden vergessen haben"
+        ],
+        [
+          "ihr",
+          "werdet geschrieben haben",
+          "werdet angekommen sein",
+          "werdet vergessen haben"
+        ],
+        [
+          "sie/Sie",
+          "werden geschrieben haben",
+          "werden angekommen sein",
+          "werden vergessen haben"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "futur-ii-wortstellung",
+      "noTableDeck": true,
+      "title": {
+        "en": "Where the verbs go",
+        "es": "Dónde van los verbos"
+      },
+      "header": [
+        {
+          "en": "Sentence type",
+          "es": "Tipo de oración"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "Hauptsatz",
+          "Er wird den Zug verpasst haben."
+        ],
+        [
+          "Frage",
+          "Wird er den Zug verpasst haben?"
+        ],
+        [
+          "Nebensatz",
+          "Ich glaube, dass er den Zug verpasst haben wird."
+        ]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Finished by a future point",
+        "es": "Terminado para un momento futuro"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "With a time expression like bis Freitag or in einem Jahr, the Futur II says that the action will be complete by then. It often sounds like a promise or a firm forecast.",
+            "es": "Con una expresión de tiempo como bis Freitag o in einem Jahr, el Futur II dice que la acción estará completa para entonces. A menudo suena como una promesa o un pronóstico firme."
+          },
+          "examples": [
+            {
+              "es": "Bis Freitag werde ich den Bericht geschrieben haben.",
+              "tr": {
+                "en": "I will have written the report by Friday.",
+                "es": "Para el viernes habré escrito el informe."
+              }
+            },
+            {
+              "es": "In einem Jahr werden wir das Haus verkauft haben.",
+              "tr": {
+                "en": "In a year we will have sold the house.",
+                "es": "En un año habremos vendido la casa."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In everyday speech the Perfekt usually does this job, as long as the time expression shows that you mean the future: Bis Freitag habe ich ihn geschrieben.",
+            "es": "En el habla diaria el Perfekt suele cumplir esta función, siempre que la expresión de tiempo muestre que hablas del futuro: Bis Freitag habe ich ihn geschrieben."
+          },
+          "examples": [
+            {
+              "es": "Bis Freitag habe ich ihn geschrieben.",
+              "tr": {
+                "en": "I will have it written by Friday.",
+                "es": "Para el viernes ya lo tendré escrito."
+              }
+            },
+            {
+              "es": "Morgen um diese Zeit sind wir schon angekommen.",
+              "tr": {
+                "en": "This time tomorrow we will already have arrived.",
+                "es": "Mañana a esta hora ya habremos llegado."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "A guess about the past",
+        "es": "Una suposición sobre el pasado"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "The more frequent use: you do not know what happened, but you make a likely guess. Words like wohl, sicher, wahrscheinlich or schon often go with it. Words such as gestern show that the guess is about the past.",
+            "es": "El uso más frecuente: no sabes qué pasó, pero haces una suposición probable. Suelen acompañarlo palabras como wohl, sicher, wahrscheinlich o schon. Palabras como gestern muestran que la suposición se refiere al pasado."
+          },
+          "examples": [
+            {
+              "es": "Er wird wohl den Zug verpasst haben.",
+              "tr": {
+                "en": "He has probably missed the train.",
+                "es": "Seguramente perdió el tren."
+              }
+            },
+            {
+              "es": "Sie wird gestern lange gearbeitet haben.",
+              "tr": {
+                "en": "She probably worked late yesterday.",
+                "es": "Ayer probablemente trabajó hasta tarde."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "haben or sein is chosen exactly as in the Perfekt: sein with movement from place to place and with a change of state, also with sein and bleiben; haben with most other verbs.",
+            "es": "haben o sein se eligen igual que en el Perfekt: sein con movimiento de un lugar a otro y con cambio de estado, también con sein y bleiben; haben con la mayoría de los demás verbos."
+          },
+          "examples": [
+            {
+              "es": "Die Gäste werden schon nach Hause gegangen sein.",
+              "tr": {
+                "en": "The guests have surely gone home already.",
+                "es": "Los invitados seguramente ya se fueron a casa."
+              }
+            },
+            {
+              "es": "Der Arzt wird viel zu tun gehabt haben.",
+              "tr": {
+                "en": "The doctor has probably had a lot to do.",
+                "es": "El médico probablemente tuvo mucho que hacer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Futur II or Perfekt?",
+        "es": "¿Futur II o Perfekt?"
+      },
+      "pairs": [
+        {
+          "a": "Er wird den Zug verpasst haben.",
+          "b": "Er hat den Zug verpasst.",
+          "note": {
+            "en": "The Futur II is a guess: you think so, but you do not know. The Perfekt states it as a fact.",
+            "es": "El Futur II es una suposición: lo crees, pero no lo sabes. El Perfekt lo presenta como un hecho."
+          },
+          "examples": [
+            {
+              "es": "Sie wird krank gewesen sein.",
+              "tr": {
+                "en": "She was probably ill.",
+                "es": "Probablemente estuvo enferma."
+              }
+            },
+            {
+              "es": "Sie ist krank gewesen.",
+              "tr": {
+                "en": "She was ill.",
+                "es": "Estuvo enferma."
+              }
+            }
+          ]
+        },
+        {
+          "a": "Bis Montag werden wir alles geplant haben.",
+          "b": "Bis Montag haben wir alles geplant.",
+          "note": {
+            "en": "Both mean that the planning will be done by Monday. The Futur II sounds more formal or emphatic, the Perfekt is the everyday choice.",
+            "es": "Las dos dicen que la planeación estará lista para el lunes. El Futur II suena más formal o enfático; el Perfekt es lo normal en el habla diaria."
+          },
+          "examples": [
+            {
+              "es": "Bis Mittag werde ich alle Kunden angerufen haben.",
+              "tr": {
+                "en": "I will have called all the customers by noon.",
+                "es": "Para el mediodía habré llamado a todos los clientes."
+              }
+            },
+            {
+              "es": "Bis Mittag habe ich alle Kunden angerufen.",
+              "tr": {
+                "en": "I will have all the customers called by noon.",
+                "es": "Para el mediodía ya habré hablado por teléfono con todos los clientes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Keep the order at the end: Partizip II first, then haben or sein (verpasst haben). In a subordinate clause werden comes last of all: ..., dass er den Zug verpasst haben wird. Later, at C1, you will meet muss ... haben, which expresses a much stronger conclusion about the past.",
+        "es": "Cuida el orden al final: primero el Partizip II y luego haben o sein (verpasst haben). En una oración subordinada werden va al final de todo: ..., dass er den Zug verpasst haben wird. Más adelante, en C1, verás muss ... haben, que expresa una conclusión mucho más firme sobre el pasado."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Here you learn the Futur II. You build it with «werden», the Partizip II and then «haben» or «sein». It can say that something will be finished by a certain time: «Bis Freitag werde ich den Bericht geschrieben haben». Much more often it is a guess about the past: «Er wird den Zug verpasst haben». Words like «wohl» or «sicher» make the guess clear. With «ankommen» you need «sein»: «Sie wird gut angekommen sein». In a subordinate clause «wird» stands at the very end.",
+    "es": "Aquí aprendes el Futur II. Se forma con «werden», el Partizip II y después «haben» o «sein». Puede decir que algo estará terminado en cierto momento: «Bis Freitag werde ich den Bericht geschrieben haben». Con mucha más frecuencia es una suposición sobre el pasado: «Er wird den Zug verpasst haben». Palabras como «wohl» o «sicher» dejan clara la suposición. Con «ankommen» necesitas «sein»: «Sie wird gut angekommen sein». En una oración subordinada «wird» va al final de todo."
+  },
+  "items": [
+    {
+      "id": "futur-ii-c01",
+      "sentence": "Bis Freitag ___ ich den Bericht geschrieben haben.",
+      "options": [
+        "werde",
+        "wurde",
+        "bin"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The Futur II needs a present form of werden: ich werde ... geschrieben haben. Bis Freitag shows that it will be finished by then.",
+        "es": "El Futur II necesita una forma en presente de werden: ich werde ... geschrieben haben. Bis Freitag muestra que estará terminado para entonces."
+      },
+      "wrong": {
+        "wurde": {
+          "en": "wurde is a past form and cannot combine with geschrieben haben. It does not build any tense here.",
+          "es": "wurde es una forma de pasado y no se combina con geschrieben haben. Aquí no forma ningún tiempo."
+        },
+        "bin": {
+          "en": "bin cannot stand with geschrieben haben: the sentence would have two auxiliaries that do not fit together.",
+          "es": "bin no puede ir con geschrieben haben: la oración tendría dos auxiliares que no encajan."
+        }
+      },
+      "examples": [
+        "Bis Juni werde ich die Prüfung bestanden haben.",
+        "Bis heute Abend werde ich alles gepackt haben."
+      ],
+      "tr": {
+        "en": "I will have written the report by Friday.",
+        "es": "Para el viernes habré escrito el informe."
+      }
+    },
+    {
+      "id": "futur-ii-f01",
+      "kind": "form",
+      "verb": "schreiben",
+      "person": "ich",
+      "answer": "werde geschrieben haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c02",
+      "sentence": "Ben ist nicht da. Er wird den Zug verpasst ___.",
+      "options": [
+        "sein",
+        "haben",
+        "werden"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "verpassen has an accusative object (den Zug), so its past uses haben: er wird den Zug verpasst haben.",
+        "es": "verpassen lleva un objeto en acusativo (den Zug), así que su pasado usa haben: er wird den Zug verpasst haben."
+      },
+      "wrong": {
+        "sein": {
+          "en": "sein is used with movement and change of state without an object. verpassen takes an object, so sein is impossible.",
+          "es": "sein se usa con movimiento y cambio de estado sin objeto. verpassen lleva objeto, así que sein es imposible."
+        },
+        "werden": {
+          "en": "verpasst werden would be a passive, but den Zug is an accusative object and cannot be the subject of a passive.",
+          "es": "verpasst werden sería una pasiva, pero den Zug es objeto en acusativo y no puede haber pasiva con él así."
+        }
+      },
+      "examples": [
+        "Sie wird den Bus verpasst haben.",
+        "Er wird die Adresse verloren haben."
+      ],
+      "tr": {
+        "en": "Ben is not here. He has probably missed the train.",
+        "es": "Ben no está. Seguramente perdió el tren."
+      }
+    },
+    {
+      "id": "futur-ii-f02",
+      "kind": "form",
+      "verb": "ankommen",
+      "person": "du",
+      "answer": "wirst angekommen sein",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c03",
+      "sentence": "Mia wird inzwischen zu Hause angekommen ___.",
+      "options": [
+        "haben",
+        "werden",
+        "sein"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "ankommen describes a movement that ends somewhere, so it takes sein, just as in the Perfekt: sie ist angekommen.",
+        "es": "ankommen describe un movimiento que termina en un lugar, así que lleva sein, igual que en el Perfekt: sie ist angekommen."
+      },
+      "wrong": {
+        "haben": {
+          "en": "ankommen never forms its past with haben. In the Perfekt you say sie ist angekommen.",
+          "es": "ankommen nunca forma su pasado con haben. En el Perfekt se dice sie ist angekommen."
+        },
+        "werden": {
+          "en": "ankommen has no object and no such passive, so angekommen werden is impossible here.",
+          "es": "ankommen no tiene objeto ni admite esta pasiva, así que angekommen werden es imposible aquí."
+        }
+      },
+      "examples": [
+        "Er wird schon aufgestanden sein.",
+        "Die Kinder werden längst eingeschlafen sein."
+      ],
+      "tr": {
+        "en": "Mia has probably got home by now.",
+        "es": "Mia probablemente ya llegó a casa."
+      }
+    },
+    {
+      "id": "futur-ii-f03",
+      "kind": "form",
+      "verb": "vergessen",
+      "person": "er/sie/es",
+      "answer": "wird vergessen haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-w01",
+      "kind": "why",
+      "es": "Bis Freitag werde ich den Bericht geschrieben haben.",
+      "target": "geschrieben haben",
+      "tr": {
+        "en": "I will have written the report by Friday.",
+        "es": "Para el viernes habré escrito el informe."
+      },
+      "correctIndex": 0,
+      "options": [
+        {
+          "text": {
+            "en": "The report will be finished by a point in the future",
+            "es": "El informe estará terminado en un momento del futuro"
+          }
+        },
+        {
+          "text": {
+            "en": "It is a guess that the report was written last Friday",
+            "es": "Es una suposición de que el informe se escribió el viernes pasado"
+          },
+          "wrong": {
+            "en": "bis Freitag names a deadline that is still ahead, and ich does not guess about its own past work here.",
+            "es": "bis Freitag nombra una fecha límite que aún no llega, y aquí ich no adivina sobre su propio trabajo pasado."
+          }
+        },
+        {
+          "text": {
+            "en": "It is a passive: the report is being written by someone",
+            "es": "Es una pasiva: alguien está escribiendo el informe"
+          },
+          "wrong": {
+            "en": "A passive would end in werden or worden. Here ich is the one who writes, and haben closes the sentence.",
+            "es": "Una pasiva terminaría en werden o worden. Aquí ich es quien escribe, y haben cierra la oración."
+          }
+        }
+      ]
+    },
+    {
+      "id": "futur-ii-c04",
+      "sentence": "Bis morgen Abend werden wir alles ___ haben.",
+      "options": [
+        "erledigt",
+        "erledigen",
+        "erledigte"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before haben the Futur II needs the Partizip II: erledigt haben.",
+        "es": "Antes de haben, el Futur II necesita el Partizip II: erledigt haben."
+      },
+      "wrong": {
+        "erledigen": {
+          "en": "The infinitive erledigen cannot stand directly before haben. The Futur II needs the Partizip II.",
+          "es": "El infinitivo erledigen no puede ir justo antes de haben. El Futur II necesita el Partizip II."
+        },
+        "erledigte": {
+          "en": "erledigte is a Präteritum form or an adjective with an ending. It cannot be part of this verb group.",
+          "es": "erledigte es una forma de Präteritum o un adjetivo con terminación. No puede formar parte de este grupo verbal."
+        }
+      },
+      "examples": [
+        "Bis Montag werden sie alles bezahlt haben.",
+        "Bis dahin werden wir viel gelernt haben."
+      ],
+      "tr": {
+        "en": "We will have done everything by tomorrow evening.",
+        "es": "Para mañana en la noche habremos hecho todo."
+      }
+    },
+    {
+      "id": "futur-ii-f04",
+      "kind": "form",
+      "verb": "schreiben",
+      "person": "wir",
+      "answer": "werden geschrieben haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c05",
+      "sentence": "Der Chef gähnt ständig. Er wird schlecht ___ haben.",
+      "options": [
+        "schlafen",
+        "geschlafen",
+        "schlief"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "This is a guess about last night, so you need the Partizip II before haben: er wird schlecht geschlafen haben.",
+        "es": "Es una suposición sobre la noche pasada, así que necesitas el Partizip II antes de haben: er wird schlecht geschlafen haben."
+      },
+      "wrong": {
+        "schlafen": {
+          "en": "schlafen haben is not a verb form here. A guess about the past needs the Partizip II.",
+          "es": "schlafen haben no es aquí una forma verbal. Una suposición sobre el pasado necesita el Partizip II."
+        },
+        "schlief": {
+          "en": "schlief is the Präteritum and is conjugated. It cannot stand next to haben after wird.",
+          "es": "schlief es el Präteritum y está conjugado. No puede ir junto a haben después de wird."
+        }
+      },
+      "examples": [
+        "Du wirst wenig gegessen haben.",
+        "Sie wird den Film schon gesehen haben."
+      ],
+      "tr": {
+        "en": "The boss keeps yawning. He probably slept badly.",
+        "es": "El jefe no deja de bostezar. Seguramente durmió mal."
+      }
+    },
+    {
+      "id": "futur-ii-f05",
+      "kind": "form",
+      "verb": "ankommen",
+      "person": "ihr",
+      "answer": "werdet angekommen sein",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c06",
+      "sentence": "Ich glaube, dass sie den Termin vergessen ___ wird.",
+      "options": [
+        "hat",
+        "hatte",
+        "haben"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "In the dass-clause the conjugated verb wird goes to the very end. Before it stands the infinitive haben: vergessen haben wird.",
+        "es": "En la oración con dass el verbo conjugado wird va al final de todo. Antes va el infinitivo haben: vergessen haben wird."
+      },
+      "wrong": {
+        "hat": {
+          "en": "hat is conjugated, but wird is already the conjugated verb. After the Partizip II you need the infinitive.",
+          "es": "hat está conjugado, pero wird ya es el verbo conjugado. Después del Partizip II necesitas el infinitivo."
+        },
+        "hatte": {
+          "en": "hatte is a conjugated past form and cannot stand before wird.",
+          "es": "hatte es una forma conjugada de pasado y no puede ir antes de wird."
+        }
+      },
+      "examples": [
+        "Ich denke, dass er alles verstanden haben wird.",
+        "Er denkt, dass wir den Fehler bemerkt haben werden."
+      ],
+      "tr": {
+        "en": "I think she has probably forgotten the appointment.",
+        "es": "Creo que seguramente olvidó la cita."
+      }
+    },
+    {
+      "id": "futur-ii-f06",
+      "kind": "form",
+      "verb": "vergessen",
+      "person": "sie/Sie",
+      "answer": "werden vergessen haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-w02",
+      "kind": "why",
+      "es": "Er wird den Bus verpasst haben.",
+      "target": "wird",
+      "tr": {
+        "en": "He has probably missed the bus.",
+        "es": "Seguramente perdió el camión."
+      },
+      "correctIndex": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It announces a plan: he wants to miss the bus later",
+            "es": "Anuncia un plan: él quiere perder el camión más tarde"
+          },
+          "wrong": {
+            "en": "Nobody plans to miss a bus, and wollen would express a wish. verpasst haben looks back at something done.",
+            "es": "Nadie planea perder el camión, y un deseo se expresaría con wollen. verpasst haben mira hacia algo ya ocurrido."
+          }
+        },
+        {
+          "text": {
+            "en": "It marks a guess about something that already happened",
+            "es": "Marca una suposición sobre algo que ya pasó"
+          }
+        },
+        {
+          "text": {
+            "en": "It makes a passive: the bus has been missed by him",
+            "es": "Forma una pasiva: el camión fue perdido por él"
+          },
+          "wrong": {
+            "en": "In a passive den Bus would become the subject der Bus. Here er is the subject and den Bus stays the object.",
+            "es": "En una pasiva den Bus pasaría a ser el sujeto der Bus. Aquí er es el sujeto y den Bus sigue siendo el objeto."
+          }
+        }
+      ]
+    },
+    {
+      "id": "futur-ii-c07",
+      "sentence": "Wenn du ankommst, ___ wir schon gegessen haben.",
+      "options": [
+        "werden",
+        "haben",
+        "sind"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "By the time you arrive, the meal will be over. The Futur II takes werden: wir werden gegessen haben.",
+        "es": "Cuando llegues, la comida ya habrá terminado. El Futur II lleva werden: wir werden gegessen haben."
+      },
+      "wrong": {
+        "haben": {
+          "en": "haben already stands at the end. A second haben in position two makes no verb form.",
+          "es": "haben ya está al final. Un segundo haben en la posición dos no forma ningún tiempo."
+        },
+        "sind": {
+          "en": "sind cannot combine with gegessen haben. In position two you need werden.",
+          "es": "sind no se combina con gegessen haben. En la posición dos necesitas werden."
+        }
+      },
+      "examples": [
+        "Um acht Uhr werden wir schon gefrühstückt haben.",
+        "Bis du kommst, werden sie alles gekocht haben."
+      ],
+      "tr": {
+        "en": "When you arrive, we will already have eaten.",
+        "es": "Cuando llegues, ya habremos comido."
+      }
+    },
+    {
+      "id": "futur-ii-f07",
+      "kind": "form",
+      "verb": "schreiben",
+      "person": "du",
+      "answer": "wirst geschrieben haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c08",
+      "sentence": "Da liegt eine Nachricht. Der Bote ___ hier gewesen sein.",
+      "options": [
+        "hat",
+        "wird",
+        "ist"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The message suggests a likely explanation. werden with gewesen sein expresses that guess about the past.",
+        "es": "El recado sugiere una explicación probable. werden con gewesen sein expresa esa suposición sobre el pasado."
+      },
+      "wrong": {
+        "hat": {
+          "en": "hat does not combine with gewesen sein. The Perfekt of sein would be er ist hier gewesen.",
+          "es": "hat no se combina con gewesen sein. El Perfekt de sein sería er ist hier gewesen."
+        },
+        "ist": {
+          "en": "ist gewesen would be the Perfekt, but then no sein may follow at the end.",
+          "es": "ist gewesen sería el Perfekt, pero entonces no puede seguir sein al final."
+        }
+      },
+      "examples": [
+        "Sie wird beim Arzt gewesen sein.",
+        "Das wird ein Fehler gewesen sein."
+      ],
+      "tr": {
+        "en": "There is a message. The courier has probably been here.",
+        "es": "Hay un recado. Seguramente vino el mensajero."
+      }
+    },
+    {
+      "id": "futur-ii-f08",
+      "kind": "form",
+      "verb": "ankommen",
+      "person": "er/sie/es",
+      "answer": "wird angekommen sein",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c09",
+      "sentence": "In einem Monat werden wir schon umgezogen ___.",
+      "options": [
+        "haben",
+        "gewesen",
+        "sein"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "umziehen in the sense of moving house is a change of place and takes sein: wir sind umgezogen, wir werden umgezogen sein.",
+        "es": "umziehen en el sentido de mudarse es un cambio de lugar y lleva sein: wir sind umgezogen, wir werden umgezogen sein."
+      },
+      "wrong": {
+        "haben": {
+          "en": "With haben, umziehen means to change someone's clothes and needs an object. Here there is none, so moving house takes sein.",
+          "es": "Con haben, umziehen significa cambiarle la ropa a alguien y necesita un objeto. Aquí no lo hay, así que mudarse lleva sein."
+        },
+        "gewesen": {
+          "en": "gewesen cannot end this sentence: the Futur II ends in the infinitive haben or sein.",
+          "es": "gewesen no puede cerrar esta oración: el Futur II termina en el infinitivo haben o sein."
+        }
+      },
+      "examples": [
+        "Bis zum Sommer werden sie nach Köln gezogen sein.",
+        "Um zehn Uhr wird er abgefahren sein."
+      ],
+      "tr": {
+        "en": "In a month we will already have moved.",
+        "es": "En un mes ya nos habremos mudado."
+      }
+    },
+    {
+      "id": "futur-ii-f09",
+      "kind": "form",
+      "verb": "vergessen",
+      "person": "ich",
+      "answer": "werde vergessen haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-w03",
+      "kind": "why",
+      "es": "Sie wird gestern zu spät losgefahren sein.",
+      "target": "sein",
+      "tr": {
+        "en": "She probably set off too late yesterday.",
+        "es": "Probablemente ayer salió demasiado tarde."
+      },
+      "correctIndex": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Every Futur II ends in sein, whatever the verb is",
+            "es": "Todo Futur II termina en sein, sea cual sea el verbo"
+          },
+          "wrong": {
+            "en": "Many verbs take haben: er wird viel gearbeitet haben. The main verb decides which auxiliary appears.",
+            "es": "Muchos verbos llevan haben: er wird viel gearbeitet haben. El verbo principal decide el auxiliar."
+          }
+        },
+        {
+          "text": {
+            "en": "sein turns the sentence into a description of a lasting state",
+            "es": "sein convierte la oración en la descripción de un estado duradero"
+          },
+          "wrong": {
+            "en": "The sentence reports one event, her setting off. sein is here only the auxiliary of the past.",
+            "es": "La oración cuenta un solo hecho, su salida. sein aquí es solo el auxiliar del pasado."
+          }
+        },
+        {
+          "text": {
+            "en": "losfahren is a movement to another place, so it takes sein",
+            "es": "losfahren es un movimiento hacia otro lugar, así que lleva sein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "futur-ii-c10",
+      "sentence": "Ich vermute, dass er beim Lesen eingeschlafen ___.",
+      "options": [
+        "wird sein",
+        "sein wird",
+        "haben wird"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "einschlafen is a change of state and takes sein. In the dass-clause the conjugated wird comes last: eingeschlafen sein wird.",
+        "es": "einschlafen es un cambio de estado y lleva sein. En la oración con dass, wird conjugado va al final: eingeschlafen sein wird."
+      },
+      "wrong": {
+        "wird sein": {
+          "en": "This is main-clause order. In a dass-clause the conjugated verb wird must stand at the very end.",
+          "es": "Este es el orden de la oración principal. En una oración con dass el verbo conjugado wird debe ir al final de todo."
+        },
+        "haben wird": {
+          "en": "The word order is right, but einschlafen forms its past with sein, not with haben.",
+          "es": "El orden es correcto, pero einschlafen forma su pasado con sein, no con haben."
+        }
+      },
+      "examples": [
+        "Ich denke, dass sie zu spät gekommen sein wird.",
+        "Er meint, dass wir falsch gefahren sein werden."
+      ],
+      "tr": {
+        "en": "I suspect he fell asleep while reading.",
+        "es": "Supongo que se quedó dormido leyendo."
+      }
+    },
+    {
+      "id": "futur-ii-f10",
+      "kind": "form",
+      "verb": "schreiben",
+      "person": "ihr",
+      "answer": "werdet geschrieben haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c11",
+      "sentence": "Die Straße ist nass. Es wird in der Nacht geregnet ___.",
+      "options": [
+        "haben",
+        "sein",
+        "werden"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "regnen forms its Perfekt with haben (es hat geregnet), so the guess is: es wird geregnet haben.",
+        "es": "regnen forma su Perfekt con haben (es hat geregnet), así que la suposición es: es wird geregnet haben."
+      },
+      "wrong": {
+        "sein": {
+          "en": "regnen does not describe a movement from place to place here, so it cannot take sein.",
+          "es": "regnen no describe aquí un movimiento de un lugar a otro, así que no puede llevar sein."
+        },
+        "werden": {
+          "en": "geregnet werden would be a passive with a subject es that does not fit: rain is not done to anyone.",
+          "es": "geregnet werden sería una pasiva que no encaja: la lluvia no se le hace a nadie."
+        }
+      },
+      "examples": [
+        "Es wird in den Bergen geschneit haben.",
+        "Die Sonne wird nur kurz geschienen haben."
+      ],
+      "tr": {
+        "en": "The street is wet. It has probably rained during the night.",
+        "es": "La calle está mojada. Seguramente llovió en la noche."
+      }
+    },
+    {
+      "id": "futur-ii-f11",
+      "kind": "form",
+      "verb": "ankommen",
+      "person": "wir",
+      "answer": "werden angekommen sein",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c12",
+      "sentence": "Sie ruft nicht an. Sie ___ ihr Handy vergessen haben.",
+      "options": [
+        "hat",
+        "wirst",
+        "wird"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A guess about why she does not call: sie wird ... vergessen haben. werden agrees with sie (singular).",
+        "es": "Una suposición sobre por qué no llama: sie wird ... vergessen haben. werden concuerda con sie (singular)."
+      },
+      "wrong": {
+        "hat": {
+          "en": "hat together with haben at the end doubles the auxiliary. A fact would be sie hat ihr Handy vergessen.",
+          "es": "hat junto con haben al final duplica el auxiliar. Un hecho sería sie hat ihr Handy vergessen."
+        },
+        "wirst": {
+          "en": "wirst belongs to du. The subject here is sie (she), which needs wird.",
+          "es": "wirst corresponde a du. El sujeto aquí es sie (ella), que pide wird."
+        }
+      },
+      "examples": [
+        "Er wird den Termin falsch notiert haben.",
+        "Sie wird das Handy leise gestellt haben."
+      ],
+      "tr": {
+        "en": "She is not calling. She has probably forgotten her phone.",
+        "es": "No llama. Seguramente olvidó el celular."
+      }
+    },
+    {
+      "id": "futur-ii-f12",
+      "kind": "form",
+      "verb": "vergessen",
+      "person": "du",
+      "answer": "wirst vergessen haben",
+      "table": "futur-ii-formen"
+    },
+    {
+      "id": "futur-ii-c13",
+      "sentence": "Bis du zurückkommst, werde ich die Küche ___.",
+      "options": [
+        "aufgeräumt haben",
+        "aufgeräumt sein",
+        "aufräumen haben"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "aufräumen has an object (die Küche), so it takes haben, and the Partizip II comes before it: aufgeräumt haben.",
+        "es": "aufräumen lleva objeto (die Küche), así que toma haben, y el Partizip II va antes: aufgeräumt haben."
+      },
+      "wrong": {
+        "aufgeräumt sein": {
+          "en": "With sein there is no room for the object die Küche. You, not the kitchen, are the subject here.",
+          "es": "Con sein no hay lugar para el objeto die Küche. El sujeto aquí es ich, no la cocina."
+        },
+        "aufräumen haben": {
+          "en": "The infinitive aufräumen cannot stand directly before haben. You need the Partizip II aufgeräumt.",
+          "es": "El infinitivo aufräumen no puede ir justo antes de haben. Necesitas el Partizip II aufgeräumt."
+        }
+      },
+      "examples": [
+        "Bis Mittag werde ich das Bad geputzt haben.",
+        "Bis du da bist, werde ich eingekauft haben."
+      ],
+      "tr": {
+        "en": "I will have tidied the kitchen by the time you get back.",
+        "es": "Para cuando regreses, habré ordenado la cocina."
+      }
+    },
+    {
+      "id": "futur-ii-c14",
+      "sentence": "Das Licht ist aus. Die Nachbarn ___ schon schlafen gegangen sein.",
+      "options": [
+        "werdet",
+        "werden",
+        "haben"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "die Nachbarn is plural, third person: sie werden ... gegangen sein. It is a guess based on the dark windows.",
+        "es": "die Nachbarn es plural, tercera persona: sie werden ... gegangen sein. Es una suposición por la luz apagada."
+      },
+      "wrong": {
+        "werdet": {
+          "en": "werdet belongs to ihr. The neighbours are talked about, so the form is werden.",
+          "es": "werdet corresponde a ihr. Se habla de los vecinos, así que la forma es werden."
+        },
+        "haben": {
+          "en": "haben cannot combine with gegangen sein. gehen takes sein, and the guess needs werden.",
+          "es": "haben no se combina con gegangen sein. gehen lleva sein, y la suposición necesita werden."
+        }
+      },
+      "examples": [
+        "Die Kollegen werden schon essen gegangen sein.",
+        "Die Gäste werden mit dem Taxi gefahren sein."
+      ],
+      "tr": {
+        "en": "The light is off. The neighbours have probably gone to bed already.",
+        "es": "La luz está apagada. Seguramente los vecinos ya se fueron a dormir."
+      }
+    },
+    {
+      "id": "futur-ii-w04",
+      "kind": "why",
+      "es": "Ich glaube, dass er es vergessen haben wird.",
+      "target": "wird",
+      "tr": {
+        "en": "I think he has probably forgotten it.",
+        "es": "Creo que seguramente lo olvidó."
+      },
+      "correctIndex": 1,
+      "options": [
+        {
+          "text": {
+            "en": "wird is an infinitive here, and infinitives stand last",
+            "es": "wird es aquí un infinitivo, y los infinitivos van al final"
+          },
+          "wrong": {
+            "en": "The infinitive is werden. wird is the conjugated form that agrees with the subject er.",
+            "es": "El infinitivo es werden. wird es la forma conjugada que concuerda con el sujeto er."
+          }
+        },
+        {
+          "text": {
+            "en": "The conjugated verb goes to the end of a subordinate clause",
+            "es": "El verbo conjugado va al final de una oración subordinada"
+          }
+        },
+        {
+          "text": {
+            "en": "A Partizip II may never be the second to last word",
+            "es": "Un Partizip II nunca puede ser la penúltima palabra"
+          },
+          "wrong": {
+            "en": "There is no such rule: in dass er es vergessen hat the Partizip II is second to last.",
+            "es": "No existe esa regla: en dass er es vergessen hat el Partizip II es la penúltima palabra."
+          }
+        }
+      ]
+    }
+  ]
+}

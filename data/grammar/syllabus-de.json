@@ -1167,6 +1167,36 @@
       }
     },
     {
+      "id": "haben-sein-brauchen-zu",
+      "level": "B2",
+      "unit": "vergangenheit-passiv",
+      "title": {
+        "en": "Verb + zu: haben, sein, brauchen, scheinen",
+        "es": "Verbo + zu: haben, sein, brauchen, scheinen",
+        "hu": "Ige + zu: haben, sein, brauchen, scheinen"
+      },
+      "blurb": {
+        "en": "Ich habe viel zu tun, das ist zu machen, du brauchst nicht zu kommen, er scheint zu schlafen: what each verb means with zu.",
+        "es": "Ich habe viel zu tun, das ist zu machen, du brauchst nicht zu kommen, er scheint zu schlafen: qué significa cada verbo con zu.",
+        "hu": "Ich habe viel zu tun, das ist zu machen, du brauchst nicht zu kommen, er scheint zu schlafen: mit jelent az egyes ige a zu-val."
+      }
+    },
+    {
+      "id": "futur-ii",
+      "level": "B2",
+      "unit": "vergangenheit-passiv",
+      "title": {
+        "en": "Futur II: wird es geschafft haben",
+        "es": "Futur II: wird es geschafft haben",
+        "hu": "Futur II: wird es geschafft haben"
+      },
+      "blurb": {
+        "en": "Bis Freitag werde ich es geschafft haben; Er wird den Zug verpasst haben: finished by a future point, or a guess about the past.",
+        "es": "Bis Freitag werde ich es geschafft haben; Er wird den Zug verpasst haben: terminado antes de un momento futuro, o una suposición sobre el pasado.",
+        "hu": "Bis Freitag werde ich es geschafft haben; Er wird den Zug verpasst haben: egy jövőbeli időpontra befejezett dolog, vagy feltevés a múltról."
+      }
+    },
+    {
       "id": "konjunktiv-i-indirekte-rede",
       "level": "B2",
       "unit": "konjunktiv-b2",
@@ -1272,6 +1302,21 @@
       }
     },
     {
+      "id": "pronomen-es",
+      "level": "B2",
+      "unit": "satzgefuege",
+      "title": {
+        "en": "The many jobs of es",
+        "es": "Las muchas funciones de es",
+        "hu": "Az es sokféle szerepe"
+      },
+      "blurb": {
+        "en": "Es regnet, es geht um..., es freut mich, dass..., ich habe es eilig: when es must stay and when it disappears.",
+        "es": "Es regnet, es geht um..., es freut mich, dass..., ich habe es eilig: cuándo es se queda y cuándo desaparece.",
+        "hu": "Es regnet, es geht um..., es freut mich, dass..., ich habe es eilig: mikor marad meg az es, és mikor tűnik el."
+      }
+    },
+    {
       "id": "nominalstil-verbalstil",
       "level": "C1",
       "unit": "stil",
@@ -1284,6 +1329,21 @@
         "en": "Wegen der Verspätung des Zuges vs Weil der Zug Verspätung hatte: choosing the register of academic and official writing.",
         "es": "Wegen der Verspätung des Zuges frente a Weil der Zug Verspätung hatte: elegir el registro de la escritura académica y oficial.",
         "hu": "Wegen der Verspätung des Zuges és Weil der Zug Verspätung hatte: az akadémiai és hivatalos írás stílusának megválasztása."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv",
+      "level": "C1",
+      "unit": "stil",
+      "title": {
+        "en": "Formal prepositions with the genitive",
+        "es": "Preposiciones formales con genitivo",
+        "hu": "Hivatalos elöljárók genitivusszal"
+      },
+      "blurb": {
+        "en": "aufgrund, infolge, angesichts, mithilfe, anhand, hinsichtlich, zugunsten: the prepositions of reports, contracts and news.",
+        "es": "aufgrund, infolge, angesichts, mithilfe, anhand, hinsichtlich, zugunsten: las preposiciones de informes, contratos y noticias.",
+        "hu": "aufgrund, infolge, angesichts, mithilfe, anhand, hinsichtlich, zugunsten: a jelentések, szerződések és hírek elöljárói."
       }
     },
     {

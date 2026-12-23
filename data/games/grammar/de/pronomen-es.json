@@ -1,0 +1,1016 @@
+{
+  "schema": 2,
+  "topic": "pronomen-es",
+  "level": "B2",
+  "title": {
+    "en": "The many jobs of es",
+    "es": "Las muchas funciones de es"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The small word es does very different jobs. Sometimes it is a real pronoun, sometimes a fixed part of an expression, and sometimes it only fills the first position. The key question for you: if something else starts the sentence, does es stay or does it go? English often keeps it or there in every word order, and Spanish mostly leaves the subject out, so neither language is a safe guide.",
+        "es": "La palabrita es cumple funciones muy distintas. A veces es un pronombre real, a veces es parte fija de una expresión y a veces solo llena la primera posición. La pregunta clave para ti: si otra cosa empieza la oración, ¿es se queda o desaparece? El inglés suele conservar it o there en cualquier orden y el español casi siempre omite el sujeto, así que ninguno de los dos te sirve de guía segura."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "pronomen-es-funktionen",
+      "title": {
+        "en": "Five jobs of es",
+        "es": "Cinco funciones de es"
+      },
+      "header": [
+        {
+          "en": "Job",
+          "es": "Función"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        },
+        {
+          "en": "Stays after a new first element?",
+          "es": "¿Se queda con otro elemento al inicio?"
+        }
+      ],
+      "rows": [
+        [
+          "Pronomen",
+          "Das Buch ist neu, ich lese es.",
+          "ja"
+        ],
+        [
+          "festes Subjekt",
+          "Es gibt ein Problem.",
+          "ja"
+        ],
+        [
+          "Platzhalter",
+          "Es kamen viele Gäste.",
+          "nein"
+        ],
+        [
+          "Hinweis auf dass oder zu",
+          "Es freut mich, dass du kommst.",
+          "nein, wenn dieser Teil vorn steht"
+        ],
+        [
+          "festes Objekt",
+          "Ich habe es eilig.",
+          "ja"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pronomen-es-umstellung",
+      "title": {
+        "en": "The same sentence with a new start",
+        "es": "La misma oración con otro inicio"
+      },
+      "header": [
+        {
+          "en": "With es first",
+          "es": "Con es al principio"
+        },
+        {
+          "en": "New word order",
+          "es": "Neue Wortstellung"
+        }
+      ],
+      "rows": [
+        [
+          "Es regnet heute. (Anfang: heute)",
+          "Heute regnet es."
+        ],
+        [
+          "Es gibt hier ein Café. (Anfang: hier)",
+          "Hier gibt es ein Café."
+        ],
+        [
+          "Es kamen viele Gäste. (Anfang: viele Gäste)",
+          "Viele Gäste kamen."
+        ],
+        [
+          "Es wird hier gebaut. (Anfang: hier)",
+          "Hier wird gebaut."
+        ],
+        [
+          "Es geht heute um Geld. (Anfang: heute)",
+          "Heute geht es um Geld."
+        ],
+        [
+          "Es freut mich, dass du kommst. (Anfang: dass du kommst)",
+          "Dass du kommst, freut mich."
+        ],
+        [
+          "Es warten zwei Kunden draußen. (Anfang: draußen)",
+          "Draußen warten zwei Kunden."
+        ],
+        [
+          "Es klopft an der Tür. (Anfang: an der Tür)",
+          "An der Tür klopft es."
+        ],
+        [
+          "Es wurde gestern viel getanzt. (Anfang: gestern)",
+          "Gestern wurde viel getanzt."
+        ],
+        [
+          "Es fehlt noch eine Unterschrift. (Anfang: eine Unterschrift)",
+          "Eine Unterschrift fehlt noch."
+        ],
+        [
+          "Es ist heute sehr kalt. (Anfang: heute)",
+          "Heute ist es sehr kalt."
+        ],
+        [
+          "Es hat niemand angerufen. (Anfang: niemand)",
+          "Niemand hat angerufen."
+        ]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "es that stays",
+        "es": "El es que se queda"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "As a real pronoun, es replaces a das noun or a whole idea, as a subject or as an object. It never just drops out. Unlike ihn or sie, es as an object can never stand in first position: not «Es lese ich», but «Ich lese es».",
+            "es": "Como pronombre real, es sustituye un sustantivo con das o una idea completa, como sujeto o como objeto. No desaparece sin más. A diferencia de ihn o sie, es como objeto nunca puede ir en primera posición: no «Es lese ich», sino «Ich lese es»."
+          },
+          "examples": [
+            {
+              "es": "Das Zimmer ist klein, aber es ist hell.",
+              "tr": {
+                "en": "The room is small, but it is bright.",
+                "es": "El cuarto es pequeño, pero tiene mucha luz."
+              }
+            },
+            {
+              "es": "Er kommt später, ich weiß es schon.",
+              "tr": {
+                "en": "He is coming later, I already know it.",
+                "es": "Él llega más tarde, ya lo sé."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Weather and many fixed expressions need es as their subject: es regnet, es gibt, es geht um, es kommt darauf an, es klopft. It stays in every position.",
+            "es": "El tiempo y muchas expresiones fijas exigen es como sujeto: es regnet, es gibt, es geht um, es kommt darauf an, es klopft. Se queda en cualquier posición."
+          },
+          "examples": [
+            {
+              "es": "Morgen schneit es in den Bergen.",
+              "tr": {
+                "en": "Tomorrow it will snow in the mountains.",
+                "es": "Mañana va a nevar en las montañas."
+              }
+            },
+            {
+              "es": "Worum geht es in dem Artikel?",
+              "tr": {
+                "en": "What is the article about?",
+                "es": "¿De qué trata el artículo?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Some verbs take es as a fixed object that means nothing concrete: es eilig haben, es ernst meinen, es gut haben. It stays too.",
+            "es": "Algunos verbos llevan es como objeto fijo que no significa nada concreto: es eilig haben, es ernst meinen, es gut haben. También se queda."
+          },
+          "examples": [
+            {
+              "es": "Heute hat sie es wirklich eilig.",
+              "tr": {
+                "en": "Today she is really in a hurry.",
+                "es": "Hoy ella tiene mucha prisa."
+              }
+            },
+            {
+              "es": "Du hast es gut, du hast Urlaub.",
+              "tr": {
+                "en": "Lucky you, you are on holiday.",
+                "es": "Qué suerte tienes, estás de vacaciones."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "es that can disappear",
+        "es": "El es que puede desaparecer"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "A placeholder es only fills the first position so that the verb can stand second. The real subject comes later, and the verb agrees with it. As soon as something else is first, es disappears. This also happens in subjectless passive sentences.",
+            "es": "El es de relleno solo ocupa la primera posición para que el verbo quede en segundo lugar. El sujeto real viene después y el verbo concuerda con él. En cuanto otra cosa va primero, es desaparece. Lo mismo pasa en las pasivas sin sujeto."
+          },
+          "examples": [
+            {
+              "es": "Es fehlen noch drei Stühle.",
+              "tr": {
+                "en": "Three chairs are still missing.",
+                "es": "Todavía faltan tres sillas."
+              }
+            },
+            {
+              "es": "Bei uns wird viel gelacht.",
+              "tr": {
+                "en": "There is a lot of laughing at our place.",
+                "es": "Con nosotros se ríe mucho."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "es can point ahead to a dass clause or a zu clause. If that clause stands first, es disappears. With finden plus adjective, es stands as the object before the clause.",
+            "es": "es puede anunciar una oración con dass o con zu. Si esa oración va primero, es desaparece. Con finden más adjetivo, es va como objeto antes de la oración."
+          },
+          "examples": [
+            {
+              "es": "Es ist schön, dich wiederzusehen.",
+              "tr": {
+                "en": "It is nice to see you again.",
+                "es": "Qué gusto volver a verte."
+              }
+            },
+            {
+              "es": "Ich finde es schade, dass du gehst.",
+              "tr": {
+                "en": "I think it is a pity that you are leaving.",
+                "es": "Me parece una lástima que te vayas."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Placeholder or fixed subject?",
+        "es": "¿Relleno o sujeto fijo?"
+      },
+      "pairs": [
+        {
+          "a": "Es warten viele Leute.",
+          "b": "Es gibt viele Leute.",
+          "note": {
+            "en": "With warten, viele Leute is the subject and es is only a placeholder: Viele Leute warten. With es gibt, es is the subject and viele Leute is the object, so es stays: Hier gibt es viele Leute.",
+            "es": "Con warten, viele Leute es el sujeto y es solo rellena: Viele Leute warten. Con es gibt, es es el sujeto y viele Leute es el objeto, así que es se queda: Hier gibt es viele Leute."
+          },
+          "examples": [
+            {
+              "es": "Am Schalter warten viele Leute.",
+              "tr": {
+                "en": "Many people are waiting at the counter.",
+                "es": "En la ventanilla espera mucha gente."
+              }
+            },
+            {
+              "es": "Am Samstag gibt es viele Angebote.",
+              "tr": {
+                "en": "On Saturday there are many offers.",
+                "es": "El sábado hay muchas ofertas."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Test it by moving something else to the front. If the sentence still works without es, it was a placeholder or a pointer to a later clause. If it breaks, es is a pronoun or part of a fixed expression and always stays in the sentence: it stands first, or after the verb, after the conjunction, or after the subject.",
+        "es": "Haz la prueba: pasa otro elemento al principio. Si la oración sigue funcionando sin es, era un relleno o un anuncio de una oración posterior. Si se rompe, es es un pronombre o parte de una expresión fija y siempre se queda en la oración: va al principio, o después del verbo, de la conjunción o del sujeto."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The word es has several jobs. It can be a real pronoun: «Das Buch ist neu, ich lese es». Weather and fixed expressions always keep it: «Heute regnet es». A placeholder disappears when something else comes first: «Es kamen viele Gäste» becomes «Viele Gäste kamen». It also points ahead to a clause: «Es freut mich, dass du kommst». And some expressions have it as a fixed object: «Ich habe es eilig».",
+    "es": "La palabra es tiene varias funciones. Puede ser un pronombre real: «Das Buch ist neu, ich lese es». El tiempo y las expresiones fijas siempre la conservan: «Heute regnet es». El relleno desaparece cuando otra cosa va primero: «Es kamen viele Gäste» pasa a «Viele Gäste kamen». También anuncia una oración: «Es freut mich, dass du kommst». Y algunas expresiones la llevan como objeto fijo: «Ich habe es eilig»."
+  },
+  "items": [
+    {
+      "id": "pronomen-es-c01",
+      "sentence": "Morgen ___ den ganzen Tag.",
+      "options": [
+        "regnet es",
+        "regnet",
+        "es regnet"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Weather verbs always need es. After Morgen it moves behind the verb.",
+        "es": "Los verbos del tiempo siempre necesitan es. Después de Morgen pasa detrás del verbo."
+      },
+      "wrong": {
+        "regnet": {
+          "en": "Without es the weather verb has no subject at all, so the sentence is incomplete.",
+          "es": "Sin es el verbo del tiempo no tiene ningún sujeto, así que la oración queda incompleta."
+        },
+        "es regnet": {
+          "en": "Morgen already fills the first position, so the verb must come next and es follows it.",
+          "es": "Morgen ya ocupa la primera posición, así que sigue el verbo y después va es."
+        }
+      },
+      "examples": [
+        "Heute schneit es stark.",
+        "Nachts friert es oft."
+      ],
+      "tr": {
+        "en": "Tomorrow it will rain all day.",
+        "es": "Mañana va a llover todo el día."
+      }
+    },
+    {
+      "id": "pronomen-es-c02",
+      "sentence": "In unserem Büro ___ keinen Drucker mehr.",
+      "options": [
+        "gibt",
+        "gibt es",
+        "ist es"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "es gibt is a fixed expression with an accusative object. es stays even when a place comes first.",
+        "es": "es gibt es una expresión fija con objeto en acusativo. es se queda aunque vaya primero un lugar."
+      },
+      "wrong": {
+        "gibt": {
+          "en": "Without es there is no subject: in unserem Büro is a place and keinen Drucker is accusative.",
+          "es": "Sin es no hay sujeto: in unserem Büro es un lugar y keinen Drucker está en acusativo."
+        },
+        "ist es": {
+          "en": "sein cannot take the accusative keinen Drucker. To say that something exists you need es gibt.",
+          "es": "sein no puede llevar el acusativo keinen Drucker. Para decir que algo existe necesitas es gibt."
+        }
+      },
+      "examples": [
+        "Hier gibt es guten Kaffee.",
+        "Gibt es noch Fragen?"
+      ],
+      "tr": {
+        "en": "There is no printer in our office any more.",
+        "es": "En nuestra oficina ya no hay impresora."
+      }
+    },
+    {
+      "id": "pronomen-es-c03",
+      "sentence": "Viele Kunden ___ heute an der Kasse.",
+      "options": [
+        "warten es",
+        "wartet es",
+        "warten"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "With the subject first, no placeholder is needed. The verb agrees with viele Kunden.",
+        "es": "Con el sujeto al principio no hace falta relleno. El verbo concuerda con viele Kunden."
+      },
+      "wrong": {
+        "warten es": {
+          "en": "The real subject viele Kunden stands first, so the placeholder es has no place left.",
+          "es": "El sujeto real viele Kunden va primero, así que el es de relleno ya no tiene lugar."
+        },
+        "wartet es": {
+          "en": "This would make es the subject and leave viele Kunden without a role in the sentence.",
+          "es": "Así es sería el sujeto y viele Kunden se quedaría sin función en la oración."
+        }
+      },
+      "examples": [
+        "Es warten viele Kunden.",
+        "Heute warten viele Kunden."
+      ],
+      "tr": {
+        "en": "Many customers are waiting at the checkout today.",
+        "es": "Hoy muchos clientes están esperando en la caja."
+      }
+    },
+    {
+      "id": "pronomen-es-c04",
+      "sentence": "___ fehlen noch zwei Unterschriften.",
+      "options": [
+        "Es",
+        "Er",
+        "Das"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "es is only a placeholder here. The subject is zwei Unterschriften, so the verb is plural.",
+        "es": "Aquí es es solo un relleno. El sujeto es zwei Unterschriften, por eso el verbo va en plural."
+      },
+      "wrong": {
+        "Er": {
+          "en": "er is a masculine singular subject and does not fit the plural verb fehlen.",
+          "es": "er es un sujeto masculino singular y no concuerda con el verbo en plural fehlen."
+        },
+        "Das": {
+          "en": "das cannot fill this position before a full verb in the plural like fehlen.",
+          "es": "das no puede ocupar esta posición delante de un verbo pleno en plural como fehlen."
+        }
+      },
+      "examples": [
+        "Es kommen zwei neue Kollegen.",
+        "Es bleiben nur fünf Minuten."
+      ],
+      "tr": {
+        "en": "Two signatures are still missing.",
+        "es": "Todavía faltan dos firmas."
+      }
+    },
+    {
+      "id": "pronomen-es-c05",
+      "sentence": "Am Wochenende ___ in der Firma nicht gearbeitet.",
+      "options": [
+        "wird es",
+        "wird",
+        "werden"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "This passive has no subject. es would only appear if nothing else stood first.",
+        "es": "Esta pasiva no tiene sujeto. es solo aparecería si no hubiera otra cosa al principio."
+      },
+      "wrong": {
+        "wird es": {
+          "en": "The placeholder es can only stand first. After Am Wochenende it must disappear.",
+          "es": "El es de relleno solo puede ir al principio. Después de Am Wochenende tiene que desaparecer."
+        },
+        "werden": {
+          "en": "A passive sentence without a subject always has the verb in the singular.",
+          "es": "Una pasiva sin sujeto lleva siempre el verbo en singular."
+        }
+      },
+      "examples": [
+        "Es wird viel gesprochen.",
+        "Hier wird nicht geraucht."
+      ],
+      "tr": {
+        "en": "Nobody works at the company at the weekend.",
+        "es": "El fin de semana no se trabaja en la empresa."
+      }
+    },
+    {
+      "id": "pronomen-es-c06",
+      "sentence": "___ tut mir leid, dass ich zu spät komme.",
+      "options": [
+        "Er",
+        "Man",
+        "Es"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "es points ahead to the dass clause, which says what you are sorry about.",
+        "es": "es anuncia la oración con dass, que dice qué es lo que lamentas."
+      },
+      "wrong": {
+        "Er": {
+          "en": "er would mean a man or a masculine noun, but nothing like that is mentioned: the dass clause is meant.",
+          "es": "er se referiría a un hombre o a un sustantivo masculino, pero no hay ninguno: se trata de la oración con dass."
+        },
+        "Man": {
+          "en": "man means people in general and cannot point to the dass clause.",
+          "es": "man significa la gente en general y no puede anunciar la oración con dass."
+        }
+      },
+      "examples": [
+        "Es stimmt, dass er krank ist.",
+        "Es ärgert mich, dass alles so teuer ist."
+      ],
+      "tr": {
+        "en": "I am sorry that I am late.",
+        "es": "Siento llegar tarde."
+      }
+    },
+    {
+      "id": "pronomen-es-c07",
+      "sentence": "Dass der Zug ausfällt, ___ mich sehr.",
+      "options": [
+        "ärgert",
+        "ärgert es",
+        "es ärgert"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "When the announced clause stands first, the pointer es disappears.",
+        "es": "Cuando la oración anunciada va primero, el es que la anunciaba desaparece."
+      },
+      "wrong": {
+        "ärgert es": {
+          "en": "The dass clause already is the subject in first position, so es cannot repeat it.",
+          "es": "La oración con dass ya es el sujeto en primera posición, así que es no puede repetirlo."
+        },
+        "es ärgert": {
+          "en": "After the dass clause the main verb must come at once, and es has no place here.",
+          "es": "Después de la oración con dass viene enseguida el verbo principal, y es no tiene lugar aquí."
+        }
+      },
+      "examples": [
+        "Dass du hier bist, freut mich.",
+        "Dass er kommt, ist sicher."
+      ],
+      "tr": {
+        "en": "It annoys me a lot that the train is cancelled.",
+        "es": "Me molesta mucho que hayan cancelado el tren."
+      }
+    },
+    {
+      "id": "pronomen-es-c08",
+      "sentence": "Ich finde ___ schön, dass du mitkommst.",
+      "options": [
+        "ihn",
+        "es",
+        "sie"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "es is the object of finden and announces the dass clause.",
+        "es": "es es el objeto de finden y anuncia la oración con dass."
+      },
+      "wrong": {
+        "ihn": {
+          "en": "ihn would refer to a masculine noun or a man, but here the whole dass clause is meant.",
+          "es": "ihn se referiría a un sustantivo masculino o a un hombre, pero aquí se trata de toda la oración con dass."
+        },
+        "sie": {
+          "en": "sie would refer to a woman or a feminine or plural noun, not to the dass clause.",
+          "es": "sie se referiría a una mujer o a un sustantivo femenino o plural, no a la oración con dass."
+        }
+      },
+      "examples": [
+        "Ich finde es gut, dass ihr fragt.",
+        "Er findet es schwer, früh aufzustehen."
+      ],
+      "tr": {
+        "en": "I think it is nice that you are coming along.",
+        "es": "Me parece muy bien que vengas con nosotros."
+      }
+    },
+    {
+      "id": "pronomen-es-c09",
+      "sentence": "Tut mir leid, ich habe ___ heute sehr eilig.",
+      "options": [
+        "mich",
+        "sich",
+        "es"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "es eilig haben is a fixed expression: es is an empty object that must stay.",
+        "es": "es eilig haben es una expresión fija: es es un objeto vacío que debe quedarse."
+      },
+      "wrong": {
+        "mich": {
+          "en": "eilig haben is not reflexive, so mich makes the sentence ungrammatical.",
+          "es": "eilig haben no es reflexivo, así que mich hace que la oración sea incorrecta."
+        },
+        "sich": {
+          "en": "sich belongs to the third person and cannot go with ich.",
+          "es": "sich corresponde a la tercera persona y no puede ir con ich."
+        }
+      },
+      "examples": [
+        "Hast du es eilig?",
+        "Er meint es ernst."
+      ],
+      "tr": {
+        "en": "Sorry, I am in a big hurry today.",
+        "es": "Perdón, hoy tengo mucha prisa."
+      }
+    },
+    {
+      "id": "pronomen-es-c10",
+      "sentence": "Wo ist das Kabel? Ich brauche ___ für die Reise.",
+      "options": [
+        "es",
+        "ihn",
+        "sie"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Here es is a real pronoun for the neuter noun das Kabel.",
+        "es": "Aquí es es un pronombre real para el sustantivo neutro das Kabel."
+      },
+      "wrong": {
+        "ihn": {
+          "en": "ihn replaces a masculine noun, but it is das Kabel.",
+          "es": "ihn sustituye un sustantivo masculino, pero es das Kabel."
+        },
+        "sie": {
+          "en": "sie replaces a feminine or plural noun, but it is one das Kabel.",
+          "es": "sie sustituye un sustantivo femenino o plural, pero es un solo das Kabel."
+        }
+      },
+      "examples": [
+        "Das Ticket ist teuer, aber ich kaufe es.",
+        "Wo ist mein Handy? Ich suche es."
+      ],
+      "tr": {
+        "en": "Where is the cable? I need it for the trip.",
+        "es": "¿Dónde está el cable? Lo necesito para el viaje."
+      }
+    },
+    {
+      "id": "pronomen-es-c11",
+      "sentence": "Heute Abend ___ darauf an, wer Zeit hat.",
+      "options": [
+        "kommt",
+        "kommt es",
+        "es kommt"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "In es kommt darauf an, es is a fixed subject and stays behind the verb.",
+        "es": "En es kommt darauf an, es es un sujeto fijo y se queda detrás del verbo."
+      },
+      "wrong": {
+        "kommt": {
+          "en": "es kommt darauf an is a fixed expression. Without es the subject is missing.",
+          "es": "es kommt darauf an es una expresión fija. Sin es falta el sujeto."
+        },
+        "es kommt": {
+          "en": "Heute Abend already holds the first position, so the verb has to come before es.",
+          "es": "Heute Abend ya ocupa la primera posición, así que el verbo tiene que ir antes de es."
+        }
+      },
+      "examples": [
+        "Es kommt auf den Preis an.",
+        "Manchmal kommt es auf Details an."
+      ],
+      "tr": {
+        "en": "Tonight it depends on who has time.",
+        "es": "Esta noche depende de quién tenga tiempo."
+      }
+    },
+    {
+      "id": "pronomen-es-c12",
+      "sentence": "Hörst du das? Gerade ___ an der Tür.",
+      "options": [
+        "klopft",
+        "es klopft",
+        "klopft es"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "es klopft names a noise without saying who makes it. This es stays.",
+        "es": "es klopft nombra un ruido sin decir quién lo hace. Este es se queda."
+      },
+      "wrong": {
+        "klopft": {
+          "en": "Without es nobody and nothing is the subject, so the sentence is incomplete.",
+          "es": "Sin es no hay nadie ni nada como sujeto, así que la oración queda incompleta."
+        },
+        "es klopft": {
+          "en": "Gerade is already in first position, so the verb must be second and es follows it.",
+          "es": "Gerade ya está en primera posición, así que el verbo va en segundo lugar y es lo sigue."
+        }
+      },
+      "examples": [
+        "Es klingelt an der Tür.",
+        "Hier riecht es nach Kaffee."
+      ],
+      "tr": {
+        "en": "Do you hear that? Someone is knocking at the door right now.",
+        "es": "¿Oyes eso? Ahora mismo están tocando la puerta."
+      }
+    },
+    {
+      "id": "pronomen-es-c13",
+      "sentence": "Für mich ist ___ schwer, früh aufzustehen.",
+      "options": [
+        "es",
+        "er",
+        "sie"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "es points ahead to the zu clause früh aufzustehen.",
+        "es": "es anuncia la oración con zu früh aufzustehen."
+      },
+      "wrong": {
+        "er": {
+          "en": "er would refer to a man or a masculine noun, but the zu clause is meant.",
+          "es": "er se referiría a un hombre o a un sustantivo masculino, pero se trata de la oración con zu."
+        },
+        "sie": {
+          "en": "sie would refer to a feminine or plural noun, and there is none for it here.",
+          "es": "sie se referiría a un sustantivo femenino o plural, y aquí no hay ninguno."
+        }
+      },
+      "examples": [
+        "Es ist leicht, hier einen Job zu finden.",
+        "Für ihn ist es wichtig, pünktlich zu sein."
+      ],
+      "tr": {
+        "en": "For me it is hard to get up early.",
+        "es": "A mí me cuesta levantarme temprano."
+      }
+    },
+    {
+      "id": "pronomen-es-c14",
+      "sentence": "Es ___ dieses Jahr viele neue Wohnungen gebaut.",
+      "options": [
+        "wird",
+        "werden",
+        "ist"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The placeholder es does not decide the verb form. The verb agrees with the real subject.",
+        "es": "El es de relleno no decide la forma del verbo. El verbo concuerda con el sujeto real."
+      },
+      "wrong": {
+        "wird": {
+          "en": "The subject is viele neue Wohnungen, which is plural, so the singular does not agree.",
+          "es": "El sujeto es viele neue Wohnungen, en plural, así que el singular no concuerda."
+        },
+        "ist": {
+          "en": "ist is singular and cannot agree with viele neue Wohnungen.",
+          "es": "ist es singular y no puede concordar con viele neue Wohnungen."
+        }
+      },
+      "examples": [
+        "Es werden neue Fahrer gesucht.",
+        "Es wurden viele Fragen gestellt."
+      ],
+      "tr": {
+        "en": "Many new flats are being built this year.",
+        "es": "Este año se están construyendo muchos departamentos nuevos."
+      }
+    },
+    {
+      "id": "pronomen-es-f01",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es regnet heute. (Anfang: heute)",
+      "answer": "Heute regnet es.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f02",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es gibt hier ein Café. (Anfang: hier)",
+      "answer": "Hier gibt es ein Café.",
+      "table": "pronomen-es-umstellung",
+      "accept": [
+        "Hier gibt es ein Cafe."
+      ]
+    },
+    {
+      "id": "pronomen-es-f03",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es kamen viele Gäste. (Anfang: viele Gäste)",
+      "answer": "Viele Gäste kamen.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f04",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es wird hier gebaut. (Anfang: hier)",
+      "answer": "Hier wird gebaut.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f05",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es geht heute um Geld. (Anfang: heute)",
+      "answer": "Heute geht es um Geld.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f06",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es freut mich, dass du kommst. (Anfang: dass du kommst)",
+      "answer": "Dass du kommst, freut mich.",
+      "table": "pronomen-es-umstellung",
+      "accept": [
+        "Dass du kommst freut mich.",
+        "Dass du kommst, das freut mich."
+      ]
+    },
+    {
+      "id": "pronomen-es-f07",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es warten zwei Kunden draußen. (Anfang: draußen)",
+      "answer": "Draußen warten zwei Kunden.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f08",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es klopft an der Tür. (Anfang: an der Tür)",
+      "answer": "An der Tür klopft es.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f09",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es wurde gestern viel getanzt. (Anfang: gestern)",
+      "answer": "Gestern wurde viel getanzt.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f10",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es fehlt noch eine Unterschrift. (Anfang: eine Unterschrift)",
+      "answer": "Eine Unterschrift fehlt noch.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f11",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es ist heute sehr kalt. (Anfang: heute)",
+      "answer": "Heute ist es sehr kalt.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-f12",
+      "kind": "form",
+      "verb": "Neue Wortstellung",
+      "person": "Es hat niemand angerufen. (Anfang: niemand)",
+      "answer": "Niemand hat angerufen.",
+      "table": "pronomen-es-umstellung"
+    },
+    {
+      "id": "pronomen-es-w01",
+      "kind": "why",
+      "es": "Es kamen gestern viele Gäste.",
+      "target": "Es",
+      "tr": {
+        "en": "Many guests came yesterday.",
+        "es": "Ayer vinieron muchos invitados."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A pronoun for a neuter noun mentioned before",
+            "es": "Un pronombre de un sustantivo neutro ya mencionado"
+          },
+          "wrong": {
+            "en": "A pronoun would be the subject and fix the verb in the singular. Here the verb is plural because of viele Gäste.",
+            "es": "Un pronombre sería el sujeto y dejaría el verbo en singular. Aquí el verbo va en plural por viele Gäste."
+          }
+        },
+        {
+          "text": {
+            "en": "A placeholder: it only fills the first position",
+            "es": "Un relleno: solo ocupa la primera posición"
+          }
+        },
+        {
+          "text": {
+            "en": "A fixed subject that must stay in every word order",
+            "es": "Un sujeto fijo que debe quedarse en cualquier orden"
+          },
+          "wrong": {
+            "en": "It does not stay: Gestern kamen viele Gäste is complete without es.",
+            "es": "No se queda: Gestern kamen viele Gäste está completa sin es."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "pronomen-es-w02",
+      "kind": "why",
+      "es": "Am Abend regnet es wieder.",
+      "target": "es",
+      "tr": {
+        "en": "In the evening it will rain again.",
+        "es": "En la noche va a volver a llover."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The fixed subject of a weather verb",
+            "es": "El sujeto fijo de un verbo del tiempo"
+          }
+        },
+        {
+          "text": {
+            "en": "A placeholder that could simply be left out",
+            "es": "Un relleno que se podría quitar sin más"
+          },
+          "wrong": {
+            "en": "It cannot be left out: Am Abend regnet wieder is not a sentence.",
+            "es": "No se puede quitar: Am Abend regnet wieder no es una oración."
+          }
+        },
+        {
+          "text": {
+            "en": "A pointer to a clause that follows later",
+            "es": "Un anuncio de una oración que viene después"
+          },
+          "wrong": {
+            "en": "No dass clause or zu clause follows, so there is nothing to point to.",
+            "es": "No sigue ninguna oración con dass o con zu, así que no hay nada que anunciar."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pronomen-es-w03",
+      "kind": "why",
+      "es": "Es freut uns, dass Sie teilnehmen.",
+      "target": "Es",
+      "tr": {
+        "en": "We are glad that you are taking part.",
+        "es": "Nos da gusto que usted participe."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It stands for a neuter noun",
+            "es": "Sustituye un sustantivo neutro"
+          },
+          "wrong": {
+            "en": "No neuter noun is mentioned. What makes us glad is the whole dass clause.",
+            "es": "No se menciona ningún sustantivo neutro. Lo que nos da gusto es toda la oración con dass."
+          }
+        },
+        {
+          "text": {
+            "en": "It is a fixed object of the verb",
+            "es": "Es un objeto fijo del verbo"
+          },
+          "wrong": {
+            "en": "uns is the object here. es stands in the subject position and can disappear.",
+            "es": "Aquí el objeto es uns. es ocupa el lugar del sujeto y puede desaparecer."
+          }
+        },
+        {
+          "text": {
+            "en": "It points ahead to the following clause",
+            "es": "Anuncia la oración que sigue"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "pronomen-es-w04",
+      "kind": "why",
+      "es": "Sie meint es wirklich ernst.",
+      "target": "es",
+      "tr": {
+        "en": "She really means it.",
+        "es": "Ella lo dice muy en serio."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A placeholder for the first position",
+            "es": "Un relleno para la primera posición"
+          },
+          "wrong": {
+            "en": "It is not in first position: sie already stands there.",
+            "es": "No está en primera posición: ahí ya está sie."
+          }
+        },
+        {
+          "text": {
+            "en": "A fixed object that belongs to the expression",
+            "es": "Un objeto fijo que pertenece a la expresión"
+          }
+        },
+        {
+          "text": {
+            "en": "The subject of the sentence",
+            "es": "El sujeto de la oración"
+          },
+          "wrong": {
+            "en": "The subject is sie. es is in the accusative.",
+            "es": "El sujeto es sie. es está en acusativo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

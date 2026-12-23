@@ -1,0 +1,1064 @@
+{
+  "schema": 2,
+  "topic": "praepositionen-genitiv",
+  "level": "C1",
+  "title": {
+    "en": "Formal prepositions with the genitive",
+    "es": "Preposiciones formales con genitivo"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Written and official German has its own set of prepositions: aufgrund, mithilfe, hinsichtlich, zugunsten and others. You find them in letters from offices, contracts, news and reports. They normally take the genitive: des Wetters, eines Unfalls, der Lage, der Kosten. When no article or adjective can show the genitive, German uses von and the dative instead: innerhalb von drei Tagen, aufgrund von Problemen. In everyday speech you usually choose a shorter word such as wegen, mit, zu, für or bei.",
+        "es": "El alemán escrito y oficial tiene sus propias preposiciones: aufgrund, mithilfe, hinsichtlich, zugunsten y otras. Las encuentras en cartas de oficinas, contratos, noticias e informes. Normalmente llevan genitivo: des Wetters, eines Unfalls, der Lage, der Kosten. Cuando no hay artículo ni adjetivo que pueda mostrar el genitivo, el alemán usa von y dativo: innerhalb von drei Tagen, aufgrund von Problemen. Al hablar normalmente eliges una palabra más corta como wegen, mit, zu, für o bei."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "praep-genitiv-alltag",
+      "title": {
+        "en": "Formal word and everyday word",
+        "es": "Palabra formal y palabra cotidiana"
+      },
+      "header": [
+        {
+          "en": "Präposition",
+          "es": "Präposition"
+        },
+        {
+          "en": "Alltag",
+          "es": "Alltag"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "aufgrund",
+          "wegen",
+          "aufgrund der Bauarbeiten"
+        ],
+        [
+          "infolge",
+          "wegen",
+          "infolge des Unfalls"
+        ],
+        [
+          "angesichts",
+          "bei",
+          "angesichts der Lage"
+        ],
+        [
+          "mangels",
+          "ohne",
+          "mangels Beweisen"
+        ],
+        [
+          "mithilfe",
+          "mit",
+          "mithilfe einer App"
+        ],
+        [
+          "anhand",
+          "mit",
+          "anhand eines Beispiels"
+        ],
+        [
+          "mittels",
+          "mit",
+          "mittels eines Schlüssels"
+        ],
+        [
+          "hinsichtlich",
+          "zu",
+          "hinsichtlich der Kosten"
+        ],
+        [
+          "bezüglich",
+          "zu",
+          "bezüglich Ihrer Anfrage"
+        ],
+        [
+          "anlässlich",
+          "zu",
+          "anlässlich des Jubiläums"
+        ],
+        [
+          "zugunsten",
+          "für",
+          "zugunsten der Kinder"
+        ],
+        [
+          "zulasten",
+          "auf Kosten von",
+          "zulasten der Mieter"
+        ],
+        [
+          "im Falle",
+          "bei",
+          "im Falle eines Brandes"
+        ],
+        [
+          "innerhalb",
+          "in weniger als",
+          "innerhalb einer Woche"
+        ]
+      ],
+      "noTableDeck": true
+    },
+    {
+      "kind": "table",
+      "id": "praep-genitiv-formen",
+      "title": {
+        "en": "Genitive or von with the dative",
+        "es": "Genitivo o von con dativo"
+      },
+      "header": [
+        {
+          "en": "Building blocks",
+          "es": "Elementos"
+        },
+        {
+          "en": "Form",
+          "es": "Form"
+        }
+      ],
+      "rows": [
+        [
+          "aufgrund + der Streik",
+          "aufgrund des Streiks"
+        ],
+        [
+          "infolge + der Unfall",
+          "infolge des Unfalls"
+        ],
+        [
+          "angesichts + die Krise",
+          "angesichts der Krise"
+        ],
+        [
+          "mithilfe + ein Computer",
+          "mithilfe eines Computers"
+        ],
+        [
+          "anlässlich + das Jubiläum",
+          "anlässlich des Jubiläums"
+        ],
+        [
+          "außerhalb + die Öffnungszeiten",
+          "außerhalb der Öffnungszeiten"
+        ],
+        [
+          "innerhalb + drei Tage",
+          "innerhalb von drei Tagen"
+        ],
+        [
+          "aufgrund + Probleme",
+          "aufgrund von Problemen"
+        ]
+      ],
+      "noTableDeck": true
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Five groups of meaning",
+        "es": "Cinco grupos de significado"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "Cause: aufgrund gives a reason, infolge names the consequence of an event, angesichts means in view of a situation, mangels means for lack of something. With a plural noun without an article, mangels takes the plain dative: mangels Beweisen.",
+            "es": "Causa: aufgrund da una razón, infolge nombra la consecuencia de un suceso, angesichts significa en vista de una situación, mangels significa por falta de algo. Con un plural sin artículo, mangels lleva dativo sin von: mangels Beweisen."
+          },
+          "examples": [
+            {
+              "es": "Aufgrund der Bauarbeiten ist die Straße gesperrt.",
+              "tr": {
+                "en": "The street is closed because of the construction work.",
+                "es": "La calle está cerrada debido a las obras."
+              }
+            },
+            {
+              "es": "Mangels Beweisen wird der Mann freigesprochen.",
+              "tr": {
+                "en": "The man is acquitted for lack of evidence.",
+                "es": "El hombre es absuelto por falta de pruebas."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Means: mithilfe, anhand and mittels say how something is done. anhand is used for examples, data and documents; mittels sounds technical.",
+            "es": "Medio: mithilfe, anhand y mittels dicen cómo se hace algo. anhand se usa con ejemplos, datos y documentos; mittels suena técnico."
+          },
+          "examples": [
+            {
+              "es": "Anhand der Fotos erkennt die Polizei den Täter.",
+              "tr": {
+                "en": "The police identify the offender from the photos.",
+                "es": "La policía reconoce al autor a partir de las fotos."
+              }
+            },
+            {
+              "es": "Die Tür öffnet man mittels einer Karte.",
+              "tr": {
+                "en": "The door is opened by means of a card.",
+                "es": "La puerta se abre mediante una tarjeta."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Reference: hinsichtlich and bezüglich mean concerning. anlässlich means on the occasion of an event.",
+            "es": "Referencia: hinsichtlich y bezüglich significan en cuanto a. anlässlich significa con motivo de un acontecimiento."
+          },
+          "examples": [
+            {
+              "es": "Hinsichtlich der Kosten gibt es noch Fragen.",
+              "tr": {
+                "en": "There are still questions concerning the costs.",
+                "es": "Todavía hay preguntas en cuanto a los costos."
+              }
+            },
+            {
+              "es": "Anlässlich des Jubiläums gibt es ein großes Fest.",
+              "tr": {
+                "en": "There is a big party on the occasion of the anniversary.",
+                "es": "Con motivo del aniversario hay una gran fiesta."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Interest: zugunsten means to the benefit of somebody, zulasten means at somebody's expense.",
+            "es": "Interés: zugunsten significa a favor de alguien, zulasten significa a costa de alguien."
+          },
+          "examples": [
+            {
+              "es": "Wir sammeln Geld zugunsten der Kinder.",
+              "tr": {
+                "en": "We are collecting money for the benefit of the children.",
+                "es": "Juntamos dinero a favor de los niños."
+              }
+            },
+            {
+              "es": "Der Fehler geht zulasten der Firma.",
+              "tr": {
+                "en": "The company has to pay for the mistake.",
+                "es": "El error corre a cargo de la empresa."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Condition and place: im Falle means in case of. innerhalb, außerhalb and oberhalb mean inside, outside and above, and the first two also work for time.",
+            "es": "Condición y lugar: im Falle significa en caso de. innerhalb, außerhalb y oberhalb significan dentro, fuera y por encima, y los dos primeros sirven también para el tiempo."
+          },
+          "examples": [
+            {
+              "es": "Im Falle eines Brandes rufen Sie die Feuerwehr.",
+              "tr": {
+                "en": "In case of a fire, call the fire brigade.",
+                "es": "En caso de incendio, llame a los bomberos."
+              }
+            },
+            {
+              "es": "Oberhalb des Dorfes steht ein altes Hotel.",
+              "tr": {
+                "en": "An old hotel stands above the village.",
+                "es": "Por encima del pueblo hay un hotel antiguo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "aufgrund, infolge or angesichts?",
+        "es": "aufgrund, infolge o angesichts?"
+      },
+      "pairs": [
+        {
+          "a": "Aufgrund seiner Erfahrung bekommt er die Stelle.",
+          "b": "Infolge des Sturms gibt es keinen Strom.",
+          "note": {
+            "en": "aufgrund gives any reason. infolge needs an event that comes first and causes a result, so it does not fit a quality such as experience.",
+            "es": "aufgrund da cualquier razón. infolge necesita un suceso previo que produce un resultado, así que no encaja con una cualidad como la experiencia."
+          },
+          "examples": [
+            {
+              "es": "Aufgrund des Gesetzes muss die Firma zahlen.",
+              "tr": {
+                "en": "Because of the law the company has to pay.",
+                "es": "Debido a la ley, la empresa tiene que pagar."
+              }
+            },
+            {
+              "es": "Infolge des Unfalls kann er nicht arbeiten.",
+              "tr": {
+                "en": "As a result of the accident he cannot work.",
+                "es": "A consecuencia del accidente no puede trabajar."
+              }
+            }
+          ]
+        },
+        {
+          "a": "Aufgrund der Krise verliert er seine Arbeit.",
+          "b": "Angesichts der Krise sparen wir lieber.",
+          "note": {
+            "en": "aufgrund names the direct cause. angesichts names a situation that you take into account before you decide or judge something.",
+            "es": "aufgrund nombra la causa directa. angesichts nombra una situación que tomas en cuenta antes de decidir o valorar algo."
+          },
+          "examples": [
+            {
+              "es": "Angesichts der Preise bleiben wir zu Hause.",
+              "tr": {
+                "en": "In view of the prices we are staying at home.",
+                "es": "En vista de los precios, nos quedamos en casa."
+              }
+            },
+            {
+              "es": "Angesichts der späten Stunde machen wir Schluss.",
+              "tr": {
+                "en": "In view of the late hour we will stop here.",
+                "es": "En vista de lo tarde que es, terminamos aquí."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not put every formal preposition in the genitive group. gemäß takes the dative: gemäß dem Vertrag. entlang usually stands after the noun with the accusative: den Fluss entlang. And in a chat with friends, wegen or mit sounds much more natural than aufgrund or mittels.",
+        "es": "No metas todas las preposiciones formales en el grupo del genitivo. gemäß lleva dativo: gemäß dem Vertrag. entlang normalmente va después del sustantivo con acusativo: den Fluss entlang. Y en un chat con amigos, wegen o mit suenan mucho más naturales que aufgrund o mittels."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Official German often replaces short words with longer prepositions. Instead of «wegen» you read «aufgrund» or «infolge», and instead of «mit» you read «mithilfe» or «mittels». These words take the genitive, for example «aufgrund des Wetters». Without an article you say «von» with the dative, as in «innerhalb von drei Tagen». Use «infolge» for the result of an event and «angesichts» for a situation you take into account.",
+    "es": "El alemán oficial a menudo sustituye palabras cortas por preposiciones más largas. En lugar de «wegen» lees «aufgrund» o «infolge», y en lugar de «mit» lees «mithilfe» o «mittels». Estas palabras llevan genitivo, por ejemplo «aufgrund des Wetters». Sin artículo dices «von» con dativo, como en «innerhalb von drei Tagen». Usa «infolge» para el resultado de un suceso y «angesichts» para una situación que tomas en cuenta."
+  },
+  "items": [
+    {
+      "id": "praepositionen-genitiv-c01",
+      "sentence": "___ des Sturms fallen heute viele Züge aus.",
+      "options": [
+        "Aufgrund",
+        "Zugunsten",
+        "Mithilfe"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The storm is the reason for the cancellations. aufgrund names a cause and takes the genitive.",
+        "es": "La tormenta es la razón de las cancelaciones. aufgrund nombra una causa y lleva genitivo."
+      },
+      "wrong": {
+        "Zugunsten": {
+          "en": "It would mean that trains are cancelled to do the storm a favour.",
+          "es": "Significaría que los trenes se cancelan para favorecer a la tormenta."
+        },
+        "Mithilfe": {
+          "en": "It would mean that somebody uses the storm as a tool to cancel the trains.",
+          "es": "Significaría que alguien usa la tormenta como herramienta para cancelar los trenes."
+        }
+      },
+      "examples": [
+        "Aufgrund der Hitze bleibt die Schule zu.",
+        "Aufgrund eines Fehlers funktioniert die Seite nicht."
+      ],
+      "tr": {
+        "en": "Many trains are cancelled today because of the storm.",
+        "es": "Hoy se cancelan muchos trenes debido a la tormenta."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c02",
+      "sentence": "Der Flug verspätet sich aufgrund ___ Streiks.",
+      "options": [
+        "dem",
+        "des",
+        "den"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "aufgrund takes the genitive, and the masculine genitive is des with -s on the noun: des Streiks.",
+        "es": "aufgrund lleva genitivo, y el genitivo masculino es des con -s en el sustantivo: des Streiks."
+      },
+      "wrong": {
+        "dem": {
+          "en": "dem is dative and cannot stand with the genitive ending of Streiks.",
+          "es": "dem es dativo y no puede ir con la terminación de genitivo de Streiks."
+        },
+        "den": {
+          "en": "den is the accusative singular or the dative plural, but aufgrund asks for the genitive.",
+          "es": "den es acusativo singular o dativo plural, pero aufgrund pide genitivo."
+        }
+      },
+      "examples": [
+        "Aufgrund des Nebels landet das Flugzeug später.",
+        "Aufgrund des Feiertags ist die Bank zu."
+      ],
+      "tr": {
+        "en": "The flight is delayed because of the strike.",
+        "es": "El vuelo se retrasa debido a la huelga."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c03",
+      "sentence": "Innerhalb von drei ___ bekommen Sie eine Antwort.",
+      "options": [
+        "Tage",
+        "Tages",
+        "Tagen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "There is no article to show the genitive, so von with the dative is used. The dative plural ends in -n: von drei Tagen.",
+        "es": "No hay artículo que muestre el genitivo, así que se usa von con dativo. El dativo plural termina en -n: von drei Tagen."
+      },
+      "wrong": {
+        "Tage": {
+          "en": "Tage lacks the -n that the dative plural needs after von.",
+          "es": "A Tage le falta la -n que pide el dativo plural después de von."
+        },
+        "Tages": {
+          "en": "Tages is the genitive singular, but the sentence talks about three days after von.",
+          "es": "Tages es genitivo singular, pero la frase habla de tres días después de von."
+        }
+      },
+      "examples": [
+        "Innerhalb von zwei Wochen ist alles fertig.",
+        "Innerhalb von fünf Minuten sind wir da."
+      ],
+      "tr": {
+        "en": "You will get an answer within three days.",
+        "es": "Recibirá una respuesta en un plazo de tres días."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c04",
+      "sentence": "Angesichts ___ hohen Preise sparen viele Familien beim Urlaub.",
+      "options": [
+        "der",
+        "die",
+        "den"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "angesichts takes the genitive, and the genitive plural article is der: angesichts der hohen Preise.",
+        "es": "angesichts lleva genitivo, y el artículo del genitivo plural es der: angesichts der hohen Preise."
+      },
+      "wrong": {
+        "die": {
+          "en": "die is nominative or accusative plural, and angesichts takes neither case.",
+          "es": "die es nominativo o acusativo plural, y angesichts no lleva ninguno de esos casos."
+        },
+        "den": {
+          "en": "den is the dative plural, which would also need the noun form Preisen.",
+          "es": "den es dativo plural, que además pediría la forma Preisen."
+        }
+      },
+      "examples": [
+        "Angesichts der vielen Probleme brauchen wir Hilfe.",
+        "Angesichts der neuen Zahlen ändern wir den Plan."
+      ],
+      "tr": {
+        "en": "In view of the high prices many families save on their holidays.",
+        "es": "En vista de los precios altos, muchas familias ahorran en las vacaciones."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c05",
+      "sentence": "___ starken Regens stehen viele Keller unter Wasser.",
+      "options": [
+        "Zugunsten",
+        "Infolge",
+        "Anhand"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The rain is an event and the flooded cellars are its consequence. infolge expresses exactly that.",
+        "es": "La lluvia es un suceso y los sótanos inundados son su consecuencia. infolge expresa justo eso."
+      },
+      "wrong": {
+        "Zugunsten": {
+          "en": "It would mean that the cellars are flooded for the benefit of the rain.",
+          "es": "Significaría que los sótanos se inundan en beneficio de la lluvia."
+        },
+        "Anhand": {
+          "en": "anhand is used for examples or evidence that help you see something, not for a cause.",
+          "es": "anhand se usa con ejemplos o pruebas que ayudan a ver algo, no con una causa."
+        }
+      },
+      "examples": [
+        "Infolge des Streiks bleiben viele Geschäfte zu.",
+        "Infolge eines Unfalls gibt es Stau."
+      ],
+      "tr": {
+        "en": "As a result of heavy rain many cellars are under water.",
+        "es": "A consecuencia de las fuertes lluvias, muchos sótanos están inundados."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c06",
+      "sentence": "Das Museum bleibt ___ der Saison geschlossen.",
+      "options": [
+        "anhand",
+        "mittels",
+        "außerhalb"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The museum is closed in the months that are not part of the season. außerhalb means outside of.",
+        "es": "El museo está cerrado en los meses que no forman parte de la temporada. außerhalb significa fuera de."
+      },
+      "wrong": {
+        "anhand": {
+          "en": "anhand would turn the season into a piece of evidence or an example.",
+          "es": "anhand convertiría la temporada en una prueba o un ejemplo."
+        },
+        "mittels": {
+          "en": "mittels would turn the season into a tool that keeps the museum closed.",
+          "es": "mittels convertiría la temporada en una herramienta que mantiene cerrado el museo."
+        }
+      },
+      "examples": [
+        "Außerhalb der Stadt sind die Mieten niedriger.",
+        "Außerhalb der Öffnungszeiten ist niemand da."
+      ],
+      "tr": {
+        "en": "The museum stays closed in the off season.",
+        "es": "El museo permanece cerrado fuera de temporada."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c07",
+      "sentence": "Er erklärt die Regel ___ eines einfachen Beispiels.",
+      "options": [
+        "anhand",
+        "infolge",
+        "zulasten"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The example is the material that makes the rule clear. anhand is the usual word for that.",
+        "es": "El ejemplo es el material que aclara la regla. anhand es la palabra habitual para eso."
+      },
+      "wrong": {
+        "infolge": {
+          "en": "It would mean that he explains the rule only as a consequence of an example that happened.",
+          "es": "Significaría que explica la regla solo como consecuencia de un ejemplo que ocurrió."
+        },
+        "zulasten": {
+          "en": "It would mean that the explanation harms the example or is paid for by it.",
+          "es": "Significaría que la explicación perjudica al ejemplo o que este la paga."
+        }
+      },
+      "examples": [
+        "Anhand der Karte finden wir den Weg.",
+        "Anhand der Rechnung sehen Sie den Preis."
+      ],
+      "tr": {
+        "en": "He explains the rule with a simple example.",
+        "es": "Explica la regla con un ejemplo sencillo."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c08",
+      "sentence": "Die Mieten steigen: Die Reform geht ___ der Mieter.",
+      "options": [
+        "zugunsten",
+        "zulasten",
+        "anhand"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Rents go up, so the tenants pay the price. zulasten means at somebody's expense.",
+        "es": "Los alquileres suben, así que los inquilinos pagan el precio. zulasten significa a costa de alguien."
+      },
+      "wrong": {
+        "zugunsten": {
+          "en": "It would mean that the tenants profit, which contradicts the rising rents.",
+          "es": "Significaría que los inquilinos salen ganando, lo que contradice la subida de los alquileres."
+        },
+        "anhand": {
+          "en": "anhand points to evidence or an example, and gehen cannot be used with it here.",
+          "es": "anhand señala una prueba o un ejemplo, y aquí no puede ir con gehen."
+        }
+      },
+      "examples": [
+        "Die Änderung geht zulasten der Umwelt.",
+        "Die Kosten gehen zulasten des Kunden."
+      ],
+      "tr": {
+        "en": "Rents are rising: the reform is at the tenants' expense.",
+        "es": "Los alquileres suben: la reforma va en perjuicio de los inquilinos."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c09",
+      "sentence": "Das Benefizkonzert findet ___ der Flutopfer statt.",
+      "options": [
+        "zulasten",
+        "anhand",
+        "zugunsten"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A benefit concert collects money for people. zugunsten means for their benefit.",
+        "es": "Un concierto benéfico junta dinero para personas. zugunsten significa en su beneficio."
+      },
+      "wrong": {
+        "zulasten": {
+          "en": "It would mean that the flood victims have to pay for the concert.",
+          "es": "Significaría que las víctimas de la inundación tienen que pagar el concierto."
+        },
+        "anhand": {
+          "en": "It would mean that the victims are an example or a document used for the concert.",
+          "es": "Significaría que las víctimas son un ejemplo o un documento usado para el concierto."
+        }
+      },
+      "examples": [
+        "Der Lauf findet zugunsten der Klinik statt.",
+        "Das Urteil fällt zugunsten der Kundin aus."
+      ],
+      "tr": {
+        "en": "The benefit concert is in aid of the flood victims.",
+        "es": "El concierto benéfico es a favor de los damnificados por la inundación."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c10",
+      "sentence": "___ Ihrer Anfrage schicken wir Ihnen gern ein Angebot.",
+      "options": [
+        "Bezüglich",
+        "Mangels",
+        "Außerhalb"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A business letter refers to a request. bezüglich means concerning and takes the genitive.",
+        "es": "Una carta comercial se refiere a una consulta. bezüglich significa en cuanto a y lleva genitivo."
+      },
+      "wrong": {
+        "Mangels": {
+          "en": "It would mean for lack of your request, although the request has arrived.",
+          "es": "Significaría por falta de su consulta, aunque la consulta ha llegado."
+        },
+        "Außerhalb": {
+          "en": "außerhalb means outside of a place or a time, which makes no sense with a request.",
+          "es": "außerhalb significa fuera de un lugar o un tiempo, lo que no tiene sentido con una consulta."
+        }
+      },
+      "examples": [
+        "Bezüglich Ihrer Rechnung haben wir eine Frage.",
+        "Bezüglich des Termins melden wir uns morgen."
+      ],
+      "tr": {
+        "en": "With regard to your enquiry, we are happy to send you an offer.",
+        "es": "En relación con su consulta, con gusto le enviamos una oferta."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c11",
+      "sentence": "Der Kurs findet ___ Anmeldungen leider nicht statt.",
+      "options": [
+        "mittels",
+        "mangels",
+        "anlässlich"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Too few people signed up, so the course is cancelled. mangels means for lack of.",
+        "es": "Se apuntó muy poca gente, así que el curso se cancela. mangels significa por falta de."
+      },
+      "wrong": {
+        "mittels": {
+          "en": "It would mean that the registrations are the tool that stops the course.",
+          "es": "Significaría que las inscripciones son la herramienta que impide el curso."
+        },
+        "anlässlich": {
+          "en": "It would mean on the occasion of the registrations, as if they were a celebration.",
+          "es": "Significaría con motivo de las inscripciones, como si fueran una celebración."
+        }
+      },
+      "examples": [
+        "Mangels Zeit verschieben wir das Gespräch.",
+        "Mangels Interesse endet das Projekt."
+      ],
+      "tr": {
+        "en": "Unfortunately the course will not take place for lack of registrations.",
+        "es": "Lamentablemente el curso no se realiza por falta de inscripciones."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c12",
+      "sentence": "___ des Firmenjubiläums lädt der Chef alle zum Essen ein.",
+      "options": [
+        "Mangels",
+        "Außerhalb",
+        "Anlässlich"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The anniversary is the occasion for the invitation. anlässlich means on the occasion of.",
+        "es": "El aniversario es el motivo de la invitación. anlässlich significa con motivo de."
+      },
+      "wrong": {
+        "Mangels": {
+          "en": "It would mean that the boss invites everyone because there is no anniversary.",
+          "es": "Significaría que el jefe invita a todos porque falta el aniversario."
+        },
+        "Außerhalb": {
+          "en": "außerhalb means outside of a place or a period; an anniversary is the occasion here, not a limit.",
+          "es": "außerhalb significa fuera de un lugar o un periodo; aquí el aniversario es el motivo, no un límite."
+        }
+      },
+      "examples": [
+        "Anlässlich der Hochzeit machen wir viele Fotos.",
+        "Anlässlich seines Geburtstags gibt es Kuchen."
+      ],
+      "tr": {
+        "en": "To mark the company anniversary the boss invites everyone to a meal.",
+        "es": "Con motivo del aniversario de la empresa, el jefe invita a todos a comer."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c13",
+      "sentence": "___ einer App findest du schnell den richtigen Bus.",
+      "options": [
+        "Mithilfe",
+        "Anlässlich",
+        "Zulasten"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The app is the means that helps you. mithilfe means with the help of.",
+        "es": "La app es el medio que te ayuda. mithilfe significa con ayuda de."
+      },
+      "wrong": {
+        "Anlässlich": {
+          "en": "anlässlich names an occasion such as a celebration, not a tool.",
+          "es": "anlässlich nombra una ocasión como una celebración, no una herramienta."
+        },
+        "Zulasten": {
+          "en": "It would mean that you find the bus and the app pays for it or is harmed.",
+          "es": "Significaría que encuentras el autobús y la app sale perjudicada."
+        }
+      },
+      "examples": [
+        "Mithilfe der Nachbarn ist der Umzug schnell fertig.",
+        "Mithilfe eines Fotos findet er das Haus."
+      ],
+      "tr": {
+        "en": "With an app you quickly find the right bus.",
+        "es": "Con ayuda de una app encuentras rápido el autobús correcto."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-c14",
+      "sentence": "Im Falle ___ Feuers benutzen Sie bitte die Treppe.",
+      "options": [
+        "einem",
+        "eines",
+        "ein"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "im Falle is followed by the genitive. Feuer is neuter: eines Feuers.",
+        "es": "Después de im Falle va el genitivo. Feuer es neutro: eines Feuers."
+      },
+      "wrong": {
+        "einem": {
+          "en": "einem is dative and does not go with the genitive ending of Feuers.",
+          "es": "einem es dativo y no va con la terminación de genitivo de Feuers."
+        },
+        "ein": {
+          "en": "ein is nominative or accusative neuter, but the noun already has the genitive -s.",
+          "es": "ein es nominativo o acusativo neutro, pero el sustantivo ya lleva la -s del genitivo."
+        }
+      },
+      "examples": [
+        "Im Falle eines Unfalls rufen Sie uns an.",
+        "Im Falle einer Krankheit zahlt die Versicherung."
+      ],
+      "tr": {
+        "en": "In case of fire please use the stairs.",
+        "es": "En caso de incendio, use las escaleras, por favor."
+      }
+    },
+    {
+      "id": "praepositionen-genitiv-f01",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "aufgrund",
+      "answer": "wegen",
+      "table": "praep-genitiv-alltag"
+    },
+    {
+      "id": "praepositionen-genitiv-f02",
+      "kind": "form",
+      "verb": "Form",
+      "person": "aufgrund + der Streik",
+      "answer": "aufgrund des Streiks",
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-f03",
+      "kind": "form",
+      "verb": "Form",
+      "person": "infolge + der Unfall",
+      "answer": "infolge des Unfalls",
+      "table": "praep-genitiv-formen",
+      "accept": [
+        "infolge des Unfalles"
+      ]
+    },
+    {
+      "id": "praepositionen-genitiv-w01",
+      "kind": "why",
+      "es": "Aufgrund von Bauarbeiten hält die U-Bahn hier nicht.",
+      "target": "von",
+      "tr": {
+        "en": "Because of construction work the underground does not stop here.",
+        "es": "Debido a obras, el metro no para aquí."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The noun has no article, so von with the dative replaces the genitive",
+            "es": "El sustantivo no tiene artículo, así que von con dativo sustituye al genitivo"
+          }
+        },
+        {
+          "text": {
+            "en": "aufgrund always takes the dative, so von is added",
+            "es": "aufgrund siempre lleva dativo, por eso se añade von"
+          },
+          "wrong": {
+            "en": "aufgrund takes the genitive whenever an article or adjective can show it: aufgrund der Bauarbeiten.",
+            "es": "aufgrund lleva genitivo siempre que un artículo o adjetivo pueda mostrarlo: aufgrund der Bauarbeiten."
+          }
+        },
+        {
+          "text": {
+            "en": "von says that the underground belongs to the construction work",
+            "es": "von indica que el metro pertenece a las obras"
+          },
+          "wrong": {
+            "en": "von does not show possession here. It only links the preposition to a noun without an article.",
+            "es": "Aquí von no indica posesión. Solo une la preposición con un sustantivo sin artículo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "praepositionen-genitiv-f04",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "mithilfe",
+      "answer": "mit",
+      "table": "praep-genitiv-alltag",
+      "accept": [
+        "durch"
+      ]
+    },
+    {
+      "id": "praepositionen-genitiv-f05",
+      "kind": "form",
+      "verb": "Form",
+      "person": "angesichts + die Krise",
+      "answer": "angesichts der Krise",
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-f06",
+      "kind": "form",
+      "verb": "Form",
+      "person": "mithilfe + ein Computer",
+      "answer": "mithilfe eines Computers",
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-w02",
+      "kind": "why",
+      "es": "Infolge des Unfalls ist die Autobahn gesperrt.",
+      "target": "Infolge",
+      "tr": {
+        "en": "As a result of the accident the motorway is closed.",
+        "es": "A consecuencia del accidente la autopista está cerrada."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It names the tool used to close the motorway",
+            "es": "Nombra la herramienta usada para cerrar la autopista"
+          },
+          "wrong": {
+            "en": "A tool would be named with mithilfe or mittels. An accident is not a tool.",
+            "es": "Una herramienta se nombraría con mithilfe o mittels. Un accidente no es una herramienta."
+          }
+        },
+        {
+          "text": {
+            "en": "It names the closure as the consequence of an event",
+            "es": "Presenta el cierre como la consecuencia de un suceso"
+          }
+        },
+        {
+          "text": {
+            "en": "It says that the closure helps the accident",
+            "es": "Dice que el cierre favorece al accidente"
+          },
+          "wrong": {
+            "en": "A benefit would be zugunsten. infolge only links an event with its result.",
+            "es": "Un beneficio sería zugunsten. infolge solo une un suceso con su resultado."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "praepositionen-genitiv-f07",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "zugunsten",
+      "answer": "für",
+      "table": "praep-genitiv-alltag"
+    },
+    {
+      "id": "praepositionen-genitiv-f08",
+      "kind": "form",
+      "verb": "Form",
+      "person": "anlässlich + das Jubiläum",
+      "answer": "anlässlich des Jubiläums",
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-f09",
+      "kind": "form",
+      "verb": "Form",
+      "person": "außerhalb + die Öffnungszeiten",
+      "answer": "außerhalb der Öffnungszeiten",
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-w03",
+      "kind": "why",
+      "es": "Angesichts der Lage verschieben wir die Reise.",
+      "target": "der",
+      "tr": {
+        "en": "In view of the situation we are postponing the trip.",
+        "es": "En vista de la situación, aplazamos el viaje."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It is the masculine nominative of Lage",
+            "es": "Es el nominativo masculino de Lage"
+          },
+          "wrong": {
+            "en": "Lage is feminine (die Lage), and after a preposition there is no nominative.",
+            "es": "Lage es femenino (die Lage), y después de una preposición no hay nominativo."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the dative, because a place is meant",
+            "es": "Es dativo, porque se habla de un lugar"
+          },
+          "wrong": {
+            "en": "Lage means a situation here, and angesichts never takes a case that depends on place.",
+            "es": "Aquí Lage significa situación, y angesichts no cambia de caso según el lugar."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the feminine genitive after this preposition",
+            "es": "Es el genitivo femenino después de esta preposición"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "praepositionen-genitiv-f10",
+      "kind": "form",
+      "verb": "Alltag",
+      "person": "im Falle",
+      "answer": "bei",
+      "table": "praep-genitiv-alltag"
+    },
+    {
+      "id": "praepositionen-genitiv-f11",
+      "kind": "form",
+      "verb": "Form",
+      "person": "innerhalb + drei Tage",
+      "answer": "innerhalb von drei Tagen",
+      "accept": [
+        "innerhalb dreier Tage"
+      ],
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-f12",
+      "kind": "form",
+      "verb": "Form",
+      "person": "aufgrund + Probleme",
+      "answer": "aufgrund von Problemen",
+      "table": "praep-genitiv-formen"
+    },
+    {
+      "id": "praepositionen-genitiv-w04",
+      "kind": "why",
+      "es": "Mithilfe eines Anwalts haben wir den Vertrag geprüft.",
+      "target": "Mithilfe",
+      "tr": {
+        "en": "We checked the contract with the help of a lawyer.",
+        "es": "Revisamos el contrato con ayuda de un abogado."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It names the help we used, a formal version of mit",
+            "es": "Nombra la ayuda que usamos, una versión formal de mit"
+          }
+        },
+        {
+          "text": {
+            "en": "It names the reason why we checked the contract",
+            "es": "Nombra la razón por la que revisamos el contrato"
+          },
+          "wrong": {
+            "en": "A reason would need aufgrund or wegen. The lawyer helped with the work.",
+            "es": "Una razón pediría aufgrund o wegen. El abogado ayudó en el trabajo."
+          }
+        },
+        {
+          "text": {
+            "en": "It says that we checked the contract for the lawyer",
+            "es": "Dice que revisamos el contrato para el abogado"
+          },
+          "wrong": {
+            "en": "For somebody would be für or zugunsten. mithilfe shows who or what assisted.",
+            "es": "Para alguien sería für o zugunsten. mithilfe indica quién o qué ayudó."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

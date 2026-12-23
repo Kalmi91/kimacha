@@ -1,1 +1,1277 @@
-{}
+{
+  "ä": {
+    "en": "the letter a with umlaut (long or short e-like sound)",
+    "es": "la letra a con diéresis (sonido parecido a la e)",
+    "hu": "umlautos a betű (e-szerű hang)"
+  },
+  "ab": {
+    "en": "from, off; also a separable prefix (abholen)",
+    "es": "a partir de; también prefijo separable (abholen)",
+    "hu": "-tól, -től, el; elváló igekötő is (abholen)"
+  },
+  "abfahrende": {
+    "en": "departing (Partizip I of abfahren)",
+    "es": "que está saliendo (Partizip I de abfahren)",
+    "hu": "induló (az abfahren Partizip I alakja)"
+  },
+  "addition": {
+    "en": "addition (adding something)",
+    "es": "adición, suma (añadir algo)",
+    "hu": "hozzáadás, kapcsolás"
+  },
+  "ae": {
+    "en": "ae: the spelling used for ä without an umlaut key",
+    "es": "ae: la grafía que sustituye a ä sin tecla de diéresis",
+    "hu": "ae: az ä helyettesítése, ha nincs umlautos billentyű"
+  },
+  "akkusativ": {
+    "en": "accusative (grammar case)",
+    "es": "acusativo (caso gramatical)",
+    "hu": "tárgyeset (Akkusativ)"
+  },
+  "allen": {
+    "en": "all (dative plural); am nettesten von allen: of all",
+    "es": "todos (dativo plural); von allen: de todos",
+    "hu": "mindenki, minden (többes részes eset); von allen: mind közül"
+  },
+  "am": {
+    "en": "on the, at the (an dem); am + -sten: the most (superlative)",
+    "es": "en el, el (an dem); am + -sten: el más (superlativo)",
+    "hu": "-n, -on, -nál (an dem); am + -sten: a leg... (felsőfok)"
+  },
+  "an": {
+    "en": "at, on, to; also a separable prefix",
+    "es": "en, junto a, a; también prefijo separable",
+    "hu": "-n, -nál, -hoz; elváló igekötő is"
+  },
+  "angekommene": {
+    "en": "who has arrived (Partizip II of ankommen)",
+    "es": "que ha llegado (Partizip II de ankommen)",
+    "hu": "megérkezett (az ankommen Partizip II alakja)"
+  },
+  "angestellter": {
+    "en": "employee (noun from the participle of anstellen)",
+    "es": "empleado (sustantivo del participio de anstellen)",
+    "hu": "alkalmazott (az anstellen igenevéből képzett főnév)"
+  },
+  "anhand": {
+    "en": "by means of, on the basis of (+ genitive)",
+    "es": "por medio de, con base en (+ genitivo)",
+    "hu": "alapján, segítségével (+ birtokos eset)"
+  },
+  "ankommende": {
+    "en": "arriving (Partizip I of ankommen)",
+    "es": "que está llegando (Partizip I de ankommen)",
+    "hu": "érkező (az ankommen Partizip I alakja)"
+  },
+  "anlässlich": {
+    "en": "on the occasion of (+ genitive)",
+    "es": "con motivo de (+ genitivo)",
+    "hu": "alkalmából (+ birtokos eset)"
+  },
+  "anna": {
+    "en": "Anna (first name)",
+    "es": "Anna (nombre)",
+    "hu": "Anna (keresztnév)"
+  },
+  "annas": {
+    "en": "Anna's (first name, genitive)",
+    "es": "de Anna (nombre, genitivo)",
+    "hu": "Anna ...-ja, -je (keresztnév, birtokos eset)"
+  },
+  "ans": {
+    "en": "to the, onto the (an das)",
+    "es": "al, junto al (an das)",
+    "hu": "-hoz, -ra (an das)"
+  },
+  "anstatt": {
+    "en": "instead of",
+    "es": "en lugar de",
+    "hu": "helyett"
+  },
+  "arbeitende": {
+    "en": "working (Partizip I of arbeiten)",
+    "es": "que trabaja (Partizip I de arbeiten)",
+    "hu": "dolgozó (az arbeiten Partizip I alakja)"
+  },
+  "arbeitenden": {
+    "en": "working (Partizip I of arbeiten, with ending -en)",
+    "es": "que trabaja (Partizip I de arbeiten, terminación -en)",
+    "hu": "dolgozó (az arbeiten Partizip I alakja, -en végződéssel)"
+  },
+  "aufs": {
+    "en": "onto the (auf das)",
+    "es": "sobre el, al (auf das)",
+    "hu": "-ra, -re (auf das)"
+  },
+  "ausfällt": {
+    "en": "is cancelled (er/sie/es, from ausfallen)",
+    "es": "se cancela (él/ella, de ausfallen)",
+    "hu": "elmarad (az ausfallen E/3. alakja)"
+  },
+  "außerhalb": {
+    "en": "outside (of) (+ genitive)",
+    "es": "fuera de (+ genitivo)",
+    "hu": "kívül (+ birtokos eset)"
+  },
+  "ausweise": {
+    "en": "ID cards (plural of Ausweis)",
+    "es": "identificaciones (plural de Ausweis)",
+    "hu": "igazolványok (az Ausweis többes száma)"
+  },
+  "bauarbeiten": {
+    "en": "construction work (plural)",
+    "es": "obras, trabajos de construcción (plural)",
+    "hu": "építési munkálatok (többes szám)"
+  },
+  "bauend": {
+    "en": "building (Partizip I of bauen)",
+    "es": "construyendo (Partizip I de bauen)",
+    "hu": "építő (a bauen Partizip I alakja)"
+  },
+  "bauendes": {
+    "en": "zu bauendes: to be built (Partizip I of bauen)",
+    "es": "zu bauendes: que se puede o debe construir (Partizip I de bauen)",
+    "hu": "zu bauendes: megépítendő, megépíthető (a bauen Partizip I alakja)"
+  },
+  "bei": {
+    "en": "at, with, near; in the case of (+ dative)",
+    "es": "en casa de, junto a; en caso de (+ dativo)",
+    "hu": "-nál, -nél; esetén (+ részes eset)"
+  },
+  "beim": {
+    "en": "at the; while doing (bei dem)",
+    "es": "en el, con el; al (hacer algo) (bei dem)",
+    "hu": "-nál, -nél; közben (bei dem)"
+  },
+  "bello": {
+    "en": "Bello (a dog's name)",
+    "es": "Bello (nombre de perro)",
+    "hu": "Bello (kutyanév)"
+  },
+  "benefizkonzert": {
+    "en": "benefit concert",
+    "es": "concierto benéfico",
+    "hu": "jótékonysági koncert"
+  },
+  "berger": {
+    "en": "Berger (surname)",
+    "es": "Berger (apellido)",
+    "hu": "Berger (vezetéknév)"
+  },
+  "berlin": {
+    "en": "Berlin",
+    "es": "Berlín",
+    "hu": "Berlin"
+  },
+  "bescheid": {
+    "en": "notice, word (Bescheid sagen: to let someone know)",
+    "es": "aviso (Bescheid sagen: avisar)",
+    "hu": "értesítés (Bescheid sagen: szólni, értesíteni)"
+  },
+  "bestehenden": {
+    "en": "existing (Partizip I of bestehen)",
+    "es": "existente (Partizip I de bestehen)",
+    "hu": "fennálló, létező (a bestehen Partizip I alakja)"
+  },
+  "bevor": {
+    "en": "before (conjunction)",
+    "es": "antes de que (conjunción)",
+    "hu": "mielőtt (kötőszó)"
+  },
+  "bezahlbar": {
+    "en": "affordable, payable",
+    "es": "pagable, asequible",
+    "hu": "megfizethető"
+  },
+  "bezüglich": {
+    "en": "regarding (+ genitive)",
+    "es": "con respecto a (+ genitivo)",
+    "hu": "-val, -vel kapcsolatban (+ birtokos eset)"
+  },
+  "bloß": {
+    "en": "just, only",
+    "es": "solo, simplemente",
+    "hu": "csak, pusztán"
+  },
+  "chefin": {
+    "en": "boss (female)",
+    "es": "jefa",
+    "hu": "főnöknő"
+  },
+  "dafür": {
+    "en": "for it (da-word of für)",
+    "es": "para eso, por eso (palabra da- de für)",
+    "hu": "érte, arra (a für da-alakja)"
+  },
+  "dahin": {
+    "en": "there, to that place; bis dahin: by then",
+    "es": "hacia allá; bis dahin: para entonces",
+    "hu": "oda; bis dahin: addigra"
+  },
+  "damit": {
+    "en": "so that (conjunction); with it",
+    "es": "para que (conjunción); con eso",
+    "hu": "azért, hogy (kötőszó); azzal"
+  },
+  "daran": {
+    "en": "of it, on it (da-word of an)",
+    "es": "en eso (palabra da- de an)",
+    "hu": "rá, arra (az an da-alakja)"
+  },
+  "darauf": {
+    "en": "for it, on it (da-word of auf)",
+    "es": "en eso, sobre eso (palabra da- de auf)",
+    "hu": "rá, arra (az auf da-alakja)"
+  },
+  "darf": {
+    "en": "may, am allowed to (ich, er/sie/es of dürfen)",
+    "es": "puedo, puede (con permiso; ich, er/sie/es de dürfen)",
+    "hu": "szabad (a dürfen ich és er/sie/es alakja)"
+  },
+  "darfst": {
+    "en": "you may (du of dürfen)",
+    "es": "puedes (con permiso; du de dürfen)",
+    "hu": "szabad neked (a dürfen du alakja)"
+  },
+  "dasssatz": {
+    "en": "dass-clause (\"that\" clause)",
+    "es": "oración con dass (\"que\")",
+    "hu": "dass-mondat (\"hogy\" mellékmondat)"
+  },
+  "dativ": {
+    "en": "dative (grammar case)",
+    "es": "dativo (caso gramatical)",
+    "hu": "részes eset (Dativ)"
+  },
+  "davor": {
+    "en": "before that",
+    "es": "antes de eso",
+    "hu": "azelőtt, előtte"
+  },
+  "dawort": {
+    "en": "da-word (da + preposition)",
+    "es": "palabra da- (da + preposición)",
+    "hu": "da-szó (da + elöljárószó)"
+  },
+  "dem": {
+    "en": "the (masculine and neuter dative); whom, which (relative)",
+    "es": "el (dativo masculino y neutro); quien, el que (relativo)",
+    "hu": "a, az (hímnem és semleges nem részes esete); akinek, amelynek (vonatkozó)"
+  },
+  "den": {
+    "en": "the (masculine accusative; dative plural); whom, which (relative)",
+    "es": "el (acusativo masculino); los, las (dativo plural); al que (relativo)",
+    "hu": "a, az (hímnem tárgyeset; többes részes eset); akit, amelyet (vonatkozó)"
+  },
+  "denen": {
+    "en": "to whom, to which (relative, dative plural)",
+    "es": "a quienes (relativo, dativo plural)",
+    "hu": "akiknek, amelyeknek (vonatkozó, többes részes eset)"
+  },
+  "des": {
+    "en": "of the (masculine and neuter genitive)",
+    "es": "del (genitivo masculino y neutro)",
+    "hu": "a, az ...-nak a (hímnem és semleges nem birtokos esete)"
+  },
+  "desto": {
+    "en": "the (more) (je ... desto)",
+    "es": "tanto (más) (je ... desto)",
+    "hu": "annál (je ... desto)"
+  },
+  "durchs": {
+    "en": "through the (durch das)",
+    "es": "por el, a través del (durch das)",
+    "hu": "a ...-on át, keresztül (durch das)"
+  },
+  "dürfen": {
+    "en": "may, to be allowed to (also wir/sie form)",
+    "es": "poder, tener permiso (también forma de wir/sie)",
+    "hu": "szabad, -hat, -het (a wir/sie alak is)"
+  },
+  "dürft": {
+    "en": "you may (ihr of dürfen)",
+    "es": "pueden (con permiso; ihr de dürfen)",
+    "hu": "szabad nektek (a dürfen ihr alakja)"
+  },
+  "durfte": {
+    "en": "was allowed to (Präteritum of dürfen)",
+    "es": "podía, tuvo permiso (Präteritum de dürfen)",
+    "hu": "szabad volt (a dürfen Präteritum alakja)"
+  },
+  "dürfte": {
+    "en": "would probably, might; may I (polite) (Konjunktiv II of dürfen)",
+    "es": "probablemente (suposición); podría? (cortesía) (Konjunktiv II de dürfen)",
+    "hu": "valószínűleg; szabadna (udvarias kérdés) (a dürfen Konjunktiv II alakja)"
+  },
+  "durften": {
+    "en": "were allowed to (Präteritum of dürfen, wir/sie)",
+    "es": "podían, tuvieron permiso (Präteritum de dürfen, wir/sie)",
+    "hu": "szabad volt nekik/nekünk (a dürfen Präteritum alakja)"
+  },
+  "dürften": {
+    "en": "might, would probably (Konjunktiv II of dürfen)",
+    "es": "podrían, probablemente (Konjunktiv II de dürfen)",
+    "hu": "valószínűleg; szabadna (a dürfen Konjunktiv II alakja)"
+  },
+  "durftest": {
+    "en": "you were allowed to (Präteritum of dürfen, du)",
+    "es": "podías, tuviste permiso (Präteritum de dürfen, du)",
+    "hu": "szabad volt neked (a dürfen Präteritum du alakja)"
+  },
+  "eilig": {
+    "en": "urgent, hurried (es eilig haben: to be in a hurry)",
+    "es": "urgente, apurado (es eilig haben: tener prisa)",
+    "hu": "sürgős (es eilig haben: sietni)"
+  },
+  "einem": {
+    "en": "a, one (masculine and neuter dative)",
+    "es": "un (dativo masculino y neutro)",
+    "hu": "egy (hímnem és semleges nem részes esete)"
+  },
+  "einen": {
+    "en": "a, one (masculine accusative)",
+    "es": "un (acusativo masculino)",
+    "hu": "egy (hímnem tárgyesete)"
+  },
+  "einer": {
+    "en": "a, one (feminine dative)",
+    "es": "una (dativo femenino)",
+    "hu": "egy (nőnem részes esete)"
+  },
+  "eines": {
+    "en": "of a (masculine and neuter genitive)",
+    "es": "de un (genitivo masculino y neutro)",
+    "hu": "egy ...-nak a (hímnem és semleges nem birtokos esete)"
+  },
+  "eingekauft": {
+    "en": "shopped (Partizip II of einkaufen)",
+    "es": "comprado, hecho las compras (Partizip II de einkaufen)",
+    "hu": "bevásárolt (az einkaufen Partizip II alakja)"
+  },
+  "einkaufe": {
+    "en": "I shop, do the shopping (ich of einkaufen)",
+    "es": "hago las compras (ich de einkaufen)",
+    "hu": "bevásárolok (az einkaufen ich alakja)"
+  },
+  "einunddreißig": {
+    "en": "thirty-one",
+    "es": "treinta y uno",
+    "hu": "harmincegy"
+  },
+  "einzukaufen": {
+    "en": "to shop (zu + einkaufen)",
+    "es": "comprar, hacer las compras (zu + einkaufen)",
+    "hu": "bevásárolni (zu + einkaufen)"
+  },
+  "entweder": {
+    "en": "either (entweder ... oder)",
+    "es": "o bien (entweder ... oder)",
+    "hu": "vagy (entweder ... oder)"
+  },
+  "erreichbar": {
+    "en": "reachable",
+    "es": "accesible, alcanzable",
+    "hu": "elérhető"
+  },
+  "essbar": {
+    "en": "edible",
+    "es": "comestible",
+    "hu": "ehető"
+  },
+  "euch": {
+    "en": "you, to you (plural, accusative and dative of ihr)",
+    "es": "a ustedes, los, les (acusativo y dativo de ihr)",
+    "hu": "titeket, nektek (az ihr tárgy- és részes esete)"
+  },
+  "euer": {
+    "en": "your (several people)",
+    "es": "su, de ustedes",
+    "hu": "a ti ...-tok, -tek"
+  },
+  "eure": {
+    "en": "your (several people; feminine or plural)",
+    "es": "su, sus, de ustedes (femenino o plural)",
+    "hu": "a ti ...-tok, -tek (nőnem vagy többes szám)"
+  },
+  "euren": {
+    "en": "your (several people; masculine accusative, dative plural)",
+    "es": "su, de ustedes (acusativo masculino, dativo plural)",
+    "hu": "a ti ...-tokat, -teket (hímnem tárgyeset); a ti ...-itoknak, -iteknek (többes részes eset)"
+  },
+  "eva": {
+    "en": "Eva (first name)",
+    "es": "Eva (nombre)",
+    "hu": "Eva (keresztnév)"
+  },
+  "evas": {
+    "en": "Eva's (first name, genitive)",
+    "es": "de Eva (nombre, genitivo)",
+    "hu": "Eva ...-ja, -je (keresztnév, birtokos eset)"
+  },
+  "feminin": {
+    "en": "feminine (grammatical gender)",
+    "es": "femenino (género gramatical)",
+    "hu": "nőnemű"
+  },
+  "ferngesehen": {
+    "en": "watched TV (Partizip II of fernsehen)",
+    "es": "visto la televisión (Partizip II de fernsehen)",
+    "hu": "tévézett (a fernsehen Partizip II alakja)"
+  },
+  "firmenjubiläums": {
+    "en": "of the company anniversary (genitive)",
+    "es": "del aniversario de la empresa (genitivo)",
+    "hu": "a cégjubileum (birtokos eset)"
+  },
+  "flutopfer": {
+    "en": "flood victim(s)",
+    "es": "víctima(s) de la inundación",
+    "hu": "árvízkárosult(ak)"
+  },
+  "fragewort": {
+    "en": "question word",
+    "es": "palabra interrogativa",
+    "hu": "kérdőszó"
+  },
+  "fünfundvierzig": {
+    "en": "forty-five",
+    "es": "cuarenta y cinco",
+    "hu": "negyvenöt"
+  },
+  "geboren": {
+    "en": "born (Partizip II of gebären)",
+    "es": "nacido (Partizip II de gebären)",
+    "hu": "született (a gebären Partizip II alakja)"
+  },
+  "genitiv": {
+    "en": "genitive (grammar case)",
+    "es": "genitivo (caso gramatical)",
+    "hu": "birtokos eset (Genitiv)"
+  },
+  "gereinigt": {
+    "en": "cleaned (Partizip II of reinigen)",
+    "es": "limpiado (Partizip II de reinigen)",
+    "hu": "kitakarított (a reinigen Partizip II alakja)"
+  },
+  "hamburg": {
+    "en": "Hamburg",
+    "es": "Hamburgo",
+    "hu": "Hamburg"
+  },
+  "hauptsatz": {
+    "en": "main clause",
+    "es": "oración principal",
+    "hu": "főmondat"
+  },
+  "hause": {
+    "en": "home (nach Hause: (going) home; zu Hause: at home)",
+    "es": "casa (nach Hause: a casa; zu Hause: en casa)",
+    "hu": "otthon (nach Hause: haza; zu Hause: otthon)"
+  },
+  "haustüren": {
+    "en": "front doors (plural of Haustür)",
+    "es": "puertas de entrada (plural de Haustür)",
+    "hu": "bejárati ajtók (a Haustür többes száma)"
+  },
+  "her": {
+    "en": "here, over here (towards the speaker)",
+    "es": "acá, para acá (hacia quien habla)",
+    "hu": "ide (a beszélő felé)"
+  },
+  "herren": {
+    "en": "gentlemen (plural of Herr)",
+    "es": "señores (plural de Herr)",
+    "hu": "urak (a Herr többes száma)"
+  },
+  "herrn": {
+    "en": "Mr., gentleman (accusative, dative and genitive of Herr)",
+    "es": "señor (acusativo, dativo y genitivo de Herr)",
+    "hu": "urat, úrnak, úrnak a (a Herr tárgy-, részes és birtokos esete)"
+  },
+  "hilfsverb": {
+    "en": "auxiliary verb",
+    "es": "verbo auxiliar",
+    "hu": "segédige"
+  },
+  "ihnen": {
+    "en": "to them (dative); Ihnen: to you (formal)",
+    "es": "a ellos, les (dativo); Ihnen: a usted, a ustedes",
+    "hu": "nekik (részes eset); Ihnen: Önnek, Önöknek"
+  },
+  "ihre": {
+    "en": "her; their; Ihre: your (formal) (feminine or plural)",
+    "es": "su, sus (de ella; de ellos); Ihre: su, sus (de usted) (femenino o plural)",
+    "hu": "az ő ...-ja (nőé); az ő ...-juk; Ihre: az Ön ...-ja (nőnem vagy többes szám)"
+  },
+  "ihrem": {
+    "en": "her; their (masculine and neuter dative)",
+    "es": "su (de ella; de ellos) (dativo masculino y neutro)",
+    "hu": "az ő ...-jának, ...-jával; az ő ...-juknak, ...-jukkal (hímnem és semleges nem részes esete)"
+  },
+  "ihren": {
+    "en": "her; their (masculine accusative; dative plural)",
+    "es": "su, sus (de ella; de ellos) (acusativo masculino; dativo plural)",
+    "hu": "az ő ...-ját, ...-jukat (hímnem tárgyeset); az ő ...-inak, ...-iknak (többes részes eset)"
+  },
+  "im": {
+    "en": "in the (in dem)",
+    "es": "en el (in dem)",
+    "hu": "-ban, -ben (in dem)"
+  },
+  "in": {
+    "en": "in, into",
+    "es": "en, dentro de, a",
+    "hu": "-ban, -ben, -ba, -be"
+  },
+  "indem": {
+    "en": "by (doing something) (conjunction)",
+    "es": "al, por medio de (hacer algo) (conjunción)",
+    "hu": "azáltal, hogy (kötőszó)"
+  },
+  "infolge": {
+    "en": "as a result of (+ genitive)",
+    "es": "a consecuencia de (+ genitivo)",
+    "hu": "következtében (+ birtokos eset)"
+  },
+  "ins": {
+    "en": "into the, to the (in das)",
+    "es": "al, dentro del (in das)",
+    "hu": "-ba, -be (in das)"
+  },
+  "je": {
+    "en": "the (more) (je ... desto)",
+    "es": "cuanto (más) (je ... desto)",
+    "hu": "minél (je ... desto)"
+  },
+  "jede": {
+    "en": "every, each (feminine)",
+    "es": "cada (femenino)",
+    "hu": "minden, mindegyik (nőnem)"
+  },
+  "jedem": {
+    "en": "every, each (masculine and neuter dative)",
+    "es": "cada (dativo masculino y neutro)",
+    "hu": "minden, mindegyik (hímnem és semleges nem részes esete)"
+  },
+  "jeden": {
+    "en": "every, each (masculine accusative)",
+    "es": "cada (acusativo masculino)",
+    "hu": "minden, mindegyik (hímnem tárgyesete)"
+  },
+  "jedes": {
+    "en": "every, each (neuter)",
+    "es": "cada (neutro)",
+    "hu": "minden, mindegyik (semleges nem)"
+  },
+  "jemandem": {
+    "en": "to someone (dative of jemand)",
+    "es": "a alguien (dativo de jemand)",
+    "hu": "valakinek (a jemand részes esete)"
+  },
+  "kasus": {
+    "en": "grammatical case",
+    "es": "caso gramatical",
+    "hu": "nyelvtani eset"
+  },
+  "kausal": {
+    "en": "causal (reason)",
+    "es": "causal (razón)",
+    "hu": "okhatározói (ok)"
+  },
+  "kochbuch": {
+    "en": "cookbook",
+    "es": "libro de cocina",
+    "hu": "szakácskönyv"
+  },
+  "kochend": {
+    "en": "boiling, cooking (Partizip I of kochen)",
+    "es": "hirviendo, cocinando (Partizip I de kochen)",
+    "hu": "forrásban lévő, főző (a kochen Partizip I alakja)"
+  },
+  "kochende": {
+    "en": "boiling (Partizip I of kochen)",
+    "es": "que está hirviendo (Partizip I de kochen)",
+    "hu": "forrásban lévő (a kochen Partizip I alakja)"
+  },
+  "köln": {
+    "en": "Cologne",
+    "es": "Colonia",
+    "hu": "Köln"
+  },
+  "komparativ": {
+    "en": "comparative",
+    "es": "comparativo",
+    "hu": "középfok"
+  },
+  "kompositum": {
+    "en": "compound word",
+    "es": "palabra compuesta",
+    "hu": "összetett szó"
+  },
+  "konjunktion": {
+    "en": "conjunction",
+    "es": "conjunción",
+    "hu": "kötőszó"
+  },
+  "konnektor": {
+    "en": "connector (linking word)",
+    "es": "conector (palabra de enlace)",
+    "hu": "kötőelem (mondatokat összekötő szó)"
+  },
+  "küchentisch": {
+    "en": "kitchen table",
+    "es": "mesa de cocina",
+    "hu": "konyhaasztal"
+  },
+  "kundin": {
+    "en": "customer (female)",
+    "es": "clienta",
+    "hu": "vásárlónő, ügyfél (nő)"
+  },
+  "kurzform": {
+    "en": "short form",
+    "es": "forma corta",
+    "hu": "rövid alak"
+  },
+  "lachend": {
+    "en": "laughing (Partizip I of lachen)",
+    "es": "riendo (Partizip I de lachen)",
+    "hu": "nevetve, nevető (a lachen Partizip I alakja)"
+  },
+  "lachende": {
+    "en": "laughing (Partizip I of lachen)",
+    "es": "que ríe (Partizip I de lachen)",
+    "hu": "nevető (a lachen Partizip I alakja)"
+  },
+  "lachender": {
+    "en": "laughing (Partizip I of lachen, masculine nominative)",
+    "es": "que ríe (Partizip I de lachen, nominativo masculino)",
+    "hu": "nevető (a lachen Partizip I alakja, hímnem alanyeset)"
+  },
+  "laufend": {
+    "en": "running, current (Partizip I of laufen)",
+    "es": "corriendo, en curso (Partizip I de laufen)",
+    "hu": "futó, folyamatban lévő (a laufen Partizip I alakja)"
+  },
+  "laufende": {
+    "en": "running, current (Partizip I of laufen)",
+    "es": "que corre, en curso (Partizip I de laufen)",
+    "hu": "futó, éppen futó (a laufen Partizip I alakja)"
+  },
+  "lena": {
+    "en": "Lena (first name)",
+    "es": "Lena (nombre)",
+    "hu": "Lena (keresztnév)"
+  },
+  "lesbar": {
+    "en": "readable",
+    "es": "legible",
+    "hu": "olvasható"
+  },
+  "lesend": {
+    "en": "reading (Partizip I of lesen)",
+    "es": "leyendo (Partizip I de lesen)",
+    "hu": "olvasva, olvasó (a lesen Partizip I alakja)"
+  },
+  "lesenden": {
+    "en": "reading; zu lesenden: to be read (Partizip I of lesen)",
+    "es": "que lee; zu lesenden: que hay que leer (Partizip I de lesen)",
+    "hu": "olvasó; zu lesenden: elolvasandó (a lesen Partizip I alakja)"
+  },
+  "lesender": {
+    "en": "reading (Partizip I of lesen, masculine nominative)",
+    "es": "que lee (Partizip I de lesen, nominativo masculino)",
+    "hu": "olvasó (a lesen Partizip I alakja, hímnem alanyeset)"
+  },
+  "lesendes": {
+    "en": "zu lesendes: to be read (Partizip I of lesen)",
+    "es": "zu lesendes: que se puede o debe leer (Partizip I de lesen)",
+    "hu": "zu lesendes: elolvasandó, olvasható (a lesen Partizip I alakja)"
+  },
+  "lieber": {
+    "en": "rather, preferably (comparative of gern)",
+    "es": "más bien, preferiblemente (comparativo de gern)",
+    "hu": "inkább (a gern középfoka)"
+  },
+  "lösbar": {
+    "en": "solvable",
+    "es": "soluble, que se puede resolver",
+    "hu": "megoldható"
+  },
+  "lösend": {
+    "en": "solving (Partizip I of lösen); zu lösend: to be solved",
+    "es": "resolviendo (Partizip I de lösen); zu lösend: por resolver",
+    "hu": "megoldó (a lösen Partizip I alakja); zu lösend: megoldandó"
+  },
+  "lösendes": {
+    "en": "zu lösendes: to be solved (Partizip I of lösen)",
+    "es": "zu lösendes: que hay que resolver (Partizip I de lösen)",
+    "hu": "zu lösendes: megoldandó (a lösen Partizip I alakja)"
+  },
+  "losgefahren": {
+    "en": "set off, driven off (Partizip II of losfahren)",
+    "es": "salido, arrancado (Partizip II de losfahren)",
+    "hu": "elindult (a losfahren Partizip II alakja)"
+  },
+  "lukas": {
+    "en": "Lukas (first name)",
+    "es": "Lukas (nombre)",
+    "hu": "Lukas (keresztnév)"
+  },
+  "man": {
+    "en": "one, people, you (impersonal)",
+    "es": "uno, se (impersonal)",
+    "hu": "az ember (általános alany)"
+  },
+  "maskulin": {
+    "en": "masculine (grammatical gender)",
+    "es": "masculino (género gramatical)",
+    "hu": "hímnemű"
+  },
+  "meier": {
+    "en": "Meier (surname)",
+    "es": "Meier (apellido)",
+    "hu": "Meier (vezetéknév)"
+  },
+  "mexiko": {
+    "en": "Mexico",
+    "es": "México",
+    "hu": "Mexikó"
+  },
+  "mitkommen": {
+    "en": "to come along",
+    "es": "venir con alguien, acompañar",
+    "hu": "velünk jönni, elkísérni"
+  },
+  "mitkommst": {
+    "en": "you come along (du of mitkommen)",
+    "es": "vienes con nosotros (du de mitkommen)",
+    "hu": "velünk jössz (a mitkommen du alakja)"
+  },
+  "mitzukommen": {
+    "en": "to come along (zu + mitkommen)",
+    "es": "venir, acompañar (zu + mitkommen)",
+    "hu": "velünk jönni (zu + mitkommen)"
+  },
+  "modal": {
+    "en": "modal (manner)",
+    "es": "modal (modo)",
+    "hu": "módhatározói (mód)"
+  },
+  "modalverb": {
+    "en": "modal verb",
+    "es": "verbo modal",
+    "hu": "módbeli segédige"
+  },
+  "müller": {
+    "en": "Müller (surname)",
+    "es": "Müller (apellido)",
+    "hu": "Müller (vezetéknév)"
+  },
+  "münchen": {
+    "en": "Munich",
+    "es": "Múnich",
+    "hu": "München"
+  },
+  "nachdem": {
+    "en": "after (conjunction)",
+    "es": "después de que (conjunción)",
+    "hu": "miután (kötőszó)"
+  },
+  "nachmittag": {
+    "en": "afternoon",
+    "es": "tarde (después del mediodía)",
+    "hu": "délután"
+  },
+  "nebensatz": {
+    "en": "subordinate clause",
+    "es": "oración subordinada",
+    "hu": "mellékmondat"
+  },
+  "negation": {
+    "en": "negation",
+    "es": "negación",
+    "hu": "tagadás"
+  },
+  "neutral": {
+    "en": "neuter (grammatical gender)",
+    "es": "neutro (género gramatical)",
+    "hu": "semleges nemű"
+  },
+  "niemandem": {
+    "en": "(to) nobody (dative of niemand)",
+    "es": "a nadie (dativo de niemand)",
+    "hu": "senkinek (a niemand részes esete)"
+  },
+  "niemanden": {
+    "en": "nobody (accusative of niemand)",
+    "es": "a nadie (acusativo de niemand)",
+    "hu": "senkit (a niemand tárgyesete)"
+  },
+  "nomen": {
+    "en": "noun",
+    "es": "sustantivo",
+    "hu": "főnév"
+  },
+  "nominativ": {
+    "en": "nominative (grammar case)",
+    "es": "nominativo (caso gramatical)",
+    "hu": "alanyeset (Nominativ)"
+  },
+  "ob": {
+    "en": "whether, if (conjunction); als ob: as if",
+    "es": "si (conjunción); als ob: como si",
+    "hu": "vajon, hogy ...-e (kötőszó); als ob: mintha"
+  },
+  "partikel": {
+    "en": "particle",
+    "es": "partícula",
+    "hu": "partikula (módosítószó)"
+  },
+  "paul": {
+    "en": "Paul (first name)",
+    "es": "Paul (nombre)",
+    "hu": "Paul (keresztnév)"
+  },
+  "pauls": {
+    "en": "Paul's (first name, genitive)",
+    "es": "de Paul (nombre, genitivo)",
+    "hu": "Paul ...-ja, -je (keresztnév, birtokos eset)"
+  },
+  "peter": {
+    "en": "Peter (first name)",
+    "es": "Peter (nombre)",
+    "hu": "Peter (keresztnév)"
+  },
+  "planend": {
+    "en": "planning (Partizip I of planen); zu planend: to be planned",
+    "es": "planeando (Partizip I de planen); zu planend: por planear",
+    "hu": "tervező (a planen Partizip I alakja); zu planend: megtervezendő"
+  },
+  "plural": {
+    "en": "plural",
+    "es": "plural",
+    "hu": "többes szám"
+  },
+  "plusquamperfekt": {
+    "en": "past perfect (Plusquamperfekt)",
+    "es": "pluscuamperfecto",
+    "hu": "régmúlt (Plusquamperfekt)"
+  },
+  "präposition": {
+    "en": "preposition",
+    "es": "preposición",
+    "hu": "elöljárószó"
+  },
+  "präsens": {
+    "en": "present tense",
+    "es": "presente",
+    "hu": "jelen idő"
+  },
+  "präteritum": {
+    "en": "simple past (Präteritum)",
+    "es": "pretérito (Präteritum)",
+    "hu": "elbeszélő múlt (Präteritum)"
+  },
+  "pronomen": {
+    "en": "pronoun",
+    "es": "pronombre",
+    "hu": "névmás"
+  },
+  "prüfend": {
+    "en": "checking (Partizip I of prüfen); zu prüfend: to be checked",
+    "es": "revisando (Partizip I de prüfen); zu prüfend: por revisar",
+    "hu": "ellenőrző (a prüfen Partizip I alakja); zu prüfend: ellenőrizendő"
+  },
+  "prüfende": {
+    "en": "zu prüfende: to be checked (Partizip I of prüfen)",
+    "es": "zu prüfende: que hay que revisar (Partizip I de prüfen)",
+    "hu": "zu prüfende: ellenőrizendő (a prüfen Partizip I alakja)"
+  },
+  "prüfenden": {
+    "en": "zu prüfenden: to be checked (Partizip I of prüfen, ending -en)",
+    "es": "zu prüfenden: que hay que revisar (Partizip I de prüfen, terminación -en)",
+    "hu": "zu prüfenden: ellenőrizendő (a prüfen Partizip I alakja, -en végződéssel)"
+  },
+  "relativwort": {
+    "en": "relative word",
+    "es": "palabra relativa",
+    "hu": "vonatkozó szó"
+  },
+  "ruht": {
+    "en": "rests, rest (er/sie/es, ihr; sich ausruhen: to take a rest)",
+    "es": "descansa, descansan (él/ella, ustedes; sich ausruhen: descansar)",
+    "hu": "pihen, pihentek (er/sie/es, ihr; sich ausruhen: kipihenni magát)"
+  },
+  "schließend": {
+    "en": "closing (Partizip I of schließen)",
+    "es": "cerrando (Partizip I de schließen)",
+    "hu": "záró, bezáró (a schließen Partizip I alakja)"
+  },
+  "schmidt": {
+    "en": "Schmidt (surname)",
+    "es": "Schmidt (apellido)",
+    "hu": "Schmidt (vezetéknév)"
+  },
+  "schreibend": {
+    "en": "writing (Partizip I of schreiben)",
+    "es": "escribiendo (Partizip I de schreiben)",
+    "hu": "író, írva (a schreiben Partizip I alakja)"
+  },
+  "schreibenden": {
+    "en": "zu schreibenden: to be written (Partizip I of schreiben)",
+    "es": "zu schreibenden: que hay que escribir (Partizip I de schreiben)",
+    "hu": "zu schreibenden: megírandó (a schreiben Partizip I alakja)"
+  },
+  "schweiz": {
+    "en": "Switzerland (die Schweiz)",
+    "es": "Suiza (die Schweiz)",
+    "hu": "Svájc (die Schweiz)"
+  },
+  "seine": {
+    "en": "his (feminine or plural)",
+    "es": "su, sus (de él) (femenino o plural)",
+    "hu": "az ő ...-ja, ...-i (férfié; nőnem vagy többes szám)"
+  },
+  "seinem": {
+    "en": "his (masculine and neuter dative)",
+    "es": "su (de él) (dativo masculino y neutro)",
+    "hu": "az ő ...-jának, ...-jával (férfié; hímnem és semleges nem részes esete)"
+  },
+  "seinen": {
+    "en": "his (masculine accusative; dative plural)",
+    "es": "su, sus (de él) (acusativo masculino; dativo plural)",
+    "hu": "az ő ...-ját (férfié; hímnem tárgyeset); az ő ...-inak (többes részes eset)"
+  },
+  "seines": {
+    "en": "of his (masculine and neuter genitive)",
+    "es": "de su (de él) (genitivo masculino y neutro)",
+    "hu": "az ő ...-jának a (férfié; hímnem és semleges nem birtokos esete)"
+  },
+  "seist": {
+    "en": "you are, reportedly (Konjunktiv I of sein, du)",
+    "es": "eres, estás, según se dice (Konjunktiv I de sein, du)",
+    "hu": "vagy (állítólag) (a sein Konjunktiv I du alakja)"
+  },
+  "sobald": {
+    "en": "as soon as",
+    "es": "en cuanto, tan pronto como",
+    "hu": "amint, mihelyt"
+  },
+  "sodass": {
+    "en": "so that (result)",
+    "es": "de modo que (consecuencia)",
+    "hu": "úgyhogy, olyannyira, hogy"
+  },
+  "solange": {
+    "en": "as long as",
+    "es": "mientras, siempre que (durante el tiempo que)",
+    "hu": "amíg"
+  },
+  "sowohl": {
+    "en": "both (sowohl ... als auch)",
+    "es": "tanto (sowohl ... als auch)",
+    "hu": "mind (sowohl ... als auch)"
+  },
+  "spanien": {
+    "en": "Spain",
+    "es": "España",
+    "hu": "Spanyolország"
+  },
+  "spaß": {
+    "en": "fun",
+    "es": "diversión",
+    "hu": "öröm, szórakozás"
+  },
+  "spazieren": {
+    "en": "to stroll (spazieren gehen: to go for a walk)",
+    "es": "pasear (spazieren gehen: salir a pasear)",
+    "hu": "sétálni (spazieren gehen: sétálni menni)"
+  },
+  "spielende": {
+    "en": "playing (Partizip I of spielen)",
+    "es": "que juega (Partizip I de spielen)",
+    "hu": "játszó (a spielen Partizip I alakja)"
+  },
+  "ss": {
+    "en": "ss: double s, used after a short vowel and as a replacement for ß",
+    "es": "ss: doble s, tras vocal corta y como sustituto de ß",
+    "hu": "ss: kettős s, rövid magánhangzó után, és a ß helyettesítője"
+  },
+  "ß": {
+    "en": "the letter Eszett: a sharp s after a long vowel or diphthong",
+    "es": "la letra Eszett: s sorda tras vocal larga o diptongo",
+    "hu": "az Eszett betű: éles s hosszú magánhangzó vagy kettőshangzó után"
+  },
+  "statt": {
+    "en": "instead of; also a form of stattfinden (to take place)",
+    "es": "en lugar de; también parte de stattfinden (tener lugar)",
+    "hu": "helyett; a stattfinden (megrendezik) része is"
+  },
+  "studierende": {
+    "en": "student (noun from Partizip I of studieren)",
+    "es": "estudiante (sustantivo del Partizip I de studieren)",
+    "hu": "hallgató, egyetemista (a studieren Partizip I alakjából)"
+  },
+  "superlativ": {
+    "en": "superlative",
+    "es": "superlativo",
+    "hu": "felsőfok"
+  },
+  "telefonieren": {
+    "en": "to talk on the phone",
+    "es": "hablar por teléfono",
+    "hu": "telefonálni"
+  },
+  "telefoniert": {
+    "en": "phoned (Partizip II of telefonieren)",
+    "es": "hablado por teléfono (Partizip II de telefonieren)",
+    "hu": "telefonált (a telefonieren Partizip II alakja)"
+  },
+  "temporal": {
+    "en": "temporal (time)",
+    "es": "temporal (tiempo)",
+    "hu": "időhatározói (idő)"
+  },
+  "tennis": {
+    "en": "tennis",
+    "es": "tenis",
+    "hu": "tenisz"
+  },
+  "tom": {
+    "en": "Tom (first name)",
+    "es": "Tom (nombre)",
+    "hu": "Tom (keresztnév)"
+  },
+  "trinkbar": {
+    "en": "drinkable",
+    "es": "potable, bebible",
+    "hu": "iható"
+  },
+  "türkei": {
+    "en": "Turkey (die Türkei)",
+    "es": "Turquía (die Türkei)",
+    "hu": "Törökország (die Türkei)"
+  },
+  "ü": {
+    "en": "the letter u with umlaut (ee said with rounded lips)",
+    "es": "la letra u con diéresis (una i con los labios redondeados)",
+    "hu": "umlautos u betű (ü hang)"
+  },
+  "überraschende": {
+    "en": "surprising (Partizip I of überraschen)",
+    "es": "sorprendente (Partizip I de überraschen)",
+    "hu": "meglepő (az überraschen Partizip I alakja)"
+  },
+  "überraschendes": {
+    "en": "surprising (Partizip I of überraschen, neuter after ein)",
+    "es": "sorprendente (Partizip I de überraschen, neutro tras ein)",
+    "hu": "meglepő (az überraschen Partizip I alakja, semleges nem ein után)"
+  },
+  "ue": {
+    "en": "ue: the spelling used for ü without an umlaut key",
+    "es": "ue: la grafía que sustituye a ü sin tecla de diéresis",
+    "hu": "ue: az ü helyettesítése, ha nincs umlautos billentyű"
+  },
+  "um": {
+    "en": "at (a time); around; um ... zu: in order to",
+    "es": "a (una hora); alrededor de; um ... zu: para",
+    "hu": "-kor; körül; um ... zu: azért, hogy"
+  },
+  "umgangssprachlich": {
+    "en": "colloquial",
+    "es": "coloquial",
+    "hu": "köznyelvi, bizalmas"
+  },
+  "ums": {
+    "en": "around the (um das)",
+    "es": "alrededor del (um das)",
+    "hu": "a ... körül (um das)"
+  },
+  "unbestimmt": {
+    "en": "indefinite (article)",
+    "es": "indefinido (artículo)",
+    "hu": "határozatlan (névelő)"
+  },
+  "unsere": {
+    "en": "our (feminine or plural)",
+    "es": "nuestra, nuestros, nuestras",
+    "hu": "a mi ...-nk, ...-ink (nőnem vagy többes szám)"
+  },
+  "unserem": {
+    "en": "our (masculine and neuter dative)",
+    "es": "nuestro (dativo masculino y neutro)",
+    "hu": "a mi ...-nknak, ...-nkkal (hímnem és semleges nem részes esete)"
+  },
+  "unseren": {
+    "en": "our (masculine accusative; dative plural)",
+    "es": "nuestro, nuestros (acusativo masculino; dativo plural)",
+    "hu": "a mi ...-nkat (hímnem tárgyeset); a mi ...-inknak (többes részes eset)"
+  },
+  "usa": {
+    "en": "USA (die USA, plural)",
+    "es": "Estados Unidos (die USA, plural)",
+    "hu": "USA, Egyesült Államok (die USA, többes szám)"
+  },
+  "verb": {
+    "en": "verb",
+    "es": "verbo",
+    "hu": "ige"
+  },
+  "verneinung": {
+    "en": "negation",
+    "es": "negación",
+    "hu": "tagadás"
+  },
+  "viele": {
+    "en": "many",
+    "es": "muchos, muchas",
+    "hu": "sok"
+  },
+  "vielen": {
+    "en": "many (dative plural; after der: genitive)",
+    "es": "muchos, muchas (dativo plural; tras der: genitivo)",
+    "hu": "sok (többes részes eset; der után birtokos eset)"
+  },
+  "vom": {
+    "en": "from the, by the (von dem)",
+    "es": "del, por el (von dem)",
+    "hu": "-tól, -től; által (von dem)"
+  },
+  "vorzeigen": {
+    "en": "to show, to present (a document)",
+    "es": "mostrar, presentar (un documento)",
+    "hu": "felmutatni"
+  },
+  "vorzuzeigen": {
+    "en": "to be shown (zu + vorzeigen)",
+    "es": "que se debe mostrar (zu + vorzeigen)",
+    "hu": "felmutatandó (zu + vorzeigen)"
+  },
+  "wärt": {
+    "en": "you would be, would have (Konjunktiv II of sein, ihr)",
+    "es": "serían, estarían, habrían (Konjunktiv II de sein, ihr)",
+    "hu": "lennétek, volnátok; összetett alakban: ... volna (a sein Konjunktiv II ihr alakja)"
+  },
+  "wartenden": {
+    "en": "waiting (Partizip I of warten, ending -en)",
+    "es": "que espera (Partizip I de warten, terminación -en)",
+    "hu": "várakozó (a warten Partizip I alakja, -en végződéssel)"
+  },
+  "wartender": {
+    "en": "waiting (Partizip I of warten, masculine nominative)",
+    "es": "que espera (Partizip I de warten, nominativo masculino)",
+    "hu": "várakozó (a warten Partizip I alakja, hímnem alanyeset)"
+  },
+  "waschbar": {
+    "en": "washable",
+    "es": "lavable",
+    "hu": "mosható"
+  },
+  "weber": {
+    "en": "Weber (surname)",
+    "es": "Weber (apellido)",
+    "hu": "Weber (vezetéknév)"
+  },
+  "weilsatz": {
+    "en": "weil-clause (\"because\" clause)",
+    "es": "oración con weil (\"porque\")",
+    "hu": "weil-mondat (\"mert\" mellékmondat)"
+  },
+  "welchem": {
+    "en": "which (masculine and neuter dative)",
+    "es": "cuál, qué (dativo masculino y neutro)",
+    "hu": "melyik (hímnem és semleges nem részes esete)"
+  },
+  "welchen": {
+    "en": "which (masculine accusative)",
+    "es": "cuál, qué (acusativo masculino)",
+    "hu": "melyiket (hímnem tárgyesete)"
+  },
+  "wem": {
+    "en": "to whom (dative of wer)",
+    "es": "a quién (dativo de wer)",
+    "hu": "kinek (a wer részes esete)"
+  },
+  "wen": {
+    "en": "whom (accusative of wer)",
+    "es": "a quién (acusativo de wer)",
+    "hu": "kit (a wer tárgyesete)"
+  },
+  "wennsatz": {
+    "en": "wenn-clause (\"if\" or \"when\" clause)",
+    "es": "oración con wenn (\"si\" o \"cuando\")",
+    "hu": "wenn-mondat (\"ha\" vagy \"amikor\" mellékmondat)"
+  },
+  "wien": {
+    "en": "Vienna",
+    "es": "Viena",
+    "hu": "Bécs"
+  },
+  "wohl": {
+    "en": "probably, I suppose",
+    "es": "probablemente, seguramente",
+    "hu": "valószínűleg, bizonyára"
+  },
+  "wohnenden": {
+    "en": "living, residing (Partizip I of wohnen)",
+    "es": "que viven (Partizip I de wohnen)",
+    "hu": "lakó (a wohnen Partizip I alakja)"
+  },
+  "woran": {
+    "en": "of what, on what (wo-word of an)",
+    "es": "en qué (palabra wo- de an)",
+    "hu": "mire, min (az an wo-alakja)"
+  },
+  "worauf": {
+    "en": "for what, on what (wo-word of auf)",
+    "es": "qué, sobre qué (palabra wo- de auf)",
+    "hu": "mire, min (az auf wo-alakja)"
+  },
+  "worüber": {
+    "en": "about what (wo-word of über)",
+    "es": "sobre qué, de qué (palabra wo- de über)",
+    "hu": "miről (az über wo-alakja)"
+  },
+  "wowort": {
+    "en": "wo-word (wo + preposition)",
+    "es": "palabra wo- (wo + preposición)",
+    "hu": "wo-szó (wo + elöljárószó)"
+  },
+  "zahlwort": {
+    "en": "numeral, number word",
+    "es": "numeral",
+    "hu": "számnév"
+  },
+  "zugunsten": {
+    "en": "in favour of, for the benefit of (+ genitive)",
+    "es": "a favor de, en beneficio de (+ genitivo)",
+    "hu": "javára (+ birtokos eset)"
+  },
+  "zulasten": {
+    "en": "at the expense of (+ genitive)",
+    "es": "a costa de (+ genitivo)",
+    "hu": "kárára, terhére (+ birtokos eset)"
+  },
+  "zum": {
+    "en": "to the (zu dem)",
+    "es": "al, hacia el (zu dem)",
+    "hu": "-hoz, -hez (zu dem)"
+  },
+  "zumal": {
+    "en": "especially since",
+    "es": "sobre todo porque",
+    "hu": "főleg mivel"
+  },
+  "zur": {
+    "en": "to the (zu der)",
+    "es": "a la, hacia la (zu der)",
+    "hu": "-hoz, -hez, -ra (zu der)"
+  },
+  "zweiundzwanzig": {
+    "en": "twenty-two",
+    "es": "veintidós",
+    "hu": "huszonkettő"
+  }
+}
