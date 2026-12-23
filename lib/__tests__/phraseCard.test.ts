@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { findPcicItem, setPcicTarget, type PcicItem } from '@/data/pcic';
+import { findPcicItem, levelOfItem, setPcicTarget, type PcicItem } from '@/data/pcic';
 import type { WordEntry } from '@/data/words';
 import { glossPhrases, type GlossInfo } from '@/lib/games/gloss';
 import { gradePcicAnswer } from '@/lib/pcicMatch';
@@ -28,7 +28,7 @@ function check(card: Record<string, unknown>): string {
     }
     const file = path.join(dir, 'b1.json');
     const b1 = JSON.parse(fs.readFileSync(file, 'utf8'));
-    b1.push({ order: max + 1, level: 'B1', pos: 'phrase', lemma: 'sin falta', es: 'sin falta', en: 'without fail', sentence_es: 'Te llamo hoy sin falta.', sentence_en: "I'll call you today without fail.", sentence_lemmas: ['te', 'llamar', 'hoy', 'sin falta', 'sin falta'], ...card });
+    b1.push({ order: max + 1, level: 'B1', pos: 'phrase', lemma: 'sin demora', es: 'sin demora', en: 'without delay', sentence_es: 'Te llamo hoy sin demora.', sentence_en: "I'll call you today without delay.", sentence_lemmas: ['te', 'llamar', 'hoy', 'sin demora', 'sin demora'], ...card });
     fs.writeFileSync(file, JSON.stringify(b1));
     const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'words-open-check.mjs'), '--dir', dir, '--level', 'b1'], { encoding: 'utf8' });
     return r.stdout;
@@ -45,7 +45,7 @@ describe('words-open-check: a phrase card', () => {
   });
 
   it('rejects a phrase of one word', () => {
-    expect(check({ lemma: 'falta', es: 'falta', sentence_lemmas: ['te', 'llamar', 'hoy', 'sin', 'falta'] })).toMatch(/R2: 1 hiba/);
+    expect(check({ lemma: 'demora', es: 'demora', sentence_lemmas: ['te', 'llamar', 'hoy', 'sin', 'demora'] })).toMatch(/R2: 1 hiba/);
   });
 
   it('rejects a word card with a space', () => {
@@ -53,7 +53,7 @@ describe('words-open-check: a phrase card', () => {
   });
 
   it('rejects a phrase that is broken up in its sentence', () => {
-    const out = check({ sentence_es: 'Te llamo sin hoy falta.', sentence_lemmas: ['te', 'llamar', 'sin falta', 'hoy', 'sin falta'] });
+    const out = check({ sentence_es: 'Te llamo sin hoy demora.', sentence_lemmas: ['te', 'llamar', 'sin demora', 'hoy', 'sin demora'] });
     expect(out).toMatch(/R4: \d+ hiba/);
   });
 });
@@ -119,13 +119,13 @@ describe('the card "al rato"', () => {
   beforeAll(() => setPcicTarget('es'));
   const card = () => findPcicItem('o5383')!;
 
-  it('has the phrase chip, the whole phrase as its gap and adverbs as its distractors', () => {
+  it('has the phrase chip, the whole phrase as its gap and other phrases as its distractors', () => {
     expect(card()).toMatchObject({ es: 'al rato', kind: 'phrase', pos: 'phrase' });
     expect(posOf(card())).toEqual({ pos: 'phrase' });
     expect(gapTaskFor(card(), 'es')).toMatchObject({ before: 'Ahora estoy comiendo, te llamo ', answer: 'al rato', after: '.' });
     const pool = phraseDistractorsOf(card())!;
     expect(pool.length).toBeGreaterThanOrEqual(3);
-    expect(pool.filter((i) => i.kind === 'sentence' || i.pos !== 'adv')).toEqual([]);
+    expect(pool.filter((i) => i.kind === 'sentence' || i.pos !== 'phrase' || !['A1', 'A2', 'B1'].includes(levelOfItem(i.id)!))).toEqual([]);
   });
 
   it('a tap on "al" shows the phrase, a tap on "rato" the card of rato', () => {

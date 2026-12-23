@@ -3967,6 +3967,7 @@
     "lemma": "cómodo",
     "es": "cómodo",
     "en": "comfortable",
+    "hint_en": "This old sofa is very *comfortable*.",
     "sentence_es": "Esta silla es muy cómoda.",
     "sentence_en": "This chair is very comfortable.",
     "sentence_lemmas": ["este", "silla", "ser", "muy", "cómodo"]
@@ -4168,6 +4169,7 @@
     "lemma": "alrededor",
     "es": "alrededor",
     "en": "around",
+    "hint_en": "We sat *around* the table.",
     "sentence_es": "Caminamos alrededor de la plaza cada tarde.",
     "sentence_en": "We walk around the square every afternoon.",
     "sentence_lemmas": ["caminar", "alrededor", "de", "el", "plaza", "cada", "tarde"]
@@ -4212,6 +4214,7 @@
     "lemma": "contra",
     "es": "contra",
     "en": "against",
+    "hint_en": "He leaned the bike *against* it.",
     "sentence_es": "El sábado jugamos contra otra escuela.",
     "sentence_en": "On Saturday we play against another school.",
     "sentence_lemmas": ["el", "sábado", "jugar", "contra", "otro", "escuela"]
@@ -7099,6 +7102,7 @@
     "lemma": "normalmente",
     "es": "normalmente / generalmente",
     "en": "normally, usually",
+    "hint_en": "I *usually* walk to work.",
     "sentence_es": "Normalmente desayuno a las siete.",
     "sentence_en": "Normally I have breakfast at seven.",
     "sentence_lemmas": ["normalmente", "desayunar", "a", "el", "siete"]
@@ -7122,6 +7126,7 @@
     "lemma": "realmente",
     "es": "realmente",
     "en": "really, truly",
+    "hint_en": "What do you *really* want?",
     "sentence_es": "¿Realmente quieres viajar solo?",
     "sentence_en": "Do you really want to travel alone?",
     "sentence_lemmas": ["realmente", "querer", "viajar", "solo"]
@@ -7133,6 +7138,7 @@
     "lemma": "finalmente",
     "es": "finalmente",
     "en": "finally, at last",
+    "hint_en": "*Finally*, I would like to thank you.",
     "sentence_es": "Finalmente llega el día, finalmente empieza nuestro viaje.",
     "sentence_en": "The day finally arrives; our journey finally begins.",
     "sentence_lemmas": ["finalmente", "llegar", "el", "día", "finalmente", "empezar", "nuestro", "viaje"]
