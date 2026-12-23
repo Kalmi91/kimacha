@@ -223,6 +223,27 @@ function columnNeeds(header: string[], rows: string[][]): { min: number[]; ideal
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /**
+ * The shares of the columns in `available` px: in the ratio of the ideal widths, but a column that would get less than its
+ * longest word needs keeps that much, and the others share the rest. Call it only when the minimums fit together.
+ * GRID_CHAR_PX is an average, a word of wide letters or a bold label is up to a tenth wider, so that is kept too when there is room.
+ */
+function shareWidths({ min, ideal }: { min: number[]; ideal: number[] }, available: number): number[] {
+  const safe = min.map((w) => w + (w - GRID_CELL_PAD) * 0.1);
+  const need = sum(safe) <= available ? safe : min;
+  const kept = new Set<number>();
+  while (kept.size < ideal.length) {
+    const free = ideal.map((_, i) => i).filter((i) => !kept.has(i));
+    const room = available - sum([...kept].map((i) => need[i]));
+    const share = sum(free.map((i) => ideal[i]));
+    const widths = ideal.map((w, i) => (kept.has(i) ? need[i] : (w * room) / share));
+    const short = free.filter((i) => widths[i] < need[i]);
+    if (short.length === 0) return kept.size === 0 ? ideal : widths;
+    short.forEach((i) => kept.add(i));
+  }
+  return need;
+}
+
+/**
  * Decides how a reference table is drawn in `available` px: as a grid when every column can hold its longest word,
  * swapped (rows become columns, the first column the header) when that makes it fit, otherwise as a stack of row cards
  * (the row label as the title, "column name: value" lines under it). Nothing is ever cut off or scrolled sideways.
@@ -230,14 +251,14 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 export function planGridTable(header: string[], rows: string[][], available: number): GridPlan {
   const direct = columnNeeds(header, rows);
   if (sum(direct.min) <= available) {
-    return { header, rows, transposed: false, mode: 'grid', weights: direct.ideal };
+    return { header, rows, transposed: false, mode: 'grid', weights: shareWidths(direct, available) };
   }
   if (header.length >= 3 && rows.length >= 1) {
     const th = [header[0], ...rows.map((r) => r[0])];
     const tr = header.slice(1).map((h, ci) => [h, ...rows.map((r) => r[ci + 1] ?? '')]);
     const swapped = columnNeeds(th, tr);
     if (sum(swapped.min) <= available) {
-      return { header: th, rows: tr, transposed: true, mode: 'grid', weights: swapped.ideal };
+      return { header: th, rows: tr, transposed: true, mode: 'grid', weights: shareWidths(swapped, available) };
     }
   }
   return { header, rows, transposed: false, mode: 'stack', weights: direct.ideal };
