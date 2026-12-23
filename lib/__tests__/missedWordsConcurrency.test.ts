@@ -20,7 +20,7 @@ beforeEach(async () => {
   resetMissedSeedCache();
 });
 
-it.failing('two misses of one word recorded at the same time both count', async () => {
+it('two misses of one word recorded at the same time both count', async () => {
   await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
   await Promise.all([recordWordAnswer(W1, false, PAIR), recordWordAnswer(W1, false, PAIR)]);
   expect((await row(W1))?.misses).toBe(2);
