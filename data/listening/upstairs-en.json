@@ -1,0 +1,30 @@
+{
+  "id": "en-upstairs",
+  "lang": "en",
+  "level": "B1",
+  "durationSec": 133,
+  "pairs": [],
+  "questions": [
+    { "id": "u1", "q": "Why does Mary go up to the third floor?", "options": ["To say hello and to talk about the noise", "To ask for help with some boxes", "To invite Robert to a concert"], "answer": 0 },
+    { "id": "u2", "q": "“Was he selling carpets?” What does Mary mean?", "options": ["She would like to buy a carpet too", "The man in the store just wanted to sell one", "The carpet is too small for the room"], "answer": 1 },
+    {
+      "id": "u3",
+      "q": "“They're a welcome present, and also a bribe.” What does Mary mean?",
+      "options": ["She wants something in return for the cookies", "She wants money for the cookies", "The cookies are from another neighbor"],
+      "answer": 0,
+      "note": {
+        "en": "A bribe is money or a present that you give somebody so that they do what you want. Mary says it as a joke, but it is also true: she hopes the cookies will make Robert play less.",
+        "es": "“Bribe” es un soborno: dinero o un regalo para que alguien haga lo que tú quieres. Mary lo dice en broma, pero es verdad: espera que con las galletas Robert toque menos.",
+        "de": "„Bribe“ ist Bestechung: Geld oder ein Geschenk, damit jemand tut, was man will. Mary sagt es im Scherz, aber es stimmt auch: Sie hofft, dass Robert dank der Kekse weniger spielt.",
+        "hu": "A „bribe” kenőpénz, megvesztegetés: pénz vagy ajándék, hogy valaki azt tegye, amit szeretnél. Mary viccnek szánja, de igaz is: azt reméli, hogy a sütiért cserébe Robert kevesebbet dobol."
+      }
+    },
+    { "id": "u4", "q": "When does Mary sleep this month?", "options": ["At night", "From morning until about two", "In the evening"], "answer": 1 },
+    { "id": "u5", "q": "What is Robert's job now?", "options": ["He plays in a band every weekend", "He works in a music store", "He teaches music"], "answer": 2 },
+    { "id": "u6", "q": "What do they agree on for this month?", "options": ["Robert will only play after two", "Robert will only play on Sundays", "Robert will stop playing"], "answer": 0 },
+    { "id": "u7", "q": "What does Mary like about Sundays?", "options": ["Her friends visit her", "Robert plays slow songs", "Nothing happens"], "answer": 2 },
+    { "id": "u8", "q": "What is Robert thinking of buying?", "options": ["A thicker carpet", "An electronic drum kit", "A fifth guitar"], "answer": 1 },
+    { "id": "u9", "q": "“A lovely man. Very quiet.” What is Mary telling Robert?", "options": ["She would like to have the recipe", "The man before him was ill", "She hopes that he will be quiet too"], "answer": 2 },
+    { "id": "u10", "q": "Which song can Robert play any time?", "options": ["The one he starts with at ten", "The slow one, his father's song", "The one he played with his band"], "answer": 1 }
+  ]
+}

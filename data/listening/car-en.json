@@ -1,0 +1,30 @@
+{
+  "id": "en-car",
+  "lang": "en",
+  "level": "B2",
+  "durationSec": 137,
+  "pairs": [],
+  "questions": [
+    { "id": "k1", "q": "What does Karen think when she sees the car?", "options": ["It is bigger than in the photos", "It is smaller and less blue than in the photos", "It looks exactly like the photos"], "answer": 1 },
+    { "id": "k2", "q": "Where did Karen have to turn left?", "options": ["At a giant tooth", "At a gas station", "At a dentist's new office"], "answer": 0 },
+    { "id": "k3", "q": "Why is James selling the car?", "options": ["He can't afford the repairs", "His wife has never liked it", "His daughter's place has only one parking space"], "answer": 2 },
+    { "id": "k4", "q": "What happened to the car by the back door?", "options": ["A shopping cart hit it", "Somebody tried to break in", "James drove it into a wall"], "answer": 0 },
+    { "id": "k5", "q": "What does Karen notice on the mechanic's paper?", "options": ["That the car was in an accident", "How much the repair would cost", "That the light can't be fixed"], "answer": 1 },
+    {
+      "id": "k6",
+      "q": "“I'll let you off the hook for the shopping cart.” What does Karen mean?",
+      "options": ["She wants to pay less because of that too", "She wants James to repair the door", "She won't ask for money off because of that"],
+      "answer": 2,
+      "note": {
+        "en": "To let somebody off the hook means not to punish them or not to make them pay for something, although you could. Karen could also ask for a lower price because of the mark on the door, but she decides not to.",
+        "es": "“To let somebody off the hook” significa perdonarle algo a alguien, no exigirle que pague o responda por ello. Karen también podría pedir una rebaja por el golpe en la puerta, pero lo deja pasar.",
+        "de": "„To let somebody off the hook“ heißt, jemanden davonkommen zu lassen, etwas nicht von ihm zu verlangen, obwohl man könnte. Karen könnte auch wegen der Delle an der Tür weniger zahlen wollen, verzichtet aber darauf.",
+        "hu": "A „to let somebody off the hook” azt jelenti: elnézni valakinek valamit, nem számon kérni rajta, pedig lehetne. Karen az ajtó sérülése miatt is kérhetne engedményt, de ettől eltekint."
+      }
+    },
+    { "id": "k7", "q": "What does James add to his offer?", "options": ["The winter tires", "The canoe", "A new sensor"], "answer": 0 },
+    { "id": "k8", "q": "What price do they agree on?", "options": ["$5,900", "$5,800", "$6,000"], "answer": 1 },
+    { "id": "k9", "q": "What does Karen promise to do as well?", "options": ["Help with the canoe", "Pick up the tires later", "Talk to his wife"], "answer": 0 },
+    { "id": "k10", "q": "How does Karen feel about the canoe at the end?", "options": ["She is sure that she won't buy it", "She thinks that it is too old", "She is beginning to like it"], "answer": 2 }
+  ]
+}

@@ -109,6 +109,21 @@ ones are by Joseph Sardin, [bigsoundbank.com](https://bigsoundbank.com), release
 | Car engine | [bigsoundbank.com](https://bigsoundbank.com/cars-interior-off-s0557.html) |
 | Apartment door | [bigsoundbank.com](https://bigsoundbank.com/apartment-door-closing-1-s1704.html) |
 
+## Sounds of the English listening stories: bigsoundbank.com
+
+The English listening stories in `assets/listening/` have background sounds mixed under them. The recorded
+ones are by Joseph Sardin, [bigsoundbank.com](https://bigsoundbank.com), released as
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/); they were cut, filtered and mixed with the speech.
+
+| Sound | Source |
+| --- | --- |
+| Station hall | [bigsoundbank.com](https://bigsoundbank.com/gare-du-nord-paris-s0634.html) |
+| Bus | [bigsoundbank.com](https://bigsoundbank.com/london-bus-s0644.html) |
+| Wooden stairs | [bigsoundbank.com](https://bigsoundbank.com/step-wooden-staircase-1-s3212.html) |
+| Knock on a door | [bigsoundbank.com](https://bigsoundbank.com/knock-on-a-light-door-s0374.html) |
+| Spoon in a mug | [bigsoundbank.com](https://bigsoundbank.com/spoon-into-a-mug-of-coffee-s0410.html) |
+| Apartment door | [bigsoundbank.com](https://bigsoundbank.com/apartment-door-closing-1-s1704.html) |
+
 ## Fonts
 
 The fonts in `assets/fonts/` are bundled so the app themes look the same on every device. The copyright

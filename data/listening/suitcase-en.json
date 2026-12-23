@@ -1,0 +1,30 @@
+{
+  "id": "en-suitcase",
+  "lang": "en",
+  "level": "A2",
+  "durationSec": 144,
+  "pairs": [],
+  "questions": [
+    { "id": "s1", "q": "How does Linda know that it is the wrong suitcase?", "options": ["It is the wrong color", "Its wheels work too well", "It has another name on it"], "answer": 1 },
+    { "id": "s2", "q": "What did she find in it?", "options": ["A lamp", "Two sweaters and boots", "Eleven bottles of hot sauce"], "answer": 2 },
+    { "id": "s3", "q": "Where did Linda fly from?", "options": ["Houston", "Boston", "Miami"], "answer": 0 },
+    { "id": "s4", "q": "Who is the lamp for?", "options": ["The man at the hotel", "Linda's niece", "Linda herself"], "answer": 1 },
+    { "id": "s5", "q": "What does Linda think of the lamp?", "options": ["It is ugly", "It is too small", "It is too expensive"], "answer": 0 },
+    { "id": "s6", "q": "Where is Linda's suitcase now?", "options": ["On another plane", "At her hotel on Pine Street", "At a hotel downtown"], "answer": 2 },
+    {
+      "id": "s7",
+      "q": "“For who? A fire station?” Why does Linda say this?",
+      "options": ["She is joking about how hot the sauce is", "She wants to call the fire station", "She works at a fire station"],
+      "answer": 0,
+      "note": {
+        "en": "Hot sauce “burns” in your mouth. Eleven bottles are so much “fire” that Linda jokes the present must be for firefighters. She does not really think so.",
+        "es": "La salsa picante “quema” en la boca. Once botellas son tanto “fuego” que Linda dice en broma que el regalo debe ser para los bomberos (fire station: estación de bomberos). No lo piensa en serio.",
+        "de": "Scharfe Soße „brennt“ im Mund. Elf Flaschen sind so viel „Feuer“, dass Linda scherzt, das Geschenk müsse für die Feuerwehr sein (fire station: Feuerwache). Ernst meint sie das nicht.",
+        "hu": "A csípős szósz „ég” az ember szájában. Tizenegy üveg annyi „tűz”, hogy Linda szerint ez csak a tűzoltóknak lehet ajándék (fire station: tűzoltóság). Nem gondolja komolyan."
+      }
+    },
+    { "id": "s8", "q": "Why is noon tomorrow too late for Linda?", "options": ["Her plane leaves in the morning", "The wedding is at eleven", "The office is closed tomorrow"], "answer": 1 },
+    { "id": "s9", "q": "When can David send a driver?", "options": ["At half past seven", "At half past eight", "In twenty-four hours"], "answer": 1 },
+    { "id": "s10", "q": "What should Linda do if the driver isn't there by nine?", "options": ["Call the airline", "Go back to the airport", "Call David"], "answer": 2 }
+  ]
+}
