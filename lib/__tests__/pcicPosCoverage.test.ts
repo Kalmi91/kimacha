@@ -24,10 +24,10 @@ const DET_INTERJ_IDS = new Set(OPEN_CARDS.filter((c) => c.pos === 'det' || c.pos
 describe('posOf coverage', () => {
   beforeAll(() => setPcicTarget('es'));
 
-  it('the det/interj cards (26 words, e.g. o883 adiós) also get a part-of-speech chip', () => {
-    expect(DET_INTERJ_IDS.size).toBe(26);
+  it('the det/interj cards (31 words, e.g. o883 adiós) also get a part-of-speech chip', () => {
+    expect(DET_INTERJ_IDS.size).toBe(31);
     const items = (['A1', 'A2', 'B1', 'B2', 'C1'] as const).flatMap((l) => pcicItemsForLevel(l)).filter((i) => DET_INTERJ_IDS.has(i.id));
-    expect(items).toHaveLength(26);
+    expect(items).toHaveLength(31);
     expect(items.filter((i) => posOf({ es: i.es, kind: i.kind, pos: i.pos }) === null).map((i) => i.id)).toEqual([]);
     expect(posOf({ es: 'adiós', kind: 'word', pos: items.find((i) => i.id === 'o883')?.pos })?.pos).toBe('interj');
   });

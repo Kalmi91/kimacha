@@ -195,12 +195,12 @@ const KIND_VERBS: Record<Kind, string> = {
   // e → ie (-ar, -er)
   ie:
     'pensar empezar cerrar despertar sentar calentar temblar recomendar confesar gobernar regar negar merendar apretar reventar ' +
-    'sembrar enterrar atravesar tropezar desplegar manifestar encerrar entender perder defender encender tender atender ' +
+    'sembrar enterrar atravesar tropezar desplegar manifestar encerrar fregar restregar entender perder defender encender tender atender ' +
     'extender ascender descender',
   // o → ue (-ar, -er)
   ue:
     'contar encontrar recordar acordar acostar recostar costar mostrar demostrar probar aprobar comprobar apostar volar sonar soñar ' +
-    'colgar rogar renovar almorzar tostar soltar colar poblar descontar esforzar reforzar volver devolver resolver envolver ' +
+    'colgar rogar renovar almorzar tostar soltar colar consolar rodar volcar poblar descontar esforzar reforzar volver devolver resolver envolver ' +
     'revolver mover promover conmover doler morder moler torcer cocer oler absolver',
   // -ir: e → ie, and e → i where the stress is off (sintió, sintamos)
   'ie-ir': 'sentir mentir preferir sugerir divertir advertir convertir invertir hervir transferir requerir referir desmentir revertir herir arrepentir',
@@ -274,6 +274,7 @@ function reirLike(prefix: string): Spec {
 const SINGLES: Record<string, Spec> = {
   jugar: { cls: 'ar', s0: 'jug', ss: 'jueg' },
   andar: { cls: 'ar', s0: 'and', ss: 'and', ind: 'anduv' },
+  avergonzar: { cls: 'ar', s0: 'avergonz', ss: 'avergüenz' },
   caber: { cls: 'er', s0: 'cab', ss: 'cab', yo: 'quep', ind: 'cup', fut: ['cabr'] },
   valer: { cls: 'er', s0: 'val', ss: 'val', yo: 'valg', fut: ['valdr'] },
   adquirir: { cls: 'ir', s0: 'adquir', ss: 'adquier' },
@@ -341,7 +342,7 @@ function getTable(): Map<string, Spec> {
   t.set('deshacer', hacerLike('desh'));
   t.set('satisfacer', hacerLike('satisf'));
   for (const inf of ['traer', 'distraer', 'atraer']) t.set(inf, traerLike(inf.slice(0, -5)));
-  for (const inf of ['reír', 'sonreír', 'freír']) t.set(inf, reirLike(inf.slice(0, -4)));
+  for (const inf of ['reír', 'sonreír', 'freír', 'sofreír']) t.set(inf, reirLike(inf.slice(0, -4)));
   for (const [inf, spec] of Object.entries(SINGLES)) t.set(inf, spec);
   return (table = t);
 }

@@ -442,7 +442,7 @@
     "level": "A1",
     "pos": "noun",
     "lemma": "amigo",
-    "es": "el amigo",
+    "es": "el amigo / el cuate",
     "en": "friend",
     "sentence_es": "Él es mi amigo.",
     "sentence_en": "He is my friend.",
@@ -4491,6 +4491,7 @@
     "lemma": "pájaro",
     "es": "el pájaro",
     "en": "bird",
+    "hint_en": "The *bird* sings in its cage.",
     "sentence_es": "El pájaro canta, mi gato no duerme.",
     "sentence_en": "The bird sings, my cat does not sleep.",
     "sentence_lemmas": ["el", "pájaro", "cantar", "mi", "gato", "no", "dormir"]
@@ -4500,7 +4501,7 @@
     "level": "A1",
     "pos": "noun",
     "lemma": "cerdo",
-    "es": "el cerdo",
+    "es": "el cerdo / el marrano",
     "en": "pig",
     "sentence_es": "El cerdo come mucho y es gordo.",
     "sentence_en": "The pig eats a lot and is fat.",
@@ -4942,6 +4943,7 @@
     "lemma": "novio",
     "es": "el novio",
     "en": "boyfriend, fiance",
+    "hint_en": "Her *boyfriend* sends her flowers.",
     "sentence_es": "Ella tiene novio y él es muy amable.",
     "sentence_en": "She has a boyfriend and he is very kind.",
     "sentence_lemmas": ["ella", "tener", "novio", "y", "él", "ser", "muy", "amable"]
