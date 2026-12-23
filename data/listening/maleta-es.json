@@ -1,0 +1,76 @@
+{
+  "id": "es-maleta",
+  "lang": "es",
+  "level": "A2",
+  "durationSec": 172,
+  "pairs": [],
+  "questions": [
+    { "id": "m1", "q": "¿Qué problema tiene Sofía en el hotel?", "options": ["No encuentra su papel en el hotel", "La maleta que tiene no es de ella", "Su maleta negra ya está muy rota"], "answer": 1 },
+    {
+      "id": "m2",
+      "q": "«¿No es suya?» ¿Qué pregunta Alejandro?",
+      "options": ["Si la maleta no es de Sofía", "Si la maleta no es del señor", "Si la maleta no es del hotel"],
+      "answer": 0,
+      "note": {
+        "en": "“Suyo, suya” can mean his, hers, theirs or yours (usted). Here Alejandro is talking to Sofía, so it means “yours”; she answers about herself with “mía”. One more example: “¿Esta chamarra es suya? Sí, es mía.”",
+        "es": "“Suyo, suya” puede ser de él, de ella, de ellos o de usted. Aquí Alejandro habla con Sofía, así que quiere decir “de usted”, y ella contesta con “mía”. Otro ejemplo: “¿Esta chamarra es suya? Sí, es mía.”",
+        "de": "„Suyo, suya“ kann „sein“, „ihr“ oder (bei usted) „Ihr“ bedeuten. Hier spricht Alejandro mit Sofía, also heißt es „Ihr“, und sie antwortet mit „mía“. Noch ein Beispiel: „¿Esta chamarra es suya? Sí, es mía.“",
+        "hu": "A „suyo, suya” jelentheti, hogy az övé, az övék vagy az Öné (usted). Itt Alejandro Sofíához beszél, ezért „az Öné”, ő pedig a „mía” szóval válaszol magáról. Még egy példa: „¿Esta chamarra es suya? Sí, es mía.”"
+      }
+    },
+    { "id": "m3", "q": "¿Qué hay en la maleta que ahora tiene Sofía?", "options": ["Vestidos y un suéter verde", "Un plato azul y unas sandalias", "Salsas y unos zapatos de hombre"], "answer": 2 },
+    {
+      "id": "m4",
+      "q": "«A las siete salió un señor de la habitación doce.» ¿Qué dice «salió»?",
+      "options": ["Que pasó una vez, a esa hora", "Que pasaba todas las mañanas", "Que va a pasar un poco más tarde"],
+      "answer": 0,
+      "note": {
+        "en": "“Salió” tells what happened: one action, finished, at a given time. It is the past you use to tell what someone did. One more example: “Ayer salí de mi casa a las ocho.”",
+        "es": "“Salió” cuenta lo que pasó: una acción terminada, en un momento concreto. Es el pasado para contar qué hizo alguien. Otro ejemplo: “Ayer salí de mi casa a las ocho.”",
+        "de": "„Salió“ erzählt, was passiert ist: eine abgeschlossene Handlung zu einem bestimmten Zeitpunkt. Mit dieser Vergangenheit sagt man, was jemand getan hat. Noch ein Beispiel: „Ayer salí de mi casa a las ocho.“",
+        "hu": "A „salió” azt mondja el, mi történt: egyszeri, befejezett cselekvés egy adott időpontban. Ezzel a múlt idővel meséljük el, mit tett valaki. Még egy példa: „Ayer salí de mi casa a las ocho.”"
+      }
+    },
+    {
+      "id": "m5",
+      "q": "«El señor tenía mucha prisa, llevaba una maleta negra y hablaba por teléfono.» ¿Qué cuentan estas palabras?",
+      "options": ["Qué hizo el señor después de salir", "Cómo estaba el señor cuando salió", "Qué hace el señor todos los días"],
+      "answer": 1,
+      "note": {
+        "en": "“Tenía, llevaba, hablaba” describe the scene: what was going on at that moment. What happened is told with forms like “salió”. One more example: “Cuando llegué, mi hermano comía y veía la tele.”",
+        "es": "“Tenía, llevaba, hablaba” describen la escena: lo que estaba pasando en ese momento. Lo que pasó se cuenta con formas como “salió”. Otro ejemplo: “Cuando llegué, mi hermano comía y veía la tele.”",
+        "de": "„Tenía, llevaba, hablaba“ beschreiben die Szene: was in dem Moment gerade so war. Was passiert ist, erzählt man mit Formen wie „salió“. Noch ein Beispiel: „Cuando llegué, mi hermano comía y veía la tele.“",
+        "hu": "A „tenía, llevaba, hablaba” a helyzetet írja le: mi zajlott éppen akkor. Azt, hogy mi történt, a „salió” típusú alakokkal mondjuk. Még egy példa: „Cuando llegué, mi hermano comía y veía la tele.”"
+      }
+    },
+    { "id": "m6", "q": "¿Qué le dijo a Sofía la señora del mercado?", "options": ["Que el plato era muy caro para regalo", "Que envolviera el plato en un suéter", "Que en la maleta el plato se rompe"], "answer": 2 },
+    {
+      "id": "m7",
+      "q": "La señora dice que no, pero Sofía cuenta: «Lo puse en la maleta.» ¿Qué hizo?",
+      "options": ["Metió el plato en la maleta", "Dejó el plato con la señora", "Pensó meterlo, pero no lo hizo"],
+      "answer": 0,
+      "note": {
+        "en": "“Puse” is the past of “poner” for “yo”: I put. It is irregular, and “lo” stands for the plate. One more example: “Puse las llaves en la mesa.”",
+        "es": "“Puse” es el pasado de “poner” con “yo”. Es irregular, y “lo” se refiere al plato. Otro ejemplo: “Puse las llaves en la mesa.”",
+        "de": "„Puse“ ist die Vergangenheit von „poner“ für „yo“: ich legte. Die Form ist unregelmäßig, und „lo“ steht für den Teller. Noch ein Beispiel: „Puse las llaves en la mesa.“",
+        "hu": "A „puse” a „poner” múlt ideje „yo” alanyra: betettem. Rendhagyó alak, a „lo” pedig a tányért jelenti. Még egy példa: „Puse las llaves en la mesa.”"
+      }
+    },
+    { "id": "m8", "q": "¿Por qué dice Alejandro que los vestidos no son un regalo del hotel?", "options": ["Porque Sofía quiere dárselos al hotel", "Porque el señor cree que se los regalaron", "Porque el señor quiere pagar por ellos"], "answer": 1 },
+    { "id": "m9", "q": "¿Por qué no se va todavía el señor?", "options": ["No quiere irse sin sus salsas", "No quiere irse sin ver el plato", "Su avión sale hasta la noche"], "answer": 0 },
+    {
+      "id": "m10",
+      "q": "«Viene para acá en un taxi.» ¿Qué quiere decir?",
+      "options": ["El señor va en taxi al aeropuerto", "El señor ya llegó en taxi al hotel", "El señor va en taxi al hotel"],
+      "answer": 2,
+      "note": {
+        "en": "“Acá” is here, where the speaker is, and “para acá” means in this direction. “Viene” says that he is on his way. One more example: “Mi mamá viene para acá, llega en diez minutos.”",
+        "es": "“Acá” es aquí, donde está quien habla, y “para acá” es hacia aquí. “Viene” dice que está en camino. Otro ejemplo: “Mi mamá viene para acá, llega en diez minutos.”",
+        "de": "„Acá“ ist hier, wo der Sprecher ist, und „para acá“ heißt hierher. „Viene“ sagt, dass er unterwegs ist. Noch ein Beispiel: „Mi mamá viene para acá, llega en diez minutos.“",
+        "hu": "Az „acá” az itt, ahol a beszélő van, a „para acá” pedig azt jelenti: ide. A „viene” azt mondja, hogy már úton van. Még egy példa: „Mi mamá viene para acá, llega en diez minutos.”"
+      }
+    },
+    { "id": "m11", "q": "¿Cómo está el plato de Sofía?", "options": ["Roto, dentro de una de sus sandalias", "Entero, dentro de su suéter verde", "Entero, en una mesa del aeropuerto"], "answer": 1 },
+    { "id": "m12", "q": "¿Para qué quiere Sofía un listón rojo para cada maleta?", "options": ["Para que el taxista sepa cuál es la suya", "Para que las dos se vean como regalos", "Para no confundir otra vez las maletas"], "answer": 2 }
+  ]
+}

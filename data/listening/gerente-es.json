@@ -1,0 +1,87 @@
+{
+  "id": "es-gerente",
+  "lang": "es",
+  "level": "B2",
+  "durationSec": 165,
+  "pairs": [],
+  "questions": [
+    { "id": "ge1", "q": "¿Qué hizo José Luis antes de entrar a la oficina?", "options": ["Puso letreros en las máquinas", "Estuvo mirando el gimnasio", "Estuvo hablando con los clientes"], "answer": 1 },
+    {
+      "id": "ge2",
+      "q": "«Si alguien se cayera, el problema sería de ustedes.» ¿Qué quiere decir?",
+      "options": ["Hay un riesgo, y el gimnasio tendría que responder", "Ya se cayó alguien, y ahora los van a demandar", "Si hay una caída, la culpa será solo de la máquina"],
+      "answer": 0,
+      "note": {
+        "en": "“Si” plus “cayera” and then “sería” talks about something imagined: it has not happened, but it could. One more example: “Si tuviera tiempo, iría contigo.”",
+        "es": "“Si” más “cayera” y después “sería” sirve para imaginar algo que no ha pasado, pero que podría pasar. Otro ejemplo: “Si tuviera tiempo, iría contigo.”",
+        "de": "„Si“ mit „cayera“ und danach „sería“ beschreibt etwas Gedachtes: Es ist nicht passiert, könnte aber passieren. Noch ein Beispiel: „Si tuviera tiempo, iría contigo.“",
+        "hu": "A „si” a „cayera” alakkal, majd a „sería” elképzelt helyzetet ír le: nem történt meg, de megtörténhetne. Még egy példa: „Si tuviera tiempo, iría contigo.”"
+      }
+    },
+    { "id": "ge3", "q": "¿Por qué no lo recomendó su jefa?", "options": ["Porque él siempre le decía lo que pensaba", "Porque él nunca había sido gerente", "Porque no quería que él se fuera"], "answer": 2 },
+    {
+      "id": "ge4",
+      "q": "«Me pidió que le dijera que ya no había ningún puesto.» ¿Qué le pidió la jefa a Patricia?",
+      "options": ["Que engañara a José Luis sobre el puesto", "Que le avisara a ella si se abría un puesto", "Que averiguara por qué José Luis quiere irse"],
+      "answer": 0,
+      "note": {
+        "en": "A request told in the past takes “que” and a past subjunctive: “me pidió que le dijera”. Here “le” is José Luis. One more example: “Mi mamá me pidió que comprara pan.”",
+        "es": "Una petición contada en pasado lleva “que” y el subjuntivo en pasado: “me pidió que le dijera”. Aquí “le” es José Luis. Otro ejemplo: “Mi mamá me pidió que comprara pan.”",
+        "de": "Eine Bitte, von der man in der Vergangenheit erzählt, steht mit „que“ und dem Subjuntivo der Vergangenheit: „me pidió que le dijera“. „Le“ ist hier José Luis. Noch ein Beispiel: „Mi mamá me pidió que comprara pan.“",
+        "hu": "A múltban elmesélt kérés után „que” és múlt idejű subjuntivo áll: „me pidió que le dijera”. A „le” itt José Luis. Még egy példa: „Mi mamá me pidió que comprara pan.”"
+      }
+    },
+    { "id": "ge5", "q": "¿Por qué busca ahora un puesto de gerente?", "options": ["Quiere pagarle a su hija una mejor escuela", "Quiere conocer mejor la vida de su hija", "Quiere dejar de atender a tantos clientes"], "answer": 1 },
+    {
+      "id": "ge6",
+      "q": "«De nueve a seis, siempre y cuando no falte nadie.» ¿Qué quiere decir Patricia?",
+      "options": ["Ese horario vale aunque alguien falte", "Nadie puede irse antes de las seis", "Ese horario solo vale si están todos"],
+      "answer": 2,
+      "note": {
+        "en": "“Siempre y cuando” means only if: it sets a condition. It takes the subjunctive (“falte”). One more example: “Te presto el carro, siempre y cuando lo cuides.”",
+        "es": "“Siempre y cuando” quiere decir solo si: pone una condición. Lleva subjuntivo (“falte”). Otro ejemplo: “Te presto el carro, siempre y cuando lo cuides.”",
+        "de": "„Siempre y cuando“ heißt vorausgesetzt, dass: Es nennt eine Bedingung. Danach steht der Subjuntivo („falte“). Noch ein Beispiel: „Te presto el carro, siempre y cuando lo cuides.“",
+        "hu": "A „siempre y cuando” jelentése: feltéve, hogy. Feltételt szab, és subjuntivo áll utána („falte”). Még egy példa: „Te presto el carro, siempre y cuando lo cuides.”"
+      }
+    },
+    {
+      "id": "ge7",
+      "q": "«Le dije que sí, con tal de que no se fuera.» ¿Por qué aceptó José Luis?",
+      "options": ["Para no perder a ese cliente", "Porque la meta era fácil de lograr", "Para que el cliente se fuera contento"],
+      "answer": 0,
+      "note": {
+        "en": "“Con tal de que” means as long as, just so that: someone accepts something to get or avoid something else. It takes the subjunctive; here it is in the past (“fuera”). One more example: “Hago lo que sea, con tal de que no llores.”",
+        "es": "“Con tal de que” indica que alguien acepta algo para lograr o evitar otra cosa. Lleva subjuntivo; aquí va en pasado (“fuera”). Otro ejemplo: “Hago lo que sea, con tal de que no llores.”",
+        "de": "„Con tal de que“ heißt Hauptsache, dass: Man nimmt etwas in Kauf, um etwas anderes zu erreichen oder zu vermeiden. Danach steht der Subjuntivo, hier in der Vergangenheit („fuera“). Noch ein Beispiel: „Hago lo que sea, con tal de que no llores.“",
+        "hu": "A „con tal de que” jelentése: csak hogy, a lényeg, hogy. Valaki elfogad valamit, hogy mást elérjen vagy elkerüljön. Subjuntivo áll utána, itt múlt időben („fuera”). Még egy példa: „Hago lo que sea, con tal de que no llores.”"
+      }
+    },
+    {
+      "id": "ge8",
+      "q": "«Le habría dicho que no.» ¿Qué expresa José Luis?",
+      "options": ["Lo que le contestó al cliente aquel día", "Lo que le va a contestar la próxima vez", "Lo que habría hecho distinto, y ya no tiene remedio"],
+      "answer": 2,
+      "note": {
+        "en": "“Habría dicho” tells what someone would have done in the past but did not do. It cannot be changed any more. One more example: “Yo habría llamado antes.”",
+        "es": "“Habría dicho” cuenta lo que alguien habría hecho en el pasado, pero no hizo. Ya no se puede cambiar. Otro ejemplo: “Yo habría llamado antes.”",
+        "de": "„Habría dicho“ sagt, was jemand früher getan hätte, aber nicht getan hat. Ändern lässt es sich nicht mehr. Noch ein Beispiel: „Yo habría llamado antes.“",
+        "hu": "A „habría dicho” azt mondja el, mit tett volna valaki a múltban, de nem tette meg. Ezen már nem lehet változtatni. Még egy példa: „Yo habría llamado antes.”"
+      }
+    },
+    {
+      "id": "ge9",
+      "q": "Sobre la sandía de ocho kilos, José Luis dice: «Creo que me lo dijo a propósito.» ¿Qué sospecha?",
+      "options": ["Que el hombre lo comentó sin pensar en nada", "Que el hombre quiso recordarle su error", "Que el hombre quería pedirle que lo entrenara"],
+      "answer": 1,
+      "note": {
+        "en": "“A propósito” here means on purpose: it was not by chance. At the start of a sentence it can also mean by the way. One more example: “No lo rompí a propósito.”",
+        "es": "“A propósito” aquí quiere decir con intención, no por casualidad. Al principio de una frase también sirve para cambiar de tema. Otro ejemplo: “No lo rompí a propósito.”",
+        "de": "„A propósito“ heißt hier absichtlich, nicht zufällig. Am Satzanfang kann es auch übrigens bedeuten. Noch ein Beispiel: „No lo rompí a propósito.“",
+        "hu": "Az „a propósito” itt azt jelenti: szándékosan, nem véletlenül. Mondat elején azt is jelentheti: apropó. Még egy példa: „No lo rompí a propósito.”"
+      }
+    },
+    { "id": "ge10", "q": "Si un buen entrenador llegara tarde por el transporte, ¿qué haría José Luis?", "options": ["Le cambiaría el turno", "Le recordaría que no es indispensable", "Le descontaría dinero de su sueldo"], "answer": 0 },
+    { "id": "ge11", "q": "Según José Luis, ¿cómo se nota que un gerente es bueno?", "options": ["Nunca pide vacaciones ni falta un día", "Llega antes que todos los entrenadores", "Todo sigue bien cuando él no está"], "answer": 2 },
+    { "id": "ge12", "q": "¿Por qué no dice José Luis cuánto quiere ganar?", "options": ["Porque quiere ganar lo mismo que antes, o más", "Para que Patricia diga primero una cifra", "Porque todavía no sabe si le interesa el puesto"], "answer": 1 }
+  ]
+}

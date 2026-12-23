@@ -83,6 +83,32 @@ resized to 640 px.
 | de-b1-2 | `de-b1-2.jpg` | hrs51 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bern_Switzerland_2011.jpg) | resized to 640 px |
 | de-b2-1 | `de-b2-1.jpg` | Bybbisch94, Christian Gebhardt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20221224.Annaberg-Weihnachtsmarkt.-011.jpg) | resized to 640 px |
 
+## Listening story sounds: bigsoundbank.com
+
+The Spanish listening stories in `assets/listening/` have background sounds mixed under them. The recorded
+ones are by Joseph Sardin, [bigsoundbank.com](https://bigsoundbank.com), released as
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/); they were cut, filtered and mixed with the speech.
+
+| Sound | Source |
+| --- | --- |
+| Frying pan | [bigsoundbank.com](https://bigsoundbank.com/frying-in-the-pan-1-s0143.html) |
+| Cutting board | [bigsoundbank.com](https://bigsoundbank.com/cutting-board-zucchini-1-s2068.html) |
+| Plate on a table | [bigsoundbank.com](https://bigsoundbank.com/large-plate-set-on-table-s1189.html) |
+| Street | [bigsoundbank.com](https://bigsoundbank.com/little-parisian-street-s1713.html) |
+| Restaurant conversations | [bigsoundbank.com](https://bigsoundbank.com/small-restaurant-conversations-s3542.html) |
+| Counter bell | [bigsoundbank.com](https://bigsoundbank.com/counter-bell-3-s2531.html) |
+| Zip | [bigsoundbank.com](https://bigsoundbank.com/zip-7-s1862.html) |
+| Bottle on a table | [bigsoundbank.com](https://bigsoundbank.com/bottle-on-a-table-s0214.html) |
+| Water poured into a mug | [bigsoundbank.com](https://bigsoundbank.com/hot-water-in-mug-2-s3312.html) |
+| Teaspoon | [bigsoundbank.com](https://bigsoundbank.com/teaspoon-stainless-falls-s0404.html) |
+| Phone hung up | [bigsoundbank.com](https://bigsoundbank.com/phone-hung-up-3-s3355.html) |
+| Dumbbells | [bigsoundbank.com](https://bigsoundbank.com/dumbbell-use-1-s3290.html) |
+| Adhesive tape | [bigsoundbank.com](https://bigsoundbank.com/adhesive-tape-2-s0298.html) |
+| Pencil | [bigsoundbank.com](https://bigsoundbank.com/pencil-s0221.html) |
+| Car door | [bigsoundbank.com](https://bigsoundbank.com/car-door-s0655.html) |
+| Car engine | [bigsoundbank.com](https://bigsoundbank.com/cars-interior-off-s0557.html) |
+| Apartment door | [bigsoundbank.com](https://bigsoundbank.com/apartment-door-closing-1-s1704.html) |
+
 ## Fonts
 
 The fonts in `assets/fonts/` are bundled so the app themes look the same on every device. The copyright

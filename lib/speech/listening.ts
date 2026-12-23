@@ -9,6 +9,13 @@ import historia2 from '@/data/listening/historia2-es.json';
 import historia3 from '@/data/listening/historia3-es.json';
 import historia4 from '@/data/listening/historia4-es.json';
 import historia5 from '@/data/listening/historia5-es.json';
+import carro from '@/data/listening/carro-es.json';
+import receta from '@/data/listening/receta-es.json';
+import radio from '@/data/listening/radio-es.json';
+import maleta from '@/data/listening/maleta-es.json';
+import pozole from '@/data/listening/pozole-es.json';
+import gerente from '@/data/listening/gerente-es.json';
+import testamento from '@/data/listening/testamento-es.json';
 import piacHu from '@/data/listening/piac-hu.json';
 import alberletHu from '@/data/listening/alberlet-hu.json';
 import type { PcicTarget } from '@/data/pcic';
@@ -53,21 +60,35 @@ export const HISTORIA_2: ListeningData = historia2;
 export const HISTORIA_3: ListeningData = historia3;
 export const HISTORIA_4: ListeningData = historia4;
 export const HISTORIA_5: ListeningData = historia5;
+export const CARRO: ListeningData = carro;
+export const RECETA: ListeningData = receta;
+export const RADIO: ListeningData = radio;
+export const MALETA: ListeningData = maleta;
+export const POZOLE: ListeningData = pozole;
+export const GERENTE: ListeningData = gerente;
+export const TESTAMENTO: ListeningData = testamento;
 export const PIAC_HU: ListeningData = piacHu;
 export const ALBERLET_HU: ListeningData = alberletHu;
 
 /** The listening items of a target language, in the order of the list (empty = that target has none). */
 export function listeningItems(target: PcicTarget): ListeningData[] {
-  return target === 'es' ? [GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5] : target === 'en' ? [GREETINGS_EN] : target === 'hu' ? [PIAC_HU, ALBERLET_HU] : [];
+  return target === 'es' ? [GREETINGS, TAXI, LO, GUSTAR, TACO, HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5, MALETA, CARRO, POZOLE, RECETA, GERENTE, RADIO, TESTAMENTO] : target === 'en' ? [GREETINGS_EN] : target === 'hu' ? [PIAC_HU, ALBERLET_HU] : [];
 }
 
 /** The title of a listening item (the greetings are the default). */
 export function listenTitle(
   id: string,
-  sx: { taxiTitle: string; loTitle: string; gustarTitle: string; tacoTitle: string; historia1Title: string; historia2Title: string; historia3Title: string; historia4Title: string; historia5Title: string; greetTitle: string; piacTitle?: string; alberletTitle?: string },
+  sx: { taxiTitle: string; loTitle: string; gustarTitle: string; tacoTitle: string; historia1Title: string; historia2Title: string; historia3Title: string; historia4Title: string; historia5Title: string; greetTitle: string; piacTitle?: string; alberletTitle?: string; carroTitle?: string; recetaTitle?: string; radioTitle?: string; maletaTitle?: string; pozoleTitle?: string; gerenteTitle?: string; testamentoTitle?: string },
 ): string {
   if (id === 'hu-piac' && sx.piacTitle) return sx.piacTitle;
   if (id === 'hu-alberlet' && sx.alberletTitle) return sx.alberletTitle;
+  if (id === 'es-carro' && sx.carroTitle) return sx.carroTitle;
+  if (id === 'es-receta' && sx.recetaTitle) return sx.recetaTitle;
+  if (id === 'es-radio' && sx.radioTitle) return sx.radioTitle;
+  if (id === 'es-maleta' && sx.maletaTitle) return sx.maletaTitle;
+  if (id === 'es-pozole' && sx.pozoleTitle) return sx.pozoleTitle;
+  if (id === 'es-gerente' && sx.gerenteTitle) return sx.gerenteTitle;
+  if (id === 'es-testamento' && sx.testamentoTitle) return sx.testamentoTitle;
   return id === 'es-taxi'
     ? sx.taxiTitle
     : id === 'es-lo'
@@ -105,12 +126,26 @@ export function listenTeaser(
     historia5Teaser: string;
     piacTeaser?: string;
     alberletTeaser?: string;
+    carroTeaser?: string;
+    recetaTeaser?: string;
+    radioTeaser?: string;
+    maletaTeaser?: string;
+    pozoleTeaser?: string;
+    gerenteTeaser?: string;
+    testamentoTeaser?: string;
     greetTeaser: string;
     greetTeaserEn: string;
   },
 ): string {
   if (id === 'hu-piac' && sx.piacTeaser) return sx.piacTeaser;
   if (id === 'hu-alberlet' && sx.alberletTeaser) return sx.alberletTeaser;
+  if (id === 'es-carro' && sx.carroTeaser) return sx.carroTeaser;
+  if (id === 'es-receta' && sx.recetaTeaser) return sx.recetaTeaser;
+  if (id === 'es-radio' && sx.radioTeaser) return sx.radioTeaser;
+  if (id === 'es-maleta' && sx.maletaTeaser) return sx.maletaTeaser;
+  if (id === 'es-pozole' && sx.pozoleTeaser) return sx.pozoleTeaser;
+  if (id === 'es-gerente' && sx.gerenteTeaser) return sx.gerenteTeaser;
+  if (id === 'es-testamento' && sx.testamentoTeaser) return sx.testamentoTeaser;
   return id === 'es-taxi'
     ? sx.taxiTeaser
     : id === 'es-lo'

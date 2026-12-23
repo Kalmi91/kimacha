@@ -1,0 +1,32 @@
+{
+  "id": "es-receta",
+  "lang": "es",
+  "level": "B2",
+  "durationSec": 203,
+  "pairs": [],
+  "questions": [
+    { "id": "r1", "q": "¿Por qué tiene don Juan esa cara?", "options": ["Porque le subieron la tortilla y ya no le salen las cuentas del puesto", "Porque una cadena de restaurantes quiere comprarle la receta", "Porque tiene que cerrar el puesto"], "answer": 1 },
+    { "id": "r2", "q": "Don Juan dice que lleva tres noches leyendo el contrato «con calma». ¿Qué da a entender?", "options": ["Que por más que lo lee, no lo entiende", "Que ya lo entendió y solo le falta decidir si lo firma o no", "Que no ha tenido tiempo de abrirlo"], "answer": 0 },
+    { "id": "r3", "q": "¿Para qué le serviría el dinero?", "options": ["Para abrir un restaurante propio y competir con la cadena", "Para pagarle al muchacho que le ayuda", "Para arreglar el techo y dejar de madrugar un tiempo"], "answer": 2 },
+    {
+      "id": "r4",
+      "q": "«Lo malo siempre lo ponen en letra chiquita.» ¿Qué quiere decir don Juan?",
+      "options": ["Que las cláusulas más importantes las escriben al principio y en letra grande", "Que las condiciones que perjudican suelen estar donde casi nadie mira", "Que el contrato es demasiado corto para tanto dinero"],
+      "answer": 1,
+      "note": {
+        "en": "“La letra chiquita” is the small print: the conditions of a contract that are written small or hidden far down, where people rarely read them, and that are often bad for the person who signs.",
+        "es": "“La letra chiquita” son las condiciones de un contrato escritas en letra pequeña o escondidas al final, donde casi nadie lee, y que muchas veces perjudican a quien firma.",
+        "de": "„La letra chiquita“ ist das Kleingedruckte: die Bedingungen eines Vertrags, die klein geschrieben oder weit unten versteckt sind, wo sie kaum jemand liest, und die dem Unterzeichner oft schaden.",
+        "hu": "A „letra chiquita” az apró betűs rész: a szerződés kis betűvel írt vagy a végére eldugott feltételei, amelyeket ritkán olvasnak el, és amelyek sokszor az aláíró kárára vannak."
+      }
+    },
+    { "id": "r5", "q": "¿Qué dice la cláusula que encuentra Lupita?", "options": ["Que no podrá preparar ni vender su pastor, ni por medio de otros", "Que tendrá que preparar su pastor en los restaurantes de la cadena durante cinco años", "Que solo podrá vender en su esquina los jueves"], "answer": 0 },
+    { "id": "r6", "q": "¿Qué hacía el licenciado desde hace un año?", "options": ["Mandaba a sus compañeros de oficina a cenar ahí todos los jueves", "Le ofrecía dinero cada semana", "Comía ahí y apuntaba lo que don Juan decía de la carne"], "answer": 2 },
+    { "id": "r7", "q": "Cuando don Juan contesta que la carne «lleva paciencia», ¿qué hace en realidad?", "options": ["Explica cuánto tarda en marinarla", "Evita revelar la receta", "Se queja de que el cliente tiene prisa"], "answer": 1 },
+    { "id": "r8", "q": "Según Lupita, ¿por qué don Juan puede poner condiciones?", "options": ["Porque la cadena no ha logrado copiar la receta y lo necesita", "Porque el contrato ya venció", "Porque ella trabaja con contratos y conoce en persona al jefe del licenciado"], "answer": 0 },
+    { "id": "r9", "q": "¿Qué condiciones propone Lupita como ejemplo?", "options": ["Que le paguen el doble, en efectivo y antes de entregar la receta", "Que lo contraten como cocinero principal", "Que siga vendiendo en su esquina y que el menú lleve el nombre de su familia"], "answer": 2 },
+    { "id": "r10", "q": "¿Cuál es el consejo principal de Lupita?", "options": ["Que venda ya, antes de que la cadena cambie de opinión", "Que no firme nada que no entienda", "Que no venda por ningún motivo"], "answer": 1 },
+    { "id": "r11", "q": "¿Qué le pide don Juan a Lupita para el jueves?", "options": ["Que lo acompañe cuando vuelva el licenciado", "Que le redacte otro contrato antes de que llegue el licenciado", "Que hable ella sola con la cadena"], "answer": 0 },
+    { "id": "r12", "q": "«Hoy, nada. Usted me cobró la consulta en tacos.» ¿Qué quiere decir?", "options": ["Que Lupita todavía le debe los tacos que se comió ayer", "Que ella le mandará la cuenta después", "Que los tacos son el pago por sus consejos"], "answer": 2 }
+  ]
+}
