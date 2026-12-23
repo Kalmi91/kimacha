@@ -1,5 +1,5 @@
 {
- "Object Pronouns": "Tárgyeseti névmások",
+ "Object Pronouns": "Tárgyeset: me, him, them",
  "Object pronouns take the place of a person or thing after a verb or a preposition: «me», «you», «him», «her», «it», «us», «them». We say «I see him», «She calls me», «This is for us». The pronoun goes after the verb, not before it. Do not drop «it»: «I like it». Before the verb use «I», after it use «me»: «I know them» and «They know me».": "A tárgyeseti névmás egy személyt vagy dolgot helyettesít ige vagy elöljáró után: «me», «you», «him», «her», «it», «us», «them». Azt mondjuk: «I see him», «She calls me», «This is for us». A névmás az ige után áll, nem előtte. Az «it» nem maradhat el: «I like it». Az ige előtt «I», utána «me»: «I know them» és «They know me».",
  "In Spanish the object pronoun usually goes before the verb (“lo veo”). In English it goes after the verb: “I see him”. The same forms follow a preposition: “with me”, “for them”. The subject forms (I, he, she, we, they) stay before the verb.": "Spanyolul a tárgyeseti névmás általában az ige előtt áll («lo veo»). Angolul az ige után: «I see him». Ugyanezek az alakok állnak elöljáró után is: «with me», «for them». Az alanyesetű alakok (I, he, she, we, they) az ige előtt maradnak.",
  "Subject and object forms": "Alany- és tárgyesetű alakok",
@@ -129,5 +129,17 @@
  "the subject form for a group": "alanyesetű alak egy csoportra",
  "After the verb we need the object form.": "Az ige után tárgyesetű alak kell.",
  "a word that shows ownership": "birtoklást jelölő szó",
- "No noun follows, so nothing is owned here.": "Nem követi főnév, tehát nincs birtoklás."
+ "No noun follows, so nothing is owned here.": "Nem követi főnév, tehát nincs birtoklás.",
+ "I see him.": "Látom őt (a férfit).",
+ "I call her.": "Felhívom őt (a nőt).",
+ "You help me.": "Segítesz nekem.",
+ "They know us.": "Ismernek minket.",
+ "I want them.": "Akarom őket.",
+ "I need it.": "Szükségem van rá.",
+ "with me": "velem",
+ "for him": "neki (egy férfinak)",
+ "without her": "nélküle (nő nélkül)",
+ "with us": "velünk",
+ "for them": "nekik",
+ "for you": "neked"
 }
