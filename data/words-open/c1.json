@@ -7456,7 +7456,7 @@
     "pos": "noun",
     "lemma": "maguey",
     "es": "el maguey",
-    "en": "agave, maguey",
+    "en": "agave",
     "sentence_es": "Del maguey salen el mezcal y muchos dolores de cabeza.",
     "sentence_en": "From the agave come mezcal and many headaches.",
     "sentence_lemmas": ["de", "maguey", "salir", "el", "mezcal", "y", "mucho", "dolor", "de", "cabeza"]
@@ -7920,9 +7920,9 @@
     "pos": "verb",
     "lemma": "sofreír",
     "es": "sofreír",
-    "en": "to sauté lightly",
+    "en": "to fry lightly",
     "sentence_es": "Primero hay que sofreír la cebolla y luego entra lo demás.",
-    "sentence_en": "First you have to sauté the onion and then the rest goes in.",
+    "sentence_en": "First you have to fry the onion lightly and then the rest goes in.",
     "sentence_lemmas": ["primero", "haber", "que", "sofreír", "el", "cebolla", "y", "luego", "entrar", "lo", "demás"]
   },
   {

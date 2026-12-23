@@ -10640,9 +10640,10 @@
     "pos": "noun",
     "lemma": "prometido",
     "es": "el prometido",
-    "en": "fiancé",
+    "en": "fiance",
+    "hint_en": "The *fiance* bought two wedding rings.",
     "sentence_es": "¿Otra vez olvidó tu prometido el anillo en el taxi?",
-    "sentence_en": "Did your fiancé leave the ring in the taxi again?",
+    "sentence_en": "Did your fiance leave the ring in the taxi again?",
     "sentence_lemmas": ["otro", "vez", "olvidar", "tu", "prometido", "el", "anillo", "en", "el", "taxi"]
   },
   {
@@ -10761,7 +10762,7 @@
     "pos": "noun",
     "lemma": "nostalgia",
     "es": "la nostalgia",
-    "en": "nostalgia, longing",
+    "en": "nostalgia",
     "sentence_es": "El olor del pan recién hecho me da nostalgia.",
     "sentence_en": "The smell of freshly baked bread fills me with nostalgia.",
     "sentence_lemmas": ["el", "olor", "de", "pan", "recién", "hecho", "me", "dar", "nostalgia"]
