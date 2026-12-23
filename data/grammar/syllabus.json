@@ -643,6 +643,13 @@
       "unit": "c1-subjuntivo",
       "title": { "en": "Conditions without a simple si", "es": "Condiciones más allá de si" },
       "blurb": { "en": "De haberlo sabido, como no vengas, por si llueve.", "es": "De haberlo sabido, como no vengas, por si llueve." }
+    },
+    {
+      "id": "subjuntivo-independiente",
+      "level": "C1",
+      "unit": "c1-subjuntivo",
+      "title": { "en": "The subjunctive on its own: set turns of phrase", "es": "El subjuntivo sin verbo principal" },
+      "blurb": { "en": "Que descanses, pase lo que pase, ni que fuera rey.", "es": "Que descanses, pase lo que pase, ni que fuera rey." }
     }
   ]
 }

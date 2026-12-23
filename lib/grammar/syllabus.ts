@@ -147,6 +147,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'condicionales-complejas': 'exam',
   'relativos-complejos': 'exam',
   'infinitivo-construcciones': 'exam',
+  'subjuntivo-independiente': 'exam',
   'leismo-laismo': 'exam',
   'marcadores-discursivos': 'core',
   // --- Hungarian course (target hu), band from HU-TANTERV; A1 ---

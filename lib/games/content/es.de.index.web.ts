@@ -87,6 +87,7 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'condicionales-complejas': () => packEntry('grammar-de-es', 'condicionales-complejas'),
   'relativos-complejos': () => packEntry('grammar-de-es', 'relativos-complejos'),
   'infinitivo-construcciones': () => packEntry('grammar-de-es', 'infinitivo-construcciones'),
+  'subjuntivo-independiente': () => packEntry('grammar-de-es', 'subjuntivo-independiente'),
   'condicionales-tipo2-3': () => packEntry('grammar-de-es', 'condicionales-tipo2-3'),
   'estilo-indirecto': () => packEntry('grammar-de-es', 'estilo-indirecto'),
   'comparativos-superlativos': () => packEntry('grammar-de-es', 'comparativos-superlativos'),

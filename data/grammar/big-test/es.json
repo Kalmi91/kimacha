@@ -899,6 +899,22 @@
     { "id": "es-bt-c1-32", "level": "C1", "topic": "infinitivo-construcciones", "kind": "gap",
       "lines": ["Lo regañaron por ___ el celular en la junta."],
       "options": ["contestar","contestó","contestando","conteste"], "correct": 0,
-      "why": "Por gives the cause with an infinitive." }
+      "why": "Por gives the cause with an infinitive." },
+    { "id": "es-bt-c1-33", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
+      "lines": [", ¿Ya llegó el paquete?, Que yo ___, no."],
+      "options": ["sé","sabré","sepa","saber"], "correct": 2,
+      "why": "As far as I know is que yo sepa." },
+    { "id": "es-bt-c1-34", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
+      "lines": ["¿Tres horas para peinarte? ¡Ni que ___ a casarte!"],
+      "options": ["vas","fueras","vayas","irás"], "correct": 1,
+      "why": "Ni que takes the imperfect subjunctive." },
+    { "id": "es-bt-c1-35", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
+      "lines": ["Mañana es tu primer día. ¡Que ___ muy bien!"],
+      "options": ["te va","te irá","irte","te vaya"], "correct": 3,
+      "why": "A wish with que takes the subjunctive." },
+    { "id": "es-bt-c1-36", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
+      "lines": ["___ lo que pase, mañana abrimos la tienda."],
+      "options": ["Pase","Pasa","Pasará","Pasó"], "correct": 0,
+      "why": "The turn is pase lo que pase." }
   ]
 }

@@ -87,6 +87,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'condicionales-complejas', load: () => require('@/data/games/grammar/es/condicionales-complejas.json') },
   { id: 'relativos-complejos', load: () => require('@/data/games/grammar/es/relativos-complejos.json') },
   { id: 'infinitivo-construcciones', load: () => require('@/data/games/grammar/es/infinitivo-construcciones.json') },
+  { id: 'subjuntivo-independiente', load: () => require('@/data/games/grammar/es/subjuntivo-independiente.json') },
   { id: 'condicionales-tipo2-3', load: () => require('@/data/games/grammar/es/condicionales-tipo2-3.json') },
   { id: 'estilo-indirecto', load: () => require('@/data/games/grammar/es/estilo-indirecto.json') },
   { id: 'comparativos-superlativos', load: () => require('@/data/games/grammar/es/comparativos-superlativos.json') },
