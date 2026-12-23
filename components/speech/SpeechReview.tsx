@@ -5,13 +5,13 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
-import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
+import { BackButton } from '@/components/grammar/Themed';
 import AnswerInput from '@/components/learn/AnswerInput';
 import GameFrame from '@/components/practice/GameFrame';
 import SpeakButton from '@/components/SpeakButton';
 import MicButton from '@/components/speech/MicButton';
 import type { PcicTarget } from '@/data/pcic';
-import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
@@ -46,7 +46,6 @@ interface Props {
 export default function SpeechReview({ story, items, target, source, mode, strictAccents, micOk, onMode, onFixed, onClose }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const sx = t().speechTab;
   const rx = t().speechReview;
   const lang = speechLang(target);
@@ -157,33 +156,28 @@ export default function SpeechReview({ story, items, target, source, mode, stric
           </View>
         </Card>
 
-        {heard && (
-          <View testID="speech-review-result" style={[styles.result, themedEdgeStyle(g), { borderColor: colors.danger, backgroundColor: colors.card }]}>
-            <Text style={[styles.translation, { color: colors.text }]}>{heard.typed ? sx.wrote(heard.text) : sx.heard(heard.text)}</Text>
+        {(right || heard) && (
+          <AnswerFeedbackBox testID="speech-review-result" correct={right} badgeLabel={right ? rx.fixed : undefined}>
+            {heard && <Text style={[styles.translation, { color: colors.text }]}>{heard.typed ? sx.wrote(heard.text) : sx.heard(heard.text)}</Text>}
             {/* the red words tell what is missing for the next try; after the last one the model is shown instead */}
-            {open && (
+            {open && heard && (
               <View style={styles.said}>
                 {heard.match.words.map((w, n) => (
                   <Text key={n} style={[styles.saidWord, { color: w.right ? colors.success : colors.danger }, !w.right && styles.missing]}>{w.word}</Text>
                 ))}
               </View>
             )}
-          </View>
-        )}
-
-        {!open && (
-          <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-            <View style={styles.row}>
-              <View style={styles.texts}>
-                <Text testID={right ? 'speech-review-right' : 'speech-review-shown'} style={[styles.caption, { color: right ? colors.success : colors.textMuted }]}>
-                  {right ? `✓ ${rx.fixed}` : sx.canSay}
-                </Text>
-                <Text testID="speech-review-model" style={[styles.line, { color: colors.text }]}>{model}</Text>
-                <Text style={[styles.translation, { color: colors.textMuted }]}>{item.model[source]}</Text>
+            {!open && (
+              <View testID={right ? 'speech-review-right' : 'speech-review-shown'} style={styles.row}>
+                <View style={styles.texts}>
+                  {!right && <Text style={[styles.caption, { color: colors.textMuted }]}>{sx.canSay}</Text>}
+                  <Text testID="speech-review-model" style={[styles.line, { color: colors.text }]}>{model}</Text>
+                  <Text style={[styles.translation, { color: colors.textMuted }]}>{item.model[source]}</Text>
+                </View>
+                <SpeakButton testID="speech-review-model-listen" accessibilityLabel={sx.listen} onPress={() => say(model)} style={styles.tool} iconStyle={styles.toolIcon} />
               </View>
-              <SpeakButton testID="speech-review-model-listen" accessibilityLabel={sx.listen} onPress={() => say(model)} style={styles.tool} iconStyle={styles.toolIcon} />
-            </View>
-          </Card>
+            )}
+          </AnswerFeedbackBox>
         )}
 
         {open && rec.error && (
@@ -232,7 +226,6 @@ const styles = StyleSheet.create({
   translation: { fontSize: fontSize.sm },
   tool: { minHeight: tapTarget, minWidth: tapTarget, alignItems: 'center', justifyContent: 'center' },
   toolIcon: { fontSize: fontSize.lg },
-  result: { borderWidth: 2, borderRadius: radius.md, padding: spacing.sm, gap: spacing.xs },
   said: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   saidWord: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   missing: { textDecorationLine: 'underline', fontWeight: fontWeight.bold },
