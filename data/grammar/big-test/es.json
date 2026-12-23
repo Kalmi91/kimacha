@@ -901,7 +901,7 @@
       "options": ["contestar","contestó","contestando","conteste"], "correct": 0,
       "why": "Por gives the cause with an infinitive." },
     { "id": "es-bt-c1-33", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
-      "lines": [", ¿Ya llegó el paquete?, Que yo ___, no."],
+      "lines": ["¿Ya llegó el paquete? Que yo ___, no."],
       "options": ["sé","sabré","sepa","saber"], "correct": 2,
       "why": "As far as I know is que yo sepa." },
     { "id": "es-bt-c1-34", "level": "C1", "topic": "subjuntivo-independiente", "kind": "gap",
