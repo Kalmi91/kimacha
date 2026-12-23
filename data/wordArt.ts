@@ -1,11 +1,16 @@
 // The Rooftop-night word pictures: one small drawing per word, shown in the night skin on the new-word card
 // (components/learn/NightWordCard.tsx) and on the revealed answer (components/learn/AnswerWordArt.tsx). The map is generated
-// (data/wordArtMap1.ts, data/wordArtMap2.ts); data/__tests__/wordArt.test.ts checks that the files, the sizes and the card ids agree.
+// (data/wordArtMap*.ts); data/__tests__/wordArt.test.ts checks that the files, the sizes and the card ids agree.
 // The pictures are shared by every learned language: the ids are the card ids of the same meaning in the A1 and A2 lists
 // (h = Hungarian, o = Spanish, e = English, d = German). Same meaning, not the same spelling; no word list is changed.
 import type { ImageSourcePropType } from 'react-native';
 import { WORD_ART_1 } from './wordArtMap1';
 import { WORD_ART_2 } from './wordArtMap2';
+import { WORD_ART_3 } from './wordArtMap3';
+import { WORD_ART_4 } from './wordArtMap4';
+import { WORD_ART_5 } from './wordArtMap5';
+import { WORD_ART_6 } from './wordArtMap6';
+import { WORD_ART_7 } from './wordArtMap7';
 
 // The card of a word without its own picture shows this scene.
 export const DEFAULT_SCENE: ImageSourcePropType = require('../assets/word-art/rooftop/default-scene.webp');
@@ -13,7 +18,7 @@ export const DEFAULT_SCENE: ImageSourcePropType = require('../assets/word-art/ro
 // `source` is a getter: a picture is required only when it is asked for, not at startup.
 export type WordArt = { source: ImageSourcePropType; ids: string[] };
 
-export const WORD_ART: Record<string, WordArt> = { ...WORD_ART_1, ...WORD_ART_2 };
+export const WORD_ART: Record<string, WordArt> = { ...WORD_ART_1, ...WORD_ART_2, ...WORD_ART_3, ...WORD_ART_4, ...WORD_ART_5, ...WORD_ART_6, ...WORD_ART_7 };
 
 let byId: Map<string, WordArt> | null = null;
 

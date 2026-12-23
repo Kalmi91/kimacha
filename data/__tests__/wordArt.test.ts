@@ -1,5 +1,5 @@
 // The gate of data/wordArt.ts (the Rooftop-night word pictures): every picture file exists, is a small webp and is used once,
-// every card id exists in its A1 or A2 list with an English meaning the generator saw for that picture; no card id has two pictures.
+// every card id exists in its A1, A2 or B1 list with an English meaning the generator saw for that picture; no card id has two pictures.
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_SCENE, WORD_ART, wordArtFor } from '../wordArt';
@@ -21,7 +21,7 @@ const MEANING: Record<string, RegExp> = {
 const keys = Object.keys(WORD_ART);
 const MEANINGS = meanings as Record<string, string[]>;
 // What gen_map.py prints.
-const PICTURES = 809;
+const PICTURES = 4117;
 
 describe('data/wordArt.ts word pictures', () => {
   afterEach(() => setPcicTarget('es'));
@@ -66,7 +66,7 @@ describe('data/wordArt.ts word pictures', () => {
     expect(wordArtFor('h1')).toBeUndefined();
   });
 
-  it('every id is a card of its A1 or A2 list, and its English meaning fits the picture', () => {
+  it('every id is a card of its A1, A2 or B1 list, and its English meaning fits the picture', () => {
     const bad: string[] = [];
     for (const k of keys) {
       for (const id of WORD_ART[k].ids) {
@@ -75,7 +75,7 @@ describe('data/wordArt.ts word pictures', () => {
         setPcicTarget(target);
         const item = findPcicItem(id);
         if (!item) bad.push(`${id}: no such card`);
-        else if (!['A1', 'A2'].includes(levelOfItem(id) ?? '')) bad.push(`${id}: not A1 or A2`);
+        else if (!['A1', 'A2', 'B1'].includes(levelOfItem(id) ?? '')) bad.push(`${id}: not A1, A2 or B1`);
         else if (item.image) bad.push(`${id}: the card has a photo`);
         else if (!MEANINGS[k]?.includes(item.en)) bad.push(`${id}: "${item.en}" is not a meaning of ${k}`);
         else if (MEANING[k] && !MEANING[k].test(item.en.toLowerCase())) bad.push(`${id}: "${item.en}" does not fit ${k}`);
