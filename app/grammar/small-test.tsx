@@ -57,6 +57,8 @@ import { ProgressBar } from '@/components/grammar/Themed';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import ExamButton from '@/components/exam/ExamButton';
 import { missOfItem, type GrammarMiss } from '@/lib/grammar/roundMiss';
+import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
+import { isMatchItem } from '@/lib/games/content';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -293,7 +295,8 @@ function SmallTestLevel() {
     }
     if (!ok && !mistyped && cur.role !== 'mini' && cur.role !== 'drill') {
       const f = v.find(cur.topic, cur.qid);
-      const miss: GrammarMiss | null = f?.q ? { prompt: f.q.review.question, given: result?.given ?? null, correct: f.q.review.answer } : f?.item ? missOfItem(f.item, data.contentLang, result?.given) : null;
+      const huTexts = data.contentLang === 'hu' && f?.item && isMatchItem(f.item) ? huPairTexts(f.item, huPairMap(data.learnedLang, cur.topic)) : null;
+      const miss: GrammarMiss | null = f?.q ? { prompt: f.q.review.question, given: result?.given ?? null, correct: f.q.review.answer } : f?.item ? missOfItem(f.item, data.contentLang, result?.given, huTexts) : null;
       if (miss) setMisses((m) => [...m, miss]);
     }
     Keyboard.dismiss();

@@ -57,6 +57,23 @@ describe('grid tables at 360 dp', () => {
     }
   });
 
+  it('every column of a grid is as wide as its longest word needs, so no word breaks in two', () => {
+    const word = (text: string) => Math.max(0, ...text.split(/\s+/).map((w) => w.length));
+    const narrow: string[] = [];
+    for (const width of [AVAILABLE, 411 - 32]) {
+      for (const t of tables) {
+        const plan = planGridTable(t.header, t.rows, width);
+        if (plan.mode !== 'grid') continue;
+        const total = plan.weights.reduce((a, b) => a + b, 0);
+        plan.weights.forEach((w, c) => {
+          const need = Math.max(...[plan.header[c], ...plan.rows.map((r) => r[c] ?? '')].map(word)) * 7.6 + 14;
+          if ((w / total) * width < need - 0.5) narrow.push(`${t.file} ${t.id} column ${c + 1} at ${width}`);
+        });
+      }
+    }
+    expect(narrow).toEqual([]);
+  });
+
   it('a wide table (possessives, 5 columns of long words) becomes row cards', () => {
     const t = tables.find((x) => x.id === 'posesivos')!;
     expect(planGridTable(t.header, t.rows, AVAILABLE).mode).toBe('stack');
