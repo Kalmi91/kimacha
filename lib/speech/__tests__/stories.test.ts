@@ -17,6 +17,7 @@ import {
   parseRun,
   progressById,
   progressOf,
+  reviewItems,
   savedRun,
   setMode,
   skipTurn,
@@ -84,7 +85,7 @@ describe('unknownWords', () => {
 
 describe('the run', () => {
   it('starts on the first turn with nothing counted', () => {
-    expect(startStory(story, 'voice')).toEqual({ id: story.id, mode: 'voice', path: ['name'], tries: 0, firstTry: 0, answers: [], backs: [], done: false });
+    expect(startStory(story, 'voice')).toEqual({ id: story.id, mode: 'voice', path: ['name'], tries: 0, firstTry: 0, answers: [], backs: [], misses: [], done: false });
     expect(startStory(story, 'type').mode).toBe('type');
   });
 
@@ -102,10 +103,10 @@ describe('the run', () => {
     expect(answerTurn(work, story, right(3)).answers[5]).toMatchObject({ ok: true, branch: 3 });
   });
 
-  it('a wrong answer is one more try and nothing else', () => {
+  it('a wrong answer is one more try, kept with its turn, and nothing else', () => {
     const start = startStory(story, 'voice');
-    expect(answerTurn(start, story, wrong())).toEqual({ ...start, tries: 1 });
-    expect(answerTurn(answerTurn(start, story, wrong()), story, wrong())).toEqual({ ...start, tries: 2 });
+    expect(answerTurn(start, story, wrong())).toEqual({ ...start, tries: 1, misses: [{ at: 0, text: 'hola' }] });
+    expect(answerTurn(answerTurn(start, story, wrong()), story, wrong())).toEqual({ ...start, tries: 2, misses: [{ at: 0, text: 'hola' }, { at: 0, text: 'hola' }] });
   });
 
   it('a right answer after a wrong one moves on without a point, and the tries start again', () => {
@@ -638,7 +639,7 @@ describe('asking back', () => {
     for (let i = 0; i < MAX_BACKS; i++) run = answerTurn(run, story, { branch: BACK, text: 'y tú' });
     expect(backsOn(run)).toBe(MAX_BACKS);
     const third = answerTurn(run, story, { branch: BACK, text: 'y tú' });
-    expect(third).toEqual({ ...run, tries: 1 });
+    expect(third).toEqual({ ...run, tries: 1, misses: [{ at: run.path.length - 1, text: 'y tú' }] });
     expect(judgeAnswer(age, 'y tú', { lang: 'es', noBack: backsOn(run) >= MAX_BACKS }).branch).toBeNull();
     // and Next is then allowed after two such tries, so even a learner who only asks back gets on
     expect(currentTurn(story, skipTurn(answerTurn(third, story, wrong()), story)).id).toBe('family1');
@@ -699,5 +700,44 @@ describe('a scene never comes between an answer and her reaction', () => {
         if (turn.recall) for (const b of into) expect({ story: s.id, turn: turn.id, reply: b.reply }).toEqual({ story: s.id, turn: turn.id, reply: undefined });
       }
     }
+  });
+});
+
+describe('the mistakes of a finished story', () => {
+  const finish = (state: StoryRun) => {
+    let run = state;
+    while (!run.done) run = answerTurn(run, story, right());
+    return run;
+  };
+
+  it('a story without a wrong try has nothing to look at again', () => {
+    expect(reviewItems(story, finish(startStory(story, 'voice')))).toEqual([]);
+  });
+
+  it('a turn is listed with its last two different wrong tries and the model closest to the right answer', () => {
+    let run = startStory(story, 'voice');
+    for (const text of ['uno', 'dos', 'dos', 'tres']) run = answerTurn(run, story, wrong(text));
+    const branch = run.path.length && story.turns[0].branches[0];
+    if (!branch) throw new Error('no branch');
+    const last = branch.say[branch.say.length - 1];
+    run = finish(answerTurn(run, story, { branch: 0, text: last.es.replace(/_{3}/g, 'Ana') }));
+    expect(reviewItems(story, run)).toEqual([{ at: 0, turn: story.turns[0], wrong: ['dos', 'tres'], model: last }]);
+  });
+
+  it('a given-up turn shows the model that was filled in', () => {
+    let run = startStory(story, 'voice');
+    for (let i = 0; i < MAX_TRIES; i++) run = answerTurn(run, story, wrong());
+    run = skipTurn(run, story);
+    const said = run.answers[0].text;
+    expect(reviewItems(story, finish(run))[0]).toMatchObject({ at: 0, wrong: ['hola'], model: { es: said } });
+  });
+
+  it('the wrong tries survive saving; an older run has none; a broken list drops the run', () => {
+    const run = answerTurn(startStory(story, 'voice'), story, wrong());
+    const saved = savedRun(run) as Record<string, unknown>;
+    expect(parseRun(JSON.parse(JSON.stringify(saved)), STORIES)).toEqual(run);
+    const { misses: _none, ...old } = saved;
+    expect(parseRun(old, STORIES)).toEqual({ ...run, misses: [] });
+    for (const misses of ['x', [null], [{ at: 5, text: 'a' }], [{ at: 0 }]]) expect(parseRun({ ...saved, misses }, STORIES)).toBeNull();
   });
 });

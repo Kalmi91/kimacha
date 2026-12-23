@@ -1250,3 +1250,93 @@ describe('Speak tab: the last chosen way of answering', () => {
     again.unmount();
   });
 });
+
+describe('the mistakes on the end screen', () => {
+  // two wrong turns (name and work), the rest right, the last question still open
+  const withMisses = () => {
+    const run = at(total - 1, 'type');
+    return { ...run, firstTry: total - 3, misses: [{ at: 0, text: 'hola mesa' }, { at: WORK, text: 'no sé' }] };
+  };
+  const finished = async () => {
+    await saveRun(withMisses());
+    const view = await mount();
+    await type(view, LAST);
+    await advance();
+    return view;
+  };
+  const answer = async (view: View, text: string) => {
+    fireEvent.changeText(view.getByTestId('speech-review-input'), text);
+    await press(view, 'speech-review-check');
+  };
+  const rightFor = (id: string) => turnById(story, id)!.branches[0].say[0].es.replace(/_{3}/g, 'Ana');
+
+  it('no mistake: no list, the button is Again', async () => {
+    await saveRun(at(total - 1));
+    const view = await mount();
+    await type(view, LAST);
+    await advance();
+    expect(view.queryByTestId('speech-review-title')).toBeNull();
+    expect(view.queryByTestId('speech-review-start')).toBeNull();
+    expect(view.getByTestId('speech-again')).toBeTruthy();
+    view.unmount();
+  });
+
+  it('lists what was said and the model, and the model can be heard', async () => {
+    const view = await finished();
+    expect(text(view, 'speech-miss-wrong-0')).toBe('hola mesa');
+    expect(text(view, `speech-miss-wrong-${WORK}`)).toBe('no sé');
+    expect(view.queryByTestId('speech-miss-1')).toBeNull();
+    mockSpeak.mockClear();
+    await press(view, 'speech-miss-listen-0');
+    expect(mockSpeak).toHaveBeenCalledTimes(1);
+    expect(mockSpeak.mock.calls[0][0]).not.toContain('_');
+    // the whole story again and the list stay reachable
+    expect(view.getByTestId('speech-again')).toBeTruthy();
+    expect(view.getByTestId('speech-to-list')).toBeTruthy();
+    view.unmount();
+  });
+
+  it('practice: a right answer ticks the mistake, two wrong tries show the model; the score and the progress stay', async () => {
+    const view = await finished();
+    const before = await rows();
+    await press(view, 'speech-review-start');
+    expect(text(view, 'speech-review-question')).toBe(story.turns[0].es);
+    await answer(view, rightFor('name'));
+    expect(view.getByTestId('speech-review-right')).toBeTruthy();
+    await press(view, 'speech-review-next');
+    expect(text(view, 'speech-review-question')).toBe(turnById(story, 'work')!.es);
+    await answer(view, 'la mesa es azul');
+    expect(view.getByTestId('speech-review-result')).toBeTruthy();
+    expect(view.queryByTestId('speech-review-shown')).toBeNull();
+    await answer(view, 'la mesa es azul');
+    expect(view.getByTestId('speech-review-shown')).toBeTruthy();
+    expect(view.queryByTestId('speech-review-input')).toBeNull();
+    await press(view, 'speech-review-next');
+    // back on the end screen: one ticked, one left
+    expect(view.getByTestId('speech-miss-fixed-0')).toBeTruthy();
+    expect(view.queryByTestId(`speech-miss-fixed-${WORK}`)).toBeNull();
+    expect(text(view, 'speech-score')).toBe(`${total - 2}/${total}`);
+    expect(await rows()).toEqual(before);
+    // only the one that is left comes again; after it the button is the whole story again
+    await press(view, 'speech-review-start');
+    expect(text(view, 'speech-review-question')).toBe(turnById(story, 'work')!.es);
+    await answer(view, rightFor('work'));
+    await press(view, 'speech-review-next');
+    expect(view.queryByTestId('speech-review-start')).toBeNull();
+    expect(view.getByTestId('speech-again')).toBeTruthy();
+    view.unmount();
+  });
+
+  it('by voice: the result of the recognizer is judged; the hardware Back returns to the end screen', async () => {
+    const view = await finished();
+    await press(view, 'speech-review-start');
+    await press(view, 'speech-review-mode-toggle');
+    await press(view, 'speech-review-mic');
+    await emit('start');
+    await heardFinal(rightFor('name'));
+    expect(view.getByTestId('speech-review-right')).toBeTruthy();
+    expect(await pressBack()).toBe(true);
+    expect(view.getByTestId('speech-miss-fixed-0')).toBeTruthy();
+    view.unmount();
+  });
+});

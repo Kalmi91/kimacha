@@ -10,6 +10,7 @@ import { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import GameFrame from '@/components/practice/GameFrame';
 import SpeakButton from '@/components/SpeakButton';
+import MicButton from '@/components/speech/MicButton';
 import type { PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -264,26 +265,17 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
   const lowerPart = (
     <>
       {voice ? (
-        <View style={styles.micBox}>
-          <Pressable
-            testID="speech-mic"
-            accessibilityRole="button"
-            accessibilityLabel={rec.listening ? sx.listening : sx.pressToSpeak}
-            disabled={waiting}
-            onPress={() => {
-              if (rec.listening) rec.stop();
-              else {
-                stopSpeaking();
-                setHeard(null);
-                void rec.start();
-              }
-            }}
-            style={[styles.mic, { backgroundColor: rec.listening ? colors.danger : colors.tint }]}
-          >
-            <Text style={styles.micIcon}>🎤</Text>
-          </Pressable>
-          <Text style={[styles.micLabel, { color: colors.text }]}>{rec.listening ? sx.listening : sx.pressToSpeak}</Text>
-        </View>
+        <MicButton
+          testID="speech-mic"
+          listening={rec.listening}
+          disabled={waiting}
+          onStop={rec.stop}
+          onStart={() => {
+            stopSpeaking();
+            setHeard(null);
+            void rec.start();
+          }}
+        />
       ) : (
         <View style={styles.typeRow}>
           <ActionButton
@@ -491,8 +483,6 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
   );
 }
 
-const BIG = tapTarget * 2;
-
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
   backPress: { minHeight: tapTarget, minWidth: tapTarget, justifyContent: 'center' },
@@ -531,10 +521,6 @@ const styles = StyleSheet.create({
   hintTexts: { flex: 1 },
   hintText: { fontSize: fontSize.md },
   hintTranslation: { fontSize: fontSize.sm },
-  micBox: { alignItems: 'center', gap: spacing.xs },
-  mic: { width: BIG, height: BIG, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
-  micIcon: { fontSize: fontSize.xxl },
-  micLabel: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold, textTransform: 'uppercase' },
   typeRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
   input: { minHeight: tapTarget, borderWidth: 2, borderRadius: radius.md, paddingHorizontal: spacing.md, fontSize: fontSize.md },
   button: { flex: 1, minHeight: tapTarget, paddingHorizontal: spacing.lg },

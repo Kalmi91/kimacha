@@ -3,6 +3,7 @@
 // only decides WHERE a top-level block lives, not what it is called.
 import common from './common';
 import learn from './learn';
+import speechReview from './speechReview';
 import grammar from './grammar';
 import exam from './exam';
 import stats from './stats';
@@ -12,6 +13,7 @@ import cloud from './cloud';
 export default {
   ...common,
   ...learn,
+  ...speechReview,
   ...grammar,
   ...exam,
   ...stats,
