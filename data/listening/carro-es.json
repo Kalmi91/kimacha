@@ -1,0 +1,32 @@
+{
+  "id": "es-carro",
+  "lang": "es",
+  "level": "B1",
+  "durationSec": 183,
+  "pairs": [],
+  "questions": [
+    { "id": "c1", "q": "¿Por qué dio don José dos vueltas antes de llegar?", "options": ["Porque salió tarde y había tráfico", "Porque no encontraba la casa", "Porque buscaba dónde estacionarse"], "answer": 1 },
+    {
+      "id": "c2",
+      "q": "Juana dice que el carro es «de un solo dueño, y siempre durmió bajo techo». ¿Qué quiere decir?",
+      "options": ["Que solo lo ha tenido ella y lo ha guardado protegido", "Que lo compró usado y siempre lo ha dejado en la calle de su casa", "Que lo maneja una sola persona y casi siempre de noche"],
+      "answer": 0,
+      "note": {
+        "en": "“De un solo dueño” means the car has had only one owner. “Siempre durmió bajo techo” literally means it always slept under a roof: it was parked in a garage or a covered place, not in the street. Sellers say it to show that the car has been looked after.",
+        "es": "“De un solo dueño” quiere decir que el carro solo ha tenido un propietario. “Siempre durmió bajo techo” significa que de noche se guardaba en una cochera o en un lugar cubierto, no en la calle. Quien vende lo dice para mostrar que el carro está bien cuidado.",
+        "de": "„De un solo dueño“ heißt, dass das Auto nur einen Besitzer hatte. „Siempre durmió bajo techo“ bedeutet wörtlich, es habe immer unter einem Dach geschlafen: Es stand in einer Garage oder überdacht, nicht auf der Straße. Verkäufer sagen das, um zu zeigen, dass das Auto gepflegt ist.",
+        "hu": "A „de un solo dueño” azt jelenti: egyetlen tulajdonosa volt. A „siempre durmió bajo techo” szó szerint: mindig tető alatt aludt, vagyis garázsban vagy fedett helyen állt, nem az utcán. Az eladók ezzel azt jelzik, hogy vigyáztak az autóra."
+      }
+    },
+    { "id": "c3", "q": "¿Por qué quiere vender Juana el carro?", "options": ["Porque el mecánico le dijo que ya no vale la pena seguir arreglándolo", "Porque necesita dinero para comprar uno nuevo", "Porque lo usa poco y le sale más caro que ir en taxi"], "answer": 2 },
+    { "id": "c4", "q": "¿Para quién busca don José el carro?", "options": ["Para su hija, que ahora trabaja lejos", "Para su hijo, que maneja un taxi y necesita cambiarlo", "Para él, porque quiere otro taxi"], "answer": 0 },
+    { "id": "c5", "q": "¿Qué pasa cuando prenden el carro?", "options": ["Don José nota que el motor no arranca a la primera", "Don José oye un ruido que Juana no nota", "Juana acelera y el ruido se quita solo"], "answer": 1 },
+    { "id": "c6", "q": "¿Qué pasó con la cita de marzo?", "options": ["El mecánico la canceló", "Juana fue, pero no le arreglaron nada", "Juana no fue porque tenía un congreso"], "answer": 2 },
+    { "id": "c7", "q": "¿Qué le responde don José cuando ella dice que el precio lo pone el mercado?", "options": ["Que el mercado no tomó en cuenta el ruido", "Que eso se puede decir en clase, pero en la calle no funciona así", "Que en otro taller el carro vale más"], "answer": 0 },
+    { "id": "c8", "q": "¿Qué ofrece don José además del dinero?", "options": ["Cambiarle las dos llantas en un taller sin cobrarle la mano de obra", "Llevarla gratis a la universidad durante una semana", "Invitarle el café todos los días"], "answer": 1 },
+    { "id": "c9", "q": "¿Por qué dice él que ya está un poco molesto?", "options": ["Porque tendrá que pagar de su bolsa las dos llantas gastadas", "Porque su hija no pudo venir", "Porque la primera clase de Juana es muy temprano"], "answer": 2 },
+    { "id": "c10", "q": "¿En qué precio se ponen de acuerdo?", "options": ["Ciento diez mil pesos", "Ciento doce mil pesos", "Ciento quince mil pesos"], "answer": 1 },
+    { "id": "c11", "q": "¿Qué quiere don José antes de cerrar el trato?", "options": ["Que su hija vea el carro", "Que Juana lo lleve al mecánico", "Que su esposa lo maneje"], "answer": 0 },
+    { "id": "c12", "q": "¿Cómo reacciona don José cuando sabe que el radio solo agarra cumbia?", "options": ["Pide otra rebaja", "Dice que primero tiene que preguntarle a su hija", "Se anima todavía más a llevárselo"], "answer": 2 }
+  ]
+}

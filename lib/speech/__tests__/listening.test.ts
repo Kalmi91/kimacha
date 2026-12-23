@@ -13,6 +13,13 @@ import {
   HISTORIA_3,
   HISTORIA_4,
   HISTORIA_5,
+  MALETA,
+  CARRO,
+  POZOLE,
+  RECETA,
+  GERENTE,
+  RADIO,
+  TESTAMENTO,
   listenTitle,
   listenTeaser,
   answerQuiz,
@@ -84,7 +91,7 @@ describe('listening data', () => {
   });
 
   it('history 2-5 follow history 1 in order, with their ids, keys, titles and teasers', () => {
-    expect(listeningItems('es').slice(5)).toEqual([HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5]);
+    expect(listeningItems('es').slice(5)).toEqual([HISTORIA_1, HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5, MALETA, CARRO, POZOLE, RECETA, GERENTE, RADIO, TESTAMENTO]);
     const sx = { greetTitle: 'g', taxiTitle: 't', loTitle: 'l', gustarTitle: 'gu', greetTeaser: 'gt', greetTeaserEn: 'ge', taxiTeaser: 'tt', loTeaser: 'lt', gustarTeaser: 'gut', tacoTitle: 'ta', tacoTeaser: 'tat', historia1Title: 'hi', historia1Teaser: 'hit', historia2Title: 'h2', historia2Teaser: 'h2t', historia3Title: 'h3', historia3Teaser: 'h3t', historia4Title: 'h4', historia4Teaser: 'h4t', historia5Title: 'h5', historia5Teaser: 'h5t' };
     [HISTORIA_2, HISTORIA_3, HISTORIA_4, HISTORIA_5].forEach((item, i) => {
       const n = i + 2;

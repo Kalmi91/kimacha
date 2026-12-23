@@ -1,0 +1,87 @@
+{
+  "id": "es-testamento",
+  "lang": "es",
+  "level": "C1",
+  "durationSec": 171,
+  "pairs": [],
+  "questions": [
+    {
+      "id": "te1",
+      "q": "«Que conste, entonces.» ¿Qué da a entender la licenciada?",
+      "options": ["Que eso queda registrado", "Que eso le parece muy dudoso", "Que eso debe quedar en secreto"],
+      "answer": 0,
+      "note": {
+        "en": "“Que conste” means let it be on record: what was just said is noted and can be relied on later. In everyday talk it also stresses a point. One more example: “Yo te avisé, que conste.”",
+        "es": "“Que conste” quiere decir que quede registrado: lo dicho se anota y luego se puede invocar. En la conversación diaria también sirve para insistir en algo. Otro ejemplo: “Yo te avisé, que conste.”",
+        "de": "„Que conste“ heißt: Das sei festgehalten. Das Gesagte wird vermerkt, und man kann sich später darauf berufen; im Alltag betont man damit auch einen Punkt. Noch ein Beispiel: „Yo te avisé, que conste.“",
+        "hu": "A „que conste” jelentése: ezt rögzítsük. Ami elhangzott, feljegyzik, és később hivatkozni lehet rá; a hétköznapi beszédben nyomatékosításra is jó. Még egy példa: „Yo te avisé, que conste.”"
+      }
+    },
+    { "id": "te2", "q": "¿Qué podría hacer que los hijos dejaran de hablarse?", "options": ["El dinero de las rentas de los departamentos", "La mesa que hizo el padre de don Francisco", "La casa en la que está el comedor de cedro"], "answer": 1 },
+    { "id": "te3", "q": "¿Cómo reacciona don Francisco a la idea de vender la mesa?", "options": ["La rechaza de inmediato, con una broma", "La acepta, si el dinero se reparte en partes iguales", "La deja para que la decidan sus dos hijos"], "answer": 0 },
+    {
+      "id": "te4",
+      "q": "«Una comida a la que tenga que asistir el otro.» ¿A qué tiene que asistir el otro hijo?",
+      "options": ["A la lectura del testamento de su padre", "A la entrega de las sillas en la notaría", "A la comida que organice su hermano"],
+      "answer": 2,
+      "note": {
+        "en": "In “a la que”, “la que” points back to “comida”, and the “a” comes from “asistir a”. The preposition goes before the relative, never at the end. One more example: “La fiesta a la que fui terminó tarde.”",
+        "es": "En “a la que”, “la que” se refiere a “comida” y la “a” viene de “asistir a”. La preposición va antes del relativo, nunca al final. Otro ejemplo: “La fiesta a la que fui terminó tarde.”",
+        "de": "In „a la que“ verweist „la que“ auf „comida“, und das „a“ kommt von „asistir a“. Die Präposition steht vor dem Relativwort, nie am Ende. Noch ein Beispiel: „La fiesta a la que fui terminó tarde.“",
+        "hu": "Az „a la que” szerkezetben a „la que” a „comida” szóra utal vissza, az „a” pedig az „asistir a” vonzata. A prepozíció a vonatkozó névmás elé kerül, sosem a végére. Még egy példa: „La fiesta a la que fui terminó tarde.”"
+      }
+    },
+    {
+      "id": "te5",
+      "q": "«Para eso está el albacea.» ¿Qué le toca hacer a un albacea?",
+      "options": ["Quedarse con los bienes que nadie quiera", "Encargarse de que el testamento se cumpla", "Redactar el testamento y cobrar por hacerlo"],
+      "answer": 1,
+      "note": {
+        "en": "An “albacea” is the executor: the person named in a will to see that it is carried out. It is a word of legal language. One more example: “Mi tía fue la albacea de mi abuelo.”",
+        "es": "El “albacea” es la persona nombrada en un testamento para que se cumpla lo que dice. Es una palabra del lenguaje legal. Otro ejemplo: “Mi tía fue la albacea de mi abuelo.”",
+        "de": "Der „albacea“ ist der Testamentsvollstrecker: Er ist im Testament benannt und sorgt dafür, dass es erfüllt wird. Es ist ein Wort der Rechtssprache. Noch ein Beispiel: „Mi tía fue la albacea de mi abuelo.“",
+        "hu": "Az „albacea” a végrendeleti végrehajtó: a végrendeletben megnevezett személy, aki gondoskodik a teljesítéséről. A jogi nyelv szava. Még egy példa: „Mi tía fue la albacea de mi abuelo.”"
+      }
+    },
+    {
+      "id": "te6",
+      "q": "«Alguien de confianza, cuya opinión respeten los dos.» ¿La opinión de quién?",
+      "options": ["La del propio don Francisco", "La de cada uno de los dos hijos", "La de esa persona de confianza"],
+      "answer": 2,
+      "note": {
+        "en": "“Cuyo, cuya” means whose and belongs to more formal language. It agrees with the thing that follows (“cuya opinión”), not with the owner. One more example: “Es un autor cuyas novelas me encantan.”",
+        "es": "“Cuyo, cuya” indica posesión y es propio de un registro más formal. Concuerda con lo que sigue (“cuya opinión”), no con el poseedor. Otro ejemplo: “Es un autor cuyas novelas me encantan.”",
+        "de": "„Cuyo, cuya“ heißt dessen oder deren und gehört zur gehobeneren Sprache. Es richtet sich nach dem folgenden Wort („cuya opinión“), nicht nach dem Besitzer. Noch ein Beispiel: „Es un autor cuyas novelas me encantan.“",
+        "hu": "A „cuyo, cuya” jelentése: akinek a, amelynek a; választékosabb nyelvben használjuk. Az utána álló szóval egyezik („cuya opinión”), nem a birtokossal. Még egy példa: „Es un autor cuyas novelas me encantan.”"
+      }
+    },
+    { "id": "te7", "q": "¿Qué pesa en favor de Pedro, según don Francisco?", "options": ["Es honrado y ha estado en los momentos difíciles", "Es un pariente lejano que entiende de leyes", "Es el único a quien sus hijos todavía le hacen caso"], "answer": 0 },
+    {
+      "id": "te8",
+      "q": "«Se lo diré cuando haya terminado el baño del tres, no vaya a ser que se distraiga.» ¿Por qué espera don Francisco?",
+      "options": ["Teme que Pedro no quiera aceptar el encargo", "Teme que Pedro descuide el arreglo del baño", "Quiere pagarle primero todo lo que le debe"],
+      "answer": 1,
+      "note": {
+        "en": "“No vaya a ser que” means just in case, lest: it names something one wants to avoid. It takes the subjunctive (“se distraiga”). One more example: “Lleva paraguas, no vaya a ser que llueva.”",
+        "es": "“No vaya a ser que” nombra algo que se quiere evitar; se parece a “por si acaso”. Lleva subjuntivo (“se distraiga”). Otro ejemplo: “Lleva paraguas, no vaya a ser que llueva.”",
+        "de": "„No vaya a ser que“ heißt nicht dass am Ende: Es nennt etwas, das man vermeiden will. Danach steht der Subjuntivo („se distraiga“). Noch ein Beispiel: „Lleva paraguas, no vaya a ser que llueva.“",
+        "hu": "A „no vaya a ser que” jelentése: nehogy. Olyasmit nevez meg, amit el akarunk kerülni, és subjuntivo áll utána („se distraiga”). Még egy példa: „Lleva paraguas, no vaya a ser que llueva.”"
+      }
+    },
+    { "id": "te9", "q": "¿Por qué quiere proteger a la señora del tres?", "options": ["Ella es pariente de Pedro y paga por adelantado", "Ella cuida la mesa de cedro en su departamento", "Ella avisa de las goteras antes de que empeoren"], "answer": 2 },
+    {
+      "id": "te10",
+      "q": "«Que nadie le suba la renta de golpe.» ¿Qué pide don Francisco?",
+      "options": ["Que no haya un aumento grande y repentino", "Que no le vuelvan a cobrar nada de renta", "Que no la obliguen a dejar el departamento"],
+      "answer": 0,
+      "note": {
+        "en": "“De golpe” means all at once, suddenly. He does not forbid every increase, only a sharp one. One more example: “Dejó de fumar de golpe.”",
+        "es": "“De golpe” quiere decir de una sola vez, de repente. No prohíbe todo aumento, solo uno brusco. Otro ejemplo: “Dejó de fumar de golpe.”",
+        "de": "„De golpe“ heißt auf einen Schlag, plötzlich. Er verbietet nicht jede Erhöhung, nur eine abrupte. Noch ein Beispiel: „Dejó de fumar de golpe.“",
+        "hu": "A „de golpe” jelentése: egyszerre, hirtelen. Nem minden emelést tilt, csak a hirtelen nagyot. Még egy példa: „Dejó de fumar de golpe.”"
+      }
+    },
+    { "id": "te11", "q": "¿Qué pasa con el hijo que no cumpla la condición?", "options": ["Pierde toda la parte que le tocaba de la herencia", "Se queda con unas sillas muy incómodas", "Tiene que organizar él las dos comidas siguientes"], "answer": 1 },
+    { "id": "te12", "q": "Al final, ¿qué le hace notar la licenciada?", "options": ["Que todavía no ha elegido quién será el albacea", "Que no ha firmado ninguna de las seis páginas", "Que describió la mesa, pero no nombró a sus hijos"], "answer": 2 }
+  ]
+}

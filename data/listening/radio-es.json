@@ -1,0 +1,65 @@
+{
+  "id": "es-radio",
+  "lang": "es",
+  "level": "C1",
+  "durationSec": 197,
+  "pairs": [],
+  "questions": [
+    { "id": "d1", "q": "Cuando María dice «apenas íbamos por el siglo dieciocho», ¿qué da a entender?", "options": ["Que se equivocó de siglo durante el programa", "Que todavía le quedaba mucho por contar", "Que ese siglo le parece aburrido"], "answer": 1 },
+    { "id": "d2", "q": "¿Cómo le presenta Antonio la queja del director?", "options": ["Con muchos rodeos, para suavizarla", "Sin ningún rodeo, y además molesto con ella", "Como si fuera idea de los oyentes"], "answer": 0 },
+    {
+      "id": "d3",
+      "q": "María se burla: «Y luego soy yo la que se va por las ramas». ¿Qué significa «irse por las ramas»?",
+      "options": ["Marcharse antes de que termine la conversación", "Hablar mal de alguien que no está presente", "Desviarse del tema sin llegar a lo importante"],
+      "answer": 2,
+      "note": {
+        "en": "“Irse (andarse) por las ramas” is to go off on side topics instead of saying the main thing, like the English “to go off on a tangent”.",
+        "es": "“Irse (o andarse) por las ramas” es detenerse en cosas secundarias y no decir lo principal.",
+        "de": "„Irse (andarse) por las ramas“ heißt, sich bei Nebensachen aufzuhalten, statt zur Hauptsache zu kommen, ähnlich wie „vom Hundertsten ins Tausendste kommen“.",
+        "hu": "Az „irse (andarse) por las ramas” annyit tesz: mellékes dolgoknál időzni ahelyett, hogy a lényeget mondanánk, mint a magyar „elkalandozik a tárgytól”."
+      }
+    },
+    {
+      "id": "d4",
+      "q": "Cuando Antonio por fin «va al grano», ¿qué resulta que quiere el director?",
+      "options": ["Que el programa vuelva a durar veinticinco minutos", "Que las respuestas de María no pasen de un minuto", "Que María deje de contar historias en el programa"],
+      "answer": 1,
+      "note": {
+        "en": "“Ir al grano” means to get to the point, without introductions. “Grano” is the grain, the part that matters once the husk is gone.",
+        "es": "“Ir al grano” es decir lo esencial directamente, sin preámbulos. El grano es lo que vale, una vez quitada la paja.",
+        "de": "„Ir al grano“ heißt, zur Sache zu kommen, ohne Vorrede. „Grano“ ist das Korn, also das, was übrig bleibt, wenn die Spreu weg ist.",
+        "hu": "Az „ir al grano” azt jelenti: a lényegre térni, bevezetés nélkül. A „grano” a gabonaszem, ami a pelyva eltávolítása után számít."
+      }
+    },
+    { "id": "d5", "q": "¿Para qué menciona María la pregunta del director sobre la Revolución y la Independencia?", "options": ["Para poner en duda que él pueda juzgar sus respuestas", "Para proponer que el próximo programa trate justamente de esas dos fechas", "Para mostrar que el director escucha con atención"], "answer": 0 },
+    {
+      "id": "d6",
+      "q": "Antonio admite: «yo daba por sentado que usted no se daba cuenta». ¿Qué quiere decir?",
+      "options": ["Que se lo había dicho con calma, pero ella no le hizo ningún caso", "Que esperaba que ella se enterara pronto", "Que lo consideraba seguro sin haberlo comprobado"],
+      "answer": 2,
+      "note": {
+        "en": "“Dar algo por sentado” means to take something for granted: to think it is certain without checking. It has nothing to do with sitting here.",
+        "es": "“Dar algo por sentado” es considerarlo seguro sin haberlo comprobado. Aquí no tiene que ver con estar sentado.",
+        "de": "„Dar algo por sentado“ heißt, etwas als selbstverständlich anzunehmen, ohne es zu prüfen. Mit Sitzen hat es hier nichts zu tun.",
+        "hu": "A „dar algo por sentado” azt jelenti: biztosnak venni valamit anélkül, hogy megnéznénk. Itt semmi köze az üléshez."
+      }
+    },
+    { "id": "d7", "q": "¿Por qué sigue María con sus explicaciones aunque muchos se aburran?", "options": ["Porque el director le exige llenar todo el tiempo del programa", "Porque siempre hay alguien a quien sí le llegan", "Porque no sabe explicar de otra manera"], "answer": 1 },
+    { "id": "d8", "q": "¿Qué confiesa Antonio sobre los desvíos de María?", "options": ["A veces se pierde, pero luego son lo único que recuerda y cuenta", "Siempre los sigue sin problema y le parecen demasiado cortos", "Le molestan tanto que en la cena prefiere no hablar para nada del programa"], "answer": 0 },
+    { "id": "d9", "q": "Según los mensajes, ¿qué quieren sobre todo los oyentes?", "options": ["Que las respuestas sean más breves y con menos desvíos del tema", "Que se corrijan las fechas equivocadas", "Saber cómo terminaban las historias interrumpidas"], "answer": 2 },
+    {
+      "id": "d10",
+      "q": "María propone grabar aparte «lo que se quede en el tintero». ¿A qué se refiere?",
+      "options": ["A los mensajes de los oyentes que todavía nadie ha contestado", "A lo que no alcance a decir en el programa", "A los apuntes escritos para sus clases"],
+      "answer": 1,
+      "note": {
+        "en": "“Quedarse en el tintero” (to stay in the inkwell) is said of what was left unsaid or unwritten, for lack of time or because it was forgotten.",
+        "es": "“Quedarse en el tintero” se dice de lo que no se llegó a decir o escribir, por falta de tiempo o por olvido.",
+        "de": "„Quedarse en el tintero“ (im Tintenfass bleiben) sagt man von dem, was ungesagt oder ungeschrieben blieb, aus Zeitmangel oder weil man es vergessen hat.",
+        "hu": "A „quedarse en el tintero” (a tintatartóban maradni) arra mondják, ami kimaradt, amit nem mondtak el vagy nem írtak le, időhiány vagy feledékenység miatt."
+      }
+    },
+    { "id": "d11", "q": "María acepta contestar en un minuto y añade: «Otra cosa es que me parezca sensato». ¿Qué quiere decir?", "options": ["Que puede hacerlo, aunque no está de acuerdo", "Que le parece una idea excelente y la va a aplicar con gusto", "Que en realidad no es capaz de hacerlo"], "answer": 0 },
+    { "id": "d12", "q": "¿Por qué está segura María de que el director no puede cambiar de estación?", "options": ["Porque en su oficina no hay otro radio", "Porque ha prometido escuchar todo el programa", "Porque la estación es precisamente la de él"], "answer": 2 }
+  ]
+}

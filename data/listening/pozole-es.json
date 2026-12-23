@@ -1,0 +1,76 @@
+{
+  "id": "es-pozole",
+  "lang": "es",
+  "level": "B1",
+  "durationSec": 149,
+  "pairs": [],
+  "questions": [
+    { "id": "z1", "q": "¿Qué problema tiene Diego?", "options": ["Su celular se mojó y ya no prende", "Su celular tiene la pantalla rota", "Perdió su celular en casa de una amiga"], "answer": 0 },
+    {
+      "id": "z2",
+      "q": "«Se me cayó en el pozole.» ¿Qué quiere decir Diego?",
+      "options": ["Él mismo lo metió ahí para probar algo", "El celular cayó sin que él quisiera", "Otra persona se lo tiró dentro del plato"],
+      "answer": 1,
+      "note": {
+        "en": "“Se me cayó” presents it as an accident: the thing fell, and “me” says it happened to me. “Se me resbaló” works the same way. One more example: “Se me olvidaron las llaves.”",
+        "es": "“Se me cayó” lo presenta como un accidente: la cosa cayó y “me” dice a quién le pasó. “Se me resbaló” funciona igual. Otro ejemplo: “Se me olvidaron las llaves.”",
+        "de": "„Se me cayó“ stellt es als Missgeschick dar: Das Ding ist gefallen, und „me“ sagt, wem das passiert ist. „Se me resbaló“ funktioniert genauso. Noch ein Beispiel: „Se me olvidaron las llaves.“",
+        "hu": "A „se me cayó” balesetként mutatja be a dolgot: a tárgy esett le, a „me” pedig azt jelzi, kivel történt. A „se me resbaló” ugyanígy működik. Még egy példa: „Se me olvidaron las llaves.”"
+      }
+    },
+    { "id": "z3", "q": "¿Qué estaba haciendo Diego cuando pasó?", "options": ["Le sacaba una foto a su plato", "Hablaba por teléfono mientras comía", "Le enseñaba una foto a su amiga"], "answer": 2 },
+    { "id": "z4", "q": "¿Qué opina Fernanda del arroz?", "options": ["Que lo seca, pero tarda una semana", "Que al celular no le hace nada", "Que es peor que el aire caliente"], "answer": 1 },
+    {
+      "id": "z5",
+      "q": "«Espero que no esté hablando en serio.» ¿Qué expresa Fernanda?",
+      "options": ["Desea que lo de la secadora sea broma", "Está segura de que todo es una broma", "Quiere que Diego le hable con más respeto"],
+      "answer": 0,
+      "note": {
+        "en": "After “espero que” comes the subjunctive (“esté”), because it is a wish and not a fact. “Ojalá” works the same way. One more example: “Espero que te vaya bien en el examen.”",
+        "es": "Después de “espero que” va el subjuntivo (“esté”), porque es un deseo y no un hecho. Con “ojalá” pasa lo mismo. Otro ejemplo: “Espero que te vaya bien en el examen.”",
+        "de": "Nach „espero que“ steht der Subjuntivo („esté“), weil es ein Wunsch ist und keine Tatsache. Bei „ojalá“ ist es genauso. Noch ein Beispiel: „Espero que te vaya bien en el examen.“",
+        "hu": "Az „espero que” után subjuntivo áll („esté”), mert kívánságról van szó, nem tényről. Az „ojalá” ugyanígy viselkedik. Még egy példa: „Espero que te vaya bien en el examen.”"
+      }
+    },
+    { "id": "z6", "q": "¿Dónde guardó Diego la copia de sus cosas?", "options": ["En el mismo celular", "En la computadora de Marta", "En una computadora del trabajo"], "answer": 0 },
+    {
+      "id": "z7",
+      "q": "«Necesito que me escriba aquí su nombre y un teléfono, para que le pueda avisar.» ¿Para qué es el teléfono?",
+      "options": ["Para que Diego le avise a Fernanda", "Para que Fernanda le avise a Marta de todo", "Para que Fernanda le avise a Diego"],
+      "answer": 2,
+      "note": {
+        "en": "“Para que” says what something is for, when one person does it so that another can do something. It takes the subjunctive (“pueda”). One more example: “Te mando la dirección para que no te pierdas.”",
+        "es": "“Para que” dice con qué fin se hace algo, cuando interviene otra persona. Lleva subjuntivo (“pueda”). Otro ejemplo: “Te mando la dirección para que no te pierdas.”",
+        "de": "„Para que“ nennt den Zweck, wenn dabei eine andere Person handelt: damit. Danach steht der Subjuntivo („pueda“). Noch ein Beispiel: „Te mando la dirección para que no te pierdas.“",
+        "hu": "A „para que” a célt fejezi ki, amikor egy másik szereplő is van: azért, hogy. Utána subjuntivo áll („pueda”). Még egy példa: „Te mando la dirección para que no te pierdas.”"
+      }
+    },
+    {
+      "id": "z8",
+      "q": "«Es el único que me sé de memoria.» ¿Qué quiere decir Diego?",
+      "options": ["Lo tiene guardado solo en el celular", "Puede decir el número sin mirarlo", "Es el número que más se le olvida"],
+      "answer": 1,
+      "note": {
+        "en": "“Saberse algo de memoria” means to know it by heart, without reading it anywhere. The “me” adds that it is well learned. One more example: “Me sé de memoria esa canción.”",
+        "es": "“Saberse algo de memoria” es saberlo sin tener que leerlo en ningún lado. El “me” da la idea de que está bien aprendido. Otro ejemplo: “Me sé de memoria esa canción.”",
+        "de": "„Saberse algo de memoria“ heißt, etwas auswendig zu können, ohne nachzusehen. Das „me“ betont, dass man es gut gelernt hat. Noch ein Beispiel: „Me sé de memoria esa canción.“",
+        "hu": "A „saberse algo de memoria” azt jelenti: kívülről tudni, anélkül hogy megnéznénk. A „me” azt érzékelteti, hogy jól megtanultuk. Még egy példa: „Me sé de memoria esa canción.”"
+      }
+    },
+    { "id": "z9", "q": "¿Por qué se aprendió Diego el número de Marta?", "options": ["Porque ella quiso que lo aprendiera", "Porque la llama varias veces al día", "Porque se parece mucho al suyo"], "answer": 0 },
+    { "id": "z10", "q": "¿Por qué casi no se dañó el celular?", "options": ["El arroz sacó toda el agua a tiempo", "La secadora lo secó antes de la tienda", "Un grano de maíz tapó la entrada"], "answer": 2 },
+    { "id": "z11", "q": "Según Diego, ¿por qué lo llamó Marta tantas veces?", "options": ["Porque está preocupada por su salud", "Porque quiere recuperar su cucharón", "Porque lo quiere invitar otra vez"], "answer": 1 },
+    {
+      "id": "z12",
+      "q": "«Cuando su amiga vuelva a hacer pozole, avíseme.» ¿Qué quiere Fernanda?",
+      "options": ["Que le pague con el pozole que sobró anoche", "Que le llame si el celular vuelve a caerse", "Que le diga la próxima vez que haya pozole"],
+      "answer": 2,
+      "note": {
+        "en": "After “cuando” the subjunctive (“vuelva”) is used for something that has not happened yet. “Volver a” plus a verb means to do it again. One more example: “Cuando llegues a tu casa, mándame un mensaje.”",
+        "es": "Después de “cuando” se usa el subjuntivo (“vuelva”) si algo todavía no pasa. “Volver a” más un verbo es hacerlo otra vez. Otro ejemplo: “Cuando llegues a tu casa, mándame un mensaje.”",
+        "de": "Nach „cuando“ steht der Subjuntivo („vuelva“), wenn etwas noch nicht passiert ist. „Volver a“ plus Verb heißt, etwas wieder zu tun. Noch ein Beispiel: „Cuando llegues a tu casa, mándame un mensaje.“",
+        "hu": "A „cuando” után subjuntivo áll („vuelva”), ha a dolog még nem történt meg. A „volver a” és egy ige azt jelenti: újra megtenni. Még egy példa: „Cuando llegues a tu casa, mándame un mensaje.”"
+      }
+    }
+  ]
+}
