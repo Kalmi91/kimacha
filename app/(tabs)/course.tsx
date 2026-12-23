@@ -78,6 +78,8 @@ export default function GrammarSyllabusScreen() {
 
   const [learnedLang, setLearnedLang] = useState('es');
   const [contentLang, setContentLang] = useState('en');
+  // false until the first load has read the direction: the two values above are only placeholders until then.
+  const [directionKnown, setDirectionKnown] = useState(false);
   const [level, setLevel] = useState<Level>('A1');
   const [openLevel, setOpenLevel] = useState<Level | null>(null);
   const [progress, setProgress] = useState<Map<string, TopicProgress>>(new Map());
@@ -105,6 +107,7 @@ export default function GrammarSyllabusScreen() {
     // The explanation language is the learner's own (the pair's source), not the language being learned:
     // en→es English, es→en Spanish. A source without lesson text yet (hu) falls back to English per field.
     setContentLang(sourceFor(target, source));
+    setDirectionKnown(true);
 
     const levelData = await db.getLevel();
     const lvl = (levelData.level as Level) ?? 'A1';
@@ -211,6 +214,9 @@ export default function GrammarSyllabusScreen() {
     ) : null;
   const noMatch = searching && groups[0].topics.length === 0;
   const levelTag = (topic: { level: string }) => (searching ? ` · ${topic.level}` : '');
+
+  // Nothing is drawn before the direction is known, or a learner of another language would see the Spanish lessons for a moment.
+  if (!directionKnown) return <View testID="grammar-loading" style={[styles.container, { backgroundColor: g.brutal ? g.bg : colors.background }]} />;
 
   // A German course with no written lesson at all: say so, never list the Spanish syllabus or an empty one.
   // (With any lesson written the course is listed like the others; a topic without a lesson file shows the "coming soon" badge.)
