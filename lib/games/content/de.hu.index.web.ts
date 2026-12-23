@@ -73,6 +73,7 @@ export const DE_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'partizipien-als-adjektive': () => packEntry('grammar-hu-de', 'partizipien-als-adjektive'),
   'n-deklination': () => packEntry('grammar-hu-de', 'n-deklination'),
   'nominalisierung': () => packEntry('grammar-hu-de', 'nominalisierung'),
+  'adjektive-praepositionen': () => packEntry('grammar-hu-de', 'adjektive-praepositionen'),
   'nebensaetze-b2': () => packEntry('grammar-hu-de', 'nebensaetze-b2'),
   'relativsaetze-genitiv-was-wo': () => packEntry('grammar-hu-de', 'relativsaetze-genitiv-was-wo'),
   'pronomen-es': () => packEntry('grammar-hu-de', 'pronomen-es'),

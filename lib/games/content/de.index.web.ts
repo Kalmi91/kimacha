@@ -74,6 +74,7 @@ export const DE_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'partizipien-als-adjektive', load: () => packEntry('grammar-de', 'partizipien-als-adjektive') },
   { id: 'n-deklination', load: () => packEntry('grammar-de', 'n-deklination') },
   { id: 'nominalisierung', load: () => packEntry('grammar-de', 'nominalisierung') },
+  { id: 'adjektive-praepositionen', load: () => packEntry('grammar-de', 'adjektive-praepositionen') },
   { id: 'nebensaetze-b2', load: () => packEntry('grammar-de', 'nebensaetze-b2') },
   { id: 'relativsaetze-genitiv-was-wo', load: () => packEntry('grammar-de', 'relativsaetze-genitiv-was-wo') },
   { id: 'pronomen-es', load: () => packEntry('grammar-de', 'pronomen-es') },

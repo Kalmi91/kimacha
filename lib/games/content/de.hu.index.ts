@@ -71,6 +71,7 @@ export const DE_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'partizipien-als-adjektive': () => require('@/data/games/grammar-hu/de/partizipien-als-adjektive.json'),
   'n-deklination': () => require('@/data/games/grammar-hu/de/n-deklination.json'),
   'nominalisierung': () => require('@/data/games/grammar-hu/de/nominalisierung.json'),
+  'adjektive-praepositionen': () => require('@/data/games/grammar-hu/de/adjektive-praepositionen.json'),
   'nebensaetze-b2': () => require('@/data/games/grammar-hu/de/nebensaetze-b2.json'),
   'relativsaetze-genitiv-was-wo': () => require('@/data/games/grammar-hu/de/relativsaetze-genitiv-was-wo.json'),
   'pronomen-es': () => require('@/data/games/grammar-hu/de/pronomen-es.json'),

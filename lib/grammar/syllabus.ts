@@ -299,6 +299,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'partizipien-als-adjektive': 'exam',
   'n-deklination': 'full',
   'nominalisierung': 'exam',
+  'adjektive-praepositionen': 'exam',
   'nebensaetze-b2': 'exam',
   'relativsaetze-genitiv-was-wo': 'exam',
   'pronomen-es': 'exam',

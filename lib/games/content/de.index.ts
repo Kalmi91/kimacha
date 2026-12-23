@@ -73,6 +73,7 @@ export const DE_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'partizipien-als-adjektive', load: () => require('@/data/games/grammar/de/partizipien-als-adjektive.json') },
   { id: 'n-deklination', load: () => require('@/data/games/grammar/de/n-deklination.json') },
   { id: 'nominalisierung', load: () => require('@/data/games/grammar/de/nominalisierung.json') },
+  { id: 'adjektive-praepositionen', load: () => require('@/data/games/grammar/de/adjektive-praepositionen.json') },
   { id: 'nebensaetze-b2', load: () => require('@/data/games/grammar/de/nebensaetze-b2.json') },
   { id: 'relativsaetze-genitiv-was-wo', load: () => require('@/data/games/grammar/de/relativsaetze-genitiv-was-wo.json') },
   { id: 'pronomen-es', load: () => require('@/data/games/grammar/de/pronomen-es.json') },

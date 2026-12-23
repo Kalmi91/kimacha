@@ -1,0 +1,1374 @@
+{
+  "schema": 2,
+  "topic": "adjektive-praepositionen",
+  "level": "B2",
+  "title": {
+    "en": "Adjectives and nouns with a preposition: stolz auf, Angst vor",
+    "es": "Adjetivos y sustantivos con preposición: stolz auf, Angst vor"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Many German adjectives and nouns come with a fixed preposition, just as some verbs do: stolz auf, zufrieden mit, Angst vor. The preposition often differs from the English or Spanish one (proud of, but stolz auf), so learn word, preposition and case as one block. The preposition also decides the case. With the two-way prepositions, auf and über take the accusative here, while an and vor mostly take the dative. With in it depends on the word: verliebt in takes the accusative. The important exception with an is gewöhnt an, which takes the accusative.",
+        "es": "Muchos adjetivos y sustantivos alemanes llevan una preposición fija, igual que algunos verbos: stolz auf, zufrieden mit, Angst vor. La preposición a menudo no coincide con la del español o la del inglés (orgulloso de, pero stolz auf), así que aprende palabra, preposición y caso como un solo bloque. La preposición también decide el caso. Con las preposiciones de dos casos, auf y über llevan aquí acusativo, mientras que an y vor llevan casi siempre dativo. Con in depende de la palabra: verliebt in lleva acusativo. La excepción importante con an es gewöhnt an, que lleva acusativo."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "adjektive-praepositionen-adjektive",
+      "title": {
+        "en": "Adjectives with a fixed preposition",
+        "es": "Adjetivos con preposición fija"
+      },
+      "header": [
+        {
+          "en": "Adjective",
+          "es": "Adjetivo"
+        },
+        {
+          "en": "Präposition",
+          "es": "Präposition"
+        },
+        {
+          "en": "Kasus",
+          "es": "Kasus"
+        }
+      ],
+      "rows": [
+        [
+          "stolz",
+          "auf",
+          "Akkusativ"
+        ],
+        [
+          "neidisch",
+          "auf",
+          "Akkusativ"
+        ],
+        [
+          "böse",
+          "auf",
+          "Akkusativ"
+        ],
+        [
+          "gewöhnt",
+          "an",
+          "Akkusativ"
+        ],
+        [
+          "verantwortlich",
+          "für",
+          "Akkusativ"
+        ],
+        [
+          "bekannt",
+          "für",
+          "Akkusativ"
+        ],
+        [
+          "interessiert",
+          "an",
+          "Dativ"
+        ],
+        [
+          "reich",
+          "an",
+          "Dativ"
+        ],
+        [
+          "zufrieden",
+          "mit",
+          "Dativ"
+        ],
+        [
+          "verheiratet",
+          "mit",
+          "Dativ"
+        ],
+        [
+          "abhängig",
+          "von",
+          "Dativ"
+        ],
+        [
+          "überzeugt",
+          "von",
+          "Dativ"
+        ],
+        [
+          "begeistert",
+          "von",
+          "Dativ"
+        ],
+        [
+          "müde",
+          "von",
+          "Dativ"
+        ],
+        [
+          "nett",
+          "zu",
+          "Dativ"
+        ],
+        [
+          "fähig",
+          "zu",
+          "Dativ"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Adjectives: meaning and example",
+        "es": "Adjetivos: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "auf or an + accusative: stolz (proud), neidisch (envious), böse (angry), gewöhnt (used to).",
+            "es": "auf o an + acusativo: stolz (orgulloso), neidisch (envidioso), böse (enojado), gewöhnt (acostumbrado)."
+          },
+          "examples": [
+            {
+              "es": "Ich bin stolz auf dich.",
+              "tr": {
+                "en": "I am proud of you.",
+                "es": "Estoy orgulloso de ti."
+              }
+            },
+            {
+              "es": "Er ist neidisch auf seinen Bruder.",
+              "tr": {
+                "en": "He is envious of his brother.",
+                "es": "Le tiene envidia a su hermano."
+              }
+            },
+            {
+              "es": "Bist du böse auf mich?",
+              "tr": {
+                "en": "Are you angry with me?",
+                "es": "¿Estás enojado conmigo?"
+              }
+            },
+            {
+              "es": "Wir sind an den Lärm gewöhnt.",
+              "tr": {
+                "en": "We are used to the noise.",
+                "es": "Estamos acostumbrados al ruido."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "für + accusative: verantwortlich (responsible), bekannt (known, famous).",
+            "es": "für + acusativo: verantwortlich (responsable), bekannt (conocido, famoso)."
+          },
+          "examples": [
+            {
+              "es": "Sie ist für das Projekt verantwortlich.",
+              "tr": {
+                "en": "She is responsible for the project.",
+                "es": "Ella es responsable del proyecto."
+              }
+            },
+            {
+              "es": "Die Stadt ist für ihren Markt bekannt.",
+              "tr": {
+                "en": "The town is known for its market.",
+                "es": "La ciudad es conocida por su mercado."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "an + dative: interessiert (interested), reich (rich).",
+            "es": "an + dativo: interessiert (interesado), reich (rico)."
+          },
+          "examples": [
+            {
+              "es": "Ich bin an der Stelle interessiert.",
+              "tr": {
+                "en": "I am interested in the job.",
+                "es": "Estoy interesado en el puesto."
+              }
+            },
+            {
+              "es": "Das Obst ist reich an Vitaminen.",
+              "tr": {
+                "en": "The fruit is rich in vitamins.",
+                "es": "La fruta es rica en vitaminas."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "mit + dative: zufrieden (satisfied), verheiratet (married).",
+            "es": "mit + dativo: zufrieden (contento, satisfecho), verheiratet (casado)."
+          },
+          "examples": [
+            {
+              "es": "Bist du mit dem Zimmer zufrieden?",
+              "tr": {
+                "en": "Are you happy with the room?",
+                "es": "¿Estás contento con la habitación?"
+              }
+            },
+            {
+              "es": "Er ist mit einer Ärztin verheiratet.",
+              "tr": {
+                "en": "He is married to a doctor.",
+                "es": "Está casado con una doctora."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "von + dative: abhängig (dependent), überzeugt (convinced), begeistert (enthusiastic), müde (tired).",
+            "es": "von + dativo: abhängig (dependiente), überzeugt (convencido), begeistert (entusiasmado), müde (cansado)."
+          },
+          "examples": [
+            {
+              "es": "Der Preis ist von der Größe abhängig.",
+              "tr": {
+                "en": "The price depends on the size.",
+                "es": "El precio depende del tamaño."
+              }
+            },
+            {
+              "es": "Ich bin von der Idee überzeugt.",
+              "tr": {
+                "en": "I am convinced by the idea.",
+                "es": "Estoy convencido de la idea."
+              }
+            },
+            {
+              "es": "Sie ist von dem Film begeistert.",
+              "tr": {
+                "en": "She is thrilled with the film.",
+                "es": "Está encantada con la película."
+              }
+            },
+            {
+              "es": "Ich bin müde von der Reise.",
+              "tr": {
+                "en": "I am tired from the trip.",
+                "es": "Estoy cansado del viaje."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "zu + dative: nett (kind), fähig (capable).",
+            "es": "zu + dativo: nett (amable), fähig (capaz)."
+          },
+          "examples": [
+            {
+              "es": "Sei nett zu deiner Schwester.",
+              "tr": {
+                "en": "Be nice to your sister.",
+                "es": "Sé amable con tu hermana."
+              }
+            },
+            {
+              "es": "Er ist zu allem fähig.",
+              "tr": {
+                "en": "He is capable of anything.",
+                "es": "Es capaz de todo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "adjektive-praepositionen-nomen",
+      "title": {
+        "en": "Nouns with a fixed preposition",
+        "es": "Sustantivos con preposición fija"
+      },
+      "header": [
+        {
+          "en": "Noun",
+          "es": "Sustantivo"
+        },
+        {
+          "en": "Präposition",
+          "es": "Präposition"
+        },
+        {
+          "en": "Kasus",
+          "es": "Kasus"
+        }
+      ],
+      "rows": [
+        [
+          "Angst",
+          "vor",
+          "Dativ"
+        ],
+        [
+          "Lust",
+          "auf",
+          "Akkusativ"
+        ],
+        [
+          "Einfluss",
+          "auf",
+          "Akkusativ"
+        ],
+        [
+          "Antwort",
+          "auf",
+          "Akkusativ"
+        ],
+        [
+          "Grund",
+          "für",
+          "Akkusativ"
+        ],
+        [
+          "Interesse",
+          "an",
+          "Dativ"
+        ],
+        [
+          "Bedarf",
+          "an",
+          "Dativ"
+        ],
+        [
+          "Nachfrage",
+          "nach",
+          "Dativ"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Nouns: meaning and example",
+        "es": "Sustantivos: significado y ejemplo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "auf or für + accusative: Lust (desire), Einfluss (influence), Antwort (answer), Grund (reason).",
+            "es": "auf o für + acusativo: Lust (ganas), Einfluss (influencia), Antwort (respuesta), Grund (motivo)."
+          },
+          "examples": [
+            {
+              "es": "Ich habe Lust auf einen Kaffee.",
+              "tr": {
+                "en": "I feel like a coffee.",
+                "es": "Tengo ganas de un café."
+              }
+            },
+            {
+              "es": "Das hat Einfluss auf den Preis.",
+              "tr": {
+                "en": "That affects the price.",
+                "es": "Eso influye en el precio."
+              }
+            },
+            {
+              "es": "Das ist die Antwort auf deine Frage.",
+              "tr": {
+                "en": "That is the answer to your question.",
+                "es": "Esa es la respuesta a tu pregunta."
+              }
+            },
+            {
+              "es": "Was ist der Grund für die Verspätung?",
+              "tr": {
+                "en": "What is the reason for the delay?",
+                "es": "¿Cuál es el motivo del retraso?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "vor, an or nach + dative: Angst (fear), Interesse (interest), Bedarf (need), Nachfrage (demand).",
+            "es": "vor, an o nach + dativo: Angst (miedo), Interesse (interés), Bedarf (necesidad), Nachfrage (demanda)."
+          },
+          "examples": [
+            {
+              "es": "Ich habe Angst vor der Prüfung.",
+              "tr": {
+                "en": "I am afraid of the exam.",
+                "es": "Le tengo miedo al examen."
+              }
+            },
+            {
+              "es": "Wir haben Interesse an dem Angebot.",
+              "tr": {
+                "en": "We are interested in the offer.",
+                "es": "Nos interesa la oferta."
+              }
+            },
+            {
+              "es": "Es gibt großen Bedarf an Wohnungen.",
+              "tr": {
+                "en": "There is a great need for housing.",
+                "es": "Hay una gran necesidad de vivienda."
+              }
+            },
+            {
+              "es": "Die Nachfrage nach Fahrrädern steigt.",
+              "tr": {
+                "en": "The demand for bicycles is rising.",
+                "es": "La demanda de bicicletas está aumentando."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "adjektive-praepositionen-da-wo",
+      "title": {
+        "en": "da- and wo- compounds",
+        "es": "Compuestos con da- y wo-"
+      },
+      "header": [
+        {
+          "en": "Preposition",
+          "es": "Preposición"
+        },
+        {
+          "en": "da-Wort",
+          "es": "da-Wort"
+        },
+        {
+          "en": "wo-Wort",
+          "es": "wo-Wort"
+        }
+      ],
+      "rows": [
+        [
+          "auf",
+          "darauf",
+          "worauf"
+        ],
+        [
+          "an",
+          "daran",
+          "woran"
+        ],
+        [
+          "für",
+          "dafür",
+          "wofür"
+        ],
+        [
+          "mit",
+          "damit",
+          "womit"
+        ],
+        [
+          "von",
+          "davon",
+          "wovon"
+        ],
+        [
+          "vor",
+          "davor",
+          "wovor"
+        ],
+        [
+          "nach",
+          "danach",
+          "wonach"
+        ],
+        [
+          "zu",
+          "dazu",
+          "wozu"
+        ]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Where the preposition group stands",
+        "es": "Dónde va el grupo preposicional"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "With an adjective and the verb sein, the preposition group usually stands before the adjective: Ich bin mit dem Zimmer zufrieden. It may also follow the adjective, which is common in speech: Ich bin stolz auf dich.",
+            "es": "Con un adjetivo y el verbo sein, el grupo preposicional suele ir antes del adjetivo: Ich bin mit dem Zimmer zufrieden. También puede ir después, algo común al hablar: Ich bin stolz auf dich."
+          },
+          "examples": [
+            {
+              "es": "Er ist mit seiner neuen Stelle zufrieden.",
+              "tr": {
+                "en": "He is satisfied with his new job.",
+                "es": "Está satisfecho con su nuevo puesto."
+              }
+            },
+            {
+              "es": "Wir sind sehr stolz auf unser Team.",
+              "tr": {
+                "en": "We are very proud of our team.",
+                "es": "Estamos muy orgullosos de nuestro equipo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A noun keeps the same preposition, often together with haben or es gibt: Angst haben vor, Lust haben auf, Interesse haben an. You will also meet Interesse für, but Interesse an is the safe choice.",
+            "es": "El sustantivo mantiene su preposición, a menudo junto con haben o es gibt: Angst haben vor, Lust haben auf, Interesse haben an. También vas a encontrar Interesse für, pero Interesse an es la opción segura."
+          },
+          "examples": [
+            {
+              "es": "Hast du Lust auf einen Spaziergang?",
+              "tr": {
+                "en": "Do you feel like going for a walk?",
+                "es": "¿Tienes ganas de dar un paseo?"
+              }
+            },
+            {
+              "es": "Viele Menschen haben Angst vor dem Zahnarzt.",
+              "tr": {
+                "en": "Many people are afraid of the dentist.",
+                "es": "Mucha gente le tiene miedo al dentista."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "da- and wo- compounds, people and dass",
+        "es": "Compuestos con da- y wo-, personas y dass"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "For a thing or an idea, use da(r)- + preposition and ask with wo(r)- + preposition: Darauf bin ich stolz. Worauf bist du stolz? An r is added before a vowel.",
+            "es": "Para una cosa o una idea usa da(r)- + preposición y pregunta con wo(r)- + preposición: Darauf bin ich stolz. Worauf bist du stolz? Antes de una vocal se añade una r."
+          },
+          "examples": [
+            {
+              "es": "Worauf bist du besonders stolz?",
+              "tr": {
+                "en": "What are you especially proud of?",
+                "es": "¿De qué estás especialmente orgulloso?"
+              }
+            },
+            {
+              "es": "Damit bin ich sehr zufrieden.",
+              "tr": {
+                "en": "I am very satisfied with that.",
+                "es": "Estoy muy satisfecho con eso."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "For a person, keep the preposition and use a pronoun, or ask with the preposition + wen or wem: Ich bin stolz auf ihn. Auf wen bist du böse? Mit wem ist sie verheiratet?",
+            "es": "Para una persona deja la preposición y usa un pronombre, o pregunta con la preposición + wen o wem: Ich bin stolz auf ihn. Auf wen bist du böse? Mit wem ist sie verheiratet?"
+          },
+          "examples": [
+            {
+              "es": "Auf wen bist du denn so böse?",
+              "tr": {
+                "en": "Who are you so angry with?",
+                "es": "¿Con quién estás tan enojado?"
+              }
+            },
+            {
+              "es": "Unsere Nachbarin? Von ihr sind alle begeistert.",
+              "tr": {
+                "en": "Our neighbor? Everyone is thrilled with her.",
+                "es": "¿Nuestra vecina? Todos están encantados con ella."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A da-compound can point ahead to a dass-clause or to an infinitive with zu: Ich bin stolz darauf, dass du es geschafft hast.",
+            "es": "Un compuesto con da- puede anunciar una oración con dass o un infinitivo con zu: Ich bin stolz darauf, dass du es geschafft hast."
+          },
+          "examples": [
+            {
+              "es": "Ich bin stolz darauf, dass du es geschafft hast.",
+              "tr": {
+                "en": "I am proud that you made it.",
+                "es": "Estoy orgulloso de que lo hayas logrado."
+              }
+            },
+            {
+              "es": "Er ist daran interessiert, bei uns zu arbeiten.",
+              "tr": {
+                "en": "He is interested in working with us.",
+                "es": "Le interesa trabajar con nosotros."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "sich interessieren für or interessiert an?",
+        "es": "¿sich interessieren für o interessiert an?"
+      },
+      "pairs": [
+        {
+          "a": "Ich interessiere mich für Kunst.",
+          "b": "Ich bin an Kunst interessiert.",
+          "note": {
+            "en": "Both say that art interests you, but the form decides the preposition. The verb sich interessieren takes für + accusative. The adjective interessiert and the noun Interesse take an + dative.",
+            "es": "Las dos dicen que te interesa el arte, pero la forma decide la preposición. El verbo sich interessieren lleva für + acusativo. El adjetivo interessiert y el sustantivo Interesse llevan an + dativo."
+          },
+          "examples": [
+            {
+              "es": "Sie interessiert sich für den Kurs.",
+              "tr": {
+                "en": "She takes an interest in the course.",
+                "es": "A ella le interesa el curso."
+              }
+            },
+            {
+              "es": "Sie ist an dem Kurs interessiert.",
+              "tr": {
+                "en": "She is interested in the course.",
+                "es": "Ella está interesada en el curso."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not carry the preposition over from your own language: proud of is stolz auf, married to is verheiratet mit, afraid of is Angst vor, nice to is nett zu. Watch the case after an: interessiert an, reich an, Interesse an and Bedarf an take the dative, but gewöhnt an takes the accusative. For people never use a da-compound.",
+        "es": "No traslades la preposición de tu idioma: orgulloso de es stolz auf, casado con es verheiratet mit, miedo a es Angst vor, amable con es nett zu. Fíjate en el caso después de an: interessiert an, reich an, Interesse an y Bedarf an llevan dativo, pero gewöhnt an lleva acusativo. Para personas nunca uses un compuesto con da-."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Many adjectives and nouns have a fixed preposition. You say «stolz auf» and «zufrieden mit», so learn each word together with its preposition and case. After «auf» you usually need the accusative, as in «Ich bin stolz auf dich». After «vor» comes the dative: «Ich habe Angst vor der Prüfung». Remember the exception «gewöhnt an», as in «Wir sind an den Lärm gewöhnt». For things you use a compound like «darauf», and for people a pronoun: «Ich bin stolz auf ihn».",
+    "es": "Muchos adjetivos y sustantivos tienen una preposición fija. Se dice «stolz auf» y «zufrieden mit», así que aprende cada palabra con su preposición y su caso. Después de «auf» normalmente necesitas el acusativo, como en «Ich bin stolz auf dich». Después de «vor» va el dativo: «Ich habe Angst vor der Prüfung». Recuerda la excepción «gewöhnt an», como en «Wir sind an den Lärm gewöhnt». Para cosas usas un compuesto como «darauf», y para personas un pronombre: «Ich bin stolz auf ihn»."
+  },
+  "items": [
+    {
+      "id": "adjektive-praepositionen-c01",
+      "sentence": "Meine Eltern sind wirklich stolz ___ mich.",
+      "options": [
+        "auf",
+        "von",
+        "für"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "stolz takes auf + accusative: stolz auf mich.",
+        "es": "stolz lleva auf + acusativo: stolz auf mich."
+      },
+      "wrong": {
+        "von": {
+          "en": "von copies proud of, but stolz does not take von; von would also need the dative mir.",
+          "es": "von copia la preposición de orgulloso de, pero stolz no lleva von; además von pediría el dativo mir."
+        },
+        "für": {
+          "en": "für is not the preposition of stolz. It would mean for me and cannot name what someone is proud of.",
+          "es": "für no es la preposición de stolz. Significaría para mí y no puede nombrar de quién está alguien orgulloso."
+        }
+      },
+      "examples": [
+        "Er ist stolz auf seine Tochter.",
+        "Wir sind stolz auf unsere Arbeit."
+      ],
+      "tr": {
+        "en": "My parents are really proud of me.",
+        "es": "Mis papás están muy orgullosos de mí."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c02",
+      "sentence": "Unser Chef ist ___ dem Ergebnis zufrieden.",
+      "options": [
+        "von",
+        "mit",
+        "auf"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "zufrieden takes mit + dative: mit dem Ergebnis.",
+        "es": "zufrieden lleva mit + dativo: mit dem Ergebnis."
+      },
+      "wrong": {
+        "von": {
+          "en": "von does not go with zufrieden. It belongs to words like abhängig, begeistert or überzeugt.",
+          "es": "von no va con zufrieden. Pertenece a palabras como abhängig, begeistert o überzeugt."
+        },
+        "auf": {
+          "en": "auf is wrong with zufrieden, and after it you would expect the accusative, not dem.",
+          "es": "auf es incorrecto con zufrieden, y después esperarías el acusativo, no dem."
+        }
+      },
+      "examples": [
+        "Ich bin mit meinem neuen Handy zufrieden.",
+        "Sind Sie mit dem Essen zufrieden?"
+      ],
+      "tr": {
+        "en": "Our boss is satisfied with the result.",
+        "es": "Nuestro jefe está satisfecho con el resultado."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c03",
+      "sentence": "Wir sind sehr ___ der Wohnung interessiert.",
+      "options": [
+        "für",
+        "mit",
+        "an"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The adjective interessiert takes an + dative: an der Wohnung.",
+        "es": "El adjetivo interessiert lleva an + dativo: an der Wohnung."
+      },
+      "wrong": {
+        "für": {
+          "en": "für belongs to the verb sich interessieren and takes the accusative: für die Wohnung. Before der it is impossible.",
+          "es": "für pertenece al verbo sich interessieren y lleva acusativo: für die Wohnung. Delante de der es imposible."
+        },
+        "mit": {
+          "en": "mit is not used with interessiert. mit der Wohnung goes with words like zufrieden.",
+          "es": "mit no se usa con interessiert. mit der Wohnung va con palabras como zufrieden."
+        }
+      },
+      "examples": [
+        "Viele Leute sind an dem Projekt interessiert.",
+        "Bist du an einem Treffen interessiert?"
+      ],
+      "tr": {
+        "en": "We are very interested in the apartment.",
+        "es": "Nos interesa mucho el departamento."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c04",
+      "sentence": "Hast du Angst ___ dem Termin beim Zahnarzt?",
+      "options": [
+        "von",
+        "vor",
+        "für"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Angst takes vor + dative: Angst vor dem Termin.",
+        "es": "Angst lleva vor + dativo: Angst vor dem Termin."
+      },
+      "wrong": {
+        "von": {
+          "en": "von copies afraid of, but German does not say Angst von for the thing you fear.",
+          "es": "von copia la preposición de miedo de, pero en alemán no se dice Angst von para lo que temes."
+        },
+        "für": {
+          "en": "für is not the preposition of Angst, and it takes the accusative, so für dem is impossible.",
+          "es": "für no es la preposición de Angst y además lleva acusativo, así que für dem es imposible."
+        }
+      },
+      "examples": [
+        "Mein Sohn hat Angst vor großen Hunden.",
+        "Ich habe keine Angst vor der Prüfung."
+      ],
+      "tr": {
+        "en": "Are you afraid of the dentist appointment?",
+        "es": "¿Le tienes miedo a la cita con el dentista?"
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c05",
+      "sentence": "Hast du nach der Arbeit Lust auf ___ Spaziergang?",
+      "options": [
+        "einen",
+        "einem",
+        "ein"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Lust auf takes the accusative, and Spaziergang is masculine: auf einen Spaziergang.",
+        "es": "Lust auf lleva acusativo y Spaziergang es masculino: auf einen Spaziergang."
+      },
+      "wrong": {
+        "einem": {
+          "en": "einem is dative. auf can take the dative for a place, but after Lust it takes the accusative.",
+          "es": "einem es dativo. auf puede llevar dativo para un lugar, pero después de Lust lleva acusativo."
+        },
+        "ein": {
+          "en": "ein would fit a neuter noun or a masculine nominative. Spaziergang is masculine and needs einen here.",
+          "es": "ein serviría para un sustantivo neutro o un masculino en nominativo. Spaziergang es masculino y aquí pide einen."
+        }
+      },
+      "examples": [
+        "Ich habe Lust auf einen Kaffee.",
+        "Hast du Lust auf ein Eis?"
+      ],
+      "tr": {
+        "en": "Do you feel like taking a walk after work?",
+        "es": "¿Tienes ganas de dar un paseo después del trabajo?"
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c06",
+      "sentence": "Unser Ausflug ist ___ dem Wetter abhängig.",
+      "options": [
+        "auf",
+        "an",
+        "von"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "abhängig takes von + dative: von dem Wetter.",
+        "es": "abhängig lleva von + dativo: von dem Wetter."
+      },
+      "wrong": {
+        "auf": {
+          "en": "auf copies depend on, but abhängig does not take auf.",
+          "es": "auf copia el depend on del inglés, pero abhängig no lleva auf."
+        },
+        "an": {
+          "en": "an is not the preposition of abhängig. Dependence is always expressed with von.",
+          "es": "an no es la preposición de abhängig. La dependencia se expresa siempre con von."
+        }
+      },
+      "examples": [
+        "Der Preis ist von der Größe abhängig.",
+        "Kinder sind von ihren Eltern abhängig."
+      ],
+      "tr": {
+        "en": "Our trip depends on the weather.",
+        "es": "Nuestra excursión depende del clima."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c07",
+      "sentence": "Wer ist bei euch ___ die Termine verantwortlich?",
+      "options": [
+        "von",
+        "für",
+        "auf"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "verantwortlich takes für + accusative: für die Termine.",
+        "es": "verantwortlich lleva für + acusativo: für die Termine."
+      },
+      "wrong": {
+        "von": {
+          "en": "von cannot name what someone is responsible for, and it would need the dative den Terminen.",
+          "es": "von no puede nombrar de qué es alguien responsable, y además pediría el dativo den Terminen."
+        },
+        "auf": {
+          "en": "auf does not go with verantwortlich. The area of responsibility always takes für.",
+          "es": "auf no va con verantwortlich. El área de responsabilidad siempre lleva für."
+        }
+      },
+      "examples": [
+        "Ich bin für die neuen Kollegen verantwortlich.",
+        "Wer ist für den Fehler verantwortlich?"
+      ],
+      "tr": {
+        "en": "Who is responsible for the appointments at your place?",
+        "es": "¿Quién es responsable de las citas en su oficina?"
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c08",
+      "sentence": "Hast du schon eine Antwort ___ deine E-Mail bekommen?",
+      "options": [
+        "auf",
+        "für",
+        "an"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Antwort takes auf + accusative: auf deine E-Mail.",
+        "es": "Antwort lleva auf + acusativo: auf deine E-Mail."
+      },
+      "wrong": {
+        "für": {
+          "en": "für would suggest an answer meant for the e-mail. What you reply to takes auf.",
+          "es": "für daría la idea de una respuesta destinada al correo. Aquello a lo que respondes lleva auf."
+        },
+        "an": {
+          "en": "an names the person who receives an answer, not the message you are replying to.",
+          "es": "an nombra a la persona que recibe la respuesta, no el mensaje al que respondes."
+        }
+      },
+      "examples": [
+        "Ich warte auf eine Antwort auf meinen Brief.",
+        "Die Antwort auf diese Frage ist einfach."
+      ],
+      "tr": {
+        "en": "Have you received an answer to your e-mail yet?",
+        "es": "¿Ya recibiste respuesta a tu correo?"
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c09",
+      "sentence": "Guter Schlaf hat großen Einfluss ___ die Gesundheit.",
+      "options": [
+        "für",
+        "an",
+        "auf"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Einfluss takes auf + accusative: auf die Gesundheit.",
+        "es": "Einfluss lleva auf + acusativo: auf die Gesundheit."
+      },
+      "wrong": {
+        "für": {
+          "en": "für does not express what is influenced. Einfluss always points at its target with auf.",
+          "es": "für no expresa aquello sobre lo que se influye. Einfluss siempre señala su objetivo con auf."
+        },
+        "an": {
+          "en": "an is not used for influence on something, so Einfluss an die Gesundheit is impossible.",
+          "es": "an no se usa para la influencia sobre algo, así que Einfluss an die Gesundheit es imposible."
+        }
+      },
+      "examples": [
+        "Das Wetter hat Einfluss auf meine Laune.",
+        "Eltern haben Einfluss auf ihre Kinder."
+      ],
+      "tr": {
+        "en": "Good sleep has a big influence on health.",
+        "es": "Dormir bien influye mucho en la salud."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c10",
+      "sentence": "Inzwischen bin ich an ___ frühen Zug gewöhnt.",
+      "options": [
+        "dem",
+        "den",
+        "der"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "gewöhnt an is the exception with an: it takes the accusative, den frühen Zug.",
+        "es": "gewöhnt an es la excepción con an: lleva acusativo, den frühen Zug."
+      },
+      "wrong": {
+        "dem": {
+          "en": "dem is dative. After interessiert an it would fit, but gewöhnt an takes the accusative.",
+          "es": "dem es dativo. Después de interessiert an sí encajaría, pero gewöhnt an lleva acusativo."
+        },
+        "der": {
+          "en": "der is not an accusative form of the masculine noun Zug, so it cannot stand here.",
+          "es": "der no es una forma de acusativo del sustantivo masculino Zug, así que no puede ir aquí."
+        }
+      },
+      "examples": [
+        "Sie ist an die Hitze gewöhnt.",
+        "Wir sind an den Lärm gewöhnt."
+      ],
+      "tr": {
+        "en": "By now I am used to the early train.",
+        "es": "Ya me acostumbré al tren de temprano."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c11",
+      "sentence": "Diese Gegend ist reich ___ alten Burgen.",
+      "options": [
+        "an",
+        "von",
+        "mit"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "reich takes an + dative for what there is a lot of: reich an Burgen.",
+        "es": "reich lleva an + dativo para aquello que abunda: reich an Burgen."
+      },
+      "wrong": {
+        "von": {
+          "en": "von does not follow reich. It copies the pattern of full of.",
+          "es": "von no sigue a reich. Sería un calco de rico de o lleno de."
+        },
+        "mit": {
+          "en": "mit is not used to say what something is rich in. reich needs an here.",
+          "es": "mit no se usa para decir en qué es rico algo. Aquí reich pide an."
+        }
+      },
+      "examples": [
+        "Zitronen sind reich an Vitaminen.",
+        "Das Land ist reich an Wasser."
+      ],
+      "tr": {
+        "en": "This area is rich in old castles.",
+        "es": "Esta zona es rica en castillos antiguos."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c12",
+      "sentence": "Ich habe die Prüfung bestanden und bin sehr stolz ___.",
+      "options": [
+        "davon",
+        "dafür",
+        "darauf"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "stolz takes auf, so for a thing the compound is darauf.",
+        "es": "stolz lleva auf, así que para una cosa el compuesto es darauf."
+      },
+      "wrong": {
+        "davon": {
+          "en": "davon stands for von + a thing. stolz does not take von.",
+          "es": "davon sustituye a von + una cosa. stolz no lleva von."
+        },
+        "dafür": {
+          "en": "dafür stands for für + a thing, and stolz does not take für.",
+          "es": "dafür sustituye a für + una cosa, y stolz no lleva für."
+        }
+      },
+      "examples": [
+        "Du hast viel gelernt. Darauf kannst du stolz sein.",
+        "Unser Garten ist schön, und wir sind stolz darauf."
+      ],
+      "tr": {
+        "en": "I passed the exam and I am very proud of it.",
+        "es": "Aprobé el examen y estoy muy orgulloso de eso."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c13",
+      "sentence": "___ bist du eigentlich so überzeugt?",
+      "options": [
+        "Wovon",
+        "Worauf",
+        "Woran"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "überzeugt takes von, so the question about a thing is wovon.",
+        "es": "überzeugt lleva von, así que la pregunta por una cosa es wovon."
+      },
+      "wrong": {
+        "Worauf": {
+          "en": "worauf asks for auf + a thing, as with stolz. überzeugt takes von.",
+          "es": "worauf pregunta por auf + una cosa, como con stolz. überzeugt lleva von."
+        },
+        "Woran": {
+          "en": "woran asks for an + a thing, as with interessiert. überzeugt takes von.",
+          "es": "woran pregunta por an + una cosa, como con interessiert. überzeugt lleva von."
+        }
+      },
+      "examples": [
+        "Wovon bist du so begeistert?",
+        "Ich bin davon überzeugt, dass das funktioniert."
+      ],
+      "tr": {
+        "en": "What are you actually so convinced of?",
+        "es": "¿De qué estás tan convencido, a ver?"
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-c14",
+      "sentence": "Tom hat mich vergessen, und jetzt bin ich böse ___.",
+      "options": [
+        "darauf",
+        "auf ihn",
+        "auf ihm"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Tom is a person, so the preposition stays and takes a pronoun in the accusative: auf ihn.",
+        "es": "Tom es una persona, así que la preposición se queda con un pronombre en acusativo: auf ihn."
+      },
+      "wrong": {
+        "darauf": {
+          "en": "darauf refers to a thing or a fact, never to a person such as Tom.",
+          "es": "darauf se refiere a una cosa o un hecho, nunca a una persona como Tom."
+        },
+        "auf ihm": {
+          "en": "ihm is dative. böse auf takes the accusative, so the pronoun must be ihn.",
+          "es": "ihm es dativo. böse auf lleva acusativo, así que el pronombre tiene que ser ihn."
+        }
+      },
+      "examples": [
+        "Meine Schwester ist böse auf mich.",
+        "Sei bitte nicht böse auf uns."
+      ],
+      "tr": {
+        "en": "Tom forgot about me, and now I am angry with him.",
+        "es": "Tom se olvidó de mí y ahora estoy enojado con él."
+      }
+    },
+    {
+      "id": "adjektive-praepositionen-f01",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "stolz",
+      "answer": "auf",
+      "table": "adjektive-praepositionen-adjektive"
+    },
+    {
+      "id": "adjektive-praepositionen-f02",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "verheiratet",
+      "answer": "mit",
+      "table": "adjektive-praepositionen-adjektive"
+    },
+    {
+      "id": "adjektive-praepositionen-f03",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "Angst",
+      "answer": "vor",
+      "table": "adjektive-praepositionen-nomen"
+    },
+    {
+      "id": "adjektive-praepositionen-f04",
+      "kind": "form",
+      "verb": "Kasus",
+      "person": "gewöhnt",
+      "answer": "Akkusativ",
+      "table": "adjektive-praepositionen-adjektive"
+    },
+    {
+      "id": "adjektive-praepositionen-f05",
+      "kind": "form",
+      "verb": "da-Wort",
+      "person": "vor",
+      "answer": "davor",
+      "table": "adjektive-praepositionen-da-wo"
+    },
+    {
+      "id": "adjektive-praepositionen-f06",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "nett",
+      "answer": "zu",
+      "table": "adjektive-praepositionen-adjektive"
+    },
+    {
+      "id": "adjektive-praepositionen-f07",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "Nachfrage",
+      "answer": "nach",
+      "table": "adjektive-praepositionen-nomen"
+    },
+    {
+      "id": "adjektive-praepositionen-f08",
+      "kind": "form",
+      "verb": "Kasus",
+      "person": "interessiert",
+      "answer": "Dativ",
+      "table": "adjektive-praepositionen-adjektive"
+    },
+    {
+      "id": "adjektive-praepositionen-f09",
+      "kind": "form",
+      "verb": "wo-Wort",
+      "person": "auf",
+      "answer": "worauf",
+      "table": "adjektive-praepositionen-da-wo"
+    },
+    {
+      "id": "adjektive-praepositionen-f10",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "bekannt",
+      "answer": "für",
+      "table": "adjektive-praepositionen-adjektive"
+    },
+    {
+      "id": "adjektive-praepositionen-f11",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "Bedarf",
+      "answer": "an",
+      "table": "adjektive-praepositionen-nomen"
+    },
+    {
+      "id": "adjektive-praepositionen-f12",
+      "kind": "form",
+      "verb": "Präposition",
+      "person": "Grund",
+      "answer": "für",
+      "table": "adjektive-praepositionen-nomen"
+    },
+    {
+      "id": "adjektive-praepositionen-w01",
+      "kind": "why",
+      "es": "Ich bin sehr stolz auf meine Tochter.",
+      "target": "auf",
+      "tr": {
+        "en": "I am very proud of my daughter.",
+        "es": "Estoy muy orgulloso de mi hija."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "auf is the fixed preposition of stolz, learned together with the adjective",
+            "es": "auf es la preposición fija de stolz y se aprende junto con el adjetivo"
+          }
+        },
+        {
+          "text": {
+            "en": "auf means on, so the pride rests on top of the daughter",
+            "es": "auf significa sobre, así que el orgullo está encima de la hija"
+          },
+          "wrong": {
+            "en": "Here auf has no meaning of place. It only belongs to stolz and links it to its object.",
+            "es": "Aquí auf no tiene sentido de lugar. Solo pertenece a stolz y lo une con su complemento."
+          }
+        },
+        {
+          "text": {
+            "en": "auf is used because the daughter is a person; things would take von",
+            "es": "se usa auf porque la hija es una persona; las cosas llevarían von"
+          },
+          "wrong": {
+            "en": "The preposition does not change with people or things: stolz auf das Haus is just as correct.",
+            "es": "La preposición no cambia según sea persona o cosa: stolz auf das Haus es igual de correcto."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "adjektive-praepositionen-w02",
+      "kind": "why",
+      "es": "Sie ist an den Lärm gewöhnt.",
+      "target": "den",
+      "tr": {
+        "en": "She is used to the noise.",
+        "es": "Ella está acostumbrada al ruido."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "an always takes the accusative",
+            "es": "an siempre lleva acusativo"
+          },
+          "wrong": {
+            "en": "an is a two-way preposition. After interessiert, reich or Interesse it takes the dative.",
+            "es": "an es una preposición de dos casos. Después de interessiert, reich o Interesse lleva dativo."
+          }
+        },
+        {
+          "text": {
+            "en": "gewöhnt an takes the accusative, an exception among these words with an",
+            "es": "gewöhnt an lleva acusativo, una excepción entre estas palabras con an"
+          }
+        },
+        {
+          "text": {
+            "en": "den is a dative plural, because noise means many sounds",
+            "es": "den es un dativo plural, porque el ruido son muchos sonidos"
+          },
+          "wrong": {
+            "en": "Lärm is a masculine singular noun with no plural here, so den is its accusative.",
+            "es": "Lärm es un sustantivo masculino singular, sin plural aquí, así que den es su acusativo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "adjektive-praepositionen-w03",
+      "kind": "why",
+      "es": "Er hat Angst vor dem Gespräch.",
+      "target": "dem",
+      "tr": {
+        "en": "He is afraid of the conversation.",
+        "es": "Le tiene miedo a la conversación."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Gespräch is masculine, so dem is its accusative",
+            "es": "Gespräch es masculino, así que dem es su acusativo"
+          },
+          "wrong": {
+            "en": "Gespräch is neuter, and dem is never an accusative form: it is dative.",
+            "es": "Gespräch es neutro y dem nunca es una forma de acusativo: es dativo."
+          }
+        },
+        {
+          "text": {
+            "en": "haben always puts the following nouns into the dative",
+            "es": "haben siempre pone en dativo los sustantivos que siguen"
+          },
+          "wrong": {
+            "en": "haben takes the accusative, as in Angst. The dative comes from the preposition vor.",
+            "es": "haben lleva acusativo, como en Angst. El dativo viene de la preposición vor."
+          }
+        },
+        {
+          "text": {
+            "en": "Angst vor takes the dative, even though nothing is about a place",
+            "es": "Angst vor lleva dativo, aunque no se trata de un lugar"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "adjektive-praepositionen-w04",
+      "kind": "why",
+      "es": "Darauf bin ich wirklich stolz.",
+      "target": "Darauf",
+      "tr": {
+        "en": "I am really proud of that.",
+        "es": "De eso sí estoy muy orgulloso."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Darauf is a word for a place and means up there",
+            "es": "Darauf es una palabra de lugar y significa allá arriba"
+          },
+          "wrong": {
+            "en": "With stolz the word has no meaning of place. It only replaces auf plus a thing.",
+            "es": "Con stolz la palabra no tiene sentido de lugar. Solo sustituye a auf más una cosa."
+          }
+        },
+        {
+          "text": {
+            "en": "Darauf replaces auf plus a thing or a fact already mentioned",
+            "es": "Darauf sustituye a auf más una cosa o un hecho ya mencionado"
+          }
+        },
+        {
+          "text": {
+            "en": "Darauf replaces auf plus a person just mentioned",
+            "es": "Darauf sustituye a auf más una persona ya mencionada"
+          },
+          "wrong": {
+            "en": "For a person you keep the preposition with a pronoun: auf ihn or auf sie, not darauf.",
+            "es": "Para una persona mantienes la preposición con un pronombre: auf ihn o auf sie, no darauf."
+          }
+        }
+      ],
+      "correctIndex": 1
+    }
+  ]
+}
