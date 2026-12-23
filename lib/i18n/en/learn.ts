@@ -149,6 +149,7 @@ export default {
     huOneAnswerEnough: 'Several answers are right, one is enough.',
     huVerbDictForm: 'Type the dictionary form: he/she, present (olvas, not olvasni).',
     otherWordToo: (word: string) => `"${word}" is right too, but this card asks for another word. Try again, it does not count as a mistake.`,
+    otherWordTooShort: (word: string) => `"${word}" is right too. Type another word.`,
     wordOnlyHint: 'Only the word is asked, not the whole sentence.',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: "Today's new words are done, but reviews are left. Do you want more new words?",

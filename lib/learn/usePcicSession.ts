@@ -216,6 +216,7 @@ export function usePcicSession() {
   const [cardSeq, setCardSeq] = useState(0);
   // The notice after another card's right word, keyed to the card it was typed on.
   const [otherWordFor, setOtherWordFor] = useState<{ key: string; word: string } | null>(null);
+  const [retrySeq, setRetrySeq] = useState(0); // asks for the focus again after the blur that follows Enter
   // Bumped by "Not yet" on the A1 intro card: the same card can be the next one again (a one-card queue), and its word is spoken again.
   const [introSeq, setIntroSeq] = useState(0);
   // The A1 beginner flow (lib/learn/a1Flow.ts): the stage rows of the words that were marked learned (empty with the intro
@@ -584,7 +585,7 @@ export function usePcicSession() {
   }, [current?.itemId, loading, askMoreNew, fatigueOffer, loadSeq, introSeq, matchOpen, recallOpen]);
   // Not under a tip: its window takes the keyboard, and closing it gives none back (row 408).
   const tipOpen = useLearnTipOpen();
-  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen && !tipOpen, `${current?.itemId}-${cardSeq}-${loadSeq}`);
+  useFocusOnNewCard(inputRef, !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen && !tipOpen, `${current?.itemId}-${cardSeq}-${loadSeq}-${retrySeq}`);
 
   const answerable = !loading && !askMoreNew && !fatigueOffer && !!currentItem && !!promptSource && !grade && !introActive && !matchOpen && !recallOpen;
   const answerKey = `${current?.itemId}-${cardSeq}-${loadSeq}`;
@@ -792,6 +793,7 @@ export function usePcicSession() {
       setTypedAnswer('');
       setArticlePick('');
       inputRef.current?.focus();
+      setRetrySeq((n) => n + 1);
       return;
     }
     captureThinkMs();

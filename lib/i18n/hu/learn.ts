@@ -126,6 +126,7 @@ const hu: typeof en = {
     huOneAnswerEnough: 'Több jó válasz van, egy is elég.',
     huVerbDictForm: 'Szótári alak: E/3, jelen idő (olvas, nem olvasni).',
     otherWordToo: (word: string) => `Ez is jó: „${word}”, de ez a kártya egy másik szót kér. Próbáld újra, nem számít hibának.`,
+    otherWordTooShort: (word: string) => `„${word}” is jó. Írj egy másik szót!`,
     wordOnlyHint: 'Csak a szót kérjük, nem az egész mondatot.',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: 'A mai új szavak megvannak, de még van ismétlés hátra. Kérsz még új szavakat?',

@@ -31,6 +31,7 @@ import { pairOf } from '@/lib/languagePair';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
 import { localDateString } from '@/lib/usageStats';
 import { usePcicSession } from '../usePcicSession';
+import { setLearnTipOpen } from '@/lib/learnTipOpen';
 import { saveNewAmongReviews } from '@/lib/learn/newAmongReviews';
 
 const day = localDateString();
@@ -129,4 +130,26 @@ it.each(['de', 'es'] as const)('grades the same input as today with target %s', 
   await check(hook, 'megbízik');
   expect(hook.result.current.grade?.match).toBe('wrong');
   expect(hook.result.current.otherWord).toBeNull();
+});
+
+// Enter blurs the field right after the submit event, so the focus has to be asked for again a moment later.
+it('asks for the focus again after the blur of Enter, on every notice', async () => {
+  await getDb().setIntroCard(false); // the intro card has no field
+  jest.useFakeTimers();
+  const hook = await open('hu');
+  const pass = (ms: number) => act(async () => { await jest.advanceTimersByTimeAsync(ms); });
+  await pass(3000); // the focus tries of the fresh card are over
+  act(() => { setLearnTipOpen(false); }); // a one-time tip over the card holds the keyboard back (row 408)
+  const field = { focus: jest.fn(), blur: jest.fn(), isFocused: () => false };
+  hook.result.current.inputRef.current = field as never;
+  for (const round of [1, 2]) {
+    await check(hook, 'megbízik');
+    expect([round, hook.result.current.otherWord]).toEqual([round, 'megbízik']);
+    field.focus.mockClear(); // the direct call of the Check itself
+    await pass(150);
+    expect([round, field.focus.mock.calls.length]).toEqual([round, 1]);
+    await pass(3000);
+  }
+  jest.useRealTimers();
+  await getDb().setIntroCard(true);
 });

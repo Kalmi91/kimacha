@@ -138,14 +138,15 @@ export default function PcicCardView({
     const inner = (scrollRef.current as unknown as { getInnerViewRef?: () => View | null } | null)?.getInnerViewRef?.();
     if (inner) block.measureLayout(inner as never, (_x, y) => scrollRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: false }), () => {});
   };
-  const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, !!currentItem && noteOpenFor === currentItem.id, { compact: compactTyping, promptRef, cardKey: retypeKey });
+  const otherNote = !grade && !!otherWord && <OtherWordNote word={otherWord} short={fieldBesidePrompt || compactTyping} style={[styles.hintText, { color: colors.text }]} />;
+  const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, (!!currentItem && noteOpenFor === currentItem.id) || !!otherNote, { compact: compactTyping, promptRef, cardKey: retypeKey });
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
   const field = useAnswerInput({
     target, cardKey: `pcic-in-${current?.itemId}-${cardSeq}`, ready: false, inputRef, onLayout: onFieldLayout,
     style: fieldBesidePrompt && { marginTop: 8 },
     value: typedAnswer, onChangeText: setTypedAnswer,
     onSubmitEditing: grade ? () => { const ng = suggestedGrade(grade); ng && handleGrade(ng); } : handleCheck,
-    returnKeyType: compactTyping ? 'done' : undefined, editable: !grade,
+    returnKeyType: compactTyping ? 'done' : undefined, editable: !grade, submitBehavior: Platform.OS === 'android' && target === 'hu' && currentItem?.kind !== 'sentence' ? 'submit' : undefined,
     placeholder: s.card.typeIn(target), placeholderTextColor: colors.tabIconDefault,
   });
 
@@ -471,7 +472,7 @@ export default function PcicCardView({
       {/* the 🔊 next to the word speaks the English again (added afterwards),
           with the same call as the read-aloud on opening a card. */}
       <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
-      <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
+      <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && otherNote}{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
       {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
       {/* a short sentence under the word when the question has several
           meanings; the part marked `*…*` is bold + pink underline, the asterisks are not
@@ -516,11 +517,10 @@ export default function PcicCardView({
             </Pressable>
           ))}
       </View>
-      <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />
+      {!otherNote && <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />}
       {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
       <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
-      {!grade && !!otherWord && <OtherWordNote word={otherWord} style={[styles.hintText, { color: colors.text }]} />}
-      {!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
+      {!fieldBesidePrompt && otherNote}{!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
     </>
   );
   const answer = (
