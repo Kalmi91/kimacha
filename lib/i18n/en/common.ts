@@ -134,4 +134,15 @@ export default {
     earlier: 'Thanks to everyone who sent feedback before:',
     close: 'Close',
   },
+  // the one-time sheet about the four new looks (components/LooksSheet.tsx); thanks and vote also end the theme picker.
+  looksNews: {
+    title: 'Four new looks',
+    body: (night: string, line: string, sweet: string, radio: string) =>
+      `${night}, ${line}, ${sweet} and ${radio} are here. Your look did not change, you can switch in Settings.`,
+    thanks: 'Thank you to everyone who told us in the vote which looks they like.',
+    see: 'See the looks',
+    tell: 'Tell your opinion too',
+    close: 'Close',
+    vote: 'Vote on the looks',
+  },
 };

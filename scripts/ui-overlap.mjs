@@ -57,6 +57,10 @@ const REPORT = path.join(ROOT, 'ui-overlap-report.json');
 const SPEECH_MUTE =
   "(()=>{const s=window.speechSynthesis;if(!s)return;s.speak=(u)=>setTimeout(()=>u.dispatchEvent(new Event('end')),0);})()";
 
+// The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
+// set its once flag before the app loads. An older build does not know the flag.
+const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1')}catch(e){}";
+
 // The custom-mix sample: wide font (Rubik Mono One), curvy shape, colours and decor of other themes.
 const SAMPLE_MIX = { colors: 'ukiyoe', font: 'memphis', shape: 'szecesszio', decor: 'deco' };
 
@@ -836,6 +840,7 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH_MUTE });
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_LOOKS_SHEET });
     fs.mkdirSync(SHOTS, { recursive: true });
 
     const poll = async (expr, timeoutMs) => {

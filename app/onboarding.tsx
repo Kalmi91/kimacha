@@ -14,6 +14,7 @@ import LevelRow from '@/components/LevelRow';
 import PlacementEntry from '@/components/exam/PlacementEntry';
 import { ActionButton } from '@/components/grammar/Themed';
 import { OnboardingIntro, OnboardingThemeStep } from '@/components/OnboardingSteps';
+import { markLooksSheetSeen } from '@/lib/looksSheet';
 import { markThanksSeen } from '@/lib/thanksPopup';
 
 // Onboarding asks for the direction in two steps, only for the supported pairs
@@ -57,6 +58,7 @@ export default function OnboardingScreen() {
     await setOnboarding(source, target);
     await setLevel(level);
     markThanksSeen();
+    markLooksSheetSeen();
     router.replace('/(tabs)');
   };
 
