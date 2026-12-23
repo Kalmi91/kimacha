@@ -19,10 +19,10 @@ export const CORPUS_NAMES: Record<'es' | 'en' | 'hu' | 'de', string[]> = {
     'wednesdays', 'wi-fi',
   ],
   hu: [
-    'anglia', 'anna', 'balaton', 'budapesten', 'budapestre', 'esztert', 'európába', 'európában', 'holdra',
-    'isten', 'john', 'kata', 'london', 'londonba', 'londonban', 'londonból', 'mary', 'metrobusszal', 'metrobús',
-    'márton', 'mátrában', 'péter', 'rékát', 'sim-kártyáját', 'sim-kártyát', 'spanyolország', 'spanyolországba',
-    'spanyolországban', 'spanyolországból', 'tom', 'wc-papír',
+    'anglia', 'anna', 'annát', 'balaton', 'budapesten', 'budapestre', 'esztert', 'európába', 'európában',
+    'holdra', 'isten', 'john', 'kata', 'london', 'londonba', 'londonban', 'londonból', 'mary', 'metrobusszal',
+    'metrobús', 'márton', 'mátrában', 'peter', 'péter', 'rékát', 'sim-kártyáját', 'sim-kártyát', 'spanyolország',
+    'spanyolországba', 'spanyolországban', 'spanyolországból', 'tom', 'wc-papír',
   ],
   de: [
     'amerika', 'anna', 'england', 'peter', 'puebla', 'spanien',

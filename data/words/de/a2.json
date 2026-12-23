@@ -78,7 +78,7 @@
     "hu": "valaki",
     "sentence_de": "Möchte jemand mehr Kaffee?",
     "sentence_es": "¿Alguien quiere más café?",
-    "sentence_en": "Does anyone want more coffee?",
+    "sentence_en": "Does someone want more coffee?",
     "sentence_hu": "Kér valaki még kávét?",
     "pos": "pron",
     "src": "o163"
@@ -246,7 +246,7 @@
     "hu": "fölött, -on/-en, valamiről",
     "sentence_de": "Das Buch liegt auf dem Tisch.",
     "sentence_es": "El libro está sobre la mesa.",
-    "sentence_en": "The book is on the table.",
+    "sentence_en": "The book is on top of the table.",
     "sentence_hu": "A könyv az asztalon van.",
     "pos": "prep",
     "src": "o185"
@@ -484,7 +484,7 @@
     "hu": "folytatni, követni, még mindig lenni",
     "sentence_de": "Geh die Straße entlang bis zur Bank.",
     "sentence_es": "Sigue por la calle hasta el banco.",
-    "sentence_en": "Keep going along the street to the bank.",
+    "sentence_en": "Continue along the street to the bank.",
     "sentence_hu": "Menj az utcán a bankig.",
     "pos": "verb",
     "src": "o221"
@@ -736,7 +736,7 @@
     "hu": "elégedett, boldog",
     "sentence_de": "Ich bin sehr zufrieden mit meiner neuen Arbeit.",
     "sentence_es": "Estoy muy contento con mi nuevo trabajo.",
-    "sentence_en": "I am very happy with my new job.",
+    "sentence_en": "I am very pleased with my new job.",
     "sentence_hu": "Nagyon elégedett vagyok az új munkámmal.",
     "pos": "adj",
     "src": "o291"
@@ -1002,7 +1002,7 @@
     "hu": "szimpatikus, kedves",
     "sentence_de": "Mein Lehrer ist sehr sympathisch und spricht langsam.",
     "sentence_es": "Mi profesor es muy simpático y habla despacio.",
-    "sentence_en": "My teacher is very nice and speaks slowly.",
+    "sentence_en": "My teacher is very friendly and speaks slowly.",
     "sentence_hu": "A tanárom nagyon szimpatikus és lassan beszél.",
     "pos": "adj",
     "src": "o727"
@@ -1226,7 +1226,7 @@
     "hu": "engedély",
     "sentence_de": "Entschuldigung, darf ich vorbei?",
     "sentence_es": "Con permiso, ¿puedo pasar?",
-    "sentence_en": "Excuse me, may I pass?",
+    "sentence_en": "With your permission, may I pass?",
     "sentence_hu": "Elnézést, átmehetek?",
     "pos": "noun",
     "src": "o755"
@@ -1240,7 +1240,7 @@
     "hu": "eladó",
     "sentence_de": "Der Verkäufer hilft mir bei der Kleidung.",
     "sentence_es": "El vendedor me ayuda con la ropa.",
-    "sentence_en": "The salesman helps me with the clothes.",
+    "sentence_en": "The salesperson helps me with the clothes.",
     "sentence_hu": "Az eladó segít a ruhákkal.",
     "pos": "noun",
     "src": "o756"
@@ -1324,7 +1324,7 @@
     "hu": "zavarni",
     "sentence_de": "Es stört mich nicht zu warten, ich habe Zeit.",
     "sentence_es": "No me molesta esperar, tengo tiempo.",
-    "sentence_en": "I do not mind waiting, I have time.",
+    "sentence_en": "Waiting does not bother me; I have time.",
     "sentence_hu": "Nem zavar a várakozás, van időm.",
     "pos": "verb",
     "src": "o765"
@@ -1548,7 +1548,7 @@
     "hu": "korszak",
     "sentence_de": "In dieser Zeit haben wir in einer anderen Stadt gewohnt.",
     "sentence_es": "En esa época vivíamos en otra ciudad.",
-    "sentence_en": "At that time we lived in another city.",
+    "sentence_en": "In that era we lived in another city.",
     "sentence_hu": "Abban az időben egy másik városban laktunk.",
     "pos": "noun",
     "src": "o869"
@@ -2556,7 +2556,7 @@
     "hu": "sokáig tartani, késni",
     "sentence_de": "Der Zug braucht eine Stunde, bis er ankommt.",
     "sentence_es": "El tren tarda una hora en llegar.",
-    "sentence_en": "The train takes an hour to arrive.",
+    "sentence_en": "The train takes an hour's time to arrive.",
     "sentence_hu": "A vonat egy óra alatt ér oda.",
     "pos": "verb",
     "src": "o1052"
@@ -2570,7 +2570,7 @@
     "hu": "veszekedni, verekedni",
     "sentence_de": "Die Katzen streiten sich auf der Straße.",
     "sentence_es": "Los gatos pelean en la calle.",
-    "sentence_en": "The cats are fighting in the street.",
+    "sentence_en": "The cats are scuffling in the street.",
     "sentence_hu": "A macskák az utcán verekednek.",
     "pos": "verb",
     "src": "o1053"
@@ -2892,7 +2892,7 @@
     "hu": "chili",
     "sentence_de": "Möchtest du etwas Chili in deinen Tacos?",
     "sentence_es": "¿Quieres un poco de chile en tus tacos?",
-    "sentence_en": "Do you want a little chili in your tacos?",
+    "sentence_en": "Do you want a little chili pepper in your tacos?",
     "sentence_hu": "Kérsz egy kis chilit a tacódba?",
     "pos": "noun",
     "src": "o1088"
@@ -2920,7 +2920,7 @@
     "hu": "tészta",
     "sentence_de": "Heute essen wir Nudeln mit Tomate.",
     "sentence_es": "Hoy comemos pasta con tomate.",
-    "sentence_en": "Today we eat pasta with tomato.",
+    "sentence_en": "Today we eat noodles with tomato.",
     "sentence_hu": "Ma tésztát eszünk paradicsommal.",
     "pos": "noun",
     "src": "o1092"
@@ -3326,7 +3326,7 @@
     "hu": "unoka",
     "sentence_de": "Der Enkel ist der Sohn von meinem Sohn.",
     "sentence_es": "El nieto es el hijo de mi hijo.",
-    "sentence_en": "The grandson is my son's son.",
+    "sentence_en": "My grandchild is my son's son.",
     "sentence_hu": "Az unoka a fiam fia.",
     "pos": "noun",
     "src": "o1144"
@@ -3858,7 +3858,7 @@
     "hu": "sárgadinnye",
     "sentence_de": "Die Melone ist groß und süß.",
     "sentence_es": "El melón es grande y dulce.",
-    "sentence_en": "The melon is big and sweet.",
+    "sentence_en": "The cantaloupe is big and sweet.",
     "sentence_hu": "A sárgadinnye nagy és édes.",
     "pos": "noun",
     "src": "o1498"
@@ -4432,7 +4432,7 @@
     "hu": "autópálya",
     "sentence_de": "Zum Strand nehmen wir die Autobahn.",
     "sentence_es": "Para ir a la playa tomamos la autopista.",
-    "sentence_en": "To get to the beach we take the highway.",
+    "sentence_en": "To get to the beach we take the freeway.",
     "sentence_hu": "A strandra az autópályán megyünk.",
     "pos": "noun",
     "src": "o1569"
@@ -4740,7 +4740,7 @@
     "hu": "egyforma, ugyanolyan",
     "sentence_de": "Diese zwei Schuhe sind gleich.",
     "sentence_es": "Estos dos zapatos son iguales.",
-    "sentence_en": "These two shoes are the same.",
+    "sentence_en": "These two shoes are alike.",
     "sentence_hu": "Ez a két cipő egyforma.",
     "pos": "adj",
     "src": "o1605"
@@ -5048,7 +5048,7 @@
     "hu": "beletenni (ételbe), dobni",
     "sentence_de": "Gib das Fleisch in den Topf.",
     "sentence_es": "Echa la carne a la olla.",
-    "sentence_en": "Put the meat in the pot.",
+    "sentence_en": "Add the meat to the pot.",
     "sentence_hu": "Tedd a húst a fazékba.",
     "pos": "verb",
     "src": "o1640"
@@ -5104,7 +5104,7 @@
     "hu": "összegyűjteni, összespórolni",
     "sentence_de": "Stell die zwei Tische zusammen, wir sind viele.",
     "sentence_es": "Junta las dos mesas, somos muchos.",
-    "sentence_en": "Push the two tables together, there are many of us.",
+    "sentence_en": "Gather the two tables together; there are many of us.",
     "sentence_hu": "Told össze a két asztalt, sokan vagyunk.",
     "pos": "verb",
     "src": "o1644"
@@ -5230,7 +5230,7 @@
     "hu": "betakarni, lefedni",
     "sentence_de": "Deck bitte den Topf zu.",
     "sentence_es": "Tapa la olla, por favor.",
-    "sentence_en": "Cover the pot, please.",
+    "sentence_en": "Put a lid on the pot, please.",
     "sentence_hu": "Fedd le a fazekat, kérlek.",
     "pos": "verb",
     "src": "o1653"
@@ -5915,7 +5915,7 @@
     "en": "lock (door)",
     "hu": "zár",
     "sentence_de": "Der Schlüssel geht nicht ins Schloss.",
-    "sentence_es": "La llave no entra en la cerradura.",
+    "sentence_es": "La llave no entra en la chapa.",
     "sentence_en": "The key doesn't fit in the lock.",
     "sentence_hu": "A kulcs nem megy be a zárba.",
     "pos": "noun",
@@ -6560,7 +6560,7 @@
     "hu": "kiéhezett, farkaséhes",
     "sentence_de": "Nach dem Fitnessstudio habe ich großen Hunger.",
     "sentence_es": "Estoy hambriento después del gimnasio.",
-    "sentence_en": "I am starving after the gym.",
+    "sentence_en": "I am hungry after the gym.",
     "sentence_hu": "Az edzőterem után farkaséhes vagyok.",
     "pos": "adj",
     "src": "o1763"
@@ -6700,7 +6700,7 @@
     "hu": "nemrég, épp most",
     "sentence_de": "Ich bin gerade im Büro angekommen, und du?",
     "sentence_es": "Recién llego a la oficina, ¿y tú?",
-    "sentence_en": "I just got to the office, and you?",
+    "sentence_en": "I arrived at the office just now, and you?",
     "sentence_hu": "Épp most értem be az irodába, és te?",
     "pos": "adv",
     "src": "o1774"
@@ -7232,7 +7232,7 @@
     "hu": "koma, haver (mexikói)",
     "sentence_de": "Mein Kumpel ist mein bester Freund und wohnt in der Nähe.",
     "sentence_es": "Mi compadre es mi mejor amigo y vive cerca.",
-    "sentence_en": "My compadre is my best friend and lives nearby.",
+    "sentence_en": "My buddy is my best friend and lives nearby.",
     "sentence_hu": "A koma a legjobb barátom, és közel lakik.",
     "pos": "noun",
     "src": "o2145"
@@ -7624,7 +7624,7 @@
     "hu": "árnyék",
     "sentence_de": "Wir suchen einen Platz mit Schatten zum Essen.",
     "sentence_es": "Buscamos un lugar con sombra para comer.",
-    "sentence_en": "We look for a shady place to eat.",
+    "sentence_en": "We look for a place in the shade to eat.",
     "sentence_hu": "Árnyékos helyet keresünk, hogy ott együnk.",
     "pos": "noun",
     "src": "o2181"
@@ -7722,7 +7722,7 @@
     "hu": "ecset",
     "sentence_de": "Wir brauchen einen Pinsel, um die Wand zu streichen.",
     "sentence_es": "Necesitamos un pincel para pintar la pared.",
-    "sentence_en": "We need a brush to paint the wall.",
+    "sentence_en": "We need a paintbrush to paint the wall.",
     "sentence_hu": "Ecset kell a fal kifestéséhez.",
     "pos": "noun",
     "src": "o2192"
@@ -8324,7 +8324,7 @@
     "hu": "távirányító, irányítás",
     "sentence_de": "Wo ist die Fernbedienung? Ich finde sie nicht.",
     "sentence_es": "¿Dónde está el control? No lo encuentro.",
-    "sentence_en": "Where is the remote? I cannot find it.",
+    "sentence_en": "Where is the remote control? I cannot find it.",
     "sentence_hu": "Hol van a távirányító? Nem találom.",
     "pos": "noun",
     "src": "o2254"
@@ -8338,7 +8338,7 @@
     "hu": "tablet",
     "sentence_de": "Vor dem Schlafen lese ich Bücher auf dem Tablet.",
     "sentence_es": "Leo libros en la tableta antes de dormir.",
-    "sentence_en": "I read books on the tablet before sleeping.",
+    "sentence_en": "I read books on the tablet computer before sleeping.",
     "sentence_hu": "Alvás előtt a táblagépen olvasok könyveket.",
     "pos": "noun",
     "src": "o2255"
@@ -8366,7 +8366,7 @@
     "hu": "tostada (ropogós tortilla)",
     "sentence_de": "Wir bestellen eine Tostada mit Huhn und eine Limonade.",
     "sentence_es": "Pedimos una tostada de pollo y un refresco.",
-    "sentence_en": "We order a chicken tostada and a soda.",
+    "sentence_en": "We order a crispy tortilla dish with chicken and a soda.",
     "sentence_hu": "Rendelünk egy csirkés tosztádát és egy üdítőt.",
     "pos": "noun",
     "src": "o2258"
@@ -8380,7 +8380,7 @@
     "hu": "churro (sült tésztarúd)",
     "sentence_de": "Zum Frühstück esse ich einen langen, süßen Churro.",
     "sentence_es": "En el desayuno como un churro largo y dulce.",
-    "sentence_en": "For breakfast I eat a long, sweet churro.",
+    "sentence_en": "For breakfast I eat a long, sweet fried dough stick.",
     "sentence_hu": "Reggelire egy hosszú, édes churrót eszem.",
     "pos": "noun",
     "src": "o2259"
@@ -8450,7 +8450,7 @@
     "hu": "horchata (édes rizsital)",
     "sentence_de": "Es ist heiß, ich möchte eine kalte Horchata.",
     "sentence_es": "Hace calor, quiero una horchata fría.",
-    "sentence_en": "It is hot, I want a cold horchata.",
+    "sentence_en": "It is hot; I want a cold sweet rice drink.",
     "sentence_hu": "Meleg van, egy hideg horchatát kérek.",
     "pos": "noun",
     "src": "o2264"
@@ -8464,7 +8464,7 @@
     "hu": "tequila",
     "sentence_de": "Einen Tequila? Nein danke, ich fahre.",
     "sentence_es": "¿Un tequila? No, gracias, manejo.",
-    "sentence_en": "A tequila? No thanks, I am driving.",
+    "sentence_en": "Some agave liquor? No thanks, I am driving.",
     "sentence_hu": "Egy tequilát? Nem, köszönöm, vezetek.",
     "pos": "noun",
     "src": "o2265"
@@ -8492,7 +8492,7 @@
     "hu": "ceviche (lime-levében érlelt hal)",
     "sentence_de": "Isst man Ceviche kalt oder warm?",
     "sentence_es": "¿El ceviche se come frío o caliente?",
-    "sentence_en": "Is ceviche eaten cold or hot?",
+    "sentence_en": "Is fish cured in lime juice eaten cold or hot?",
     "sentence_hu": "A cevichét hidegen vagy melegen eszik?",
     "pos": "noun",
     "src": "o2267"
@@ -8730,7 +8730,7 @@
     "hu": "szégyen",
     "sentence_de": "Ich schäme mich, vor allen zu singen.",
     "sentence_es": "Me da vergüenza cantar frente a todos.",
-    "sentence_en": "I feel embarrassed singing in front of everyone.",
+    "sentence_en": "I feel a sense of embarrassment when I sing in front of everyone.",
     "sentence_hu": "Szégyellek mindenki előtt énekelni.",
     "pos": "noun",
     "src": "o2288"
@@ -8744,7 +8744,7 @@
     "hu": "irigység",
     "sentence_de": "Ich beneide niemanden.",
     "sentence_es": "No tengo envidia de nadie.",
-    "sentence_en": "I am not envious of anyone.",
+    "sentence_en": "I do not feel envy towards anyone.",
     "sentence_hu": "Nem irigykedem senkire.",
     "pos": "noun",
     "src": "o2289"
@@ -8786,7 +8786,7 @@
     "hu": "oszlop",
     "sentence_de": "Siehst du den Laternenmast vor dem Laden?",
     "sentence_es": "¿Ves el poste de luz frente a la tienda?",
-    "sentence_en": "Do you see the lamp post in front of the shop?",
+    "sentence_en": "Do you see the light pole in front of the shop?",
     "sentence_hu": "Látod a villanyoszlopot a bolt előtt?",
     "pos": "noun",
     "src": "o2293"
@@ -8834,20 +8834,6 @@
     "src": "o2296"
   },
   {
-    "id": 102297,
-    "level": "A2",
-    "de": "die Piñata",
-    "es": "la piñata",
-    "en": "papier-mache party figure",
-    "hu": "piñata (papírmasé figura)",
-    "sentence_de": "In der Piñata sind Süßigkeiten.",
-    "sentence_es": "Hay dulces dentro de la piñata.",
-    "sentence_en": "There are sweets inside the piñata.",
-    "sentence_hu": "A piñata belsejében édességek vannak.",
-    "pos": "noun",
-    "src": "o2297"
-  },
-  {
     "id": 102298,
     "level": "A2",
     "de": "die Weihnachtsfeier / die Posada",
@@ -8856,7 +8842,7 @@
     "hu": "posada (karácsonyi buli, mexikói)",
     "sentence_de": "Heute Abend gibt es eine Posada bei meinen Freunden.",
     "sentence_es": "Esta noche hay posada en casa de mis amigos.",
-    "sentence_en": "Tonight there is a posada at my friends' house.",
+    "sentence_en": "Tonight there is a Christmas party at my friends' house.",
     "sentence_hu": "Ma este posada lesz a barátaimnál.",
     "pos": "noun",
     "src": "o2298"
@@ -9430,7 +9416,7 @@
     "hu": "pontos",
     "sentence_de": "Mein Chef kommt immer pünktlich um acht.",
     "sentence_es": "Mi jefe llega siempre puntual a las ocho.",
-    "sentence_en": "My boss always arrives on time at eight.",
+    "sentence_en": "My boss is always punctual, arriving at eight.",
     "sentence_hu": "A főnököm mindig pontosan nyolckor érkezik.",
     "pos": "adj",
     "src": "o2340"
@@ -10620,7 +10606,7 @@
     "hu": "nopál (kaktuszlap)",
     "sentence_de": "Ich esse Nopal mit Ei; er ist eine grüne Pflanze.",
     "sentence_es": "Como nopal con huevo; es una planta verde.",
-    "sentence_en": "I eat nopal with egg; it is a green plant.",
+    "sentence_en": "I eat a prickly pear pad with egg; it is a green plant.",
     "sentence_hu": "Nopált eszem tojással; zöld növény.",
     "pos": "noun",
     "src": "o2757"
@@ -10662,7 +10648,7 @@
     "hu": "hibiszkuszital (jamaica)",
     "sentence_de": "Ich möchte ein Glas Hibiskustee ohne Zucker.",
     "sentence_es": "Quiero un vaso de agua de jamaica sin azúcar.",
-    "sentence_en": "I want a glass of hibiscus water without sugar.",
+    "sentence_en": "I want a glass of hibiscus drink without sugar.",
     "sentence_hu": "Egy pohár hibiszkusz italt kérek cukor nélkül.",
     "pos": "noun",
     "src": "o2766"
@@ -10690,7 +10676,7 @@
     "hu": "chilaquiles (salsás tortillacsíkok)",
     "sentence_de": "Möchtest du grüne oder rote Chilaquiles?",
     "sentence_es": "¿Quieres chilaquiles verdes o rojos?",
-    "sentence_en": "Do you want green or red chilaquiles?",
+    "sentence_en": "Do you want fried tortilla strips in green or red salsa?",
     "sentence_hu": "Zöld vagy piros chilaquilest kérsz?",
     "pos": "noun",
     "src": "o2769"
@@ -10704,7 +10690,7 @@
     "hu": "chorizo (fűszeres kolbász)",
     "sentence_de": "Ich gebe Chorizo in die Tacos.",
     "sentence_es": "Pongo chorizo en los tacos.",
-    "sentence_en": "I put chorizo in the tacos.",
+    "sentence_en": "I put chorizo sausage in the tacos.",
     "sentence_hu": "Chorizót teszek a tacókba.",
     "pos": "noun",
     "src": "o2773"
@@ -11026,7 +11012,7 @@
     "hu": "övezet, negyed",
     "sentence_de": "Kann ich nachts allein durch diese Gegend gehen?",
     "sentence_es": "¿Puedo caminar solo por esta zona de noche?",
-    "sentence_en": "Can I walk alone through this area at night?",
+    "sentence_en": "Can I walk alone through this district at night?",
     "sentence_hu": "Sétálhatok egyedül ezen a környéken éjszaka?",
     "pos": "noun",
     "src": "o2799"
@@ -11040,7 +11026,7 @@
     "hu": "aranyszínű",
     "sentence_de": "Mein Ring ist goldfarben, aber nicht aus Gold.",
     "sentence_es": "Mi anillo es dorado, pero no es de oro.",
-    "sentence_en": "My ring is gold-colored, but it is not gold.",
+    "sentence_en": "My ring is golden, but it is not made of gold.",
     "sentence_hu": "A gyűrűm arany színű, de nem aranyból van.",
     "pos": "adj",
     "src": "o2801"
@@ -11390,7 +11376,7 @@
     "hu": "kidobni",
     "sentence_de": "Ich werfe das schlechte Essen weg.",
     "sentence_es": "Boto la comida mala.",
-    "sentence_en": "I throw out the bad food.",
+    "sentence_en": "I toss out the bad food.",
     "sentence_hu": "Kidobom a romlott ételt.",
     "pos": "verb",
     "src": "o2840"
@@ -11600,7 +11586,7 @@
     "hu": "hányni",
     "sentence_de": "Ich muss mich übergeben, wo ist das Bad?",
     "sentence_es": "Necesito vomitar, ¿dónde está el baño?",
-    "sentence_en": "I need to throw up, where is the bathroom?",
+    "sentence_en": "I need to vomit; where is the bathroom?",
     "sentence_hu": "Hányni kell, hol a fürdőszoba?",
     "pos": "verb",
     "src": "o2858"
@@ -11684,7 +11670,7 @@
     "hu": "lehajolni",
     "sentence_de": "Duck dich, da ist ein Ast.",
     "sentence_es": "Agáchate, hay una rama.",
-    "sentence_en": "Duck, there is a branch.",
+    "sentence_en": "Bend down; there is a branch.",
     "sentence_hu": "Hajolj le, ott egy ág.",
     "pos": "verb",
     "src": "o2865"
@@ -11754,7 +11740,7 @@
     "hu": "hely, weboldal",
     "sentence_de": "Ich suche einen Ort zum Essen hier in der Nähe.",
     "sentence_es": "Busco un sitio para comer cerca de aquí.",
-    "sentence_en": "I am looking for a place to eat near here.",
+    "sentence_en": "I am looking for a spot to eat near here.",
     "sentence_hu": "Egy helyet keresek, ahol enni lehet itt a közelben.",
     "pos": "noun",
     "src": "o2872"
@@ -11796,7 +11782,7 @@
     "hu": "udvaros bérház (vecindad)",
     "sentence_de": "Wir wohnen in einem Mietshaus mit einem großen Hof.",
     "sentence_es": "Vivimos en una vecindad con un patio grande.",
-    "sentence_en": "We live in a tenement with a big courtyard.",
+    "sentence_en": "We live in tenement housing with a big courtyard.",
     "sentence_hu": "Egy nagy udvaros bérházban lakunk.",
     "pos": "noun",
     "src": "o2877"
@@ -11824,7 +11810,7 @@
     "hu": "állatorvos",
     "sentence_de": "Ich bringe meine Katze zum Tierarzt.",
     "sentence_es": "Llevo a mi gato al veterinario.",
-    "sentence_en": "I take my cat to the vet.",
+    "sentence_en": "I take my cat to the veterinarian.",
     "sentence_hu": "Elviszem a macskámat az állatorvoshoz.",
     "pos": "noun",
     "src": "o2879"
@@ -12034,7 +12020,7 @@
     "hu": "sor",
     "sentence_de": "Wir warten fast eine Stunde in der Schlange.",
     "sentence_es": "Esperamos en la fila casi una hora.",
-    "sentence_en": "We wait in line for almost an hour.",
+    "sentence_en": "We wait in the queue for almost an hour.",
     "sentence_hu": "Majdnem egy órát várunk a sorban.",
     "pos": "noun",
     "src": "o2903"
@@ -12048,7 +12034,7 @@
     "hu": "igazolvány",
     "sentence_de": "Ohne Ausweis kannst du nicht ins Gebäude.",
     "sentence_es": "Sin credencial no puedes entrar al edificio.",
-    "sentence_en": "Without an ID you cannot enter the building.",
+    "sentence_en": "Without an ID card you cannot enter the building.",
     "sentence_hu": "Igazolvány nélkül nem léphetsz be az épületbe.",
     "pos": "noun",
     "src": "o2907"
@@ -12174,7 +12160,7 @@
     "hu": "ingerlékeny, hirtelen haragú",
     "sentence_de": "Mein Chef ist jähzornig, er schreit wegen allem.",
     "sentence_es": "Mi jefe es enojón, grita por todo.",
-    "sentence_en": "My boss is hot-tempered, he yells about everything.",
+    "sentence_en": "My boss is easily angered; he yells about everything.",
     "sentence_hu": "A főnököm hirtelen haragú, mindenért kiabál.",
     "pos": "adj",
     "src": "o2919"
@@ -12202,7 +12188,7 @@
     "hu": "hazug",
     "sentence_de": "Mein Nachbar ist ein Lügner, ich glaube nichts.",
     "sentence_es": "Mi vecino es mentiroso, no creo nada.",
-    "sentence_en": "My neighbor is a liar, I do not believe anything.",
+    "sentence_en": "My neighbor is dishonest; I do not believe anything.",
     "sentence_hu": "A szomszédom hazug, semmit sem hiszek el.",
     "pos": "adj",
     "src": "o2921"
@@ -12300,7 +12286,7 @@
     "hu": "kócos",
     "sentence_de": "Du bist zerzaust, schau in den Spiegel.",
     "sentence_es": "Estás despeinado, mírate en el espejo.",
-    "sentence_en": "Your hair is messy, look at yourself in the mirror.",
+    "sentence_en": "You look disheveled; look at yourself in the mirror.",
     "sentence_hu": "Kócos vagy, nézz tükörbe.",
     "pos": "adj",
     "src": "o2928"
@@ -12342,7 +12328,7 @@
     "hu": "kikapcsolt",
     "sentence_de": "Das Licht ist aus, ist da jemand?",
     "sentence_es": "La luz está apagada, ¿hay alguien?",
-    "sentence_en": "The light is off, is anyone there?",
+    "sentence_en": "The light is switched off; is anyone there?",
     "sentence_hu": "Le van kapcsolva a lámpa, van itt valaki?",
     "pos": "adj",
     "src": "o2932"
@@ -12356,7 +12342,7 @@
     "hu": "szétlapítani, összenyomni",
     "sentence_de": "Ich drücke die Plastikflaschen zusammen.",
     "sentence_es": "Aplasto las botellas de plástico.",
-    "sentence_en": "I flatten the plastic bottles.",
+    "sentence_en": "I squash the plastic bottles.",
     "sentence_hu": "Összenyomom a műanyag palackokat.",
     "pos": "verb",
     "src": "o2933"
@@ -12412,7 +12398,7 @@
     "hu": "tolerálni, elviselni",
     "sentence_de": "Ich kann unhöfliche Leute nicht ertragen.",
     "sentence_es": "No tolero a la gente grosera.",
-    "sentence_en": "I cannot stand rude people.",
+    "sentence_en": "I cannot tolerate rude people.",
     "sentence_hu": "Nem bírom a durva embereket.",
     "pos": "verb",
     "src": "o2947"
@@ -12734,7 +12720,7 @@
     "hu": "vásárlás, bevásárlás",
     "sentence_de": "Ich bezahle den Einkauf hier.",
     "sentence_es": "Pago la compra aquí.",
-    "sentence_en": "I pay for the purchase here.",
+    "sentence_en": "I pay for the shopping here.",
     "sentence_hu": "A vásárlást itt fizetem.",
     "pos": "noun",
     "src": "o3288"
@@ -12846,7 +12832,7 @@
     "hu": "kár, sérülés",
     "sentence_de": "Rauch schadet der Gesundheit.",
     "sentence_es": "El humo hace daño a la salud.",
-    "sentence_en": "Smoke is bad for your health.",
+    "sentence_en": "Smoke harms your health.",
     "sentence_hu": "A füst árt az egészségnek.",
     "pos": "noun",
     "src": "o3299"
@@ -13196,7 +13182,7 @@
     "hu": "üdvözlet",
     "sentence_de": "Grüß deine Familie von mir.",
     "sentence_es": "Dale mis saludos a tu familia.",
-    "sentence_en": "Give my regards to your family.",
+    "sentence_en": "Give my greetings to your family.",
     "sentence_hu": "Add át üdvözletem a családodnak.",
     "pos": "noun",
     "src": "o3327"
@@ -13266,7 +13252,7 @@
     "hu": "hangnem, árnyalat",
     "sentence_de": "Dieser Rotton ist sehr stark.",
     "sentence_es": "Este tono de rojo es muy fuerte.",
-    "sentence_en": "This shade of red is very strong.",
+    "sentence_en": "This hue of red is very strong.",
     "sentence_hu": "A piros ez az árnyalata nagyon erős.",
     "pos": "noun",
     "src": "o3333"
@@ -13294,7 +13280,7 @@
     "hu": "vágány, sín",
     "sentence_de": "Niemand überquert die Gleise, wenn der Zug kommt.",
     "sentence_es": "Nadie cruza la vía cuando viene el tren.",
-    "sentence_en": "Nobody crosses the tracks when the train is coming.",
+    "sentence_en": "Nobody crosses the railway line when the train is coming.",
     "sentence_hu": "Senki sem megy át a síneken, amikor jön a vonat.",
     "pos": "noun",
     "src": "o3335"
@@ -13532,7 +13518,7 @@
     "hu": "kedv, vágy",
     "sentence_de": "Heute habe ich keine Lust, auszugehen.",
     "sentence_es": "No tengo ganas de salir hoy.",
-    "sentence_en": "I do not feel like going out today.",
+    "sentence_en": "I have no urge to go out today.",
     "sentence_hu": "Ma nincs kedvem kimenni.",
     "pos": "noun",
     "src": "o3356"
@@ -13728,7 +13714,7 @@
     "hu": "villásreggelizni (mexikói)",
     "sentence_de": "Essen wir morgen zusammen zu Mittag?",
     "sentence_es": "¿Almorzamos juntos mañana?",
-    "sentence_en": "Shall we have lunch together tomorrow?",
+    "sentence_en": "Shall we have a late-morning meal together tomorrow?",
     "sentence_hu": "Holnap együtt ebédelünk?",
     "pos": "verb",
     "src": "o3374"
@@ -13742,7 +13728,7 @@
     "hu": "felírni, rámutatni",
     "sentence_de": "Schreib meinen Namen auf das Papier.",
     "sentence_es": "Apunta mi nombre en el papel.",
-    "sentence_en": "Write my name on the paper.",
+    "sentence_en": "Note my name down on the paper.",
     "sentence_hu": "Írd fel a nevem a papírra.",
     "pos": "verb",
     "src": "o3375"
@@ -13756,7 +13742,7 @@
     "hu": "elhallgatni",
     "sentence_de": "Sei einen Moment ruhig, ich höre etwas.",
     "sentence_es": "Calla un momento, escucho algo.",
-    "sentence_en": "Be quiet a moment, I hear something.",
+    "sentence_en": "Fall silent for a moment; I hear something.",
     "sentence_hu": "Légy csendben egy percre, hallok valamit.",
     "pos": "verb",
     "src": "o3376"
@@ -13784,7 +13770,7 @@
     "hu": "összeadni",
     "sentence_de": "Zähl die Zahlen auf der Liste zusammen.",
     "sentence_es": "Suma los números de la lista.",
-    "sentence_en": "Add up the numbers on the list.",
+    "sentence_en": "Sum the numbers on the list.",
     "sentence_hu": "Add össze a lista számait.",
     "pos": "verb",
     "src": "o3378"
@@ -13966,7 +13952,7 @@
     "hu": "foglalás",
     "sentence_de": "Ich habe eine Reservierung für zwei Personen.",
     "sentence_es": "Tengo una reservación para dos personas.",
-    "sentence_en": "I have a reservation for two people.",
+    "sentence_en": "I have a booking for two people.",
     "sentence_hu": "Foglalásom van két főre.",
     "pos": "noun",
     "src": "o3863"
@@ -14204,7 +14190,7 @@
     "hu": "jalapeño",
     "sentence_de": "Sind Jalapeños sehr scharf?",
     "sentence_es": "¿Los jalapeños pican mucho?",
-    "sentence_en": "Are jalapeños very spicy?",
+    "sentence_en": "Are jalapeno peppers very spicy?",
     "sentence_hu": "Nagyon csípősek a jalapeñók?",
     "pos": "noun",
     "src": "o3921"
@@ -14344,7 +14330,7 @@
     "hu": "zöldséges (bolt)",
     "sentence_de": "Im Gemüseladen kaufe ich Zwiebeln, Kartoffeln und Zucchini.",
     "sentence_es": "Compro cebolla, papa y calabacita en la verdulería.",
-    "sentence_en": "I buy onion, potato and zucchini at the greengrocer's.",
+    "sentence_en": "I buy onion, potato and zucchini at the vegetable shop.",
     "sentence_hu": "A zöldségesnél hagymát, krumplit és cukkinit veszek.",
     "pos": "noun",
     "src": "o3953"
@@ -14932,7 +14918,7 @@
     "hu": "harisnya",
     "sentence_de": "Im Winter trage ich Socken an den Füßen.",
     "sentence_es": "En invierno uso medias en los pies.",
-    "sentence_en": "In winter I wear socks on my feet.",
+    "sentence_en": "In winter I wear stockings on my feet.",
     "sentence_hu": "Télen zoknit hordok a lábamon.",
     "pos": "noun",
     "src": "o4131"
@@ -15520,7 +15506,7 @@
     "hu": "lány, fiatal nő",
     "sentence_de": "Wer ist das Mädchen auf dem Foto?",
     "sentence_es": "¿Quién es la muchacha de la foto?",
-    "sentence_en": "Who is the girl in the photo?",
+    "sentence_en": "Who is the young lady in the photo?",
     "sentence_hu": "Ki az a lány a fotón?",
     "pos": "noun",
     "src": "o4372"
@@ -15744,7 +15730,7 @@
     "hu": "felkelt, fent lévő",
     "sentence_de": "Warum bist du um drei Uhr nachts auf?",
     "sentence_es": "¿Por qué estás levantado a las tres de la noche?",
-    "sentence_en": "Why are you up at three in the morning?",
+    "sentence_en": "Why are you out of bed at three in the morning?",
     "sentence_hu": "Miért vagy fent hajnali háromkor?",
     "pos": "adj",
     "src": "o4400"
@@ -15800,7 +15786,7 @@
     "hu": "elmenni, távozni",
     "sentence_de": "Meine Freunde wollen heute zum Strand gehen.",
     "sentence_es": "Mis amigos quieren irse a la playa hoy.",
-    "sentence_en": "My friends want to go to the beach today.",
+    "sentence_en": "My friends want to head off to the beach today.",
     "sentence_hu": "A barátaim ma a strandra akarnak menni.",
     "pos": "verb",
     "src": "o4409"
@@ -16217,7 +16203,7 @@
     "de": "sympathisch / nett",
     "es": "simpático",
     "en": "likeable, friendly",
-    "hu": "szimpatikus / kedves",
+    "hu": "szimpatikus / kedves / barátságos",
     "sentence_de": "Die Dame im Laden ist sehr sympathisch.",
     "sentence_es": "La señora de la tienda es muy simpática.",
     "sentence_en": "The lady at the store is very nice.",
@@ -17568,6 +17554,20 @@
     "sentence_hu": "Az üzlet cégtáblája piros.",
     "pos": "noun",
     "src": "h20569"
+  },
+  {
+    "id": 320572,
+    "level": "A2",
+    "de": "die Piñata",
+    "es": "la piñata",
+    "en": "papier-mache party figure",
+    "hu": "piñata (papírmasé figura)",
+    "sentence_de": "Auf der Party spielen die Kinder mit einer bunten Piñata.",
+    "sentence_es": "En la fiesta los niños juegan con una piñata de colores.",
+    "sentence_en": "At the party the children play with a colorful piñata.",
+    "sentence_hu": "A bulin a gyerekek egy színes piñatával játszanak.",
+    "pos": "noun",
+    "src": "h20572"
   },
   {
     "id": 320573,
