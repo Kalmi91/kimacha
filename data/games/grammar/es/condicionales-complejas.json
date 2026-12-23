@@ -216,8 +216,8 @@
           "nexo + subjuntivo"
         ],
         [
-          "Como ___ (tú, seguir) estacionándote en mi entrada, llamo a la grúa.",
-          "sigas",
+          "Como el lunes ___ (yo, ver) tu carro en mi entrada, llamo a la grúa.",
+          "vea",
           "como: aviso o amenaza"
         ],
         [
@@ -931,13 +931,13 @@
       "id": "cc-form-11",
       "kind": "form",
       "verb": "forma",
-      "person": "Como ___ (tú, seguir) estacionándote en mi entrada, llamo a la grúa.",
-      "answer": "sigas",
+      "person": "Como el lunes ___ (yo, ver) tu carro en mi entrada, llamo a la grúa.",
+      "answer": "vea",
       "table": "condiciones-frases",
       "wrong": {
-        "sigues": {
-          "en": "Sigues would mean since you keep doing it; a warning needs sigas.",
-          "es": "Sigues significaría ya que lo haces; el aviso pide sigas."
+        "veo": {
+          "en": "El lunes has not come yet and this is a warning, so the subjunctive: vea.",
+          "es": "El lunes no ha llegado y esto es un aviso, así que va el subjuntivo: vea."
         }
       }
     },
