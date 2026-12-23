@@ -11,6 +11,10 @@ describe('por-para: the deadline gap', () => {
     expect(item.answer).toBe('para');
   });
 
+  it('takes the whole expression too: the question asks for "the expression"', () => {
+    expect(item.accept).toEqual(['para mañana']);
+  });
+
   it('explains the wrong word the learner can type there', () => {
     expect(Object.keys(item.wrong ?? {})).toEqual(['por']);
   });

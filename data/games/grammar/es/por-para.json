@@ -568,6 +568,7 @@
       "verb": "expresión",
       "person": "La tarea es ___ mañana.",
       "answer": "para",
+      "accept": ["para mañana"],
       "table": "por-para",
       "wrong": {
         "por": {
