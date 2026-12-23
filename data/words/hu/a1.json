@@ -208,6 +208,45 @@
     "pos": "pron"
   },
   {
+    "id": 25037,
+    "level": "A1",
+    "es": "y",
+    "hu": "és",
+    "en": "and",
+    "topic": "nevmasok",
+    "topicOrder": 10,
+    "sentence_es": "Kata y Zoli son amigos.",
+    "sentence_hu": "Kata és Zoli barátok.",
+    "sentence_en": "Kata and Zoli are friends.",
+    "pos": "conj"
+  },
+  {
+    "id": 25038,
+    "level": "A1",
+    "es": "pero",
+    "hu": "de",
+    "en": "but",
+    "topic": "nevmasok",
+    "topicOrder": 10,
+    "sentence_es": "Es pequeño, pero bueno.",
+    "sentence_hu": "Kicsi, de jó.",
+    "sentence_en": "It is small, but good.",
+    "pos": "conj"
+  },
+  {
+    "id": 25039,
+    "level": "A1",
+    "es": "también",
+    "hu": "is (utána áll)",
+    "en": "too",
+    "topic": "nevmasok",
+    "topicOrder": 10,
+    "sentence_es": "Yo también voy.",
+    "sentence_hu": "Én is jövök.",
+    "sentence_en": "I am coming too.",
+    "pos": "adv"
+  },
+  {
     "id": 6212,
     "level": "A1",
     "es": "el hijo",
@@ -730,6 +769,20 @@
     "gender": "m"
   },
   {
+    "id": 25142,
+    "level": "A1",
+    "es": "la cafetería",
+    "hu": "a kávézó",
+    "en": "café",
+    "topic": "etel_ital",
+    "topicOrder": 10,
+    "sentence_es": "La cafetería está abierta.",
+    "sentence_hu": "A kávézó nyitva van.",
+    "sentence_en": "The café is open.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 6250,
     "level": "A1",
     "es": "el pan (objeto directo)",
@@ -912,6 +965,20 @@
     "gender": "f"
   },
   {
+    "id": 25111,
+    "level": "A1",
+    "es": "la sala",
+    "hu": "a nappali",
+    "en": "living room",
+    "topic": "lakas",
+    "topicOrder": 4,
+    "sentence_es": "La sala tiene mucha luz.",
+    "sentence_hu": "A nappali nagyon világos.",
+    "sentence_en": "The living room is very bright.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 6264,
     "level": "A1",
     "es": "la puerta",
@@ -938,6 +1005,19 @@
     "sentence_en": "The window is small.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25040,
+    "level": "A1",
+    "es": "¿qué?",
+    "hu": "mi? (kérdés)",
+    "en": "what?",
+    "topic": "lakas",
+    "topicOrder": 6,
+    "sentence_es": "¿Qué es esto?",
+    "sentence_hu": "Mi ez?",
+    "sentence_en": "What is this?",
+    "pos": "pron"
   },
   {
     "id": 6266,
@@ -1106,6 +1186,20 @@
     "sentence_en": "The cinema is near.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25106,
+    "level": "A1",
+    "es": "la película",
+    "hu": "a film",
+    "en": "movie",
+    "topic": "varos",
+    "topicOrder": 8,
+    "sentence_es": "Esta película es buena.",
+    "sentence_hu": "Jó ez a film.",
+    "sentence_en": "This movie is good.",
+    "pos": "noun",
+    "gender": "f"
   },
   {
     "id": 6278,
@@ -1344,6 +1438,19 @@
     "pos": "phrase"
   },
   {
+    "id": 25098,
+    "level": "A1",
+    "es": "irse a casa",
+    "hu": "hazamegy / hazamenni",
+    "en": "to go home",
+    "topic": "iranyok",
+    "topicOrder": 6,
+    "sentence_es": "Ahora me voy a casa.",
+    "sentence_hu": "Most hazamegyek.",
+    "sentence_en": "Now I will go home.",
+    "pos": "verb"
+  },
+  {
     "id": 6296,
     "level": "A1",
     "es": "aquí (dirección)",
@@ -1381,6 +1488,58 @@
     "sentence_hu": "Holnap jövök vissza.",
     "sentence_en": "I come back tomorrow.",
     "pos": "phrase"
+  },
+  {
+    "id": 25046,
+    "level": "A1",
+    "es": "adentro",
+    "hu": "bent",
+    "en": "inside",
+    "topic": "iranyok",
+    "topicOrder": 9,
+    "sentence_es": "Los niños están adentro.",
+    "sentence_hu": "A gyerekek bent vannak.",
+    "sentence_en": "The children are inside.",
+    "pos": "adv"
+  },
+  {
+    "id": 25047,
+    "level": "A1",
+    "es": "afuera",
+    "hu": "kint",
+    "en": "outside",
+    "topic": "iranyok",
+    "topicOrder": 9,
+    "sentence_es": "Afuera hace frío.",
+    "sentence_hu": "Kint hideg van.",
+    "sentence_en": "It is cold outside.",
+    "pos": "adv"
+  },
+  {
+    "id": 25048,
+    "level": "A1",
+    "es": "hacia arriba",
+    "hu": "fel",
+    "en": "up",
+    "topic": "iranyok",
+    "topicOrder": 9,
+    "sentence_es": "¿Hacia arriba o hacia abajo?",
+    "sentence_hu": "Fel vagy le?",
+    "sentence_en": "Up or down?",
+    "pos": "adv"
+  },
+  {
+    "id": 25049,
+    "level": "A1",
+    "es": "hacia abajo",
+    "hu": "le",
+    "en": "down",
+    "topic": "iranyok",
+    "topicOrder": 9,
+    "sentence_es": "Mamá va hacia abajo ahora.",
+    "sentence_hu": "Anya most megy le.",
+    "sentence_en": "Mum is going down now.",
+    "pos": "adv"
   },
   {
     "id": 6299,
@@ -1514,6 +1673,20 @@
     "gender": "f"
   },
   {
+    "id": 25109,
+    "level": "A1",
+    "es": "la canción",
+    "hu": "a dal",
+    "en": "song",
+    "topic": "napi_rutin",
+    "topicOrder": 9,
+    "sentence_es": "Esta es una canción bonita.",
+    "sentence_hu": "Ez egy szép dal.",
+    "sentence_en": "This is a beautiful song.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 6309,
     "level": "A1",
     "es": "temprano",
@@ -1563,6 +1736,32 @@
     "sentence_es": "Son las nueve.",
     "sentence_hu": "Kilenc óra van.",
     "sentence_en": "It is nine o clock.",
+    "pos": "num"
+  },
+  {
+    "id": 25062,
+    "level": "A1",
+    "es": "cero",
+    "hu": "nulla",
+    "en": "zero",
+    "topic": "szamok_ido",
+    "topicOrder": 3,
+    "sentence_es": "Este número es cero.",
+    "sentence_hu": "Ez a szám nulla.",
+    "sentence_en": "This number is zero.",
+    "pos": "num"
+  },
+  {
+    "id": 25063,
+    "level": "A1",
+    "es": "dos (delante de un sustantivo)",
+    "hu": "két (főnév előtt)",
+    "en": "two (before a noun)",
+    "topic": "szamok_ido",
+    "topicOrder": 3,
+    "sentence_es": "Quiero dos cafés.",
+    "sentence_hu": "Két kávét kérek.",
+    "sentence_en": "I would like two coffees.",
     "pos": "num"
   },
   {
@@ -1616,6 +1815,20 @@
     "sentence_es": "Diez minutos es poco.",
     "sentence_hu": "Tíz perc kevés.",
     "sentence_en": "Ten minutes is little.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25078,
+    "level": "A1",
+    "es": "el segundo (tiempo)",
+    "hu": "a másodperc",
+    "en": "second (time)",
+    "topic": "szamok_ido",
+    "topicOrder": 7,
+    "sentence_es": "Un minuto son sesenta segundos.",
+    "sentence_hu": "Egy perc hatvan másodperc.",
+    "sentence_en": "One minute is sixty seconds.",
     "pos": "noun",
     "gender": "m"
   },
@@ -1806,6 +2019,20 @@
     "gender": "m"
   },
   {
+    "id": 25118,
+    "level": "A1",
+    "es": "la profesora",
+    "hu": "a tanárnő",
+    "en": "female teacher",
+    "topic": "munka_iskola",
+    "topicOrder": 2,
+    "sentence_es": "La profesora es muy amable.",
+    "sentence_hu": "A tanárnő nagyon kedves.",
+    "sentence_en": "The female teacher is very kind.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 6332,
     "level": "A1",
     "es": "la escuela",
@@ -1917,6 +2144,45 @@
     "pos": "verb"
   },
   {
+    "id": 25087,
+    "level": "A1",
+    "es": "hacer",
+    "hu": "csinál / csinálni",
+    "en": "to do",
+    "topic": "munka_iskola",
+    "topicOrder": 10,
+    "sentence_es": "¿Qué haces?",
+    "sentence_hu": "Mit csinálsz?",
+    "sentence_en": "What are you doing?",
+    "pos": "verb"
+  },
+  {
+    "id": 25088,
+    "level": "A1",
+    "es": "traer",
+    "hu": "hoz / hozni",
+    "en": "to bring",
+    "topic": "munka_iskola",
+    "topicOrder": 10,
+    "sentence_es": "Traigo un café.",
+    "sentence_hu": "Hozok egy kávét.",
+    "sentence_en": "I will bring a coffee.",
+    "pos": "verb"
+  },
+  {
+    "id": 25089,
+    "level": "A1",
+    "es": "llevar (a otro lugar)",
+    "hu": "visz / vinni",
+    "en": "to take (somewhere)",
+    "topic": "munka_iskola",
+    "topicOrder": 10,
+    "sentence_es": "Le llevo comida a mamá.",
+    "sentence_hu": "Ebédet viszek anyának.",
+    "sentence_en": "I take lunch to Mom.",
+    "pos": "verb"
+  },
+  {
     "id": 6340,
     "level": "A1",
     "es": "pongo",
@@ -1940,6 +2206,34 @@
     "sentence_es": "El taxi cuesta veinte euros.",
     "sentence_hu": "A taxi húsz euró.",
     "sentence_en": "The taxi costs twenty euros.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25130,
+    "level": "A1",
+    "es": "el forinto",
+    "hu": "a forint",
+    "en": "forint",
+    "topic": "szamok_ido",
+    "topicOrder": 11,
+    "sentence_es": "El café cuesta mil forintos.",
+    "sentence_hu": "A kávé ezer forint.",
+    "sentence_en": "The coffee is a thousand forints.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25131,
+    "level": "A1",
+    "es": "el dólar",
+    "hu": "a dollár",
+    "en": "dollar",
+    "topic": "szamok_ido",
+    "topicOrder": 11,
+    "sentence_es": "Son diez dólares.",
+    "sentence_hu": "Ez tíz dollár.",
+    "sentence_en": "It is ten dollars.",
     "pos": "noun",
     "gender": "m"
   },
@@ -2097,6 +2391,32 @@
     "pos": "adj"
   },
   {
+    "id": 25050,
+    "level": "A1",
+    "es": "bien",
+    "hu": "jól",
+    "en": "well",
+    "topic": "egeszseg",
+    "topicOrder": 1,
+    "sentence_es": "Estoy bien, gracias.",
+    "sentence_hu": "Jól vagyok, köszönöm.",
+    "sentence_en": "I am well, thank you.",
+    "pos": "adv"
+  },
+  {
+    "id": 25051,
+    "level": "A1",
+    "es": "mal (adverbio)",
+    "hu": "rosszul",
+    "en": "badly",
+    "topic": "egeszseg",
+    "topicOrder": 1,
+    "sentence_es": "Duermo mal.",
+    "sentence_hu": "Rosszul alszom.",
+    "sentence_en": "I sleep badly.",
+    "pos": "adv"
+  },
+  {
     "id": 6361,
     "level": "A1",
     "es": "sano",
@@ -2192,6 +2512,19 @@
     "pos": "adj"
   },
   {
+    "id": 25052,
+    "level": "A1",
+    "es": "un poco",
+    "hu": "kicsit",
+    "en": "a little",
+    "topic": "egeszseg",
+    "topicOrder": 8,
+    "sentence_es": "Estoy un poco cansado.",
+    "sentence_hu": "Kicsit fáradt vagyok.",
+    "sentence_en": "I am a little tired.",
+    "pos": "adv"
+  },
+  {
     "id": 6368,
     "level": "A1",
     "es": "la farmacia",
@@ -2277,6 +2610,20 @@
     "gender": "m"
   },
   {
+    "id": 25141,
+    "level": "A1",
+    "es": "los tenis (calzado)",
+    "hu": "a tornacipő",
+    "en": "sneakers",
+    "topic": "ruhak",
+    "topicOrder": 4,
+    "sentence_es": "Mis tenis son nuevos.",
+    "sentence_hu": "Új a tornacipőm.",
+    "sentence_en": "My sneakers are new.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6374,
     "level": "A1",
     "es": "el abrigo",
@@ -2301,6 +2648,20 @@
     "sentence_es": "El gorro es rojo.",
     "sentence_hu": "A sapka piros.",
     "sentence_en": "The cap is red.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25108,
+    "level": "A1",
+    "es": "el sombrero",
+    "hu": "a kalap",
+    "en": "hat",
+    "topic": "ruhak",
+    "topicOrder": 6,
+    "sentence_es": "Tu sombrero es bonito.",
+    "sentence_hu": "Szép a kalapod.",
+    "sentence_en": "Your hat is nice.",
     "pos": "noun",
     "gender": "m"
   },
@@ -2347,6 +2708,20 @@
     "gender": "f"
   },
   {
+    "id": 25140,
+    "level": "A1",
+    "es": "la blusa",
+    "hu": "a blúz",
+    "en": "blouse",
+    "topic": "ruhak",
+    "topicOrder": 9,
+    "sentence_es": "La blusa blanca es bonita.",
+    "sentence_hu": "A fehér blúz szép.",
+    "sentence_en": "The white blouse is pretty.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 6379,
     "level": "A1",
     "es": "el cinturón",
@@ -2357,6 +2732,20 @@
     "sentence_es": "El cinturón es marrón.",
     "sentence_hu": "Az öv barna.",
     "sentence_en": "The belt is brown.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25107,
+    "level": "A1",
+    "es": "el color",
+    "hu": "a szín",
+    "en": "color",
+    "topic": "ruhak",
+    "topicOrder": 10,
+    "sentence_es": "Me gusta este color.",
+    "sentence_hu": "Tetszik ez a szín.",
+    "sentence_en": "I like this color.",
     "pos": "noun",
     "gender": "m"
   },
@@ -2617,6 +3006,20 @@
     "gender": "m"
   },
   {
+    "id": 25145,
+    "level": "A1",
+    "es": "el tiempo libre",
+    "hu": "a szabadidő",
+    "en": "free time",
+    "topic": "napok",
+    "topicOrder": 9,
+    "sentence_es": "Tengo poco tiempo libre.",
+    "sentence_hu": "Kevés a szabadidőm.",
+    "sentence_en": "I have little free time.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6399,
     "level": "A1",
     "es": "ayer",
@@ -2627,6 +3030,45 @@
     "sentence_es": "Ayer hacía frío.",
     "sentence_hu": "Tegnap hideg volt.",
     "sentence_en": "It was cold yesterday.",
+    "pos": "adv"
+  },
+  {
+    "id": 25073,
+    "level": "A1",
+    "es": "por la mañana (antes del mediodía)",
+    "hu": "délelőtt",
+    "en": "in the late morning",
+    "topic": "napok",
+    "topicOrder": 10,
+    "sentence_es": "Trabajo por la mañana.",
+    "sentence_hu": "Délelőtt dolgozom.",
+    "sentence_en": "I work in the late morning.",
+    "pos": "adv"
+  },
+  {
+    "id": 25074,
+    "level": "A1",
+    "es": "por la tarde",
+    "hu": "délután",
+    "en": "in the afternoon",
+    "topic": "napok",
+    "topicOrder": 10,
+    "sentence_es": "Por la tarde paseo por el parque.",
+    "sentence_hu": "Délután a parkban sétálok.",
+    "sentence_en": "In the afternoon I walk in the park.",
+    "pos": "adv"
+  },
+  {
+    "id": 25075,
+    "level": "A1",
+    "es": "al mediodía",
+    "hu": "délben",
+    "en": "at noon",
+    "topic": "napok",
+    "topicOrder": 10,
+    "sentence_es": "Comemos al mediodía.",
+    "sentence_hu": "Délben ebédelünk.",
+    "sentence_en": "We have lunch at noon.",
     "pos": "adv"
   },
   {
@@ -2935,6 +3377,32 @@
     "gender": "f"
   },
   {
+    "id": 25076,
+    "level": "A1",
+    "es": "en verano",
+    "hu": "nyáron",
+    "en": "in summer",
+    "topic": "idojaras",
+    "topicOrder": 10,
+    "sentence_es": "En verano nado mucho.",
+    "sentence_hu": "Nyáron sokat úszom.",
+    "sentence_en": "I swim a lot in summer.",
+    "pos": "adv"
+  },
+  {
+    "id": 25077,
+    "level": "A1",
+    "es": "en invierno",
+    "hu": "télen",
+    "en": "in winter",
+    "topic": "idojaras",
+    "topicOrder": 10,
+    "sentence_es": "En invierno oscurece temprano.",
+    "sentence_hu": "Télen korán sötét van.",
+    "sentence_en": "It gets dark early in winter.",
+    "pos": "adv"
+  },
+  {
     "id": 6422,
     "level": "A1",
     "es": "quién",
@@ -2987,6 +3455,19 @@
     "pos": "pron"
   },
   {
+    "id": 25042,
+    "level": "A1",
+    "es": "¿hasta cuándo?",
+    "hu": "meddig?",
+    "en": "until when?",
+    "topic": "kerdoszavak",
+    "topicOrder": 4,
+    "sentence_es": "¿Hasta cuándo te quedas aquí?",
+    "sentence_hu": "Meddig maradsz itt?",
+    "sentence_en": "Until when are you staying here?",
+    "pos": "adv"
+  },
+  {
     "id": 6426,
     "level": "A1",
     "es": "por qué",
@@ -3036,6 +3517,19 @@
     "sentence_es": "¿Cuál es la casa?",
     "sentence_hu": "Melyik a ház?",
     "sentence_en": "Which is the house?",
+    "pos": "pron"
+  },
+  {
+    "id": 25041,
+    "level": "A1",
+    "es": "¿cómo es? (cualidad)",
+    "hu": "milyen?",
+    "en": "what ... like?",
+    "topic": "kerdoszavak",
+    "topicOrder": 8,
+    "sentence_es": "¿Cómo es el departamento?",
+    "sentence_hu": "Milyen a lakás?",
+    "sentence_en": "What is the apartment like?",
     "pos": "pron"
   },
   {
@@ -3114,6 +3608,19 @@
     "sentence_es": "Respondo en húngaro.",
     "sentence_hu": "Magyarul válaszolok.",
     "sentence_en": "I answer in Hungarian.",
+    "pos": "verb"
+  },
+  {
+    "id": 25090,
+    "level": "A1",
+    "es": "decir",
+    "hu": "mond",
+    "en": "to say",
+    "topic": "igek2",
+    "topicOrder": 4,
+    "sentence_es": "¿Qué dices?",
+    "sentence_hu": "Mit mondasz?",
+    "sentence_en": "What do you say?",
     "pos": "verb"
   },
   {
@@ -3481,6 +3988,32 @@
     "pos": "num"
   },
   {
+    "id": 25064,
+    "level": "A1",
+    "es": "trece",
+    "hu": "tizenhárom",
+    "en": "thirteen",
+    "topic": "szamok2",
+    "topicOrder": 2,
+    "sentence_es": "Tengo trece años.",
+    "sentence_hu": "Tizenhárom éves vagyok.",
+    "sentence_en": "I am thirteen years old.",
+    "pos": "num"
+  },
+  {
+    "id": 25065,
+    "level": "A1",
+    "es": "catorce",
+    "hu": "tizennégy",
+    "en": "fourteen",
+    "topic": "szamok2",
+    "topicOrder": 2,
+    "sentence_es": "Aquí hay catorce estudiantes.",
+    "sentence_hu": "Tizennégy diák van itt.",
+    "sentence_en": "There are fourteen students here.",
+    "pos": "num"
+  },
+  {
     "id": 6472,
     "level": "A1",
     "es": "quince",
@@ -3491,6 +4024,58 @@
     "sentence_es": "Quince minutos.",
     "sentence_hu": "Tizenöt perc.",
     "sentence_en": "Fifteen minutes.",
+    "pos": "num"
+  },
+  {
+    "id": 25066,
+    "level": "A1",
+    "es": "dieciséis",
+    "hu": "tizenhat",
+    "en": "sixteen",
+    "topic": "szamok2",
+    "topicOrder": 3,
+    "sentence_es": "Mi hermana tiene dieciséis años.",
+    "sentence_hu": "A húgom tizenhat éves.",
+    "sentence_en": "My sister is sixteen.",
+    "pos": "num"
+  },
+  {
+    "id": 25067,
+    "level": "A1",
+    "es": "diecisiete",
+    "hu": "tizenhét",
+    "en": "seventeen",
+    "topic": "szamok2",
+    "topicOrder": 3,
+    "sentence_es": "Cuesta diecisiete euros.",
+    "sentence_hu": "Tizenhét euróba kerül.",
+    "sentence_en": "It costs seventeen euros.",
+    "pos": "num"
+  },
+  {
+    "id": 25068,
+    "level": "A1",
+    "es": "dieciocho",
+    "hu": "tizennyolc",
+    "en": "eighteen",
+    "topic": "szamok2",
+    "topicOrder": 3,
+    "sentence_es": "Márton tiene dieciocho años.",
+    "sentence_hu": "Márton tizennyolc éves.",
+    "sentence_en": "Márton is eighteen years old.",
+    "pos": "num"
+  },
+  {
+    "id": 25069,
+    "level": "A1",
+    "es": "diecinueve",
+    "hu": "tizenkilenc",
+    "en": "nineteen",
+    "topic": "szamok2",
+    "topicOrder": 3,
+    "sentence_es": "El libro cuesta diecinueve euros.",
+    "sentence_hu": "A könyv tizenkilenc euró.",
+    "sentence_en": "The book is nineteen euros.",
     "pos": "num"
   },
   {
@@ -3572,6 +4157,19 @@
     "pos": "num"
   },
   {
+    "id": 25070,
+    "level": "A1",
+    "es": "noventa",
+    "hu": "kilencven",
+    "en": "ninety",
+    "topic": "szamok2",
+    "topicOrder": 9,
+    "sentence_es": "El abuelo tiene noventa años.",
+    "sentence_hu": "A nagypapa kilencven éves.",
+    "sentence_en": "Grandpa is ninety years old.",
+    "pos": "num"
+  },
+  {
     "id": 6479,
     "level": "A1",
     "es": "mil",
@@ -3640,6 +4238,32 @@
     "gender": "f"
   },
   {
+    "id": 25102,
+    "level": "A1",
+    "es": "hacer compras",
+    "hu": "vásárol / vásárolni",
+    "en": "to shop",
+    "topic": "vasarlas",
+    "topicOrder": 4,
+    "sentence_es": "El sábado vamos a hacer compras.",
+    "sentence_hu": "Szombaton vásárolunk.",
+    "sentence_en": "We shop on Saturday.",
+    "pos": "verb"
+  },
+  {
+    "id": 25103,
+    "level": "A1",
+    "es": "comprar (algo concreto)",
+    "hu": "megvesz / megvenni",
+    "en": "to buy (a specific thing)",
+    "topic": "vasarlas",
+    "topicOrder": 4,
+    "sentence_es": "Voy a comprar este sombrero.",
+    "sentence_hu": "Megveszem ezt a kalapot.",
+    "sentence_en": "I will buy this hat.",
+    "pos": "verb"
+  },
+  {
     "id": 6484,
     "level": "A1",
     "es": "la bolsa",
@@ -3650,6 +4274,20 @@
     "sentence_es": "La bolsa es grande.",
     "sentence_hu": "A szatyor nagy.",
     "sentence_en": "The bag is big.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25144,
+    "level": "A1",
+    "es": "la bolsita (de plástico o papel)",
+    "hu": "a zacskó",
+    "en": "small bag",
+    "topic": "vasarlas",
+    "topicOrder": 5,
+    "sentence_es": "Quiero una bolsita, por favor.",
+    "sentence_hu": "Kérek egy zacskót.",
+    "sentence_en": "I would like a small bag.",
     "pos": "noun",
     "gender": "f"
   },
@@ -3718,6 +4356,34 @@
     "sentence_es": "Un kilo de fruta.",
     "sentence_hu": "Egy kiló gyümölcs.",
     "sentence_en": "A kilo of fruit.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25132,
+    "level": "A1",
+    "es": "el metro (medida)",
+    "hu": "a méter",
+    "en": "meter (unit)",
+    "topic": "vasarlas",
+    "topicOrder": 10,
+    "sentence_es": "La mesa mide un metro de largo.",
+    "sentence_hu": "Az asztal egy méter hosszú.",
+    "sentence_en": "The table is one meter long.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25133,
+    "level": "A1",
+    "es": "el kilómetro",
+    "hu": "a kilométer",
+    "en": "kilometer",
+    "topic": "vasarlas",
+    "topicOrder": 10,
+    "sentence_es": "Corro cinco kilómetros al día.",
+    "sentence_hu": "Naponta öt kilométert futok.",
+    "sentence_en": "I run five kilometers a day.",
     "pos": "noun",
     "gender": "m"
   },
@@ -3834,6 +4500,19 @@
     "gender": "f"
   },
   {
+    "id": 25154,
+    "level": "A1",
+    "es": "buen provecho",
+    "hu": "jó étvágyat",
+    "en": "enjoy your meal",
+    "topic": "etterem",
+    "topicOrder": 8,
+    "sentence_es": "¡Buen provecho a todos!",
+    "sentence_hu": "Jó étvágyat mindenkinek!",
+    "sentence_en": "Enjoy your meal, everyone!",
+    "pos": "phrase"
+  },
+  {
     "id": 6498,
     "level": "A1",
     "es": "el desayuno",
@@ -3846,6 +4525,19 @@
     "sentence_en": "The breakfast is good.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25100,
+    "level": "A1",
+    "es": "desayunar",
+    "hu": "reggelizik / reggelizni",
+    "en": "to have breakfast",
+    "topic": "etterem",
+    "topicOrder": 9,
+    "sentence_es": "Desayuno a las siete.",
+    "sentence_hu": "Hétkor reggelizem.",
+    "sentence_en": "I have breakfast at seven.",
+    "pos": "verb"
   },
   {
     "id": 6499,
@@ -3946,6 +4638,34 @@
     "gender": "m"
   },
   {
+    "id": 25134,
+    "level": "A1",
+    "es": "el norte",
+    "hu": "észak",
+    "en": "north",
+    "topic": "utazas",
+    "topicOrder": 6,
+    "sentence_es": "El norte está por allá.",
+    "sentence_hu": "Észak arra van.",
+    "sentence_en": "North is that way.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25135,
+    "level": "A1",
+    "es": "el este",
+    "hu": "kelet",
+    "en": "east",
+    "topic": "utazas",
+    "topicOrder": 6,
+    "sentence_es": "El sol sale por el este.",
+    "sentence_hu": "A nap keleten kel fel.",
+    "sentence_en": "The sun rises in the east.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6506,
     "level": "A1",
     "es": "la playa",
@@ -3958,6 +4678,20 @@
     "sentence_en": "The beach is beautiful.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25138,
+    "level": "A1",
+    "es": "el traje de baño",
+    "hu": "a fürdőruha",
+    "en": "swimsuit",
+    "topic": "utazas",
+    "topicOrder": 7,
+    "sentence_es": "El traje de baño está en la bolsa.",
+    "sentence_hu": "A fürdőruha a táskában van.",
+    "sentence_en": "The swimsuit is in the bag.",
+    "pos": "noun",
+    "gender": "m"
   },
   {
     "id": 6507,
@@ -4002,6 +4736,32 @@
     "gender": "f"
   },
   {
+    "id": 25085,
+    "level": "A1",
+    "es": "Hungría",
+    "hu": "Magyarország",
+    "en": "Hungary",
+    "topic": "utazas",
+    "topicOrder": 10,
+    "sentence_es": "Hungría es muy bonita.",
+    "sentence_hu": "Magyarország nagyon szép.",
+    "sentence_en": "Hungary is very beautiful.",
+    "pos": "noun"
+  },
+  {
+    "id": 25086,
+    "level": "A1",
+    "es": "México",
+    "hu": "Mexikó",
+    "en": "Mexico",
+    "topic": "utazas",
+    "topicOrder": 10,
+    "sentence_es": "México está lejos.",
+    "sentence_hu": "Mexikó messze van.",
+    "sentence_en": "Mexico is far away.",
+    "pos": "noun"
+  },
+  {
     "id": 6510,
     "level": "A1",
     "es": "el teléfono",
@@ -4014,6 +4774,19 @@
     "sentence_en": "The phone is new.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25099,
+    "level": "A1",
+    "es": "hablar por teléfono",
+    "hu": "telefonál / telefonálni",
+    "en": "to make a phone call",
+    "topic": "kommunikacio",
+    "topicOrder": 1,
+    "sentence_es": "Papá está hablando por teléfono ahora.",
+    "sentence_hu": "Apa most telefonál.",
+    "sentence_en": "Dad is making a phone call now.",
+    "pos": "verb"
   },
   {
     "id": 6511,
@@ -4176,6 +4949,19 @@
     "sentence_es": "El hombre es viejo.",
     "sentence_hu": "A férfi öreg.",
     "sentence_en": "The man is old.",
+    "pos": "adj"
+  },
+  {
+    "id": 25149,
+    "level": "A1",
+    "es": "de edad avanzada",
+    "hu": "idős",
+    "en": "elderly",
+    "topic": "csalad2",
+    "topicOrder": 3,
+    "sentence_es": "El vecino es de edad avanzada.",
+    "sentence_hu": "A szomszéd idős.",
+    "sentence_en": "The neighbor is elderly.",
     "pos": "adj"
   },
   {
@@ -4397,6 +5183,20 @@
     "sentence_es": "El armario es grande.",
     "sentence_hu": "A szekrény nagy.",
     "sentence_en": "The wardrobe is big.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25110,
+    "level": "A1",
+    "es": "el mueble",
+    "hu": "a bútor",
+    "en": "piece of furniture",
+    "topic": "otthon2",
+    "topicOrder": 9,
+    "sentence_es": "Vamos a comprar un mueble nuevo.",
+    "sentence_hu": "Új bútort veszünk.",
+    "sentence_en": "We are buying a new piece of furniture.",
     "pos": "noun",
     "gender": "m"
   },
@@ -4689,6 +5489,20 @@
     "sentence_es": "La flor es bonita.",
     "sentence_hu": "A virág szép.",
     "sentence_en": "The flower is beautiful.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25139,
+    "level": "A1",
+    "es": "la rosa",
+    "hu": "a rózsa",
+    "en": "rose",
+    "topic": "termeszet",
+    "topicOrder": 2,
+    "sentence_es": "Esta rosa es bonita.",
+    "sentence_hu": "Ez a rózsa szép.",
+    "sentence_en": "This rose is beautiful.",
     "pos": "noun",
     "gender": "f"
   },
@@ -5141,6 +5955,20 @@
     "gender": "m"
   },
   {
+    "id": 25136,
+    "level": "A1",
+    "es": "el tenis",
+    "hu": "a tenisz",
+    "en": "tennis",
+    "topic": "sport",
+    "topicOrder": 5,
+    "sentence_es": "Me gusta el tenis.",
+    "sentence_hu": "Szeretem a teniszt.",
+    "sentence_en": "I like tennis.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6605,
     "level": "A1",
     "es": "juego",
@@ -5483,6 +6311,19 @@
     "pos": "adj"
   },
   {
+    "id": 25152,
+    "level": "A1",
+    "es": "ocupado (lugar)",
+    "hu": "foglalt",
+    "en": "taken (seat)",
+    "topic": "munka2",
+    "topicOrder": 10,
+    "sentence_es": "Este lugar está ocupado.",
+    "sentence_hu": "Ez a hely foglalt.",
+    "sentence_en": "This seat is taken.",
+    "pos": "adj"
+  },
+  {
     "id": 6640,
     "level": "A1",
     "es": "mi casa",
@@ -5598,6 +6439,45 @@
     "sentence_hu": "Van időd?",
     "sentence_en": "Do you have time?",
     "pos": "phrase"
+  },
+  {
+    "id": 25059,
+    "level": "A1",
+    "es": "el mío",
+    "hu": "az enyém",
+    "en": "mine",
+    "topic": "birtoklas",
+    "topicOrder": 9,
+    "sentence_es": "Este teléfono es el mío.",
+    "sentence_hu": "Ez a telefon az enyém.",
+    "sentence_en": "This phone is mine.",
+    "pos": "pron"
+  },
+  {
+    "id": 25060,
+    "level": "A1",
+    "es": "el tuyo",
+    "hu": "a tiéd",
+    "en": "yours",
+    "topic": "birtoklas",
+    "topicOrder": 9,
+    "sentence_es": "¿Este abrigo es el tuyo?",
+    "sentence_hu": "Ez a kabát a tiéd?",
+    "sentence_en": "Is this coat yours?",
+    "pos": "pron"
+  },
+  {
+    "id": 25061,
+    "level": "A1",
+    "es": "el suyo (de él / ella)",
+    "hu": "az övé",
+    "en": "his / hers",
+    "topic": "birtoklas",
+    "topicOrder": 9,
+    "sentence_es": "El coche rojo es el suyo.",
+    "sentence_hu": "A piros autó az övé.",
+    "sentence_en": "The red car is his.",
+    "pos": "pron"
   },
   {
     "id": 6649,
@@ -6095,6 +6975,34 @@
     "gender": "f"
   },
   {
+    "id": 25112,
+    "level": "A1",
+    "es": "el apellido",
+    "hu": "a vezetéknév",
+    "en": "last name",
+    "topic": "hivatal",
+    "topicOrder": 6,
+    "sentence_es": "¿Cuál es tu apellido?",
+    "sentence_hu": "Mi a vezetékneved?",
+    "sentence_en": "What is your last name?",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25113,
+    "level": "A1",
+    "es": "el nombre de pila",
+    "hu": "a keresztnév",
+    "en": "first name",
+    "topic": "hivatal",
+    "topicOrder": 6,
+    "sentence_es": "Mi nombre de pila es Réka.",
+    "sentence_hu": "A keresztnevem Réka.",
+    "sentence_en": "My first name is Réka.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6686,
     "level": "A1",
     "es": "el número",
@@ -6212,6 +7120,19 @@
     "sentence_es": "La ciudad es ruidosa.",
     "sentence_hu": "A város hangos.",
     "sentence_en": "The city is loud.",
+    "pos": "adj"
+  },
+  {
+    "id": 25151,
+    "level": "A1",
+    "es": "bajo (volumen)",
+    "hu": "halk",
+    "en": "quiet (sound)",
+    "topic": "melleknevek2",
+    "topicOrder": 5,
+    "sentence_es": "El volumen de la música está muy bajo.",
+    "sentence_hu": "A zene nagyon halk.",
+    "sentence_en": "The music is very quiet.",
     "pos": "adj"
   },
   {
@@ -6694,6 +7615,19 @@
     "gender": "m"
   },
   {
+    "id": 25096,
+    "level": "A1",
+    "es": "gustar (a la vista)",
+    "hu": "tetszik (valakinek)",
+    "en": "to like (how it looks)",
+    "topic": "butorok",
+    "topicOrder": 10,
+    "sentence_es": "Me gusta tu vestido.",
+    "sentence_hu": "Tetszik a ruhád.",
+    "sentence_en": "I like your dress.",
+    "pos": "verb"
+  },
+  {
     "id": 6730,
     "level": "A1",
     "es": "la hierba",
@@ -6981,6 +7915,20 @@
     "pos": "adj"
   },
   {
+    "id": 25129,
+    "level": "A1",
+    "es": "el problema",
+    "hu": "a probléma / a gond",
+    "en": "problem",
+    "topic": "javitas",
+    "topicOrder": 1,
+    "sentence_es": "¿Cuál es el problema?",
+    "sentence_hu": "Mi a probléma?",
+    "sentence_en": "What is the problem?",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6751,
     "level": "A1",
     "es": "funciona",
@@ -7216,6 +8164,20 @@
     "gender": "f"
   },
   {
+    "id": 25127,
+    "level": "A1",
+    "es": "el melón o la sandía (palabra general)",
+    "hu": "a dinnye",
+    "en": "melon (any kind)",
+    "topic": "gyumolcsok",
+    "topicOrder": 8,
+    "sentence_es": "En verano como mucha sandía.",
+    "sentence_hu": "Nyáron sok dinnyét eszem.",
+    "sentence_en": "In summer I eat a lot of melon.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6768,
     "level": "A1",
     "es": "el limón",
@@ -7424,6 +8386,20 @@
     "sentence_en": "The lemonade is cold.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25128,
+    "level": "A1",
+    "es": "el agua de sifón",
+    "hu": "a szóda",
+    "en": "soda water",
+    "topic": "italok",
+    "topicOrder": 3,
+    "sentence_es": "Quiero un poco de agua de sifón.",
+    "sentence_hu": "Kérek egy kis szódát.",
+    "sentence_en": "I would like some soda water.",
+    "pos": "noun",
+    "gender": "m"
   },
   {
     "id": 6783,
@@ -7662,6 +8638,19 @@
     "pos": "adj"
   },
   {
+    "id": 25150,
+    "level": "A1",
+    "es": "salado",
+    "hu": "sós",
+    "en": "salty",
+    "topic": "sutemenyek",
+    "topicOrder": 10,
+    "sentence_es": "La sopa está muy salada.",
+    "sentence_hu": "A leves nagyon sós.",
+    "sentence_en": "The soup is very salty.",
+    "pos": "adj"
+  },
+  {
     "id": 6800,
     "level": "A1",
     "es": "el almuerzo",
@@ -7674,6 +8663,19 @@
     "sentence_en": "This lunch is tasty.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25101,
+    "level": "A1",
+    "es": "comer (a mediodía)",
+    "hu": "ebédel / ebédelni",
+    "en": "to have lunch",
+    "topic": "etkezesek",
+    "topicOrder": 1,
+    "sentence_es": "¿Vamos a comer juntos?",
+    "sentence_hu": "Együtt ebédelünk?",
+    "sentence_en": "Shall we have lunch together?",
+    "pos": "verb"
   },
   {
     "id": 6801,
@@ -7783,6 +8785,19 @@
     "sentence_hu": "A leves ízletes.",
     "sentence_en": "The soup is tasty.",
     "pos": "adj"
+  },
+  {
+    "id": 25097,
+    "level": "A1",
+    "es": "gustar (una comida)",
+    "hu": "ízlik (valakinek)",
+    "en": "to like (food)",
+    "topic": "etkezesek",
+    "topicOrder": 9,
+    "sentence_es": "¿Te gusta la sopa?",
+    "sentence_hu": "Ízlik a leves?",
+    "sentence_en": "Do you like the soup?",
+    "pos": "verb"
   },
   {
     "id": 6809,
@@ -7951,6 +8966,20 @@
     "gender": "f"
   },
   {
+    "id": 25119,
+    "level": "A1",
+    "es": "el policía",
+    "hu": "a rendőr",
+    "en": "police officer",
+    "topic": "vesyhelyzet",
+    "topicOrder": 1,
+    "sentence_es": "Allí hay un policía.",
+    "sentence_hu": "Ott áll egy rendőr.",
+    "sentence_en": "A police officer is standing there.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6821,
     "level": "A1",
     "es": "los bomberos",
@@ -8088,6 +9117,20 @@
     "gender": "m"
   },
   {
+    "id": 25143,
+    "level": "A1",
+    "es": "la cafetería (puesto de comida)",
+    "hu": "a büfé",
+    "en": "snack bar",
+    "topic": "kultura",
+    "topicOrder": 1,
+    "sentence_es": "La cafetería está cerrada ahora.",
+    "sentence_hu": "A büfé most zárva van.",
+    "sentence_en": "The snack bar is closed now.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 6831,
     "level": "A1",
     "es": "el concierto",
@@ -8098,6 +9141,20 @@
     "sentence_es": "El concierto es hoy.",
     "sentence_hu": "A koncert ma van.",
     "sentence_en": "The concert is today.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25124,
+    "level": "A1",
+    "es": "el piano",
+    "hu": "a zongora",
+    "en": "piano",
+    "topic": "kultura",
+    "topicOrder": 2,
+    "sentence_es": "Tenemos un piano en casa.",
+    "sentence_hu": "Van otthon egy zongoránk.",
+    "sentence_en": "We have a piano at home.",
     "pos": "noun",
     "gender": "m"
   },
@@ -8185,6 +9242,32 @@
     "gender": "m"
   },
   {
+    "id": 25092,
+    "level": "A1",
+    "es": "cantar",
+    "hu": "énekel",
+    "en": "to sing",
+    "topic": "kultura",
+    "topicOrder": 8,
+    "sentence_es": "Eszter canta bonito.",
+    "sentence_hu": "Eszter szépen énekel.",
+    "sentence_en": "Eszter sings nicely.",
+    "pos": "verb"
+  },
+  {
+    "id": 25093,
+    "level": "A1",
+    "es": "bailar",
+    "hu": "táncol",
+    "en": "to dance",
+    "topic": "kultura",
+    "topicOrder": 8,
+    "sentence_es": "En la noche vamos a bailar.",
+    "sentence_hu": "Este táncolunk.",
+    "sentence_en": "We dance in the evening.",
+    "pos": "verb"
+  },
+  {
     "id": 6838,
     "level": "A1",
     "es": "la pintura",
@@ -8197,6 +9280,33 @@
     "sentence_en": "The painting is beautiful and old.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25094,
+    "level": "A1",
+    "es": "dibujar",
+    "hu": "rajzol",
+    "en": "to draw",
+    "topic": "kultura",
+    "topicOrder": 9,
+    "sentence_es": "La niña dibuja una casa.",
+    "sentence_hu": "A kislány házat rajzol.",
+    "sentence_en": "The little girl draws a house.",
+    "pos": "verb"
+  },
+  {
+    "id": 25095,
+    "level": "A1",
+    "es": "el dibujo",
+    "hu": "a rajz",
+    "en": "drawing",
+    "topic": "kultura",
+    "topicOrder": 9,
+    "sentence_es": "Este dibujo es bonito.",
+    "sentence_hu": "Szép ez a rajz.",
+    "sentence_en": "This drawing is nice.",
+    "pos": "noun",
+    "gender": "m"
   },
   {
     "id": 6839,
@@ -8489,6 +9599,19 @@
     "pos": "phrase"
   },
   {
+    "id": 25104,
+    "level": "A1",
+    "es": "subirse (a un vehículo)",
+    "hu": "beszáll (valamibe)",
+    "en": "to get in",
+    "topic": "tomegkozlekedes",
+    "topicOrder": 10,
+    "sentence_es": "Nos subimos al coche.",
+    "sentence_hu": "Beszállunk az autóba.",
+    "sentence_en": "We get in the car.",
+    "pos": "verb"
+  },
+  {
     "id": 6860,
     "level": "A1",
     "es": "alto",
@@ -8525,6 +9648,32 @@
     "sentence_es": "La chica es delgada.",
     "sentence_hu": "A lány vékony.",
     "sentence_en": "The girl is thin.",
+    "pos": "adj"
+  },
+  {
+    "id": 25147,
+    "level": "A1",
+    "es": "gordo",
+    "hu": "kövér",
+    "en": "fat",
+    "topic": "kulso",
+    "topicOrder": 3,
+    "sentence_es": "Nuestro gato está gordo.",
+    "sentence_hu": "A macskánk kövér.",
+    "sentence_en": "Our cat is fat.",
+    "pos": "adj"
+  },
+  {
+    "id": 25148,
+    "level": "A1",
+    "es": "flaco",
+    "hu": "sovány",
+    "en": "skinny",
+    "topic": "kulso",
+    "topicOrder": 3,
+    "sentence_es": "Este perro está flaco.",
+    "sentence_hu": "Ez a kutya sovány.",
+    "sentence_en": "This dog is skinny.",
     "pos": "adj"
   },
   {
@@ -8582,6 +9731,20 @@
     "gender": "f"
   },
   {
+    "id": 25137,
+    "level": "A1",
+    "es": "los lentes de sol",
+    "hu": "a napszemüveg",
+    "en": "sunglasses",
+    "topic": "kulso",
+    "topicOrder": 7,
+    "sentence_es": "¿Dónde están mis lentes de sol?",
+    "sentence_hu": "Hol a napszemüvegem?",
+    "sentence_en": "Where are my sunglasses?",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6867,
     "level": "A1",
     "es": "guapo",
@@ -8592,6 +9755,19 @@
     "sentence_es": "La chica es guapa.",
     "sentence_hu": "A lány csinos.",
     "sentence_en": "The girl is pretty.",
+    "pos": "adj"
+  },
+  {
+    "id": 25146,
+    "level": "A1",
+    "es": "feo",
+    "hu": "csúnya / ronda",
+    "en": "ugly",
+    "topic": "kulso",
+    "topicOrder": 8,
+    "sentence_es": "Este abrigo es feo.",
+    "sentence_hu": "Ez a kabát csúnya.",
+    "sentence_en": "This coat is ugly.",
     "pos": "adj"
   },
   {
@@ -8765,6 +9941,34 @@
     "gender": "m"
   },
   {
+    "id": 25114,
+    "level": "A1",
+    "es": "la niña pequeña",
+    "hu": "a kislány",
+    "en": "little girl",
+    "topic": "eletkor",
+    "topicOrder": 1,
+    "sentence_es": "La niña pequeña está durmiendo.",
+    "sentence_hu": "A kislány alszik.",
+    "sentence_en": "The little girl is sleeping.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25115,
+    "level": "A1",
+    "es": "el niño pequeño",
+    "hu": "a kisfiú",
+    "en": "little boy",
+    "topic": "eletkor",
+    "topicOrder": 1,
+    "sentence_es": "El niño pequeño está jugando.",
+    "sentence_hu": "A kisfiú játszik.",
+    "sentence_en": "The little boy is playing.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 6881,
     "level": "A1",
     "es": "el adolescente",
@@ -8819,6 +10023,19 @@
     "sentence_en": "The birthday is today.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25091,
+    "level": "A1",
+    "es": "vivir (estar vivo)",
+    "hu": "él / élni",
+    "en": "to live",
+    "topic": "eletkor",
+    "topicOrder": 5,
+    "sentence_es": "Mi abuela todavía vive.",
+    "sentence_hu": "A nagymamám még él.",
+    "sentence_en": "My grandmother still lives.",
+    "pos": "verb"
   },
   {
     "id": 6885,
@@ -9107,6 +10324,19 @@
     "sentence_en": "The gift is big.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25155,
+    "level": "A1",
+    "es": "feliz cumpleaños",
+    "hu": "boldog születésnapot",
+    "en": "happy birthday",
+    "topic": "unnepek",
+    "topicOrder": 6,
+    "sentence_es": "¡Feliz cumpleaños, Kata!",
+    "sentence_hu": "Boldog születésnapot, Kata!",
+    "sentence_en": "Happy birthday, Kata!",
+    "pos": "phrase"
   },
   {
     "id": 6906,
@@ -9493,6 +10723,84 @@
     "sentence_en": "The dictionary is heavy.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25079,
+    "level": "A1",
+    "es": "francés",
+    "hu": "francia",
+    "en": "French",
+    "topic": "olvasas",
+    "topicOrder": 5,
+    "sentence_es": "Es un vino francés.",
+    "sentence_hu": "Ez egy francia bor.",
+    "sentence_en": "This is a French wine.",
+    "pos": "adj"
+  },
+  {
+    "id": 25080,
+    "level": "A1",
+    "es": "italiano",
+    "hu": "olasz",
+    "en": "Italian",
+    "topic": "olvasas",
+    "topicOrder": 5,
+    "sentence_es": "El helado italiano es rico.",
+    "sentence_hu": "Az olasz fagyi finom.",
+    "sentence_en": "Italian ice cream is tasty.",
+    "pos": "adj"
+  },
+  {
+    "id": 25081,
+    "level": "A1",
+    "es": "estadounidense",
+    "hu": "amerikai",
+    "en": "American",
+    "topic": "olvasas",
+    "topicOrder": 5,
+    "sentence_es": "Tengo un amigo estadounidense.",
+    "sentence_hu": "Van egy amerikai barátom.",
+    "sentence_en": "I have an American friend.",
+    "pos": "adj"
+  },
+  {
+    "id": 25082,
+    "level": "A1",
+    "es": "mexicano",
+    "hu": "mexikói",
+    "en": "Mexican",
+    "topic": "olvasas",
+    "topicOrder": 5,
+    "sentence_es": "Es un restaurante mexicano.",
+    "sentence_hu": "Ez egy mexikói étterem.",
+    "sentence_en": "This is a Mexican restaurant.",
+    "pos": "adj"
+  },
+  {
+    "id": 25083,
+    "level": "A1",
+    "es": "hablar húngaro",
+    "hu": "magyarul beszél",
+    "en": "to speak Hungarian",
+    "topic": "olvasas",
+    "topicOrder": 5,
+    "sentence_es": "¿Hablas húngaro?",
+    "sentence_hu": "Beszélsz magyarul?",
+    "sentence_en": "Do you speak Hungarian?",
+    "pos": "adv"
+  },
+  {
+    "id": 25084,
+    "level": "A1",
+    "es": "en inglés",
+    "hu": "angolul",
+    "en": "in English",
+    "topic": "olvasas",
+    "topicOrder": 5,
+    "sentence_es": "Le escribo en inglés.",
+    "sentence_hu": "Angolul írok neki.",
+    "sentence_en": "I write to him in English.",
+    "pos": "adv"
   },
   {
     "id": 6934,
@@ -10199,6 +11507,19 @@
     "pos": "phrase"
   },
   {
+    "id": 25156,
+    "level": "A1",
+    "es": "¡cuidado!",
+    "hu": "vigyázz",
+    "en": "watch out",
+    "topic": "felszolito",
+    "topicOrder": 10,
+    "sentence_es": "¡Cuidado, la sopa está caliente!",
+    "sentence_hu": "Vigyázz, forró a leves!",
+    "sentence_en": "Watch out, the soup is hot!",
+    "pos": "phrase"
+  },
+  {
     "id": 6987,
     "level": "A1",
     "es": "o",
@@ -10303,6 +11624,19 @@
     "pos": "adj"
   },
   {
+    "id": 25043,
+    "level": "A1",
+    "es": "que (conjunción)",
+    "hu": "hogy (kötőszó)",
+    "en": "that (conjunction)",
+    "topic": "kotoszavak",
+    "topicOrder": 8,
+    "sentence_es": "Sé que estás aquí.",
+    "sentence_hu": "Tudom, hogy itt vagy.",
+    "sentence_en": "I know that you are here.",
+    "pos": "conj"
+  },
+  {
     "id": 6995,
     "level": "A1",
     "es": "por eso",
@@ -10327,6 +11661,19 @@
     "sentence_hu": "Amikor esik az eső, otthon vagyok.",
     "sentence_en": "When it rains, I am home.",
     "pos": "adj"
+  },
+  {
+    "id": 25045,
+    "level": "A1",
+    "es": "entonces",
+    "hu": "akkor",
+    "en": "then",
+    "topic": "kotoszavak",
+    "topicOrder": 10,
+    "sentence_es": "Entonces vamos mañana.",
+    "sentence_hu": "Akkor holnap megyünk.",
+    "sentence_en": "Then we are going tomorrow.",
+    "pos": "adv"
   },
   {
     "id": 6997,
@@ -10444,6 +11791,19 @@
     "sentence_hu": "Valahol a városban vagyok.",
     "sentence_en": "I am somewhere in the city.",
     "pos": "phrase"
+  },
+  {
+    "id": 25044,
+    "level": "A1",
+    "es": "algo",
+    "hu": "valami",
+    "en": "something",
+    "topic": "tagadas2",
+    "topicOrder": 9,
+    "sentence_es": "Hay algo en la bolsa.",
+    "sentence_hu": "Valami van a táskában.",
+    "sentence_en": "There is something in the bag.",
+    "pos": "pron"
   },
   {
     "id": 7006,
@@ -10583,6 +11943,19 @@
     "sentence_en": "The arm is strong.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25153,
+    "level": "A1",
+    "es": "izquierdo",
+    "hu": "bal",
+    "en": "left (side)",
+    "topic": "test",
+    "topicOrder": 11,
+    "sentence_es": "Me duele el pie izquierdo.",
+    "sentence_hu": "Fáj a bal lábam.",
+    "sentence_en": "My left foot hurts.",
+    "pos": "adj"
   },
   {
     "id": 9409,
@@ -10975,6 +12348,34 @@
     "sentence_en": "The ham is on the plate.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25125,
+    "level": "A1",
+    "es": "el sándwich",
+    "hu": "a szendvics",
+    "en": "sandwich",
+    "topic": "etel_ital",
+    "topicOrder": 19,
+    "sentence_es": "Quiero un sándwich.",
+    "sentence_hu": "Kérek egy szendvicset.",
+    "sentence_en": "I would like a sandwich.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25126,
+    "level": "A1",
+    "es": "la pizza",
+    "hu": "a pizza",
+    "en": "pizza",
+    "topic": "etel_ital",
+    "topicOrder": 19,
+    "sentence_es": "En la noche vamos a comer pizza.",
+    "sentence_hu": "Este pizzát eszünk.",
+    "sentence_en": "We are having pizza tonight.",
+    "pos": "noun",
+    "gender": "f"
   },
   {
     "id": 9508,
@@ -12460,6 +13861,84 @@
     "pos": "phrase"
   },
   {
+    "id": 25053,
+    "level": "A1",
+    "es": "conmigo",
+    "hu": "velem",
+    "en": "with me",
+    "topic": "nevmasok",
+    "topicOrder": 14,
+    "sentence_es": "¡Ven conmigo!",
+    "sentence_hu": "Gyere velem!",
+    "sentence_en": "Come with me!",
+    "pos": "pron"
+  },
+  {
+    "id": 25054,
+    "level": "A1",
+    "es": "contigo",
+    "hu": "veled",
+    "en": "with you",
+    "topic": "nevmasok",
+    "topicOrder": 14,
+    "sentence_es": "Voy contigo.",
+    "sentence_hu": "Veled megyek.",
+    "sentence_en": "I am going with you.",
+    "pos": "pron"
+  },
+  {
+    "id": 25055,
+    "level": "A1",
+    "es": "con él / con ella",
+    "hu": "vele",
+    "en": "with him / with her",
+    "topic": "nevmasok",
+    "topicOrder": 14,
+    "sentence_es": "Réka trabaja con él.",
+    "sentence_hu": "Réka vele dolgozik.",
+    "sentence_en": "Réka works with him.",
+    "pos": "pron"
+  },
+  {
+    "id": 25056,
+    "level": "A1",
+    "es": "a mí / para mí",
+    "hu": "nekem",
+    "en": "to me / for me",
+    "topic": "nevmasok",
+    "topicOrder": 14,
+    "sentence_es": "Esto está bien para mí.",
+    "sentence_hu": "Ez nekem jó.",
+    "sentence_en": "This is good for me.",
+    "pos": "pron"
+  },
+  {
+    "id": 25057,
+    "level": "A1",
+    "es": "a ti / para ti",
+    "hu": "neked",
+    "en": "to you / for you",
+    "topic": "nevmasok",
+    "topicOrder": 14,
+    "sentence_es": "Traje esto para ti.",
+    "sentence_hu": "Ezt neked hoztam.",
+    "sentence_en": "I brought this for you.",
+    "pos": "pron"
+  },
+  {
+    "id": 25058,
+    "level": "A1",
+    "es": "a él / a ella",
+    "hu": "neki",
+    "en": "to him / to her",
+    "topic": "nevmasok",
+    "topicOrder": 14,
+    "sentence_es": "A él le doy la llave.",
+    "sentence_hu": "Neki adom a kulcsot.",
+    "sentence_en": "I give the key to him.",
+    "pos": "pron"
+  },
+  {
     "id": 9643,
     "level": "A1",
     "es": "nuestro",
@@ -12953,6 +14432,62 @@
     "sentence_es": "El oso es grande y fuerte.",
     "sentence_hu": "A medve nagy és erős.",
     "sentence_en": "The bear is big and strong.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25120,
+    "level": "A1",
+    "es": "el elefante",
+    "hu": "az elefánt",
+    "en": "elephant",
+    "topic": "allatok",
+    "topicOrder": 16,
+    "sentence_es": "El elefante es muy grande.",
+    "sentence_hu": "Az elefánt nagyon nagy.",
+    "sentence_en": "The elephant is very big.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25121,
+    "level": "A1",
+    "es": "el león",
+    "hu": "az oroszlán",
+    "en": "lion",
+    "topic": "allatok",
+    "topicOrder": 16,
+    "sentence_es": "El león está durmiendo.",
+    "sentence_hu": "Az oroszlán alszik.",
+    "sentence_en": "The lion is sleeping.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25122,
+    "level": "A1",
+    "es": "el tigre",
+    "hu": "a tigris",
+    "en": "tiger",
+    "topic": "allatok",
+    "topicOrder": 16,
+    "sentence_es": "El tigre es un animal rápido.",
+    "sentence_hu": "A tigris gyors állat.",
+    "sentence_en": "The tiger is a fast animal.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25123,
+    "level": "A1",
+    "es": "el mono",
+    "hu": "a majom",
+    "en": "monkey",
+    "topic": "allatok",
+    "topicOrder": 16,
+    "sentence_es": "El mono come un plátano.",
+    "sentence_hu": "A majom banánt eszik.",
+    "sentence_en": "The monkey is eating a banana.",
     "pos": "noun",
     "gender": "m"
   },
@@ -14268,6 +15803,20 @@
     "gender": "m"
   },
   {
+    "id": 25117,
+    "level": "A1",
+    "es": "los abuelos",
+    "hu": "a nagyszülők",
+    "en": "grandparents",
+    "topic": "csalad2",
+    "topicOrder": 13,
+    "sentence_es": "Los abuelos viven en el pueblo.",
+    "sentence_hu": "A nagyszülők a faluban élnek.",
+    "sentence_en": "The grandparents live in the village.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 9827,
     "level": "A1",
     "es": "la boda",
@@ -14308,6 +15857,20 @@
     "sentence_en": "The younger sister is a student.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25116,
+    "level": "A1",
+    "es": "el hermano menor",
+    "hu": "az öcs",
+    "en": "younger brother",
+    "topic": "csalad2",
+    "topicOrder": 16,
+    "sentence_es": "Mi hermano menor todavía es chico.",
+    "sentence_hu": "Az öcsém még kicsi.",
+    "sentence_en": "My younger brother is still little.",
+    "pos": "noun",
+    "gender": "m"
   },
   {
     "id": 9830,
@@ -14861,6 +16424,32 @@
     "sentence_hu": "Kilencvenkilenc euró az ár.",
     "sentence_en": "The price is ninety nine euros.",
     "pos": "phrase"
+  },
+  {
+    "id": 25071,
+    "level": "A1",
+    "es": "doscientos",
+    "hu": "kétszáz",
+    "en": "two hundred",
+    "topic": "szamok2",
+    "topicOrder": 14,
+    "sentence_es": "Son doscientos forintos, por favor.",
+    "sentence_hu": "Kétszáz forint, kérem.",
+    "sentence_en": "Two hundred forints, please.",
+    "pos": "num"
+  },
+  {
+    "id": 25072,
+    "level": "A1",
+    "es": "quinientos",
+    "hu": "ötszáz",
+    "en": "five hundred",
+    "topic": "szamok2",
+    "topicOrder": 14,
+    "sentence_es": "La estación está a quinientos metros.",
+    "sentence_hu": "Ötszáz méterre van az állomás.",
+    "sentence_en": "The station is five hundred meters away.",
+    "pos": "num"
   },
   {
     "id": 9871,

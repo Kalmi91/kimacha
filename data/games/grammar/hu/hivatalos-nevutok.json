@@ -1,0 +1,985 @@
+{
+  "schema": 2,
+  "topic": "hivatalos-nevutok",
+  "level": "B2",
+  "title": {
+    "en": "Formal postpositions: alapján, érdekében, részére",
+    "es": "Posposiciones formales: alapján, érdekében, részére"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Hungarian has no prepositions: words like 'on the basis of' or 'in the event of' come after the noun. These postpositions are typical of contracts, offices and the news. Many of them carry a possessive ending: a szerződés alapján is literally 'on its basis, of the contract'.",
+        "es": "El húngaro no tiene preposiciones: palabras como «con base en» o «en caso de» van después del sustantivo. Estas posposiciones son típicas de contratos, oficinas y noticias. Muchas llevan una terminación posesiva: a szerződés alapján es literalmente «en su base, la del contrato»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "person-forms",
+      "title": {
+        "en": "With persons: the ending changes",
+        "es": "Con personas: cambia la terminación"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "számára",
+          "es": "számára"
+        },
+        {
+          "en": "érdekében",
+          "es": "érdekében"
+        },
+        {
+          "en": "helyett",
+          "es": "helyett"
+        }
+      ],
+      "rows": [
+        [
+          "én",
+          "számomra",
+          "érdekemben",
+          "helyettem"
+        ],
+        [
+          "te",
+          "számodra",
+          "érdekedben",
+          "helyetted"
+        ],
+        [
+          "ő",
+          "számára",
+          "érdekében",
+          "helyette"
+        ],
+        [
+          "mi",
+          "számunkra",
+          "érdekünkben",
+          "helyettünk"
+        ],
+        [
+          "ti",
+          "számotokra",
+          "érdeketekben",
+          "helyettetek"
+        ],
+        [
+          "ők",
+          "számukra",
+          "érdekükben",
+          "helyettük"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What they mean",
+        "es": "Qué significan"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "alapján = on the basis of; szerint = according to. Both come after a plain noun.",
+            "es": "alapján = con base en; szerint = según. Los dos van después del sustantivo sin terminación."
+          },
+          "examples": [
+            {
+              "es": "A törvény alapján ez nem lehet.",
+              "tr": {
+                "en": "Under the law this is not possible.",
+                "es": "Según la ley esto no se puede."
+              }
+            },
+            {
+              "es": "Az orvos szerint pihennem kell.",
+              "tr": {
+                "en": "According to the doctor I must rest.",
+                "es": "Según el médico tengo que descansar."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "következtében = as a result of (a cause, in news style); révén = through, thanks to; segítségével = with the help of.",
+            "es": "következtében = a consecuencia de (causa, estilo de noticias); révén = por medio de, gracias a; segítségével = con ayuda de."
+          },
+          "examples": [
+            {
+              "es": "A vihar következtében elment az áram.",
+              "tr": {
+                "en": "The power went out as a result of the storm.",
+                "es": "A consecuencia de la tormenta se fue la luz."
+              }
+            },
+            {
+              "es": "Egy barátom révén kaptam munkát.",
+              "tr": {
+                "en": "I got a job through a friend.",
+                "es": "Conseguí trabajo por medio de un amigo."
+              }
+            },
+            {
+              "es": "Térkép segítségével odataláltunk.",
+              "tr": {
+                "en": "With the help of a map we found our way there.",
+                "es": "Con ayuda de un mapa llegamos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "érdekében = in the interest of, for the sake of; céljából = for the purpose of; esetén = in the event of; kivételével = except.",
+            "es": "érdekében = en bien de, en favor de; céljából = con el fin de; esetén = en caso de; kivételével = con excepción de."
+          },
+          "examples": [
+            {
+              "es": "Tűz esetén hívja a tűzoltókat!",
+              "tr": {
+                "en": "In case of fire call the fire brigade!",
+                "es": "¡En caso de incendio llame a los bomberos!"
+              }
+            },
+            {
+              "es": "A vasárnap kivételével minden nap nyitva vagyunk.",
+              "tr": {
+                "en": "We are open every day except Sunday.",
+                "es": "Abrimos todos los días excepto el domingo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "részére and számára = for someone. részére is the office word for whom something is meant; számára also means 'in someone's eyes'.",
+            "es": "részére y számára = para alguien. részére es la palabra de oficina para el destinatario; számára también significa «para alguien, a su juicio»."
+          },
+          "examples": [
+            {
+              "es": "A levél az igazgató részére érkezett.",
+              "tr": {
+                "en": "The letter came for the director.",
+                "es": "La carta llegó para el director."
+              }
+            },
+            {
+              "es": "Számomra ez fontos.",
+              "tr": {
+                "en": "This is important to me.",
+                "es": "Para mí esto es importante."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Which ending, which person",
+        "es": "Qué terminación, qué persona"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "With a pronoun the ending itself shows the person: számomra, helyetted. You may add the pronoun for stress; with Ön use the third person.",
+            "es": "Con pronombres, la terminación muestra la persona: számomra, helyetted. Puedes añadir el pronombre para enfatizar; con Ön se usa la tercera persona."
+          },
+          "examples": [
+            {
+              "es": "Nekem ez új, számodra nem.",
+              "tr": {
+                "en": "This is new to me, not to you.",
+                "es": "Para mí es nuevo, para ti no."
+              }
+            },
+            {
+              "es": "Ez az Ön érdekében történt.",
+              "tr": {
+                "en": "This was done in your interest.",
+                "es": "Esto se hizo en su beneficio."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After a noun, even a plural one, the postposition stays in the ő form: a gyerekek érdekében.",
+            "es": "Después de un sustantivo, aunque sea plural, la posposición queda en la forma de ő: a gyerekek érdekében."
+          },
+          "examples": [
+            {
+              "es": "A gyerekek érdekében döntöttünk így.",
+              "tr": {
+                "en": "We decided this for the children's sake.",
+                "es": "Lo decidimos así por el bien de los niños."
+              }
+            },
+            {
+              "es": "A vendégek számára van parkoló.",
+              "tr": {
+                "en": "There is parking for guests.",
+                "es": "Hay estacionamiento para los huéspedes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "miatt and következtében",
+        "es": "miatt y következtében"
+      },
+      "pairs": [
+        {
+          "a": "A dugó miatt késtem.",
+          "b": "A baleset következtében lezárták az utat.",
+          "note": {
+            "en": "miatt is the everyday word for any reason. következtében belongs to reports: something happened and this was the result.",
+            "es": "miatt es la palabra diaria para cualquier razón. következtében es de informes: algo ocurrió y este fue el resultado."
+          },
+          "examples": [
+            {
+              "es": "Az eső miatt otthon maradtunk.",
+              "tr": {
+                "en": "We stayed home because of the rain.",
+                "es": "Nos quedamos en casa por la lluvia."
+              }
+            },
+            {
+              "es": "Az árvíz következtében sokan elköltöztek.",
+              "tr": {
+                "en": "Many people moved away as a result of the flood.",
+                "es": "A consecuencia de la inundación mucha gente se mudó."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Register: with a friend these sound stiff. Say miatt, szerint, helyett, but not a kávé érdekében or a buli céljából.",
+        "es": "Registro: entre amigos suenan tiesas. Di miatt, szerint, helyett, pero no a kávé érdekében ni a buli céljából."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Office and news Hungarian puts long postpositions after the noun. «A szerződés alapján» is on the basis of the contract. «Baleset esetén» is in the event of an accident. With people the ending changes: «számomra», «helyetted», «az Ön érdekében». In a chat with a friend, the short «miatt» sounds better than «következtében».",
+    "es": "El húngaro de oficina y de noticias pone posposiciones largas después del sustantivo. «A szerződés alapján» es con base en el contrato. «Baleset esetén» es en caso de accidente. Con personas cambia la terminación: «számomra», «helyetted», «az Ön érdekében». Platicando con un amigo, el corto «miatt» suena mejor que «következtében»."
+  },
+  "items": [
+    {
+      "id": "hivatalos-nevutok-c01",
+      "sentence": "A szerződés ___ a lakbért minden hónap ötödikéig kell fizetni.",
+      "options": [
+        "révén",
+        "alapján",
+        "céljából"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The rule comes from the contract: alapján.",
+        "es": "La regla viene del contrato: alapján."
+      },
+      "wrong": {
+        "révén": {
+          "en": "révén means 'through, thanks to' a person or means that helps.",
+          "es": "révén significa «por medio de, gracias a»."
+        },
+        "céljából": {
+          "en": "céljából means 'for the purpose of'.",
+          "es": "céljából significa «con el fin de»."
+        }
+      },
+      "examples": [
+        "A törvény alapján jár a szabadság.",
+        "Az adatok alapján döntöttünk."
+      ],
+      "tr": {
+        "en": "Under the contract the rent has to be paid by the fifth of every month.",
+        "es": "Según el contrato, la renta se paga a más tardar el cinco de cada mes."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f01",
+      "kind": "form",
+      "verb": "számára",
+      "person": "én",
+      "answer": "számomra",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c02",
+      "sentence": "Az orvos ___ még egy hétig pihennem kell.",
+      "options": [
+        "szerint",
+        "részére",
+        "helyett"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "An opinion: szerint.",
+        "es": "Una opinión: szerint."
+      },
+      "wrong": {
+        "részére": {
+          "en": "részére means 'for' someone who receives something.",
+          "es": "részére significa «para» quien recibe algo."
+        },
+        "helyett": {
+          "en": "helyett means 'instead of': the doctor would not have to rest then.",
+          "es": "helyett significa «en lugar de»: entonces el médico no tendría que descansar."
+        }
+      },
+      "examples": [
+        "Szerintem igazad van.",
+        "A hírek szerint havazni fog."
+      ],
+      "tr": {
+        "en": "According to the doctor I have to rest for another week.",
+        "es": "Según el médico tengo que descansar otra semana."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f02",
+      "kind": "form",
+      "verb": "helyett",
+      "person": "te",
+      "answer": "helyetted",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c03",
+      "sentence": "Az árvíz ___ több száz család hagyta el az otthonát.",
+      "options": [
+        "érdekében",
+        "számára",
+        "következtében"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The flood caused it, in news style: következtében.",
+        "es": "La inundación lo causó, estilo noticia: következtében."
+      },
+      "wrong": {
+        "érdekében": {
+          "en": "érdekében would say they left to help the flood.",
+          "es": "érdekében diría que se fueron para beneficiar a la inundación."
+        },
+        "számára": {
+          "en": "számára means 'for' someone.",
+          "es": "számára significa «para» alguien."
+        }
+      },
+      "examples": [
+        "A hó következtében nem járnak a buszok.",
+        "A baleset következtében nagy a dugó."
+      ],
+      "tr": {
+        "en": "Several hundred families left their homes as a result of the flood.",
+        "es": "Varios cientos de familias dejaron sus casas a consecuencia de la inundación."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f03",
+      "kind": "form",
+      "verb": "számára",
+      "person": "ti",
+      "answer": "számotokra",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-w01",
+      "kind": "why",
+      "es": "A gyerekek érdekében döntöttünk így.",
+      "target": "érdekében",
+      "tr": {
+        "en": "We decided this for the children's sake.",
+        "es": "Lo decidimos así por el bien de los niños."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It should agree with the plural: érdekükben",
+            "es": "Debería concordar en plural: érdekükben"
+          },
+          "wrong": {
+            "en": "érdekükben is used without the noun: az ő érdekükben.",
+            "es": "érdekükben se usa sin el sustantivo: az ő érdekükben."
+          }
+        },
+        {
+          "text": {
+            "en": "After a noun, always the ő form",
+            "es": "Tras un sustantivo, forma de ő"
+          }
+        },
+        {
+          "text": {
+            "en": "It means only one child",
+            "es": "Habla de un solo niño"
+          },
+          "wrong": {
+            "en": "The plural is shown by gyerekek.",
+            "es": "El plural lo marca gyerekek."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "hivatalos-nevutok-c04",
+      "sentence": "A kérelmet a hivatalvezető ___ kell benyújtani.",
+      "options": [
+        "céljából",
+        "részére",
+        "esetén"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The person who receives it: részére.",
+        "es": "El destinatario: részére."
+      },
+      "wrong": {
+        "céljából": {
+          "en": "céljából means for the purpose of an action, not the person who receives it.",
+          "es": "céljából indica la finalidad de una acción, no el destinatario."
+        },
+        "esetén": {
+          "en": "esetén means 'in the event of' an event, not a person.",
+          "es": "esetén significa «en caso de» un suceso, no una persona."
+        }
+      },
+      "examples": [
+        "A csomag az igazgató részére jött.",
+        "Jegyet a vendégek részére tartunk fenn."
+      ],
+      "tr": {
+        "en": "The application must be submitted to the head of the office.",
+        "es": "La solicitud debe presentarse al jefe de la oficina."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f04",
+      "kind": "form",
+      "verb": "számára",
+      "person": "mi",
+      "answer": "számunkra",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c05",
+      "sentence": "Tűz ___ a lépcsőn hagyja el az épületet!",
+      "options": [
+        "céljából",
+        "révén",
+        "esetén"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "If there is a fire: esetén.",
+        "es": "Si hay un incendio: esetén."
+      },
+      "wrong": {
+        "céljából": {
+          "en": "céljából would mean in order to make a fire.",
+          "es": "céljából significaría «para provocar un incendio»."
+        },
+        "révén": {
+          "en": "révén would mean thanks to the fire.",
+          "es": "révén significaría «gracias al incendio»."
+        }
+      },
+      "examples": [
+        "Eső esetén a program elmarad.",
+        "Kérdés esetén hívjon bátran!"
+      ],
+      "tr": {
+        "en": "In case of fire leave the building by the stairs!",
+        "es": "¡En caso de incendio, salga del edificio por la escalera!"
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f05",
+      "kind": "form",
+      "verb": "helyett",
+      "person": "ők",
+      "answer": "helyettük",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c06",
+      "sentence": "Egy régi ismerősöm ___ találtam ezt az állást.",
+      "options": [
+        "révén",
+        "céljából",
+        "esetén"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Someone helped as a way to it: révén.",
+        "es": "Alguien sirvió de medio: révén."
+      },
+      "wrong": {
+        "céljából": {
+          "en": "céljából means for the purpose of, and a person cannot be your purpose here.",
+          "es": "céljából significa «con el fin de», y aquí una persona no es el fin."
+        },
+        "esetén": {
+          "en": "esetén means 'in the event of'.",
+          "es": "esetén significa «en caso de»."
+        }
+      },
+      "examples": [
+        "A munkám révén sokat utazom.",
+        "Anna révén ismertem meg Gábort."
+      ],
+      "tr": {
+        "en": "I found this job through an old acquaintance.",
+        "es": "Encontré este puesto por medio de un viejo conocido."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f06",
+      "kind": "form",
+      "verb": "érdekében",
+      "person": "én",
+      "answer": "érdekemben",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-w02",
+      "kind": "why",
+      "es": "Ez számomra nem meglepő.",
+      "target": "számomra",
+      "tr": {
+        "en": "This is not surprising to me.",
+        "es": "Esto no me sorprende."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-om- means 'me'",
+            "es": "-om- es «mí»"
+          }
+        },
+        {
+          "text": {
+            "en": "It is the plain word for 'number'",
+            "es": "Es la palabra «número»"
+          },
+          "wrong": {
+            "en": "szám is 'number', but számomra is one fixed word meaning 'for me'.",
+            "es": "szám es «número», pero számomra es una palabra fija: «para mí»."
+          }
+        },
+        {
+          "text": {
+            "en": "It means 'instead of me'",
+            "es": "Significa «en mi lugar»"
+          },
+          "wrong": {
+            "en": "That is helyettem.",
+            "es": "Eso es helyettem."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "hivatalos-nevutok-c07",
+      "sentence": "Egy szótár ___ sikerült lefordítanom a hivatalos levelet.",
+      "options": [
+        "érdekében",
+        "számára",
+        "segítségével"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A tool you used: segítségével.",
+        "es": "Una herramienta que usaste: segítségével."
+      },
+      "wrong": {
+        "érdekében": {
+          "en": "érdekében would mean you did it for the good of the dictionary.",
+          "es": "érdekében significaría que lo hiciste por el bien del diccionario."
+        },
+        "számára": {
+          "en": "számára would mean you translated it for the dictionary.",
+          "es": "számára significaría que lo tradujiste para el diccionario."
+        }
+      },
+      "examples": [
+        "A rendőr segítségével megtaláltuk a szállodát.",
+        "Az internet segítségével tanulok."
+      ],
+      "tr": {
+        "en": "With the help of a dictionary I managed to translate the official letter.",
+        "es": "Con ayuda de un diccionario logré traducir la carta oficial."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f07",
+      "kind": "form",
+      "verb": "számára",
+      "person": "te",
+      "answer": "számodra",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c08",
+      "sentence": "A saját biztonsága ___ kérjük, kapcsolja be az övét.",
+      "options": [
+        "következtében",
+        "érdekében",
+        "kivételével"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "For the sake of your safety: érdekében.",
+        "es": "Por su seguridad: érdekében."
+      },
+      "wrong": {
+        "következtében": {
+          "en": "következtében names a cause that already happened.",
+          "es": "következtében nombra una causa que ya ocurrió."
+        },
+        "kivételével": {
+          "en": "kivételével means 'except'.",
+          "es": "kivételével significa «excepto»."
+        }
+      },
+      "examples": [
+        "Az egészsége érdekében sportol.",
+        "A rend érdekében kérjük, álljon sorba!"
+      ],
+      "tr": {
+        "en": "For your own safety please fasten your belt.",
+        "es": "Por su propia seguridad, abróchese el cinturón."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f08",
+      "kind": "form",
+      "verb": "helyett",
+      "person": "mi",
+      "answer": "helyettünk",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c09",
+      "sentence": "A hivatal a hétfő ___ minden nap fogad ügyfeleket.",
+      "options": [
+        "kivételével",
+        "érdekében",
+        "esetén"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Every day but Monday: kivételével.",
+        "es": "Todos los días menos el lunes: kivételével."
+      },
+      "wrong": {
+        "érdekében": {
+          "en": "érdekében would mean for the good of Monday.",
+          "es": "érdekében significaría «por el bien del lunes»."
+        },
+        "esetén": {
+          "en": "esetén would mean if a Monday happens, odd with 'every day'.",
+          "es": "esetén significaría «en caso de lunes», raro con «todos los días»."
+        }
+      },
+      "examples": [
+        "Péter kivételével mindenki eljött.",
+        "A hús kivételével mindent megeszem."
+      ],
+      "tr": {
+        "en": "The office receives clients every day except Monday.",
+        "es": "La oficina atiende todos los días excepto el lunes."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f09",
+      "kind": "form",
+      "verb": "érdekében",
+      "person": "ti",
+      "answer": "érdeketekben",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-w03",
+      "kind": "why",
+      "es": "A vihar következtében bezárták a hidat.",
+      "target": "következtében",
+      "tr": {
+        "en": "The bridge was closed as a result of the storm.",
+        "es": "Cerraron el puente a consecuencia de la tormenta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It shows the purpose of closing",
+            "es": "Indica el propósito del cierre"
+          },
+          "wrong": {
+            "en": "Purpose is érdekében or céljából.",
+            "es": "El propósito es érdekében o céljából."
+          }
+        },
+        {
+          "text": {
+            "en": "It means the closing may happen",
+            "es": "Significa que el cierre quizá ocurra"
+          },
+          "wrong": {
+            "en": "The bridge is already closed.",
+            "es": "El puente ya está cerrado."
+          }
+        },
+        {
+          "text": {
+            "en": "Formal cause and result",
+            "es": "Causa y efecto, formal"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "hivatalos-nevutok-c10",
+      "sentence": "Késésben voltam, ezért busz ___ taxival mentem.",
+      "options": [
+        "kivételével",
+        "révén",
+        "helyett"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "One thing in place of another: helyett.",
+        "es": "Una cosa en lugar de otra: helyett."
+      },
+      "wrong": {
+        "kivételével": {
+          "en": "kivételével means 'except' from a group, not a swap.",
+          "es": "kivételével significa «excepto» dentro de un grupo, no un cambio."
+        },
+        "révén": {
+          "en": "révén would mean thanks to the bus.",
+          "es": "révén significaría «gracias al autobús»."
+        }
+      },
+      "examples": [
+        "Kávé helyett teát kérek.",
+        "Mozi helyett színházba mentünk."
+      ],
+      "tr": {
+        "en": "I was late, so I went by taxi instead of the bus.",
+        "es": "Iba tarde, así que me fui en taxi en lugar de en autobús."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f10",
+      "kind": "form",
+      "verb": "számára",
+      "person": "ők",
+      "answer": "számukra",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c11",
+      "sentence": "Ez a döntés ___ nagyon fontos.",
+      "options": [
+        "számomra",
+        "érdekemben",
+        "helyettem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "'Important to me' is számomra.",
+        "es": "«Importante para mí» es számomra."
+      },
+      "wrong": {
+        "érdekemben": {
+          "en": "érdekemben means 'for my benefit' and says why something is done, not how important it is to me.",
+          "es": "érdekemben significa «en mi beneficio» y dice por qué se hace algo, no cuánto me importa."
+        },
+        "helyettem": {
+          "en": "helyettem means 'instead of me'.",
+          "es": "helyettem significa «en mi lugar»."
+        }
+      },
+      "examples": [
+        "Számomra ez nem kérdés.",
+        "Számunkra ez nagy öröm."
+      ],
+      "tr": {
+        "en": "This decision is very important to me.",
+        "es": "Esta decisión es muy importante para mí."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f11",
+      "kind": "form",
+      "verb": "helyett",
+      "person": "én",
+      "answer": "helyettem",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-c12",
+      "sentence": "Diego munkavállalás ___ érkezett Magyarországra.",
+      "options": [
+        "következtében",
+        "céljából",
+        "segítségével"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The purpose of the journey: céljából.",
+        "es": "El propósito del viaje: céljából."
+      },
+      "wrong": {
+        "következtében": {
+          "en": "következtében would mean that the job caused it, as an accident does.",
+          "es": "következtében diría que el trabajo fue la causa, como un accidente."
+        },
+        "segítségével": {
+          "en": "segítségével would mean with the help of the job.",
+          "es": "segítségével significaría «con ayuda del trabajo»."
+        }
+      },
+      "examples": [
+        "Pihenés céljából utazunk.",
+        "Látogatás céljából jöttem."
+      ],
+      "tr": {
+        "en": "Diego came to Hungary for the purpose of work.",
+        "es": "Diego llegó a Hungría con fines de trabajo."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-f12",
+      "kind": "form",
+      "verb": "érdekében",
+      "person": "mi",
+      "answer": "érdekünkben",
+      "table": "person-forms"
+    },
+    {
+      "id": "hivatalos-nevutok-w04",
+      "kind": "why",
+      "es": "Baleset esetén hívja a 112-t!",
+      "target": "esetén",
+      "tr": {
+        "en": "In case of an accident call 112!",
+        "es": "¡En caso de accidente llame al 112!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It says there has been an accident",
+            "es": "Dice que ya hubo un accidente"
+          },
+          "wrong": {
+            "en": "Nothing has happened yet; it is an instruction for later.",
+            "es": "Todavía no pasó nada; es una instrucción."
+          }
+        },
+        {
+          "text": {
+            "en": "It speaks about what to do if it happens",
+            "es": "Dice qué hacer si ocurre"
+          }
+        },
+        {
+          "text": {
+            "en": "It gives the reason for calling yesterday",
+            "es": "Explica por qué llamaron ayer"
+          },
+          "wrong": {
+            "en": "hívja is an instruction, not a past event.",
+            "es": "hívja es una instrucción, no un hecho pasado."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "hivatalos-nevutok-c13",
+      "sentence": "Ha nem érsz rá, majd én elmegyek ___ a postára.",
+      "options": [
+        "helyetted",
+        "helyed",
+        "helyettem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Instead of you (te): helyetted.",
+        "es": "En tu lugar (te): helyetted."
+      },
+      "wrong": {
+        "helyed": {
+          "en": "helyed means 'your place' (Ez a te helyed).",
+          "es": "helyed significa «tu lugar» (Ez a te helyed)."
+        },
+        "helyettem": {
+          "en": "helyettem means instead of me, and you cannot go instead of yourself.",
+          "es": "helyettem significa «en mi lugar», y uno no puede ir en su propio lugar."
+        }
+      },
+      "examples": [
+        "Elintézem helyetted.",
+        "Ma Kati dolgozik helyettem."
+      ],
+      "tr": {
+        "en": "If you don't have time, I will go to the post office instead of you.",
+        "es": "Si no tienes tiempo, yo voy al correo en tu lugar."
+      }
+    },
+    {
+      "id": "hivatalos-nevutok-c14",
+      "sentence": "Bocs, a dugó ___ késtem egy kicsit.",
+      "options": [
+        "esetén",
+        "révén",
+        "miatt"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Everyday reason with a friend: miatt.",
+        "es": "Razón cotidiana entre amigos: miatt."
+      },
+      "wrong": {
+        "esetén": {
+          "en": "esetén is about something that may happen, but the jam already happened.",
+          "es": "esetén habla de algo que puede pasar, y el tráfico ya ocurrió."
+        },
+        "révén": {
+          "en": "révén is for something that helps you.",
+          "es": "révén es para algo que te ayuda."
+        }
+      },
+      "examples": [
+        "A hideg miatt fázom.",
+        "Miattad nevetek."
+      ],
+      "tr": {
+        "en": "Sorry, I was a bit late because of the traffic jam.",
+        "es": "Perdón, llegué un poco tarde por el tráfico."
+      }
+    }
+  ]
+}

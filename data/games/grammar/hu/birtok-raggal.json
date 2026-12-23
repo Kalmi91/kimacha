@@ -1,0 +1,1103 @@
+{
+  "schema": 2,
+  "topic": "birtok-raggal",
+  "level": "B1",
+  "title": {
+    "en": "In my house, with my friend: házamban, barátommal",
+    "es": "En mi casa, con mi amigo: házamban, barátommal"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Hungarian has no 'in my' as two words before the noun. Both pieces are glued after it, in a fixed order: noun + owner + case. ház → házam (my house) → házamban (in my house). The owner endings you already know; this lesson puts the case endings behind them.",
+        "es": "En húngaro «en mi» no son dos palabras delante del sustantivo. Las dos piezas se pegan detrás, en un orden fijo: sustantivo + dueño + caso. ház → házam (mi casa) → házamban (en mi casa). Las terminaciones de dueño ya las conoces; aquí van seguidas de las de caso."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "case-forms",
+      "title": {
+        "en": "My thing + case",
+        "es": "Lo mío + caso"
+      },
+      "header": [
+        {
+          "en": "Case",
+          "es": "Caso"
+        },
+        {
+          "en": "házam (my house)",
+          "es": "házam (mi casa)"
+        },
+        {
+          "en": "barátom (my friend)",
+          "es": "barátom (mi amigo)"
+        },
+        {
+          "en": "testvérem (my brother or sister)",
+          "es": "testvérem (mi hermano)"
+        }
+      ],
+      "rows": [
+        [
+          "-ban/-ben",
+          "házamban",
+          "barátomban",
+          "testvéremben"
+        ],
+        [
+          "-ból/-ből",
+          "házamból",
+          "barátomból",
+          "testvéremből"
+        ],
+        [
+          "-nak/-nek",
+          "házamnak",
+          "barátomnak",
+          "testvéremnek"
+        ],
+        [
+          "-hoz/-hez/-höz",
+          "házamhoz",
+          "barátomhoz",
+          "testvéremhez"
+        ],
+        [
+          "-nál/-nél",
+          "házamnál",
+          "barátomnál",
+          "testvéremnél"
+        ],
+        [
+          "-val/-vel",
+          "házammal",
+          "barátommal",
+          "testvéremmel"
+        ],
+        [
+          "-t",
+          "házamat",
+          "barátomat",
+          "testvéremet"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "owner-forms",
+      "title": {
+        "en": "His or her thing + case",
+        "es": "Lo suyo + caso"
+      },
+      "header": [
+        {
+          "en": "Owner form",
+          "es": "Forma con dueño"
+        },
+        {
+          "en": "-ban/-ben",
+          "es": "-ban/-ben"
+        },
+        {
+          "en": "-val/-vel",
+          "es": "-val/-vel"
+        },
+        {
+          "en": "-t",
+          "es": "-t"
+        }
+      ],
+      "rows": [
+        [
+          "autója",
+          "autójában",
+          "autójával",
+          "autóját"
+        ],
+        [
+          "kutyája",
+          "kutyájában",
+          "kutyájával",
+          "kutyáját"
+        ],
+        [
+          "szobája",
+          "szobájában",
+          "szobájával",
+          "szobáját"
+        ],
+        [
+          "könyve",
+          "könyvében",
+          "könyvével",
+          "könyvét"
+        ],
+        [
+          "telefonja",
+          "telefonjában",
+          "telefonjával",
+          "telefonját"
+        ],
+        [
+          "táskája",
+          "táskájában",
+          "táskájával",
+          "táskáját"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The order: noun, owner, case",
+        "es": "El orden: sustantivo, dueño, caso"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "First the owner ending, then the case ending: táska + d + ból = táskádból. Never the other way round.",
+            "es": "Primero la terminación de dueño y luego la de caso: táska + d + ból = táskádból. Nunca al revés."
+          },
+          "examples": [
+            {
+              "es": "Vedd ki a kulcsot a táskádból!",
+              "tr": {
+                "en": "Take the key out of your bag.",
+                "es": "Saca la llave de tu bolsa."
+              }
+            },
+            {
+              "es": "A szobámban hideg van.",
+              "tr": {
+                "en": "It is cold in my room.",
+                "es": "En mi cuarto hace frío."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The vowel of the case ending follows the word: barátomhoz, testvéremhez, főnökömhöz.",
+            "es": "La vocal de la terminación de caso sigue a la palabra: barátomhoz, testvéremhez, főnökömhöz."
+          },
+          "examples": [
+            {
+              "es": "Este átmegyek a testvéremhez.",
+              "tr": {
+                "en": "I am going over to my brother's tonight.",
+                "es": "Esta noche voy a casa de mi hermano."
+              }
+            },
+            {
+              "es": "Holnap bemegyek a főnökömhöz.",
+              "tr": {
+                "en": "Tomorrow I am going in to see my boss.",
+                "es": "Mañana voy a ver a mi jefe."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-val/-vel changes its v to the consonant before it: barátom + val = barátommal. After a vowel the v stays: autójával.",
+            "es": "-val/-vel cambia su v por la consonante anterior: barátom + val = barátommal. Después de vocal la v se queda: autójával."
+          },
+          "examples": [
+            {
+              "es": "A barátommal ebédelek.",
+              "tr": {
+                "en": "I am having lunch with my friend.",
+                "es": "Como con mi amigo."
+              }
+            },
+            {
+              "es": "A szüleimmel nyaralok.",
+              "tr": {
+                "en": "I am on holiday with my parents.",
+                "es": "Estoy de vacaciones con mis padres."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Long vowels and the object",
+        "es": "Vocales largas y el objeto"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "A final -a or -e of the owner form becomes long before a case: kutyája → kutyáját, könyve → könyvében.",
+            "es": "La -a o -e final de la forma con dueño se alarga antes del caso: kutyája → kutyáját, könyve → könyvében."
+          },
+          "examples": [
+            {
+              "es": "Sétáltatom a szomszéd kutyáját.",
+              "tr": {
+                "en": "I walk the neighbour's dog.",
+                "es": "Saco a pasear al perro del vecino."
+              }
+            },
+            {
+              "es": "A könyvében sok a kép.",
+              "tr": {
+                "en": "There are lots of pictures in his book.",
+                "es": "En su libro hay muchas fotos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The object ending is -at/-et after my and your, and plain -t after a vowel: könyvemet, telefonját.",
+            "es": "La terminación de objeto es -at/-et después de mi y tu, y solo -t después de vocal: könyvemet, telefonját."
+          },
+          "examples": [
+            {
+              "es": "Keresem a könyvemet.",
+              "tr": {
+                "en": "I am looking for my book.",
+                "es": "Busco mi libro."
+              }
+            },
+            {
+              "es": "Nem találom Anna telefonját.",
+              "tr": {
+                "en": "I cannot find Anna's phone.",
+                "es": "No encuentro el teléfono de Anna."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Another owner in front",
+        "es": "Otro dueño delante"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "When the owner is a noun, only the thing owned takes the case: a barátom autójával = with my friend's car.",
+            "es": "Cuando el dueño es un sustantivo, solo la cosa poseída lleva el caso: a barátom autójával = en el coche de mi amigo."
+          },
+          "examples": [
+            {
+              "es": "A barátom autójával megyünk.",
+              "tr": {
+                "en": "We are going in my friend's car.",
+                "es": "Vamos en el coche de mi amigo."
+              }
+            },
+            {
+              "es": "A nővérem lakásában lakom.",
+              "tr": {
+                "en": "I live in my sister's flat.",
+                "es": "Vivo en el departamento de mi hermana."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "'To my mother' is az anyámnak; -nak/-nek here shows who receives something.",
+            "es": "«A mi mamá» es az anyámnak; -nak/-nek muestra aquí quién recibe algo."
+          },
+          "examples": [
+            {
+              "es": "Virágot veszek az anyámnak.",
+              "tr": {
+                "en": "I am buying flowers for my mother.",
+                "es": "Le compro flores a mi mamá."
+              }
+            },
+            {
+              "es": "Írok a tanáromnak.",
+              "tr": {
+                "en": "I am writing to my teacher.",
+                "es": "Le escribo a mi profesor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Who is the owner?",
+        "es": "¿Quién es el dueño?"
+      },
+      "pairs": [
+        {
+          "a": "a szobámban",
+          "b": "a szobájában",
+          "note": {
+            "en": "-m- is my, -já- is his or her. Then comes the same case ending.",
+            "es": "-m- es mi y -já- es su (de él o ella). Después va la misma terminación de caso."
+          },
+          "examples": [
+            {
+              "es": "A szobámban alszom.",
+              "tr": {
+                "en": "I sleep in my room.",
+                "es": "Duermo en mi cuarto."
+              }
+            },
+            {
+              "es": "Péter a szobájában tanul.",
+              "tr": {
+                "en": "Péter is studying in his room.",
+                "es": "Péter estudia en su cuarto."
+              }
+            }
+          ]
+        },
+        {
+          "a": "a barátommal",
+          "b": "a barátaimmal",
+          "note": {
+            "en": "One friend or several: the -i- of the plural stays between the noun and the owner.",
+            "es": "Un amigo o varios: la -i- del plural va entre el sustantivo y el dueño."
+          },
+          "examples": [
+            {
+              "es": "A barátommal futok.",
+              "tr": {
+                "en": "I run with my friend.",
+                "es": "Corro con mi amigo."
+              }
+            },
+            {
+              "es": "A barátaimmal focizom.",
+              "tr": {
+                "en": "I play football with my friends.",
+                "es": "Juego futbol con mis amigos."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: English 'in my bag' and Spanish 'en mi bolsa' start with in/en, but Hungarian starts with the bag: táska + m + ban = táskámban. No separate word for 'my' is needed: a táskámban is enough.",
+        "es": "Trampa clásica: en «en mi bolsa» primero va «en», pero en húngaro primero va la bolsa: táska + m + ban = táskámban. No hace falta ninguna palabra para «mi»: basta a táskámban."
+      }
+    }
+  ],
+  "speak": {
+    "en": "First the thing, then the owner, then the case: «ház», «házam», «házamban». The same way you get «a táskádból», «a testvéremhez» and «az anyámnak». With my friend is «a barátommal». A final vowel becomes long: «kutyája», «kutyáját». With another owner in front, say «a barátom autójával».",
+    "es": "Primero la cosa, luego el dueño y al final el caso: «ház», «házam», «házamban». Así salen «a táskádból», «a testvéremhez» y «az anyámnak». Con mi amigo es «a barátommal». La vocal final se alarga: «kutyája», «kutyáját». Con otro dueño delante se dice «a barátom autójával»."
+  },
+  "items": [
+    {
+      "id": "birtok-raggal-c01",
+      "sentence": "A kulcsom nincs a zsebemben, biztosan a ___ van.",
+      "options": [
+        "táskámban",
+        "táskában én",
+        "táskámba"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "táska + m (my) + ban (in): táskámban.",
+        "es": "táska + m (mi) + ban (en): táskámban."
+      },
+      "wrong": {
+        "táskában én": {
+          "en": "The owner is not a separate word after the noun; it goes inside, before -ban.",
+          "es": "El dueño no es una palabra aparte detrás; va dentro, antes de -ban."
+        },
+        "táskámba": {
+          "en": "-ba means \"into\": Beteszem a táskámba. Here the key already is there.",
+          "es": "-ba significa «hacia dentro»: Beteszem a táskámba. Aquí la llave ya está ahí."
+        }
+      },
+      "examples": [
+        "A zsebemben nincs pénz.",
+        "A szobámban van a kulcs."
+      ],
+      "tr": {
+        "en": "My key is not in my pocket, it must be in my bag.",
+        "es": "La llave no está en mi bolsillo, seguro está en mi bolsa."
+      }
+    },
+    {
+      "id": "birtok-raggal-f01",
+      "kind": "form",
+      "verb": "házam",
+      "person": "-ban/-ben",
+      "answer": "házamban",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-c02",
+      "sentence": "Este a ___ vacsorázom, régen láttam.",
+      "options": [
+        "testvéremhez",
+        "testvéremnél",
+        "testvéremről"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"At my brother's place\" is -nál/-nél: testvéremnél.",
+        "es": "«En casa de mi hermano» es -nál/-nél: testvéremnél."
+      },
+      "wrong": {
+        "testvéremhez": {
+          "en": "-hez is movement towards: A testvéremhez megyek. Here I am having dinner there.",
+          "es": "-hez es movimiento hacia: A testvéremhez megyek. Aquí ceno allí."
+        },
+        "testvéremről": {
+          "en": "-ről means \"about\" or \"from on\": it would be talking about my brother.",
+          "es": "-ről significa «sobre» o «desde»: sería hablar de mi hermano."
+        }
+      },
+      "examples": [
+        "A barátomnál alszom ma.",
+        "Péter a szüleinél lakik."
+      ],
+      "tr": {
+        "en": "Tonight I am having dinner at my brother's, I have not seen him for a long time.",
+        "es": "Esta noche ceno en casa de mi hermano, hace mucho que no lo veo."
+      }
+    },
+    {
+      "id": "birtok-raggal-f02",
+      "kind": "form",
+      "verb": "barátom",
+      "person": "-val/-vel",
+      "answer": "barátommal",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-w01",
+      "kind": "why",
+      "es": "A barátommal ebédelek.",
+      "target": "barátommal",
+      "tr": {
+        "en": "I am having lunch with my friend.",
+        "es": "Como con mi amigo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "barát + om 'my' + val: v becomes m",
+            "es": "barát + om «mi» + val: v se vuelve m"
+          }
+        },
+        {
+          "text": {
+            "en": "mm shows that there are two friends",
+            "es": "La mm indica que se trata de dos amigos"
+          },
+          "wrong": {
+            "en": "With this rule several friends would be shown, but the plural is -i-: barátaimmal.",
+            "es": "Con esta regla serían varios amigos, pero el plural es -i-: barátaimmal."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the object form",
+            "es": "Es la forma de objeto"
+          },
+          "wrong": {
+            "en": "The object form is barátomat. -mal means \"with\".",
+            "es": "La forma de objeto es barátomat. -mal significa «con»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "birtok-raggal-c03",
+      "sentence": "Holnap felhívom az ___, mert születésnapja van.",
+      "options": [
+        "anyámat",
+        "anyámnak",
+        "anyám felé"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "felhív takes an object: az anyámat.",
+        "es": "felhív lleva objeto directo: az anyámat."
+      },
+      "wrong": {
+        "anyámnak": {
+          "en": "anyámnak is \"to my mother\"; with felhív the person is the object.",
+          "es": "anyámnak es «a mi mamá» como destinataria; con felhív la persona es objeto directo."
+        },
+        "anyám felé": {
+          "en": "felé means \"towards\"; you do not phone towards someone.",
+          "es": "felé significa «hacia»; no se llama por teléfono hacia alguien."
+        }
+      },
+      "examples": [
+        "Várom az anyámat.",
+        "Látom a testvéremet."
+      ],
+      "tr": {
+        "en": "Tomorrow I will phone my mother because it is her birthday.",
+        "es": "Mañana le llamo a mi mamá porque es su cumpleaños."
+      }
+    },
+    {
+      "id": "birtok-raggal-f03",
+      "kind": "form",
+      "verb": "testvérem",
+      "person": "-hoz/-hez/-höz",
+      "answer": "testvéremhez",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-c04",
+      "sentence": "Péter nem találja a ___, pedig egész reggel kereste.",
+      "options": [
+        "telefonja",
+        "telefonját",
+        "telefonjat"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "His phone is the object: telefonja + t, with a long á: telefonját.",
+        "es": "Su teléfono es el objeto: telefonja + t, con á larga: telefonját."
+      },
+      "wrong": {
+        "telefonja": {
+          "en": "Without -t it would be the one doing something: A telefonja csörög.",
+          "es": "Sin -t sería quien hace la acción: A telefonja csörög."
+        },
+        "telefonjat": {
+          "en": "The final -a of the owner form must become á before -t.",
+          "es": "La -a final de la forma con dueño debe alargarse a á antes de -t."
+        }
+      },
+      "examples": [
+        "Keresem a táskáját.",
+        "A telefonja az asztalon van."
+      ],
+      "tr": {
+        "en": "Péter cannot find his phone, although he has been looking for it all morning.",
+        "es": "Péter no encuentra su teléfono, aunque lo buscó toda la mañana."
+      }
+    },
+    {
+      "id": "birtok-raggal-f04",
+      "kind": "form",
+      "verb": "autója",
+      "person": "-val/-vel",
+      "answer": "autójával",
+      "table": "owner-forms"
+    },
+    {
+      "id": "birtok-raggal-c05",
+      "sentence": "A ___ megyünk a tengerhez, mert az én autóm elromlott.",
+      "options": [
+        "barátom autóval",
+        "barátommal autója",
+        "barátom autójával"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Only the thing owned takes the case: a barátom autójával.",
+        "es": "Solo la cosa poseída lleva el caso: a barátom autójával."
+      },
+      "wrong": {
+        "barátom autóval": {
+          "en": "After a noun owner the thing needs its owner ending too: autója + val.",
+          "es": "Después de un dueño la cosa también necesita su terminación: autója + val."
+        },
+        "barátommal autója": {
+          "en": "This puts \"with\" on the friend and leaves the car without a case. The case belongs at the end of the car.",
+          "es": "Así el «con» queda en el amigo y el coche sin caso. El caso va en el coche."
+        }
+      },
+      "examples": [
+        "A nővérem autójával jövök.",
+        "Anna szobájában van."
+      ],
+      "tr": {
+        "en": "We are going to the sea in my friend's car because mine has broken down.",
+        "es": "Vamos al mar en el coche de mi amigo porque el mío se descompuso."
+      }
+    },
+    {
+      "id": "birtok-raggal-f05",
+      "kind": "form",
+      "verb": "kutyája",
+      "person": "-t",
+      "answer": "kutyáját",
+      "table": "owner-forms"
+    },
+    {
+      "id": "birtok-raggal-w02",
+      "kind": "why",
+      "es": "A nővérem lakásában lakom.",
+      "target": "lakásában",
+      "tr": {
+        "en": "I live in my sister's flat.",
+        "es": "Vivo en el departamento de mi hermana."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "lakás + a 'her' + ban: long á",
+            "es": "lakás + a «de ella» + ban: á larga"
+          }
+        },
+        {
+          "text": {
+            "en": "-á- shows that the flat is mine",
+            "es": "-á- indica que el departamento es mío"
+          },
+          "wrong": {
+            "en": "My flat would be lakásomban.",
+            "es": "Mi departamento sería lakásomban."
+          }
+        },
+        {
+          "text": {
+            "en": "The case belongs to the sister",
+            "es": "El caso pertenece a la hermana"
+          },
+          "wrong": {
+            "en": "The sister is only the owner and has no ending here.",
+            "es": "La hermana solo es la dueña y aquí no lleva terminación."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "birtok-raggal-c06",
+      "sentence": "Vedd ki a pénzt a ___!",
+      "options": [
+        "táskából a te",
+        "táskádból",
+        "táskádban"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Out of your bag: táska + d + ból.",
+        "es": "De tu bolsa hacia fuera: táska + d + ból."
+      },
+      "wrong": {
+        "táskából a te": {
+          "en": "\"your\" is not a separate word after the noun; it is the -d- inside.",
+          "es": "«tu» no es una palabra aparte detrás; es la -d- de dentro."
+        },
+        "táskádban": {
+          "en": "-ban is \"in\": it says where something is, not where you take it from.",
+          "es": "-ban es «en»: dice dónde está, no de dónde se saca."
+        }
+      },
+      "examples": [
+        "Kijövök a szobámból.",
+        "A táskádban van a pénz."
+      ],
+      "tr": {
+        "en": "Take the money out of your bag.",
+        "es": "Saca el dinero de tu bolsa."
+      }
+    },
+    {
+      "id": "birtok-raggal-f06",
+      "kind": "form",
+      "verb": "barátom",
+      "person": "-nak/-nek",
+      "answer": "barátomnak",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-c07",
+      "sentence": "Virágot veszek a ___, mert holnap nőnap van.",
+      "options": [
+        "feleségemnek",
+        "feleségemet",
+        "nekem feleség"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The person who receives takes -nak/-nek: feleségemnek.",
+        "es": "Quien recibe lleva -nak/-nek: feleségemnek."
+      },
+      "wrong": {
+        "feleségemet": {
+          "en": "-et would make her the thing you buy.",
+          "es": "-et la convertiría en lo que compras."
+        },
+        "nekem feleség": {
+          "en": "nekem is \"to me\", and the owner must be inside the noun: feleségem.",
+          "es": "nekem es «a mí», y el dueño va dentro del sustantivo: feleségem."
+        }
+      },
+      "examples": [
+        "Írok a tanáromnak.",
+        "Adok vizet a kutyámnak."
+      ],
+      "tr": {
+        "en": "I am buying flowers for my wife because tomorrow is Women's Day.",
+        "es": "Le compro flores a mi esposa porque mañana es el Día de la Mujer."
+      }
+    },
+    {
+      "id": "birtok-raggal-f07",
+      "kind": "form",
+      "verb": "könyve",
+      "person": "-ban/-ben",
+      "answer": "könyvében",
+      "table": "owner-forms"
+    },
+    {
+      "id": "birtok-raggal-c08",
+      "sentence": "Elkérhetem a ___? Az enyém otthon maradt.",
+      "options": [
+        "ceruzádban",
+        "ceruzádat",
+        "ceruzámat"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Your pencil as an object: ceruza + d + t, with -at: ceruzádat.",
+        "es": "Tu lápiz como objeto: ceruza + d + t, con -at: ceruzádat."
+      },
+      "wrong": {
+        "ceruzádban": {
+          "en": "-ban means \"in your pencil\".",
+          "es": "-ban significa «en tu lápiz»."
+        },
+        "ceruzámat": {
+          "en": "ceruzámat is MY pencil. Mine is at home, so I ask for yours.",
+          "es": "ceruzámat es MI lápiz. El mío está en casa, así que pido el tuyo."
+        }
+      },
+      "examples": [
+        "Megkaphatom a tolladat?",
+        "Hozom a ceruzámat."
+      ],
+      "tr": {
+        "en": "Can I borrow your pencil? Mine has stayed at home.",
+        "es": "¿Me prestas tu lápiz? El mío se quedó en casa."
+      }
+    },
+    {
+      "id": "birtok-raggal-f08",
+      "kind": "form",
+      "verb": "szobája",
+      "person": "-ban/-ben",
+      "answer": "szobájában",
+      "table": "owner-forms"
+    },
+    {
+      "id": "birtok-raggal-c09",
+      "sentence": "Hétvégén a ___ utazom Debrecenbe.",
+      "options": [
+        "szüleimmel",
+        "szüleimnek",
+        "szüleimet"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "With my parents: szüleim + mel.",
+        "es": "Con mis padres: szüleim + mel."
+      },
+      "wrong": {
+        "szüleimnek": {
+          "en": "-nek means \"to / for my parents\".",
+          "es": "-nek significa «a / para mis padres»."
+        },
+        "szüleimet": {
+          "en": "-et makes my parents the object, and utazik takes no object.",
+          "es": "-et convierte a mis padres en objeto, y utazik no lleva objeto."
+        }
+      },
+      "examples": [
+        "A barátaimmal megyek moziba.",
+        "A gyerekeimmel játszom."
+      ],
+      "tr": {
+        "en": "At the weekend I am travelling to Debrecen with my parents.",
+        "es": "El fin de semana viajo a Debrecen con mis padres."
+      }
+    },
+    {
+      "id": "birtok-raggal-f09",
+      "kind": "form",
+      "verb": "házam",
+      "person": "-t",
+      "answer": "házamat",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-w03",
+      "kind": "why",
+      "es": "Sétáltatom a szomszéd kutyáját.",
+      "target": "kutyáját",
+      "tr": {
+        "en": "I walk the neighbour's dog.",
+        "es": "Saco a pasear al perro del vecino."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "kutya + ja 'his' + t, as the object",
+            "es": "kutya + ja «suyo» + t, como objeto"
+          }
+        },
+        {
+          "text": {
+            "en": "-t shows that the neighbour is the object",
+            "es": "-t indica que el vecino es el objeto"
+          },
+          "wrong": {
+            "en": "The neighbour is only the owner; the dog is walked.",
+            "es": "El vecino solo es el dueño; a quien se pasea es al perro."
+          }
+        },
+        {
+          "text": {
+            "en": "-já- means the dog is mine",
+            "es": "-já- significa que el perro es mío"
+          },
+          "wrong": {
+            "en": "My dog would be kutyámat.",
+            "es": "Mi perro sería kutyámat."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "birtok-raggal-c10",
+      "sentence": "A gyerek a ___ játszik, nem a konyhában.",
+      "options": [
+        "szobája",
+        "szobájában",
+        "szobájaban"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "His or her room + in: the a becomes á: szobájában.",
+        "es": "Su cuarto + en: la a se alarga: szobájában."
+      },
+      "wrong": {
+        "szobája": {
+          "en": "Without -ban it does not say where the child plays.",
+          "es": "Sin -ban no dice dónde juega el niño."
+        },
+        "szobájaban": {
+          "en": "The final -a must be long before a case ending.",
+          "es": "La -a final debe ser larga antes de una terminación de caso."
+        }
+      },
+      "examples": [
+        "A kutya a házában alszik.",
+        "A szobája nagyon kicsi."
+      ],
+      "tr": {
+        "en": "The child is playing in his room, not in the kitchen.",
+        "es": "El niño juega en su cuarto, no en la cocina."
+      }
+    },
+    {
+      "id": "birtok-raggal-c11",
+      "sentence": "A ___ nincs internet, ezért a kávézóban dolgozom.",
+      "options": [
+        "lakásban én",
+        "lakásomban",
+        "lakásomba"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "In my flat: lakás + om + ban.",
+        "es": "En mi departamento: lakás + om + ban."
+      },
+      "wrong": {
+        "lakásban én": {
+          "en": "\"my\" is not a separate word after the case; it sits inside the noun.",
+          "es": "«mi» no es una palabra aparte detrás; va dentro del sustantivo."
+        },
+        "lakásomba": {
+          "en": "-ba is movement into the flat: Bemegyek a lakásomba.",
+          "es": "-ba es movimiento hacia dentro: Bemegyek a lakásomba."
+        }
+      },
+      "examples": [
+        "A lakásomban meleg van.",
+        "A házunkban lakik egy orvos."
+      ],
+      "tr": {
+        "en": "There is no internet in my flat, so I work in the café.",
+        "es": "En mi departamento no hay internet, así que trabajo en el café."
+      }
+    },
+    {
+      "id": "birtok-raggal-f10",
+      "kind": "form",
+      "verb": "barátom",
+      "person": "-ban/-ben",
+      "answer": "barátomban",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-w04",
+      "kind": "why",
+      "es": "A táskádban van a pénz.",
+      "target": "táskádban",
+      "tr": {
+        "en": "The money is in your bag.",
+        "es": "El dinero está en tu bolsa."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Noun + 'your' -d + 'in' -ban",
+            "es": "Sustantivo + «tu» -d + «en» -ban"
+          }
+        },
+        {
+          "text": {
+            "en": "Noun + 'in' -ban + 'your' -d",
+            "es": "Sustantivo + «en» -ban + «tu» -d"
+          },
+          "wrong": {
+            "en": "With this order the word would be táskábad, which does not exist.",
+            "es": "Con este orden la palabra sería táskábad, que no existe."
+          }
+        },
+        {
+          "text": {
+            "en": "-d is the past tense",
+            "es": "La -d es el pasado"
+          },
+          "wrong": {
+            "en": "táska is a noun; a past tense does not go on it.",
+            "es": "táska es un sustantivo; no puede llevar pasado."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "birtok-raggal-f11",
+      "kind": "form",
+      "verb": "testvérem",
+      "person": "-val/-vel",
+      "answer": "testvéremmel",
+      "table": "case-forms"
+    },
+    {
+      "id": "birtok-raggal-c12",
+      "sentence": "Kérsz a ___? Most sütöttem.",
+      "options": [
+        "süteményemből",
+        "süteményemben",
+        "süteményem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"Some of my cake\" is -ból/-ből: süteményemből.",
+        "es": "«Un poco de mi pastel» es -ból/-ből: süteményemből."
+      },
+      "wrong": {
+        "süteményemben": {
+          "en": "-ben means \"inside my cake\".",
+          "es": "-ben significa «dentro de mi pastel»."
+        },
+        "süteményem": {
+          "en": "Without -ből, kérsz has nothing to take from.",
+          "es": "Sin -ből, kérsz no dice de dónde tomar."
+        }
+      },
+      "examples": [
+        "Kérek a kávédból.",
+        "Egyél a levesemből!"
+      ],
+      "tr": {
+        "en": "Would you like some of my cake? I have just baked it.",
+        "es": "¿Quieres de mi pastel? Lo acabo de hornear."
+      }
+    },
+    {
+      "id": "birtok-raggal-f12",
+      "kind": "form",
+      "verb": "táskája",
+      "person": "-ban/-ben",
+      "answer": "táskájában",
+      "table": "owner-forms"
+    },
+    {
+      "id": "birtok-raggal-c13",
+      "sentence": "Péter ___ telefonál, mert nem érti a feladatot.",
+      "options": [
+        "a tanárának",
+        "a tanárjában",
+        "a tanára"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "He phones his teacher: -nak/-nek, tanára + nak with a long á.",
+        "es": "Le llama a su profesor: -nak/-nek, tanára + nak con á larga."
+      },
+      "wrong": {
+        "a tanárjában": {
+          "en": "The owner form of tanár is usually tanára, and -ban means \"inside\".",
+          "es": "La forma con dueño de tanár suele ser tanára, y -ban significa «dentro de»."
+        },
+        "a tanára": {
+          "en": "Without -nak it would say that the teacher is the one phoning.",
+          "es": "Sin -nak significaría que quien llama es el profesor."
+        }
+      },
+      "examples": [
+        "Írok a tanáromnak.",
+        "Anna az anyjának telefonál."
+      ],
+      "tr": {
+        "en": "Péter is phoning his teacher because he does not understand the task.",
+        "es": "Péter le llama a su profesor porque no entiende la tarea."
+      }
+    },
+    {
+      "id": "birtok-raggal-c14",
+      "sentence": "Nem tudok bemenni, mert a kulcs a ___ maradt.",
+      "options": [
+        "kabátom zsebében",
+        "kabátomban zsebe",
+        "kabátom zsebem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Only the thing owned takes the case: a kabátom zsebében.",
+        "es": "Solo la cosa poseída lleva el caso: a kabátom zsebében."
+      },
+      "wrong": {
+        "kabátomban zsebe": {
+          "en": "The case must stand on zseb, the last noun, not on the coat.",
+          "es": "El caso debe ir en zseb, el último sustantivo, no en el abrigo."
+        },
+        "kabátom zsebem": {
+          "en": "The pocket belongs to the coat (zsebe), and it needs -ben.",
+          "es": "El bolsillo es del abrigo (zsebe) y necesita -ben."
+        }
+      },
+      "examples": [
+        "A táskám zsebében van a jegyem.",
+        "A barátom lakásában alszom."
+      ],
+      "tr": {
+        "en": "I cannot get in because the key is still in my coat pocket.",
+        "es": "No puedo entrar porque la llave se quedó en el bolsillo de mi abrigo."
+      }
+    }
+  ]
+}

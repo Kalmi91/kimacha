@@ -890,6 +890,17 @@
     "pos": "verb"
   },
   {
+    "id": 25267,
+    "level": "B1",
+    "es": "aun así",
+    "hu": "mégis",
+    "en": "still (nevertheless)",
+    "sentence_es": "Estaba cansado, aun así vino a la fiesta.",
+    "sentence_hu": "Fáradt volt, mégis eljött a buliba.",
+    "sentence_en": "He was tired, but still came to the party.",
+    "pos": "conj"
+  },
+  {
     "id": 21683,
     "level": "B1",
     "es": "así",
@@ -1768,6 +1779,17 @@
     "sentence_en": "I saw an ad on the street.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25268,
+    "level": "B1",
+    "es": "o sea",
+    "hu": "vagyis",
+    "en": "in other words",
+    "sentence_es": "Mañana es día festivo, o sea, no trabajamos.",
+    "sentence_hu": "Holnap ünnep van, vagyis nem dolgozunk.",
+    "sentence_en": "Tomorrow is a holiday, in other words, we don't work.",
+    "pos": "conj"
   },
   {
     "id": 21767,
@@ -2678,6 +2700,17 @@
     "pos": "verb"
   },
   {
+    "id": 25269,
+    "level": "B1",
+    "es": "cualquier cosa",
+    "hu": "bármi",
+    "en": "anything",
+    "sentence_es": "Si pasa cualquier cosa, ¡llámame de inmediato!",
+    "sentence_hu": "Ha bármi történik, azonnal hívj fel!",
+    "sentence_en": "If anything happens, call me right away!",
+    "pos": "pron"
+  },
+  {
     "id": 21847,
     "level": "B1",
     "es": "cazar",
@@ -3582,6 +3615,17 @@
     "gender": "m"
   },
   {
+    "id": 25270,
+    "level": "B1",
+    "es": "en algún momento",
+    "hu": "valamikor",
+    "en": "sometime",
+    "sentence_es": "En algún momento de la próxima semana paso por tu casa.",
+    "sentence_hu": "Valamikor a jövő héten átjövök.",
+    "sentence_en": "I will come over sometime next week.",
+    "pos": "adv"
+  },
+  {
     "id": 21928,
     "level": "B1",
     "es": "la habilidad / la destreza",
@@ -4479,6 +4523,17 @@
     "sentence_hu": "A nagybátyám mindig viccelődik a gyerekekkel.",
     "sentence_en": "My uncle always jokes with the children.",
     "pos": "verb"
+  },
+  {
+    "id": 25271,
+    "level": "B1",
+    "es": "a propósito",
+    "hu": "szándékosan",
+    "en": "on purpose",
+    "sentence_es": "No rompí el vaso a propósito.",
+    "sentence_hu": "Nem szándékosan törtem el a poharat.",
+    "sentence_en": "I didn't break the glass on purpose.",
+    "pos": "adv"
   },
   {
     "id": 22009,
@@ -5390,6 +5445,17 @@
     "gender": "f"
   },
   {
+    "id": 25272,
+    "level": "B1",
+    "es": "acabar (con algo)",
+    "hu": "végez (valamivel)",
+    "en": "to finish (with a task)",
+    "sentence_es": "A las cinco voy a acabar con el informe.",
+    "sentence_hu": "Ötre végzek a jelentéssel.",
+    "sentence_en": "I will finish the report by five.",
+    "pos": "verb"
+  },
+  {
     "id": 22089,
     "level": "B1",
     "es": "el lujo",
@@ -6299,6 +6365,17 @@
     "sentence_en": "The cistern is under the house.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25273,
+    "level": "B1",
+    "es": "perder (un partido, un juego)",
+    "hu": "veszít",
+    "en": "to lose (a game)",
+    "sentence_es": "Si jugamos así, vamos a perder.",
+    "sentence_hu": "Ha így játszunk, veszítünk.",
+    "sentence_en": "If we play like this, we will lose.",
+    "pos": "verb"
   },
   {
     "id": 22171,
@@ -7214,6 +7291,17 @@
     "sentence_en": "I make a transfer to my mother.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25274,
+    "level": "B1",
+    "es": "dejar olvidado",
+    "hu": "ottfelejt",
+    "en": "to leave behind (forget)",
+    "sentence_es": "¡No vayas a dejar olvidado tu paraguas!",
+    "sentence_hu": "Ne felejtsd ott az esernyődet!",
+    "sentence_en": "Don't leave your umbrella behind!",
+    "pos": "verb"
   },
   {
     "id": 22251,
@@ -8133,6 +8221,18 @@
     "sentence_es": "La descripción del problema es clara.",
     "sentence_hu": "A probléma leírása világos.",
     "sentence_en": "The description of the problem is clear.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25275,
+    "level": "B1",
+    "es": "la estufa (para calentar)",
+    "hu": "a kályha",
+    "en": "heating stove",
+    "sentence_es": "Junto a la estufa se siente un calor agradable.",
+    "sentence_hu": "A kályha mellett jó meleg van.",
+    "sentence_en": "It is nice and warm next to the stove.",
     "pos": "noun",
     "gender": "f"
   },
@@ -9085,6 +9185,18 @@
     "gender": "m"
   },
   {
+    "id": 25276,
+    "level": "B1",
+    "es": "el calor (física)",
+    "hu": "a hő",
+    "en": "heat",
+    "sentence_es": "La pared gruesa conserva bien el calor.",
+    "sentence_hu": "A vastag fal jól tartja a hőt.",
+    "sentence_en": "The thick wall keeps the heat in well.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 22411,
     "level": "B1",
     "es": "la tensión",
@@ -10033,6 +10145,18 @@
     "gender": "f"
   },
   {
+    "id": 25277,
+    "level": "B1",
+    "es": "el trueno",
+    "hu": "a dörgés / a mennydörgés",
+    "en": "thunder",
+    "sentence_es": "El perro le tiene miedo al trueno.",
+    "sentence_hu": "A kutya fél a dörgéstől.",
+    "sentence_en": "The dog is afraid of thunder.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 22493,
     "level": "B1",
     "es": "la trampa",
@@ -10905,6 +11029,18 @@
     "sentence_hu": "A parton, napsütésben türkizkéknek látszik a tenger.",
     "sentence_en": "In the sun, the sea at the beach looks turquoise.",
     "pos": "adj"
+  },
+  {
+    "id": 25278,
+    "level": "B1",
+    "es": "la votación",
+    "hu": "a szavazás",
+    "en": "vote",
+    "sentence_es": "La votación empieza al mediodía en la oficina.",
+    "sentence_hu": "A szavazás délben kezdődik az irodában.",
+    "sentence_en": "The vote starts at noon at the office.",
+    "pos": "noun",
+    "gender": "f"
   },
   {
     "id": 22575,
@@ -11848,6 +11984,17 @@
     "sentence_es": "Me gusta el pollo horneado con papa.",
     "sentence_hu": "Szeretem a sütőben sült csirkét krumplival.",
     "sentence_en": "I like baked chicken with potato.",
+    "pos": "adj"
+  },
+  {
+    "id": 25279,
+    "level": "B1",
+    "es": "poco profundo",
+    "hu": "sekély",
+    "en": "shallow",
+    "sentence_es": "Aquí el agua es poco profunda y los niños pueden bañarse.",
+    "sentence_hu": "A víz itt sekély, a gyerekek is fürödhetnek.",
+    "sentence_en": "The water is shallow here, so children can swim too.",
     "pos": "adj"
   },
   {
@@ -12798,6 +12945,17 @@
     "gender": "f"
   },
   {
+    "id": 25280,
+    "level": "B1",
+    "es": "cuadrado (con esquinas)",
+    "hu": "szögletes",
+    "en": "angular (with corners)",
+    "sentence_es": "¿Compramos una mesa redonda o cuadrada?",
+    "sentence_hu": "Kerek vagy szögletes asztalt vegyünk?",
+    "sentence_en": "Should we buy a round table or an angular one?",
+    "pos": "adj"
+  },
+  {
     "id": 22738,
     "level": "B1",
     "es": "la caries",
@@ -13736,6 +13894,17 @@
     "gender": "m"
   },
   {
+    "id": 25281,
+    "level": "B1",
+    "es": "ancestral",
+    "hu": "ősi",
+    "en": "ancient",
+    "sentence_es": "Es una receta ancestral de nuestra familia.",
+    "sentence_hu": "Ez egy ősi recept a családunkban.",
+    "sentence_en": "This is an ancient recipe in our family.",
+    "pos": "adj"
+  },
+  {
     "id": 22819,
     "level": "B1",
     "es": "el corral",
@@ -14656,6 +14825,17 @@
     "gender": "m"
   },
   {
+    "id": 25282,
+    "level": "B1",
+    "es": "malvado",
+    "hu": "gonosz",
+    "en": "evil",
+    "sentence_es": "En el cuento la bruja es muy malvada.",
+    "sentence_hu": "A mesében a boszorkány nagyon gonosz.",
+    "sentence_en": "The witch in the story is very evil.",
+    "pos": "adj"
+  },
+  {
     "id": 22899,
     "level": "B1",
     "es": "el vale",
@@ -15568,6 +15748,17 @@
     "gender": "f"
   },
   {
+    "id": 25283,
+    "level": "B1",
+    "es": "encima de (¿adónde?, sin tocar)",
+    "hu": "fölé",
+    "en": "above (where to)",
+    "sentence_es": "Vamos a colgar la lámpara encima de la mesa.",
+    "sentence_hu": "A lámpát az asztal fölé akasztjuk.",
+    "sentence_en": "We are hanging the lamp above the table.",
+    "pos": "prep"
+  },
+  {
     "id": 22985,
     "level": "B1",
     "es": "encargarse de",
@@ -16475,6 +16666,17 @@
     "pos": "verb"
   },
   {
+    "id": 25284,
+    "level": "B1",
+    "es": "debajo de (¿adónde?)",
+    "hu": "alá",
+    "en": "under (where to)",
+    "sentence_es": "El gato se metió debajo de la cama.",
+    "sentence_hu": "A macska az ágy alá bújt.",
+    "sentence_en": "The cat crawled under the bed.",
+    "pos": "prep"
+  },
+  {
     "id": 23073,
     "level": "B1",
     "es": "el desastre (desorden)",
@@ -17377,6 +17579,17 @@
     "sentence_hu": "Házasságkötésük után letelepedtek ebben a faluban.",
     "sentence_en": "They settled in this village after they got married.",
     "pos": "verb"
+  },
+  {
+    "id": 25285,
+    "level": "B1",
+    "es": "al lado de (¿adónde?)",
+    "hu": "mellé",
+    "en": "next to (where to)",
+    "sentence_es": "¡Siéntate al lado de mí, aquí hay lugar!",
+    "sentence_hu": "Ülj le mellém, itt van hely!",
+    "sentence_en": "Sit down next to me, there is room here!",
+    "pos": "prep"
   },
   {
     "id": 23157,
@@ -18290,6 +18503,17 @@
     "pos": "adj"
   },
   {
+    "id": 25286,
+    "level": "B1",
+    "es": "delante de (¿adónde?)",
+    "hu": "elé",
+    "en": "in front of (where to)",
+    "sentence_es": "El taxi se paró delante de la casa.",
+    "sentence_hu": "A taxi a ház elé állt.",
+    "sentence_en": "The taxi pulled up in front of the house.",
+    "pos": "prep"
+  },
+  {
     "id": 23240,
     "level": "B1",
     "es": "calcular",
@@ -19194,6 +19418,17 @@
     "gender": "m"
   },
   {
+    "id": 25287,
+    "level": "B1",
+    "es": "detrás de (¿adónde?)",
+    "hu": "mögé",
+    "en": "behind (where to)",
+    "sentence_es": "El niño se metió detrás de la cortina.",
+    "sentence_hu": "A gyerek a függöny mögé bújt.",
+    "sentence_en": "The child slipped behind the curtain.",
+    "pos": "prep"
+  },
+  {
     "id": 23320,
     "level": "B1",
     "es": "desafiante",
@@ -20080,6 +20315,17 @@
     "sentence_hu": "Magától biztosan nem fog megoldódni a probléma.",
     "sentence_en": "The problem is certainly not going to get resolved by itself.",
     "pos": "verb"
+  },
+  {
+    "id": 25288,
+    "level": "B1",
+    "es": "entre (¿adónde?)",
+    "hu": "közé",
+    "en": "between (where to)",
+    "sentence_es": "Puse la carta entre las páginas del libro.",
+    "sentence_hu": "A levelet a könyv lapjai közé tettem.",
+    "sentence_en": "I put the letter between the pages of the book.",
+    "pos": "prep"
   },
   {
     "id": 24241,

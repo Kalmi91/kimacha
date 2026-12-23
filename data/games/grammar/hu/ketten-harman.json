@@ -1,0 +1,589 @@
+{
+  "schema": 2,
+  "topic": "ketten-harman",
+  "level": "A2",
+  "title": { "en": "Counting people: ketten, hárman, sokan", "es": "Contar personas: ketten, hárman, sokan" },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "'There are three of us' is one short sentence in Hungarian: Hárman vagyunk. When a number stands for people and no noun follows it, the number gets the ending -an/-en: három → hárman, négy → négyen. The verb then says who the group is: vagyunk (we), vagytok (you), vannak (they).",
+        "es": "«Somos tres» se dice en húngaro Hárman vagyunk. Cuando un número habla de personas y no lleva un sustantivo detrás, recibe la terminación -an/-en: három → hárman, négy → négyen. El verbo dice después quién es el grupo: vagyunk (nosotros), vagytok (ustedes), vannak (ellos)."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "group-forms",
+      "title": { "en": "From the number to the group of people", "es": "Del número al grupo de personas" },
+      "header": [
+        { "en": "Number", "es": "Número" },
+        { "en": "People", "es": "Personas" }
+      ],
+      "rows": [
+        ["kettő", "ketten"],
+        ["három", "hárman"],
+        ["négy", "négyen"],
+        ["öt", "öten"],
+        ["hat", "hatan"],
+        ["hét", "heten"],
+        ["nyolc", "nyolcan"],
+        ["kilenc", "kilencen"],
+        ["tíz", "tízen"],
+        ["hány", "hányan"],
+        ["sok", "sokan"],
+        ["kevés", "kevesen"],
+        ["néhány", "néhányan"],
+        ["mindkettő", "mindketten"]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": { "en": "How to build the form", "es": "Cómo se forma" },
+      "items": [
+        {
+          "text": {
+            "en": "Back vowels take -an (hatan, nyolcan, sokan), front vowels take -en (négyen, öten, tízen). There are only two forms: it is öten, with a plain e.",
+            "es": "Las vocales posteriores llevan -an (hatan, nyolcan, sokan) y las anteriores -en (négyen, öten, tízen). Solo hay dos formas: es öten, con una e normal."
+          },
+          "examples": [
+            { "es": "Hatan vagyunk az irodában.", "tr": { "en": "There are six of us in the office.", "es": "Somos seis en la oficina." } },
+            { "es": "Öten vannak a szobában.", "tr": { "en": "There are five of them in the room.", "es": "Son cinco en la habitación." } }
+          ]
+        },
+        {
+          "text": {
+            "en": "Four words change a little inside: kettő → ketten, három → hárman, hét → heten, kevés → kevesen.",
+            "es": "Cuatro palabras cambian un poco por dentro: kettő → ketten, három → hárman, hét → heten, kevés → kevesen."
+          },
+          "examples": [
+            { "es": "Ma csak heten dolgoznak.", "tr": { "en": "Only seven people are working today.", "es": "Hoy trabajan solo siete personas." } },
+            { "es": "Kevesen laknak ebben a faluban.", "tr": { "en": "Few people live in this village.", "es": "Pocas personas viven en este pueblo." } }
+          ]
+        },
+        {
+          "text": {
+            "en": "One person has a word of its own: egyedül (alone, on my own).",
+            "es": "Una sola persona tiene su propia palabra: egyedül (solo, sola)."
+          },
+          "examples": [
+            { "es": "Egyedül lakom.", "tr": { "en": "I live alone.", "es": "Vivo solo." } },
+            { "es": "Kati egyedül utazik.", "tr": { "en": "Kati is travelling alone.", "es": "Kati viaja sola." } }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": { "en": "When you need it", "es": "Cuándo se usa" },
+      "points": [
+        {
+          "text": {
+            "en": "To say how many you are, at home, in a team, or when you book a table. The question is Hányan?",
+            "es": "Para decir cuántos son, en casa, en un equipo o al reservar una mesa. La pregunta es Hányan?"
+          },
+          "examples": [
+            { "es": "Hányan vagytok a családban?", "tr": { "en": "How many of you are there in the family?", "es": "¿Cuántos son en la familia?" } },
+            { "es": "Négyen leszünk, asztalt kérek.", "tr": { "en": "There will be four of us, I would like a table.", "es": "Seremos cuatro, quiero una mesa." } }
+          ]
+        },
+        {
+          "text": {
+            "en": "To say how many people do something together. The verb is plural, and its ending says whether you are one of them.",
+            "es": "Para decir cuántas personas hacen algo juntas. El verbo va en plural y su terminación dice si tú estás en el grupo."
+          },
+          "examples": [
+            { "es": "Hárman megyünk a moziba.", "tr": { "en": "Three of us are going to the cinema.", "es": "Vamos tres al cine." } },
+            { "es": "Hárman mennek a moziba.", "tr": { "en": "Three of them are going to the cinema.", "es": "Van tres al cine." } }
+          ]
+        },
+        {
+          "text": {
+            "en": "sokan (many people), kevesen (few people) and néhányan (some people) work the same way: no noun, plural verb.",
+            "es": "sokan (mucha gente), kevesen (poca gente) y néhányan (algunas personas) funcionan igual: sin sustantivo y con el verbo en plural."
+          },
+          "examples": [
+            { "es": "Sokan tanulnak magyarul.", "tr": { "en": "Many people are learning Hungarian.", "es": "Mucha gente aprende húngaro." } },
+            { "es": "Néhányan még a buszon ülnek.", "tr": { "en": "Some people are still sitting on the bus.", "es": "Algunos todavía están sentados en el autobús." } }
+          ]
+        },
+        {
+          "text": {
+            "en": "mindketten means 'both' when you talk about two people.",
+            "es": "mindketten significa «los dos» o «las dos» cuando hablas de dos personas."
+          },
+          "examples": [
+            { "es": "Mindketten orvosok vagyunk.", "tr": { "en": "We are both doctors.", "es": "Los dos somos médicos." } },
+            { "es": "Anna és Péter mindketten dolgoznak.", "tr": { "en": "Anna and Péter both work.", "es": "Anna y Péter trabajan los dos." } }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": { "en": "With a noun or without it", "es": "Con sustantivo o sin él" },
+      "pairs": [
+        {
+          "a": "Három gyerek játszik a kertben.",
+          "b": "Hárman játszanak a kertben.",
+          "note": {
+            "en": "Before a noun the number stays plain, and noun and verb are singular. Without a noun it is hárman, and the verb is plural.",
+            "es": "Delante de un sustantivo el número no cambia, y el sustantivo y el verbo van en singular. Sin sustantivo es hárman, y el verbo va en plural."
+          },
+          "examples": [
+            { "es": "Négy barátom jön.", "tr": { "en": "Four friends of mine are coming.", "es": "Vienen cuatro amigos míos." } },
+            { "es": "Négyen jönnek.", "tr": { "en": "Four people are coming.", "es": "Vienen cuatro." } }
+          ]
+        },
+        {
+          "a": "Sok ember dolgozik itt.",
+          "b": "Sokan dolgoznak itt.",
+          "note": {
+            "en": "Both mean 'Many people work here'. sok ember takes a singular verb, sokan a plural one.",
+            "es": "Las dos significan «Mucha gente trabaja aquí». sok ember lleva el verbo en singular y sokan en plural."
+          },
+          "examples": [
+            { "es": "Kevés ember tudja ezt.", "tr": { "en": "Few people know this.", "es": "Poca gente sabe esto." } },
+            { "es": "Kevesen tudják ezt.", "tr": { "en": "Few people know this.", "es": "Poca gente sabe esto." } }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: 'We are four' is never Négy vagyunk. As soon as you count people without a noun, say négyen. And these forms are only for people: for things keep the number and the noun, három könyv van az asztalon.",
+        "es": "Trampa clásica: «Somos cuatro» nunca es Négy vagyunk. En cuanto cuentas personas sin sustantivo, di négyen. Y estas formas son solo para personas: con las cosas se queda el número con su sustantivo, három könyv van az asztalon."
+      }
+    }
+  ],
+  "speak": {
+    "en": "To say 'there are three of us', Hungarian needs only two words: «Hárman vagyunk». The number gets an ending, because it stands for people and no noun follows it. Two people are «ketten», four people are «négyen», and many people are «sokan». To ask how many of you there are, say «Hányan vagytok?» Before a noun the number stays plain: «három gyerek». Without the noun it is «hárman», and the verb is plural: «Hárman játszanak a kertben».",
+    "es": "Para decir 'somos tres', el húngaro necesita solo dos palabras: «Hárman vagyunk». El número recibe una terminación, porque habla de personas y no lleva un sustantivo detrás. Dos personas son «ketten», cuatro personas son «négyen» y mucha gente es «sokan». Para preguntar cuántos son, di «Hányan vagytok?» Delante de un sustantivo el número no cambia: «három gyerek». Sin el sustantivo es «hárman», y el verbo va en plural: «Hárman játszanak a kertben»."
+  },
+  "glossary": [
+    { "word": "mindkettő", "gloss": { "en": "both", "es": "los dos, ambos" } },
+    { "word": "mindkét", "gloss": { "en": "both (before a noun)", "es": "ambos (delante de un sustantivo)" } }
+  ],
+  "items": [
+    {
+      "id": "ketten-harman-c01",
+      "sentence": "___ vagyunk a családban.",
+      "options": ["Négy", "Négyen", "Négyet"],
+      "correct": 1,
+      "why": {
+        "en": "You count people and no noun follows, so négy gets -en: Négyen vagyunk, 'there are four of us'.",
+        "es": "Cuentas personas y no hay un sustantivo detrás, así que négy lleva -en: Négyen vagyunk, «somos cuatro»."
+      },
+      "wrong": {
+        "Négy": {
+          "en": "Négy needs a noun after it (négy gyerek = four children). On its own it cannot count the people in 'we'.",
+          "es": "Négy necesita un sustantivo detrás (négy gyerek = cuatro niños). Solo, no puede contar a las personas de «nosotros»."
+        },
+        "Négyet": {
+          "en": "Négyet is the object form: Négyet kérek = I would like four (of them). It cannot go with vagyunk.",
+          "es": "Négyet es la forma de objeto: Négyet kérek = quiero cuatro. No puede ir con vagyunk."
+        }
+      },
+      "examples": ["Öten vagyunk a családban.", "Ketten vagyunk otthon."],
+      "tr": { "en": "There are four of us in the family.", "es": "Somos cuatro en la familia." }
+    },
+    { "id": "ketten-harman-f01", "kind": "form", "verb": "három", "person": "-an/-en", "answer": "hárman", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c02",
+      "sentence": "Hárman ___ a moziba: Anna, Péter és én.",
+      "options": ["megyek", "mennek", "megyünk"],
+      "correct": 2,
+      "why": {
+        "en": "Én is in the group, so the verb is 'we': Hárman megyünk.",
+        "es": "Én está en el grupo, así que el verbo es «nosotros»: Hárman megyünk."
+      },
+      "wrong": {
+        "megyek": {
+          "en": "megyek is 'I go', one person. hárman needs a plural verb.",
+          "es": "megyek es «yo voy», una sola persona. hárman necesita un verbo en plural."
+        },
+        "mennek": {
+          "en": "With mennek the three people would be 'they', without me. But én is on the list.",
+          "es": "Con mennek las tres personas serían «ellos», sin mí. Pero én está en la lista."
+        }
+      },
+      "examples": ["Ketten megyünk a boltba.", "Négyen megyünk haza."],
+      "tr": { "en": "Three of us are going to the cinema: Anna, Péter and I.", "es": "Vamos tres al cine: Anna, Péter y yo." }
+    },
+    { "id": "ketten-harman-f02", "kind": "form", "verb": "kettő", "person": "-an/-en", "answer": "ketten", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c03",
+      "sentence": "___ vagytok a csapatban? Tízen vagyunk.",
+      "options": ["Hányan", "Hány", "Mennyi"],
+      "correct": 0,
+      "why": {
+        "en": "The answer is Tízen, so the question about people has the same ending: Hányan?",
+        "es": "La respuesta es Tízen, así que la pregunta sobre personas lleva la misma terminación: Hányan?"
+      },
+      "wrong": {
+        "Hány": {
+          "en": "Hány needs a noun after it: Hány gyerek van a csapatban? = How many children are in the team?",
+          "es": "Hány necesita un sustantivo detrás: Hány gyerek van a csapatban? = ¿Cuántos niños hay en el equipo?"
+        },
+        "Mennyi": {
+          "en": "Mennyi asks 'how much' (Mennyi víz?). It does not count the people in a group.",
+          "es": "Mennyi pregunta «cuánto» (Mennyi víz?). No cuenta a las personas de un grupo."
+        }
+      },
+      "examples": ["Hányan vagytok a családban?", "Hányan laknak itt?"],
+      "tr": { "en": "How many of you are in the team? There are ten of us.", "es": "¿Cuántos son en el equipo? Somos diez." }
+    },
+    { "id": "ketten-harman-f03", "kind": "form", "verb": "négy", "person": "-an/-en", "answer": "négyen", "table": "group-forms" },
+    {
+      "id": "ketten-harman-w01",
+      "kind": "why",
+      "es": "Heten vagyunk az irodában.",
+      "target": "Heten",
+      "tr": { "en": "There are seven of us in the office.", "es": "Somos siete en la oficina." },
+      "options": [
+        {
+          "text": { "en": "hét also means 'week': 'on the week'", "es": "hét también significa «semana»: «en la semana»" },
+          "wrong": {
+            "en": "With this rule the sentence would speak about time. Here heten counts the people in 'we': there are seven of us.",
+            "es": "Con esta regla la frase hablaría del tiempo. Aquí heten cuenta a las personas de «nosotros»: somos siete."
+          }
+        },
+        { "text": { "en": "People counted with no noun: -an/-en", "es": "Personas contadas sin sustantivo: -an/-en" } },
+        {
+          "text": { "en": "The plural of hét", "es": "El plural de hét" },
+          "wrong": {
+            "en": "With this rule the word would be hetek, 'weeks'. The plural ending is -k.",
+            "es": "Con esta regla la palabra sería hetek, «semanas». La terminación del plural es -k."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ketten-harman-c04",
+      "sentence": "Itt ___ dolgozik.",
+      "options": ["sokan", "sok emberek", "sok ember"],
+      "correct": 2,
+      "why": {
+        "en": "The verb dolgozik is singular, so you need sok + a singular noun: sok ember dolgozik.",
+        "es": "El verbo dolgozik está en singular, así que necesitas sok + sustantivo en singular: sok ember dolgozik."
+      },
+      "wrong": {
+        "sokan": {
+          "en": "sokan is right for people, but it needs a plural verb: Itt sokan dolgoznak.",
+          "es": "sokan sirve para personas, pero necesita un verbo en plural: Itt sokan dolgoznak."
+        },
+        "sok emberek": {
+          "en": "After sok the noun stays singular: sok ember. The plural copies English 'many people'.",
+          "es": "Después de sok el sustantivo se queda en singular: sok ember. El plural copia el español «muchas personas»."
+        }
+      },
+      "examples": ["Sok ember lakik itt.", "Kevés ember dolgozik ma."],
+      "tr": { "en": "Many people work here.", "es": "Aquí trabaja mucha gente." }
+    },
+    { "id": "ketten-harman-f04", "kind": "form", "verb": "sok", "person": "-an/-en", "answer": "sokan", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c05",
+      "sentence": "Budapesten ___ laknak.",
+      "options": ["sokan", "sok ember", "sok"],
+      "correct": 0,
+      "why": {
+        "en": "laknak is plural and there is no noun, so 'many people' is sokan.",
+        "es": "laknak está en plural y no hay sustantivo, así que «mucha gente» es sokan."
+      },
+      "wrong": {
+        "sok ember": {
+          "en": "sok ember takes a singular verb: Budapesten sok ember lakik.",
+          "es": "sok ember lleva el verbo en singular: Budapesten sok ember lakik."
+        },
+        "sok": {
+          "en": "sok alone needs a noun after it (sok ember, sok ház). For people without a noun it becomes sokan.",
+          "es": "sok solo necesita un sustantivo detrás (sok ember, sok ház). Para personas sin sustantivo se convierte en sokan."
+        }
+      },
+      "examples": ["Sokan laknak a városban.", "Kevesen laknak a faluban."],
+      "tr": { "en": "Many people live in Budapest.", "es": "En Budapest vive mucha gente." }
+    },
+    { "id": "ketten-harman-f05", "kind": "form", "verb": "hány", "person": "-an/-en", "answer": "hányan", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c06",
+      "sentence": "___ barátom van Mexikóban.",
+      "options": ["Hárman", "Három", "Hármat"],
+      "correct": 1,
+      "why": {
+        "en": "A noun follows (barátom), so the number stays plain: három barátom.",
+        "es": "Detrás hay un sustantivo (barátom), así que el número no cambia: három barátom."
+      },
+      "wrong": {
+        "Hárman": {
+          "en": "Hárman already means 'three people', so no noun can follow it: Hárman vannak Mexikóban.",
+          "es": "Hárman ya significa «tres personas», así que no puede llevar un sustantivo detrás: Hárman vannak Mexikóban."
+        },
+        "Hármat": {
+          "en": "Hármat is the object form without a noun: Hármat kérek = I would like three.",
+          "es": "Hármat es la forma de objeto sin sustantivo: Hármat kérek = quiero tres."
+        }
+      },
+      "examples": ["Két testvérem van.", "Négy gyerek játszik a parkban."],
+      "tr": { "en": "I have three friends in Mexico.", "es": "Tengo tres amigos en México." }
+    },
+    { "id": "ketten-harman-f06", "kind": "form", "verb": "öt", "person": "-an/-en", "answer": "öten", "table": "group-forms" },
+    {
+      "id": "ketten-harman-w02",
+      "kind": "why",
+      "es": "Sokan tanulnak magyarul.",
+      "target": "tanulnak",
+      "tr": { "en": "Many people are learning Hungarian.", "es": "Mucha gente aprende húngaro." },
+      "options": [
+        { "text": { "en": "sokan is a group of people: plural verb", "es": "sokan es un grupo de personas: verbo en plural" } },
+        {
+          "text": { "en": "sokan, like sok, always takes a plural verb", "es": "sokan, igual que sok, siempre pide verbo en plural" },
+          "wrong": {
+            "en": "With this rule you would also say sok ember tanulnak. With a noun the verb is singular: sok ember tanul.",
+            "es": "Con esta regla también se diría sok ember tanulnak. Con un sustantivo el verbo va en singular: sok ember tanul."
+          }
+        },
+        {
+          "text": { "en": "Polite form for one person", "es": "Forma de cortesía para una persona" },
+          "wrong": {
+            "en": "With this rule the verb would be tanul (Ön tanul). tanulnak speaks about several people.",
+            "es": "Con esta regla el verbo sería tanul (Ön tanul). tanulnak habla de varias personas."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ketten-harman-c07",
+      "sentence": "Nem ___ utazom, Péter is jön.",
+      "options": ["egyen", "egy", "egyedül"],
+      "correct": 2,
+      "why": {
+        "en": "One person is not counted with -en: 'alone' is egyedül.",
+        "es": "Una sola persona no se cuenta con -en: «solo» es egyedül."
+      },
+      "wrong": {
+        "egyen": {
+          "en": "egyen exists, but it is a form of eszik: Egyen! = Please eat! For one person say egyedül.",
+          "es": "egyen existe, pero es una forma de eszik: Egyen! = ¡Coma! Para una sola persona di egyedül."
+        },
+        "egy": {
+          "en": "egy is 'one' or 'a' and needs a noun after it (egy barát). It does not mean 'alone'.",
+          "es": "egy es «uno» o «un» y necesita un sustantivo detrás (egy barát). No significa «solo»."
+        }
+      },
+      "examples": ["Egyedül vagyok otthon.", "Ketten utazunk."],
+      "tr": { "en": "I am not travelling alone, Péter is coming too.", "es": "No viajo solo, Péter también viene." }
+    },
+    { "id": "ketten-harman-f07", "kind": "form", "verb": "hat", "person": "-an/-en", "answer": "hatan", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c08",
+      "sentence": "Anna is tanár, Kati is tanár: ___ tanárok.",
+      "options": ["mindkét", "mindketten", "mindenki"],
+      "correct": 1,
+      "why": {
+        "en": "You talk about two people without a noun for them, so 'both' is mindketten.",
+        "es": "Hablas de dos personas sin un sustantivo para ellas, así que «las dos» es mindketten."
+      },
+      "wrong": {
+        "mindkét": {
+          "en": "mindkét stands before a singular noun: mindkét tanár = both teachers. It cannot stand alone.",
+          "es": "mindkét va delante de un sustantivo en singular: mindkét tanár = ambos profesores. No puede ir solo."
+        },
+        "mindenki": {
+          "en": "mindenki is 'everybody' and takes a singular: Mindenki tanár = Everybody is a teacher.",
+          "es": "mindenki es «todo el mundo» y va con singular: Mindenki tanár = Todos son profesores."
+        }
+      },
+      "examples": ["Mindketten magyarok.", "Mindketten itt laknak."],
+      "tr": { "en": "Anna is a teacher and Kati is a teacher: they are both teachers.", "es": "Anna es profesora y Kati es profesora: las dos son profesoras." }
+    },
+    { "id": "ketten-harman-f08", "kind": "form", "verb": "hét", "person": "-an/-en", "answer": "heten", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c09",
+      "sentence": "Jó estét! ___ leszünk, van szabad asztal?",
+      "options": ["Négyszer", "Négyen", "Négy"],
+      "correct": 1,
+      "why": {
+        "en": "In a restaurant you say how many people you will be: Négyen leszünk.",
+        "es": "En un restaurante dices cuántas personas serán: Négyen leszünk."
+      },
+      "wrong": {
+        "Négyszer": {
+          "en": "Négyszer is 'four times'. With it you would count events, not people.",
+          "es": "Négyszer es «cuatro veces». Con esa palabra contarías hechos, no personas."
+        },
+        "Négy": {
+          "en": "Négy needs a noun after it (négy ember). Without one, people are counted with négyen.",
+          "es": "Négy necesita un sustantivo detrás (négy ember). Sin él, las personas se cuentan con négyen."
+        }
+      },
+      "examples": ["Hatan leszünk.", "Hányan lesznek?"],
+      "tr": { "en": "Good evening! There will be four of us, is there a free table?", "es": "¡Buenas noches! Seremos cuatro, ¿hay una mesa libre?" }
+    },
+    { "id": "ketten-harman-f09", "kind": "form", "verb": "nyolc", "person": "-an/-en", "answer": "nyolcan", "table": "group-forms" },
+    {
+      "id": "ketten-harman-w03",
+      "kind": "why",
+      "es": "Három gyerek játszik a kertben.",
+      "target": "Három",
+      "tr": { "en": "Three children are playing in the garden.", "es": "Tres niños juegan en el jardín." },
+      "options": [
+        {
+          "text": { "en": "Children are not counted with -an/-en", "es": "A los niños no se les cuenta con -an/-en" },
+          "wrong": {
+            "en": "With this rule children could never be hárman. They can: Hárman játszanak a kertben.",
+            "es": "Con esta regla los niños nunca podrían ser hárman. Sí pueden: Hárman játszanak a kertben."
+          }
+        },
+        {
+          "text": { "en": "The verb is singular, so there is only one child", "es": "El verbo está en singular, así que hay un solo niño" },
+          "wrong": {
+            "en": "With this rule the number would be egy. After every number the noun and the verb are singular in Hungarian.",
+            "es": "Con esta regla el número sería egy. En húngaro, después de cualquier número el sustantivo y el verbo van en singular."
+          }
+        },
+        { "text": { "en": "A noun follows: the number stays plain", "es": "Detrás hay un sustantivo: el número no cambia" } }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "ketten-harman-c10",
+      "sentence": "Öten ___ a lakásban: Gábor, Kati és a három gyerekük.",
+      "options": ["laknak", "lakik", "lakunk"],
+      "correct": 0,
+      "why": {
+        "en": "The five people are 'they', so the verb is laknak.",
+        "es": "Las cinco personas son «ellos», así que el verbo es laknak."
+      },
+      "wrong": {
+        "lakik": {
+          "en": "lakik is singular. It goes with a noun (öt ember lakik), but öten needs a plural verb.",
+          "es": "lakik está en singular. Va con un sustantivo (öt ember lakik), pero öten necesita un verbo en plural."
+        },
+        "lakunk": {
+          "en": "With lakunk I would be one of the five. The list names only Gábor, Kati and their children.",
+          "es": "Con lakunk yo sería uno de los cinco. La lista solo nombra a Gábor, a Kati y a sus hijos."
+        }
+      },
+      "examples": ["Hatan laknak a házban.", "Ketten lakunk itt."],
+      "tr": { "en": "Five people live in the flat: Gábor, Kati and their three children.", "es": "En el departamento viven cinco: Gábor, Kati y sus tres hijos." }
+    },
+    { "id": "ketten-harman-f10", "kind": "form", "verb": "kilenc", "person": "-an/-en", "answer": "kilencen", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c11",
+      "sentence": "Az asztalon ___ van.",
+      "options": ["hárman", "három könyvek", "három könyv"],
+      "correct": 2,
+      "why": {
+        "en": "Books are things, so you need the number and a singular noun: három könyv.",
+        "es": "Los libros son cosas, así que necesitas el número y un sustantivo en singular: három könyv."
+      },
+      "wrong": {
+        "hárman": {
+          "en": "hárman is only for people. With it three persons would be on the table, and the verb would be vannak.",
+          "es": "hárman es solo para personas. Con esa palabra habría tres personas en la mesa, y el verbo sería vannak."
+        },
+        "három könyvek": {
+          "en": "After a number the noun stays singular: három könyv.",
+          "es": "Después de un número el sustantivo se queda en singular: három könyv."
+        }
+      },
+      "examples": ["Két szék van a szobában.", "Öt alma van az asztalon."],
+      "tr": { "en": "There are three books on the table.", "es": "Hay tres libros en la mesa." }
+    },
+    { "id": "ketten-harman-f11", "kind": "form", "verb": "tíz", "person": "-an/-en", "answer": "tízen", "table": "group-forms" },
+    {
+      "id": "ketten-harman-c12",
+      "sentence": "Tegnap csak ___ jöttek a buliba.",
+      "options": ["kettő", "ketten", "két"],
+      "correct": 1,
+      "why": {
+        "en": "Two people, no noun and a plural verb: ketten jöttek.",
+        "es": "Dos personas, sin sustantivo y con el verbo en plural: ketten jöttek."
+      },
+      "wrong": {
+        "kettő": {
+          "en": "kettő is the number itself, for counting and for things (Hány almát kérsz? Kettőt.). People who do something are ketten.",
+          "es": "kettő es el número mismo, para contar y para cosas (Hány almát kérsz? Kettőt.). Las personas que hacen algo son ketten."
+        },
+        "két": {
+          "en": "két stands only before a noun: két barátom jött.",
+          "es": "két va solo delante de un sustantivo: két barátom jött."
+        }
+      },
+      "examples": ["Hárman jöttek a buliba.", "Sokan jöttek tegnap."],
+      "tr": { "en": "Only two people came to the party yesterday.", "es": "Ayer solo vinieron dos personas a la fiesta." }
+    },
+    { "id": "ketten-harman-f12", "kind": "form", "verb": "mindkettő", "person": "-an/-en", "answer": "mindketten", "table": "group-forms" },
+    {
+      "id": "ketten-harman-w04",
+      "kind": "why",
+      "es": "Mindketten orvosok vagyunk.",
+      "target": "vagyunk",
+      "tr": { "en": "We are both doctors.", "es": "Los dos somos médicos." },
+      "options": [
+        {
+          "text": { "en": "mindketten always takes vagyunk", "es": "mindketten siempre lleva vagyunk" },
+          "wrong": {
+            "en": "With this rule you could not speak about two other people. About them you say Mindketten orvosok, with no verb.",
+            "es": "Con esta regla no podrías hablar de otras dos personas. De ellas se dice Mindketten orvosok, sin verbo."
+          }
+        },
+        { "text": { "en": "I am one of the two: 'we'", "es": "Yo soy uno de los dos: «nosotros»" } },
+        {
+          "text": { "en": "It is a question to two people", "es": "Es una pregunta a dos personas" },
+          "wrong": {
+            "en": "With this rule the verb would be vagytok: Mindketten orvosok vagytok?",
+            "es": "Con esta regla el verbo sería vagytok: Mindketten orvosok vagytok?"
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ketten-harman-c13",
+      "sentence": "___ tudják a választ, csak Diego és Lupita.",
+      "options": ["Kevés", "Kevesen", "Sokan"],
+      "correct": 1,
+      "why": {
+        "en": "Only two people know it: 'few people' without a noun is kevesen, with a plural verb.",
+        "es": "Solo dos personas la saben: «poca gente» sin sustantivo es kevesen, con el verbo en plural."
+      },
+      "wrong": {
+        "Kevés": {
+          "en": "Kevés needs a noun and a singular verb: Kevés ember tudja a választ.",
+          "es": "Kevés necesita un sustantivo y un verbo en singular: Kevés ember tudja a választ."
+        },
+        "Sokan": {
+          "en": "With Sokan the sentence would say that many people know it, but only two do.",
+          "es": "Con Sokan la frase diría que mucha gente la sabe, pero solo la saben dos."
+        }
+      },
+      "examples": ["Kevesen tudják a nevét.", "Kevesen voltak a moziban."],
+      "tr": { "en": "Few people know the answer, only Diego and Lupita.", "es": "Pocas personas saben la respuesta, solo Diego y Lupita." }
+    },
+    {
+      "id": "ketten-harman-c14",
+      "sentence": "Hatan ___ a csapatban, én is játszom.",
+      "options": ["van", "vannak", "vagyunk"],
+      "correct": 2,
+      "why": {
+        "en": "I play too, so the six people are 'we': Hatan vagyunk.",
+        "es": "Yo también juego, así que las seis personas son «nosotros»: Hatan vagyunk."
+      },
+      "wrong": {
+        "van": {
+          "en": "van is singular. It goes with a noun (hat játékos van), but hatan needs a plural verb.",
+          "es": "van está en singular. Va con un sustantivo (hat játékos van), pero hatan necesita un verbo en plural."
+        },
+        "vannak": {
+          "en": "With vannak the six people would be 'they', without me. But I play too.",
+          "es": "Con vannak las seis personas serían «ellos», sin mí. Pero yo también juego."
+        }
+      },
+      "examples": ["Hárman vagyunk a szobában.", "Kilencen vagyunk az irodában."],
+      "tr": { "en": "There are six of us in the team, I play too.", "es": "Somos seis en el equipo, yo también juego." }
+    }
+  ]
+}

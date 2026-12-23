@@ -121,6 +121,17 @@
     "pos": "prep"
   },
   {
+    "id": 25105,
+    "level": "A2",
+    "es": "vencer (salir ganando)",
+    "hu": "győz",
+    "en": "to win",
+    "sentence_es": "Hoy vence nuestro equipo.",
+    "sentence_hu": "Ma a mi csapatunk győz.",
+    "sentence_en": "Our team will win today.",
+    "pos": "verb"
+  },
+  {
     "id": 20012,
     "level": "A2",
     "es": "desde",
@@ -240,6 +251,17 @@
     "sentence_hu": "Már befejeztem a munkát.",
     "sentence_en": "I already finished the work.",
     "pos": "verb"
+  },
+  {
+    "id": 25157,
+    "level": "A2",
+    "es": "así (de esa manera)",
+    "hu": "úgy",
+    "en": "that way",
+    "sentence_es": "¡Hazlo así como te dije!",
+    "sentence_hu": "Csináld úgy, ahogy mondtam!",
+    "sentence_en": "Do it that way, like I said!",
+    "pos": "adv"
   },
   {
     "id": 20028,
@@ -367,6 +389,17 @@
     "gender": "f"
   },
   {
+    "id": 25158,
+    "level": "A2",
+    "es": "así (de este tipo)",
+    "hu": "ilyen",
+    "en": "such / like this",
+    "sentence_es": "Quiero un teléfono así.",
+    "sentence_hu": "Ilyen telefont szeretnék.",
+    "sentence_en": "I would like a phone like this.",
+    "pos": "det"
+  },
+  {
     "id": 20040,
     "level": "A2",
     "es": "el lugar / el sitio / el espacio / la ubicación",
@@ -490,6 +523,17 @@
     "sentence_hu": "Hiányzik még egy kis időm a tanuláshoz.",
     "sentence_en": "I lack the time to study.",
     "pos": "verb"
+  },
+  {
+    "id": 25159,
+    "level": "A2",
+    "es": "dentro de (tiempo)",
+    "hu": "múlva (idő)",
+    "en": "in (time from now)",
+    "sentence_es": "Salimos dentro de cinco minutos.",
+    "sentence_hu": "Öt perc múlva indulunk.",
+    "sentence_en": "We leave in five minutes.",
+    "pos": "prep"
   },
   {
     "id": 20052,
@@ -616,6 +660,17 @@
     "sentence_hu": "A nagyapám nagyon lassan sétál.",
     "sentence_en": "My grandfather walks very slowly.",
     "pos": "adv"
+  },
+  {
+    "id": 25160,
+    "level": "A2",
+    "es": "hace (tiempo atrás)",
+    "hu": "ezelőtt (idő)",
+    "en": "ago",
+    "sentence_es": "Nos mudamos aquí hace dos años.",
+    "sentence_hu": "Két évvel ezelőtt költöztünk ide.",
+    "sentence_en": "We moved here two years ago.",
+    "pos": "prep"
   },
   {
     "id": 20064,
@@ -746,6 +801,17 @@
     "gender": "f"
   },
   {
+    "id": 25161,
+    "level": "A2",
+    "es": "a través de",
+    "hu": "át / keresztül (valamin)",
+    "en": "across / through",
+    "sentence_es": "Vamos a casa a través del parque.",
+    "sentence_hu": "A parkon át megyünk haza.",
+    "sentence_en": "We go home through the park.",
+    "pos": "prep"
+  },
+  {
     "id": 20075,
     "level": "A2",
     "es": "el secreto",
@@ -867,6 +933,17 @@
     "sentence_hu": "Az utolsó vonat tízkor érkezik.",
     "sentence_en": "The last train arrives at ten.",
     "pos": "adj"
+  },
+  {
+    "id": 25162,
+    "level": "A2",
+    "es": "antes de que",
+    "hu": "mielőtt",
+    "en": "before (conjunction)",
+    "sentence_es": "¡Llámame antes de que te vayas!",
+    "sentence_hu": "Mielőtt elmész, hívj fel!",
+    "sentence_en": "Call me before you leave!",
+    "pos": "conj"
   },
   {
     "id": 20087,
@@ -995,6 +1072,17 @@
     "pos": "verb"
   },
   {
+    "id": 25163,
+    "level": "A2",
+    "es": "después de que",
+    "hu": "miután",
+    "en": "after (conjunction)",
+    "sentence_es": "Después de que comimos, dimos un paseo.",
+    "sentence_hu": "Miután megebédeltünk, sétáltunk egyet.",
+    "sentence_en": "After we had lunch, we took a walk.",
+    "pos": "conj"
+  },
+  {
     "id": 20100,
     "level": "A2",
     "es": "despertarse",
@@ -1116,6 +1204,17 @@
     "sentence_es": "Mi oficina está arriba.",
     "sentence_hu": "Az irodám fent van.",
     "sentence_en": "My office is upstairs.",
+    "pos": "adv"
+  },
+  {
+    "id": 25164,
+    "level": "A2",
+    "es": "¿desde cuándo?",
+    "hu": "mióta?",
+    "en": "since when?",
+    "sentence_es": "¿Desde cuándo vives aquí?",
+    "sentence_hu": "Mióta laksz itt?",
+    "sentence_en": "Since when have you lived here?",
     "pos": "adv"
   },
   {
@@ -1241,6 +1340,17 @@
     "sentence_en": "The mango is a sweet fruit.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25165,
+    "level": "A2",
+    "es": "¿por dónde?",
+    "hu": "merre?",
+    "en": "which way?",
+    "sentence_es": "¿Por dónde queda la estación?",
+    "sentence_hu": "Merre van az állomás?",
+    "sentence_en": "Which way is the station?",
+    "pos": "adv"
   },
   {
     "id": 20122,
@@ -1374,6 +1484,17 @@
     "pos": "verb"
   },
   {
+    "id": 25166,
+    "level": "A2",
+    "es": "¿cuántas veces?",
+    "hu": "hányszor?",
+    "en": "how many times?",
+    "sentence_es": "¿Cuántas veces has estado en Hungría?",
+    "sentence_hu": "Hányszor voltál Magyarországon?",
+    "sentence_en": "How many times have you been to Hungary?",
+    "pos": "adv"
+  },
+  {
     "id": 20134,
     "level": "A2",
     "es": "regalar",
@@ -1493,6 +1614,17 @@
     "sentence_hu": "Kitalálod a koromat?",
     "sentence_en": "Can you guess my age?",
     "pos": "verb"
+  },
+  {
+    "id": 25167,
+    "level": "A2",
+    "es": "¿verdad?",
+    "hu": "ugye?",
+    "en": "right?",
+    "sentence_es": "Vienes mañana, ¿verdad?",
+    "sentence_hu": "Eljössz holnap, ugye?",
+    "sentence_en": "You are coming tomorrow, right?",
+    "pos": "adv"
   },
   {
     "id": 20145,
@@ -1616,6 +1748,17 @@
     "pos": "verb"
   },
   {
+    "id": 25168,
+    "level": "A2",
+    "es": "claro (por supuesto)",
+    "hu": "persze",
+    "en": "of course",
+    "sentence_es": "Claro, yo te ayudo.",
+    "sentence_hu": "Persze, segítek neked.",
+    "sentence_en": "Of course I will help you.",
+    "pos": "adv"
+  },
+  {
     "id": 20156,
     "level": "A2",
     "es": "guardar",
@@ -1737,6 +1880,17 @@
     "pos": "verb"
   },
   {
+    "id": 25169,
+    "level": "A2",
+    "es": "mejor (en vez de eso)",
+    "hu": "inkább",
+    "en": "rather",
+    "sentence_es": "Hoy mejor me quedo en casa.",
+    "sentence_hu": "Ma inkább otthon maradok.",
+    "sentence_en": "I would rather stay home today.",
+    "pos": "adv"
+  },
+  {
     "id": 20167,
     "level": "A2",
     "es": "besar",
@@ -1856,6 +2010,17 @@
     "sentence_hu": "Felveszem a dzsekit, mert hideg van.",
     "sentence_en": "I put on my jacket because it is cold.",
     "pos": "verb"
+  },
+  {
+    "id": 25170,
+    "level": "A2",
+    "es": "sobre todo",
+    "hu": "főleg / elsősorban",
+    "en": "mainly",
+    "sentence_es": "Leo mucho, sobre todo en la noche.",
+    "sentence_hu": "Sokat olvasok, főleg este.",
+    "sentence_en": "I read a lot, mainly in the evening.",
+    "pos": "adv"
   },
   {
     "id": 20178,
@@ -1986,6 +2151,17 @@
     "sentence_en": "Tortillas are made of corn.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25171,
+    "level": "A2",
+    "es": "el uno al otro",
+    "hu": "egymás",
+    "en": "each other",
+    "sentence_es": "Nos conocemos el uno al otro desde hace mucho.",
+    "sentence_hu": "Régóta ismerjük egymást.",
+    "sentence_en": "We have known each other for a long time.",
+    "pos": "pron"
   },
   {
     "id": 20189,
@@ -2120,6 +2296,17 @@
     "gender": "m"
   },
   {
+    "id": 25172,
+    "level": "A2",
+    "es": "enseguida",
+    "hu": "rögtön / azonnal",
+    "en": "right away",
+    "sentence_es": "¡Espera, enseguida vuelvo!",
+    "sentence_hu": "Várj, rögtön jövök!",
+    "sentence_en": "Wait, I will be back right away!",
+    "pos": "adv"
+  },
+  {
     "id": 20200,
     "level": "A2",
     "es": "la carretera",
@@ -2252,6 +2439,17 @@
     "gender": "f"
   },
   {
+    "id": 25173,
+    "level": "A2",
+    "es": "por última vez",
+    "hu": "utoljára",
+    "en": "last (the last time)",
+    "sentence_es": "¿Cuándo lo viste por última vez?",
+    "sentence_hu": "Mikor láttad utoljára?",
+    "sentence_en": "When did you last see him?",
+    "pos": "adv"
+  },
+  {
     "id": 20211,
     "level": "A2",
     "es": "el recuerdo",
@@ -2373,6 +2571,17 @@
     "sentence_hu": "Fél csirkét kérek rizzsel.",
     "sentence_en": "I want half a chicken with rice.",
     "pos": "adj"
+  },
+  {
+    "id": 25174,
+    "level": "A2",
+    "es": "antiguamente",
+    "hu": "régen",
+    "en": "in the old days",
+    "sentence_es": "Antiguamente aquí había un cine.",
+    "sentence_hu": "Régen itt egy mozi volt.",
+    "sentence_en": "In the old days there was a movie theater here.",
+    "pos": "adv"
   },
   {
     "id": 20222,
@@ -2501,6 +2710,17 @@
     "sentence_en": "The bracelet is my grandmother's.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25175,
+    "level": "A2",
+    "es": "mucho tiempo",
+    "hu": "sokáig",
+    "en": "for a long time",
+    "sentence_es": "Ayer trabajé mucho tiempo.",
+    "sentence_hu": "Tegnap sokáig dolgoztam.",
+    "sentence_en": "Yesterday I worked for a long time.",
+    "pos": "adv"
   },
   {
     "id": 20233,
@@ -2635,6 +2855,17 @@
     "gender": "f"
   },
   {
+    "id": 25176,
+    "level": "A2",
+    "es": "por fin",
+    "hu": "végre",
+    "en": "finally",
+    "sentence_es": "¡Por fin es viernes!",
+    "sentence_hu": "Végre péntek van!",
+    "sentence_en": "It is finally Friday!",
+    "pos": "adv"
+  },
+  {
     "id": 20244,
     "level": "A2",
     "es": "el tocino",
@@ -2765,6 +2996,17 @@
     "sentence_en": "My grandmother's necklace is old.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25177,
+    "level": "A2",
+    "es": "de nuevo",
+    "hu": "újra",
+    "en": "again",
+    "sentence_es": "Mañana lo intento de nuevo.",
+    "sentence_hu": "Holnap újra megpróbálom.",
+    "sentence_en": "I will try again tomorrow.",
+    "pos": "adv"
   },
   {
     "id": 20255,
@@ -2899,6 +3141,17 @@
     "gender": "f"
   },
   {
+    "id": 25178,
+    "level": "A2",
+    "es": "aunque (y sin embargo)",
+    "hu": "pedig",
+    "en": "even though (and yet)",
+    "sentence_es": "Todavía duerme, aunque ya es mediodía.",
+    "sentence_hu": "Még alszik, pedig már dél van.",
+    "sentence_en": "He is still asleep, even though it is noon.",
+    "pos": "conj"
+  },
+  {
     "id": 20267,
     "level": "A2",
     "es": "la cancha / la trayectoria",
@@ -3028,6 +3281,17 @@
     "pos": "verb"
   },
   {
+    "id": 25179,
+    "level": "A2",
+    "es": "por lo menos",
+    "hu": "legalább",
+    "en": "at least",
+    "sentence_es": "¡Estudia por lo menos una hora!",
+    "sentence_hu": "Legalább egy órát tanulj!",
+    "sentence_en": "Study for at least an hour!",
+    "pos": "adv"
+  },
+  {
     "id": 20278,
     "level": "A2",
     "es": "hervir",
@@ -3147,6 +3411,17 @@
     "sentence_hu": "A kutyám hatalmas.",
     "sentence_en": "My dog is enormous.",
     "pos": "adj"
+  },
+  {
+    "id": 25180,
+    "level": "A2",
+    "es": "como máximo",
+    "hu": "legfeljebb",
+    "en": "at most",
+    "sentence_es": "Espero como máximo diez minutos.",
+    "sentence_hu": "Legfeljebb tíz percet várok.",
+    "sentence_en": "I will wait ten minutes at most.",
+    "pos": "adv"
   },
   {
     "id": 20289,
@@ -3273,6 +3548,17 @@
     "sentence_en": "The giraffe is very tall.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25181,
+    "level": "A2",
+    "es": "más seguido",
+    "hu": "gyakrabban",
+    "en": "more often",
+    "sentence_es": "Deberías hacer deporte más seguido.",
+    "sentence_hu": "Gyakrabban kellene sportolnod.",
+    "sentence_en": "You should exercise more often.",
+    "pos": "adv"
   },
   {
     "id": 20300,
@@ -3407,6 +3693,17 @@
     "gender": "f"
   },
   {
+    "id": 25182,
+    "level": "A2",
+    "es": "bonito (adverbio)",
+    "hu": "szépen",
+    "en": "nicely",
+    "sentence_es": "Réka escribe muy bonito.",
+    "sentence_hu": "Réka nagyon szépen ír.",
+    "sentence_en": "Réka writes very nicely.",
+    "pos": "adv"
+  },
+  {
     "id": 20311,
     "level": "A2",
     "es": "avisar / avisar (informar) / notificar",
@@ -3528,6 +3825,17 @@
     "pos": "verb"
   },
   {
+    "id": 25183,
+    "level": "A2",
+    "es": "con dificultad",
+    "hu": "nehezen",
+    "en": "with difficulty",
+    "sentence_es": "Por la mañana me levanto con dificultad.",
+    "sentence_hu": "Reggel nehezen kelek fel.",
+    "sentence_en": "In the morning I get up with difficulty.",
+    "pos": "adv"
+  },
+  {
     "id": 20322,
     "level": "A2",
     "es": "juntar",
@@ -3647,6 +3955,17 @@
     "sentence_hu": "Szombaton a városba repülök.",
     "sentence_en": "I am going to fly to the city on Saturday.",
     "pos": "verb"
+  },
+  {
+    "id": 25184,
+    "level": "A2",
+    "es": "en voz alta",
+    "hu": "hangosan",
+    "en": "loudly",
+    "sentence_es": "¡No hables en voz tan alta!",
+    "sentence_hu": "Ne beszélj olyan hangosan!",
+    "sentence_en": "Don't talk so loudly!",
+    "pos": "adv"
   },
   {
     "id": 20334,
@@ -3773,6 +4092,17 @@
     "sentence_en": "My father has black eyebrows.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25185,
+    "level": "A2",
+    "es": "en voz baja",
+    "hu": "halkan",
+    "en": "quietly",
+    "sentence_es": "¡Habla en voz baja, el bebé duerme!",
+    "sentence_hu": "Halkan beszélj, alszik a baba!",
+    "sentence_en": "Speak quietly, the baby is sleeping!",
+    "pos": "adv"
   },
   {
     "id": 20345,
@@ -3907,6 +4237,17 @@
     "gender": "f"
   },
   {
+    "id": 25186,
+    "level": "A2",
+    "es": "en español",
+    "hu": "spanyolul",
+    "en": "in Spanish",
+    "sentence_es": "Vimos la película en español.",
+    "sentence_hu": "A filmet spanyolul néztük meg.",
+    "sentence_en": "We watched the movie in Spanish.",
+    "pos": "adv"
+  },
+  {
     "id": 20356,
     "level": "A2",
     "es": "la almendra",
@@ -4037,6 +4378,17 @@
     "sentence_en": "My father eats a pork chop.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25187,
+    "level": "A2",
+    "es": "en alemán",
+    "hu": "németül",
+    "en": "in German",
+    "sentence_es": "Kata le escribe en alemán a su jefe.",
+    "sentence_hu": "Kata németül ír a főnökének.",
+    "sentence_en": "Kata writes to her boss in German.",
+    "pos": "adv"
   },
   {
     "id": 20367,
@@ -4171,6 +4523,17 @@
     "gender": "f"
   },
   {
+    "id": 25188,
+    "level": "A2",
+    "es": "un cuarto",
+    "hu": "negyed",
+    "en": "a quarter",
+    "sentence_es": "Quiero un cuarto de kilo de queso.",
+    "sentence_hu": "Kérek negyed kiló sajtot.",
+    "sentence_en": "I would like a quarter of a kilo of cheese.",
+    "pos": "num"
+  },
+  {
     "id": 20378,
     "level": "A2",
     "es": "el monumento",
@@ -4301,6 +4664,17 @@
     "sentence_en": "Today is my parents' anniversary.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25189,
+    "level": "A2",
+    "es": "tres cuartos",
+    "hu": "háromnegyed",
+    "en": "three quarters",
+    "sentence_es": "Ya están listos tres cuartos del trabajo.",
+    "sentence_hu": "A munka háromnegyed része kész.",
+    "sentence_en": "Three quarters of the work is done.",
+    "pos": "num"
   },
   {
     "id": 20389,
@@ -4435,6 +4809,17 @@
     "gender": "m"
   },
   {
+    "id": 25190,
+    "level": "A2",
+    "es": "uno y medio",
+    "hu": "másfél",
+    "en": "one and a half",
+    "sentence_es": "Esperamos el autobús una hora y media.",
+    "sentence_hu": "Másfél órát vártunk a buszra.",
+    "sentence_en": "We waited one and a half hours for the bus.",
+    "pos": "num"
+  },
+  {
     "id": 20400,
     "level": "A2",
     "es": "el panadero",
@@ -4564,6 +4949,17 @@
     "pos": "adj"
   },
   {
+    "id": 25191,
+    "level": "A2",
+    "es": "cuarto (ordinal)",
+    "hu": "negyedik",
+    "en": "fourth",
+    "sentence_es": "Vivimos en el cuarto piso.",
+    "sentence_hu": "A negyedik emeleten lakunk.",
+    "sentence_en": "We live on the fourth floor.",
+    "pos": "num"
+  },
+  {
     "id": 20411,
     "level": "A2",
     "es": "cariñoso / tierno",
@@ -4682,6 +5078,17 @@
     "sentence_es": "Solamente tengo diez pesos.",
     "sentence_hu": "Csak tíz pesóm van.",
     "sentence_en": "I only have ten pesos.",
+    "pos": "adv"
+  },
+  {
+    "id": 25192,
+    "level": "A2",
+    "es": "el fin de semana (¿cuándo?)",
+    "hu": "hétvégén",
+    "en": "on the weekend",
+    "sentence_es": "El fin de semana voy a casa de mis papás.",
+    "sentence_hu": "Hétvégén a szüleimhez megyek.",
+    "sentence_en": "On the weekend I am going to my parents'.",
     "pos": "adv"
   },
   {
@@ -4812,6 +5219,17 @@
     "sentence_en": "Chewing gum is sweet.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25193,
+    "level": "A2",
+    "es": "de madrugada",
+    "hu": "hajnalban",
+    "en": "at dawn",
+    "sentence_es": "El panadero ya trabaja de madrugada.",
+    "sentence_hu": "A pék már hajnalban dolgozik.",
+    "sentence_en": "The baker is already working at dawn.",
+    "pos": "adv"
   },
   {
     "id": 20434,
@@ -4946,6 +5364,17 @@
     "gender": "m"
   },
   {
+    "id": 25194,
+    "level": "A2",
+    "es": "a medianoche",
+    "hu": "éjfélkor",
+    "en": "at midnight",
+    "sentence_es": "La fiesta terminó a medianoche.",
+    "sentence_hu": "A buli éjfélkor ért véget.",
+    "sentence_en": "The party ended at midnight.",
+    "pos": "adv"
+  },
+  {
     "id": 20445,
     "level": "A2",
     "es": "el gancho",
@@ -5076,6 +5505,17 @@
     "sentence_en": "The denim pants are blue.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25195,
+    "level": "A2",
+    "es": "de hoy",
+    "hu": "mai",
+    "en": "today's",
+    "sentence_es": "¿Leíste las noticias de hoy?",
+    "sentence_hu": "Olvastad a mai híreket?",
+    "sentence_en": "Have you read today's news?",
+    "pos": "adj"
   },
   {
     "id": 20456,
@@ -5210,6 +5650,17 @@
     "gender": "m"
   },
   {
+    "id": 25196,
+    "level": "A2",
+    "es": "de ayer",
+    "hu": "tegnapi",
+    "en": "yesterday's",
+    "sentence_es": "Este es el pan de ayer.",
+    "sentence_hu": "Ez a tegnapi kenyér.",
+    "sentence_en": "This is yesterday's bread.",
+    "pos": "adj"
+  },
+  {
     "id": 20467,
     "level": "A2",
     "es": "la ardilla",
@@ -5340,6 +5791,17 @@
     "sentence_en": "The bull is big and black.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25197,
+    "level": "A2",
+    "es": "de mañana (del día siguiente)",
+    "hu": "holnapi",
+    "en": "tomorrow's",
+    "sentence_es": "Me preparo para el examen de mañana.",
+    "sentence_hu": "Készülök a holnapi vizsgára.",
+    "sentence_en": "I am preparing for tomorrow's exam.",
+    "pos": "adj"
   },
   {
     "id": 20478,
@@ -5474,6 +5936,17 @@
     "gender": "f"
   },
   {
+    "id": 25198,
+    "level": "A2",
+    "es": "chino",
+    "hu": "kínai",
+    "en": "Chinese",
+    "sentence_es": "En la noche vamos a pedir comida china.",
+    "sentence_hu": "Este kínai kaját rendelünk.",
+    "sentence_en": "We are ordering Chinese food tonight.",
+    "pos": "adj"
+  },
+  {
     "id": 20489,
     "level": "A2",
     "es": "la rama",
@@ -5606,6 +6079,17 @@
     "gender": "m"
   },
   {
+    "id": 25199,
+    "level": "A2",
+    "es": "japonés",
+    "hu": "japán",
+    "en": "Japanese",
+    "sentence_es": "Zoli compró un coche japonés.",
+    "sentence_hu": "Zoli japán autót vett.",
+    "sentence_en": "Zoli bought a Japanese car.",
+    "pos": "adj"
+  },
+  {
     "id": 20500,
     "level": "A2",
     "es": "el columpio",
@@ -5726,6 +6210,17 @@
     "sentence_es": "El pollo está crudo.",
     "sentence_hu": "A csirke nyers.",
     "sentence_en": "The chicken is raw.",
+    "pos": "adj"
+  },
+  {
+    "id": 25200,
+    "level": "A2",
+    "es": "ruso",
+    "hu": "orosz",
+    "en": "Russian",
+    "sentence_es": "Mi vecino ruso me enseña a jugar ajedrez.",
+    "sentence_hu": "Az orosz szomszédom sakkozni tanít.",
+    "sentence_en": "My Russian neighbor is teaching me chess.",
     "pos": "adj"
   },
   {
@@ -5860,6 +6355,17 @@
     "gender": "m"
   },
   {
+    "id": 25201,
+    "level": "A2",
+    "es": "austriaco",
+    "hu": "osztrák",
+    "en": "Austrian",
+    "sentence_es": "Mi jefe austriaco es muy puntual.",
+    "sentence_hu": "Az osztrák főnököm nagyon pontos.",
+    "sentence_en": "My Austrian boss is very punctual.",
+    "pos": "adj"
+  },
+  {
     "id": 20522,
     "level": "A2",
     "es": "el hierro",
@@ -5990,6 +6496,17 @@
     "sentence_en": "The bicycle chain is new.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25202,
+    "level": "A2",
+    "es": "rumano",
+    "hu": "román",
+    "en": "Romanian",
+    "sentence_es": "Tengo un colega rumano.",
+    "sentence_hu": "Van egy román kollégám.",
+    "sentence_en": "I have a Romanian colleague.",
+    "pos": "adj"
   },
   {
     "id": 20533,
@@ -6124,6 +6641,17 @@
     "gender": "f"
   },
   {
+    "id": 25203,
+    "level": "A2",
+    "es": "polaco",
+    "hu": "lengyel",
+    "en": "Polish",
+    "sentence_es": "El esposo polaco de Eszter cocina bien.",
+    "sentence_hu": "Eszter lengyel férje jól főz.",
+    "sentence_en": "Eszter's Polish husband cooks well.",
+    "pos": "adj"
+  },
+  {
     "id": 20544,
     "level": "A2",
     "es": "el tequila",
@@ -6254,6 +6782,17 @@
     "sentence_en": "My brother scores a goal on the field.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25204,
+    "level": "A2",
+    "es": "turco",
+    "hu": "török",
+    "en": "Turkish",
+    "sentence_es": "¿Ya probaste el café turco?",
+    "sentence_hu": "Ittál már török kávét?",
+    "sentence_en": "Have you ever had Turkish coffee?",
+    "pos": "adj"
   },
   {
     "id": 20555,
@@ -6388,6 +6927,17 @@
     "gender": "f"
   },
   {
+    "id": 25205,
+    "level": "A2",
+    "es": "portugués",
+    "hu": "portugál",
+    "en": "Portuguese",
+    "sentence_es": "Nuestro vecino portugués a veces nos invita.",
+    "sentence_hu": "A portugál szomszédunk néha áthív minket.",
+    "sentence_en": "Our Portuguese neighbor sometimes invites us over.",
+    "pos": "adj"
+  },
+  {
     "id": 20566,
     "level": "A2",
     "es": "la pesadilla",
@@ -6518,6 +7068,17 @@
     "sentence_en": "I clean the bathroom with a sponge.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25206,
+    "level": "A2",
+    "es": "eslovaco",
+    "hu": "szlovák",
+    "en": "Slovak",
+    "sentence_es": "Del otro lado de la frontera hay pueblos eslovacos.",
+    "sentence_hu": "A határon túl szlovák falvak vannak.",
+    "sentence_en": "Across the border there are Slovak villages.",
+    "pos": "adj"
   },
   {
     "id": 20578,
@@ -6652,6 +7213,17 @@
     "gender": "m"
   },
   {
+    "id": 25207,
+    "level": "A2",
+    "es": "serbio",
+    "hu": "szerb",
+    "en": "Serbian",
+    "sentence_es": "El equipo tiene un entrenador serbio.",
+    "sentence_hu": "A csapatnak szerb edzője van.",
+    "sentence_en": "The team has a Serbian coach.",
+    "pos": "adj"
+  },
+  {
     "id": 20589,
     "level": "A2",
     "es": "el bisabuelo",
@@ -6784,6 +7356,17 @@
     "gender": "m"
   },
   {
+    "id": 25208,
+    "level": "A2",
+    "es": "Europa",
+    "hu": "Európa",
+    "en": "Europe",
+    "sentence_es": "En verano vamos a recorrer Europa.",
+    "sentence_hu": "Nyáron körbeutazzuk Európát.",
+    "sentence_en": "In summer we are going to travel around Europe.",
+    "pos": "noun"
+  },
+  {
     "id": 20600,
     "level": "A2",
     "es": "el marinero",
@@ -6911,6 +7494,17 @@
     "pos": "adj"
   },
   {
+    "id": 25209,
+    "level": "A2",
+    "es": "cerrar (una puerta, una ventana)",
+    "hu": "becsuk",
+    "en": "to shut",
+    "sentence_es": "¿Puedes cerrar la ventana, por favor?",
+    "sentence_hu": "Becsukod az ablakot, kérlek?",
+    "sentence_en": "Can you shut the window, please?",
+    "pos": "verb"
+  },
+  {
     "id": 20611,
     "level": "A2",
     "es": "puntual / exacto / preciso / exacto / preciso",
@@ -7029,6 +7623,17 @@
     "sentence_es": "Descargo una canción en la computadora.",
     "sentence_hu": "Letöltök egy dalt a számítógépre.",
     "sentence_en": "I download a song on the computer.",
+    "pos": "verb"
+  },
+  {
+    "id": 25210,
+    "level": "A2",
+    "es": "creer (en general)",
+    "hu": "hisz",
+    "en": "to believe",
+    "sentence_es": "No puedo creer lo que oigo.",
+    "sentence_hu": "Nem hiszek a fülemnek.",
+    "sentence_en": "I can't believe my ears.",
     "pos": "verb"
   },
   {
@@ -7153,6 +7758,17 @@
     "pos": "verb"
   },
   {
+    "id": 25211,
+    "level": "A2",
+    "es": "llamar por teléfono",
+    "hu": "felhív",
+    "en": "to call (on the phone)",
+    "sentence_es": "En la noche voy a llamar a mi mamá por teléfono.",
+    "sentence_hu": "Este felhívom anyát.",
+    "sentence_en": "I will call Mom tonight.",
+    "pos": "verb"
+  },
+  {
     "id": 20633,
     "level": "A2",
     "es": "pellizcar",
@@ -7271,6 +7887,17 @@
     "sentence_es": "Vacío la botella de agua.",
     "sentence_hu": "Kiürítem a vizespalackot.",
     "sentence_en": "I empty the water bottle.",
+    "pos": "verb"
+  },
+  {
+    "id": 25212,
+    "level": "A2",
+    "es": "llegar a casa",
+    "hu": "hazaér",
+    "en": "to get home",
+    "sentence_es": "Llego a casa del trabajo a las seis.",
+    "sentence_hu": "Hatra érek haza a munkából.",
+    "sentence_en": "I get home from work by six.",
     "pos": "verb"
   },
   {
@@ -7399,6 +8026,17 @@
     "sentence_en": "The baby needs a clean diaper.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25213,
+    "level": "A2",
+    "es": "vestirse",
+    "hu": "öltözik / felöltözik",
+    "en": "to get dressed",
+    "sentence_es": "El niño tarda en vestirse.",
+    "sentence_hu": "A gyerek lassan öltözik.",
+    "sentence_en": "The child is slow to get dressed.",
+    "pos": "verb"
   },
   {
     "id": 20656,
@@ -7533,6 +8171,17 @@
     "gender": "m"
   },
   {
+    "id": 25214,
+    "level": "A2",
+    "es": "llevar puesto",
+    "hu": "visel (ruhát)",
+    "en": "to wear",
+    "sentence_es": "En la oficina hay que llevar puesta una camisa.",
+    "sentence_hu": "Az irodában inget kell viselni.",
+    "sentence_en": "You have to wear a shirt at the office.",
+    "pos": "verb"
+  },
+  {
     "id": 20667,
     "level": "A2",
     "es": "la terminal",
@@ -7663,6 +8312,17 @@
     "sentence_en": "The label is on the pants.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25215,
+    "level": "A2",
+    "es": "dejar (permitir)",
+    "hu": "enged",
+    "en": "to let",
+    "sentence_es": "Mi mamá no me deja ir a la fiesta.",
+    "sentence_hu": "Anyám nem enged el a buliba.",
+    "sentence_en": "My mom won't let me go to the party.",
+    "pos": "verb"
   },
   {
     "id": 20678,
@@ -7797,6 +8457,17 @@
     "gender": "m"
   },
   {
+    "id": 25216,
+    "level": "A2",
+    "es": "cambiar (volverse distinto)",
+    "hu": "változik",
+    "en": "to change (become different)",
+    "sentence_es": "El clima puede cambiar rápido.",
+    "sentence_hu": "Az időjárás gyorsan változik.",
+    "sentence_en": "The weather can change quickly.",
+    "pos": "verb"
+  },
+  {
     "id": 20689,
     "level": "A2",
     "es": "la gaviota",
@@ -7927,6 +8598,17 @@
     "sentence_en": "I like pork ribs.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25217,
+    "level": "A2",
+    "es": "pelearse (discutir)",
+    "hu": "veszekszik (valakivel)",
+    "en": "to quarrel",
+    "sentence_es": "Los hermanos vuelven a pelearse.",
+    "sentence_hu": "A testvérek megint veszekszenek.",
+    "sentence_en": "The siblings are about to quarrel again.",
+    "pos": "verb"
   },
   {
     "id": 20700,
@@ -8061,6 +8743,17 @@
     "gender": "m"
   },
   {
+    "id": 25218,
+    "level": "A2",
+    "es": "estar enojado",
+    "hu": "haragszik (valakire)",
+    "en": "to be angry",
+    "sentence_es": "¿Todavía estás enojado conmigo?",
+    "sentence_hu": "Még mindig haragszol rám?",
+    "sentence_en": "Are you still angry with me?",
+    "pos": "verb"
+  },
+  {
     "id": 20711,
     "level": "A2",
     "es": "el perejil",
@@ -8188,6 +8881,17 @@
     "pos": "adj"
   },
   {
+    "id": 25219,
+    "level": "A2",
+    "es": "pedir prestado",
+    "hu": "kölcsönkér",
+    "en": "to borrow",
+    "sentence_es": "¿Te puedo pedir prestada tu pluma?",
+    "sentence_hu": "Kölcsönkérhetem a tolladat?",
+    "sentence_en": "Can I borrow your pen?",
+    "pos": "verb"
+  },
+  {
     "id": 20722,
     "level": "A2",
     "es": "rezar",
@@ -8308,6 +9012,17 @@
     "sentence_en": "The grandfather has a mustache.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25220,
+    "level": "A2",
+    "es": "tener frío",
+    "hu": "fázik",
+    "en": "to be cold (feel cold)",
+    "sentence_es": "Tengo frío, ¡tráeme un suéter!",
+    "sentence_hu": "Fázom, hozz egy pulóvert!",
+    "sentence_en": "I am cold, bring me a sweater!",
+    "pos": "verb"
   },
   {
     "id": 20733,
@@ -8435,6 +9150,17 @@
     "pos": "verb"
   },
   {
+    "id": 25221,
+    "level": "A2",
+    "es": "trepar",
+    "hu": "mászik / felmászik",
+    "en": "to climb",
+    "sentence_es": "El gato está trepando al árbol.",
+    "sentence_hu": "A macska a fára mászik.",
+    "sentence_en": "The cat is climbing the tree.",
+    "pos": "verb"
+  },
+  {
     "id": 20744,
     "level": "A2",
     "es": "atropellar",
@@ -8556,6 +9282,17 @@
     "pos": "verb"
   },
   {
+    "id": 25222,
+    "level": "A2",
+    "es": "encender",
+    "hu": "bekapcsol",
+    "en": "to turn on",
+    "sentence_es": "Voy a encender la calefacción.",
+    "sentence_hu": "Bekapcsolom a fűtést.",
+    "sentence_en": "I will turn on the heating.",
+    "pos": "verb"
+  },
+  {
     "id": 20755,
     "level": "A2",
     "es": "chismear",
@@ -8674,6 +9411,17 @@
     "sentence_es": "Tecleo el mensaje en el teléfono.",
     "sentence_hu": "Üzenetet gépelek a telefonomon.",
     "sentence_en": "I type the message on the phone.",
+    "pos": "verb"
+  },
+  {
+    "id": 25223,
+    "level": "A2",
+    "es": "romperse",
+    "hu": "eltörik",
+    "en": "to break (get broken)",
+    "sentence_es": "¡Cuidado, que el vaso puede romperse!",
+    "sentence_hu": "Vigyázz, mert eltörik a pohár!",
+    "sentence_en": "Careful, or the glass will break!",
     "pos": "verb"
   },
   {
@@ -8804,6 +9552,17 @@
     "sentence_en": "The psychologist talks with the children.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25224,
+    "level": "A2",
+    "es": "abrazar",
+    "hu": "ölel / megölel",
+    "en": "to hug",
+    "sentence_es": "Mi abuela siempre me abraza.",
+    "sentence_hu": "A nagymamám mindig megölel.",
+    "sentence_en": "My grandma always hugs me.",
+    "pos": "verb"
   },
   {
     "id": 20778,
@@ -8938,6 +9697,17 @@
     "gender": "f"
   },
   {
+    "id": 25225,
+    "level": "A2",
+    "es": "tocar el timbre",
+    "hu": "csenget",
+    "en": "to ring the doorbell",
+    "sentence_es": "Alguien está tocando el timbre.",
+    "sentence_hu": "Valaki csenget az ajtónál.",
+    "sentence_en": "Someone is ringing the doorbell.",
+    "pos": "verb"
+  },
+  {
     "id": 20790,
     "level": "A2",
     "es": "la cinta",
@@ -9068,6 +9838,17 @@
     "pos": "adj"
   },
   {
+    "id": 25226,
+    "level": "A2",
+    "es": "tocar a la puerta",
+    "hu": "kopogtat",
+    "en": "to knock",
+    "sentence_es": "¡Toca a la puerta antes de entrar!",
+    "sentence_hu": "Belépés előtt kopogtass!",
+    "sentence_en": "Knock before you come in!",
+    "pos": "verb"
+  },
+  {
     "id": 20801,
     "level": "A2",
     "es": "llorón",
@@ -9187,6 +9968,17 @@
     "sentence_hu": "A tévé kikapcsolva van.",
     "sentence_en": "The television is switched off.",
     "pos": "adj"
+  },
+  {
+    "id": 25227,
+    "level": "A2",
+    "es": "conocer (a alguien por primera vez)",
+    "hu": "megismerkedik (valakivel)",
+    "en": "to get to know",
+    "sentence_es": "En el curso conocí a una chica simpática.",
+    "sentence_hu": "A tanfolyamon megismerkedtem egy kedves lánnyal.",
+    "sentence_en": "I got to know a nice girl on the course.",
+    "pos": "verb"
   },
   {
     "id": 20812,
@@ -9314,6 +10106,17 @@
     "sentence_en": "I step on the pedal with my foot.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25228,
+    "level": "A2",
+    "es": "casarse (un hombre)",
+    "hu": "megnősül",
+    "en": "to get married (a man)",
+    "sentence_es": "Mi hermano mayor va a casarse el próximo año.",
+    "sentence_hu": "A bátyám jövőre megnősül.",
+    "sentence_en": "My older brother will get married next year.",
+    "pos": "verb"
   },
   {
     "id": 20823,
@@ -9444,6 +10247,18 @@
     "sentence_es": "Un chorro de agua sale de la manguera.",
     "sentence_hu": "Vízsugár jön ki a tömlőből.",
     "sentence_en": "A stream of water comes out of the hose.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25229,
+    "level": "A2",
+    "es": "el besito",
+    "hu": "a puszi",
+    "en": "peck (little kiss)",
+    "sentence_es": "¡Dale un besito a la abuela!",
+    "sentence_hu": "Adj egy puszit a nagyinak!",
+    "sentence_en": "Give Grandma a little peck!",
     "pos": "noun",
     "gender": "m"
   },
@@ -9580,6 +10395,18 @@
     "gender": "m"
   },
   {
+    "id": 25230,
+    "level": "A2",
+    "es": "el beso",
+    "hu": "a csók",
+    "en": "kiss",
+    "sentence_es": "La película termina con un beso largo.",
+    "sentence_hu": "A film hosszú csókkal ér véget.",
+    "sentence_en": "The movie ends with a long kiss.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 20845,
     "level": "A2",
     "es": "la entrega",
@@ -9708,6 +10535,18 @@
     "sentence_es": "Tengo necesidad de dormir más.",
     "sentence_hu": "Több alvásra van szükségem.",
     "sentence_en": "I need to sleep more.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25231,
+    "level": "A2",
+    "es": "la cita (romántica)",
+    "hu": "a randi",
+    "en": "date (romantic)",
+    "sentence_es": "Hoy en la noche tengo una cita.",
+    "sentence_hu": "Ma este randim van.",
+    "sentence_en": "I have a date tonight.",
     "pos": "noun",
     "gender": "f"
   },
@@ -9844,6 +10683,18 @@
     "gender": "f"
   },
   {
+    "id": 25232,
+    "level": "A2",
+    "es": "el ingeniero",
+    "hu": "a mérnök",
+    "en": "engineer",
+    "sentence_es": "Mi papá trabaja como ingeniero.",
+    "sentence_hu": "Az apám mérnökként dolgozik.",
+    "sentence_en": "My dad works as an engineer.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 20868,
     "level": "A2",
     "es": "el tono",
@@ -9974,6 +10825,18 @@
     "sentence_en": "The elevator is broken.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25233,
+    "level": "A2",
+    "es": "la secretaria",
+    "hu": "a titkárnő",
+    "en": "secretary",
+    "sentence_es": "La secretaria le va a dar una cita.",
+    "sentence_hu": "A titkárnő majd ad időpontot.",
+    "sentence_en": "The secretary will give you an appointment.",
+    "pos": "noun",
+    "gender": "f"
   },
   {
     "id": 20880,
@@ -10108,6 +10971,18 @@
     "gender": "f"
   },
   {
+    "id": 25234,
+    "level": "A2",
+    "es": "el empleado de limpieza",
+    "hu": "a takarító",
+    "en": "cleaner",
+    "sentence_es": "El empleado de limpieza empieza a las siete.",
+    "sentence_hu": "A takarító reggel hétkor kezd.",
+    "sentence_en": "The cleaner starts at seven in the morning.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 20891,
     "level": "A2",
     "es": "la siesta",
@@ -10233,6 +11108,18 @@
     "pos": "adj"
   },
   {
+    "id": 25235,
+    "level": "A2",
+    "es": "el revisor de boletos",
+    "hu": "a jegyellenőr",
+    "en": "ticket inspector",
+    "sentence_es": "El revisor pide los boletos.",
+    "sentence_hu": "A jegyellenőr kéri a jegyeket.",
+    "sentence_en": "The ticket inspector asks for the tickets.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 20902,
     "level": "A2",
     "es": "almorzar",
@@ -10352,6 +11239,18 @@
     "sentence_hu": "A fiú az iskolában tanul kivonni.",
     "sentence_en": "The boy learns to subtract at school.",
     "pos": "verb"
+  },
+  {
+    "id": 25236,
+    "level": "A2",
+    "es": "el novio (el día de la boda)",
+    "hu": "a vőlegény",
+    "en": "groom",
+    "sentence_es": "El novio está muy nervioso.",
+    "sentence_hu": "A vőlegény nagyon izgul.",
+    "sentence_en": "The groom is very nervous.",
+    "pos": "noun",
+    "gender": "m"
   },
   {
     "id": 20913,
@@ -10481,6 +11380,18 @@
     "sentence_en": "On Sundays my father cooks lamb.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25237,
+    "level": "A2",
+    "es": "la novia (con vestido de boda)",
+    "hu": "a menyasszony",
+    "en": "bride",
+    "sentence_es": "La novia lleva un vestido blanco.",
+    "sentence_hu": "A menyasszony fehér ruhát visel.",
+    "sentence_en": "The bride is wearing a white dress.",
+    "pos": "noun",
+    "gender": "f"
   },
   {
     "id": 20924,
@@ -10615,6 +11526,17 @@
     "gender": "f"
   },
   {
+    "id": 25238,
+    "level": "A2",
+    "es": "viudo (adjetivo)",
+    "hu": "özvegy",
+    "en": "widowed",
+    "sentence_es": "La señora de al lado es viuda.",
+    "sentence_hu": "A szomszéd néni özvegy.",
+    "sentence_en": "The lady next door is widowed.",
+    "pos": "adj"
+  },
+  {
     "id": 20939,
     "level": "A2",
     "es": "el fideo",
@@ -10747,6 +11669,17 @@
     "gender": "m"
   },
   {
+    "id": 25239,
+    "level": "A2",
+    "es": "soltero (un hombre)",
+    "hu": "nőtlen",
+    "en": "single (a man)",
+    "sentence_es": "Mi hermano mayor todavía es soltero.",
+    "sentence_hu": "A bátyám még nőtlen.",
+    "sentence_en": "My older brother is still single.",
+    "pos": "adj"
+  },
+  {
     "id": 20950,
     "level": "A2",
     "es": "tostado",
@@ -10874,6 +11807,18 @@
     "sentence_es": "La actriz es muy bonita.",
     "sentence_hu": "A színésznő nagyon szép.",
     "sentence_en": "The actress is very pretty.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25240,
+    "level": "A2",
+    "es": "la luz (claridad)",
+    "hu": "a fény",
+    "en": "light (brightness)",
+    "sentence_es": "Aquí la luz es muy fuerte.",
+    "sentence_hu": "Itt nagyon erős a fény.",
+    "sentence_en": "The light is very strong here.",
     "pos": "noun",
     "gender": "f"
   },
@@ -11010,6 +11955,18 @@
     "gender": "f"
   },
   {
+    "id": 25241,
+    "level": "A2",
+    "es": "la crema agria",
+    "hu": "a tejföl",
+    "en": "sour cream",
+    "sentence_es": "Le pongo crema agria a la sopa.",
+    "sentence_hu": "A levesbe tejfölt teszek.",
+    "sentence_en": "I put sour cream in the soup.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 20972,
     "level": "A2",
     "es": "el álbum",
@@ -11142,6 +12099,18 @@
     "gender": "m"
   },
   {
+    "id": 25242,
+    "level": "A2",
+    "es": "el requesón",
+    "hu": "a túró",
+    "en": "cottage cheese",
+    "sentence_es": "El pastel lleva requesón.",
+    "sentence_hu": "A süteményben túró van.",
+    "sentence_en": "There is cottage cheese in the cake.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 20983,
     "level": "A2",
     "es": "los pants",
@@ -11266,6 +12235,18 @@
     "sentence_es": "El secretario trabaja en la oficina.",
     "sentence_hu": "A titkár az irodában dolgozik.",
     "sentence_en": "The secretary works in the office.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25243,
+    "level": "A2",
+    "es": "el gulash",
+    "hu": "a gulyás",
+    "en": "goulash",
+    "sentence_es": "Voy a preparar gulash para la comida.",
+    "sentence_hu": "Ebédre gulyást főzök.",
+    "sentence_en": "I am making goulash for lunch.",
     "pos": "noun",
     "gender": "m"
   },
@@ -11396,6 +12377,18 @@
     "sentence_es": "Con un clic abro la carta.",
     "sentence_hu": "Egy kattintással megnyitom a levelet.",
     "sentence_en": "With one click I open the letter.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25244,
+    "level": "A2",
+    "es": "el pan frito húngaro (lángos)",
+    "hu": "a lángos",
+    "en": "fried flatbread (lángos)",
+    "sentence_es": "En la playa comimos pan frito.",
+    "sentence_hu": "A strandon lángost ettünk.",
+    "sentence_en": "We ate fried flatbread at the beach.",
     "pos": "noun",
     "gender": "m"
   },
@@ -11532,6 +12525,18 @@
     "gender": "m"
   },
   {
+    "id": 25245,
+    "level": "A2",
+    "es": "el strudel",
+    "hu": "a rétes",
+    "en": "strudel",
+    "sentence_es": "Mi abuela hornea strudel de manzana.",
+    "sentence_hu": "A nagymamám almás rétest süt.",
+    "sentence_en": "My grandmother bakes apple strudel.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 21016,
     "level": "A2",
     "es": "el cactus",
@@ -11662,6 +12667,18 @@
     "gender": "f"
   },
   {
+    "id": 25246,
+    "level": "A2",
+    "es": "la guinda (cereza ácida)",
+    "hu": "a meggy",
+    "en": "sour cherry",
+    "sentence_es": "La guinda es ácida, pero rica.",
+    "sentence_hu": "A meggy savanyú, de finom.",
+    "sentence_en": "The sour cherry is tart but tasty.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 21027,
     "level": "A2",
     "es": "la abuelita",
@@ -11787,6 +12804,18 @@
     "pos": "adj"
   },
   {
+    "id": 25247,
+    "level": "A2",
+    "es": "la jarra (con asa y pico)",
+    "hu": "a kanna",
+    "en": "pot (for tea or water)",
+    "sentence_es": "En la jarra hay té recién hecho.",
+    "sentence_hu": "A kannában friss tea van.",
+    "sentence_en": "There is fresh tea in the pot.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 21039,
     "level": "A2",
     "es": "levantado",
@@ -11906,6 +12935,18 @@
     "sentence_es": "Me gusta el meme de mi amigo.",
     "sentence_hu": "Tetszik a barátom mémje.",
     "sentence_en": "I like my friend's meme.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25248,
+    "level": "A2",
+    "es": "el traste",
+    "hu": "az edény",
+    "en": "dish (kitchenware)",
+    "sentence_es": "Después de cenar lavo los trastes.",
+    "sentence_hu": "Vacsora után elmosom az edényeket.",
+    "sentence_en": "After dinner I wash every dish.",
     "pos": "noun",
     "gender": "m"
   },
@@ -12038,6 +13079,18 @@
     "pos": "phrase"
   },
   {
+    "id": 25249,
+    "level": "A2",
+    "es": "el tazón / la fuente",
+    "hu": "a tál",
+    "en": "bowl",
+    "sentence_es": "La ensalada está en un tazón grande.",
+    "sentence_hu": "A saláta egy nagy tálban van.",
+    "sentence_en": "The salad is in a large bowl.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 21093,
     "level": "A2",
     "es": "la próxima semana",
@@ -12164,6 +13217,18 @@
     "pos": "phrase"
   },
   {
+    "id": 25250,
+    "level": "A2",
+    "es": "el lavavajillas",
+    "hu": "a mosogatógép",
+    "en": "dishwasher",
+    "sentence_es": "Se descompuso el lavavajillas.",
+    "sentence_hu": "Elromlott a mosogatógép.",
+    "sentence_en": "The dishwasher has broken down.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 21113,
     "level": "A2",
     "es": "la lesión",
@@ -12285,6 +13350,18 @@
     "sentence_es": "El salón está vacío después de la escuela.",
     "sentence_hu": "Tanítás után üres a tanterem.",
     "sentence_en": "The classroom is empty after school.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25251,
+    "level": "A2",
+    "es": "el dedo del pie",
+    "hu": "a lábujj",
+    "en": "toe",
+    "sentence_es": "Me pegué en el dedo del pie.",
+    "sentence_hu": "Beütöttem a lábujjamat.",
+    "sentence_en": "I stubbed my toe.",
     "pos": "noun",
     "gender": "m"
   },
@@ -12417,6 +13494,18 @@
     "gender": "m"
   },
   {
+    "id": 25252,
+    "level": "A2",
+    "es": "la pomada",
+    "hu": "a kenőcs",
+    "en": "ointment",
+    "sentence_es": "¡Ponte pomada en esa herida!",
+    "sentence_hu": "Erre a sebre kenj kenőcsöt!",
+    "sentence_en": "Put some ointment on that wound!",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 21159,
     "level": "A2",
     "es": "el celular",
@@ -12547,6 +13636,18 @@
     "pos": "phrase"
   },
   {
+    "id": 25253,
+    "level": "A2",
+    "es": "los calzones (de mujer)",
+    "hu": "a bugyi",
+    "en": "panties",
+    "sentence_es": "Compré unos calzones nuevos.",
+    "sentence_hu": "Vettem egy új bugyit.",
+    "sentence_en": "I bought new panties.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 21204,
     "level": "A2",
     "es": "este fin de semana",
@@ -12672,6 +13773,18 @@
     "sentence_en": "The delivery will arrive on Friday.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25254,
+    "level": "A2",
+    "es": "los patines de hielo",
+    "hu": "a korcsolya",
+    "en": "ice skates",
+    "sentence_es": "¿Trajiste patines de hielo para la pista?",
+    "sentence_hu": "Hoztál korcsolyát a jégpályára?",
+    "sentence_en": "Did you bring ice skates to the rink?",
+    "pos": "noun",
+    "gender": "m"
   },
   {
     "id": 21218,
@@ -12803,6 +13916,18 @@
     "gender": "m"
   },
   {
+    "id": 25255,
+    "level": "A2",
+    "es": "la Nochevieja",
+    "hu": "a szilveszter",
+    "en": "New Year's Eve",
+    "sentence_es": "En Nochevieja estaremos con unos amigos.",
+    "sentence_hu": "Szilveszterkor a barátainknál leszünk.",
+    "sentence_en": "We will be at our friends' on New Year's Eve.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
     "id": 21238,
     "level": "A2",
     "es": "confundido",
@@ -12922,6 +14047,18 @@
     "sentence_es": "Mi primo ahora va a la universidad.",
     "sentence_hu": "Az unokatestvérem most főiskolára jár.",
     "sentence_en": "My cousin goes to college now.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 25256,
+    "level": "A2",
+    "es": "el San Nicolás",
+    "hu": "a Mikulás",
+    "en": "Santa Claus (St. Nicholas)",
+    "sentence_es": "Los niños esperan a San Nicolás.",
+    "sentence_hu": "A gyerekek várják a Mikulást.",
+    "sentence_en": "The children are waiting for Santa Claus.",
     "pos": "noun",
     "gender": "m"
   },
@@ -13057,6 +14194,18 @@
     "pos": "verb"
   },
   {
+    "id": 25257,
+    "level": "A2",
+    "es": "el cigarro",
+    "hu": "a cigaretta",
+    "en": "cigarette",
+    "sentence_es": "¿Traes un cigarro?",
+    "sentence_hu": "Van nálad cigaretta?",
+    "sentence_en": "Do you have a cigarette on you?",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 21288,
     "level": "A2",
     "es": "subir / recargar",
@@ -13188,6 +14337,18 @@
     "gender": "f"
   },
   {
+    "id": 25258,
+    "level": "A2",
+    "es": "el deka (diez gramos)",
+    "hu": "a deka",
+    "en": "decagram (ten grams)",
+    "sentence_es": "Un deka son diez gramos.",
+    "sentence_hu": "Egy deka az tíz gramm.",
+    "sentence_en": "A decagram is ten grams.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
     "id": 21319,
     "level": "A2",
     "es": "el cambio",
@@ -13314,6 +14475,18 @@
     "sentence_es": "La clase de historia empieza a las nueve.",
     "sentence_hu": "A történelemóra kilenckor kezdődik.",
     "sentence_en": "The history class starts at nine.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 25259,
+    "level": "A2",
+    "es": "la cervecería",
+    "hu": "a söröző",
+    "en": "pub",
+    "sentence_es": "En la noche vamos a ir a una cervecería.",
+    "sentence_hu": "Este beülünk egy sörözőbe.",
+    "sentence_en": "Tonight we are going to a pub.",
     "pos": "noun",
     "gender": "f"
   },
@@ -13449,6 +14622,17 @@
     "gender": "f"
   },
   {
+    "id": 25260,
+    "level": "A2",
+    "es": "verdadero (auténtico)",
+    "hu": "igazi",
+    "en": "real",
+    "sentence_es": "Él es un amigo verdadero.",
+    "sentence_hu": "Ő egy igazi barát.",
+    "sentence_en": "He is a real friend.",
+    "pos": "adj"
+  },
+  {
     "id": 21352,
     "level": "A2",
     "es": "el aumento de sueldo",
@@ -13576,6 +14760,17 @@
     "sentence_en": "Drinking coffee in the morning is a habit.",
     "pos": "noun",
     "gender": "f"
+  },
+  {
+    "id": 25261,
+    "level": "A2",
+    "es": "gratis (adverbio)",
+    "hu": "ingyen",
+    "en": "for free",
+    "sentence_es": "Hoy se puede visitar el museo gratis.",
+    "sentence_hu": "A múzeum ma ingyen látogatható.",
+    "sentence_en": "You can visit the museum for free today.",
+    "pos": "adv"
   },
   {
     "id": 21398,
@@ -13706,6 +14901,17 @@
     "gender": "f"
   },
   {
+    "id": 25262,
+    "level": "A2",
+    "es": "trasero",
+    "hu": "hátsó",
+    "en": "rear",
+    "sentence_es": "La puerta trasera está abierta.",
+    "sentence_hu": "A hátsó ajtó nyitva van.",
+    "sentence_en": "The rear door is open.",
+    "pos": "adj"
+  },
+  {
     "id": 21421,
     "level": "A2",
     "es": "el seguro médico",
@@ -13830,6 +15036,17 @@
     "sentence_en": "Group work is easier than homework.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25263,
+    "level": "A2",
+    "es": "superior (de arriba)",
+    "hu": "felső",
+    "en": "upper",
+    "sentence_es": "El dinero está en el cajón superior.",
+    "sentence_hu": "A pénz a felső fiókban van.",
+    "sentence_en": "The money is in the upper drawer.",
+    "pos": "adj"
   },
   {
     "id": 21435,
@@ -13961,6 +15178,17 @@
     "gender": "m"
   },
   {
+    "id": 25264,
+    "level": "A2",
+    "es": "de en medio",
+    "hu": "középső",
+    "en": "middle",
+    "sentence_es": "La silla de en medio es la mía.",
+    "sentence_hu": "A középső szék az enyém.",
+    "sentence_en": "The middle chair is mine.",
+    "pos": "adj"
+  },
+  {
     "id": 21449,
     "level": "A2",
     "es": "el objetivo / el objetivo / la meta / el propósito",
@@ -14086,6 +15314,17 @@
     "sentence_en": "The volume is too high, my head hurts.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 25265,
+    "level": "A2",
+    "es": "mayor (de más edad)",
+    "hu": "idősebb",
+    "en": "older",
+    "sentence_es": "Mi hermana es mayor que yo.",
+    "sentence_hu": "A nővérem idősebb nálam.",
+    "sentence_en": "My sister is older than me.",
+    "pos": "adj"
   },
   {
     "id": 21489,
@@ -14215,6 +15454,17 @@
     "sentence_hu": "Minden hétfőn én szervezem a csapatmegbeszélést.",
     "sentence_en": "I organize the team meeting every Monday.",
     "pos": "verb"
+  },
+  {
+    "id": 25266,
+    "level": "A2",
+    "es": "más joven",
+    "hu": "fiatalabb",
+    "en": "younger",
+    "sentence_es": "Zoli es dos años más joven que yo.",
+    "sentence_hu": "Zoli két évvel fiatalabb nálam.",
+    "sentence_en": "Zoli is two years younger than me.",
+    "pos": "adj"
   },
   {
     "id": 21518,

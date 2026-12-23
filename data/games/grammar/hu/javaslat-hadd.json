@@ -1,0 +1,1189 @@
+{
+  "schema": 2,
+  "topic": "javaslat-hadd",
+  "level": "B1",
+  "title": {
+    "en": "Let's, shall I, let me: menjünk, hozzak?, hadd",
+    "es": "Vamos a, ¿te traigo?, déjame: menjünk, hozzak?, hadd"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "You already know the j-form from commands (Várj! Menjen!). The same form also suggests, offers and asks for permission: Menjünk! (Let's go!), Hozzak valamit? (Shall I bring something?), Hadd segítsek! (Let me help!). English needs let's, shall I and let me; Hungarian only changes the verb.",
+        "es": "Ya conoces la forma con j de las órdenes (Várj! Menjen!). Esa misma forma sirve para proponer, ofrecer y pedir permiso: Menjünk! (¡Vamos!), Hozzak valamit? (¿Te traigo algo?), Hadd segítsek! (¡Déjame ayudar!). El español usa vamos a, el presente o déjame; el húngaro solo cambia el verbo."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "mi-forms",
+      "title": {
+        "en": "Let's: the mi form",
+        "es": "Propuestas: la forma de mi"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "No definite object",
+          "es": "Sin objeto definido"
+        },
+        {
+          "en": "Definite object",
+          "es": "Con objeto definido"
+        }
+      ],
+      "rows": [
+        [
+          "menni",
+          "menjünk",
+          "-"
+        ],
+        [
+          "maradni",
+          "maradjunk",
+          "-"
+        ],
+        [
+          "enni",
+          "együnk",
+          "együk"
+        ],
+        [
+          "inni",
+          "igyunk",
+          "igyuk"
+        ],
+        [
+          "nézni",
+          "nézzünk",
+          "nézzük"
+        ],
+        [
+          "főzni",
+          "főzzünk",
+          "főzzük"
+        ],
+        [
+          "csinálni",
+          "csináljunk",
+          "csináljuk"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "en-forms",
+      "title": {
+        "en": "Shall I: the én form",
+        "es": "Ofrecerse: la forma de én"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "No definite object",
+          "es": "Sin objeto definido"
+        },
+        {
+          "en": "Definite object",
+          "es": "Con objeto definido"
+        }
+      ],
+      "rows": [
+        [
+          "hozni",
+          "hozzak",
+          "hozzam"
+        ],
+        [
+          "segíteni",
+          "segítsek",
+          "-"
+        ],
+        [
+          "csinálni",
+          "csináljak",
+          "csináljam"
+        ],
+        [
+          "főzni",
+          "főzzek",
+          "főzzem"
+        ],
+        [
+          "nézni",
+          "nézzek",
+          "nézzem"
+        ],
+        [
+          "hívni",
+          "hívjak",
+          "hívjam"
+        ],
+        [
+          "nyitni",
+          "nyissak",
+          "nyissam"
+        ],
+        [
+          "becsukni",
+          "becsukjak",
+          "becsukjam"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "third-forms",
+      "title": {
+        "en": "Third person: he, she, they, Ön",
+        "es": "Tercera persona: él, ella, ellos, Ön"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "One",
+          "es": "Uno"
+        },
+        {
+          "en": "Several",
+          "es": "Varios"
+        }
+      ],
+      "rows": [
+        [
+          "jönni",
+          "jöjjön",
+          "jöjjenek"
+        ],
+        [
+          "menni",
+          "menjen",
+          "menjenek"
+        ],
+        [
+          "várni",
+          "várjon",
+          "várjanak"
+        ],
+        [
+          "ülni",
+          "üljön",
+          "üljenek"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Let's ... (suggestions)",
+        "es": "Vamos a... (propuestas)"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "The mi form with j proposes something for you and me: Menjünk! Együnk valamit!",
+            "es": "La forma de mi con j propone algo para los dos: Menjünk! Együnk valamit!"
+          },
+          "examples": [
+            {
+              "es": "Menjünk moziba!",
+              "tr": {
+                "en": "Let's go to the cinema!",
+                "es": "¡Vamos al cine!"
+              }
+            },
+            {
+              "es": "Együnk valamit!",
+              "tr": {
+                "en": "Let's eat something!",
+                "es": "¡Comamos algo!"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With a definite object the ending is -uk/-ük: Nézzük meg a filmet! The prefix usually follows the verb.",
+            "es": "Con objeto definido la terminación es -uk/-ük: Nézzük meg a filmet! El prefijo suele ir después del verbo."
+          },
+          "examples": [
+            {
+              "es": "Nézzük meg ezt a filmet!",
+              "tr": {
+                "en": "Let's watch this film!",
+                "es": "¡Veamos esta película!"
+              }
+            },
+            {
+              "es": "Igyuk meg a kávét!",
+              "tr": {
+                "en": "Let's drink up the coffee!",
+                "es": "¡Tomémonos el café!"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "To give a choice, use vagy: Menjünk vagy maradjunk?",
+            "es": "Para dar a elegir se usa vagy: Menjünk vagy maradjunk?"
+          },
+          "examples": [
+            {
+              "es": "Menjünk vagy maradjunk?",
+              "tr": {
+                "en": "Shall we go or stay?",
+                "es": "¿Nos vamos o nos quedamos?"
+              }
+            },
+            {
+              "es": "Főzzünk vagy rendeljünk pizzát?",
+              "tr": {
+                "en": "Shall we cook or order pizza?",
+                "es": "¿Cocinamos o pedimos pizza?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Shall I ...? (offers and asking)",
+        "es": "¿Quieres que...? (ofrecerse y preguntar)"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "A question in the én form offers help: Segítsek? (Shall I help?) Hozzak valamit? (Shall I bring something?)",
+            "es": "Una pregunta en la forma de én ofrece ayuda: Segítsek? (¿Te ayudo?) Hozzak valamit? (¿Te traigo algo?)"
+          },
+          "examples": [
+            {
+              "es": "Segítsek?",
+              "tr": {
+                "en": "Shall I help?",
+                "es": "¿Te ayudo?"
+              }
+            },
+            {
+              "es": "Hozzak egy pohár vizet?",
+              "tr": {
+                "en": "Shall I bring you a glass of water?",
+                "es": "¿Te traigo un vaso de agua?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With a definite object the ending is -am/-em, and in such a question the prefix stays in front: Becsukjam az ablakot?",
+            "es": "Con objeto definido la terminación es -am/-em, y en este tipo de pregunta el prefijo se queda delante: Becsukjam az ablakot?"
+          },
+          "examples": [
+            {
+              "es": "Becsukjam az ablakot?",
+              "tr": {
+                "en": "Shall I close the window?",
+                "es": "¿Cierro la ventana?"
+              }
+            },
+            {
+              "es": "Felhívjam az orvost?",
+              "tr": {
+                "en": "Shall I call the doctor?",
+                "es": "¿Llamo al médico?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Hadd ... (let me, let him)",
+        "es": "Hadd... (déjame, deja que)"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "hadd + the j-form means 'let me': Hadd segítsek! Here the prefix comes after the verb: Hadd nézzem meg!",
+            "es": "hadd + la forma con j significa «déjame»: Hadd segítsek! Aquí el prefijo va después del verbo: Hadd nézzem meg!"
+          },
+          "examples": [
+            {
+              "es": "Hadd segítsek!",
+              "tr": {
+                "en": "Let me help!",
+                "es": "¡Déjame ayudar!"
+              }
+            },
+            {
+              "es": "Hadd nézzem meg a számlát!",
+              "tr": {
+                "en": "Let me have a look at the bill.",
+                "es": "Déjame ver la cuenta."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "It also works for other people: Hadd menjen! (Let him go!) Hadd aludjanak! (Let them sleep!)",
+            "es": "También sirve para otras personas: Hadd menjen! (¡Déjalo ir!) Hadd aludjanak! (¡Déjalos dormir!)"
+          },
+          "examples": [
+            {
+              "es": "Hadd aludjon még a gyerek!",
+              "tr": {
+                "en": "Let the child sleep a bit more.",
+                "es": "Deja que el niño duerma un poco más."
+              }
+            },
+            {
+              "es": "Hadd menjenek, ha akarnak!",
+              "tr": {
+                "en": "Let them go if they want to.",
+                "es": "Que se vayan si quieren."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "He, she, they and Ön",
+        "es": "Él, ella, ellos y Ön"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "With Ön the same form is a polite invitation: Jöjjön be! Üljön le!",
+            "es": "Con Ön la misma forma es una invitación cortés: Jöjjön be! Üljön le!"
+          },
+          "examples": [
+            {
+              "es": "Jöjjön be, kérem!",
+              "tr": {
+                "en": "Please come in.",
+                "es": "Pase, por favor."
+              }
+            },
+            {
+              "es": "Üljenek le, kérem!",
+              "tr": {
+                "en": "Please sit down (to several people).",
+                "es": "Siéntense, por favor."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "About a third person it means 'he should', 'let them': Menjen ő! Jöjjenek holnap!",
+            "es": "Sobre una tercera persona significa «que vaya», «que vengan»: Menjen ő! Jöjjenek holnap!"
+          },
+          "examples": [
+            {
+              "es": "Menjen Péter a boltba, én főzök.",
+              "tr": {
+                "en": "Let Péter go to the shop, I am cooking.",
+                "es": "Que vaya Péter a la tienda, yo cocino."
+              }
+            },
+            {
+              "es": "A gyerekek is jöjjenek velünk!",
+              "tr": {
+                "en": "The children should come with us too.",
+                "es": "¡Que los niños también vengan con nosotros!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Statement or suggestion?",
+        "es": "¿Afirmación o propuesta?"
+      },
+      "pairs": [
+        {
+          "a": "Megyünk moziba.",
+          "b": "Menjünk moziba!",
+          "note": {
+            "en": "The first says what will happen. The second proposes it.",
+            "es": "La primera dice lo que va a pasar. La segunda lo propone."
+          },
+          "examples": [
+            {
+              "es": "Este moziba megyünk.",
+              "tr": {
+                "en": "We are going to the cinema tonight.",
+                "es": "Esta noche vamos al cine."
+              }
+            },
+            {
+              "es": "Menjünk este moziba!",
+              "tr": {
+                "en": "Let's go to the cinema tonight!",
+                "es": "¡Vamos al cine esta noche!"
+              }
+            }
+          ]
+        },
+        {
+          "a": "Segítek.",
+          "b": "Segítsek?",
+          "note": {
+            "en": "Segítek announces that I help. Segítsek? asks whether you want help. In casual speech you also hear Segítek? as an offer.",
+            "es": "Segítek anuncia que ayudo. Segítsek? pregunta si quieres ayuda. En el habla informal también se oye Segítek? como ofrecimiento."
+          },
+          "examples": [
+            {
+              "es": "Várj, segítek.",
+              "tr": {
+                "en": "Wait, I will help.",
+                "es": "Espera, te ayudo."
+              }
+            },
+            {
+              "es": "Segítsek a csomagoknál?",
+              "tr": {
+                "en": "Shall I help with the bags?",
+                "es": "¿Te ayudo con las maletas?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: never put the infinitive after hadd. It is Hadd nézzem meg, never Hadd megnézni.",
+        "es": "Trampa clásica: después de hadd nunca va infinitivo. Se dice Hadd nézzem meg, nunca Hadd megnézni."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The j-form is not only for commands. To suggest something, say «Menjünk moziba!» or «Együnk valamit!» To offer help, ask «Segítsek?» or «Hozzak valamit?» With a definite thing the ending changes: «Becsukjam az ablakot?» And to say let me, put hadd in front: «Hadd segítsek!», «Hadd nézzem meg!»",
+    "es": "La forma con j no es solo para órdenes. Para proponer algo di «Menjünk moziba!» o «Együnk valamit!» Para ofrecer ayuda pregunta «Segítsek?» o «Hozzak valamit?» Con una cosa definida la terminación cambia: «Becsukjam az ablakot?» Y para decir déjame, pon hadd delante: «Hadd segítsek!», «Hadd nézzem meg!»"
+  },
+  "items": [
+    {
+      "id": "javaslat-hadd-c01",
+      "sentence": "Olyan szép az idő, ___ a parkba sétálni!",
+      "options": [
+        "menjük",
+        "menjünk",
+        "menni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It is a proposal (with an exclamation mark): the mi form with j, menjünk.",
+        "es": "Es una propuesta (con signo de exclamación): la forma de mi con j, menjünk."
+      },
+      "wrong": {
+        "menjük": {
+          "en": "-jük is the ending for a definite object, but menni takes no object.",
+          "es": "-jük es la terminación de objeto definido, pero menni no lleva objeto."
+        },
+        "menni": {
+          "en": "menni is the infinitive; it cannot make a suggestion on its own here.",
+          "es": "menni es el infinitivo; aquí solo no puede formar una propuesta."
+        }
+      },
+      "examples": [
+        "Menjünk haza!",
+        "Menjünk ebédelni!"
+      ],
+      "tr": {
+        "en": "The weather is so nice, let us go for a walk in the park!",
+        "es": "Hace tan buen tiempo, ¡vamos a pasear al parque!"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f01",
+      "kind": "form",
+      "verb": "menni",
+      "person": "mi",
+      "answer": "menjünk",
+      "table": "mi-forms"
+    },
+    {
+      "id": "javaslat-hadd-c02",
+      "sentence": "Nehéz ez a bőrönd? ___ neked?",
+      "options": [
+        "Segítesz",
+        "Segítsek",
+        "Segíts"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A question that offers help: én form with j, Segítsek?",
+        "es": "Una pregunta que ofrece ayuda: forma de én con j, Segítsek?"
+      },
+      "wrong": {
+        "Segítesz": {
+          "en": "Segítesz is \"you help\": you would be asking about the other person, not offering your help.",
+          "es": "Segítesz es «tú ayudas»: preguntarías por la otra persona, no ofrecerías tu ayuda."
+        },
+        "Segíts": {
+          "en": "Segíts is a command to you: \"help!\" You would be asking the other person for help.",
+          "es": "Segíts es una orden: «¡ayuda!». Pedirías ayuda a la otra persona."
+        }
+      },
+      "examples": [
+        "Segítsek a konyhában?",
+        "Segíts, kérlek!"
+      ],
+      "tr": {
+        "en": "Is this suitcase heavy? Shall I help you?",
+        "es": "¿Pesa esta maleta? ¿Te ayudo?"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f02",
+      "kind": "form",
+      "verb": "hozni",
+      "person": "én",
+      "answer": "hozzak",
+      "table": "en-forms"
+    },
+    {
+      "id": "javaslat-hadd-w01",
+      "kind": "why",
+      "es": "Hozzak egy kávét?",
+      "target": "Hozzak",
+      "tr": {
+        "en": "Shall I bring you a coffee?",
+        "es": "¿Te traigo un café?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The én j-form: an offer",
+            "es": "La forma de én con j: una oferta"
+          }
+        },
+        {
+          "text": {
+            "en": "A command to the other person",
+            "es": "Una orden dirigida a la otra persona"
+          },
+          "wrong": {
+            "en": "With this rule the word would be Hozz (bring!) and you would be asking for a coffee.",
+            "es": "Con esta regla la palabra sería Hozz (¡trae!) y estarías pidiendo un café."
+          }
+        },
+        {
+          "text": {
+            "en": "The past tense",
+            "es": "El pasado"
+          },
+          "wrong": {
+            "en": "With this rule it would mean I brought: that is Hoztam.",
+            "es": "Con esta regla significaría «traje»: eso es Hoztam."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "javaslat-hadd-c03",
+      "sentence": "Huzat van. ___ az ablakot?",
+      "options": [
+        "Becsukjak",
+        "Becsukjam",
+        "Becsukj"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "az ablakot is a definite object, so the én form ends in -am: Becsukjam?",
+        "es": "az ablakot es un objeto definido, así que la forma de én termina en -am: Becsukjam?"
+      },
+      "wrong": {
+        "Becsukjak": {
+          "en": "Becsukjak has no definite object ending. With az ablakot you need -am.",
+          "es": "Becsukjak no tiene la terminación definida. Con az ablakot se necesita -am."
+        },
+        "Becsukj": {
+          "en": "Becsukj is a command to you without the definite ending; with az ablakot you cannot say it. The command is Csukd be!",
+          "es": "Becsukj es una orden sin la terminación definida; con az ablakot no se puede decir. La orden es Csukd be!"
+        }
+      },
+      "examples": [
+        "Kinyissam az ajtót?",
+        "Becsukjam a boltot?"
+      ],
+      "tr": {
+        "en": "There is a draught. Shall I close the window?",
+        "es": "Hay corriente. ¿Cierro la ventana?"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f03",
+      "kind": "form",
+      "verb": "hozni",
+      "person": "én + a/az",
+      "answer": "hozzam",
+      "table": "en-forms"
+    },
+    {
+      "id": "javaslat-hadd-c04",
+      "sentence": "___ segítsek, egyedül nem tudod felvinni.",
+      "options": [
+        "Hadd",
+        "Hogy",
+        "Ha"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "hadd + the j-form = let me.",
+        "es": "hadd + la forma con j = déjame."
+      },
+      "wrong": {
+        "Hogy": {
+          "en": "Hogy segítsek? means \"How should I help?\", a question, not a request to be allowed.",
+          "es": "Hogy segítsek? significa «¿Cómo ayudo?», una pregunta, no una petición de permiso."
+        },
+        "Ha": {
+          "en": "Ha means \"if\"; the clause would be left unfinished and the verb would not take j.",
+          "es": "Ha significa «si»; la frase quedaría a medias y el verbo no llevaría j."
+        }
+      },
+      "examples": [
+        "Hadd vigyem a táskádat!",
+        "Hadd kérdezzek valamit!"
+      ],
+      "tr": {
+        "en": "Let me help, you cannot carry it up alone.",
+        "es": "Déjame ayudar, tú solo no puedes subirlo."
+      }
+    },
+    {
+      "id": "javaslat-hadd-f04",
+      "kind": "form",
+      "verb": "nézni",
+      "person": "én + a/az",
+      "answer": "nézzem",
+      "table": "en-forms"
+    },
+    {
+      "id": "javaslat-hadd-c05",
+      "sentence": "Elromlott a számítógéped? Hadd ___ meg!",
+      "options": [
+        "nézni",
+        "nézed",
+        "nézzem"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "After hadd comes the j-form: nézzem meg.",
+        "es": "Después de hadd va la forma con j: nézzem meg."
+      },
+      "wrong": {
+        "nézni": {
+          "en": "The infinitive never follows hadd.",
+          "es": "Después de hadd nunca va infinitivo."
+        },
+        "nézed": {
+          "en": "nézed is the plain \"you look at it\". The one who wants to look is me, and hadd asks for the j-form.",
+          "es": "nézed es presente, «tú lo miras». Quien quiere mirar soy yo, y hadd pide la forma con j."
+        }
+      },
+      "examples": [
+        "Hadd lássam!",
+        "Hadd nézzem meg a térképet!"
+      ],
+      "tr": {
+        "en": "Has your computer broken down? Let me have a look!",
+        "es": "¿Se descompuso tu computadora? ¡Déjame verla!"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f05",
+      "kind": "form",
+      "verb": "jönni",
+      "person": "ő / Ön",
+      "answer": "jöjjön",
+      "table": "third-forms"
+    },
+    {
+      "id": "javaslat-hadd-w02",
+      "kind": "why",
+      "es": "Hadd nézzem meg a számlát!",
+      "target": "meg",
+      "tr": {
+        "en": "Let me have a look at the bill.",
+        "es": "Déjame ver la cuenta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "After hadd the prefix follows the j-form",
+            "es": "Tras hadd: forma con j y luego prefijo"
+          }
+        },
+        {
+          "text": {
+            "en": "With or without hadd, meg follows the verb",
+            "es": "Con o sin hadd, meg va detrás del verbo"
+          },
+          "wrong": {
+            "en": "With this rule you could not say Megnézem a számlát. You can.",
+            "es": "Con esta regla no se podría decir Megnézem a számlát. Sí se puede."
+          }
+        },
+        {
+          "text": {
+            "en": "It shows that the bill is not there",
+            "es": "Indica que la cuenta no está"
+          },
+          "wrong": {
+            "en": "With this rule meg would negate the verb, but negation is nem or ne.",
+            "es": "Con esta regla meg negaría el verbo, pero la negación es nem o ne."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "javaslat-hadd-c06",
+      "sentence": "Már tizenegy óra van. Menjünk vagy ___?",
+      "options": [
+        "maradni",
+        "maradjunk",
+        "maradtunk"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The second half of the choice has the same form as the first: maradjunk.",
+        "es": "La segunda mitad de la elección lleva la misma forma que la primera: maradjunk."
+      },
+      "wrong": {
+        "maradni": {
+          "en": "maradni is the infinitive; next to Menjünk you need the same j-form.",
+          "es": "maradni es el infinitivo; junto a Menjünk se necesita la misma forma con j."
+        },
+        "maradtunk": {
+          "en": "maradtunk is past (\"we stayed\"), but we are deciding now.",
+          "es": "maradtunk es pasado («nos quedamos»), pero estamos decidiendo ahora."
+        }
+      },
+      "examples": [
+        "Főzzünk vagy menjünk étterembe?",
+        "Várjunk még vagy induljunk?"
+      ],
+      "tr": {
+        "en": "It is eleven already. Shall we go or stay?",
+        "es": "Ya son las once. ¿Nos vamos o nos quedamos?"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f06",
+      "kind": "form",
+      "verb": "enni",
+      "person": "mi",
+      "answer": "együnk",
+      "table": "mi-forms"
+    },
+    {
+      "id": "javaslat-hadd-c07",
+      "sentence": "Jó film megy a tévében, ___ meg!",
+      "options": [
+        "nézzünk",
+        "nézzük",
+        "nézni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The object is a definite thing (the film), so: nézzük meg.",
+        "es": "El objeto es algo definido (la película), así que: nézzük meg."
+      },
+      "wrong": {
+        "nézzünk": {
+          "en": "nézzünk has no definite ending: Nézzünk egy filmet! Here we mean that film.",
+          "es": "nézzünk no tiene terminación definida: Nézzünk egy filmet! Aquí hablamos de esa película."
+        },
+        "nézni": {
+          "en": "The infinitive cannot take the place of the suggestion.",
+          "es": "El infinitivo no puede sustituir a la propuesta."
+        }
+      },
+      "examples": [
+        "Nézzük meg a képeket!",
+        "Nézzünk egy filmet!"
+      ],
+      "tr": {
+        "en": "There is a good film on TV, let us watch it!",
+        "es": "Dan una buena película en la tele, ¡veámosla!"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f07",
+      "kind": "form",
+      "verb": "enni",
+      "person": "mi + a/az",
+      "answer": "együk",
+      "table": "mi-forms"
+    },
+    {
+      "id": "javaslat-hadd-c08",
+      "sentence": "Fáradtnak látszol. ___ egy teát?",
+      "options": [
+        "Csináljam",
+        "Csináljak",
+        "Csinálj"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "egy teát is indefinite, so: Csináljak?",
+        "es": "egy teát es indefinido, así que: Csináljak?"
+      },
+      "wrong": {
+        "Csináljam": {
+          "en": "Csináljam goes with a definite object: Csináljam meg a teát?",
+          "es": "Csináljam va con objeto definido: Csináljam meg a teát?"
+        },
+        "Csinálj": {
+          "en": "Csinálj is a command: you would be asking the tired person to make tea.",
+          "es": "Csinálj es una orden: le pedirías a la persona cansada que haga el té."
+        }
+      },
+      "examples": [
+        "Főzzek egy kávét?",
+        "Csináljak neked egy szendvicset?"
+      ],
+      "tr": {
+        "en": "You look tired. Shall I make you a tea?",
+        "es": "Te ves cansado. ¿Te preparo un té?"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f08",
+      "kind": "form",
+      "verb": "segíteni",
+      "person": "én",
+      "answer": "segítsek",
+      "table": "en-forms"
+    },
+    {
+      "id": "javaslat-hadd-c09",
+      "sentence": "Ne ébreszd fel Annát, hadd ___ még egy kicsit!",
+      "options": [
+        "alszik",
+        "aludni",
+        "aludjon"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "hadd also works for a third person: hadd aludjon.",
+        "es": "hadd también sirve para una tercera persona: hadd aludjon."
+      },
+      "wrong": {
+        "alszik": {
+          "en": "alszik only says that she is sleeping. After hadd you need the j-form.",
+          "es": "alszik solo dice que está durmiendo. Después de hadd se necesita la forma con j."
+        },
+        "aludni": {
+          "en": "The infinitive never follows hadd.",
+          "es": "Después de hadd nunca va infinitivo."
+        }
+      },
+      "examples": [
+        "Hadd menjen!",
+        "Hadd aludjanak a gyerekek!"
+      ],
+      "tr": {
+        "en": "Do not wake Anna, let her sleep a little longer.",
+        "es": "No despiertes a Anna, déjala dormir un poco más."
+      }
+    },
+    {
+      "id": "javaslat-hadd-f09",
+      "kind": "form",
+      "verb": "menni",
+      "person": "ők / Önök",
+      "answer": "menjenek",
+      "table": "third-forms"
+    },
+    {
+      "id": "javaslat-hadd-w03",
+      "kind": "why",
+      "es": "Jöjjön be, kérem!",
+      "target": "Jöjjön",
+      "tr": {
+        "en": "Please come in.",
+        "es": "Pase, por favor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A polite j-form said to Ön",
+            "es": "Forma con j cortés para Ön"
+          }
+        },
+        {
+          "text": {
+            "en": "The form used to a friend",
+            "es": "La forma para un amigo"
+          },
+          "wrong": {
+            "en": "To a friend you say Gyere be!",
+            "es": "A un amigo se le dice Gyere be!"
+          }
+        },
+        {
+          "text": {
+            "en": "A statement that he is coming",
+            "es": "Una afirmación de que viene"
+          },
+          "wrong": {
+            "en": "That would be Jön, without j.",
+            "es": "Eso sería Jön, sin j."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "javaslat-hadd-c10",
+      "sentence": "A vendégek megérkeztek. ___ be, kérem, és üljenek le!",
+      "options": [
+        "Jöjjön",
+        "Jöjjenek",
+        "Jönnek"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Several formal people (üljenek): Jöjjenek.",
+        "es": "Varias personas de usted (üljenek): Jöjjenek."
+      },
+      "wrong": {
+        "Jöjjön": {
+          "en": "Jöjjön is for one person, but üljenek shows there are several.",
+          "es": "Jöjjön es para una persona, pero üljenek muestra que son varias."
+        },
+        "Jönnek": {
+          "en": "Jönnek is a statement (they are coming), not an invitation.",
+          "es": "Jönnek es una afirmación (vienen), no una invitación."
+        }
+      },
+      "examples": [
+        "Jöjjenek holnap is!",
+        "Jöjjön velem, kérem!"
+      ],
+      "tr": {
+        "en": "The guests have arrived. Please come in and sit down.",
+        "es": "Han llegado los invitados. Pasen, por favor, y siéntense."
+      }
+    },
+    {
+      "id": "javaslat-hadd-f10",
+      "kind": "form",
+      "verb": "nyitni",
+      "person": "én + a/az",
+      "answer": "nyissam",
+      "table": "en-forms"
+    },
+    {
+      "id": "javaslat-hadd-w04",
+      "kind": "why",
+      "es": "Menjünk vagy maradjunk?",
+      "target": "maradjunk",
+      "tr": {
+        "en": "Shall we go or stay?",
+        "es": "¿Nos vamos o nos quedamos?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "We ask what we should do",
+            "es": "Preguntamos qué hacer"
+          }
+        },
+        {
+          "text": {
+            "en": "A question about what we usually do",
+            "es": "Pregunta sobre lo que solemos hacer"
+          },
+          "wrong": {
+            "en": "That would be Megyünk vagy maradunk, without j.",
+            "es": "Eso sería Megyünk vagy maradunk, sin j."
+          }
+        },
+        {
+          "text": {
+            "en": "An order to other people",
+            "es": "Una orden a otras personas"
+          },
+          "wrong": {
+            "en": "An order to others would be Menjetek or Maradjatok. -unk includes me.",
+            "es": "Una orden a otros sería Menjetek o Maradjatok. -unk me incluye."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "javaslat-hadd-c11",
+      "sentence": "___ a táskáját, néni? Látom, hogy nehéz.",
+      "options": [
+        "Vigyem",
+        "Vigyek",
+        "Vinnék"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "a táskáját is definite: Vigyem?",
+        "es": "a táskáját es definido: Vigyem?"
+      },
+      "wrong": {
+        "Vigyek": {
+          "en": "Vigyek goes with an indefinite object: Vigyek valamit?",
+          "es": "Vigyek va con objeto indefinido: Vigyek valamit?"
+        },
+        "Vinnék": {
+          "en": "Vinnék means \"I would carry\" and has no definite ending, so it cannot take a táskáját.",
+          "es": "Vinnék significa «llevaría» y no tiene terminación definida, así que no admite a táskáját."
+        }
+      },
+      "examples": [
+        "Vigyem a bőröndöt?",
+        "Vigyek valamit?"
+      ],
+      "tr": {
+        "en": "Shall I carry your bag, madam? I can see it is heavy.",
+        "es": "¿Le llevo la bolsa, señora? Veo que pesa."
+      }
+    },
+    {
+      "id": "javaslat-hadd-f11",
+      "kind": "form",
+      "verb": "főzni",
+      "person": "mi",
+      "answer": "főzzünk",
+      "table": "mi-forms"
+    },
+    {
+      "id": "javaslat-hadd-c12",
+      "sentence": "Kész a leves, ___ le az asztalhoz!",
+      "options": [
+        "üljük",
+        "üljünk",
+        "ülni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A call to sit down together: üljünk le.",
+        "es": "Una invitación a sentarnos juntos: üljünk le."
+      },
+      "wrong": {
+        "üljük": {
+          "en": "-jük needs a definite object, and ülni has none.",
+          "es": "-jük pide un objeto definido, y ülni no lo tiene."
+        },
+        "ülni": {
+          "en": "The infinitive cannot call anyone to the table.",
+          "es": "El infinitivo no puede invitar a nadie a la mesa."
+        }
+      },
+      "examples": [
+        "Üljünk le egy kicsit!",
+        "Üljünk a padra!"
+      ],
+      "tr": {
+        "en": "The soup is ready, let us sit down at the table!",
+        "es": "La sopa está lista, ¡sentémonos a la mesa!"
+      }
+    },
+    {
+      "id": "javaslat-hadd-f12",
+      "kind": "form",
+      "verb": "csinálni",
+      "person": "mi",
+      "answer": "csináljunk",
+      "table": "mi-forms"
+    },
+    {
+      "id": "javaslat-hadd-c13",
+      "sentence": "Nem érted a levelet? Hadd ___ el!",
+      "options": [
+        "olvasni",
+        "olvassak",
+        "olvassam"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "a levelet is definite: hadd olvassam el.",
+        "es": "a levelet es definido: hadd olvassam el."
+      },
+      "wrong": {
+        "olvasni": {
+          "en": "The infinitive never follows hadd.",
+          "es": "Después de hadd nunca va infinitivo."
+        },
+        "olvassak": {
+          "en": "olvassak goes with an indefinite object (Hadd olvassak valamit). Here we mean that letter.",
+          "es": "olvassak va con objeto indefinido (Hadd olvassak valamit). Aquí hablamos de esa carta."
+        }
+      },
+      "examples": [
+        "Hadd olvassam el én is!",
+        "Hadd olvassak még egy kicsit!"
+      ],
+      "tr": {
+        "en": "You do not understand the letter? Let me read it!",
+        "es": "¿No entiendes la carta? ¡Déjame leerla!"
+      }
+    },
+    {
+      "id": "javaslat-hadd-c14",
+      "sentence": "Este ráérek. ___ értetek az állomásra?",
+      "options": [
+        "Menj",
+        "Menni",
+        "Menjek"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "I offer to go and fetch you: Menjek?",
+        "es": "Me ofrezco a ir a recogerlos: Menjek?"
+      },
+      "wrong": {
+        "Menj": {
+          "en": "Menj is a command: go! You would not be offering anything.",
+          "es": "Menj es una orden: ¡ve! No estarías ofreciendo nada."
+        },
+        "Menni": {
+          "en": "The infinitive does not say who would go.",
+          "es": "El infinitivo no dice quién iría."
+        }
+      },
+      "examples": [
+        "Menjek veled?",
+        "Menjek a boltba?"
+      ],
+      "tr": {
+        "en": "I am free tonight. Shall I go to the station to pick you up?",
+        "es": "Esta noche estoy libre. ¿Voy a recogerlos a la estación?"
+      }
+    }
+  ]
+}

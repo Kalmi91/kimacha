@@ -1,0 +1,1118 @@
+{
+  "schema": 2,
+  "topic": "ugyanaz-ekkora",
+  "level": "B1",
+  "title": {
+    "en": "The same, this big, this much: ugyanaz, ekkora, ennyi",
+    "es": "El mismo, así de grande, tanto: ugyanaz, ekkora, ennyi"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "These small words compare without numbers: ugyanaz (the same one), ugyanolyan (the same kind), másik (the other one), ekkora (this big), ennyi (this much). The e- and i- forms point to something near you, the a- and o- forms to something farther away, just like ez and az.",
+        "es": "Estas palabritas comparan sin números: ugyanaz (el mismo), ugyanolyan (igual, del mismo tipo), másik (el otro), ekkora (así de grande), ennyi (tanto). Las formas con e o i señalan algo cercano y las formas con a u o algo más lejano, igual que ez y az."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "same-forms",
+      "title": {
+        "en": "Same: the forms you need",
+        "es": "Mismo: las formas necesarias"
+      },
+      "header": [
+        {
+          "en": "Basic",
+          "es": "Básica"
+        },
+        {
+          "en": "Object",
+          "es": "Objeto"
+        },
+        {
+          "en": "In",
+          "es": "En"
+        }
+      ],
+      "rows": [
+        [
+          "ugyanaz",
+          "ugyanazt",
+          "ugyanabban"
+        ],
+        [
+          "ugyanez",
+          "ugyanezt",
+          "ugyanebben"
+        ],
+        [
+          "ugyanolyan",
+          "ugyanolyat",
+          "ugyanolyanban"
+        ],
+        [
+          "másik",
+          "másikat",
+          "másikban"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "size-forms",
+      "title": {
+        "en": "Near and far",
+        "es": "Cerca y lejos"
+      },
+      "header": [
+        {
+          "en": "Question",
+          "es": "Pregunta"
+        },
+        {
+          "en": "Near",
+          "es": "Cerca"
+        },
+        {
+          "en": "Far",
+          "es": "Lejos"
+        },
+        {
+          "en": "Near, object",
+          "es": "Cerca, objeto"
+        }
+      ],
+      "rows": [
+        [
+          "milyen?",
+          "ilyen",
+          "olyan",
+          "ilyet"
+        ],
+        [
+          "mekkora?",
+          "ekkora",
+          "akkora",
+          "ekkorát"
+        ],
+        [
+          "mennyi?",
+          "ennyi",
+          "annyi",
+          "ennyit"
+        ],
+        [
+          "hol?",
+          "itt",
+          "ott",
+          "-"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The same",
+        "es": "El mismo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "ugyanaz is one and the same thing. Both words take the case: ugyanabban a házban, ugyanazt a filmet.",
+            "es": "ugyanaz es exactamente la misma cosa. El caso va en las dos palabras: ugyanabban a házban, ugyanazt a filmet."
+          },
+          "examples": [
+            {
+              "es": "Ugyanabban a házban lakunk.",
+              "tr": {
+                "en": "We live in the same building.",
+                "es": "Vivimos en el mismo edificio."
+              }
+            },
+            {
+              "es": "Ugyanazt kérem, amit ő.",
+              "tr": {
+                "en": "I will have the same as him.",
+                "es": "Quiero lo mismo que él."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "ugyanott = in the same place. ugyanakkor = at the same time.",
+            "es": "ugyanott = en el mismo lugar. ugyanakkor = al mismo tiempo."
+          },
+          "examples": [
+            {
+              "es": "Holnap ugyanott találkozunk.",
+              "tr": {
+                "en": "We will meet at the same place tomorrow.",
+                "es": "Mañana nos vemos en el mismo lugar."
+              }
+            },
+            {
+              "es": "Mindketten ugyanakkor érkeztek.",
+              "tr": {
+                "en": "They both arrived at the same time.",
+                "es": "Los dos llegaron al mismo tiempo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "ugyanolyan is the same kind, not the same piece. 'as' is mint, after a comma.",
+            "es": "ugyanolyan es del mismo tipo, no la misma pieza. «Como» es mint, después de una coma."
+          },
+          "examples": [
+            {
+              "es": "Ugyanolyan telefonom van, mint neked.",
+              "tr": {
+                "en": "I have the same kind of phone as you.",
+                "es": "Tengo un teléfono igual que el tuyo."
+              }
+            },
+            {
+              "es": "A leves ugyanolyan finom, mint tegnap.",
+              "tr": {
+                "en": "The soup is just as tasty as yesterday.",
+                "es": "La sopa está tan rica como ayer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Other",
+        "es": "Otro"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "más means other, something else. másik is the other one of two, or one more. It usually has an article: a másik, egy másik.",
+            "es": "más significa otro, otra cosa. másik es el otro de dos, o uno más. Suele llevar artículo: a másik, egy másik."
+          },
+          "examples": [
+            {
+              "es": "Kérsz még valami mást?",
+              "tr": {
+                "en": "Would you like anything else?",
+                "es": "¿Quieres alguna otra cosa?"
+              }
+            },
+            {
+              "es": "Kérem a másik táskát!",
+              "tr": {
+                "en": "The other bag, please.",
+                "es": "La otra bolsa, por favor."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "másmilyen means a different kind.",
+            "es": "másmilyen significa de otro tipo, distinto."
+          },
+          "examples": [
+            {
+              "es": "Ez a kenyér másmilyen.",
+              "tr": {
+                "en": "This bread is different.",
+                "es": "Este pan es distinto."
+              }
+            },
+            {
+              "es": "Másmilyen lakást keresünk.",
+              "tr": {
+                "en": "We are looking for a different kind of flat.",
+                "es": "Buscamos otro tipo de departamento."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Size and amount",
+        "es": "Tamaño y cantidad"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "ekkora and akkora are about size, ennyi and annyi about amount. Often you show it with your hands.",
+            "es": "ekkora y akkora hablan de tamaño; ennyi y annyi, de cantidad. A menudo se muestra con las manos."
+          },
+          "examples": [
+            {
+              "es": "Ekkora halat láttam!",
+              "tr": {
+                "en": "I saw a fish this big!",
+                "es": "¡Vi un pez de este tamaño!"
+              }
+            },
+            {
+              "es": "Ennyi pénzem van.",
+              "tr": {
+                "en": "This is all the money I have.",
+                "es": "Este es todo el dinero que tengo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "akkora ... mint and annyi ... mint compare size and amount.",
+            "es": "akkora... mint y annyi... mint comparan tamaño y cantidad."
+          },
+          "examples": [
+            {
+              "es": "A lakásom akkora, mint a tiéd.",
+              "tr": {
+                "en": "My flat is as big as yours.",
+                "es": "Mi departamento es tan grande como el tuyo."
+              }
+            },
+            {
+              "es": "Annyi könyvem van, mint neked.",
+              "tr": {
+                "en": "I have as many books as you.",
+                "es": "Tengo tantos libros como tú."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "-féle: kinds of things",
+        "es": "-féle: tipos de cosas"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "A number word + -féle counts kinds: kétféle, háromféle, többféle, sokféle. The noun stays singular.",
+            "es": "Una palabra de cantidad + -féle cuenta tipos: kétféle, háromféle, többféle, sokféle. El sustantivo va en singular."
+          },
+          "examples": [
+            {
+              "es": "Kétféle leves van.",
+              "tr": {
+                "en": "There are two kinds of soup.",
+                "es": "Hay dos tipos de sopa."
+              }
+            },
+            {
+              "es": "Többféle kávét árulnak.",
+              "tr": {
+                "en": "They sell several kinds of coffee.",
+                "es": "Venden varios tipos de café."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "mindenféle means all sorts of.",
+            "es": "mindenféle significa de todo tipo."
+          },
+          "examples": [
+            {
+              "es": "Mindenféle gyümölcs van a piacon.",
+              "tr": {
+                "en": "There is all sorts of fruit at the market.",
+                "es": "En el mercado hay fruta de todo tipo."
+              }
+            },
+            {
+              "es": "Mindenféle ember jár ide.",
+              "tr": {
+                "en": "All sorts of people come here.",
+                "es": "Aquí viene gente de todo tipo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Same piece or same kind?",
+        "es": "¿La misma pieza o el mismo tipo?"
+      },
+      "pairs": [
+        {
+          "a": "Ugyanaz a kabát van rajtam, mint tegnap.",
+          "b": "Ugyanolyan kabátom van, mint Katinak.",
+          "note": {
+            "en": "ugyanaz: the very same object. ugyanolyan: two objects that look alike.",
+            "es": "ugyanaz: el mismo objeto. ugyanolyan: dos objetos que se parecen."
+          },
+          "examples": [
+            {
+              "es": "Ez ugyanaz az orvos.",
+              "tr": {
+                "en": "It is the same doctor.",
+                "es": "Es el mismo médico."
+              }
+            },
+            {
+              "es": "Ugyanolyan széket veszek.",
+              "tr": {
+                "en": "I am buying the same kind of chair.",
+                "es": "Compro una silla igual."
+              }
+            }
+          ]
+        },
+        {
+          "a": "ugyanakkor",
+          "b": "ugyanakkora",
+          "note": {
+            "en": "ugyanakkor is about time (at the same time). ugyanakkora is about size (equally big).",
+            "es": "ugyanakkor habla de tiempo (al mismo tiempo). ugyanakkora habla de tamaño (igual de grande)."
+          },
+          "examples": [
+            {
+              "es": "Ugyanakkor indulunk.",
+              "tr": {
+                "en": "We leave at the same time.",
+                "es": "Salimos al mismo tiempo."
+              }
+            },
+            {
+              "es": "A két szoba ugyanakkora.",
+              "tr": {
+                "en": "The two rooms are the same size.",
+                "es": "Los dos cuartos son del mismo tamaño."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: 'the same as' takes mint, not a case ending: ugyanolyan, mint a tiéd. And do not put an extra az before ugyanaz: it is ugyanaz a film, never az ugyanaz film.",
+        "es": "Trampa clásica: «el mismo que» se dice con mint: ugyanolyan, mint a tiéd. Y el artículo va detrás: es ugyanaz a film, nunca az ugyanaz film."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The same one is «ugyanaz», and the same kind is «ugyanolyan». You can say «ugyanott» for the same place. The other one is «a másik», something else is «más». This big is «ekkora», this much is «ennyi». Compare with mint: «A lakásom akkora, mint a tiéd». Kinds are counted with «kétféle» or «többféle».",
+    "es": "El mismo es «ugyanaz» y del mismo tipo es «ugyanolyan». En el mismo lugar es «ugyanott». El otro es «a másik» y otra cosa es «más». Así de grande es «ekkora», tanto es «ennyi». Se compara con mint: «A lakásom akkora, mint a tiéd». Los tipos se cuentan con «kétféle» o «többféle»."
+  },
+  "items": [
+    {
+      "id": "ugyanaz-ekkora-c01",
+      "sentence": "Anna és Péter ___ a házban lakik, csak más emeleten.",
+      "options": [
+        "ugyanaz",
+        "ugyanabban",
+        "ugyanott"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Before a házban the word takes the same case: ugyanabban.",
+        "es": "Delante de a házban la palabra lleva el mismo caso: ugyanabban."
+      },
+      "wrong": {
+        "ugyanaz": {
+          "en": "ugyanaz has no case ending, but házban has -ban: both need it.",
+          "es": "ugyanaz no lleva caso, pero házban tiene -ban: lo necesitan las dos."
+        },
+        "ugyanott": {
+          "en": "ugyanott means \"in the same place\" and stands alone, not before a házban.",
+          "es": "ugyanott significa «en el mismo lugar» y va solo, no delante de a házban."
+        }
+      },
+      "examples": [
+        "Ugyanabban az utcában lakunk.",
+        "Ugyanabban a városban dolgozunk."
+      ],
+      "tr": {
+        "en": "Anna and Péter live in the same building, only on different floors.",
+        "es": "Anna y Péter viven en el mismo edificio, solo que en pisos distintos."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f01",
+      "kind": "form",
+      "verb": "ugyanaz",
+      "person": "-t",
+      "answer": "ugyanazt",
+      "table": "same-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c02",
+      "sentence": "Te levest kérsz? Akkor én is ___ kérem.",
+      "options": [
+        "ugyanaz",
+        "ugyanazt",
+        "ugyanott"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It is the object of kérem: ugyanazt.",
+        "es": "Es el objeto de kérem: ugyanazt."
+      },
+      "wrong": {
+        "ugyanaz": {
+          "en": "Without -t it cannot be the object of kérem.",
+          "es": "Sin -t no puede ser objeto de kérem."
+        },
+        "ugyanott": {
+          "en": "ugyanott is a place, not a dish.",
+          "es": "ugyanott es un lugar, no un plato."
+        }
+      },
+      "examples": [
+        "Ugyanazt olvasom, mint te.",
+        "Mindig ugyanazt eszi."
+      ],
+      "tr": {
+        "en": "You are having soup? Then I will have the same.",
+        "es": "¿Pides sopa? Entonces yo también quiero lo mismo."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f02",
+      "kind": "form",
+      "verb": "mekkora?",
+      "person": "közel",
+      "answer": "ekkora",
+      "table": "size-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-w01",
+      "kind": "why",
+      "es": "Ugyanazt kérem, amit ő.",
+      "target": "Ugyanazt",
+      "tr": {
+        "en": "I will have the same as him.",
+        "es": "Quiero lo mismo que él."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It is the object, so it takes -t",
+            "es": "Es el objeto, así que lleva -t"
+          }
+        },
+        {
+          "text": {
+            "en": "-t shows the past tense",
+            "es": "La -t indica el pasado"
+          },
+          "wrong": {
+            "en": "The sentence is in the present, and ugyanaz is not a verb.",
+            "es": "La frase está en presente y ugyanaz no es un verbo."
+          }
+        },
+        {
+          "text": {
+            "en": "-t is there because ő is a person",
+            "es": "La -t está porque ő es una persona"
+          },
+          "wrong": {
+            "en": "With this rule ugyanazt could not be a thing. It is the soup or coffee I order.",
+            "es": "Con esta regla ugyanazt no podría ser una cosa. Es la sopa o el café que pido."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ugyanaz-ekkora-c03",
+      "sentence": "A régi telefonom elromlott, ezért vettem egy ___.",
+      "options": [
+        "másikat",
+        "másikt",
+        "másik"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"Another one\" as an object: másikat.",
+        "es": "«Otro» como objeto: másikat."
+      },
+      "wrong": {
+        "másikt": {
+          "en": "The object of másik takes a linking vowel: másikat.",
+          "es": "El objeto de másik lleva vocal de unión: másikat."
+        },
+        "másik": {
+          "en": "másik has no -t here, so it cannot be the thing I bought.",
+          "es": "másik aquí no lleva -t, así que no puede ser lo que compré."
+        }
+      },
+      "examples": [
+        "Kérek egy másikat.",
+        "Ez nem jó, hozzon egy másikat!"
+      ],
+      "tr": {
+        "en": "My old phone broke, so I bought another one.",
+        "es": "Mi viejo teléfono se descompuso, así que compré otro."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f03",
+      "kind": "form",
+      "verb": "ugyanaz",
+      "person": "-ban/-ben",
+      "answer": "ugyanabban",
+      "table": "same-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c04",
+      "sentence": "Ugyanolyan kabátom van, ___ a nővéremnek.",
+      "options": [
+        "mint",
+        "mert",
+        "hogy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After ugyanolyan, \"as\" is mint.",
+        "es": "Después de ugyanolyan, «como» es mint."
+      },
+      "wrong": {
+        "mert": {
+          "en": "mert means \"because\".",
+          "es": "mert significa «porque»."
+        },
+        "hogy": {
+          "en": "hogy means \"that\" or \"how\"; it does not compare.",
+          "es": "hogy significa «que» o «cómo»; no compara."
+        }
+      },
+      "examples": [
+        "Ő ugyanolyan magas, mint én.",
+        "Ugyanannyit fizetek, mint te."
+      ],
+      "tr": {
+        "en": "I have the same kind of coat as my sister.",
+        "es": "Tengo un abrigo igual que el de mi hermana."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f04",
+      "kind": "form",
+      "verb": "mennyi?",
+      "person": "közel",
+      "answer": "ennyi",
+      "table": "size-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c05",
+      "sentence": "A szomszéd kutyája ___, mint egy póni.",
+      "options": [
+        "annyi",
+        "akkora",
+        "akkorát"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It is about size: akkora ... mint.",
+        "es": "Habla de tamaño: akkora... mint."
+      },
+      "wrong": {
+        "annyi": {
+          "en": "annyi ... mint compares amounts, not the size of one dog.",
+          "es": "annyi... mint compara cantidades, no el tamaño de un perro."
+        },
+        "akkorát": {
+          "en": "akkorát is an object form, but the dog is the subject.",
+          "es": "akkorát es forma de objeto, pero el perro es el sujeto."
+        }
+      },
+      "examples": [
+        "A lányom akkora, mint én.",
+        "Akkora a kert, mint egy park."
+      ],
+      "tr": {
+        "en": "The neighbour's dog is as big as a pony.",
+        "es": "El perro del vecino es tan grande como un poni."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f05",
+      "kind": "form",
+      "verb": "mekkora?",
+      "person": "távol",
+      "answer": "akkora",
+      "table": "size-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c06",
+      "sentence": "Elég lesz a rizs? – Nem hiszem, ___ rizs három embernek kevés.",
+      "options": [
+        "ekkora",
+        "ennyi",
+        "ilyen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It is about amount: ennyi rizs (this much rice).",
+        "es": "Habla de cantidad: ennyi rizs (esta cantidad de arroz)."
+      },
+      "wrong": {
+        "ekkora": {
+          "en": "ekkora is about size, not about how much rice there is.",
+          "es": "ekkora habla de tamaño, no de cuánto arroz hay."
+        },
+        "ilyen": {
+          "en": "ilyen rizs is \"this kind of rice\": it would be about quality.",
+          "es": "ilyen rizs es «este tipo de arroz»: hablaría de la calidad."
+        }
+      },
+      "examples": [
+        "Ennyi pénz elég.",
+        "Ennyi idő nem elég."
+      ],
+      "tr": {
+        "en": "Will the rice be enough? I do not think so, this amount of rice is too little for three people.",
+        "es": "¿Alcanzará el arroz? No creo, esta cantidad de arroz no basta para tres personas."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f06",
+      "kind": "form",
+      "verb": "milyen?",
+      "person": "közel, -t",
+      "answer": "ilyet",
+      "table": "size-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-w02",
+      "kind": "why",
+      "es": "A két szoba ugyanakkora.",
+      "target": "ugyanakkora",
+      "tr": {
+        "en": "The two rooms are the same size.",
+        "es": "Los dos cuartos son del mismo tamaño."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "With -a, it is about size",
+            "es": "Con -a: habla de tamaño"
+          }
+        },
+        {
+          "text": {
+            "en": "It means \"at the same time\"",
+            "es": "Significa «al mismo tiempo»"
+          },
+          "wrong": {
+            "en": "That is ugyanakkor, without the final -a.",
+            "es": "Eso es ugyanakkor, sin la -a final."
+          }
+        },
+        {
+          "text": {
+            "en": "It means \"in the same place\"",
+            "es": "Significa «en el mismo lugar»"
+          },
+          "wrong": {
+            "en": "That is ugyanott.",
+            "es": "Eso es ugyanott."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ugyanaz-ekkora-c07",
+      "sentence": "A vonat és a busz ___ indult: mindkettő pontban nyolckor.",
+      "options": [
+        "ugyanakkora",
+        "ugyanakkor",
+        "ugyanott"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The same time (eight o'clock): ugyanakkor.",
+        "es": "La misma hora (las ocho): ugyanakkor."
+      },
+      "wrong": {
+        "ugyanakkora": {
+          "en": "ugyanakkora means \"the same size\".",
+          "es": "ugyanakkora significa «del mismo tamaño»."
+        },
+        "ugyanott": {
+          "en": "ugyanott is the same place, but the sentence goes on about the time.",
+          "es": "ugyanott es el mismo lugar, pero la frase sigue hablando de la hora."
+        }
+      },
+      "examples": [
+        "Ugyanakkor jöttünk.",
+        "Mindig ugyanakkor kelek."
+      ],
+      "tr": {
+        "en": "The train and the bus left at the same time: both at eight sharp.",
+        "es": "El tren y el autobús salieron al mismo tiempo: los dos a las ocho en punto."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f07",
+      "kind": "form",
+      "verb": "másik",
+      "person": "-t",
+      "answer": "másikat",
+      "table": "same-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c08",
+      "sentence": "A cukrászdában ___ torta van, nehéz választani.",
+      "options": [
+        "sokféle",
+        "sokan",
+        "sokat"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"Many kinds of cake\" is sokféle torta.",
+        "es": "«Muchos tipos de pastel» es sokféle torta."
+      },
+      "wrong": {
+        "sokan": {
+          "en": "sokan is \"many people\".",
+          "es": "sokan es «mucha gente»."
+        },
+        "sokat": {
+          "en": "sokat means \"a lot\" with a verb (sokat eszem); it cannot say how many kinds there are.",
+          "es": "sokat significa «mucho» con un verbo (sokat eszem); no dice cuántos tipos hay."
+        }
+      },
+      "examples": [
+        "Kétféle fagylalt van.",
+        "Sokféle zenét hallgatok."
+      ],
+      "tr": {
+        "en": "There are many kinds of cake in the pastry shop, it is hard to choose.",
+        "es": "En la pastelería hay muchos tipos de pastel, es difícil elegir."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f08",
+      "kind": "form",
+      "verb": "mennyi?",
+      "person": "közel, -t",
+      "answer": "ennyit",
+      "table": "size-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c09",
+      "sentence": "Ez a kulcs nem jó. Próbálja meg a ___!",
+      "options": [
+        "mást",
+        "másikat",
+        "másik"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"The other one\" as an object, with an article: a másikat.",
+        "es": "«El otro» como objeto y con artículo: a másikat."
+      },
+      "wrong": {
+        "mást": {
+          "en": "a mást is not said for \"the other one\"; más has no article here.",
+          "es": "a mást no se dice para «el otro»; más no lleva aquí artículo."
+        },
+        "másik": {
+          "en": "Without -t it cannot be the object of próbálja meg.",
+          "es": "Sin -t no puede ser objeto de próbálja meg."
+        }
+      },
+      "examples": [
+        "Kérem a másik kulcsot!",
+        "Megnézem a másikat is."
+      ],
+      "tr": {
+        "en": "This key is not right. Try the other one!",
+        "es": "Esta llave no sirve. ¡Pruebe la otra!"
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-w03",
+      "kind": "why",
+      "es": "Ugyanabban a házban lakunk.",
+      "target": "Ugyanabban",
+      "tr": {
+        "en": "We live in the same building.",
+        "es": "Vivimos en el mismo edificio."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "ugyanaz copies the noun's case",
+            "es": "ugyanaz copia el caso del nombre"
+          }
+        },
+        {
+          "text": {
+            "en": "-ban is there because the verb is plural",
+            "es": "-ban está porque el verbo es plural"
+          },
+          "wrong": {
+            "en": "The plural of the verb is -unk; -ban means \"in\".",
+            "es": "El plural del verbo es -unk; -ban significa «en»."
+          }
+        },
+        {
+          "text": {
+            "en": "-ban turns ugyanaz into \"together\"",
+            "es": "-ban convierte ugyanaz en «juntos»"
+          },
+          "wrong": {
+            "en": "\"Together\" is együtt. -ban means \"in\".",
+            "es": "«Juntos» es együtt. -ban significa «en»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ugyanaz-ekkora-c10",
+      "sentence": "A boltban ___ kávé van: brazil, kolumbiai és etióp.",
+      "options": [
+        "háromféle",
+        "három féle egy",
+        "harmadik"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Three kinds of coffee: háromféle kávé.",
+        "es": "Tres tipos de café: háromféle kávé."
+      },
+      "wrong": {
+        "három féle egy": {
+          "en": "-féle is written together with the number, and no egy is needed.",
+          "es": "-féle se escribe junto al número y no hace falta egy."
+        },
+        "harmadik": {
+          "en": "harmadik means \"third\".",
+          "es": "harmadik significa «tercero»."
+        }
+      },
+      "examples": [
+        "Ötféle leves van.",
+        "Kétféle kenyeret veszek."
+      ],
+      "tr": {
+        "en": "There are three kinds of coffee in the shop: Brazilian, Colombian and Ethiopian.",
+        "es": "En la tienda hay tres tipos de café: brasileño, colombiano y etíope."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f09",
+      "kind": "form",
+      "verb": "ugyanez",
+      "person": "-t",
+      "answer": "ugyanezt",
+      "table": "same-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c11",
+      "sentence": "___ táskát keresek, mint amilyen ott van a polcon.",
+      "options": [
+        "Olyat",
+        "Olyan",
+        "Annyi"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"A bag like that\" before the noun: olyan táskát.",
+        "es": "«Una bolsa así» delante del sustantivo: olyan táskát."
+      },
+      "wrong": {
+        "Olyat": {
+          "en": "Before a noun the word takes no -t; the noun has it: olyan táskát.",
+          "es": "Delante de un sustantivo la palabra no lleva -t; la lleva el sustantivo."
+        },
+        "Annyi": {
+          "en": "Annyi asks for a quantity, not for a kind of bag.",
+          "es": "Annyi habla de cantidad, no de un tipo de bolsa."
+        }
+      },
+      "examples": [
+        "Olyan lakást keresünk, ami csendes.",
+        "Ilyet még nem láttam."
+      ],
+      "tr": {
+        "en": "I am looking for a bag like the one there on the shelf.",
+        "es": "Busco una bolsa como la que está ahí en el estante."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f10",
+      "kind": "form",
+      "verb": "ugyanolyan",
+      "person": "-t",
+      "answer": "ugyanolyat",
+      "table": "same-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c12",
+      "sentence": "Nem ezt kérem, hanem valami ___.",
+      "options": [
+        "más",
+        "mást",
+        "másik"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"Something else\" as an object: valami mást.",
+        "es": "«Otra cosa» como objeto: valami mást."
+      },
+      "wrong": {
+        "más": {
+          "en": "Without -t it is not the object of kérem.",
+          "es": "Sin -t no es objeto de kérem."
+        },
+        "másik": {
+          "en": "másik is \"the other one of two\"; after valami you need más.",
+          "es": "másik es «el otro de dos»; después de valami se usa más."
+        }
+      },
+      "examples": [
+        "Kérsz valami mást?",
+        "Valami mást szeretnék."
+      ],
+      "tr": {
+        "en": "I am not asking for this but for something else.",
+        "es": "No quiero esto, sino otra cosa."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f11",
+      "kind": "form",
+      "verb": "ugyanez",
+      "person": "-ban/-ben",
+      "answer": "ugyanebben",
+      "table": "same-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-c13",
+      "sentence": "Miért veszel ___ almát? Úgysem esszük meg.",
+      "options": [
+        "ennyit",
+        "ennyi",
+        "ennyien"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Before a noun it is ennyi, and the noun takes the -t.",
+        "es": "Delante de un sustantivo es ennyi, y el sustantivo lleva la -t."
+      },
+      "wrong": {
+        "ennyit": {
+          "en": "ennyit stands alone (Ennyit kérek). Before almát it has no -t.",
+          "es": "ennyit va solo (Ennyit kérek). Delante de almát no lleva -t."
+        },
+        "ennyien": {
+          "en": "ennyien is \"this many people\".",
+          "es": "ennyien es «tantas personas»."
+        }
+      },
+      "examples": [
+        "Ennyi kenyeret nem eszünk meg.",
+        "Ennyit kérek."
+      ],
+      "tr": {
+        "en": "Why are you buying so many apples? We will not eat them anyway.",
+        "es": "¿Por qué compras tantas manzanas? De todos modos no nos las vamos a comer."
+      }
+    },
+    {
+      "id": "ugyanaz-ekkora-f12",
+      "kind": "form",
+      "verb": "milyen?",
+      "person": "távol",
+      "answer": "olyan",
+      "table": "size-forms"
+    },
+    {
+      "id": "ugyanaz-ekkora-w04",
+      "kind": "why",
+      "es": "Annyi könyvem van, mint neked.",
+      "target": "Annyi",
+      "tr": {
+        "en": "I have as many books as you.",
+        "es": "Tengo tantos libros como tú."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "annyi: the same amount",
+            "es": "annyi: la misma cantidad"
+          }
+        },
+        {
+          "text": {
+            "en": "annyi shows that the books are big",
+            "es": "annyi indica que los libros son grandes"
+          },
+          "wrong": {
+            "en": "Size would be akkora.",
+            "es": "El tamaño sería akkora."
+          }
+        },
+        {
+          "text": {
+            "en": "annyi means \"one\"",
+            "es": "annyi significa «uno»"
+          },
+          "wrong": {
+            "en": "With this rule the sentence would be Egy könyvem van.",
+            "es": "Con esta regla la frase sería Egy könyvem van."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ugyanaz-ekkora-c14",
+      "sentence": "Péter ___ autót vett, mint a bátyja: még a színük is egyforma.",
+      "options": [
+        "ugyanaz",
+        "ugyanolyan",
+        "ugyanolyat"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Two different cars that look alike, before a noun: ugyanolyan.",
+        "es": "Dos coches distintos que se parecen, delante de un sustantivo: ugyanolyan."
+      },
+      "wrong": {
+        "ugyanaz": {
+          "en": "ugyanaz autót is not possible: ugyanaz needs an article after it and would mean one single car.",
+          "es": "ugyanaz autót no es posible: ugyanaz pide artículo y significaría un solo coche."
+        },
+        "ugyanolyat": {
+          "en": "ugyanolyat is the object form that stands alone (Ugyanolyat veszek). Before autót the -t goes only on the noun.",
+          "es": "ugyanolyat es la forma de objeto que va sola (Ugyanolyat veszek). Delante de autót la -t va solo en el sustantivo."
+        }
+      },
+      "examples": [
+        "Ugyanolyan cipőt veszek.",
+        "Ő is ugyanúgy csinálja."
+      ],
+      "tr": {
+        "en": "Péter bought the same kind of car as his brother: even the colour is the same.",
+        "es": "Péter se compró un coche igual que el de su hermano: hasta el color es el mismo."
+      }
+    }
+  ]
+}

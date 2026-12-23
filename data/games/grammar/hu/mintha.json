@@ -1,0 +1,1033 @@
+{
+  "schema": 2,
+  "topic": "mintha",
+  "level": "B2",
+  "title": {
+    "en": "As if: mintha",
+    "es": "Como si: mintha"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "mintha means 'as if'. It joins what you see with what only seems to be so: Úgy tesz, mintha aludna (He acts as if he were asleep). The verb is in the conditional: -na/-ne for now, the past plus volna for earlier. English says as if or as though; Spanish says como si.",
+        "es": "mintha significa «como si». Une lo que ves con lo que solo parece: Úgy tesz, mintha aludna (Hace como si durmiera). El verbo va en condicional: -na/-ne para ahora, y el pasado con volna para antes."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "mintha-forms",
+      "title": {
+        "en": "Now or earlier",
+        "es": "Ahora o antes"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "Same time",
+          "es": "Al mismo tiempo"
+        },
+        {
+          "en": "Earlier",
+          "es": "Antes"
+        }
+      ],
+      "rows": [
+        [
+          "alszik",
+          "aludna",
+          "aludt volna"
+        ],
+        [
+          "esik",
+          "esne",
+          "esett volna"
+        ],
+        [
+          "van",
+          "lenne",
+          "lett volna"
+        ],
+        [
+          "tud",
+          "tudna",
+          "tudott volna"
+        ],
+        [
+          "hall",
+          "hallana",
+          "hallott volna"
+        ],
+        [
+          "lát",
+          "látna",
+          "látott volna"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "mintha-persons",
+      "title": {
+        "en": "All persons, present",
+        "es": "Todas las personas, presente"
+      },
+      "header": [
+        {
+          "en": "Person",
+          "es": "Persona"
+        },
+        {
+          "en": "lenne (to be)",
+          "es": "lenne (ser, estar)"
+        },
+        {
+          "en": "menne (to go)",
+          "es": "menne (ir)"
+        }
+      ],
+      "rows": [
+        [
+          "én",
+          "lennék",
+          "mennék"
+        ],
+        [
+          "te",
+          "lennél",
+          "mennél"
+        ],
+        [
+          "ő / Ön",
+          "lenne",
+          "menne"
+        ],
+        [
+          "mi",
+          "lennénk",
+          "mennénk"
+        ],
+        [
+          "ti",
+          "lennétek",
+          "mennétek"
+        ],
+        [
+          "ők / Önök",
+          "lennének",
+          "mennének"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "After verbs of seeming and pretending",
+        "es": "Después de verbos de parecer y fingir"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Úgy tesz, mintha ... = acts as if, pretends. Úgy viselkedik, mintha ... = behaves as if.",
+            "es": "Úgy tesz, mintha... = hace como si, finge. Úgy viselkedik, mintha... = se porta como si."
+          },
+          "examples": [
+            {
+              "es": "Úgy tesz, mintha aludna.",
+              "tr": {
+                "en": "He pretends to be asleep.",
+                "es": "Hace como que duerme."
+              }
+            },
+            {
+              "es": "Úgy viselkedik, mintha ő lenne a főnök.",
+              "tr": {
+                "en": "He behaves as if he were the boss.",
+                "es": "Se porta como si fuera el jefe."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Úgy néz ki, mintha ... = it looks as if. Olyan, mintha ... = it is as if. úgy and olyan can stay in the first half.",
+            "es": "Úgy néz ki, mintha... = parece como si. Olyan, mintha... = es como si. úgy y olyan van en la primera parte."
+          },
+          "examples": [
+            {
+              "es": "Úgy néz ki, mintha beteg lenne.",
+              "tr": {
+                "en": "He looks as if he were ill.",
+                "es": "Parece como si estuviera enfermo."
+              }
+            },
+            {
+              "es": "Olyan, mintha esne.",
+              "tr": {
+                "en": "It is as if it were raining.",
+                "es": "Es como si estuviera lloviendo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Earlier: mintha ... volna",
+        "es": "Antes: mintha... volna"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "If the pretended or seeming thing happened earlier, use the past + volna.",
+            "es": "Si lo fingido o aparente pasó antes, se usa el pasado + volna."
+          },
+          "examples": [
+            {
+              "es": "Úgy tesz, mintha nem hallotta volna.",
+              "tr": {
+                "en": "He acts as if he had not heard it.",
+                "es": "Hace como si no lo hubiera oído."
+              }
+            },
+            {
+              "es": "Úgy néz ki, mintha sírt volna.",
+              "tr": {
+                "en": "She looks as if she had been crying.",
+                "es": "Parece que ha llorado."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The negative is nem, and nem stands before the verb inside the mintha part.",
+            "es": "La negación es nem y va delante del verbo dentro de la parte con mintha."
+          },
+          "examples": [
+            {
+              "es": "Úgy megy el mellettem, mintha nem ismerne.",
+              "tr": {
+                "en": "He walks past me as if he did not know me.",
+                "es": "Pasa a mi lado como si no me conociera."
+              }
+            },
+            {
+              "es": "Úgy beszél, mintha nem történt volna semmi.",
+              "tr": {
+                "en": "She talks as if nothing had happened.",
+                "es": "Habla como si no hubiera pasado nada."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Mintha alone: an impression",
+        "es": "Mintha solo: una impresión"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "A sentence can start with Mintha: it says what you seem to notice. 'I think I hear ...', 'It looks like ...'.",
+            "es": "Una frase puede empezar con Mintha: dice lo que te parece notar. «Creo que oigo...», «Parece que...»."
+          },
+          "examples": [
+            {
+              "es": "Mintha esne!",
+              "tr": {
+                "en": "It seems to be raining!",
+                "es": "¡Parece que llueve!"
+              }
+            },
+            {
+              "es": "Mintha már láttam volna ezt a filmet.",
+              "tr": {
+                "en": "I have a feeling I have seen this film.",
+                "es": "Me parece que ya vi esta película."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "mintha, mint, hogy",
+        "es": "mintha, mint, hogy"
+      },
+      "pairs": [
+        {
+          "a": "Olyan, mint egy gyerek.",
+          "b": "Olyan, mintha gyerek lenne.",
+          "note": {
+            "en": "mint compares with a thing (a noun). mintha introduces a whole clause with a verb.",
+            "es": "mint compara con una cosa (un sustantivo). mintha introduce una oración con verbo."
+          },
+          "examples": [
+            {
+              "es": "Ez a kávé olyan, mint a leves.",
+              "tr": {
+                "en": "This coffee is like soup.",
+                "es": "Este café es como sopa."
+              }
+            },
+            {
+              "es": "Úgy érzem, mintha repülnék.",
+              "tr": {
+                "en": "I feel as if I were flying.",
+                "es": "Siento como si volara."
+              }
+            }
+          ]
+        },
+        {
+          "a": "Azt hiszem, hogy alszik.",
+          "b": "Úgy tesz, mintha aludna.",
+          "note": {
+            "en": "hogy reports what someone thinks or says (indicative). mintha is something that only seems true.",
+            "es": "hogy cuenta lo que alguien piensa o dice (indicativo). mintha es algo que solo parece verdad."
+          },
+          "examples": [
+            {
+              "es": "Látom, hogy fáradt vagy.",
+              "tr": {
+                "en": "I can see that you are tired.",
+                "es": "Veo que estás cansado."
+              }
+            },
+            {
+              "es": "Úgy nézel ki, mintha fáradt lennél.",
+              "tr": {
+                "en": "You look as if you were tired.",
+                "es": "Parece como si estuvieras cansado."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: English says 'as if he knows', Spanish 'como si supiera'. In Hungarian use the conditional: mintha tudná. And do not split the word: mintha is one word, not mint ha.",
+        "es": "Trampa clásica: después de mintha no uses el presente normal; como en «como si supiera», va el condicional: mintha tudná. Y es una sola palabra, mintha, no mint ha."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The word «mintha» means as if. After it the verb is in the conditional. You say «Úgy tesz, mintha aludna», or «Olyan, mintha esne». For something earlier add volna: «mintha nem hallotta volna». At the start of a sentence it gives an impression: «Mintha esne!» Before a noun you only need mint: «Olyan, mint egy gyerek».",
+    "es": "La palabra «mintha» significa como si. Después, el verbo va en condicional. Se dice «Úgy tesz, mintha aludna» o «Olyan, mintha esne». Para algo anterior se añade volna: «mintha nem hallotta volna». Al principio de la frase expresa una impresión: «Mintha esne!» Delante de un sustantivo basta mint: «Olyan, mint egy gyerek»."
+  },
+  "items": [
+    {
+      "id": "mintha-c01",
+      "sentence": "A fiam úgy tesz, ___ aludna, pedig a telefonját nézi a takaró alatt.",
+      "options": [
+        "mintha",
+        "mint",
+        "hogy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"Pretends as if\" is úgy tesz, mintha + conditional.",
+        "es": "«Hace como si» es úgy tesz, mintha + condicional."
+      },
+      "wrong": {
+        "mint": {
+          "en": "mint alone cannot introduce this clause with the conditional.",
+          "es": "mint solo no puede introducir esta oración en condicional."
+        },
+        "hogy": {
+          "en": "úgy tesz, hogy ... would tell how he does something, not that he pretends.",
+          "es": "úgy tesz, hogy... diría cómo hace algo, no que finge."
+        }
+      },
+      "examples": [
+        "Úgy tesz, mintha dolgozna.",
+        "Úgy tett, mintha nem látna."
+      ],
+      "tr": {
+        "en": "My son is pretending to be asleep, but he is looking at his phone under the blanket.",
+        "es": "Mi hijo hace como que duerme, pero está viendo su teléfono bajo la cobija."
+      }
+    },
+    {
+      "id": "mintha-f01",
+      "kind": "form",
+      "verb": "alszik",
+      "person": "mintha (most)",
+      "answer": "aludna",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-c02",
+      "sentence": "A főnök úgy néz ki, mintha ma rosszul ___.",
+      "options": [
+        "aludjon",
+        "aludt volna",
+        "aludni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "He slept badly last night, before now: aludt volna.",
+        "es": "Durmió mal anoche, antes de ahora: aludt volna."
+      },
+      "wrong": {
+        "aludjon": {
+          "en": "aludjon is the j-form, used in commands and after hogy, not after mintha.",
+          "es": "aludjon es la forma con j, de órdenes y de hogy; no va con mintha."
+        },
+        "aludni": {
+          "en": "The infinitive cannot be the verb of this clause.",
+          "es": "El infinitivo no puede ser el verbo de esta oración."
+        }
+      },
+      "examples": [
+        "Mintha rosszul aludtam volna.",
+        "Úgy néz ki, mintha sírt volna."
+      ],
+      "tr": {
+        "en": "The boss looks as if he had slept badly today.",
+        "es": "Parece que el jefe hoy ha dormido mal."
+      }
+    },
+    {
+      "id": "mintha-f02",
+      "kind": "form",
+      "verb": "esik",
+      "person": "mintha (korábban)",
+      "answer": "esett volna",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-w01",
+      "kind": "why",
+      "es": "Úgy tesz, mintha nem hallotta volna.",
+      "target": "volna",
+      "tr": {
+        "en": "He acts as if he had not heard it.",
+        "es": "Hace como si no lo hubiera oído."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Past + volna: an earlier event",
+            "es": "Pasado + volna: ocurrió antes"
+          }
+        },
+        {
+          "text": {
+            "en": "volna makes a polite request",
+            "es": "volna hace una petición cortés"
+          },
+          "wrong": {
+            "en": "Nothing is asked here. It places the hearing earlier.",
+            "es": "Aquí no se pide nada. Sitúa el oír antes."
+          }
+        },
+        {
+          "text": {
+            "en": "volna means he will hear it later",
+            "es": "volna significa que lo oirá después"
+          },
+          "wrong": {
+            "en": "The future would use fog: hallani fogja.",
+            "es": "El futuro usaría fog: hallani fogja."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "mintha-c03",
+      "sentence": "Péter úgy beszél, mintha mindent ___, pedig nem is volt ott.",
+      "options": [
+        "tudna",
+        "tudjon",
+        "tudni"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "He behaves now as if he knew: tudna.",
+        "es": "Habla ahora como si supiera: tudna."
+      },
+      "wrong": {
+        "tudjon": {
+          "en": "tudjon is the j-form; after mintha you need the conditional.",
+          "es": "tudjon es la forma con j; después de mintha va el condicional."
+        },
+        "tudni": {
+          "en": "The infinitive cannot stand here.",
+          "es": "El infinitivo no puede ir aquí."
+        }
+      },
+      "examples": [
+        "Úgy beszél, mintha ő tudná a legjobban.",
+        "Mintha nem tudna magyarul."
+      ],
+      "tr": {
+        "en": "Péter talks as if he knew everything, although he was not even there.",
+        "es": "Péter habla como si lo supiera todo, aunque ni siquiera estuvo ahí."
+      }
+    },
+    {
+      "id": "mintha-f03",
+      "kind": "form",
+      "verb": "van",
+      "person": "mintha (most)",
+      "answer": "lenne",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-c04",
+      "sentence": "Gábor úgy viselkedik, mintha ő ___ itt a főnök.",
+      "options": [
+        "legyen",
+        "lenne",
+        "lenni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "mintha + conditional of van: lenne.",
+        "es": "mintha + condicional de van: lenne."
+      },
+      "wrong": {
+        "legyen": {
+          "en": "legyen is the j-form (commands, wishes), not the conditional.",
+          "es": "legyen es la forma con j (órdenes, deseos), no el condicional."
+        },
+        "lenni": {
+          "en": "The infinitive cannot follow a subject like ő here.",
+          "es": "El infinitivo no puede ir aquí con el sujeto ő."
+        }
+      },
+      "examples": [
+        "Úgy néz ki, mintha beteg lenne.",
+        "Olyan, mintha nyár lenne."
+      ],
+      "tr": {
+        "en": "Gábor behaves as if he were the boss here.",
+        "es": "Gábor se porta como si fuera el jefe aquí."
+      }
+    },
+    {
+      "id": "mintha-f04",
+      "kind": "form",
+      "verb": "tud",
+      "person": "mintha (korábban)",
+      "answer": "tudott volna",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-c05",
+      "sentence": "Hideg van, és olyan az ég, mintha mindjárt havazni ___.",
+      "options": [
+        "fogjon",
+        "akarna",
+        "tudjon"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"As if it were about to snow\": mintha ... havazni akarna.",
+        "es": "«Como si fuera a nevar»: mintha... havazni akarna."
+      },
+      "wrong": {
+        "fogjon": {
+          "en": "fogjon is a j-form and does not fit after mintha.",
+          "es": "fogjon es una forma con j y no va con mintha."
+        },
+        "tudjon": {
+          "en": "tudjon is a j-form, and \"be able to snow\" is not the idea.",
+          "es": "tudjon es forma con j, y la idea no es «poder nevar»."
+        }
+      },
+      "examples": [
+        "Mintha esni akarna.",
+        "Olyan, mintha havazna."
+      ],
+      "tr": {
+        "en": "It is cold, and the sky looks as if it were about to snow.",
+        "es": "Hace frío y el cielo parece como si fuera a nevar."
+      }
+    },
+    {
+      "id": "mintha-f05",
+      "kind": "form",
+      "verb": "van",
+      "person": "te",
+      "answer": "lennél",
+      "table": "mintha-persons"
+    },
+    {
+      "id": "mintha-w02",
+      "kind": "why",
+      "es": "Mintha esne!",
+      "target": "esne",
+      "tr": {
+        "en": "It seems to be raining!",
+        "es": "¡Parece que llueve!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Just an unsure impression",
+            "es": "Solo una impresión insegura"
+          }
+        },
+        {
+          "text": {
+            "en": "A wish: I would like rain",
+            "es": "Un deseo: quisiera que lloviera"
+          },
+          "wrong": {
+            "en": "A wish would be Bárcsak esne!",
+            "es": "Un deseo sería Bárcsak esne!"
+          }
+        },
+        {
+          "text": {
+            "en": "An order to the rain",
+            "es": "Una orden a la lluvia"
+          },
+          "wrong": {
+            "en": "An order would use the j-form: Essen!",
+            "es": "Una orden usaría la forma con j: Essen!"
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "mintha-c06",
+      "sentence": "Ma olyan fáradt vagyok, mintha egész éjjel nem ___ volna.",
+      "options": [
+        "aludnék",
+        "aludtam",
+        "aludni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Past + volna, first person: aludtam volna.",
+        "es": "Pasado + volna, primera persona: aludtam volna."
+      },
+      "wrong": {
+        "aludnék": {
+          "en": "aludnék volna is not a form: before volna comes the past.",
+          "es": "aludnék volna no es una forma: delante de volna va el pasado."
+        },
+        "aludni": {
+          "en": "The infinitive does not combine with volna here.",
+          "es": "El infinitivo no se combina aquí con volna."
+        }
+      },
+      "examples": [
+        "Mintha nem ettem volna semmit.",
+        "Olyan, mintha futottam volna."
+      ],
+      "tr": {
+        "en": "I am so tired today, as if I had not slept all night.",
+        "es": "Hoy estoy tan cansado como si no hubiera dormido en toda la noche."
+      }
+    },
+    {
+      "id": "mintha-f06",
+      "kind": "form",
+      "verb": "hall",
+      "person": "mintha (korábban)",
+      "answer": "hallott volna",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-c07",
+      "sentence": "A nővérem olyan, ___ egy második anya nekem.",
+      "options": [
+        "mint",
+        "mintha",
+        "hogy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A noun follows without a verb: mint.",
+        "es": "Sigue un sustantivo sin verbo: mint."
+      },
+      "wrong": {
+        "mintha": {
+          "en": "mintha needs a clause with a verb: olyan, mintha az anyám lenne.",
+          "es": "mintha pide una oración con verbo: olyan, mintha az anyám lenne."
+        },
+        "hogy": {
+          "en": "hogy does not compare.",
+          "es": "hogy no compara; para comparar usa mint."
+        }
+      },
+      "examples": [
+        "Olyan, mint egy gyerek.",
+        "Olyan, mintha gyerek lenne."
+      ],
+      "tr": {
+        "en": "My sister is like a second mother to me.",
+        "es": "Mi hermana es como una segunda madre para mí."
+      }
+    },
+    {
+      "id": "mintha-f07",
+      "kind": "form",
+      "verb": "megy",
+      "person": "mi",
+      "answer": "mennénk",
+      "table": "mintha-persons"
+    },
+    {
+      "id": "mintha-c08",
+      "sentence": "Jó ez a film, de ___ már láttam volna.",
+      "options": [
+        "mint",
+        "mintha",
+        "ha"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An impression at the start of the clause: mintha.",
+        "es": "Una impresión al inicio de la oración: mintha."
+      },
+      "wrong": {
+        "mint": {
+          "en": "mint cannot express an impression like this.",
+          "es": "mint no puede expresar así una impresión."
+        },
+        "ha": {
+          "en": "ha ... volna is a condition (if I had seen it), and the sentence would stop halfway.",
+          "es": "ha... volna es una condición (si la hubiera visto) y la frase quedaría a medias."
+        }
+      },
+      "examples": [
+        "Mintha már jártam volna itt.",
+        "Mintha hallottam volna valamit."
+      ],
+      "tr": {
+        "en": "This is a good film, but I have a feeling I have seen it before.",
+        "es": "Buena película, pero me parece que ya la había visto."
+      }
+    },
+    {
+      "id": "mintha-f08",
+      "kind": "form",
+      "verb": "lát",
+      "person": "mintha (most)",
+      "answer": "látna",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-w03",
+      "kind": "why",
+      "es": "Olyan, mint egy gyerek.",
+      "target": "mint",
+      "tr": {
+        "en": "He is like a child.",
+        "es": "Es como un niño."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Only a noun follows, no clause",
+            "es": "Solo sigue un sustantivo, no una oración"
+          }
+        },
+        {
+          "text": {
+            "en": "mintha is never used after olyan",
+            "es": "mintha nunca va después de olyan"
+          },
+          "wrong": {
+            "en": "It is: Olyan, mintha gyerek lenne.",
+            "es": "Sí va: Olyan, mintha gyerek lenne."
+          }
+        },
+        {
+          "text": {
+            "en": "mint means \"than\" here",
+            "es": "mint significa aquí el «que» comparativo"
+          },
+          "wrong": {
+            "en": "There is no comparative: olyan goes with mint as \"like\".",
+            "es": "No hay comparativo: olyan con mint significa «como»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "mintha-c09",
+      "sentence": "Kati úgy megy el mellettem, mintha nem is ___.",
+      "options": [
+        "ismerjen",
+        "ismerne",
+        "ismerni"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Conditional after mintha: ismerne.",
+        "es": "Condicional después de mintha: ismerne."
+      },
+      "wrong": {
+        "ismerjen": {
+          "en": "ismerjen is the j-form; it does not follow mintha.",
+          "es": "ismerjen es la forma con j; no va después de mintha."
+        },
+        "ismerni": {
+          "en": "The infinitive cannot be the verb of the clause.",
+          "es": "El infinitivo no puede ser el verbo de la oración."
+        }
+      },
+      "examples": [
+        "Úgy néz rám, mintha nem ismerne.",
+        "Mintha nem értené a kérdést."
+      ],
+      "tr": {
+        "en": "Kati walks past me as if she did not even know me.",
+        "es": "Kati pasa a mi lado como si ni me conociera."
+      }
+    },
+    {
+      "id": "mintha-f09",
+      "kind": "form",
+      "verb": "van",
+      "person": "ők / Önök",
+      "answer": "lennének",
+      "table": "mintha-persons"
+    },
+    {
+      "id": "mintha-c10",
+      "sentence": "A gyerekek olyan csendben vannak, ___ nem is lennének itthon.",
+      "options": [
+        "mert",
+        "mintha",
+        "hogy"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It only seems so: mintha + conditional.",
+        "es": "Solo lo parece: mintha + condicional."
+      },
+      "wrong": {
+        "mert": {
+          "en": "mert gives a reason, and \"because they would not be home\" makes no sense.",
+          "es": "mert da una razón, y «porque no estarían en casa» no tiene sentido."
+        },
+        "hogy": {
+          "en": "olyan csendben, hogy ... states a result (indicative), not \"as if\".",
+          "es": "olyan csendben, hogy... expresa una consecuencia (indicativo), no «como si»."
+        }
+      },
+      "examples": [
+        "Olyan csend van, mintha mindenki aludna.",
+        "Mintha itt sem lennének."
+      ],
+      "tr": {
+        "en": "The children are so quiet, as if they were not even at home.",
+        "es": "Los niños están tan callados como si ni estuvieran en casa."
+      }
+    },
+    {
+      "id": "mintha-c11",
+      "sentence": "Anna úgy néz rám, mintha valami furcsát ___ volna.",
+      "options": [
+        "mondanék",
+        "mondtam",
+        "mondjak"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "My words came before her look: mondtam volna.",
+        "es": "Mis palabras fueron antes de su mirada: mondtam volna."
+      },
+      "wrong": {
+        "mondanék": {
+          "en": "mondanék volna is not a form: before volna comes the past.",
+          "es": "mondanék volna no es una forma: delante de volna va el pasado."
+        },
+        "mondjak": {
+          "en": "mondjak is the j-form and does not go with volna.",
+          "es": "mondjak es la forma con j y no va con volna."
+        }
+      },
+      "examples": [
+        "Mintha mondtam volna valami rosszat.",
+        "Úgy tesz, mintha mindent értett volna."
+      ],
+      "tr": {
+        "en": "Anna looks at me as if I had said something strange.",
+        "es": "Anna me mira como si yo hubiera dicho algo raro."
+      }
+    },
+    {
+      "id": "mintha-c12",
+      "sentence": "Lupita olyan jól beszél magyarul, mintha Budapesten ___ volna.",
+      "options": [
+        "születne",
+        "született",
+        "szülessen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Being born was earlier: past + volna, született volna.",
+        "es": "Nacer fue antes: pasado + volna, született volna."
+      },
+      "wrong": {
+        "születne": {
+          "en": "Before volna comes the past, not the conditional.",
+          "es": "Delante de volna va el pasado, no el condicional."
+        },
+        "szülessen": {
+          "en": "szülessen is the j-form; it does not go with mintha or volna.",
+          "es": "szülessen es la forma con j; no va con mintha ni con volna."
+        }
+      },
+      "examples": [
+        "Mintha itt nőtt volna fel.",
+        "Olyan, mintha mindig itt lakott volna."
+      ],
+      "tr": {
+        "en": "Lupita speaks Hungarian so well, as if she had been born in Budapest.",
+        "es": "Lupita habla tan bien el húngaro como si hubiera nacido en Budapest."
+      }
+    },
+    {
+      "id": "mintha-f10",
+      "kind": "form",
+      "verb": "van",
+      "person": "mintha (korábban)",
+      "answer": "lett volna",
+      "table": "mintha-forms"
+    },
+    {
+      "id": "mintha-c13",
+      "sentence": "Olyan sápadt vagy, mintha szellemet ___ volna.",
+      "options": [
+        "látnál",
+        "láttál",
+        "lássál"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "You saw it before now: láttál volna.",
+        "es": "Lo viste antes: láttál volna."
+      },
+      "wrong": {
+        "látnál": {
+          "en": "látnál volna is not a form: before volna comes the past.",
+          "es": "látnál volna no es una forma: delante de volna va el pasado."
+        },
+        "lássál": {
+          "en": "lássál is the j-form and does not go with volna.",
+          "es": "lássál es la forma con j y no va con volna."
+        }
+      },
+      "examples": [
+        "Mintha nem is hallottál volna.",
+        "Úgy nézel ki, mintha sírtál volna."
+      ],
+      "tr": {
+        "en": "You are so pale, as if you had seen a ghost.",
+        "es": "Estás tan pálido como si hubieras visto un fantasma."
+      }
+    },
+    {
+      "id": "mintha-f11",
+      "kind": "form",
+      "verb": "van",
+      "person": "ti",
+      "answer": "lennétek",
+      "table": "mintha-persons"
+    },
+    {
+      "id": "mintha-w04",
+      "kind": "why",
+      "es": "Úgy viselkedik, mintha ő lenne a főnök.",
+      "target": "lenne",
+      "tr": {
+        "en": "He behaves as if he were the boss.",
+        "es": "Se porta como si fuera el jefe."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The conditional: it only seems so",
+            "es": "Condicional: solo lo parece"
+          }
+        },
+        {
+          "text": {
+            "en": "He will be the boss in the future",
+            "es": "Será el jefe en el futuro"
+          },
+          "wrong": {
+            "en": "The future would be lesz. lenne says it is not really true now.",
+            "es": "El futuro sería lesz. lenne dice que ahora no es realmente así."
+          }
+        },
+        {
+          "text": {
+            "en": "The conditional makes it a polite sentence",
+            "es": "El condicional hace la frase cortés"
+          },
+          "wrong": {
+            "en": "Nothing is asked here; the sentence is rather a criticism.",
+            "es": "Aquí no se pide nada; la frase es más bien una crítica."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "mintha-c14",
+      "sentence": "Miért nézel így rám, mintha én ___ a hibás?",
+      "options": [
+        "legyek",
+        "lennék",
+        "lenne"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "mintha + conditional, first person: lennék.",
+        "es": "mintha + condicional, primera persona: lennék."
+      },
+      "wrong": {
+        "legyek": {
+          "en": "legyek is the j-form, not the conditional.",
+          "es": "legyek es la forma con j, no el condicional."
+        },
+        "lenne": {
+          "en": "lenne is for he or she, but the subject is én.",
+          "es": "lenne es para él o ella, pero el sujeto es én."
+        }
+      },
+      "examples": [
+        "Úgy néz rám, mintha idegen lennék.",
+        "Mintha én lennék a főnök!"
+      ],
+      "tr": {
+        "en": "Why are you looking at me like that, as if I were to blame?",
+        "es": "¿Por qué me miras así, como si yo tuviera la culpa?"
+      }
+    },
+    {
+      "id": "mintha-f12",
+      "kind": "form",
+      "verb": "megy",
+      "person": "te",
+      "answer": "mennél",
+      "table": "mintha-persons"
+    }
+  ]
+}
