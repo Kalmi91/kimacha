@@ -100,7 +100,15 @@ export async function ensureSeeded(pair: string): Promise<void> {
 }
 
 // Records one answer to a word; returns the previous row (null: none) so an undo can restore it. Never throws.
-export async function recordWordAnswer(itemId: string, knew: boolean, pair: string): Promise<MissedRow | null> {
+// One at a time: the read and the write of a row must not interleave, or one of two misses is lost.
+let lastRecord: Promise<unknown> = Promise.resolve();
+export function recordWordAnswer(itemId: string, knew: boolean, pair: string): Promise<MissedRow | null> {
+  const run = lastRecord.then(() => recordNow(itemId, knew, pair));
+  lastRecord = run;
+  return run;
+}
+
+async function recordNow(itemId: string, knew: boolean, pair: string): Promise<MissedRow | null> {
   try {
     if (!isWordId(itemId)) return null;
     await ensureSeeded(pair);
