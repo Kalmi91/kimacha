@@ -68,9 +68,11 @@ export function createSpeechRecognition(lib: Lib | null) {
 
   /**
    * Listens in `lang` (e.g. 'es-MX'). `onResult` gets the final transcript (the last callback passed is the one called);
-   * it is not called for an empty result, nor for one that comes after abort().
+   * it is not called for an empty result, nor for one that comes after abort(). `silenceMs`: how long a pause lasts
+   * before the phone ends the sentence (without it the phone's own default).
    */
-  function useRecognizer(lang: string, onResult?: (transcript: string) => void): Recognizer {
+  function useRecognizer(lang: string, onResult?: (transcript: string) => void, opts?: { silenceMs?: number }): Recognizer {
+    const silenceMs = opts?.silenceMs;
     const [listening, setListening] = useState(false);
     const [transcript, setTranscript] = useState('');
     const [error, setError] = useState<string | null>(null);
@@ -130,13 +132,19 @@ export function createSpeechRecognition(lib: Lib | null) {
         }
         accepting.current = true;
         active.current = true;
-        native.start({ lang, interimResults: false, continuous: false, maxAlternatives: 1 });
+        native.start({
+          lang, interimResults: false, continuous: false, maxAlternatives: 1,
+          // Android only, and the library's own type comment says a recognizer may ignore these values
+          ...(silenceMs
+            ? { androidIntentOptions: { EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: silenceMs, EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: silenceMs } }
+            : {}),
+        });
       } catch {
         accepting.current = false;
         active.current = false;
         setError('service-not-allowed');
       }
-    }, [lang]);
+    }, [lang, silenceMs]);
 
     const stop = useCallback(() => {
       try {

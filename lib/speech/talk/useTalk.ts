@@ -33,6 +33,8 @@ export type TalkErrorKind = TalkFail;
 const EMPTY_CLOSE = { say: '', verdict: 'info', done: true, newWords: [] } as const;
 // two "nothing heard" in a row: the microphone opens again only on a tap (M8)
 const MAX_SILENT = 2;
+// a learner thinks between two words: the phone's own short default would end the turn there
+const TALK_SILENCE_MS = 2500;
 
 export function useTalk({ target, source }: { target: PcicTarget; source: Lang }) {
   const lang = speechLang(target);
@@ -58,7 +60,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
   const heardRef = useRef<(text: string) => void>(() => {});
   const logSend = useRef<Promise<void> | null>(null);
 
-  const rec = useRecognizer(lang, (text) => heardRef.current(text));
+  const rec = useRecognizer(lang, (text) => heardRef.current(text), { silenceMs: TALK_SILENCE_MS });
   const { abort: abortRec, start: startRec } = rec;
 
   const commit = useCallback((s: TalkState | null) => {
