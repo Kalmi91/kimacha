@@ -1,0 +1,17 @@
+// Generated, do not edit by hand (ai-workspace kimacha/word-art/styles/to_app.py). See data/wordArt.ts.
+import type { ImageSourcePropType } from 'react-native';
+import { WORD_ART_LINE } from './wordArtLine';
+import { WORD_ART_LINE_2 } from './wordArtLine2';
+import { WORD_ART_LINE_3 } from './wordArtLine3';
+import { WORD_ART_SWEET } from './wordArtSweet';
+import { WORD_ART_SWEET_2 } from './wordArtSweet2';
+import { WORD_ART_SWEET_3 } from './wordArtSweet3';
+import { WORD_ART_RADIO } from './wordArtRadio';
+import { WORD_ART_RADIO_2 } from './wordArtRadio2';
+import { WORD_ART_RADIO_3 } from './wordArtRadio3';
+
+export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio', Record<string, { source: ImageSourcePropType }>> = {
+  line: { ...WORD_ART_LINE, ...WORD_ART_LINE_2, ...WORD_ART_LINE_3 },
+  sweet: { ...WORD_ART_SWEET, ...WORD_ART_SWEET_2, ...WORD_ART_SWEET_3 },
+  radio: { ...WORD_ART_RADIO, ...WORD_ART_RADIO_2, ...WORD_ART_RADIO_3 },
+};

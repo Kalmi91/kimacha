@@ -10,7 +10,7 @@ jest.mock('react-native-safe-area-context', () => ({
 let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 
-const MOTHER = { id: 'h6210', es: 'madre', en: 'mother', exampleEs: 'Es la madre.', exampleEn: 'This is the mother.', kind: 'word' as const, section: 'Test', order: 0 };
+const MOTHER = { id: 'h20011', es: 'madre', en: 'mother', exampleEs: 'Es la madre.', exampleEn: 'This is the mother.', kind: 'word' as const, section: 'Test', order: 0 };
 const LONG = { id: 'zz-long', es: 'electroencefalografista', en: 'EEG technician', exampleEs: 'Es electroencefalografista.', exampleEn: 'She is an EEG technician.', kind: 'word' as const, section: 'Test', order: 1 };
 let mockItems: object[] = [MOTHER, LONG];
 jest.mock('@/data/pcic', () => ({
@@ -147,7 +147,7 @@ describe('Learn tab in the three looks', () => {
     const onNotYet = jest.fn();
     const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la madre.', translation: 'This is the mother.' } };
     const view = render(
-      <ThemeProvider><BeginnerCard sides={sides} itemId="h6210" target="es" colors={Colors.light} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} /></ThemeProvider>,
+      <ThemeProvider><BeginnerCard sides={sides} itemId="h20011" target="es" colors={Colors.light} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} /></ThemeProvider>,
     );
     await flush();
     fireEvent.press(view.getByTestId('intro-not-yet'));

@@ -1,5 +1,5 @@
-// The Rooftop-night word pictures: one small drawing per word, shown in the night skin on the new-word card
-// (components/learn/NightWordCard.tsx) and on the revealed answer (components/learn/AnswerWordArt.tsx). The map is generated
+// The Rooftop-night word pictures: one small drawing per word, shown in the four looks on the new-word card
+// (components/learn/*WordCard.tsx) and on the revealed answer (components/learn/AnswerWordArt.tsx). The map is generated
 // (data/wordArtMap*.ts); data/__tests__/wordArt.test.ts checks that the files, the sizes and the card ids agree.
 // The pictures are shared by every learned language: the ids are the card ids of the same meaning in the A1 and A2 lists
 // (h = Hungarian, o = Spanish, e = English, d = German). Same meaning, not the same spelling; no word list is changed.
@@ -11,6 +11,8 @@ import { WORD_ART_4 } from './wordArtMap4';
 import { WORD_ART_5 } from './wordArtMap5';
 import { WORD_ART_6 } from './wordArtMap6';
 import { WORD_ART_7 } from './wordArtMap7';
+import { WORD_ART_LOOKS } from './wordArtLooks';
+import { WORD_ART_PLAIN } from './wordArtPlain';
 
 // The card of a word without its own picture shows this scene.
 export const DEFAULT_SCENE: ImageSourcePropType = require('../assets/word-art/rooftop/default-scene.webp');
@@ -20,13 +22,33 @@ export type WordArt = { source: ImageSourcePropType; ids: string[] };
 
 export const WORD_ART: Record<string, WordArt> = { ...WORD_ART_1, ...WORD_ART_2, ...WORD_ART_3, ...WORD_ART_4, ...WORD_ART_5, ...WORD_ART_6, ...WORD_ART_7 };
 
-let byId: Map<string, WordArt> | null = null;
+let byId: Map<string, string> | null = null;
 
-/** The picture of a card id, or undefined when the word has none. The index is built on first use and reads no picture; the files load one at a time. */
-export function wordArtFor(id: string): ImageSourcePropType | undefined {
+/** The picture's key of a card id. The index is built on first use and reads no picture; the files load one at a time. */
+function keyFor(id: string): string | undefined {
   if (!byId) {
     byId = new Map();
-    for (const art of Object.values(WORD_ART)) for (const i of art.ids) byId.set(i, art);
+    for (const [key, art] of Object.entries(WORD_ART)) for (const i of art.ids) byId.set(i, key);
   }
-  return byId.get(id)?.source;
+  return byId.get(id);
+}
+
+/** The picture of a card id, or undefined when the word has none. */
+export function wordArtFor(id: string): ImageSourcePropType | undefined {
+  const key = keyFor(id);
+  return key === undefined ? undefined : WORD_ART[key].source;
+}
+
+export type LightLook = keyof typeof WORD_ART_LOOKS;
+
+/** The picture drawn in a light look's own style (the A1 words), or undefined. */
+export function ownWordArtFor(id: string, look: LightLook): ImageSourcePropType | undefined {
+  const key = keyFor(id);
+  return key === undefined ? undefined : WORD_ART_LOOKS[look][key]?.source;
+}
+
+/** The picture in a light look: its own, else without the night backdrop, else the picture itself (a scene of its own). */
+export function lookWordArtFor(id: string, look: LightLook): ImageSourcePropType | undefined {
+  const key = keyFor(id);
+  return key === undefined ? undefined : (WORD_ART_LOOKS[look][key] ?? WORD_ART_PLAIN[key] ?? WORD_ART[key]).source;
 }

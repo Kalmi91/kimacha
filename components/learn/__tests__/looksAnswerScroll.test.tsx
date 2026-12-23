@@ -46,3 +46,74 @@ it('does not scroll a card that fits', () => {
 it('without a result box it scrolls as before', () => {
   expect(scrolledTo(600, null)).toEqual([168]);
 });
+
+// The word's picture is 60 high here: `tight` says the card leaves it out, then the row stands 60 higher.
+it('when the top of the box would be cut the picture goes, and a taller viewport brings it back', () => {
+  const scrollTo = jest.fn();
+  const scroll = { current: { getInnerViewRef: () => ({}), scrollTo } as unknown as ScrollView };
+  const { result } = renderHook(() => useRetypeRowScroll(scroll, { current: box(100, 300) }, 'card-1'));
+  const layout = () => { result.current.rowRef.current = box(result.current.tight ? 540 : 600, 56); };
+  layout();
+  act(() => result.current.setViewportH(500));
+  expect(result.current.tight).toBe(true);
+  layout();
+  act(() => result.current.onContentSize());
+  // the box starts at 100 and stands whole in the view now
+  expect(scrollTo.mock.calls.pop()[0].y).toBe(108);
+  expect(result.current.tight).toBe(true);
+  act(() => result.current.setViewportH(600));
+  expect(result.current.tight).toBe(false);
+  layout();
+  act(() => result.current.onContentSize());
+  expect(result.current.tight).toBe(false);
+});
+
+it('a box that fits keeps its picture, and so does the next card', () => {
+  const scroll = { current: { getInnerViewRef: () => ({}), scrollTo: jest.fn() } as unknown as ScrollView };
+  const top = { current: box(100, 300) };
+  const { result, rerender } = renderHook(({ card }: { card: string }) => useRetypeRowScroll(scroll, top, card), { initialProps: { card: 'card-1' } });
+  result.current.rowRef.current = box(600, 56);
+  act(() => result.current.setViewportH(500));
+  expect(result.current.tight).toBe(true);
+  rerender({ card: 'card-2' });
+  expect(result.current.tight).toBe(false);
+  top.current = box(200, 300);
+  act(() => result.current.onRowLayout());
+  expect(result.current.tight).toBe(false);
+});
+
+// Two or three right answers on a short phone: without the picture (60) it is still 20 too tall, the closer lines (40) make it fit.
+it('when leaving out the picture is not enough the lines stand closer, and the box is whole', () => {
+  const scrollTo = jest.fn();
+  const scroll = { current: { getInnerViewRef: () => ({}), scrollTo } as unknown as ScrollView };
+  const { result } = renderHook(() => useRetypeRowScroll(scroll, { current: box(60, 300) }, 'card-1'));
+  const layout = () => { result.current.rowRef.current = box(result.current.compact ? 500 : result.current.tight ? 540 : 600, 56); };
+  layout();
+  act(() => result.current.setViewportH(500));
+  expect([result.current.tight, result.current.compact]).toEqual([true, false]);
+  layout();
+  act(() => result.current.onContentSize());
+  expect([result.current.tight, result.current.compact]).toEqual([true, true]);
+  layout();
+  act(() => result.current.onContentSize());
+  expect(scrollTo.mock.calls.pop()[0].y).toBe(68);
+  // a taller viewport starts over: with room for everything both come back
+  act(() => result.current.setViewportH(700));
+  layout();
+  act(() => result.current.onContentSize());
+  expect([result.current.tight, result.current.compact]).toEqual([false, false]);
+});
+
+it('a box too tall for any step stays on the retype row and stops asking', () => {
+  const scrollTo = jest.fn();
+  const scroll = { current: { getInnerViewRef: () => ({}), scrollTo } as unknown as ScrollView };
+  const { result } = renderHook(() => useRetypeRowScroll(scroll, { current: box(20, 600) }, 'card-1'));
+  result.current.rowRef.current = box(700, 56);
+  act(() => result.current.setViewportH(500));
+  act(() => result.current.onContentSize());
+  act(() => result.current.onContentSize());
+  const calls = scrollTo.mock.calls.length;
+  act(() => result.current.onContentSize());
+  expect(scrollTo.mock.calls.length).toBe(calls);
+  expect(scrollTo.mock.calls.pop()[0].y).toBe(268);
+});
