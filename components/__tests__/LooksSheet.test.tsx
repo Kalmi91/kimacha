@@ -19,10 +19,13 @@ jest.mock('expo-router', () => ({
 }));
 
 import { fireEvent, render } from '@testing-library/react-native';
-import { Linking, Modal } from 'react-native';
+import { Linking, Modal, StyleSheet } from 'react-native';
 
 import LooksSheet from '@/components/LooksSheet';
 import { LOOK_ART } from '@/constants/lookArt';
+import { SKINS } from '@/constants/Skins';
+import { grammarColorsFor } from '@/lib/grammarColors';
+import { themeKeyFor } from '@/lib/skinTheme';
 import { setLanguage, t } from '@/lib/i18n';
 import { LOOKS_SHEET_KEY } from '@/lib/looksSheet';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -52,6 +55,14 @@ it('an old user on a tab screen sees it, with the looks named as in the app and 
   expect(view.getByText('Thank you to everyone who told us in the vote which looks they like.')).toBeTruthy();
   for (const look of ['night', 'line', 'sweet', 'radio'] as const) {
     expect(view.getByTestId(`looks-sheet-art-${look}`).props.source).toBe(LOOK_ART[look].source);
+  }
+});
+
+it('each picture stands on the ground of its own look', () => {
+  const view = show();
+  for (const [look, skin] of [['night', 'night'], ['line', 'vonal'], ['sweet', 'edes'], ['radio', 'radio']] as const) {
+    const style = StyleSheet.flatten(view.getByTestId(`looks-sheet-tile-${look}`).props.style);
+    expect(style.backgroundColor).toBe(grammarColorsFor(themeKeyFor(skin, SKINS[skin].modes[0], 'brand')).bg);
   }
 });
 

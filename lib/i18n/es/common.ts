@@ -128,7 +128,7 @@ const es: typeof en = {
   looksNews: {
     title: 'Cuatro aspectos nuevos',
     body: (night: string, line: string, sweet: string, radio: string) =>
-      `Ya están aquí ${night}, ${line}, ${sweet} y ${radio}. Tu aspecto no ha cambiado, puedes cambiarlo en Ajustes.`,
+      `Ya están aquí ${night}, ${line}, ${sweet} y ${radio}. Tu aspecto no cambió, puedes cambiarlo en Ajustes.`,
     thanks: 'Gracias a todos los que dieron su opinión en la votación.',
     see: 'Ver los aspectos',
     tell: 'Da tu opinión tú también',
