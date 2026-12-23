@@ -209,6 +209,8 @@ describe('Spanish course order: hard lessons are followed by easier ones', () =>
     'pasiva-ser-participio': 2, 'finales-causales': 3, 'estilo-indirecto': 5, 'oraciones-consecutivas': 2, concesivas: 3,
     'lo-neutro': 3, 'gerundio-participio-construcciones': 3, 'verbos-de-cambio': 4,
     'futuro-condicional-perfecto': 4, 'leismo-laismo': 2, 'probabilidad-con-tiempos': 4, 'marcadores-discursivos': 2, 'relativos-complejos': 3,
+    'comparativas-complejas': 3, 'tiempos-narrativos': 4, 'perifrasis-avanzadas': 3, 'enfasis-orden': 3, 'posicion-adjetivo': 3,
+    'infinitivo-construcciones': 3, 'prefijos-sufijos': 2, 'concordancia-tiempos': 4, 'condicionales-complejas': 4, 'subjuntivo-independiente': 3,
   };
 
   /** The places where the rule breaks: a 5 followed by a 4+, or three 4+ in a row. */
@@ -257,8 +259,9 @@ describe('Spanish course order: the agreed sequence', () => {
     'b1-condicional': ['condicional-simple', 'condicionales-tipo1', 'pluscuamperfecto'],
     'b1-estructuras': ['relativos', 'subjuntivo-relativo', 'perifrasis', 'se-impersonal-pasiva', 'verbos-preposicion', 'verbos-pronominales', 'se-accidental', 'estar-participio', 'por-para-avanzado'],
     'b2-subjuntivo': ['subjuntivo-imperfecto', 'subjuntivo-perfecto', 'condicionales-tipo2-3'],
-    'b2-oraciones': ['pasiva-ser-participio', 'finales-causales', 'estilo-indirecto', 'oraciones-consecutivas', 'concesivas', 'lo-neutro', 'gerundio-participio-construcciones', 'verbos-de-cambio'],
-    'c1-matices': ['futuro-condicional-perfecto', 'leismo-laismo', 'probabilidad-con-tiempos', 'marcadores-discursivos', 'relativos-complejos'],
+    'b2-oraciones': ['pasiva-ser-participio', 'finales-causales', 'estilo-indirecto', 'oraciones-consecutivas', 'concesivas', 'lo-neutro', 'gerundio-participio-construcciones', 'verbos-de-cambio', 'comparativas-complejas', 'tiempos-narrativos', 'perifrasis-avanzadas', 'enfasis-orden', 'posicion-adjetivo'],
+    'c1-matices': ['futuro-condicional-perfecto', 'leismo-laismo', 'probabilidad-con-tiempos', 'marcadores-discursivos', 'relativos-complejos', 'infinitivo-construcciones', 'prefijos-sufijos'],
+    'c1-subjuntivo': ['concordancia-tiempos', 'condicionales-complejas', 'subjuntivo-independiente'],
   };
 
   it('has the agreed units, in order', () => {
