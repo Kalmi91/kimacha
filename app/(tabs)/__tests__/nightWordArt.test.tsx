@@ -1,5 +1,5 @@
-// Look E, first slice: the night skin's new-word card shows the word's picture (or the default rooftop scene) above the card;
-// a question before the answer never shows it, the revealed answer shows the word's own picture, no other skin shows it,
+// Look E, first slice: every skin's A1 new-word and recall card shows the word's picture (night: or the default rooftop scene);
+// a question before the answer never shows it, the revealed answer shows the word's own picture (A2: only night),
 // and a short screen takes the picture away first.
 jest.mock('@/lib/database', () => jest.requireActual('@/lib/database.web'));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
@@ -32,6 +32,7 @@ import { SymbolView } from 'expo-symbols';
 
 import { DEFAULT_SCENE, WORD_ART } from '@/data/wordArt';
 import BeginnerCard from '@/components/learn/BeginnerCard';
+import RecallCard from '@/components/learn/RecallCard';
 import { artScale, fitWordSize, wordSize } from '@/components/learn/NightWordCard';
 import Colors from '@/constants/Colors';
 import type { SkinId } from '@/constants/Skins';
@@ -61,7 +62,7 @@ async function open(skin: SkinId, intro: boolean) {
   return view;
 }
 
-describe('Learn tab: the night skin word picture', () => {
+describe('Learn tab: the word picture', () => {
   let scheme: jest.SpyInstance;
   let focusSpy: jest.SpyInstance;
   beforeEach(() => {
@@ -145,8 +146,16 @@ describe('Learn tab: the night skin word picture', () => {
     }
   });
 
-  it.each<SkinId>(['brutal', 'classic', 'gamer'])('%s: the revealed answer has no picture', async (skin) => {
-    expect((await reveal(skin)).queryByTestId('word-art')).toBeNull();
+  it.each<SkinId>(['brutal', 'classic', 'gamer', 'vonal', 'edes', 'radio'])('%s: the revealed answer shows the picture on A1 and not on A2', async (skin) => {
+    const view = await reveal(skin);
+    expect(view.getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.cat.source);
+    view.unmount();
+    mockLevel = 'A2';
+    try {
+      expect((await reveal(skin)).queryByTestId('word-art')).toBeNull();
+    } finally {
+      mockLevel = 'A1';
+    }
   });
 
   it('night on a short screen: the revealed answer has no picture, the answer and the grade buttons stay', async () => {
@@ -160,10 +169,25 @@ describe('Learn tab: the night skin word picture', () => {
     }
   });
 
-  it.each<SkinId>(['brutal', 'classic', 'gamer'])('%s: the new-word card has no picture box', async (skin) => {
+  it.each<SkinId>(['brutal', 'classic', 'gamer'])('%s: the new-word card shows the picture of the word, and no box for a word without one', async (skin) => {
     const view = await open(skin, true);
     expect(view.getByTestId('intro-word')).toHaveTextContent('gato');
+    expect(view.getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.cat.source);
+    await act(async () => { fireEvent.press(view.getByTestId('intro-learned')); });
+    await flush();
+    expect(view.getByTestId('intro-word')).toHaveTextContent('vida');
     expect(view.queryByTestId('word-art')).toBeNull();
+  });
+
+  it('the next-day recall card shows the picture of the word; a card with a photo keeps only the photo', () => {
+    const sides = { word: 'gato', translation: 'cat' };
+    const props = { target: 'es', colors: Colors.light, onAnswer: () => {}, onDockHeight: () => {}, dockH: 0 } as const;
+    const view = render(<ThemeProvider><RecallCard {...props} sides={sides} itemId={CAT.id} /></ThemeProvider>);
+    expect(view.getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.cat.source);
+    expect(view.queryByTestId('recall-word')).toBeNull();
+    view.rerender(<ThemeProvider><RecallCard {...props} sides={{ ...sides, image: mockPhoto }} itemId={CAT.id} /></ThemeProvider>);
+    expect(view.queryByTestId('word-art')).toBeNull();
+    expect(view.getByTestId('learn-image')).toBeTruthy();
   });
 
   it('night on a short screen: the picture goes away, the word and the buttons stay', async () => {

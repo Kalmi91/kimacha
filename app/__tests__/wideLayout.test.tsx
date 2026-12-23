@@ -210,11 +210,11 @@ describe('the side bar', () => {
 
 describe('the new-word card', () => {
   const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la madre.', translation: 'This is the mother.' } };
-  const card = (skin: SkinId) =>
+  const card = (skin: SkinId, itemId = 'zz-no-art') =>
     open(
       skin,
       <WideColumn>
-        <BeginnerCard sides={sides} itemId="h6210" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />
+        <BeginnerCard sides={sides} itemId={itemId} target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />
       </WideColumn>,
     );
 
@@ -245,6 +245,14 @@ describe('the new-word card', () => {
       expect(view.getByTestId(id).props.accessibilityRole).toBe('button');
       expect(view.getByTestId(id).props.focusable).not.toBe(false);
     }
+  });
+
+  it.each([['night', 'night-word'], ['edes', 'sweet-word'], ['radio', 'radio-word'], ['vonal', 'line-word'], ['brutal', 'learn-card']] as const)('%s: a word with a picture shows it in the wide card', async (skin, id) => {
+    size(1280, 720);
+    const view = await card(skin, 'h6210');
+    expect(view.getByTestId(id)).toBeTruthy();
+    expect(view.getByTestId('word-art')).toBeTruthy();
+    expect(view.queryByTestId('look-art')).toBeNull();
   });
 
   it('phone: as before, one under the other', async () => {

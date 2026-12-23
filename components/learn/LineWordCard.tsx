@@ -7,17 +7,18 @@ import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
+import { hasWordArt } from '@/data/wordArt';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
-import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
+import { artScale, NIGHT_MAX_WIDTH, NightWordArt } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
 // Look H (One line), the new-word card: no frame, the one-line cat from edge to edge of the screen, the word very large
-// under it, one round black speaker beside the example. Short screen / large font: the picture goes first.
+// under it, one round black speaker beside the example. A word with its own picture shows that instead of the cat. Short screen / large font: the picture goes first.
 
 // In the drawing (390 x 270) the line leaves both edges at y = 244 with a stroke of 4: plain Views carry it on to the screen's edges.
 function LineArt({ g }: { g: GrammarColors }) {
@@ -40,18 +41,18 @@ function LineArt({ g }: { g: GrammarColors }) {
   );
 }
 
-type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+type Props = { sides: IntroSides; itemId?: string; target: Lang; colors: ColorScheme; g: GrammarColors };
 
-export default function LineWordCard({ sides, target, colors, g }: Props) {
+export default function LineWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   // the text column (padding 28) minus the word's own speaker
   const size = fitLookWord(sides.word, 78, Math.min(width, NIGHT_MAX_WIDTH) - 56 - 52, 0.54, fontScale, 0.52);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   return (
     <View testID="line-word" style={[styles.wrap, wide && styles.wideWrap]}>
-      {!sides.image && <LineArt g={g} />}
+      {!sides.image && (hasWordArt(itemId) ? <View style={[styles.wordArt, wide && height < 800 && styles.lowWordArt]}><NightWordArt itemId={itemId} g={g} /></View> : <LineArt g={g} />)}
       <View testID="learn-card" style={styles.text} accessibilityLabel={s.pcic.newBadge}>
         <View style={styles.wordRow}>
           <Text variant="word" testID="intro-word" accessibilityLabel={`${s.pcic.newWord}: ${sides.word}`} style={[styles.word, { color: g.ink, fontSize: size, lineHeight: Math.round(size * 1.2) }]}>{sides.word}</Text>
@@ -78,6 +79,9 @@ const styles = StyleSheet.create({
   wrap: { width: '100%', flexGrow: 1, justifyContent: 'center' },
   wideWrap: { flexGrow: 0, paddingTop: 16 },
   artRow: { flexDirection: 'row', alignSelf: 'stretch' },
+  wordArt: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 28 },
+  // a laptop window is low, as at the cat
+  lowWordArt: { maxWidth: NIGHT_MAX_WIDTH * 0.7 },
   text: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 28, paddingTop: 18 },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   word: { flexShrink: 1, letterSpacing: -1 },

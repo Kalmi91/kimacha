@@ -31,6 +31,7 @@ import LookHeader from '@/components/learn/LookHeader';
 import en from '@/lib/i18n/en';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { WORD_ART } from '@/data/wordArt';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
@@ -126,10 +127,23 @@ describe('Learn tab in the three looks', () => {
     expect(flat(view.getByTestId('learn-dock-pair')).flexDirection).toBe('row');
   });
 
+  it.each(['vonal', 'edes'] as const)('%s: a word with its own picture shows it instead of the look picture, and it goes first on a short screen', async (skin) => {
+    const view = await open(skin);
+    expect(view.getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.mother.source);
+    expect(view.queryByTestId('look-art')).toBeNull();
+    view.unmount();
+    mockWindow = { width: 360, height: 520, scale: 2, fontScale: 1 };
+    const small = await open(skin);
+    expect(small.queryByTestId('word-art')).toBeNull();
+    expect(small.queryByTestId('look-art')).toBeNull();
+    expect(small.getByTestId('intro-learned')).toBeTruthy();
+  });
+
   it.each([
     ['vonal', 'line-word', 'line'],
     ['edes', 'sweet-word', 'sweet'],
-  ] as const)('%s: its own card and picture, no word picture', async (skin, card, look) => {
+  ] as const)('%s: its own card, and its own picture for a word without one', async (skin, card, look) => {
+    mockItems = [{ ...MOTHER, id: 'zz-no-art' }];
     const view = await open(skin);
     expect(view.getByTestId(card)).toBeTruthy();
     expect(view.queryByTestId('night-word')).toBeNull();
@@ -176,6 +190,7 @@ describe('Learn tab in the three looks', () => {
       mockWindow = win;
       const view = await open(skin);
       expect(view.queryByTestId('look-art')).toBeNull();
+      expect(view.queryByTestId('word-art')).toBeNull();
       expect(view.getByTestId('intro-word')).toHaveTextContent('madre');
       expect(view.getByTestId('intro-learned')).toBeTruthy();
       expect(view.getByTestId('intro-not-yet')).toBeTruthy();

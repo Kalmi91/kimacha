@@ -281,7 +281,7 @@ export default function PcicCardView({
 
   // The A1 next-day recall card (components/learn/RecallCard.tsx) comes first, before the matching window and the queue.
   if (recallCard && handleRecall) {
-    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<RecallCard key={recallCard.itemId} sides={recallCard.sides} target={target} colors={colors} onAnswer={handleRecall} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />{footer}</View>;
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<RecallCard key={recallCard.itemId} sides={recallCard.sides} itemId={recallCard.itemId} target={target} colors={colors} onAnswer={handleRecall} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />{footer}</View>;
   }
   // The A1 matching window (components/learn/LearnMatchWindow.tsx) comes before the next card; the header (with the 💬 button) stays.
   if (matchWindow && handleMatchDone) {

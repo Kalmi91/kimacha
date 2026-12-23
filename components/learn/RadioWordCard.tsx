@@ -7,28 +7,31 @@ import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
+import { hasWordArt } from '@/data/wordArt';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
-import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
+import { artScale, NIGHT_MAX_WIDTH, NightWordArt } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
 // Look A (Kitchen radio), the new-word card: a shelf with a radio, a flower pot and a cup standing on a white card with
-// a green frame, "New word" in red, the word large and green with a round speaker. Short screen / large font: the shelf
+// a green frame, "New word" in red, the word large and green with a round speaker. A word with its own picture shows that
+// instead of the shelf. Short screen / large font: the shelf
 // shrinks and goes first. Wide window: the shelf stands beside the card, both on the same floor.
 
-type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+type Props = { sides: IntroSides; itemId?: string; target: Lang; colors: ColorScheme; g: GrammarColors };
 
-export default function RadioWordCard({ sides, target, colors, g }: Props) {
+export default function RadioWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
   const { width, height, fontScale } = useWindowDimensions();
   const column = Math.min(width, NIGHT_MAX_WIDTH) - 40;
   // the card's own padding and frame, the speaker and the gap
   const size = fitLookWord(sides.word, 56, column - 40 - 70, 0.64, fontScale, 0.59);
   const say = wordSpeakers(sides, target);
+  const ownArt = hasWordArt(itemId);
   const wide = useWideLayout();
   const scale = wide ? 1 : artScale(height, fontScale);
   const art = LOOK_ART.radio;
@@ -54,7 +57,8 @@ export default function RadioWordCard({ sides, target, colors, g }: Props) {
           </View>
         )}
       </View>
-      {!sides.image && scale > 0 && (
+      {!sides.image && ownArt && <View style={wide ? styles.side : styles.wordArt}><NightWordArt itemId={itemId} g={g} /></View>}
+      {!sides.image && !ownArt && scale > 0 && (
         <View testID="look-art" style={[styles.art, wide && styles.side]}>
           {/* height: 'auto' as in CardNote: on web the file's own pixel height would override the aspect ratio. */}
           <Image source={art.source} style={wide ? [styles.shelfWide, { aspectRatio: art.ratio }] : { width: column * scale, height: (column * scale) / art.ratio }} accessible={false} />
@@ -70,6 +74,7 @@ const styles = StyleSheet.create({
   wideWrap: { flexGrow: 0, paddingTop: 16, maxWidth: 2 * NIGHT_MAX_WIDTH + 20, flexDirection: 'row-reverse', alignItems: 'flex-end', gap: 20 },
   side: { flex: 1, maxWidth: NIGHT_MAX_WIDTH },
   art: { alignItems: 'center' },
+  wordArt: { marginBottom: 14 },
   shelfWide: { width: '100%', height: 'auto' },
   card: { borderWidth: 2, borderRadius: 12, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 18, gap: 4 },
   badge: { fontSize: 16, fontWeight: '700' },

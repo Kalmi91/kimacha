@@ -11,6 +11,7 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
+import { CardWordArt } from '@/components/learn/AnswerWordArt';
 import DockedAction from '@/components/learn/DockedAction';
 import { useWideLayout } from '@/lib/useWideLayout';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
@@ -20,6 +21,8 @@ type ColorScheme = (typeof Colors)['light'];
 
 type Props = {
   sides: IntroSides;
+  /** The card's id: the word's picture is picked by it. */
+  itemId?: string;
   /** The language the word is in: the voice of the reveal and of the speaker buttons. */
   target: Lang;
   colors: ColorScheme;
@@ -35,7 +38,7 @@ type Props = {
 // shows the word and its example in the target language and reads the word aloud; then "I knew it" (the word goes to the
 // same day's typing) or "I didn't" (back to the matching window). The session decides what the buttons do
 // (lib/learn/usePcicSession.ts). The parent keys it per word, so the next word starts hidden.
-export default function RecallCard({ sides, target, colors, onAnswer, onDockHeight, dockH, dockLift = 0 }: Props) {
+export default function RecallCard({ sides, itemId, target, colors, onAnswer, onDockHeight, dockH, dockLift = 0 }: Props) {
   const wide = useWideLayout();
   const s = t();
   const locale = speechLang(target);
@@ -68,6 +71,7 @@ export default function RecallCard({ sides, target, colors, onAnswer, onDockHeig
         <CardShell compact colors={colors}>
           <Text testID="recall-source" style={[styles.source, { color: colors.text }]}>{sides.translation}</Text>
           <CardNote image={sides.image} colors={colors} />
+          <CardWordArt itemId={itemId} hidden={!!sides.image} />
           {sides.example && (
             <Text testID="recall-source-example" style={[pcicStyles.hintText, styles.sourceExample, { color: colors.tabIconDefault }]}>{sides.example.translation}</Text>
           )}

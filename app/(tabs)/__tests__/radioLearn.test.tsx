@@ -31,6 +31,7 @@ import LookHeader from '@/components/learn/LookHeader';
 import en from '@/lib/i18n/en';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { WORD_ART } from '@/data/wordArt';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
@@ -106,7 +107,20 @@ describe('Learn tab in Kitchen radio', () => {
     expect([onTired.mock.calls.length, onUndo.mock.calls.length]).toEqual([1, 1]);
   });
 
-  it('its own card with the shelf, no word picture, "New word" in red, the word green', async () => {
+  it('radio: a word with its own picture shows it instead of the look picture, and it goes first on a short screen', async () => {
+    const view = await open('radio');
+    expect(view.getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.mother.source);
+    expect(view.queryByTestId('look-art')).toBeNull();
+    view.unmount();
+    mockWindow = { width: 360, height: 520, scale: 2, fontScale: 1 };
+    const small = await open('radio');
+    expect(small.queryByTestId('word-art')).toBeNull();
+    expect(small.queryByTestId('look-art')).toBeNull();
+    expect(small.getByTestId('intro-learned')).toBeTruthy();
+  });
+
+  it('its own card with the shelf for a word without a picture, "New word" in red, the word green', async () => {
+    mockItems = [{ ...MOTHER, id: 'zz-no-art' }];
     const view = await open('radio');
     expect(view.getByTestId('radio-word')).toBeTruthy();
     expect(view.queryByTestId('night-word')).toBeNull();
@@ -151,6 +165,7 @@ describe('Learn tab in Kitchen radio', () => {
   });
 
   it('on a short screen or with a huge font the shelf shrinks and goes, word and buttons stay', async () => {
+    mockItems = [{ ...MOTHER, id: 'zz-no-art' }];
     mockWindow = { width: 390, height: 760, scale: 2, fontScale: 1 };
     const small = await open('radio');
     expect(flat(small.getByTestId('look-art').findByType(RN.Image)).width as number).toBeLessThan(350);

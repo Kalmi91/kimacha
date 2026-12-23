@@ -10,6 +10,7 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
+import { CardWordArt } from '@/components/learn/AnswerWordArt';
 import DockedAction from '@/components/learn/DockedAction';
 import NightWordCard from '@/components/learn/NightWordCard';
 import LineWordCard from '@/components/learn/LineWordCard';
@@ -26,7 +27,7 @@ type ColorScheme = (typeof Colors)['light'];
 
 type Props = {
   sides: IntroSides;
-  /** The card's id: the night skin picks the word's picture by it. */
+  /** The card's id: the word's picture is picked by it. */
   itemId?: string;
   /** The language the word is in: the voice of both speaker buttons. */
   target: Lang;
@@ -73,11 +74,11 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
         contentContainerStyle={pcicStyles.cardScrollContent}
       >
         {look === 'line' ? (
-          <LineWordCard sides={sides} target={target} colors={colors} g={g} />
+          <LineWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'sweet' ? (
-          <SweetWordCard sides={sides} target={target} colors={colors} g={g} />
+          <SweetWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'radio' ? (
-          <RadioWordCard sides={sides} target={target} colors={colors} g={g} />
+          <RadioWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (
@@ -92,6 +93,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
           </View>
           <WebSoundHint langs={[target]} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
+          <CardWordArt itemId={itemId} hidden={!!sides.image} />
           {sides.example && (
             <View style={styles.exampleBlock}>
               <View style={pcicStyles.wordRow}>
