@@ -84,6 +84,7 @@ export const ES_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'leismo-laismo', load: () => packEntry('grammar-es', 'leismo-laismo') },
   { id: 'probabilidad-con-tiempos', load: () => packEntry('grammar-es', 'probabilidad-con-tiempos') },
   { id: 'concordancia-tiempos', load: () => packEntry('grammar-es', 'concordancia-tiempos') },
+  { id: 'condicionales-complejas', load: () => packEntry('grammar-es', 'condicionales-complejas') },
   { id: 'relativos-complejos', load: () => packEntry('grammar-es', 'relativos-complejos') },
   { id: 'condicionales-tipo2-3', load: () => packEntry('grammar-es', 'condicionales-tipo2-3') },
   { id: 'estilo-indirecto', load: () => packEntry('grammar-es', 'estilo-indirecto') },

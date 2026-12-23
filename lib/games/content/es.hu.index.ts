@@ -81,6 +81,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'leismo-laismo': () => require('@/data/games/grammar-hu/es/leismo-laismo.json'),
   'probabilidad-con-tiempos': () => require('@/data/games/grammar-hu/es/probabilidad-con-tiempos.json'),
   'concordancia-tiempos': () => require('@/data/games/grammar-hu/es/concordancia-tiempos.json'),
+  'condicionales-complejas': () => require('@/data/games/grammar-hu/es/condicionales-complejas.json'),
   'relativos-complejos': () => require('@/data/games/grammar-hu/es/relativos-complejos.json'),
   'condicionales-tipo2-3': () => require('@/data/games/grammar-hu/es/condicionales-tipo2-3.json'),
   'estilo-indirecto': () => require('@/data/games/grammar-hu/es/estilo-indirecto.json'),

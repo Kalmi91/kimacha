@@ -143,6 +143,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'futuro-condicional-perfecto': 'exam',
   'probabilidad-con-tiempos': 'exam',
   'concordancia-tiempos': 'exam',
+  'condicionales-complejas': 'exam',
   'relativos-complejos': 'exam',
   'leismo-laismo': 'exam',
   'marcadores-discursivos': 'core',

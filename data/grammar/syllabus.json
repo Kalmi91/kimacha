@@ -622,6 +622,13 @@
       "unit": "c1-subjuntivo",
       "title": { "en": "Which past or present subjunctive: matching the tenses", "es": "La concordancia de tiempos" },
       "blurb": { "en": "Quiero que vengas, quería que vinieras.", "es": "Quiero que vengas, quería que vinieras." }
+    },
+    {
+      "id": "condicionales-complejas",
+      "level": "C1",
+      "unit": "c1-subjuntivo",
+      "title": { "en": "Conditions without a simple si", "es": "Condiciones más allá de si" },
+      "blurb": { "en": "De haberlo sabido, como no vengas, por si llueve.", "es": "De haberlo sabido, como no vengas, por si llueve." }
     }
   ]
 }

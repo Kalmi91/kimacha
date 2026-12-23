@@ -851,6 +851,22 @@
     { "id": "es-bt-c1-24", "level": "C1", "topic": "concordancia-tiempos", "kind": "gap",
       "lines": ["El chofer maneja como si ___ toda la calle."],
       "options": ["sea suya","es suya","haya sido suya","fuera suya"], "correct": 3,
-      "why": "Como si always takes the imperfect or pluperfect subjunctive." }
+      "why": "Como si always takes the imperfect or pluperfect subjunctive." },
+    { "id": "es-bt-c1-25", "level": "C1", "topic": "condicionales-complejas", "kind": "gap",
+      "lines": ["Si hubiera guardado la factura, ahora no ___ este problema."],
+      "options": ["tendré","tengo","tendría","habré tenido"], "correct": 2,
+      "why": "An unreal past condition with a present result takes the conditional." },
+    { "id": "es-bt-c1-26", "level": "C1", "topic": "condicionales-complejas", "kind": "gap",
+      "lines": ["De ___ que iba a haber bloqueo, habría tomado el metro."],
+      "options": ["haber sabido","hubiera sabido","había sabido","sabré"], "correct": 0,
+      "why": "De replaces si and takes an infinitive." },
+    { "id": "es-bt-c1-27", "level": "C1", "topic": "condicionales-complejas", "kind": "gap",
+      "lines": ["El seguro paga a menos que el conductor ___ sin licencia."],
+      "options": ["maneja","maneje","manejará","manejar"], "correct": 1,
+      "why": "A menos que always takes the subjunctive." },
+    { "id": "es-bt-c1-28", "level": "C1", "topic": "condicionales-complejas", "kind": "gap",
+      "lines": ["Deja la puerta abierta por si tu tía ___ sin llaves."],
+      "options": ["llegue","llegar","llegará","llega"], "correct": 3,
+      "why": "Por si takes the indicative." }
   ]
 }

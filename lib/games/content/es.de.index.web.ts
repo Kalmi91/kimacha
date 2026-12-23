@@ -83,6 +83,7 @@ export const ES_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'leismo-laismo': () => packEntry('grammar-de-es', 'leismo-laismo'),
   'probabilidad-con-tiempos': () => packEntry('grammar-de-es', 'probabilidad-con-tiempos'),
   'concordancia-tiempos': () => packEntry('grammar-de-es', 'concordancia-tiempos'),
+  'condicionales-complejas': () => packEntry('grammar-de-es', 'condicionales-complejas'),
   'relativos-complejos': () => packEntry('grammar-de-es', 'relativos-complejos'),
   'condicionales-tipo2-3': () => packEntry('grammar-de-es', 'condicionales-tipo2-3'),
   'estilo-indirecto': () => packEntry('grammar-de-es', 'estilo-indirecto'),
