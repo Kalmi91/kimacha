@@ -52,8 +52,7 @@ export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay'
 
 export default function PcicCardView({
   loading,
-  level,
-  band,
+  level, band,
   setLevelSheetOpen,
   newOrder,
   dueRemaining,
@@ -188,8 +187,7 @@ export default function PcicCardView({
   const headerRow = look ? (
     <SkinHeader>
       <LookHeader
-        level={level}
-        onLevel={() => setLevelSheetOpen(true)}
+        level={levelName(level, band)} onLevel={() => setLevelSheetOpen(true)}
         showTired={!!showTired}
         tired={!!tired}
         onTired={() => handleTired?.()}
@@ -269,8 +267,7 @@ export default function PcicCardView({
   const levelSheet = (
     <LevelPickerSheet
       visible={levelSheetOpen}
-      active={level}
-      activeBand={band}
+      active={level} activeBand={band}
       cards={allLevelCards} srsDay={srsDay}
       colors={colors}
       title={s.pcic.chooseLevel}

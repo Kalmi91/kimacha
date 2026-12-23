@@ -10,7 +10,8 @@ jest.mock('react-native-safe-area-context', () => ({
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database';
-import { loadBand } from '@/lib/pcicBands';
+import { loadBand, saveBand } from '@/lib/pcicBands';
+import { ThemeProvider } from '@/lib/ThemeContext';
 import { loadLearnResume } from '@/lib/learnResume';
 import easyIds from '@/data/words/hu/a1-easy.json';
 import { makeFlush } from '@/test-utils/flush';
@@ -49,4 +50,19 @@ it('A1 by default, A1+ once it is picked, and the pick is kept', async () => {
   const again = render(<PcicScreen />);
   await flush();
   expect(again.getByText('A1+ ▾')).toBeTruthy();
+});
+
+it('the header of a new look shows A1+ too', async () => {
+  const db = getDb();
+  await db.setOnboarding('en', 'hu');
+  await db.resetPcicCards();
+  await db.setPcicLevel('A1');
+  await db.setIntroCard(false);
+  await saveBand(db, 'A1', 'plus');
+  await db.setSkin('vonal');
+
+  const screen = render(<ThemeProvider><PcicScreen /></ThemeProvider>);
+  await flush();
+  expect(screen.getByTestId('learn-look-header')).toBeTruthy();
+  expect(screen.getByTestId('learn-level-chip')).toHaveTextContent(/A1\+/);
 });
