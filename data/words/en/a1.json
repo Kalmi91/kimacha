@@ -12545,5 +12545,153 @@
     "sentence_es": "Hago la tarea en la tarde.",
     "sentence_en": "I do my homework in the afternoon.",
     "pos": "verb"
+  },
+  {
+    "id": 5055,
+    "level": "A1",
+    "es": "sí",
+    "en": "yes",
+    "topic": "daily_routine",
+    "topicOrder": 47,
+    "sentence_es": "Sí, quiero un poco de café, por favor.",
+    "sentence_en": "Yes, I want some coffee, please.",
+    "pos": "adv"
+  },
+  {
+    "id": 5057,
+    "level": "A1",
+    "es": "no",
+    "en": "no",
+    "topic": "daily_routine",
+    "topicOrder": 48,
+    "sentence_es": "No, mi hermano no está en casa.",
+    "sentence_en": "No, my brother is not at home.",
+    "pos": "adv"
+  },
+  {
+    "id": 5072,
+    "level": "A1",
+    "es": "el camino",
+    "en": "road",
+    "topic": "daily_routine",
+    "topicOrder": 49,
+    "sentence_es": "El camino a mi casa es muy largo.",
+    "sentence_en": "The road to my house is very long.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 5105,
+    "level": "A1",
+    "es": "feo",
+    "en": "ugly",
+    "topic": "animals",
+    "topicOrder": 56,
+    "sentence_es": "Ese perro es pequeño y feo.",
+    "sentence_en": "That dog is small and ugly.",
+    "pos": "adj"
+  },
+  {
+    "id": 5113,
+    "level": "A1",
+    "es": "el menú",
+    "en": "menu",
+    "topic": "food_drink",
+    "topicOrder": 77,
+    "sentence_es": "El menú tiene sopa y ensalada.",
+    "sentence_en": "The menu has soup and salad.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 5123,
+    "level": "A1",
+    "es": "vender",
+    "en": "to sell",
+    "topic": "jobs",
+    "topicOrder": 71,
+    "sentence_es": "Quieren vender el carro viejo.",
+    "sentence_en": "They want to sell the old car.",
+    "pos": "verb"
+  },
+  {
+    "id": 5146,
+    "level": "A1",
+    "es": "muy",
+    "en": "very",
+    "topic": "daily_routine",
+    "topicOrder": 50,
+    "sentence_es": "Mi abuela es muy amable.",
+    "sentence_en": "My grandmother is very kind.",
+    "pos": "adv"
+  },
+  {
+    "id": 5385,
+    "level": "A1",
+    "es": "la canción",
+    "en": "song",
+    "topic": "daily_routine",
+    "topicOrder": 51,
+    "sentence_es": "A mi hermana le gusta mucho esta canción.",
+    "sentence_en": "My sister likes this song a lot.",
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": 5386,
+    "level": "A1",
+    "es": "el fútbol",
+    "en": "soccer",
+    "topic": "days_months",
+    "topicOrder": 52,
+    "sentence_es": "Jugamos fútbol los sábados.",
+    "sentence_en": "We play soccer on Saturdays.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 5387,
+    "level": "A1",
+    "es": "el tenis (deporte)",
+    "en": "tennis",
+    "topic": "days_months",
+    "topicOrder": 53,
+    "sentence_es": "Mi tío juega tenis los domingos.",
+    "sentence_en": "My uncle plays tennis on Sundays.",
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": 5388,
+    "level": "A1",
+    "es": "comer",
+    "en": "to eat",
+    "topic": "daily_routine",
+    "topicOrder": 52,
+    "sentence_es": "Los niños quieren comer un poco de pan.",
+    "sentence_en": "The children want to eat some bread.",
+    "pos": "verb"
+  },
+  {
+    "id": 5389,
+    "level": "A1",
+    "es": "ver",
+    "en": "to see",
+    "topic": "daily_routine",
+    "topicOrder": 53,
+    "sentence_es": "Puedo ver el parque desde mi ventana.",
+    "sentence_en": "I can see the park from my window.",
+    "pos": "verb"
+  },
+  {
+    "id": 5390,
+    "level": "A1",
+    "es": "sentarse",
+    "en": "to sit",
+    "topic": "daily_routine",
+    "topicOrder": 54,
+    "sentence_es": "Quiero sentarme aquí con mi abuela.",
+    "sentence_en": "I want to sit here with my grandmother.",
+    "pos": "verb"
   }
 ]
