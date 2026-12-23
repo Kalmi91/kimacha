@@ -1726,6 +1726,525 @@
       "why": "Short answer with she: she doesn't."
     },
     {
+      "id": "en-bt-a2-49",
+      "level": "A2",
+      "topic": "indefinite_pronouns",
+      "kind": "gap",
+      "lines": [
+        "Is there ___ in the kitchen? I can hear a voice."
+      ],
+      "options": [
+        "anywhere",
+        "everything",
+        "anybody",
+        "somewhere"
+      ],
+      "correct": 2,
+      "why": "A question about a person: anybody."
+    },
+    {
+      "id": "en-bt-a2-50",
+      "level": "A2",
+      "topic": "indefinite_pronouns",
+      "kind": "gap",
+      "lines": [
+        "I'm hungry, but there is ___ in the fridge."
+      ],
+      "options": [
+        "nothing",
+        "anything",
+        "nobody",
+        "nowhere"
+      ],
+      "correct": 0,
+      "why": "Positive verb, negative meaning, a thing: nothing."
+    },
+    {
+      "id": "en-bt-a2-51",
+      "level": "A2",
+      "topic": "indefinite_pronouns",
+      "kind": "gap",
+      "lines": [
+        "– Where are my keys?",
+        "– I don't know. I can't see them ___."
+      ],
+      "options": [
+        "nowhere",
+        "somewhere",
+        "nothing",
+        "anywhere"
+      ],
+      "correct": 3,
+      "why": "After a negative verb: anywhere."
+    },
+    {
+      "id": "en-bt-a2-52",
+      "level": "A2",
+      "topic": "indefinite_pronouns",
+      "kind": "gap",
+      "lines": [
+        "Everybody in my family ___ coffee."
+      ],
+      "options": [
+        "like",
+        "likes",
+        "are liking",
+        "liking"
+      ],
+      "correct": 1,
+      "why": "Everybody takes a singular verb: likes."
+    },
+    {
+      "id": "en-bt-a2-53",
+      "level": "A2",
+      "topic": "indefinite_pronouns",
+      "kind": "gap",
+      "lines": [
+        "I want to buy ___ for my sister's birthday."
+      ],
+      "options": [
+        "nice something",
+        "something of nice",
+        "something nice",
+        "some nice"
+      ],
+      "correct": 2,
+      "why": "The adjective goes after something: something nice."
+    },
+    {
+      "id": "en-bt-a2-54",
+      "level": "A2",
+      "topic": "indefinite_pronouns",
+      "kind": "gap",
+      "lines": [
+        "– What did you say?",
+        "– I didn't say ___."
+      ],
+      "options": [
+        "anything",
+        "nothing",
+        "nobody",
+        "no thing"
+      ],
+      "correct": 0,
+      "why": "Only one negative in the sentence: didn't + anything."
+    },
+    {
+      "id": "en-bt-a2-55",
+      "level": "A2",
+      "topic": "subject_questions",
+      "kind": "gap",
+      "lines": [
+        "– ___ this photo?",
+        "– My brother. He loves taking pictures."
+      ],
+      "options": [
+        "Who did take",
+        "Who did took",
+        "Who does took",
+        "Who took"
+      ],
+      "correct": 3,
+      "why": "Who is the subject, so there is no did: Who took...?"
+    },
+    {
+      "id": "en-bt-a2-56",
+      "level": "A2",
+      "topic": "subject_questions",
+      "kind": "gap",
+      "lines": [
+        "– What ___ last night?",
+        "– There was a big storm."
+      ],
+      "options": [
+        "did happened",
+        "happened",
+        "was happen",
+        "does happened"
+      ],
+      "correct": 1,
+      "why": "What is the subject, so there is no did: What happened?"
+    },
+    {
+      "id": "en-bt-a2-57",
+      "level": "A2",
+      "topic": "subject_questions",
+      "kind": "gap",
+      "lines": [
+        "– Who ___?",
+        "– I called Mia."
+      ],
+      "options": [
+        "called you",
+        "did you called",
+        "did you call",
+        "you called"
+      ],
+      "correct": 2,
+      "why": "Who is the object here: did + you + call."
+    },
+    {
+      "id": "en-bt-a2-58",
+      "level": "A2",
+      "topic": "subject_questions",
+      "kind": "gap",
+      "lines": [
+        "– Who ___ next door?",
+        "– An old couple with two cats."
+      ],
+      "options": [
+        "lives",
+        "does live",
+        "live does",
+        "do lives"
+      ],
+      "correct": 0,
+      "why": "Who is the subject: Who lives...?"
+    },
+    {
+      "id": "en-bt-a2-59",
+      "level": "A2",
+      "topic": "subject_questions",
+      "kind": "gap",
+      "lines": [
+        "– How many people ___ to your party?",
+        "– About twenty."
+      ],
+      "options": [
+        "did come",
+        "did came",
+        "do came",
+        "came"
+      ],
+      "correct": 3,
+      "why": "How many people is the subject, so there is no did: came."
+    },
+    {
+      "id": "en-bt-a2-60",
+      "level": "A2",
+      "topic": "subject_questions",
+      "kind": "gap",
+      "lines": [
+        "– Which team ___ the game?",
+        "– The red one."
+      ],
+      "options": [
+        "did won",
+        "won",
+        "did win",
+        "does won"
+      ],
+      "correct": 1,
+      "why": "Which team is the subject: Which team won...?"
+    },
+    {
+      "id": "en-bt-a2-61",
+      "level": "A2",
+      "topic": "adverbs_manner",
+      "kind": "gap",
+      "lines": [
+        "My grandfather drives very ___."
+      ],
+      "options": [
+        "careful",
+        "care",
+        "carefully",
+        "carefuly"
+      ],
+      "correct": 2,
+      "why": "How does he drive? Adjective + -ly: carefully."
+    },
+    {
+      "id": "en-bt-a2-62",
+      "level": "A2",
+      "topic": "adverbs_manner",
+      "kind": "gap",
+      "lines": [
+        "She speaks English very ___. I understand every word."
+      ],
+      "options": [
+        "well",
+        "good",
+        "goodly",
+        "nice"
+      ],
+      "correct": 0,
+      "why": "The adverb of good is well."
+    },
+    {
+      "id": "en-bt-a2-63",
+      "level": "A2",
+      "topic": "adverbs_manner",
+      "kind": "gap",
+      "lines": [
+        "Please don't talk so ___. I can't understand you."
+      ],
+      "options": [
+        "fastly",
+        "rapid",
+        "speed",
+        "fast"
+      ],
+      "correct": 3,
+      "why": "Fast has one form: a fast car, talk fast."
+    },
+    {
+      "id": "en-bt-a2-64",
+      "level": "A2",
+      "topic": "adverbs_manner",
+      "kind": "gap",
+      "lines": [
+        "The children are playing ___ in the garden."
+      ],
+      "options": [
+        "happy",
+        "happily",
+        "happyly",
+        "happiness"
+      ],
+      "correct": 1,
+      "why": "Happy changes y to i: happily."
+    },
+    {
+      "id": "en-bt-a2-65",
+      "level": "A2",
+      "topic": "adverbs_manner",
+      "kind": "gap",
+      "lines": [
+        "Everybody was asleep, so I closed the door ___."
+      ],
+      "options": [
+        "quiet",
+        "quite",
+        "quietly",
+        "quietness"
+      ],
+      "correct": 2,
+      "why": "How did I close it? Adjective + -ly: quietly."
+    },
+    {
+      "id": "en-bt-a2-66",
+      "level": "A2",
+      "topic": "adverbs_manner",
+      "kind": "gap",
+      "lines": [
+        "He worked ___ all week, and now he is tired."
+      ],
+      "options": [
+        "hard",
+        "hardly",
+        "harden",
+        "hardness"
+      ],
+      "correct": 0,
+      "why": "Work hard = with a lot of effort; hardly = almost not."
+    },
+    {
+      "id": "en-bt-a2-67",
+      "level": "A2",
+      "topic": "ed_ing_adjectives",
+      "kind": "gap",
+      "lines": [
+        "The film was very long and ___. I fell asleep."
+      ],
+      "options": [
+        "bored",
+        "bore",
+        "boredom",
+        "boring"
+      ],
+      "correct": 3,
+      "why": "The film causes the feeling: boring."
+    },
+    {
+      "id": "en-bt-a2-68",
+      "level": "A2",
+      "topic": "ed_ing_adjectives",
+      "kind": "gap",
+      "lines": [
+        "I'm ___ in history. I read about it every day."
+      ],
+      "options": [
+        "interesting",
+        "interested",
+        "interest",
+        "interests"
+      ],
+      "correct": 1,
+      "why": "I have the feeling: interested in."
+    },
+    {
+      "id": "en-bt-a2-69",
+      "level": "A2",
+      "topic": "ed_ing_adjectives",
+      "kind": "gap",
+      "lines": [
+        "My day was very ___. I need to sleep now."
+      ],
+      "options": [
+        "tired",
+        "tire",
+        "tiring",
+        "tiredness"
+      ],
+      "correct": 2,
+      "why": "The day causes the feeling: tiring."
+    },
+    {
+      "id": "en-bt-a2-70",
+      "level": "A2",
+      "topic": "ed_ing_adjectives",
+      "kind": "gap",
+      "lines": [
+        "We were ___ when we heard the good news."
+      ],
+      "options": [
+        "excited",
+        "exciting",
+        "excite",
+        "excitement"
+      ],
+      "correct": 0,
+      "why": "We have the feeling: excited."
+    },
+    {
+      "id": "en-bt-a2-71",
+      "level": "A2",
+      "topic": "ed_ing_adjectives",
+      "kind": "gap",
+      "lines": [
+        "The instructions are ___. Nobody understands them."
+      ],
+      "options": [
+        "confused",
+        "confuse",
+        "confusion",
+        "confusing"
+      ],
+      "correct": 3,
+      "why": "The instructions cause the feeling: confusing."
+    },
+    {
+      "id": "en-bt-a2-72",
+      "level": "A2",
+      "topic": "ed_ing_adjectives",
+      "kind": "gap",
+      "lines": [
+        "The children were ___ when they heard the loud noise."
+      ],
+      "options": [
+        "surprising",
+        "surprised",
+        "surprise",
+        "surprises"
+      ],
+      "correct": 1,
+      "why": "The children have the feeling: surprised."
+    },
+    {
+      "id": "en-bt-a2-73",
+      "level": "A2",
+      "topic": "make_do",
+      "kind": "gap",
+      "lines": [
+        "I can't go out. I have to ___ my homework."
+      ],
+      "options": [
+        "make",
+        "work",
+        "do",
+        "doing"
+      ],
+      "correct": 2,
+      "why": "Do goes with homework: do my homework."
+    },
+    {
+      "id": "en-bt-a2-74",
+      "level": "A2",
+      "topic": "make_do",
+      "kind": "gap",
+      "lines": [
+        "Read it twice, because you don't want to ___ a mistake."
+      ],
+      "options": [
+        "make",
+        "do",
+        "give",
+        "making"
+      ],
+      "correct": 0,
+      "why": "Make goes with a mistake: make a mistake."
+    },
+    {
+      "id": "en-bt-a2-75",
+      "level": "A2",
+      "topic": "make_do",
+      "kind": "gap",
+      "lines": [
+        "Could you ___ me a favor and open the window?"
+      ],
+      "options": [
+        "make",
+        "give",
+        "have",
+        "do"
+      ],
+      "correct": 3,
+      "why": "Do goes with a favor: do me a favor."
+    },
+    {
+      "id": "en-bt-a2-76",
+      "level": "A2",
+      "topic": "make_do",
+      "kind": "gap",
+      "lines": [
+        "She sold her old car and ___ a lot of money."
+      ],
+      "options": [
+        "did",
+        "made",
+        "done",
+        "makes"
+      ],
+      "correct": 1,
+      "why": "Make goes with money: made a lot of money."
+    },
+    {
+      "id": "en-bt-a2-77",
+      "level": "A2",
+      "topic": "make_do",
+      "kind": "gap",
+      "lines": [
+        "– Who ___ the dishes at your house?",
+        "– My brother. He washes everything after dinner."
+      ],
+      "options": [
+        "makes",
+        "do",
+        "does",
+        "make"
+      ],
+      "correct": 2,
+      "why": "Do goes with the dishes: who does the dishes."
+    },
+    {
+      "id": "en-bt-a2-78",
+      "level": "A2",
+      "topic": "make_do",
+      "kind": "gap",
+      "lines": [
+        "We have to ___ a decision before Friday."
+      ],
+      "options": [
+        "make",
+        "do",
+        "doing",
+        "work"
+      ],
+      "correct": 0,
+      "why": "Make goes with a decision: make a decision."
+    },
+    {
       "id": "en-bt-b1-01",
       "level": "B1",
       "topic": "present_perfect_vs_past",

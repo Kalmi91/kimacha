@@ -1,0 +1,1257 @@
+{
+  "schema": 2,
+  "topic": "so_such",
+  "level": "B1",
+  "title": {
+    "en": "So & Such",
+    "es": "So y Such"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "“So” and “such” are like “tan” and “qué … tan”. “So” goes with an adjective or adverb alone. “Such” goes with a noun, and “a / an” comes after “such”. With “that” they give a result: “It was so cold that we stayed home.”",
+        "es": "«So» y «such» equivalen a «tan» o «tal». «So» va con un adjetivo o adverbio solo. «Such» va con un sustantivo, y «a / an» va después de «such». Con «that» indican una consecuencia: «It was so cold that we stayed home»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "ss-forms",
+      "title": {
+        "en": "Which one do I use?",
+        "es": "¿Cuál uso?"
+      },
+      "header": [
+        {
+          "en": "Situation",
+          "es": "Situación"
+        },
+        {
+          "en": "form",
+          "es": "forma"
+        }
+      ],
+      "rows": [
+        [
+          "antes de un adjetivo solo",
+          "so"
+        ],
+        [
+          "antes de un adverbio",
+          "so"
+        ],
+        [
+          "un sustantivo singular contable",
+          "such a"
+        ],
+        [
+          "singular contable, si la palabra siguiente empieza con sonido vocálico",
+          "such an"
+        ],
+        [
+          "un plural o incontable",
+          "such"
+        ],
+        [
+          "antes de many (plural)",
+          "so many"
+        ],
+        [
+          "antes de much (incontable)",
+          "so much"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Form",
+        "es": "Forma"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "So + adjective or adverb.",
+            "es": "So + adjetivo o adverbio."
+          },
+          "examples": [
+            {
+              "es": "This soup is so good.",
+              "tr": {
+                "en": "This soup is so good.",
+                "es": "Esta sopa está tan rica."
+              }
+            },
+            {
+              "es": "She sings so beautifully.",
+              "tr": {
+                "en": "She sings so beautifully.",
+                "es": "Canta tan bonito."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Such (a / an) + adjective + noun.",
+            "es": "Such (a / an) + adjetivo + sustantivo."
+          },
+          "examples": [
+            {
+              "es": "He is such a good cook.",
+              "tr": {
+                "en": "He is such a good cook.",
+                "es": "Él cocina tan bien."
+              }
+            },
+            {
+              "es": "We had such terrible weather.",
+              "tr": {
+                "en": "We had such terrible weather.",
+                "es": "Tuvimos un clima tan feo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Quantity and result",
+        "es": "Cantidad y consecuencia"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "So many + plural, so much + uncountable. “That” introduces the result and can be left out in speech.",
+            "es": "So many + plural, so much + incontable. «That» introduce la consecuencia y al hablar puede omitirse."
+          },
+          "examples": [
+            {
+              "es": "There were so many people that we left.",
+              "tr": {
+                "en": "There were so many people that we left.",
+                "es": "Había tanta gente que nos fuimos."
+              }
+            },
+            {
+              "es": "It was such a hard test that everyone failed.",
+              "tr": {
+                "en": "It was such a hard test that everyone failed.",
+                "es": "Fue un examen tan difícil que todos reprobaron."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “a so nice day”; say “such a nice day”.",
+        "es": "No digas «a so nice day», di «such a nice day»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“A” goes after “such”: “such a mess”, not “a such mess”.",
+        "es": "«A» va después de «such»: «such a mess», no «a such mess»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Tanto que” is “so much that”, not “so that”.",
+        "es": "«Tanto que» es «so much that», no «so that»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "«so» and «such» make a meaning stronger. Use «so» before an adjective or adverb: «The coffee is so hot». Use «such» before a noun with its adjective: «It was such a long day», «They are such nice people». Before «much» and «many» say «so»: «so many cars». To show a result add «that»: «I was so tired that I fell asleep». Never say «a so good movie»; say «such a good movie».",
+    "es": "«so» y «such» intensifican. Usa «so» antes de un adjetivo o adverbio: «The coffee is so hot». Usa «such» antes de un sustantivo con su adjetivo: «It was such a long day», «They are such nice people». Antes de «much» y «many» va «so»: «so many cars». Para indicar la consecuencia agrega «that»: «I was so tired that I fell asleep». Nunca digas «a so good movie», di «such a good movie»."
+  },
+  "glossary": [
+    {
+      "word": "amazing",
+      "gloss": {
+        "en": "very surprising and good",
+        "es": "increíble"
+      }
+    },
+    {
+      "word": "forma",
+      "gloss": {
+        "en": "Spanish for “form”",
+        "es": "forma"
+      }
+    },
+    {
+      "word": "places",
+      "gloss": {
+        "en": "areas or locations",
+        "es": "lugares"
+      }
+    },
+    {
+      "word": "pretty",
+      "gloss": {
+        "en": "nice to look at",
+        "es": "bonito"
+      }
+    },
+    {
+      "word": "puppies",
+      "gloss": {
+        "en": "baby dogs",
+        "es": "cachorros"
+      }
+    },
+    {
+      "word": "questions",
+      "gloss": {
+        "en": "things that you ask",
+        "es": "preguntas"
+      }
+    },
+    {
+      "word": "silly",
+      "gloss": {
+        "en": "not serious, a bit stupid",
+        "es": "tonto"
+      }
+    },
+    {
+      "word": "understands",
+      "gloss": {
+        "en": "knows what something means",
+        "es": "entiende"
+      }
+    },
+    {
+      "word": "wasted",
+      "gloss": {
+        "en": "used badly, for nothing",
+        "es": "desperdiciado"
+      }
+    },
+    {
+      "word": "mom",
+      "gloss": {
+        "en": "a mother",
+        "es": "mamá"
+      }
+    },
+    {
+      "word": "such",
+      "gloss": {
+        "en": "used before a noun to make it stronger",
+        "es": "tal, tan"
+      }
+    },
+    {
+      "word": "friendly",
+      "gloss": {
+        "en": "kind to people",
+        "es": "amable"
+      }
+    },
+    {
+      "word": "cute",
+      "gloss": {
+        "en": "sweet to look at",
+        "es": "lindo"
+      }
+    },
+    {
+      "word": "noise",
+      "gloss": {
+        "en": "a loud sound",
+        "es": "ruido"
+      }
+    },
+    {
+      "word": "highway",
+      "gloss": {
+        "en": "a big fast road",
+        "es": "autopista"
+      }
+    },
+    {
+      "word": "quickly",
+      "gloss": {
+        "en": "in a fast way",
+        "es": "rápidamente"
+      }
+    },
+    {
+      "word": "carefully",
+      "gloss": {
+        "en": "with attention",
+        "es": "con cuidado"
+      }
+    },
+    {
+      "word": "fell",
+      "gloss": {
+        "en": "past of fall",
+        "es": "pasado de caer"
+      }
+    },
+    {
+      "word": "tasty",
+      "gloss": {
+        "en": "good to eat",
+        "es": "sabroso"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "genial"
+      }
+    },
+    {
+      "word": "funny",
+      "gloss": {
+        "en": "that makes you laugh",
+        "es": "gracioso"
+      }
+    },
+    {
+      "word": "softly",
+      "gloss": {
+        "en": "in a quiet way",
+        "es": "en voz baja"
+      }
+    },
+    {
+      "word": "i've",
+      "gloss": {
+        "en": "the short form of I have",
+        "es": "forma corta de I have"
+      }
+    },
+    {
+      "word": "messy",
+      "gloss": {
+        "en": "not tidy",
+        "es": "desordenado"
+      }
+    },
+    {
+      "word": "spent",
+      "gloss": {
+        "en": "past of spend",
+        "es": "pasado de gastar"
+      }
+    },
+    {
+      "word": "cried",
+      "gloss": {
+        "en": "past of cry",
+        "es": "pasado de llorar"
+      }
+    },
+    {
+      "word": "share",
+      "gloss": {
+        "en": "to use or give together",
+        "es": "compartir"
+      }
+    },
+    {
+      "word": "workers",
+      "gloss": {
+        "en": "people who work",
+        "es": "trabajadores"
+      }
+    },
+    {
+      "word": "grandma",
+      "gloss": {
+        "en": "a grandmother",
+        "es": "abuela"
+      }
+    },
+    {
+      "word": "drives",
+      "gloss": {
+        "en": "form of drive",
+        "es": "maneja"
+      }
+    },
+    {
+      "word": "badly",
+      "gloss": {
+        "en": "in a bad way",
+        "es": "mal"
+      }
+    },
+    {
+      "word": "things",
+      "gloss": {
+        "en": "objects or ideas",
+        "es": "cosas"
+      }
+    },
+    {
+      "word": "clearly",
+      "gloss": {
+        "en": "in a clear way",
+        "es": "con claridad"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ss-01",
+      "sentence": "This suitcase is ___ heavy!",
+      "options": [
+        "so",
+        "such",
+        "such a"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "There is no noun after it, so “so” is right.",
+        "es": "Después no hay sustantivo, así que va «so»."
+      },
+      "wrong": {
+        "such": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        },
+        "such a": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "The music is so loud.",
+        "You are so kind."
+      ],
+      "tr": {
+        "en": "This suitcase is so heavy!",
+        "es": "¡Esta maleta está tan pesada!"
+      }
+    },
+    {
+      "id": "ss-02",
+      "sentence": "It was ___ boring movie.",
+      "options": [
+        "so",
+        "such a",
+        "so a"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A singular countable noun follows: “such a”.",
+        "es": "Sigue un sustantivo singular contable: «such a»."
+      },
+      "wrong": {
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        },
+        "so a": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        }
+      },
+      "examples": [
+        "It was such a nice party.",
+        "He is such a good friend."
+      ],
+      "tr": {
+        "en": "It was such a boring movie.",
+        "es": "Fue una película tan aburrida."
+      }
+    },
+    {
+      "id": "ss-03",
+      "sentence": "She is ___ interesting person.",
+      "options": [
+        "such a",
+        "so",
+        "such an"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The adjective begins with a vowel sound: “such an”.",
+        "es": "El adjetivo empieza con sonido vocálico: «such an»."
+      },
+      "wrong": {
+        "such a": {
+          "en": "The article is in the wrong place or form.",
+          "es": "El artículo está en mal lugar o forma."
+        },
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        }
+      },
+      "examples": [
+        "It is such an easy question.",
+        "That is such an old car."
+      ],
+      "tr": {
+        "en": "She is such an interesting person.",
+        "es": "Es una persona tan interesante."
+      }
+    },
+    {
+      "id": "ss-04",
+      "sentence": "Our neighbors are ___ friendly people.",
+      "options": [
+        "such",
+        "so",
+        "such a"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A plural or uncountable noun follows: “such” with no article.",
+        "es": "Sigue un plural o incontable: «such» sin artículo."
+      },
+      "wrong": {
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        },
+        "such a": {
+          "en": "“a” cannot go with a plural or uncountable noun.",
+          "es": "«a» no va con plural ni incontable."
+        }
+      },
+      "examples": [
+        "These are such cute puppies.",
+        "You have such pretty eyes."
+      ],
+      "tr": {
+        "en": "Our neighbors are such friendly people.",
+        "es": "Nuestros vecinos son gente tan amable."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ss-05",
+      "es": "The water is so cold.",
+      "target": "so",
+      "tr": {
+        "en": "The water is so cold.",
+        "es": "El agua está tan fría."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a noun with an article follows",
+            "es": "sigue un sustantivo con artículo"
+          },
+          "wrong": {
+            "en": "Nothing follows the adjective.",
+            "es": "Nada sigue al adjetivo."
+          }
+        },
+        {
+          "text": {
+            "en": "only an adjective follows",
+            "es": "sigue solo un adjetivo"
+          }
+        },
+        {
+          "text": {
+            "en": "a plural noun follows",
+            "es": "sigue un sustantivo plural"
+          },
+          "wrong": {
+            "en": "There is no noun at the end.",
+            "es": "Al final no hay sustantivo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ss-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "antes de un adjetivo solo",
+      "answer": "so",
+      "table": "ss-forms"
+    },
+    {
+      "id": "ss-07",
+      "sentence": "I have ___ homework that I can’t go out.",
+      "options": [
+        "so many",
+        "so much",
+        "such a"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "With an uncountable amount use “so much”.",
+        "es": "Para una cantidad incontable usa «so much»."
+      },
+      "wrong": {
+        "so many": {
+          "en": "“many” is only for countable plurals.",
+          "es": "«many» es solo para plurales contables."
+        },
+        "such a": {
+          "en": "“a” cannot go with a plural or uncountable noun.",
+          "es": "«a» no va con plural ni incontable."
+        }
+      },
+      "examples": [
+        "There is so much noise.",
+        "He drank so much coffee."
+      ],
+      "tr": {
+        "en": "I have so much homework that I can’t go out.",
+        "es": "Tengo tanta tarea que no puedo salir."
+      }
+    },
+    {
+      "id": "ss-08",
+      "sentence": "There were ___ cars on the highway.",
+      "options": [
+        "so much",
+        "such many",
+        "so many"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "With a countable plural of quantity use “so many”.",
+        "es": "Para cantidad en plural contable usa «so many»."
+      },
+      "wrong": {
+        "so much": {
+          "en": "“much” is not used with a countable plural.",
+          "es": "«much» no va con un plural contable."
+        },
+        "such many": {
+          "en": "Before “many” we use “so”, not “such”.",
+          "es": "Antes de «many» va «so», no «such»."
+        }
+      },
+      "examples": [
+        "I have so many questions.",
+        "She has so many shoes."
+      ],
+      "tr": {
+        "en": "There were so many cars on the highway.",
+        "es": "Había tantos carros en la autopista."
+      }
+    },
+    {
+      "id": "ss-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "antes de un adverbio",
+      "answer": "so",
+      "table": "ss-forms"
+    },
+    {
+      "id": "ss-10",
+      "sentence": "He talks ___ fast that nobody understands him.",
+      "options": [
+        "so",
+        "such",
+        "too"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before an adverb we use “so”.",
+        "es": "Antes de un adverbio se usa «so»."
+      },
+      "wrong": {
+        "such": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        },
+        "too": {
+          "en": "“too” means more than wanted and does not fit “that”.",
+          "es": "«too» significa en exceso y no se usa con «that»."
+        }
+      },
+      "examples": [
+        "She runs so quickly.",
+        "They work so carefully."
+      ],
+      "tr": {
+        "en": "He talks so fast that nobody understands him.",
+        "es": "Habla tan rápido que nadie lo entiende."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ss-11",
+      "es": "It was such a long trip.",
+      "target": "such",
+      "tr": {
+        "en": "It was such a long trip.",
+        "es": "Fue un viaje tan largo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "only an adverb follows",
+            "es": "sigue solo un adverbio"
+          },
+          "wrong": {
+            "en": "The sentence ends in a noun.",
+            "es": "La oración termina en sustantivo."
+          }
+        },
+        {
+          "text": {
+            "en": "only an adjective follows",
+            "es": "sigue solo un adjetivo"
+          },
+          "wrong": {
+            "en": "After the adjective there is also a noun.",
+            "es": "Después del adjetivo hay además un sustantivo."
+          }
+        },
+        {
+          "text": {
+            "en": "a noun with its adjective follows",
+            "es": "sigue un sustantivo con su adjetivo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "ss-12",
+      "sentence": "The exam was ___ difficult that I failed.",
+      "options": [
+        "very",
+        "so",
+        "such"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“so … that” gives the result.",
+        "es": "«so … that» indica la consecuencia."
+      },
+      "wrong": {
+        "very": {
+          "en": "“very” cannot lead to a “that” result.",
+          "es": "«very» no puede introducir una consecuencia con «that»."
+        },
+        "such": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "I was so tired that I slept.",
+        "It was so dark that I fell."
+      ],
+      "tr": {
+        "en": "The exam was so difficult that I failed.",
+        "es": "El examen fue tan difícil que reprobé."
+      }
+    },
+    {
+      "id": "ss-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "un sustantivo singular contable",
+      "answer": "such a",
+      "table": "ss-forms"
+    },
+    {
+      "id": "ss-14",
+      "sentence": "We had ___ good weather on our vacation.",
+      "options": [
+        "such a",
+        "so",
+        "such"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A plural or uncountable noun follows: “such” with no article.",
+        "es": "Sigue un plural o incontable: «such» sin artículo."
+      },
+      "wrong": {
+        "such a": {
+          "en": "“a” cannot go with a plural or uncountable noun.",
+          "es": "«a» no va con plural ni incontable."
+        },
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        }
+      },
+      "examples": [
+        "That is such good news.",
+        "They give such bad advice."
+      ],
+      "tr": {
+        "en": "We had such good weather on our vacation.",
+        "es": "Tuvimos un clima tan bueno en las vacaciones."
+      }
+    },
+    {
+      "id": "ss-15",
+      "sentence": "Mom cooked ___ that we ate everything.",
+      "options": [
+        "such a tasty meal",
+        "so tasty meal",
+        "a such tasty meal"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A singular countable noun follows: “such a”.",
+        "es": "Sigue un sustantivo singular contable: «such a»."
+      },
+      "wrong": {
+        "so tasty meal": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        },
+        "a such tasty meal": {
+          "en": "The article is in the wrong place or form.",
+          "es": "El artículo está en mal lugar o forma."
+        }
+      },
+      "examples": [
+        "It was such a great show.",
+        "He told such a funny story."
+      ],
+      "tr": {
+        "en": "Mom cooked such a tasty meal that we ate everything.",
+        "es": "Mamá cocinó una comida tan rica que nos acabamos todo."
+      }
+    },
+    {
+      "id": "ss-16",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "tan caro",
+          "en": "so expensive"
+        },
+        {
+          "es": "un día tan bonito",
+          "en": "such a nice day"
+        },
+        {
+          "es": "tanta gente",
+          "en": "so many people"
+        },
+        {
+          "es": "tanto dinero",
+          "en": "so much money"
+        },
+        {
+          "es": "gente tan amable",
+          "en": "such kind people"
+        },
+        {
+          "es": "tan temprano",
+          "en": "so early"
+        }
+      ]
+    },
+    {
+      "id": "ss-17",
+      "kind": "form",
+      "verb": "forma",
+      "person": "un plural o incontable",
+      "answer": "such",
+      "table": "ss-forms"
+    },
+    {
+      "id": "ss-18",
+      "sentence": "Why are you eating ___?",
+      "options": [
+        "such slowly",
+        "so slowly",
+        "so slow that"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Before an adverb we use “so”.",
+        "es": "Antes de un adverbio se usa «so»."
+      },
+      "wrong": {
+        "such slowly": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        },
+        "so slow that": {
+          "en": "Nothing follows “that”, so the sentence is not complete.",
+          "es": "Después de «that» no hay nada: la oración queda incompleta."
+        }
+      },
+      "examples": [
+        "Don’t speak so softly.",
+        "Why did you leave so early?"
+      ],
+      "tr": {
+        "en": "Why are you eating so slowly?",
+        "es": "¿Por qué comes tan despacio?"
+      }
+    },
+    {
+      "id": "ss-29",
+      "sentence": "Why did you buy ___ expensive jacket?",
+      "options": [
+        "such a",
+        "such an",
+        "so"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The adjective begins with a vowel sound: “such an”.",
+        "es": "El adjetivo empieza con sonido vocálico: «such an»."
+      },
+      "wrong": {
+        "such a": {
+          "en": "The article is in the wrong place or form.",
+          "es": "El artículo está en mal lugar o forma."
+        },
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        }
+      },
+      "examples": [
+        "It is such an old story.",
+        "She had such an easy day."
+      ],
+      "tr": {
+        "en": "Why did you buy such an expensive jacket?",
+        "es": "¿Por qué compraste una chamarra tan cara?"
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ss-30",
+      "es": "He drank so much coffee.",
+      "target": "much",
+      "tr": {
+        "en": "He drank so much coffee.",
+        "es": "Tomó tanto café."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the noun after it is a countable plural",
+            "es": "el sustantivo que sigue es plural contable"
+          },
+          "wrong": {
+            "en": "The noun has no plural ending here.",
+            "es": "Aquí el sustantivo no tiene plural."
+          }
+        },
+        {
+          "text": {
+            "en": "the noun after it is one countable thing",
+            "es": "el sustantivo que sigue es una cosa contable"
+          },
+          "wrong": {
+            "en": "There is no article before the noun.",
+            "es": "Antes del sustantivo no hay artículo."
+          }
+        },
+        {
+          "text": {
+            "en": "the noun after it cannot be counted",
+            "es": "el sustantivo que sigue no se puede contar"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "ss-19",
+      "es": "There were so many people.",
+      "target": "so",
+      "tr": {
+        "en": "There were so many people.",
+        "es": "Había tanta gente."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the next word shows a countable quantity",
+            "es": "la palabra siguiente indica cantidad contable"
+          }
+        },
+        {
+          "text": {
+            "en": "the next word is an article",
+            "es": "la palabra siguiente es un artículo"
+          },
+          "wrong": {
+            "en": "There is no “a” or “an” here.",
+            "es": "Aquí no hay «a» ni «an»."
+          }
+        },
+        {
+          "text": {
+            "en": "the noun is uncountable",
+            "es": "el sustantivo es incontable"
+          },
+          "wrong": {
+            "en": "People can be counted.",
+            "es": "La gente de esta oración se puede contar."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ss-20",
+      "kind": "form",
+      "verb": "forma",
+      "person": "antes de many (plural)",
+      "answer": "so many",
+      "table": "ss-forms"
+    },
+    {
+      "id": "ss-21",
+      "sentence": "I’ve never seen ___ messy room.",
+      "options": [
+        "so",
+        "a such",
+        "such a"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A singular countable noun follows: “such a”.",
+        "es": "Sigue un sustantivo singular contable: «such a»."
+      },
+      "wrong": {
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        },
+        "a such": {
+          "en": "The article is in the wrong place or form.",
+          "es": "El artículo está en mal lugar o forma."
+        }
+      },
+      "examples": [
+        "I’ve never met such a shy boy.",
+        "Why such a long face?"
+      ],
+      "tr": {
+        "en": "I’ve never seen such a messy room.",
+        "es": "Nunca había visto un cuarto tan desordenado."
+      }
+    },
+    {
+      "id": "ss-22",
+      "kind": "form",
+      "verb": "forma",
+      "person": "antes de much (incontable)",
+      "answer": "so much",
+      "table": "ss-forms"
+    },
+    {
+      "id": "ss-23",
+      "sentence": "My boss gave me ___ advice that I got confused.",
+      "options": [
+        "so much",
+        "so many",
+        "such a"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "With an uncountable amount use “so much”.",
+        "es": "Para una cantidad incontable usa «so much»."
+      },
+      "wrong": {
+        "so many": {
+          "en": "“many” is only for countable plurals.",
+          "es": "«many» es solo para plurales contables."
+        },
+        "such a": {
+          "en": "“a” cannot go with a plural or uncountable noun.",
+          "es": "«a» no va con plural ni incontable."
+        }
+      },
+      "examples": [
+        "We spent so much money.",
+        "You wasted so much time."
+      ],
+      "tr": {
+        "en": "My boss gave me so much advice that I got confused.",
+        "es": "Mi jefe me dio tantos consejos que me confundí."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "ss-24",
+      "es": "He is such an honest man.",
+      "target": "an",
+      "tr": {
+        "en": "He is such an honest man.",
+        "es": "Es un hombre tan honesto."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the noun is plural",
+            "es": "el sustantivo es plural"
+          },
+          "wrong": {
+            "en": "There is only one man.",
+            "es": "Hay un solo hombre."
+          }
+        },
+        {
+          "text": {
+            "en": "the next sound is a vowel",
+            "es": "el sonido siguiente es vocálico"
+          }
+        },
+        {
+          "text": {
+            "en": "the noun is uncountable",
+            "es": "el sustantivo es incontable"
+          },
+          "wrong": {
+            "en": "A man can be counted.",
+            "es": "Los hombres se cuentan."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ss-25",
+      "sentence": "The line looked ___ long that we went home.",
+      "options": [
+        "such a",
+        "so",
+        "very"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An adjective alone plus a result: “so … that”.",
+        "es": "Adjetivo solo más consecuencia: «so … that»."
+      },
+      "wrong": {
+        "such a": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        },
+        "very": {
+          "en": "“very” cannot lead to a “that” result.",
+          "es": "«very» no puede introducir una consecuencia con «that»."
+        }
+      },
+      "examples": [
+        "The bag was so small that nothing fit.",
+        "I was so hungry that I cried."
+      ],
+      "tr": {
+        "en": "The line looked so long that we went home.",
+        "es": "La fila se veía tan larga que nos fuimos a casa."
+      }
+    },
+    {
+      "id": "ss-26",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Hace tanto calor.",
+          "en": "It’s so hot."
+        },
+        {
+          "es": "¡Qué gran idea!",
+          "en": "Such a great idea!"
+        },
+        {
+          "es": "tantas cosas",
+          "en": "so many things"
+        },
+        {
+          "es": "un error tan tonto",
+          "en": "such a silly mistake"
+        },
+        {
+          "es": "tan rápido que…",
+          "en": "so fast that"
+        },
+        {
+          "es": "tanto trabajo",
+          "en": "so much work"
+        }
+      ]
+    },
+    {
+      "id": "ss-27",
+      "sentence": "They are ___ good friends that they share everything.",
+      "options": [
+        "so",
+        "such a",
+        "such"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A plural or uncountable noun follows: “such” with no article.",
+        "es": "Sigue un plural o incontable: «such» sin artículo."
+      },
+      "wrong": {
+        "so": {
+          "en": "“so” cannot go before a noun, even with an adjective; use “such”.",
+          "es": "«so» no puede ir antes de un sustantivo, ni siquiera con adjetivo; usa «such»."
+        },
+        "such a": {
+          "en": "“a” cannot go with a plural or uncountable noun.",
+          "es": "«a» no va con plural ni incontable."
+        }
+      },
+      "examples": [
+        "They are such hard workers.",
+        "We saw such amazing places."
+      ],
+      "tr": {
+        "en": "They are such good friends that they share everything.",
+        "es": "Son tan buenos amigos que comparten todo."
+      }
+    },
+    {
+      "id": "ss-28",
+      "sentence": "My grandma cooks ___ well.",
+      "options": [
+        "so",
+        "such",
+        "such a"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before an adverb we use “so”.",
+        "es": "Antes de un adverbio se usa «so»."
+      },
+      "wrong": {
+        "such": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        },
+        "such a": {
+          "en": "“such” needs a noun after it.",
+          "es": "«such» necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "He drives so badly.",
+        "You explain things so clearly."
+      ],
+      "tr": {
+        "en": "My grandma cooks so well.",
+        "es": "Mi abuela cocina tan bien."
+      }
+    }
+  ]
+}

@@ -22,5 +22,9 @@
   {"id": "question_words", "order": 21, "subLevel": "A1.6", "type": "grammar", "icon": "❓", "name_en": "Question Words", "name_es": "Palabras Interrogativas"},
   {"id": "weather", "order": 22, "subLevel": "A1.6", "type": "vocab", "icon": "⛅", "name_en": "Weather", "name_es": "El Tiempo"},
   {"id": "present_continuous", "order": 23, "subLevel": "A1.6", "type": "grammar", "icon": "🎬", "name_en": "Present Continuous", "name_es": "Presente Continuo"},
-  {"id": "daily_routine", "order": 24, "subLevel": "A1.6", "type": "vocab", "icon": "🌅", "name_en": "Daily Routine", "name_es": "Rutina Diaria"}
+  {"id": "daily_routine", "order": 24, "subLevel": "A1.6", "type": "vocab", "icon": "🌅", "name_en": "Daily Routine", "name_es": "Rutina Diaria"},
+  {"id": "object_pronouns", "order": 25, "subLevel": "A1.6", "type": "grammar", "icon": "🫵", "name_en": "Object Pronouns", "name_es": "Pronombres de objeto"},
+  {"id": "imperatives", "order": 26, "subLevel": "A1.6", "type": "grammar", "icon": "📣", "name_en": "Imperatives", "name_es": "El imperativo"},
+  {"id": "some_any", "order": 27, "subLevel": "A1.6", "type": "grammar", "icon": "🥄", "name_en": "Some & Any", "name_es": "Some y Any"},
+  {"id": "would_like", "order": 28, "subLevel": "A1.6", "type": "grammar", "icon": "🍽️", "name_en": "Would Like", "name_es": "Would like (quisiera)"}
 ]

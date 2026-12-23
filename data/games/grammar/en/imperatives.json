@@ -1,0 +1,1472 @@
+{
+  "schema": 2,
+  "topic": "imperatives",
+  "level": "A1",
+  "title": {
+    "en": "Imperatives",
+    "es": "El imperativo"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "The imperative is the base verb, with no subject: “Open your book.” Spanish has several forms (abre, abra, abran); English has one for all. To forbid, put “don’t” first: “Don’t open it.” Add “please” to sound polite.",
+        "es": "El imperativo es el verbo base, sin sujeto: «Open your book». El español tiene varias formas (abre, abra, abran); el inglés tiene una para todos. Para prohibir, pon «don’t» primero: «Don’t open it». Agrega «please» para ser amable."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "im-forms",
+      "title": {
+        "en": "Forms of the imperative",
+        "es": "Formas del imperativo"
+      },
+      "header": [
+        {
+          "en": "use",
+          "es": "uso"
+        },
+        {
+          "en": "example",
+          "es": "ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "verb",
+          "Open the window."
+        ],
+        [
+          "don’t + verb",
+          "Don’t open the window."
+        ],
+        [
+          "be",
+          "Be careful."
+        ],
+        [
+          "don’t be",
+          "Don’t be late."
+        ],
+        [
+          "let’s + verb",
+          "Let’s eat."
+        ],
+        [
+          "always / never + verb",
+          "Never smoke here."
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to build it",
+        "es": "Cómo se forma"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Base verb first; no “you”, no “to”.",
+            "es": "Primero el verbo base; sin «you» ni «to»."
+          },
+          "examples": [
+            {
+              "es": "Listen to the teacher.",
+              "tr": {
+                "en": "Listen to the teacher.",
+                "es": "Escuchen al maestro."
+              }
+            },
+            {
+              "es": "Close the door, please.",
+              "tr": {
+                "en": "Close the door, please.",
+                "es": "Cierra la puerta, por favor."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Negative: don’t + base verb, also with “be”.",
+            "es": "Negación: don’t + verbo base, también con «be»."
+          },
+          "examples": [
+            {
+              "es": "Don’t touch the dog.",
+              "tr": {
+                "en": "Don’t touch the dog.",
+                "es": "No toques al perro."
+              }
+            },
+            {
+              "es": "Don’t be late.",
+              "tr": {
+                "en": "Don’t be late.",
+                "es": "No llegues tarde."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "With other people",
+        "es": "Con otras personas"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Let’s + base verb means “we” do it together. Negative: let’s not.",
+            "es": "Let’s + verbo base: lo hacemos juntos. Negación: let’s not."
+          },
+          "examples": [
+            {
+              "es": "Let’s watch a movie.",
+              "tr": {
+                "en": "Let’s watch a movie.",
+                "es": "Vamos a ver una película."
+              }
+            },
+            {
+              "es": "Let’s not go today.",
+              "tr": {
+                "en": "Let’s not go today.",
+                "es": "Mejor no vayamos hoy."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “You open the door” to ask someone; say “Open the door, please.”",
+        "es": "Para pedir algo no digas «You open the door», di «Open the door, please»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “No touch”; say “Don’t touch”.",
+        "es": "No digas «No touch», di «Don’t touch»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Always” and “never” go before the verb: “Never eat here.”",
+        "es": "«always» y «never» van antes del verbo: «Never eat here»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Vamos” as an invitation is “Let’s go”, not “We go”.",
+        "es": "«Vamos» como invitación es «Let’s go», no «We go»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "For orders, instructions and invitations English uses the base verb with no subject: «Open the door», «Sit down, please». The negative starts with «don’t»: «Don’t touch it». For a plan with other people say «let’s»: «Let’s go». «always» and «never» go before the verb: «Always lock the door», «Never park here». With «to be» say «be»: «Be quiet», «Don’t be late».",
+    "es": "Para órdenes, instrucciones e invitaciones el inglés usa el verbo base sin sujeto: «Open the door», «Sit down, please». La negación empieza con «don’t»: «Don’t touch it». Para un plan con otras personas di «let’s»: «Let’s go». «always» y «never» van antes del verbo: «Always lock the door», «Never park here». Con «to be» se dice «be»: «Be quiet», «Don’t be late»."
+  },
+  "glossary": [
+    {
+      "word": "stairs",
+      "gloss": {
+        "en": "steps that go up or down",
+        "es": "escaleras"
+      }
+    },
+    {
+      "word": "rude",
+      "gloss": {
+        "en": "not polite",
+        "es": "grosero"
+      }
+    },
+    {
+      "word": "let's",
+      "gloss": {
+        "en": "used for a suggestion",
+        "es": "vamos a (propuesta)"
+      }
+    },
+    {
+      "word": "touch",
+      "gloss": {
+        "en": "to put your hand on",
+        "es": "tocar"
+      }
+    },
+    {
+      "word": "cry",
+      "gloss": {
+        "en": "to have tears",
+        "es": "llorar"
+      }
+    },
+    {
+      "word": "careful",
+      "gloss": {
+        "en": "paying attention",
+        "es": "cuidadoso"
+      }
+    },
+    {
+      "word": "sit",
+      "gloss": {
+        "en": "to rest on a chair",
+        "es": "sentarse"
+      }
+    },
+    {
+      "word": "noise",
+      "gloss": {
+        "en": "a loud sound",
+        "es": "ruido"
+      }
+    },
+    {
+      "word": "lock",
+      "gloss": {
+        "en": "to close with a key",
+        "es": "cerrar con llave"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "muy bueno"
+      }
+    },
+    {
+      "word": "try",
+      "gloss": {
+        "en": "to taste or test",
+        "es": "probar"
+      }
+    },
+    {
+      "word": "cross",
+      "gloss": {
+        "en": "to go to the other side",
+        "es": "cruzar"
+      }
+    },
+    {
+      "word": "song",
+      "gloss": {
+        "en": "music with words",
+        "es": "canción"
+      }
+    },
+    {
+      "word": "turn",
+      "gloss": {
+        "en": "to change direction",
+        "es": "dar vuelta"
+      }
+    },
+    {
+      "word": "forget",
+      "gloss": {
+        "en": "to not remember",
+        "es": "olvidar"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "im-01",
+      "sentence": "___ your books, please.",
+      "options": [
+        "Open",
+        "Opens",
+        "Opening"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      },
+      "wrong": {
+        "Opens": {
+          "en": "The imperative has no -s: nobody is “he” or “she” here.",
+          "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+        },
+        "Opening": {
+          "en": "The -ing form cannot give an instruction by itself.",
+          "es": "La forma -ing no puede dar una instrucción por sí sola."
+        }
+      },
+      "examples": [
+        "Open the window.",
+        "Read the book."
+      ],
+      "tr": {
+        "en": "Open your books, please.",
+        "es": "Abran sus libros, por favor."
+      }
+    },
+    {
+      "id": "im-02",
+      "sentence": "___ that! It is very hot.",
+      "options": [
+        "No touch",
+        "Don’t touch",
+        "Touch not"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      },
+      "wrong": {
+        "No touch": {
+          "en": "English does not use “no” before the verb to forbid.",
+          "es": "El inglés no usa «no» antes del verbo para prohibir."
+        },
+        "Touch not": {
+          "en": "“not” cannot follow the verb like this.",
+          "es": "«not» no puede ir así después del verbo."
+        }
+      },
+      "examples": [
+        "Don’t run.",
+        "Don’t cry."
+      ],
+      "tr": {
+        "en": "Don’t touch that! It is very hot.",
+        "es": "¡No toques eso! Está muy caliente."
+      }
+    },
+    {
+      "id": "im-03",
+      "sentence": "It is late. ___ home.",
+      "options": [
+        "Let’s to go",
+        "We go",
+        "Let’s go"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "For “we together” use “let’s” + base verb.",
+        "es": "Para «nosotros juntos» usa «let’s» + verbo base."
+      },
+      "wrong": {
+        "Let’s to go": {
+          "en": "After “let’s” there is no “to”.",
+          "es": "Después de «let’s» no va «to»."
+        },
+        "We go": {
+          "en": "“We go” states a habit; it is not a suggestion.",
+          "es": "«We go» describe un hábito; no es una propuesta."
+        }
+      },
+      "examples": [
+        "Let’s eat.",
+        "Let’s sing."
+      ],
+      "tr": {
+        "en": "It is late. Let’s go home.",
+        "es": "Es tarde. Vámonos a casa."
+      }
+    },
+    {
+      "id": "im-04",
+      "sentence": "___ careful on the stairs.",
+      "options": [
+        "Be",
+        "Are",
+        "Is"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before an adjective you need “be”.",
+        "es": "Antes de un adjetivo hace falta «be»."
+      },
+      "wrong": {
+        "Are": {
+          "en": "The imperative of “to be” is “be”, not “are”.",
+          "es": "El imperativo de «to be» es «be», no «are»."
+        },
+        "Is": {
+          "en": "“Is” belongs to he, she or it; an order needs “be”.",
+          "es": "«Is» es de he, she o it; una orden necesita «be»."
+        }
+      },
+      "examples": [
+        "Be quiet.",
+        "Be nice."
+      ],
+      "tr": {
+        "en": "Be careful on the stairs.",
+        "es": "Ten cuidado en las escaleras."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "im-05",
+      "es": "Open the window, please.",
+      "target": "Open",
+      "tr": {
+        "en": "Open the window, please.",
+        "es": "Abre la ventana, por favor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a habit in the present",
+            "es": "un hábito del presente"
+          },
+          "wrong": {
+            "en": "A habit needs a subject, for example “I” or “we”.",
+            "es": "Un hábito necesita sujeto, por ejemplo «I» o «we»."
+          }
+        },
+        {
+          "text": {
+            "en": "a request: base verb, no subject",
+            "es": "una petición: verbo base, sin sujeto"
+          }
+        },
+        {
+          "text": {
+            "en": "a question about ability",
+            "es": "una pregunta sobre capacidad"
+          },
+          "wrong": {
+            "en": "There is no question here and no “can”.",
+            "es": "Aquí no hay pregunta ni «can»."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "im-06",
+      "sentence": "___ late for class again.",
+      "options": [
+        "Don’t",
+        "Don’t be",
+        "No be"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Negative with an adjective: “don’t be”.",
+        "es": "Negación con adjetivo: «don’t be»."
+      },
+      "wrong": {
+        "Don’t": {
+          "en": "“late” is an adjective, so you need “be”.",
+          "es": "«late» es adjetivo, así que hace falta «be»."
+        },
+        "No be": {
+          "en": "English does not use “no” before the verb to forbid.",
+          "es": "El inglés no usa «no» antes del verbo para prohibir."
+        }
+      },
+      "examples": [
+        "Don’t be late.",
+        "Don’t be bad."
+      ],
+      "tr": {
+        "en": "Don’t be late for class again.",
+        "es": "No vuelvas a llegar tarde a clase."
+      }
+    },
+    {
+      "id": "im-07",
+      "sentence": "___ your name here, please.",
+      "options": [
+        "To write",
+        "Writes",
+        "Write"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      },
+      "wrong": {
+        "To write": {
+          "en": "The imperative does not take “to”.",
+          "es": "El imperativo no lleva «to»."
+        },
+        "Writes": {
+          "en": "The imperative has no -s: nobody is “he” or “she” here.",
+          "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+        }
+      },
+      "examples": [
+        "Write the date.",
+        "Read the date."
+      ],
+      "tr": {
+        "en": "Write your name here, please.",
+        "es": "Escriba su nombre aquí, por favor."
+      }
+    },
+    {
+      "id": "im-08",
+      "sentence": "The baby is sleeping. Please ___ a noise.",
+      "options": [
+        "don’t make",
+        "not make",
+        "doesn’t make"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      },
+      "wrong": {
+        "not make": {
+          "en": "“not” alone does not make a negative order; add “do”.",
+          "es": "«not» solo no forma la orden negativa; falta «do»."
+        },
+        "doesn’t make": {
+          "en": "“doesn’t” makes a statement about he or she, not an order.",
+          "es": "«doesn’t» describe a él o ella, no es una orden."
+        }
+      },
+      "examples": [
+        "Please don’t sing.",
+        "Please don’t go."
+      ],
+      "tr": {
+        "en": "The baby is sleeping. Please don’t make a noise.",
+        "es": "El bebé está dormido. No hagan ruido, por favor."
+      }
+    },
+    {
+      "id": "im-09",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Siéntate.",
+          "en": "Sit down."
+        },
+        {
+          "es": "Levántate.",
+          "en": "Stand up."
+        },
+        {
+          "es": "Ven aquí.",
+          "en": "Come here."
+        },
+        {
+          "es": "Espera, por favor.",
+          "en": "Please wait."
+        },
+        {
+          "es": "No llores.",
+          "en": "Don’t cry."
+        },
+        {
+          "es": "Vámonos.",
+          "en": "Let’s go."
+        }
+      ]
+    },
+    {
+      "id": "im-10",
+      "sentence": "___ your hands before you eat.",
+      "options": [
+        "Wash always",
+        "Always wash",
+        "Always washes"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“always” and “never” go before the verb.",
+        "es": "«always» y «never» van antes del verbo."
+      },
+      "wrong": {
+        "Wash always": {
+          "en": "“always” goes before the verb.",
+          "es": "«always» va antes del verbo."
+        },
+        "Always washes": {
+          "en": "The imperative has no -s: nobody is “he” or “she” here.",
+          "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+        }
+      },
+      "examples": [
+        "Always lock the door.",
+        "Always say thank you."
+      ],
+      "tr": {
+        "en": "Always wash your hands before you eat.",
+        "es": "Siempre lávate las manos antes de comer."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "im-11",
+      "es": "Don’t smoke in here.",
+      "target": "Don’t",
+      "tr": {
+        "en": "Don’t smoke in here.",
+        "es": "No fumes aquí."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "something you do not do every day",
+            "es": "algo que no haces a diario"
+          },
+          "wrong": {
+            "en": "This is an order, not a description of habits.",
+            "es": "Es una orden, no una descripción de hábitos."
+          }
+        },
+        {
+          "text": {
+            "en": "something you could not do before",
+            "es": "algo que antes no podías hacer"
+          },
+          "wrong": {
+            "en": "There is no past form in the sentence.",
+            "es": "En la oración no hay forma de pasado."
+          }
+        },
+        {
+          "text": {
+            "en": "something you must not do",
+            "es": "algo que no debes hacer"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "im-12",
+      "sentence": "___ your phone in the movie theater.",
+      "options": [
+        "Use never",
+        "Never to use",
+        "Never use"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“always” and “never” go before the verb.",
+        "es": "«always» y «never» van antes del verbo."
+      },
+      "wrong": {
+        "Use never": {
+          "en": "“never” goes before the verb.",
+          "es": "«never» va antes del verbo."
+        },
+        "Never to use": {
+          "en": "The imperative does not take “to”.",
+          "es": "El imperativo no lleva «to»."
+        }
+      },
+      "examples": [
+        "Never run here.",
+        "Never say that."
+      ],
+      "tr": {
+        "en": "Never use your phone in the movie theater.",
+        "es": "Nunca uses el celular en el cine."
+      }
+    },
+    {
+      "id": "im-13",
+      "sentence": "The soup is great. ___ some!",
+      "options": [
+        "Try",
+        "Tries",
+        "Trying"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "An invitation also uses the base verb.",
+        "es": "Una invitación también usa el verbo base."
+      },
+      "wrong": {
+        "Tries": {
+          "en": "The imperative has no -s: nobody is “he” or “she” here.",
+          "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+        },
+        "Trying": {
+          "en": "The -ing form cannot give an instruction by itself.",
+          "es": "La forma -ing no puede dar una instrucción por sí sola."
+        }
+      },
+      "examples": [
+        "Have some cake!",
+        "Come in!"
+      ],
+      "tr": {
+        "en": "The soup is great. Try some!",
+        "es": "La sopa está buenísima. ¡Prueba un poco!"
+      }
+    },
+    {
+      "id": "im-14",
+      "sentence": "I am tired. ___ walk. Take the bus.",
+      "options": [
+        "Not let’s",
+        "Let’s not",
+        "Let’s no"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Negative suggestion: “let’s not” + base verb.",
+        "es": "Propuesta negativa: «let’s not» + verbo base."
+      },
+      "wrong": {
+        "Not let’s": {
+          "en": "“not” goes after “let’s”, not before it.",
+          "es": "«not» va después de «let’s», no antes."
+        },
+        "Let’s no": {
+          "en": "“no” cannot make a verb negative.",
+          "es": "«no» no puede negar un verbo."
+        }
+      },
+      "examples": [
+        "Let’s not wait.",
+        "Let’s not cook."
+      ],
+      "tr": {
+        "en": "I am tired. Let’s not walk. Take the bus.",
+        "es": "Estoy cansado. Mejor no caminemos. Toma el camión."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "im-15",
+      "es": "Let’s dance.",
+      "target": "Let’s",
+      "tr": {
+        "en": "Let’s dance.",
+        "es": "Vamos a bailar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a suggestion that includes the speaker",
+            "es": "una propuesta que incluye al que habla"
+          }
+        },
+        {
+          "text": {
+            "en": "an order for another person only",
+            "es": "una orden solo para otra persona"
+          },
+          "wrong": {
+            "en": "The speaker joins in too.",
+            "es": "El que habla también participa."
+          }
+        },
+        {
+          "text": {
+            "en": "permission to leave",
+            "es": "permiso para irse"
+          },
+          "wrong": {
+            "en": "Nobody asks for permission here.",
+            "es": "Aquí nadie pide permiso."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "im-16",
+      "sentence": "The light is red. ___!",
+      "options": [
+        "No cross",
+        "Doesn’t cross",
+        "Don’t cross"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      },
+      "wrong": {
+        "No cross": {
+          "en": "English does not use “no” before the verb to forbid.",
+          "es": "El inglés no usa «no» antes del verbo para prohibir."
+        },
+        "Doesn’t cross": {
+          "en": "“doesn’t” makes a statement about he or she, not an order.",
+          "es": "«doesn’t» describe a él o ella, no es una orden."
+        }
+      },
+      "examples": [
+        "Don’t stop.",
+        "Don’t turn."
+      ],
+      "tr": {
+        "en": "The light is red. Don’t cross!",
+        "es": "El semáforo está en rojo. ¡No cruces!"
+      }
+    },
+    {
+      "id": "im-17",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Abre la puerta.",
+          "en": "Open the door."
+        },
+        {
+          "es": "No toques.",
+          "en": "Don’t touch."
+        },
+        {
+          "es": "Ten cuidado.",
+          "en": "Be careful."
+        },
+        {
+          "es": "Guarda silencio.",
+          "en": "Be quiet."
+        },
+        {
+          "es": "Vamos a comer.",
+          "en": "Let’s eat."
+        },
+        {
+          "es": "Pasa, por favor.",
+          "en": "Please come in."
+        }
+      ]
+    },
+    {
+      "id": "im-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ open the window. It is cold.",
+      "answers": [
+        "Don’t"
+      ],
+      "accept": [
+        [
+          "Don't"
+        ]
+      ],
+      "tr": {
+        "en": "Don’t open the window. It is cold.",
+        "es": "No abras la ventana. Hace frío."
+      },
+      "why": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      }
+    },
+    {
+      "id": "im-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ quiet, please. I am reading.",
+      "answers": [
+        "Be"
+      ],
+      "accept": [
+        [
+          "Keep",
+          "Stay"
+        ]
+      ],
+      "tr": {
+        "en": "Be quiet, please. I am reading.",
+        "es": "Guarda silencio, por favor. Estoy leyendo."
+      },
+      "why": {
+        "en": "Before an adjective you need “be”.",
+        "es": "Antes de un adjetivo hace falta «be»."
+      }
+    },
+    {
+      "id": "im-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "It is sunny. ___ go to the beach!",
+      "answers": [
+        "Let’s"
+      ],
+      "accept": [
+        [
+          "Let's"
+        ]
+      ],
+      "tr": {
+        "en": "It is sunny. Let’s go to the beach!",
+        "es": "Hace sol. ¡Vamos a la playa!"
+      },
+      "why": {
+        "en": "For “we together” use “let’s” + base verb.",
+        "es": "Para «nosotros juntos» usa «let’s» + verbo base."
+      }
+    },
+    {
+      "id": "im-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Let’s ___ go today. It is raining.",
+      "answers": [
+        "not"
+      ],
+      "tr": {
+        "en": "Let’s not go today. It is raining.",
+        "es": "Mejor no vayamos hoy. Está lloviendo."
+      },
+      "why": {
+        "en": "The negative of “let’s” is “let’s not”.",
+        "es": "La negación de «let’s» es «let’s not»."
+      }
+    },
+    {
+      "id": "im-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ nice to your little sister.",
+      "answers": [
+        "Be"
+      ],
+      "tr": {
+        "en": "Be nice to your little sister.",
+        "es": "Sé amable con tu hermanita."
+      },
+      "why": {
+        "en": "Before an adjective you need “be”.",
+        "es": "Antes de un adjetivo hace falta «be»."
+      }
+    },
+    {
+      "id": "im-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "No park here.",
+      "wrongIndex": 0,
+      "answer": "Don’t",
+      "accept": [
+        "Don't",
+        "Never"
+      ],
+      "explain": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      },
+      "tr": {
+        "en": "Don’t park here.",
+        "es": "No te estaciones aquí."
+      }
+    },
+    {
+      "id": "im-18",
+      "sentence": "___ me your name, please.",
+      "options": [
+        "Tell",
+        "Tells",
+        "To tell"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      },
+      "wrong": {
+        "Tells": {
+          "en": "The imperative has no -s: nobody is “he” or “she” here.",
+          "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+        },
+        "To tell": {
+          "en": "The imperative does not take “to”.",
+          "es": "El imperativo no lleva «to»."
+        }
+      },
+      "examples": [
+        "Tell me the time.",
+        "Show me the photo."
+      ],
+      "tr": {
+        "en": "Tell me your name, please.",
+        "es": "Dígame su nombre, por favor."
+      }
+    },
+    {
+      "id": "im-19",
+      "sentence": "We are in class. ___ on your phone.",
+      "options": [
+        "Not to talk",
+        "Don’t talk",
+        "No talking you"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      },
+      "wrong": {
+        "Not to talk": {
+          "en": "The imperative does not take “to”.",
+          "es": "El imperativo no lleva «to»."
+        },
+        "No talking you": {
+          "en": "A sign can say “No talking”, but never with “you” after it.",
+          "es": "Un letrero puede decir «No talking», pero nunca con «you» después."
+        }
+      },
+      "examples": [
+        "Don’t sing here.",
+        "Don’t eat here."
+      ],
+      "tr": {
+        "en": "We are in class. Don’t talk on your phone.",
+        "es": "Estamos en clase. No hables por celular."
+      }
+    },
+    {
+      "id": "im-20",
+      "sentence": "Your room is dirty. ___ it today, please.",
+      "options": [
+        "Cleans",
+        "Cleaning",
+        "Clean"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      },
+      "wrong": {
+        "Cleans": {
+          "en": "The imperative has no -s: nobody is “he” or “she” here.",
+          "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+        },
+        "Cleaning": {
+          "en": "The -ing form cannot give an instruction by itself.",
+          "es": "La forma -ing no puede dar una instrucción por sí sola."
+        }
+      },
+      "examples": [
+        "Wash the car.",
+        "Make your bed."
+      ],
+      "tr": {
+        "en": "Your room is dirty. Clean it today, please.",
+        "es": "Tu cuarto está sucio. Límpialo hoy, por favor."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "im-21",
+      "es": "Don’t be late.",
+      "target": "be",
+      "tr": {
+        "en": "Don’t be late.",
+        "es": "No llegues tarde."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it shows that this is a question",
+            "es": "indica que es una pregunta"
+          },
+          "wrong": {
+            "en": "The sentence is an order, not a question.",
+            "es": "La oración es una orden, no una pregunta."
+          }
+        },
+        {
+          "text": {
+            "en": "an adjective needs this verb, also in the negative",
+            "es": "un adjetivo necesita este verbo, también al negar"
+          }
+        },
+        {
+          "text": {
+            "en": "it makes the order about the past",
+            "es": "pone la orden en pasado"
+          },
+          "wrong": {
+            "en": "An order is never about the past.",
+            "es": "Una orden nunca es sobre el pasado."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "im-22",
+      "es": "Never park here.",
+      "target": "Never",
+      "tr": {
+        "en": "Never park here.",
+        "es": "Nunca te estaciones aquí."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the frequency word can only end the sentence",
+            "es": "la palabra de frecuencia solo va al final"
+          },
+          "wrong": {
+            "en": "With an order it comes before the verb.",
+            "es": "En una orden va antes del verbo."
+          }
+        },
+        {
+          "text": {
+            "en": "it is the subject of the order",
+            "es": "es el sujeto de la orden"
+          },
+          "wrong": {
+            "en": "An imperative has no subject in the sentence.",
+            "es": "El imperativo no lleva sujeto en la oración."
+          }
+        },
+        {
+          "text": {
+            "en": "the frequency word stands in front of the verb",
+            "es": "la palabra de frecuencia va delante del verbo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "im-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Opens the box, please.",
+      "wrongIndex": 0,
+      "answer": "Open",
+      "explain": {
+        "en": "The imperative has no -s: nobody is “he” or “she” here.",
+        "es": "El imperativo no lleva -s: aquí no hay «he» ni «she»."
+      },
+      "tr": {
+        "en": "Open the box, please.",
+        "es": "Abre la caja, por favor."
+      }
+    },
+    {
+      "id": "im-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Are happy! It is your birthday.",
+      "wrongIndex": 0,
+      "answer": "Be",
+      "explain": {
+        "en": "Before an adjective you need “be”.",
+        "es": "Antes de un adjetivo hace falta «be»."
+      },
+      "tr": {
+        "en": "Be happy! It is your birthday.",
+        "es": "¡Alégrate! Es tu cumpleaños."
+      }
+    },
+    {
+      "id": "im-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Let’s goes to the park.",
+      "wrongIndex": 1,
+      "answer": "go",
+      "explain": {
+        "en": "After “let’s” comes the base verb.",
+        "es": "Después de «let’s» va el verbo base."
+      },
+      "tr": {
+        "en": "Let’s go to the park.",
+        "es": "Vamos al parque."
+      }
+    },
+    {
+      "id": "im-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Don’t forgets your keys.",
+      "wrongIndex": 1,
+      "answer": "forget",
+      "explain": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      },
+      "tr": {
+        "en": "Don’t forget your keys.",
+        "es": "No olvides tus llaves."
+      }
+    },
+    {
+      "id": "im-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "listen",
+        "read",
+        "write"
+      ],
+      "es": "___ to this song. It is beautiful.",
+      "word": "listen",
+      "answer": "Listen",
+      "tr": {
+        "en": "Listen to this song. It is beautiful.",
+        "es": "Escucha esta canción. Es muy bonita."
+      },
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    },
+    {
+      "id": "im-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "close",
+        "cook",
+        "call"
+      ],
+      "es": "It is cold. ___ the door, please.",
+      "word": "close",
+      "answer": "Close",
+      "tr": {
+        "en": "It is cold. Close the door, please.",
+        "es": "Hace frío. Cierra la puerta, por favor."
+      },
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    },
+    {
+      "id": "im-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "drink",
+        "sit",
+        "sing"
+      ],
+      "es": "It is very hot. ___ a lot of water.",
+      "word": "drink",
+      "answer": "Drink",
+      "tr": {
+        "en": "It is very hot. Drink a lot of water.",
+        "es": "Hace mucho calor. Toma mucha agua."
+      },
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    },
+    {
+      "id": "im-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "turn",
+        "take",
+        "sit"
+      ],
+      "es": "___ left at the bank.",
+      "word": "turn",
+      "answer": "Turn",
+      "tr": {
+        "en": "Turn left at the bank.",
+        "es": "Da vuelta a la izquierda en el banco."
+      },
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    },
+    {
+      "id": "im-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "help",
+        "eat",
+        "sleep"
+      ],
+      "es": "___ me with this bag, please.",
+      "word": "help",
+      "answer": "Help",
+      "tr": {
+        "en": "Help me with this bag, please.",
+        "es": "Ayúdame con esta bolsa, por favor."
+      },
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    },
+    {
+      "id": "im-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Please don’t take photos here.",
+        "es": "Por favor, no tomen fotos aquí."
+      },
+      "es": "Please don’t take photos here.",
+      "accept": [
+        "Don’t take photos here, please."
+      ]
+    },
+    {
+      "id": "im-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Always look before you cross.",
+        "es": "Siempre mira antes de cruzar."
+      },
+      "es": "Always look before you cross.",
+      "accept": [
+        "Before you cross always look."
+      ]
+    },
+    {
+      "id": "im-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Let’s have dinner at home.",
+        "es": "Vamos a cenar en casa."
+      },
+      "es": "Let’s have dinner at home."
+    },
+    {
+      "id": "im-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Go to bed now.",
+        "es": "Vete a la cama ya."
+      },
+      "es": "Go to bed now.",
+      "accept": [
+        "Now go to bed."
+      ]
+    },
+    {
+      "id": "im-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Never leave the baby alone.",
+        "es": "Nunca dejes solo al bebé."
+      },
+      "es": "Never leave the baby alone."
+    },
+    {
+      "id": "im-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "Open the box.",
+        "es": "Abre la caja."
+      },
+      "answer": "Don’t open the box.",
+      "accept": [
+        "Don't open the box.",
+        "Do not open the box."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative imperative is “don’t” + base verb.",
+        "es": "El imperativo negativo es «don’t» + verbo base."
+      }
+    },
+    {
+      "id": "im-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "Be rude.",
+        "es": "Sé grosero."
+      },
+      "answer": "Don’t be rude.",
+      "accept": [
+        "Don't be rude.",
+        "Do not be rude."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "“be” also takes “don’t”.",
+        "es": "«be» también lleva «don’t»."
+      }
+    },
+    {
+      "id": "im-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "Let’s wait.",
+        "es": "Esperemos."
+      },
+      "answer": "Let’s not wait.",
+      "accept": [
+        "Let's not wait."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "“let’s” is negated with “not”.",
+        "es": "«let’s» se niega con «not»."
+      }
+    },
+    {
+      "id": "im-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-negative",
+        "to": "en-statement"
+      },
+      "prompt": {
+        "en": "Don’t close the window.",
+        "es": "No cierres la ventana."
+      },
+      "answer": "Close the window.",
+      "wordIds": [],
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    },
+    {
+      "id": "im-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-negative",
+        "to": "en-statement"
+      },
+      "prompt": {
+        "en": "Don’t sit on this chair.",
+        "es": "No te sientes en esta silla."
+      },
+      "answer": "Sit on this chair.",
+      "wordIds": [],
+      "why": {
+        "en": "Use the base verb with no subject.",
+        "es": "Usa el verbo base sin sujeto."
+      }
+    }
+  ]
+}

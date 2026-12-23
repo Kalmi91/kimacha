@@ -33,12 +33,12 @@ jest.setTimeout(60000);
 const flush = makeFlush(10);
 
 describe('the English A1 exam round', () => {
-  it('has a file of 12 texts with 6 gaps of 3 options each', () => {
+  it('has a file of 14 texts with 6 gaps of 3 options each', () => {
     expect(examRoundAvailable('en', 'A1')).toBe(true);
     const file = examRoundFile('en', 'A1');
     expect(file?.lang).toBe('en');
     expect(file?.level).toBe('A1');
-    expect(file?.texts).toHaveLength(12);
+    expect(file?.texts).toHaveLength(14);
     for (const t of file?.texts ?? []) {
       expect(t.gaps).toHaveLength(6);
       for (const g of t.gaps) expect(g.options).toHaveLength(3);
