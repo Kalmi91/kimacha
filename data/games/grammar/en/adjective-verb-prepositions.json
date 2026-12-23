@@ -1038,11 +1038,11 @@
     },
     {
       "id": "ap-20",
-      "sentence": "Are you afraid of ___ by plane?",
+      "sentence": "Are you afraid of ___ alone?",
       "options": [
-        "travel",
-        "to travel",
-        "traveling"
+        "fly",
+        "to fly",
+        "flying"
       ],
       "correct": 2,
       "why": {
@@ -1050,11 +1050,11 @@
         "es": "Después de una preposición el verbo lleva -ing."
       },
       "wrong": {
-        "travel": {
+        "fly": {
           "en": "After a preposition we do not use the base verb.",
           "es": "Después de una preposición no va el verbo en forma base."
         },
-        "to travel": {
+        "to fly": {
           "en": "“to” + verb does not follow this preposition.",
           "es": "Después de esta preposición no va «to» + verbo."
         }
@@ -1064,8 +1064,8 @@
         "She is afraid of driving."
       ],
       "tr": {
-        "en": "Are you afraid of traveling by plane?",
-        "es": "¿Te da miedo viajar en avión?"
+        "en": "Are you afraid of flying alone?",
+        "es": "¿Te da miedo viajar solo en avión?"
       }
     },
     {
@@ -1177,7 +1177,7 @@
         "saying"
       ],
       "tr": {
-        "en": "He left without saying goodbye. (say)",
+        "en": "He left without saying goodbye.",
         "es": "Se fue sin despedirse."
       },
       "why": {
@@ -1240,7 +1240,7 @@
       "kind": "fix",
       "id": "ap-fix-04",
       "trial": true,
-      "es": "She is very good in play tennis.",
+      "es": "She is very good at play tennis.",
       "wrongIndex": 5,
       "answer": "playing",
       "explain": {
@@ -1248,7 +1248,7 @@
         "es": "Después de una preposición el verbo lleva -ing."
       },
       "tr": {
-        "en": "She is very good in playing tennis.",
+        "en": "She is very good at playing tennis.",
         "es": "Ella juega tenis muy bien."
       }
     },
@@ -1332,7 +1332,10 @@
       "why": {
         "en": "We say “wait for” and “look for”.",
         "es": "Se dice «wait for» y «look for»."
-      }
+      },
+      "accept": [
+        "on"
+      ]
     },
     {
       "kind": "bank",
@@ -1347,9 +1350,7 @@
       "word": "about",
       "answer": "about",
       "accept": [
-        "of",
-        "on",
-        "over"
+        "on"
       ],
       "tr": {
         "en": "I need some time to think about it.",

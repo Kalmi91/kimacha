@@ -1002,7 +1002,15 @@
       "why": {
         "en": "was going to + verb shows a plan.",
         "es": "«was going to» + verbo muestra un plan."
-      }
+      },
+      "accept": [
+        [
+          "about",
+          "meaning",
+          "planning",
+          "trying"
+        ]
+      ]
     },
     {
       "kind": "opencloze",

@@ -267,7 +267,7 @@
     {
       "word": "asks",
       "gloss": {
-        "en": "says a question",
+        "en": "puts a question to someone",
         "es": "pide, pregunta"
       }
     },
@@ -334,7 +334,7 @@
       "sentence": "This bag is ___ heavy to carry.",
       "options": [
         "too",
-        "very",
+        "too much",
         "enough"
       ],
       "correct": 0,
@@ -343,13 +343,13 @@
         "es": "Es más de lo que conviene: «too»."
       },
       "wrong": {
-        "very": {
-          "en": "“very” only makes it stronger; it cannot lead to “to” + verb.",
-          "es": "«very» solo refuerza; no se une con «to» + verbo."
-        },
         "enough": {
           "en": "“enough” cannot go before an adjective.",
           "es": "«enough» no puede ir antes de un adjetivo."
+        },
+        "too much": {
+          "en": "“too much” cannot go before an adjective.",
+          "es": "«too much» no puede ir antes de un adjetivo."
         }
       },
       "examples": [
@@ -669,8 +669,8 @@
       },
       "wrong": {
         "very": {
-          "en": "“very” only makes it stronger; it cannot lead to “to” + verb.",
-          "es": "«very» solo refuerza; no se une con «to» + verbo."
+          "en": "“very” only makes it stronger; it does not show a problem.",
+          "es": "«very» solo refuerza; no indica un problema."
         },
         "too much": {
           "en": "“too much” cannot go before an adjective.",
@@ -1147,22 +1147,28 @@
       "why": {
         "en": "“enough” goes before the noun.",
         "es": "«enough» va antes del sustantivo."
-      }
+      },
+      "accept": [
+        [
+          "any",
+          "some"
+        ]
+      ]
     },
     {
       "id": "te-fix-01",
       "kind": "fix",
       "trial": true,
-      "es": "The coffee is very hot to drink.",
-      "wrongIndex": 3,
+      "es": "I am very short to reach that shelf.",
+      "wrongIndex": 2,
       "answer": "too",
       "explain": {
         "en": "It is more than is good: “too”.",
         "es": "Es más de lo que conviene: «too»."
       },
       "tr": {
-        "en": "The coffee is too hot to drink.",
-        "es": "El café está demasiado caliente para tomarlo."
+        "en": "I am too short to reach that shelf.",
+        "es": "Soy demasiado bajo para alcanzar ese estante."
       }
     },
     {
@@ -1243,7 +1249,8 @@
       "answer": "too",
       "accept": [
         "way too",
-        "far too"
+        "far too",
+        "much too"
       ],
       "tr": {
         "en": "These boots are too big to wear.",
@@ -1411,8 +1418,8 @@
       ],
       "wordIds": [],
       "why": {
-        "en": "Only “be” or “do” shows the negative; “enough” stays.",
-        "es": "Solo «be» o «do» marca la negación; «enough» no se mueve."
+        "en": "The negative goes on the verb; “enough” stays.",
+        "es": "La negación va en el verbo; «enough» se queda."
       }
     },
     {
@@ -1470,8 +1477,8 @@
       ],
       "wordIds": [],
       "why": {
-        "en": "Only “be” or “do” shows the negative; “enough” stays.",
-        "es": "Solo «be» o «do» marca la negación; «enough» no se mueve."
+        "en": "The negative goes on the verb; “enough” stays.",
+        "es": "La negación va en el verbo; «enough» se queda."
       }
     },
     {

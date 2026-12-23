@@ -495,7 +495,7 @@
     {
       "word": "wears",
       "gloss": {
-        "en": "puts clothes on",
+        "en": "has clothes on (he/she)",
         "es": "usa, lleva puesto"
       }
     }
@@ -1179,12 +1179,12 @@
       "id": "ao-cloze-02",
       "kind": "opencloze",
       "trial": true,
-      "text": "They have a ___ table. (wooden, old)",
+      "text": "They have an ___ table. (wooden, old)",
       "answers": [
         "old wooden"
       ],
       "tr": {
-        "en": "They have a old wooden table. (wooden, old)",
+        "en": "They have an old wooden table. (wooden, old)",
         "es": "Tienen una mesa vieja de madera."
       },
       "why": {
@@ -1362,12 +1362,12 @@
       "id": "ao-fix-03",
       "kind": "fix",
       "trial": true,
-      "es": "The flag is green with white.",
-      "wrongIndex": 4,
-      "answer": "and",
+      "es": "The flag is green and whites.",
+      "wrongIndex": 5,
+      "answer": "white",
       "explain": {
-        "en": "Two colors: “green and white”.",
-        "es": "Dos colores: «green and white»."
+        "en": "An adjective never takes -s.",
+        "es": "Un adjetivo nunca lleva -s."
       },
       "tr": {
         "en": "The flag is green and white.",
@@ -1484,9 +1484,6 @@
       "es": "She won the race and got a ___ medal.",
       "word": "gold",
       "answer": "gold",
-      "accept": [
-        "golden"
-      ],
       "tr": {
         "en": "She won the race and got a gold medal.",
         "es": "Ganó la carrera y le dieron una medalla de oro."

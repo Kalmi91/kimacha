@@ -1,12 +1,12 @@
 {
- "Spanish says “yo también” or “yo tampoco” for any verb. English repeats the helping verb of the first sentence: “I like jazz.” “So do I.” The subject comes after the verb. “So” answers a positive sentence, “neither” a negative one.": "Im Deutschen sagt man bei jedem Verb „ich auch“ oder „ich auch nicht“. Das Englische wiederholt das Hilfsverb des ersten Satzes: «I like jazz.» «So do I.» Das Subjekt steht nach dem Verb. «So» antwortet auf einen bejahten Satz, «neither» auf einen verneinten.",
+ "Spanish says “yo también” or “yo tampoco” for any verb. English repeats the helping verb or “be” from the first sentence: “I’m tired.” “So am I.” If there is no helping verb, use do, does or did: “I like jazz.” “So do I.” The subject comes after the verb. “So” answers a positive sentence, “neither” a negative one.": "Im Deutschen sagt man bei jedem Verb „ich auch“ oder „ich auch nicht“. Das Englische wiederholt das Hilfsverb oder «be» aus dem ersten Satz: «I’m tired.» «So am I.» Gibt es kein Hilfsverb, nimmst du do, does oder did: «I like jazz.» «So do I.» Das Subjekt steht nach dem Verb. «So» antwortet auf einen bejahten Satz, «neither» auf einen verneinten.",
  "The verb follows the first sentence": "Das Verb richtet sich nach dem ersten Satz",
  "first sentence": "erster Satz",
  "answer": "Antwort",
  "How to answer": "So antwortest du",
  "Positive sentence: so + verb + subject.": "Bejahter Satz: so + Verb + Subjekt.",
  "I love summer. So does my sister.": "Ich liebe den Sommer. Meine Schwester auch.",
- "Tom has a bike. So have I.": "Tom hat ein Fahrrad. Ich auch.",
+ "Tom has a bike. So do I.": "Tom hat ein Fahrrad. Ich auch.",
  "Negative sentence: neither + verb + subject.": "Verneinter Satz: neither + Verb + Subjekt.",
  "I can’t cook. Neither can he.": "Ich kann nicht kochen. Er auch nicht.",
  "We didn’t sleep. Neither did they.": "Wir haben nicht geschlafen. Sie auch nicht.",
@@ -52,7 +52,7 @@
  "I’m not ready. Me neither.": "Ich bin nicht fertig. Ich auch nicht.",
  "With I don’t you agree; here ! shows the opposite.": "Mit «I don’t» stimmst du zu; hier zeigt das «!» den Gegensatz.",
  "To disagree with a negative sentence: I do.": "So widersprichst du einer Verneinung: «I do».",
- "I don’t like horror movies. I do!": "Ich mag keine Horrorfilme. Ich schon!",
+ "I don’t like horror movies. Oh, I do! I watch them every week.": "Ich mag keine Horrorfilme. Oh, ich schon! Ich sehe jede Woche welche.",
  "was is for one person.": "«was» ist für eine einzelne Person.",
  "her kids is plural: were.": "«her kids» ist Mehrzahl: «were».",
  "She was at home. So were her kids.": "Sie war zu Hause. Ihre Kinder auch.",
@@ -148,5 +148,6 @@
  "was not able to": "konnte nicht",
  "the person in charge at work": "Chef",
  "likes very much": "liebt",
- "films": "Filme"
+ "films": "Filme",
+ "a word of surprise": "Ausruf der Überraschung"
 }

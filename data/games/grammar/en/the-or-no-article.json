@@ -146,6 +146,13 @@
         "en": "“go home” has no “to” and no article.",
         "es": "«go home» no lleva «to» ni artículo."
       }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "In American English, “play guitar” is also common.",
+        "es": "En inglés estadounidense «play guitar» también es común."
+      }
     }
   ],
   "speak": {
@@ -1454,7 +1461,10 @@
         "en": "The food here is great.",
         "es": "La comida aquí está muy buena."
       },
-      "es": "The food here is great."
+      "es": "The food here is great.",
+      "accept": [
+        "Here the food is great."
+      ]
     },
     {
       "kind": "order",
@@ -1474,7 +1484,10 @@
         "en": "We had dinner at home.",
         "es": "Cenamos en casa."
       },
-      "es": "We had dinner at home."
+      "es": "We had dinner at home.",
+      "accept": [
+        "At home we had dinner."
+      ]
     },
     {
       "kind": "order",

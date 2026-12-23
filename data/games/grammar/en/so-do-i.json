@@ -10,8 +10,8 @@
     {
       "kind": "text",
       "text": {
-        "en": "Spanish says “yo también” or “yo tampoco” for any verb. English repeats the helping verb of the first sentence: “I like jazz.” “So do I.” The subject comes after the verb. “So” answers a positive sentence, “neither” a negative one.",
-        "es": "El español dice «yo también» o «yo tampoco» con cualquier verbo. El inglés repite el auxiliar de la primera oración: «I like jazz.» «So do I.» El sujeto va después del verbo. «So» responde a una oración afirmativa y «neither» a una negativa."
+        "en": "Spanish says “yo también” or “yo tampoco” for any verb. English repeats the helping verb or “be” from the first sentence: “I’m tired.” “So am I.” If there is no helping verb, use do, does or did: “I like jazz.” “So do I.” The subject comes after the verb. “So” answers a positive sentence, “neither” a negative one.",
+        "es": "El español dice «yo también» o «yo tampoco» con cualquier verbo. El inglés repite el auxiliar o «be» de la primera oración: «I’m tired.» «So am I.» Si no hay auxiliar, usa do, does o did: «I like jazz.» «So do I.» El sujeto va después del verbo. «So» responde a una oración afirmativa y «neither» a una negativa."
       }
     },
     {
@@ -79,9 +79,9 @@
               }
             },
             {
-              "es": "Tom has a bike. So have I.",
+              "es": "Tom has a bike. So do I.",
               "tr": {
-                "en": "Tom has a bike. So have I.",
+                "en": "Tom has a bike. So do I.",
                 "es": "Tom tiene una bici. Yo también."
               }
             }
@@ -326,6 +326,13 @@
       "gloss": {
         "en": "films",
         "es": "películas"
+      }
+    },
+    {
+      "word": "oh",
+      "gloss": {
+        "en": "a word of surprise",
+        "es": "¡ah!, ¡ay!"
       }
     }
   ],
@@ -721,7 +728,7 @@
     },
     {
       "id": "sdi-13",
-      "sentence": "I don’t like horror movies. I ___!",
+      "sentence": "I don’t like horror movies. Oh, I ___! I watch them every week.",
       "options": [
         "am",
         "do",
@@ -747,8 +754,8 @@
         "I’m not cold. I am!"
       ],
       "tr": {
-        "en": "I don’t like horror movies. I do!",
-        "es": "No me gustan las películas de terror. ¡A mí sí!"
+        "en": "I don’t like horror movies. Oh, I do! I watch them every week.",
+        "es": "No me gustan las películas de terror. ¡Pues a mí sí! Las veo cada semana."
       }
     },
     {
@@ -1367,7 +1374,10 @@
         "en": "Ana can’t come, and neither can I.",
         "es": "Ana no puede venir, y yo tampoco."
       },
-      "es": "Ana can’t come, and neither can I."
+      "es": "Ana can’t come, and neither can I.",
+      "accept": [
+        "I can’t come, and neither can Ana."
+      ]
     },
     {
       "id": "sdi-order-03",
@@ -1387,7 +1397,10 @@
         "en": "They didn’t call, and neither did you.",
         "es": "Ellos no llamaron, y tú tampoco."
       },
-      "es": "They didn’t call, and neither did you."
+      "es": "They didn’t call, and neither did you.",
+      "accept": [
+        "You didn’t call, and neither did they."
+      ]
     },
     {
       "id": "sdi-order-05",
@@ -1414,7 +1427,9 @@
       "accept": [
         "Ana doesn't swim, and neither do I.",
         "Ana does not swim, and neither do I.",
-        "Ana doesn’t swim, and nor do I."
+        "Ana doesn’t swim, and nor do I.",
+        "Ana doesn’t swim, and I don’t either.",
+        "Ana doesn't swim, and I don't either."
       ],
       "wordIds": [],
       "why": {
@@ -1437,7 +1452,9 @@
       "accept": [
         "Ana isn't busy, and neither is my boss.",
         "Ana is not busy, and neither is my boss.",
-        "Ana isn’t busy, and nor is my boss."
+        "Ana isn’t busy, and nor is my boss.",
+        "Ana isn’t busy, and my boss isn’t either.",
+        "Ana isn't busy, and my boss isn't either."
       ],
       "wordIds": [],
       "why": {
@@ -1478,7 +1495,9 @@
       "accept": [
         "We can't dance, and neither can they.",
         "We cannot dance, and neither can they.",
-        "We can’t dance, and nor can they."
+        "We can’t dance, and nor can they.",
+        "We can’t dance, and they can’t either.",
+        "We can't dance, and they can't either."
       ],
       "wordIds": [],
       "why": {

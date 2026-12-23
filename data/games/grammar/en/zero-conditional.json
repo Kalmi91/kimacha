@@ -481,8 +481,8 @@
           "es": "«they» lleva «don’t», no «doesn’t»."
         },
         "aren’t": {
-          "en": "“aren’t” cannot stand before the base verb “get” or “use”.",
-          "es": "«aren’t» no puede ir antes del verbo base «get» o «use»."
+          "en": "“aren’t” cannot stand before the base verb “get”.",
+          "es": "«aren’t» no puede ir antes del verbo base «get»."
         }
       },
       "examples": [
@@ -1012,8 +1012,8 @@
           "es": "«you» lleva «don’t», no «doesn’t»."
         },
         "aren’t": {
-          "en": "“aren’t” cannot stand before the base verb “get” or “use”.",
-          "es": "«aren’t» no puede ir antes del verbo base «get» o «use»."
+          "en": "“aren’t” cannot stand before the base verb “use”.",
+          "es": "«aren’t» no puede ir antes del verbo base «use»."
         }
       },
       "examples": [
@@ -1468,7 +1468,10 @@
         "en": "What do you do if you can’t sleep?",
         "es": "¿Qué haces si no puedes dormir?"
       },
-      "es": "What do you do if you can’t sleep?"
+      "es": "What do you do if you can’t sleep?",
+      "accept": [
+        "If you can’t sleep, what do you do?"
+      ]
     },
     {
       "id": "zc-order-03",
@@ -1506,7 +1509,7 @@
       },
       "es": "Metal gets hot if you leave it outside.",
       "accept": [
-        "If you leave it outside metal gets hot."
+        "If you leave it outside, metal gets hot."
       ]
     },
     {
@@ -1522,7 +1525,8 @@
       },
       "answer": "If you heat sugar, does it melt?",
       "accept": [
-        "Does sugar melt if you heat it?"
+        "Does sugar melt if you heat it?",
+        "Does it melt if you heat sugar?"
       ],
       "wordIds": [],
       "why": {
@@ -1544,7 +1548,10 @@
       "answer": "If you press this key, it doesn’t work.",
       "accept": [
         "If you press this key, it doesn't work.",
-        "If you press this key, it does not work."
+        "If you press this key, it does not work.",
+        "It doesn’t work if you press this key.",
+        "It doesn't work if you press this key.",
+        "It does not work if you press this key."
       ],
       "wordIds": [],
       "why": {
@@ -1588,7 +1595,13 @@
       "accept": [
         "When it is cold, my car doesn't start.",
         "When it is cold, my car does not start.",
-        "When it’s cold, my car doesn’t start."
+        "When it’s cold, my car doesn’t start.",
+        "When it's cold, my car doesn't start.",
+        "My car doesn’t start when it is cold.",
+        "My car doesn't start when it is cold.",
+        "My car does not start when it is cold.",
+        "My car doesn’t start when it’s cold.",
+        "My car doesn't start when it's cold."
       ],
       "wordIds": [],
       "why": {
