@@ -154,7 +154,6 @@ export default function BigTestScreen() {
   const bar = (pct: number, label: string, testID?: string) => (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={label} testID={testID}>
       <ProgressBar
-        continuous
         pct={pct}
         brutalStyle={styles.brutalProgress}
         trackStyle={styles.track}
@@ -205,7 +204,6 @@ export default function BigTestScreen() {
                 <Text style={[styles.levelName, { color: row.taken ? colors.text : colors.textMuted }]}>{row.level}</Text>
                 <View style={styles.flex}>
                   <ProgressBar
-                    continuous
                     pct={row.taken ? (row.right / row.total) * 100 : 0}
                     brutalStyle={styles.rowBrutalBar}
                     trackStyle={styles.rowTrack}

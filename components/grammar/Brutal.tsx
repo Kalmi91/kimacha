@@ -9,7 +9,7 @@ import type { ColorRole, CornerRadii, SkinShape } from '@/constants/Skins';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { gradientStyle } from '@/lib/gradientStyle';
-import GradientFill, { mixHex } from '@/components/GradientFill';
+import GradientFill from '@/components/GradientFill';
 import { useSkin } from '@/lib/useSkin';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -420,51 +420,10 @@ export function BrutalBackButton({ onPress, testID }: { onPress: () => void; tes
   );
 }
 
-// How many blocks are filled in the segmented bar for a 0-100 percentage.
-export function segmentsFilled(percent: number, segments: number): number {
-  return Math.max(0, Math.min(segments, Math.round((percent / 100) * segments)));
-}
-
-// Segmented progress: 5-8 blocks, 9 px high, 2 px border, done block = ink fill.
-export function SegmentBar({
-  filled,
-  segments = 6,
-  style,
-  testID,
-}: {
-  filled: number;
-  segments?: number;
-  style?: StyleProp<ViewStyle>;
-  testID?: string;
-}) {
-  const g = useGrammarColors();
-  const { shape } = useSkin().skin;
-  const { progressFill: from, progressFill2: to } = g.extra;
-  // Night (progressFill2): a done block takes its colour from the pink-cyan run across the row; others stay ink.
-  const doneColor = (i: number) => (from && to ? mixHex(from, to, segments > 1 ? i / (segments - 1) : 0) : g.ink);
-  return (
-    <View testID={testID} style={[styles.segmentRow, style]}>
-      {Array.from({ length: segments }, (_, i) => (
-        <View
-          key={i}
-          testID={testID ? `${testID}-${i}` : undefined}
-          style={[
-            styles.segment,
-            {
-              borderColor: g.extra.barEdge ?? roleColor(g, shape.borderColor),
-              borderWidth: Math.min(2, shape.borderWidth),
-              backgroundColor: i < filled ? doneColor(i) : 'transparent',
-              ...smallRadius(shape, 4),
-            },
-          ]}
-        />
-      ))}
-    </View>
-  );
-}
-
-// Continuous progress: one track with the same border look as a SegmentBar block, the ink fill = pct (0-100).
+// The app's one progress bar on this palette: one track, the ink fill = pct (0-100), so it grows with every single step.
 // A theme with extra.progressTrack (night) gets a borderless filled track of shape.barHeight and fill extra.progressFill.
+// The height comes from the theme only (after `style`; min and max too, so a flex: 1 in a column cannot stretch it), so the bar is the same on every screen.
+const BAR_HEIGHT = 10;
 export function ContinuousBar({
   pct,
   style,
@@ -479,15 +438,17 @@ export function ContinuousBar({
   const g = useGrammarColors();
   const { shape } = useSkin().skin;
   const track = g.extra.progressTrack;
+  const height = (track && shape.barHeight) || BAR_HEIGHT;
   return (
     <View
       testID={testID}
       style={[
         styles.continuousTrack,
         track
-          ? { backgroundColor: track, ...(shape.barHeight ? { height: shape.barHeight } : null), ...radiusStyle(shape.barRadius ?? 0), ...(g.extra.barEdge ? { borderWidth: 1, borderColor: g.extra.barEdge } : null) }
+          ? { backgroundColor: track, ...radiusStyle(shape.barRadius ?? 0), ...(g.extra.barEdge ? { borderWidth: 1, borderColor: g.extra.barEdge } : null) }
           : { borderColor: roleColor(g, shape.borderColor), borderWidth: Math.min(2, shape.borderWidth), ...smallRadius(shape, 4) },
         style,
+        { height, minHeight: height, maxHeight: height },
       ]}
     >
       <View
@@ -532,6 +493,6 @@ const styles = StyleSheet.create({
   backBox: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
   backArrow: { fontSize: 20, fontWeight: '500' },
   segmentRow: { flexDirection: 'row', gap: 3 },
-  continuousTrack: { height: 10, overflow: 'hidden' },
+  continuousTrack: { overflow: 'hidden' },
   segment: { flex: 1, height: 9, borderWidth: 2 },
 });

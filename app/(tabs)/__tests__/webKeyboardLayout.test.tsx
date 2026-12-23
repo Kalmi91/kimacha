@@ -102,7 +102,7 @@ describe('phone browser keyboard open', () => {
       const view = render(<PcicScreen />);
       const padding = () => StyleSheet.flatten(view.UNSAFE_getByType(KeyboardAvoidingView).props.style);
       await flush();
-      expect(view.getByText('1 words')).toBeTruthy();
+      expect(view.queryByText('1 words')).toBeNull();
       expect(view.getByTestId('learn-progress-fill')).toBeTruthy();
       expect(padding().paddingBottom).toBeUndefined();
 
@@ -120,7 +120,7 @@ describe('phone browser keyboard open', () => {
       keyboard(false);
       view.rerender(<PcicScreen />);
       await flush();
-      expect(view.getByText('1 words')).toBeTruthy();
+      expect(view.queryByText('1 words')).toBeNull();
       expect(view.getByTestId('learn-progress-fill')).toBeTruthy();
       expect(padding().paddingBottom).toBeUndefined();
     });

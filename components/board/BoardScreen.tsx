@@ -20,8 +20,6 @@ import MyWeekPanel from './MyWeekPanel';
 import Podium from './Podium';
 import { useBoard } from './useBoard';
 
-const HEADER_HEIGHT = 52;
-
 // The weekly XP leaderboard tab. One scroll: the podium on a colored band, then a sheet with the own-week panel, the list from the
 // 4th place and the leave link; the own place and the Learn button float above the tab bar. Phases (useBoard): the join form (native
 // without a name), loading, offline, left (list + join button) and ready.
@@ -65,6 +63,7 @@ export default function BoardScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <ScreenFeedback placement="header" level="-" languagePair={pairOf(getPcicTarget())} currentCard="board-tab" />
       <ScrollView
         ref={scroll}
         accessibilityLabel={s.title}
@@ -72,11 +71,7 @@ export default function BoardScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={{ backgroundColor: band }}>
-          <View style={styles.header}>
-            <Text variant="title" accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t().tabs.board}</Text>
-            <ScreenFeedback placement="inline" level="-" languagePair={pairOf(getPcicTarget())} currentCard="board-tab" />
-          </View>
+        <View style={[styles.band, { backgroundColor: band }]}>
           {hasData && b.timeSupported ? <MetricSwitch value={b.choice} onChange={b.switchMetric} /> : null}
           {showList && data ? (
             <View style={[styles.chip, { backgroundColor: colors.card }]}>
@@ -169,8 +164,7 @@ export default function BoardScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1 },
-  header: { height: HEADER_HEIGHT, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: spacing.lg, paddingRight: spacing.xs },
-  title: { fontSize: fontSize.lg, lineHeight: lineHeight.lg, fontWeight: fontWeight.bold },
+  band: { paddingTop: spacing.sm },
   chip: { alignSelf: 'center', marginBottom: spacing.sm, paddingVertical: spacing.xs, paddingHorizontal: spacing.md, borderRadius: radius.lg },
   chipText: { fontSize: fontSize.xs, lineHeight: lineHeight.xs, fontWeight: fontWeight.semibold },
   sheet: { flexGrow: 1, marginTop: -spacing.sm, paddingHorizontal: spacing.sm, paddingTop: spacing.sm, paddingBottom: spacing.xl, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, ...shadow.card },

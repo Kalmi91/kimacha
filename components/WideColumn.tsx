@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import SideMenu, { SIDE_MENU_ROUTES } from '@/components/SideMenu';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { COLUMN, ColumnContext, useWideLayout, type ColumnSize } from '@/lib/useWideLayout';
 import { watchScrollers } from '@/lib/wideScroll';
@@ -27,10 +28,22 @@ export function WideColumn({ children }: { children: ReactNode }) {
 
 /** A screen of the root stack: all but the tab navigator, whose side bar stands at the window's edge. */
 export function ColumnFrame({ route, children }: { route: string; children: ReactNode }) {
-  return route === '(tabs)' ? <>{children}</> : <WideColumn>{children}</WideColumn>;
+  const wide = useWideLayout();
+  if (route === '(tabs)') return <>{children}</>;
+  if (!SIDE_MENU_ROUTES.includes(route)) return <WideColumn>{children}</WideColumn>;
+  // The row is there at every width: picking an old look on the Themes page takes the menu away but keeps the page.
+  return (
+    <View style={styles.row}>
+      {wide ? <SideMenu /> : null}
+      <View style={styles.fill}>
+        <WideColumn>{children}</WideColumn>
+      </View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  row: { flex: 1, flexDirection: 'row' },
   column: { width: '100%', alignSelf: 'center' },
 });

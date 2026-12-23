@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -41,7 +42,7 @@ export default function SweetWordCard({ sides, target, colors, g }: Props) {
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   // beside the card (wide window) the cup is bigger and does not take the card's height
-  const scale = wide ? 1.5 : artScale(height, fontScale);
+  const scale = wide ? 1.5 : artScale(height - TAB_HEADER_HEIGHT, fontScale);
   return (
     <View testID="sweet-word" style={[styles.wrap, wide && styles.wideWrap]}>
       <View style={[styles.cardBlock, wide && styles.side]}>

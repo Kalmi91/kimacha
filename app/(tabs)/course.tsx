@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useRouter } from 'expo-router';
 
@@ -45,10 +45,10 @@ import NextLessonButton from '@/components/grammar/NextLessonButton';
 import LessonSearch from '@/components/grammar/LessonSearch';
 import { styles } from '@/components/grammar/courseStyles';
 import { filterTopicsBySearch, normalizeSearch } from '@/lib/grammar/lessonSearch';
-import { BrutalBox, SegmentBar, Sticker, segmentsFilled, softCaseStyle, softTitleStyle } from '@/components/grammar/Brutal';
+import { BrutalBox, ContinuousBar, Sticker, softCaseStyle, softTitleStyle } from '@/components/grammar/Brutal';
 import { ExamTagClassic } from '@/components/grammar/ExamTag';
 import { topicKindCount } from '@/lib/grammar/randomRoundView';
-import { SkinBackdrop, SkinHeader } from '@/components/skins/Slots';
+import { SkinBackdrop } from '@/components/skins/Slots';
 
 // The grammar course: the whole syllabus from A1 to C1, in teaching order.
 //
@@ -70,8 +70,6 @@ export default function GrammarSyllabusScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  // a phone's width: the neo-brutalist header (title + streak sticker + 💬) gets a smaller title there, a wide theme font would push the 💬 out.
-  const narrow = useWindowDimensions().width < 400;
   const s = t();
   const { refresh } = useLearner();
   const router = useRouter();
@@ -223,9 +221,8 @@ export default function GrammarSyllabusScreen() {
   if (learnedLang === 'de' && coverage.written === 0) {
     return (
       <View testID="grammar-no-course" style={[styles.container, { backgroundColor: g.brutal ? g.bg : colors.background, justifyContent: 'center', padding: 24 }]}>
-        <Text variant="title" style={{ color: g.brutal ? g.ink : colors.text, textAlign: 'center' }}>{s.tabs.grammar}</Text>
-        <Text style={{ color: g.brutal ? g.mu : colors.textMuted, textAlign: 'center', marginTop: 12 }}>{s.grammar.noCourse}</Text>
-        <ScreenFeedback placement="inline" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
+        <Text style={{ color: g.brutal ? g.mu : colors.textMuted, textAlign: 'center' }}>{s.grammar.noCourse}</Text>
+        <ScreenFeedback placement="header" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
       </View>
     );
   }
@@ -236,17 +233,7 @@ export default function GrammarSyllabusScreen() {
     return (
       <View style={[styles.container, { backgroundColor: g.bg }]}>
         <SkinBackdrop />
-        {/* This tab draws its own header (the navigator's is off), so the 💬 button sits in its right end, outside the scroller. */}
-        <View style={styles.brutalHeaderWrap}>
-          <SkinHeader>
-            <View style={styles.brutalHeader}>
-              <Text variant="title" style={[styles.brutalTitle, narrow && styles.brutalTitleNarrow, { color: g.ink }, softTitleStyle(g)]}>{s.tabs.grammar}</Text>
-              <View style={styles.brutalHeaderRight}>
-                <ScreenFeedback placement="inline" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
-              </View>
-            </View>
-          </SkinHeader>
-        </View>
+        <ScreenFeedback placement="header" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
         <ScrollView contentContainerStyle={styles.brutalBody} keyboardShouldPersistTaps="handled">
           {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
               The search field sits at a fixed child position, so it is the same mounted element while typing. */}
@@ -326,7 +313,7 @@ export default function GrammarSyllabusScreen() {
                       {topic.blurb[contentLang] ?? topic.blurb.en}
                     </Text>
                     {inProgress && badgePct !== null ? (
-                      <SegmentBar segments={6} filled={segmentsFilled(badgePct, 6)} style={styles.brutalBar} />
+                      <ContinuousBar testID={`grammar-bar-${topic.id}`} fillTestID={`grammar-bar-${topic.id}-fill`} pct={badgePct} style={styles.brutalBar} />
                     ) : null}
                     <Text testID={`grammar-percent-${topic.id}`} style={[styles.brutalBadge, { color: textColor }, softTitleStyle(g)]}>
                       {badge}

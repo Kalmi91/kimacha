@@ -58,10 +58,7 @@ describe('tab navigator header top', () => {
     view.unmount();
   });
 
-  it.each([
-    ['night-dark', false],
-    ['light', true],
-  ])('the Grammar tab header follows g.brutal (%s -> headerShown %s)', async (themeKey, shown) => {
+  it.each(['night-dark', 'light'])('the Grammar tab has the shared header in every palette (%s)', async (themeKey) => {
     mockGrammarTheme = themeKey;
     const view = render(
       <ThemeProvider>
@@ -69,7 +66,7 @@ describe('tab navigator header top', () => {
       </ThemeProvider>
     );
     await flush();
-    expect(captured.screens.find((s) => s.name === 'course')?.options.headerShown).toBe(shown);
+    expect(captured.screens.find((s) => s.name === 'course')?.options.headerShown).not.toBe(false);
     view.unmount();
   });
 });

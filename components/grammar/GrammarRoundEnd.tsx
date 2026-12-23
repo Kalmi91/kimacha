@@ -12,7 +12,7 @@ import type { ProgressRow, Phase } from '@/lib/grammar/useGrammarTopic';
 import type { RoundStats } from '@/components/grammar/GrammarDrill';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import ExamButton from '@/components/exam/ExamButton';
-import { BrutalBox, Card, SegmentBar, segmentsFilled, mutedColor, softTitleStyle } from '@/components/grammar/Brutal';
+import { BrutalBox, Card, ContinuousBar, mutedColor, softTitleStyle } from '@/components/grammar/Brutal';
 import { styles } from '@/components/grammar/GrammarTopic.styles';
 import { getDb } from '@/lib/database';
 import { GRAMMAR_PROGRESS_KEY, lessonFor } from '@/lib/grammar/syllabus';
@@ -53,7 +53,7 @@ export default function GrammarRoundEnd({ topicId, learnedLang = 'es', score, pr
   const progress =
     cumulativePct === null ? null : g.brutal ? (
       <BrutalBox boxStyle={styles.brutalProgressBox}>
-        <SegmentBar segments={8} filled={segmentsFilled(cumulativePct, 8)} />
+        <ContinuousBar testID="grammar-lesson-bar" fillTestID="grammar-lesson-bar-fill" pct={cumulativePct} />
         <Text style={[styles.brutalStatLabel, { color: g.ink }, softTitleStyle(g)]}>{s.grammar.progressChange(prevPct, cumulativePct)}</Text>
         <Text testID="grammar-lesson-percent" style={[styles.brutalStatLabel, { color: g.mu }, softTitleStyle(g)]}>
           {s.grammar.lessonPercent(cumulativePct)}

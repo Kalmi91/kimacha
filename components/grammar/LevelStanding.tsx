@@ -39,7 +39,6 @@ export default function LevelStanding({
       <Text testID={`grammar-level-standing-pct-${level}`} style={[styles.pct, { color: g.brutal ? g.mu : colors.tabIconDefault }]}>{`${shownLabel(pct)}%`}</Text>
       <View style={styles.bar}>
         <ProgressBar
-          continuous
           pct={pct}
           brutalStyle={styles.brutal}
           trackStyle={styles.track}

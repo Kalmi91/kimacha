@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -30,7 +31,7 @@ export default function RadioWordCard({ sides, target, colors, g }: Props) {
   const size = fitLookWord(sides.word, 56, column - 40 - 70, 0.64, fontScale, 0.59);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
-  const scale = wide ? 1 : artScale(height, fontScale);
+  const scale = wide ? 1 : artScale(height - TAB_HEADER_HEIGHT, fontScale);
   const art = LOOK_ART.radio;
   return (
     <View testID="radio-word" style={[styles.wrap, wide && styles.wideWrap]}>

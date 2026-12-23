@@ -2,6 +2,7 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
+import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import { DEFAULT_SCENE, wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -54,7 +55,7 @@ export function NightWordArt({ itemId, g }: { itemId?: string; g: GrammarColors 
   const { height, fontScale } = useWindowDimensions();
   const wide = useWideLayout();
   // beside the card (wide window) the box does not take the card's height
-  const scale = wide && height >= 560 ? 1 : artScale(height, fontScale);
+  const scale = wide && height >= 560 ? 1 : artScale(height - TAB_HEADER_HEIGHT, fontScale);
   if (scale === 0) return null;
   const source = (itemId ? wordArtFor(itemId) : undefined) ?? DEFAULT_SCENE;
   return (

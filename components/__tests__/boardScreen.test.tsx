@@ -260,7 +260,8 @@ describe('BoardScreen', () => {
     serveBoard();
     const view = renderScreen();
     expect(await view.findByText('Még 5 nap · hétfőn nullázódik')).toBeTruthy();
-    expect(view.getByText('Heti rangsor')).toBeTruthy();
+    // the title is the shared tab header's, the screen draws none of its own
+    expect(view.queryByText('Heti rangsor')).toBeNull();
     expect(view.getByText('27 XP az előzéshez')).toBeTruthy();
     expect(view.getByText('Tanulok')).toBeTruthy();
     expect(view.getByText('Kilépés a rangsorból')).toBeTruthy();
