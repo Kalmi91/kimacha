@@ -26,5 +26,12 @@
   {"id": "question_tags", "order": 25, "subLevel": "B1.8", "type": "grammar", "icon": "❓", "name_en": "Question Tags", "name_es": "Question tags (¿verdad?)"},
   {"id": "reflexive_pronouns", "order": 26, "subLevel": "B1.8", "type": "grammar", "icon": "🪞", "name_en": "Reflexive Pronouns", "name_es": "Pronombres reflexivos"},
   {"id": "indirect_questions", "order": 27, "subLevel": "B1.8", "type": "grammar", "icon": "🎩", "name_en": "Indirect Questions", "name_es": "Preguntas indirectas"},
-  {"id": "so_such", "order": 28, "subLevel": "B1.8", "type": "grammar", "icon": "🎆", "name_en": "So & Such", "name_es": "So y Such"}
+  {"id": "so_such", "order": 28, "subLevel": "B1.8", "type": "grammar", "icon": "🎆", "name_en": "So & Such", "name_es": "So y Such"},
+  {"id": "zero_conditional", "order": 29, "subLevel": "B1.8", "type": "grammar", "icon": "🧊", "name_en": "Zero Conditional", "name_es": "Condicional cero"},
+  {"id": "adjective_order", "order": 30, "subLevel": "B1.8", "type": "grammar", "icon": "🪆", "name_en": "Order of Adjectives", "name_es": "Orden de los adjetivos"},
+  {"id": "so_do_i", "order": 31, "subLevel": "B1.8", "type": "grammar", "icon": "🙌", "name_en": "So Do I, Neither Do I", "name_es": "So do I, neither do I (yo también, yo tampoco)"},
+  {"id": "too_enough", "order": 32, "subLevel": "B1.8", "type": "grammar", "icon": "🧂", "name_en": "Too and Enough", "name_es": "Too y enough"},
+  {"id": "was_going_to", "order": 33, "subLevel": "B1.8", "type": "grammar", "icon": "🛤️", "name_en": "Was Going To", "name_es": "Was going to (planes que cambiaron)"},
+  {"id": "adjective_verb_prepositions", "order": 34, "subLevel": "B1.8", "type": "grammar", "icon": "🧲", "name_en": "Good At, Depend On", "name_es": "Good at, depend on (preposiciones fijas)"},
+  {"id": "the_or_no_article", "order": 35, "subLevel": "B1.8", "type": "grammar", "icon": "🧶", "name_en": "The or No Article", "name_es": "The o sin artículo"}
 ]

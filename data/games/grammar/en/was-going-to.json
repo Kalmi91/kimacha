@@ -1,0 +1,1506 @@
+{
+  "schema": 2,
+  "topic": "was_going_to",
+  "level": "B1",
+  "title": {
+    "en": "Was Going To",
+    "es": "Was going to"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "“Was going to” and “were going to” talk about a plan in the past that did not happen. A “but” part often says why. Spanish says “iba a” or “íbamos a”.",
+        "es": "«Was going to» y «were going to» hablan de un plan del pasado que no se cumplió. Muchas veces una parte con «but» dice por qué. En español es «iba a» o «íbamos a»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "wg-forms",
+      "title": {
+        "en": "The forms",
+        "es": "Las formas"
+      },
+      "header": [
+        {
+          "en": "subject",
+          "es": "sujeto"
+        },
+        {
+          "en": "plan",
+          "es": "plan"
+        },
+        {
+          "en": "negative",
+          "es": "negación"
+        }
+      ],
+      "rows": [
+        [
+          "I / he / she / it",
+          "was going to go",
+          "wasn’t going to go"
+        ],
+        [
+          "you / we / they",
+          "were going to go",
+          "weren’t going to go"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to use it",
+        "es": "Cómo se usa"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "A plan that changed: was going to + verb, but...",
+            "es": "Un plan que cambió: was going to + verbo, but..."
+          },
+          "examples": [
+            {
+              "es": "I was going to call, but I forgot.",
+              "tr": {
+                "en": "I was going to call, but I forgot.",
+                "es": "Iba a llamar, pero se me olvidó."
+              }
+            },
+            {
+              "es": "We were going to drive, but it snowed.",
+              "tr": {
+                "en": "We were going to drive, but it snowed.",
+                "es": "Íbamos a ir en carro, pero nevó."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Ask with Was or Were first.",
+            "es": "Para preguntar, pon Was o Were al principio."
+          },
+          "examples": [
+            {
+              "es": "Were you going to leave?",
+              "tr": {
+                "en": "Were you going to leave?",
+                "es": "¿Ibas a irte?"
+              }
+            },
+            {
+              "es": "Was she going to tell us?",
+              "tr": {
+                "en": "Was she going to tell us?",
+                "es": "¿Ella iba a decirnos?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "going to + place is movement, not a plan.",
+            "es": "going to + lugar es movimiento, no un plan."
+          },
+          "examples": [
+            {
+              "es": "I was going to the bank.",
+              "tr": {
+                "en": "I was going to the bank.",
+                "es": "Iba camino al banco."
+              }
+            },
+            {
+              "es": "I was going to open an account.",
+              "tr": {
+                "en": "I was going to open an account.",
+                "es": "Iba a abrir una cuenta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “I was going call”; keep “to”: “I was going to call”.",
+        "es": "No digas «I was going call»; no quites «to»: «I was going to call»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "For a promise someone made, use would: “He said he would help.”",
+        "es": "Para una promesa que alguien hizo, usa would: «He said he would help»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Use «was going to» or «were going to» for a plan that did not happen: «I was going to call, but I forgot». With «I», «he», «she», «it» say «was»; with «you», «we», «they» say «were». After «going to» use the base verb. The negative is «wasn’t going to», and the question starts with «Was» or «Were». With a place, «I was going to the bank» means you were on your way.",
+    "es": "Usa «was going to» o «were going to» para un plan que no se cumplió: «I was going to call, but I forgot». Con «I», «he», «she», «it» di «was»; con «you», «we», «they» di «were». Después de «going to» va el verbo en forma base. La negación es «wasn’t going to» y la pregunta empieza con «Was» o «Were». Con un lugar, «I was going to the bank» significa que ibas en camino."
+  },
+  "glossary": [
+    {
+      "word": "died",
+      "gloss": {
+        "en": "stopped working (a battery)",
+        "es": "se acabó (la pila)"
+      }
+    },
+    {
+      "word": "would",
+      "gloss": {
+        "en": "the past form for promises",
+        "es": "forma de pasado para promesas"
+      }
+    },
+    {
+      "word": "text",
+      "gloss": {
+        "en": "to send a message",
+        "es": "mandar un mensaje"
+      }
+    },
+    {
+      "word": "surf",
+      "gloss": {
+        "en": "to ride waves",
+        "es": "surfear"
+      }
+    },
+    {
+      "word": "chose",
+      "gloss": {
+        "en": "past of choose",
+        "es": "escogió"
+      }
+    },
+    {
+      "word": "law",
+      "gloss": {
+        "en": "the study of rules of a country",
+        "es": "derecho, leyes"
+      }
+    },
+    {
+      "word": "rent",
+      "gloss": {
+        "en": "to pay to use something",
+        "es": "rentar"
+      }
+    },
+    {
+      "word": "sell",
+      "gloss": {
+        "en": "to give for money",
+        "es": "vender"
+      }
+    },
+    {
+      "word": "pizza",
+      "gloss": {
+        "en": "a round food with cheese",
+        "es": "pizza"
+      }
+    },
+    {
+      "word": "bake",
+      "gloss": {
+        "en": "to cook in the oven",
+        "es": "hornear"
+      }
+    },
+    {
+      "word": "invite",
+      "gloss": {
+        "en": "to ask someone to come",
+        "es": "invitar"
+      }
+    },
+    {
+      "word": "anything",
+      "gloss": {
+        "en": "one thing, any thing",
+        "es": "nada, algo"
+      }
+    },
+    {
+      "word": "stay",
+      "gloss": {
+        "en": "to not leave",
+        "es": "quedarse"
+      }
+    },
+    {
+      "word": "rang",
+      "gloss": {
+        "en": "past of ring (a phone)",
+        "es": "sonó"
+      }
+    },
+    {
+      "word": "sit",
+      "gloss": {
+        "en": "to be on a chair",
+        "es": "sentarse"
+      }
+    },
+    {
+      "word": "drive",
+      "gloss": {
+        "en": "to go by car",
+        "es": "manejar"
+      }
+    },
+    {
+      "word": "fell",
+      "gloss": {
+        "en": "past of fall",
+        "es": "(fell asleep) se durmió"
+      }
+    },
+    {
+      "word": "asleep",
+      "gloss": {
+        "en": "sleeping",
+        "es": "dormido"
+      }
+    },
+    {
+      "word": "broke",
+      "gloss": {
+        "en": "past of break",
+        "es": "(broke down) se descompuso"
+      }
+    },
+    {
+      "word": "concert",
+      "gloss": {
+        "en": "a music show",
+        "es": "concierto"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "muy bueno, padrísimo"
+      }
+    },
+    {
+      "word": "none",
+      "gloss": {
+        "en": "not one",
+        "es": "ninguno"
+      }
+    },
+    {
+      "word": "sara",
+      "gloss": {
+        "en": "a woman’s name",
+        "es": "nombre de mujer"
+      }
+    },
+    {
+      "word": "week’s",
+      "gloss": {
+        "en": "of the week",
+        "es": "de la semana"
+      }
+    },
+    {
+      "word": "dad",
+      "gloss": {
+        "en": "father",
+        "es": "papá"
+      }
+    },
+    {
+      "word": "something",
+      "gloss": {
+        "en": "a thing",
+        "es": "algo"
+      }
+    },
+    {
+      "word": "eva",
+      "gloss": {
+        "en": "a woman’s name",
+        "es": "nombre de mujer"
+      }
+    },
+    {
+      "word": "battery",
+      "gloss": {
+        "en": "the part that gives a phone power",
+        "es": "pila, batería"
+      }
+    },
+    {
+      "word": "medicine",
+      "gloss": {
+        "en": "the study of being a doctor",
+        "es": "medicina"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "wg-01",
+      "sentence": "Last night I ___ call you, but my battery died.",
+      "options": [
+        "am going to",
+        "was going to",
+        "would"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "was going to + verb shows a plan.",
+        "es": "«was going to» + verbo muestra un plan."
+      },
+      "wrong": {
+        "am going to": {
+          "en": "That is present; the plan was in the past.",
+          "es": "Eso es presente; el plan fue en el pasado."
+        },
+        "would": {
+          "en": "“would” does not show an old plan here.",
+          "es": "«would» no expresa aquí un plan anterior."
+        }
+      },
+      "examples": [
+        "I was going to text you.",
+        "We were going to meet."
+      ],
+      "tr": {
+        "en": "Last night I was going to call you, but my battery died.",
+        "es": "Anoche iba a llamarte, pero se me acabó la pila."
+      }
+    },
+    {
+      "id": "wg-02",
+      "sentence": "We ___ go to the beach, but it rained all day.",
+      "options": [
+        "were going to",
+        "was going to",
+        "going to"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      },
+      "wrong": {
+        "was going to": {
+          "en": "With “I”, “he”, “she” and “it” we say “was”.",
+          "es": "Con «I», «he», «she» e «it» se dice «was»."
+        },
+        "going to": {
+          "en": "A form of “be” is missing.",
+          "es": "Falta una forma de «be»."
+        }
+      },
+      "examples": [
+        "We were going to swim.",
+        "They were going to surf."
+      ],
+      "tr": {
+        "en": "We were going to go to the beach, but it rained all day.",
+        "es": "Íbamos a ir a la playa, pero llovió todo el día."
+      }
+    },
+    {
+      "id": "wg-03",
+      "sentence": "She ___ study medicine, but she chose art.",
+      "options": [
+        "were going to",
+        "was going",
+        "was going to"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      },
+      "wrong": {
+        "were going to": {
+          "en": "With “you”, “we” and “they” we say “were”.",
+          "es": "Con «you», «we» y «they» se dice «were»."
+        },
+        "was going": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        }
+      },
+      "examples": [
+        "He was going to study law.",
+        "I was going to be a nurse."
+      ],
+      "tr": {
+        "en": "She was going to study medicine, but she chose art.",
+        "es": "Ella iba a estudiar medicina, pero escogió arte."
+      }
+    },
+    {
+      "id": "wg-04",
+      "sentence": "They were going to ___ that house, but it cost too much.",
+      "options": [
+        "buy",
+        "buying",
+        "bought"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After “going to” comes the base verb.",
+        "es": "Después de «going to» va el verbo en forma base."
+      },
+      "wrong": {
+        "buying": {
+          "en": "No -ing form after “going to”.",
+          "es": "Después de «going to» no va la forma -ing."
+        },
+        "bought": {
+          "en": "No past form after “going to”.",
+          "es": "Después de «going to» no va el pasado."
+        }
+      },
+      "examples": [
+        "We were going to rent it.",
+        "I was going to sell my bike."
+      ],
+      "tr": {
+        "en": "They were going to buy that house, but it cost too much.",
+        "es": "Iban a comprar esa casa, pero costaba demasiado."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wg-05",
+      "es": "I was going to email you.",
+      "target": "was going to",
+      "tr": {
+        "en": "I was going to email you.",
+        "es": "Iba a mandarte un correo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is a plan for tomorrow",
+            "es": "es un plan para mañana"
+          },
+          "wrong": {
+            "en": "A future plan uses “am going to”.",
+            "es": "Un plan futuro usa «am going to»."
+          }
+        },
+        {
+          "text": {
+            "en": "it was a plan that probably did not happen",
+            "es": "era un plan que probablemente no se cumplió"
+          }
+        },
+        {
+          "text": {
+            "en": "it is something I often did",
+            "es": "es algo que yo hacía seguido"
+          },
+          "wrong": {
+            "en": "A past habit uses “used to”.",
+            "es": "Un hábito pasado usa «used to»."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "wg-06",
+      "sentence": "I ___ going to cook, but we ordered pizza.",
+      "options": [
+        "am",
+        "did",
+        "was"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      },
+      "wrong": {
+        "am": {
+          "en": "That is present; the plan was in the past.",
+          "es": "Eso es presente; el plan fue en el pasado."
+        },
+        "did": {
+          "en": "“did” does not go with “going to”; use “was” or “were”.",
+          "es": "«did» no va con «going to»; usa «was» o «were»."
+        }
+      },
+      "examples": [
+        "I was going to make soup.",
+        "He was going to bake a cake."
+      ],
+      "tr": {
+        "en": "I was going to cook, but we ordered pizza.",
+        "es": "Iba a cocinar, pero pedimos pizza."
+      }
+    },
+    {
+      "id": "wg-07",
+      "sentence": "___ you going to tell me about the party?",
+      "options": [
+        "Did",
+        "Were",
+        "Was"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A past plan question starts with “Were” before “you”.",
+        "es": "La pregunta sobre un plan pasado empieza con «Were» antes de «you»."
+      },
+      "wrong": {
+        "Did": {
+          "en": "“did” does not go with “going to”; use “was” or “were”.",
+          "es": "«did» no va con «going to»; usa «was» o «were»."
+        },
+        "Was": {
+          "en": "With “you”, “we” and “they” we say “were”.",
+          "es": "Con «you», «we» y «they» se dice «were»."
+        }
+      },
+      "examples": [
+        "Were you going to invite me?",
+        "Was he going to come?"
+      ],
+      "tr": {
+        "en": "Were you going to tell me about the party?",
+        "es": "¿Ibas a contarme de la fiesta?"
+      }
+    },
+    {
+      "id": "wg-08",
+      "sentence": "I ___ going to say anything, but you asked me.",
+      "options": [
+        "didn’t",
+        "wasn’t",
+        "weren’t"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The negative is “wasn’t going to” with “I”.",
+        "es": "La negación con «I» es «wasn’t going to»."
+      },
+      "wrong": {
+        "didn’t": {
+          "en": "“did” does not go with “going to”; use “was” or “were”.",
+          "es": "«did» no va con «going to»; usa «was» o «were»."
+        },
+        "weren’t": {
+          "en": "With “I”, “he”, “she” and “it” we say “was”.",
+          "es": "Con «I», «he», «she» e «it» se dice «was»."
+        }
+      },
+      "examples": [
+        "I wasn’t going to stay.",
+        "She wasn’t going to call."
+      ],
+      "tr": {
+        "en": "I wasn’t going to say anything, but you asked me.",
+        "es": "No iba a decir nada, pero me preguntaste."
+      }
+    },
+    {
+      "id": "wg-09",
+      "sentence": "What ___ you going to say before the phone rang?",
+      "options": [
+        "were",
+        "did",
+        "was"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      },
+      "wrong": {
+        "did": {
+          "en": "“did” does not go with “going to”; use “was” or “were”.",
+          "es": "«did» no va con «going to»; usa «was» o «were»."
+        },
+        "was": {
+          "en": "With “I”, “he”, “she” and “it” we say “was”.",
+          "es": "Con «I», «he», «she» e «it» se dice «was»."
+        }
+      },
+      "examples": [
+        "Where were you going to sit?",
+        "When were they going to leave?"
+      ],
+      "tr": {
+        "en": "What were you going to say before the phone rang?",
+        "es": "¿Qué ibas a decir antes de que sonara el teléfono?"
+      }
+    },
+    {
+      "id": "wg-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Iba a mi casa.",
+          "en": "I was going home."
+        },
+        {
+          "es": "Voy a llamar.",
+          "en": "I’m going to call."
+        },
+        {
+          "es": "Yo iba a hacerlo.",
+          "en": "I was going to."
+        },
+        {
+          "es": "¿Ibas a ir?",
+          "en": "Were you going?"
+        },
+        {
+          "es": "No íbamos a hacerlo.",
+          "en": "We weren’t going to."
+        },
+        {
+          "es": "Dijo que lo haría.",
+          "en": "She said she would."
+        }
+      ]
+    },
+    {
+      "id": "wg-11",
+      "sentence": "We were going to eat outside, ___ it got cold.",
+      "options": [
+        "because",
+        "so",
+        "but"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "“but” brings the reason the plan changed.",
+        "es": "«but» introduce el motivo del cambio de plan."
+      },
+      "wrong": {
+        "because": {
+          "en": "“because” would mean we wanted it for the cold.",
+          "es": "«because» significaría que queríamos comer afuera por el frío."
+        },
+        "so": {
+          "en": "“so” shows a result, not a problem.",
+          "es": "«so» indica una consecuencia, no un problema."
+        }
+      },
+      "examples": [
+        "I was going to run, but it was late.",
+        "She was going to drive, but she was tired."
+      ],
+      "tr": {
+        "en": "We were going to eat outside, but it got cold.",
+        "es": "Íbamos a comer afuera, pero hizo frío."
+      }
+    },
+    {
+      "id": "wg-12",
+      "sentence": "I was ___ the bank when I saw Ana.",
+      "options": [
+        "going to",
+        "going at",
+        "go to"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Here “going to” + place means you were on the way.",
+        "es": "Aquí «going to» + lugar significa que ibas en camino."
+      },
+      "wrong": {
+        "going at": {
+          "en": "Movement to a place needs “to”, not “at”.",
+          "es": "El movimiento hacia un lugar pide «to», no «at»."
+        },
+        "go to": {
+          "en": "After “was” we need the -ing form.",
+          "es": "Después de «was» se necesita la forma -ing."
+        }
+      },
+      "examples": [
+        "I was going to the store.",
+        "We were going to school."
+      ],
+      "tr": {
+        "en": "I was going to the bank when I saw Ana.",
+        "es": "Iba camino al banco cuando vi a Ana."
+      }
+    },
+    {
+      "id": "wg-13",
+      "sentence": "I was going to ___ the dishes, but you did them.",
+      "options": [
+        "doing",
+        "did",
+        "do"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "After “going to” comes the base verb.",
+        "es": "Después de «going to» va el verbo en forma base."
+      },
+      "wrong": {
+        "doing": {
+          "en": "No -ing form after “going to”.",
+          "es": "Después de «going to» no va la forma -ing."
+        },
+        "did": {
+          "en": "No past form after “going to”.",
+          "es": "Después de «going to» no va el pasado."
+        }
+      },
+      "examples": [
+        "I was going to wash the car.",
+        "He was going to make dinner."
+      ],
+      "tr": {
+        "en": "I was going to do the dishes, but you did them.",
+        "es": "Iba a lavar los trastes, pero tú los lavaste."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wg-14",
+      "es": "She was going to the gym.",
+      "target": "going",
+      "tr": {
+        "en": "She was going to the gym.",
+        "es": "Ella iba al gimnasio."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "she was on her way to a place",
+            "es": "iba en camino a un lugar"
+          }
+        },
+        {
+          "text": {
+            "en": "she had a plan that changed",
+            "es": "tenía un plan que cambió"
+          },
+          "wrong": {
+            "en": "A plan needs a verb after “to”, not a place.",
+            "es": "Un plan pide un verbo después de «to», no un lugar."
+          }
+        },
+        {
+          "text": {
+            "en": "she will go there later",
+            "es": "irá allí más tarde"
+          },
+          "wrong": {
+            "en": "“was” puts it in the past.",
+            "es": "«was» lo pone en el pasado."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "wg-15",
+      "es": "We were going to move.",
+      "target": "were",
+      "tr": {
+        "en": "We were going to move.",
+        "es": "Íbamos a mudarnos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the plan is about many things",
+            "es": "el plan trata de muchas cosas"
+          },
+          "wrong": {
+            "en": "Only the subject decides “was” or “were”.",
+            "es": "Solo el sujeto decide entre «was» y «were»."
+          }
+        },
+        {
+          "text": {
+            "en": "it happened many times",
+            "es": "pasó muchas veces"
+          },
+          "wrong": {
+            "en": "“were” does not mean repetition.",
+            "es": "«were» no indica repetición."
+          }
+        },
+        {
+          "text": {
+            "en": "the subject is “we”",
+            "es": "el sujeto es «we»"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "wg-16",
+      "sentence": "My parents ___ going to sell their car, but they kept it.",
+      "options": [
+        "was",
+        "were",
+        "did"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“My parents” is plural, so “were”.",
+        "es": "«My parents» es plural, por eso «were»."
+      },
+      "wrong": {
+        "was": {
+          "en": "With “I”, “he”, “she” and “it” we say “was”.",
+          "es": "Con «I», «he», «she» e «it» se dice «was»."
+        },
+        "did": {
+          "en": "“did” does not go with “going to”; use “was” or “were”.",
+          "es": "«did» no va con «going to»; usa «was» o «were»."
+        }
+      },
+      "examples": [
+        "My friends were going to help.",
+        "My cousins were going to move."
+      ],
+      "tr": {
+        "en": "My parents were going to sell their car, but they kept it.",
+        "es": "Mis papás iban a vender su carro, pero se lo quedaron."
+      }
+    },
+    {
+      "id": "wg-17",
+      "sentence": "The movie ___ going to start at eight, but it started late.",
+      "options": [
+        "were",
+        "was",
+        "is"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It can also be a schedule that did not work out.",
+        "es": "También puede ser un horario que no se cumplió."
+      },
+      "wrong": {
+        "were": {
+          "en": "With “you”, “we” and “they” we say “were”.",
+          "es": "Con «you», «we» y «they» se dice «were»."
+        },
+        "is": {
+          "en": "That is present; the plan was in the past.",
+          "es": "Eso es presente; el plan fue en el pasado."
+        }
+      },
+      "examples": [
+        "The class was going to end early.",
+        "The bus was going to stop here."
+      ],
+      "tr": {
+        "en": "The movie was going to start at eight, but it started late.",
+        "es": "La película iba a empezar a las ocho, pero empezó tarde."
+      }
+    },
+    {
+      "id": "wg-18",
+      "sentence": "I was going to wear a skirt, but I ___ my mind.",
+      "options": [
+        "changed",
+        "change",
+        "changing"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The change already happened, so use the past.",
+        "es": "El cambio ya pasó, así que va el pasado."
+      },
+      "wrong": {
+        "change": {
+          "en": "“change” is present, but the story is past.",
+          "es": "«change» es presente, pero la historia es pasada."
+        },
+        "changing": {
+          "en": "“changing” needs a form of “be” before it.",
+          "es": "«changing» necesita una forma de «be» antes."
+        }
+      },
+      "examples": [
+        "She changed her mind.",
+        "We changed our plans."
+      ],
+      "tr": {
+        "en": "I was going to wear a skirt, but I changed my mind.",
+        "es": "Iba a ponerme una falda, pero cambié de opinión."
+      }
+    },
+    {
+      "id": "wg-19",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "pero llovió",
+          "en": "but it rained"
+        },
+        {
+          "es": "pero se me olvidó",
+          "en": "but I forgot"
+        },
+        {
+          "es": "pero él se enfermó",
+          "en": "but he got sick"
+        },
+        {
+          "es": "pero llegamos tarde",
+          "en": "but we were late"
+        },
+        {
+          "es": "pero estaba cerrado",
+          "en": "but it was closed"
+        },
+        {
+          "es": "pero no tenía",
+          "en": "but I had none"
+        }
+      ]
+    },
+    {
+      "kind": "opencloze",
+      "id": "wg-cloze-01",
+      "trial": true,
+      "text": "I was ___ to text you, but I fell asleep.",
+      "answers": [
+        "going"
+      ],
+      "tr": {
+        "en": "I was going to text you, but I fell asleep.",
+        "es": "Iba a mandarte un mensaje, pero me quedé dormido."
+      },
+      "why": {
+        "en": "was going to + verb shows a plan.",
+        "es": "«was going to» + verbo muestra un plan."
+      }
+    },
+    {
+      "kind": "opencloze",
+      "id": "wg-cloze-02",
+      "trial": true,
+      "text": "We ___ going to drive, but the car broke down.",
+      "answers": [
+        "were"
+      ],
+      "tr": {
+        "en": "We were going to drive, but the car broke down.",
+        "es": "Íbamos a ir en carro, pero se descompuso."
+      },
+      "why": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      }
+    },
+    {
+      "kind": "opencloze",
+      "id": "wg-cloze-03",
+      "trial": true,
+      "text": "My aunt ___ going to come, but she had to work.",
+      "answers": [
+        "was"
+      ],
+      "tr": {
+        "en": "My aunt was going to come, but she had to work.",
+        "es": "Mi tía iba a venir, pero tuvo que trabajar."
+      },
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      }
+    },
+    {
+      "id": "wg-20",
+      "sentence": "The concert was on Sunday. We ___ go, but my friend got sick.",
+      "options": [
+        "are going to",
+        "would to",
+        "were going to"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      },
+      "wrong": {
+        "are going to": {
+          "en": "That is present; the plan was in the past.",
+          "es": "Eso es presente; el plan fue en el pasado."
+        },
+        "would to": {
+          "en": "“would” never takes “to”.",
+          "es": "«would» nunca lleva «to»."
+        }
+      },
+      "examples": [
+        "We were going to dance.",
+        "They were going to sing."
+      ],
+      "tr": {
+        "en": "The concert was on Sunday. We were going to go, but my friend got sick.",
+        "es": "El concierto fue el domingo. Íbamos a ir, pero mi amigo se enfermó."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wg-21",
+      "es": "He said he would help.",
+      "target": "would",
+      "tr": {
+        "en": "He said he would help.",
+        "es": "Dijo que ayudaría."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it reports what someone promised",
+            "es": "cuenta lo que alguien prometió"
+          }
+        },
+        {
+          "text": {
+            "en": "it shows that he did not help",
+            "es": "muestra que no ayudó"
+          },
+          "wrong": {
+            "en": "The sentence does not say what happened later.",
+            "es": "La oración no dice qué pasó después."
+          }
+        },
+        {
+          "text": {
+            "en": "it is something he did every day",
+            "es": "es algo que hacía a diario"
+          },
+          "wrong": {
+            "en": "After “he said” this is one promise.",
+            "es": "Después de «he said» es una sola promesa."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "wg-22",
+      "es": "I wasn’t going to tell them.",
+      "target": "wasn’t going to",
+      "tr": {
+        "en": "I wasn’t going to tell them.",
+        "es": "No iba a decirles."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "I was not able to do it",
+            "es": "no pude hacerlo"
+          },
+          "wrong": {
+            "en": "Ability uses “couldn’t”.",
+            "es": "La capacidad usa «couldn’t»."
+          }
+        },
+        {
+          "text": {
+            "en": "I had no plan to do it",
+            "es": "no tenía planeado hacerlo"
+          }
+        },
+        {
+          "text": {
+            "en": "I must not do it",
+            "es": "no debo hacerlo"
+          },
+          "wrong": {
+            "en": "A rule uses “mustn’t”.",
+            "es": "Una prohibición usa «mustn’t»."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "opencloze",
+      "id": "wg-cloze-04",
+      "trial": true,
+      "text": "They were going ___ move, but they stayed.",
+      "answers": [
+        "to"
+      ],
+      "tr": {
+        "en": "They were going to move, but they stayed.",
+        "es": "Iban a mudarse, pero se quedaron."
+      },
+      "why": {
+        "en": "Keep “to” before the verb.",
+        "es": "No quites «to» antes del verbo."
+      }
+    },
+    {
+      "kind": "opencloze",
+      "id": "wg-cloze-05",
+      "trial": true,
+      "text": "I ___ going to leave early, but the party was great, so I stayed.",
+      "answers": [
+        "was"
+      ],
+      "tr": {
+        "en": "I was going to leave early, but the party was great, so I stayed.",
+        "es": "Iba a irme temprano, pero la fiesta estaba padrísima, así que me quedé."
+      },
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "wg-fix-01",
+      "trial": true,
+      "es": "We was going to rent bikes, but they had none.",
+      "wrongIndex": 1,
+      "answer": "were",
+      "explain": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      },
+      "tr": {
+        "en": "We were going to rent bikes, but they had none.",
+        "es": "Íbamos a rentar bicis, pero no tenían."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "wg-fix-02",
+      "trial": true,
+      "es": "She was going to studied, but she fell asleep.",
+      "wrongIndex": 4,
+      "answer": "study",
+      "explain": {
+        "en": "After “going to” comes the base verb.",
+        "es": "Después de «going to» va el verbo en forma base."
+      },
+      "tr": {
+        "en": "She was going to study, but she fell asleep.",
+        "es": "Ella iba a estudiar, pero se quedó dormida."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "wg-fix-03",
+      "trial": true,
+      "es": "Yesterday I am going to call you, but I forgot.",
+      "wrongIndex": 2,
+      "answer": "was",
+      "explain": {
+        "en": "That is present; the plan was in the past.",
+        "es": "Eso es presente; el plan fue en el pasado."
+      },
+      "tr": {
+        "en": "Yesterday I was going to call you, but I forgot.",
+        "es": "Ayer iba a llamarte, pero se me olvidó."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "wg-fix-04",
+      "trial": true,
+      "es": "He was go to help, but he got busy.",
+      "wrongIndex": 2,
+      "answer": "going",
+      "explain": {
+        "en": "The phrase is “was going to”.",
+        "es": "La frase es «was going to»."
+      },
+      "tr": {
+        "en": "He was going to help, but he got busy.",
+        "es": "Él iba a ayudar, pero se ocupó."
+      }
+    },
+    {
+      "kind": "fix",
+      "id": "wg-fix-05",
+      "trial": true,
+      "es": "Did you going to invite Sara to last week’s party?",
+      "wrongIndex": 0,
+      "answer": "Were",
+      "explain": {
+        "en": "“did” does not go with “going to”; use “was” or “were”.",
+        "es": "«did» no va con «going to»; usa «was» o «were»."
+      },
+      "tr": {
+        "en": "Were you going to invite Sara to last week’s party?",
+        "es": "¿Ibas a invitar a Sara a la fiesta de la semana pasada?"
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "wg-bank-01",
+      "trial": true,
+      "bank": [
+        "be",
+        "do",
+        "have"
+      ],
+      "es": "We ___ going to watch a movie, but the TV broke.",
+      "word": "be",
+      "answer": "were",
+      "tr": {
+        "en": "We were going to watch a movie, but the TV broke.",
+        "es": "Íbamos a ver una película, pero se descompuso la tele."
+      },
+      "why": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "wg-bank-02",
+      "trial": true,
+      "bank": [
+        "be",
+        "get",
+        "make"
+      ],
+      "es": "I ___ going to take the bus, but Dad drove me.",
+      "word": "be",
+      "answer": "was",
+      "tr": {
+        "en": "I was going to take the bus, but Dad drove me.",
+        "es": "Iba a tomar el camión, pero mi papá me llevó."
+      },
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "wg-bank-03",
+      "trial": true,
+      "bank": [
+        "go",
+        "come",
+        "see"
+      ],
+      "es": "I was ___ to make soup, but I had no salt.",
+      "word": "go",
+      "answer": "going",
+      "tr": {
+        "en": "I was going to make soup, but I had no salt.",
+        "es": "Iba a hacer sopa, pero no tenía sal."
+      },
+      "why": {
+        "en": "“was going to” needs the -ing form of “go”.",
+        "es": "«was going to» lleva «go» con -ing."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "wg-bank-04",
+      "trial": true,
+      "bank": [
+        "be",
+        "say",
+        "want"
+      ],
+      "es": "Before the phone rang, ___ you going to say something?",
+      "word": "be",
+      "answer": "were",
+      "tr": {
+        "en": "Before the phone rang, were you going to say something?",
+        "es": "Antes de que sonara el teléfono, ¿ibas a decir algo?"
+      },
+      "why": {
+        "en": "With “you”, “we” and “they” we say “were”.",
+        "es": "Con «you», «we» y «they» se dice «were»."
+      }
+    },
+    {
+      "kind": "bank",
+      "id": "wg-bank-05",
+      "trial": true,
+      "bank": [
+        "be",
+        "sit",
+        "put"
+      ],
+      "es": "Eva ___ going to sing, but she lost her voice.",
+      "word": "be",
+      "answer": "was",
+      "tr": {
+        "en": "Eva was going to sing, but she lost her voice.",
+        "es": "Eva iba a cantar, pero perdió la voz."
+      },
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      }
+    },
+    {
+      "kind": "order",
+      "id": "wg-order-01",
+      "trial": true,
+      "prompt": {
+        "en": "I was going to call you.",
+        "es": "Iba a llamarte."
+      },
+      "es": "I was going to call you."
+    },
+    {
+      "kind": "order",
+      "id": "wg-order-02",
+      "trial": true,
+      "prompt": {
+        "en": "We were going to buy it.",
+        "es": "Íbamos a comprarlo."
+      },
+      "es": "We were going to buy it."
+    },
+    {
+      "kind": "order",
+      "id": "wg-order-03",
+      "trial": true,
+      "prompt": {
+        "en": "Were you going to leave?",
+        "es": "¿Ibas a irte?"
+      },
+      "es": "Were you going to leave?"
+    },
+    {
+      "kind": "order",
+      "id": "wg-order-04",
+      "trial": true,
+      "prompt": {
+        "en": "She wasn’t going to come.",
+        "es": "Ella no iba a venir."
+      },
+      "es": "She wasn’t going to come."
+    },
+    {
+      "kind": "order",
+      "id": "wg-order-05",
+      "trial": true,
+      "prompt": {
+        "en": "They were going to get married.",
+        "es": "Iban a casarse."
+      },
+      "es": "They were going to get married."
+    },
+    {
+      "kind": "transform",
+      "id": "wg-transform-01",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I was going to tell her.",
+        "es": "Iba a decirle a ella."
+      },
+      "answer": "I wasn’t going to tell her.",
+      "accept": [
+        "I was not going to tell her."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only “was” becomes negative.",
+        "es": "Solo se niega «was»."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "wg-transform-02",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "You were going to walk.",
+        "es": "Ibas a irte caminando."
+      },
+      "answer": "Were you going to walk?",
+      "wordIds": [],
+      "why": {
+        "en": "“Were” moves before the subject.",
+        "es": "«Were» pasa antes del sujeto."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "wg-transform-03",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "They were going to wait.",
+        "es": "Iban a esperar."
+      },
+      "answer": "They weren’t going to wait.",
+      "accept": [
+        "They were not going to wait."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "Only “were” becomes negative.",
+        "es": "Solo se niega «were»."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "wg-transform-04",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "He was going to quit.",
+        "es": "Él iba a renunciar."
+      },
+      "answer": "Was he going to quit?",
+      "wordIds": [],
+      "why": {
+        "en": "“Was” moves before the subject.",
+        "es": "«Was» pasa antes del sujeto."
+      }
+    },
+    {
+      "kind": "transform",
+      "id": "wg-transform-05",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "We were going to cook.",
+        "es": "Íbamos a cocinar."
+      },
+      "answer": "He was going to cook.",
+      "accept": [
+        "She was going to cook."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "With “I”, “he”, “she” and “it” we say “was”.",
+        "es": "Con «I», «he», «she» e «it» se dice «was»."
+      }
+    }
+  ]
+}

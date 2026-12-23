@@ -80,4 +80,9 @@ export const EN_GRAMMAR_DE: Record<string, () => Record<string, string>> = {
   'subject_questions': () => packEntry('grammar-de-en', 'subject_questions'),
   'would_like': () => packEntry('grammar-de-en', 'would_like'),
   'possessive_pronouns': () => packEntry('grammar-de-en', 'possessive_pronouns'),
+  'zero_conditional': () => packEntry('grammar-de-en', 'zero_conditional'),
+  'adjective_order': () => packEntry('grammar-de-en', 'adjective_order'),
+  'so_do_i': () => packEntry('grammar-de-en', 'so_do_i'),
+  'too_enough': () => packEntry('grammar-de-en', 'too_enough'),
+  'was_going_to': () => packEntry('grammar-de-en', 'was_going_to'),
 };

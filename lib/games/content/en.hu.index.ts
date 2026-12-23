@@ -78,4 +78,9 @@ export const EN_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'subject_questions': () => require('@/data/games/grammar-hu/en/subject-questions.json'),
   'would_like': () => require('@/data/games/grammar-hu/en/would-like.json'),
   'possessive_pronouns': () => require('@/data/games/grammar-hu/en/possessive-pronouns.json'),
+  'zero_conditional': () => require('@/data/games/grammar-hu/en/zero-conditional.json'),
+  'adjective_order': () => require('@/data/games/grammar-hu/en/adjective-order.json'),
+  'so_do_i': () => require('@/data/games/grammar-hu/en/so-do-i.json'),
+  'too_enough': () => require('@/data/games/grammar-hu/en/too-enough.json'),
+  'was_going_to': () => require('@/data/games/grammar-hu/en/was-going-to.json'),
 };

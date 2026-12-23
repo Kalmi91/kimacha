@@ -81,4 +81,9 @@ export const EN_GRAMMAR_INDEX: GrammarIndexEntry[] = [
   { id: 'subject_questions', load: () => packEntry('grammar-en', 'subject_questions') },
   { id: 'would_like', load: () => packEntry('grammar-en', 'would_like') },
   { id: 'possessive_pronouns', load: () => packEntry('grammar-en', 'possessive_pronouns') },
+  { id: 'zero_conditional', load: () => packEntry('grammar-en', 'zero_conditional') },
+  { id: 'adjective_order', load: () => packEntry('grammar-en', 'adjective_order') },
+  { id: 'so_do_i', load: () => packEntry('grammar-en', 'so_do_i') },
+  { id: 'too_enough', load: () => packEntry('grammar-en', 'too_enough') },
+  { id: 'was_going_to', load: () => packEntry('grammar-en', 'was_going_to') },
 ];

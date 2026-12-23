@@ -1,0 +1,1494 @@
+{
+  "schema": 2,
+  "topic": "so_do_i",
+  "level": "B1",
+  "title": {
+    "en": "So Do I, Neither Do I",
+    "es": "So do I, neither do I (yo también, yo tampoco)"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Spanish says “yo también” or “yo tampoco” for any verb. English repeats the helping verb of the first sentence: “I like jazz.” “So do I.” The subject comes after the verb. “So” answers a positive sentence, “neither” a negative one.",
+        "es": "El español dice «yo también» o «yo tampoco» con cualquier verbo. El inglés repite el auxiliar de la primera oración: «I like jazz.» «So do I.» El sujeto va después del verbo. «So» responde a una oración afirmativa y «neither» a una negativa."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "sdi-forms",
+      "title": {
+        "en": "The verb follows the first sentence",
+        "es": "El verbo sigue a la primera oración"
+      },
+      "header": [
+        {
+          "en": "first sentence",
+          "es": "primera oración"
+        },
+        {
+          "en": "answer",
+          "es": "respuesta"
+        }
+      ],
+      "rows": [
+        [
+          "I like it.",
+          "So do I."
+        ],
+        [
+          "I’m cold.",
+          "So am I."
+        ],
+        [
+          "I can drive.",
+          "So can I."
+        ],
+        [
+          "I saw it.",
+          "So did I."
+        ],
+        [
+          "I don’t know.",
+          "Neither do I."
+        ],
+        [
+          "I’m not ready.",
+          "Neither am I."
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to answer",
+        "es": "Cómo responder"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Positive sentence: so + verb + subject.",
+            "es": "Oración afirmativa: so + verbo + sujeto."
+          },
+          "examples": [
+            {
+              "es": "I love summer. So does my sister.",
+              "tr": {
+                "en": "I love summer. So does my sister.",
+                "es": "Me encanta el verano. A mi hermana también."
+              }
+            },
+            {
+              "es": "Tom has a bike. So have I.",
+              "tr": {
+                "en": "Tom has a bike. So have I.",
+                "es": "Tom tiene una bici. Yo también."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Negative sentence: neither + verb + subject.",
+            "es": "Oración negativa: neither + verbo + sujeto."
+          },
+          "examples": [
+            {
+              "es": "I can’t cook. Neither can he.",
+              "tr": {
+                "en": "I can’t cook. Neither can he.",
+                "es": "No sé cocinar. Él tampoco."
+              }
+            },
+            {
+              "es": "We didn’t sleep. Neither did they.",
+              "tr": {
+                "en": "We didn’t sleep. Neither did they.",
+                "es": "No dormimos. Ellos tampoco."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Not the same as you: subject + verb.",
+            "es": "Si tu caso es distinto: sujeto + verbo."
+          },
+          "examples": [
+            {
+              "es": "I don’t like fish. I do!",
+              "tr": {
+                "en": "I don’t like fish. I do!",
+                "es": "No me gusta el pescado. ¡A mí sí!"
+              }
+            },
+            {
+              "es": "I’m hungry. I’m not.",
+              "tr": {
+                "en": "I’m hungry. I’m not.",
+                "es": "Tengo hambre. Yo no."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “So I do” to mean “me too”; say “So do I”.",
+        "es": "Para «yo también» no digas «So I do», di «So do I»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Only one negative: “Neither do I”, never “Neither don’t I”.",
+        "es": "Una sola negación: «Neither do I», nunca «Neither don’t I»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Short and spoken: “Me too” and “Me neither”.",
+        "es": "Corto y hablado: «Me too» y «Me neither»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "To say “me too” we use «so» + helping verb + subject: «So do I». After a negative sentence we use «neither»: «Neither do I». The helping verb follows the first sentence: «I’m tired.» «So am I.» «I can swim.» «So can I.» «I went.» «So did I.» In speech you can also say «me too» and «me neither». To disagree, answer «I do» or «I don’t».",
+    "es": "Para decir «yo también» usamos «so» + auxiliar + sujeto: «So do I». Después de una oración negativa usamos «neither»: «Neither do I». El auxiliar sigue a la primera oración: «I’m tired.» «So am I.» «I can swim.» «So can I.» «I went.» «So did I.» Al hablar también puedes decir «me too» y «me neither». Para no estar de acuerdo, responde «I do» o «I don’t»."
+  },
+  "glossary": [
+    {
+      "word": "neither",
+      "gloss": {
+        "en": "also not",
+        "es": "tampoco"
+      }
+    },
+    {
+      "word": "either",
+      "gloss": {
+        "en": "also not (at the end)",
+        "es": "tampoco (al final)"
+      }
+    },
+    {
+      "word": "really",
+      "gloss": {
+        "en": "very",
+        "es": "de verdad, muy"
+      }
+    },
+    {
+      "word": "dad",
+      "gloss": {
+        "en": "father",
+        "es": "papá"
+      }
+    },
+    {
+      "word": "mom",
+      "gloss": {
+        "en": "mother",
+        "es": "mamá"
+      }
+    },
+    {
+      "word": "song",
+      "gloss": {
+        "en": "music with words",
+        "es": "canción"
+      }
+    },
+    {
+      "word": "drive",
+      "gloss": {
+        "en": "to control a car",
+        "es": "manejar"
+      }
+    },
+    {
+      "word": "stay",
+      "gloss": {
+        "en": "not to leave",
+        "es": "quedarse"
+      }
+    },
+    {
+      "word": "would",
+      "gloss": {
+        "en": "a word for wishes",
+        "es": "auxiliar para deseos (-ía)"
+      }
+    },
+    {
+      "word": "i’d",
+      "gloss": {
+        "en": "I would",
+        "es": "me gustaría (I would)"
+      }
+    },
+    {
+      "word": "i’ll",
+      "gloss": {
+        "en": "I will",
+        "es": "yo voy a (I will)"
+      }
+    },
+    {
+      "word": "we’ll",
+      "gloss": {
+        "en": "we will",
+        "es": "nosotros vamos a (we will)"
+      }
+    },
+    {
+      "word": "he’ll",
+      "gloss": {
+        "en": "he will",
+        "es": "él va a (he will)"
+      }
+    },
+    {
+      "word": "hear",
+      "gloss": {
+        "en": "to notice a sound",
+        "es": "oír"
+      }
+    },
+    {
+      "word": "ski",
+      "gloss": {
+        "en": "to move on snow",
+        "es": "esquiar"
+      }
+    },
+    {
+      "word": "cry",
+      "gloss": {
+        "en": "to have tears",
+        "es": "llorar"
+      }
+    },
+    {
+      "word": "horror",
+      "gloss": {
+        "en": "something very scary",
+        "es": "terror"
+      }
+    },
+    {
+      "word": "pizza",
+      "gloss": {
+        "en": "a round Italian food",
+        "es": "pizza"
+      }
+    },
+    {
+      "word": "badly",
+      "gloss": {
+        "en": "not well",
+        "es": "mal"
+      }
+    },
+    {
+      "word": "piano",
+      "gloss": {
+        "en": "a big musical instrument",
+        "es": "piano"
+      }
+    },
+    {
+      "word": "couldn’t",
+      "gloss": {
+        "en": "was not able to",
+        "es": "no pude (could not)"
+      }
+    },
+    {
+      "word": "boss",
+      "gloss": {
+        "en": "the person in charge at work",
+        "es": "jefe"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "sdi-01",
+      "sentence": "I like coffee. So ___ I.",
+      "options": [
+        "do",
+        "am",
+        "like"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A present simple verb is repeated with “do”.",
+        "es": "Un verbo en presente simple se repite con «do»."
+      },
+      "wrong": {
+        "am": {
+          "en": "“am” does not match the verb of the first sentence.",
+          "es": "«am» no coincide con el verbo de la primera oración."
+        },
+        "like": {
+          "en": "The main verb is not repeated.",
+          "es": "El verbo principal no se repite."
+        }
+      },
+      "examples": [
+        "We need help. So do they.",
+        "You work hard. So do we."
+      ],
+      "tr": {
+        "en": "I like coffee. So do I.",
+        "es": "Me gusta el café. A mí también."
+      }
+    },
+    {
+      "id": "sdi-02",
+      "sentence": "I’m really tired. So ___ I.",
+      "options": [
+        "do",
+        "am",
+        "have"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The first sentence has “be”, so repeat “am”.",
+        "es": "La primera oración lleva «be», así que se repite «am»."
+      },
+      "wrong": {
+        "do": {
+          "en": "“do” does not match the verb of the first sentence.",
+          "es": "«do» no coincide con el verbo de la primera oración."
+        },
+        "have": {
+          "en": "“have” does not match the verb of the first sentence.",
+          "es": "«have» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "He is busy. So are we.",
+        "She was late. So was I."
+      ],
+      "tr": {
+        "en": "I’m really tired. So am I.",
+        "es": "Estoy muy cansado. Yo también."
+      }
+    },
+    {
+      "id": "sdi-03",
+      "sentence": "My aunt can’t play the piano. Neither ___ her son.",
+      "options": [
+        "does",
+        "is",
+        "can"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The same modal comes back: “can”.",
+        "es": "Vuelve el mismo modal: «can»."
+      },
+      "wrong": {
+        "does": {
+          "en": "“does” does not match the verb of the first sentence.",
+          "es": "«does» no coincide con el verbo de la primera oración."
+        },
+        "is": {
+          "en": "“is” does not match the verb of the first sentence.",
+          "es": "«is» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "I can swim. So can my dad.",
+        "We can stay. So can you."
+      ],
+      "tr": {
+        "en": "My aunt can’t play the piano. Neither can her son.",
+        "es": "Mi tía no sabe tocar el piano. Su hijo tampoco."
+      }
+    },
+    {
+      "id": "sdi-04",
+      "sentence": "We went to the beach. So ___ they.",
+      "options": [
+        "did",
+        "do",
+        "went"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A past simple verb is repeated with “did”.",
+        "es": "Un verbo en pasado simple se repite con «did»."
+      },
+      "wrong": {
+        "do": {
+          "en": "do is present; the first sentence is past.",
+          "es": "«do» es presente; la primera oración es pasado."
+        },
+        "went": {
+          "en": "The main verb is not repeated.",
+          "es": "El verbo principal no se repite."
+        }
+      },
+      "examples": [
+        "I saw the game. So did Ana.",
+        "He called me. So did she."
+      ],
+      "tr": {
+        "en": "We went to the beach. So did they.",
+        "es": "Fuimos a la playa. Ellos también."
+      }
+    },
+    {
+      "id": "sdi-05",
+      "kind": "why",
+      "es": "I’m from Peru. So is my wife.",
+      "target": "is",
+      "tr": {
+        "en": "I’m from Peru. So is my wife.",
+        "es": "Soy de Perú. Mi esposa también."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "“so” always takes this verb",
+            "es": "«so» siempre lleva este verbo"
+          },
+          "wrong": {
+            "en": "It changes: “So do I”, “So can I”.",
+            "es": "Cambia: «So do I», «So can I»."
+          }
+        },
+        {
+          "text": {
+            "en": "it repeats “be” from the first sentence",
+            "es": "repite «be» de la primera oración"
+          }
+        },
+        {
+          "text": {
+            "en": "it asks where the wife is",
+            "es": "pregunta dónde está la esposa"
+          },
+          "wrong": {
+            "en": "This is not a question.",
+            "es": "No es una pregunta."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "sdi-06",
+      "sentence": "I don’t eat meat. ___ do I.",
+      "options": [
+        "So",
+        "Neither",
+        "Too"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The first sentence is negative: “neither”.",
+        "es": "La primera oración es negativa: «neither»."
+      },
+      "wrong": {
+        "So": {
+          "en": "“so” agrees with a positive sentence only.",
+          "es": "«so» solo acompaña a una oración afirmativa."
+        },
+        "Too": {
+          "en": "“too” goes at the end, not here.",
+          "es": "«too» va al final, no aquí."
+        }
+      },
+      "examples": [
+        "I don’t smoke. Neither do I.",
+        "We don’t dance. Neither does she."
+      ],
+      "tr": {
+        "en": "I don’t eat meat. Neither do I.",
+        "es": "No como carne. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-07",
+      "sentence": "My mom loves this song. So ___ my dad.",
+      "options": [
+        "do",
+        "is",
+        "does"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The new subject is “he” or “she”: “does”.",
+        "es": "El sujeto nuevo es «he» o «she»: «does»."
+      },
+      "wrong": {
+        "do": {
+          "en": "my dad needs does, not do.",
+          "es": "«my dad» pide «does», no «do»."
+        },
+        "is": {
+          "en": "“is” does not match the verb of the first sentence.",
+          "es": "«is» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "I love it. So does my aunt.",
+        "They drive. So does Ana."
+      ],
+      "tr": {
+        "en": "My mom loves this song. So does my dad.",
+        "es": "A mi mamá le encanta esta canción. A mi papá también."
+      }
+    },
+    {
+      "id": "sdi-08",
+      "sentence": "I haven’t seen that movie. Neither ___ I.",
+      "options": [
+        "have",
+        "did",
+        "am"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“have” + participle is repeated with “have”.",
+        "es": "«have» + participio se repite con «have»."
+      },
+      "wrong": {
+        "did": {
+          "en": "“did” does not match the verb of the first sentence.",
+          "es": "«did» no coincide con el verbo de la primera oración."
+        },
+        "am": {
+          "en": "“am” does not match the verb of the first sentence.",
+          "es": "«am» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "We have finished. So have they.",
+        "She hasn’t called. Neither has he."
+      ],
+      "tr": {
+        "en": "I haven’t seen that movie. Neither have I.",
+        "es": "No he visto esa película. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-09",
+      "sentence": "He didn’t study. ___ did I.",
+      "options": [
+        "So",
+        "Neither",
+        "Either"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The first sentence is negative: “neither”.",
+        "es": "La primera oración es negativa: «neither»."
+      },
+      "wrong": {
+        "So": {
+          "en": "“so” agrees with a positive sentence only.",
+          "es": "«so» solo acompaña a una oración afirmativa."
+        },
+        "Either": {
+          "en": "either goes at the end: I didn’t either.",
+          "es": "«either» va al final: «I didn’t either»."
+        }
+      },
+      "examples": [
+        "I didn’t go. Neither did Ana.",
+        "She didn’t ask. I didn’t either."
+      ],
+      "tr": {
+        "en": "He didn’t study. Neither did I.",
+        "es": "Él no estudió. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Yo también.",
+          "en": "Me too."
+        },
+        {
+          "es": "Yo tampoco.",
+          "en": "Me neither."
+        },
+        {
+          "es": "¡A mí sí!",
+          "en": "I do!"
+        },
+        {
+          "es": "A mí no.",
+          "en": "I don’t."
+        },
+        {
+          "es": "Él también (es).",
+          "en": "So is he."
+        },
+        {
+          "es": "Ella tampoco (puede).",
+          "en": "Neither can she."
+        }
+      ]
+    },
+    {
+      "id": "sdi-11",
+      "sentence": "I’d love a cold drink. So ___ I.",
+      "options": [
+        "will",
+        "do",
+        "would"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The same modal comes back: “would”.",
+        "es": "Vuelve el mismo modal: «would»."
+      },
+      "wrong": {
+        "will": {
+          "en": "“will” does not match the verb of the first sentence.",
+          "es": "«will» no coincide con el verbo de la primera oración."
+        },
+        "do": {
+          "en": "“do” does not match the verb of the first sentence.",
+          "es": "«do» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "I’d like to stay. So would we.",
+        "He would help. So would she."
+      ],
+      "tr": {
+        "en": "I’d love a cold drink. So would I.",
+        "es": "Se me antoja una bebida fría. A mí también."
+      }
+    },
+    {
+      "id": "sdi-12",
+      "sentence": "I’m not ready. Me ___.",
+      "options": [
+        "neither",
+        "too",
+        "so"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After a negative sentence: Me neither.",
+        "es": "Después de una negativa: «Me neither»."
+      },
+      "wrong": {
+        "too": {
+          "en": "Me too agrees with a positive sentence.",
+          "es": "«Me too» acompaña a una afirmativa."
+        },
+        "so": {
+          "en": "Me so is not English.",
+          "es": "«Me so» no existe en inglés."
+        }
+      },
+      "examples": [
+        "I can’t wait. Me neither.",
+        "I’m not sure. Me neither."
+      ],
+      "tr": {
+        "en": "I’m not ready. Me neither.",
+        "es": "No estoy listo. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-13",
+      "sentence": "I don’t like horror movies. I ___!",
+      "options": [
+        "am",
+        "do",
+        "don’t"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "To disagree with a negative sentence: I do.",
+        "es": "Para contradecir una negativa: «I do»."
+      },
+      "wrong": {
+        "am": {
+          "en": "“am” does not match the verb of the first sentence.",
+          "es": "«am» no coincide con el verbo de la primera oración."
+        },
+        "don’t": {
+          "en": "With I don’t you agree; here ! shows the opposite.",
+          "es": "Con «I don’t» coincides; aquí el «!» marca lo contrario."
+        }
+      },
+      "examples": [
+        "I can’t sing. I can!",
+        "I’m not cold. I am!"
+      ],
+      "tr": {
+        "en": "I don’t like horror movies. I do!",
+        "es": "No me gustan las películas de terror. ¡A mí sí!"
+      }
+    },
+    {
+      "id": "sdi-14",
+      "kind": "why",
+      "es": "I never eat fish. Neither does Ana.",
+      "target": "Neither",
+      "tr": {
+        "en": "I never eat fish. Neither does Ana.",
+        "es": "Nunca como pescado. Ana tampoco."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the first sentence is negative in meaning",
+            "es": "la primera oración tiene sentido negativo"
+          }
+        },
+        {
+          "text": {
+            "en": "the sentence before is positive",
+            "es": "la oración anterior es afirmativa"
+          },
+          "wrong": {
+            "en": "“never” is a negative word.",
+            "es": "«never» es una palabra negativa."
+          }
+        },
+        {
+          "text": {
+            "en": "Ana is one of two fish",
+            "es": "Ana es uno de dos pescados"
+          },
+          "wrong": {
+            "en": "The answer is about people who do not eat fish.",
+            "es": "La respuesta habla de quién no come pescado."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "sdi-15",
+      "kind": "why",
+      "es": "I bought a ticket, and so did Ana.",
+      "target": "did",
+      "tr": {
+        "en": "I bought a ticket, and so did Ana.",
+        "es": "Compré un boleto, y Ana también."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Ana is a plural subject",
+            "es": "Ana es un sujeto plural"
+          },
+          "wrong": {
+            "en": "Ana is one person.",
+            "es": "Ana es una sola persona."
+          }
+        },
+        {
+          "text": {
+            "en": "every answer with “so” takes it",
+            "es": "toda respuesta con «so» lo lleva"
+          },
+          "wrong": {
+            "en": "In the present we say “so does”.",
+            "es": "En presente decimos «so does»."
+          }
+        },
+        {
+          "text": {
+            "en": "the first verb is past simple",
+            "es": "el primer verbo está en pasado simple"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "sdi-16",
+      "sentence": "She was at home. So ___ her kids.",
+      "options": [
+        "was",
+        "did",
+        "were"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "her kids is plural: were.",
+        "es": "«her kids» es plural: «were»."
+      },
+      "wrong": {
+        "was": {
+          "en": "was is for one person.",
+          "es": "«was» es para una sola persona."
+        },
+        "did": {
+          "en": "“did” does not match the verb of the first sentence.",
+          "es": "«did» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "I was there. So were you.",
+        "They were happy. So was I."
+      ],
+      "tr": {
+        "en": "She was at home. So were her kids.",
+        "es": "Ella estaba en casa. Sus hijos también."
+      }
+    },
+    {
+      "id": "sdi-17",
+      "sentence": "I’ll have the soup. So ___ I.",
+      "options": [
+        "will",
+        "am",
+        "have"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The same modal comes back: “will”.",
+        "es": "Vuelve el mismo modal: «will»."
+      },
+      "wrong": {
+        "am": {
+          "en": "“am” does not match the verb of the first sentence.",
+          "es": "«am» no coincide con el verbo de la primera oración."
+        },
+        "have": {
+          "en": "have is the main verb here, not a helper.",
+          "es": "Aquí «have» es el verbo principal, no un auxiliar."
+        }
+      },
+      "examples": [
+        "We’ll be late. So will Ana.",
+        "He’ll call. So will I."
+      ],
+      "tr": {
+        "en": "I’ll have the soup. So will I.",
+        "es": "Voy a pedir la sopa. Yo también."
+      }
+    },
+    {
+      "id": "sdi-18",
+      "sentence": "You can’t park here. Neither ___ he.",
+      "options": [
+        "does",
+        "can",
+        "is"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The same modal comes back: “can”.",
+        "es": "Vuelve el mismo modal: «can»."
+      },
+      "wrong": {
+        "does": {
+          "en": "“does” does not match the verb of the first sentence.",
+          "es": "«does» no coincide con el verbo de la primera oración."
+        },
+        "is": {
+          "en": "“is” does not match the verb of the first sentence.",
+          "es": "«is» no coincide con el verbo de la primera oración."
+        }
+      },
+      "examples": [
+        "I can’t hear. Neither can she.",
+        "We can’t wait. Neither can they."
+      ],
+      "tr": {
+        "en": "You can’t park here. Neither can he.",
+        "es": "Tú no puedes estacionarte aquí. Él tampoco."
+      }
+    },
+    {
+      "id": "sdi-19",
+      "sentence": "Ana doesn’t drive, and ___ does my dad.",
+      "options": [
+        "so",
+        "no",
+        "neither"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The first sentence is negative: “neither”.",
+        "es": "La primera oración es negativa: «neither»."
+      },
+      "wrong": {
+        "so": {
+          "en": "“so” agrees with a positive sentence only.",
+          "es": "«so» solo acompaña a una oración afirmativa."
+        },
+        "no": {
+          "en": "no cannot start this answer.",
+          "es": "«no» no puede abrir esta respuesta."
+        }
+      },
+      "examples": [
+        "I don’t smoke, and neither does my aunt.",
+        "He can’t go, and neither can I."
+      ],
+      "tr": {
+        "en": "Ana doesn’t drive, and neither does my dad.",
+        "es": "Ana no maneja, y mi papá tampoco."
+      }
+    },
+    {
+      "id": "sdi-20",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Yo también (fui).",
+          "en": "So did I."
+        },
+        {
+          "es": "Ellos tampoco (fueron).",
+          "en": "Neither did they."
+        },
+        {
+          "es": "Nosotros también (tenemos).",
+          "en": "So do we."
+        },
+        {
+          "es": "Ana también (está).",
+          "en": "So is Ana."
+        },
+        {
+          "es": "Mi papá tampoco.",
+          "en": "Neither does my dad."
+        },
+        {
+          "es": "Tú también podrías.",
+          "en": "So could you."
+        }
+      ]
+    },
+    {
+      "id": "sdi-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I can ride a horse. So ___ I.",
+      "answers": [
+        "can"
+      ],
+      "tr": {
+        "en": "I can ride a horse. So can I.",
+        "es": "Sé montar a caballo. Yo también."
+      },
+      "why": {
+        "en": "The same modal comes back: “can”.",
+        "es": "Vuelve el mismo modal: «can»."
+      }
+    },
+    {
+      "id": "sdi-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I don’t have a car. ___ do I.",
+      "answers": [
+        "Neither"
+      ],
+      "accept": [
+        [
+          "Nor"
+        ]
+      ],
+      "tr": {
+        "en": "I don’t have a car. Neither do I.",
+        "es": "No tengo carro. Yo tampoco."
+      },
+      "why": {
+        "en": "The first sentence is negative: “neither”.",
+        "es": "La primera oración es negativa: «neither»."
+      }
+    },
+    {
+      "id": "sdi-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "My boss loves pizza, and so ___ I.",
+      "answers": [
+        "do"
+      ],
+      "tr": {
+        "en": "My boss loves pizza, and so do I.",
+        "es": "A mi jefe le encanta la pizza, y a mí también."
+      },
+      "why": {
+        "en": "A present simple verb is repeated with “do”.",
+        "es": "Un verbo en presente simple se repite con «do»."
+      }
+    },
+    {
+      "id": "sdi-21",
+      "kind": "why",
+      "es": "We can’t stay, and neither can they.",
+      "target": "can",
+      "tr": {
+        "en": "We can’t stay, and neither can they.",
+        "es": "No podemos quedarnos, y ellos tampoco."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it should be “neither can’t”",
+            "es": "debería ser «neither can’t»"
+          },
+          "wrong": {
+            "en": "That would be two negatives.",
+            "es": "Serían dos negaciones."
+          }
+        },
+        {
+          "text": {
+            "en": "the positive verb, because “neither” is negative",
+            "es": "verbo en afirmativo, porque «neither» ya niega"
+          }
+        },
+        {
+          "text": {
+            "en": "they are able to stay",
+            "es": "ellos sí pueden quedarse"
+          },
+          "wrong": {
+            "en": "“neither” says they cannot.",
+            "es": "«neither» dice que no pueden."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "sdi-22",
+      "kind": "why",
+      "es": "I love spring. So do my parents.",
+      "target": "do",
+      "tr": {
+        "en": "I love spring. So do my parents.",
+        "es": "Me encanta la primavera. A mis papás también."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the new subject is plural",
+            "es": "el sujeto nuevo es plural"
+          }
+        },
+        {
+          "text": {
+            "en": "“love” is in the past",
+            "es": "«love» está en pasado"
+          },
+          "wrong": {
+            "en": "“love” is present here.",
+            "es": "«love» está en presente."
+          }
+        },
+        {
+          "text": {
+            "en": "it copies the subject “I”",
+            "es": "copia al sujeto «I»"
+          },
+          "wrong": {
+            "en": "The verb agrees with “my parents”.",
+            "es": "El verbo concuerda con «my parents»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "sdi-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I slept badly. So ___ I.",
+      "answers": [
+        "did"
+      ],
+      "tr": {
+        "en": "I slept badly. So did I.",
+        "es": "Dormí mal. Yo también."
+      },
+      "why": {
+        "en": "A past simple verb is repeated with “did”.",
+        "es": "Un verbo en pasado simple se repite con «did»."
+      }
+    },
+    {
+      "id": "sdi-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I’m not hungry, and neither ___ my sister.",
+      "answers": [
+        "is"
+      ],
+      "tr": {
+        "en": "I’m not hungry, and neither is my sister.",
+        "es": "No tengo hambre, y mi hermana tampoco."
+      },
+      "why": {
+        "en": "The first sentence has “be”, so repeat “is”.",
+        "es": "La primera oración lleva «be», así que se repite «is»."
+      }
+    },
+    {
+      "id": "sdi-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "I like tea. So am I.",
+      "wrongIndex": 4,
+      "answer": "do",
+      "explain": {
+        "en": "A present simple verb is repeated with “do”.",
+        "es": "Un verbo en presente simple se repite con «do»."
+      },
+      "tr": {
+        "en": "I like tea. So do I.",
+        "es": "Me gusta el té. A mí también."
+      }
+    },
+    {
+      "id": "sdi-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "I don’t ski. Neither don’t I.",
+      "wrongIndex": 4,
+      "answer": "do",
+      "explain": {
+        "en": "neither already makes it negative.",
+        "es": "«neither» ya da la negación."
+      },
+      "tr": {
+        "en": "I don’t ski. Neither do I.",
+        "es": "No esquío. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "I am thirsty. So do I.",
+      "wrongIndex": 4,
+      "answer": "am",
+      "explain": {
+        "en": "The first sentence has “be”, so repeat “am”.",
+        "es": "La primera oración lleva «be», así que se repite «am»."
+      },
+      "tr": {
+        "en": "I am thirsty. So am I.",
+        "es": "Tengo sed. Yo también."
+      }
+    },
+    {
+      "id": "sdi-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "I didn’t cry. So did I.",
+      "wrongIndex": 3,
+      "answer": "Neither",
+      "accept": [
+        "Nor"
+      ],
+      "explain": {
+        "en": "The first sentence is negative: “neither”.",
+        "es": "La primera oración es negativa: «neither»."
+      },
+      "tr": {
+        "en": "I didn’t cry. Neither did I.",
+        "es": "No lloré. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "I’m not tired. Me too.",
+      "wrongIndex": 4,
+      "answer": "neither",
+      "accept": [
+        "either"
+      ],
+      "explain": {
+        "en": "After a negative sentence: Me neither.",
+        "es": "Después de una negativa: «Me neither»."
+      },
+      "tr": {
+        "en": "I’m not tired. Me neither.",
+        "es": "No estoy cansado. Yo tampoco."
+      }
+    },
+    {
+      "id": "sdi-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "do",
+        "be",
+        "can"
+      ],
+      "es": "I’m a nurse. So ___ I.",
+      "word": "be",
+      "answer": "am",
+      "tr": {
+        "en": "I’m a nurse. So am I.",
+        "es": "Soy enfermera. Yo también."
+      },
+      "why": {
+        "en": "The first sentence has “be”, so repeat “am”.",
+        "es": "La primera oración lleva «be», así que se repite «am»."
+      }
+    },
+    {
+      "id": "sdi-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "do",
+        "be",
+        "have"
+      ],
+      "es": "I have a cold. So ___ my son.",
+      "word": "do",
+      "answer": "does",
+      "accept": [
+        "has"
+      ],
+      "tr": {
+        "en": "I have a cold. So does my son.",
+        "es": "Tengo gripa. Mi hijo también."
+      },
+      "why": {
+        "en": "The new subject is “he” or “she”: “does”.",
+        "es": "El sujeto nuevo es «he» o «she»: «does»."
+      }
+    },
+    {
+      "id": "sdi-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "can",
+        "will",
+        "be"
+      ],
+      "es": "I couldn’t sleep. Neither ___ I.",
+      "word": "can",
+      "answer": "could",
+      "tr": {
+        "en": "I couldn’t sleep. Neither could I.",
+        "es": "No pude dormir. Yo tampoco."
+      },
+      "why": {
+        "en": "The same modal comes back: “could”.",
+        "es": "Vuelve el mismo modal: «could»."
+      }
+    },
+    {
+      "id": "sdi-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "be",
+        "do",
+        "will"
+      ],
+      "es": "We were lucky. So ___ we.",
+      "word": "be",
+      "answer": "were",
+      "tr": {
+        "en": "We were lucky. So were we.",
+        "es": "Tuvimos suerte. Nosotros también."
+      },
+      "why": {
+        "en": "The first sentence has “be”, so repeat “were”.",
+        "es": "La primera oración lleva «be», así que se repite «were»."
+      }
+    },
+    {
+      "id": "sdi-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "do",
+        "can",
+        "be"
+      ],
+      "es": "I forgot my keys. So ___ I.",
+      "word": "do",
+      "answer": "did",
+      "tr": {
+        "en": "I forgot my keys. So did I.",
+        "es": "Olvidé mis llaves. Yo también."
+      },
+      "why": {
+        "en": "A past simple verb is repeated with “did”.",
+        "es": "Un verbo en pasado simple se repite con «did»."
+      }
+    },
+    {
+      "id": "sdi-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I’m hungry, and so is he.",
+        "es": "Tengo hambre, y él también."
+      },
+      "es": "I’m hungry, and so is he."
+    },
+    {
+      "id": "sdi-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Ana can’t come, and neither can I.",
+        "es": "Ana no puede venir, y yo tampoco."
+      },
+      "es": "Ana can’t come, and neither can I."
+    },
+    {
+      "id": "sdi-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brother likes rock, and so do I.",
+        "es": "A mi hermano le gusta el rock, y a mí también."
+      },
+      "es": "My brother likes rock, and so do I."
+    },
+    {
+      "id": "sdi-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They didn’t call, and neither did you.",
+        "es": "Ellos no llamaron, y tú tampoco."
+      },
+      "es": "They didn’t call, and neither did you."
+    },
+    {
+      "id": "sdi-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We have a dog, and so does Ana.",
+        "es": "Tenemos un perro, y Ana también."
+      },
+      "es": "We have a dog, and so does Ana."
+    },
+    {
+      "id": "sdi-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "Ana swims, and so do I.",
+        "es": "Ana nada, y yo también."
+      },
+      "answer": "Ana doesn’t swim, and neither do I.",
+      "accept": [
+        "Ana doesn't swim, and neither do I.",
+        "Ana does not swim, and neither do I.",
+        "Ana doesn’t swim, and nor do I."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A negative sentence takes “neither” + positive verb.",
+        "es": "Una oración negativa lleva «neither» + verbo afirmativo."
+      }
+    },
+    {
+      "id": "sdi-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "Ana is busy, and so is my boss.",
+        "es": "Ana está ocupada, y mi jefe también."
+      },
+      "answer": "Ana isn’t busy, and neither is my boss.",
+      "accept": [
+        "Ana isn't busy, and neither is my boss.",
+        "Ana is not busy, and neither is my boss.",
+        "Ana isn’t busy, and nor is my boss."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A negative sentence takes “neither” + positive verb.",
+        "es": "Una oración negativa lleva «neither» + verbo afirmativo."
+      }
+    },
+    {
+      "id": "sdi-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I work at night, and so do you. (he)",
+        "es": "Trabajo de noche, y tú también."
+      },
+      "answer": "He works at night, and so do you.",
+      "wordIds": [],
+      "why": {
+        "en": "The first subject changes; the answer part stays.",
+        "es": "Cambia el primer sujeto; la respuesta queda igual."
+      }
+    },
+    {
+      "id": "sdi-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "We can dance, and so can they.",
+        "es": "Sabemos bailar, y ellos también."
+      },
+      "answer": "We can’t dance, and neither can they.",
+      "accept": [
+        "We can't dance, and neither can they.",
+        "We cannot dance, and neither can they.",
+        "We can’t dance, and nor can they."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "A negative sentence takes “neither” + positive verb.",
+        "es": "Una oración negativa lleva «neither» + verbo afirmativo."
+      }
+    },
+    {
+      "id": "sdi-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I have a garden, and so does Ana. (she)",
+        "es": "Tengo un jardín, y Ana también."
+      },
+      "answer": "She has a garden, and so does Ana.",
+      "wordIds": [],
+      "why": {
+        "en": "The first subject changes; the answer part stays.",
+        "es": "Cambia el primer sujeto; la respuesta queda igual."
+      }
+    }
+  ]
+}
