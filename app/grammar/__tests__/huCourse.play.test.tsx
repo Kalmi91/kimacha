@@ -1,5 +1,5 @@
 // The Hungarian grammar course, walked the way a learner walks it (es→hu and en→hu): the grammar tab
-// lists the 76 topics (A1 to C1) instead of a coming-soon note, a lesson opens with its explanation in the
+// lists the 90 topics (A1 to C1) instead of a coming-soon note, a lesson opens with its explanation in the
 // learner's own language, and everything Hungarian is read with the Hungarian voice.
 
 jest.mock('expo-speech', () => ({
@@ -49,7 +49,7 @@ describe.each([
     (speakSequence as jest.Mock).mockClear();
   });
 
-  it('the grammar tab lists the course, A1 with 25 topics, A2 16, B1 17, B2 12, C1 6, units titled in the learner\'s language', async () => {
+  it('the grammar tab lists the course, A1 with 25 topics, A2 18, B1 22, B2 16, C1 9, units titled in the learner\'s language', async () => {
     const view = render(<GrammarSyllabusScreen />);
     await flush(4);
 
@@ -60,13 +60,13 @@ describe.each([
 
     fireEvent.press(screen.getByTestId('grammar-level-A2'));
     await flush(1);
-    expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(16);
+    expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(18);
     expect(screen.queryByTestId('grammar-topic-mult-ido')).toBeTruthy();
 
     fireEvent.press(screen.getByTestId('grammar-topic-mult-ido'));
     expect(mockPush).toHaveBeenCalledWith('/grammar/mult-ido');
 
-    for (const [lvl, count, first] of [['B1', 17, 'szemelyragos-inf'], ['B2', 12, 'felteteles-mult'], ['C1', 6, 'igenevi-szerkezetek']] as const) {
+    for (const [lvl, count, first] of [['B1', 22, 'szemelyragos-inf'], ['B2', 16, 'felteteles-mult'], ['C1', 9, 'igenevi-szerkezetek']] as const) {
       fireEvent.press(screen.getByTestId(`grammar-level-${lvl}`));
       await flush(1);
       expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(count);
@@ -79,7 +79,7 @@ describe.each([
     (getDb() as any).__setLevelForTest('B1');
     const view = render(<GrammarSyllabusScreen />);
     await flush(4);
-    expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(17);
+    expect(screen.getAllByTestId(/^grammar-topic-/)).toHaveLength(22);
     expect(screen.queryByTestId('grammar-topic-szemelyragos-inf')).toBeTruthy();
     view.unmount();
   });

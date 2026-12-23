@@ -1,0 +1,1013 @@
+{
+  "schema": 2,
+  "topic": "minel-annal",
+  "level": "B1",
+  "title": {
+    "en": "The more..., the better: minél..., annál...",
+    "es": "Cuanto más..., mejor: minél..., annál..."
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "This lesson is about change and difference. 'The more ..., the more ...' is minél + comparative, annál + comparative: Minél többet alszom, annál jobban érzem magam. 'More and more' is egyre + comparative: egyre drágább. And you say how big a difference is with sokkal, kicsit or -val/-vel: két évvel idősebb.",
+        "es": "Esta lección trata de cambios y diferencias. «Cuanto más..., más...» es minél + comparativo, annál + comparativo: Minél többet alszom, annál jobban érzem magam. «Cada vez más» es egyre + comparativo: egyre drágább. Y el tamaño de la diferencia se dice con sokkal, kicsit o -val/-vel: két évvel idősebb."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "minel-forms",
+      "title": {
+        "en": "After minél and annál",
+        "es": "Después de minél y annál"
+      },
+      "header": [
+        {
+          "en": "Word",
+          "es": "Palabra"
+        },
+        {
+          "en": "Describes a thing",
+          "es": "Describe una cosa"
+        },
+        {
+          "en": "Describes an action",
+          "es": "Describe una acción"
+        }
+      ],
+      "rows": [
+        [
+          "korai",
+          "korábbi",
+          "korábban"
+        ],
+        [
+          "jó",
+          "jobb",
+          "jobban"
+        ],
+        [
+          "sok",
+          "több",
+          "többet"
+        ],
+        [
+          "nagy",
+          "nagyobb",
+          "nagyobban"
+        ],
+        [
+          "gyors",
+          "gyorsabb",
+          "gyorsabban"
+        ],
+        [
+          "késő",
+          "későbbi",
+          "később"
+        ],
+        [
+          "drága",
+          "drágább",
+          "drágábban"
+        ],
+        [
+          "meleg",
+          "melegebb",
+          "melegebben"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "diff-forms",
+      "title": {
+        "en": "How big the difference is",
+        "es": "Cuánta diferencia"
+      },
+      "header": [
+        {
+          "en": "Amount",
+          "es": "Cantidad"
+        },
+        {
+          "en": "With -val / -vel",
+          "es": "Con -val / -vel"
+        }
+      ],
+      "rows": [
+        [
+          "egy év",
+          "egy évvel"
+        ],
+        [
+          "két év",
+          "két évvel"
+        ],
+        [
+          "egy hét",
+          "egy héttel"
+        ],
+        [
+          "öt perc",
+          "öt perccel"
+        ],
+        [
+          "egy óra",
+          "egy órával"
+        ],
+        [
+          "száz forint",
+          "száz forinttal"
+        ],
+        [
+          "három nap",
+          "három nappal"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "minél ..., annál ...",
+        "es": "minél..., annál..."
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Each half begins with minél or annál and the comparative comes straight after it. A comma separates the halves.",
+            "es": "Cada mitad empieza con minél o annál y el comparativo va justo detrás. Una coma separa las dos mitades."
+          },
+          "examples": [
+            {
+              "es": "Minél többet tanulsz, annál könnyebb.",
+              "tr": {
+                "en": "The more you study, the easier it is.",
+                "es": "Cuanto más estudias, más fácil es."
+              }
+            },
+            {
+              "es": "Minél melegebb van, annál többet iszom.",
+              "tr": {
+                "en": "The warmer it is, the more I drink.",
+                "es": "Cuanto más calor hace, más bebo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The short proverb-like form needs no verb: minél előbb, annál jobb. minél előbb also means 'as soon as possible'.",
+            "es": "La forma corta, casi un refrán, no necesita verbo: minél előbb, annál jobb. minél előbb también significa «cuanto antes»."
+          },
+          "examples": [
+            {
+              "es": "Minél előbb, annál jobb.",
+              "tr": {
+                "en": "The sooner, the better.",
+                "es": "Cuanto antes, mejor."
+              }
+            },
+            {
+              "es": "Kérem, válaszoljon minél előbb!",
+              "tr": {
+                "en": "Please answer as soon as possible.",
+                "es": "Responda cuanto antes, por favor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "egyre: more and more",
+        "es": "egyre: cada vez más"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "egyre stands before a comparative and shows a steady change.",
+            "es": "egyre va delante de un comparativo y muestra un cambio continuo."
+          },
+          "examples": [
+            {
+              "es": "A lakások egyre drágábbak.",
+              "tr": {
+                "en": "Flats are getting more and more expensive.",
+                "es": "Los departamentos están cada vez más caros."
+              }
+            },
+            {
+              "es": "Egyre jobban beszélsz magyarul.",
+              "tr": {
+                "en": "You speak Hungarian better and better.",
+                "es": "Hablas húngaro cada vez mejor."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "How much more?",
+        "es": "¿Cuánto más?"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "sokkal means much, (egy) kicsit means a little. They stand before the comparative.",
+            "es": "sokkal significa mucho y (egy) kicsit un poco. Van delante del comparativo."
+          },
+          "examples": [
+            {
+              "es": "Ez a szoba sokkal nagyobb.",
+              "tr": {
+                "en": "This room is much bigger.",
+                "es": "Este cuarto es mucho más grande."
+              }
+            },
+            {
+              "es": "Ma egy kicsit hidegebb van.",
+              "tr": {
+                "en": "It is a little colder today.",
+                "es": "Hoy hace un poco más de frío."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "An exact difference takes -val/-vel: két évvel idősebb. After a consonant the v turns into that consonant: évvel, héttel, perccel; after a vowel it stays: órával.",
+            "es": "La diferencia exacta lleva -val/-vel: két évvel idősebb. Después de consonante la v se convierte en esa consonante: évvel, héttel, perccel; después de vocal se queda: órával."
+          },
+          "examples": [
+            {
+              "es": "A bátyám két évvel idősebb nálam.",
+              "tr": {
+                "en": "My brother is two years older than me.",
+                "es": "Mi hermano es dos años mayor que yo."
+              }
+            },
+            {
+              "es": "A vonat tíz perccel később indul.",
+              "tr": {
+                "en": "The train leaves ten minutes later.",
+                "es": "El tren sale diez minutos más tarde."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "minél ... annál and ha",
+        "es": "minél... annál y ha"
+      },
+      "pairs": [
+        {
+          "a": "Ha sokat alszom, jól érzem magam.",
+          "b": "Minél többet alszom, annál jobban érzem magam.",
+          "note": {
+            "en": "ha gives a condition. minél ... annál says the two things grow together.",
+            "es": "ha da una condición. minél... annál dice que las dos cosas crecen juntas."
+          },
+          "examples": [
+            {
+              "es": "Ha esik, itthon maradok.",
+              "tr": {
+                "en": "If it rains, I stay at home.",
+                "es": "Si llueve, me quedo en casa."
+              }
+            },
+            {
+              "es": "Minél jobban esik, annál lassabban megyek.",
+              "tr": {
+                "en": "The harder it rains, the slower I drive.",
+                "es": "Cuanto más fuerte llueve, más despacio voy."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: do not translate 'the more' with a or az. Never a több, a jobb here: it is minél több, annál jobb. And after annál the comparative comes at once: annál jobban érzem magam.",
+        "es": "Trampa clásica: no se usa el artículo. No se dice a több, a jobb para esto: es minél több, annál jobb. Y después de annál va enseguida el comparativo: annál jobban érzem magam."
+      }
+    }
+  ],
+  "speak": {
+    "en": "To say the more, the better, use two halves: «minél» and «annál». For example: «Minél többet alszom, annál jobban érzem magam». Short and useful: «Minél előbb, annál jobb». For more and more, say «egyre drágább». To give the size of a difference, say «sokkal nagyobb», «egy kicsit hidegebb» or «két évvel idősebb».",
+    "es": "Para decir cuanto más, mejor, usa dos mitades: «minél» y «annál». Por ejemplo: «Minél többet alszom, annál jobban érzem magam». Corta y útil: «Minél előbb, annál jobb». Cada vez más caro es «egyre drágább». Para decir cuánta diferencia hay di «sokkal nagyobb», «egy kicsit hidegebb» o «két évvel idősebb»."
+  },
+  "items": [
+    {
+      "id": "minel-annal-c01",
+      "sentence": "___ többet gyakorolsz, annál jobban beszélsz.",
+      "options": [
+        "Minél",
+        "Annál",
+        "Mint"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The first half starts with minél, the second with annál.",
+        "es": "La primera mitad empieza con minél y la segunda con annál."
+      },
+      "wrong": {
+        "Annál": {
+          "en": "annál opens the second half, not the first.",
+          "es": "annál abre la segunda mitad, no la primera."
+        },
+        "Mint": {
+          "en": "mint means \"than\" or \"as\"; it cannot start this pattern.",
+          "es": "mint significa «que» o «como»; no puede empezar esta estructura."
+        }
+      },
+      "examples": [
+        "Minél többet alszom, annál jobb.",
+        "Minél több, annál jobb."
+      ],
+      "tr": {
+        "en": "The more you practise, the better you speak.",
+        "es": "Cuanto más practicas, mejor hablas."
+      }
+    },
+    {
+      "id": "minel-annal-f01",
+      "kind": "form",
+      "verb": "jó",
+      "person": "milyen? (középfok)",
+      "answer": "jobb",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-c02",
+      "sentence": "Minél később indulunk, ___ nagyobb lesz a forgalom.",
+      "options": [
+        "minél",
+        "annál",
+        "akkor"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The second half of the pattern starts with annál.",
+        "es": "La segunda mitad de la estructura empieza con annál."
+      },
+      "wrong": {
+        "minél": {
+          "en": "minél opens the first half; it is not repeated.",
+          "es": "minél abre la primera mitad; no se repite."
+        },
+        "akkor": {
+          "en": "akkor means \"then\" and cannot stand before a comparative like this.",
+          "es": "akkor significa «entonces» y no puede ir así delante de un comparativo."
+        }
+      },
+      "examples": [
+        "Minél előbb jössz, annál jobb.",
+        "Minél melegebb van, annál fáradtabb vagyok."
+      ],
+      "tr": {
+        "en": "The later we leave, the heavier the traffic will be.",
+        "es": "Cuanto más tarde salgamos, más tráfico habrá."
+      }
+    },
+    {
+      "id": "minel-annal-f02",
+      "kind": "form",
+      "verb": "sok",
+      "person": "hogyan? (középfok)",
+      "answer": "többet",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-w01",
+      "kind": "why",
+      "es": "Minél többet alszom, annál jobban érzem magam.",
+      "target": "jobban",
+      "tr": {
+        "en": "The more I sleep, the better I feel.",
+        "es": "Cuanto más duermo, mejor me siento."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It goes with a verb, so it takes -an",
+            "es": "Acompaña a un verbo, así que lleva -an"
+          }
+        },
+        {
+          "text": {
+            "en": "annál always has to take a word in -an",
+            "es": "annál siempre exige una palabra en -an"
+          },
+          "wrong": {
+            "en": "With this rule you could not say annál jobb. You can.",
+            "es": "Con esta regla no se podría decir annál jobb. Sí se puede."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the object of érzem",
+            "es": "Es el objeto de érzem"
+          },
+          "wrong": {
+            "en": "The object is magam. jobban says how I feel.",
+            "es": "El objeto es magam. jobban dice cómo me siento."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "minel-annal-c03",
+      "sentence": "A belvárosban a lakások ___ drágábbak.",
+      "options": [
+        "egyre",
+        "egyszer",
+        "egy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"More and more\" is egyre + comparative.",
+        "es": "«Cada vez más» es egyre + comparativo."
+      },
+      "wrong": {
+        "egyszer": {
+          "en": "egyszer means \"once\".",
+          "es": "egyszer significa «una vez»."
+        },
+        "egy": {
+          "en": "egy drágábbak does not work: egy means one and cannot go with a plural.",
+          "es": "egy drágábbak no funciona: egy significa uno y no va con un plural."
+        }
+      },
+      "examples": [
+        "Egyre hidegebb van.",
+        "Egyre többen tanulnak magyarul."
+      ],
+      "tr": {
+        "en": "Flats in the city centre are getting more and more expensive.",
+        "es": "En el centro los departamentos están cada vez más caros."
+      }
+    },
+    {
+      "id": "minel-annal-f03",
+      "kind": "form",
+      "verb": "két év",
+      "person": "-val/-vel",
+      "answer": "két évvel",
+      "table": "diff-forms"
+    },
+    {
+      "id": "minel-annal-c04",
+      "sentence": "A nővérem három ___ idősebb, mint én.",
+      "options": [
+        "évet",
+        "évvel",
+        "évig"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An exact difference takes -val/-vel: három évvel.",
+        "es": "La diferencia exacta lleva -val/-vel: három évvel."
+      },
+      "wrong": {
+        "évet": {
+          "en": "évet is the object form (Három évet vártam); a difference needs -vel.",
+          "es": "évet es la forma de objeto (Három évet vártam); una diferencia pide -vel."
+        },
+        "évig": {
+          "en": "évig means \"for ... years\": how long, not how much older.",
+          "es": "évig significa «durante... años»: cuánto tiempo, no cuánto mayor."
+        }
+      },
+      "examples": [
+        "Péter egy évvel fiatalabb.",
+        "Két évvel idősebb vagyok."
+      ],
+      "tr": {
+        "en": "My sister is three years older than me.",
+        "es": "Mi hermana es tres años mayor que yo."
+      }
+    },
+    {
+      "id": "minel-annal-f04",
+      "kind": "form",
+      "verb": "gyors",
+      "person": "hogyan? (középfok)",
+      "answer": "gyorsabban",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-c05",
+      "sentence": "Ez a lakás ___ nagyobb, mint a régi.",
+      "options": [
+        "nagyon",
+        "sokkal",
+        "sok"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"Much\" before a comparative is sokkal.",
+        "es": "«Mucho» delante de un comparativo es sokkal."
+      },
+      "wrong": {
+        "nagyon": {
+          "en": "nagyon (very) does not go with a comparative.",
+          "es": "nagyon (muy) no va con un comparativo."
+        },
+        "sok": {
+          "en": "sok counts things (sok ház); before a comparative you need sokkal.",
+          "es": "sok cuenta cosas (sok ház); delante de un comparativo se necesita sokkal."
+        }
+      },
+      "examples": [
+        "Ez a film sokkal jobb.",
+        "A vonat sokkal gyorsabb."
+      ],
+      "tr": {
+        "en": "This flat is much bigger than the old one.",
+        "es": "Este departamento es mucho más grande que el anterior."
+      }
+    },
+    {
+      "id": "minel-annal-f05",
+      "kind": "form",
+      "verb": "öt perc",
+      "person": "-val/-vel",
+      "answer": "öt perccel",
+      "table": "diff-forms"
+    },
+    {
+      "id": "minel-annal-c06",
+      "sentence": "Kérem, küldje el a papírokat ___ előbb!",
+      "options": [
+        "annál",
+        "egyre",
+        "minél"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"As soon as possible\" is minél előbb.",
+        "es": "«Cuanto antes» es minél előbb."
+      },
+      "wrong": {
+        "annál": {
+          "en": "annál előbb means \"all the sooner\" and needs a first half before it.",
+          "es": "annál előbb significa «tanto antes» y necesita una primera mitad."
+        },
+        "egyre": {
+          "en": "egyre előbb means \"earlier and earlier\", not \"as soon as possible\".",
+          "es": "egyre előbb significa «cada vez antes», no «cuanto antes»."
+        }
+      },
+      "examples": [
+        "Jöjjön minél előbb!",
+        "Minél előbb, annál jobb."
+      ],
+      "tr": {
+        "en": "Please send the papers as soon as possible.",
+        "es": "Envíe los papeles cuanto antes, por favor."
+      }
+    },
+    {
+      "id": "minel-annal-f06",
+      "kind": "form",
+      "verb": "nagy",
+      "person": "milyen? (középfok)",
+      "answer": "nagyobb",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-w02",
+      "kind": "why",
+      "es": "A bátyám két évvel idősebb nálam.",
+      "target": "évvel",
+      "tr": {
+        "en": "My brother is two years older than me.",
+        "es": "Mi hermano es dos años mayor que yo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-val/-vel gives the size of the difference",
+            "es": "-val/-vel indica el tamaño de la diferencia"
+          }
+        },
+        {
+          "text": {
+            "en": "-val means \"together with\": he is older with two years",
+            "es": "-val significa «junto con»: es mayor con dos años"
+          },
+          "wrong": {
+            "en": "Here nobody goes anywhere together. -vel measures the difference.",
+            "es": "Aquí nadie va con nadie. -vel mide la diferencia."
+          }
+        },
+        {
+          "text": {
+            "en": "It shows when something happened",
+            "es": "Indica cuándo pasó algo"
+          },
+          "wrong": {
+            "en": "\"Two years ago\" would be két éve.",
+            "es": "«Hace dos años» sería két éve."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "minel-annal-c07",
+      "sentence": "A busz ma öt ___ később érkezett.",
+      "options": [
+        "percig",
+        "perckor",
+        "perccel"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"Five minutes later\" is öt perccel később: perc + -vel.",
+        "es": "«Cinco minutos más tarde» es öt perccel később: perc + -vel."
+      },
+      "wrong": {
+        "percig": {
+          "en": "percig means \"for five minutes\": how long, not how much later.",
+          "es": "percig significa «durante cinco minutos»: cuánto tiempo, no cuánto más tarde."
+        },
+        "perckor": {
+          "en": "-kor gives a clock time (ötkor), not a difference.",
+          "es": "-kor indica una hora del reloj (ötkor), no una diferencia."
+        }
+      },
+      "examples": [
+        "Egy órával korábban jöttem.",
+        "Tíz perccel később indulunk."
+      ],
+      "tr": {
+        "en": "The bus arrived five minutes later today.",
+        "es": "Hoy el autobús llegó cinco minutos más tarde."
+      }
+    },
+    {
+      "id": "minel-annal-f07",
+      "kind": "form",
+      "verb": "egy óra",
+      "person": "-val/-vel",
+      "answer": "egy órával",
+      "table": "diff-forms"
+    },
+    {
+      "id": "minel-annal-c08",
+      "sentence": "Minél ___ pénzt költesz, annál kevesebb marad.",
+      "options": [
+        "sok",
+        "több",
+        "többet"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "minél + comparative before a noun: minél több pénzt.",
+        "es": "minél + comparativo delante de un sustantivo: minél több pénzt."
+      },
+      "wrong": {
+        "sok": {
+          "en": "After minél you need a comparative: több, not sok.",
+          "es": "Después de minél hace falta un comparativo: több, no sok."
+        },
+        "többet": {
+          "en": "többet stands alone (többet költesz). Before the noun pénzt it is több.",
+          "es": "többet va solo (többet költesz). Delante del sustantivo pénzt es több."
+        }
+      },
+      "examples": [
+        "Minél többet költesz, annál kevesebb marad.",
+        "Minél több időd van, annál jobb."
+      ],
+      "tr": {
+        "en": "The more money you spend, the less is left.",
+        "es": "Cuanto más dinero gastas, menos queda."
+      }
+    },
+    {
+      "id": "minel-annal-f08",
+      "kind": "form",
+      "verb": "késő",
+      "person": "hogyan? (középfok)",
+      "answer": "később",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-c09",
+      "sentence": "Amióta minden nap futok, egyre ___ érzem magam.",
+      "options": [
+        "jobb",
+        "jobban",
+        "jól"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "egyre + comparative, and with érzem magam you need jobban.",
+        "es": "egyre + comparativo, y con érzem magam se necesita jobban."
+      },
+      "wrong": {
+        "jobb": {
+          "en": "jobb describes a thing. érzem magam needs the adverb.",
+          "es": "jobb describe una cosa. érzem magam pide el adverbio."
+        },
+        "jól": {
+          "en": "egyre needs a comparative; jól is the plain form.",
+          "es": "egyre pide un comparativo; jól es la forma simple."
+        }
+      },
+      "examples": [
+        "Egyre jobban főzöl.",
+        "Egyre rosszabbul alszom."
+      ],
+      "tr": {
+        "en": "Since I started running every day, I feel better and better.",
+        "es": "Desde que corro todos los días, me siento cada vez mejor."
+      }
+    },
+    {
+      "id": "minel-annal-f09",
+      "kind": "form",
+      "verb": "száz forint",
+      "person": "-val/-vel",
+      "answer": "száz forinttal",
+      "table": "diff-forms"
+    },
+    {
+      "id": "minel-annal-w03",
+      "kind": "why",
+      "es": "A lakások egyre drágábbak.",
+      "target": "egyre",
+      "tr": {
+        "en": "Flats are getting more and more expensive.",
+        "es": "Los departamentos están cada vez más caros."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "egyre: a steady change",
+            "es": "egyre: un cambio continuo"
+          }
+        },
+        {
+          "text": {
+            "en": "egyre means \"for one flat\"",
+            "es": "egyre significa «para un departamento»"
+          },
+          "wrong": {
+            "en": "With this rule only one flat would be meant, but lakások is plural.",
+            "es": "Con esta regla se hablaría de un solo departamento, pero lakások es plural."
+          }
+        },
+        {
+          "text": {
+            "en": "egyre makes it a superlative",
+            "es": "egyre lo convierte en superlativo"
+          },
+          "wrong": {
+            "en": "The superlative uses leg-: a legdrágább.",
+            "es": "El superlativo usa leg-: a legdrágább."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "minel-annal-c10",
+      "sentence": "Ez a kabát csak egy ___ drágább, mint az.",
+      "options": [
+        "kicsit",
+        "kicsi",
+        "kisebb"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"A little\" before a comparative is egy kicsit.",
+        "es": "«Un poco» delante de un comparativo es egy kicsit."
+      },
+      "wrong": {
+        "kicsi": {
+          "en": "kicsi means \"small\" and describes a thing.",
+          "es": "kicsi significa «pequeño» y describe una cosa."
+        },
+        "kisebb": {
+          "en": "kisebb means \"smaller\"; it does not say how much more expensive.",
+          "es": "kisebb significa «más pequeño»; no dice cuánto más caro."
+        }
+      },
+      "examples": [
+        "Ma egy kicsit melegebb van.",
+        "Egy kicsit lassabban, kérem!"
+      ],
+      "tr": {
+        "en": "This coat is only a little more expensive than that one.",
+        "es": "Este abrigo es solo un poco más caro que ese."
+      }
+    },
+    {
+      "id": "minel-annal-f10",
+      "kind": "form",
+      "verb": "drága",
+      "person": "milyen? (középfok)",
+      "answer": "drágább",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-c11",
+      "sentence": "Minél ___ ülök a gép előtt, annál jobban fáj a hátam.",
+      "options": [
+        "sokáig",
+        "tovább",
+        "hosszú"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "After minél comes the comparative: \"longer\" about time is tovább.",
+        "es": "Después de minél va el comparativo: «más tiempo» es tovább."
+      },
+      "wrong": {
+        "sokáig": {
+          "en": "sokáig means \"for a long time\" but it is not a comparative.",
+          "es": "sokáig significa «mucho tiempo», pero no es un comparativo."
+        },
+        "hosszú": {
+          "en": "hosszú means \"long\" about a thing (hosszú út), not about how long you sit.",
+          "es": "hosszú significa «largo» para una cosa (hosszú út), no cuánto tiempo estás sentado."
+        }
+      },
+      "examples": [
+        "Nem tudok tovább várni.",
+        "Minél tovább alszom, annál jobb."
+      ],
+      "tr": {
+        "en": "The longer I sit at the computer, the more my back hurts.",
+        "es": "Cuanto más tiempo paso frente a la computadora, más me duele la espalda."
+      }
+    },
+    {
+      "id": "minel-annal-f11",
+      "kind": "form",
+      "verb": "jó",
+      "person": "hogyan? (középfok)",
+      "answer": "jobban",
+      "table": "minel-forms"
+    },
+    {
+      "id": "minel-annal-w04",
+      "kind": "why",
+      "es": "Minél előbb, annál jobb.",
+      "target": "annál",
+      "tr": {
+        "en": "The sooner, the better.",
+        "es": "Cuanto antes, mejor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It opens the second half of the comparison",
+            "es": "Abre la segunda mitad de la comparación"
+          }
+        },
+        {
+          "text": {
+            "en": "It means \"there, at that place\"",
+            "es": "Significa «ahí, en ese lugar»"
+          },
+          "wrong": {
+            "en": "-nál can mean \"at\", but here nobody points at a place; it pairs with minél.",
+            "es": "-nál puede significar «junto a», pero aquí no se señala un lugar; va en pareja con minél."
+          }
+        },
+        {
+          "text": {
+            "en": "It is only there because jobb is irregular",
+            "es": "Está ahí únicamente porque jobb es irregular"
+          },
+          "wrong": {
+            "en": "annál stands before every comparative here: annál nagyobb, annál drágább.",
+            "es": "annál va delante de cualquier comparativo: annál nagyobb, annál drágább."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "minel-annal-c12",
+      "sentence": "Az öcsém egy fejjel ___ nálam.",
+      "options": [
+        "magas",
+        "magasabban",
+        "magasabb"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A difference (egy fejjel) and nálam need the comparative adjective: magasabb.",
+        "es": "La diferencia (egy fejjel) y nálam piden el adjetivo en comparativo: magasabb."
+      },
+      "wrong": {
+        "magas": {
+          "en": "magas is just \"tall\"; with nálam you need -abb.",
+          "es": "magas es solo «alto»; con nálam se necesita -abb."
+        },
+        "magasabban": {
+          "en": "magasabban describes an action (magasabban repül). Here it describes my brother.",
+          "es": "magasabban describe una acción (magasabban repül). Aquí describe a mi hermano."
+        }
+      },
+      "examples": [
+        "Egy fejjel magasabb vagy, mint én.",
+        "Ez a hegy magasabb."
+      ],
+      "tr": {
+        "en": "My younger brother is a head taller than me.",
+        "es": "Mi hermano menor me saca una cabeza."
+      }
+    },
+    {
+      "id": "minel-annal-f12",
+      "kind": "form",
+      "verb": "egy hét",
+      "person": "-val/-vel",
+      "answer": "egy héttel",
+      "table": "diff-forms"
+    },
+    {
+      "id": "minel-annal-c13",
+      "sentence": "Minél ___ a kávé, annál jobban ízlik.",
+      "options": [
+        "erősebben",
+        "erősebb",
+        "erősen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It describes the coffee (a thing), so no -en: minél erősebb.",
+        "es": "Describe al café (una cosa), así que sin -en: minél erősebb."
+      },
+      "wrong": {
+        "erősebben": {
+          "en": "erősebben describes an action (erősebben fúj a szél), not the coffee.",
+          "es": "erősebben describe una acción (erősebben fúj a szél), no al café."
+        },
+        "erősen": {
+          "en": "erősen is not a comparative and describes an action.",
+          "es": "erősen no es comparativo y describe una acción."
+        }
+      },
+      "examples": [
+        "Minél melegebb a leves, annál jobb.",
+        "Ez a kávé erősebb."
+      ],
+      "tr": {
+        "en": "The stronger the coffee, the more I like it.",
+        "es": "Cuanto más fuerte es el café, más me gusta."
+      }
+    },
+    {
+      "id": "minel-annal-c14",
+      "sentence": "Ez a feladat sokkal ___, mint a tegnapi volt.",
+      "options": [
+        "nehéz",
+        "nehezebb",
+        "nehezebben"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "With mint and sokkal you need the comparative; it describes the task: nehezebb.",
+        "es": "Con mint y sokkal se necesita el comparativo; describe la tarea: nehezebb."
+      },
+      "wrong": {
+        "nehéz": {
+          "en": "nehéz is just \"difficult\"; sokkal and mint need -ebb.",
+          "es": "nehéz es solo «difícil»; sokkal y mint piden -ebb."
+        },
+        "nehezebben": {
+          "en": "nehezebben describes an action (nehezebben megy). Here it describes the task.",
+          "es": "nehezebben describe una acción (nehezebben megy). Aquí describe la tarea."
+        }
+      },
+      "examples": [
+        "Ez a vizsga nehezebb.",
+        "A táska sokkal nehezebb, mint a tiéd."
+      ],
+      "tr": {
+        "en": "This task is much harder than yesterday's was.",
+        "es": "Esta tarea es mucho más difícil que la de ayer."
+      }
+    }
+  ]
+}

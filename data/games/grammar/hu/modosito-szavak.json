@@ -1,0 +1,1004 @@
+{
+  "schema": 2,
+  "topic": "modosito-szavak",
+  "level": "B2",
+  "title": {
+    "en": "Small words, big difference: ugye, hiszen, vajon",
+    "es": "Palabras pequeñas, gran diferencia: ugye, hiszen, vajon"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Hungarians add short words to a sentence to show what they think about it: you agree, don't you? I wonder. So people say. These words do not change the facts, they change your attitude. Where English often uses a question tag or a tone of voice, Hungarian uses a word.",
+        "es": "El húngaro añade palabritas para mostrar qué piensas de lo que dices: ¿verdad que sí?, me pregunto, según dicen. No cambian los hechos, cambian tu actitud. Donde el español usa «¿verdad?», «dizque» o el tono de voz, el húngaro usa una palabra."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "attitude-words",
+      "title": {
+        "en": "The idea and the word",
+        "es": "La idea y la palabra"
+      },
+      "header": [
+        {
+          "en": "What you mean",
+          "es": "Lo que quieres decir"
+        },
+        {
+          "en": "Word",
+          "es": "Palabra"
+        }
+      ],
+      "rows": [
+        [
+          "megerősítést kérek",
+          "ugye"
+        ],
+        [
+          "kíváncsi vagyok",
+          "vajon"
+        ],
+        [
+          "te is tudod",
+          "hiszen"
+        ],
+        [
+          "mások mondják",
+          "állítólag"
+        ],
+        [
+          "mindegy, mert így is, úgy is",
+          "úgyis"
+        ],
+        [
+          "egyáltalán nem",
+          "dehogy"
+        ],
+        [
+          "irigykedve hasonlítok",
+          "bezzeg"
+        ],
+        [
+          "igen, természetes",
+          "persze"
+        ],
+        [
+          "lehet, nem tudom",
+          "talán"
+        ],
+        [
+          "nagy az esélye",
+          "valószínűleg"
+        ],
+        [
+          "reménykedem, hogy lehet",
+          "hátha"
+        ],
+        [
+          "persze, választékosabban",
+          "természetesen"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Asking: ugye and vajon",
+        "es": "Para preguntar: ugye y vajon"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "ugye: you expect a yes. It usually stands at the start of the question or at the very end after a comma.",
+            "es": "ugye: esperas un sí. Suele ir al principio de la pregunta o al final, después de una coma."
+          },
+          "examples": [
+            {
+              "es": "Ugye jössz holnap?",
+              "tr": {
+                "en": "You are coming tomorrow, aren't you?",
+                "es": "Vienes mañana, ¿verdad?"
+              }
+            },
+            {
+              "es": "Ez a te táskád, ugye?",
+              "tr": {
+                "en": "This is your bag, isn't it?",
+                "es": "Esta es tu bolsa, ¿no?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "vajon: you wonder, maybe aloud to yourself. Nobody has to know the answer.",
+            "es": "vajon: te preguntas algo, a veces para ti. Nadie tiene que saber la respuesta."
+          },
+          "examples": [
+            {
+              "es": "Vajon hol lehet a kulcsom?",
+              "tr": {
+                "en": "I wonder where my key can be.",
+                "es": "¿Dónde estará mi llave?"
+              }
+            },
+            {
+              "es": "Kíváncsi vagyok, vajon eljön-e.",
+              "tr": {
+                "en": "I wonder whether he will come.",
+                "es": "Me pregunto si vendrá."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Saying how sure you are",
+        "es": "Para decir qué tan seguro estás"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "talán = maybe; valószínűleg = probably; persze (and the more careful természetesen) = of course.",
+            "es": "talán = tal vez; valószínűleg = probablemente; persze (y, más cuidado, természetesen) = claro."
+          },
+          "examples": [
+            {
+              "es": "Talán otthon hagytam.",
+              "tr": {
+                "en": "Maybe I left it at home.",
+                "es": "Tal vez lo dejé en casa."
+              }
+            },
+            {
+              "es": "Valószínűleg késik a vonat.",
+              "tr": {
+                "en": "The train is probably late.",
+                "es": "Probablemente el tren va retrasado."
+              }
+            },
+            {
+              "es": "Persze, segítek!",
+              "tr": {
+                "en": "Of course I'll help!",
+                "es": "¡Claro que ayudo!"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "állítólag: you only heard it and do not promise it is true. hátha: it may work out, so it is worth trying.",
+            "es": "állítólag: solo lo oíste y no aseguras que sea cierto. hátha: a lo mejor resulta, así que vale la pena."
+          },
+          "examples": [
+            {
+              "es": "Állítólag zárva van a múzeum.",
+              "tr": {
+                "en": "Apparently the museum is closed.",
+                "es": "Dizque el museo está cerrado."
+              }
+            },
+            {
+              "es": "Hívd fel, hátha otthon van!",
+              "tr": {
+                "en": "Call him, he may be at home.",
+                "es": "Llámalo, a lo mejor está en casa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Reacting",
+        "es": "Para reaccionar"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "hiszen (also hisz): the reason is something we both know. úgyis: it is so, or will happen, anyway, so there is no need to bother.",
+            "es": "hiszen (o hisz): la razón es algo que los dos sabemos. úgyis: es así, o va a pasar, de todos modos, así que no hace falta molestarse."
+          },
+          "examples": [
+            {
+              "es": "Ne aggódj, hiszen itt vagyok.",
+              "tr": {
+                "en": "Don't worry, after all I am here.",
+                "es": "No te preocupes, si aquí estoy."
+              }
+            },
+            {
+              "es": "Ne fizess, úgyis ingyen van.",
+              "tr": {
+                "en": "Don't pay, it is free anyway.",
+                "es": "No pagues, de todos modos es gratis."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Dehogy! (also Dehogyis!) is a strong, friendly 'not at all'. bezzeg compares with envy or complaint.",
+            "es": "Dehogy! (o Dehogyis!) es un «¡para nada!» enfático y amable. bezzeg compara con envidia o queja."
+          },
+          "examples": [
+            {
+              "es": "– Alszol? – Dehogy!",
+              "tr": {
+                "en": "'Are you asleep?' 'Not at all!'",
+                "es": "– ¿Estás dormido? – ¡Para nada!"
+              }
+            },
+            {
+              "es": "Bezzeg a szomszéd új autót vett!",
+              "tr": {
+                "en": "The neighbour, of all people, got a new car!",
+                "es": "¡El vecino, en cambio, sí se compró coche nuevo!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "ugye or vajon",
+        "es": "ugye o vajon"
+      },
+      "pairs": [
+        {
+          "a": "Ugye megjött a levelem?",
+          "b": "Vajon megjött a levelem?",
+          "note": {
+            "en": "ugye asks you to confirm it. vajon only wonders, maybe there is nobody to answer.",
+            "es": "ugye pide que lo confirmes. vajon solo se lo pregunta, quizá no hay quien conteste."
+          },
+          "examples": [
+            {
+              "es": "Ugye nem haragszol?",
+              "tr": {
+                "en": "You are not angry, are you?",
+                "es": "No estás enojado, ¿verdad?"
+              }
+            },
+            {
+              "es": "Vajon mit csinál most?",
+              "tr": {
+                "en": "I wonder what she is doing now.",
+                "es": "¿Qué estará haciendo ahora?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Register: dehogy and bezzeg belong to friendly, spoken Hungarian and can sound sharp. In official writing use talán, valószínűleg, természetesen.",
+        "es": "Registro: dehogy y bezzeg son del habla familiar y pueden sonar bruscos. En textos formales usa talán, valószínűleg, természetesen."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Small words show what you think. «Ugye jössz?» expects a yes. «Vajon hol van?» is wondering aloud. «Állítólag zárva van» means you only heard it. When you are sure the other person knows the reason, say «hiszen»: «Ne aggódj, hiszen itt vagyok». And a strong no is «Dehogy!»",
+    "es": "Las palabritas muestran lo que piensas. «Ugye jössz?» espera un sí. «Vajon hol van?» es preguntarse en voz alta. «Állítólag zárva van» significa que solo lo oíste. Cuando la otra persona ya conoce la razón, di «hiszen»: «Ne aggódj, hiszen itt vagyok». Y un no rotundo es «Dehogy!»"
+  },
+  "items": [
+    {
+      "id": "modosito-szavak-c01",
+      "sentence": "___ jössz holnap? Megígérted!",
+      "options": [
+        "Vajon",
+        "Ugye",
+        "Hátha"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "You remind the person and expect a yes: ugye.",
+        "es": "Le recuerdas su promesa y esperas un sí: ugye."
+      },
+      "wrong": {
+        "Vajon": {
+          "en": "vajon is wondering, not asking someone who promised to confirm.",
+          "es": "vajon es preguntarse algo, no pedir confirmación a quien prometió."
+        },
+        "Hátha": {
+          "en": "hátha means 'in case, it may be that', it does not ask anything.",
+          "es": "hátha significa «a lo mejor», no pregunta nada."
+        }
+      },
+      "examples": [
+        "Ugye nem felejted el?",
+        "Ugye te is jössz?"
+      ],
+      "tr": {
+        "en": "You are coming tomorrow, aren't you? You promised!",
+        "es": "Vienes mañana, ¿verdad? ¡Lo prometiste!"
+      }
+    },
+    {
+      "id": "modosito-szavak-f01",
+      "kind": "form",
+      "verb": "megerősítést kérek",
+      "person": "kis szó",
+      "answer": "ugye",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-c02",
+      "sentence": "Nem kell bemutatnod, ___ már ismerjük egymást.",
+      "options": [
+        "hiszen",
+        "vajon",
+        "hátha"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A reason everyone here knows: hiszen.",
+        "es": "Una razón que todos conocen: hiszen."
+      },
+      "wrong": {
+        "vajon": {
+          "en": "vajon makes a wondering question, not a reason.",
+          "es": "vajon forma una pregunta, no da una razón."
+        },
+        "hátha": {
+          "en": "hátha speaks about a hope, but we already know each other.",
+          "es": "hátha habla de una esperanza, pero ya nos conocemos."
+        }
+      },
+      "examples": [
+        "Menjünk, hiszen már késő van.",
+        "Te tudod, hiszen ott voltál."
+      ],
+      "tr": {
+        "en": "You don't need to introduce us, after all we already know each other.",
+        "es": "No hace falta que nos presentes, si ya nos conocemos."
+      }
+    },
+    {
+      "id": "modosito-szavak-f02",
+      "kind": "form",
+      "verb": "igen, természetes",
+      "person": "kis szó",
+      "answer": "persze",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-c03",
+      "sentence": "___ hol lehet a szemüvegem? Már mindenhol kerestem.",
+      "options": [
+        "Ugye",
+        "Dehogy",
+        "Vajon"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You ask yourself: vajon.",
+        "es": "Te lo preguntas a ti mismo: vajon."
+      },
+      "wrong": {
+        "Ugye": {
+          "en": "ugye asks for a yes and does not go with a question word like hol.",
+          "es": "ugye pide un sí y no va con un interrogativo como hol."
+        },
+        "Dehogy": {
+          "en": "dehogy is a strong 'not at all'.",
+          "es": "dehogy es un «¡para nada!» enfático."
+        }
+      },
+      "examples": [
+        "Vajon ki telefonált?",
+        "Vajon mennyibe került?"
+      ],
+      "tr": {
+        "en": "Where on earth can my glasses be? I have looked everywhere.",
+        "es": "¿Dónde estarán mis lentes? Ya busqué por todas partes."
+      }
+    },
+    {
+      "id": "modosito-szavak-f03",
+      "kind": "form",
+      "verb": "kíváncsi vagyok",
+      "person": "kis szó",
+      "answer": "vajon",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-w01",
+      "kind": "why",
+      "es": "Állítólag bezárják a postát.",
+      "target": "Állítólag",
+      "tr": {
+        "en": "Apparently they are closing the post office.",
+        "es": "Dizque van a cerrar la oficina de correos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "I am sure of it",
+            "es": "Estoy seguro"
+          },
+          "wrong": {
+            "en": "Being sure would be biztosan or persze.",
+            "es": "Para estar seguro se usa biztosan o persze."
+          }
+        },
+        {
+          "text": {
+            "en": "I only heard it",
+            "es": "Solo lo oí"
+          }
+        },
+        {
+          "text": {
+            "en": "I am glad about it",
+            "es": "Me alegra"
+          },
+          "wrong": {
+            "en": "állítólag says nothing about feelings.",
+            "es": "állítólag no dice nada de sentimientos."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "modosito-szavak-c04",
+      "sentence": "___ jövőre drágább lesz a bérlet, legalábbis a szomszéd ezt hallotta.",
+      "options": [
+        "Dehogy",
+        "Állítólag",
+        "Bezzeg"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Only hearsay: állítólag.",
+        "es": "Solo es lo que se dice: állítólag."
+      },
+      "wrong": {
+        "Dehogy": {
+          "en": "dehogy denies something, but here nothing is denied.",
+          "es": "dehogy niega algo, y aquí no se niega nada."
+        },
+        "Bezzeg": {
+          "en": "bezzeg complains by comparing two people or times.",
+          "es": "bezzeg se queja comparando dos personas o épocas."
+        }
+      },
+      "examples": [
+        "Állítólag új étterem nyílik itt.",
+        "Péter állítólag beteg."
+      ],
+      "tr": {
+        "en": "Apparently the pass will be more expensive next year, at least that is what the neighbour heard.",
+        "es": "Dizque el año que viene el abono será más caro, al menos eso oyó el vecino."
+      }
+    },
+    {
+      "id": "modosito-szavak-f04",
+      "kind": "form",
+      "verb": "lehet, nem tudom",
+      "person": "kis szó",
+      "answer": "talán",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-c05",
+      "sentence": "Ne siess, ___ késik a vonat fél órát.",
+      "options": [
+        "bezzeg",
+        "vajon",
+        "úgyis"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The train is late anyway: úgyis.",
+        "es": "De todos modos el tren va tarde: úgyis."
+      },
+      "wrong": {
+        "bezzeg": {
+          "en": "bezzeg needs a contrast with someone else's luck.",
+          "es": "bezzeg necesita un contraste con la suerte de otro."
+        },
+        "vajon": {
+          "en": "vajon would turn it into a wondering question.",
+          "es": "vajon lo convertiría en una pregunta."
+        }
+      },
+      "examples": [
+        "Úgyis hazamegyek, elviszem a csomagot.",
+        "Ne fizess, úgyis ingyen van."
+      ],
+      "tr": {
+        "en": "Don't hurry, the train is half an hour late anyway.",
+        "es": "No te apures, de todos modos el tren viene con media hora de retraso."
+      }
+    },
+    {
+      "id": "modosito-szavak-f05",
+      "kind": "form",
+      "verb": "mások mondják",
+      "person": "kis szó",
+      "answer": "állítólag",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-c06",
+      "sentence": "– Haragszol rám? – ___! Csak fáradt vagyok.",
+      "options": [
+        "Dehogy",
+        "Persze",
+        "Talán"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A friendly, strong no: Dehogy!",
+        "es": "Un no rotundo y amable: ¡Dehogy!"
+      },
+      "wrong": {
+        "Persze": {
+          "en": "Persze! would say 'of course I am angry'.",
+          "es": "¡Persze! diría «claro que estoy enojado»."
+        },
+        "Talán": {
+          "en": "Talán means 'maybe', which does not fit with 'I am only tired'.",
+          "es": "Talán significa «tal vez», no encaja con «solo estoy cansado»."
+        }
+      },
+      "examples": [
+        "– Zavarlak? – Dehogy, gyere be!",
+        "– Elfelejtetted? – Dehogy!"
+      ],
+      "tr": {
+        "en": "'Are you angry with me?' 'Not at all! I am just tired.'",
+        "es": "– ¿Estás enojado conmigo? – ¡Para nada! Solo estoy cansado."
+      }
+    },
+    {
+      "id": "modosito-szavak-f06",
+      "kind": "form",
+      "verb": "nagy az esélye",
+      "person": "kis szó",
+      "answer": "valószínűleg",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-w02",
+      "kind": "why",
+      "es": "Hívjuk fel Annát, hátha ráér.",
+      "target": "hátha",
+      "tr": {
+        "en": "Let's call Anna, she may be free.",
+        "es": "Llamemos a Anna, a lo mejor tiene tiempo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Maybe: worth a try",
+            "es": "Quizá: probemos"
+          }
+        },
+        {
+          "text": {
+            "en": "We know that she is free",
+            "es": "Sabemos que tiene tiempo"
+          },
+          "wrong": {
+            "en": "If we knew it, we would say mert ráér.",
+            "es": "Si lo supiéramos, diríamos mert ráér."
+          }
+        },
+        {
+          "text": {
+            "en": "We doubt that we should call",
+            "es": "Dudamos si llamar"
+          },
+          "wrong": {
+            "en": "The sentence proposes calling; hátha gives the hope behind it.",
+            "es": "La frase propone llamar; hátha da la esperanza."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "modosito-szavak-c07",
+      "sentence": "Nekem hatkor kell kelnem, ___ a bátyám délig alhat!",
+      "options": [
+        "hátha",
+        "dehogy",
+        "bezzeg"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A complaint by comparison: bezzeg.",
+        "es": "Una queja al comparar: bezzeg."
+      },
+      "wrong": {
+        "hátha": {
+          "en": "hátha expresses a hope that something works out.",
+          "es": "hátha expresa la esperanza de que algo resulte."
+        },
+        "dehogy": {
+          "en": "dehogy is a 'not at all' answer.",
+          "es": "dehogy es una respuesta de «para nada»."
+        }
+      },
+      "examples": [
+        "Bezzeg régen olcsó volt minden!",
+        "Bezzeg neki van ideje."
+      ],
+      "tr": {
+        "en": "I have to get up at six, while my brother, of course, can sleep until noon!",
+        "es": "Yo tengo que levantarme a las seis; ¡mi hermano, en cambio, puede dormir hasta mediodía!"
+      }
+    },
+    {
+      "id": "modosito-szavak-f07",
+      "kind": "form",
+      "verb": "te is tudod",
+      "person": "kis szó",
+      "answer": "hiszen",
+      "table": "attitude-words",
+      "accept": [
+        "hisz"
+      ]
+    },
+    {
+      "id": "modosito-szavak-c08",
+      "sentence": "Vigyél magaddal esernyőt, ___ esni fog délután.",
+      "options": [
+        "bezzeg",
+        "hátha",
+        "dehogy"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It may rain, better be ready: hátha.",
+        "es": "A lo mejor llueve, mejor prevenir: hátha."
+      },
+      "wrong": {
+        "bezzeg": {
+          "en": "bezzeg compares with envy, there is no comparison here.",
+          "es": "bezzeg compara con envidia; aquí no hay comparación."
+        },
+        "dehogy": {
+          "en": "dehogy would deny the rain.",
+          "es": "dehogy negaría la lluvia."
+        }
+      },
+      "examples": [
+        "Kérdezd meg, hátha tudja!",
+        "Várjunk még, hátha megjön."
+      ],
+      "tr": {
+        "en": "Take an umbrella, in case it rains in the afternoon.",
+        "es": "Llévate un paraguas, por si llueve en la tarde."
+      }
+    },
+    {
+      "id": "modosito-szavak-f08",
+      "kind": "form",
+      "verb": "reménykedem, hogy lehet",
+      "person": "kis szó",
+      "answer": "hátha",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-c09",
+      "sentence": "– Segítesz felvinni a bőröndöt? – ___, szívesen!",
+      "options": [
+        "Persze",
+        "Dehogy",
+        "Bezzeg"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Yes, of course: persze.",
+        "es": "Sí, claro: persze."
+      },
+      "wrong": {
+        "Dehogy": {
+          "en": "Dehogy means no, and then 'gladly' makes no sense.",
+          "es": "Dehogy significa no, y entonces «con gusto» no tiene sentido."
+        },
+        "Bezzeg": {
+          "en": "bezzeg is a complaint, not an answer.",
+          "es": "bezzeg es una queja, no una respuesta."
+        }
+      },
+      "examples": [
+        "Persze, hozom!",
+        "– Jöhetek én is? – Persze!"
+      ],
+      "tr": {
+        "en": "'Will you help me carry up the suitcase?' 'Of course, gladly!'",
+        "es": "– ¿Me ayudas a subir la maleta? – ¡Claro, con gusto!"
+      }
+    },
+    {
+      "id": "modosito-szavak-f09",
+      "kind": "form",
+      "verb": "mindegy, mert így is, úgy is",
+      "person": "kis szó",
+      "answer": "úgyis",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-w03",
+      "kind": "why",
+      "es": "Nem kérek kabátot, hiszen meleg van.",
+      "target": "hiszen",
+      "tr": {
+        "en": "I don't want a coat, it's warm after all.",
+        "es": "No quiero abrigo, si hace calor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It shows that I am not sure it is warm",
+            "es": "Indica que no estoy seguro de que haga calor"
+          },
+          "wrong": {
+            "en": "hiszen is used for something obvious, not doubtful.",
+            "es": "hiszen se usa para algo evidente, no dudoso."
+          }
+        },
+        {
+          "text": {
+            "en": "It turns the sentence into a question",
+            "es": "Convierte la frase en pregunta"
+          },
+          "wrong": {
+            "en": "A wondering question would use vajon.",
+            "es": "Una pregunta así usaría vajon."
+          }
+        },
+        {
+          "text": {
+            "en": "It gives an obvious reason",
+            "es": "Da una razón evidente"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "modosito-szavak-c10",
+      "sentence": "Nem vagyok biztos benne, de ___ otthon hagytam a telefonomat.",
+      "options": [
+        "dehogy",
+        "ugye",
+        "talán"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You are not sure: talán.",
+        "es": "No estás seguro: talán."
+      },
+      "wrong": {
+        "dehogy": {
+          "en": "dehogy would mean 'not at all', not 'maybe'.",
+          "es": "dehogy significaría «para nada», no «tal vez»."
+        },
+        "ugye": {
+          "en": "ugye asks someone to confirm, but you are only guessing.",
+          "es": "ugye pide confirmación, y aquí solo estás adivinando."
+        }
+      },
+      "examples": [
+        "Talán holnap ráérek.",
+        "Talán igazad van."
+      ],
+      "tr": {
+        "en": "I'm not sure, but maybe I left my phone at home.",
+        "es": "No estoy seguro, pero tal vez dejé mi teléfono en casa."
+      }
+    },
+    {
+      "id": "modosito-szavak-f10",
+      "kind": "form",
+      "verb": "persze, választékosabban",
+      "person": "kis szó",
+      "answer": "természetesen",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-c11",
+      "sentence": "Péter mindig pontos, de már fél órája várjuk: ___ elakadt a dugóban.",
+      "options": [
+        "valószínűleg",
+        "dehogy",
+        "bezzeg"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The most likely explanation: valószínűleg.",
+        "es": "La explicación más probable: valószínűleg."
+      },
+      "wrong": {
+        "dehogy": {
+          "en": "dehogy would deny something.",
+          "es": "dehogy negaría algo; aquí es una suposición."
+        },
+        "bezzeg": {
+          "en": "bezzeg would complain by comparing him with someone.",
+          "es": "bezzeg sería una queja comparándolo con otro."
+        }
+      },
+      "examples": [
+        "Valószínűleg holnap esik.",
+        "Anna valószínűleg már alszik."
+      ],
+      "tr": {
+        "en": "Péter is always on time, but we have been waiting for half an hour: he is probably stuck in traffic.",
+        "es": "Péter siempre es puntual, pero llevamos media hora esperándolo: probablemente se atoró en el tráfico."
+      }
+    },
+    {
+      "id": "modosito-szavak-f11",
+      "kind": "form",
+      "verb": "egyáltalán nem",
+      "person": "kis szó",
+      "answer": "dehogy",
+      "table": "attitude-words",
+      "accept": [
+        "dehogyis"
+      ]
+    },
+    {
+      "id": "modosito-szavak-c12",
+      "sentence": "Ez a te autód, ___?",
+      "options": [
+        "vajon",
+        "ugye",
+        "hátha"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "At the end of a sentence ugye asks 'right?'.",
+        "es": "Al final de la frase, ugye pregunta «¿verdad?»."
+      },
+      "wrong": {
+        "vajon": {
+          "en": "vajon does not stand alone at the end of a question like this.",
+          "es": "vajon no se usa solo al final de una pregunta así."
+        },
+        "hátha": {
+          "en": "hátha is not a question tag.",
+          "es": "hátha no sirve como «¿verdad?»."
+        }
+      },
+      "examples": [
+        "Holnap nem dolgozol, ugye?",
+        "Te vagy Anna, ugye?"
+      ],
+      "tr": {
+        "en": "This is your car, isn't it?",
+        "es": "Este es tu coche, ¿verdad?"
+      }
+    },
+    {
+      "id": "modosito-szavak-f12",
+      "kind": "form",
+      "verb": "irigykedve hasonlítok",
+      "person": "kis szó",
+      "answer": "bezzeg",
+      "table": "attitude-words"
+    },
+    {
+      "id": "modosito-szavak-w04",
+      "kind": "why",
+      "es": "Ugye nem felejtetted el a jegyeket?",
+      "target": "Ugye",
+      "tr": {
+        "en": "You haven't forgotten the tickets, have you?",
+        "es": "No se te olvidaron los boletos, ¿verdad?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "I am only wondering to myself",
+            "es": "Solo me lo pregunto a mí mismo"
+          },
+          "wrong": {
+            "en": "That would be vajon; here I speak to you and want an answer.",
+            "es": "Eso sería vajon; aquí te hablo y quiero respuesta."
+          }
+        },
+        {
+          "text": {
+            "en": "I expect a 'no, I haven't'",
+            "es": "Espero un «no»"
+          }
+        },
+        {
+          "text": {
+            "en": "I am sure that you forgot them",
+            "es": "Estoy seguro de que se te olvidaron"
+          },
+          "wrong": {
+            "en": "The speaker hopes for the opposite.",
+            "es": "Quien habla espera lo contrario."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "modosito-szavak-c13",
+      "sentence": "Kíváncsi vagyok, ___ megkapta-e már a levelemet.",
+      "options": [
+        "vajon",
+        "ugye",
+        "dehogy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After kíváncsi vagyok, the wondering word is vajon.",
+        "es": "Después de kíváncsi vagyok, la palabra es vajon."
+      },
+      "wrong": {
+        "ugye": {
+          "en": "ugye does not go into a question with -e.",
+          "es": "ugye no entra en una pregunta con -e."
+        },
+        "dehogy": {
+          "en": "dehogy is a denial, not a question.",
+          "es": "dehogy es una negación, no una pregunta."
+        }
+      },
+      "examples": [
+        "Nem tudom, vajon igaz-e.",
+        "Vajon nyitva van-e még?"
+      ],
+      "tr": {
+        "en": "I wonder whether she has received my letter yet.",
+        "es": "Me pregunto si ya recibió mi carta."
+      }
+    },
+    {
+      "id": "modosito-szavak-c14",
+      "sentence": "Miért vagy meglepve? ___ én is szóltam neked!",
+      "options": [
+        "Vajon",
+        "Hátha",
+        "Hiszen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You remind the person of something they know: hiszen.",
+        "es": "Le recuerdas algo que ya sabe: hiszen."
+      },
+      "wrong": {
+        "Vajon": {
+          "en": "vajon would mean you wonder whether you told them.",
+          "es": "vajon significaría que te preguntas si le avisaste."
+        },
+        "Hátha": {
+          "en": "Hátha expresses a hope about something open, but the telling has already happened.",
+          "es": "Hátha expresa la esperanza en algo abierto, y el aviso ya ocurrió."
+        }
+      },
+      "examples": [
+        "Hiszen ezt te mondtad!",
+        "Ne nevess, hiszen igaz."
+      ],
+      "tr": {
+        "en": "Why are you surprised? I told you too!",
+        "es": "¿Por qué te sorprendes? ¡Si yo también te avisé!"
+      }
+    }
+  ]
+}

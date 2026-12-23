@@ -1,0 +1,1082 @@
+{
+  "schema": 2,
+  "topic": "hatarozoszok",
+  "level": "A2",
+  "title": {
+    "en": "How you do it: szépen, gyorsan, jobban",
+    "es": "Cómo se hace: szépen, gyorsan, jobban"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "To say HOW something happens, Hungarian turns the adjective into an adverb, usually with -an or -en: gyors (fast) → gyorsan (fast, quickly), szép (beautiful) → szépen (beautifully). English often uses -ly; Spanish uses -mente or the bare adjective (habla rápido).",
+        "es": "Para decir CÓMO pasa algo, el húngaro convierte el adjetivo en adverbio, casi siempre con -an o -en: gyors (rápido) → gyorsan (rápidamente), szép (bonito) → szépen (bonito, bellamente). El español usa -mente o el adjetivo tal cual (habla rápido)."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "adv-forms",
+      "title": {
+        "en": "From the adjective to \"how\"",
+        "es": "Del adjetivo al «cómo»"
+      },
+      "header": [
+        {
+          "en": "Adjective",
+          "es": "Adjetivo"
+        },
+        {
+          "en": "How?",
+          "es": "¿Cómo?"
+        }
+      ],
+      "rows": [
+        [
+          "gyors",
+          "gyorsan"
+        ],
+        [
+          "hangos",
+          "hangosan"
+        ],
+        [
+          "pontos",
+          "pontosan"
+        ],
+        [
+          "boldog",
+          "boldogan"
+        ],
+        [
+          "szép",
+          "szépen"
+        ],
+        [
+          "csendes",
+          "csendesen"
+        ],
+        [
+          "kedves",
+          "kedvesen"
+        ],
+        [
+          "olcsó",
+          "olcsón"
+        ],
+        [
+          "drága",
+          "drágán"
+        ],
+        [
+          "lassú",
+          "lassan"
+        ],
+        [
+          "könnyű",
+          "könnyen"
+        ],
+        [
+          "hosszú",
+          "hosszan"
+        ],
+        [
+          "nehéz",
+          "nehezen"
+        ],
+        [
+          "jó",
+          "jól"
+        ],
+        [
+          "rossz",
+          "rosszul"
+        ],
+        [
+          "nagy",
+          "nagyon"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "How to build the adverb",
+        "es": "Cómo se forma el adverbio"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "After a consonant add -an (back vowels) or -en (front vowels): gyorsan, hangosan, szépen, csendesen.",
+            "es": "Después de consonante se añade -an (vocales posteriores) o -en (anteriores): gyorsan, hangosan, szépen, csendesen."
+          },
+          "examples": [
+            {
+              "es": "Péter gyorsan eszik.",
+              "tr": {
+                "en": "Péter eats fast.",
+                "es": "Péter come rápido."
+              }
+            },
+            {
+              "es": "A gyerekek csendesen játszanak.",
+              "tr": {
+                "en": "The children are playing quietly.",
+                "es": "Los niños juegan en silencio."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After -ó or -a only -n is added: olcsó → olcsón. A final -a becomes á: drága → drágán.",
+            "es": "Después de -ó o -a solo se añade -n: olcsó → olcsón. Una -a final se vuelve á: drága → drágán."
+          },
+          "examples": [
+            {
+              "es": "Itt olcsón lehet enni.",
+              "tr": {
+                "en": "You can eat cheaply here.",
+                "es": "Aquí se puede comer barato."
+              }
+            },
+            {
+              "es": "Ezt a lakást drágán adják.",
+              "tr": {
+                "en": "They are asking a high price for this flat.",
+                "es": "Este departamento lo venden caro."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Some stems change: lassú → lassan, könnyű → könnyen, hosszú → hosszan, nehéz → nehezen.",
+            "es": "Algunas raíces cambian: lassú → lassan, könnyű → könnyen, hosszú → hosszan, nehéz → nehezen."
+          },
+          "examples": [
+            {
+              "es": "Kérem, beszéljen lassan!",
+              "tr": {
+                "en": "Please speak slowly.",
+                "es": "Hable despacio, por favor."
+              }
+            },
+            {
+              "es": "Reggel nehezen kelek fel.",
+              "tr": {
+                "en": "I find it hard to get up in the morning.",
+                "es": "Por la mañana me cuesta levantarme."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Three very common ones are special: jó → jól, rossz → rosszul, nagy → nagyon (very, a lot).",
+            "es": "Tres muy comunes son especiales: jó → jól, rossz → rosszul, nagy → nagyon (muy, mucho)."
+          },
+          "examples": [
+            {
+              "es": "Anna jól főz.",
+              "tr": {
+                "en": "Anna cooks well.",
+                "es": "Anna cocina bien."
+              }
+            },
+            {
+              "es": "Ma rosszul vagyok.",
+              "tr": {
+                "en": "I feel ill today.",
+                "es": "Hoy me siento mal."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "adv-compare",
+      "title": {
+        "en": "Better, faster, best of all",
+        "es": "Mejor, más rápido, el que mejor"
+      },
+      "header": [
+        {
+          "en": "How?",
+          "es": "¿Cómo?"
+        },
+        {
+          "en": "More",
+          "es": "Más"
+        },
+        {
+          "en": "Most",
+          "es": "El que más"
+        }
+      ],
+      "rows": [
+        [
+          "szépen",
+          "szebben",
+          "a legszebben"
+        ],
+        [
+          "gyorsan",
+          "gyorsabban",
+          "a leggyorsabban"
+        ],
+        [
+          "lassan",
+          "lassabban",
+          "a leglassabban"
+        ],
+        [
+          "könnyen",
+          "könnyebben",
+          "a legkönnyebben"
+        ],
+        [
+          "olcsón",
+          "olcsóbban",
+          "a legolcsóbban"
+        ],
+        [
+          "jól",
+          "jobban",
+          "a legjobban"
+        ],
+        [
+          "rosszul",
+          "rosszabbul",
+          "a legrosszabbul"
+        ]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Comparing how people do things",
+        "es": "Comparar cómo se hacen las cosas"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "Take the comparative adjective and add -an/-en: gyorsabb → gyorsabban, szebb → szebben (but rosszabb → rosszabbul). 'Than' is mint, after a comma.",
+            "es": "Toma el adjetivo en comparativo y añade -an/-en: gyorsabb → gyorsabban, szebb → szebben (pero rosszabb → rosszabbul). «Que» es mint, después de una coma."
+          },
+          "examples": [
+            {
+              "es": "Péter gyorsabban fut, mint én.",
+              "tr": {
+                "en": "Péter runs faster than me.",
+                "es": "Péter corre más rápido que yo."
+              }
+            },
+            {
+              "es": "Anna szebben ír, mint Gábor.",
+              "tr": {
+                "en": "Anna writes more beautifully than Gábor.",
+                "es": "Anna escribe más bonito que Gábor."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The most: put «a leg-» in front. jól → jobban → a legjobban.",
+            "es": "El máximo: se pone «a leg-» delante. jól → jobban → a legjobban."
+          },
+          "examples": [
+            {
+              "es": "Kati énekel a legszebben.",
+              "tr": {
+                "en": "Kati sings the most beautifully.",
+                "es": "Kati es la que canta más bonito."
+              }
+            },
+            {
+              "es": "A kávét szeretem a legjobban.",
+              "tr": {
+                "en": "I like coffee best.",
+                "es": "El café es lo que más me gusta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Adjective or adverb?",
+        "es": "¿Adjetivo o adverbio?"
+      },
+      "pairs": [
+        {
+          "a": "Ez egy gyors autó.",
+          "b": "Az autó gyorsan megy.",
+          "note": {
+            "en": "gyors describes a thing (the car). gyorsan describes an action (how it goes).",
+            "es": "gyors describe una cosa (el coche). gyorsan describe una acción (cómo va)."
+          },
+          "examples": [
+            {
+              "es": "Lupita szép ruhát vesz.",
+              "tr": {
+                "en": "Lupita is buying a pretty dress.",
+                "es": "Lupita compra un vestido bonito."
+              }
+            },
+            {
+              "es": "Lupita szépen beszél magyarul.",
+              "tr": {
+                "en": "Lupita speaks Hungarian beautifully.",
+                "es": "Lupita habla bonito el húngaro."
+              }
+            }
+          ]
+        },
+        {
+          "a": "Jó a leves.",
+          "b": "Jól főzöl.",
+          "note": {
+            "en": "With a thing: jó. With a verb such as főzöl, you need jól.",
+            "es": "Con una cosa: jó. Con un verbo como főzöl se necesita jól."
+          },
+          "examples": [
+            {
+              "es": "Ez jó ötlet.",
+              "tr": {
+                "en": "That is a good idea.",
+                "es": "Es una buena idea."
+              }
+            },
+            {
+              "es": "Jól aludtam.",
+              "tr": {
+                "en": "I slept well.",
+                "es": "Dormí bien."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: after a verb English and Spanish often keep the short word (drive slow, habla rápido), but Hungarian does not. Never beszél lassú: say lassan beszél. And 'very' is nagyon, not nagy.",
+        "es": "Trampa clásica: como el español dice «habla rápido», es fácil usar el adjetivo. En húngaro no se puede: nunca beszél lassú, sino lassan beszél. Y «muy» es nagyon, no nagy."
+      }
+    }
+  ],
+  "speak": {
+    "en": "To say how something happens, the adjective gets an ending: «gyors» becomes «gyorsan», «szép» becomes «szépen». After an «o» or an «a» you hear only an n: «olcsón», «drágán». Some words change inside: «lassan», «könnyen», «nehezen». Learn three by heart: «jól», «rosszul», «nagyon». To compare, say «Péter gyorsabban fut, mint én». The best of all is «a legjobban».",
+    "es": "Para decir cómo pasa algo, el adjetivo recibe una terminación: «gyors» se vuelve «gyorsan» y «szép» se vuelve «szépen». Después de «o» o «a» solo se oye una n: «olcsón», «drágán». Algunas palabras cambian por dentro: «lassan», «könnyen», «nehezen». Aprende tres de memoria: «jól», «rosszul», «nagyon». Para comparar di «Péter gyorsabban fut, mint én». Lo máximo es «a legjobban»."
+  },
+  "items": [
+    {
+      "id": "hatarozoszok-c01",
+      "sentence": "Kérem, beszéljen ___, még tanulok magyarul.",
+      "options": [
+        "lassú",
+        "lassan",
+        "lassút"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It says HOW to speak, so you need the adverb: lassú → lassan.",
+        "es": "Dice CÓMO hablar, así que necesitas el adverbio: lassú → lassan."
+      },
+      "wrong": {
+        "lassú": {
+          "en": "lassú is the adjective; it describes a thing or a person (lassú busz), not the way of speaking.",
+          "es": "lassú es el adjetivo; describe una cosa o una persona (lassú busz), no la manera de hablar."
+        },
+        "lassút": {
+          "en": "lassút is an object form (a slow one), but here we are not talking about what is said; we ask about the manner.",
+          "es": "lassút es una forma de objeto (uno lento), pero aquí preguntamos por la manera."
+        }
+      },
+      "examples": [
+        "Lassan megyünk haza.",
+        "Az öreg kutya lassan sétál."
+      ],
+      "tr": {
+        "en": "Please speak slowly, I am still learning Hungarian.",
+        "es": "Hable despacio, por favor, todavía estoy aprendiendo húngaro."
+      }
+    },
+    {
+      "id": "hatarozoszok-f01",
+      "kind": "form",
+      "verb": "gyors",
+      "person": "-an/-en",
+      "answer": "gyorsan",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-c02",
+      "sentence": "Ez egy nagyon ___ autó.",
+      "options": [
+        "gyorsan",
+        "gyors",
+        "gyorsabban"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The word stands before a noun (autó), so it is the plain adjective: gyors autó.",
+        "es": "La palabra va delante de un sustantivo (autó), así que es el adjetivo: gyors autó."
+      },
+      "wrong": {
+        "gyorsan": {
+          "en": "gyorsan says how something is done (gyorsan megy); it cannot describe the car itself.",
+          "es": "gyorsan dice cómo se hace algo (gyorsan megy); no puede describir al coche."
+        },
+        "gyorsabban": {
+          "en": "gyorsabban means \"faster\" about an action: gyorsabban megy.",
+          "es": "gyorsabban significa «más rápido» sobre una acción: gyorsabban megy."
+        }
+      },
+      "examples": [
+        "Ez egy gyors vonat.",
+        "Az autó gyorsan megy."
+      ],
+      "tr": {
+        "en": "This is a very fast car.",
+        "es": "Este es un coche muy rápido."
+      }
+    },
+    {
+      "id": "hatarozoszok-f02",
+      "kind": "form",
+      "verb": "szép",
+      "person": "-an/-en",
+      "answer": "szépen",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-w01",
+      "kind": "why",
+      "es": "Anna szépen énekel.",
+      "target": "szépen",
+      "tr": {
+        "en": "Anna sings beautifully.",
+        "es": "Anna canta bonito."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It says how: adjective + -en",
+            "es": "Dice cómo: adjetivo + -en"
+          }
+        },
+        {
+          "text": {
+            "en": "It is the object of énekel",
+            "es": "Es el objeto de énekel"
+          },
+          "wrong": {
+            "en": "With this rule the word would end in -t, as in egy szép dalt.",
+            "es": "Con esta regla la palabra terminaría en -t, como en egy szép dalt."
+          }
+        },
+        {
+          "text": {
+            "en": "It agrees with Anna, a woman",
+            "es": "Concuerda con Anna, que es mujer"
+          },
+          "wrong": {
+            "en": "With this rule a man would need another form, but Hungarian has no gender: Péter szépen énekel.",
+            "es": "Con esta regla un hombre necesitaría otra forma, pero el húngaro no tiene género: Péter szépen énekel."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "hatarozoszok-c03",
+      "sentence": "A gyerekek ___ játszanak, mert a baba alszik.",
+      "options": [
+        "csendes",
+        "csendesek",
+        "csendesen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "HOW they play: csendes + -en = csendesen.",
+        "es": "CÓMO juegan: csendes + -en = csendesen."
+      },
+      "wrong": {
+        "csendes": {
+          "en": "csendes is the adjective (csendes gyerek). Before játszanak you need the adverb.",
+          "es": "csendes es el adjetivo (csendes gyerek). Delante de játszanak se necesita el adverbio."
+        },
+        "csendesek": {
+          "en": "csendesek describes the children (A gyerekek csendesek = they are quiet). It cannot say how they play.",
+          "es": "csendesek describe a los niños (A gyerekek csendesek = están callados). No dice cómo juegan."
+        }
+      },
+      "examples": [
+        "Csendesen ül a szobában.",
+        "Ez egy csendes utca."
+      ],
+      "tr": {
+        "en": "The children are playing quietly because the baby is asleep.",
+        "es": "Los niños juegan en silencio porque el bebé está dormido."
+      }
+    },
+    {
+      "id": "hatarozoszok-f03",
+      "kind": "form",
+      "verb": "olcsó",
+      "person": "-n",
+      "answer": "olcsón",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-c04",
+      "sentence": "Ezen a piacon ___ lehet gyümölcsöt venni.",
+      "options": [
+        "olcsón",
+        "olcsóan",
+        "olcsó"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "olcsó ends in a vowel, so it takes only -n: olcsón.",
+        "es": "olcsó termina en vocal, así que solo lleva -n: olcsón."
+      },
+      "wrong": {
+        "olcsóan": {
+          "en": "After the vowel of olcsó no extra -a- is needed.",
+          "es": "Después de la vocal de olcsó no hace falta una -a- extra."
+        },
+        "olcsó": {
+          "en": "olcsó describes a thing (olcsó gyümölcs). Here it says how you can buy.",
+          "es": "olcsó describe una cosa (olcsó gyümölcs). Aquí dice cómo se puede comprar."
+        }
+      },
+      "examples": [
+        "Olcsón vettem ezt a kabátot.",
+        "Ez egy olcsó kabát."
+      ],
+      "tr": {
+        "en": "You can buy fruit cheaply at this market.",
+        "es": "En este mercado se puede comprar fruta barata."
+      }
+    },
+    {
+      "id": "hatarozoszok-f04",
+      "kind": "form",
+      "verb": "drága",
+      "person": "-n",
+      "answer": "drágán",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-c05",
+      "sentence": "Reggel nagyon ___ kelek fel.",
+      "options": [
+        "nehéz",
+        "nehezen",
+        "nehézen"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "nehéz loses the long é: nehezen.",
+        "es": "nehéz pierde la é larga: nehezen."
+      },
+      "wrong": {
+        "nehéz": {
+          "en": "nehéz is the adjective: Nehéz a táska. Here you say how you get up.",
+          "es": "nehéz es el adjetivo: Nehéz a táska. Aquí dices cómo te levantas."
+        },
+        "nehézen": {
+          "en": "The stem changes: the é becomes short, nehezen.",
+          "es": "La raíz cambia: la é se acorta, nehezen."
+        }
+      },
+      "examples": [
+        "Nehezen tanulok nyelveket.",
+        "Ez a feladat nehéz."
+      ],
+      "tr": {
+        "en": "I find it very hard to get up in the morning.",
+        "es": "Por la mañana me cuesta mucho levantarme."
+      }
+    },
+    {
+      "id": "hatarozoszok-f05",
+      "kind": "form",
+      "verb": "lassú",
+      "person": "-an/-en",
+      "answer": "lassan",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-c06",
+      "sentence": "Péter nagyon ___ beszél németül.",
+      "options": [
+        "jó",
+        "jól",
+        "jót"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "jó has a special adverb: jól.",
+        "es": "jó tiene un adverbio especial: jól."
+      },
+      "wrong": {
+        "jó": {
+          "en": "jó is \"good\" about a thing: jó könyv. It cannot describe speaking.",
+          "es": "jó es «bueno» sobre una cosa: jó könyv. No describe cómo se habla."
+        },
+        "jót": {
+          "en": "jót is the object form (Jót aludtam is a set phrase for a good sleep), but it does not say how well someone speaks.",
+          "es": "jót es la forma de objeto (Jót aludtam es una frase hecha), pero no dice qué tan bien habla alguien."
+        }
+      },
+      "examples": [
+        "Jól vagyok, köszönöm.",
+        "Anna jól főz."
+      ],
+      "tr": {
+        "en": "Péter speaks German very well.",
+        "es": "Péter habla muy bien alemán."
+      }
+    },
+    {
+      "id": "hatarozoszok-f06",
+      "kind": "form",
+      "verb": "könnyű",
+      "person": "-an/-en",
+      "answer": "könnyen",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-w02",
+      "kind": "why",
+      "es": "Itt olcsón lehet ebédelni.",
+      "target": "olcsón",
+      "tr": {
+        "en": "You can have a cheap lunch here.",
+        "es": "Aquí se puede almorzar barato."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "olcsó + -n: \"cheaply\"",
+            "es": "olcsó + -n: «barato»"
+          }
+        },
+        {
+          "text": {
+            "en": "-n here means \"on something\"",
+            "es": "-n aquí significa «sobre algo»"
+          },
+          "wrong": {
+            "en": "With this rule you would be having lunch on top of \"cheap\". The -n makes an adverb here.",
+            "es": "Con esta regla almorzarías encima de «barato». Aquí la -n forma un adverbio."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the én form of a verb",
+            "es": "Es la forma de én de un verbo"
+          },
+          "wrong": {
+            "en": "With this rule olcsó would be a verb. It is an adjective.",
+            "es": "Con esta regla olcsó sería un verbo. Es un adjetivo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "hatarozoszok-c07",
+      "sentence": "Ma nagyon ___ vagyok, nem megyek dolgozni.",
+      "options": [
+        "rossz",
+        "rosszan",
+        "rosszul"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"To feel ill\" is rosszul vagyok: rossz takes -ul.",
+        "es": "«Sentirse mal» es rosszul vagyok: rossz lleva -ul."
+      },
+      "wrong": {
+        "rossz": {
+          "en": "rossz vagyok would mean \"I am bad\", a bad person.",
+          "es": "rossz vagyok significaría «soy malo»."
+        },
+        "rosszan": {
+          "en": "rossz does not take -an; its adverb is rosszul.",
+          "es": "rossz no lleva -an; su adverbio es rosszul."
+        }
+      },
+      "examples": [
+        "Rosszul aludtam.",
+        "Az idő ma rossz."
+      ],
+      "tr": {
+        "en": "I feel very ill today, I am not going to work.",
+        "es": "Hoy me siento muy mal, no voy a trabajar."
+      }
+    },
+    {
+      "id": "hatarozoszok-f07",
+      "kind": "form",
+      "verb": "jó",
+      "person": "hogyan?",
+      "answer": "jól",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-c08",
+      "sentence": "Köszönöm, ___ finom volt az ebéd.",
+      "options": [
+        "nagy",
+        "nagyon",
+        "nagyot"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"Very\" is nagyon, the adverb of nagy.",
+        "es": "«Muy» es nagyon, el adverbio de nagy."
+      },
+      "wrong": {
+        "nagy": {
+          "en": "nagy means \"big\": nagy ebéd. It cannot strengthen finom.",
+          "es": "nagy significa «grande»: nagy ebéd. No puede reforzar a finom."
+        },
+        "nagyot": {
+          "en": "nagyot is used with some verbs (Nagyot nevetett), not before an adjective.",
+          "es": "nagyot se usa con algunos verbos (Nagyot nevetett), no delante de un adjetivo."
+        }
+      },
+      "examples": [
+        "Nagyon szeretem a levest.",
+        "Ez egy nagy ház."
+      ],
+      "tr": {
+        "en": "Thank you, the lunch was very tasty.",
+        "es": "Gracias, el almuerzo estuvo muy rico."
+      }
+    },
+    {
+      "id": "hatarozoszok-f08",
+      "kind": "form",
+      "verb": "rossz",
+      "person": "hogyan?",
+      "answer": "rosszul",
+      "table": "adv-forms"
+    },
+    {
+      "id": "hatarozoszok-c09",
+      "sentence": "A vonat ___ megy, mint a busz.",
+      "options": [
+        "gyorsabb",
+        "gyorsabban",
+        "gyorsan"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It compares how two things move: gyorsabb + -an = gyorsabban.",
+        "es": "Compara cómo se mueven dos cosas: gyorsabb + -an = gyorsabban."
+      },
+      "wrong": {
+        "gyorsabb": {
+          "en": "gyorsabb is the adjective: A vonat gyorsabb, mint a busz. With the verb megy you need -an.",
+          "es": "gyorsabb es el adjetivo: A vonat gyorsabb, mint a busz. Con el verbo megy se necesita -an."
+        },
+        "gyorsan": {
+          "en": "gyorsan is just \"fast\". With mint you need the comparative.",
+          "es": "gyorsan es solo «rápido». Con mint se necesita el comparativo."
+        }
+      },
+      "examples": [
+        "Péter gyorsabban eszik, mint én.",
+        "A vonat gyorsabb, mint a busz."
+      ],
+      "tr": {
+        "en": "The train goes faster than the bus.",
+        "es": "El tren va más rápido que el autobús."
+      }
+    },
+    {
+      "id": "hatarozoszok-f09",
+      "kind": "form",
+      "verb": "jól",
+      "person": "-bban/-bben",
+      "answer": "jobban",
+      "table": "adv-compare"
+    },
+    {
+      "id": "hatarozoszok-w03",
+      "kind": "why",
+      "es": "Kati jobban főz, mint én.",
+      "target": "jobban",
+      "tr": {
+        "en": "Kati cooks better than me.",
+        "es": "Kati cocina mejor que yo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The comparative of jól, because it says how she cooks",
+            "es": "El comparativo de jól, porque dice cómo cocina"
+          }
+        },
+        {
+          "text": {
+            "en": "The comparative of the adjective, because food is a thing",
+            "es": "El comparativo del adjetivo, porque la comida es una cosa"
+          },
+          "wrong": {
+            "en": "With this rule the word would be jobb (jobb étel). Here the word goes with the verb főz.",
+            "es": "Con esta regla la palabra sería jobb (jobb étel). Aquí acompaña al verbo főz."
+          }
+        },
+        {
+          "text": {
+            "en": "-ban means \"in\"",
+            "es": "-ban significa «en»"
+          },
+          "wrong": {
+            "en": "With this rule the sentence would speak about a place. Here -an is added to jobb.",
+            "es": "Con esta regla la frase hablaría de un lugar. Aquí se añade -an a jobb."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "hatarozoszok-c10",
+      "sentence": "A kávét szeretem ___.",
+      "options": [
+        "a legjobb",
+        "a legjobban",
+        "nagyon jobban"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"Like best\" is about the verb szeretem: a legjobban.",
+        "es": "«Lo que más me gusta» se refiere al verbo szeretem: a legjobban."
+      },
+      "wrong": {
+        "a legjobb": {
+          "en": "a legjobb is \"the best one\": A kávé a legjobb. With szeretem you need -an.",
+          "es": "a legjobb es «el mejor»: A kávé a legjobb. Con szeretem se necesita -an."
+        },
+        "nagyon jobban": {
+          "en": "nagyon (very) does not go with a comparative.",
+          "es": "nagyon (muy) no va con un comparativo."
+        }
+      },
+      "examples": [
+        "Melyiket szereted a legjobban?",
+        "A magyar kávé a legjobb."
+      ],
+      "tr": {
+        "en": "I like coffee best.",
+        "es": "El café es lo que más me gusta."
+      }
+    },
+    {
+      "id": "hatarozoszok-f10",
+      "kind": "form",
+      "verb": "szépen",
+      "person": "-bban/-bben",
+      "answer": "szebben",
+      "table": "adv-compare"
+    },
+    {
+      "id": "hatarozoszok-c11",
+      "sentence": "Lupita ___ ír, mint a testvére.",
+      "options": [
+        "szebben",
+        "szépebben",
+        "szebb"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "szép → szebb → szebben.",
+        "es": "szép → szebb → szebben."
+      },
+      "wrong": {
+        "szépebben": {
+          "en": "The comparative of szép is irregular: szebb, not szépebb.",
+          "es": "El comparativo de szép es irregular: szebb, no szépebb."
+        },
+        "szebb": {
+          "en": "szebb is the adjective (szebb ház). With ír you need szebben.",
+          "es": "szebb es el adjetivo (szebb ház). Con ír se necesita szebben."
+        }
+      },
+      "examples": [
+        "Anna szebben énekel, mint Kati.",
+        "Ez a kép szebb, mint az."
+      ],
+      "tr": {
+        "en": "Lupita writes more beautifully than her sister.",
+        "es": "Lupita escribe más bonito que su hermana."
+      }
+    },
+    {
+      "id": "hatarozoszok-f11",
+      "kind": "form",
+      "verb": "rosszul",
+      "person": "-bban/-bben",
+      "answer": "rosszabbul",
+      "table": "adv-compare"
+    },
+    {
+      "id": "hatarozoszok-c12",
+      "sentence": "Online ___ lehet jegyet venni, mint a pályaudvaron.",
+      "options": [
+        "olcsóbb",
+        "olcsón",
+        "olcsóbban"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Comparing how you can buy: olcsóbb + -an = olcsóbban.",
+        "es": "Se compara cómo se puede comprar: olcsóbb + -an = olcsóbban."
+      },
+      "wrong": {
+        "olcsóbb": {
+          "en": "olcsóbb describes a thing: Online olcsóbb a jegy. With venni it needs -an.",
+          "es": "olcsóbb describe una cosa: Online olcsóbb a jegy. Con venni necesita -an."
+        },
+        "olcsón": {
+          "en": "olcsón is just \"cheaply\"; mint needs the comparative.",
+          "es": "olcsón es solo «barato»; mint pide el comparativo."
+        }
+      },
+      "examples": [
+        "Itt olcsóbban eszünk, mint otthon.",
+        "A jegy itt olcsóbb."
+      ],
+      "tr": {
+        "en": "You can buy a ticket more cheaply online than at the station.",
+        "es": "En línea se puede comprar el boleto más barato que en la estación."
+      }
+    },
+    {
+      "id": "hatarozoszok-c13",
+      "sentence": "A vonat ma is ___ érkezett.",
+      "options": [
+        "pontosan",
+        "pontos",
+        "pontost"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It says how the train arrived: pontos + -an.",
+        "es": "Dice cómo llegó el tren: pontos + -an."
+      },
+      "wrong": {
+        "pontos": {
+          "en": "pontos is the adjective (a pontos vonat). After ma is and before érkezett you need the adverb.",
+          "es": "pontos es el adjetivo (a pontos vonat). Delante de érkezett se necesita el adverbio."
+        },
+        "pontost": {
+          "en": "pontost is an object form, and érkezik takes no object.",
+          "es": "pontost es una forma de objeto, y érkezik no lleva objeto."
+        }
+      },
+      "examples": [
+        "Kérem, jöjjön pontosan!",
+        "Gábor nagyon pontos ember."
+      ],
+      "tr": {
+        "en": "The train arrived on time today too.",
+        "es": "Hoy el tren también llegó puntual."
+      }
+    },
+    {
+      "id": "hatarozoszok-f12",
+      "kind": "form",
+      "verb": "gyorsan",
+      "person": "a leg-",
+      "answer": "a leggyorsabban",
+      "accept": ["leggyorsabban"],
+      "table": "adv-compare"
+    },
+    {
+      "id": "hatarozoszok-c14",
+      "sentence": "Ki fut ___ a csapatban?",
+      "options": [
+        "a leggyorsabb",
+        "a leggyorsabban",
+        "leggyorsan"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The question is about running: a leg- + gyorsabban.",
+        "es": "La pregunta es sobre correr: a leg- + gyorsabban."
+      },
+      "wrong": {
+        "a leggyorsabb": {
+          "en": "a leggyorsabb is \"the fastest one\": Ki a leggyorsabb? With fut you need -an.",
+          "es": "a leggyorsabb es «el más rápido»: Ki a leggyorsabb? Con fut se necesita -an."
+        },
+        "leggyorsan": {
+          "en": "leg- goes only with the comparative, never with the plain word.",
+          "es": "leg- solo va con el comparativo, nunca con la forma simple."
+        }
+      },
+      "examples": [
+        "Gábor fut a leggyorsabban.",
+        "Ki a leggyorsabb a csapatban?"
+      ],
+      "tr": {
+        "en": "Who runs the fastest in the team?",
+        "es": "¿Quién corre más rápido en el equipo?"
+      }
+    },
+    {
+      "id": "hatarozoszok-w04",
+      "kind": "why",
+      "es": "Ez egy gyors vonat.",
+      "target": "gyors",
+      "tr": {
+        "en": "This is a fast train.",
+        "es": "Este es un tren rápido."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It describes a noun: no -an",
+            "es": "Describe un sustantivo: sin -an"
+          }
+        },
+        {
+          "text": {
+            "en": "Trains never take the adverb",
+            "es": "Los trenes nunca llevan adverbio"
+          },
+          "wrong": {
+            "en": "With this rule you could not say A vonat gyorsan megy. You can.",
+            "es": "Con esta regla no podrías decir A vonat gyorsan megy. Sí puedes."
+          }
+        },
+        {
+          "text": {
+            "en": "It is short for gyorsan",
+            "es": "Es una forma corta de gyorsan"
+          },
+          "wrong": {
+            "en": "With this rule the two could be swapped. They cannot: gyorsan does not stand before a noun like this.",
+            "es": "Con esta regla las dos se podrían intercambiar. No se puede: gyorsan no describe así a un sustantivo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+{
+  "schema": 2,
+  "topic": "igekotok-jelentese",
+  "level": "B2",
+  "title": {
+    "en": "What prefixes add: össze-, szét-, rá-, végig-, túl-",
+    "es": "Qué añaden los prefijos: össze-, szét-, rá-, végig-, túl-"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "You know prefixes as directions: kimegy 'goes out', visszajön 'comes back'. Many of them do much more: they say what happens to the thing (to pieces, to the very end, too much) or they give the verb a new meaning. Learn these verbs as whole words, but the patterns help you guess.",
+        "es": "Ya conoces los prefijos como direcciones: kimegy «sale», visszajön «regresa». Muchos hacen bastante más: dicen qué le pasa a la cosa (en pedazos, hasta el final, demasiado) o le dan al verbo un significado nuevo. Aprende estos verbos como palabras completas; los patrones te ayudan a adivinar."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "prefix-verbs",
+      "title": {
+        "en": "Verb, prefixed verb, 'I did it'",
+        "es": "Verbo, verbo con prefijo, «yo lo hice»"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "With prefix",
+          "es": "Con prefijo"
+        },
+        {
+          "en": "I, past",
+          "es": "Yo, pasado"
+        }
+      ],
+      "rows": [
+        [
+          "tör",
+          "összetör",
+          "összetörtem"
+        ],
+        [
+          "vesz",
+          "összevesz",
+          "összevesztem"
+        ],
+        [
+          "szed",
+          "szétszed",
+          "szétszedtem"
+        ],
+        [
+          "oszt",
+          "szétoszt",
+          "szétosztottam"
+        ],
+        [
+          "jön",
+          "rájön",
+          "rájöttem"
+        ],
+        [
+          "olvas",
+          "végigolvas",
+          "végigolvastam"
+        ],
+        [
+          "néz",
+          "végignéz",
+          "végignéztem"
+        ],
+        [
+          "alszik",
+          "elalszik",
+          "elaludtam"
+        ],
+        [
+          "téved",
+          "eltéved",
+          "eltévedtem"
+        ],
+        [
+          "használ",
+          "kihasznál",
+          "kihasználtam"
+        ],
+        [
+          "rúg",
+          "berúg",
+          "berúgtam"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What each prefix adds",
+        "es": "Qué añade cada prefijo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "össze-: into pieces or into a heap (összetör 'smash', összeszed 'gather up'). összevesz is a special one: 'have a quarrel'.",
+            "es": "össze-: en pedazos o en un montón (összetör «hacer añicos», összeszed «recoger»). összevesz es especial: «pelearse»."
+          },
+          "examples": [
+            {
+              "es": "Összetörtem a poharat.",
+              "tr": {
+                "en": "I smashed the glass.",
+                "es": "Hice añicos el vaso."
+              }
+            },
+            {
+              "es": "Összevesztem a szomszéddal.",
+              "tr": {
+                "en": "I had a quarrel with the neighbour.",
+                "es": "Me peleé con el vecino."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "szét-: apart, in different directions (szétszed 'take apart', szétoszt 'share out').",
+            "es": "szét-: separando, en varias direcciones (szétszed «desarmar», szétoszt «repartir»)."
+          },
+          "examples": [
+            {
+              "es": "Gábor szétszedte a rádiót.",
+              "tr": {
+                "en": "Gábor took the radio apart.",
+                "es": "Gábor desarmó el radio."
+              }
+            },
+            {
+              "es": "Szétosztottuk a süteményt.",
+              "tr": {
+                "en": "We shared out the cake.",
+                "es": "Repartimos el pastel."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "rá-: often a new meaning: rájön 'realise, figure out', ráér 'have time'.",
+            "es": "rá-: a menudo un significado nuevo: rájön «darse cuenta», ráér «tener tiempo libre»."
+          },
+          "examples": [
+            {
+              "es": "Rájöttem, hogy tévedtem.",
+              "tr": {
+                "en": "I realised that I was wrong.",
+                "es": "Me di cuenta de que estaba equivocado."
+              }
+            },
+            {
+              "es": "Ma este ráérsz?",
+              "tr": {
+                "en": "Are you free tonight?",
+                "es": "¿Tienes tiempo esta noche?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "végig-: from the beginning to the very end.",
+            "es": "végig-: desde el principio hasta el final."
+          },
+          "examples": [
+            {
+              "es": "Végignéztem a filmet.",
+              "tr": {
+                "en": "I watched the whole film.",
+                "es": "Vi la película completa."
+              }
+            },
+            {
+              "es": "Végigolvastam a levelet.",
+              "tr": {
+                "en": "I read the letter to the end.",
+                "es": "Leí la carta hasta el final."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "túl-: too much (túloz 'exaggerate', túlalussza magát 'sleep too long'). Careful: túlél means 'survive'.",
+            "es": "túl-: demasiado (túloz «exagerar», túlalussza magát «dormir de más»). Ojo: túlél significa «sobrevivir»."
+          },
+          "examples": [
+            {
+              "es": "Ne túlozz!",
+              "tr": {
+                "en": "Don't exaggerate!",
+                "es": "¡No exageres!"
+              }
+            },
+            {
+              "es": "Vasárnap túlaludtam magam.",
+              "tr": {
+                "en": "I slept too long on Sunday.",
+                "es": "El domingo dormí de más."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "el-: often an unwanted turn: elalszik 'fall asleep', eltéved 'get lost', elront 'spoil'.",
+            "es": "el-: a menudo algo que se tuerce: elalszik «quedarse dormido», eltéved «perderse», elront «echar a perder»."
+          },
+          "examples": [
+            {
+              "es": "Elaludtam a buszon.",
+              "tr": {
+                "en": "I fell asleep on the bus.",
+                "es": "Me quedé dormido en el autobús."
+              }
+            },
+            {
+              "es": "Eltévedtünk az erdőben.",
+              "tr": {
+                "en": "We got lost in the forest.",
+                "es": "Nos perdimos en el bosque."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "ki-: kialszik 'go out' (light, fire), kihasznál 'make the most of' or 'take advantage of'.",
+            "es": "ki-: kialszik «apagarse» (luz, fuego), kihasznál «aprovechar» o «aprovecharse de»."
+          },
+          "examples": [
+            {
+              "es": "Kialudt a lámpa.",
+              "tr": {
+                "en": "The lamp went out.",
+                "es": "Se apagó la lámpara."
+              }
+            },
+            {
+              "es": "Kihasználom a szép időt.",
+              "tr": {
+                "en": "I make the most of the nice weather.",
+                "es": "Aprovecho el buen tiempo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "be-: in everyday speech, getting into a state: berúg 'get drunk', beijed 'get scared' (both informal).",
+            "es": "be-: en el habla diaria, entrar en un estado: berúg «emborracharse», beijed «asustarse» (ambos informales)."
+          },
+          "examples": [
+            {
+              "es": "Péter berúgott a bulin.",
+              "tr": {
+                "en": "Péter got drunk at the party.",
+                "es": "Péter se emborrachó en la fiesta."
+              }
+            },
+            {
+              "es": "Kicsit beijedtem a vizsga előtt.",
+              "tr": {
+                "en": "I got a bit scared before the exam.",
+                "es": "Me asusté un poco antes del examen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "double-prefix",
+      "title": {
+        "en": "Doubled prefix: now and then",
+        "es": "Prefijo doble: de vez en cuando"
+      },
+      "header": [
+        {
+          "en": "Once",
+          "es": "Una vez"
+        },
+        {
+          "en": "Now and then",
+          "es": "De vez en cuando"
+        }
+      ],
+      "rows": [
+        [
+          "megáll",
+          "meg-megáll"
+        ],
+        [
+          "kinéz",
+          "ki-kinéz"
+        ],
+        [
+          "felébred",
+          "fel-felébred"
+        ],
+        [
+          "elgondolkodik",
+          "el-elgondolkodik"
+        ]
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "The doubled prefix",
+        "es": "El prefijo doble"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "Say the prefix twice, with a hyphen, and the action happens again and again, from time to time.",
+            "es": "Repite el prefijo con un guion y la acción ocurre una y otra vez, de vez en cuando."
+          },
+          "examples": [
+            {
+              "es": "Az öreg néni meg-megállt az úton.",
+              "tr": {
+                "en": "The old lady stopped now and then on the way.",
+                "es": "La señora mayor se detenía de vez en cuando en el camino."
+              }
+            },
+            {
+              "es": "Anna ki-kinéz az ablakon.",
+              "tr": {
+                "en": "Anna looks out of the window now and then.",
+                "es": "Anna se asoma de vez en cuando por la ventana."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Only the prefix is doubled, the verb comes once and takes the ending.",
+            "es": "Solo se repite el prefijo; el verbo va una vez y lleva la terminación."
+          },
+          "examples": [
+            {
+              "es": "Éjjel fel-felébredtem.",
+              "tr": {
+                "en": "I kept waking up in the night.",
+                "es": "Me despertaba a ratos en la noche."
+              }
+            },
+            {
+              "es": "Péter néha el-elgondolkodik.",
+              "tr": {
+                "en": "Péter sometimes drifts off into thought.",
+                "es": "Péter a veces se queda pensativo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "elalszik or kialszik",
+        "es": "elalszik o kialszik"
+      },
+      "pairs": [
+        {
+          "a": "Elaludt a gyerek.",
+          "b": "Kialudt a tűz.",
+          "note": {
+            "en": "A person falls asleep: elalszik. A light or a fire goes out: kialszik.",
+            "es": "Una persona se duerme: elalszik. Una luz o un fuego se apaga: kialszik."
+          },
+          "examples": [
+            {
+              "es": "Este hamar elaludtam.",
+              "tr": {
+                "en": "I fell asleep quickly in the evening.",
+                "es": "En la noche me dormí pronto."
+              }
+            },
+            {
+              "es": "Kialudt a gyertya.",
+              "tr": {
+                "en": "The candle went out.",
+                "es": "Se apagó la vela."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Trap: nézni and végignézni are not the same. Néztem a filmet says only that you were watching; végignéztem a filmet says you saw all of it.",
+        "es": "Trampa: nézni y végignézni no son lo mismo. Néztem a filmet solo dice que la estabas viendo; végignéztem a filmet dice que la viste entera."
+      }
+    }
+  ],
+  "speak": {
+    "en": "A prefix can do more than show a direction. «Összetörtem a poharat» means the glass is in pieces. «Végignéztem a filmet» means you watched it to the end. Some meanings are new: «Rájöttem» is 'I figured it out', and «Ráérsz ma este?» asks if you are free. Say the prefix twice for now and then: «Anna ki-kinéz az ablakon».",
+    "es": "Un prefijo puede hacer más que marcar una dirección. «Összetörtem a poharat» significa que el vaso quedó en pedazos. «Végignéztem a filmet» significa que viste la película hasta el final. Algunos significados son nuevos: «Rájöttem» es 'ya lo entendí' y «Ráérsz ma este?» pregunta si tienes tiempo. Repite el prefijo para decir de vez en cuando: «Anna ki-kinéz az ablakon»."
+  },
+  "items": [
+    {
+      "id": "igekotok-jelentese-c01",
+      "sentence": "Véletlenül leejtettem a tányért, és ___.",
+      "options": [
+        "kitört",
+        "összetört",
+        "rátört"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "The plate is in pieces: összetört.",
+        "es": "El plato quedó en pedazos: összetört."
+      },
+      "wrong": {
+        "kitört": {
+          "en": "kitört means 'broke out' (a war, a fire) or 'snapped off', not that a dropped plate went to pieces.",
+          "es": "kitört significa «estalló» (una guerra, un incendio) o «se desprendió», no que un plato caído se hizo pedazos."
+        },
+        "rátört": {
+          "en": "rátört means that something suddenly came over someone (Rátört a fáradtság).",
+          "es": "rátört significa que algo le llegó de golpe a alguien (Rátört a fáradtság)."
+        }
+      },
+      "examples": [
+        "Összetört a tükör.",
+        "A gyerek összetörte a játékot."
+      ],
+      "tr": {
+        "en": "I accidentally dropped the plate and it smashed.",
+        "es": "Sin querer dejé caer el plato y se hizo añicos."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f01",
+      "kind": "form",
+      "verb": "tör",
+      "person": "össze-, én, múlt",
+      "answer": "összetörtem",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c02",
+      "sentence": "Péter és Kati tegnap ___ a pénzen.",
+      "options": [
+        "összevesztek",
+        "elvesztek",
+        "kivesztek"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "They had a quarrel about money: összevesztek.",
+        "es": "Se pelearon por dinero: összevesztek."
+      },
+      "wrong": {
+        "elvesztek": {
+          "en": "elvesztek means 'they got lost'.",
+          "es": "elvesztek significa «se perdieron»."
+        },
+        "kivesztek": {
+          "en": "kivesztek means 'they died out', like old animals.",
+          "es": "kivesztek significa «se extinguieron», como animales antiguos."
+        }
+      },
+      "examples": [
+        "Összevesztem a bátyámmal.",
+        "Ne vesszetek össze!"
+      ],
+      "tr": {
+        "en": "Péter and Kati quarrelled about money yesterday.",
+        "es": "Péter y Kati se pelearon ayer por dinero."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f02",
+      "kind": "form",
+      "verb": "szed",
+      "person": "szét-, én, múlt",
+      "answer": "szétszedtem",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c03",
+      "sentence": "A gyerek ___ a rádiót, mert látni akarta, mi van benne.",
+      "options": [
+        "összeszedte",
+        "rászedte",
+        "szétszedte"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "He took it apart to look inside: szétszedte.",
+        "es": "Lo desarmó para ver dentro: szétszedte."
+      },
+      "wrong": {
+        "összeszedte": {
+          "en": "összeszedte means 'he picked it up, gathered it', so he would not see inside.",
+          "es": "összeszedte significa «lo recogió», así no vería dentro."
+        },
+        "rászedte": {
+          "en": "rászedte means 'he tricked someone'. You cannot trick a radio.",
+          "es": "rászedte significa «engañó a alguien». No se puede engañar a un radio."
+        }
+      },
+      "examples": [
+        "Szétszedtem a biciklit.",
+        "A szerelő szétszedte a mosógépet."
+      ],
+      "tr": {
+        "en": "The child took the radio apart because he wanted to see what was inside.",
+        "es": "El niño desarmó el radio porque quería ver qué había dentro."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f03",
+      "kind": "form",
+      "verb": "megáll",
+      "person": "néha, ő",
+      "answer": "meg-megáll",
+      "table": "double-prefix"
+    },
+    {
+      "id": "igekotok-jelentese-w01",
+      "kind": "why",
+      "es": "Végigolvastam a szerződést, mielőtt aláírtam.",
+      "target": "Végigolvastam",
+      "tr": {
+        "en": "I read the contract to the end before I signed it.",
+        "es": "Leí el contrato hasta el final antes de firmarlo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "végig-: I read it once, quickly",
+            "es": "végig-: lo leí una vez, rápido"
+          },
+          "wrong": {
+            "en": "végig- says nothing about speed, only that nothing was left out.",
+            "es": "végig- no dice nada de la rapidez, solo que no quedó nada sin leer."
+          }
+        },
+        {
+          "text": {
+            "en": "végig-: from start to end",
+            "es": "végig-: de principio a fin"
+          }
+        },
+        {
+          "text": {
+            "en": "végig-: I read too much",
+            "es": "végig-: leí demasiado"
+          },
+          "wrong": {
+            "en": "Too much is túl-, not végig-.",
+            "es": "«Demasiado» es túl-, no végig-."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "igekotok-jelentese-c04",
+      "sentence": "A tanár ___ a lapokat a diákok között.",
+      "options": [
+        "beosztotta",
+        "szétosztotta",
+        "eloszlatta"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "One pile goes out to many people: szétosztotta.",
+        "es": "Un montón se reparte entre muchos: szétosztotta."
+      },
+      "wrong": {
+        "beosztotta": {
+          "en": "beosztotta means 'scheduled' or 'budgeted' (beosztja az idejét).",
+          "es": "beosztotta significa «organizó» o «administró» (beosztja az idejét)."
+        },
+        "eloszlatta": {
+          "en": "eloszlatta means 'dispelled' (a fear, a doubt).",
+          "es": "eloszlatta significa «disipó» (un miedo, una duda)."
+        }
+      },
+      "examples": [
+        "Szétosztották az ételt.",
+        "Szétosztom a pénzt a gyerekek között."
+      ],
+      "tr": {
+        "en": "The teacher shared out the sheets among the students.",
+        "es": "El profesor repartió las hojas entre los alumnos."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f04",
+      "kind": "form",
+      "verb": "jön",
+      "person": "rá-, én, múlt",
+      "answer": "rájöttem",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c05",
+      "sentence": "Hosszú gondolkodás után ___, hogy hol hagytam a kulcsomat.",
+      "options": [
+        "bejöttem",
+        "kijöttem",
+        "rájöttem"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You figure something out: rájön.",
+        "es": "Cuando descubres algo pensando: rájön."
+      },
+      "wrong": {
+        "bejöttem": {
+          "en": "bejöttem means 'I came in'.",
+          "es": "bejöttem significa «entré»."
+        },
+        "kijöttem": {
+          "en": "kijöttem means 'I came out'.",
+          "es": "kijöttem significa «salí»."
+        }
+      },
+      "examples": [
+        "Végre rájöttem a megoldásra.",
+        "Anna rájött, hogy nincs nála pénz."
+      ],
+      "tr": {
+        "en": "After thinking for a long time I realised where I had left my key.",
+        "es": "Después de pensar mucho me di cuenta de dónde había dejado mi llave."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f05",
+      "kind": "form",
+      "verb": "olvas",
+      "person": "végig-, én, múlt",
+      "answer": "végigolvastam",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c06",
+      "sentence": "Ma nem ___ ebédelni, annyi a munkám.",
+      "options": [
+        "érek rá",
+        "érek meg",
+        "érek utol"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "'I have no time' is nem érek rá.",
+        "es": "«No tengo tiempo» es nem érek rá."
+      },
+      "wrong": {
+        "érek meg": {
+          "en": "megér means 'be worth' (Ez megéri).",
+          "es": "megér significa «valer la pena» (Ez megéri)."
+        },
+        "érek utol": {
+          "en": "utolér means 'catch up with someone'.",
+          "es": "utolér significa «alcanzar a alguien»."
+        }
+      },
+      "examples": [
+        "Most nem érek rá.",
+        "Ha ráérsz, hívj fel!"
+      ],
+      "tr": {
+        "en": "I don't have time for lunch today, I have so much work.",
+        "es": "Hoy no tengo tiempo de comer, tengo muchísimo trabajo."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f06",
+      "kind": "form",
+      "verb": "kinéz",
+      "person": "néha, ő",
+      "answer": "ki-kinéz",
+      "table": "double-prefix"
+    },
+    {
+      "id": "igekotok-jelentese-w02",
+      "kind": "why",
+      "es": "Kati ma ráér, hívjuk meg egy kávéra.",
+      "target": "ráér",
+      "tr": {
+        "en": "Kati is free today, let's invite her for a coffee.",
+        "es": "Kati hoy tiene tiempo, invitémosla a un café."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "One new word: 'have time'",
+            "es": "Una palabra nueva: «tener tiempo»"
+          }
+        },
+        {
+          "text": {
+            "en": "rá- shows that she is moving onto something",
+            "es": "rá- indica que se mueve encima de algo"
+          },
+          "wrong": {
+            "en": "Here there is no movement: ráér is one word with its own meaning.",
+            "es": "Aquí no hay movimiento: ráér es una palabra con sentido propio."
+          }
+        },
+        {
+          "text": {
+            "en": "rá- means she does it too much",
+            "es": "rá- significa que lo hace demasiado"
+          },
+          "wrong": {
+            "en": "Too much is túl-.",
+            "es": "«Demasiado» es túl-."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "igekotok-jelentese-c07",
+      "sentence": "Annyira jó volt a film, hogy ___, pedig már éjfél volt.",
+      "options": [
+        "ránéztem",
+        "lenéztem",
+        "végignéztem"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "You watched it to the end: végignéztem.",
+        "es": "La viste hasta el final: végignéztem."
+      },
+      "wrong": {
+        "ránéztem": {
+          "en": "ránéztem is only a glance at something.",
+          "es": "ránéztem es solo echar un vistazo."
+        },
+        "lenéztem": {
+          "en": "lenéztem means 'I looked down' or 'I looked down on someone'.",
+          "es": "lenéztem significa «miré hacia abajo» o «menosprecié a alguien»."
+        }
+      },
+      "examples": [
+        "Végignéztük az egész sorozatot.",
+        "Végignéztem a fényképeket."
+      ],
+      "tr": {
+        "en": "The film was so good that I watched it to the end, although it was already midnight.",
+        "es": "La película era tan buena que la vi hasta el final, aunque ya era medianoche."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f07",
+      "kind": "form",
+      "verb": "alszik",
+      "person": "el-, én, múlt",
+      "answer": "elaludtam",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c08",
+      "sentence": "Este olyan fáradt voltam, hogy a tévé előtt ___.",
+      "options": [
+        "kialudtam",
+        "elaludtam",
+        "rájöttem"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Falling asleep is elalszik.",
+        "es": "Quedarse dormido es elalszik."
+      },
+      "wrong": {
+        "kialudtam": {
+          "en": "kialudtam needs magam and means 'I slept enough' (Kialudtam magam).",
+          "es": "kialudtam necesita magam y significa «dormí lo suficiente» (Kialudtam magam)."
+        },
+        "rájöttem": {
+          "en": "rájöttem means 'I realised'.",
+          "es": "rájöttem significa «me di cuenta»."
+        }
+      },
+      "examples": [
+        "A gyerek elaludt az autóban.",
+        "Tegnap korán elaludtam."
+      ],
+      "tr": {
+        "en": "I was so tired in the evening that I fell asleep in front of the TV.",
+        "es": "En la noche estaba tan cansado que me quedé dormido frente a la tele."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f08",
+      "kind": "form",
+      "verb": "téved",
+      "person": "el-, én, múlt",
+      "answer": "eltévedtem",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c09",
+      "sentence": "Nem ismerem a várost, ezért már kétszer ___.",
+      "options": [
+        "eltévedtem",
+        "betévedtem",
+        "rátévedtem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Losing your way is eltéved.",
+        "es": "Perder el camino es eltéved."
+      },
+      "wrong": {
+        "betévedtem": {
+          "en": "betévedtem means 'I wandered into a place' and needs to say where (betévedtem egy boltba).",
+          "es": "betévedtem significa «entré por casualidad» y hay que decir adónde (betévedtem egy boltba)."
+        },
+        "rátévedtem": {
+          "en": "rátévedtem means 'I strayed onto something' and also needs to say onto what.",
+          "es": "rátévedtem significa «fui a dar a algo» y hay que decir a qué."
+        }
+      },
+      "examples": [
+        "Eltévedtem a belvárosban.",
+        "Ne tévedj el!"
+      ],
+      "tr": {
+        "en": "I don't know the city, so I have already got lost twice.",
+        "es": "No conozco la ciudad, por eso ya me perdí dos veces."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f09",
+      "kind": "form",
+      "verb": "felébred",
+      "person": "néha, ő",
+      "answer": "fel-felébred",
+      "table": "double-prefix"
+    },
+    {
+      "id": "igekotok-jelentese-w03",
+      "kind": "why",
+      "es": "Péter szétszedte a biciklit.",
+      "target": "szétszedte",
+      "tr": {
+        "en": "Péter took the bike apart.",
+        "es": "Péter desarmó la bicicleta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "szét-: he did it to the end",
+            "es": "szét-: lo hizo hasta el final"
+          },
+          "wrong": {
+            "en": "Doing something from start to end is végig-.",
+            "es": "Hacer algo de principio a fin es végig-."
+          }
+        },
+        {
+          "text": {
+            "en": "szét-: he did it now and then",
+            "es": "szét-: lo hacía de vez en cuando"
+          },
+          "wrong": {
+            "en": "Now and then is the doubled prefix: szét-szétszedte.",
+            "es": "De vez en cuando es el prefijo doble: szét-szétszedte."
+          }
+        },
+        {
+          "text": {
+            "en": "szét-: now it is in pieces",
+            "es": "szét-: quedó en piezas"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "igekotok-jelentese-c10",
+      "sentence": "Elment az áram, és minden lámpa ___.",
+      "options": [
+        "átaludt",
+        "végigaludt",
+        "kialudt"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "A light goes out: kialszik.",
+        "es": "Una luz se apaga: kialszik."
+      },
+      "wrong": {
+        "átaludt": {
+          "en": "átaludt means 'slept through something' (átaludta a napot).",
+          "es": "átaludt significa «pasó algo durmiendo» (átaludta a napot)."
+        },
+        "végigaludt": {
+          "en": "végigaludt means 'slept from start to end' (végigaludta a filmet).",
+          "es": "végigaludt significa «durmió de principio a fin» (végigaludta a filmet)."
+        }
+      },
+      "examples": [
+        "Kialudt a tűz.",
+        "Este tízkor minden fény kialszik."
+      ],
+      "tr": {
+        "en": "The power went off and every lamp went out.",
+        "es": "Se fue la luz y todas las lámparas se apagaron."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f10",
+      "kind": "form",
+      "verb": "használ",
+      "person": "ki-, én, múlt",
+      "answer": "kihasználtam",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c11",
+      "sentence": "Ha már kifizettük a szállodát, ___ az uszodát is!",
+      "options": [
+        "használjuk ki",
+        "használjuk el",
+        "használjuk fel"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Make the most of it: kihasznál.",
+        "es": "Hay que aprovecharlo: kihasznál."
+      },
+      "wrong": {
+        "használjuk el": {
+          "en": "elhasznál means 'use up' or 'wear out'.",
+          "es": "elhasznál significa «gastar» o «desgastar»."
+        },
+        "használjuk fel": {
+          "en": "felhasznál is 'use something as material' (a liszt, az adatok), not enjoying a pool.",
+          "es": "felhasznál es «usar como material» (la harina, los datos), no disfrutar una alberca."
+        }
+      },
+      "examples": [
+        "Kihasználtuk a hétvégét.",
+        "Ne használd ki a barátaidat!"
+      ],
+      "tr": {
+        "en": "Since we have paid for the hotel, let's make use of the pool too!",
+        "es": "Ya que pagamos el hotel, ¡aprovechemos también la alberca!"
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f11",
+      "kind": "form",
+      "verb": "vesz",
+      "person": "össze-, én, múlt",
+      "answer": "összevesztem",
+      "table": "prefix-verbs"
+    },
+    {
+      "id": "igekotok-jelentese-c12",
+      "sentence": "Szerintem ___: nem két órát vártál, csak húsz percet.",
+      "options": [
+        "túlélsz",
+        "túlzol",
+        "túlórázol"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Saying more than the truth is túlozni.",
+        "es": "Decir más de lo que es se llama túlozni."
+      },
+      "wrong": {
+        "túlélsz": {
+          "en": "túlélsz means 'you survive'.",
+          "es": "túlélsz significa «sobrevives»."
+        },
+        "túlórázol": {
+          "en": "túlórázol means 'you work overtime'.",
+          "es": "túlórázol significa «haces horas extra»."
+        }
+      },
+      "examples": [
+        "Ne túlozz!",
+        "Péter mindig túloz."
+      ],
+      "tr": {
+        "en": "I think you are exaggerating: you didn't wait two hours, only twenty minutes.",
+        "es": "Creo que exageras: no esperaste dos horas, solo veinte minutos."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-f12",
+      "kind": "form",
+      "verb": "elgondolkodik",
+      "person": "néha, ő",
+      "answer": "el-elgondolkodik",
+      "table": "double-prefix",
+      "accept": [
+        "el-elgondolkozik"
+      ]
+    },
+    {
+      "id": "igekotok-jelentese-w04",
+      "kind": "why",
+      "es": "Az előadás közben fel-felébredtem.",
+      "target": "fel-felébredtem",
+      "tr": {
+        "en": "I kept waking up during the lecture.",
+        "es": "Durante la conferencia me despertaba a ratos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "I woke up very suddenly",
+            "es": "Me desperté muy de repente"
+          },
+          "wrong": {
+            "en": "The doubled prefix is about repetition, not about speed.",
+            "es": "El prefijo doble habla de repetición, no de rapidez."
+          }
+        },
+        {
+          "text": {
+            "en": "Again and again",
+            "es": "Una y otra vez"
+          }
+        },
+        {
+          "text": {
+            "en": "I only half woke up",
+            "es": "Desperté solo a medias"
+          },
+          "wrong": {
+            "en": "Each time you do wake up; the point is that it happens again and again.",
+            "es": "Cada vez sí despiertas; lo importante es que se repite."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "igekotok-jelentese-c13",
+      "sentence": "A buli végén Gábor annyira ___, hogy taxival kellett hazavinni.",
+      "options": [
+        "berúgott",
+        "kirúgott",
+        "összerúgott"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Getting drunk is berúg (informal).",
+        "es": "Emborracharse es berúg (informal)."
+      },
+      "wrong": {
+        "kirúgott": {
+          "en": "kirúg means 'kick out, fire someone' and needs an object.",
+          "es": "kirúg significa «correr a alguien del trabajo» y necesita objeto."
+        },
+        "összerúgott": {
+          "en": "összerúg lives only in the phrase összerúgja a port ('clash with someone').",
+          "es": "összerúg vive casi solo en la frase összerúgja a port («tener un roce»)."
+        }
+      },
+      "examples": [
+        "Tegnap senki sem rúgott be.",
+        "Ne rúgj be!"
+      ],
+      "tr": {
+        "en": "At the end of the party Gábor was so drunk that he had to be taken home by taxi.",
+        "es": "Al final de la fiesta Gábor estaba tan borracho que hubo que llevarlo a casa en taxi."
+      }
+    },
+    {
+      "id": "igekotok-jelentese-c14",
+      "sentence": "Anna fáradt volt, ezért hazafelé ___ pihenni egy kicsit.",
+      "options": [
+        "megállt-megállt",
+        "meg-megállított",
+        "meg-megállt"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Again and again on the way: the prefix is doubled, meg-megállt.",
+        "es": "Una y otra vez por el camino: se repite el prefijo, meg-megállt."
+      },
+      "wrong": {
+        "megállt-megállt": {
+          "en": "The whole verb is not repeated, only the prefix.",
+          "es": "No se repite el verbo entero, solo el prefijo."
+        },
+        "meg-megállított": {
+          "en": "megállít means 'stop someone or something', not yourself.",
+          "es": "megállít significa «detener a alguien o algo», no detenerse uno."
+        }
+      },
+      "examples": [
+        "Séta közben meg-megálltunk.",
+        "A busz meg-megállt a dugóban."
+      ],
+      "tr": {
+        "en": "Anna was tired, so on the way home she stopped now and then to rest a little.",
+        "es": "Anna estaba cansada, así que de camino a casa se detenía de vez en cuando a descansar un poco."
+      }
+    }
+  ]
+}

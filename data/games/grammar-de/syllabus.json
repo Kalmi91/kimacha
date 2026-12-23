@@ -819,9 +819,17 @@
     "title": "Sprachen und „als“: -ul/-ül, -ként",
     "blurb": "-ul/-ül (magyarul, jól, rosszul) und -ként (tanárként): Beszélsz magyarul?"
    },
+   "hatarozoszok": {
+    "title": "So machst du es: szépen, gyorsan, jobban",
+    "blurb": "-an/-en macht aus einem Adjektiv ein „wie“: gyors → gyorsan, lassú → lassan; szebben, jobban."
+   },
    "ido-hatarozok": {
     "title": "Zeit: -kor, -ig, óta, múlva, ezelőtt",
     "blurb": "Die Zeitangaben -ig, óta, múlva, ezelőtt, -kor; mikor, meddig, mióta."
+   },
+   "ketten-harman": {
+    "title": "Personen zählen: ketten, hárman, sokan",
+    "blurb": "Hárman vagyunk, Hányan vagytok?, Sokan tanulnak magyarul: Zahlen für Personengruppen."
    },
    "mennyiseg": {
     "title": "Menge: sok, kevés, néhány, minden, -szor",
@@ -859,6 +867,10 @@
     "title": "Stellung des Präfixes: Hívd fel! Fel kell hívnom",
     "blurb": "Wo das Präfix steht: Hívd fel! Ne hívd fel! Fel kell hívnom. Szeretném felhívni."
    },
+   "javaslat-hadd": {
+    "title": "Vorschlagen, anbieten, bitten: menjünk, hozzak?, hadd",
+    "blurb": "Menjünk moziba! Becsukjam az ablakot? Hadd segítsek!"
+   },
    "nekem-tetszik": {
     "title": "Es gefällt mir: Nekem tetszik, Hiányzol, Fáj a fejem",
     "blurb": "Verben, bei denen die erlebende Person im Dativ steht: tetszik, hiányzik, fáj, kell, jól esik, eszembe jut."
@@ -870,6 +882,14 @@
    "ert-va-ve": {
     "title": "Für, zu, bis: pénzért, orvossá, a sarokig",
     "blurb": "-ért (für), -vá/-vé nach válik und tesz sowie lesz: pénzért, boldoggá tesz, orvos lesz."
+   },
+   "gyakorisag-tort": {
+    "title": "Wie oft, welcher Teil: naponta, hetente, fél, harmad",
+    "blurb": "naponta kétszer, óránként, fejenként; fél, másfél, háromnegyed, a fele."
+   },
+   "minel-annal": {
+    "title": "Je mehr, desto besser: minél..., annál...",
+    "blurb": "Minél többet tanulsz, annál könnyebb; egyre drágább; két évvel idősebb."
    },
    "allapot-van": {
     "title": "Die Tür ist abgeschlossen: be van zárva",
@@ -883,6 +903,10 @@
     "title": "Meine Bücher, deine Freunde: könyveim, barátaid",
     "blurb": "Mehrere besessene Dinge: házaim, házai, házaink; a fiú könyvei vs a fiúk könyve."
    },
+   "birtok-raggal": {
+    "title": "In meinem Haus, mit meinem Freund: házamban, barátommal",
+    "blurb": "Die Fallendung kommt nach dem Besitzer: a táskámban, az anyámnak, a testvéremmel."
+   },
    "onallo-birtok": {
     "title": "Meins, deins, Péters: az enyém, a tiéd, Péteré",
     "blurb": "enyém, tiéd, övé, miénk; Péteré; Kié ez? und a saját házam."
@@ -890,6 +914,10 @@
    "hatarozatlan-nevmasok": {
     "title": "Jemand, jeder Beliebige, niemand: valaki, bárki, senki",
     "blurb": "valaki, valami, bárki, mindenki, senki, soha: Nem látok senkit."
+   },
+   "ugyanaz-ekkora": {
+    "title": "Derselbe, so groß, so viel: ugyanaz, ekkora, ennyi",
+    "blurb": "ugyanaz, ugyanolyan, mint; ekkora, akkora; ennyi, annyi; többféle."
    },
    "torzsvaltozas": {
     "title": "Wechselnde Stämme: levél → levelet, ló → lovat",
@@ -923,9 +951,21 @@
     "title": "Worum ich gebeten habe: azt, amit kértem",
     "blurb": "Paare mit einem Relativwort: azt, amit; ott, ahol; olyan, amilyen; annyi, amennyi."
    },
+   "mintha": {
+    "title": "Als ob: mintha",
+    "blurb": "Úgy tesz, mintha aludna. Olyan, mintha esne. Mintha nem hallotta volna."
+   },
    "fokusz-reszecskek": {
     "title": "Nur Péter kam: csak, is, sem",
     "blurb": "Fokuswörter: csak, is, nemcsak... hanem... is, még, már, éppen; Péter az, aki elment."
+   },
+   "igekotok-jelentese": {
+    "title": "Was Präfixe hinzufügen: össze-, szét-, rá-, végig-, túl-",
+    "blurb": "összetör, szétszed, rájön, végignéz, túloz; meg-megáll."
+   },
+   "modosito-szavak": {
+    "title": "Kleine Wörter, großer Unterschied: ugye, hiszen, vajon",
+    "blurb": "ugye, hiszen, vajon, állítólag, úgyis, dehogy: was der Sprecher denkt."
    },
    "melleknevi-igenev": {
     "title": "Dolgozó ember, megírt levél: Partizipien als Adjektive",
@@ -939,6 +979,10 @@
     "title": "Neue Wörter aus alten: olvas, olvasás, olvasó",
     "blurb": "Wortbildende Suffixe: -ás/-és, -ság/-ség, -talan/-telen, -s, -i, -beli, -nyi."
    },
+   "hivatalos-nevutok": {
+    "title": "Förmliche Postpositionen: alapján, érdekében, részére",
+    "blurb": "A szerződés alapján, az ön érdekében, baleset esetén: Amts- und Nachrichtenstil."
+   },
    "magazas": {
     "title": "Höflich und förmlich: Ön, tetszik, Tudna segíteni?",
     "blurb": "Der förmliche Stil: Ön, tetszik + Infinitiv, Parancsoljon, Tudna segíteni?"
@@ -946,6 +990,10 @@
    "igenevi-szerkezetek": {
     "title": "Partizipialkonstruktionen: a könyvet olvasó fiú",
     "blurb": "Partizipialkonstruktionen statt Relativsätzen: a könyvet olvasó fiú, a tegnap megírt levél."
+   },
+   "valo-hatatlan": {
+    "title": "való und -hatatlan: nekem való, megoldhatatlan",
+    "blurb": "Ez nem nekem való; megoldhatatlan, hihetetlen: passt zu jemandem, lässt sich nicht machen."
    },
    "szenvedo-szerkezetek": {
     "title": "Das Auto wurde repariert: megjavították az autót",
@@ -955,6 +1003,10 @@
     "title": "Gedanken verbinden: ugyanakkor, tehát, vagyis",
     "blurb": "Konnektoren im Text: ugyanakkor, ráadásul, ezzel szemben, vagyis, egyrészt..., másrészt..."
    },
+   "paros-kotoszok": {
+    "title": "Zweiteilige Konjunktionen: akár..., akár..., hol..., hol...",
+    "blurb": "akár..., akár...; hol..., hol...; mind..., mind...; nemhogy..., de...."
+   },
    "szoalkotas-ige": {
     "title": "Verben bilden: gyorsít, gyorsul, olvasgat, vacsorázik",
     "blurb": "Verbbildung: gyorsít vs gyorsul, olvasgat, nézeget, vacsorázik, telefonál."
@@ -962,6 +1014,10 @@
    "szokapcsolatok": {
     "title": "Feste Wendungen: részt vesz, szükségem van",
     "blurb": "Kollokationen: részt vesz, figyelembe vesz, szükségem van rá, kedvem van; Sprichwörter."
+   },
+   "ritka-kepzok": {
+    "title": "Gehobene Endungen: -lag, -képpen, -szerte, -stul",
+    "blurb": "jelenleg, mindenképpen, világszerte, családostul."
    },
    "hivatalos-stilus": {
     "title": "Amtliches Schreiben: Tisztelt Hölgyem/Uram!",

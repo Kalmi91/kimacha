@@ -1,0 +1,1097 @@
+{
+  "schema": 2,
+  "topic": "gyakorisag-tort",
+  "level": "B1",
+  "title": {
+    "en": "How often, what part: naponta, hetente, fél, harmad",
+    "es": "Cada cuánto y qué parte: naponta, hetente, fél, harmad"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Two useful families for daily life. First, 'how often': one word with an ending says daily, weekly, yearly: naponta, hetente, évente. Second, 'what part': half, a third, a quarter: fél, harmad, negyed. You need both for medicine, prices, recipes and timetables.",
+        "es": "Dos familias muy útiles. Primero, «cada cuánto»: una sola palabra con terminación dice al día, a la semana, al año: naponta, hetente, évente. Segundo, «qué parte»: medio, un tercio, un cuarto: fél, harmad, negyed. Las necesitas para medicinas, precios, recetas y horarios."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "often-forms",
+      "title": {
+        "en": "How often",
+        "es": "Cada cuánto"
+      },
+      "header": [
+        {
+          "en": "From",
+          "es": "De"
+        },
+        {
+          "en": "Every ...",
+          "es": "Cada..."
+        }
+      ],
+      "rows": [
+        [
+          "nap",
+          "naponta"
+        ],
+        [
+          "hét",
+          "hetente"
+        ],
+        [
+          "hónap",
+          "havonta"
+        ],
+        [
+          "év",
+          "évente"
+        ],
+        [
+          "óra",
+          "óránként"
+        ],
+        [
+          "perc",
+          "percenként"
+        ],
+        [
+          "fej",
+          "fejenként"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "part-forms",
+      "title": {
+        "en": "Parts of a whole",
+        "es": "Partes de un todo"
+      },
+      "header": [
+        {
+          "en": "Number",
+          "es": "Número"
+        },
+        {
+          "en": "Meaning",
+          "es": "Significado"
+        },
+        {
+          "en": "With \"the ... of it\"",
+          "es": "«La... de ello»"
+        }
+      ],
+      "rows": [
+        [
+          "fél",
+          "½",
+          "a fele"
+        ],
+        [
+          "harmad",
+          "1/3",
+          "a harmada"
+        ],
+        [
+          "negyed",
+          "1/4",
+          "a negyede"
+        ],
+        [
+          "háromnegyed",
+          "3/4",
+          "a háromnegyede"
+        ],
+        [
+          "másfél",
+          "1½",
+          "-"
+        ],
+        [
+          "két és fél",
+          "2½",
+          "-"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Saying how often",
+        "es": "Decir cada cuánto"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "naponta, hetente, havonta, évente mean daily, weekly, monthly, yearly. Add a number with -szor/-szer/-ször: naponta kétszer = twice a day.",
+            "es": "naponta, hetente, havonta, évente significan al día, a la semana, al mes, al año. Con un número en -szor/-szer/-ször: naponta kétszer = dos veces al día."
+          },
+          "examples": [
+            {
+              "es": "Naponta kétszer veszem be a gyógyszert.",
+              "tr": {
+                "en": "I take the medicine twice a day.",
+                "es": "Tomo la medicina dos veces al día."
+              }
+            },
+            {
+              "es": "Évente egyszer megyünk Mexikóba.",
+              "tr": {
+                "en": "We go to Mexico once a year.",
+                "es": "Vamos a México una vez al año."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-ként works with hours and minutes: óránként, percenként. You also hear naponként and évenként.",
+            "es": "-ként se usa con horas y minutos: óránként, percenként. También se oyen naponként y évenként."
+          },
+          "examples": [
+            {
+              "es": "A busz óránként jár.",
+              "tr": {
+                "en": "The bus runs every hour.",
+                "es": "El autobús pasa cada hora."
+              }
+            },
+            {
+              "es": "A telefon percenként csörög.",
+              "tr": {
+                "en": "The phone rings every minute.",
+                "es": "El teléfono suena a cada minuto."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "fejenként means per head, per person.",
+            "es": "fejenként significa por cabeza, por persona."
+          },
+          "examples": [
+            {
+              "es": "A jegy fejenként ezer forint.",
+              "tr": {
+                "en": "The ticket is a thousand forints per person.",
+                "es": "El boleto cuesta mil forintos por persona."
+              }
+            },
+            {
+              "es": "Fejenként két szendvicset kapunk.",
+              "tr": {
+                "en": "We get two sandwiches each.",
+                "es": "Nos dan dos sándwiches por persona."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "'Every second day' is minden második nap: minden + the order number + a singular noun.",
+            "es": "«Cada dos días» es minden második nap: minden + número ordinal + sustantivo en singular."
+          },
+          "examples": [
+            {
+              "es": "Minden második nap futok.",
+              "tr": {
+                "en": "I run every second day.",
+                "es": "Corro cada dos días."
+              }
+            },
+            {
+              "es": "Minden harmadik héten dolgozom szombaton.",
+              "tr": {
+                "en": "I work on Saturday every third week.",
+                "es": "Trabajo en sábado cada tres semanas."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Saying how much of something",
+        "es": "Decir qué parte"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "fél and negyed stand straight before a noun, and the noun stays singular: fél kiló, negyed óra. No word for 'a' is needed: fél kiló = half a kilo.",
+            "es": "fél y negyed van directamente delante del sustantivo, en singular: fél kiló, negyed óra. No hace falta una palabra para «un»: fél kiló = medio kilo."
+          },
+          "examples": [
+            {
+              "es": "Fél kiló almát kérek.",
+              "tr": {
+                "en": "I would like half a kilo of apples.",
+                "es": "Quiero medio kilo de manzanas."
+              }
+            },
+            {
+              "es": "Negyed óra múlva jövök.",
+              "tr": {
+                "en": "I will be back in a quarter of an hour.",
+                "es": "Vuelvo en un cuarto de hora."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "másfél is one and a half; from two on you say két és fél, három és fél. The noun stays singular.",
+            "es": "másfél es uno y medio; a partir de dos se dice két és fél, három és fél. El sustantivo va en singular."
+          },
+          "examples": [
+            {
+              "es": "Másfél órát vártam.",
+              "tr": {
+                "en": "I waited an hour and a half.",
+                "es": "Esperé una hora y media."
+              }
+            },
+            {
+              "es": "Két és fél évig laktam Szegeden.",
+              "tr": {
+                "en": "I lived in Szeged for two and a half years.",
+                "es": "Viví dos años y medio en Szeged."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "'Half of it, a third of it' takes the owner ending: a fele, a harmada, a negyede. The whole can stand first: a torta fele.",
+            "es": "«La mitad de, un tercio de» lleva la terminación de posesión: a fele, a harmada, a negyede. El todo puede ir delante: a torta fele."
+          },
+          "examples": [
+            {
+              "es": "A torta fele a tiéd.",
+              "tr": {
+                "en": "Half of the cake is yours.",
+                "es": "La mitad del pastel es tuya."
+              }
+            },
+            {
+              "es": "A fizetésem harmada lakásra megy.",
+              "tr": {
+                "en": "A third of my salary goes on the flat.",
+                "es": "Un tercio de mi sueldo se va en la vivienda."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Look-alikes",
+        "es": "Parecidos"
+      },
+      "pairs": [
+        {
+          "a": "fél kiló",
+          "b": "a fele",
+          "note": {
+            "en": "fél stands before a noun. a fele is half of something already mentioned.",
+            "es": "fél va delante de un sustantivo. a fele es la mitad de algo ya mencionado."
+          },
+          "examples": [
+            {
+              "es": "Fél kenyeret veszek.",
+              "tr": {
+                "en": "I will buy half a loaf.",
+                "es": "Compro medio pan."
+              }
+            },
+            {
+              "es": "A kenyér fele elég.",
+              "tr": {
+                "en": "Half of the bread is enough.",
+                "es": "Con la mitad del pan basta."
+              }
+            }
+          ]
+        },
+        {
+          "a": "naponta",
+          "b": "minden nap",
+          "note": {
+            "en": "Both can mean every day. naponta is the usual one with a number of times.",
+            "es": "Las dos pueden significar todos los días. naponta es lo habitual cuando se dicen las veces."
+          },
+          "examples": [
+            {
+              "es": "Naponta háromszor eszem.",
+              "tr": {
+                "en": "I eat three times a day.",
+                "es": "Como tres veces al día."
+              }
+            },
+            {
+              "es": "Minden nap futok.",
+              "tr": {
+                "en": "I run every day.",
+                "es": "Corro todos los días."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Classic trap: after these numbers never use a plural. It is másfél óra, fél kiló, két és fél év. And 'one and a half' is not egy és fél in everyday speech: say másfél.",
+        "es": "Trampa clásica: después de estos números nunca va plural: másfél óra, fél kiló, két és fél év. Y «uno y medio» en el habla diaria no es egy és fél: se dice másfél."
+      }
+    }
+  ],
+  "speak": {
+    "en": "To say how often, add an ending: «naponta», «hetente», «havonta», «évente». For hours and minutes use «óránként» and «percenként». Twice a day is «naponta kétszer», and every second day is «minden második nap». Half a kilo is «fél kiló», one and a half hours is «másfél óra», and half of the cake is «a torta fele».",
+    "es": "Para decir cada cuánto se añade una terminación: «naponta», «hetente», «havonta», «évente». Con horas y minutos usa «óránként» y «percenként». Dos veces al día es «naponta kétszer» y cada dos días es «minden második nap». Medio kilo es «fél kiló», una hora y media es «másfél óra» y la mitad del pastel es «a torta fele»."
+  },
+  "glossary": [
+    {
+      "word": "gyógyszer",
+      "gloss": {
+        "en": "medicine",
+        "es": "medicina"
+      }
+    },
+    {
+      "word": "torta",
+      "gloss": {
+        "en": "cake",
+        "es": "pastel"
+      }
+    },
+    {
+      "word": "fizetés",
+      "gloss": {
+        "en": "salary",
+        "es": "sueldo"
+      }
+    },
+    {
+      "word": "csörög",
+      "gloss": {
+        "en": "to ring",
+        "es": "sonar"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "gyakorisag-tort-c01",
+      "sentence": "Az orvos szerint ___ háromszor kell bevenni a gyógyszert.",
+      "options": [
+        "napos",
+        "naponta",
+        "napokat"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"Three times a day\" is naponta háromszor.",
+        "es": "«Tres veces al día» es naponta háromszor."
+      },
+      "wrong": {
+        "napos": {
+          "en": "napos means \"sunny\", not \"a day\".",
+          "es": "napos significa «soleado»."
+        },
+        "napokat": {
+          "en": "napokat is \"days\" as an object; it does not mean \"a day\".",
+          "es": "napokat es «días» como objeto; no significa «al día»."
+        }
+      },
+      "examples": [
+        "Naponta egyszer eszem levest.",
+        "Naponta kétszer mosok fogat."
+      ],
+      "tr": {
+        "en": "The doctor says the medicine must be taken three times a day.",
+        "es": "Según el médico, la medicina se toma tres veces al día."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f01",
+      "kind": "form",
+      "verb": "nap",
+      "person": "milyen gyakran?",
+      "answer": "naponta",
+      "accept": ["naponként"],
+      "table": "often-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c02",
+      "sentence": "A nyolcas busz ___ jár, a következő egy óra múlva jön.",
+      "options": [
+        "órát",
+        "órában",
+        "óránként"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"Every hour\" is óránként.",
+        "es": "«Cada hora» es óránként."
+      },
+      "wrong": {
+        "órát": {
+          "en": "órát is the object form (a watch, an hour); it does not say how often.",
+          "es": "órát es la forma de objeto (un reloj, una hora); no dice cada cuánto."
+        },
+        "órában": {
+          "en": "órában means \"in an hour / in class\"; it does not mean \"every hour\".",
+          "es": "órában significa «en una hora / en clase»; no «cada hora»."
+        }
+      },
+      "examples": [
+        "A vonat óránként indul.",
+        "Óránként iszom egy pohár vizet."
+      ],
+      "tr": {
+        "en": "Bus number eight runs every hour, the next one comes in an hour.",
+        "es": "El autobús ocho pasa cada hora, el siguiente llega en una hora."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f02",
+      "kind": "form",
+      "verb": "hét",
+      "person": "milyen gyakran?",
+      "answer": "hetente",
+      "accept": ["hetenként"],
+      "table": "often-forms"
+    },
+    {
+      "id": "gyakorisag-tort-w01",
+      "kind": "why",
+      "es": "A busz óránként jár.",
+      "target": "óránként",
+      "tr": {
+        "en": "The bus runs every hour.",
+        "es": "El autobús pasa cada hora."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-ként on a unit of time: every hour",
+            "es": "-ként en una unidad de tiempo: cada hora"
+          }
+        },
+        {
+          "text": {
+            "en": "-ként means \"as\": the bus works as a clock",
+            "es": "-ként significa «como»: el autobús hace de reloj"
+          },
+          "wrong": {
+            "en": "With this rule the bus would be an hour. With time words -ként means \"every\".",
+            "es": "Con esta regla el autobús sería una hora. Con palabras de tiempo -ként significa «cada»."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the plural of óra",
+            "es": "Es el plural de óra"
+          },
+          "wrong": {
+            "en": "With this rule the word would be órák.",
+            "es": "Con esta regla la palabra sería órák."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gyakorisag-tort-c03",
+      "sentence": "Az ebéd ___ kétezer forint volt, mindenki a sajátját fizette.",
+      "options": [
+        "fejes",
+        "fejében",
+        "fejenként"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"Per person\" is fejenként.",
+        "es": "«Por persona» es fejenként."
+      },
+      "wrong": {
+        "fejes": {
+          "en": "fejes is a header, a dive or (slang) a big boss, not \"per person\".",
+          "es": "fejes es un cabezazo, un clavado o (coloquial) un jefazo, no «por persona»."
+        },
+        "fejében": {
+          "en": "fejében means \"in his head\" (or \"in exchange for\"), not \"each\".",
+          "es": "fejében significa «en su cabeza» (o «a cambio de»), no «cada uno»."
+        }
+      },
+      "examples": [
+        "Fejenként egy jegyet kapunk.",
+        "A szoba fejenként tízezer forint."
+      ],
+      "tr": {
+        "en": "Lunch was two thousand forints per person, everyone paid their own.",
+        "es": "La comida salió en dos mil forintos por persona, cada quien pagó lo suyo."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f03",
+      "kind": "form",
+      "verb": "hónap",
+      "person": "milyen gyakran?",
+      "answer": "havonta",
+      "accept": ["havonként"],
+      "table": "often-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c04",
+      "sentence": "Csak ___ sajtot kérek, egy egész kiló sok lenne.",
+      "options": [
+        "a fele kiló",
+        "fél kiló",
+        "fél kilók"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "fél stands right before the noun, singular: fél kiló.",
+        "es": "fél va justo delante del sustantivo, en singular: fél kiló."
+      },
+      "wrong": {
+        "a fele kiló": {
+          "en": "a fele means \"half of it\"; before kiló you need fél.",
+          "es": "a fele significa «la mitad de ello»; delante de kiló se usa fél."
+        },
+        "fél kilók": {
+          "en": "After fél the noun stays singular.",
+          "es": "Después de fél el sustantivo se queda en singular."
+        }
+      },
+      "examples": [
+        "Fél liter tejet kérek.",
+        "Fél kiló kenyér elég."
+      ],
+      "tr": {
+        "en": "I only want half a kilo of cheese, a whole kilo would be too much.",
+        "es": "Solo quiero medio kilo de queso, un kilo entero sería demasiado."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f04",
+      "kind": "form",
+      "verb": "év",
+      "person": "milyen gyakran?",
+      "answer": "évente",
+      "accept": ["évenként"],
+      "table": "often-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c05",
+      "sentence": "Már ___ órája várok a rendelőben, és még nem szólítottak.",
+      "options": [
+        "egy és a fele",
+        "másfél",
+        "fél másik"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "One and a half is másfél.",
+        "es": "Uno y medio es másfél."
+      },
+      "wrong": {
+        "egy és a fele": {
+          "en": "This is a word-for-word copy of \"one and a half\"; Hungarian says másfél.",
+          "es": "Es una copia palabra por palabra de «uno y medio»; en húngaro se dice másfél."
+        },
+        "fél másik": {
+          "en": "fél másik would mean \"half other\", which is not a number.",
+          "es": "fél másik significaría «medio otro», que no es un número."
+        }
+      },
+      "examples": [
+        "Másfél órát aludtam.",
+        "Másfél kiló alma van otthon."
+      ],
+      "tr": {
+        "en": "I have been waiting at the surgery for an hour and a half, and they have not called me yet.",
+        "es": "Llevo hora y media esperando en el consultorio y todavía no me han llamado."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f05",
+      "kind": "form",
+      "verb": "perc",
+      "person": "milyen gyakran?",
+      "answer": "percenként",
+      "table": "often-forms"
+    },
+    {
+      "id": "gyakorisag-tort-w02",
+      "kind": "why",
+      "es": "Másfél órát vártam.",
+      "target": "órát",
+      "tr": {
+        "en": "I waited an hour and a half.",
+        "es": "Esperé una hora y media."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "After másfél the noun stays singular",
+            "es": "Después de másfél el sustantivo va en singular"
+          }
+        },
+        {
+          "text": {
+            "en": "másfél is less than two, so no plural yet",
+            "es": "másfél es menos de dos, así que aún no hay plural"
+          },
+          "wrong": {
+            "en": "With this rule three hours would be órákat, but it is három órát.",
+            "es": "Con esta regla tres horas serían órákat, pero es három órát."
+          }
+        },
+        {
+          "text": {
+            "en": "-t shows the time of day",
+            "es": "-t indica la hora del día"
+          },
+          "wrong": {
+            "en": "With this rule it would answer \"at what time?\". That is órakor.",
+            "es": "Con esta regla respondería «¿a qué hora?». Eso es órakor."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gyakorisag-tort-c06",
+      "sentence": "A barátommal ___ héten találkozunk: egyik héten igen, a másikon nem.",
+      "options": [
+        "minden kettő",
+        "minden másodikban",
+        "minden második"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"Every second\" is minden második + singular noun.",
+        "es": "«Cada dos» es minden második + sustantivo en singular."
+      },
+      "wrong": {
+        "minden kettő": {
+          "en": "After minden you need the order number második, not kettő.",
+          "es": "Después de minden se necesita el ordinal második, no kettő."
+        },
+        "minden másodikban": {
+          "en": "második stands before héten, so it takes no ending of its own.",
+          "es": "második va delante de héten, así que no lleva terminación propia."
+        }
+      },
+      "examples": [
+        "Minden második nap futok.",
+        "Minden harmadik héten takarítok."
+      ],
+      "tr": {
+        "en": "I meet my friend every second week: one week yes, the next no.",
+        "es": "Veo a mi amigo cada dos semanas: una sí y otra no."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f06",
+      "kind": "form",
+      "verb": "óra",
+      "person": "milyen gyakran?",
+      "answer": "óránként",
+      "table": "often-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c07",
+      "sentence": "A tortát elfelezték, és ___ már meg is ették.",
+      "options": [
+        "a felét",
+        "fél",
+        "a feles"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Half of something already mentioned: a fele, here as an object: a felét.",
+        "es": "La mitad de algo ya mencionado: a fele, aquí como objeto: a felét."
+      },
+      "wrong": {
+        "fél": {
+          "en": "fél needs a noun after it (fél torta). Alone it cannot be the object here.",
+          "es": "fél necesita un sustantivo detrás (fél torta). Solo no puede ser el objeto."
+        },
+        "a feles": {
+          "en": "feles is a shot of a strong drink.",
+          "es": "feles es un chupito de licor."
+        }
+      },
+      "examples": [
+        "A felét kérem.",
+        "A pénz fele a tiéd."
+      ],
+      "tr": {
+        "en": "They cut the cake in two and have already eaten half of it.",
+        "es": "Partieron el pastel en dos y ya se comieron la mitad."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f07",
+      "kind": "form",
+      "verb": "fél",
+      "person": "a ... -a/-e",
+      "answer": "a fele",
+      "table": "part-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c08",
+      "sentence": "A fizetésem ___ lakásra megy, a többiből élek.",
+      "options": [
+        "harmada",
+        "harmadát",
+        "harmadik"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"A third of my salary\" is a fizetésem harmada.",
+        "es": "«Un tercio de mi sueldo» es a fizetésem harmada."
+      },
+      "wrong": {
+        "harmadát": {
+          "en": "harmadát is the object form (\"a third of it\"), and megy takes no object.",
+          "es": "harmadát es la forma de objeto («un tercio»), y megy no lleva objeto."
+        },
+        "harmadik": {
+          "en": "harmadik is \"the third one\" in a row, not a part.",
+          "es": "harmadik es «el tercero» en una serie, no una parte."
+        }
+      },
+      "examples": [
+        "A torta harmada maradt.",
+        "A diákok harmada külföldi."
+      ],
+      "tr": {
+        "en": "A third of my salary goes on the flat, I live on the rest.",
+        "es": "Un tercio de mi sueldo se va en la vivienda y vivo con el resto."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f08",
+      "kind": "form",
+      "verb": "harmad",
+      "person": "a ... -a/-e",
+      "answer": "a harmada",
+      "table": "part-forms"
+    },
+    {
+      "id": "gyakorisag-tort-w03",
+      "kind": "why",
+      "es": "A torta fele a tiéd.",
+      "target": "fele",
+      "tr": {
+        "en": "Half of the cake is yours.",
+        "es": "La mitad del pastel es tuya."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "fél with the owner ending",
+            "es": "fél con la marca de posesión"
+          }
+        },
+        {
+          "text": {
+            "en": "fele is the plural of fél",
+            "es": "fele es la forma plural de fél"
+          },
+          "wrong": {
+            "en": "With this rule the plural would end in -k.",
+            "es": "Con esta regla el plural terminaría en -k."
+          }
+        },
+        {
+          "text": {
+            "en": "-e marks the object",
+            "es": "-e marca el objeto"
+          },
+          "wrong": {
+            "en": "With this rule the word would end in -t: a torta felét.",
+            "es": "Con esta regla la palabra terminaría en -t: a torta felét."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gyakorisag-tort-c09",
+      "sentence": "Várj egy kicsit, ___ óra múlva indulunk.",
+      "options": [
+        "negyedik",
+        "negyed",
+        "a negyede"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A quarter of an hour is negyed óra.",
+        "es": "Un cuarto de hora es negyed óra."
+      },
+      "wrong": {
+        "negyedik": {
+          "en": "negyedik óra is \"the fourth hour or lesson\".",
+          "es": "negyedik óra es «la cuarta hora o clase»."
+        },
+        "a negyede": {
+          "en": "a negyede means \"a quarter of it\" and does not stand before óra like this.",
+          "es": "a negyede significa «un cuarto de ello» y no va así delante de óra."
+        }
+      },
+      "examples": [
+        "Negyed kiló vajat kérek.",
+        "Negyed óra elég."
+      ],
+      "tr": {
+        "en": "Wait a little, we are leaving in a quarter of an hour.",
+        "es": "Espera un poco, salimos en un cuarto de hora."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f09",
+      "kind": "form",
+      "verb": "negyed",
+      "person": "a ... -a/-e",
+      "answer": "a negyede",
+      "table": "part-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c10",
+      "sentence": "A lakás felújítása ___ évig tartott.",
+      "options": [
+        "két és fél",
+        "két és a fele",
+        "kettő fél"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Two and a half before a noun is két és fél.",
+        "es": "Dos y medio delante de un sustantivo es két és fél."
+      },
+      "wrong": {
+        "két és a fele": {
+          "en": "a fele is \"half of it\"; the number uses fél.",
+          "es": "a fele es «la mitad de ello»; el número usa fél."
+        },
+        "kettő fél": {
+          "en": "Before a noun it is két, and you need és between the two parts.",
+          "es": "Delante de sustantivo es két, y hace falta és entre las dos partes."
+        }
+      },
+      "examples": [
+        "Két és fél órát utaztunk.",
+        "Három és fél kiló krumpli."
+      ],
+      "tr": {
+        "en": "Renovating the flat took two and a half years.",
+        "es": "La remodelación del departamento duró dos años y medio."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f10",
+      "kind": "form",
+      "verb": "háromnegyed",
+      "person": "a ... -a/-e",
+      "answer": "a háromnegyede",
+      "table": "part-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c11",
+      "sentence": "Péter ___ egyszer meglátogatja a szüleit, mert messze laknak.",
+      "options": [
+        "havonta",
+        "hónapos",
+        "hónapot"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "\"Once a month\" is havonta egyszer.",
+        "es": "«Una vez al mes» es havonta egyszer."
+      },
+      "wrong": {
+        "hónapos": {
+          "en": "hónapos means \"so many months old\": egy hónapos baba.",
+          "es": "hónapos significa «de tantos meses»: egy hónapos baba."
+        },
+        "hónapot": {
+          "en": "hónapot is the object form (egy hónapot vártam: I waited a month); it does not say how often.",
+          "es": "hónapot es la forma de objeto (egy hónapot vártam: esperé un mes); no dice cada cuánto."
+        }
+      },
+      "examples": [
+        "Havonta fizetek lakbért.",
+        "Évente kétszer utazom."
+      ],
+      "tr": {
+        "en": "Péter visits his parents once a month, because they live far away.",
+        "es": "Péter visita a sus padres una vez al mes porque viven lejos."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-w04",
+      "kind": "why",
+      "es": "Minden második nap futok.",
+      "target": "nap",
+      "tr": {
+        "en": "I run every second day.",
+        "es": "Corro cada dos días."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "After an ordinal: singular noun",
+            "es": "Tras un ordinal va el singular"
+          }
+        },
+        {
+          "text": {
+            "en": "It means that I run on one day only",
+            "es": "Significa que solo corro un único día"
+          },
+          "wrong": {
+            "en": "With this rule the sentence would have no minden. minden makes it repeat.",
+            "es": "Con esta regla no habría minden. minden indica repetición."
+          }
+        },
+        {
+          "text": {
+            "en": "nap means the sun here",
+            "es": "nap significa aquí sol"
+          },
+          "wrong": {
+            "en": "With this rule we would count suns. After második it is \"day\".",
+            "es": "Con esta regla contaríamos soles. Después de második es «día»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gyakorisag-tort-c12",
+      "sentence": "Naponta ___ mosok fogat, reggel és este.",
+      "options": [
+        "kettő",
+        "második",
+        "kétszer"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "\"Twice\" is kétszer: naponta kétszer.",
+        "es": "«Dos veces» es kétszer: naponta kétszer."
+      },
+      "wrong": {
+        "kettő": {
+          "en": "kettő is the number two; \"two times\" needs -szer.",
+          "es": "kettő es el número dos; «dos veces» necesita -szer."
+        },
+        "második": {
+          "en": "második means \"second\" in a row, not \"twice\".",
+          "es": "második significa «segundo», no «dos veces»."
+        }
+      },
+      "examples": [
+        "Hetente háromszor futok.",
+        "Évente egyszer utazom."
+      ],
+      "tr": {
+        "en": "I brush my teeth twice a day, in the morning and in the evening.",
+        "es": "Me lavo los dientes dos veces al día, en la mañana y en la noche."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f11",
+      "kind": "form",
+      "verb": "1/4",
+      "person": "betűvel",
+      "answer": "negyed",
+      "accept": ["egynegyed"],
+      "table": "part-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c13",
+      "sentence": "A pizza ___ elég lesz nekem, a többit hazaviszem.",
+      "options": [
+        "fél",
+        "fele",
+        "felénél"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "\"Half of the pizza\" takes the owner ending: a pizza fele.",
+        "es": "«La mitad de la pizza» lleva la terminación de posesión: a pizza fele."
+      },
+      "wrong": {
+        "fél": {
+          "en": "fél stands before a noun (fél pizza), not after it.",
+          "es": "fél va delante de un sustantivo (fél pizza), no detrás."
+        },
+        "felénél": {
+          "en": "felénél means \"at its halfway point\"; it cannot be what is enough.",
+          "es": "felénél significa «a la mitad»; no puede ser lo que alcanza."
+        }
+      },
+      "examples": [
+        "A leves fele a tiéd.",
+        "Fél pizza is elég."
+      ],
+      "tr": {
+        "en": "Half of the pizza will be enough for me, I will take the rest home.",
+        "es": "Con la mitad de la pizza me basta, el resto me lo llevo a casa."
+      }
+    },
+    {
+      "id": "gyakorisag-tort-f12",
+      "kind": "form",
+      "verb": "3/4",
+      "person": "betűvel",
+      "answer": "háromnegyed",
+      "table": "part-forms"
+    },
+    {
+      "id": "gyakorisag-tort-c14",
+      "sentence": "A csoport ___ spanyolul beszél, a többiek csak angolul.",
+      "options": [
+        "háromnegyed",
+        "háromnegyede",
+        "harmadik"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Three quarters of the group: a csoport háromnegyede.",
+        "es": "Tres cuartos del grupo: a csoport háromnegyede."
+      },
+      "wrong": {
+        "háromnegyed": {
+          "en": "háromnegyed stands before a noun (háromnegyed óra). After the whole you need -e.",
+          "es": "háromnegyed va delante de un sustantivo (háromnegyed óra). Después del todo se necesita -e."
+        },
+        "harmadik": {
+          "en": "harmadik means \"the third one\", not a part.",
+          "es": "harmadik significa «el tercero», no una parte."
+        }
+      },
+      "examples": [
+        "A diákok háromnegyede már itt van.",
+        "Háromnegyed óra múlva jövök."
+      ],
+      "tr": {
+        "en": "Three quarters of the group speak Spanish, the others only English.",
+        "es": "Tres cuartos del grupo hablan español, los demás solo inglés."
+      }
+    }
+  ]
+}

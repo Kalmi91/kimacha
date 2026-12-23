@@ -1,0 +1,1003 @@
+{
+  "schema": 2,
+  "topic": "paros-kotoszok",
+  "level": "C1",
+  "title": {
+    "en": "Paired linkers: akár..., akár..., hol..., hol...",
+    "es": "Conectores en pareja: akár..., akár..., hol..., hol..."
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Some linkers come in two halves: one half opens, the other answers. Hungarian often repeats the same word: akár..., akár...; hol..., hol.... Others have two different halves: nemhogy..., de...; inkább..., mint.... A comma separates the two parts.",
+        "es": "Algunos conectores vienen en dos mitades: una abre y la otra responde. El húngaro suele repetir la palabra: akár..., akár...; hol..., hol.... Otros tienen dos mitades distintas: nemhogy..., de...; inkább..., mint.... Una coma separa las dos partes."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "who-verb",
+      "title": {
+        "en": "Which verb form with a pair",
+        "es": "Qué forma verbal con un par"
+      },
+      "header": [
+        {
+          "en": "The pair",
+          "es": "El par"
+        },
+        {
+          "en": "megy",
+          "es": "megy"
+        },
+        {
+          "en": "tanul",
+          "es": "tanul"
+        },
+        {
+          "en": "jön",
+          "es": "jön"
+        }
+      ],
+      "rows": [
+        [
+          "mind én, mind Anna",
+          "megyünk",
+          "tanulunk",
+          "jövünk"
+        ],
+        [
+          "mind te, mind Anna",
+          "mentek",
+          "tanultok",
+          "jöttök"
+        ],
+        [
+          "vagy te",
+          "mész",
+          "tanulsz",
+          "jössz"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "halves",
+      "title": {
+        "en": "The other half",
+        "es": "La otra mitad"
+      },
+      "header": [
+        {
+          "en": "First half",
+          "es": "Primera mitad"
+        },
+        {
+          "en": "Second half",
+          "es": "Segunda mitad"
+        }
+      ],
+      "rows": [
+        [
+          "akár",
+          "akár"
+        ],
+        [
+          "hol",
+          "hol"
+        ],
+        [
+          "mind",
+          "mind"
+        ],
+        [
+          "nemhogy",
+          "de"
+        ],
+        [
+          "inkább",
+          "mint"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The pairs",
+        "es": "Los pares"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "akár..., akár... = whether... or...: the result is the same. vagy..., vagy... = either... or...: one of the two.",
+            "es": "akár..., akár... = sea... sea...: el resultado es el mismo. vagy..., vagy... = o... o...: una de las dos."
+          },
+          "examples": [
+            {
+              "es": "Akár esik, akár fúj, futok.",
+              "tr": {
+                "en": "Whether it rains or blows, I run.",
+                "es": "Llueva o haga viento, corro."
+              }
+            },
+            {
+              "es": "Vagy most indulunk, vagy elkésünk.",
+              "tr": {
+                "en": "Either we leave now or we'll be late.",
+                "es": "O salimos ahora o llegamos tarde."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "hol..., hol... = now..., now...: it changes from one time to the next.",
+            "es": "hol..., hol... = unas veces..., otras...: cambia de un momento a otro."
+          },
+          "examples": [
+            {
+              "es": "Hol süt a nap, hol esik.",
+              "tr": {
+                "en": "Now it is sunny, now it rains.",
+                "es": "A ratos hace sol, a ratos llueve."
+              }
+            },
+            {
+              "es": "Hol itt fáj, hol ott.",
+              "tr": {
+                "en": "It hurts now here, now there.",
+                "es": "Me duele ya aquí, ya allá."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "is..., is... and mind..., mind... = both... and...; mind..., mind... sounds more formal.",
+            "es": "is..., is... y mind..., mind... = tanto... como...; mind..., mind... suena más formal."
+          },
+          "examples": [
+            {
+              "es": "Péter is, Anna is jön.",
+              "tr": {
+                "en": "Both Péter and Anna are coming.",
+                "es": "Vienen tanto Péter como Anna."
+              }
+            },
+            {
+              "es": "Mind a fizetés, mind a munkaidő jó.",
+              "tr": {
+                "en": "Both the pay and the hours are good.",
+                "es": "Tanto el sueldo como el horario son buenos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "nemhogy..., de...: not the first thing, and not even the second, or even the opposite (nemhogy nem segített, de még zavart is). inkább..., mint...: rather this than that; before a verb in the -j- (imperative) form, like várjak, say inkább..., mintsem....",
+            "es": "nemhogy..., de...: no solo no lo primero: ni siquiera lo segundo, o incluso lo contrario (nemhogy nem segített, de még zavart is). inkább..., mint...: antes esto que aquello; ante un verbo en forma imperativa (-j-), como várjak, di inkább..., mintsem...."
+          },
+          "examples": [
+            {
+              "es": "Nemhogy autóra, de még biciklire sincs pénzem.",
+              "tr": {
+                "en": "I have no money even for a bike, let alone a car.",
+                "es": "No tengo dinero ni para una bici, mucho menos para un coche."
+              }
+            },
+            {
+              "es": "Inkább gyalog megyek, mintsem várjak.",
+              "tr": {
+                "en": "I'd rather walk than wait.",
+                "es": "Prefiero ir a pie antes que esperar."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "Verb agreement",
+        "es": "Concordancia del verbo"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "With is..., is... and mind..., mind...: if one half is én, the pair counts as 'we'. If it is te plus another, it counts as 'you (plural)'.",
+            "es": "Con is..., is... y mind..., mind...: si una mitad es én, el par cuenta como «nosotros». Si es te más otra persona, cuenta como «ustedes»."
+          },
+          "examples": [
+            {
+              "es": "Mind én, mind a húgom Szegeden tanultunk.",
+              "tr": {
+                "en": "Both my sister and I studied in Szeged.",
+                "es": "Tanto mi hermana como yo estudiamos en Szeged."
+              }
+            },
+            {
+              "es": "Te is, Péter is eljöttök?",
+              "tr": {
+                "en": "Are you and Péter both coming?",
+                "es": "¿Vienen tú y Péter?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With vagy..., vagy... each verb agrees with its own subject.",
+            "es": "Con vagy..., vagy... cada verbo concuerda con su sujeto."
+          },
+          "examples": [
+            {
+              "es": "Vagy te mész, vagy én megyek.",
+              "tr": {
+                "en": "Either you go or I go.",
+                "es": "O vas tú o voy yo."
+              }
+            },
+            {
+              "es": "Vagy ti főztök, vagy mi rendelünk.",
+              "tr": {
+                "en": "Either you cook or we order.",
+                "es": "O cocinan ustedes o pedimos nosotros."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "akár or vagy",
+        "es": "akár o vagy"
+      },
+      "pairs": [
+        {
+          "a": "Akár busszal, akár vonattal jöhetsz.",
+          "b": "Vagy busszal, vagy vonattal jössz.",
+          "note": {
+            "en": "akár: both are fine, it doesn't matter. vagy: you have to choose one.",
+            "es": "akár: los dos valen, da igual. vagy: hay que elegir uno."
+          },
+          "examples": [
+            {
+              "es": "Akár tetszik, akár nem, holnap dolgozunk.",
+              "tr": {
+                "en": "Like it or not, we work tomorrow.",
+                "es": "Te guste o no, mañana trabajamos."
+              }
+            },
+            {
+              "es": "Vagy segítesz, vagy hazamész.",
+              "tr": {
+                "en": "Either you help or you go home.",
+                "es": "O ayudas o te vas a casa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Trap: repeat the same word in both halves: akár..., akár..., not akár..., vagy... in careful speech.",
+        "es": "Trampa: repite la misma palabra en las dos mitades: akár..., akár..., no akár..., vagy... en el habla cuidada."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Hungarian likes pairs. «Akár esik, akár fúj» means whatever the weather. «Hol süt a nap, hol esik» describes changing weather. «Vagy most indulunk, vagy elkésünk» is a choice. When one half is me, the verb means 'we': «Mind én, mind Anna megyünk».",
+    "es": "Al húngaro le gustan los pares. «Akár esik, akár fúj» significa haga el tiempo que haga. «Hol süt a nap, hol esik» describe un tiempo cambiante. «Vagy most indulunk, vagy elkésünk» es una elección. Cuando una mitad soy yo, el verbo va en primera persona del plural: «Mind én, mind Anna megyünk»."
+  },
+  "items": [
+    {
+      "id": "paros-kotoszok-c01",
+      "sentence": "___ esik, akár fúj, Gábor minden reggel fut.",
+      "options": [
+        "Hol",
+        "Akár",
+        "Vagy"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Whatever the weather, the result is the same: akár..., akár....",
+        "es": "Haga el tiempo que haga, el resultado es igual: akár..., akár...."
+      },
+      "wrong": {
+        "Hol": {
+          "en": "hol..., hol... means now this, now that, and does not pair with akár.",
+          "es": "hol..., hol... es «unas veces... otras», y no se combina con akár."
+        },
+        "Vagy": {
+          "en": "vagy pairs with vagy, not with akár.",
+          "es": "vagy se combina con vagy, no con akár."
+        }
+      },
+      "examples": [
+        "Akár tetszik, akár nem, ez a szabály.",
+        "Akár ma, akár holnap jöhetsz."
+      ],
+      "tr": {
+        "en": "Rain or wind, Gábor runs every morning.",
+        "es": "Llueva o haga viento, Gábor corre cada mañana."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f01",
+      "kind": "form",
+      "verb": "megy",
+      "person": "mind én, mind Anna",
+      "answer": "megyünk",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-c02",
+      "sentence": "Az idő ma furcsa: hol süt a nap, ___ esik.",
+      "options": [
+        "hol",
+        "akár",
+        "mind"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Changes over time: hol..., hol....",
+        "es": "Cambios en el tiempo: hol..., hol...."
+      },
+      "wrong": {
+        "akár": {
+          "en": "akár needs akár in the first half.",
+          "es": "akár necesita akár en la primera mitad."
+        },
+        "mind": {
+          "en": "mind needs mind in the first half and means 'both'.",
+          "es": "mind necesita mind en la primera mitad y significa «tanto... como»."
+        }
+      },
+      "examples": [
+        "Hol fázom, hol melegem van.",
+        "Hol itt lakik, hol ott."
+      ],
+      "tr": {
+        "en": "The weather is odd today: now the sun shines, now it rains.",
+        "es": "El tiempo está raro hoy: a ratos hace sol, a ratos llueve."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f02",
+      "kind": "form",
+      "verb": "nemhogy",
+      "person": "a második fél",
+      "answer": "de",
+      "table": "halves"
+    },
+    {
+      "id": "paros-kotoszok-c03",
+      "sentence": "___ most indulunk, vagy lekéssük a vonatot.",
+      "options": [
+        "Akár",
+        "Mind",
+        "Vagy"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "One of the two will happen: vagy..., vagy....",
+        "es": "Ocurrirá una de las dos: vagy..., vagy...."
+      },
+      "wrong": {
+        "Akár": {
+          "en": "akár would say it makes no difference, and it does here.",
+          "es": "akár diría que da igual, y aquí no da igual."
+        },
+        "Mind": {
+          "en": "mind means 'both' and cannot take vagy as its partner.",
+          "es": "mind significa «tanto» y no lleva vagy de pareja."
+        }
+      },
+      "examples": [
+        "Vagy fizetsz, vagy nem jöhetsz be.",
+        "Vagy ma, vagy soha."
+      ],
+      "tr": {
+        "en": "Either we leave now or we miss the train.",
+        "es": "O salimos ahora o perdemos el tren."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f03",
+      "kind": "form",
+      "verb": "tanul",
+      "person": "mind te, mind Anna",
+      "answer": "tanultok",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-w01",
+      "kind": "why",
+      "es": "Akár tetszik, akár nem, holnap dolgozunk.",
+      "target": "Akár",
+      "tr": {
+        "en": "Like it or not, we are working tomorrow.",
+        "es": "Te guste o no, mañana trabajamos."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "You have to choose one of the two",
+            "es": "Hay que elegir una de las dos"
+          },
+          "wrong": {
+            "en": "A choice is vagy..., vagy....",
+            "es": "La elección es vagy..., vagy...."
+          }
+        },
+        {
+          "text": {
+            "en": "Same result either way",
+            "es": "Da igual cuál sea"
+          }
+        },
+        {
+          "text": {
+            "en": "It changes from day to day",
+            "es": "Cambia de un día a otro"
+          },
+          "wrong": {
+            "en": "Changes are hol..., hol....",
+            "es": "Los cambios son hol..., hol...."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "paros-kotoszok-c04",
+      "sentence": "Mind a fizetés, ___ a beosztás megfelel nekem.",
+      "options": [
+        "akár",
+        "mind",
+        "hol"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Both things: mind..., mind....",
+        "es": "Las dos cosas: mind..., mind...."
+      },
+      "wrong": {
+        "akár": {
+          "en": "akár does not pair with mind.",
+          "es": "akár no hace pareja con mind."
+        },
+        "hol": {
+          "en": "hol does not pair with mind either.",
+          "es": "hol tampoco hace pareja con mind."
+        }
+      },
+      "examples": [
+        "Mind a szoba, mind az étel jó volt.",
+        "Mind télen, mind nyáron nyitva van."
+      ],
+      "tr": {
+        "en": "Both the pay and the schedule suit me.",
+        "es": "Tanto el sueldo como el turno me convienen."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f04",
+      "kind": "form",
+      "verb": "jön",
+      "person": "vagy te",
+      "answer": "jössz",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-c05",
+      "sentence": "Nemhogy autóra, ___ még biciklire sincs pénzem.",
+      "options": [
+        "mint",
+        "akár",
+        "de"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The second half of nemhogy is de.",
+        "es": "La segunda mitad de nemhogy es de."
+      },
+      "wrong": {
+        "mint": {
+          "en": "mint compares two things and pairs with inkább.",
+          "es": "mint compara dos cosas y va con inkább."
+        },
+        "akár": {
+          "en": "akár needs akár in the first half.",
+          "es": "akár necesita akár en la primera mitad."
+        }
+      },
+      "examples": [
+        "Nemhogy nem segített, de még zavart is.",
+        "Nemhogy ebédre, de még kávéra sem volt időm."
+      ],
+      "tr": {
+        "en": "I don't even have money for a bike, let alone a car.",
+        "es": "No tengo dinero ni para una bicicleta, mucho menos para un coche."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f05",
+      "kind": "form",
+      "verb": "tanul",
+      "person": "mind én, mind Anna",
+      "answer": "tanulunk",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-c06",
+      "sentence": "Inkább gyalog megyek, ___ fél órát várjak a buszra.",
+      "options": [
+        "mintsem",
+        "mert",
+        "hanem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Rather this than that, with a verb like várjak: mintsem.",
+        "es": "Antes esto que aquello, con un verbo como várjak: mintsem."
+      },
+      "wrong": {
+        "mert": {
+          "en": "mert gives a reason and would need várok.",
+          "es": "mert da una razón y pediría várok."
+        },
+        "hanem": {
+          "en": "hanem corrects a negative sentence (nem..., hanem...).",
+          "es": "hanem corrige una frase negativa (nem..., hanem...)."
+        }
+      },
+      "examples": [
+        "Inkább éhes maradok, mintsem ezt megegyem.",
+        "Inkább otthon maradok, mintsem unatkozzak."
+      ],
+      "tr": {
+        "en": "I would rather walk than wait half an hour for the bus.",
+        "es": "Prefiero ir a pie antes que esperar media hora el autobús."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f06",
+      "kind": "form",
+      "verb": "inkább",
+      "person": "a második fél",
+      "answer": "mint",
+      "table": "halves",
+      "accept": [
+        "mintsem"
+      ]
+    },
+    {
+      "id": "paros-kotoszok-w02",
+      "kind": "why",
+      "es": "Mind én, mind a férjem tanárként dolgozunk.",
+      "target": "dolgozunk",
+      "tr": {
+        "en": "Both my husband and I work as teachers.",
+        "es": "Tanto mi marido como yo trabajamos de maestros."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "én is included: 'we'",
+            "es": "Incluye a én: «nosotros»"
+          }
+        },
+        {
+          "text": {
+            "en": "The last noun decides the form",
+            "es": "La forma la decide la última palabra"
+          },
+          "wrong": {
+            "en": "a férjem alone would take dolgozik.",
+            "es": "a férjem solo pediría dolgozik."
+          }
+        },
+        {
+          "text": {
+            "en": "mind always takes 'we'",
+            "es": "mind siempre pide «nosotros»"
+          },
+          "wrong": {
+            "en": "Mind Péter, mind Anna has no én, so no 'we'.",
+            "es": "Mind Péter, mind Anna no tiene én, así que no es «nosotros»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "paros-kotoszok-c07",
+      "sentence": "Akár hiszed, ___ nem, ötöst kaptam a vizsgán.",
+      "options": [
+        "hol",
+        "mind",
+        "akár"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The set phrase repeats akár: akár hiszed, akár nem.",
+        "es": "La frase fija repite akár: akár hiszed, akár nem."
+      },
+      "wrong": {
+        "hol": {
+          "en": "hol means 'now..., now...' and does not fit.",
+          "es": "hol significa «unas veces» y no encaja."
+        },
+        "mind": {
+          "en": "mind means 'both', not 'whether or not'.",
+          "es": "mind significa «tanto», no «lo creas o no»."
+        }
+      },
+      "examples": [
+        "Akár hiszed, akár nem, igaz.",
+        "Akár akarod, akár nem, el kell mennünk."
+      ],
+      "tr": {
+        "en": "Believe it or not, I got top marks in the exam.",
+        "es": "Lo creas o no, saqué la máxima nota en el examen."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f07",
+      "kind": "form",
+      "verb": "megy",
+      "person": "mind te, mind Anna",
+      "answer": "mentek",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-c08",
+      "sentence": "Mind én, mind a húgom Szegeden ___.",
+      "options": [
+        "tanultam",
+        "tanultunk",
+        "tanultak"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "én is in the pair, so the verb is 'we': tanultunk.",
+        "es": "én está en el par, así que el verbo va en «nosotros»: tanultunk."
+      },
+      "wrong": {
+        "tanultam": {
+          "en": "tanultam is only 'I studied', but two people are meant.",
+          "es": "tanultam es «estudié», pero son dos personas."
+        },
+        "tanultak": {
+          "en": "tanultak is 'they studied' and leaves me out.",
+          "es": "tanultak es «ellos estudiaron» y me deja fuera."
+        }
+      },
+      "examples": [
+        "Mind én, mind a férjem dolgozunk.",
+        "Én is, a bátyám is szeretünk olvasni."
+      ],
+      "tr": {
+        "en": "Both my sister and I studied in Szeged.",
+        "es": "Tanto mi hermana como yo estudiamos en Szeged."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f08",
+      "kind": "form",
+      "verb": "hol",
+      "person": "a második fél",
+      "answer": "hol",
+      "table": "halves"
+    },
+    {
+      "id": "paros-kotoszok-c09",
+      "sentence": "Vagy te ___ a gyerekért, vagy én megyek.",
+      "options": [
+        "mész",
+        "megyek",
+        "megy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The verb of the first half agrees with te: mész.",
+        "es": "El verbo de la primera mitad concuerda con te: mész."
+      },
+      "wrong": {
+        "megyek": {
+          "en": "megyek goes with én, not with te.",
+          "es": "megyek va con én, no con te."
+        },
+        "megy": {
+          "en": "megy goes with ő or Ön, not with te.",
+          "es": "megy va con ő o Ön, no con te."
+        }
+      },
+      "examples": [
+        "Vagy te főzöl, vagy én rendelek.",
+        "Vagy te jössz, vagy én megyek hozzád."
+      ],
+      "tr": {
+        "en": "Either you go for the child or I will.",
+        "es": "O vas tú por el niño o voy yo."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f09",
+      "kind": "form",
+      "verb": "jön",
+      "person": "mind én, mind Anna",
+      "answer": "jövünk",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-w03",
+      "kind": "why",
+      "es": "Nemhogy főzni nem tud, de még teát sem tud készíteni.",
+      "target": "Nemhogy",
+      "tr": {
+        "en": "He can't cook; he can't even make tea.",
+        "es": "No solo no sabe cocinar, ni siquiera sabe hacer té."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It says that he can cook",
+            "es": "Dice que sí sabe cocinar"
+          },
+          "wrong": {
+            "en": "Both halves are negative.",
+            "es": "Las dos mitades son negativas."
+          }
+        },
+        {
+          "text": {
+            "en": "It gives a choice between two skills",
+            "es": "Ofrece elegir entre dos habilidades"
+          },
+          "wrong": {
+            "en": "A choice is vagy..., vagy....",
+            "es": "La elección es vagy..., vagy...."
+          }
+        },
+        {
+          "text": {
+            "en": "First the harder, then the easier",
+            "es": "Primero lo difícil, luego lo fácil"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "paros-kotoszok-c10",
+      "sentence": "A kisfiam ___ sír, hol nevet, sosem tudom, mi következik.",
+      "options": [
+        "akár",
+        "vagy",
+        "hol"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The mood changes: hol..., hol....",
+        "es": "El ánimo cambia: hol..., hol...."
+      },
+      "wrong": {
+        "akár": {
+          "en": "akár would need akár later and a result that stays the same.",
+          "es": "akár pediría otro akár y un resultado igual."
+        },
+        "vagy": {
+          "en": "vagy would need vagy later and means a choice.",
+          "es": "vagy pediría otro vagy y significa elección."
+        }
+      },
+      "examples": [
+        "A vonat hol megáll, hol elindul.",
+        "Hol nevet, hol haragszik."
+      ],
+      "tr": {
+        "en": "My little son now cries, now laughs, I never know what comes next.",
+        "es": "Mi hijito a ratos llora, a ratos ríe; nunca sé qué viene."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f10",
+      "kind": "form",
+      "verb": "megy",
+      "person": "vagy te",
+      "answer": "mész",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-c11",
+      "sentence": "Péter is, Anna ___ velünk jön a hétvégén.",
+      "options": [
+        "is",
+        "sem",
+        "vagy"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Both of them: is..., is....",
+        "es": "Los dos: is..., is...."
+      },
+      "wrong": {
+        "sem": {
+          "en": "sem belongs to a negative sentence (Péter sem, Anna sem).",
+          "es": "sem es para frases negativas (Péter sem, Anna sem)."
+        },
+        "vagy": {
+          "en": "vagy would mean one of them, but the first half says is.",
+          "es": "vagy significaría uno de los dos, pero la primera mitad dice is."
+        }
+      },
+      "examples": [
+        "Reggel is, este is dolgozom.",
+        "Kávét is, teát is kérek."
+      ],
+      "tr": {
+        "en": "Both Péter and Anna are coming with us at the weekend.",
+        "es": "Péter y Anna vienen los dos con nosotros el fin de semana."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f11",
+      "kind": "form",
+      "verb": "jön",
+      "person": "mind te, mind Anna",
+      "answer": "jöttök",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-c12",
+      "sentence": "A szomszéd ___ nem segített, de még zavart is.",
+      "options": [
+        "akár",
+        "nemhogy",
+        "hol"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Not only no help, but the opposite: nemhogy..., de még....",
+        "es": "No solo no ayudó, sino al contrario: nemhogy..., de még...."
+      },
+      "wrong": {
+        "akár": {
+          "en": "akár needs a second akár.",
+          "es": "akár pide otro akár: akár..., akár...."
+        },
+        "hol": {
+          "en": "hol needs a second hol.",
+          "es": "hol pide otro hol: hol..., hol...."
+        }
+      },
+      "examples": [
+        "Nemhogy fizetett volna, de még kölcsönt is kért.",
+        "Nemhogy melegebb lenne, de még havazik is."
+      ],
+      "tr": {
+        "en": "The neighbour not only did not help, he even got in the way.",
+        "es": "El vecino no solo no ayudó, sino que encima estorbó."
+      }
+    },
+    {
+      "id": "paros-kotoszok-f12",
+      "kind": "form",
+      "verb": "tanul",
+      "person": "vagy te",
+      "answer": "tanulsz",
+      "table": "who-verb"
+    },
+    {
+      "id": "paros-kotoszok-w04",
+      "kind": "why",
+      "es": "A fogam hol fáj, hol nem.",
+      "target": "hol",
+      "tr": {
+        "en": "My tooth hurts off and on.",
+        "es": "A ratos me duele la muela y a ratos no."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It asks where it hurts",
+            "es": "Pregunta dónde duele"
+          },
+          "wrong": {
+            "en": "Hol? as a question means 'where', but here it comes twice as a pair.",
+            "es": "Hol? como pregunta es «dónde», pero aquí va dos veces en pareja."
+          }
+        },
+        {
+          "text": {
+            "en": "Off and on: it changes",
+            "es": "A ratos: va cambiando"
+          }
+        },
+        {
+          "text": {
+            "en": "It says the place keeps moving",
+            "es": "Dice que el lugar cambia"
+          },
+          "wrong": {
+            "en": "The pair is fáj / nem: only the pain changes.",
+            "es": "El par es fáj / nem: solo cambia el dolor."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "paros-kotoszok-c13",
+      "sentence": "Inkább teát kérek, ___ kávét.",
+      "options": [
+        "mint",
+        "hanem",
+        "de"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "inkább is followed by mint.",
+        "es": "Después de inkább va mint."
+      },
+      "wrong": {
+        "hanem": {
+          "en": "hanem needs a negative first half: Nem kávét, hanem teát kérek.",
+          "es": "hanem pide una primera parte negativa: Nem kávét, hanem teát kérek."
+        },
+        "de": {
+          "en": "de joins two opposite statements, not a preference.",
+          "es": "de une dos ideas opuestas, no una preferencia."
+        }
+      },
+      "examples": [
+        "Inkább ma, mint holnap.",
+        "Inkább vonattal megyek, mint busszal."
+      ],
+      "tr": {
+        "en": "I would rather have tea than coffee.",
+        "es": "Prefiero té antes que café."
+      }
+    },
+    {
+      "id": "paros-kotoszok-c14",
+      "sentence": "Bármelyik jó: akár busszal, ___ vonattal jöhetsz.",
+      "options": [
+        "hol",
+        "mind",
+        "akár"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Either way is fine: akár..., akár....",
+        "es": "Cualquiera sirve: akár..., akár...."
+      },
+      "wrong": {
+        "hol": {
+          "en": "hol is about changing moments.",
+          "es": "hol habla de momentos que cambian."
+        },
+        "mind": {
+          "en": "mind would mean you come by both.",
+          "es": "mind significaría que vienes en los dos."
+        }
+      },
+      "examples": [
+        "Akár hétfőn, akár kedden jó nekem.",
+        "Akár kártyával, akár készpénzzel fizethet."
+      ],
+      "tr": {
+        "en": "Either is fine: you can come by bus or by train.",
+        "es": "Cualquiera está bien: puedes venir en autobús o en tren."
+      }
+    }
+  ]
+}

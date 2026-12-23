@@ -1,0 +1,1025 @@
+{
+  "schema": 2,
+  "topic": "valo-hatatlan",
+  "level": "C1",
+  "title": {
+    "en": "való and -hatatlan: nekem való, megoldhatatlan",
+    "es": "való y -hatatlan: nekem való, megoldhatatlan"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Two tools of educated Hungarian. való is a small link that lets a phrase like 'to Budapest' stand before a noun, and it also means 'right for someone'. The ending -hatatlan/-hetetlen makes one word out of 'cannot be done': megoldhatatlan is 'unsolvable'.",
+        "es": "Dos herramientas del húngaro culto. való es un enlace que permite poner algo como «a Budapest» delante de un sustantivo, y además significa «apropiado para alguien». La terminación -hatatlan/-hetetlen convierte «no se puede hacer» en una sola palabra: megoldhatatlan es «irresoluble»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "impossible-forms",
+      "title": {
+        "en": "From 'can be' to 'cannot be'",
+        "es": "De «se puede» a «no se puede»"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "Can be",
+          "es": "Se puede"
+        },
+        {
+          "en": "Cannot be",
+          "es": "No se puede"
+        }
+      ],
+      "rows": [
+        [
+          "megold",
+          "megoldható",
+          "megoldhatatlan"
+        ],
+        [
+          "elfelejt",
+          "elfelejthető",
+          "elfelejthetetlen"
+        ],
+        [
+          "olvas",
+          "olvasható",
+          "olvashatatlan"
+        ],
+        [
+          "hisz",
+          "hihető",
+          "hihetetlen"
+        ],
+        [
+          "ért",
+          "érthető",
+          "érthetetlen"
+        ],
+        [
+          "elvisel",
+          "elviselhető",
+          "elviselhetetlen"
+        ],
+        [
+          "elkerül",
+          "elkerülhető",
+          "elkerülhetetlen"
+        ],
+        [
+          "eszik",
+          "ehető",
+          "ehetetlen"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "nivalo-forms",
+      "title": {
+        "en": "Things to do: -nivaló",
+        "es": "Cosas que hacer: -nivaló"
+      },
+      "header": [
+        {
+          "en": "Verb",
+          "es": "Verbo"
+        },
+        {
+          "en": "Noun",
+          "es": "Sustantivo"
+        }
+      ],
+      "rows": [
+        [
+          "tenni",
+          "tennivaló"
+        ],
+        [
+          "látni",
+          "látnivaló"
+        ],
+        [
+          "enni",
+          "ennivaló"
+        ],
+        [
+          "inni",
+          "innivaló"
+        ],
+        [
+          "olvasni",
+          "olvasnivaló"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "való as a link and as 'right for'",
+        "es": "való como enlace y como «apropiado»"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "A phrase with an ending (Budapestre, veled) cannot simply stand before a noun: put való after it. The article goes first.",
+            "es": "Una palabra con terminación (Budapestre, veled) no se pone sin más delante de un sustantivo: añade való. El artículo va primero."
+          },
+          "examples": [
+            {
+              "es": "A Budapestre való utazás két órát tart.",
+              "tr": {
+                "en": "The journey to Budapest takes two hours.",
+                "es": "El viaje a Budapest dura dos horas."
+              }
+            },
+            {
+              "es": "A veled való beszélgetés sokat segített.",
+              "tr": {
+                "en": "The talk with you helped a lot.",
+                "es": "La plática contigo me ayudó mucho."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Ez nekem való / nem nekem való: it suits me, it is for me, or not.",
+            "es": "Ez nekem való / nem nekem való: va conmigo, es para mí, o no."
+          },
+          "examples": [
+            {
+              "es": "Ez a munka nem nekem való.",
+              "tr": {
+                "en": "This job is not for me.",
+                "es": "Este trabajo no es para mí."
+              }
+            },
+            {
+              "es": "A film nem gyereknek való.",
+              "tr": {
+                "en": "The film is not suitable for a child.",
+                "es": "La película no es para niños."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Mire való? asks what something is used for.",
+            "es": "Mire való? pregunta para qué sirve algo."
+          },
+          "examples": [
+            {
+              "es": "Mire való ez a gomb?",
+              "tr": {
+                "en": "What is this button for?",
+                "es": "¿Para qué sirve este botón?"
+              }
+            },
+            {
+              "es": "A kés vágásra való.",
+              "tr": {
+                "en": "A knife is for cutting.",
+                "es": "El cuchillo es para cortar."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The same való ends nouns: tennivaló 'things to do', látnivaló 'sights'.",
+            "es": "El mismo való forma sustantivos: tennivaló «cosas pendientes», látnivaló «lugares para ver»."
+          },
+          "examples": [
+            {
+              "es": "Sok a tennivalóm.",
+              "tr": {
+                "en": "I have a lot to do.",
+                "es": "Tengo mucho que hacer."
+              }
+            },
+            {
+              "es": "A városban sok a látnivaló.",
+              "tr": {
+                "en": "There is a lot to see in the town.",
+                "es": "En la ciudad hay mucho que ver."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "-hatatlan and -hetetlen",
+        "es": "-hatatlan y -hetetlen"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "Add -hatatlan to back-vowel verbs and -hetetlen to front-vowel verbs (iszik is an exception: ihatatlan). The word says that something can never be done, or that it is extreme.",
+            "es": "Añade -hatatlan a los verbos de vocales posteriores y -hetetlen a los de vocales anteriores (iszik es una excepción: ihatatlan). La palabra dice que algo no se puede hacer, o que es extremo."
+          },
+          "examples": [
+            {
+              "es": "Ez a feladat megoldhatatlan.",
+              "tr": {
+                "en": "This task is unsolvable.",
+                "es": "Este problema es irresoluble."
+              }
+            },
+            {
+              "es": "Az este elfelejthetetlen volt.",
+              "tr": {
+                "en": "The evening was unforgettable.",
+                "es": "La velada fue inolvidable."
+              }
+            },
+            {
+              "es": "A zaj elviselhetetlen.",
+              "tr": {
+                "en": "The noise is unbearable.",
+                "es": "El ruido es insoportable."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "hihetetlen is also an exclamation: unbelievable!",
+            "es": "hihetetlen también sirve de exclamación: ¡increíble!"
+          },
+          "examples": [
+            {
+              "es": "Hihetetlen, hogy már június van!",
+              "tr": {
+                "en": "Unbelievable that it is June already!",
+                "es": "¡Increíble que ya sea junio!"
+              }
+            },
+            {
+              "es": "Hihetetlen, milyen drága lett a kenyér.",
+              "tr": {
+                "en": "It's incredible how expensive bread has become.",
+                "es": "Es increíble lo caro que se puso el pan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "láthatatlan or nem látható",
+        "es": "láthatatlan o nem látható"
+      },
+      "pairs": [
+        {
+          "a": "A baktériumok szabad szemmel láthatatlanok.",
+          "b": "A hegy ma a ködben nem látható.",
+          "note": {
+            "en": "láthatatlan is a quality of the thing. nem látható says that it cannot be seen here and now.",
+            "es": "láthatatlan es una cualidad de la cosa. nem látható dice que aquí y ahora no se ve."
+          },
+          "examples": [
+            {
+              "es": "Az írás olvashatatlan.",
+              "tr": {
+                "en": "The writing is illegible.",
+                "es": "La letra es ilegible."
+              }
+            },
+            {
+              "es": "Az oldal most nem olvasható.",
+              "tr": {
+                "en": "The page cannot be read at the moment.",
+                "es": "La página no se puede leer por ahora."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Trap: -atlan alone means 'not done yet', not 'impossible'. olvasatlan is 'unread', olvashatatlan is 'illegible'.",
+        "es": "Trampa: -atlan solo significa «sin hacer», no «imposible». olvasatlan es «sin leer», olvashatatlan es «ilegible»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "The word való links a phrase to a noun: «a Budapestre való utazás». It also says if something suits you: «Ez nem nekem való». When something cannot be done, one long word is enough: «megoldhatatlan», «olvashatatlan», «elfelejthetetlen». And to be amazed, say «Hihetetlen!»",
+    "es": "La palabra való une una frase con un sustantivo: «a Budapestre való utazás». También dice si algo va contigo: «Ez nem nekem való». Cuando algo no se puede hacer, basta una palabra larga: «megoldhatatlan», «olvashatatlan», «elfelejthetetlen». Y para asombrarte, di «Hihetetlen!»"
+  },
+  "items": [
+    {
+      "id": "valo-hatatlan-c01",
+      "sentence": "A Budapestre ___ utazás két órát tart.",
+      "options": [
+        "volt",
+        "való",
+        "lévő"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A phrase with -re needs való before the noun.",
+        "es": "Una palabra con -re necesita való antes del sustantivo."
+      },
+      "wrong": {
+        "volt": {
+          "en": "volt means 'former' (a volt főnököm), not a link.",
+          "es": "volt significa «ex» (a volt főnököm), no enlaza."
+        },
+        "lévő": {
+          "en": "lévő means 'being somewhere' (a Budapesten lévő ház), not movement towards.",
+          "es": "lévő es «que está en un lugar» (a Budapesten lévő ház), no dirección."
+        }
+      },
+      "examples": [
+        "A tengerhez való utazás hosszú.",
+        "Az országba való belépéshez útlevél kell."
+      ],
+      "tr": {
+        "en": "The journey to Budapest takes two hours.",
+        "es": "El viaje a Budapest dura dos horas."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f01",
+      "kind": "form",
+      "verb": "megold",
+      "person": "nem lehet",
+      "answer": "megoldhatatlan",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-c02",
+      "sentence": "Egész nap egyedül ülni egy irodában? Ez nem ___ való.",
+      "options": [
+        "nekem",
+        "engem",
+        "velem"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "'Right for me' is nekem való.",
+        "es": "«Para mí» es nekem való."
+      },
+      "wrong": {
+        "engem": {
+          "en": "engem is the object form ('me' as in 'sees me').",
+          "es": "engem es el objeto («me ve»)."
+        },
+        "velem": {
+          "en": "velem means 'with me'.",
+          "es": "velem significa «conmigo»."
+        }
+      },
+      "examples": [
+        "Ez a kabát nem neked való.",
+        "A síelés nem nekünk való."
+      ],
+      "tr": {
+        "en": "Sitting alone in an office all day? That is not for me.",
+        "es": "¿Estar solo todo el día en una oficina? Eso no es para mí."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f02",
+      "kind": "form",
+      "verb": "tenni",
+      "person": "-nivaló",
+      "answer": "tennivaló",
+      "table": "nivalo-forms"
+    },
+    {
+      "id": "valo-hatatlan-c03",
+      "sentence": "Ebben a városban sok a ___, érdemes több napig maradni.",
+      "options": [
+        "látható",
+        "látás",
+        "látnivaló"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Things worth seeing: látnivaló.",
+        "es": "Cosas dignas de ver: látnivaló."
+      },
+      "wrong": {
+        "látható": {
+          "en": "látható is an adjective, 'visible'.",
+          "es": "látható es un adjetivo, «visible»."
+        },
+        "látás": {
+          "en": "látás means 'eyesight'.",
+          "es": "látás significa «la vista»."
+        }
+      },
+      "examples": [
+        "Pécsen is sok a látnivaló.",
+        "Megnéztük a látnivalókat."
+      ],
+      "tr": {
+        "en": "This town has a lot of sights, it is worth staying several days.",
+        "es": "En esta ciudad hay mucho que ver, vale la pena quedarse varios días."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f03",
+      "kind": "form",
+      "verb": "elfelejt",
+      "person": "nem lehet",
+      "answer": "elfelejthetetlen",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-w01",
+      "kind": "why",
+      "es": "A Budapestre való utazás fárasztó volt.",
+      "target": "való",
+      "tr": {
+        "en": "The journey to Budapest was tiring.",
+        "es": "El viaje a Budapest fue cansado."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It means the journey is suitable",
+            "es": "Significa que el viaje es apropiado"
+          },
+          "wrong": {
+            "en": "'Suitable' needs to say for whom or for what: nekem való, vágásra való.",
+            "es": "«Apropiado» necesita decir para quién o para qué: nekem való, vágásra való."
+          }
+        },
+        {
+          "text": {
+            "en": "It links the place to the noun",
+            "es": "Une el lugar con el sustantivo"
+          }
+        },
+        {
+          "text": {
+            "en": "It means the journey is in the past",
+            "es": "Significa que el viaje es pasado"
+          },
+          "wrong": {
+            "en": "The past is shown by volt at the end.",
+            "es": "El pasado lo marca volt al final."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "valo-hatatlan-c04",
+      "sentence": "Ma nem érek rá, rengeteg a ___ az irodában.",
+      "options": [
+        "tehető",
+        "tennivaló",
+        "tevés"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Things waiting to be done: tennivaló.",
+        "es": "Cosas pendientes: tennivaló."
+      },
+      "wrong": {
+        "tehető": {
+          "en": "tehető means 'that can be done' and is an adjective.",
+          "es": "tehető significa «que se puede hacer» y es adjetivo."
+        },
+        "tevés": {
+          "en": "tevés is only the act of putting or doing, not a list of tasks.",
+          "es": "tevés es el acto de poner o hacer, no una lista de tareas."
+        }
+      },
+      "examples": [
+        "Sok a tennivalóm otthon is.",
+        "Mi a tennivaló?"
+      ],
+      "tr": {
+        "en": "I'm not free today, there is loads to do in the office.",
+        "es": "Hoy no tengo tiempo, hay muchísimo que hacer en la oficina."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f04",
+      "kind": "form",
+      "verb": "olvas",
+      "person": "nem lehet",
+      "answer": "olvashatatlan",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-c05",
+      "sentence": "Olyan csúnyán ír, hogy a levele teljesen ___.",
+      "options": [
+        "olvasatlan",
+        "olvasható",
+        "olvashatatlan"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It cannot be read: olvashatatlan.",
+        "es": "No se puede leer: olvashatatlan."
+      },
+      "wrong": {
+        "olvasatlan": {
+          "en": "olvasatlan means 'unread': nobody has read it yet.",
+          "es": "olvasatlan significa «sin leer»."
+        },
+        "olvasható": {
+          "en": "olvasható means 'readable', the opposite.",
+          "es": "olvasható significa «legible», lo contrario."
+        }
+      },
+      "examples": [
+        "Az aláírása olvashatatlan.",
+        "A régi levél olvashatatlan."
+      ],
+      "tr": {
+        "en": "He writes so badly that his letter is completely illegible.",
+        "es": "Escribe tan feo que su carta es totalmente ilegible."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f05",
+      "kind": "form",
+      "verb": "látni",
+      "person": "-nivaló",
+      "answer": "látnivaló",
+      "table": "nivalo-forms"
+    },
+    {
+      "id": "valo-hatatlan-c06",
+      "sentence": "A tavalyi nyaralás ___ volt, még ma is emlékszem minden napra.",
+      "options": [
+        "elfelejthetetlen",
+        "elfelejtett",
+        "elfelejthető"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You cannot forget it: elfelejthetetlen.",
+        "es": "No se puede olvidar: elfelejthetetlen."
+      },
+      "wrong": {
+        "elfelejtett": {
+          "en": "elfelejtett means 'forgotten'.",
+          "es": "elfelejtett significa «olvidado»."
+        },
+        "elfelejthető": {
+          "en": "elfelejthető means 'forgettable', the opposite.",
+          "es": "elfelejthető significa «olvidable», lo contrario."
+        }
+      },
+      "examples": [
+        "Elfelejthetetlen este volt.",
+        "Ez az élmény elfelejthetetlen."
+      ],
+      "tr": {
+        "en": "Last year's holiday was unforgettable, I still remember every day.",
+        "es": "Las vacaciones del año pasado fueron inolvidables, todavía recuerdo cada día."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f06",
+      "kind": "form",
+      "verb": "hisz",
+      "person": "nem lehet",
+      "answer": "hihetetlen",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-w02",
+      "kind": "why",
+      "es": "A hegy ma a ködben nem látható.",
+      "target": "látható",
+      "tr": {
+        "en": "The mountain is not visible in the fog today.",
+        "es": "La montaña hoy no se ve por la niebla."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It cannot be seen right now",
+            "es": "Ahora mismo no se puede ver"
+          }
+        },
+        {
+          "text": {
+            "en": "It says the mountain can never be seen",
+            "es": "Dice que la montaña nunca se ve"
+          },
+          "wrong": {
+            "en": "That would be láthatatlan.",
+            "es": "Eso sería láthatatlan."
+          }
+        },
+        {
+          "text": {
+            "en": "It says that nobody has looked yet",
+            "es": "Dice que nadie ha mirado aún"
+          },
+          "wrong": {
+            "en": "'Not yet seen' is látatlan, not látható.",
+            "es": "«Sin ver» es látatlan, no látható."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "valo-hatatlan-c07",
+      "sentence": "___, mennyibe kerül most egy albérlet!",
+      "options": [
+        "Hihető",
+        "Hiteles",
+        "Hihetetlen"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Amazement: Hihetetlen!",
+        "es": "Asombro: ¡Hihetetlen!"
+      },
+      "wrong": {
+        "Hihető": {
+          "en": "Hihető means 'believable', the opposite of amazement.",
+          "es": "Hihető significa «creíble», lo contrario del asombro."
+        },
+        "Hiteles": {
+          "en": "Hiteles means 'authentic, credible' (hiteles forrás).",
+          "es": "Hiteles significa «auténtico, fidedigno» (hiteles forrás)."
+        }
+      },
+      "examples": [
+        "Hihetetlen, de igaz.",
+        "Hihetetlen, mennyit dolgozik."
+      ],
+      "tr": {
+        "en": "It's unbelievable what a rented flat costs now!",
+        "es": "¡Es increíble lo que cuesta ahora rentar un departamento!"
+      }
+    },
+    {
+      "id": "valo-hatatlan-f07",
+      "kind": "form",
+      "verb": "ért",
+      "person": "nem lehet",
+      "answer": "érthetetlen",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-c08",
+      "sentence": "A nyomtató annyira régi, hogy már ___, újat kell vennünk.",
+      "options": [
+        "javítatlan",
+        "javíthatatlan",
+        "javítható"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "It cannot be repaired: javíthatatlan.",
+        "es": "No se puede arreglar: javíthatatlan."
+      },
+      "wrong": {
+        "javítatlan": {
+          "en": "javítatlan means 'not yet corrected or repaired'.",
+          "es": "javítatlan significa «sin corregir o sin arreglar»."
+        },
+        "javítható": {
+          "en": "javítható means 'repairable', then we would not buy a new one.",
+          "es": "javítható significa «reparable»; entonces no compraríamos otra."
+        }
+      },
+      "examples": [
+        "A hiba javíthatatlan.",
+        "Péter javíthatatlan optimista."
+      ],
+      "tr": {
+        "en": "The printer is so old that it can't be repaired any more, we need a new one.",
+        "es": "La impresora es tan vieja que ya no tiene arreglo, hay que comprar otra."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f08",
+      "kind": "form",
+      "verb": "enni",
+      "person": "-nivaló",
+      "answer": "ennivaló",
+      "table": "nivalo-forms"
+    },
+    {
+      "id": "valo-hatatlan-c09",
+      "sentence": "A baktériumok szabad szemmel ___, csak mikroszkóp alatt vizsgálhatók.",
+      "options": [
+        "láthatatlanok",
+        "látatlanok",
+        "láthatók"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A lasting quality: láthatatlanok.",
+        "es": "Una cualidad permanente: láthatatlanok."
+      },
+      "wrong": {
+        "látatlanok": {
+          "en": "látatlan means 'without having seen it' (látatlanban megvettem).",
+          "es": "látatlan significa «sin haberlo visto» (látatlanban megvettem)."
+        },
+        "láthatók": {
+          "en": "láthatók means 'visible', and then we would not need a microscope.",
+          "es": "láthatók significa «visibles», y entonces no haría falta microscopio."
+        }
+      },
+      "examples": [
+        "A vírusok is láthatatlanok.",
+        "A gáz láthatatlan."
+      ],
+      "tr": {
+        "en": "Bacteria are invisible to the naked eye and can only be examined under a microscope.",
+        "es": "Las bacterias son invisibles a simple vista y solo se examinan con microscopio."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f09",
+      "kind": "form",
+      "verb": "elvisel",
+      "person": "nem lehet",
+      "answer": "elviselhetetlen",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-w03",
+      "kind": "why",
+      "es": "Ez a zaj elviselhetetlen.",
+      "target": "elviselhetetlen",
+      "tr": {
+        "en": "This noise is unbearable.",
+        "es": "Este ruido es insoportable."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It says the noise is not there yet",
+            "es": "Dice que el ruido aún no está"
+          },
+          "wrong": {
+            "en": "The noise is here and it is too much.",
+            "es": "El ruido está y es excesivo."
+          }
+        },
+        {
+          "text": {
+            "en": "It says somebody does not want to stand it",
+            "es": "Dice que alguien no quiere aguantarlo"
+          },
+          "wrong": {
+            "en": "-hetetlen is about 'cannot', not about wishes.",
+            "es": "-hetetlen habla de «no poder», no de querer."
+          }
+        },
+        {
+          "text": {
+            "en": "One word says: nobody can stand it",
+            "es": "Una palabra dice: no se puede aguantar"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "valo-hatatlan-c10",
+      "sentence": "A csapvíz itt sós és büdös, egyszerűen ___.",
+      "options": [
+        "iható",
+        "innivaló",
+        "ihatatlan"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It cannot be drunk: ihatatlan.",
+        "es": "No se puede beber: ihatatlan."
+      },
+      "wrong": {
+        "iható": {
+          "en": "iható means 'drinkable', the opposite.",
+          "es": "iható significa «potable», lo contrario."
+        },
+        "innivaló": {
+          "en": "innivaló is a noun: 'something to drink'.",
+          "es": "innivaló es sustantivo: «algo de beber»."
+        }
+      },
+      "examples": [
+        "Ez a kávé ihatatlan.",
+        "A leves olyan sós, hogy ehetetlen."
+      ],
+      "tr": {
+        "en": "The tap water here is salty and smelly, simply undrinkable.",
+        "es": "El agua de la llave aquí es salada y apestosa, simplemente no se puede beber."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f10",
+      "kind": "form",
+      "verb": "elkerül",
+      "person": "nem lehet",
+      "answer": "elkerülhetetlen",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-c11",
+      "sentence": "Mire ___ ez a gomb a gépen?",
+      "options": [
+        "való",
+        "lévő",
+        "lenni"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "What is it for? Mire való?",
+        "es": "¿Para qué sirve? Mire való?"
+      },
+      "wrong": {
+        "lévő": {
+          "en": "lévő needs a place and a noun after it.",
+          "es": "lévő necesita un lugar y un sustantivo detrás."
+        },
+        "lenni": {
+          "en": "lenni is 'to be', it cannot be the verb of this question.",
+          "es": "lenni es «ser/estar», no puede ser el verbo de esta pregunta."
+        }
+      },
+      "examples": [
+        "Mire való ez a kulcs?",
+        "Ez a kendő törlésre való."
+      ],
+      "tr": {
+        "en": "What is this button on the machine for?",
+        "es": "¿Para qué sirve este botón del aparato?"
+      }
+    },
+    {
+      "id": "valo-hatatlan-f11",
+      "kind": "form",
+      "verb": "inni",
+      "person": "-nivaló",
+      "answer": "innivaló",
+      "table": "nivalo-forms"
+    },
+    {
+      "id": "valo-hatatlan-c12",
+      "sentence": "Ez a film nem gyereknek ___, túl sok benne a vér.",
+      "options": [
+        "lehető",
+        "való",
+        "lévő"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Suitable for someone: -nak való.",
+        "es": "Apropiado para alguien: -nak való."
+      },
+      "wrong": {
+        "lehető": {
+          "en": "lehető means 'possible' (a lehető leghamarabb).",
+          "es": "lehető significa «posible» (a lehető leghamarabb)."
+        },
+        "lévő": {
+          "en": "lévő means 'being somewhere'.",
+          "es": "lévő significa «que está en algún lugar»."
+        }
+      },
+      "examples": [
+        "Ez a játék nem kisgyereknek való.",
+        "A hideg víz nem nekem való."
+      ],
+      "tr": {
+        "en": "This film is not for children, there is too much blood in it.",
+        "es": "Esta película no es para niños, tiene demasiada sangre."
+      }
+    },
+    {
+      "id": "valo-hatatlan-f12",
+      "kind": "form",
+      "verb": "eszik",
+      "person": "nem lehet",
+      "answer": "ehetetlen",
+      "table": "impossible-forms"
+    },
+    {
+      "id": "valo-hatatlan-w04",
+      "kind": "why",
+      "es": "Van valami ennivaló a hűtőben?",
+      "target": "ennivaló",
+      "tr": {
+        "en": "Is there anything to eat in the fridge?",
+        "es": "¿Hay algo de comer en el refrigerador?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It means 'edible' as a quality",
+            "es": "Significa «comestible» como cualidad"
+          },
+          "wrong": {
+            "en": "Edible is ehető.",
+            "es": "Comestible es ehető."
+          }
+        },
+        {
+          "text": {
+            "en": "It is a noun: something to eat",
+            "es": "Es un sustantivo: algo de comer"
+          }
+        },
+        {
+          "text": {
+            "en": "It means someone is eating",
+            "es": "Significa que alguien está comiendo"
+          },
+          "wrong": {
+            "en": "Nobody is eating; we ask about food.",
+            "es": "Nadie come; se pregunta por comida."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "valo-hatatlan-c13",
+      "sentence": "A vita ___ volt, mert mindketten ugyanazt az állást akarták.",
+      "options": [
+        "elkerülhetetlen",
+        "elkerült",
+        "elkerülő"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It could not be avoided: elkerülhetetlen.",
+        "es": "No se podía evitar: elkerülhetetlen."
+      },
+      "wrong": {
+        "elkerült": {
+          "en": "elkerült means 'avoided', but the argument happened.",
+          "es": "elkerült significa «evitado», y la discusión sí ocurrió."
+        },
+        "elkerülő": {
+          "en": "elkerülő means 'bypassing' (elkerülő út).",
+          "es": "elkerülő significa «que rodea» (elkerülő út)."
+        }
+      },
+      "examples": [
+        "A változás elkerülhetetlen.",
+        "A késés elkerülhetetlen volt."
+      ],
+      "tr": {
+        "en": "The argument was inevitable, because both wanted the same job.",
+        "es": "La discusión era inevitable porque los dos querían el mismo puesto."
+      }
+    },
+    {
+      "id": "valo-hatatlan-c14",
+      "sentence": "Ez a feladat nem ___, csak sok idő kell hozzá.",
+      "options": [
+        "megoldható",
+        "megoldó",
+        "megoldhatatlan"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It is not unsolvable, only slow: megoldhatatlan.",
+        "es": "No es irresoluble, solo lleva tiempo: megoldhatatlan."
+      },
+      "wrong": {
+        "megoldható": {
+          "en": "nem megoldható would say it cannot be solved, but then time would not help.",
+          "es": "nem megoldható diría que no tiene solución, y entonces el tiempo no ayudaría."
+        },
+        "megoldó": {
+          "en": "megoldó means 'solving' (a megoldó kulcs).",
+          "es": "megoldó significa «que resuelve»."
+        }
+      },
+      "examples": [
+        "A gond nem megoldhatatlan.",
+        "Nincs megoldhatatlan helyzet."
+      ],
+      "tr": {
+        "en": "This task is not unsolvable, it just takes a lot of time.",
+        "es": "Este problema no es irresoluble, solo requiere mucho tiempo."
+      }
+    }
+  ]
+}

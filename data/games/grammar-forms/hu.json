@@ -5,6 +5,86 @@
     "es": "el, la, los, las (artículo definido)",
     "de": "der, die, das (bestimmter Artikel)"
   },
+  "abba": {
+    "en": "into that",
+    "es": "a ese, a esa",
+    "de": "in jenes, in das"
+  },
+  "adatok": {
+    "en": "data",
+    "es": "datos",
+    "de": "Daten"
+  },
+  "ajtót": {
+    "en": "door (object)",
+    "es": "puerta (objeto)",
+    "de": "Tür (Akkusativ)"
+  },
+  "akarna": {
+    "en": "he, she would want",
+    "es": "querría",
+    "de": "er, sie würde wollen"
+  },
+  "akarod": {
+    "en": "you want it",
+    "es": "lo quieres",
+    "de": "du willst es"
+  },
+  "akarták": {
+    "en": "they wanted it",
+    "es": "lo querían",
+    "de": "sie wollten"
+  },
+  "akkora": {
+    "en": "that big, as big",
+    "es": "de ese tamaño, tan grande",
+    "de": "so groß"
+  },
+  "albérlet": {
+    "en": "rented apartment",
+    "es": "departamento en renta",
+    "de": "Mietwohnung"
+  },
+  "alhat": {
+    "en": "he, she can sleep",
+    "es": "puede dormir",
+    "de": "er, sie darf schlafen"
+  },
+  "almát": {
+    "en": "apple (object)",
+    "es": "manzana (objeto)",
+    "de": "Apfel (Akkusativ)"
+  },
+  "aludjanak": {
+    "en": "let them sleep",
+    "es": "que duerman",
+    "de": "sie sollen schlafen"
+  },
+  "aludjon": {
+    "en": "let him, her sleep",
+    "es": "que duerma",
+    "de": "er, sie soll schlafen"
+  },
+  "aludtam": {
+    "en": "I slept",
+    "es": "dormí",
+    "de": "ich habe geschlafen"
+  },
+  "aláírtam": {
+    "en": "I signed it",
+    "es": "lo firmé",
+    "de": "ich habe unterschrieben"
+  },
+  "aláírtuk": {
+    "en": "we signed it",
+    "es": "lo firmamos",
+    "de": "wir haben unterschrieben"
+  },
+  "aláírása": {
+    "en": "his, her signature",
+    "es": "su firma",
+    "de": "seine, ihre Unterschrift"
+  },
   "amely": {
     "level": "B1",
     "en": "which, that",
@@ -16,6 +96,71 @@
     "en": "which (one of several)",
     "es": "el cual, cuál (entre varios)",
     "de": "welcher (von mehreren)"
+  },
+  "amilyen": {
+    "en": "like the one, what kind",
+    "es": "como el que, cual",
+    "de": "wie der, so wie"
+  },
+  "amit": {
+    "en": "what, which (object)",
+    "es": "lo que (objeto)",
+    "de": "was (Akkusativ)"
+  },
+  "amióta": {
+    "en": "ever since",
+    "es": "desde que",
+    "de": "seit, seitdem"
+  },
+  "annyit": {
+    "en": "that much, so much",
+    "es": "tanto",
+    "de": "so viel"
+  },
+  "anyagi": {
+    "en": "financial, material",
+    "es": "económico, material",
+    "de": "finanziell, materiell"
+  },
+  "anyagilag": {
+    "en": "financially",
+    "es": "económicamente",
+    "de": "finanziell"
+  },
+  "anyjának": {
+    "en": "to his, her mother",
+    "es": "a su mamá",
+    "de": "seiner, ihrer Mutter"
+  },
+  "asztalhoz": {
+    "en": "to the table",
+    "es": "a la mesa",
+    "de": "an den Tisch"
+  },
+  "autód": {
+    "en": "your car",
+    "es": "tu coche",
+    "de": "dein Auto"
+  },
+  "autója": {
+    "en": "his, her car",
+    "es": "su coche",
+    "de": "sein, ihr Auto"
+  },
+  "autójával": {
+    "en": "with his, her car",
+    "es": "con su coche",
+    "de": "mit seinem, ihrem Auto"
+  },
+  "autóra": {
+    "en": "for a car",
+    "es": "para un coche",
+    "de": "für ein Auto"
+  },
+  "autót": {
+    "en": "car (object)",
+    "es": "coche (objeto)",
+    "de": "Auto (Akkusativ)"
   },
   "az": {
     "level": "A1",
@@ -29,11 +174,76 @@
     "es": "eso (objeto directo)",
     "de": "das (Akkusativ)"
   },
+  "baktériumok": {
+    "en": "bacteria",
+    "es": "bacterias",
+    "de": "Bakterien"
+  },
+  "barátaidat": {
+    "en": "your friends (object)",
+    "es": "a tus amigos",
+    "de": "deine Freunde (Akkusativ)"
+  },
+  "barátaimmal": {
+    "en": "with my friends",
+    "es": "con mis amigos",
+    "de": "mit meinen Freunden"
+  },
+  "barátomban": {
+    "en": "in my friend",
+    "es": "en mi amigo",
+    "de": "in meinem Freund"
+  },
+  "barátommal": {
+    "en": "with my friend",
+    "es": "con mi amigo",
+    "de": "mit meinem Freund"
+  },
+  "barátomnak": {
+    "en": "to my friend",
+    "es": "a mi amigo",
+    "de": "meinem Freund"
+  },
+  "barátomnál": {
+    "en": "at my friend's place",
+    "es": "en casa de mi amigo",
+    "de": "bei meinem Freund"
+  },
+  "be": {
+    "en": "in, inside",
+    "es": "adentro",
+    "de": "herein, hinein"
+  },
+  "belvárosban": {
+    "en": "in the city center",
+    "es": "en el centro",
+    "de": "in der Innenstadt"
+  },
+  "belépéshez": {
+    "en": "for entry",
+    "es": "para entrar",
+    "de": "zur Einreise"
+  },
+  "bemenni": {
+    "en": "to go in",
+    "es": "entrar",
+    "de": "hineingehen"
+  },
+  "benne": {
+    "en": "in it, of it",
+    "es": "en ello, dentro",
+    "de": "darin, dessen"
+  },
   "bennem": {
     "level": "A2",
     "en": "in me",
     "es": "en mí",
     "de": "in mir"
+  },
+  "benyújtani": {
+    "en": "to submit",
+    "es": "presentar",
+    "de": "einreichen"
   },
   "benyújtás": {
     "level": "B2",
@@ -41,11 +251,86 @@
     "es": "presentación, entrega",
     "de": "Einreichung"
   },
+  "berúgott": {
+    "en": "he, she got drunk",
+    "es": "se emborrachó",
+    "de": "er, sie hat sich betrunken"
+  },
+  "betűvel": {
+    "en": "with a letter",
+    "es": "con una letra",
+    "de": "mit einem Buchstaben"
+  },
+  "bezzeg": {
+    "en": "but of course (contrast)",
+    "es": "en cambio, claro",
+    "de": "dagegen, ja klar"
+  },
+  "bezárják": {
+    "en": "they are closing it",
+    "es": "la van a cerrar",
+    "de": "sie schließen"
+  },
+  "bezárták": {
+    "en": "they closed it",
+    "es": "lo cerraron",
+    "de": "sie haben gesperrt"
+  },
+  "biciklire": {
+    "en": "for a bicycle",
+    "es": "para una bicicleta",
+    "de": "für ein Fahrrad"
+  },
+  "biciklit": {
+    "en": "bicycle (object)",
+    "es": "bicicleta (objeto)",
+    "de": "Fahrrad (Akkusativ)"
+  },
+  "biztonsága": {
+    "en": "your safety (formal)",
+    "es": "su seguridad",
+    "de": "Ihre Sicherheit"
+  },
+  "bocs": {
+    "en": "sorry",
+    "es": "perdón",
+    "de": "sorry, Entschuldigung"
+  },
   "bodza": {
     "level": "B1",
     "en": "elder (shrub, flower)",
     "es": "saúco",
     "de": "Holunder"
+  },
+  "boltot": {
+    "en": "store (object)",
+    "es": "tienda (objeto)",
+    "de": "Laden (Akkusativ)"
+  },
+  "buliba": {
+    "en": "to the party",
+    "es": "a la fiesta",
+    "de": "zur Party"
+  },
+  "bulira": {
+    "en": "to the party",
+    "es": "a la fiesta",
+    "de": "zur Party"
+  },
+  "busszal": {
+    "en": "by bus",
+    "es": "en autobús",
+    "de": "mit dem Bus"
+  },
+  "buszok": {
+    "en": "buses",
+    "es": "autobuses",
+    "de": "Busse"
+  },
+  "buszra": {
+    "en": "for the bus",
+    "es": "el autobús (esperar)",
+    "de": "auf den Bus"
   },
   "bármi": {
     "level": "B1",
@@ -53,11 +338,81 @@
     "es": "cualquier cosa",
     "de": "irgendetwas, alles"
   },
+  "bátran": {
+    "en": "feel free, bravely",
+    "es": "con confianza, sin miedo",
+    "de": "ruhig, mutig"
+  },
   "bátya": {
     "level": "A2",
     "en": "older brother",
     "es": "hermano mayor",
     "de": "älterer Bruder"
+  },
+  "bátyja": {
+    "en": "his, her older brother",
+    "es": "su hermano mayor",
+    "de": "sein, ihr älterer Bruder"
+  },
+  "bátyám": {
+    "en": "my older brother",
+    "es": "mi hermano mayor",
+    "de": "mein älterer Bruder"
+  },
+  "bátyámmal": {
+    "en": "with my older brother",
+    "es": "con mi hermano mayor",
+    "de": "mit meinem älteren Bruder"
+  },
+  "bútorokkal": {
+    "en": "with the furniture",
+    "es": "con los muebles",
+    "de": "mit den Möbeln"
+  },
+  "büdös": {
+    "en": "smelly, stinky",
+    "es": "apestoso",
+    "de": "stinkend"
+  },
+  "bőröndöt": {
+    "en": "suitcase (object)",
+    "es": "maleta (objeto)",
+    "de": "Koffer (Akkusativ)"
+  },
+  "ceruzádat": {
+    "en": "your pencil (object)",
+    "es": "tu lápiz (objeto)",
+    "de": "deinen Bleistift"
+  },
+  "ceruzámat": {
+    "en": "my pencil (object)",
+    "es": "mi lápiz (objeto)",
+    "de": "meinen Bleistift"
+  },
+  "cipőstül": {
+    "en": "with shoes on",
+    "es": "con los zapatos puestos",
+    "de": "mitsamt den Schuhen"
+  },
+  "cipőt": {
+    "en": "shoes (object)",
+    "es": "zapatos (objeto)",
+    "de": "Schuhe (Akkusativ)"
+  },
+  "csapatban": {
+    "en": "on the team",
+    "es": "en el equipo",
+    "de": "im Team"
+  },
+  "csapvíz": {
+    "en": "tap water",
+    "es": "agua de la llave",
+    "de": "Leitungswasser"
+  },
+  "csendben": {
+    "en": "quiet, in silence",
+    "es": "en silencio",
+    "de": "still, in der Stille"
   },
   "csinál": {
     "level": "A1",
@@ -65,11 +420,91 @@
     "es": "hacer",
     "de": "machen, tun"
   },
+  "csináld": {
+    "en": "do it",
+    "es": "hazlo",
+    "de": "mach es"
+  },
+  "csinálja": {
+    "en": "he, she does it",
+    "es": "lo hace",
+    "de": "er, sie macht es"
+  },
+  "csináljak": {
+    "en": "should I make, do",
+    "es": "¿hago?, que haga",
+    "de": "soll ich machen"
+  },
+  "csináljunk": {
+    "en": "let's do, make",
+    "es": "hagamos",
+    "de": "machen wir"
+  },
+  "csomagot": {
+    "en": "package (object)",
+    "es": "paquete (objeto)",
+    "de": "Paket (Akkusativ)"
+  },
+  "csúnyán": {
+    "en": "badly, in an ugly way",
+    "es": "feo",
+    "de": "hässlich, unschön"
+  },
+  "cukrászdában": {
+    "en": "in the pastry shop",
+    "es": "en la pastelería",
+    "de": "in der Konditorei"
+  },
+  "céljából": {
+    "en": "for the purpose of",
+    "es": "con el fin de",
+    "de": "zum Zweck"
+  },
+  "dehogy": {
+    "en": "no way, not at all",
+    "es": "claro que no",
+    "de": "ach wo, keineswegs"
+  },
+  "diákok": {
+    "en": "students",
+    "es": "estudiantes",
+    "de": "Studenten, Schüler"
+  },
   "dohányzik": {
     "level": "A2",
     "en": "to smoke",
     "es": "fumar",
     "de": "rauchen"
+  },
+  "doktornő": {
+    "en": "doctor (female)",
+    "es": "la doctora",
+    "de": "Ärztin"
+  },
+  "dolgozna": {
+    "en": "he, she were working",
+    "es": "trabajara, trabajaría",
+    "de": "er, sie würde arbeiten"
+  },
+  "dolgozni": {
+    "en": "to work",
+    "es": "trabajar",
+    "de": "arbeiten"
+  },
+  "drágább": {
+    "en": "more expensive",
+    "es": "más caro",
+    "de": "teurer"
+  },
+  "drágán": {
+    "en": "expensively, at a high price",
+    "es": "caro",
+    "de": "teuer"
+  },
+  "dugóban": {
+    "en": "in the traffic jam",
+    "es": "en el tráfico",
+    "de": "im Stau"
   },
   "dzsem": {
     "level": "A2",
@@ -77,11 +512,41 @@
     "es": "mermelada",
     "de": "Marmelade"
   },
+  "délig": {
+    "en": "until noon",
+    "es": "hasta el mediodía",
+    "de": "bis Mittag"
+  },
+  "döntöttünk": {
+    "en": "we decided",
+    "es": "decidimos",
+    "de": "wir haben entschieden"
+  },
   "ebédel": {
     "level": "A1",
     "en": "to have lunch",
     "es": "almorzar",
     "de": "zu Mittag essen"
+  },
+  "ebédelek": {
+    "en": "I have lunch",
+    "es": "como, almuerzo",
+    "de": "ich esse zu Mittag"
+  },
+  "ebédre": {
+    "en": "for lunch",
+    "es": "para la comida",
+    "de": "zum Mittagessen"
+  },
+  "egyeztetjük": {
+    "en": "we'll agree on it",
+    "es": "lo acordaremos",
+    "de": "wir stimmen ab"
+  },
+  "egyik": {
+    "en": "one (of them)",
+    "es": "uno (de ellos)",
+    "de": "einer (von ihnen)"
   },
   "egymás": {
     "level": "A2",
@@ -89,11 +554,116 @@
     "es": "el uno al otro",
     "de": "einander"
   },
+  "egyél": {
+    "en": "eat, have some",
+    "es": "come",
+    "de": "iss"
+  },
+  "együk": {
+    "en": "let's eat it",
+    "es": "comámoslo",
+    "de": "essen wir es"
+  },
+  "együnk": {
+    "en": "let's eat",
+    "es": "comamos",
+    "de": "essen wir"
+  },
+  "egészsége": {
+    "en": "his, her health",
+    "es": "su salud",
+    "de": "seine, ihre Gesundheit"
+  },
+  "ehetetlen": {
+    "en": "inedible",
+    "es": "incomible",
+    "de": "ungenießbar"
+  },
+  "ekkora": {
+    "en": "this big",
+    "es": "de este tamaño",
+    "de": "so groß (wie dies)"
+  },
+  "ekkorát": {
+    "en": "one this big (object)",
+    "es": "uno así de grande (objeto)",
+    "de": "so einen großen"
+  },
   "el": {
     "level": "A1",
     "en": "away, off (verb prefix)",
     "es": "prefijo verbal: fuera, lejos",
     "de": "weg, fort (Verbpräfix)"
+  },
+  "eladta": {
+    "en": "he, she sold it",
+    "es": "la vendió",
+    "de": "er, sie hat verkauft"
+  },
+  "elaludt": {
+    "en": "he, she fell asleep",
+    "es": "se durmió",
+    "de": "er, sie ist eingeschlafen"
+  },
+  "elaludtam": {
+    "en": "I fell asleep",
+    "es": "me dormí",
+    "de": "ich bin eingeschlafen"
+  },
+  "elelgondolkodik": {
+    "en": "gets lost in thought now and then",
+    "es": "se queda pensando a ratos",
+    "de": "er, sie grübelt ab und zu"
+  },
+  "elfelejtetted": {
+    "en": "you forgot it",
+    "es": "lo olvidaste",
+    "de": "du hast es vergessen"
+  },
+  "elfelejthetetlen": {
+    "en": "unforgettable",
+    "es": "inolvidable",
+    "de": "unvergesslich"
+  },
+  "elfelezték": {
+    "en": "they split it in half",
+    "es": "lo partieron a la mitad",
+    "de": "sie haben es halbiert"
+  },
+  "elintézem": {
+    "en": "I'll take care of it",
+    "es": "lo resuelvo yo",
+    "de": "ich erledige es"
+  },
+  "eljött": {
+    "en": "he, she came",
+    "es": "vino",
+    "de": "er, sie ist gekommen"
+  },
+  "elkérhetem": {
+    "en": "may I borrow it",
+    "es": "¿me lo prestas?",
+    "de": "darf ich es haben"
+  },
+  "elmegyek": {
+    "en": "I'll go",
+    "es": "iré",
+    "de": "ich gehe hin"
+  },
+  "elment": {
+    "en": "went away, went out",
+    "es": "se fue",
+    "de": "er, sie ist weggegangen, ausgefallen"
+  },
+  "elméleti": {
+    "en": "theoretical",
+    "es": "teórico",
+    "de": "theoretisch"
+  },
+  "elméletileg": {
+    "en": "theoretically, in theory",
+    "es": "en teoría",
+    "de": "theoretisch"
   },
   "elseje": {
     "level": "A2",
@@ -101,11 +671,96 @@
     "es": "el uno (del mes)",
     "de": "der Erste (des Monats)"
   },
+  "eltévedtem": {
+    "en": "I got lost",
+    "es": "me perdí",
+    "de": "ich habe mich verirrt"
+  },
+  "elveszítettem": {
+    "en": "I lost",
+    "es": "perdí",
+    "de": "ich habe verloren"
+  },
+  "elviselhetetlen": {
+    "en": "unbearable",
+    "es": "insoportable",
+    "de": "unerträglich"
+  },
+  "elviszem": {
+    "en": "I'll take it",
+    "es": "me lo llevo",
+    "de": "ich nehme es mit"
+  },
+  "elvitték": {
+    "en": "they took it away",
+    "es": "se lo llevaron",
+    "de": "sie haben mitgenommen"
+  },
+  "előbb": {
+    "en": "sooner, earlier",
+    "es": "antes, más pronto",
+    "de": "früher, eher"
+  },
   "email": {
     "level": "A2",
     "en": "email",
     "es": "correo electrónico",
     "de": "E-Mail"
+  },
+  "emberek": {
+    "en": "people",
+    "es": "la gente",
+    "de": "Menschen"
+  },
+  "embernek": {
+    "en": "for (... people)",
+    "es": "para (... personas)",
+    "de": "für (... Personen)"
+  },
+  "engedhetem": {
+    "en": "I can afford, allow it",
+    "es": "puedo permitírmelo",
+    "de": "ich kann es (mir) leisten"
+  },
+  "ennivaló": {
+    "en": "something to eat, food",
+    "es": "algo de comer",
+    "de": "etwas zu essen"
+  },
+  "ennyit": {
+    "en": "this much (object)",
+    "es": "esta cantidad, tanto",
+    "de": "so viel (Akkusativ)"
+  },
+  "erősebb": {
+    "en": "stronger",
+    "es": "más fuerte",
+    "de": "stärker"
+  },
+  "esernyőt": {
+    "en": "umbrella (object)",
+    "es": "paraguas (objeto)",
+    "de": "Regenschirm (Akkusativ)"
+  },
+  "esett": {
+    "en": "rained, fell",
+    "es": "llovió, cayó",
+    "de": "geregnet, gefallen"
+  },
+  "esne": {
+    "en": "it were raining",
+    "es": "lloviera",
+    "de": "es würde regnen"
+  },
+  "esni": {
+    "en": "to rain, to fall",
+    "es": "llover, caer",
+    "de": "regnen, fallen"
+  },
+  "esszük": {
+    "en": "we eat it",
+    "es": "lo comemos, nos lo comemos",
+    "de": "wir essen es"
   },
   "esti": {
     "level": "A2",
@@ -113,11 +768,111 @@
     "es": "de la noche, vespertino",
     "de": "Abend-, abendlich"
   },
+  "estét": {
+    "en": "evening (object)",
+    "es": "noche (objeto)",
+    "de": "Abend (Akkusativ)"
+  },
+  "eszi": {
+    "en": "he, she eats it",
+    "es": "lo come",
+    "de": "er, sie isst es"
+  },
+  "eszünk": {
+    "en": "we eat",
+    "es": "comemos",
+    "de": "wir essen"
+  },
+  "ették": {
+    "en": "they ate it",
+    "es": "se lo comieron",
+    "de": "sie aßen es"
+  },
   "evőeszköz": {
     "level": "B1",
     "en": "cutlery",
     "es": "cubiertos",
     "de": "Besteck"
+  },
+  "ezen": {
+    "en": "at this, on this",
+    "es": "en este",
+    "de": "an diesem, auf diesem"
+  },
+  "ezt": {
+    "en": "this (object)",
+    "es": "esto, este (objeto)",
+    "de": "dies, diesen (Akkusativ)"
+  },
+  "faluban": {
+    "en": "in the village",
+    "es": "en el pueblo",
+    "de": "im Dorf"
+  },
+  "fejjel": {
+    "en": "by a head",
+    "es": "por una cabeza",
+    "de": "um einen Kopf"
+  },
+  "feküdtem": {
+    "en": "I lay, (with le: went to bed)",
+    "es": "estuve acostado, me acosté",
+    "de": "ich lag, legte mich hin"
+  },
+  "feladatot": {
+    "en": "exercise, task (object)",
+    "es": "ejercicio, tarea (objeto)",
+    "de": "Aufgabe (Akkusativ)"
+  },
+  "felejted": {
+    "en": "you forget it",
+    "es": "lo olvidas",
+    "de": "du vergisst es"
+  },
+  "felejtetted": {
+    "en": "you forgot (it)",
+    "es": "olvidaste",
+    "de": "du hast vergessen"
+  },
+  "feleségemnek": {
+    "en": "to my wife",
+    "es": "a mi esposa",
+    "de": "meiner Frau"
+  },
+  "felfelébred": {
+    "en": "wakes up now and then",
+    "es": "se despierta a ratos",
+    "de": "er, sie wacht ab und zu auf"
+  },
+  "felfelébredtem": {
+    "en": "I woke up now and then",
+    "es": "me despertaba a ratos",
+    "de": "ich bin ab und zu aufgewacht"
+  },
+  "felvinni": {
+    "en": "to carry up",
+    "es": "subir, llevar arriba",
+    "de": "hinauftragen"
+  },
+  "felét": {
+    "en": "half of it (object)",
+    "es": "la mitad (objeto)",
+    "de": "die Hälfte (Akkusativ)"
+  },
+  "felújítása": {
+    "en": "renovation of",
+    "es": "remodelación de",
+    "de": "Renovierung von"
+  },
+  "fenn": {
+    "en": "up, (with tart: reserve)",
+    "es": "arriba, (reservar)",
+    "de": "oben, (reservieren)"
+  },
+  "festeni": {
+    "en": "to paint",
+    "es": "pintar",
+    "de": "streichen, malen"
   },
   "film": {
     "level": "A1",
@@ -125,11 +880,356 @@
     "es": "película",
     "de": "Film"
   },
+  "filmet": {
+    "en": "movie (object)",
+    "es": "película (objeto)",
+    "de": "Film (Akkusativ)"
+  },
+  "fizess": {
+    "en": "pay",
+    "es": "paga",
+    "de": "bezahle"
+  },
+  "fizetett": {
+    "en": "he, she paid",
+    "es": "pagó",
+    "de": "er, sie hat bezahlt"
+  },
+  "fizethet": {
+    "en": "you can pay (formal)",
+    "es": "puede pagar (usted)",
+    "de": "Sie können bezahlen"
+  },
+  "fizetsz": {
+    "en": "you pay",
+    "es": "pagas",
+    "de": "du bezahlst"
+  },
+  "fizetésem": {
+    "en": "my salary",
+    "es": "mi sueldo",
+    "de": "mein Gehalt"
+  },
+  "fogam": {
+    "en": "my tooth",
+    "es": "mi diente",
+    "de": "mein Zahn"
+  },
+  "fogat": {
+    "en": "teeth (object)",
+    "es": "dientes (objeto)",
+    "de": "Zähne (Akkusativ)"
+  },
+  "foglalni": {
+    "en": "to book, reserve",
+    "es": "reservar",
+    "de": "buchen, reservieren"
+  },
+  "forinttal": {
+    "en": "by (... forints)",
+    "es": "por (... forintos)",
+    "de": "um (... Forint)"
+  },
+  "furcsát": {
+    "en": "something strange (object)",
+    "es": "algo raro (objeto)",
+    "de": "etwas Seltsames"
+  },
+  "futottam": {
+    "en": "I ran",
+    "es": "corrí",
+    "de": "ich bin gelaufen"
+  },
+  "fáradtabb": {
+    "en": "more tired",
+    "es": "más cansado",
+    "de": "müder"
+  },
+  "fáradtnak": {
+    "en": "tired (look, seem)",
+    "es": "cansado (parecer)",
+    "de": "müde (aussehen)"
+  },
+  "fárasztó": {
+    "en": "tiring",
+    "es": "cansado",
+    "de": "anstrengend, ermüdend"
+  },
+  "fát": {
+    "en": "tree (object)",
+    "es": "árbol (objeto)",
+    "de": "Baum (Akkusativ)"
+  },
+  "fázom": {
+    "en": "I'm cold",
+    "es": "tengo frío",
+    "de": "mir ist kalt"
+  },
+  "fényképeket": {
+    "en": "photos (object)",
+    "es": "fotos (objeto)",
+    "de": "Fotos (Akkusativ)"
+  },
+  "férjem": {
+    "en": "my husband",
+    "es": "mi esposo",
+    "de": "mein Mann"
+  },
+  "főzzek": {
+    "en": "should I make, cook",
+    "es": "¿preparo?, que cocine",
+    "de": "soll ich kochen"
+  },
+  "főzzünk": {
+    "en": "let's cook",
+    "es": "cocinemos",
+    "de": "kochen wir"
+  },
+  "főzöl": {
+    "en": "you cook",
+    "es": "cocinas",
+    "de": "du kochst"
+  },
+  "gondolkodás": {
+    "en": "thinking, reflection",
+    "es": "reflexión",
+    "de": "Nachdenken, Überlegen"
+  },
+  "gondolom": {
+    "en": "I think so, I think it",
+    "es": "lo pienso, supongo",
+    "de": "ich denke es"
+  },
+  "gondoltam": {
+    "en": "I thought",
+    "es": "pensé",
+    "de": "ich habe gedacht"
+  },
+  "gyalog": {
+    "en": "on foot",
+    "es": "a pie",
+    "de": "zu Fuß"
+  },
+  "gyerekeimmel": {
+    "en": "with my children",
+    "es": "con mis hijos",
+    "de": "mit meinen Kindern"
+  },
+  "gyereknek": {
+    "en": "for a child",
+    "es": "para un niño",
+    "de": "für ein Kind"
+  },
+  "gyerekért": {
+    "en": "for the child (to pick up)",
+    "es": "por el niño",
+    "de": "das Kind (holen)"
+  },
+  "gyerekük": {
+    "en": "their child",
+    "es": "su hijo (de ellos)",
+    "de": "ihr Kind"
+  },
+  "gyorsabb": {
+    "en": "faster",
+    "es": "más rápido",
+    "de": "schneller"
+  },
+  "gyorsabban": {
+    "en": "faster, more quickly",
+    "es": "más rápido",
+    "de": "schneller"
+  },
+  "gyökerestül": {
+    "en": "roots and all",
+    "es": "de raíz",
+    "de": "mitsamt der Wurzel"
+  },
+  "gyümölcsöt": {
+    "en": "fruit (object)",
+    "es": "fruta (objeto)",
+    "de": "Obst (Akkusativ)"
+  },
+  "gépen": {
+    "en": "on the machine",
+    "es": "en la máquina",
+    "de": "an der Maschine"
+  },
+  "hadd": {
+    "en": "let (me, them)",
+    "es": "deja que",
+    "de": "lass (mich, sie)"
+  },
+  "hagyja": {
+    "en": "leave (formal)",
+    "es": "deje, salga (usted)",
+    "de": "verlassen Sie"
+  },
+  "hagytam": {
+    "en": "I left (it)",
+    "es": "dejé",
+    "de": "ich habe gelassen"
+  },
   "halk": {
     "level": "B1",
     "en": "quiet, soft",
     "es": "bajo, suave",
     "de": "leise"
+  },
+  "hallott": {
+    "en": "he, she heard",
+    "es": "oyó, oído",
+    "de": "er, sie hörte"
+  },
+  "hallotta": {
+    "en": "he, she heard it",
+    "es": "lo oyó",
+    "de": "er, sie hörte es"
+  },
+  "hallottam": {
+    "en": "I heard",
+    "es": "oí",
+    "de": "ich habe gehört"
+  },
+  "hallottál": {
+    "en": "you heard",
+    "es": "oíste",
+    "de": "du hast gehört"
+  },
+  "haragszol": {
+    "en": "you are angry",
+    "es": "estás enojado",
+    "de": "du bist böse"
+  },
+  "harmad": {
+    "en": "a third",
+    "es": "un tercio",
+    "de": "ein Drittel"
+  },
+  "harmada": {
+    "en": "a third of",
+    "es": "la tercera parte de",
+    "de": "ein Drittel von"
+  },
+  "használd": {
+    "en": "use it",
+    "es": "úsalo",
+    "de": "benutze es"
+  },
+  "használjuk": {
+    "en": "we use it, let's use it",
+    "es": "usamos, usemos",
+    "de": "wir benutzen es, benutzen wir es"
+  },
+  "hatan": {
+    "en": "six (people)",
+    "es": "seis (personas)",
+    "de": "zu sechst"
+  },
+  "hatkor": {
+    "en": "at six o'clock",
+    "es": "a las seis",
+    "de": "um sechs Uhr"
+  },
+  "havazna": {
+    "en": "it were snowing",
+    "es": "nevara",
+    "de": "es würde schneien"
+  },
+  "havazni": {
+    "en": "to snow",
+    "es": "nevar",
+    "de": "schneien"
+  },
+  "havonta": {
+    "en": "monthly, per month",
+    "es": "al mes, cada mes",
+    "de": "monatlich"
+  },
+  "hazafelé": {
+    "en": "on the way home",
+    "es": "de camino a casa",
+    "de": "auf dem Heimweg"
+  },
+  "hazamegyek": {
+    "en": "I'm going home",
+    "es": "me voy a casa",
+    "de": "ich gehe nach Hause"
+  },
+  "hazavinni": {
+    "en": "to take home",
+    "es": "llevar a casa",
+    "de": "nach Hause bringen"
+  },
+  "hazaviszem": {
+    "en": "I take it home",
+    "es": "me lo llevo a casa",
+    "de": "ich nehme es mit nach Hause"
+  },
+  "helyen": {
+    "en": "in (one) place",
+    "es": "en (un) lugar",
+    "de": "an (einem) Ort"
+  },
+  "helyetted": {
+    "en": "instead of you",
+    "es": "en tu lugar",
+    "de": "an deiner Stelle, für dich"
+  },
+  "helyettem": {
+    "en": "instead of me",
+    "es": "en mi lugar",
+    "de": "an meiner Stelle, für mich"
+  },
+  "helyettük": {
+    "en": "instead of them",
+    "es": "en lugar de ellos",
+    "de": "an ihrer Stelle, für sie"
+  },
+  "helyettünk": {
+    "en": "instead of us",
+    "es": "en nuestro lugar",
+    "de": "an unserer Stelle, für uns"
+  },
+  "helyzetben": {
+    "en": "in a situation",
+    "es": "en una situación",
+    "de": "in einer Lage"
+  },
+  "heten": {
+    "en": "seven (people)",
+    "es": "siete (personas)",
+    "de": "zu siebt"
+  },
+  "hetente": {
+    "en": "weekly, per week",
+    "es": "a la semana, cada semana",
+    "de": "wöchentlich"
+  },
+  "hibás": {
+    "en": "at fault, to blame",
+    "es": "culpable",
+    "de": "schuld"
+  },
+  "hidat": {
+    "en": "bridge (object)",
+    "es": "puente (objeto)",
+    "de": "Brücke (Akkusativ)"
+  },
+  "hidegebb": {
+    "en": "colder",
+    "es": "más frío",
+    "de": "kälter"
+  },
+  "hihetetlen": {
+    "en": "unbelievable",
+    "es": "increíble",
+    "de": "unglaublich"
+  },
+  "hiszed": {
+    "en": "you believe it",
+    "es": "lo crees",
+    "de": "du glaubst es"
   },
   "hiszek": {
     "level": "A2",
@@ -137,11 +1237,21 @@
     "es": "creer",
     "de": "glauben"
   },
+  "hiszem": {
+    "en": "I think, believe (so)",
+    "es": "creo",
+    "de": "ich glaube"
+  },
   "hivatal": {
     "level": "B1",
     "en": "office (authority)",
     "es": "oficina (administración)",
     "de": "Amt, Behörde"
+  },
+  "hivatalvezető": {
+    "en": "head of office",
+    "es": "jefe de oficina",
+    "de": "Amtsleiter"
   },
   "hiányozik": {
     "level": "A2",
@@ -161,11 +1271,106 @@
     "es": "dónde",
     "de": "wo"
   },
+  "hozom": {
+    "en": "I bring it",
+    "es": "lo traigo",
+    "de": "ich bringe es"
+  },
+  "hozzak": {
+    "en": "should I bring",
+    "es": "¿traigo?, que traiga",
+    "de": "soll ich bringen"
+  },
+  "hozzam": {
+    "en": "should I bring it",
+    "es": "¿lo traigo?, que lo traiga",
+    "de": "soll ich es bringen"
+  },
+  "hozzon": {
+    "en": "bring (formal)",
+    "es": "traiga (usted)",
+    "de": "bringen Sie"
+  },
+  "hozzá": {
+    "en": "for it, to him, her",
+    "es": "para eso, a él, ella",
+    "de": "dafür, dazu, zu ihm"
+  },
+  "hozzád": {
+    "en": "to your place, to you",
+    "es": "a tu casa, a ti",
+    "de": "zu dir"
+  },
   "huszadika": {
     "level": "A2",
     "en": "the twentieth (of the month)",
     "es": "el veinte (del mes)",
     "de": "der Zwanzigste (des Monats)"
+  },
+  "hárman": {
+    "en": "three (people)",
+    "es": "tres (personas)",
+    "de": "zu dritt"
+  },
+  "háromféle": {
+    "en": "three kinds of",
+    "es": "tres tipos de",
+    "de": "drei Sorten"
+  },
+  "háromnegyede": {
+    "en": "three quarters of",
+    "es": "tres cuartas partes de",
+    "de": "drei Viertel von"
+  },
+  "hátam": {
+    "en": "my back",
+    "es": "mi espalda",
+    "de": "mein Rücken"
+  },
+  "hátha": {
+    "en": "maybe, in case",
+    "es": "por si acaso, quizá",
+    "de": "vielleicht, falls doch"
+  },
+  "házamat": {
+    "en": "my house (object)",
+    "es": "mi casa (objeto)",
+    "de": "mein Haus (Akkusativ)"
+  },
+  "házamban": {
+    "en": "in my house",
+    "es": "en mi casa",
+    "de": "in meinem Haus"
+  },
+  "házat": {
+    "en": "house (object)",
+    "es": "casa (objeto)",
+    "de": "Haus (Akkusativ)"
+  },
+  "házunkban": {
+    "en": "in our building, house",
+    "es": "en nuestro edificio, casa",
+    "de": "in unserem Haus"
+  },
+  "házában": {
+    "en": "in his, her house",
+    "es": "en su casa",
+    "de": "in seinem, ihrem Haus"
+  },
+  "héten": {
+    "en": "in (a) week",
+    "es": "en (la) semana",
+    "de": "in der Woche"
+  },
+  "hétfőn": {
+    "en": "on Monday",
+    "es": "el lunes",
+    "de": "am Montag"
+  },
+  "héttel": {
+    "en": "by (a week)",
+    "es": "por (una semana)",
+    "de": "um (eine Woche)"
   },
   "hétvégi": {
     "level": "A2",
@@ -173,17 +1378,147 @@
     "es": "de fin de semana",
     "de": "Wochenend-"
   },
+  "hétvégét": {
+    "en": "weekend (object)",
+    "es": "fin de semana (objeto)",
+    "de": "Wochenende (Akkusativ)"
+  },
+  "hírek": {
+    "en": "news",
+    "es": "noticias",
+    "de": "Nachrichten"
+  },
+  "hírére": {
+    "en": "at the news of",
+    "es": "ante la noticia de",
+    "de": "auf die Nachricht von"
+  },
+  "hívj": {
+    "en": "call",
+    "es": "llama",
+    "de": "ruf an"
+  },
+  "hívja": {
+    "en": "call (formal)",
+    "es": "llame (usted)",
+    "de": "rufen Sie an"
+  },
+  "hívjon": {
+    "en": "call (formal)",
+    "es": "llame (usted)",
+    "de": "rufen Sie an"
+  },
+  "hívjuk": {
+    "en": "let's invite, let's call",
+    "es": "invitemos, llamemos",
+    "de": "laden wir ein, rufen wir an"
+  },
+  "húgom": {
+    "en": "my younger sister",
+    "es": "mi hermana menor",
+    "de": "meine jüngere Schwester"
+  },
+  "hűtőben": {
+    "en": "in the fridge",
+    "es": "en el refrigerador",
+    "de": "im Kühlschrank"
+  },
+  "ideje": {
+    "en": "his, her time",
+    "es": "su tiempo",
+    "de": "seine, ihre Zeit"
+  },
+  "időd": {
+    "en": "your time",
+    "es": "tu tiempo",
+    "de": "deine Zeit"
+  },
+  "időm": {
+    "en": "my time",
+    "es": "mi tiempo",
+    "de": "meine Zeit"
+  },
+  "igazad": {
+    "en": "you (are right)",
+    "es": "(tienes) razón",
+    "de": "(du hast) recht"
+  },
+  "igaze": {
+    "en": "is it true?",
+    "es": "¿es verdad?",
+    "de": "stimmt das?"
+  },
   "igazság": {
     "level": "B1",
     "en": "truth",
     "es": "verdad",
     "de": "Wahrheit"
   },
+  "ihatatlan": {
+    "en": "undrinkable",
+    "es": "imbebible",
+    "de": "ungenießbar, nicht trinkbar"
+  },
+  "ilyet": {
+    "en": "one like this (object)",
+    "es": "uno así (objeto)",
+    "de": "so einen, so etwas"
+  },
+  "induljunk": {
+    "en": "let's leave, set off",
+    "es": "vámonos, salgamos",
+    "de": "brechen wir auf"
+  },
+  "indult": {
+    "en": "he, she, it left",
+    "es": "salió",
+    "de": "er, sie, es fuhr ab"
+  },
+  "indulunk": {
+    "en": "we leave",
+    "es": "salimos",
+    "de": "wir fahren los"
+  },
+  "innivaló": {
+    "en": "something to drink",
+    "es": "algo de beber",
+    "de": "etwas zu trinken"
+  },
+  "irodában": {
+    "en": "in the office",
+    "es": "en la oficina",
+    "de": "im Büro"
+  },
   "is": {
     "level": "A1",
     "en": "also, too",
     "es": "también",
     "de": "auch"
+  },
+  "ismerem": {
+    "en": "I know it",
+    "es": "lo conozco",
+    "de": "ich kenne es"
+  },
+  "ismerik": {
+    "en": "they know it",
+    "es": "lo conocen",
+    "de": "sie kennen"
+  },
+  "ismerne": {
+    "en": "he, she would know (someone)",
+    "es": "conocería",
+    "de": "er, sie würde kennen"
+  },
+  "ismertem": {
+    "en": "I knew, (with meg: got to know)",
+    "es": "conocía, (conocí)",
+    "de": "ich kannte, (lernte kennen)"
+  },
+  "ismerősöm": {
+    "en": "an acquaintance of mine",
+    "es": "un conocido mío",
+    "de": "ein Bekannter von mir"
   },
   "itthon": {
     "level": "A1",
@@ -197,11 +1532,226 @@
     "es": "agua potable",
     "de": "Trinkwasser"
   },
+  "javíthatatlan": {
+    "en": "beyond repair, incorrigible",
+    "es": "irreparable, incorregible",
+    "de": "irreparabel, unverbesserlich"
+  },
+  "jegyeket": {
+    "en": "tickets (object)",
+    "es": "boletos (objeto)",
+    "de": "Karten (Akkusativ)"
+  },
+  "jegyem": {
+    "en": "my ticket",
+    "es": "mi boleto",
+    "de": "meine Fahrkarte"
+  },
+  "jegyet": {
+    "en": "ticket (object)",
+    "es": "boleto (objeto)",
+    "de": "Fahrkarte (Akkusativ)"
+  },
+  "jobban": {
+    "en": "better, more",
+    "es": "mejor, más",
+    "de": "besser, mehr"
+  },
+  "járnak": {
+    "en": "they run, go",
+    "es": "circulan",
+    "de": "sie fahren, verkehren"
+  },
+  "jártam": {
+    "en": "I was, have been",
+    "es": "estuve, he estado",
+    "de": "ich war"
+  },
+  "játékot": {
+    "en": "toy (object), game",
+    "es": "juguete (objeto), juego",
+    "de": "Spielzeug (Akkusativ), Spiel"
+  },
   "jól": {
     "level": "A1",
     "en": "well",
     "es": "bien",
     "de": "gut"
+  },
+  "jöhetek": {
+    "en": "may I come, I can come",
+    "es": "puedo ir",
+    "de": "ich kann mitkommen"
+  },
+  "jöhetsz": {
+    "en": "you can come",
+    "es": "puedes venir",
+    "de": "du kannst kommen"
+  },
+  "jöjjenek": {
+    "en": "come (formal plural)",
+    "es": "vengan (ustedes)",
+    "de": "kommen Sie (Plural)"
+  },
+  "jöjjön": {
+    "en": "come (formal)",
+    "es": "venga (usted)",
+    "de": "kommen Sie"
+  },
+  "jössz": {
+    "en": "you come",
+    "es": "vienes",
+    "de": "du kommst"
+  },
+  "jött": {
+    "en": "came",
+    "es": "llegó, vino",
+    "de": "ist gekommen"
+  },
+  "jöttek": {
+    "en": "they came",
+    "es": "vinieron",
+    "de": "sie kamen"
+  },
+  "jöttem": {
+    "en": "I came",
+    "es": "llegué, vine",
+    "de": "ich bin gekommen"
+  },
+  "jöttök": {
+    "en": "you (plural) come",
+    "es": "ustedes vienen",
+    "de": "ihr kommt"
+  },
+  "jöttünk": {
+    "en": "we came",
+    "es": "llegamos, vinimos",
+    "de": "wir sind gekommen"
+  },
+  "jövünk": {
+    "en": "we come",
+    "es": "venimos",
+    "de": "wir kommen"
+  },
+  "kabátom": {
+    "en": "my coat",
+    "es": "mi abrigo",
+    "de": "mein Mantel"
+  },
+  "kabátot": {
+    "en": "coat (object)",
+    "es": "abrigo (objeto)",
+    "de": "Mantel (Akkusativ)"
+  },
+  "kapcsolja": {
+    "en": "fasten, switch (formal)",
+    "es": "abroche, encienda (usted)",
+    "de": "legen Sie an, schalten Sie"
+  },
+  "kaptam": {
+    "en": "I got",
+    "es": "recibí, saqué",
+    "de": "ich habe bekommen"
+  },
+  "kapunk": {
+    "en": "we get",
+    "es": "recibimos, nos dan",
+    "de": "wir bekommen"
+  },
+  "kedden": {
+    "en": "on Tuesday",
+    "es": "el martes",
+    "de": "am Dienstag"
+  },
+  "kellett": {
+    "en": "had to, was needed",
+    "es": "hubo que",
+    "de": "man musste"
+  },
+  "kelnem": {
+    "en": "(for me) to get up",
+    "es": "(yo) levantarme",
+    "de": "(ich muss) aufstehen"
+  },
+  "keresem": {
+    "en": "I'm looking for it",
+    "es": "lo busco, la busco",
+    "de": "ich suche es"
+  },
+  "kereste": {
+    "en": "he, she looked for it",
+    "es": "lo buscó, lo estuvo buscando",
+    "de": "er, sie suchte es"
+  },
+  "keresünk": {
+    "en": "we're looking for",
+    "es": "buscamos",
+    "de": "wir suchen"
+  },
+  "kertben": {
+    "en": "in the garden",
+    "es": "en el jardín",
+    "de": "im Garten"
+  },
+  "került": {
+    "en": "it cost",
+    "es": "costó",
+    "de": "es hat gekostet"
+  },
+  "ketten": {
+    "en": "two (people)",
+    "es": "dos (personas)",
+    "de": "zu zweit"
+  },
+  "kialszik": {
+    "en": "goes out",
+    "es": "se apaga",
+    "de": "erlischt, geht aus"
+  },
+  "kialudt": {
+    "en": "went out",
+    "es": "se apagó",
+    "de": "ist ausgegangen"
+  },
+  "kifizettük": {
+    "en": "we paid for it",
+    "es": "lo pagamos",
+    "de": "wir haben bezahlt"
+  },
+  "kihasználtam": {
+    "en": "I made use of it",
+    "es": "lo aproveché",
+    "de": "ich habe es ausgenutzt"
+  },
+  "kihasználtuk": {
+    "en": "we made the most of it",
+    "es": "lo aprovechamos",
+    "de": "wir haben ausgenutzt"
+  },
+  "kijövök": {
+    "en": "I come out",
+    "es": "salgo",
+    "de": "ich komme heraus"
+  },
+  "kikinéz": {
+    "en": "looks out now and then",
+    "es": "se asoma a ratos",
+    "de": "er, sie schaut ab und zu hinaus"
+  },
+  "kilencen": {
+    "en": "nine (people)",
+    "es": "nueve (personas)",
+    "de": "zu neunt"
+  },
+  "kimerültem": {
+    "en": "I'm exhausted",
+    "es": "me agoté",
+    "de": "ich bin erschöpft"
+  },
+  "kinyissam": {
+    "en": "should I open it",
+    "es": "¿lo abro?, ¿la abro?",
+    "de": "soll ich es öffnen"
   },
   "kirándul": {
     "level": "A2",
@@ -209,11 +1759,31 @@
     "es": "hacer una excursión",
     "de": "einen Ausflug machen"
   },
+  "kisfiam": {
+    "en": "my little son",
+    "es": "mi hijito",
+    "de": "mein kleiner Sohn"
+  },
   "kisfiú": {
     "level": "A1",
     "en": "little boy",
     "es": "niño pequeño",
     "de": "kleiner Junge"
+  },
+  "kisgyereknek": {
+    "en": "for a small child",
+    "es": "para un niño pequeño",
+    "de": "für ein Kleinkind"
+  },
+  "kitépte": {
+    "en": "he, she tore it out",
+    "es": "lo arrancó",
+    "de": "er, sie hat ausgerissen"
+  },
+  "kivételével": {
+    "en": "with the exception of",
+    "es": "con excepción de",
+    "de": "mit Ausnahme von"
   },
   "kocsi": {
     "level": "A1",
@@ -227,11 +1797,81 @@
     "es": "colega",
     "de": "Kollege"
   },
+  "konyhában": {
+    "en": "in the kitchen",
+    "es": "en la cocina",
+    "de": "in der Küche"
+  },
   "korábban": {
     "level": "A2",
     "en": "earlier",
     "es": "antes, más temprano",
     "de": "früher"
+  },
+  "kulcsomat": {
+    "en": "my key (object)",
+    "es": "mi llave (objeto)",
+    "de": "meinen Schlüssel"
+  },
+  "kulcsot": {
+    "en": "key (object)",
+    "es": "llave (objeto)",
+    "de": "Schlüssel (Akkusativ)"
+  },
+  "kutyája": {
+    "en": "his, her dog",
+    "es": "su perro",
+    "de": "sein, ihr Hund"
+  },
+  "kutyáját": {
+    "en": "his, her dog (object)",
+    "es": "su perro (objeto)",
+    "de": "seinen, ihren Hund"
+  },
+  "kutyámnak": {
+    "en": "to my dog",
+    "es": "a mi perro",
+    "de": "meinem Hund"
+  },
+  "kártyával": {
+    "en": "by card",
+    "es": "con tarjeta",
+    "de": "mit Karte"
+  },
+  "kávédból": {
+    "en": "from your coffee",
+    "es": "de tu café",
+    "de": "von deinem Kaffee"
+  },
+  "kávéra": {
+    "en": "for a coffee",
+    "es": "a un café",
+    "de": "auf einen Kaffee"
+  },
+  "kávézóban": {
+    "en": "in the café",
+    "es": "en la cafetería",
+    "de": "im Café"
+  },
+  "képeket": {
+    "en": "pictures (object)",
+    "es": "fotos, cuadros (objeto)",
+    "de": "Bilder (Akkusativ)"
+  },
+  "kérdezd": {
+    "en": "ask him, her",
+    "es": "pregúntale",
+    "de": "frag ihn, sie"
+  },
+  "kérdezzek": {
+    "en": "let me ask",
+    "es": "que pregunte",
+    "de": "ich soll fragen"
+  },
+  "kérdést": {
+    "en": "question (object)",
+    "es": "pregunta (objeto)",
+    "de": "Frage (Akkusativ)"
   },
   "kérdőszó": {
     "en": "question word",
@@ -244,11 +1884,81 @@
     "es": "solicitud",
     "de": "Antrag"
   },
+  "kérelmet": {
+    "en": "application (object)",
+    "es": "solicitud (objeto)",
+    "de": "Antrag (Akkusativ)"
+  },
+  "kérjük": {
+    "en": "we ask, please",
+    "es": "le pedimos, por favor",
+    "de": "wir bitten, bitte"
+  },
+  "kérlek": {
+    "en": "please (I ask you)",
+    "es": "por favor, te lo pido",
+    "de": "bitte (ich bitte dich)"
+  },
+  "kérsz": {
+    "en": "do you want, you want",
+    "es": "quieres",
+    "de": "du möchtest"
+  },
+  "kért": {
+    "en": "he, she asked for",
+    "es": "pidió",
+    "de": "er, sie hat gebeten"
+  },
+  "késtem": {
+    "en": "I was late",
+    "es": "llegué tarde",
+    "de": "ich bin zu spät gekommen"
+  },
+  "készpénzzel": {
+    "en": "in cash",
+    "es": "en efectivo",
+    "de": "mit Bargeld"
+  },
+  "készíteni": {
+    "en": "to make, prepare",
+    "es": "preparar, hacer",
+    "de": "zubereiten, machen"
+  },
+  "késésben": {
+    "en": "running late",
+    "es": "con retraso",
+    "de": "in Verspätung"
+  },
+  "késő": {
+    "en": "late",
+    "es": "tarde",
+    "de": "spät"
+  },
   "két": {
     "level": "A1",
     "en": "two (before a noun)",
     "es": "dos (ante un sustantivo)",
     "de": "zwei (vor einem Substantiv)"
+  },
+  "kétféle": {
+    "en": "two kinds of",
+    "es": "dos tipos de",
+    "de": "zwei Sorten"
+  },
+  "ködben": {
+    "en": "in the fog",
+    "es": "en la niebla",
+    "de": "im Nebel"
+  },
+  "kölcsönt": {
+    "en": "loan (object)",
+    "es": "préstamo (objeto)",
+    "de": "Darlehen (Akkusativ)"
+  },
+  "költesz": {
+    "en": "you spend",
+    "es": "gastas",
+    "de": "du gibst aus"
   },
   "könyv": {
     "level": "A1",
@@ -256,11 +1966,276 @@
     "es": "libro",
     "de": "Buch"
   },
+  "könyve": {
+    "en": "his, her book",
+    "es": "su libro",
+    "de": "sein, ihr Buch"
+  },
+  "könyvem": {
+    "en": "my book",
+    "es": "mi libro",
+    "de": "mein Buch"
+  },
+  "könyvében": {
+    "en": "in his, her book",
+    "es": "en su libro",
+    "de": "in seinem, ihrem Buch"
+  },
+  "körében": {
+    "en": "among",
+    "es": "entre",
+    "de": "unter, bei"
+  },
+  "következik": {
+    "en": "comes next, follows",
+    "es": "sigue",
+    "de": "folgt, kommt als Nächstes"
+  },
+  "küldje": {
+    "en": "send it (formal)",
+    "es": "envíelo (usted)",
+    "de": "schicken Sie"
+  },
+  "lakbért": {
+    "en": "rent (object)",
+    "es": "renta (objeto)",
+    "de": "Miete (Akkusativ)"
+  },
   "lakcím": {
     "level": "B1",
     "en": "home address",
     "es": "domicilio",
     "de": "Wohnadresse"
+  },
+  "lakott": {
+    "en": "he, she lived",
+    "es": "vivió, vivido",
+    "de": "er, sie wohnte"
+  },
+  "lakásban": {
+    "en": "in the apartment",
+    "es": "en el departamento",
+    "de": "in der Wohnung"
+  },
+  "lakásomban": {
+    "en": "in my apartment",
+    "es": "en mi departamento",
+    "de": "in meiner Wohnung"
+  },
+  "lakásra": {
+    "en": "on the apartment, housing",
+    "es": "para el departamento",
+    "de": "für die Wohnung"
+  },
+  "lakást": {
+    "en": "apartment (object)",
+    "es": "departamento (objeto)",
+    "de": "Wohnung (Akkusativ)"
+  },
+  "lakásában": {
+    "en": "in his, her apartment",
+    "es": "en su departamento",
+    "de": "in seiner, ihrer Wohnung"
+  },
+  "lapokat": {
+    "en": "the sheets, cards (object)",
+    "es": "las hojas, cartas (objeto)",
+    "de": "die Blätter, Karten (Akkusativ)"
+  },
+  "lefordítanom": {
+    "en": "(for me) to translate",
+    "es": "(yo) traducir",
+    "de": "(mir) zu übersetzen"
+  },
+  "legalábbis": {
+    "en": "at least",
+    "es": "al menos",
+    "de": "zumindest"
+  },
+  "leggyorsabb": {
+    "en": "fastest",
+    "es": "el más rápido",
+    "de": "der Schnellste"
+  },
+  "leggyorsabban": {
+    "en": "the fastest (manner)",
+    "es": "lo más rápido",
+    "de": "am schnellsten"
+  },
+  "legjobban": {
+    "en": "best, the most",
+    "es": "mejor, más que nada",
+    "de": "am besten, am meisten"
+  },
+  "lelkileg": {
+    "en": "mentally, emotionally",
+    "es": "emocionalmente",
+    "de": "seelisch"
+  },
+  "lenne": {
+    "en": "would be",
+    "es": "sería",
+    "de": "wäre"
+  },
+  "lenni": {
+    "en": "to be",
+    "es": "ser, estar",
+    "de": "sein"
+  },
+  "lennék": {
+    "en": "I would be",
+    "es": "sería, estaría",
+    "de": "ich wäre"
+  },
+  "lennél": {
+    "en": "you would be",
+    "es": "serías, estarías",
+    "de": "du wärst"
+  },
+  "lennének": {
+    "en": "they would be",
+    "es": "serían, estarían",
+    "de": "sie wären"
+  },
+  "lennétek": {
+    "en": "you (plural) would be",
+    "es": "serían, estarían (ustedes)",
+    "de": "ihr wärt"
+  },
+  "lesznek": {
+    "en": "they will be",
+    "es": "serán, van a ser",
+    "de": "sie werden sein"
+  },
+  "leszünk": {
+    "en": "we will be",
+    "es": "seremos, vamos a ser",
+    "de": "wir werden sein"
+  },
+  "lett": {
+    "en": "became, been",
+    "es": "se volvió, sido",
+    "de": "geworden, gewesen"
+  },
+  "levele": {
+    "en": "his, her letter",
+    "es": "su carta",
+    "de": "sein, ihr Brief"
+  },
+  "levelemet": {
+    "en": "my letter (object)",
+    "es": "mi carta (objeto)",
+    "de": "meinen Brief"
+  },
+  "levelet": {
+    "en": "letter (object)",
+    "es": "carta (objeto)",
+    "de": "Brief (Akkusativ)"
+  },
+  "levesemből": {
+    "en": "from my soup",
+    "es": "de mi sopa",
+    "de": "von meiner Suppe"
+  },
+  "lányom": {
+    "en": "my daughter",
+    "es": "mi hija",
+    "de": "meine Tochter"
+  },
+  "lássam": {
+    "en": "let me see it",
+    "es": "que lo vea",
+    "de": "ich will es sehen"
+  },
+  "láthatatlanok": {
+    "en": "invisible (plural)",
+    "es": "invisibles",
+    "de": "unsichtbar (Plural)"
+  },
+  "látna": {
+    "en": "he, she saw (would see)",
+    "es": "viera, vería",
+    "de": "er, sie sähe"
+  },
+  "látnivaló": {
+    "en": "sight, thing to see",
+    "es": "atractivo, lugar para ver",
+    "de": "Sehenswürdigkeit"
+  },
+  "látnivalókat": {
+    "en": "the sights (object)",
+    "es": "los lugares de interés (objeto)",
+    "de": "die Sehenswürdigkeiten (Akkusativ)"
+  },
+  "látszol": {
+    "en": "you look, seem",
+    "es": "te ves, pareces",
+    "de": "du siehst aus"
+  },
+  "láttál": {
+    "en": "you saw",
+    "es": "viste",
+    "de": "du hast gesehen"
+  },
+  "lépcsőn": {
+    "en": "on the stairs",
+    "es": "por las escaleras",
+    "de": "auf der Treppe"
+  },
+  "lépett": {
+    "en": "he, she stepped",
+    "es": "pisó, dio un paso",
+    "de": "er, sie ist getreten"
+  },
+  "magaddal": {
+    "en": "with you (yourself)",
+    "es": "contigo",
+    "de": "mit dir"
+  },
+  "magam": {
+    "en": "myself",
+    "es": "me, yo mismo",
+    "de": "mich, ich selbst"
+  },
+  "magamnak": {
+    "en": "for myself",
+    "es": "para mí mismo",
+    "de": "mir (selbst)"
+  },
+  "magasabb": {
+    "en": "taller, higher",
+    "es": "más alto",
+    "de": "größer, höher"
+  },
+  "magyarok": {
+    "en": "Hungarians",
+    "es": "húngaros",
+    "de": "Ungarn"
+  },
+  "magyarul": {
+    "en": "in Hungarian, Hungarian",
+    "es": "en húngaro, húngaro",
+    "de": "auf Ungarisch, Ungarisch"
+  },
+  "majd": {
+    "en": "later, then",
+    "es": "luego, ya",
+    "de": "dann, später"
+  },
+  "maradjunk": {
+    "en": "let's stay",
+    "es": "quedémonos",
+    "de": "bleiben wir"
+  },
+  "maradt": {
+    "en": "was left, stayed",
+    "es": "quedó",
+    "de": "blieb übrig"
+  },
+  "medencébe": {
+    "en": "into the pool",
+    "es": "a la alberca",
+    "de": "ins Becken"
   },
   "meg": {
     "level": "A1",
@@ -268,17 +2243,237 @@
     "es": "y, más (en sumas)",
     "de": "und, plus (in Rechnungen)"
   },
+  "megegyem": {
+    "en": "(rather than) I eat it",
+    "es": "que me lo coma",
+    "de": "dass ich es aufesse"
+  },
+  "megeszem": {
+    "en": "I eat it up",
+    "es": "me lo como",
+    "de": "ich esse auf"
+  },
+  "megjön": {
+    "en": "arrives",
+    "es": "llega",
+    "de": "er, sie kommt an"
+  },
+  "megkaphatom": {
+    "en": "can I have it",
+    "es": "¿me lo das?, ¿me la das?",
+    "de": "kann ich es bekommen"
+  },
+  "megkaptae": {
+    "en": "whether he, she got it",
+    "es": "si lo recibió",
+    "de": "ob er, sie erhalten hat"
+  },
+  "meglepve": {
+    "en": "surprised",
+    "es": "sorprendido",
+    "de": "überrascht"
+  },
+  "meglepő": {
+    "en": "surprising",
+    "es": "sorprendente",
+    "de": "überraschend"
+  },
+  "meglátogatja": {
+    "en": "he, she visits (them)",
+    "es": "visita, los visita",
+    "de": "er, sie besucht"
+  },
+  "megmegáll": {
+    "en": "stops now and then",
+    "es": "se detiene a ratos",
+    "de": "bleibt ab und zu stehen"
+  },
+  "megmegállt": {
+    "en": "kept stopping",
+    "es": "se detenía a ratos",
+    "de": "blieb immer wieder stehen"
+  },
+  "megmegálltunk": {
+    "en": "we stopped now and then",
+    "es": "nos deteníamos a ratos",
+    "de": "wir blieben ab und zu stehen"
+  },
+  "megnézem": {
+    "en": "I'll take a look",
+    "es": "lo voy a ver, lo reviso",
+    "de": "ich sehe es mir an"
+  },
+  "megnéztük": {
+    "en": "we looked at them",
+    "es": "los vimos",
+    "de": "wir haben angesehen"
+  },
+  "megoldhatatlan": {
+    "en": "unsolvable",
+    "es": "sin solución",
+    "de": "unlösbar"
+  },
+  "megoldásra": {
+    "en": "(onto) the solution",
+    "es": "a la solución",
+    "de": "auf die Lösung"
+  },
+  "megtaláltuk": {
+    "en": "we found it",
+    "es": "lo encontramos",
+    "de": "wir haben gefunden"
+  },
+  "megyünk": {
+    "en": "we go",
+    "es": "vamos",
+    "de": "wir gehen"
+  },
+  "megérkeztek": {
+    "en": "they arrived, have arrived",
+    "es": "llegaron, han llegado",
+    "de": "sie sind angekommen"
+  },
+  "megérkeztél": {
+    "en": "you arrived",
+    "es": "llegaste",
+    "de": "du bist angekommen"
+  },
+  "mekkora": {
+    "en": "how big",
+    "es": "de qué tamaño",
+    "de": "wie groß"
+  },
+  "melegebb": {
+    "en": "warmer, hotter",
+    "es": "más calor",
+    "de": "wärmer"
+  },
+  "melegem": {
+    "en": "I'm (hot)",
+    "es": "(tengo) calor",
+    "de": "mir ist (warm)"
+  },
+  "melegen": {
+    "en": "warmly",
+    "es": "abrigado, con calor",
+    "de": "warm"
+  },
+  "mellettem": {
+    "en": "next to me, past me",
+    "es": "a mi lado, junto a mí",
+    "de": "neben mir, an mir vorbei"
+  },
+  "melyiket": {
+    "en": "which one (object)",
+    "es": "cuál (objeto)",
+    "de": "welchen, welches (Akkusativ)"
+  },
+  "menjek": {
+    "en": "should I go",
+    "es": "¿voy?, que vaya",
+    "de": "soll ich gehen"
+  },
+  "menjen": {
+    "en": "let him, her go",
+    "es": "que se vaya",
+    "de": "er, sie soll gehen"
+  },
+  "menjenek": {
+    "en": "let them go, go (formal)",
+    "es": "que vayan, vayan (ustedes)",
+    "de": "sie sollen gehen, gehen Sie"
+  },
+  "menjünk": {
+    "en": "let's go",
+    "es": "vámonos",
+    "de": "gehen wir"
+  },
+  "mennyibe": {
+    "en": "how much (cost)",
+    "es": "cuánto (cuesta)",
+    "de": "wie viel (kostet)"
+  },
+  "mennyit": {
+    "en": "how much",
+    "es": "cuánto",
+    "de": "wie viel"
+  },
+  "mennél": {
+    "en": "you would go",
+    "es": "irías",
+    "de": "du würdest gehen"
+  },
+  "mennénk": {
+    "en": "we would go",
+    "es": "iríamos",
+    "de": "wir würden gehen"
+  },
+  "mennünk": {
+    "en": "(for us) to go",
+    "es": "(nosotros) ir",
+    "de": "(wir müssen) gehen"
+  },
+  "mentek": {
+    "en": "you (plural) go, they went",
+    "es": "ustedes van, fueron",
+    "de": "ihr geht, sie gingen"
+  },
+  "mentünk": {
+    "en": "we went",
+    "es": "fuimos",
+    "de": "wir sind gegangen"
+  },
   "mi": {
     "level": "A1",
     "en": "we; what",
     "es": "nosotros; qué",
     "de": "wir; was"
   },
+  "miattad": {
+    "en": "because of you",
+    "es": "por ti",
+    "de": "wegen dir"
+  },
+  "mikroszkóp": {
+    "en": "microscope",
+    "es": "microscopio",
+    "de": "Mikroskop"
+  },
   "milyen": {
     "level": "A1",
     "en": "what kind of, what ... like",
     "es": "qué tipo de, cómo",
     "de": "was für ein, wie"
+  },
+  "mind": {
+    "en": "both, all",
+    "es": "tanto, todos",
+    "de": "sowohl, alle"
+  },
+  "mindenestül": {
+    "en": "with everything, lock, stock",
+    "es": "con todo",
+    "de": "mit allem Drum und Dran"
+  },
+  "mindent": {
+    "en": "everything (object)",
+    "es": "todo (objeto)",
+    "de": "alles (Akkusativ)"
+  },
+  "mindketten": {
+    "en": "both (people)",
+    "es": "los dos, ambos",
+    "de": "alle beide"
+  },
+  "mintsem": {
+    "en": "rather than",
+    "es": "antes que",
+    "de": "als dass"
+  },
+  "mire": {
+    "en": "what for, onto what",
+    "es": "para qué",
+    "de": "wofür, wozu"
   },
   "mit": {
     "level": "A1",
@@ -292,11 +2487,106 @@
     "es": "decir",
     "de": "sagen"
   },
+  "mondtad": {
+    "en": "you said it",
+    "es": "lo dijiste",
+    "de": "du hast es gesagt"
+  },
+  "mondtam": {
+    "en": "I said",
+    "es": "dije",
+    "de": "ich habe gesagt"
+  },
   "mosakodik": {
     "level": "A2",
     "en": "to wash oneself",
     "es": "lavarse",
     "de": "sich waschen"
+  },
+  "mosógépet": {
+    "en": "washing machine (object)",
+    "es": "lavadora (objeto)",
+    "de": "Waschmaschine (Akkusativ)"
+  },
+  "moziba": {
+    "en": "to the movies",
+    "es": "al cine",
+    "de": "ins Kino"
+  },
+  "moziban": {
+    "en": "at the movies",
+    "es": "en el cine",
+    "de": "im Kino"
+  },
+  "munkavállalás": {
+    "en": "taking up employment",
+    "es": "empleo, trabajar",
+    "de": "Arbeitsaufnahme"
+  },
+  "munkám": {
+    "en": "my work",
+    "es": "mi trabajo",
+    "de": "meine Arbeit"
+  },
+  "munkámat": {
+    "en": "my job (object)",
+    "es": "mi trabajo (objeto)",
+    "de": "meine Arbeit (Akkusativ)"
+  },
+  "másikat": {
+    "en": "the other one (object)",
+    "es": "el otro, la otra (objeto)",
+    "de": "den anderen, das andere"
+  },
+  "másikban": {
+    "en": "in the other one",
+    "es": "en el otro, en la otra",
+    "de": "im anderen, in der anderen"
+  },
+  "másikon": {
+    "en": "on the other one",
+    "es": "en la otra, en el otro",
+    "de": "in der anderen"
+  },
+  "másképp": {
+    "en": "differently",
+    "es": "de otro modo",
+    "de": "anders"
+  },
+  "másképpen": {
+    "en": "differently, otherwise",
+    "es": "de otra manera",
+    "de": "anders, auf andere Weise"
+  },
+  "mást": {
+    "en": "something else (object)",
+    "es": "otra cosa (objeto)",
+    "de": "etwas anderes (Akkusativ)"
+  },
+  "mész": {
+    "en": "you go",
+    "es": "vas",
+    "de": "du gehst"
+  },
+  "napra": {
+    "en": "(of each) day",
+    "es": "de (cada) día",
+    "de": "an (jeden) Tag"
+  },
+  "ne": {
+    "en": "don't",
+    "es": "no (imperativo)",
+    "de": "nicht (bei Befehlen)"
+  },
+  "negyede": {
+    "en": "a quarter of",
+    "es": "la cuarta parte de",
+    "de": "ein Viertel von"
+  },
+  "nehezebb": {
+    "en": "harder, heavier",
+    "es": "más difícil, más pesado",
+    "de": "schwerer"
   },
   "neked": {
     "level": "A1",
@@ -334,11 +2624,326 @@
     "es": "a nosotros, para nosotros",
     "de": "uns, für uns"
   },
+  "nevess": {
+    "en": "laugh",
+    "es": "ríete",
+    "de": "lache"
+  },
+  "nevét": {
+    "en": "his, her name (object)",
+    "es": "su nombre (objeto)",
+    "de": "seinen, ihren Namen"
+  },
+  "nyelveket": {
+    "en": "languages (object)",
+    "es": "idiomas (objeto)",
+    "de": "Sprachen (Akkusativ)"
+  },
+  "nyissam": {
+    "en": "should I open it",
+    "es": "¿lo abro?, que lo abra",
+    "de": "soll ich es öffnen"
+  },
+  "nyitni": {
+    "en": "to open",
+    "es": "abrir",
+    "de": "öffnen"
+  },
+  "nyolcan": {
+    "en": "eight (people)",
+    "es": "ocho (personas)",
+    "de": "zu acht"
+  },
+  "nyolckor": {
+    "en": "at eight o'clock",
+    "es": "a las ocho",
+    "de": "um acht Uhr"
+  },
+  "nyílik": {
+    "en": "opens",
+    "es": "se abre",
+    "de": "wird eröffnet"
+  },
+  "nála": {
+    "en": "on him, her, with him, her",
+    "es": "consigo, con él, ella",
+    "de": "bei ihm, ihr"
+  },
+  "nálam": {
+    "en": "than me, at my place",
+    "es": "que yo, en mi casa",
+    "de": "als ich, bei mir"
+  },
+  "négyen": {
+    "en": "four (people)",
+    "es": "cuatro (personas)",
+    "de": "zu viert"
+  },
+  "néni": {
+    "en": "ma'am (older woman), auntie",
+    "es": "señora, tía",
+    "de": "Tante (ältere Frau)"
+  },
+  "nép": {
+    "en": "a people, nation",
+    "es": "pueblo",
+    "de": "Volk"
+  },
+  "nézel": {
+    "en": "you look",
+    "es": "miras, te ves",
+    "de": "du schaust, siehst aus"
+  },
+  "nézzem": {
+    "en": "let me look at it",
+    "es": "que lo vea, que lo mire",
+    "de": "ich soll es ansehen"
+  },
+  "nézzük": {
+    "en": "let's look at it",
+    "es": "veámoslo",
+    "de": "sehen wir es an"
+  },
+  "nézzünk": {
+    "en": "let's watch, look",
+    "es": "veamos",
+    "de": "schauen wir"
+  },
+  "nőnek": {
+    "en": "they grow, rise",
+    "es": "suben, crecen",
+    "de": "sie steigen, wachsen"
+  },
+  "nőtt": {
+    "en": "grew, he, she grew",
+    "es": "creció",
+    "de": "er, sie ist gewachsen"
+  },
+  "nővérem": {
+    "en": "my older sister",
+    "es": "mi hermana mayor",
+    "de": "meine ältere Schwester"
+  },
+  "nővéremnek": {
+    "en": "my older sister (has)",
+    "es": "a mi hermana mayor",
+    "de": "meiner älteren Schwester"
+  },
+  "okosnak": {
+    "en": "smart (to be)",
+    "es": "listo",
+    "de": "klug"
+  },
+  "olcsóbb": {
+    "en": "cheaper",
+    "es": "más barato",
+    "de": "billiger"
+  },
+  "olcsóbban": {
+    "en": "more cheaply",
+    "es": "más barato",
+    "de": "billiger"
+  },
+  "olcsón": {
+    "en": "cheaply",
+    "es": "barato",
+    "de": "billig, günstig"
+  },
+  "olvashatatlan": {
+    "en": "illegible",
+    "es": "ilegible",
+    "de": "unleserlich"
+  },
+  "olvasni": {
+    "en": "to read",
+    "es": "leer",
+    "de": "lesen"
+  },
+  "olvassak": {
+    "en": "let me read",
+    "es": "que lea",
+    "de": "ich soll lesen"
+  },
+  "olvassam": {
+    "en": "let me read it",
+    "es": "que lo lea",
+    "de": "ich soll es lesen"
+  },
+  "online": {
+    "en": "online",
+    "es": "en línea",
+    "de": "online"
+  },
+  "országba": {
+    "en": "into the country",
+    "es": "al país",
+    "de": "ins Land"
+  },
+  "országszerte": {
+    "en": "all over the country",
+    "es": "en todo el país",
+    "de": "im ganzen Land"
+  },
+  "orvosok": {
+    "en": "doctors",
+    "es": "médicos",
+    "de": "Ärzte"
+  },
+  "padra": {
+    "en": "onto the bench",
+    "es": "en la banca",
+    "de": "auf die Bank"
+  },
+  "papírokat": {
+    "en": "papers (object)",
+    "es": "papeles (objeto)",
+    "de": "Unterlagen (Akkusativ)"
+  },
+  "parkban": {
+    "en": "in the park",
+    "es": "en el parque",
+    "de": "im Park"
+  },
+  "perccel": {
+    "en": "by (minutes)",
+    "es": "por (minutos)",
+    "de": "um (Minuten)"
+  },
+  "percenként": {
+    "en": "every minute, per minute",
+    "es": "cada minuto, por minuto",
+    "de": "jede Minute, pro Minute"
+  },
+  "percet": {
+    "en": "minutes (object)",
+    "es": "minutos (objeto)",
+    "de": "Minuten (Akkusativ)"
+  },
+  "piacon": {
+    "en": "at the market",
+    "es": "en el mercado",
+    "de": "auf dem Markt"
+  },
+  "pihennem": {
+    "en": "(for me) to rest",
+    "es": "(yo) descansar",
+    "de": "(ich muss) mich ausruhen"
+  },
+  "pihenni": {
+    "en": "to rest",
+    "es": "descansar",
+    "de": "sich ausruhen"
+  },
+  "polcon": {
+    "en": "on the shelf",
+    "es": "en el estante",
+    "de": "im Regal"
+  },
+  "pontban": {
+    "en": "exactly, sharp (time)",
+    "es": "en punto",
+    "de": "pünktlich, Punkt"
+  },
+  "postára": {
+    "en": "to the post office",
+    "es": "a la oficina de correos",
+    "de": "zur Post"
+  },
+  "postát": {
+    "en": "post office (object)",
+    "es": "oficina de correos (objeto)",
+    "de": "Postamt (Akkusativ)"
+  },
+  "próbálja": {
+    "en": "try it (formal)",
+    "es": "pruebe (usted)",
+    "de": "probieren Sie"
+  },
+  "pályaudvaron": {
+    "en": "at the train station",
+    "es": "en la estación de tren",
+    "de": "am Bahnhof"
+  },
+  "pénzedet": {
+    "en": "your money (object)",
+    "es": "tu dinero (objeto)",
+    "de": "dein Geld (Akkusativ)"
+  },
+  "pénzem": {
+    "en": "my money",
+    "es": "mi dinero",
+    "de": "mein Geld"
+  },
+  "pénzt": {
+    "en": "money (object)",
+    "es": "dinero (objeto)",
+    "de": "Geld (Akkusativ)"
+  },
+  "póni": {
+    "en": "pony",
+    "es": "poni",
+    "de": "Pony"
+  },
+  "rendelőben": {
+    "en": "at the doctor's office",
+    "es": "en el consultorio",
+    "de": "in der Arztpraxis"
+  },
   "rendőr": {
     "level": "A2",
     "en": "police officer",
     "es": "policía",
     "de": "Polizist"
+  },
+  "rengeteg": {
+    "en": "a huge amount, lots of",
+    "es": "muchísimo",
+    "de": "sehr viel, Unmenge"
+  },
+  "rosszabbul": {
+    "en": "worse",
+    "es": "peor",
+    "de": "schlechter"
+  },
+  "rosszat": {
+    "en": "something bad (object)",
+    "es": "algo malo (objeto)",
+    "de": "etwas Schlechtes (Akkusativ)"
+  },
+  "ruhástul": {
+    "en": "with clothes on",
+    "es": "con la ropa puesta",
+    "de": "mitsamt den Kleidern"
+  },
+  "rá": {
+    "en": "onto it, on him, her",
+    "es": "sobre eso, a él, ella",
+    "de": "darauf, auf ihn, sie"
+  },
+  "rájött": {
+    "en": "he, she realized",
+    "es": "se dio cuenta",
+    "de": "er, sie hat gemerkt"
+  },
+  "rájöttem": {
+    "en": "I realized",
+    "es": "me di cuenta",
+    "de": "ich habe gemerkt"
+  },
+  "rám": {
+    "en": "at me, onto me",
+    "es": "a mí, sobre mí",
+    "de": "mich an, auf mich"
+  },
+  "ráérek": {
+    "en": "I have time, I'm free",
+    "es": "tengo tiempo, estoy libre",
+    "de": "ich habe Zeit"
+  },
+  "ráérsz": {
+    "en": "you have time",
+    "es": "tienes tiempo",
+    "de": "du hast Zeit"
   },
   "régen": {
     "level": "A2",
@@ -346,11 +2951,81 @@
     "es": "hace mucho tiempo",
     "de": "früher, vor langer Zeit"
   },
+  "részleteket": {
+    "en": "details (object)",
+    "es": "detalles (objeto)",
+    "de": "Einzelheiten (Akkusativ)"
+  },
+  "részére": {
+    "en": "for, intended for",
+    "es": "para",
+    "de": "für"
+  },
   "rózsaszín": {
     "level": "A2",
     "en": "pink",
     "es": "rosa",
     "de": "rosa"
+  },
+  "rúgj": {
+    "en": "kick, (with be: get drunk)",
+    "es": "patea, (emborráchate)",
+    "de": "tritt, (betrink dich)"
+  },
+  "rúgott": {
+    "en": "kicked, (with be: got drunk)",
+    "es": "pateó, (se emborrachó)",
+    "de": "er, sie trat, (betrank sich)"
+  },
+  "segítesz": {
+    "en": "you help",
+    "es": "ayudas",
+    "de": "du hilfst"
+  },
+  "segített": {
+    "en": "he, she helped",
+    "es": "ayudó",
+    "de": "er, sie hat geholfen"
+  },
+  "semmit": {
+    "en": "nothing (object)",
+    "es": "nada (objeto)",
+    "de": "nichts (Akkusativ)"
+  },
+  "siess": {
+    "en": "hurry",
+    "es": "apúrate",
+    "de": "beeil dich"
+  },
+  "sikerült": {
+    "en": "managed, succeeded",
+    "es": "se logró, resultó",
+    "de": "es ist gelungen"
+  },
+  "sincs": {
+    "en": "isn't either, not even",
+    "es": "tampoco hay, ni siquiera",
+    "de": "auch nicht, nicht einmal"
+  },
+  "sokan": {
+    "en": "many (people)",
+    "es": "muchos, mucha gente",
+    "de": "viele (Leute)"
+  },
+  "sokat": {
+    "en": "a lot",
+    "es": "mucho",
+    "de": "viel"
+  },
+  "sokféle": {
+    "en": "many kinds of",
+    "es": "muchos tipos de",
+    "de": "viele Arten von"
+  },
+  "sokkal": {
+    "en": "much, by a lot",
+    "es": "mucho (más)",
+    "de": "viel (mehr)"
   },
   "sokáig": {
     "level": "A2",
@@ -358,10 +3033,325 @@
     "es": "durante mucho tiempo",
     "de": "lange"
   },
+  "sorba": {
+    "en": "in line",
+    "es": "en la fila",
+    "de": "in die Reihe"
+  },
+  "sorozatot": {
+    "en": "series (object)",
+    "es": "serie (objeto)",
+    "de": "Serie (Akkusativ)"
+  },
+  "sosem": {
+    "en": "never",
+    "es": "nunca",
+    "de": "nie"
+  },
+  "sportol": {
+    "en": "does sports",
+    "es": "hace deporte",
+    "de": "er, sie treibt Sport"
+  },
+  "szebb": {
+    "en": "prettier, more beautiful",
+    "es": "más bonito",
+    "de": "schöner"
+  },
+  "szebben": {
+    "en": "more beautifully",
+    "es": "más bonito",
+    "de": "schöner"
+  },
+  "szed": {
+    "en": "picks, takes",
+    "es": "recoge, toma",
+    "de": "er, sie sammelt, nimmt"
+  },
+  "szekrényt": {
+    "en": "wardrobe (object)",
+    "es": "armario (objeto)",
+    "de": "Schrank (Akkusativ)"
+  },
+  "szellemet": {
+    "en": "ghost (object)",
+    "es": "fantasma (objeto)",
+    "de": "Geist (Akkusativ)"
+  },
+  "szemmel": {
+    "en": "with the eye",
+    "es": "a simple vista (ojo)",
+    "de": "mit dem Auge"
+  },
+  "szendvicset": {
+    "en": "sandwich (object)",
+    "es": "sándwich (objeto)",
+    "de": "Sandwich (Akkusativ)"
+  },
+  "szereted": {
+    "en": "you like it",
+    "es": "te gusta",
+    "de": "du magst es"
+  },
+  "szeretünk": {
+    "en": "we like",
+    "es": "nos gusta",
+    "de": "wir mögen"
+  },
+  "szerintem": {
+    "en": "in my opinion, I think",
+    "es": "en mi opinión",
+    "de": "meiner Meinung nach"
+  },
+  "szerződést": {
+    "en": "contract (object)",
+    "es": "contrato (objeto)",
+    "de": "Vertrag (Akkusativ)"
+  },
+  "szobája": {
+    "en": "his, her room",
+    "es": "su cuarto",
+    "de": "sein, ihr Zimmer"
+  },
+  "szobájában": {
+    "en": "in his, her room",
+    "es": "en su cuarto",
+    "de": "in seinem, ihrem Zimmer"
+  },
+  "szobámban": {
+    "en": "in my room",
+    "es": "en mi cuarto",
+    "de": "in meinem Zimmer"
+  },
+  "szobámból": {
+    "en": "out of my room",
+    "es": "de mi cuarto",
+    "de": "aus meinem Zimmer"
+  },
+  "szállodát": {
+    "en": "hotel (object)",
+    "es": "hotel (objeto)",
+    "de": "Hotel (Akkusativ)"
+  },
+  "számlát": {
+    "en": "bill (object)",
+    "es": "cuenta, factura (objeto)",
+    "de": "Rechnung (Akkusativ)"
+  },
+  "számodra": {
+    "en": "for you",
+    "es": "para ti",
+    "de": "für dich"
+  },
+  "számomra": {
+    "en": "for me",
+    "es": "para mí",
+    "de": "für mich"
+  },
+  "számotokra": {
+    "en": "for you (plural)",
+    "es": "para ustedes",
+    "de": "für euch"
+  },
+  "számukra": {
+    "en": "for them",
+    "es": "para ellos",
+    "de": "für sie (Plural)"
+  },
+  "számunkra": {
+    "en": "for us",
+    "es": "para nosotros",
+    "de": "für uns"
+  },
+  "számítógéped": {
+    "en": "your computer",
+    "es": "tu computadora",
+    "de": "dein Computer"
+  },
+  "szétosztom": {
+    "en": "I distribute it",
+    "es": "lo reparto",
+    "de": "ich verteile"
+  },
+  "szétosztotta": {
+    "en": "he, she distributed it",
+    "es": "lo repartió",
+    "de": "er, sie hat es verteilt"
+  },
+  "szétosztották": {
+    "en": "they distributed it",
+    "es": "lo repartieron",
+    "de": "sie haben verteilt"
+  },
+  "szétszedtem": {
+    "en": "I took it apart",
+    "es": "lo desarmé",
+    "de": "ich habe es auseinandergenommen"
+  },
+  "színházba": {
+    "en": "to the theater",
+    "es": "al teatro",
+    "de": "ins Theater"
+  },
+  "színük": {
+    "en": "their color",
+    "es": "su color (de ellos)",
+    "de": "ihre Farbe"
+  },
+  "szóltam": {
+    "en": "I told, I spoke up",
+    "es": "avisé",
+    "de": "ich habe Bescheid gesagt"
+  },
+  "szólítottak": {
+    "en": "they called (me) in",
+    "es": "(me) llamaron",
+    "de": "sie haben (mich) aufgerufen"
+  },
+  "szüleimmel": {
+    "en": "with my parents",
+    "es": "con mis padres",
+    "de": "mit meinen Eltern"
+  },
+  "szüleinél": {
+    "en": "at his, her parents' place",
+    "es": "en casa de sus padres",
+    "de": "bei seinen, ihren Eltern"
+  },
+  "szüleit": {
+    "en": "his, her parents (object)",
+    "es": "a sus padres",
+    "de": "seine, ihre Eltern"
+  },
+  "született": {
+    "en": "was born",
+    "es": "nació",
+    "de": "er, sie wurde geboren"
+  },
+  "szőnyegre": {
+    "en": "onto the carpet",
+    "es": "a la alfombra",
+    "de": "auf den Teppich"
+  },
+  "sétáltatom": {
+    "en": "I walk (him, her)",
+    "es": "lo paseo, saco a pasear",
+    "de": "ich führe ihn aus"
+  },
+  "síelés": {
+    "en": "skiing",
+    "es": "el esquí",
+    "de": "Skifahren"
+  },
+  "sírt": {
+    "en": "he, she cried",
+    "es": "lloró",
+    "de": "er, sie hat geweint"
+  },
+  "sírtál": {
+    "en": "you cried",
+    "es": "lloraste",
+    "de": "du hast geweint"
+  },
+  "süteményemből": {
+    "en": "from my cake, pastry",
+    "es": "de mi pastelito",
+    "de": "von meinem Kuchen"
+  },
+  "sütöttem": {
+    "en": "I baked",
+    "es": "horneé",
+    "de": "ich habe gebacken"
+  },
   "tagadószó": {
     "en": "negative word",
     "es": "palabra negativa",
     "de": "Verneinungswort"
+  },
+  "találja": {
+    "en": "he, she finds it",
+    "es": "lo encuentra",
+    "de": "er, sie findet es"
+  },
+  "találkozunk": {
+    "en": "we meet",
+    "es": "nos vemos",
+    "de": "wir treffen uns"
+  },
+  "találtam": {
+    "en": "I found",
+    "es": "encontré",
+    "de": "ich habe gefunden"
+  },
+  "tanulnak": {
+    "en": "they learn, study",
+    "es": "aprenden, estudian",
+    "de": "sie lernen"
+  },
+  "tanultunk": {
+    "en": "we studied, learned",
+    "es": "estudiamos, aprendimos",
+    "de": "wir haben gelernt"
+  },
+  "tanárként": {
+    "en": "as a teacher",
+    "es": "como profesor",
+    "de": "als Lehrer"
+  },
+  "tanárok": {
+    "en": "teachers",
+    "es": "maestros",
+    "de": "Lehrer"
+  },
+  "tanáromnak": {
+    "en": "to my teacher",
+    "es": "a mi maestro",
+    "de": "meinem Lehrer"
+  },
+  "tanárának": {
+    "en": "to his, her teacher",
+    "es": "a su maestro",
+    "de": "seinem, ihrem Lehrer"
+  },
+  "tartani": {
+    "en": "to keep, hold",
+    "es": "guardar, tener",
+    "de": "aufbewahren, halten"
+  },
+  "tartott": {
+    "en": "it lasted",
+    "es": "duró",
+    "de": "es dauerte"
+  },
+  "tartunk": {
+    "en": "we hold, keep",
+    "es": "reservamos, tenemos",
+    "de": "wir halten"
+  },
+  "tavalyi": {
+    "en": "last year's",
+    "es": "del año pasado",
+    "de": "vom letzten Jahr"
+  },
+  "taxival": {
+    "en": "by taxi",
+    "es": "en taxi",
+    "de": "mit dem Taxi"
+  },
+  "telefonja": {
+    "en": "his, her phone",
+    "es": "su teléfono",
+    "de": "sein, ihr Telefon"
+  },
+  "telefonját": {
+    "en": "his, her phone (object)",
+    "es": "su teléfono (objeto)",
+    "de": "sein, ihr Telefon (Akkusativ)"
+  },
+  "telefonomat": {
+    "en": "my phone (object)",
+    "es": "mi teléfono (objeto)",
+    "de": "mein Telefon (Akkusativ)"
   },
   "telefonál": {
     "level": "A1",
@@ -369,11 +3359,71 @@
     "es": "llamar por teléfono",
     "de": "telefonieren"
   },
+  "telefonált": {
+    "en": "he, she phoned",
+    "es": "llamó por teléfono",
+    "de": "er, sie hat angerufen"
+  },
+  "tengerhez": {
+    "en": "to the sea, seaside",
+    "es": "al mar",
+    "de": "ans Meer"
+  },
+  "tenni": {
+    "en": "to do, to put",
+    "es": "hacer, poner",
+    "de": "tun, legen"
+  },
+  "tennivaló": {
+    "en": "thing to do, task",
+    "es": "cosa por hacer",
+    "de": "Aufgabe, was zu tun ist"
+  },
+  "tennivalóm": {
+    "en": "my things to do",
+    "es": "mis pendientes",
+    "de": "meine Aufgaben"
+  },
+  "testileg": {
+    "en": "physically",
+    "es": "físicamente",
+    "de": "körperlich"
+  },
+  "testvére": {
+    "en": "his, her sibling",
+    "es": "su hermano",
+    "de": "sein, ihr Geschwister"
+  },
+  "testvérem": {
+    "en": "my sibling",
+    "es": "mi hermano",
+    "de": "mein Geschwister"
+  },
+  "testvéremet": {
+    "en": "my sibling (object)",
+    "es": "a mi hermano",
+    "de": "mein Geschwister (Akkusativ)"
+  },
+  "testvéremhez": {
+    "en": "to my sibling",
+    "es": "con mi hermano (ir a verlo)",
+    "de": "zu meinem Geschwister"
+  },
+  "testvéremmel": {
+    "en": "with my sibling",
+    "es": "con mi hermano",
+    "de": "mit meinem Geschwister"
+  },
   "tetszik": {
     "level": "B1",
     "en": "to be liked, to please",
     "es": "gustar",
     "de": "gefallen"
+  },
+  "teát": {
+    "en": "tea (object)",
+    "es": "té (objeto)",
+    "de": "Tee (Akkusativ)"
   },
   "tisztít": {
     "level": "A2",
@@ -386,6 +3436,41 @@
     "en": "you (plural, object)",
     "es": "a vosotros, os",
     "de": "euch"
+  },
+  "tolladat": {
+    "en": "your pen (object)",
+    "es": "tu pluma (objeto)",
+    "de": "deinen Stift"
+  },
+  "tortát": {
+    "en": "cake (object)",
+    "es": "pastel (objeto)",
+    "de": "Torte (Akkusativ)"
+  },
+  "tovább": {
+    "en": "longer, further",
+    "es": "más tiempo, más allá",
+    "de": "länger, weiter"
+  },
+  "tudja": {
+    "en": "he, she knows it",
+    "es": "lo sabe",
+    "de": "er, sie weiß es"
+  },
+  "tudják": {
+    "en": "they know it",
+    "es": "lo saben",
+    "de": "sie wissen es"
+  },
+  "tudná": {
+    "en": "he, she would know it",
+    "es": "lo sabría",
+    "de": "er, sie wüsste es"
+  },
+  "tudott": {
+    "en": "he, she knew, was able",
+    "es": "sabía, pudo",
+    "de": "er, sie wusste, konnte"
   },
   "turista": {
     "level": "A2",
@@ -404,22 +3489,232 @@
     "es": "caso acusativo",
     "de": "Akkusativ"
   },
+  "táskádat": {
+    "en": "your bag (object)",
+    "es": "tu bolsa (objeto)",
+    "de": "deine Tasche (Akkusativ)"
+  },
+  "táskádban": {
+    "en": "in your bag",
+    "es": "en tu bolsa",
+    "de": "in deiner Tasche"
+  },
+  "táskádból": {
+    "en": "out of your bag",
+    "es": "de tu bolsa",
+    "de": "aus deiner Tasche"
+  },
+  "táskája": {
+    "en": "his, her bag",
+    "es": "su bolsa",
+    "de": "seine, ihre Tasche"
+  },
+  "táskájában": {
+    "en": "in his, her bag",
+    "es": "en su bolsa",
+    "de": "in seiner, ihrer Tasche"
+  },
+  "táskáját": {
+    "en": "his, her, your (formal) bag",
+    "es": "su bolsa (objeto)",
+    "de": "seine, ihre, Ihre Tasche"
+  },
+  "táskám": {
+    "en": "my bag",
+    "es": "mi bolsa",
+    "de": "meine Tasche"
+  },
+  "táskát": {
+    "en": "bag (object)",
+    "es": "bolsa (objeto)",
+    "de": "Tasche (Akkusativ)"
+  },
+  "távol": {
+    "en": "far away",
+    "es": "lejos",
+    "de": "fern, weit weg"
+  },
+  "térképet": {
+    "en": "map (object)",
+    "es": "mapa (objeto)",
+    "de": "Karte, Stadtplan (Akkusativ)"
+  },
+  "tévedj": {
+    "en": "err, (with el: get lost)",
+    "es": "equivócate, (piérdete)",
+    "de": "irre dich, (verirre dich)"
+  },
   "tévé": {
     "level": "A1",
     "en": "TV",
     "es": "televisión",
     "de": "Fernseher"
   },
+  "tévében": {
+    "en": "on TV",
+    "es": "en la tele",
+    "de": "im Fernsehen"
+  },
+  "tízezer": {
+    "en": "ten thousand",
+    "es": "diez mil",
+    "de": "zehntausend"
+  },
+  "tízkor": {
+    "en": "at ten o'clock",
+    "es": "a las diez",
+    "de": "um zehn Uhr"
+  },
+  "többen": {
+    "en": "more (people)",
+    "es": "más personas",
+    "de": "mehr (Leute)"
+  },
   "többes": {
     "en": "plural (short for többes szám)",
     "es": "plural (abreviatura de többes szám)",
     "de": "Plural (kurz für többes szám)"
+  },
+  "többiből": {
+    "en": "from the rest",
+    "es": "del resto",
+    "de": "vom Rest"
+  },
+  "többiek": {
+    "en": "the others",
+    "es": "los demás",
+    "de": "die anderen"
+  },
+  "többit": {
+    "en": "the rest (object)",
+    "es": "el resto (objeto)",
+    "de": "den Rest"
+  },
+  "tör": {
+    "en": "breaks",
+    "es": "rompe",
+    "de": "er, sie bricht"
+  },
+  "törlésre": {
+    "en": "for wiping",
+    "es": "para limpiar",
+    "de": "zum Wischen"
+  },
+  "túlozz": {
+    "en": "exaggerate",
+    "es": "exagera",
+    "de": "übertreibe"
+  },
+  "túlzol": {
+    "en": "you exaggerate",
+    "es": "exageras",
+    "de": "du übertreibst"
+  },
+  "ugrott": {
+    "en": "he, she jumped",
+    "es": "saltó",
+    "de": "er, sie ist gesprungen"
+  },
+  "ugyanabban": {
+    "en": "in the same (one)",
+    "es": "en el mismo, en la misma",
+    "de": "in demselben, in derselben"
+  },
+  "ugyanakkora": {
+    "en": "the same size",
+    "es": "del mismo tamaño",
+    "de": "gleich groß"
+  },
+  "ugyanannyit": {
+    "en": "the same amount",
+    "es": "la misma cantidad, lo mismo",
+    "de": "genauso viel"
+  },
+  "ugyanazt": {
+    "en": "the same (object)",
+    "es": "lo mismo (objeto)",
+    "de": "dasselbe (Akkusativ)"
+  },
+  "ugyanebben": {
+    "en": "in this same one",
+    "es": "en este mismo",
+    "de": "in diesem selben"
+  },
+  "ugyanez": {
+    "en": "this same, the same",
+    "es": "este mismo, lo mismo",
+    "de": "dasselbe"
+  },
+  "ugyanezt": {
+    "en": "this same (object)",
+    "es": "esto mismo (objeto)",
+    "de": "dasselbe (Akkusativ)"
+  },
+  "ugyanolyanban": {
+    "en": "in the same kind of one",
+    "es": "en uno igual",
+    "de": "in so einem gleichen"
+  },
+  "ugyanolyat": {
+    "en": "the same kind (object)",
+    "es": "uno igual (objeto)",
+    "de": "den gleichen (Akkusativ)"
+  },
+  "ugyanúgy": {
+    "en": "the same way",
+    "es": "igual, de la misma manera",
+    "de": "genauso"
+  },
+  "unatkozzak": {
+    "en": "(rather than) I be bored",
+    "es": "que me aburra",
+    "de": "dass ich mich langweile"
+  },
+  "uszodát": {
+    "en": "swimming pool (object)",
+    "es": "alberca (objeto)",
+    "de": "Schwimmbad (Akkusativ)"
+  },
+  "utaztunk": {
+    "en": "we traveled",
+    "es": "viajamos",
+    "de": "wir sind gereist"
+  },
+  "utazunk": {
+    "en": "we travel",
+    "es": "viajamos",
+    "de": "wir reisen"
+  },
+  "utcában": {
+    "en": "in (the) street",
+    "es": "en (la) calle",
+    "de": "in der Straße"
+  },
+  "vajat": {
+    "en": "butter (object)",
+    "es": "mantequilla (objeto)",
+    "de": "Butter (Akkusativ)"
   },
   "valami": {
     "level": "A1",
     "en": "something",
     "es": "algo",
     "de": "etwas"
+  },
+  "valamit": {
+    "en": "something (object)",
+    "es": "algo (objeto)",
+    "de": "etwas (Akkusativ)"
+  },
+  "vane": {
+    "en": "is there?",
+    "es": "¿hay?",
+    "de": "gibt es?"
+  },
+  "vedd": {
+    "en": "take (it), buy it",
+    "es": "toma, saca, cómpralo",
+    "de": "nimm, kauf es"
   },
   "vele": {
     "level": "A1",
@@ -457,11 +3752,196 @@
     "es": "con nosotros",
     "de": "mit uns"
   },
+  "vendégek": {
+    "en": "guests",
+    "es": "invitados",
+    "de": "Gäste"
+  },
+  "vennünk": {
+    "en": "(for us) to buy",
+    "es": "(nosotros) comprar",
+    "de": "(wir müssen) kaufen"
+  },
+  "vesszetek": {
+    "en": "(with össze) fight, you (plural)",
+    "es": "(con össze) peléense",
+    "de": "(mit össze) streitet"
+  },
+  "veszel": {
+    "en": "you buy",
+    "es": "compras",
+    "de": "du kaufst"
+  },
+  "vett": {
+    "en": "he, she bought",
+    "es": "compró",
+    "de": "er, sie kaufte"
+  },
+  "vigyek": {
+    "en": "should I take, bring",
+    "es": "¿llevo?, que lleve",
+    "de": "soll ich mitbringen"
+  },
+  "vigyem": {
+    "en": "let me carry it",
+    "es": "que la lleve, que lo lleve",
+    "de": "ich soll es tragen"
+  },
+  "vigyél": {
+    "en": "take (along)",
+    "es": "lleva",
+    "de": "nimm mit"
+  },
+  "virágot": {
+    "en": "flowers (object)",
+    "es": "flores (objeto)",
+    "de": "Blumen (Akkusativ)"
+  },
+  "viszont": {
+    "en": "however, on the other hand",
+    "es": "en cambio",
+    "de": "allerdings, hingegen"
+  },
+  "vizsgálhatók": {
+    "en": "can be examined (plural)",
+    "es": "se pueden examinar",
+    "de": "können untersucht werden"
+  },
+  "vizsgán": {
+    "en": "on the exam",
+    "es": "en el examen",
+    "de": "in der Prüfung"
+  },
+  "volna": {
+    "en": "would have (past)",
+    "es": "hubiera, habría",
+    "de": "hätte, wäre"
+  },
+  "volt": {
+    "en": "was",
+    "es": "fue, estuvo",
+    "de": "war"
+  },
+  "voltak": {
+    "en": "they were",
+    "es": "estaban, fueron",
+    "de": "sie waren"
+  },
+  "vonattal": {
+    "en": "by train",
+    "es": "en tren",
+    "de": "mit dem Zug"
+  },
+  "választani": {
+    "en": "to choose",
+    "es": "elegir",
+    "de": "wählen"
+  },
+  "várjak": {
+    "en": "(than) I wait",
+    "es": "que yo espere",
+    "de": "dass ich warte"
+  },
+  "várjuk": {
+    "en": "we are waiting for him",
+    "es": "lo esperamos",
+    "de": "wir warten auf ihn"
+  },
+  "várjunk": {
+    "en": "let's wait",
+    "es": "esperemos",
+    "de": "warten wir"
+  },
+  "várom": {
+    "en": "I'm waiting for him, her",
+    "es": "lo espero, la espero",
+    "de": "ich warte auf ihn, sie"
+  },
+  "várost": {
+    "en": "city (object)",
+    "es": "ciudad (objeto)",
+    "de": "Stadt (Akkusativ)"
+  },
+  "vártam": {
+    "en": "I waited",
+    "es": "esperé",
+    "de": "ich habe gewartet"
+  },
+  "vártál": {
+    "en": "you waited",
+    "es": "esperaste",
+    "de": "du hast gewartet"
+  },
+  "végignéztem": {
+    "en": "I watched it all",
+    "es": "lo vi todo",
+    "de": "ich habe es ganz angesehen"
+  },
+  "végignéztük": {
+    "en": "we watched all of it",
+    "es": "la vimos entera",
+    "de": "wir haben ganz angesehen"
+  },
+  "végigolvastam": {
+    "en": "I read it through",
+    "es": "lo leí completo",
+    "de": "ich habe durchgelesen"
+  },
+  "végén": {
+    "en": "at the end of",
+    "es": "al final de",
+    "de": "am Ende"
+  },
+  "vírusok": {
+    "en": "viruses",
+    "es": "virus",
+    "de": "Viren"
+  },
   "watt": {
     "level": "B1",
     "en": "watt",
     "es": "vatio",
     "de": "Watt"
+  },
+  "zavarlak": {
+    "en": "am I bothering you",
+    "es": "te molesto",
+    "de": "störe ich dich"
+  },
+  "zavart": {
+    "en": "he, she disturbed",
+    "es": "molestó, estorbó",
+    "de": "er, sie hat gestört"
+  },
+  "zenét": {
+    "en": "music (object)",
+    "es": "música (objeto)",
+    "de": "Musik (Akkusativ)"
+  },
+  "zsebében": {
+    "en": "in the pocket of",
+    "es": "en el bolsillo de",
+    "de": "in der Tasche von"
+  },
+  "álljon": {
+    "en": "stand (formal)",
+    "es": "póngase (usted)",
+    "de": "stellen Sie sich"
+  },
+  "állnak": {
+    "en": "they stand, (are doing)",
+    "es": "están",
+    "de": "sie stehen"
+  },
+  "állomásra": {
+    "en": "to the station",
+    "es": "a la estación",
+    "de": "zum Bahnhof"
+  },
+  "állást": {
+    "en": "job (object)",
+    "es": "empleo (objeto)",
+    "de": "Stelle (Akkusativ)"
   },
   "április": {
     "level": "A1",
@@ -469,11 +3949,106 @@
     "es": "abril",
     "de": "April"
   },
+  "árak": {
+    "en": "prices",
+    "es": "precios",
+    "de": "Preise"
+  },
+  "átköltözött": {
+    "en": "moved (over)",
+    "es": "se mudó",
+    "de": "ist umgezogen"
+  },
+  "ébreszd": {
+    "en": "wake him, her",
+    "es": "despiértalo, despiértala",
+    "de": "wecke ihn, sie"
+  },
+  "éjjel": {
+    "en": "at night, night",
+    "es": "de noche, noche",
+    "de": "nachts, Nacht"
+  },
+  "élek": {
+    "en": "I live",
+    "es": "vivo",
+    "de": "ich lebe"
+  },
+  "élmény": {
+    "en": "experience",
+    "es": "experiencia, vivencia",
+    "de": "Erlebnis"
+  },
+  "épületet": {
+    "en": "building (object)",
+    "es": "edificio (objeto)",
+    "de": "Gebäude (Akkusativ)"
+  },
+  "érdekemben": {
+    "en": "in my interest",
+    "es": "por mi bien",
+    "de": "in meinem Interesse"
+  },
+  "érdeketekben": {
+    "en": "in your (plural) interest",
+    "es": "por el bien de ustedes",
+    "de": "in eurem Interesse"
+  },
+  "érdekünkben": {
+    "en": "in our interest",
+    "es": "por nuestro bien",
+    "de": "in unserem Interesse"
+  },
+  "érek": {
+    "en": "I have time, I arrive",
+    "es": "tengo tiempo, llego",
+    "de": "ich habe Zeit, ich komme an"
+  },
+  "érkezett": {
+    "en": "he, she, it arrived",
+    "es": "llegó",
+    "de": "er, sie, es kam an"
+  },
+  "érsz": {
+    "en": "you have time, you arrive",
+    "es": "tienes tiempo, llegas",
+    "de": "du hast Zeit, du kommst an"
+  },
+  "érted": {
+    "en": "you understand it, for you",
+    "es": "lo entiendes, por ti",
+    "de": "du verstehst es, deinetwegen"
+  },
   "értekezlet": {
     "level": "B1",
     "en": "meeting",
     "es": "reunión",
     "de": "Besprechung, Sitzung"
+  },
+  "értené": {
+    "en": "he, she understood it",
+    "es": "lo entendiera",
+    "de": "er, sie verstünde es"
+  },
+  "értetek": {
+    "en": "for you (plural)",
+    "es": "por ustedes",
+    "de": "euch (abholen), euretwegen"
+  },
+  "értett": {
+    "en": "he, she understood",
+    "es": "entendió, entendido",
+    "de": "er, sie verstand"
+  },
+  "érti": {
+    "en": "he, she understands it",
+    "es": "lo entiende",
+    "de": "er, sie versteht es"
+  },
+  "érzem": {
+    "en": "I feel",
+    "es": "me siento",
+    "de": "ich fühle (mich)"
   },
   "és": {
     "level": "A1",
@@ -481,9 +4056,54 @@
     "es": "y, e",
     "de": "und"
   },
+  "ételt": {
+    "en": "food (object)",
+    "es": "comida (objeto)",
+    "de": "Essen (Akkusativ)"
+  },
+  "évente": {
+    "en": "yearly, per year",
+    "es": "al año, cada año",
+    "de": "jährlich"
+  },
+  "évig": {
+    "en": "for (years)",
+    "es": "durante (años)",
+    "de": "Jahre lang"
+  },
+  "évvel": {
+    "en": "by (years)",
+    "es": "por (años)",
+    "de": "um (Jahre)"
+  },
+  "órája": {
+    "en": "for (hours), his, her watch",
+    "es": "desde hace (horas), su reloj",
+    "de": "seit (Stunden), seine Uhr"
+  },
+  "órát": {
+    "en": "hour(s) (object)",
+    "es": "hora(s) (objeto)",
+    "de": "Stunde(n) (Akkusativ)"
+  },
+  "órával": {
+    "en": "by (an hour)",
+    "es": "por (una hora)",
+    "de": "um (eine Stunde)"
+  },
+  "öcsém": {
+    "en": "my younger brother",
+    "es": "mi hermano menor",
+    "de": "mein jüngerer Bruder"
+  },
   "öltözködik": {
     "level": "A2",
     "en": "to get dressed",
+    "es": "vestirse",
+    "de": "sich anziehen"
+  },
+  "öltözni": {
+    "en": "to dress",
     "es": "vestirse",
     "de": "sich anziehen"
   },
@@ -493,11 +4113,96 @@
     "es": "ustedes",
     "de": "Sie (Plural)"
   },
+  "össze": {
+    "en": "together, (with each other)",
+    "es": "juntos, (entre sí)",
+    "de": "zusammen, miteinander"
+  },
+  "összes": {
+    "en": "all",
+    "es": "todo",
+    "de": "alle, gesamt"
+  },
+  "összetörte": {
+    "en": "he, she broke it",
+    "es": "lo rompió",
+    "de": "er, sie hat zerbrochen"
+  },
+  "összetörtem": {
+    "en": "I broke it",
+    "es": "lo rompí",
+    "de": "ich habe es zerbrochen"
+  },
+  "összevesztem": {
+    "en": "I had a fight",
+    "es": "me peleé",
+    "de": "ich habe mich zerstritten"
+  },
+  "öten": {
+    "en": "five (people)",
+    "es": "cinco (personas)",
+    "de": "zu fünft"
+  },
+  "ötféle": {
+    "en": "five kinds of",
+    "es": "cinco tipos de",
+    "de": "fünf Sorten"
+  },
+  "ötöst": {
+    "en": "a five, top grade (object)",
+    "es": "un cinco, la nota máxima",
+    "de": "eine Fünf, Bestnote"
+  },
+  "övét": {
+    "en": "your belt (object, formal)",
+    "es": "su cinturón (objeto)",
+    "de": "Ihren Gurt"
+  },
+  "úgyis": {
+    "en": "anyway",
+    "es": "de todos modos",
+    "de": "sowieso"
+  },
+  "úgysem": {
+    "en": "not anyway",
+    "es": "de todos modos no",
+    "de": "sowieso nicht"
+  },
+  "újat": {
+    "en": "a new one (object)",
+    "es": "uno nuevo (objeto)",
+    "de": "einen neuen (Akkusativ)"
+  },
   "útlevél": {
     "level": "A2",
     "en": "passport",
     "es": "pasaporte",
     "de": "Reisepass"
+  },
+  "ügyfeleket": {
+    "en": "clients (object)",
+    "es": "a clientes",
+    "de": "Kunden (Akkusativ)"
+  },
+  "üljenek": {
+    "en": "sit (formal plural)",
+    "es": "siéntense (ustedes)",
+    "de": "setzen Sie sich"
+  },
+  "üljünk": {
+    "en": "let's sit",
+    "es": "sentémonos",
+    "de": "setzen wir uns"
+  },
+  "ülök": {
+    "en": "I sit",
+    "es": "estoy sentado, me siento",
+    "de": "ich sitze"
+  },
+  "ünnepeltek": {
+    "en": "they celebrated",
+    "es": "celebraron",
+    "de": "sie haben gefeiert"
   },
   "őket": {
     "level": "A1",

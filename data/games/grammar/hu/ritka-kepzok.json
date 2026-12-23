@@ -1,0 +1,1063 @@
+{
+  "schema": 2,
+  "topic": "ritka-kepzok",
+  "level": "C1",
+  "title": {
+    "en": "Educated endings: -lag, -képpen, -szerte, -stul",
+    "es": "Terminaciones cultas: -lag, -képpen, -szerte, -stul"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "Educated Hungarian, the kind you read in the news and hear at work, likes a handful of endings. -lag/-leg turns an idea into 'from the point of view of', -képpen into 'in this way', -stul/-stül means 'together with all', -szerű 'like, in the manner of' and -szerte 'all over'.",
+        "es": "El húngaro culto, el de las noticias y el trabajo, usa mucho unas cuantas terminaciones. -lag/-leg convierte una idea en «desde el punto de vista de», -képpen en «de esta manera», -stul/-stül significa «con todo», -szerű «parecido a» y -szerte «por todas partes»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "lag-forms",
+      "title": {
+        "en": "-lag / -leg: from this point of view",
+        "es": "-lag / -leg: desde este punto de vista"
+      },
+      "header": [
+        {
+          "en": "Adjective",
+          "es": "Adjetivo"
+        },
+        {
+          "en": "Adverb",
+          "es": "Adverbio"
+        }
+      ],
+      "rows": [
+        [
+          "anyagi",
+          "anyagilag"
+        ],
+        [
+          "lelki",
+          "lelkileg"
+        ],
+        [
+          "testi",
+          "testileg"
+        ],
+        [
+          "gyakorlati",
+          "gyakorlatilag"
+        ],
+        [
+          "elméleti",
+          "elméletileg"
+        ],
+        [
+          "jelen",
+          "jelenleg"
+        ],
+        [
+          "utó",
+          "utólag"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "stul-forms",
+      "title": {
+        "en": "-stul / -stül: with all of it",
+        "es": "-stul / -stül: con todo"
+      },
+      "header": [
+        {
+          "en": "Noun",
+          "es": "Sustantivo"
+        },
+        {
+          "en": "Together with",
+          "es": "Con todo"
+        }
+      ],
+      "rows": [
+        [
+          "család",
+          "családostul"
+        ],
+        [
+          "gyökér",
+          "gyökerestül"
+        ],
+        [
+          "ruha",
+          "ruhástul"
+        ],
+        [
+          "cipő",
+          "cipőstül"
+        ],
+        [
+          "bőrönd",
+          "bőröndöstül"
+        ],
+        [
+          "minden",
+          "mindenestül"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "kepp-forms",
+      "title": {
+        "en": "-képpen, -szerte and -szerű",
+        "es": "-képpen, -szerte y -szerű"
+      },
+      "header": [
+        {
+          "en": "Word",
+          "es": "Palabra"
+        },
+        {
+          "en": "Form",
+          "es": "Forma"
+        }
+      ],
+      "rows": [
+        [
+          "más",
+          "másképpen"
+        ],
+        [
+          "minden",
+          "mindenképpen"
+        ],
+        [
+          "semmi",
+          "semmiképpen"
+        ],
+        [
+          "ország",
+          "országszerte"
+        ],
+        [
+          "világ",
+          "világszerte"
+        ],
+        [
+          "nép",
+          "népszerű"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "What they mean",
+        "es": "Qué significan"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "-lag/-leg is added mostly to adjectives in -i: anyagi → anyagilag. jelenleg (at present) and utólag (afterwards) are fixed words.",
+            "es": "-lag/-leg se añade sobre todo a adjetivos en -i: anyagi → anyagilag. jelenleg (actualmente) y utólag (después) son palabras fijas."
+          },
+          "examples": [
+            {
+              "es": "Anyagilag most nehéz helyzetben vagyunk.",
+              "tr": {
+                "en": "Financially we are in a difficult situation now.",
+                "es": "Económicamente estamos en una situación difícil."
+              }
+            },
+            {
+              "es": "Lelkileg jobban vagyok.",
+              "tr": {
+                "en": "Emotionally I feel better.",
+                "es": "En lo emocional me siento mejor."
+              }
+            },
+            {
+              "es": "Jelenleg nincs szabad szobánk.",
+              "tr": {
+                "en": "We have no free room at present.",
+                "es": "Actualmente no tenemos habitaciones libres."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-képp or -képpen: mindenképpen 'by all means', semmiképpen 'by no means' (with sem), másképpen 'differently'.",
+            "es": "-képp o -képpen: mindenképpen «sin falta», semmiképpen «de ninguna manera» (con sem), másképpen «de otro modo»."
+          },
+          "examples": [
+            {
+              "es": "Mindenképpen hívj fel!",
+              "tr": {
+                "en": "Be sure to call me!",
+                "es": "¡Llámame sin falta!"
+              }
+            },
+            {
+              "es": "Semmiképpen sem megyek oda.",
+              "tr": {
+                "en": "I'm by no means going there.",
+                "es": "De ninguna manera voy allá."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-stul/-stül: together with everything that belongs to it, often more than expected.",
+            "es": "-stul/-stül: con todo lo que le pertenece, a menudo más de lo esperado."
+          },
+          "examples": [
+            {
+              "es": "A szomszédék családostul elutaztak.",
+              "tr": {
+                "en": "The neighbours left, the whole family.",
+                "es": "Los vecinos se fueron con toda la familia."
+              }
+            },
+            {
+              "es": "A vihar gyökerestül kitépte a fát.",
+              "tr": {
+                "en": "The storm tore the tree out, roots and all.",
+                "es": "La tormenta arrancó el árbol de raíz."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "-szerű makes adjectives: népszerű 'popular', célszerű 'sensible', egyszerű 'simple'. -szerte is 'all over'; after a name it takes a hyphen.",
+            "es": "-szerű forma adjetivos: népszerű «popular», célszerű «conveniente», egyszerű «sencillo». -szerte es «por todo»; tras un nombre propio lleva guion."
+          },
+          "examples": [
+            {
+              "es": "Népszerű lett a kerékpározás.",
+              "tr": {
+                "en": "Cycling has become popular.",
+                "es": "El ciclismo se volvió popular."
+              }
+            },
+            {
+              "es": "Európa-szerte nőnek az árak.",
+              "tr": {
+                "en": "Prices are rising all over Europe.",
+                "es": "Los precios suben en toda Europa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "usage",
+      "title": {
+        "en": "In speech and in writing",
+        "es": "Hablando y escribiendo"
+      },
+      "points": [
+        {
+          "text": {
+            "en": "jelenleg and mindenképpen are everyday words too. In chat the short -képp is common.",
+            "es": "jelenleg y mindenképpen también son cotidianas. En el chat es común la forma corta -képp."
+          },
+          "examples": [
+            {
+              "es": "Mindenképp gyere el!",
+              "tr": {
+                "en": "Do come, whatever happens!",
+                "es": "¡Ven sin falta!"
+              }
+            },
+            {
+              "es": "Ezt másképp kell csinálni.",
+              "tr": {
+                "en": "This has to be done differently.",
+                "es": "Esto hay que hacerlo de otro modo."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "gyakorlatilag means 'practically, almost'; elméletileg 'in theory'.",
+            "es": "gyakorlatilag significa «prácticamente, casi»; elméletileg «en teoría»."
+          },
+          "examples": [
+            {
+              "es": "Gyakorlatilag kész a lakás.",
+              "tr": {
+                "en": "The flat is practically ready.",
+                "es": "El departamento está prácticamente listo."
+              }
+            },
+            {
+              "es": "Elméletileg ez lehetséges.",
+              "tr": {
+                "en": "In theory this is possible.",
+                "es": "En teoría es posible."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "elméletileg or gyakorlatilag",
+        "es": "elméletileg o gyakorlatilag"
+      },
+      "pairs": [
+        {
+          "a": "Elméletileg hatkor zárnak.",
+          "b": "Gyakorlatilag hatkor zárnak.",
+          "note": {
+            "en": "elméletileg: that is the rule, but maybe not what happens. gyakorlatilag: in fact, in real life.",
+            "es": "elméletileg: es la regla, quizá no lo que pasa. gyakorlatilag: en la práctica."
+          },
+          "examples": [
+            {
+              "es": "Elméletileg ma érkezik a csomag.",
+              "tr": {
+                "en": "The parcel should arrive today, in theory.",
+                "es": "En teoría el paquete llega hoy."
+              }
+            },
+            {
+              "es": "Gyakorlatilag mindenki tudja.",
+              "tr": {
+                "en": "Practically everybody knows.",
+                "es": "Prácticamente todos lo saben."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Trap: népszerű, célszerű, egyszerű are written as one word with ű. Don't say népies when you mean popular: népies is 'folksy'.",
+        "es": "Trampa: népszerű, célszerű y egyszerű se escriben juntas y con ű. No digas népies si quieres decir popular: népies es «folclórico»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "A few endings make your Hungarian sound educated. «Anyagilag» is financially, «lelkileg» is emotionally. «Mindenképpen» means by all means. A family that travels all together goes «családostul». And news that spreads all over the world spreads «világszerte».",
+    "es": "Unas pocas terminaciones hacen que tu húngaro suene culto. «Anyagilag» es económicamente, «lelkileg» es emocionalmente. «Mindenképpen» significa sin falta. Una familia que viaja toda junta va «családostul». Y una noticia que corre por todo el mundo corre «világszerte»."
+  },
+  "items": [
+    {
+      "id": "ritka-kepzok-c01",
+      "sentence": "A film ___ ismert, még Japánban is vetítik.",
+      "options": [
+        "világilag",
+        "világszerte",
+        "világostul"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "All over the world: világszerte.",
+        "es": "En todo el mundo: világszerte."
+      },
+      "wrong": {
+        "világilag": {
+          "en": "világilag would mean 'in a worldly, non-religious way'.",
+          "es": "világilag significaría «de modo mundano, no religioso»."
+        },
+        "világostul": {
+          "en": "-stul means 'together with', which makes no sense here.",
+          "es": "-stul significa «junto con», aquí no tiene sentido."
+        }
+      },
+      "examples": [
+        "Világszerte esik a kereslet.",
+        "A dal világszerte sikeres."
+      ],
+      "tr": {
+        "en": "The film is known worldwide, they show it even in Japan.",
+        "es": "La película se conoce en todo el mundo, hasta en Japón la proyectan."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f01",
+      "kind": "form",
+      "verb": "anyagi",
+      "person": "-lag/-leg",
+      "answer": "anyagilag",
+      "table": "lag-forms"
+    },
+    {
+      "id": "ritka-kepzok-c02",
+      "sentence": "___ nincs szabad szobánk, de jövő héten lesz.",
+      "options": [
+        "Jelenleg",
+        "Utólag",
+        "Másképp"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "At the moment: Jelenleg.",
+        "es": "Por ahora: Jelenleg."
+      },
+      "wrong": {
+        "Utólag": {
+          "en": "Utólag means 'afterwards, after the fact'.",
+          "es": "Utólag significa «a posteriori»."
+        },
+        "Másképp": {
+          "en": "Másképp means 'differently'.",
+          "es": "Másképp significa «de otro modo»."
+        }
+      },
+      "examples": [
+        "Jelenleg Debrecenben lakom.",
+        "Jelenleg nem tudok segíteni."
+      ],
+      "tr": {
+        "en": "We have no free room at the moment, but there will be one next week.",
+        "es": "Actualmente no tenemos habitaciones libres, pero la semana que viene habrá."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f02",
+      "kind": "form",
+      "verb": "család",
+      "person": "-stul/-stül",
+      "answer": "családostul",
+      "table": "stul-forms"
+    },
+    {
+      "id": "ritka-kepzok-c03",
+      "sentence": "A szomszédék ___ elutaztak nyaralni.",
+      "options": [
+        "családszerte",
+        "családképpen",
+        "családostul"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "The whole family together: családostul.",
+        "es": "Toda la familia junta: családostul."
+      },
+      "wrong": {
+        "családszerte": {
+          "en": "-szerte means 'all over' a place.",
+          "es": "-szerte es «por todo» un lugar."
+        },
+        "családképpen": {
+          "en": "-képpen means 'in the manner of' and does not fit a family trip.",
+          "es": "-képpen significa «a modo de» y no encaja."
+        }
+      },
+      "examples": [
+        "Családostul jöttek a bulira.",
+        "Családostul mentünk a tengerhez."
+      ],
+      "tr": {
+        "en": "The neighbours have gone on holiday, the whole family.",
+        "es": "Los vecinos se fueron de vacaciones con toda la familia."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f03",
+      "kind": "form",
+      "verb": "más",
+      "person": "-képpen",
+      "answer": "másképpen",
+      "table": "kepp-forms",
+      "accept": [
+        "másképp"
+      ]
+    },
+    {
+      "id": "ritka-kepzok-w01",
+      "kind": "why",
+      "es": "Gyakorlatilag kész a lakás, már csak festeni kell.",
+      "target": "Gyakorlatilag",
+      "tr": {
+        "en": "The flat is practically ready, only the painting is left.",
+        "es": "El departamento está prácticamente listo, solo falta pintar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "In theory, but not really",
+            "es": "En teoría, pero no de verdad"
+          },
+          "wrong": {
+            "en": "That is elméletileg.",
+            "es": "Eso es elméletileg."
+          }
+        },
+        {
+          "text": {
+            "en": "Almost completely",
+            "es": "Casi del todo"
+          }
+        },
+        {
+          "text": {
+            "en": "Afterwards",
+            "es": "Después"
+          },
+          "wrong": {
+            "en": "Afterwards is utólag.",
+            "es": "«Después» es utólag."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ritka-kepzok-c04",
+      "sentence": "___ megyek vissza abba az étterembe!",
+      "options": [
+        "Mindenképpen sem",
+        "Semmiképpen sem",
+        "Semmiképpen is"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "'By no means' is semmiképpen sem.",
+        "es": "«De ninguna manera» es semmiképpen sem."
+      },
+      "wrong": {
+        "Mindenképpen sem": {
+          "en": "mindenképpen is positive and does not take sem.",
+          "es": "mindenképpen es afirmativo y no lleva sem."
+        },
+        "Semmiképpen is": {
+          "en": "In a negative sentence use sem, not is.",
+          "es": "En frase negativa va sem, no is."
+        }
+      },
+      "examples": [
+        "Semmiképpen sem fizetek ennyit.",
+        "Ezt semmiképpen sem hiszem el."
+      ],
+      "tr": {
+        "en": "I am by no means going back to that restaurant!",
+        "es": "¡De ninguna manera vuelvo a ese restaurante!"
+      }
+    },
+    {
+      "id": "ritka-kepzok-f04",
+      "kind": "form",
+      "verb": "lelki",
+      "person": "-lag/-leg",
+      "answer": "lelkileg",
+      "table": "lag-forms"
+    },
+    {
+      "id": "ritka-kepzok-c05",
+      "sentence": "___ most nehéz helyzetben vagyunk, mert elveszítettem a munkámat.",
+      "options": [
+        "Anyagosan",
+        "Anyagszerűen",
+        "Anyagilag"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Money matters: anyagilag.",
+        "es": "Cuestión de dinero: anyagilag."
+      },
+      "wrong": {
+        "Anyagosan": {
+          "en": "anyagos is not used as 'financial'; the adjective is anyagi.",
+          "es": "anyagos no se usa como «económico»; el adjetivo es anyagi."
+        },
+        "Anyagszerűen": {
+          "en": "anyagszerű speaks about the material something is made of.",
+          "es": "anyagszerű habla del material de una cosa."
+        }
+      },
+      "examples": [
+        "Anyagilag jól állnak.",
+        "Anyagilag nem engedhetem meg magamnak."
+      ],
+      "tr": {
+        "en": "Financially we are in a difficult situation now, because I lost my job.",
+        "es": "Económicamente estamos en una situación difícil porque perdí el trabajo."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f05",
+      "kind": "form",
+      "verb": "ország",
+      "person": "-szerte",
+      "answer": "országszerte",
+      "table": "kepp-forms"
+    },
+    {
+      "id": "ritka-kepzok-c06",
+      "sentence": "A doktornő szerint testileg rendben vagyok, ___ viszont kimerültem.",
+      "options": [
+        "lelkileg",
+        "lelkesen",
+        "lélekszerte"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The other side of testileg: lelkileg.",
+        "es": "Lo contrario de testileg: lelkileg."
+      },
+      "wrong": {
+        "lelkesen": {
+          "en": "lelkesen means 'enthusiastically'.",
+          "es": "lelkesen significa «con entusiasmo»."
+        },
+        "lélekszerte": {
+          "en": "lélekszerte is not a Hungarian word; -szerte goes with places.",
+          "es": "lélekszerte no existe; -szerte va con lugares."
+        }
+      },
+      "examples": [
+        "Lelkileg is pihennem kell.",
+        "Lelkileg erős vagy."
+      ],
+      "tr": {
+        "en": "The doctor says that physically I am fine, but emotionally I am exhausted.",
+        "es": "La doctora dice que físicamente estoy bien, pero emocionalmente agotada."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f06",
+      "kind": "form",
+      "verb": "gyökér",
+      "person": "-stul/-stül",
+      "answer": "gyökerestül",
+      "table": "stul-forms"
+    },
+    {
+      "id": "ritka-kepzok-w02",
+      "kind": "why",
+      "es": "A vihar gyökerestül kitépte a fát.",
+      "target": "gyökerestül",
+      "tr": {
+        "en": "The storm tore the tree out, roots and all.",
+        "es": "La tormenta arrancó el árbol de raíz."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-stül: roots too",
+            "es": "-stül: con raíces"
+          }
+        },
+        {
+          "text": {
+            "en": "-stül: only the roots",
+            "es": "-stül: solo las raíces"
+          },
+          "wrong": {
+            "en": "The whole tree came out, roots included.",
+            "es": "Salió el árbol entero, con raíces."
+          }
+        },
+        {
+          "text": {
+            "en": "-stül: like a root",
+            "es": "-stül: como una raíz"
+          },
+          "wrong": {
+            "en": "'Like' is -szerű.",
+            "es": "«Como» es -szerű."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "ritka-kepzok-c07",
+      "sentence": "Nem ___ az összes pénzedet egy helyen tartani.",
+      "options": [
+        "célszerte",
+        "célostul",
+        "célszerű"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "It is not sensible: célszerű.",
+        "es": "No es conveniente: célszerű."
+      },
+      "wrong": {
+        "célszerte": {
+          "en": "-szerte means 'all over' a place.",
+          "es": "-szerte es «por todo» un lugar."
+        },
+        "célostul": {
+          "en": "-stul means 'together with'.",
+          "es": "-stul significa «junto con»."
+        }
+      },
+      "examples": [
+        "Célszerű előre foglalni.",
+        "Télen célszerű melegen öltözni."
+      ],
+      "tr": {
+        "en": "It is not wise to keep all your money in one place.",
+        "es": "No conviene guardar todo tu dinero en un solo lugar."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f07",
+      "kind": "form",
+      "verb": "gyakorlati",
+      "person": "-lag/-leg",
+      "answer": "gyakorlatilag",
+      "table": "lag-forms"
+    },
+    {
+      "id": "ritka-kepzok-c08",
+      "sentence": "A vizsga nem volt olyan ___, mint gondoltam.",
+      "options": [
+        "egyszer",
+        "egyszerű",
+        "egyszerre"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Simple: egyszerű.",
+        "es": "Sencillo: egyszerű."
+      },
+      "wrong": {
+        "egyszer": {
+          "en": "egyszer means 'once'.",
+          "es": "egyszer significa «una vez»."
+        },
+        "egyszerre": {
+          "en": "egyszerre means 'at once'.",
+          "es": "egyszerre significa «a la vez»."
+        }
+      },
+      "examples": [
+        "A feladat nagyon egyszerű.",
+        "Egyszerű ételt kérek."
+      ],
+      "tr": {
+        "en": "The exam was not as simple as I thought.",
+        "es": "El examen no fue tan sencillo como pensaba."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f08",
+      "kind": "form",
+      "verb": "minden",
+      "person": "-képpen",
+      "answer": "mindenképpen",
+      "table": "kepp-forms",
+      "accept": [
+        "mindenképp"
+      ]
+    },
+    {
+      "id": "ritka-kepzok-c09",
+      "sentence": "Ez az énekes nagyon ___ a fiatalok körében.",
+      "options": [
+        "népszerű",
+        "népszerte",
+        "népestül"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Liked by many: népszerű.",
+        "es": "Muy querido: népszerű."
+      },
+      "wrong": {
+        "népszerte": {
+          "en": "-szerte goes with places, not with being liked.",
+          "es": "-szerte va con lugares, no con gustar."
+        },
+        "népestül": {
+          "en": "népestül would mean together with his people.",
+          "es": "népestül significaría «con toda su gente»."
+        }
+      },
+      "examples": [
+        "Ez a sport nagyon népszerű.",
+        "Népszerű hely a fiatalok között."
+      ],
+      "tr": {
+        "en": "This singer is very popular among young people.",
+        "es": "Este cantante es muy popular entre los jóvenes."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f09",
+      "kind": "form",
+      "verb": "ruha",
+      "person": "-stul/-stül",
+      "answer": "ruhástul",
+      "table": "stul-forms"
+    },
+    {
+      "id": "ritka-kepzok-w03",
+      "kind": "why",
+      "es": "Európa-szerte nőnek az árak.",
+      "target": "Európa-szerte",
+      "tr": {
+        "en": "Prices are rising all over Europe.",
+        "es": "Los precios suben en toda Europa."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It means 'European style'",
+            "es": "Significa «al estilo europeo»"
+          },
+          "wrong": {
+            "en": "A style would be európai módra.",
+            "es": "El estilo sería európai módra."
+          }
+        },
+        {
+          "text": {
+            "en": "The hyphen shows two separate words",
+            "es": "El guion separa dos palabras sueltas"
+          },
+          "wrong": {
+            "en": "szerte is added to the name; the hyphen only protects the capital name.",
+            "es": "szerte se une al nombre; el guion solo respeta la mayúscula."
+          }
+        },
+        {
+          "text": {
+            "en": "All over; hyphen after a name",
+            "es": "En todas partes, con guion"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "ritka-kepzok-c10",
+      "sentence": "A győzelem hírére ___ ünnepeltek az emberek.",
+      "options": [
+        "országilag",
+        "országostul",
+        "országszerte"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Everywhere in the country: országszerte.",
+        "es": "Por todo el país: országszerte."
+      },
+      "wrong": {
+        "országilag": {
+          "en": "országilag is not a standard word.",
+          "es": "országilag no es una palabra normal."
+        },
+        "országostul": {
+          "en": "-stul means 'together with', not 'everywhere in'.",
+          "es": "-stul significa «junto con», no «por todas partes»."
+        }
+      },
+      "examples": [
+        "Országszerte hideg lesz.",
+        "Országszerte ismerik a nevét."
+      ],
+      "tr": {
+        "en": "At the news of the victory people celebrated all over the country.",
+        "es": "Al saber de la victoria la gente celebró en todo el país."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f10",
+      "kind": "form",
+      "verb": "elméleti",
+      "person": "-lag/-leg",
+      "answer": "elméletileg",
+      "table": "lag-forms"
+    },
+    {
+      "id": "ritka-kepzok-c11",
+      "sentence": "Olyan meleg volt, hogy Péter ___ ugrott a medencébe.",
+      "options": [
+        "ruhástul",
+        "ruhaszerűen",
+        "ruhaképpen"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "With his clothes on: ruhástul.",
+        "es": "Con la ropa puesta: ruhástul."
+      },
+      "wrong": {
+        "ruhaszerűen": {
+          "en": "ruhaszerű means 'like a piece of clothing'.",
+          "es": "ruhaszerű significa «parecido a ropa»."
+        },
+        "ruhaképpen": {
+          "en": "ruhaképpen would mean 'as a garment'.",
+          "es": "ruhaképpen significaría «como prenda»."
+        }
+      },
+      "examples": [
+        "Anna cipőstül lépett a szőnyegre.",
+        "Ruhástul feküdtem le."
+      ],
+      "tr": {
+        "en": "It was so hot that Péter jumped into the pool with his clothes on.",
+        "es": "Hacía tanto calor que Péter se aventó a la alberca con ropa."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f11",
+      "kind": "form",
+      "verb": "nép",
+      "person": "-szerű",
+      "answer": "népszerű",
+      "table": "kepp-forms"
+    },
+    {
+      "id": "ritka-kepzok-c12",
+      "sentence": "A szerződést aláírtuk, a részleteket majd ___ egyeztetjük.",
+      "options": [
+        "utószerte",
+        "utólag",
+        "utóstul"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Afterwards: utólag.",
+        "es": "Después: utólag."
+      },
+      "wrong": {
+        "utószerte": {
+          "en": "-szerte means 'all over' and does not go with utó.",
+          "es": "-szerte es «por todo» y no va con utó."
+        },
+        "utóstul": {
+          "en": "-stul means 'together with' and needs a noun.",
+          "es": "-stul significa «junto con» y pide un sustantivo."
+        }
+      },
+      "examples": [
+        "Utólag is fizethet.",
+        "Utólag könnyű okosnak lenni."
+      ],
+      "tr": {
+        "en": "We have signed the contract, we will agree on the details afterwards.",
+        "es": "Ya firmamos el contrato; los detalles los acordamos después."
+      }
+    },
+    {
+      "id": "ritka-kepzok-f12",
+      "kind": "form",
+      "verb": "világ",
+      "person": "-szerte",
+      "answer": "világszerte",
+      "table": "kepp-forms"
+    },
+    {
+      "id": "ritka-kepzok-w04",
+      "kind": "why",
+      "es": "Mindenképpen hívj fel, ha megérkeztél!",
+      "target": "Mindenképpen",
+      "tr": {
+        "en": "Be sure to call me when you have arrived!",
+        "es": "¡Llámame sin falta cuando llegues!"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Every way of calling",
+            "es": "De todas las maneras de llamar"
+          },
+          "wrong": {
+            "en": "It stresses that the call must happen, not how.",
+            "es": "Subraya que la llamada debe ocurrir, no cómo."
+          }
+        },
+        {
+          "text": {
+            "en": "Without fail",
+            "es": "Sin falta"
+          }
+        },
+        {
+          "text": {
+            "en": "Probably",
+            "es": "Probablemente"
+          },
+          "wrong": {
+            "en": "Probably is valószínűleg.",
+            "es": "«Probablemente» es valószínűleg."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "ritka-kepzok-c13",
+      "sentence": "Ha nem tetszik, csináld ___!",
+      "options": [
+        "másképp",
+        "másszerű",
+        "másszerte"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "In another way: másképp.",
+        "es": "De otra manera: másképp."
+      },
+      "wrong": {
+        "másszerű": {
+          "en": "-szerű makes adjectives and 'másszerű' is not used to mean 'differently'.",
+          "es": "-szerű forma adjetivos y másszerű no significa «de otra manera»."
+        },
+        "másszerte": {
+          "en": "-szerte is about places.",
+          "es": "-szerte habla de lugares."
+        }
+      },
+      "examples": [
+        "Én másképp látom.",
+        "Másképp gondolom."
+      ],
+      "tr": {
+        "en": "If you don't like it, do it differently!",
+        "es": "Si no te gusta, ¡hazlo de otra manera!"
+      }
+    },
+    {
+      "id": "ritka-kepzok-c14",
+      "sentence": "A tulajdonos eladta a házat ___, bútorokkal együtt.",
+      "options": [
+        "mindenszerte",
+        "mindenszerű",
+        "mindenestül"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "With everything in it: mindenestül.",
+        "es": "Con todo lo que tenía: mindenestül."
+      },
+      "wrong": {
+        "mindenszerte": {
+          "en": "-szerte is about being all over a place; with minden it is not used.",
+          "es": "-szerte es «por todo» un lugar; con minden no se usa."
+        },
+        "mindenszerű": {
+          "en": "-szerű makes an adjective of likeness.",
+          "es": "-szerű forma un adjetivo de semejanza."
+        }
+      },
+      "examples": [
+        "Elvitték a szekrényt mindenestül.",
+        "A cég mindenestül átköltözött."
+      ],
+      "tr": {
+        "en": "The owner sold the house with everything in it, furniture included.",
+        "es": "El dueño vendió la casa con todo, muebles incluidos."
+      }
+    }
+  ]
+}

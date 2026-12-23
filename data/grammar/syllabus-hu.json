@@ -294,11 +294,25 @@
       "blurb": { "en": "-ul/-ül (magyarul, jól, rosszul) and -ként (tanárként): Beszélsz magyarul?", "es": "-ul/-ül (magyarul, jól, rosszul) y -ként (tanárként): Beszélsz magyarul?" }
     },
     {
+      "id": "hatarozoszok",
+      "level": "A2",
+      "unit": "osszetett",
+      "title": { "en": "How you do it: szépen, gyorsan, jobban", "es": "Cómo se hace: szépen, gyorsan, jobban" },
+      "blurb": { "en": "-an/-en turns an adjective into 'how': gyors → gyorsan, lassú → lassan; szebben, jobban.", "es": "-an/-en convierte un adjetivo en «cómo»: gyors → gyorsan, lassú → lassan; szebben, jobban." }
+    },
+    {
       "id": "ido-hatarozok",
       "level": "A2",
       "unit": "osszetett",
       "title": { "en": "Time: -kor, -ig, óta, múlva, ezelőtt", "es": "Tiempo: -kor, -ig, óta, múlva, ezelőtt" },
       "blurb": { "en": "Time expressions -ig, óta, múlva, ezelőtt, -kor; mikor, meddig, mióta.", "es": "Expresiones de tiempo -ig, óta, múlva, ezelőtt, -kor; mikor, meddig, mióta." }
+    },
+    {
+      "id": "ketten-harman",
+      "level": "A2",
+      "unit": "osszetett",
+      "title": { "en": "Counting people: ketten, hárman, sokan", "es": "Contar personas: ketten, hárman, sokan" },
+      "blurb": { "en": "Hárman vagyunk, Hányan vagytok?, Sokan tanulnak magyarul: numbers for groups of people.", "es": "Hárman vagyunk, Hányan vagytok?, Sokan tanulnak magyarul: números para grupos de personas." }
     },
     {
       "id": "mennyiseg",
@@ -364,6 +378,13 @@
       "blurb": { "en": "Where the prefix goes: Hívd fel! Ne hívd fel! Fel kell hívnom. Szeretném felhívni.", "es": "Dónde va el prefijo: Hívd fel! Ne hívd fel! Fel kell hívnom. Szeretném felhívni." }
     },
     {
+      "id": "javaslat-hadd",
+      "level": "B1",
+      "unit": "szerkezetek",
+      "title": { "en": "Let's, shall I, let me: menjünk, hozzak?, hadd", "es": "Vamos a, ¿te traigo?, déjame: menjünk, hozzak?, hadd" },
+      "blurb": { "en": "Menjünk moziba! Becsukjam az ablakot? Hadd segítsek!", "es": "Menjünk moziba! Becsukjam az ablakot? Hadd segítsek!" }
+    },
+    {
       "id": "nekem-tetszik",
       "level": "B1",
       "unit": "szerkezetek",
@@ -383,6 +404,20 @@
       "unit": "szerkezetek",
       "title": { "en": "For, into, as far as: pénzért, orvossá, a sarokig", "es": "Por, en, hasta: pénzért, orvossá, a sarokig" },
       "blurb": { "en": "-ért (for), -vá/-vé after válik and tesz, and lesz: pénzért, boldoggá tesz, orvos lesz.", "es": "-ért (por), -vá/-vé tras válik y tesz, y lesz: pénzért, boldoggá tesz, orvos lesz." }
+    },
+    {
+      "id": "gyakorisag-tort",
+      "level": "B1",
+      "unit": "szerkezetek",
+      "title": { "en": "How often, what part: naponta, hetente, fél, harmad", "es": "Cada cuánto y qué parte: naponta, hetente, fél, harmad" },
+      "blurb": { "en": "naponta kétszer, óránként, fejenként; fél, másfél, háromnegyed, a fele.", "es": "naponta kétszer, óránként, fejenként; fél, másfél, háromnegyed, a fele." }
+    },
+    {
+      "id": "minel-annal",
+      "level": "B1",
+      "unit": "szerkezetek",
+      "title": { "en": "The more..., the better: minél..., annál...", "es": "Cuanto más..., mejor: minél..., annál..." },
+      "blurb": { "en": "Minél többet tanulsz, annál könnyebb; egyre drágább; két évvel idősebb.", "es": "Minél többet tanulsz, annál könnyebb; egyre drágább; két évvel idősebb." }
     },
     {
       "id": "allapot-van",
@@ -406,6 +441,13 @@
       "blurb": { "en": "Several possessed things: házaim, házai, házaink; a fiú könyvei vs a fiúk könyve.", "es": "Varias cosas poseídas: házaim, házai, házaink; a fiú könyvei frente a a fiúk könyve." }
     },
     {
+      "id": "birtok-raggal",
+      "level": "B1",
+      "unit": "nevszok",
+      "title": { "en": "In my house, with my friend: házamban, barátommal", "es": "En mi casa, con mi amigo: házamban, barátommal" },
+      "blurb": { "en": "The case ending comes after the owner: a táskámban, az anyámnak, a testvéremmel.", "es": "La terminación de caso va después del dueño: a táskámban, az anyámnak, a testvéremmel." }
+    },
+    {
       "id": "onallo-birtok",
       "level": "B1",
       "unit": "nevszok",
@@ -418,6 +460,13 @@
       "unit": "nevszok",
       "title": { "en": "Somebody, anybody, nobody: valaki, bárki, senki", "es": "Alguien, cualquiera, nadie: valaki, bárki, senki" },
       "blurb": { "en": "valaki, valami, bárki, mindenki, senki, soha: Nem látok senkit.", "es": "valaki, valami, bárki, mindenki, senki, soha: Nem látok senkit." }
+    },
+    {
+      "id": "ugyanaz-ekkora",
+      "level": "B1",
+      "unit": "nevszok",
+      "title": { "en": "The same, this big, this much: ugyanaz, ekkora, ennyi", "es": "El mismo, así de grande, tanto: ugyanaz, ekkora, ennyi" },
+      "blurb": { "en": "ugyanaz, ugyanolyan, mint; ekkora, akkora; ennyi, annyi; többféle.", "es": "ugyanaz, ugyanolyan, mint; ekkora, akkora; ennyi, annyi; többféle." }
     },
     {
       "id": "torzsvaltozas",
@@ -476,11 +525,32 @@
       "blurb": { "en": "Pairs with a relative word: azt, amit; ott, ahol; olyan, amilyen; annyi, amennyi.", "es": "Pares con relativo: azt, amit; ott, ahol; olyan, amilyen; annyi, amennyi." }
     },
     {
+      "id": "mintha",
+      "level": "B2",
+      "unit": "mellekmondatok",
+      "title": { "en": "As if: mintha", "es": "Como si: mintha" },
+      "blurb": { "en": "Úgy tesz, mintha aludna. Olyan, mintha esne. Mintha nem hallotta volna.", "es": "Úgy tesz, mintha aludna. Olyan, mintha esne. Mintha nem hallotta volna." }
+    },
+    {
       "id": "fokusz-reszecskek",
       "level": "B2",
       "unit": "kifejezes",
       "title": { "en": "Only Péter came: csak, is, sem", "es": "Solo vino Péter: csak, is, sem" },
       "blurb": { "en": "Focus words: csak, is, nemcsak... hanem... is, még, már, éppen; Péter az, aki elment.", "es": "Palabras de énfasis: csak, is, nemcsak... hanem... is, még, már, éppen; Péter az, aki elment." }
+    },
+    {
+      "id": "igekotok-jelentese",
+      "level": "B2",
+      "unit": "kifejezes",
+      "title": { "en": "What prefixes add: össze-, szét-, rá-, végig-, túl-", "es": "Qué añaden los prefijos: össze-, szét-, rá-, végig-, túl-" },
+      "blurb": { "en": "összetör, szétszed, rájön, végignéz, túloz; meg-megáll.", "es": "összetör, szétszed, rájön, végignéz, túloz; meg-megáll." }
+    },
+    {
+      "id": "modosito-szavak",
+      "level": "B2",
+      "unit": "kifejezes",
+      "title": { "en": "Small words, big difference: ugye, hiszen, vajon", "es": "Palabras pequeñas, gran diferencia: ugye, hiszen, vajon" },
+      "blurb": { "en": "ugye, hiszen, vajon, állítólag, úgyis, dehogy: what the speaker thinks.", "es": "ugye, hiszen, vajon, állítólag, úgyis, dehogy: lo que piensa quien habla." }
     },
     {
       "id": "melleknevi-igenev",
@@ -504,6 +574,13 @@
       "blurb": { "en": "Word-forming suffixes: -ás/-és, -ság/-ség, -talan/-telen, -s, -i, -beli, -nyi.", "es": "Sufijos que forman palabras: -ás/-és, -ság/-ség, -talan/-telen, -s, -i, -beli, -nyi." }
     },
     {
+      "id": "hivatalos-nevutok",
+      "level": "B2",
+      "unit": "kifejezes",
+      "title": { "en": "Formal postpositions: alapján, érdekében, részére", "es": "Posposiciones formales: alapján, érdekében, részére" },
+      "blurb": { "en": "A szerződés alapján, az ön érdekében, baleset esetén: office and news style.", "es": "A szerződés alapján, az ön érdekében, baleset esetén: estilo de oficina y noticias." }
+    },
+    {
       "id": "magazas",
       "level": "B2",
       "unit": "kifejezes",
@@ -516,6 +593,13 @@
       "unit": "szovegepites",
       "title": { "en": "Participle phrases: a könyvet olvasó fiú", "es": "Frases de participio: a könyvet olvasó fiú" },
       "blurb": { "en": "Participle phrases for relative clauses: a könyvet olvasó fiú, a tegnap megírt levél.", "es": "Frases de participio en lugar de relativas: a könyvet olvasó fiú, a tegnap megírt levél." }
+    },
+    {
+      "id": "valo-hatatlan",
+      "level": "C1",
+      "unit": "szovegepites",
+      "title": { "en": "való and -hatatlan: nekem való, megoldhatatlan", "es": "való y -hatatlan: nekem való, megoldhatatlan" },
+      "blurb": { "en": "Ez nem nekem való; megoldhatatlan, hihetetlen: fit for, impossible to.", "es": "Ez nem nekem való; megoldhatatlan, hihetetlen: apto para, imposible de." }
     },
     {
       "id": "szenvedo-szerkezetek",
@@ -532,6 +616,13 @@
       "blurb": { "en": "Discourse connectors: ugyanakkor, ráadásul, ezzel szemben, vagyis, egyrészt..., másrészt...", "es": "Conectores del discurso: ugyanakkor, ráadásul, ezzel szemben, vagyis, egyrészt..., másrészt..." }
     },
     {
+      "id": "paros-kotoszok",
+      "level": "C1",
+      "unit": "szovegepites",
+      "title": { "en": "Paired linkers: akár..., akár..., hol..., hol...", "es": "Conectores en pareja: akár..., akár..., hol..., hol..." },
+      "blurb": { "en": "akár..., akár...; hol..., hol...; mind..., mind...; nemhogy..., de....", "es": "akár..., akár...; hol..., hol...; mind..., mind...; nemhogy..., de...." }
+    },
+    {
       "id": "szoalkotas-ige",
       "level": "C1",
       "unit": "szokincs",
@@ -544,6 +635,13 @@
       "unit": "szokincs",
       "title": { "en": "Fixed phrases: részt vesz, szükségem van", "es": "Frases hechas: részt vesz, szükségem van" },
       "blurb": { "en": "Collocations: részt vesz, figyelembe vesz, szükségem van rá, kedvem van; proverbs.", "es": "Colocaciones: részt vesz, figyelembe vesz, szükségem van rá, kedvem van; refranes." }
+    },
+    {
+      "id": "ritka-kepzok",
+      "level": "C1",
+      "unit": "szokincs",
+      "title": { "en": "Educated endings: -lag, -képpen, -szerte, -stul", "es": "Terminaciones cultas: -lag, -képpen, -szerte, -stul" },
+      "blurb": { "en": "jelenleg, mindenképpen, világszerte, családostul.", "es": "jelenleg, mindenképpen, világszerte, családostul." }
     },
     {
       "id": "hivatalos-stilus",
