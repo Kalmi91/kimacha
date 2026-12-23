@@ -17894,5 +17894,115 @@
     "sentence_es": "Recarga tu tarjeta antes de subir al metro.",
     "sentence_en": "Top up your card before getting on the metro.",
     "sentence_lemmas": ["recargar", "tu", "tarjeta", "antes", "de", "subir", "a", "metro"]
+  },
+  {
+    "order": 5015,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "desarmador",
+    "es": "el desarmador",
+    "en": "screwdriver",
+    "sentence_es": "Préstame el desarmador, la silla se mueve.",
+    "sentence_en": "Lend me the screwdriver, the chair is wobbly.",
+    "sentence_lemmas": ["prestar", "el", "desarmador", "el", "silla", "se", "mover"]
+  },
+  {
+    "order": 5016,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "flojera",
+    "es": "la flojera",
+    "en": "laziness; not feeling like it",
+    "sentence_es": "Los domingos me da flojera cocinar.",
+    "sentence_en": "On Sundays I can't be bothered to cook.",
+    "sentence_lemmas": ["el", "domingo", "me", "dar", "flojera", "cocinar"]
+  },
+  {
+    "order": 5017,
+    "level": "B1",
+    "pos": "verb",
+    "lemma": "marearse",
+    "es": "marearse",
+    "en": "to get dizzy, to feel sick (on the road)",
+    "sentence_es": "Siempre me mareo cuando leo en el camión.",
+    "sentence_en": "I always feel sick when I read on the bus.",
+    "sentence_lemmas": ["siempre", "me", "marearse", "cuando", "leer", "en", "el", "camión"]
+  },
+  {
+    "order": 5018,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "florero",
+    "es": "el florero",
+    "en": "vase",
+    "sentence_es": "Pon las flores en el florero antes de que se sequen.",
+    "sentence_en": "Put the flowers in the vase before they dry out.",
+    "sentence_lemmas": ["poner", "el", "flor", "en", "el", "florero", "antes", "de", "que", "se", "secar"]
+  },
+  {
+    "order": 5019,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "totopo",
+    "es": "el totopo",
+    "en": "tortilla chip",
+    "sentence_es": "Los totopos se acabaron antes que la salsa.",
+    "sentence_en": "The tortilla chips ran out before the salsa.",
+    "sentence_lemmas": ["el", "totopo", "se", "acabar", "antes", "que", "el", "salsa"]
+  },
+  {
+    "order": 5020,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "pomada",
+    "es": "la pomada",
+    "en": "ointment",
+    "sentence_es": "Ponte esta pomada dos veces al día.",
+    "sentence_en": "Put this ointment on twice a day.",
+    "sentence_lemmas": ["ponerse", "este", "pomada", "dos", "vez", "a", "día"]
+  },
+  {
+    "order": 5021,
+    "level": "B1",
+    "pos": "adj",
+    "lemma": "estresado",
+    "es": "estresado",
+    "en": "stressed",
+    "sentence_es": "Ya estoy estresado y apenas es lunes.",
+    "sentence_en": "I'm already stressed and it's only Monday.",
+    "sentence_lemmas": ["ya", "estar", "estresado", "y", "apenas", "ser", "lunes"]
+  },
+  {
+    "order": 5022,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "cariño",
+    "es": "el cariño",
+    "en": "affection",
+    "sentence_es": "Su abuela cocina con cariño y mucha mantequilla.",
+    "sentence_en": "Her grandmother cooks with love and plenty of butter.",
+    "sentence_lemmas": ["su", "abuela", "cocinar", "con", "cariño", "y", "mucho", "mantequilla"]
+  },
+  {
+    "order": 5023,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "bloqueador",
+    "es": "el bloqueador",
+    "en": "sunscreen",
+    "sentence_es": "Ponte bloqueador, el sol quema aunque haga frío.",
+    "sentence_en": "Put on sunscreen, the sun burns even when it's cold.",
+    "sentence_lemmas": ["ponerse", "bloqueador", "el", "sol", "quemar", "aunque", "hacer", "frío"]
+  },
+  {
+    "order": 5024,
+    "level": "B1",
+    "pos": "noun",
+    "lemma": "niñera",
+    "es": "la niñera",
+    "en": "babysitter, nanny",
+    "sentence_es": "La niñera se queda hasta las ocho, después llego yo.",
+    "sentence_en": "The babysitter stays until eight, then I get home.",
+    "sentence_lemmas": ["el", "niñera", "se", "quedar", "hasta", "el", "ocho", "después", "llegar", "yo"]
   }
 ]
