@@ -139,6 +139,7 @@ const GRAMMAR_TIER: Record<string, GrammarTier> = {
   'gerundio-participio-construcciones': 'exam',
   'verbos-de-cambio': 'exam',
   'comparativas-complejas': 'exam',
+  'tiempos-narrativos': 'exam',
   'oraciones-consecutivas': 'full',
   // --- C1 ---
   'futuro-condicional-perfecto': 'exam',

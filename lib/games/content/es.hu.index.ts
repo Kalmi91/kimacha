@@ -65,6 +65,7 @@ export const ES_GRAMMAR_HU: Record<string, () => Record<string, string>> = {
   'verbos-preposicion': () => require('@/data/games/grammar-hu/es/verbos-preposicion.json'),
   'verbos-de-cambio': () => require('@/data/games/grammar-hu/es/verbos-de-cambio.json'),
   'comparativas-complejas': () => require('@/data/games/grammar-hu/es/comparativas-complejas.json'),
+  'tiempos-narrativos': () => require('@/data/games/grammar-hu/es/tiempos-narrativos.json'),
   'estar-participio': () => require('@/data/games/grammar-hu/es/estar-participio.json'),
   'imperativo-pronombres': () => require('@/data/games/grammar-hu/es/imperativo-pronombres.json'),
   'hace-desde-hace': () => require('@/data/games/grammar-hu/es/hace-desde-hace.json'),

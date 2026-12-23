@@ -1,0 +1,1178 @@
+{
+  "schema": 2,
+  "topic": "tiempos-narrativos",
+  "level": "B2",
+  "title": {
+    "en": "Telling a story: which past tense",
+    "es": "Contar una historia: los pasados juntos"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "A story uses several past tenses together. Each tense has its own job.",
+        "es": "Un relato usa varios pasados a la vez. Cada uno tiene su oficio."
+      }
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "The rules",
+        "es": "Las reglas"
+      },
+      "noExamples": true,
+      "items": [
+        {
+          "text": {
+            "en": "What happens next moves the story: preterite (Abrí y salí.).",
+            "es": "Lo que pasa después mueve el relato: pretérito (Abrí y salí.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "The scene, the habit, the age and the hour: imperfect (Hacía frío.).",
+            "es": "El escenario, la costumbre, la edad y la hora: imperfecto (Hacía frío.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "An action cut off halfway: estaba + gerund (Estaba cenando cuando llamaron.).",
+            "es": "Acción cortada a la mitad: estaba + gerundio (Estaba cenando cuando llamaron.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "Already done before that moment: había + participle (Ya había salido.).",
+            "es": "Hecho antes de ese momento: había + participio (Ya había salido.)."
+          },
+          "examples": []
+        },
+        {
+          "text": {
+            "en": "A plan that did not happen: iba a + infinitive (Iba a llamarte.).",
+            "es": "Un plan que no se cumplió: iba a + infinitivo (Iba a llamarte.)."
+          },
+          "examples": []
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "narrativos-oficios",
+      "noTableDeck": true,
+      "title": {
+        "en": "One story, five jobs",
+        "es": "Un relato, cinco oficios"
+      },
+      "header": [
+        {
+          "en": "Job",
+          "es": "Oficio"
+        },
+        {
+          "en": "Tense",
+          "es": "Tiempo"
+        },
+        {
+          "en": "Example",
+          "es": "Ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "lo que pasa",
+          "pretérito",
+          "sonó el timbre"
+        ],
+        [
+          "el escenario",
+          "imperfecto",
+          "ya era tarde"
+        ],
+        [
+          "lo interrumpido",
+          "estaba + gerundio",
+          "estaba cocinando"
+        ],
+        [
+          "lo anterior",
+          "había + participio",
+          "había cenado"
+        ],
+        [
+          "el plan fallido",
+          "iba a + infinitivo",
+          "iba a salir"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "narrativos-frases",
+      "title": {
+        "en": "Sentence + missing form",
+        "es": "Frase + forma que falta"
+      },
+      "header": [
+        {
+          "en": "Sentence with a gap",
+          "es": "Frase con hueco"
+        },
+        {
+          "en": "Form",
+          "es": "forma"
+        },
+        {
+          "en": "Why",
+          "es": "uso"
+        }
+      ],
+      "rows": [
+        [
+          "Oí un ruido, agarré la escoba y ___ (bajar, yo) a la cocina.",
+          "bajé",
+          "lo que pasa"
+        ],
+        [
+          "Estábamos cenando y de repente mi suegra ___ (llegar) con dos maletas.",
+          "llegó",
+          "lo que pasa"
+        ],
+        [
+          "Mi jefe leyó el correo, se puso rojo y ___ (cerrar) la puerta.",
+          "cerró",
+          "lo que pasa"
+        ],
+        [
+          "De chico, yo ___ (dormir) con la luz prendida.",
+          "dormía",
+          "el escenario"
+        ],
+        [
+          "La primera casa que rentamos ___ (tener) una sola llave para todos.",
+          "tenía",
+          "el escenario"
+        ],
+        [
+          "Mientras mi jefe ___ (hablar), medio salón miraba el celular.",
+          "hablaba",
+          "el escenario"
+        ],
+        [
+          "Cuando salimos del cine, todavía ___ (llover) y no traíamos paraguas.",
+          "llovía",
+          "el escenario"
+        ],
+        [
+          "Yo ___ (bañarse) cuando sonó el timbre, y salí con champú en el pelo.",
+          "me estaba bañando",
+          "lo interrumpido"
+        ],
+        [
+          "Se fue la luz mientras ___ (guardar, yo) el archivo, y lo perdí.",
+          "estaba guardando",
+          "lo interrumpido"
+        ],
+        [
+          "Cuando llegué al banco, ya ___ (cerrar, ellos) hacía una hora.",
+          "habían cerrado",
+          "lo anterior"
+        ],
+        [
+          "Cuando me invitaron a cenar, yo ya ___ (comer) tres tortas.",
+          "había comido",
+          "lo anterior"
+        ],
+        [
+          "Llegamos a la fiesta y el pastel ya se ___ (acabar): ni una rebanada.",
+          "había acabado",
+          "lo anterior"
+        ],
+        [
+          "Te ___ (ir, yo) a llamar desde el camión, pero nunca marqué.",
+          "iba",
+          "el plan fallido"
+        ],
+        [
+          "Nosotros ___ (ir) a pintar la sala hoy, pero amanecimos sin ganas.",
+          "íbamos",
+          "el plan fallido"
+        ]
+      ]
+    },
+    {
+      "kind": "contrast",
+      "title": {
+        "en": "Before or after I walked in?",
+        "es": "¿Antes o después de entrar?"
+      },
+      "pairs": [
+        {
+          "a": "aplaudieron",
+          "b": "habían aplaudido",
+          "note": {
+            "en": "Aplaudieron: they clapped when I came in. Habían aplaudido: it was over before that.",
+            "es": "Aplaudieron: aplaudieron al entrar yo. Habían aplaudido: fue antes."
+          },
+          "examples": [
+            {
+              "es": "Cuando entré, todos aplaudieron.",
+              "tr": {
+                "en": "When I came in, everybody clapped.",
+                "es": "Cuando entré, todos aplaudieron."
+              }
+            },
+            {
+              "es": "Cuando entré, ya habían aplaudido.",
+              "tr": {
+                "en": "When I came in, they had already clapped.",
+                "es": "Cuando entré, ya habían aplaudido."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "For an action under way, llovía and estaba lloviendo often say the same thing.",
+        "es": "Para una acción en curso, llovía y estaba lloviendo suelen decir lo mismo."
+      }
+    }
+  ],
+  "speak": {
+    "en": "A story in Spanish mixes several past tenses. The events that push it forward take the preterite. The background, habits, age and clock time take the imperfect. An action that something else breaks into takes estaba with the gerund. What had already happened before takes the pluperfect. And a plan that never came true takes iba a with the infinitive.",
+    "es": "Un relato en español mezcla varios pasados. Los hechos que lo hacen avanzar van en pretérito. El fondo, las costumbres, la edad y la hora van en imperfecto. Una acción que otra cosa interrumpe va con estaba y gerundio. Lo que ya había pasado antes va en pluscuamperfecto. Y un plan que nunca se cumplió va con iba a e infinitivo."
+  },
+  "glossary": [],
+  "items": [
+    {
+      "id": "tn-ch-01",
+      "sentence": "Íbamos en el elevador y de repente se ___ la luz.",
+      "options": [
+        "iba",
+        "fue",
+        "va"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "De repente: a sudden event, so preterite fue.",
+        "es": "De repente: suceso repentino, así que fue."
+      },
+      "wrong": {
+        "iba": {
+          "en": "Iba would paint a slow background; de repente says it was sudden.",
+          "es": "Iba pintaría un fondo lento; de repente dice que fue súbito."
+        },
+        "va": {
+          "en": "Va is present, but íbamos sets the story in the past.",
+          "es": "Va es presente, pero íbamos pone el relato en pasado."
+        }
+      },
+      "examples": [
+        "De repente sonó la alarma.",
+        "De repente empezó a temblar."
+      ],
+      "tr": {
+        "en": "We were in the lift and suddenly the power went out.",
+        "es": "Íbamos en el elevador y de repente se fue la luz."
+      }
+    },
+    {
+      "id": "tn-ch-02",
+      "sentence": "Abrí el recibo de la luz, vi la cifra y me ___.",
+      "options": [
+        "senté",
+        "sentaba",
+        "siento"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Abrí, vi, senté: each step follows the last one.",
+        "es": "Abrí, vi, senté: cada paso sigue al anterior."
+      },
+      "wrong": {
+        "sentaba": {
+          "en": "After abrí and vi comes the next event, not a habit like sentaba.",
+          "es": "Tras abrí y vi viene otro hecho, no una costumbre como sentaba."
+        },
+        "siento": {
+          "en": "Siento is present; abrí and vi are past.",
+          "es": "Siento es presente; abrí y vi son pasado."
+        }
+      },
+      "examples": [
+        "Leí el mensaje y contesté.",
+        "Probé la salsa y pedí agua."
+      ],
+      "tr": {
+        "en": "I opened the electricity bill, saw the figure and sat down.",
+        "es": "Abrí el recibo de la luz, vi la cifra y me senté."
+      }
+    },
+    {
+      "id": "tn-ch-03",
+      "sentence": "En ese momento el perro ___ y se llevó la carne.",
+      "options": [
+        "saltaba",
+        "salta",
+        "saltó"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "En ese momento plus se llevó: one finished jump, saltó.",
+        "es": "En ese momento y se llevó: un salto terminado, saltó."
+      },
+      "wrong": {
+        "saltaba": {
+          "en": "Saltaba would be a habit or background; en ese momento marks one jump.",
+          "es": "Saltaba sería costumbre o fondo; en ese momento marca un salto."
+        },
+        "salta": {
+          "en": "Salta is present, while se llevó is past.",
+          "es": "Salta es presente y se llevó es pasado."
+        }
+      },
+      "examples": [
+        "En ese momento entró el director.",
+        "En ese momento se rompió la silla."
+      ],
+      "tr": {
+        "en": "At that moment the dog jumped up and took the meat.",
+        "es": "En ese momento el perro saltó y se llevó la carne."
+      }
+    },
+    {
+      "id": "tn-ch-04",
+      "sentence": "De niño, todos los sábados ___ el coche de mi papá.",
+      "options": [
+        "lavé",
+        "lavaba",
+        "he lavado"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "De niño and todos los sábados: a habit, lavaba.",
+        "es": "De niño y todos los sábados: costumbre, lavaba."
+      },
+      "wrong": {
+        "lavé": {
+          "en": "Lavé is one finished occasion, but todos los sábados repeats it.",
+          "es": "Lavé es una sola vez, pero todos los sábados lo repite."
+        },
+        "he lavado": {
+          "en": "He lavado reaches today; de niño is long over.",
+          "es": "He lavado llega hasta hoy; de niño ya quedó atrás."
+        }
+      },
+      "examples": [
+        "De niña, todos los días comía en casa de mi tía.",
+        "Todos los veranos íbamos a la playa."
+      ],
+      "tr": {
+        "en": "As a child I washed my dad’s car every Saturday.",
+        "es": "De niño, todos los sábados lavaba el coche de mi papá."
+      }
+    },
+    {
+      "id": "tn-ch-05",
+      "sentence": "Cuando nos mudamos a Puebla, mi hija ___ apenas tres años.",
+      "options": [
+        "tuvo",
+        "ha tenido",
+        "tenía"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Age at a past moment takes the imperfect: tenía.",
+        "es": "La edad en un momento pasado va en imperfecto: tenía."
+      },
+      "wrong": {
+        "tuvo": {
+          "en": "Tres años is her age when nos mudamos, not an event like tuvo.",
+          "es": "Tres años es su edad cuando nos mudamos, no un suceso como tuvo."
+        },
+        "ha tenido": {
+          "en": "Ha tenido links to today; cuando nos mudamos is a past moment.",
+          "es": "Ha tenido llega a hoy; cuando nos mudamos es un momento pasado."
+        }
+      },
+      "examples": [
+        "Yo tenía veinte años cuando empecé a trabajar.",
+        "Mi abuelo tenía ochenta y todavía manejaba."
+      ],
+      "tr": {
+        "en": "When we moved to Puebla, my daughter was only three.",
+        "es": "Cuando nos mudamos a Puebla, mi hija tenía apenas tres años."
+      }
+    },
+    {
+      "id": "tn-ch-06",
+      "sentence": "___ casi las dos de la mañana cuando por fin llegó la grúa.",
+      "options": [
+        "Eran",
+        "Fueron",
+        "Son"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Clock time in a story takes the imperfect: eran.",
+        "es": "La hora en un relato va en imperfecto: eran."
+      },
+      "wrong": {
+        "Fueron": {
+          "en": "Las dos is the backdrop for llegó; fueron cannot tell the time.",
+          "es": "Las dos es el fondo de llegó; fueron no sirve para la hora."
+        },
+        "Son": {
+          "en": "Son is present, but llegó is past.",
+          "es": "Son es presente, pero llegó es pasado."
+        }
+      },
+      "examples": [
+        "Eran las tres y nadie contestaba.",
+        "Ya era de noche cuando salimos."
+      ],
+      "tr": {
+        "en": "It was nearly two in the morning when the tow truck finally came.",
+        "es": "Eran casi las dos de la mañana cuando por fin llegó la grúa."
+      }
+    },
+    {
+      "id": "tn-ch-07",
+      "sentence": "Yo ___ mal del jefe cuando entró, y me callé a media frase.",
+      "options": [
+        "hablé",
+        "estaba hablando",
+        "he hablado"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "A media frase: the talking was cut off, estaba hablando.",
+        "es": "A media frase: la acción quedó cortada, estaba hablando."
+      },
+      "wrong": {
+        "hablé": {
+          "en": "Hablé is finished, but a media frase shows it was not.",
+          "es": "Hablé da la acción por hecha, pero a media frase dice que no."
+        },
+        "he hablado": {
+          "en": "He hablado links to today; entró is a past moment.",
+          "es": "He hablado llega a hoy; entró es un momento pasado."
+        }
+      },
+      "examples": [
+        "Estaba contando el chisme cuando ella apareció.",
+        "Estábamos saliendo cuando empezó a llover."
+      ],
+      "tr": {
+        "en": "I was badmouthing the boss when he came in, and I stopped mid-sentence.",
+        "es": "Yo estaba hablando mal del jefe cuando entró, y me callé a media frase."
+      }
+    },
+    {
+      "id": "tn-ch-08",
+      "sentence": "Se cortó la llamada cuando ___ mi dirección; solo apuntaron la calle.",
+      "options": [
+        "dicté",
+        "dictaré",
+        "estaba dictando"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Solo la calle: the address was cut off halfway, estaba dictando.",
+        "es": "Solo la calle: la dirección quedó a medias, estaba dictando."
+      },
+      "wrong": {
+        "dicté": {
+          "en": "Dicté means the whole address got through, but solo apuntaron la calle.",
+          "es": "Dicté daría toda la dirección, pero solo apuntaron la calle."
+        },
+        "dictaré": {
+          "en": "Dictaré is future, while se cortó is past.",
+          "es": "Dictaré es futuro y se cortó es pasado."
+        }
+      },
+      "examples": [
+        "Estaba pagando cuando se cayó el sistema.",
+        "Estábamos cantando cuando llegó la policía."
+      ],
+      "tr": {
+        "en": "The call dropped while I was giving my address; they only got down the street name.",
+        "es": "Se cortó la llamada cuando estaba dictando mi dirección; solo apuntaron la calle."
+      }
+    },
+    {
+      "id": "tn-ch-09",
+      "sentence": "Llegamos muy tarde: la película ya ___ hacía media hora.",
+      "options": [
+        "había empezado",
+        "ha empezado",
+        "empezará"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Ya and hacía media hora: it started before we arrived.",
+        "es": "Ya y hacía media hora: empezó antes de que llegáramos."
+      },
+      "wrong": {
+        "ha empezado": {
+          "en": "Ha empezado counts from now; hacía media hora counts from llegamos.",
+          "es": "Ha empezado cuenta desde ahora; hacía media hora, desde llegamos."
+        },
+        "empezará": {
+          "en": "Empezará is future, but llegamos and hacía are past.",
+          "es": "Empezará es futuro, pero llegamos y hacía son pasado."
+        }
+      },
+      "examples": [
+        "Ya había terminado la junta hacía rato.",
+        "El camión ya había pasado hacía diez minutos."
+      ],
+      "tr": {
+        "en": "We got there very late: the film had started half an hour before.",
+        "es": "Llegamos muy tarde: la película ya había empezado hacía media hora."
+      }
+    },
+    {
+      "id": "tn-ch-10",
+      "sentence": "No reconocí a mi primo porque se ___ el bigote la semana anterior.",
+      "options": [
+        "ha quitado",
+        "había quitado",
+        "quita"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "La semana anterior is before no reconocí: había quitado.",
+        "es": "La semana anterior es antes de no reconocí: había quitado."
+      },
+      "wrong": {
+        "ha quitado": {
+          "en": "Ha quitado counts from today; la semana anterior counts from a past day.",
+          "es": "Ha quitado cuenta desde hoy; la semana anterior, desde un día pasado."
+        },
+        "quita": {
+          "en": "Quita is present and clashes with la semana anterior.",
+          "es": "Quita es presente y choca con la semana anterior."
+        }
+      },
+      "examples": [
+        "No la encontré porque se había cambiado de casa.",
+        "Estaba feliz porque había cobrado el día anterior."
+      ],
+      "tr": {
+        "en": "I did not recognise my cousin: he had shaved off his moustache the week before.",
+        "es": "No reconocí a mi primo porque se había quitado el bigote la semana anterior."
+      }
+    },
+    {
+      "id": "tn-ch-11",
+      "sentence": "Hasta ese viaje, mi mamá nunca ___ en avión.",
+      "options": [
+        "ha viajado",
+        "viaja",
+        "había viajado"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Hasta ese viaje looks back from a past point: había viajado.",
+        "es": "Hasta ese viaje mira hacia atrás desde el pasado: había viajado."
+      },
+      "wrong": {
+        "ha viajado": {
+          "en": "Ha viajado would count until today; hasta ese viaje stops earlier.",
+          "es": "Ha viajado contaría hasta hoy; hasta ese viaje se detiene antes."
+        },
+        "viaja": {
+          "en": "Viaja is present, but ese viaje is already past.",
+          "es": "Viaja es presente, pero ese viaje ya pasó."
+        }
+      },
+      "examples": [
+        "Hasta ese día nunca había manejado en nieve.",
+        "Antes de la boda nunca había usado corbata."
+      ],
+      "tr": {
+        "en": "Until that trip, my mum had never travelled by plane.",
+        "es": "Hasta ese viaje, mi mamá nunca había viajado en avión."
+      }
+    },
+    {
+      "id": "tn-ch-12",
+      "sentence": "___ el agua ayer, pero se me olvidó y la cortaron.",
+      "options": [
+        "Iba a pagar",
+        "Pagué",
+        "Voy a pagar"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Se me olvidó: the plan failed, so iba a pagar.",
+        "es": "Se me olvidó: el plan falló, así que iba a pagar."
+      },
+      "wrong": {
+        "Pagué": {
+          "en": "Pagué says it got paid, but se me olvidó says no.",
+          "es": "Pagué dice que se pagó, pero se me olvidó lo niega."
+        },
+        "Voy a pagar": {
+          "en": "Voy a pagar looks ahead; ayer is already gone.",
+          "es": "Voy a pagar mira adelante; ayer ya pasó."
+        }
+      },
+      "examples": [
+        "Iba a estudiar, pero me quedé dormido.",
+        "Íbamos a salir, pero empezó a llover."
+      ],
+      "tr": {
+        "en": "I was going to pay the water yesterday, but I forgot and they cut it off.",
+        "es": "Iba a pagar el agua ayer, pero se me olvidó y la cortaron."
+      }
+    },
+    {
+      "id": "tn-ch-13",
+      "sentence": "Ya ___ cuando me subieron el sueldo, así que me quedé.",
+      "options": [
+        "renuncié",
+        "iba a renunciar",
+        "voy a renunciar"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Me quedé: the quitting never happened, iba a renunciar.",
+        "es": "Me quedé: la renuncia no ocurrió, iba a renunciar."
+      },
+      "wrong": {
+        "renuncié": {
+          "en": "Renuncié means I left, but me quedé says I stayed.",
+          "es": "Renuncié significa que me fui, pero me quedé dice que no."
+        },
+        "voy a renunciar": {
+          "en": "Voy a renunciar is a plan from today; subieron is past.",
+          "es": "Voy a renunciar es un plan de hoy; subieron es pasado."
+        }
+      },
+      "examples": [
+        "Ya iba a colgar cuando por fin contestaron.",
+        "Iba a vender el coche, pero me arrepentí."
+      ],
+      "tr": {
+        "en": "I was about to quit when they raised my pay, so I stayed.",
+        "es": "Ya iba a renunciar cuando me subieron el sueldo, así que me quedé."
+      }
+    },
+    {
+      "id": "tn-ch-14",
+      "sentence": "Cuando llegó la visita, la casa ya ___ un desastre.",
+      "options": [
+        "fue",
+        "es",
+        "era"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "This is the scene the visit found: era.",
+        "es": "Es el escenario que encontró la visita: era."
+      },
+      "wrong": {
+        "fue": {
+          "en": "Fue would turn the mess into an event; cuando llegó asks for the scene.",
+          "es": "Fue haría del desorden un suceso; cuando llegó pide el escenario."
+        },
+        "es": {
+          "en": "Es is present, but llegó is past.",
+          "es": "Es es presente, pero llegó es pasado."
+        }
+      },
+      "examples": [
+        "Cuando entramos, el cuarto olía a pintura.",
+        "Cuando lo conocí, era muy delgado."
+      ],
+      "tr": {
+        "en": "When the visitors arrived, the house was already a mess.",
+        "es": "Cuando llegó la visita, la casa ya era un desastre."
+      }
+    },
+    {
+      "kind": "match",
+      "id": "tn-match-01",
+      "pairs": [
+        {
+          "es": "de repente",
+          "en": "suddenly"
+        },
+        {
+          "es": "en ese momento",
+          "en": "at that moment"
+        },
+        {
+          "es": "todos los días",
+          "en": "every day"
+        },
+        {
+          "es": "ya había salido",
+          "en": "had already left"
+        },
+        {
+          "es": "iba a salir",
+          "en": "was about to leave"
+        },
+        {
+          "es": "a media frase",
+          "en": "halfway through a sentence"
+        }
+      ]
+    },
+    {
+      "id": "tn-form-01",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Oí un ruido, agarré la escoba y ___ (bajar, yo) a la cocina.",
+      "answer": "bajé",
+      "table": "narrativos-frases",
+      "wrong": {
+        "bajaba": {
+          "en": "Oí and agarré move the story, so the next step is bajé.",
+          "es": "Oí y agarré mueven el relato: el paso siguiente es bajé."
+        }
+      }
+    },
+    {
+      "id": "tn-form-02",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Estábamos cenando y de repente mi suegra ___ (llegar) con dos maletas.",
+      "answer": "llegó",
+      "table": "narrativos-frases",
+      "wrong": {
+        "llegaba": {
+          "en": "De repente marks a sudden event: llegó.",
+          "es": "De repente marca un suceso repentino: llegó."
+        }
+      }
+    },
+    {
+      "id": "tn-form-03",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mi jefe leyó el correo, se puso rojo y ___ (cerrar) la puerta.",
+      "answer": "cerró",
+      "table": "narrativos-frases",
+      "wrong": {
+        "cerraba": {
+          "en": "Leyó, se puso, then cerró: one step after another.",
+          "es": "Leyó, se puso y luego cerró: un paso tras otro."
+        }
+      }
+    },
+    {
+      "id": "tn-form-04",
+      "kind": "form",
+      "verb": "forma",
+      "person": "De chico, yo ___ (dormir) con la luz prendida.",
+      "answer": "dormía",
+      "table": "narrativos-frases",
+      "wrong": {
+        "dormí": {
+          "en": "De chico describes a habit of those years: dormía.",
+          "es": "De chico describe una costumbre de esos años: dormía."
+        }
+      }
+    },
+    {
+      "id": "tn-form-05",
+      "kind": "form",
+      "verb": "forma",
+      "person": "La primera casa que rentamos ___ (tener) una sola llave para todos.",
+      "answer": "tenía",
+      "table": "narrativos-frases",
+      "wrong": {
+        "tuvo": {
+          "en": "This describes what the house was like: tenía.",
+          "es": "Aquí se describe cómo era la casa: tenía."
+        }
+      }
+    },
+    {
+      "id": "tn-form-06",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Mientras mi jefe ___ (hablar), medio salón miraba el celular.",
+      "answer": "hablaba",
+      "accept": [
+        "estaba hablando"
+      ],
+      "table": "narrativos-frases",
+      "wrong": {
+        "habló": {
+          "en": "Mientras and miraba show two things going on together: hablaba.",
+          "es": "Mientras y miraba muestran dos cosas a la vez: hablaba."
+        }
+      }
+    },
+    {
+      "id": "tn-form-07",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Cuando salimos del cine, todavía ___ (llover) y no traíamos paraguas.",
+      "answer": "llovía",
+      "accept": [
+        "estaba lloviendo"
+      ],
+      "table": "narrativos-frases",
+      "wrong": {
+        "llovió": {
+          "en": "Todavía says the rain was already going on: llovía.",
+          "es": "Todavía dice que la lluvia ya venía cayendo: llovía."
+        }
+      }
+    },
+    {
+      "id": "tn-form-08",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Yo ___ (bañarse) cuando sonó el timbre, y salí con champú en el pelo.",
+      "answer": "me estaba bañando",
+      "accept": [
+        "estaba bañándome",
+        "me bañaba"
+      ],
+      "table": "narrativos-frases",
+      "wrong": {
+        "me bañé": {
+          "en": "The shampoo shows the shower was cut off: me estaba bañando.",
+          "es": "El champú muestra que el baño quedó cortado: me estaba bañando."
+        }
+      }
+    },
+    {
+      "id": "tn-form-09",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Se fue la luz mientras ___ (guardar, yo) el archivo, y lo perdí.",
+      "answer": "estaba guardando",
+      "accept": [
+        "guardaba"
+      ],
+      "table": "narrativos-frases",
+      "wrong": {
+        "guardé": {
+          "en": "Lo perdí shows that saving never finished: estaba guardando.",
+          "es": "Lo perdí muestra que no terminó de guardarse: estaba guardando."
+        }
+      }
+    },
+    {
+      "id": "tn-form-10",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Cuando llegué al banco, ya ___ (cerrar, ellos) hacía una hora.",
+      "answer": "habían cerrado",
+      "table": "narrativos-frases",
+      "wrong": {
+        "cerraron": {
+          "en": "Hacía una hora puts the closing before llegué: habían cerrado.",
+          "es": "Hacía una hora pone el cierre antes de llegué: habían cerrado."
+        }
+      }
+    },
+    {
+      "id": "tn-form-11",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Cuando me invitaron a cenar, yo ya ___ (comer) tres tortas.",
+      "answer": "había comido",
+      "accept": [
+        "me había comido"
+      ],
+      "table": "narrativos-frases",
+      "wrong": {
+        "comía": {
+          "en": "Ya before the invitation: the tortas came first, había comido.",
+          "es": "Ya antes de la invitación: las tortas fueron primero, había comido."
+        }
+      }
+    },
+    {
+      "id": "tn-form-12",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Llegamos a la fiesta y el pastel ya se ___ (acabar): ni una rebanada.",
+      "answer": "había acabado",
+      "table": "narrativos-frases",
+      "wrong": {
+        "acababa": {
+          "en": "Ni una rebanada: the cake was gone before we arrived.",
+          "es": "Ni una rebanada: el pastel se terminó antes de la llegada."
+        }
+      }
+    },
+    {
+      "id": "tn-form-13",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Te ___ (ir, yo) a llamar desde el camión, pero nunca marqué.",
+      "answer": "iba",
+      "table": "narrativos-frases",
+      "wrong": {
+        "fui": {
+          "en": "Nunca marqué: the call stayed a plan, so iba a llamar.",
+          "es": "Nunca marqué: la llamada se quedó en plan, iba a llamar."
+        }
+      }
+    },
+    {
+      "id": "tn-form-14",
+      "kind": "form",
+      "verb": "forma",
+      "person": "Nosotros ___ (ir) a pintar la sala hoy, pero amanecimos sin ganas.",
+      "answer": "íbamos",
+      "table": "narrativos-frases",
+      "wrong": {
+        "vamos": {
+          "en": "Pero amanecimos sin ganas drops the plan: íbamos a pintar.",
+          "es": "Pero amanecimos sin ganas cancela el plan: íbamos a pintar."
+        }
+      }
+    },
+    {
+      "kind": "why",
+      "id": "tn-why-01",
+      "es": "Apagué la tele y me fui a dormir.",
+      "target": "me fui",
+      "tr": {
+        "en": "I switched off the TV and went to bed.",
+        "es": "Apagué la tele y me fui a dormir."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the scene around the story",
+            "es": "el escenario del relato"
+          },
+          "wrong": {
+            "en": "Me fui follows apagué: it happens, it does not describe.",
+            "es": "Me fui sigue a apagué: ocurre, no describe."
+          }
+        },
+        {
+          "text": {
+            "en": "the next thing that happens",
+            "es": "lo siguiente que pasa"
+          }
+        },
+        {
+          "text": {
+            "en": "something done before that",
+            "es": "algo hecho antes de eso"
+          },
+          "wrong": {
+            "en": "Had it come first, it would be me había ido.",
+            "es": "Si fuera anterior, sería me había ido."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "tn-why-02",
+      "es": "La calle olía a pan y todos caminaban sin prisa.",
+      "target": "olía",
+      "tr": {
+        "en": "The street smelled of bread and everyone walked unhurried.",
+        "es": "La calle olía a pan y todos caminaban sin prisa."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the scene around the story",
+            "es": "el escenario del relato"
+          }
+        },
+        {
+          "text": {
+            "en": "the next thing that happens",
+            "es": "lo siguiente que pasa"
+          },
+          "wrong": {
+            "en": "A new event would be olió; olía lasts around everything.",
+            "es": "Un hecho nuevo sería olió; olía envuelve todo."
+          }
+        },
+        {
+          "text": {
+            "en": "a plan that fell through",
+            "es": "un plan que se cayó"
+          },
+          "wrong": {
+            "en": "No plan here: olía describes the street.",
+            "es": "No hay plan: olía describe la calle."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "tn-why-03",
+      "es": "Estaba firmando el contrato cuando se acabó la tinta.",
+      "target": "Estaba firmando",
+      "tr": {
+        "en": "I was signing the contract when the ink ran out.",
+        "es": "Estaba firmando el contrato cuando se acabó la tinta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "something done before that",
+            "es": "algo hecho antes de eso"
+          },
+          "wrong": {
+            "en": "Signed earlier would be había firmado.",
+            "es": "Firmado antes sería había firmado."
+          }
+        },
+        {
+          "text": {
+            "en": "a habit of those days",
+            "es": "una costumbre de entonces"
+          },
+          "wrong": {
+            "en": "A habit would be firmaba; cuando se acabó marks one moment.",
+            "es": "La costumbre sería firmaba; cuando se acabó marca un momento."
+          }
+        },
+        {
+          "text": {
+            "en": "something broken off halfway",
+            "es": "algo cortado a la mitad"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "kind": "why",
+      "id": "tn-why-04",
+      "es": "Cuando abrí el refrigerador, alguien ya se había comido mi pastel.",
+      "target": "se había comido",
+      "tr": {
+        "en": "When I opened the fridge, someone had already eaten my cake.",
+        "es": "Cuando abrí el refrigerador, alguien ya se había comido mi pastel."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the next thing that happens",
+            "es": "lo siguiente que pasa"
+          },
+          "wrong": {
+            "en": "A next step would be se comió; ya puts it earlier.",
+            "es": "El paso siguiente sería se comió; ya lo pone antes."
+          }
+        },
+        {
+          "text": {
+            "en": "something done before that",
+            "es": "algo hecho antes de eso"
+          }
+        },
+        {
+          "text": {
+            "en": "something broken off halfway",
+            "es": "algo cortado a la mitad"
+          },
+          "wrong": {
+            "en": "Halfway eaten would be se estaba comiendo.",
+            "es": "A medias sería se estaba comiendo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "kind": "why",
+      "id": "tn-why-05",
+      "es": "Iba a decirle la verdad, pero sonó el teléfono.",
+      "target": "Iba a decirle",
+      "tr": {
+        "en": "I was going to tell her the truth, but the phone rang.",
+        "es": "Iba a decirle la verdad, pero sonó el teléfono."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a plan that fell through",
+            "es": "un plan que se cayó"
+          }
+        },
+        {
+          "text": {
+            "en": "a habit of those days",
+            "es": "una costumbre de entonces"
+          },
+          "wrong": {
+            "en": "A habit would be le decía; pero sonó stops one intention.",
+            "es": "La costumbre sería le decía; pero sonó frena una intención."
+          }
+        },
+        {
+          "text": {
+            "en": "something done before that",
+            "es": "algo hecho antes de eso"
+          },
+          "wrong": {
+            "en": "Told earlier would be le había dicho.",
+            "es": "Dicho antes sería le había dicho."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "tn-why-06",
+      "es": "En la secundaria me sentaba siempre junto a la ventana.",
+      "target": "me sentaba",
+      "tr": {
+        "en": "At secondary school I always sat by the window.",
+        "es": "En la secundaria me sentaba siempre junto a la ventana."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the next thing that happens",
+            "es": "lo siguiente que pasa"
+          },
+          "wrong": {
+            "en": "One step of a story would be me senté; siempre repeats.",
+            "es": "Un paso del relato sería me senté; siempre lo repite."
+          }
+        },
+        {
+          "text": {
+            "en": "something broken off halfway",
+            "es": "algo cortado a la mitad"
+          },
+          "wrong": {
+            "en": "Nothing interrupts it: siempre makes it routine.",
+            "es": "Nada lo interrumpe: siempre lo vuelve rutina."
+          }
+        },
+        {
+          "text": {
+            "en": "a habit of those days",
+            "es": "una costumbre de entonces"
+          }
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}
