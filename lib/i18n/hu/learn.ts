@@ -427,6 +427,8 @@ const hu: typeof en = {
     piacTeaser: 'Pisti ma már másodszor vesz krumplit, és nagyon siet. Erzsi, a zöldséges hamar kitalálja, miért. Hallgasd meg, aztán válaszolj a kérdésekre.',
     alberletTitle: 'Lakásnézés',
     alberletTeaser: 'Gábor kiadó lakást néz meg. Éva megmutatja a szobákat, és a lakbérről, a rezsiről meg a kutyáról beszélgetnek. Hallgasd meg, aztán válaszolj a kérdésekre.',
+    erkezesTitle: 'Megérkezés Magyarországra',
+    erkezesTeaser: 'Mária és József egy hideg decemberi estén érkezik Budapestre: a busz, a kulcs, a lépcső és a bolt, minden magyarul. Hallgasd meg, aztán válaszolj a kérdésekre.',
     cafeTitle: 'Az új kávézó',
     cafeTeaser: 'Michael egy új kávézóban kávét rendel, de valami másképp alakul, mint várta. Hallgasd meg, aztán válaszolj a kérdésekre.',
     suitcaseTitle: 'Az elcserélt bőrönd',

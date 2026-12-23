@@ -458,6 +458,8 @@ export default {
     piacTeaser: 'Pisti is buying potatoes for the second time today, and he is in a hurry. Erzsi at the market soon finds out why. Listen, then answer the questions.',
     alberletTitle: 'Viewing an apartment',
     alberletTeaser: 'Gábor is looking at an apartment to rent. Éva shows him around, and they talk about the rent, the bills and his dog. Listen, then answer the questions.',
+    erkezesTitle: 'Arriving in Hungary',
+    erkezesTeaser: 'Mária and József arrive in Budapest on a cold December evening: the bus, the key, the stairs and the shop, all in Hungarian. Listen, then answer the questions.',
     cafeTitle: 'The new café',
     cafeTeaser: "Michael orders a coffee in a new café, but something goes differently than he expected. Listen, then answer the questions.",
     suitcaseTitle: 'The wrong suitcase',

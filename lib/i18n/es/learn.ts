@@ -434,6 +434,8 @@ const es: typeof en = {
     piacTeaser: 'Pisti compra papas por segunda vez hoy y tiene mucha prisa. Erzsi, la vendedora del mercado, pronto descubre por qué. Escucha y luego contesta las preguntas.',
     alberletTitle: 'Viendo un departamento',
     alberletTeaser: 'Gábor va a ver un departamento en renta. Éva se lo muestra y hablan de la renta, los gastos y su perro. Escucha y luego contesta las preguntas.',
+    erkezesTitle: 'La llegada a Hungría',
+    erkezesTeaser: 'Mária y József llegan a Budapest una noche fría de diciembre: el autobús, la llave, las escaleras y la tienda, todo en húngaro. Escucha y luego contesta las preguntas.',
     cafeTitle: 'La cafetería nueva',
     cafeTeaser: 'Michael pide un café en una cafetería nueva, pero algo sale distinto de lo que esperaba. Escucha y luego contesta las preguntas.',
     suitcaseTitle: 'La maleta equivocada',

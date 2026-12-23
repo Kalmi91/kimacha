@@ -429,6 +429,8 @@ const de: typeof en = {
     piacTeaser: 'Pisti kauft heute schon zum zweiten Mal Kartoffeln und hat es eilig. Erzsi vom Markt findet schnell heraus, warum. Hör zu und beantworte dann die Fragen.',
     alberletTitle: 'Die Wohnungsbesichtigung',
     alberletTeaser: 'Gábor sieht sich eine Mietwohnung an. Éva zeigt ihm die Zimmer, und sie sprechen über die Miete, die Nebenkosten und seinen Hund. Hör zu und beantworte dann die Fragen.',
+    erkezesTitle: 'Ankunft in Ungarn',
+    erkezesTeaser: 'Mária und József kommen an einem kalten Dezemberabend in Budapest an: der Bus, der Schlüssel, die Treppe und der Laden, alles auf Ungarisch. Hör zu und beantworte dann die Fragen.',
     cafeTitle: 'Das neue Café',
     cafeTeaser: 'Michael bestellt in einem neuen Café einen Kaffee, aber etwas läuft anders als erwartet. Hör zu und beantworte dann die Fragen.',
     suitcaseTitle: 'Der falsche Koffer',

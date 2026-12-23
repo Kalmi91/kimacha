@@ -432,3 +432,22 @@ describe('Speak tab: Hungarian apartment viewing', () => {
     view.unmount();
   });
 });
+
+describe('Speak tab: Hungarian arrival story', () => {
+  it('all right answers give the full score, the notes of questions 5, 6 and 8 appear only after the check', async () => {
+    await getDb().setOnboarding('en', 'hu');
+    const view = await mount();
+    expect(view.getByText(sx.erkezesTitle)).toBeTruthy();
+    await press(view, 'speech-listen-card-hu-erkezes');
+    const answers = [1, 0, 0, 2, 1, 0, 2, 1, 0, 2];
+    for (let q = 0; q < answers.length; q += 1) {
+      expect(view.queryByTestId(`speech-listen-q-${q}-note`)).toBeNull();
+      await press(view, `speech-listen-q-${q}-opt-${answers[q]}`);
+    }
+    for (const q of [4, 5, 7]) expect(view.queryByTestId(`speech-listen-q-${q}-note`)).toBeNull();
+    await press(view, 'speech-listen-quiz-check');
+    expect(view.getByText(sx.quizResult(10, 10))).toBeTruthy();
+    for (const q of [4, 5, 7]) expect(view.getByTestId(`speech-listen-q-${q}-note`)).toBeTruthy();
+    view.unmount();
+  });
+});

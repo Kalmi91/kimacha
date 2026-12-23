@@ -1,0 +1,52 @@
+{
+  "id": "hu-erkezes",
+  "lang": "hu",
+  "level": "A1",
+  "durationSec": 411,
+  "pairs": [],
+  "questions": [
+    { "id": "e1", "q": "Mennyi időre jön József Magyarországra?", "options": ["Egy hónapra", "Egy évre", "Két évre"], "answer": 1 },
+    { "id": "e2", "q": "Mi József munkája?", "options": ["Szakács", "Tanár", "Sofőr"], "answer": 0 },
+    { "id": "e3", "q": "Hol van József kabátja?", "options": ["A bőröndben", "A repülőn", "Mexikóban"], "answer": 0 },
+    { "id": "e4", "q": "Miért nem jó a jegyük?", "options": ["Mert régi", "Mert csak egy jegyük van", "Mert erre a buszra másik jegy kell"], "answer": 2 },
+    {
+      "id": "e5",
+      "q": "Kinél van a kulcs?",
+      "options": ["Egy állatnál a kertben", "Ilonánál, az első emeleten", "A sofőrnél"],
+      "answer": 1,
+      "note": {
+        "en": "“Róka” means fox, but here it is Ilona's family name. Many Hungarian family names are everyday words: Nagy (big), Kovács (blacksmith), Medve (bear). In Hungarian the family name comes first: Róka Ilona.",
+        "es": "“Róka” significa zorro, pero aquí es el apellido de Ilona. Muchos apellidos húngaros son palabras de todos los días: Nagy (grande), Kovács (herrero), Medve (oso). En húngaro el apellido va primero: Róka Ilona.",
+        "de": "„Róka“ heißt Fuchs, aber hier ist es Ilonas Familienname. Viele ungarische Familiennamen sind Alltagswörter: Nagy (groß), Kovács (Schmied), Medve (Bär). Im Ungarischen steht der Familienname vorn: Róka Ilona.",
+        "hu": "A „róka” egy állat, de itt Ilona családneve. Sok magyar családnév hétköznapi szó: Nagy, Kovács, Medve. Magyarul a családnév van elöl: Róka Ilona."
+      }
+    },
+    {
+      "id": "e6",
+      "q": "„Mária és József. Decemberben. És szállást keresnek?” Miért vicces ez?",
+      "options": ["Mert a karácsonyi történetben is Mária és József keres szállást", "Mert Ilona nem tudja a nevüket", "Mert decemberben nincs szabad szoba"],
+      "answer": 0,
+      "note": {
+        "en": "“Szállás” is a place to sleep: a room, a hotel, a flat. In the Christmas story Mary and Joseph (Mária és József) look for a place to sleep. Ilona makes a joke about their names.",
+        "es": "“Szállás” es un lugar para dormir: un cuarto, un hotel, un departamento. En la historia de Navidad, María y José (Mária és József) buscan posada. Ilona hace una broma con sus nombres.",
+        "de": "„Szállás“ ist eine Unterkunft: ein Zimmer, ein Hotel, eine Wohnung. In der Weihnachtsgeschichte suchen Maria und Josef (Mária és József) eine Unterkunft. Ilona macht einen Witz über ihre Namen.",
+        "hu": "A „szállás” az a hely, ahol alszunk: szoba, szálloda, lakás. A karácsonyi történetben Mária és József szállást keres. Ilona a nevükkel viccel."
+      }
+    },
+    { "id": "e7", "q": "Mi van a nehéz bőröndben?", "options": ["Csokoládé", "Kabátok", "Könyvek"], "answer": 2 },
+    {
+      "id": "e8",
+      "q": "Mária azt mondja, hogy ez a legjobb tej. Mi ez?",
+      "options": ["Joghurt", "Tejföl", "Vaj"],
+      "answer": 1,
+      "note": {
+        "en": "“Tejföl” is sour cream. The word starts with “tej” (milk), but you do not drink it: Hungarians put it on soups and many other dishes.",
+        "es": "“Tejföl” es crema agria. La palabra empieza con “tej” (leche), pero no se bebe: los húngaros la ponen en sopas y en muchos otros platos.",
+        "de": "„Tejföl“ ist saure Sahne. Das Wort beginnt mit „tej“ (Milch), aber man trinkt sie nicht: In Ungarn kommt sie auf Suppen und viele andere Gerichte.",
+        "hu": "A „tejföl” szó úgy kezdődik, mint a „tej”, de nem isszuk: levesre és sok más ételre tesszük."
+      }
+    },
+    { "id": "e9", "q": "Mit főzött Ilona?", "options": ["Bablevest", "Halat", "Palacsintát"], "answer": 0 },
+    { "id": "e10", "q": "Miért jön be Ilona a lakásba?", "options": ["Mert éhes", "Mert a boltba megy", "Mert forró csokoládé lesz"], "answer": 2 }
+  ]
+}

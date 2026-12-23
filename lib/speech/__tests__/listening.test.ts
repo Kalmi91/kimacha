@@ -145,6 +145,28 @@ describe('listening data', () => {
     for (const lang of ['en', 'es', 'de', 'hu']) expect(note[lang]).toBeTruthy();
   });
 
+  it('Hungarian has the arrival story: 10 questions, own keys, title and teaser, three words explained in every app language, level A1', () => {
+    const item = listeningItems('hu').find((d) => d.id === 'hu-erkezes');
+    if (!item) throw new Error('hu-erkezes is not in the list');
+    expect(item.level).toBe('A1');
+    expect(item.pairs).toHaveLength(0);
+    expect(item.questions).toHaveLength(10);
+    expect(runKeyFor(item)).toBe('speech-listen-run-hu-erkezes');
+    expect(quizKeyFor(item)).toBe('speech-listen-quiz-hu-erkezes');
+    const sx = t().speechTab;
+    expect(sx.erkezesTitle).toBeTruthy();
+    expect(listenTitle(item.id, sx)).toBe(sx.erkezesTitle);
+    expect(listenTeaser(item.id, 'hu', sx)).toBe(sx.erkezesTeaser);
+    for (const q of item.questions ?? []) {
+      expect(new Set(q.options).size).toBe(3);
+      expect(q.answer >= 0 && q.answer < 3).toBe(true);
+    }
+    for (const id of ['e5', 'e6', 'e8']) {
+      const note = item.questions?.find((q) => q.id === id)?.note ?? {};
+      for (const lang of ['en', 'es', 'de', 'hu']) expect(note[lang]).toBeTruthy();
+    }
+  });
+
   it('the run key: the two greetings keep their original keys, others get their id', () => {
     expect(runKeyFor(GREETINGS)).toBe('speech-listen-run');
     expect(runKeyFor(GREETINGS_EN)).toBe('speech-listen-run-en');
