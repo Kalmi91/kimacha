@@ -7,6 +7,8 @@ import { useGlossNodes } from '@/components/grammar/LessonGloss';
 
 // Night (g.soft) gap in the drill sentence: a cyan-framed pill, a pink-cyan gradient when correct.
 export function NightBlank({ g, answered, isCorrect, text }: { g: GrammarColors; answered: boolean; isCorrect: boolean; text?: string }) {
+  // The two light looks (extra.plainBlank) use the main accent only: their second one is not readable as text.
+  const to = g.extra?.plainBlank ? g.a : g.b;
   return (
     <View
       testID="drill-blank"
@@ -14,13 +16,13 @@ export function NightBlank({ g, answered, isCorrect, text }: { g: GrammarColors;
         borderRadius: 6,
         paddingHorizontal: 6,
         overflow: 'hidden',
-        ...(!answered ? { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: g.b } : { borderWidth: 0 }),
+        ...(!answered ? { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: to } : { borderWidth: 0 }),
       }}
     >
-      {answered && isCorrect ? <GradientFill from={g.a} to={g.b} testID="drill-blank-gradient" /> : null}
+      {answered && isCorrect ? <GradientFill from={g.a} to={to} testID="drill-blank-gradient" /> : null}
       {/* Wrong fill as a child, like the gradient: as the box's own background it covered the dark text on Android (emulator). */}
       {answered && !isCorrect ? <View pointerEvents="none" testID="drill-blank-wrong" style={[StyleSheet.absoluteFill, { backgroundColor: g.ink }]} /> : null}
-      <Text style={{ fontSize: 20, lineHeight: 26, fontWeight: '500', color: answered ? (isCorrect ? g.onA : g.bg) : g.b }}>
+      <Text style={{ fontSize: 20, lineHeight: 26, fontWeight: '500', color: answered ? (isCorrect ? g.onA : g.bg) : to }}>
         {answered ? text : '____'}
       </Text>
     </View>

@@ -8,6 +8,7 @@ import { themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame, { GameEmpty } from '@/components/practice/GameFrame';
 import { t } from '@/lib/i18n';
 import { countLearningToday } from '@/lib/learningDay';
+import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { creditRight } from '@/lib/practice/gameRound';
 import {
@@ -52,6 +53,7 @@ export default function MatchGame() {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  const right = useRightFill();
   const s = t();
   const game = useGameRound(matchLogic);
   const { update } = game;
@@ -162,7 +164,9 @@ export default function MatchGame() {
       const picked = selected?.side === side && selected.id === id;
       const text = cardOf(id)[side];
       const fill = flashed ? (flashed.ok ? colors.successFill : colors.danger) : picked ? colors.tint : colors.card;
-      const ink = flashed ? (flashed.ok ? colors.text : colors.onTint) : picked ? colors.onTint : colors.text;
+      // The four looks: a found pair flashes as a right-answer tile (rightFill).
+      const won = flashed?.ok ? right : null;
+      const ink = won ? won.ink : flashed ? (flashed.ok ? colors.text : colors.onTint) : picked ? colors.onTint : colors.text;
       return (
         <Pressable
           key={id}
@@ -171,8 +175,9 @@ export default function MatchGame() {
           accessibilityLabel={text}
           accessibilityState={{ selected: picked }}
           onPress={() => tap(side, id)}
-          style={[styles.card, themedEdgeStyle(g), { backgroundColor: fill, borderColor: picked || flashed ? fill : colors.border }]}
+          style={[styles.card, themedEdgeStyle(g), { backgroundColor: fill, borderColor: picked || flashed ? fill : colors.border }, won?.style]}
         >
+          {won?.gradient}
           <Text numberOfLines={2} style={[styles.cardText, { color: ink }]}>
             {state.missed.includes(id) && !gone ? `✗ ${text}` : text}
           </Text>

@@ -29,6 +29,10 @@ const DEFAULT_URL = 'https://kimacha.kichata.workers.dev';
 const SPEECH_MUTE =
   "(()=>{const s=window.speechSynthesis;if(!s)return;s.speak=(u)=>setTimeout(()=>u.dispatchEvent(new Event('end')),0);})()";
 
+// The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
+// set its once flag before the app loads. An older build does not know the flag.
+const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1')}catch(e){}";
+
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -313,6 +317,7 @@ async function runWorker(pairs, ctx) {
     await cdp.send('Runtime.enable');
     await cdp.send('Log.enable');
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH_MUTE });
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_LOOKS_SHEET });
     await cdp.send('Emulation.setDeviceMetricsOverride', { ...VIEWPORT, deviceScaleFactor: 1, mobile: true });
     await cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*/content/*.json', requestStage: 'Request' }] });
 

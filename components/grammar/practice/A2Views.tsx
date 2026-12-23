@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Animated, Keyboard, Pressable, View } from 'react-native';
 
+import { useRightFill, type RightFill } from '@/components/rightFill';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import Flag from '@/components/grammar/Flag';
 import { MarkupText } from '@/components/grammar/practice/a2Text';
@@ -239,6 +240,7 @@ export function A2OrderView({ item, ctx }: { item: A2OrderItem; ctx: ViewCtx }) 
   const { g, colors } = usePracticeColors();
   const all = useMemo(() => [...item.accept[0], ...item.extra], [item]);
   const order = useMemo(() => shuffledIndexes(all.length, ctx.seed ^ hashString(item.id)), [all, item, ctx.seed]);
+  const right = useRightFill();
   const [placed, setPlaced] = useState<number[]>([]);
   const [res, setRes] = useState<boolean | null>(null);
   const answered = res !== null;
@@ -252,9 +254,10 @@ export function A2OrderView({ item, ctx }: { item: A2OrderItem; ctx: ViewCtx }) 
     ctx.report(ok, { prompt, given: words.join(' '), correct: model }, model);
   };
   const actions = usePracticeActions({ answered, hasCheck: true, canCheck: placed.length > 0, onCheck: check, onNext: ctx.next });
-  const tile = (i: number, testID: string, onPress: () => void, fill: string, ink: string, extra?: object) => (
-    <Pressable key={testID} testID={testID} accessibilityRole="button" disabled={answered} onPress={onPress} style={[styles.tile, { backgroundColor: fill }, extra]}>
-      <Text style={{ color: ink, fontWeight: '600', fontSize: 17 }}>{all[i]}</Text>
+  const tile = (i: number, testID: string, onPress: () => void, fill: string, ink: string, extra?: object, won?: RightFill | null) => (
+    <Pressable key={testID} testID={testID} accessibilityRole="button" disabled={answered} onPress={onPress} style={[styles.tile, { backgroundColor: fill }, won?.style, extra]}>
+      {won?.gradient}
+      <Text style={{ color: won ? won.ink : ink, fontWeight: '600', fontSize: 17 }}>{all[i]}</Text>
     </Pressable>
   );
   return (
@@ -279,6 +282,7 @@ export function A2OrderView({ item, ctx }: { item: A2OrderItem; ctx: ViewCtx }) 
                 answered ? (res || all[i] === item.accept[0][p] ? colors.successFill : colors.danger) : g.a,
                 answered ? colors.onTint : g.onA,
                 answered && !res && all[i] !== item.accept[0][p] ? { opacity: 0.9 } : undefined,
+                answered && (res || all[i] === item.accept[0][p]) ? right : null,
               )}
             </Animated.View>
           ))}
@@ -458,7 +462,7 @@ export function A2CellView({ item, ctx }: { item: A2Cell; ctx: ViewCtx }) {
     Keyboard.dismiss();
     const ok = a2CellRight(item, val, ctx.strict);
     setRes(ok);
-    ctx.report(ok, { prompt: `${meaning} (${item.verb || plainMarkup(person).trim()})`, given: val.trim() === '' ? null : val.trim(), correct: model }, model);
+    ctx.report(ok, { prompt: `${meaning} (${item.verb || plainMarkup(person).trim()})`, given: val.trim() === '' ? null : val.trim(), correct: model }, model, verbShown);
   };
   const actions = usePracticeActions({
     answered,

@@ -8,6 +8,7 @@ import { say } from '@/lib/say';
 import { t } from '@/lib/i18n';
 import { normalizeWordToken } from '@/data/words';
 import type { GlossInfo } from '@/lib/games/gloss';
+import { useWideDialog } from '@/lib/useWideLayout';
 
 // the "tap a word and it is spelled out" half of the glossing requirement.
 // Every word is tappable; an `isNew` word additionally
@@ -49,6 +50,7 @@ export default function GlossText({
   forceOpen,
   onForceClose,
 }: Props) {
+  const dialog = useWideDialog();
   const { theme } = useTheme();
   const colors = Colors[theme];
 
@@ -99,8 +101,8 @@ export default function GlossText({
       </Text>
 
       <Modal visible={!!shown} transparent animationType="fade" onRequestClose={close}>
-        <Pressable style={styles.overlay} onPress={close}>
-          <Pressable style={[styles.bubble, { backgroundColor: colors.card }]} onPress={() => {}}>
+        <Pressable style={[styles.overlay, dialog.overlay]} onPress={close}>
+          <Pressable style={[styles.bubble, { backgroundColor: colors.card }, dialog.box]} onPress={() => {}}>
             <Text style={[styles.learned, { color: colors.text }]}>{shown?.learned}</Text>
             <Text style={[styles.native, { color: colors.tabIconDefault }]}>{shown?.native}</Text>
             <View style={styles.row}>

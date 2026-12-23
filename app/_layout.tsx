@@ -29,8 +29,11 @@ import StatusBarStrip from '@/components/StatusBarStrip';
 import SpeechFeedback from '@/components/SpeechFeedback';
 import HuAccentIntro from '@/components/HuAccentIntro';
 import ThanksPopup from '@/components/ThanksPopup';
+import LooksSheet from '@/components/LooksSheet';
+import { thanksDue } from '@/lib/thanksPopup';
 import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
+import { ColumnFrame } from '@/components/WideColumn';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
@@ -69,7 +72,7 @@ function RootLayout() {
   useEffect(() => startBoardSync(), []);
 
   // On a cold start it returns to the last used tab / lesson (lib/useAppResume.ts).
-  useAppResume(onboardingDone);
+  const resumeSettled = useAppResume(onboardingDone);
 
   useEffect(() => {
     async function check() {
@@ -108,8 +111,9 @@ function RootLayout() {
 
   return (
     <LearnerProvider store={learner}>
-      <ThemeProvider onReady={() => setThemeReady(true)}>
-        <RootLayoutNav key={langVersion} />
+      <ThemeProvider onReady={() => setThemeReady(true)} newVisitor={!onboardingDone}>
+        {/* `returning`: onboarded already when the app started, so someone who used it before. */}
+        <RootLayoutNav key={langVersion} returning={onboardingDone} resumeSettled={resumeSettled} />
       </ThemeProvider>
     </LearnerProvider>
   );
@@ -133,7 +137,9 @@ export default function AppRoot() {
   );
 }
 
-function RootLayoutNav() {
+function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resumeSettled: boolean }) {
+  // Closing the thank-you popup renders this again, so the looks sheet can follow it.
+  const [, setThanksClosed] = useState(false);
   const { theme } = useTheme();
   const g = useGrammarColors();
   const { skin } = useSkin();
@@ -142,6 +148,7 @@ function RootLayoutNav() {
   const insets = useSafeAreaInsets();
   const segments = useSegments();
   const gutter = bottomGutter(segments as string[], insets.bottom);
+  const navTheme = isDarkTheme(theme) ? DarkTheme : DefaultTheme;
 
   // Active-usage timer runs for the whole app lifetime; noteInteraction() is
   // wired at the root via a capture-phase touch responder below, so no
@@ -157,9 +164,12 @@ function RootLayoutNav() {
   }, []);
 
   return (
-    <NavThemeProvider value={isDarkTheme(theme) ? DarkTheme : DefaultTheme}>
+    // A look paints the navigator too: where a screen leaves a gap (lessons, Sweet's rounded tab bar) its page shows, not the navigator's grey or black.
+    <NavThemeProvider value={skin.look ? { ...navTheme, colors: { ...navTheme.colors, background: g.bg } } : navTheme}>
       <View
-        style={{ flex: 1, paddingBottom: gutter }}
+        testID="root-frame"
+        // The gap below the screens is painted by the look, not by the white window.
+        style={[{ flex: 1, paddingBottom: gutter }, skin.look && { backgroundColor: g.bg }]}
         onStartShouldSetResponderCapture={() => {
           if (touchCountsAsLearning(segments)) noteInteraction(); // not on the board and settings screens
           noteSpeechTouch(); // the first touch lets the automatic read-aloud speak again
@@ -170,7 +180,11 @@ function RootLayoutNav() {
         {/* the one 💬 button of the stack screens (exam, placement, grammar, mistakes...): a screen only names its card (lib/screenFeedback.tsx). */}
         <Stack
           screenOptions={brutalHeaderOptions(g, skin)}
-          screenLayout={({ children }) => <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>}
+          screenLayout={({ children, route }) => (
+            <ColumnFrame route={route.name}>
+              <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>
+            </ColumnFrame>
+          )}
         >
           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -193,8 +207,10 @@ function RootLayoutNav() {
         <LearnTip />
         {/* Web only: the testers use the web app. Waits while the route is unknown or a first-run screen (onboarding, placement) is on top. */}
         {Platform.OS === 'web' && (
-          <ThanksPopup waiting={!segments.length || ['onboarding', 'placement'].includes((segments as string[])[0])} />
+          <ThanksPopup waiting={!segments.length || ['onboarding', 'placement'].includes((segments as string[])[0])} onClose={() => setThanksClosed(true)} />
         )}
+        {/* The one-time "Four new looks" sheet: after the thank-you popup, and only once the app is where it resumes to. */}
+        <LooksSheet returning={returning} waiting={!resumeSettled || (Platform.OS === 'web' && thanksDue())} />
         <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
       </View>
     </NavThemeProvider>

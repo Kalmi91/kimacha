@@ -9,6 +9,8 @@ import { Card } from '@/components/grammar/Brutal';
 import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
 import GameFrame from '@/components/practice/GameFrame';
 import ListenQuestion from '@/components/speech/ListenQuestion';
+import RateChips from '@/components/speech/RateChips';
+import SpeedBar from '@/components/speech/SpeedBar';
 import XpChip from '@/components/XpChip';
 import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -22,7 +24,6 @@ import {
   LISTENING_RATE_KEY,
   quizKeyFor,
   runKeyFor,
-  RATES,
   answerQuiz,
   checkQuiz,
   clock,
@@ -49,6 +50,7 @@ import {
 } from '@/lib/speech/listening';
 import { awardXpThen } from '@/lib/xpAward';
 import { useTheme } from '@/lib/ThemeContext';
+import { useSkin } from '@/lib/useSkin';
 import { localDateString } from '@/lib/usageStats';
 
 // The "Greetings: listening" screen of the Speak tab: a player (one Play, a bar to tap or drag, Replay, speed chips) and, always
@@ -70,6 +72,8 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // The four looks: the speed is a bar, and the XP chip stands in the title row.
+  const { look } = useSkin().skin;
   const sx = t().speechTab;
   const data = item;
   const target = data.lang as PcicTarget;
@@ -178,11 +182,15 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
     p.play();
     setPlaying(true);
   };
-  const chooseRate = (next: number) => {
+  const previewRate = (next: number) => {
     rateRef.current = next;
     setRate(next);
     if (player.current) applyRate(player.current, next);
-    void saveResumeValue(getDb(), LISTENING_RATE_KEY, next);
+  };
+  const saveRate = (next: number) => void saveResumeValue(getDb(), LISTENING_RATE_KEY, next);
+  const chooseRate = (next: number) => {
+    previewRate(next);
+    saveRate(next);
   };
 
   // the bar: a tap or a drag seeks to (x / width) * total
@@ -343,7 +351,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
       hideLevelCounter
       scrollToEndOnDock={false}
       top={
-        <View style={styles.top}>
+        <View testID="speech-listen-top" style={styles.top}>
           <BackButton
             testID="speech-back"
             onPress={() => {
@@ -354,11 +362,12 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             arrowStyle={[styles.backArrow, { color: colors.text }]}
           />
           <Text style={[styles.heading, { color: colors.text }]}>{listenTitle(data.id, sx)}</Text>
+          {look ? <XpChip flush /> : null}
         </View>
       }
     >
       <View style={styles.box}>
-        <XpChip flush />
+        {look ? null : <XpChip flush />}
         <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
           <Pressable
             testID="speech-listen-play"
@@ -392,12 +401,21 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             }}
             onTouchCancel={() => setDragFraction(null)}
           >
-            <View pointerEvents="none" style={[styles.barTrack, { backgroundColor: colors.border }]}>
+            <View
+              testID="speech-listen-time-track"
+              pointerEvents="none"
+              style={[
+                styles.barTrack,
+                { backgroundColor: (look && g.extra.progressTrack) || colors.border },
+                look && g.extra.barEdge ? { borderWidth: 1, borderColor: g.extra.barEdge } : null,
+              ]}
+            >
               <View
+                testID="speech-listen-time-fill"
                 style={[
                   styles.barFill,
                   {
-                    backgroundColor: colors.tint,
+                    backgroundColor: (look && g.extra.progressFill) || colors.tint,
                     width: `${shownFraction * 100}%`,
                   },
                 ]}
@@ -412,31 +430,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
           >
             <Text style={[styles.chipText, { color: colors.text }]}>{`↺ ${sx.replay}`}</Text>
           </Pressable>
-          <View style={styles.rates}>
-            {RATES.map((r) => {
-              const on = r === rate;
-              return (
-                <Pressable
-                  key={r}
-                  testID={`speech-listen-rate-${r}`}
-                  accessibilityRole="button"
-                  accessibilityLabel={sx.speedA11y(`${r}x`)}
-                  accessibilityState={{ selected: on }}
-                  onPress={() => chooseRate(r)}
-                  style={[
-                    styles.rate,
-                    themedEdgeStyle(g),
-                    {
-                      backgroundColor: on ? colors.tint : colors.card,
-                      borderColor: on ? colors.tint : colors.border,
-                    },
-                  ]}
-                >
-                  <Text style={[styles.chipText, { color: on ? colors.onTint : colors.text }]}>{`${r}x`}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          {look ? <SpeedBar value={rate} onChange={previewRate} onCommit={saveRate} /> : <RateChips value={rate} onChoose={chooseRate} />}
         </Card>
 
         {restored && n > 0 && (
@@ -563,16 +557,6 @@ const styles = StyleSheet.create({
   replay: {
     minHeight: tapTarget,
     borderRadius: radius.md,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-  },
-  rates: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  rate: {
-    minHeight: tapTarget,
-    minWidth: tapTarget,
-    borderRadius: radius.full,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

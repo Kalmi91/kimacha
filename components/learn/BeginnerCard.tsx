@@ -12,6 +12,11 @@ import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
 import DockedAction from '@/components/learn/DockedAction';
 import NightWordCard from '@/components/learn/NightWordCard';
+import LineWordCard from '@/components/learn/LineWordCard';
+import SweetWordCard from '@/components/learn/SweetWordCard';
+import RadioWordCard from '@/components/learn/RadioWordCard';
+import { useSkin } from '@/lib/useSkin';
+import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useGrammarColors } from '@/lib/grammarColors';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
@@ -42,13 +47,38 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
   const s = t();
   const locale = speechLang(target);
   const g = useGrammarColors();
+  const { look } = useSkin().skin;
+  // Wide window: the picture and the card side by side; One line's red line runs across the whole content area.
+  const wide = useWideLayout();
+  useColumnWidth(wide ? (look === 'line' ? 'full' : 960) : null);
+  const dock = (
+    <DockedAction
+      testID="intro-learned"
+      label={g.soft ? s.pcic.introLearned : `✓ ${s.pcic.introLearned}`}
+      pair={!!g.soft}
+      tone="check"
+      onPress={onLearned}
+      secondary={{ label: s.pcic.introNotYet, testID: 'intro-not-yet', onPress: onNotYet }}
+      bottom={dockLift}
+      colors={colors}
+      onHeight={onDockHeight}
+      inline={wide}
+    />
+  );
   return (
     <>
       <ScrollView
-        style={[pcicStyles.cardScroll, { marginBottom: dockH + dockLift }]}
+        // One line: the picture runs to the screen's edges, over the page's padding.
+        style={[pcicStyles.cardScroll, { marginBottom: wide ? 0 : dockH + dockLift }, look === 'line' && styles.bleed]}
         contentContainerStyle={pcicStyles.cardScrollContent}
       >
-        {g.soft ? (
+        {look === 'line' ? (
+          <LineWordCard sides={sides} target={target} colors={colors} g={g} />
+        ) : look === 'sweet' ? (
+          <SweetWordCard sides={sides} target={target} colors={colors} g={g} />
+        ) : look === 'radio' ? (
+          <RadioWordCard sides={sides} target={target} colors={colors} g={g} />
+        ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (
         <CardShell compact colors={colors} chip={s.pcic.newBadge} chipTone="new">
@@ -78,23 +108,15 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
           )}
         </CardShell>
         )}
+        {wide && dock}
       </ScrollView>
-      <DockedAction
-        testID="intro-learned"
-        label={g.soft ? s.pcic.introLearned : `✓ ${s.pcic.introLearned}`}
-        pair={!!g.soft}
-        tone="check"
-        onPress={onLearned}
-        secondary={{ label: s.pcic.introNotYet, testID: 'intro-not-yet', onPress: onNotYet }}
-        bottom={dockLift}
-        colors={colors}
-        onHeight={onDockHeight}
-      />
+      {!wide && dock}
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  bleed: { width: 'auto', marginHorizontal: -20 },
   source: { fontSize: 20, textAlign: 'center', marginBottom: 8 },
   word: { fontSize: 36, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
   exampleBlock: { marginTop: 12, alignItems: 'center' },

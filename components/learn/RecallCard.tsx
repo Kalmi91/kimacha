@@ -12,6 +12,7 @@ import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
 import DockedAction from '@/components/learn/DockedAction';
+import { useWideLayout } from '@/lib/useWideLayout';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from './pcicStyles';
 
@@ -35,6 +36,7 @@ type Props = {
 // same day's typing) or "I didn't" (back to the matching window). The session decides what the buttons do
 // (lib/learn/usePcicSession.ts). The parent keys it per word, so the next word starts hidden.
 export default function RecallCard({ sides, target, colors, onAnswer, onDockHeight, dockH, dockLift = 0 }: Props) {
+  const wide = useWideLayout();
   const s = t();
   const locale = speechLang(target);
   const [revealed, setRevealed] = useState(false);
@@ -42,10 +44,25 @@ export default function RecallCard({ sides, target, colors, onAnswer, onDockHeig
     setRevealed(true);
     speak(sides.word, locale);
   };
+  const dock = revealed ? (
+    <DockedAction
+      testID="recall-knew"
+      label={`✓ ${s.pcic.recallKnew}`}
+      tone="check"
+      onPress={() => onAnswer(true)}
+      secondary={{ label: s.pcic.recallDidnt, testID: 'recall-didnt', onPress: () => onAnswer(false) }}
+      bottom={dockLift}
+      inline={wide}
+      colors={colors}
+      onHeight={onDockHeight}
+    />
+    ) : (
+    <DockedAction testID="recall-reveal" label={s.pcic.recallReveal} tone="next" onPress={reveal} bottom={dockLift} inline={wide} colors={colors} onHeight={onDockHeight} />
+      );
   return (
     <>
       <ScrollView
-        style={[pcicStyles.cardScroll, { marginBottom: dockH + dockLift }]}
+        style={[pcicStyles.cardScroll, { marginBottom: wide ? 0 : dockH + dockLift }]}
         contentContainerStyle={pcicStyles.cardScrollContent}
       >
         <CardShell compact colors={colors}>
@@ -77,21 +94,9 @@ export default function RecallCard({ sides, target, colors, onAnswer, onDockHeig
             </View>
           )}
         </CardShell>
+        {wide && dock}
       </ScrollView>
-      {revealed ? (
-        <DockedAction
-          testID="recall-knew"
-          label={`✓ ${s.pcic.recallKnew}`}
-          tone="check"
-          onPress={() => onAnswer(true)}
-          secondary={{ label: s.pcic.recallDidnt, testID: 'recall-didnt', onPress: () => onAnswer(false) }}
-          bottom={dockLift}
-          colors={colors}
-          onHeight={onDockHeight}
-        />
-      ) : (
-        <DockedAction testID="recall-reveal" label={s.pcic.recallReveal} tone="next" onPress={reveal} bottom={dockLift} colors={colors} onHeight={onDockHeight} />
-      )}
+      {!wide && dock}
     </>
   );
 }

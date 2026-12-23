@@ -80,7 +80,8 @@ export default {
     nextTopic: 'Next topic',
     backToSyllabus: 'Back to the course',
     retakeTest: 'Retake the test',
-    backToGrammar: 'Back to grammar',
+    nextWords: (n: number) => n === 1 ? 'Next word' : `Next ${n} words`,
+    backToGrammar: 'All grammar lessons',
     doneGood: 'You have that rule down.',
     doneAgain: 'Worth reading the rule once more before the next one.',
     // mixed-language read-aloud of the lesson text.

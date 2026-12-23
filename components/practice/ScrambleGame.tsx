@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -33,6 +33,7 @@ import {
 } from '@/lib/practice/scramble';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { useTheme } from '@/lib/ThemeContext';
+import { useContentWidth } from '@/lib/useWideLayout';
 
 // Letter scramble (beta practiceScramble, PLAN-jatekok-1021 BRIEF-A2): the meaning on top, empty places for the letters of the
 // word (a Spanish noun's article stands before them as fixed text), the shuffled letters below; tap them in order. A right
@@ -78,7 +79,7 @@ export default function ScrambleGame() {
   const g = useGrammarColors();
   const s = t();
   const game = useGameRound(scrambleLogic);
-  const { width: screenWidth } = useWindowDimensions();
+  const screenWidth = useContentWidth();
   // The last wrong tile and a counter, so the same tile shakes again on the next mistake.
   const [shake, setShake] = useState({ tile: -1, seq: 0 });
   // Bumps after every credited answer: the level counter reads the due words again.

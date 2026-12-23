@@ -12,7 +12,7 @@ const TOPIC_FILES: Record<BigTestLevel, unknown[]> = {
 };
 
 const LEVELS: BigTestLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1'];
-const SIZE: Record<BigTestLevel, number> = { A1: 48, A2: 48, B1: 48, B2: 44, C1: 20 };
+const SIZE: Record<BigTestLevel, number> = { A1: 48, A2: 78, B1: 48, B2: 44, C1: 20 };
 const at = (level: BigTestLevel) => data.items.filter((it) => it.level === level);
 const unique = (xs: string[]) => new Set(xs).size === xs.length;
 const grammarAt = (level: BigTestLevel): string[] =>
@@ -64,7 +64,7 @@ describe('Big test data (en)', () => {
     }
   });
 
-  it('has 4 items per topic (6 at A2, which has only 8 topics) and covers every A2 topic', () => {
+  it('has 4 items per topic (6 at A2) and covers every A2 topic', () => {
     for (const level of LEVELS) {
       const used = new Map<string, number>();
       for (const it of at(level)) used.set(it.topic, (used.get(it.topic) ?? 0) + 1);

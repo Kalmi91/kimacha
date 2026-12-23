@@ -1,0 +1,1216 @@
+{
+  "schema": 2,
+  "topic": "indirect_questions",
+  "level": "B1",
+  "title": {
+    "en": "Indirect Questions",
+    "es": "Preguntas indirectas"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "An indirect question is a polite question inside another sentence: “Do you know where the station is?” After “Do you know” or “Could you tell me”, the words go in the order of a statement: subject, then verb. There is no do, does or did. Spanish keeps the order (“¿Sabes dónde está?”), so this is easy to get wrong.",
+        "es": "Una pregunta indirecta es una pregunta amable dentro de otra oración: «Do you know where the station is?» Después de «Do you know» o «Could you tell me», las palabras van como en una afirmación: sujeto y luego verbo. No hay do, does ni did. El español dice «¿Sabes dónde está?», así que es fácil equivocarse."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "iq-forms",
+      "title": {
+        "en": "From direct to indirect",
+        "es": "De directa a indirecta"
+      },
+      "header": [
+        {
+          "en": "direct question",
+          "es": "pregunta directa"
+        },
+        {
+          "en": "after “Do you know …?”",
+          "es": "después de «Do you know …?»"
+        }
+      ],
+      "rows": [
+        [
+          "Where is the bank?",
+          "where the bank is"
+        ],
+        [
+          "What time does it open?",
+          "what time it opens"
+        ],
+        [
+          "Where did she go?",
+          "where she went"
+        ],
+        [
+          "Why are they late?",
+          "why they are late"
+        ],
+        [
+          "Is he at home?",
+          "if he is at home"
+        ],
+        [
+          "Can we park here?",
+          "if we can park here"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "With a question word",
+        "es": "Con palabra interrogativa"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Question word + subject + verb. The verb stays at the end.",
+            "es": "Palabra interrogativa + sujeto + verbo."
+          },
+          "examples": [
+            {
+              "es": "Do you know where my keys are?",
+              "tr": {
+                "en": "Do you know where my keys are?",
+                "es": "¿Sabes dónde están mis llaves?"
+              }
+            },
+            {
+              "es": "Can you tell me how much it costs?",
+              "tr": {
+                "en": "Can you tell me how much it costs?",
+                "es": "¿Me puedes decir cuánto cuesta?"
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The verb takes its normal tense and -s: does and did disappear.",
+            "es": "El verbo toma su tiempo y su -s normales: does y did desaparecen."
+          },
+          "examples": [
+            {
+              "es": "I wonder where he works.",
+              "tr": {
+                "en": "I wonder where he works.",
+                "es": "Me pregunto dónde trabaja."
+              }
+            },
+            {
+              "es": "Do you remember what she said?",
+              "tr": {
+                "en": "Do you remember what she said?",
+                "es": "¿Recuerdas qué dijo?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Yes / no questions",
+        "es": "Preguntas de sí o no"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Use if or whether, then subject + verb.",
+            "es": "Usa if o whether y después sujeto + verbo."
+          },
+          "examples": [
+            {
+              "es": "Could you tell me if this seat is free?",
+              "tr": {
+                "en": "Could you tell me if this seat is free?",
+                "es": "¿Me podría decir si este asiento está libre?"
+              }
+            },
+            {
+              "es": "I don't know whether he's coming.",
+              "tr": {
+                "en": "I don't know whether he's coming.",
+                "es": "No sé si va a venir."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Before “or not”, whether is very common.",
+            "es": "Antes de «or not» se usa mucho whether."
+          },
+          "examples": [
+            {
+              "es": "I don't know whether to stay or go.",
+              "tr": {
+                "en": "I don't know whether to stay or go.",
+                "es": "No sé si quedarme o irme."
+              }
+            },
+            {
+              "es": "Ask her whether she agrees or not.",
+              "tr": {
+                "en": "Ask her whether she agrees or not.",
+                "es": "Pregúntale si está de acuerdo o no."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Not “Do you know where is the station?” but “Do you know where the station is?”",
+        "es": "No «Do you know where is the station?», sino «Do you know where the station is?»"
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "The main sentence decides the punctuation.",
+        "es": "El signo de interrogación depende de la oración principal. «I wonder where he is.» es afirmación y lleva punto."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Indirect questions sound politer than direct ones, especially with strangers.",
+        "es": "Las preguntas indirectas suenan más amables, sobre todo con desconocidos."
+      }
+    }
+  ],
+  "speak": {
+    "en": "After «Do you know» or «Could you tell me», use statement word order: «Do you know where the station is?». There is no do, does or did: «I wonder where he works». For yes or no questions use if or whether: «Can you tell me if this seat is free?».",
+    "es": "Después de «Do you know» o «Could you tell me» va el orden de una afirmación: «Do you know where the station is?». No hay do, does ni did: «I wonder where he works». Para preguntas de sí o no usa if o whether: «Can you tell me if this seat is free?»."
+  },
+  "glossary": [
+    {
+      "word": "agreed",
+      "gloss": {
+        "en": "said yes, had the same opinion",
+        "es": "estuvo de acuerdo"
+      }
+    },
+    {
+      "word": "exit",
+      "gloss": {
+        "en": "the way out",
+        "es": "salida"
+      }
+    },
+    {
+      "word": "opens",
+      "gloss": {
+        "en": "is not closed any more",
+        "es": "abre"
+      }
+    },
+    {
+      "word": "parked",
+      "gloss": {
+        "en": "left a car in a place",
+        "es": "estacionado"
+      }
+    },
+    {
+      "word": "starts",
+      "gloss": {
+        "en": "begins",
+        "es": "empieza"
+      }
+    },
+    {
+      "word": "begins",
+      "gloss": {
+        "en": "starts",
+        "es": "empieza"
+      }
+    },
+    {
+      "word": "i'd",
+      "gloss": {
+        "en": "short for I would",
+        "es": "forma corta de I would"
+      }
+    },
+    {
+      "word": "means",
+      "gloss": {
+        "en": "has the sense of",
+        "es": "significa"
+      }
+    },
+    {
+      "word": "text",
+      "gloss": {
+        "en": "a phone message",
+        "es": "mensaje de texto"
+      }
+    },
+    {
+      "word": "true",
+      "gloss": {
+        "en": "right, not false",
+        "es": "cierto"
+      }
+    },
+    {
+      "word": "any",
+      "gloss": {
+        "en": "one or some, in questions",
+        "es": "algún, alguno"
+      }
+    },
+    {
+      "word": "excuse",
+      "gloss": {
+        "en": "excuse me: a polite way to get attention",
+        "es": "excuse me: disculpe"
+      }
+    },
+    {
+      "word": "idea",
+      "gloss": {
+        "en": "a thought or plan",
+        "es": "idea"
+      }
+    },
+    {
+      "word": "package",
+      "gloss": {
+        "en": "a box sent by mail",
+        "es": "paquete"
+      }
+    },
+    {
+      "word": "restroom",
+      "gloss": {
+        "en": "a public bathroom",
+        "es": "baño"
+      }
+    },
+    {
+      "word": "send",
+      "gloss": {
+        "en": "to make something go to someone",
+        "es": "mandar"
+      }
+    },
+    {
+      "word": "sent",
+      "gloss": {
+        "en": "past of send",
+        "es": "mandó"
+      }
+    },
+    {
+      "word": "wonder",
+      "gloss": {
+        "en": "to want to know",
+        "es": "preguntarse"
+      }
+    },
+    {
+      "word": "whether",
+      "gloss": {
+        "en": "if (yes or no)",
+        "es": "si"
+      }
+    },
+    {
+      "word": "would",
+      "gloss": {
+        "en": "used in polite offers",
+        "es": "se usa en ofrecimientos amables"
+      }
+    },
+    {
+      "word": "jacket",
+      "gloss": {
+        "en": "a short coat",
+        "es": "chamarra"
+      }
+    },
+    {
+      "word": "costs",
+      "gloss": {
+        "en": "has a price of",
+        "es": "cuesta"
+      }
+    },
+    {
+      "word": "trip",
+      "gloss": {
+        "en": "a journey",
+        "es": "viaje"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "iq-01",
+      "sentence": "Do you know where ___?",
+      "options": [
+        "the station is",
+        "is the station",
+        "does the station be"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "is the station": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "does the station be": {
+          "en": "Be never takes does.",
+          "es": "Be nunca lleva does."
+        }
+      },
+      "examples": [
+        "Do you know where the bank is?",
+        "I know where it is."
+      ],
+      "tr": {
+        "en": "Do you know where the station is?",
+        "es": "¿Sabes dónde está la estación?"
+      }
+    },
+    {
+      "id": "iq-02",
+      "sentence": "Could you tell me what time ___?",
+      "options": [
+        "the store closes",
+        "does the store close",
+        "closes the store"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "does the store close": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "closes the store": {
+          "en": "The subject goes before the verb.",
+          "es": "El sujeto va antes del verbo."
+        }
+      },
+      "examples": [
+        "Tell me what time it is.",
+        "Do you know when it opens?"
+      ],
+      "tr": {
+        "en": "Could you tell me what time the store closes?",
+        "es": "¿Me podría decir a qué hora cierra la tienda?"
+      }
+    },
+    {
+      "id": "iq-03",
+      "sentence": "I wonder why ___ so quiet today.",
+      "options": [
+        "he is",
+        "is he",
+        "does he be"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "is he": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "does he be": {
+          "en": "We do not use does with be.",
+          "es": "No se usa does con be."
+        }
+      },
+      "examples": [
+        "I wonder why she's sad.",
+        "I wonder why it's closed."
+      ],
+      "tr": {
+        "en": "I wonder why he is so quiet today.",
+        "es": "Me pregunto por qué está tan callado hoy."
+      }
+    },
+    {
+      "id": "iq-04",
+      "sentence": "Can you tell me how much ___?",
+      "options": [
+        "this jacket costs",
+        "does this jacket cost",
+        "costs this jacket"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "does this jacket cost": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "costs this jacket": {
+          "en": "The verb comes after the subject.",
+          "es": "El verbo va después del sujeto."
+        }
+      },
+      "examples": [
+        "Ask how much it costs.",
+        "Do you know how much they are?"
+      ],
+      "tr": {
+        "en": "Can you tell me how much this jacket costs?",
+        "es": "¿Me puedes decir cuánto cuesta esta chamarra?"
+      }
+    },
+    {
+      "id": "iq-05",
+      "sentence": "Do you know ___ the bus stops here?",
+      "options": [
+        "if",
+        "that does",
+        "what"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A yes/no question takes if.",
+        "es": "Una pregunta de sí o no lleva if."
+      },
+      "wrong": {
+        "that does": {
+          "en": "“That does” cannot introduce a question.",
+          "es": "«That does» no introduce una pregunta."
+        },
+        "what": {
+          "en": "“What” asks for a thing; here the answer is yes or no.",
+          "es": "«What» pide una cosa; aquí se responde sí o no."
+        }
+      },
+      "examples": [
+        "Do you know if it's open?",
+        "Tell me if you agree."
+      ],
+      "tr": {
+        "en": "Do you know if the bus stops here?",
+        "es": "¿Sabes si el camión para aquí?"
+      }
+    },
+    {
+      "id": "iq-06",
+      "sentence": "I'd like to know when ___ the package.",
+      "options": [
+        "you sent",
+        "did you send",
+        "sent you"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "did you send": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "sent you": {
+          "en": "The subject is missing: it must be “you sent”.",
+          "es": "Falta el sujeto: tiene que ser «you sent»."
+        }
+      },
+      "examples": [
+        "I'd like to know when you arrived.",
+        "Tell me when you left."
+      ],
+      "tr": {
+        "en": "I'd like to know when you sent the package.",
+        "es": "Quisiera saber cuándo envió el paquete."
+      }
+    },
+    {
+      "id": "iq-07",
+      "sentence": "Do you remember where ___ the car?",
+      "options": [
+        "we parked",
+        "did we park",
+        "parked we"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "did we park": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "parked we": {
+          "en": "English does not invert a main verb.",
+          "es": "El inglés no invierte el verbo principal."
+        }
+      },
+      "examples": [
+        "Do you remember where I put it?",
+        "Remember what he did?"
+      ],
+      "tr": {
+        "en": "Do you remember where we parked the car?",
+        "es": "¿Te acuerdas de dónde estacionamos el carro?"
+      }
+    },
+    {
+      "id": "iq-08",
+      "sentence": "I don't know ___ to call him or send a text.",
+      "options": [
+        "whether",
+        "if",
+        "that"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before to + verb, use whether.",
+        "es": "Antes de to + verbo va whether."
+      },
+      "wrong": {
+        "if": {
+          "en": "“If to call” is not correct English.",
+          "es": "«If to call» no es correcto."
+        },
+        "that": {
+          "en": "“That to call” does not express a choice.",
+          "es": "«That to call» no expresa una elección."
+        }
+      },
+      "examples": [
+        "I can't decide whether to go.",
+        "She asked whether to wait."
+      ],
+      "tr": {
+        "en": "I don't know whether to call him or send a text.",
+        "es": "No sé si llamarlo o mandarle un mensaje."
+      }
+    },
+    {
+      "id": "iq-09",
+      "sentence": "Excuse me, do you know where ___?",
+      "options": [
+        "I can buy tickets",
+        "can I buy tickets",
+        "I can to buy tickets"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "can I buy tickets": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "I can to buy tickets": {
+          "en": "After can there is no to.",
+          "es": "Después de can no va to."
+        }
+      },
+      "examples": [
+        "Do you know where I can park?",
+        "Tell me where we can eat."
+      ],
+      "tr": {
+        "en": "Excuse me, do you know where I can buy tickets?",
+        "es": "Disculpe, ¿sabe dónde puedo comprar boletos?"
+      }
+    },
+    {
+      "id": "iq-10",
+      "sentence": "Can you ask her what ___?",
+      "options": [
+        "she wants",
+        "does she want",
+        "she want"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "does she want": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "she want": {
+          "en": "She needs the -s: wants.",
+          "es": "She necesita la -s: wants."
+        }
+      },
+      "examples": [
+        "Ask him what he needs.",
+        "Do you know what it means?"
+      ],
+      "tr": {
+        "en": "Can you ask her what she wants?",
+        "es": "¿Le puedes preguntar qué quiere?"
+      }
+    },
+    {
+      "id": "iq-11",
+      "sentence": "Could you tell me where ___?",
+      "options": [
+        "the restroom is",
+        "is the restroom",
+        "the restroom"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "is the restroom": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "the restroom": {
+          "en": "The sentence needs a verb.",
+          "es": "La oración necesita un verbo."
+        }
+      },
+      "examples": [
+        "Could you tell me where the elevator is?",
+        "Tell me where the exit is."
+      ],
+      "tr": {
+        "en": "Could you tell me where the restroom is?",
+        "es": "¿Me podría decir dónde está el baño?"
+      }
+    },
+    {
+      "id": "iq-12",
+      "sentence": "Do you have any idea how long ___?",
+      "options": [
+        "the trip takes",
+        "does the trip take",
+        "takes the trip"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "does the trip take": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "takes the trip": {
+          "en": "The subject comes first.",
+          "es": "El sujeto va primero."
+        }
+      },
+      "examples": [
+        "Any idea how long it takes?",
+        "I have no idea where he is."
+      ],
+      "tr": {
+        "en": "Do you have any idea how long the trip takes?",
+        "es": "¿Tienes idea de cuánto dura el viaje?"
+      }
+    },
+    {
+      "id": "iq-13",
+      "sentence": "I wonder if ___ at home.",
+      "options": [
+        "they are",
+        "are they",
+        "do they be"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "are they": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "do they be": {
+          "en": "We never use do with be.",
+          "es": "Nunca se usa do con be."
+        }
+      },
+      "examples": [
+        "I wonder if it's true.",
+        "I wonder if she's free."
+      ],
+      "tr": {
+        "en": "I wonder if they are at home.",
+        "es": "Me pregunto si están en casa."
+      }
+    },
+    {
+      "id": "iq-14",
+      "sentence": "Where is the library? Do you know ___?",
+      "options": [
+        "where it is",
+        "where is it",
+        "it is where"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "where is it": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "it is where": {
+          "en": "The question word goes first.",
+          "es": "La palabra interrogativa va primero."
+        }
+      },
+      "examples": [
+        "I don't know where it is.",
+        "Tell me who she is."
+      ],
+      "tr": {
+        "en": "Where is the library? Do you know where it is?",
+        "es": "¿Dónde está la biblioteca? ¿Sabes dónde está?"
+      }
+    },
+    {
+      "id": "iq-15",
+      "sentence": "Please tell me who ___.",
+      "options": [
+        "that man is",
+        "is that man",
+        "does that man be"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "is that man": {
+          "en": "That is the word order of a direct question.",
+          "es": "Ese es el orden de una pregunta directa."
+        },
+        "does that man be": {
+          "en": "Be does not take does.",
+          "es": "Be no lleva does."
+        }
+      },
+      "examples": [
+        "Tell me who your boss is.",
+        "I don't know who he is."
+      ],
+      "tr": {
+        "en": "Please tell me who that man is.",
+        "es": "Dime quién es ese hombre, por favor."
+      }
+    },
+    {
+      "id": "iq-16",
+      "sentence": "She asked me ___ I liked my new job.",
+      "options": [
+        "if",
+        "that",
+        "what"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A yes/no question reported after asked takes if.",
+        "es": "Tras asked, una pregunta de sí o no lleva if."
+      },
+      "wrong": {
+        "that": {
+          "en": "“Asked me that” does not introduce a question.",
+          "es": "«Asked me that» no introduce una pregunta."
+        },
+        "what": {
+          "en": "“What I liked my job” makes no sense.",
+          "es": "«What I liked my job» no tiene sentido."
+        }
+      },
+      "examples": [
+        "He asked if I was tired.",
+        "They asked whether we agreed."
+      ],
+      "tr": {
+        "en": "She asked me if I liked my new job.",
+        "es": "Me preguntó si me gustaba mi nuevo trabajo."
+      }
+    },
+    {
+      "id": "iq-17",
+      "sentence": "Do you know what time ___?",
+      "options": [
+        "the movie starts",
+        "does the movie start",
+        "starts the movie"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Statement order: subject before verb.",
+        "es": "Orden de afirmación: sujeto antes del verbo."
+      },
+      "wrong": {
+        "does the movie start": {
+          "en": "An indirect question has no do, does or did.",
+          "es": "Una pregunta indirecta no lleva do, does ni did."
+        },
+        "starts the movie": {
+          "en": "The subject goes first.",
+          "es": "El sujeto va primero."
+        }
+      },
+      "examples": [
+        "I know when class starts.",
+        "Ask when the game begins."
+      ],
+      "tr": {
+        "en": "Do you know what time the movie starts?",
+        "es": "¿Sabes a qué hora empieza la película?"
+      }
+    },
+    {
+      "id": "iq-18",
+      "kind": "form",
+      "verb": "after “Do you know …?”",
+      "person": "Where is the bank?",
+      "answer": "where the bank is",
+      "table": "iq-forms"
+    },
+    {
+      "id": "iq-19",
+      "kind": "form",
+      "verb": "after “Do you know …?”",
+      "person": "What time does it open?",
+      "answer": "what time it opens",
+      "table": "iq-forms"
+    },
+    {
+      "id": "iq-20",
+      "kind": "form",
+      "verb": "after “Do you know …?”",
+      "person": "Where did she go?",
+      "answer": "where she went",
+      "table": "iq-forms"
+    },
+    {
+      "id": "iq-21",
+      "kind": "form",
+      "verb": "after “Do you know …?”",
+      "person": "Why are they late?",
+      "answer": "why they are late",
+      "accept": [
+        "why they're late"
+      ],
+      "table": "iq-forms"
+    },
+    {
+      "id": "iq-22",
+      "kind": "form",
+      "verb": "after “Do you know …?”",
+      "person": "Is he at home?",
+      "answer": "if he is at home",
+      "accept": [
+        "if he's at home",
+        "whether he is at home",
+        "whether he's at home"
+      ],
+      "table": "iq-forms"
+    },
+    {
+      "id": "iq-23",
+      "kind": "form",
+      "verb": "after “Do you know …?”",
+      "person": "Can we park here?",
+      "answer": "if we can park here",
+      "accept": [
+        "whether we can park here"
+      ],
+      "table": "iq-forms"
+    },
+    {
+      "kind": "why",
+      "id": "iq-24",
+      "es": "Do you know where the station is?",
+      "target": "is",
+      "tr": {
+        "en": "Do you know where the station is?",
+        "es": "¿Sabes dónde está la estación?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "statement order: the verb goes after the subject",
+            "es": "orden de afirmación: el verbo va tras el sujeto"
+          }
+        },
+        {
+          "text": {
+            "en": "question order: station goes after is",
+            "es": "orden de pregunta: station va después de is"
+          },
+          "wrong": {
+            "en": "A direct question would be “Where is the station?”",
+            "es": "La pregunta directa sería «Where is the station?»"
+          }
+        },
+        {
+          "text": {
+            "en": "the verb is last because of where",
+            "es": "el verbo va al final por where"
+          },
+          "wrong": {
+            "en": "“Where is it?” has where but no late verb.",
+            "es": "«Where is it?» tiene where y el verbo no va al final."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "iq-25",
+      "es": "Can you tell me if this seat is free?",
+      "target": "if",
+      "tr": {
+        "en": "Can you tell me if this seat is free?",
+        "es": "¿Me puede decir si este asiento está libre?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "if introduces a yes/no question",
+            "es": "if introduce una pregunta de sí o no"
+          }
+        },
+        {
+          "text": {
+            "en": "if sets a condition here",
+            "es": "if pone aquí una condición"
+          },
+          "wrong": {
+            "en": "Nothing depends on it; you are asking yes or no.",
+            "es": "Nada depende de ello; preguntas sí o no."
+          }
+        },
+        {
+          "text": {
+            "en": "if replaces a question word like where",
+            "es": "if reemplaza a where"
+          },
+          "wrong": {
+            "en": "Where asks for a place; this is yes or no.",
+            "es": "Where pide un lugar; esto es sí o no."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "iq-26",
+      "es": "I wonder where he works.",
+      "target": "works",
+      "tr": {
+        "en": "I wonder where he works.",
+        "es": "Me pregunto dónde trabaja."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "no does: the verb itself takes -s",
+            "es": "sin does: el verbo lleva la -s"
+          }
+        },
+        {
+          "text": {
+            "en": "works is plural here",
+            "es": "works es plural aquí"
+          },
+          "wrong": {
+            "en": "The subject is he, one person.",
+            "es": "El sujeto es he, una persona."
+          }
+        },
+        {
+          "text": {
+            "en": "wonder makes the next verb end in -s",
+            "es": "wonder obliga a que works lleve -s"
+          },
+          "wrong": {
+            "en": "I wonder where they work has no -s.",
+            "es": "I wonder where they work no lleva -s."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "iq-27",
+      "es": "Could you tell me what time it is?",
+      "target": "it",
+      "tr": {
+        "en": "Could you tell me what time it is?",
+        "es": "¿Me podría decir qué hora es?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "polite request + subject before verb",
+            "es": "petición amable + sujeto antes del verbo"
+          }
+        },
+        {
+          "text": {
+            "en": "it goes first because it is a statement about time",
+            "es": "it va primero porque es una afirmación sobre la hora"
+          },
+          "wrong": {
+            "en": "It is still a question, just an indirect one.",
+            "es": "Sigue siendo una pregunta, pero indirecta."
+          }
+        },
+        {
+          "text": {
+            "en": "it replaces does in this kind of question",
+            "es": "it reemplaza a does en estas preguntas"
+          },
+          "wrong": {
+            "en": "It is the subject, not a helper verb.",
+            "es": "It es el sujeto, no un auxiliar."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "iq-28",
+      "es": "She asked whether we agreed.",
+      "target": "whether",
+      "tr": {
+        "en": "She asked whether we agreed.",
+        "es": "Preguntó si estábamos de acuerdo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "whether: a yes/no question inside a sentence",
+            "es": "whether: pregunta de sí o no dentro de otra"
+          }
+        },
+        {
+          "text": {
+            "en": "whether: it is about the weather",
+            "es": "whether: habla del clima"
+          },
+          "wrong": {
+            "en": "The weather is spelled differently.",
+            "es": "El clima se escribe weather."
+          }
+        },
+        {
+          "text": {
+            "en": "whether: a condition with if",
+            "es": "whether: una condición como if"
+          },
+          "wrong": {
+            "en": "There is no condition, only a question.",
+            "es": "No hay condición, solo una pregunta."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "iq-29",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "dónde está",
+          "en": "where it is"
+        },
+        {
+          "es": "qué quiere",
+          "en": "what she wants"
+        },
+        {
+          "es": "si viene",
+          "en": "if he's coming"
+        },
+        {
+          "es": "cuánto cuesta",
+          "en": "how much it costs"
+        },
+        {
+          "es": "si podía",
+          "en": "if I could"
+        },
+        {
+          "es": "dónde trabaja",
+          "en": "where he works"
+        }
+      ]
+    },
+    {
+      "id": "iq-30",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿Dónde está el banco?",
+          "en": "Where is the bank?"
+        },
+        {
+          "es": "dónde está el banco",
+          "en": "where the bank is"
+        },
+        {
+          "es": "¿Qué hora es?",
+          "en": "What time is it?"
+        },
+        {
+          "es": "qué hora es",
+          "en": "what time it is"
+        },
+        {
+          "es": "¿Está libre?",
+          "en": "Is it free?"
+        },
+        {
+          "es": "si está libre",
+          "en": "if it is free"
+        }
+      ]
+    }
+  ]
+}

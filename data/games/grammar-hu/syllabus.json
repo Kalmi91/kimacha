@@ -214,7 +214,7 @@
     "blurb": "Casita, cafecito, ahorita: kicsi, kedves, udvarias."
    },
    "numerales-ordinales": {
-    "title": "A sorszámnevek: primero, segundo, tercer",
+    "title": "A sorszámnevek: primero, segundo, tercero",
     "blurb": "El primer piso, la tercera vez, el primero de mayo."
    },
    "saber-conocer": {
@@ -429,6 +429,18 @@
    "present_continuous": {
     "title": "Folyamatos jelen idő (Present Continuous)"
    },
+   "object_pronouns": {
+    "title": "Tárgyeset: me, him, them"
+   },
+   "imperatives": {
+    "title": "Felszólító mód"
+   },
+   "some_any": {
+    "title": "Some és any"
+   },
+   "would_like": {
+    "title": "Would like (szeretnék)"
+   },
    "past_simple_regular": {
     "title": "Egyszerű múlt: szabályos igék"
    },
@@ -452,6 +464,21 @@
    },
    "must_have_to": {
     "title": "Must és have to (kell)"
+   },
+   "indefinite_pronouns": {
+    "title": "Someone, anything, nowhere (valaki, bármi, sehol)"
+   },
+   "subject_questions": {
+    "title": "Who called? Alanyra kérdezés"
+   },
+   "adverbs_manner": {
+    "title": "Módhatározók (quickly, well)"
+   },
+   "ed_ing_adjectives": {
+    "title": "Bored vagy boring"
+   },
+   "make_do": {
+    "title": "Make vagy do"
    },
    "present_perfect_vs_past": {
     "title": "Present Perfect vagy egyszerű múlt?"
@@ -497,6 +524,15 @@
    },
    "question_tags": {
     "title": "Visszakérdezés (question tags)"
+   },
+   "reflexive_pronouns": {
+    "title": "Visszaható névmások (myself, yourself)"
+   },
+   "indirect_questions": {
+    "title": "Udvarias, közvetett kérdések"
+   },
+   "so_such": {
+    "title": "So és such"
    },
    "past_perfect_continuous": {
     "title": "Past Perfect Continuous"

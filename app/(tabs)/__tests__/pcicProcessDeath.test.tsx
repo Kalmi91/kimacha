@@ -154,7 +154,6 @@ describe('Learn round: the progress survives a process death', () => {
   // The "again" return time is stored in the same DB write as the grade (pcic_cards.return_at): a stale snapshot must not
   // put the missed card back at the head.
   it('process death right after a missed grade, before the snapshot is written: the missed card does not come straight back', async () => {
-    await getDb().setNewWordGate(false); // the old order; the new-word gate has its own tests (pcicNewGate)
     const first = render(<PcicScreen />);
     await flush();
     const restore = loseResumeWrites();

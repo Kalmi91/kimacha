@@ -103,7 +103,11 @@ const swipeUp = () => adb(['shell', 'input', 'swipe', String(screenSize.w >> 1),
 // Finds a node (by testID or one of the labels), scrolling down up to `swipes` times.
 async function findNode(match, what, swipes = 0) {
   for (let i = 0; i <= swipes; i++) {
-    const n = nodes().find(match);
+    let shown = nodes();
+    // The one-time "Four new looks" sheet (since 4.3.0) covers everything: close it when it is there.
+    const sheet = shown.find(byId('looks-sheet-close'));
+    if (sheet) { tap(sheet); await sleep(800); shown = nodes(); }
+    const n = shown.find(match);
     if (n) return n;
     if (i < swipes) { swipeUp(); await sleep(600); }
   }

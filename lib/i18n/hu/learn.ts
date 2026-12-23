@@ -112,6 +112,7 @@ const hu: typeof en = {
     dontLearn: 'Ezt nem tanulom',
     learningStep: (step: number, total: number) => `${step}/${total}. lépés`,
     newBadge: 'új',
+    newWord: 'Új szó',
     introLearned: 'Megtanultam',
     introNotYet: 'Még nem',
     matchHint: 'Párosítsd össze a szavakat. Néhány szónak nincs párja.',
@@ -500,7 +501,7 @@ const hu: typeof en = {
     completeTitle: (n: number) => `Kész: ${n} cella 🎉`,
     startAgain: 'Újrakezdés',
     harder: 'Nehezebb: keverve',
-    backToLesson: 'Vissza a leckéhez',
+    backToLesson: 'Vissza ehhez a leckéhez',
   },
   huAccentIntro: {
     title: 'Az ékezeteket nem ellenőrizzük',

@@ -141,6 +141,11 @@
    "items": [
     {
      "word": "goal",
+     "label": {
+      "en": "goal",
+      "hu": "cél",
+      "de": "Ziel"
+     },
      "gloss": {
       "en": "in order to",
       "hu": "azért, hogy",
@@ -174,6 +179,11 @@
     },
     {
      "word": "use",
+     "label": {
+      "en": "use",
+      "hu": "rendeltetés",
+      "de": "Zweck"
+     },
      "gloss": {
       "en": "what it is for",
       "hu": "mire való",
@@ -188,6 +198,11 @@
     },
     {
      "word": "deadline",
+     "label": {
+      "en": "deadline",
+      "hu": "határidő",
+      "de": "Frist"
+     },
      "gloss": {
       "en": "by when",
       "hu": "mikorra",
@@ -202,6 +217,11 @@
     },
     {
      "word": "destination",
+     "label": {
+      "en": "destination",
+      "hu": "úti cél",
+      "de": "Reiseziel"
+     },
      "gloss": {
       "en": "where to",
       "hu": "hová",
@@ -216,6 +236,11 @@
     },
     {
      "word": "opinion",
+     "label": {
+      "en": "opinion",
+      "hu": "vélemény",
+      "de": "Meinung"
+     },
      "gloss": {
       "en": "in my view",
       "hu": "szerintem",
@@ -240,6 +265,11 @@
    "items": [
     {
      "word": "cause",
+     "label": {
+      "en": "cause",
+      "hu": "ok",
+      "de": "Grund"
+     },
      "gloss": {
       "en": "because of",
       "hu": "miatt",
@@ -254,6 +284,11 @@
     },
     {
      "word": "thanks",
+     "label": {
+      "en": "thanks",
+      "hu": "köszönet",
+      "de": "Dank"
+     },
      "gloss": {
       "en": "thanks for",
       "hu": "köszönöm valamiért",
@@ -268,6 +303,11 @@
     },
     {
      "word": "means",
+     "label": {
+      "en": "means",
+      "hu": "eszköz",
+      "de": "Mittel"
+     },
      "gloss": {
       "en": "by, on",
       "hu": "-n, -val (eszköz)",
@@ -282,6 +322,11 @@
     },
     {
      "word": "through",
+     "label": {
+      "en": "through",
+      "hu": "valamin át",
+      "de": "durch"
+     },
      "gloss": {
       "en": "through a place",
       "hu": "egy helyen át",
@@ -296,6 +341,11 @@
     },
     {
      "word": "price",
+     "label": {
+      "en": "price",
+      "hu": "ár",
+      "de": "Preis"
+     },
      "gloss": {
       "en": "in exchange for",
       "hu": "valamiért cserébe",
@@ -329,6 +379,11 @@
     },
     {
      "word": "how long",
+     "label": {
+      "en": "how long",
+      "hu": "mennyi ideig",
+      "de": "wie lange"
+     },
      "gloss": {
       "en": "for",
       "hu": "ideig",
@@ -343,6 +398,11 @@
     },
     {
      "word": "who did it",
+     "label": {
+      "en": "who did it",
+      "hu": "ki csinálta",
+      "de": "wer es gemacht hat"
+     },
      "gloss": {
       "en": "by",
       "hu": "által",

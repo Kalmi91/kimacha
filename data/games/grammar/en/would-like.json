@@ -1,0 +1,1452 @@
+{
+  "schema": 2,
+  "topic": "would_like",
+  "level": "A1",
+  "title": {
+    "en": "Would Like",
+    "es": "Would like (quisiera)"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "“I would like” means “quisiera” or “me gustaría”. It is politer than “I want”. It has the same form for every person, and before a verb it needs “to”: “I’d like to order.”",
+        "es": "«I would like» significa «quisiera» o «me gustaría». Es más cortés que «I want». Es igual para todas las personas, y antes de un verbo pide «to»: «I’d like to order»."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "wl-forms",
+      "title": {
+        "en": "Forms",
+        "es": "Formas"
+      },
+      "header": [
+        {
+          "en": "use",
+          "es": "uso"
+        },
+        {
+          "en": "example",
+          "es": "ejemplo"
+        }
+      ],
+      "rows": [
+        [
+          "I’d like + noun",
+          "I’d like a sandwich."
+        ],
+        [
+          "I’d like to + verb",
+          "I’d like to pay."
+        ],
+        [
+          "Would you like + noun?",
+          "Would you like some tea?"
+        ],
+        [
+          "Would you like to + verb?",
+          "Would you like to sit down?"
+        ],
+        [
+          "What would you like?",
+          "What would you like to drink?"
+        ],
+        [
+          "he / she would like",
+          "She would like a salad."
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Asking for something",
+        "es": "Pedir algo"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "With a thing: would like + noun.",
+            "es": "Con una cosa: would like + sustantivo."
+          },
+          "examples": [
+            {
+              "es": "I’d like a coffee, please.",
+              "tr": {
+                "en": "I’d like a coffee, please.",
+                "es": "Quisiera un café, por favor."
+              }
+            },
+            {
+              "es": "We’d like a table for two.",
+              "tr": {
+                "en": "We’d like a table for two.",
+                "es": "Quisiéramos una mesa para dos."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With an action: would like + to + base verb.",
+            "es": "Con una acción: would like + to + verbo base."
+          },
+          "examples": [
+            {
+              "es": "I’d like to pay now.",
+              "tr": {
+                "en": "I’d like to pay now.",
+                "es": "Quisiera pagar ya."
+              }
+            },
+            {
+              "es": "He’d like to speak to you.",
+              "tr": {
+                "en": "He’d like to speak to you.",
+                "es": "A él le gustaría hablar contigo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Offering and inviting",
+        "es": "Ofrecer e invitar"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "Question: Would you like …? Answer: Yes, please. / No, thank you.",
+            "es": "Pregunta: Would you like …? Respuesta: Yes, please. / No, thank you."
+          },
+          "examples": [
+            {
+              "es": "Would you like some cake?",
+              "tr": {
+                "en": "Would you like some cake?",
+                "es": "¿Quieres pastel?"
+              }
+            },
+            {
+              "es": "Would you like to dance?",
+              "tr": {
+                "en": "Would you like to dance?",
+                "es": "¿Quieres bailar?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Do you like tea?” asks about taste; “Would you like some tea?” is an offer.",
+        "es": "«Do you like tea?» pregunta por el gusto; «Would you like some tea?» es un ofrecimiento."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “I’d like pay”; say “I’d like to pay”.",
+        "es": "No digas «I’d like pay», di «I’d like to pay»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not drop “would”: “I like a coffee” means you enjoy it, not that you order it.",
+        "es": "No quites «would»: «I like a coffee» habla de gustos, no pide nada."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Answer “Yes, please”, not “Yes, I like”.",
+        "es": "Responde «Yes, please», no «Yes, I like»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "«would like» is the polite way to ask for something: «I’d like a coffee», «I’d like to pay». «I’d» is the short form of «I would». To offer, ask «Would you like some water?» or «Would you like to sit down?». «Do you like coffee?» asks about your taste; «Would you like a coffee?» offers you one now. Answer «Yes, please» or «No, thank you».",
+    "es": "«would like» es la forma cortés de pedir algo: «I’d like a coffee», «I’d like to pay». «I’d» es la forma corta de «I would». Para ofrecer, pregunta «Would you like some water?» o «Would you like to sit down?». «Do you like coffee?» pregunta por tus gustos; «Would you like a coffee?» te ofrece uno ahora. Responde «Yes, please» o «No, thank you»."
+  },
+  "glossary": [
+    {
+      "word": "movies",
+      "gloss": {
+        "en": "films",
+        "es": "películas"
+      }
+    },
+    {
+      "word": "nights",
+      "gloss": {
+        "en": "the dark parts of the day",
+        "es": "noches"
+      }
+    },
+    {
+      "word": "salads",
+      "gloss": {
+        "en": "cold dishes of vegetables",
+        "es": "ensaladas"
+      }
+    },
+    {
+      "word": "would",
+      "gloss": {
+        "en": "used with like to ask politely",
+        "es": "se usa con like para pedir con cortesía"
+      }
+    },
+    {
+      "word": "wouldn't",
+      "gloss": {
+        "en": "the short form of would not",
+        "es": "forma corta de would not"
+      }
+    },
+    {
+      "word": "i'd",
+      "gloss": {
+        "en": "the short form of I would",
+        "es": "forma corta de I would"
+      }
+    },
+    {
+      "word": "we'd",
+      "gloss": {
+        "en": "the short form of we would",
+        "es": "forma corta de we would"
+      }
+    },
+    {
+      "word": "he'd",
+      "gloss": {
+        "en": "the short form of he would",
+        "es": "forma corta de he would"
+      }
+    },
+    {
+      "word": "she'd",
+      "gloss": {
+        "en": "the short form of she would",
+        "es": "forma corta de she would"
+      }
+    },
+    {
+      "word": "order",
+      "gloss": {
+        "en": "to ask for food or drink",
+        "es": "pedir"
+      }
+    },
+    {
+      "word": "bill",
+      "gloss": {
+        "en": "the paper with the price to pay",
+        "es": "la cuenta"
+      }
+    },
+    {
+      "word": "menu",
+      "gloss": {
+        "en": "the list of food",
+        "es": "el menú"
+      }
+    },
+    {
+      "word": "sit",
+      "gloss": {
+        "en": "to rest on a chair",
+        "es": "sentarse"
+      }
+    },
+    {
+      "word": "more",
+      "gloss": {
+        "en": "an extra amount",
+        "es": "más"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "wl-01",
+      "sentence": "I’m thirsty. ___ a glass of water, please.",
+      "options": [
+        "I’d like",
+        "I like",
+        "I liking"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "For a polite request use “would like”.",
+        "es": "Para pedir con cortesía usa «would like»."
+      },
+      "wrong": {
+        "I like": {
+          "en": "This asks about taste in general, not about right now.",
+          "es": "Esto pregunta por gustos en general, no por ahora."
+        },
+        "I liking": {
+          "en": "“I liking” is not an English form.",
+          "es": "«I liking» no es una forma del inglés."
+        }
+      },
+      "examples": [
+        "I’d like a salad.",
+        "I’d like the soup."
+      ],
+      "tr": {
+        "en": "I’m thirsty. I’d like a glass of water, please.",
+        "es": "Tengo sed. Quisiera un vaso de agua, por favor."
+      }
+    },
+    {
+      "id": "wl-02",
+      "sentence": "We’d like ___ the bill now.",
+      "options": [
+        "pay",
+        "to pay",
+        "paying"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "wrong": {
+        "pay": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        },
+        "paying": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "We’d like to order.",
+        "We’d like to sit here."
+      ],
+      "tr": {
+        "en": "We’d like to pay the bill now.",
+        "es": "Quisiéramos pagar la cuenta."
+      }
+    },
+    {
+      "id": "wl-03",
+      "sentence": "___ some more rice? Yes, please.",
+      "options": [
+        "Do you like",
+        "You would like",
+        "Would you like"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      },
+      "wrong": {
+        "Do you like": {
+          "en": "This asks about taste in general, not about right now.",
+          "es": "Esto pregunta por gustos en general, no por ahora."
+        },
+        "You would like": {
+          "en": "A question starts with “Would”, before “you”.",
+          "es": "La pregunta empieza con «Would», antes de «you»."
+        }
+      },
+      "examples": [
+        "Would you like some bread?",
+        "Would you like a drink?"
+      ],
+      "tr": {
+        "en": "Would you like some more rice? Yes, please.",
+        "es": "¿Quieres más arroz? Sí, por favor."
+      }
+    },
+    {
+      "id": "wl-04",
+      "sentence": "___ chocolate? Yes, I eat it every day.",
+      "options": [
+        "Do you like",
+        "Would you like",
+        "Are you like"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "A question about taste uses “Do you like”.",
+        "es": "Una pregunta sobre gustos usa «Do you like»."
+      },
+      "wrong": {
+        "Would you like": {
+          "en": "This is an offer for now, not a question about taste.",
+          "es": "Es un ofrecimiento para ahora, no pregunta por gustos."
+        },
+        "Are you like": {
+          "en": "“like” is a verb, so the question takes “do”, not “are”.",
+          "es": "«like» es verbo: la pregunta lleva «do», no «are»."
+        }
+      },
+      "examples": [
+        "Do you like music?",
+        "Do you like dogs?"
+      ],
+      "tr": {
+        "en": "Do you like chocolate? Yes, I eat it every day.",
+        "es": "¿Te gusta el chocolate? Sí, lo como todos los días."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wl-05",
+      "es": "I’d like a coffee, please.",
+      "target": "like",
+      "tr": {
+        "en": "I’d like a coffee, please.",
+        "es": "Quisiera un café, por favor."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a general taste",
+            "es": "un gusto en general"
+          },
+          "wrong": {
+            "en": "A taste would be said without “would”.",
+            "es": "Un gusto se diría sin «would»."
+          }
+        },
+        {
+          "text": {
+            "en": "a polite order",
+            "es": "un pedido cortés"
+          }
+        },
+        {
+          "text": {
+            "en": "a habit in the past",
+            "es": "un hábito del pasado"
+          },
+          "wrong": {
+            "en": "The speaker asks for something now.",
+            "es": "El hablante pide algo ahora."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "wl-06",
+      "sentence": "She ___ to see the menu.",
+      "options": [
+        "would likes",
+        "would like",
+        "would to like"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“would like” is the same for every person.",
+        "es": "«would like» es igual para todas las personas."
+      },
+      "wrong": {
+        "would likes": {
+          "en": "After “would” the verb never takes -s.",
+          "es": "Después de «would» el verbo nunca lleva -s."
+        },
+        "would to like": {
+          "en": "“to” goes after “like”, not before it.",
+          "es": "«to» va después de «like», no antes."
+        }
+      },
+      "examples": [
+        "He would like to eat.",
+        "She would like to go."
+      ],
+      "tr": {
+        "en": "She would like to see the menu.",
+        "es": "Ella quisiera ver el menú."
+      }
+    },
+    {
+      "id": "wl-07",
+      "sentence": "What would you like ___? A juice, please.",
+      "options": [
+        "drink",
+        "drinking",
+        "to drink"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "wrong": {
+        "drink": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        },
+        "drinking": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "What would you like to eat?",
+        "Where would you like to sit?"
+      ],
+      "tr": {
+        "en": "What would you like to drink? A juice, please.",
+        "es": "¿Qué le gustaría tomar? Un jugo, por favor."
+      }
+    },
+    {
+      "id": "wl-08",
+      "sentence": "I’d like ___ with chicken, please.",
+      "options": [
+        "a sandwich",
+        "to a sandwich",
+        "sandwiching"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before a thing there is no “to”.",
+        "es": "Antes de una cosa no va «to»."
+      },
+      "wrong": {
+        "to a sandwich": {
+          "en": "“to” cannot stand before a noun here.",
+          "es": "«to» no puede ir antes de un sustantivo aquí."
+        },
+        "sandwiching": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "I’d like an apple.",
+        "I’d like some cheese."
+      ],
+      "tr": {
+        "en": "I’d like a sandwich with chicken, please.",
+        "es": "Quisiera un sándwich con pollo, por favor."
+      }
+    },
+    {
+      "id": "wl-09",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Quisiera un café.",
+          "en": "I’d like a coffee."
+        },
+        {
+          "es": "Quisiera pagar.",
+          "en": "I’d like to pay."
+        },
+        {
+          "es": "¿Quieres té?",
+          "en": "Would you like tea?"
+        },
+        {
+          "es": "¿Te gusta el té?",
+          "en": "Do you like tea?"
+        },
+        {
+          "es": "Sí, por favor.",
+          "en": "Yes, please."
+        },
+        {
+          "es": "No, gracias.",
+          "en": "No, thank you."
+        }
+      ]
+    },
+    {
+      "id": "wl-10",
+      "sentence": "Would you like to have dinner with us? Yes, ___.",
+      "options": [
+        "I like",
+        "I’d love to",
+        "I love"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "To accept an invitation: “Yes, I’d love to.”",
+        "es": "Para aceptar una invitación: «Yes, I’d love to»."
+      },
+      "wrong": {
+        "I like": {
+          "en": "“I like” does not accept an invitation.",
+          "es": "«I like» no sirve para aceptar una invitación."
+        },
+        "I love": {
+          "en": "“I love” alone needs an object; it does not accept the invitation.",
+          "es": "«I love» solo necesita objeto; no acepta la invitación."
+        }
+      },
+      "examples": [
+        "I’d love to come.",
+        "I’d love to, thanks."
+      ],
+      "tr": {
+        "en": "Would you like to have dinner with us? Yes, I’d love to.",
+        "es": "¿Quieres cenar con nosotros? Sí, me encantaría."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wl-11",
+      "es": "Would you like some water?",
+      "target": "Would",
+      "tr": {
+        "en": "Would you like some water?",
+        "es": "¿Quieres agua?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a question about taste in general",
+            "es": "una pregunta sobre gustos en general"
+          },
+          "wrong": {
+            "en": "For taste the question starts with “Do”.",
+            "es": "Para gustos la pregunta empieza con «Do»."
+          }
+        },
+        {
+          "text": {
+            "en": "a question about ability",
+            "es": "una pregunta sobre capacidad"
+          },
+          "wrong": {
+            "en": "Ability is asked with “Can”.",
+            "es": "La capacidad se pregunta con «Can»."
+          }
+        },
+        {
+          "text": {
+            "en": "an offer for right now",
+            "es": "un ofrecimiento para ahora mismo"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "wl-12",
+      "sentence": "I’d like ___ a room for two nights.",
+      "options": [
+        "book",
+        "booking",
+        "to book"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "wrong": {
+        "book": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        },
+        "booking": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "I’d like to see the car.",
+        "I’d like to see the room."
+      ],
+      "tr": {
+        "en": "I’d like to book a room for two nights.",
+        "es": "Quisiera reservar una habitación para dos noches."
+      }
+    },
+    {
+      "id": "wl-13",
+      "sentence": "Hi! What ___? A hot dog, please.",
+      "options": [
+        "would you like",
+        "do you like",
+        "you would like"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      },
+      "wrong": {
+        "do you like": {
+          "en": "This asks about taste in general, not about right now.",
+          "es": "Esto pregunta por gustos en general, no por ahora."
+        },
+        "you would like": {
+          "en": "In a question “would” goes before “you”.",
+          "es": "En la pregunta «would» va antes de «you»."
+        }
+      },
+      "examples": [
+        "What would you like to do?",
+        "Which one would you like?"
+      ],
+      "tr": {
+        "en": "Hi! What would you like? A hot dog, please.",
+        "es": "¡Hola! ¿Qué va a querer? Un hot dog, por favor."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wl-14",
+      "es": "I’d like to pay.",
+      "target": "to",
+      "tr": {
+        "en": "I’d like to pay.",
+        "es": "Quisiera pagar."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "an action follows, so it needs a linking word",
+            "es": "sigue una acción, así que hace falta un enlace"
+          }
+        },
+        {
+          "text": {
+            "en": "a thing follows the verb",
+            "es": "después del verbo va una cosa"
+          },
+          "wrong": {
+            "en": "“pay” is an action, not a thing.",
+            "es": "«pay» es una acción, no una cosa."
+          }
+        },
+        {
+          "text": {
+            "en": "it shows a place you go to",
+            "es": "indica un lugar al que vas"
+          },
+          "wrong": {
+            "en": "No place is mentioned.",
+            "es": "No se menciona ningún lugar."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "wl-15",
+      "sentence": "Would you like milk in your coffee? No, ___.",
+      "options": [
+        "I don’t like",
+        "thank you",
+        "I wouldn’t"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Decline politely: “No, thank you.”",
+        "es": "Rechaza con cortesía: «No, thank you»."
+      },
+      "wrong": {
+        "I don’t like": {
+          "en": "This talks about taste and sounds rude here.",
+          "es": "Habla de gustos y suena brusco aquí."
+        },
+        "I wouldn’t": {
+          "en": "This short answer sounds rude and is not used for offers.",
+          "es": "Esta respuesta suena brusca y no se usa ante ofrecimientos."
+        }
+      },
+      "examples": [
+        "No, thank you.",
+        "No, thanks."
+      ],
+      "tr": {
+        "en": "Would you like milk in your coffee? No, thank you.",
+        "es": "¿Quieres leche en tu café? No, gracias."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wl-16",
+      "es": "Do you like fish?",
+      "target": "Do",
+      "tr": {
+        "en": "Do you like fish?",
+        "es": "¿Te gusta el pescado?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it offers food right now",
+            "es": "ofrece comida ahora"
+          },
+          "wrong": {
+            "en": "An offer starts with “Would”.",
+            "es": "Un ofrecimiento empieza con «Would»."
+          }
+        },
+        {
+          "text": {
+            "en": "it asks about taste in general",
+            "es": "pregunta por el gusto en general"
+          }
+        },
+        {
+          "text": {
+            "en": "it is a polite order",
+            "es": "es un pedido cortés"
+          },
+          "wrong": {
+            "en": "Nobody is ordering here.",
+            "es": "Aquí nadie está pidiendo."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "wl-17",
+      "sentence": "My parents would like ___ you.",
+      "options": [
+        "meet",
+        "meeting",
+        "to meet"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "wrong": {
+        "meet": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        },
+        "meeting": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "They would like to come.",
+        "He would like to help."
+      ],
+      "tr": {
+        "en": "My parents would like to meet you.",
+        "es": "A mis papás les gustaría conocerte."
+      }
+    },
+    {
+      "id": "wl-18",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "¿Qué desea?",
+          "en": "What would you like?"
+        },
+        {
+          "es": "Me encantaría.",
+          "en": "I’d love to."
+        },
+        {
+          "es": "Quisiéramos una mesa.",
+          "en": "We’d like a table."
+        },
+        {
+          "es": "Me gusta el café.",
+          "en": "I like coffee."
+        },
+        {
+          "es": "la cuenta",
+          "en": "the bill"
+        },
+        {
+          "es": "pedir (en restaurante)",
+          "en": "to order"
+        }
+      ]
+    },
+    {
+      "id": "wl-19",
+      "sentence": "He’d like ___ some cake.",
+      "options": [
+        "to have",
+        "have",
+        "having"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "wrong": {
+        "have": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        },
+        "having": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "He’d like to eat it.",
+        "She’d like to sleep."
+      ],
+      "tr": {
+        "en": "He’d like to have some cake.",
+        "es": "Él quisiera comer pastel."
+      }
+    },
+    {
+      "id": "wl-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I’d like ___ order, please.",
+      "answers": [
+        "to"
+      ],
+      "tr": {
+        "en": "I’d like to order, please.",
+        "es": "Quisiera ordenar, por favor."
+      },
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      }
+    },
+    {
+      "id": "wl-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ you like some ice cream? Yes, please.",
+      "answers": [
+        "Would"
+      ],
+      "tr": {
+        "en": "Would you like some ice cream? Yes, please.",
+        "es": "¿Quieres helado? Sí, por favor."
+      },
+      "why": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      }
+    },
+    {
+      "id": "wl-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ you like old movies? No, I don’t.",
+      "answers": [
+        "Do"
+      ],
+      "tr": {
+        "en": "Do you like old movies? No, I don’t.",
+        "es": "¿Te gustan las películas viejas? No, no me gustan."
+      },
+      "why": {
+        "en": "A question about taste uses “Do you like”.",
+        "es": "Una pregunta sobre gustos usa «Do you like»."
+      }
+    },
+    {
+      "id": "wl-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "What would you like? I’d ___ the chicken soup.",
+      "answers": [
+        "like"
+      ],
+      "accept": [
+        [
+          "love",
+          "prefer"
+        ]
+      ],
+      "tr": {
+        "en": "What would you like? I’d like the chicken soup.",
+        "es": "¿Qué va a querer? Quisiera la sopa de pollo."
+      },
+      "why": {
+        "en": "For a polite request use “would like”.",
+        "es": "Para pedir con cortesía usa «would like»."
+      }
+    },
+    {
+      "id": "wl-20",
+      "sentence": "It’s hot today. ___ an ice cream?",
+      "options": [
+        "Do you like",
+        "Would you like",
+        "Would like you"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      },
+      "wrong": {
+        "Do you like": {
+          "en": "This asks about taste in general, not about right now.",
+          "es": "Esto pregunta por gustos en general, no por ahora."
+        },
+        "Would like you": {
+          "en": "The subject goes right after “Would”.",
+          "es": "El sujeto va justo después de «Would»."
+        }
+      },
+      "examples": [
+        "Would you like a cold drink?",
+        "Would you like to go now?"
+      ],
+      "tr": {
+        "en": "It’s hot today. Would you like an ice cream?",
+        "es": "Hace calor hoy. ¿Quieres un helado?"
+      }
+    },
+    {
+      "id": "wl-21",
+      "sentence": "My brother would like ___ a doctor.",
+      "options": [
+        "be",
+        "being",
+        "to be"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "wrong": {
+        "be": {
+          "en": "“to” is missing before the verb.",
+          "es": "Falta «to» antes del verbo."
+        },
+        "being": {
+          "en": "After “would like” we do not use the -ing form.",
+          "es": "Después de «would like» no va la forma -ing."
+        }
+      },
+      "examples": [
+        "I’d like to be a teacher.",
+        "She’d like to work here."
+      ],
+      "tr": {
+        "en": "My brother would like to be a doctor.",
+        "es": "A mi hermano le gustaría ser doctor."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "wl-22",
+      "es": "She would like a salad.",
+      "target": "would",
+      "tr": {
+        "en": "She would like a salad.",
+        "es": "Ella quisiera una ensalada."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a form only for he, she and it",
+            "es": "una forma solo para he, she e it"
+          },
+          "wrong": {
+            "en": "We also say “I would” and “they would”.",
+            "es": "También decimos «I would» y «they would»."
+          }
+        },
+        {
+          "text": {
+            "en": "a form for the past only",
+            "es": "una forma solo para el pasado"
+          },
+          "wrong": {
+            "en": "The wish is about now.",
+            "es": "El deseo es de ahora."
+          }
+        },
+        {
+          "text": {
+            "en": "the same form for every person",
+            "es": "la misma forma para todas las personas"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "wl-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Would you like to come? Yes, I’d love ___.",
+      "answers": [
+        "to"
+      ],
+      "tr": {
+        "en": "Would you like to come? Yes, I’d love to.",
+        "es": "¿Quieres venir? Sí, me encantaría."
+      },
+      "why": {
+        "en": "“I’d love to” keeps “to” and drops the verb.",
+        "es": "«I’d love to» conserva «to» y omite el verbo."
+      }
+    },
+    {
+      "id": "wl-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "I like a coffee, please.",
+      "wrongIndex": 0,
+      "answer": "I’d",
+      "accept": [
+        "I'd"
+      ],
+      "explain": {
+        "en": "For a polite request use “would like”.",
+        "es": "Para pedir con cortesía usa «would like»."
+      },
+      "tr": {
+        "en": "I’d like a coffee, please.",
+        "es": "Quisiera un café, por favor."
+      }
+    },
+    {
+      "id": "wl-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "I’d like paying by card.",
+      "wrongIndex": 2,
+      "answer": "to pay",
+      "explain": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "tr": {
+        "en": "I’d like to pay by card.",
+        "es": "Quisiera pagar con tarjeta."
+      }
+    },
+    {
+      "id": "wl-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Do you like a cup of tea? Yes, please.",
+      "wrongIndex": 0,
+      "answer": "Would",
+      "explain": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      },
+      "tr": {
+        "en": "Would you like a cup of tea? Yes, please.",
+        "es": "¿Quieres una taza de té? Sí, por favor."
+      }
+    },
+    {
+      "id": "wl-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "She would likes a table by the window.",
+      "wrongIndex": 2,
+      "answer": "like",
+      "accept": [
+        "love"
+      ],
+      "explain": {
+        "en": "After “would” the verb never takes -s.",
+        "es": "Después de «would» el verbo nunca lleva -s."
+      },
+      "tr": {
+        "en": "She would like a table by the window.",
+        "es": "Ella quisiera una mesa junto a la ventana."
+      }
+    },
+    {
+      "id": "wl-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Would you like for sit here?",
+      "wrongIndex": 3,
+      "answer": "to",
+      "explain": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      },
+      "tr": {
+        "en": "Would you like to sit here?",
+        "es": "¿Quiere sentarse aquí?"
+      }
+    },
+    {
+      "id": "wl-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "like",
+        "drink",
+        "pay"
+      ],
+      "es": "I’d ___ a bottle of water, please.",
+      "word": "like",
+      "answer": "like",
+      "tr": {
+        "en": "I’d like a bottle of water, please.",
+        "es": "Quisiera una botella de agua."
+      },
+      "why": {
+        "en": "For a polite request use “would like”.",
+        "es": "Para pedir con cortesía usa «would like»."
+      }
+    },
+    {
+      "id": "wl-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "sleep",
+        "pay",
+        "order"
+      ],
+      "es": "Excuse me, we’d like to ___ two salads.",
+      "word": "order",
+      "answer": "order",
+      "tr": {
+        "en": "Excuse me, we’d like to order two salads.",
+        "es": "Disculpe, quisiéramos pedir dos ensaladas."
+      },
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      }
+    },
+    {
+      "id": "wl-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "buy",
+        "play",
+        "sleep"
+      ],
+      "es": "I’d like to ___ a new bag.",
+      "word": "buy",
+      "answer": "buy",
+      "tr": {
+        "en": "I’d like to buy a new bag.",
+        "es": "Quisiera comprar una bolsa nueva."
+      },
+      "why": {
+        "en": "Before a verb you need “would like to”.",
+        "es": "Antes de un verbo se necesita «would like to»."
+      }
+    },
+    {
+      "id": "wl-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "would",
+        "do",
+        "are"
+      ],
+      "es": "___ you like to sit outside? Yes, please.",
+      "word": "would",
+      "answer": "Would",
+      "tr": {
+        "en": "Would you like to sit outside? Yes, please.",
+        "es": "¿Quieren sentarse afuera? Sí, por favor."
+      },
+      "why": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      }
+    },
+    {
+      "id": "wl-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "would",
+        "do",
+        "are"
+      ],
+      "es": "___ you like cats? Yes, a lot.",
+      "word": "do",
+      "answer": "Do",
+      "tr": {
+        "en": "Do you like cats? Yes, a lot.",
+        "es": "¿Te gustan los gatos? Sí, mucho."
+      },
+      "why": {
+        "en": "A question about taste uses “Do you like”.",
+        "es": "Una pregunta sobre gustos usa «Do you like»."
+      }
+    },
+    {
+      "id": "wl-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I’d like a table for four.",
+        "es": "Quisiera una mesa para cuatro."
+      },
+      "es": "I’d like a table for four."
+    },
+    {
+      "id": "wl-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Would you like to watch TV?",
+        "es": "¿Quieres ver la tele?"
+      },
+      "es": "Would you like to watch TV?"
+    },
+    {
+      "id": "wl-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What would you like for dessert?",
+        "es": "¿Qué desea de postre?"
+      },
+      "es": "What would you like for dessert?",
+      "accept": [
+        "For dessert what would you like?"
+      ]
+    },
+    {
+      "id": "wl-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We would like to see the room.",
+        "es": "Quisiéramos ver la habitación."
+      },
+      "es": "We would like to see the room."
+    },
+    {
+      "id": "wl-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I’d like to speak to the doctor.",
+        "es": "Quisiera hablar con el doctor."
+      },
+      "es": "I’d like to speak to the doctor."
+    },
+    {
+      "id": "wl-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "You would like some tea.",
+        "es": "Quisieras un té."
+      },
+      "answer": "Would you like some tea?",
+      "wordIds": [],
+      "why": {
+        "en": "An offer begins with “Would you like”.",
+        "es": "Un ofrecimiento empieza con «Would you like»."
+      }
+    },
+    {
+      "id": "wl-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "He would like to leave.",
+        "es": "Él quisiera irse."
+      },
+      "answer": "Would he like to leave?",
+      "wordIds": [],
+      "why": {
+        "en": "“Would” goes before the subject.",
+        "es": "«Would» va antes del sujeto."
+      }
+    },
+    {
+      "id": "wl-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I’d like a green salad. (She)",
+        "es": "Quisiera una ensalada verde. (She)"
+      },
+      "answer": "She’d like a green salad.",
+      "accept": [
+        "She'd like a green salad.",
+        "She would like a green salad."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "“would like” has no -s.",
+        "es": "«would like» no lleva -s."
+      }
+    },
+    {
+      "id": "wl-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I would like to wait.",
+        "es": "Me gustaría esperar."
+      },
+      "answer": "I wouldn't like to wait.",
+      "accept": [
+        "I would not like to wait.",
+        "I wouldn’t like to wait."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The negative is “wouldn’t like”.",
+        "es": "La negación es «wouldn’t like»."
+      }
+    },
+    {
+      "id": "wl-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-question",
+        "to": "en-statement"
+      },
+      "prompt": {
+        "en": "Would you like to stay?",
+        "es": "¿Te gustaría quedarte?"
+      },
+      "answer": "You would like to stay.",
+      "accept": [
+        "You'd like to stay.",
+        "You’d like to stay."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "In a statement the subject comes before “would”.",
+        "es": "En una afirmación el sujeto va antes de «would»."
+      }
+    }
+  ]
+}

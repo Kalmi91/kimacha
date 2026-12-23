@@ -317,7 +317,7 @@ export default function ExamScreen() {
     return shell(
       <ScrollView contentContainerStyle={styles.body}>
         <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-          <ResultBadge testID="exam-verdict" correct={score.passed} label={score.passed ? s.exam.passedTitle(level) : s.exam.notYet} />
+          <ResultBadge verdict testID="exam-verdict" correct={score.passed} label={score.passed ? s.exam.passedTitle(level) : s.exam.notYet} />
           <Text testID="exam-score" style={[styles.title, { color: colors.text }]}>
             {s.exam.score(score.correct, score.total, score.pct)}
           </Text>

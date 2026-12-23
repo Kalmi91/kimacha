@@ -201,7 +201,7 @@ const KIND_VERBS: Record<Kind, string> = {
   ue:
     'contar encontrar recordar acordar acostar recostar costar mostrar demostrar probar aprobar comprobar apostar volar sonar soñar ' +
     'colgar rogar renovar almorzar tostar soltar colar poblar descontar esforzar reforzar volver devolver resolver envolver ' +
-    'revolver mover promover conmover doler morder moler torcer cocer oler',
+    'revolver mover promover conmover doler morder moler torcer cocer oler absolver',
   // -ir: e → ie, and e → i where the stress is off (sintió, sintamos)
   'ie-ir': 'sentir mentir preferir sugerir divertir advertir convertir invertir hervir transferir requerir referir desmentir revertir herir arrepentir',
   // -ir: o → ue, and o → u where the stress is off (durmió, durmamos)
@@ -211,16 +211,16 @@ const KIND_VERBS: Record<Kind, string> = {
     'pedir servir repetir competir medir rendir impedir despedir vestir derretir teñir seguir conseguir perseguir proseguir elegir ' +
     'corregir concebir',
   // -uir: y before a, e, o (construyo, construyó)
-  uir: 'huir incluir excluir concluir influir contribuir distribuir disminuir sustituir constituir construir destruir reconstruir atribuir',
+  uir: 'huir incluir excluir concluir influir contribuir distribuir disminuir sustituir constituir construir destruir reconstruir atribuir destituir',
   // the accent moves in the stressed forms (envío, actúo, reúno, prohíbo, aíslo)
   acc:
     'enviar reenviar confiar criar vaciar esquiar fotografiar enfriar desafiar espiar guiar ampliar extraviar resfriar actuar continuar ' +
-    'evaluar situar fluctuar efectuar insinuar atenuar licuar aislar reunir prohibir',
+    'evaluar situar fluctuar efectuar insinuar atenuar licuar aislar reunir prohibir devaluar',
   // only the spelling changes (-zco, -zo, -jo, -go, -ü-)
   plain:
     'agradecer aparecer desaparecer conocer reconocer merecer nacer crecer obedecer pertenecer permanecer establecer restablecer envejecer ' +
     'fallecer florecer fortalecer esclarecer prevalecer ofrecer parecer vencer convencer ejercer acoger escoger recoger proteger dirigir ' +
-    'exigir fingir surgir restringir distinguir averiguar',
+    'exigir fingir surgir restringir distinguir averiguar entorpecer encarecer estremecer desvanecer infringir',
 };
 
 const DUCIR = 'conducir producir reproducir reducir traducir deducir';

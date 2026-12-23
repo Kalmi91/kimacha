@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useColorScheme as useSystemScheme } from 'react-native';
 
 import Colors from '@/constants/Colors';
@@ -7,6 +7,7 @@ import {
   DEFAULT_SKIN_MIX,
   legacySkinFor,
   resolveMode,
+  START_SKIN,
   type SkinMix,
   type SkinSelection,
 } from '@/constants/Skins';
@@ -37,6 +38,10 @@ export const ThemeContext = createContext<{
   setSkin: (s: SkinSelection) => void;
   skinMix: SkinMix;
   setSkinMix: (m: SkinMix) => void;
+  // A brand-new user (no finished onboarding, no saved theme) sees START_SKIN: the start screens ask for it,
+  // and leaving the theme step without a tap saves it. Anyone else is left as they are.
+  startFresh?: () => void;
+  keepStartSkin?: () => void;
 }>({
   theme: 'dark',
   override: 'system',
@@ -49,8 +54,9 @@ export const ThemeContext = createContext<{
   setSkinMix: () => {},
 });
 
+// `newVisitor`: the caller knows this is a first run (the web welcome screens, the app before its onboarding).
 // `onReady` fires once the saved Auto / Light / Dark choice is read; the app keeps its splash up until then (no wrong-scheme frame).
-export function ThemeProvider({ children, onReady }: { children: ReactNode; onReady?: () => void }) {
+export function ThemeProvider({ children, onReady, newVisitor }: { children: ReactNode; onReady?: () => void; newVisitor?: boolean }) {
   const raw = useSystemScheme();
   const systemScheme: Theme = raw === 'light' ? 'light' : 'dark';
   const [ready, setReady] = useState(() => !!getWebTestParams()?.mode);
@@ -59,7 +65,8 @@ export function ThemeProvider({ children, onReady }: { children: ReactNode; onRe
   // null = no theme chosen yet: the legacy (palette-based) behavior, see legacySkinFor.
   const [chosenSkin, setChosenSkin] = useState<SkinSelection | null>(null);
   const [skinMix, setMix] = useState<SkinMix>(DEFAULT_SKIN_MIX);
-  const skin: SkinSelection = chosenSkin ?? legacySkinFor(grammarPalette);
+  const [fresh, setFresh] = useState(false);
+  const skin: SkinSelection = chosenSkin ?? (fresh ? START_SKIN : legacySkinFor(grammarPalette));
   const source = colorsSourceOf(skin, skinMix);
   const mode: Theme = resolveMode(modesOfSource(source), override, systemScheme);
   const theme: ThemeKey = themeKeyFor(source, mode, grammarPalette);
@@ -142,9 +149,25 @@ export function ThemeProvider({ children, onReady }: { children: ReactNode; onRe
     });
   };
 
+  const startFresh = useCallback(() => {
+    Promise.all([getDb().getOnboarding(), getDb().getSkin()])
+      .then(([onboarded, saved]) => {
+        if (!onboarded && !saved) setFresh(true);
+      })
+      .catch(() => {
+        // a failed read keeps the default look
+      });
+  }, []);
+  useEffect(() => {
+    if (newVisitor) startFresh();
+  }, [newVisitor, startFresh]);
+  const keepStartSkin = () => {
+    if (fresh && !chosenSkin) setSkin(START_SKIN);
+  };
+
   return (
     <ThemeContext.Provider
-      value={{ theme, override, setOverride, grammarPalette, setGrammarPalette, skin, setSkin, skinMix, setSkinMix }}
+      value={{ theme, override, setOverride, grammarPalette, setGrammarPalette, skin, setSkin, skinMix, setSkinMix, startFresh, keepStartSkin }}
     >
       {children}
     </ThemeContext.Provider>

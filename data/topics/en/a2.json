@@ -13,5 +13,10 @@
   {"id": "education", "order": 12, "subLevel": "A2.4", "type": "vocab", "icon": "🎓", "name_en": "Education", "name_es": "Educación"},
   {"id": "must_have_to", "order": 13, "subLevel": "A2.5", "type": "grammar", "icon": "⚠️", "name_en": "Must & Have To", "name_es": "Must y Have To"},
   {"id": "office_work", "order": 14, "subLevel": "A2.5", "type": "vocab", "icon": "💼", "name_en": "Office Work", "name_es": "Trabajo de Oficina"},
-  {"id": "technology", "order": 15, "subLevel": "A2.5", "type": "vocab", "icon": "💻", "name_en": "Technology", "name_es": "Tecnología"}
+  {"id": "technology", "order": 15, "subLevel": "A2.5", "type": "vocab", "icon": "💻", "name_en": "Technology", "name_es": "Tecnología"},
+  {"id": "indefinite_pronouns", "order": 16, "subLevel": "A2.5", "type": "grammar", "icon": "👤", "name_en": "Someone, Anything, Nowhere", "name_es": "Someone, anything, nowhere"},
+  {"id": "subject_questions", "order": 17, "subLevel": "A2.5", "type": "grammar", "icon": "☎️", "name_en": "Who Called? Subject Questions", "name_es": "Who called? Preguntas de sujeto"},
+  {"id": "adverbs_manner", "order": 18, "subLevel": "A2.5", "type": "grammar", "icon": "🏎️", "name_en": "Adverbs of Manner", "name_es": "Adverbios de modo"},
+  {"id": "ed_ing_adjectives", "order": 19, "subLevel": "A2.5", "type": "grammar", "icon": "🥱", "name_en": "Bored or Boring", "name_es": "Bored o boring"},
+  {"id": "make_do", "order": 20, "subLevel": "A2.5", "type": "grammar", "icon": "🔨", "name_en": "Make or Do", "name_es": "Make o do"}
 ]

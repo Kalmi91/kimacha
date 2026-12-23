@@ -38,6 +38,8 @@ import {
   roundRow,
   roundEntries,
   roundScore,
+  tablePassDone,
+  TABLE_ROUND_SIZE,
   type ChoiceItem,
   type ExerciseId,
   type LessonPractice,
@@ -79,6 +81,8 @@ interface Shown {
   key: string;
   id: string;
   ok: boolean;
+  /** The verb of the table cell was shown: right or "I mistyped", the cell still comes back in the next round. */
+  helped: boolean;
   before: Round;
 }
 
@@ -95,7 +99,11 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
   const ids = useMemo(() => [...byId.keys()], [byId]);
   const isTest = exerciseId === 'test';
   // the right items of the exercise, grown in place at every right answer
-  const [right] = useState(() => rightFromRows(progressRows, topicId, exerciseId, new Set(ids)));
+  // (a table that is all done starts over, unless a round of it is still open)
+  const [right] = useState(() => {
+    const stored = rightFromRows(progressRows, topicId, exerciseId, new Set(ids));
+    return tablePassDone(exerciseId, ids, stored) && !roundFromRows(progressRows, topicId, exerciseId, new Set(ids)) ? new Set<string>() : stored;
+  });
   const [round, setRound] = useState<Round>(
     () =>
       (isTest ? null : roundFromRows(progressRows, topicId, exerciseId, new Set(ids))) ??
@@ -119,9 +127,11 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
       }
       return;
     }
-    if (ok) {
-      right.add(id);
-      const row = rightRow(topicId, exerciseId, right, [id]);
+    if (ok) right.add(id);
+    else if (isTableKind(exerciseId)) right.delete(id);
+    // a table's row is written after a miss too: the first answer after a full table is what empties it
+    if (ok || isTableKind(exerciseId)) {
+      const row = rightRow(topicId, exerciseId, right, []);
       saveRow(row.itemId, row.state, row.data);
     }
     if (roundFinished(next)) {
@@ -146,13 +156,14 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
     }
   };
 
-  const report: ViewCtx['report'] = (ok, miss, spoken) => {
+  const report: ViewCtx['report'] = (ok, miss, spoken, helped = false) => {
     const id = currentId(round);
     if (shown || id === null) return;
-    const next = answerRound(round, ok, miss);
-    setShown({ key: `${id}@${round.n}`, id, ok, before: round });
+    const counts = ok && !helped;
+    const next = answerRound(round, counts, ok ? undefined : miss);
+    setShown({ key: `${id}@${round.n}`, id, ok, helped, before: round });
     setRound(next);
-    persist(next, id, ok);
+    persist(next, id, counts);
     speak(spoken, speechLang('es'));
     if (ok) awardXpThen('grammar', xpItemId(topicId, exerciseId, id), () => undefined);
   };
@@ -163,9 +174,9 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
   // "I mistyped": the answer counts as right and the round moves on
   const mistyped = () => {
     if (!shown || shown.ok) return;
-    const fixed = answerRound(shown.before, true);
+    const fixed = answerRound(shown.before, !shown.helped);
     setRound(fixed);
-    persist(fixed, shown.id, true);
+    persist(fixed, shown.id, !shown.helped);
     awardXpThen('grammar', xpItemId(topicId, exerciseId, shown.id), () => undefined);
     next();
   };
@@ -188,18 +199,25 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
           backTestID="lesson-test-back-syllabus"
           middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
         >
-          <AnswerFeedbackBox correct={passed} badgeTestID="lesson-test-verdict" badgeLabel={passed ? s.lessonTest.verdictPassed : s.exam.notYet} />
+          <AnswerFeedbackBox verdict correct={passed} badgeTestID="lesson-test-verdict" badgeLabel={passed ? s.lessonTest.verdictPassed : s.exam.notYet} />
           {passed ? null : <Text style={[styles.note, { color: g.mu }]}>{s.exam.needPass(LESSON_TEST_PASS_PCT)}</Text>}
         </GrammarResult>
       );
     }
+    // a table goes on with its next cells (all of them again once every one is done)
+    const doneCells = rightFromRows(progressRows, topicId, exerciseId, new Set(ids)).size;
+    const nextSize = Math.min(TABLE_ROUND_SIZE, doneCells >= ids.length ? ids.length : ids.length - doneCells);
     return (
       <GrammarResult
         correct={correct}
         total={total}
         misses={round.misses}
         header={endHeader}
-        onRetake={() => setRound(freshRound(practice, exerciseId, ids, right, round.bad))}
+        retakeLabel={isTableKind(exerciseId) ? s.grammar.nextWords(nextSize) : undefined}
+        onRetake={() => {
+          if (tablePassDone(exerciseId, ids, right)) right.clear();
+          setRound(freshRound(practice, exerciseId, ids, right, round.bad));
+        }}
         onBack={() => closeOrCourse(router)}
         middle={<ExamButton testID="grammar-back-to-lesson" secondary label={s.tableDeck.backToLesson} onPress={onClose} />}
       >

@@ -115,6 +115,7 @@ const de: typeof en = {
     dontLearn: 'Nicht lernen',
     learningStep: (step: number, total: number) => `Schritt ${step}/${total}`,
     newBadge: 'neu',
+    newWord: 'Neues Wort',
     introLearned: "Ich hab's gelernt",
     introNotYet: 'Noch nicht',
     matchHint: 'Ordne jedem Wort sein Paar zu. Manche Wörter haben kein Paar.',
@@ -501,7 +502,7 @@ const de: typeof en = {
     completeTitle: (n: number) => `Alle ${n} Felder geschafft 🎉`,
     startAgain: 'Von vorn',
     harder: 'Schwerer: gemischt',
-    backToLesson: 'Zurück zur Lektion',
+    backToLesson: 'Zurück zu dieser Lektion',
   },
   huAccentIntro: {
     title: 'Akzente werden nicht geprüft',

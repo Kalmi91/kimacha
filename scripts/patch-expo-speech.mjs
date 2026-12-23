@@ -70,3 +70,32 @@ if (existsSync(file)) {
     throw new Error('patch-expo-speech: stop block changed; pending speech cancellation was not patched');
   }
 }
+
+// 2026-12-20, 4.2.36 crashed at start: getVoices() threw inside onInit ("Unable to get voices"). No
+// promise wraps that call, so the throw killed the app; reject the waiting promise instead (lib/speech.ts
+// loadVoices() already catches it).
+const voicesBefore = `          for (promise in delayedGetVoices) {
+            promise.resolve(getVoices())
+          }`;
+const voicesAfter = `          for (promise in delayedGetVoices) {
+            try {
+              promise.resolve(getVoices())
+            } catch (err: CodedException) {
+              promise.reject(err)
+            }
+          }`;
+const promiseImport = 'import expo.modules.kotlin.Promise\n';
+const exceptionImport = 'import expo.modules.kotlin.exception.CodedException\n';
+
+if (existsSync(file)) {
+  const source = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  if (source.includes(voicesAfter) && source.includes(exceptionImport)) {
+    console.log('patch-expo-speech: pending voice list already patched');
+  } else if (source.includes(voicesBefore) && source.includes(promiseImport)) {
+    const patched = source.replace(voicesBefore, voicesAfter);
+    writeFileSync(file, patched.replace(promiseImport, promiseImport + exceptionImport));
+    console.log('patch-expo-speech: a missing voice list now rejects the promise instead of crashing');
+  } else {
+    throw new Error('patch-expo-speech: getVoices block in onInit changed; the start-up crash was not patched');
+  }
+}

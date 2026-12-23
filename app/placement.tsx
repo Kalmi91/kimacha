@@ -15,6 +15,7 @@ import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { levelProgress } from '@/lib/pcicLevels';
+import { markLooksSheetSeen } from '@/lib/looksSheet';
 import { markThanksSeen } from '@/lib/thanksPopup';
 import type { Sm2Card } from '@/lib/sm2';
 import { Card } from '@/components/grammar/Brutal';
@@ -166,6 +167,7 @@ export default function PlacementScreen() {
       await learner.setOnboarding(activeSourceFor(target), target);
       await learner.setLevel(level);
       markThanksSeen();
+      markLooksSheetSeen();
       router.replace('/(tabs)');
       return;
     }

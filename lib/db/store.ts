@@ -26,7 +26,6 @@ export type SettingColumn =
   | 'tired_button'
   | 'miss_cap'
   | 'fatigue_detector'
-  | 'new_word_gate'
   | 'no_pile_up'
   | 'srs_day'
   | 'srs_day_step_on'

@@ -35,7 +35,7 @@ const hu: typeof en = {
   onboardingTheme: {
     title: 'Válassz egy stílust',
     know: 'Tudom',
-    later: 'Később 25 közül választhatsz a Beállításokban.',
+    later: (n: number) => `A Beállításokban még ${n} kinézet vár.`,
     next: 'Tovább',
   },
   tabs: {
@@ -123,6 +123,17 @@ const hu: typeof en = {
     update: 'Ebben a frissítésben köszönet nekik:',
     earlier: 'Köszönet mindenkinek, aki korábban visszajelzést küldött:',
     close: 'Bezárás',
+  },
+  // the one-time sheet about the four new looks (components/LooksSheet.tsx); thanks and vote also end the theme picker.
+  looksNews: {
+    title: 'Négy új kinézet',
+    body: (night: string, line: string, sweet: string, radio: string) =>
+      `Megjött a négy új kinézet: ${night}, ${line}, ${sweet} és ${radio}. A te kinézeted nem változott, a Beállításokban válthatsz.`,
+    thanks: 'Köszönöm mindenkinek, aki a szavazáson elmondta a véleményét.',
+    see: 'Megnézem a kinézeteket',
+    tell: 'Mondd el te is a véleményed',
+    close: 'Bezárás',
+    vote: 'Szavazz a kinézetekről',
   },
 };
 

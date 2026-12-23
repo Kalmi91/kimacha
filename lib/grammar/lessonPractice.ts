@@ -56,6 +56,9 @@ export type RoundKind = ExerciseId | `table${number}` | 'test';
 export const TABLE_ROUND_SIZE = 10;
 export const TEST_ROUND_SIZE = 10;
 export const isTableKind = (k: string): k is `table${number}` => /^table\d+$/.test(k);
+/** Every cell of the table is done (typed right without help): the next round starts the table over. */
+export const tablePassDone = (k: RoundKind, itemIds: readonly string[], right: ReadonlySet<string>): boolean =>
+  isTableKind(k) && itemIds.length > 0 && itemIds.every((id) => right.has(id));
 const roundSizeOf = (k: RoundKind): number => (isTableKind(k) ? TABLE_ROUND_SIZE : k === 'test' ? TEST_ROUND_SIZE : ROUND_SIZE[k]);
 
 export const PRACTICE_TOPIC = 'indefinido-imperfecto';
@@ -335,14 +338,16 @@ export interface PracticeRound {
 /**
  * A new round: the previous round's misses first, then unseen items (not answered right yet) random among them, then the
  * seen ones to fill up; the drawn items are shuffled again so a round does not start with all the unseen ones in a fixed order.
+ * A table round has no fill-up: a done cell stays away until every cell is done, so its last round can be shorter than 10.
  */
 export function drawRound(
   exercise: RoundKind,
-  itemIds: readonly string[],
+  allIds: readonly string[],
   right: ReadonlySet<string>,
   seed: number,
   missedBefore: readonly string[] = [],
 ): PracticeRound {
+  const itemIds = isTableKind(exercise) && !tablePassDone(exercise, allIds, right) ? allIds.filter((id) => !right.has(id)) : allIds;
   const size = Math.min(roundSizeOf(exercise), itemIds.length);
   const missed = [...new Set(missedBefore)].filter((id) => itemIds.includes(id));
   const unseen = shuffleArray(

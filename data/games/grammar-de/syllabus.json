@@ -218,7 +218,7 @@
     "blurb": "Casita, cafecito, ahorita: klein, herzlich, höflich."
    },
    "numerales-ordinales": {
-    "title": "Ordnungszahlen: primero, segundo, tercer",
+    "title": "Ordnungszahlen: primero, segundo, tercero",
     "blurb": "El primer piso, la tercera vez, el primero de mayo."
    },
    "saber-conocer": {
@@ -429,6 +429,18 @@
    "present_continuous": {
     "title": "Present Continuous"
    },
+   "object_pronouns": {
+    "title": "Objektpronomen: me, him, them"
+   },
+   "imperatives": {
+    "title": "Imperativ"
+   },
+   "some_any": {
+    "title": "Some und any"
+   },
+   "would_like": {
+    "title": "Would like (ich möchte)"
+   },
    "past_simple_regular": {
     "title": "Past Simple: regelmäßig"
    },
@@ -452,6 +464,21 @@
    },
    "must_have_to": {
     "title": "Must und Have to"
+   },
+   "indefinite_pronouns": {
+    "title": "Someone, anything, nowhere"
+   },
+   "subject_questions": {
+    "title": "Who called? Subjektfragen"
+   },
+   "adverbs_manner": {
+    "title": "Adverbien der Art und Weise"
+   },
+   "ed_ing_adjectives": {
+    "title": "Bored oder boring"
+   },
+   "make_do": {
+    "title": "Make oder do"
    },
    "present_perfect_vs_past": {
     "title": "Present Perfect oder Past Simple"
@@ -497,6 +524,15 @@
    },
    "question_tags": {
     "title": "Question Tags"
+   },
+   "reflexive_pronouns": {
+    "title": "Reflexivpronomen"
+   },
+   "indirect_questions": {
+    "title": "Indirekte Fragen"
+   },
+   "so_such": {
+    "title": "So und such"
    },
    "past_perfect_continuous": {
     "title": "Past Perfect Continuous"

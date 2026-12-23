@@ -8,7 +8,8 @@ import { loadResumePath, resumablePath, resumeSteps, saveResumePath } from '@/li
 // screen change. Saving starts AFTER the restore has FINISHED, and the starting point of the restoring navigation
 // (the Learn home screen) is not written to the saved place before the navigation has arrived: otherwise the
 // home screen would overwrite the saved place. `onboardingDone` is null while the startup check is running.
-export function useAppResume(onboardingDone: boolean | null): void {
+// Returns true once the restoring is over.
+export function useAppResume(onboardingDone: boolean | null): boolean {
   const pathname = usePathname();
   const { level, tables } = useGlobalSearchParams<{ level?: string; tables?: string }>();
   const [settled, setSettled] = useState(false);
@@ -47,4 +48,6 @@ export function useAppResume(onboardingDone: boolean | null): void {
     const path = resumablePath(pathname, typeof level === 'string' ? level : undefined, typeof tables === 'string' ? tables : undefined);
     if (path) void saveResumePath(getDb(), path);
   }, [pathname, level, tables, settled]);
+
+  return settled;
 }

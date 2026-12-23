@@ -35,7 +35,7 @@ const es: typeof en = {
   onboardingTheme: {
     title: 'Elige un estilo',
     know: 'Lo sé',
-    later: 'Después puedes elegir entre 25 en Ajustes.',
+    later: (n: number) => `En Ajustes hay ${n} aspectos más.`,
     next: 'Continuar',
   },
   tabs: {
@@ -123,6 +123,17 @@ const es: typeof en = {
     update: 'En esta actualización, gracias a:',
     earlier: 'Gracias a todos los que enviaron comentarios antes:',
     close: 'Cerrar',
+  },
+  // the one-time sheet about the four new looks (components/LooksSheet.tsx); thanks and vote also end the theme picker.
+  looksNews: {
+    title: 'Cuatro aspectos nuevos',
+    body: (night: string, line: string, sweet: string, radio: string) =>
+      `Ya están aquí ${night}, ${line}, ${sweet} y ${radio}. Tu aspecto no cambió, puedes cambiarlo en Ajustes.`,
+    thanks: 'Gracias a todos los que dieron su opinión en la votación.',
+    see: 'Ver los aspectos',
+    tell: 'Da tu opinión tú también',
+    close: 'Cerrar',
+    vote: 'Vota los aspectos',
   },
 };
 

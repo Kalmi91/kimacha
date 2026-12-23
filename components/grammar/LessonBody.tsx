@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors, { isDarkTheme } from '@/constants/Colors';
@@ -20,6 +20,7 @@ import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 import { chipRunAt, isChipFollower } from '@/lib/grammar/chipGroups';
 import VerbChipsTable from '@/components/grammar/VerbChipsTable';
 import TapUsage from '@/components/grammar/TapUsage';
+import { useContentWidth, useWideLayout } from '@/lib/useWideLayout';
 
 // the short explanatory line under a table of several verbs (not lesson data, so it lives here,
 // not in a JSON body block).
@@ -133,7 +134,7 @@ function GridTable({ header, rows, marks, contentLang, colors, markColor }: {
 }) {
   const g = useGrammarColors();
   // the lesson body has a 16 px gutter on each side; the plan decides: fits, swapped to fit, or fixed column widths + scroll
-  const { width: screenW } = useWindowDimensions();
+  const screenW = useContentWidth();
   const plan = planGridTable(
     header.map((h) => h[contentLang] ?? h.en),
     rows,
@@ -264,6 +265,9 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
     return columnColor((word === undefined ? undefined : formColumns.get(word)) ?? 0, isDark, colors.card);
   };
 
+  // Wide window: the reading text keeps to about 80 characters a line, the tables may use the whole column.
+  const reading = useWideLayout() && styles.reading;
+
   const entries = groupTableRuns(blocks);
   return (
     <View style={styles.body}>
@@ -289,34 +293,37 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
         }
         if ((block.kind === 'usage' || block.kind === 'contrast') && block.tap) {
           return (
-            <TapUsage
-              key={i}
-              block={block}
-              contentLang={contentLang}
-              renderExample={(ex) => <ExampleRow ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={exampleMarkColor(ex)} />}
-            />
+            <View key={i} testID="lesson-reading" style={reading}>
+              <TapUsage
+                block={block}
+                contentLang={contentLang}
+                renderExample={(ex) => <ExampleRow ex={ex} contentLang={contentLang} learnedLang={learnedLang} colors={colors} markColor={exampleMarkColor(ex)} />}
+              />
+            </View>
           );
         }
         if (block.kind === 'text') {
           return (
-            <Text key={i} style={[styles.text, { color: colors.text }]}>
-              {block.text[contentLang] ?? block.text.en}
-            </Text>
+            <View key={i} testID="lesson-reading" style={reading}>
+              <Text style={[styles.text, { color: colors.text }]}>{block.text[contentLang] ?? block.text.en}</Text>
+            </View>
           );
         }
 
         if (block.kind === 'tip') {
           return (
-            <Card key={i} fill="b" classicStyle={styles.tipCard}>
-              <Text style={[styles.tipText, { color: g.brutal ? g.onB : colors.text }]}>💡 {block.text[contentLang] ?? block.text.en}</Text>
-            </Card>
+            <View key={i} testID="lesson-reading" style={reading}>
+              <Card fill="b" classicStyle={styles.tipCard}>
+                <Text style={[styles.tipText, { color: g.brutal ? g.onB : colors.text }]}>💡 {block.text[contentLang] ?? block.text.en}</Text>
+              </Card>
+            </View>
           );
         }
 
         if (block.kind === 'list' || block.kind === 'usage') {
           const points = block.kind === 'list' ? block.items : block.points;
           return (
-            <View key={i} style={styles.section}>
+            <View key={i} testID="lesson-reading" style={[styles.section, reading]}>
               {block.title ? (
                 <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
               ) : null}
@@ -358,7 +365,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
 
         if (block.kind === 'contrast') {
           return (
-            <View key={i} style={styles.section}>
+            <View key={i} testID="lesson-reading" style={[styles.section, reading]}>
               {block.title ? (
                 <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
               ) : null}
@@ -391,6 +398,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
 
 const styles = StyleSheet.create({
   body: { gap: 14 },
+  reading: { width: '100%', maxWidth: 640, alignSelf: 'center' },
   text: { fontSize: 15, lineHeight: 23 },
   tipCard: { borderRadius: 12, padding: 12 },
   tipText: { fontSize: 14, lineHeight: 20, fontWeight: '600' },

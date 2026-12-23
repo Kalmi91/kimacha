@@ -1,0 +1,1355 @@
+{
+  "schema": 2,
+  "topic": "object_pronouns",
+  "level": "A1",
+  "title": {
+    "en": "Object Pronouns",
+    "es": "Pronombres de objeto"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "In Spanish the object pronoun usually goes before the verb (“lo veo”). In English it goes after the verb: “I see him”. The same forms follow a preposition: “with me”, “for them”. The subject forms (I, he, she, we, they) stay before the verb.",
+        "es": "En español el pronombre de objeto suele ir antes del verbo («lo veo»). En inglés va después del verbo: «I see him». Las mismas formas van después de una preposición: «with me», «for them». Las formas de sujeto (I, he, she, we, they) van antes del verbo."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "op-forms",
+      "title": {
+        "en": "Subject and object forms",
+        "es": "Formas de sujeto y de objeto"
+      },
+      "header": [
+        {
+          "en": "subject",
+          "es": "sujeto"
+        },
+        {
+          "en": "object",
+          "es": "objeto"
+        }
+      ],
+      "rows": [
+        [
+          "I",
+          "me"
+        ],
+        [
+          "you",
+          "you"
+        ],
+        [
+          "he",
+          "him"
+        ],
+        [
+          "she",
+          "her"
+        ],
+        [
+          "it",
+          "it"
+        ],
+        [
+          "we",
+          "us"
+        ],
+        [
+          "they",
+          "them"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Where it goes",
+        "es": "Dónde va"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "After the verb: subject + verb + object pronoun.",
+            "es": "Después del verbo: sujeto + verbo + pronombre de objeto."
+          },
+          "examples": [
+            {
+              "es": "I see him every day.",
+              "tr": {
+                "en": "I see him every day.",
+                "es": "Lo veo todos los días."
+              }
+            },
+            {
+              "es": "She calls me at night.",
+              "tr": {
+                "en": "She calls me at night.",
+                "es": "Ella me llama por la noche."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After a preposition (with, for, to, at): the object form.",
+            "es": "Después de una preposición (with, for, to, at): la forma de objeto."
+          },
+          "examples": [
+            {
+              "es": "Come with us.",
+              "tr": {
+                "en": "Come with us.",
+                "es": "Ven con nosotros."
+              }
+            },
+            {
+              "es": "This gift is for her.",
+              "tr": {
+                "en": "This gift is for her.",
+                "es": "Este regalo es para ella."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Do not forget",
+        "es": "No lo olvides"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "A verb like like, want or know needs its object: say “it” or “them”.",
+            "es": "Un verbo como like, want o know necesita su objeto: di «it» o «them»."
+          },
+          "examples": [
+            {
+              "es": "The soup is good. I like it.",
+              "tr": {
+                "en": "The soup is good. I like it.",
+                "es": "La sopa está rica. Me gusta."
+              }
+            },
+            {
+              "es": "Nice shoes! I want them.",
+              "tr": {
+                "en": "Nice shoes! I want them.",
+                "es": "¡Qué bonitos zapatos! Los quiero."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “I him see”; say “I see him”.",
+        "es": "No digas «I him see», di «I see him»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Do not say “Yes, I like”; say “Yes, I like it”.",
+        "es": "No digas «Yes, I like», di «Yes, I like it»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Things and animals in the plural take “them”, not “it”.",
+        "es": "Las cosas y los animales en plural llevan «them», no «it»."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "With two people, “me” comes last: “for my friend and me”.",
+        "es": "Con dos personas, «me» va al final: «for my friend and me»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "Object pronouns take the place of a person or thing after a verb or a preposition: «me», «you», «him», «her», «it», «us», «them». We say «I see him», «She calls me», «This is for us». The pronoun goes after the verb, not before it. Do not drop «it»: «I like it». Before the verb use «I», after it use «me»: «I know them» and «They know me».",
+    "es": "Los pronombres de objeto sustituyen a una persona o cosa después de un verbo o una preposición: «me», «you», «him», «her», «it», «us», «them». Decimos «I see him», «She calls me», «This is for us». El pronombre va después del verbo, no antes. No quites «it»: «I like it». Antes del verbo usa «I», después usa «me»: «I know them» y «They know me»."
+  },
+  "items": [
+    {
+      "id": "op-01",
+      "sentence": "My brother is at home. Call ___ now.",
+      "options": [
+        "him",
+        "he",
+        "his"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "wrong": {
+        "he": {
+          "en": "“he” is a subject form; it goes before the verb.",
+          "es": "«he» es forma de sujeto; va antes del verbo."
+        },
+        "his": {
+          "en": "“his” shows possession and needs a noun after it.",
+          "es": "«his» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "Ask him.",
+        "I know him."
+      ],
+      "tr": {
+        "en": "My brother is at home. Call him now.",
+        "es": "Mi hermano está en casa. Llámalo ahora."
+      }
+    },
+    {
+      "id": "op-02",
+      "sentence": "This coffee is very good. I love ___.",
+      "options": [
+        "them",
+        "it",
+        "him"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "One thing: “it”.",
+        "es": "Una cosa: «it»."
+      },
+      "wrong": {
+        "them": {
+          "en": "“them” is for several; here there is only one thing.",
+          "es": "«them» es para varios; aquí hay una sola cosa."
+        },
+        "him": {
+          "en": "“him” is for a man or boy, not for a thing.",
+          "es": "«him» es para un hombre o niño, no para una cosa."
+        }
+      },
+      "examples": [
+        "I want it.",
+        "She likes it."
+      ],
+      "tr": {
+        "en": "This coffee is very good. I love it.",
+        "es": "Este café está muy rico. Me encanta."
+      }
+    },
+    {
+      "id": "op-03",
+      "sentence": "Where are my keys? I can’t find ___.",
+      "options": [
+        "it",
+        "they",
+        "them"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Several things after a verb: “them”.",
+        "es": "Varias cosas después de un verbo: «them»."
+      },
+      "wrong": {
+        "it": {
+          "en": "“it” is for one thing; here there are several.",
+          "es": "«it» es para una sola cosa; aquí hay varias."
+        },
+        "they": {
+          "en": "“they” is a subject form; it goes before the verb.",
+          "es": "«they» es forma de sujeto; va antes del verbo."
+        }
+      },
+      "examples": [
+        "I see them.",
+        "Take them with you."
+      ],
+      "tr": {
+        "en": "Where are my keys? I can’t find them.",
+        "es": "¿Dónde están mis llaves? No las encuentro."
+      }
+    },
+    {
+      "id": "op-04",
+      "sentence": "I am new here. Can you help ___?",
+      "options": [
+        "me",
+        "I",
+        "my"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "wrong": {
+        "I": {
+          "en": "“I” is a subject form; it goes before the verb.",
+          "es": "«I» es forma de sujeto; va antes del verbo."
+        },
+        "my": {
+          "en": "“my” shows possession and needs a noun after it.",
+          "es": "«my» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "Tell me.",
+        "Wait for me."
+      ],
+      "tr": {
+        "en": "I am new here. Can you help me?",
+        "es": "Soy nuevo aquí. ¿Me puedes ayudar?"
+      }
+    },
+    {
+      "kind": "why",
+      "id": "op-05",
+      "es": "I see him every day.",
+      "target": "him",
+      "tr": {
+        "en": "I see him every day.",
+        "es": "Lo veo todos los días."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it goes before the verb, as in Spanish",
+            "es": "va antes del verbo, como en español"
+          },
+          "wrong": {
+            "en": "English does not put it there: “I him see” is wrong.",
+            "es": "El inglés no lo pone ahí: «I him see» está mal."
+          }
+        },
+        {
+          "text": {
+            "en": "an object pronoun goes after the verb",
+            "es": "el pronombre de objeto va después del verbo"
+          }
+        },
+        {
+          "text": {
+            "en": "it is the subject of the sentence",
+            "es": "es el sujeto de la oración"
+          },
+          "wrong": {
+            "en": "The subject is “I”, the one who sees.",
+            "es": "El sujeto es «I», quien ve."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "op-06",
+      "sentence": "Ana is my friend. I often talk to ___.",
+      "options": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "After a preposition you need the object form.",
+        "es": "Después de una preposición va la forma de objeto."
+      },
+      "wrong": {
+        "she": {
+          "en": "“she” is a subject form; it goes before the verb.",
+          "es": "«she» es forma de sujeto; va antes del verbo."
+        },
+        "hers": {
+          "en": "“hers” means something of hers, not the person.",
+          "es": "«hers» significa «el suyo de ella», no la persona."
+        }
+      },
+      "examples": [
+        "Look at her.",
+        "This is for her."
+      ],
+      "tr": {
+        "en": "Ana is my friend. I often talk to her.",
+        "es": "Ana es mi amiga. Hablo a menudo con ella."
+      }
+    },
+    {
+      "id": "op-07",
+      "sentence": "We are going to the park. Come with ___.",
+      "options": [
+        "we",
+        "our",
+        "us"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "After a preposition you need the object form.",
+        "es": "Después de una preposición va la forma de objeto."
+      },
+      "wrong": {
+        "we": {
+          "en": "“we” is a subject form; it goes before the verb.",
+          "es": "«we» es forma de sujeto; va antes del verbo."
+        },
+        "our": {
+          "en": "“our” shows possession and needs a noun after it.",
+          "es": "«our» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "Play with us.",
+        "Eat with us."
+      ],
+      "tr": {
+        "en": "We are going to the park. Come with us.",
+        "es": "Vamos al parque. Ven con nosotros."
+      }
+    },
+    {
+      "id": "op-08",
+      "sentence": "The movie is long, but I like ___.",
+      "options": [
+        "it",
+        "him",
+        "its"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "“like” needs an object: here one thing, “it”.",
+        "es": "«like» necesita objeto: aquí una cosa, «it»."
+      },
+      "wrong": {
+        "him": {
+          "en": "“him” is for a man or boy, not for a thing.",
+          "es": "«him» es para un hombre o niño, no para una cosa."
+        },
+        "its": {
+          "en": "“its” shows possession and needs a noun after it.",
+          "es": "«its» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "I like it a lot.",
+        "Do you like it?"
+      ],
+      "tr": {
+        "en": "The movie is long, but I like it.",
+        "es": "La película es larga, pero me gusta."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "op-09",
+      "es": "Come with me.",
+      "target": "me",
+      "tr": {
+        "en": "Come with me.",
+        "es": "Ven conmigo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a preposition takes the subject form",
+            "es": "una preposición pide la forma de sujeto"
+          },
+          "wrong": {
+            "en": "“with I” is wrong in English.",
+            "es": "«with I» está mal en inglés."
+          }
+        },
+        {
+          "text": {
+            "en": "it shows who owns something",
+            "es": "indica de quién es algo"
+          },
+          "wrong": {
+            "en": "Nothing is owned here; the word for possession is “my”.",
+            "es": "Aquí no hay posesión; la palabra posesiva es «my»."
+          }
+        },
+        {
+          "text": {
+            "en": "a preposition takes the object form",
+            "es": "una preposición pide la forma de objeto"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "op-10",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Lo veo.",
+          "en": "I see him."
+        },
+        {
+          "es": "La llamo.",
+          "en": "I call her."
+        },
+        {
+          "es": "Me ayudas.",
+          "en": "You help me."
+        },
+        {
+          "es": "Nos conocen.",
+          "en": "They know us."
+        },
+        {
+          "es": "Los quiero.",
+          "en": "I want them."
+        },
+        {
+          "es": "Lo necesito (algo).",
+          "en": "I need it."
+        }
+      ]
+    },
+    {
+      "id": "op-11",
+      "sentence": "Your parents are nice. I like ___ a lot.",
+      "options": [
+        "they",
+        "them",
+        "their"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "wrong": {
+        "they": {
+          "en": "“they” is a subject form; it goes before the verb.",
+          "es": "«they» es forma de sujeto; va antes del verbo."
+        },
+        "their": {
+          "en": "“their” shows possession and needs a noun after it.",
+          "es": "«their» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "I know them.",
+        "I help them."
+      ],
+      "tr": {
+        "en": "Your parents are nice. I like them a lot.",
+        "es": "Tus papás son amables. Me caen muy bien."
+      }
+    },
+    {
+      "id": "op-12",
+      "sentence": "Do you know my sister? Yes, ___.",
+      "options": [
+        "I her know",
+        "I know she",
+        "I know her"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "Subject, verb, object pronoun.",
+        "es": "Sujeto, verbo, pronombre de objeto."
+      },
+      "wrong": {
+        "I her know": {
+          "en": "The pronoun goes after the verb, not before it.",
+          "es": "El pronombre va después del verbo, no antes."
+        },
+        "I know she": {
+          "en": "“she” is a subject form; it goes before the verb.",
+          "es": "«she» es forma de sujeto; va antes del verbo."
+        }
+      },
+      "examples": [
+        "We know him.",
+        "He knows us."
+      ],
+      "tr": {
+        "en": "Do you know my sister? Yes, I know her.",
+        "es": "¿Conoces a mi hermana? Sí, la conozco."
+      }
+    },
+    {
+      "id": "op-13",
+      "sentence": "The photo is for my friend and ___.",
+      "options": [
+        "me",
+        "I",
+        "my"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After a preposition you need the object form.",
+        "es": "Después de una preposición va la forma de objeto."
+      },
+      "wrong": {
+        "I": {
+          "en": "After “for” you need the object form, also with two people.",
+          "es": "Después de «for» va la forma de objeto, también con dos personas."
+        },
+        "my": {
+          "en": "“my” shows possession and needs a noun after it.",
+          "es": "«my» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "It is for my mother and me.",
+        "Wait for us."
+      ],
+      "tr": {
+        "en": "The photo is for my friend and me.",
+        "es": "La foto es para mi amigo y para mí."
+      }
+    },
+    {
+      "id": "op-14",
+      "sentence": "Do you want this sandwich? Yes, I ___.",
+      "options": [
+        "want",
+        "want it",
+        "it want"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "Do not drop “it” after the verb.",
+        "es": "No quites «it» después del verbo."
+      },
+      "wrong": {
+        "want": {
+          "en": "“want” needs its object here: “it”.",
+          "es": "Aquí «want» necesita su objeto: «it»."
+        },
+        "it want": {
+          "en": "The pronoun cannot go before the verb.",
+          "es": "El pronombre no puede ir antes del verbo."
+        }
+      },
+      "examples": [
+        "I need it.",
+        "I have it."
+      ],
+      "tr": {
+        "en": "Do you want this sandwich? Yes, I want it.",
+        "es": "¿Quieres este sándwich? Sí, lo quiero."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "op-15",
+      "es": "Nice shoes! I want them.",
+      "target": "them",
+      "tr": {
+        "en": "Nice shoes! I want them.",
+        "es": "¡Qué bonitos zapatos! Los quiero."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "more than one thing after the verb",
+            "es": "más de una cosa después del verbo"
+          }
+        },
+        {
+          "text": {
+            "en": "one thing after the verb",
+            "es": "una sola cosa después del verbo"
+          },
+          "wrong": {
+            "en": "The noun is plural: “shoes”.",
+            "es": "El sustantivo es plural: «shoes»."
+          }
+        },
+        {
+          "text": {
+            "en": "the people who want something",
+            "es": "las personas que quieren algo"
+          },
+          "wrong": {
+            "en": "The one who wants is “I”.",
+            "es": "Quien quiere es «I»."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "op-16",
+      "sentence": "He is my teacher. I listen to ___.",
+      "options": [
+        "he",
+        "it",
+        "him"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "After a preposition you need the object form.",
+        "es": "Después de una preposición va la forma de objeto."
+      },
+      "wrong": {
+        "he": {
+          "en": "“he” is a subject form; it goes before the verb.",
+          "es": "«he» es forma de sujeto; va antes del verbo."
+        },
+        "it": {
+          "en": "“it” is for things; a teacher is a person.",
+          "es": "«it» es para cosas; un maestro es una persona."
+        }
+      },
+      "examples": [
+        "Listen to me.",
+        "Look at him."
+      ],
+      "tr": {
+        "en": "He is my teacher. I listen to him.",
+        "es": "Él es mi maestro. Lo escucho."
+      }
+    },
+    {
+      "id": "op-17",
+      "sentence": "My sister has a dog. She walks ___ every morning.",
+      "options": [
+        "it",
+        "its",
+        "them"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "One dog: “it”.",
+        "es": "Un perro: «it»."
+      },
+      "wrong": {
+        "its": {
+          "en": "“its” shows possession and needs a noun after it.",
+          "es": "«its» indica posesión y necesita un sustantivo después."
+        },
+        "them": {
+          "en": "“them” is for several; here there is only one thing.",
+          "es": "«them» es para varios; aquí hay una sola cosa."
+        }
+      },
+      "examples": [
+        "I like it.",
+        "I love it."
+      ],
+      "tr": {
+        "en": "My sister has a dog. She walks it every morning.",
+        "es": "Mi hermana tiene un perro. Lo pasea cada mañana."
+      }
+    },
+    {
+      "id": "op-18",
+      "sentence": "Please come! We are waiting for ___.",
+      "options": [
+        "your",
+        "you",
+        "yours"
+      ],
+      "correct": 1,
+      "why": {
+        "en": "“you” has the same subject and object form.",
+        "es": "«you» tiene la misma forma como sujeto y como objeto."
+      },
+      "wrong": {
+        "your": {
+          "en": "“your” shows possession and needs a noun after it.",
+          "es": "«your» indica posesión y necesita un sustantivo después."
+        },
+        "yours": {
+          "en": "“yours” means something of yours, not you.",
+          "es": "«yours» significa «el tuyo», no tú."
+        }
+      },
+      "examples": [
+        "I love you.",
+        "This is for you."
+      ],
+      "tr": {
+        "en": "Please come! We are waiting for you.",
+        "es": "¡Ven, por favor! Te estamos esperando."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "op-19",
+      "es": "I like it.",
+      "target": "it",
+      "tr": {
+        "en": "I like it.",
+        "es": "Me gusta."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the pronoun is optional, as in Spanish",
+            "es": "el pronombre es opcional, como en español"
+          },
+          "wrong": {
+            "en": "In English “I like” alone is not a full answer.",
+            "es": "En inglés «I like» solo no es una respuesta completa."
+          }
+        },
+        {
+          "text": {
+            "en": "the verb needs an object, so the pronoun stays",
+            "es": "el verbo necesita objeto, por eso el pronombre no se quita"
+          }
+        },
+        {
+          "text": {
+            "en": "it is the subject of the sentence",
+            "es": "es el sujeto de la oración"
+          },
+          "wrong": {
+            "en": "The subject is “I”; the thing liked is the object.",
+            "es": "El sujeto es «I»; lo que gusta es el objeto."
+          }
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "op-20",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "conmigo",
+          "en": "with me"
+        },
+        {
+          "es": "para él",
+          "en": "for him"
+        },
+        {
+          "es": "sin ella",
+          "en": "without her"
+        },
+        {
+          "es": "con nosotros",
+          "en": "with us"
+        },
+        {
+          "es": "para ellos",
+          "en": "for them"
+        },
+        {
+          "es": "para ti",
+          "en": "for you"
+        }
+      ]
+    },
+    {
+      "id": "op-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "This is my mother. I love ___.",
+      "answers": [
+        "her"
+      ],
+      "tr": {
+        "en": "This is my mother. I love her.",
+        "es": "Ella es mi mamá. La quiero."
+      },
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      }
+    },
+    {
+      "id": "op-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "My uncle is nice. We like ___.",
+      "answers": [
+        "him"
+      ],
+      "tr": {
+        "en": "My uncle is nice. We like him.",
+        "es": "Mi tío es amable. Nos cae bien."
+      },
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      }
+    },
+    {
+      "id": "op-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "These apples are bad. Don’t eat ___.",
+      "answers": [
+        "them"
+      ],
+      "accept": [
+        [
+          "any"
+        ]
+      ],
+      "tr": {
+        "en": "These apples are bad. Don’t eat them.",
+        "es": "Estas manzanas están malas. No las comas."
+      },
+      "why": {
+        "en": "Several apples: “them”.",
+        "es": "Varias manzanas: «them»."
+      }
+    },
+    {
+      "id": "op-21",
+      "sentence": "Our teacher is very good. She helps ___ a lot.",
+      "options": [
+        "we",
+        "our",
+        "us"
+      ],
+      "correct": 2,
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "wrong": {
+        "we": {
+          "en": "“we” is a subject form; it goes before the verb.",
+          "es": "«we» es forma de sujeto; va antes del verbo."
+        },
+        "our": {
+          "en": "“our” shows possession and needs a noun after it.",
+          "es": "«our» indica posesión y necesita un sustantivo después."
+        }
+      },
+      "examples": [
+        "He teaches us.",
+        "They know us."
+      ],
+      "tr": {
+        "en": "Our teacher is very good. She helps us a lot.",
+        "es": "Nuestra maestra es muy buena. Nos ayuda mucho."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "op-22",
+      "es": "He calls us every night.",
+      "target": "us",
+      "tr": {
+        "en": "He calls us every night.",
+        "es": "Él nos llama cada noche."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the subject form for a group",
+            "es": "la forma de sujeto para un grupo"
+          },
+          "wrong": {
+            "en": "After the verb we need the object form.",
+            "es": "Después del verbo va la forma de objeto."
+          }
+        },
+        {
+          "text": {
+            "en": "a word that shows ownership",
+            "es": "una palabra que indica posesión"
+          },
+          "wrong": {
+            "en": "No noun follows, so nothing is owned here.",
+            "es": "No sigue ningún sustantivo, así que no hay posesión."
+          }
+        },
+        {
+          "text": {
+            "en": "the object form for a group with the speaker",
+            "es": "la forma de objeto para un grupo con el que habla"
+          }
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "op-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I have a new phone. Look at ___.",
+      "answers": [
+        "it"
+      ],
+      "accept": [
+        [
+          "this"
+        ]
+      ],
+      "tr": {
+        "en": "I have a new phone. Look at it.",
+        "es": "Tengo un celular nuevo. Míralo."
+      },
+      "why": {
+        "en": "One thing after a preposition: “it”.",
+        "es": "Una cosa después de una preposición: «it»."
+      }
+    },
+    {
+      "id": "op-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I am hungry. Please give ___ some bread.",
+      "answers": [
+        "me"
+      ],
+      "tr": {
+        "en": "I am hungry. Please give me some bread.",
+        "es": "Tengo hambre. Dame pan, por favor."
+      },
+      "why": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      }
+    },
+    {
+      "id": "op-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Can you help I?",
+      "wrongIndex": 3,
+      "answer": "me",
+      "explain": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "tr": {
+        "en": "Can you help me?",
+        "es": "¿Me puedes ayudar?"
+      }
+    },
+    {
+      "id": "op-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "This letter is for she.",
+      "wrongIndex": 4,
+      "answer": "her",
+      "explain": {
+        "en": "After a preposition you need the object form.",
+        "es": "Después de una preposición va la forma de objeto."
+      },
+      "tr": {
+        "en": "This letter is for her.",
+        "es": "Esta carta es para ella."
+      }
+    },
+    {
+      "id": "op-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Call we tomorrow.",
+      "wrongIndex": 1,
+      "answer": "us",
+      "explain": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "tr": {
+        "en": "Call us tomorrow.",
+        "es": "Llámanos mañana."
+      }
+    },
+    {
+      "id": "op-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "I have two books. Do you want it?",
+      "wrongIndex": 7,
+      "answer": "them",
+      "accept": [
+        "one"
+      ],
+      "explain": {
+        "en": "Two books: “them”.",
+        "es": "Dos libros: «them»."
+      },
+      "tr": {
+        "en": "I have two books. Do you want them?",
+        "es": "Tengo dos libros. ¿Los quieres?"
+      }
+    },
+    {
+      "id": "op-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "My father is busy. Don’t call he.",
+      "wrongIndex": 6,
+      "answer": "him",
+      "explain": {
+        "en": "After a verb you need the object form.",
+        "es": "Después de un verbo va la forma de objeto."
+      },
+      "tr": {
+        "en": "My father is busy. Don’t call him.",
+        "es": "Mi papá está ocupado. No lo llames."
+      }
+    },
+    {
+      "id": "op-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "I",
+        "we",
+        "they"
+      ],
+      "es": "Please wait for ___.",
+      "word": "I",
+      "answer": "me",
+      "tr": {
+        "en": "Please wait for me.",
+        "es": "Espérame, por favor."
+      },
+      "why": {
+        "en": "“I” becomes “me” after “for”.",
+        "es": "«I» cambia a «me» después de «for»."
+      }
+    },
+    {
+      "id": "op-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "he",
+        "she",
+        "it"
+      ],
+      "es": "Your uncle is here. Say hello to ___.",
+      "word": "he",
+      "answer": "him",
+      "tr": {
+        "en": "Your uncle is here. Say hello to him.",
+        "es": "Tu tío está aquí. Salúdalo."
+      },
+      "why": {
+        "en": "“he” becomes “him”.",
+        "es": "«he» cambia a «him»."
+      }
+    },
+    {
+      "id": "op-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "she",
+        "he",
+        "we"
+      ],
+      "es": "My sister is tired. Please help ___.",
+      "word": "she",
+      "answer": "her",
+      "tr": {
+        "en": "My sister is tired. Please help her.",
+        "es": "Mi hermana está cansada. Ayúdala, por favor."
+      },
+      "why": {
+        "en": "“she” becomes “her” after a verb.",
+        "es": "«she» cambia a «her» después del verbo."
+      }
+    },
+    {
+      "id": "op-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "we",
+        "they",
+        "I"
+      ],
+      "es": "My aunt calls ___ every summer. We love it.",
+      "word": "we",
+      "answer": "us",
+      "tr": {
+        "en": "My aunt calls us every summer. We love it.",
+        "es": "Mi tía nos llama cada verano. Nos encanta."
+      },
+      "why": {
+        "en": "“we” becomes “us”.",
+        "es": "«we» cambia a «us»."
+      }
+    },
+    {
+      "id": "op-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "they",
+        "he",
+        "it"
+      ],
+      "es": "The children are in the park. Can you see ___?",
+      "word": "they",
+      "answer": "them",
+      "tr": {
+        "en": "The children are in the park. Can you see them?",
+        "es": "Los niños están en el parque. ¿Los ves?"
+      },
+      "why": {
+        "en": "“they” becomes “them”.",
+        "es": "«they» cambia a «them»."
+      }
+    },
+    {
+      "id": "op-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I see him at work.",
+        "es": "Lo veo en el trabajo."
+      },
+      "es": "I see him at work.",
+      "accept": [
+        "At work I see him."
+      ]
+    },
+    {
+      "id": "op-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Can you tell me your name?",
+        "es": "¿Me puedes decir tu nombre?"
+      },
+      "es": "Can you tell me your name?"
+    },
+    {
+      "id": "op-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We play games with them.",
+        "es": "Jugamos con ellos."
+      },
+      "es": "We play games with them."
+    },
+    {
+      "id": "op-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She doesn’t like it.",
+        "es": "A ella no le gusta."
+      },
+      "es": "She doesn’t like it."
+    },
+    {
+      "id": "op-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This cake is for you.",
+        "es": "Este pastel es para ti."
+      },
+      "es": "This cake is for you."
+    },
+    {
+      "id": "op-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "I know them.",
+        "es": "Los conozco."
+      },
+      "answer": "I don't know them.",
+      "accept": [
+        "I do not know them."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "“don’t” goes before the verb; the pronoun stays after it.",
+        "es": "«don’t» va antes del verbo; el pronombre sigue después."
+      }
+    },
+    {
+      "id": "op-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "You remember her.",
+        "es": "Te acuerdas de ella."
+      },
+      "answer": "Do you remember her?",
+      "wordIds": [],
+      "why": {
+        "en": "“Do” goes first; the pronoun stays after the verb.",
+        "es": "«Do» va primero; el pronombre sigue después del verbo."
+      }
+    },
+    {
+      "id": "op-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "I call him on Sundays. (She)",
+        "es": "Lo llamo los domingos. (She)"
+      },
+      "answer": "She calls him on Sundays.",
+      "accept": [
+        "On Sundays she calls him.",
+        "On Sundays, she calls him."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "The verb takes -s; the pronoun does not change.",
+        "es": "El verbo lleva -s; el pronombre no cambia."
+      }
+    },
+    {
+      "id": "op-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-negative"
+      },
+      "prompt": {
+        "en": "He listens to me.",
+        "es": "Él me escucha."
+      },
+      "answer": "He doesn't listen to me.",
+      "accept": [
+        "He does not listen to me."
+      ],
+      "wordIds": [],
+      "why": {
+        "en": "“doesn’t” + base verb; “me” stays after “to”.",
+        "es": "«doesn’t» + verbo base; «me» se queda después de «to»."
+      }
+    },
+    {
+      "id": "op-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-statement",
+        "to": "en-question"
+      },
+      "prompt": {
+        "en": "They want it.",
+        "es": "Ellos lo quieren."
+      },
+      "answer": "Do they want it?",
+      "wordIds": [],
+      "why": {
+        "en": "A question keeps the object “it”.",
+        "es": "La pregunta conserva el objeto «it»."
+      }
+    }
+  ]
+}

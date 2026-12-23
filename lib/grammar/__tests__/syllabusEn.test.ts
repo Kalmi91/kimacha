@@ -23,17 +23,17 @@ const GRAMMAR_UNITS = getGrammarUnits();
 // The B1 and B2 lessons written so far, in syllabus order (B2 grows lesson by lesson).
 const C1_WRITTEN: string[] = ['negative_inversion', 'cleft_sentences', 'conditional_inversion', 'subjunctive_hypothetical', 'verb_patterns_advanced', 'participle_clauses', 'reduced_relative', 'nominalization', 'hedging_language', 'discourse_markers', 'ellipsis_substitution', 'phrasal_verbs_c1'];
 const B2_WRITTEN: string[] = ['past_perfect_continuous', 'future_continuous_perfect', 'ability_past', 'third_conditional', 'wish_if_only', 'conditional_connectors', 'passive_advanced', 'causative_have', 'reporting_verbs', 'non_defining_relative', 'quantifiers', 'comparison_advanced', 'linking_contrast', 'purpose_result', 'phrasal_verbs'];
-const B1_WRITTEN: string[] = ['present_perfect_vs_past', 'present_perfect_continuous', 'past_continuous', 'past_perfect', 'used_to', 'will_vs_going_to', 'first_conditional', 'second_conditional', 'modals_obligation_advice', 'modals_deduction', 'passive_voice', 'defining_relative_clauses', 'reported_speech', 'gerund_vs_infinitive', 'question_tags'];
+const B1_WRITTEN: string[] = ['present_perfect_vs_past', 'present_perfect_continuous', 'past_continuous', 'past_perfect', 'used_to', 'will_vs_going_to', 'first_conditional', 'second_conditional', 'modals_obligation_advice', 'modals_deduction', 'passive_voice', 'defining_relative_clauses', 'reported_speech', 'gerund_vs_infinitive', 'question_tags', 'reflexive_pronouns', 'indirect_questions', 'so_such'];
 
 describe('English grammar syllabus (lang = en)', () => {
-  it('has the 63 grammar topics of the English topic tree, levels A1, A2, B1, B2 and C1', () => {
+  it('has the 75 grammar topics of the English topic tree, levels A1, A2, B1, B2 and C1', () => {
     expect(syllabusLevels('en')).toEqual(['A1', 'A2', 'B1', 'B2', 'C1']);
-    expect(syllabusForLevel('A1', 'en')).toHaveLength(13);
-    expect(syllabusForLevel('A2', 'en')).toHaveLength(8);
-    expect(syllabusForLevel('B1', 'en')).toHaveLength(15);
+    expect(syllabusForLevel('A1', 'en')).toHaveLength(17);
+    expect(syllabusForLevel('A2', 'en')).toHaveLength(13);
+    expect(syllabusForLevel('B1', 'en')).toHaveLength(18);
     expect(syllabusForLevel('B2', 'en')).toHaveLength(15);
     expect(syllabusForLevel('C1', 'en')).toHaveLength(12);
-    expect(lessonCoverage('en').planned).toBe(63);
+    expect(lessonCoverage('en').planned).toBe(75);
   });
 
   it('opens A1 with basic_verbs, then the A1 topics in tree order', () => {
@@ -62,7 +62,7 @@ describe('English grammar syllabus (lang = en)', () => {
   });
 
   it('has only the lessons written so far, and nothing is orphaned', () => {
-    expect(lessonCoverage('en').written).toBe(21 + B1_WRITTEN.length + B2_WRITTEN.length + C1_WRITTEN.length);
+    expect(lessonCoverage('en').written).toBe(30 + B1_WRITTEN.length + B2_WRITTEN.length + C1_WRITTEN.length);
     expect(hasLesson('en', 'to_be')).toBe(true);
     expect(hasLesson('en', 'articles')).toBe(true);
     expect(hasLesson('en', 'present_simple')).toBe(true);
@@ -96,7 +96,9 @@ describe('English grammar syllabus (lang = en)', () => {
     expect(nextWrittenTopic('en', 'have_got')?.id).toBe('can_ability');
     expect(nextWrittenTopic('en', 'can_ability')?.id).toBe('question_words');
     expect(nextWrittenTopic('en', 'question_words')?.id).toBe('present_continuous');
-    expect(nextWrittenTopic('en', 'present_continuous')?.id).toBe('past_simple_regular');
+    expect(nextWrittenTopic('en', 'present_continuous')?.id).toBe('object_pronouns');
+    const a1New = ['object_pronouns', 'imperatives', 'some_any', 'would_like', 'past_simple_regular'];
+    a1New.slice(0, -1).forEach((id, i) => expect(nextWrittenTopic('en', id)?.id).toBe(a1New[i + 1]));
     expect(nextWrittenTopic('en', 'past_simple_regular')?.id).toBe('past_simple_irregular');
     expect(nextWrittenTopic('en', 'past_simple_irregular')?.id).toBe('going_to');
     expect(nextWrittenTopic('en', 'going_to')?.id).toBe('will');
@@ -105,7 +107,7 @@ describe('English grammar syllabus (lang = en)', () => {
     expect(nextWrittenTopic('en', 'comparatives')?.id).toBe('superlatives');
     expect(nextWrittenTopic('en', 'superlatives')?.id).toBe('must_have_to');
     for (const id of [...B1_WRITTEN, ...B2_WRITTEN, ...C1_WRITTEN]) expect(hasLesson('en', id)).toBe(true);
-    const chain = ['must_have_to', ...B1_WRITTEN, ...B2_WRITTEN, ...C1_WRITTEN];
+    const chain = ['must_have_to', 'indefinite_pronouns', 'subject_questions', 'adverbs_manner', 'ed_ing_adjectives', 'make_do', ...B1_WRITTEN, ...B2_WRITTEN, ...C1_WRITTEN];
     chain.forEach((id, i) => expect(nextWrittenTopic('en', id)?.id).toBe(chain[i + 1]));
     expect(orphanLessons('en')).toEqual([]);
   });
@@ -132,7 +134,7 @@ describe('Spanish grammar syllabus (default lang) is unchanged', () => {
     expect({ units: GRAMMAR_UNITS.length, topics: GRAMMAR_SYLLABUS.length, fingerprint }).toEqual({
       units: 18,
       topics: 85,
-      fingerprint: '204649e0eb1644e234e6e27f450d3d2100b3617c',
+      fingerprint: '9c5f9b844a9e30fc82840a2a00f417682dd8f8c4', // numerales-ordinales: tercero in its title
     });
   });
 });

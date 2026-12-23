@@ -8,6 +8,8 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, BrutalButton } from '@/components/grammar/Brutal';
 import CheckMark from '@/components/CheckMark';
+import { LineIcon } from '@/components/SpeakButton';
+import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { feedbackBuildTag } from '@/lib/appBuild';
@@ -15,6 +17,7 @@ import { IS_PLAY_BUILD, FEEDBACK_URL } from '@/lib/buildFlavor';
 import { FeedbackHeaderContext } from '@/lib/feedbackHeader';
 import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { loadSession } from '@/lib/cloud/session';
+import { useWideDialog } from '@/lib/useWideLayout';
 
 // Maintainer: "if feedback comes from the web, show the account it was sent from".
 // Web only: the APK has no cloud account, its rows stay as they were. A web visitor
@@ -42,6 +45,7 @@ type Slot = 'inline' | 'corner';
 // The modal's box is a BrutalBox on the brutalist palette, today's card on the classic palette.
 function ModalBox({ children }: { children: ReactNode }) {
   const g = useGrammarColors();
+  const dialog = useWideDialog();
   if (g.brutal) {
     return (
       <BrutalBox testID="feedback-modal" style={styles.brutalModalOuter} boxStyle={styles.brutalModal}>
@@ -49,13 +53,15 @@ function ModalBox({ children }: { children: ReactNode }) {
       </BrutalBox>
     );
   }
-  return <View style={[styles.modal, { backgroundColor: g.paper }]}>{children}</View>;
+  return <View testID="feedback-box" style={[styles.modal, { backgroundColor: g.paper }, dialog.box]}>{children}</View>;
 }
 
 function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props, 'placement'> & { slot: Slot }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // The three looks: the button in the look's own shape with a line icon, on every screen.
+  const look = useSkin().skin.look;
   const s = t();
 
   const [visible, setVisible] = useState(false);
@@ -166,10 +172,16 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
           slot === 'corner' && styles.corner,
           { backgroundColor: colors.tint },
           g.brutal && styles.brutalSlot,
+          look && styles.lookSlot,
         ]}
         onPress={open}
       >
-        {g.brutal ? (
+        {look ? (
+          // The three looks: a line icon in the shape of the level button (One line: no box).
+          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && { backgroundColor: g.paper, borderColor: g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' ? 24 : look === 'radio' ? 10 : 14 }]}>
+            <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={look === 'night' ? g.b : look === 'sweet' || look === 'radio' ? g.a : g.ink} size={24} />
+          </View>
+        ) : g.brutal ? (
           // A square BrutalBox with the fill instead of the circle; the offset is the Learn level chip's, so the shadows match.
           <BrutalBox testID="feedback-fab" fill="a" offset={2} boxStyle={styles.brutalSlotBox}>
             <Text style={styles.slotText}>💬</Text>
@@ -279,6 +291,9 @@ const styles = StyleSheet.create({
   corner: { position: 'absolute', top: 8, right: 8, zIndex: 100 },
   // the native header has no padding at its right end (the web one does): the button's shadow would sit on the screen edge.
   headerEnd: { marginRight: Platform.OS === 'web' ? 0 : 16 },
+  // The three looks' Learn header: as high as the level button.
+  lookSlot: { width: 48, height: 48, backgroundColor: 'transparent' },
+  lookBox: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   brutalSlot: { width: HEADER_CHIP.width + 2, height: HEADER_CHIP.height + 2, borderRadius: 0, backgroundColor: 'transparent' },
   brutalSlotBox: { width: HEADER_CHIP.width, height: HEADER_CHIP.height, alignItems: 'center', justifyContent: 'center' },
   slotText: { fontSize: 15 },

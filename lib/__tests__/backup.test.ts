@@ -270,6 +270,16 @@ describe('validateBackupPayload', () => {
     expect(payload.tables.user_meta[0]).toMatchObject({ pcic_level: 'a2' });
   });
 
+  it.each([0, 1, null])('still restores a backup that carries the removed new-word switch (new_word_gate: %s)', async (value) => {
+    const db = getDb();
+    const payload = JSON.parse(JSON.stringify(await db.exportAll()));
+    payload.tables.learn_settings = [{ pair: 'en-es', no_pile_up: 0, new_word_gate: value }];
+    await db.importAll(validateBackupPayload(payload));
+    await db.setOnboarding('en', 'es');
+    expect(await db.getNoPileUp()).toBe(false);
+    await db.setNoPileUp(true);
+  });
+
   // A German pair is a supported pair: a restore must keep it, not reset it to en-es.
   it('keeps a German pair active after a restore, with its d<id> cards', async () => {
     const db = getDb();

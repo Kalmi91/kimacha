@@ -32,7 +32,7 @@ import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
 import { useNeuralState } from '@/lib/neuralModels';
-import { useSpeakerChoices } from '@/lib/voicePreference';
+import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = appBuildTag();
 
@@ -76,6 +76,7 @@ function StepBtn({ label, onPress, accessibilityLabel }: { label: string; onPres
 export type SettingsSection = 'home' | 'learning' | 'voice' | 'data';
 
 export default function SettingsScreen({ section = 'home' }: { section?: SettingsSection }) {
+  const dialog = useWideDialog();
   const { theme } = useTheme();
   // The active theme in the Themes row (name + sample).
   const { id: skinId, skin: activeSkin, mode } = useSkin();
@@ -103,11 +104,11 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
   const choices = useSpeakerChoices();
   const {
     level, direction, directionSheetOpen, setDirectionSheetOpen, weeklyGoal, dailyNewLimit, againDelaySec,
-    strictAccents, articlePicker, tiredButton, missCap, fatigueDetector, newWordGate, noPileUp, newAmongReviews, introCard, goalReached, missingVoices, resetLevels, hasGrammarProgress, resetOpen,
+    strictAccents, articlePicker, tiredButton, missCap, fatigueDetector, noPileUp, newAmongReviews, introCard, goalReached, missingVoices, resetLevels, hasGrammarProgress, resetOpen,
     setResetOpen, examSeeded, handleStrictAccentsToggle, handleArticlePickerToggle, handleSelectDirection,
     handleWeeklyGoalChange, handleDailyNewLimitChange, handleAgainDelayChange, handleBackup, handleRestore,
     handleResetDeck, handleResetGrammar, handleSeedExamA1,
-    handleTiredButtonToggle, handleMissCapToggle, handleFatigueDetectorToggle, handleNewWordGateToggle, handleNoPileUpToggle, handleNewAmongReviewsToggle, handleIntroCardToggle,
+    handleTiredButtonToggle, handleMissCapToggle, handleFatigueDetectorToggle, handleNoPileUpToggle, handleNewAmongReviewsToggle, handleIntroCardToggle,
   } = useSettingsScreen();
 
   // the language's own name for the hint ("Magyar"), not its code.
@@ -334,14 +335,6 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
 
       <Row>
         <View style={styles.difficultyLabelBox}>
-          <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.newWordGate}</Text>
-          <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.settings.newWordGateHint}</Text>
-        </View>
-        <BrutalSwitch testID="settings-new-word-gate" accessibilityLabel={s.settings.newWordGate} value={newWordGate} onValueChange={handleNewWordGateToggle} />
-      </Row>
-
-      <Row>
-        <View style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.noPileUp}</Text>
           <Text style={[styles.sectionHint, { color: colors.tabIconDefault }]}>{s.settings.noPileUpHint}</Text>
         </View>
@@ -427,8 +420,8 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       {/* small sheet with the two directions, the
           current one ticked, modeled on LevelPickerSheet (components/LevelPickerSheet.tsx). */}
       <Modal visible={section === 'learning' && directionSheetOpen} transparent animationType="slide" onRequestClose={() => setDirectionSheetOpen(false)}>
-        <Pressable style={styles.sheetOverlay} onPress={() => setDirectionSheetOpen(false)}>
-          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g)]} onPress={() => {}}>
+        <Pressable style={[styles.sheetOverlay, dialog.overlay]} onPress={() => setDirectionSheetOpen(false)}>
+          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]} onPress={() => {}}>
             <TitleText style={[styles.sheetTitle, { color: colors.text }]}>{s.settings.chooseDirection}</TitleText>
             <ScrollView style={{ maxHeight: sheetListMax }}>
             {supportedPairs.map(([src, tgt]) => {

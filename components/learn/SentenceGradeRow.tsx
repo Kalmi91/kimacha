@@ -6,6 +6,7 @@ import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, actionTextColor, useButtonVariant } from '@/components/grammar/Brutal';
 import { legibleOn } from '@/constants/Skins';
+import { useSkin } from '@/lib/useSkin';
 
 // the word card's "Didn't know" / "Knew it" override button row after Check
 // (PcicRevealedAnswer.tsx), on the sentence cards too, with the same look. The sentence card
@@ -27,13 +28,16 @@ export default function SentenceGradeRow({
   const g = useGrammarColors();
   const variant = useButtonVariant();
   const stacked = variant === 'stacked';
+  const { look } = useSkin().skin;
 
   return (
     <View testID="sentence-grades" style={[styles.gradesRow, g.brutal && stacked && styles.gradesStacked]}>
       {GRADES.map((gr) => {
         const isPre = (result === 'correct') === (gr === 'good');
         if (g.brutal) {
-          const fill = gr === 'good' ? 'b' : 'a';
+          // One line and Sweet: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
+          const filled = look === 'line' || look === 'sweet' || look === 'radio';
+          const fill = !filled ? (gr === 'good' ? 'b' : 'a') : gr === 'good' ? 'a' : 'paper';
           const labelColor = actionTextColor(g, fill, variant);
           return (
             <BrutalBox
@@ -43,7 +47,7 @@ export default function SentenceGradeRow({
               offset={2}
               action
               style={stacked ? styles.brutalGradeStacked : styles.brutalGrade}
-              boxStyle={stacked ? styles.brutalGradeBoxStacked : styles.brutalGradeBox}
+              boxStyle={[stacked ? styles.brutalGradeBoxStacked : styles.brutalGradeBox, filled && gr === 'again' && { borderWidth: 1.5, borderColor: g.a }]}
               onPress={() => onOverride(gr === 'good')}
             >
               <Text

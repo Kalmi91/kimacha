@@ -24,7 +24,6 @@ export type LearnerField =
   | 'tiredButton'
   | 'missCap'
   | 'fatigueDetector'
-  | 'newWordGate'
   | 'noPileUp'
   | 'introCard'
   | 'againDelaySec'
@@ -45,7 +44,6 @@ export interface LearnerState {
   tiredButton: boolean;
   missCap: boolean;
   fatigueDetector: boolean;
-  newWordGate: boolean;
   noPileUp: boolean;
   introCard: boolean;
   againDelaySec: number;
@@ -63,7 +61,6 @@ export interface LearnerActions {
   setTiredButton: (v: boolean) => Promise<void>;
   setMissCap: (v: boolean) => Promise<void>;
   setFatigueDetector: (v: boolean) => Promise<void>;
-  setNewWordGate: (v: boolean) => Promise<void>;
   setNoPileUp: (v: boolean) => Promise<void>;
   setIntroCard: (v: boolean) => Promise<void>;
   setAgainDelaySec: (sec: number) => Promise<void>;
@@ -84,7 +81,6 @@ export class LearnerStore {
     tiredButton: false,
     missCap: false,
     fatigueDetector: false,
-    newWordGate: true,
     noPileUp: true,
     introCard: true,
     againDelaySec: DEFAULT_AGAIN_DELAY_SEC,
@@ -134,7 +130,6 @@ export class LearnerStore {
     if (want('tiredButton')) patch.tiredButton = await db.getTiredButton();
     if (want('missCap')) patch.missCap = await db.getMissCap();
     if (want('fatigueDetector')) patch.fatigueDetector = await db.getFatigueDetector();
-    if (want('newWordGate')) patch.newWordGate = await db.getNewWordGate();
     if (want('noPileUp')) patch.noPileUp = await db.getNoPileUp();
     if (want('introCard')) patch.introCard = await db.getIntroCard();
     if (want('againDelaySec')) patch.againDelaySec = await db.getAgainDelaySec();
@@ -180,11 +175,6 @@ export class LearnerStore {
     await getDb().setFatigueDetector(v);
   };
 
-  setNewWordGate = async (v: boolean) => {
-    this.commit({ newWordGate: v });
-    await getDb().setNewWordGate(v);
-  };
-
   setNoPileUp = async (v: boolean) => {
     this.commit({ noPileUp: v });
     await getDb().setNoPileUp(v);
@@ -219,7 +209,6 @@ export class LearnerStore {
     setTiredButton: this.setTiredButton,
     setMissCap: this.setMissCap,
     setFatigueDetector: this.setFatigueDetector,
-    setNewWordGate: this.setNewWordGate,
     setNoPileUp: this.setNoPileUp,
     setIntroCard: this.setIntroCard,
     setAgainDelaySec: this.setAgainDelaySec,

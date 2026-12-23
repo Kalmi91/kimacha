@@ -54,7 +54,6 @@ beforeEach(async () => {
   await db.setMissCap(false);
   await db.setTiredButton(false);
   await db.setFatigueDetector(false);
-  await db.setNewWordGate(true);
   await db.setIntroCard(true);
   await db.resetGameProgress(FLOW_GAME_ID);
 });
@@ -144,9 +143,9 @@ it('the switch off, another level and a sentence card keep the typing card', asy
   expect(upper.result.current.introActive).toBe(false);
 });
 
-it('a card that was already asked (learning) is a typing card even at A1', async () => {
+it('a card that was already asked on an earlier day (learning) is a typing card even at A1', async () => {
   const db = getDb();
-  await db.upsertPcicCard({ itemId: 'a1-w0', state: 'learning', step: 0, ease: 2.5, interval: 0, reps: 1, lapses: 0, due: reviewDay, lastReview: day, introducedAt: day });
+  await db.upsertPcicCard({ itemId: 'a1-w0', state: 'learning', step: 0, ease: 2.5, interval: 0, reps: 1, lapses: 0, due: reviewDay, lastReview: day, introducedAt: reviewDay });
   const hook = await open();
   expect(hook.result.current.current?.itemId).toBe('a1-w0');
   expect(hook.result.current.introActive).toBe(false);

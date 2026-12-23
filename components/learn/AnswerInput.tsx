@@ -4,9 +4,11 @@ import { TextInput, type StyleProp, type TextInputProps, type TextStyle } from '
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { themedInputStyle } from '@/components/grammar/Themed';
 import { answerInputProps } from '@/lib/inputProps';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
+import { useReaskOnTap } from '@/lib/learn/useReaskOnTap';
 import { noWebOutline } from '@/lib/gradientStyle';
 import { t } from '@/lib/i18n';
 import { useAccentKeys } from './useAccentKeys';
@@ -33,17 +35,22 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // Kitchen radio's second colour (yellow) and Sweet's (pale pink) do not show as a frame on white: the filled colour.
+  // One line's is the red line, which reads as "wrong": the ink.
+  const look = useSkin().skin.look;
+  const focusColor = look === 'radio' || look === 'sweet' ? g.a : look === 'line' ? g.ink : g.b;
   const inputRef = useRef<TextInput>(null);
   useImperativeHandle(outerRef, () => inputRef.current as TextInput); // the caller's ref (object or callback) points at the field
   const [focused, setFocused] = useState(false);
   useFocusOnNewCard(inputRef, ready && !bare, cardKey);
+  const onPress = useReaskOnTap(inputRef, rest.editable !== false);
   const accent = useAccentKeys(target, rest.editable === false || !!bare, value ?? '', onChangeText ?? (() => {}), inputRef, colors, g);
   const input = (
     <TextInput
       key={cardKey}
       ref={inputRef}
-      style={bare ? style : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: g.b, borderWidth: 2, ...noWebOutline() }, style]}
-      value={value} onChangeText={onChangeText} onSelectionChange={accent.onSelectionChange}
+      style={bare ? style : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: focusColor, borderWidth: 2, ...noWebOutline() }, style]}
+      value={value} onChangeText={onChangeText} onSelectionChange={accent.onSelectionChange} onPress={onPress}
       onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
       placeholder={bare ? placeholder : placeholder ?? t().card.typeIn(target)}
       placeholderTextColor={colors.tabIconDefault}

@@ -1,0 +1,1758 @@
+{
+  "schema": 2,
+  "topic": "adverbs_manner",
+  "level": "A2",
+  "title": {
+    "en": "Adverbs of Manner",
+    "es": "Adverbios de modo"
+  },
+  "body": [
+    {
+      "kind": "text",
+      "text": {
+        "en": "An adjective describes a person or thing: “She is careful.” An adverb of manner says how someone does something: “She drives carefully.” Most adverbs are adjective + -ly. Where Spanish says “con cuidado” or “rápidamente”, English uses one adverb.",
+        "es": "Un adjetivo describe a una persona o cosa: «She is careful». Un adverbio de modo dice cómo se hace algo: «She drives carefully». La mayoría son adjetivo + -ly. Donde el español dice «con cuidado» o «rápidamente», el inglés usa un solo adverbio."
+      }
+    },
+    {
+      "kind": "table",
+      "id": "am-forms",
+      "title": {
+        "en": "Spelling and irregulars",
+        "es": "Ortografía e irregulares"
+      },
+      "header": [
+        {
+          "en": "adjective",
+          "es": "adjetivo"
+        },
+        {
+          "en": "adverb",
+          "es": "adverbio"
+        }
+      ],
+      "rows": [
+        [
+          "quick",
+          "quickly"
+        ],
+        [
+          "careful",
+          "carefully"
+        ],
+        [
+          "happy",
+          "happily"
+        ],
+        [
+          "easy",
+          "easily"
+        ],
+        [
+          "terrible",
+          "terribly"
+        ],
+        [
+          "good",
+          "well"
+        ],
+        [
+          "fast",
+          "fast"
+        ],
+        [
+          "hard",
+          "hard"
+        ],
+        [
+          "late",
+          "late"
+        ]
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Where does it go?",
+        "es": "¿Dónde va?"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "After the verb.",
+            "es": "Después del verbo."
+          },
+          "examples": [
+            {
+              "es": "He speaks slowly.",
+              "tr": {
+                "en": "He speaks slowly.",
+                "es": "Él habla despacio."
+              }
+            },
+            {
+              "es": "They sang beautifully.",
+              "tr": {
+                "en": "They sang beautifully.",
+                "es": "Cantaron muy bonito."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "After the object, never between verb and object.",
+            "es": "Después del objeto, nunca entre verbo y objeto."
+          },
+          "examples": [
+            {
+              "es": "She speaks English well.",
+              "tr": {
+                "en": "She speaks English well.",
+                "es": "Ella habla bien inglés."
+              }
+            },
+            {
+              "es": "I read the email quickly.",
+              "tr": {
+                "en": "I read the email quickly.",
+                "es": "Leí el correo rápido."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": {
+        "en": "Adjective or adverb?",
+        "es": "¿Adjetivo o adverbio?"
+      },
+      "items": [
+        {
+          "text": {
+            "en": "After be, look, feel, seem: an adjective.",
+            "es": "Después de be, look, feel, seem: adjetivo."
+          },
+          "examples": [
+            {
+              "es": "The test was easy.",
+              "tr": {
+                "en": "The test was easy.",
+                "es": "El examen fue fácil."
+              }
+            },
+            {
+              "es": "You look happy.",
+              "tr": {
+                "en": "You look happy.",
+                "es": "Te ves contento."
+              }
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With an action verb: an adverb.",
+            "es": "Con un verbo de acción: adverbio."
+          },
+          "examples": [
+            {
+              "es": "I passed the test easily.",
+              "tr": {
+                "en": "I passed the test easily.",
+                "es": "Pasé el examen fácilmente."
+              }
+            },
+            {
+              "es": "The kids played happily.",
+              "tr": {
+                "en": "The kids played happily.",
+                "es": "Los niños jugaron felices."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "“Hardly” means “almost not”. “I work hard” = trabajo mucho; “I hardly work” = casi no trabajo.",
+        "es": "«Hardly» significa «casi no». «I work hard» = trabajo mucho; «I hardly work» = casi no trabajo."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Friendly, lovely and lonely end in -ly but are adjectives.",
+        "es": "Friendly, lovely y lonely terminan en -ly, pero son adjetivos."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "en": "Never “She speaks very well English”. Say “She speaks English very well”.",
+        "es": "Nunca «She speaks very well English». Di «She speaks English very well»."
+      }
+    }
+  ],
+  "speak": {
+    "en": "An adverb of manner says how you do something: «She drives carefully». Most are adjective plus -ly. Good becomes well; fast, hard and late do not change. The adverb goes after the verb or the object: «He speaks English well». After be and look use an adjective.",
+    "es": "Un adverbio de modo dice cómo haces algo: «She drives carefully». Casi todos son adjetivo más -ly. Good cambia a well; fast, hard y late no cambian. El adverbio va después del verbo o del objeto: «He speaks English well». Después de be y look va un adjetivo."
+  },
+  "glossary": [
+    {
+      "word": "answers",
+      "gloss": {
+        "en": "gives a reply",
+        "es": "responde"
+      }
+    },
+    {
+      "word": "dancers",
+      "gloss": {
+        "en": "people who dance",
+        "es": "bailarines"
+      }
+    },
+    {
+      "word": "dances",
+      "gloss": {
+        "en": "moves to music",
+        "es": "baila"
+      }
+    },
+    {
+      "word": "drivers",
+      "gloss": {
+        "en": "people who drive",
+        "es": "conductores"
+      }
+    },
+    {
+      "word": "loves",
+      "gloss": {
+        "en": "likes very much",
+        "es": "ama, le encanta"
+      }
+    },
+    {
+      "word": "readers",
+      "gloss": {
+        "en": "people who read",
+        "es": "lectores"
+      }
+    },
+    {
+      "word": "runners",
+      "gloss": {
+        "en": "people who run",
+        "es": "corredores"
+      }
+    },
+    {
+      "word": "sounds",
+      "gloss": {
+        "en": "seems when you hear it",
+        "es": "suena"
+      }
+    },
+    {
+      "word": "workers",
+      "gloss": {
+        "en": "people who work",
+        "es": "trabajadores"
+      }
+    },
+    {
+      "word": "beautifully",
+      "gloss": {
+        "en": "in a beautiful way",
+        "es": "de forma hermosa"
+      }
+    },
+    {
+      "word": "beauty",
+      "gloss": {
+        "en": "being beautiful",
+        "es": "belleza"
+      }
+    },
+    {
+      "word": "careful",
+      "gloss": {
+        "en": "paying attention",
+        "es": "cuidadoso"
+      }
+    },
+    {
+      "word": "carefully",
+      "gloss": {
+        "en": "in a careful way",
+        "es": "con cuidado"
+      }
+    },
+    {
+      "word": "dangerous",
+      "gloss": {
+        "en": "not safe",
+        "es": "peligroso"
+      }
+    },
+    {
+      "word": "dangerously",
+      "gloss": {
+        "en": "in a dangerous way",
+        "es": "peligrosamente"
+      }
+    },
+    {
+      "word": "drive",
+      "gloss": {
+        "en": "to control a car",
+        "es": "manejar"
+      }
+    },
+    {
+      "word": "drives",
+      "gloss": {
+        "en": "from the verb drive",
+        "es": "maneja"
+      }
+    },
+    {
+      "word": "ease",
+      "gloss": {
+        "en": "no difficulty",
+        "es": "facilidad"
+      }
+    },
+    {
+      "word": "easily",
+      "gloss": {
+        "en": "without difficulty",
+        "es": "fácilmente"
+      }
+    },
+    {
+      "word": "fastly",
+      "gloss": {
+        "en": "not a real word here",
+        "es": "forma incorrecta de fast"
+      }
+    },
+    {
+      "word": "friendlily",
+      "gloss": {
+        "en": "a rare, unnatural form",
+        "es": "forma poco natural"
+      }
+    },
+    {
+      "word": "friendly",
+      "gloss": {
+        "en": "nice to people",
+        "es": "amable"
+      }
+    },
+    {
+      "word": "goodly",
+      "gloss": {
+        "en": "an old word",
+        "es": "palabra antigua"
+      }
+    },
+    {
+      "word": "grandma",
+      "gloss": {
+        "en": "grandmother",
+        "es": "abuela"
+      }
+    },
+    {
+      "word": "great",
+      "gloss": {
+        "en": "very good",
+        "es": "muy bien, genial"
+      }
+    },
+    {
+      "word": "guitar",
+      "gloss": {
+        "en": "an instrument with strings",
+        "es": "guitarra"
+      }
+    },
+    {
+      "word": "happily",
+      "gloss": {
+        "en": "in a happy way",
+        "es": "felizmente, con gusto"
+      }
+    },
+    {
+      "word": "happiness",
+      "gloss": {
+        "en": "being happy",
+        "es": "felicidad"
+      }
+    },
+    {
+      "word": "hardly",
+      "gloss": {
+        "en": "almost not",
+        "es": "casi no"
+      }
+    },
+    {
+      "word": "hardness",
+      "gloss": {
+        "en": "being hard",
+        "es": "dureza"
+      }
+    },
+    {
+      "word": "heavily",
+      "gloss": {
+        "en": "a lot, with force",
+        "es": "fuerte"
+      }
+    },
+    {
+      "word": "heaviness",
+      "gloss": {
+        "en": "being heavy",
+        "es": "pesadez"
+      }
+    },
+    {
+      "word": "instructions",
+      "gloss": {
+        "en": "steps that tell you what to do",
+        "es": "instrucciones"
+      }
+    },
+    {
+      "word": "keep",
+      "gloss": {
+        "en": "to hold something in a state",
+        "es": "mantener"
+      }
+    },
+    {
+      "word": "lateness",
+      "gloss": {
+        "en": "being late",
+        "es": "tardanza"
+      }
+    },
+    {
+      "word": "louder",
+      "gloss": {
+        "en": "with more sound",
+        "es": "más fuerte"
+      }
+    },
+    {
+      "word": "lovely",
+      "gloss": {
+        "en": "very nice",
+        "es": "precioso"
+      }
+    },
+    {
+      "word": "mom",
+      "gloss": {
+        "en": "mother",
+        "es": "mamá"
+      }
+    },
+    {
+      "word": "nicely",
+      "gloss": {
+        "en": "in a nice way",
+        "es": "bien, bonito"
+      }
+    },
+    {
+      "word": "polite",
+      "gloss": {
+        "en": "with good manners",
+        "es": "educado"
+      }
+    },
+    {
+      "word": "politely",
+      "gloss": {
+        "en": "in a polite way",
+        "es": "con educación"
+      }
+    },
+    {
+      "word": "politeness",
+      "gloss": {
+        "en": "good manners",
+        "es": "cortesía"
+      }
+    },
+    {
+      "word": "push",
+      "gloss": {
+        "en": "to move something away from you",
+        "es": "empujar"
+      }
+    },
+    {
+      "word": "quick",
+      "gloss": {
+        "en": "fast",
+        "es": "rápido"
+      }
+    },
+    {
+      "word": "quietly",
+      "gloss": {
+        "en": "without much noise",
+        "es": "sin hacer ruido"
+      }
+    },
+    {
+      "word": "quietness",
+      "gloss": {
+        "en": "being quiet",
+        "es": "silencio"
+      }
+    },
+    {
+      "word": "quite",
+      "gloss": {
+        "en": "fairly",
+        "es": "bastante"
+      }
+    },
+    {
+      "word": "slowness",
+      "gloss": {
+        "en": "being slow",
+        "es": "lentitud"
+      }
+    },
+    {
+      "word": "smells",
+      "gloss": {
+        "en": "has a smell",
+        "es": "huele"
+      }
+    },
+    {
+      "word": "spanish",
+      "gloss": {
+        "en": "the language of Mexico and Spain",
+        "es": "español"
+      }
+    },
+    {
+      "word": "still",
+      "gloss": {
+        "en": "even so",
+        "es": "aun así, todavía"
+      }
+    },
+    {
+      "word": "tastes",
+      "gloss": {
+        "en": "has a flavor",
+        "es": "sabe"
+      }
+    },
+    {
+      "word": "wonderful",
+      "gloss": {
+        "en": "extremely good",
+        "es": "maravilloso"
+      }
+    },
+    {
+      "word": "wonderfully",
+      "gloss": {
+        "en": "in a wonderful way",
+        "es": "maravillosamente"
+      }
+    },
+    {
+      "word": "yard",
+      "gloss": {
+        "en": "the land around a house",
+        "es": "patio"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "am-01",
+      "sentence": "My grandma walks very ___.",
+      "options": [
+        "slowly",
+        "slow",
+        "slowness"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It says how she walks: adverb.",
+        "es": "Dice cómo camina: adverbio."
+      },
+      "wrong": {
+        "slow": {
+          "en": "“Slow” is an adjective; it describes a person or thing.",
+          "es": "«Slow» es adjetivo; describe personas o cosas."
+        },
+        "slowness": {
+          "en": "“Slowness” is a noun (lentitud).",
+          "es": "«Slowness» es un sustantivo (lentitud)."
+        }
+      },
+      "examples": [
+        "He talks slowly.",
+        "The bus moved slowly."
+      ],
+      "tr": {
+        "en": "My grandma walks very slowly.",
+        "es": "Mi abuela camina muy despacio."
+      }
+    },
+    {
+      "id": "am-02",
+      "sentence": "Please be ___. The floor is wet.",
+      "options": [
+        "careful",
+        "carefully",
+        "care"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After be we use an adjective.",
+        "es": "Después de be va un adjetivo."
+      },
+      "wrong": {
+        "carefully": {
+          "en": "It describes an action, but here it follows be.",
+          "es": "Describe una acción, pero aquí va después de be."
+        },
+        "care": {
+          "en": "“Care” is a noun or verb, not an adjective.",
+          "es": "«Care» es sustantivo o verbo, no adjetivo."
+        }
+      },
+      "examples": [
+        "Be quiet, please.",
+        "Be nice to him."
+      ],
+      "tr": {
+        "en": "Please be careful. The floor is wet.",
+        "es": "Ten cuidado, por favor. El piso está mojado."
+      }
+    },
+    {
+      "id": "am-03",
+      "sentence": "Our team played ___ yesterday, so we won.",
+      "options": [
+        "well",
+        "good",
+        "nicely good"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The adverb of good is well.",
+        "es": "El adverbio de good es well."
+      },
+      "wrong": {
+        "good": {
+          "en": "“Good” is an adjective: a good game. A verb needs well.",
+          "es": "«Good» es adjetivo: a good game. El verbo necesita well."
+        },
+        "nicely good": {
+          "en": "Two words that do not go together.",
+          "es": "Dos palabras que no van juntas."
+        }
+      },
+      "examples": [
+        "You sing well.",
+        "He cooks very well."
+      ],
+      "tr": {
+        "en": "Our team played well yesterday, so we won.",
+        "es": "Nuestro equipo jugó bien ayer, así que ganamos."
+      }
+    },
+    {
+      "id": "am-04",
+      "sentence": "Don't drive so ___. There are children here.",
+      "options": [
+        "fast",
+        "fastly",
+        "quick"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The adverb of fast is fast.",
+        "es": "El adverbio de fast es fast."
+      },
+      "wrong": {
+        "fastly": {
+          "en": "“Fastly” does not exist in everyday English.",
+          "es": "«Fastly» no existe en el inglés normal."
+        },
+        "quick": {
+          "en": "“Quick” is an adjective; after drive we need an adverb.",
+          "es": "«Quick» es adjetivo; después de drive va un adverbio."
+        }
+      },
+      "examples": [
+        "She runs fast.",
+        "Time goes fast."
+      ],
+      "tr": {
+        "en": "Don't drive so fast. There are children here.",
+        "es": "No manejes tan rápido. Aquí hay niños."
+      }
+    },
+    {
+      "id": "am-05",
+      "sentence": "She studied ___ and passed the exam.",
+      "options": [
+        "hard",
+        "hardly",
+        "hardness"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Hard means with a lot of effort.",
+        "es": "Hard significa con mucho esfuerzo."
+      },
+      "wrong": {
+        "hardly": {
+          "en": "“Hardly” means almost not, the opposite idea.",
+          "es": "«Hardly» significa casi no, la idea contraria."
+        },
+        "hardness": {
+          "en": "“Hardness” is a noun.",
+          "es": "«Hardness» es un sustantivo."
+        }
+      },
+      "examples": [
+        "They work hard.",
+        "Push hard."
+      ],
+      "tr": {
+        "en": "She studied hard and passed the exam.",
+        "es": "Estudió mucho y pasó el examen."
+      }
+    },
+    {
+      "id": "am-06",
+      "sentence": "I'm so tired that I can ___ keep my eyes open.",
+      "options": [
+        "hardly",
+        "hard",
+        "easily"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Hardly means almost not.",
+        "es": "Hardly significa casi no."
+      },
+      "wrong": {
+        "hard": {
+          "en": "“Hard keep” is not English; hard goes after the verb and means a lot.",
+          "es": "«Hard keep» no es inglés; hard va después y significa mucho."
+        },
+        "easily": {
+          "en": "If you are tired, it is not easy to keep your eyes open.",
+          "es": "Con sueño no es fácil mantener los ojos abiertos."
+        }
+      },
+      "examples": [
+        "I hardly know him.",
+        "We hardly slept."
+      ],
+      "tr": {
+        "en": "I'm so tired that I can hardly keep my eyes open.",
+        "es": "Estoy tan cansado que casi no puedo abrir los ojos."
+      }
+    },
+    {
+      "id": "am-07",
+      "sentence": "He arrived ___ and missed the meeting.",
+      "options": [
+        "late",
+        "lately",
+        "lateness"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Late means after the right time.",
+        "es": "Late significa fuera de hora, tarde."
+      },
+      "wrong": {
+        "lately": {
+          "en": "“Lately” means recently, not after the right time.",
+          "es": "«Lately» significa últimamente, no tarde."
+        },
+        "lateness": {
+          "en": "“Lateness” is a noun.",
+          "es": "«Lateness» es un sustantivo."
+        }
+      },
+      "examples": [
+        "The train came late.",
+        "We got up late."
+      ],
+      "tr": {
+        "en": "He arrived late and missed the meeting.",
+        "es": "Llegó tarde y se perdió la junta."
+      }
+    },
+    {
+      "id": "am-08",
+      "sentence": "The children are ___ in the yard.",
+      "options": [
+        "happy",
+        "happily",
+        "happiness"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "After are we describe the children: adjective.",
+        "es": "Después de are se describe a los niños: adjetivo."
+      },
+      "wrong": {
+        "happily": {
+          "en": "An adverb needs an action verb, such as playing happily.",
+          "es": "El adverbio necesita un verbo de acción, como playing happily."
+        },
+        "happiness": {
+          "en": "“Happiness” is a noun.",
+          "es": "«Happiness» es un sustantivo."
+        }
+      },
+      "examples": [
+        "The dog is hungry.",
+        "We are ready."
+      ],
+      "tr": {
+        "en": "The children are happy in the yard.",
+        "es": "Los niños están felices en el patio."
+      }
+    },
+    {
+      "id": "am-09",
+      "sentence": "This soup smells ___. What is in it?",
+      "options": [
+        "good",
+        "well",
+        "goodly"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Smell describes the soup: adjective.",
+        "es": "Smell describe la sopa: adjetivo."
+      },
+      "wrong": {
+        "well": {
+          "en": "After smell, look and feel we use an adjective.",
+          "es": "Después de smell, look y feel va un adjetivo."
+        },
+        "goodly": {
+          "en": "This is not a normal word today.",
+          "es": "Hoy no es una palabra normal."
+        }
+      },
+      "examples": [
+        "It tastes great.",
+        "That sounds interesting."
+      ],
+      "tr": {
+        "en": "This soup smells good. What is in it?",
+        "es": "Esta sopa huele rico. ¿Qué tiene?"
+      }
+    },
+    {
+      "id": "am-10",
+      "sentence": "I can ___ understand you. Please speak louder.",
+      "options": [
+        "hardly",
+        "hard",
+        "easily"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "You almost cannot understand: hardly.",
+        "es": "Casi no entiendes: hardly."
+      },
+      "wrong": {
+        "hard": {
+          "en": "“Hard” means with effort and goes after the verb.",
+          "es": "«Hard» significa con esfuerzo y va después del verbo."
+        },
+        "easily": {
+          "en": "If you understood easily, you would not ask for more volume.",
+          "es": "Si entendieras fácilmente, no pedirías hablar más fuerte."
+        }
+      },
+      "examples": [
+        "We can hardly see.",
+        "She hardly eats."
+      ],
+      "tr": {
+        "en": "I can hardly understand you. Please speak louder.",
+        "es": "Casi no te entiendo. Habla más fuerte, por favor."
+      }
+    },
+    {
+      "id": "am-11",
+      "sentence": "He plays the guitar ___.",
+      "options": [
+        "beautifully",
+        "beautiful",
+        "beauty"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It says how he plays: adverb.",
+        "es": "Dice cómo toca: adverbio."
+      },
+      "wrong": {
+        "beautiful": {
+          "en": "“Beautiful” describes a thing: a beautiful guitar.",
+          "es": "«Beautiful» describe una cosa: a beautiful guitar."
+        },
+        "beauty": {
+          "en": "“Beauty” is a noun.",
+          "es": "«Beauty» es un sustantivo."
+        }
+      },
+      "examples": [
+        "She dances beautifully.",
+        "They sing beautifully."
+      ],
+      "tr": {
+        "en": "He plays the guitar beautifully.",
+        "es": "Toca la guitarra muy bonito."
+      }
+    },
+    {
+      "id": "am-12",
+      "sentence": "She always answers the phone ___.",
+      "options": [
+        "politely",
+        "polite",
+        "politeness"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "It says how she answers: adverb, at the end.",
+        "es": "Dice cómo contesta: adverbio, al final."
+      },
+      "wrong": {
+        "polite": {
+          "en": "“Polite” is an adjective: she is polite.",
+          "es": "«Polite» es adjetivo: she is polite."
+        },
+        "politeness": {
+          "en": "“Politeness” is a noun.",
+          "es": "«Politeness» es un sustantivo."
+        }
+      },
+      "examples": [
+        "He asked politely.",
+        "Speak politely."
+      ],
+      "tr": {
+        "en": "She always answers the phone politely.",
+        "es": "Siempre contesta el teléfono con educación."
+      }
+    },
+    {
+      "id": "am-13",
+      "sentence": "We found the hotel ___ with the map.",
+      "options": [
+        "easily",
+        "easy",
+        "ease"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Easy changes y to i: easily.",
+        "es": "Easy cambia la y por i: easily."
+      },
+      "wrong": {
+        "easy": {
+          "en": "“Easy” describes a thing, not how we found it.",
+          "es": "«Easy» describe una cosa, no cómo lo hallamos."
+        },
+        "ease": {
+          "en": "“Ease” is a noun or verb.",
+          "es": "«Ease» es sustantivo o verbo."
+        }
+      },
+      "examples": [
+        "You can easily do it.",
+        "She won easily."
+      ],
+      "tr": {
+        "en": "We found the hotel easily with the map.",
+        "es": "Encontramos el hotel fácilmente con el mapa."
+      }
+    },
+    {
+      "id": "am-14",
+      "sentence": "Our neighbor is very ___.",
+      "options": [
+        "friendly",
+        "friendlily",
+        "friend"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "Friendly is an adjective, even with -ly.",
+        "es": "Friendly es adjetivo, aunque termine en -ly."
+      },
+      "wrong": {
+        "friendlily": {
+          "en": "This form is not used in normal speech.",
+          "es": "Esta forma no se usa en el habla normal."
+        },
+        "friend": {
+          "en": "“Friend” is a noun, and very cannot go before it.",
+          "es": "«Friend» es sustantivo y very no va antes."
+        }
+      },
+      "examples": [
+        "The nurse was friendly.",
+        "It's a lovely day."
+      ],
+      "tr": {
+        "en": "Our neighbor is very friendly.",
+        "es": "Nuestro vecino es muy amable."
+      }
+    },
+    {
+      "id": "am-15",
+      "sentence": "They speak ___.",
+      "options": [
+        "Spanish very well",
+        "very well Spanish",
+        "very good Spanish well"
+      ],
+      "correct": 0,
+      "why": {
+        "en": "The object comes first, the adverb after it.",
+        "es": "Primero el objeto, luego el adverbio."
+      },
+      "wrong": {
+        "very well Spanish": {
+          "en": "Do not put the adverb between the verb and its object.",
+          "es": "No pongas el adverbio entre el verbo y su objeto."
+        },
+        "very good Spanish well": {
+          "en": "Good and well say the same thing twice.",
+          "es": "Good y well dicen lo mismo dos veces."
+        }
+      },
+      "examples": [
+        "I like it very much.",
+        "He knows the city well."
+      ],
+      "tr": {
+        "en": "They speak Spanish very well.",
+        "es": "Hablan español muy bien."
+      }
+    },
+    {
+      "kind": "why",
+      "id": "am-16",
+      "es": "She drives carefully.",
+      "target": "carefully",
+      "tr": {
+        "en": "She drives carefully.",
+        "es": "Ella maneja con cuidado."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "adverb: it says how she drives",
+            "es": "adverbio: dice cómo maneja"
+          }
+        },
+        {
+          "text": {
+            "en": "adjective: it describes her",
+            "es": "adjetivo: la describe a ella"
+          },
+          "wrong": {
+            "en": "It describes the action of driving, not the person.",
+            "es": "Describe la acción de manejar, no a la persona."
+          }
+        },
+        {
+          "text": {
+            "en": "adverb: it says when she drives",
+            "es": "adverbio: dice cuándo maneja"
+          },
+          "wrong": {
+            "en": "“Carefully” tells the way, not the time.",
+            "es": "«Carefully» dice el modo, no el momento."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "am-17",
+      "es": "You look tired.",
+      "target": "tired",
+      "tr": {
+        "en": "You look tired.",
+        "es": "Te ves cansado."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "after look: an adjective",
+            "es": "después de look: adjetivo"
+          }
+        },
+        {
+          "text": {
+            "en": "after look: an adverb",
+            "es": "después de look: adverbio"
+          },
+          "wrong": {
+            "en": "“Look” here describes you, so no -ly.",
+            "es": "Aquí «look» te describe, así que sin -ly."
+          }
+        },
+        {
+          "text": {
+            "en": "a past action of looking",
+            "es": "una acción pasada de mirar"
+          },
+          "wrong": {
+            "en": "The sentence is in the present and about how you seem.",
+            "es": "La oración está en presente y habla de cómo te ves."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "am-18",
+      "es": "He works very hard.",
+      "target": "hard",
+      "tr": {
+        "en": "He works very hard.",
+        "es": "Él trabaja muy duro."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "hard: adverb, with much effort",
+            "es": "hard: adverbio, con mucho esfuerzo"
+          }
+        },
+        {
+          "text": {
+            "en": "hard: it means almost not",
+            "es": "hard: significa casi no"
+          },
+          "wrong": {
+            "en": "“Almost not” is hardly, not hard.",
+            "es": "«Casi no» es hardly, no hard."
+          }
+        },
+        {
+          "text": {
+            "en": "hard: it needs -ly",
+            "es": "hard: necesita -ly"
+          },
+          "wrong": {
+            "en": "With -ly the meaning changes completely.",
+            "es": "Con -ly el sentido cambia por completo."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "am-19",
+      "es": "She speaks French well.",
+      "target": "well",
+      "tr": {
+        "en": "She speaks French well.",
+        "es": "Ella habla bien francés."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the adverb goes after the object",
+            "es": "el adverbio va después del objeto"
+          }
+        },
+        {
+          "text": {
+            "en": "the adverb goes before the verb",
+            "es": "el adverbio va antes del verbo"
+          },
+          "wrong": {
+            "en": "Not “She well speaks French”.",
+            "es": "No «She well speaks French»."
+          }
+        },
+        {
+          "text": {
+            "en": "well is the adjective of French",
+            "es": "well es el adjetivo de French"
+          },
+          "wrong": {
+            "en": "“Well” describes speaking, not the language.",
+            "es": "«Well» describe el hablar, no el idioma."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "kind": "why",
+      "id": "am-20",
+      "es": "The baby slept quietly.",
+      "target": "quietly",
+      "tr": {
+        "en": "The baby slept quietly.",
+        "es": "El bebé durmió tranquilo."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "-ly shows how the action happens",
+            "es": "-ly muestra cómo ocurre la acción"
+          }
+        },
+        {
+          "text": {
+            "en": "-ly shows a past time",
+            "es": "-ly indica tiempo pasado"
+          },
+          "wrong": {
+            "en": "The past is shown by the verb: slept.",
+            "es": "El pasado lo marca el verbo: slept."
+          }
+        },
+        {
+          "text": {
+            "en": "-ly makes a comparison",
+            "es": "-ly hace una comparación"
+          },
+          "wrong": {
+            "en": "Comparisons use -er or more.",
+            "es": "Las comparaciones usan -er o more."
+          }
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "am-21",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "rápidamente",
+          "en": "quickly"
+        },
+        {
+          "es": "despacio",
+          "en": "slowly"
+        },
+        {
+          "es": "bien",
+          "en": "well"
+        },
+        {
+          "es": "con cuidado",
+          "en": "carefully"
+        },
+        {
+          "es": "fácilmente",
+          "en": "easily"
+        },
+        {
+          "es": "casi no",
+          "en": "hardly"
+        }
+      ]
+    },
+    {
+      "id": "am-22",
+      "kind": "match",
+      "pairs": [
+        {
+          "es": "Maneja rápido",
+          "en": "He drives fast"
+        },
+        {
+          "es": "Trabaja duro",
+          "en": "He works hard"
+        },
+        {
+          "es": "Llegó tarde",
+          "en": "She came late"
+        },
+        {
+          "es": "Canta mal",
+          "en": "She sings badly"
+        },
+        {
+          "es": "Hablan en voz baja",
+          "en": "They talk quietly"
+        },
+        {
+          "es": "Juegan felices",
+          "en": "They play happily"
+        }
+      ]
+    },
+    {
+      "id": "am-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "She sings ___. Everyone loves her voice. (good)",
+      "answers": [
+        "well"
+      ],
+      "tr": {
+        "en": "She sings well. Everyone loves her voice. (good)",
+        "es": "Canta bien. A todos les encanta su voz."
+      },
+      "why": {
+        "en": "After an action verb: well, not good.",
+        "es": "Después de un verbo de acción: well, no good."
+      }
+    },
+    {
+      "id": "am-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Please speak more ___. I can't understand. (slow)",
+      "answers": [
+        "slowly"
+      ],
+      "tr": {
+        "en": "Please speak more slowly. I can't understand. (slow)",
+        "es": "Habla más despacio, por favor. No entiendo."
+      },
+      "why": {
+        "en": "Speak is an action: slowly.",
+        "es": "Speak es una acción: slowly."
+      }
+    },
+    {
+      "id": "am-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "The test was very ___. I did it in ten minutes. (easy)",
+      "answers": [
+        "easy"
+      ],
+      "tr": {
+        "en": "The test was very easy. I did it in ten minutes. (easy)",
+        "es": "El examen fue muy fácil. Lo hice en diez minutos."
+      },
+      "why": {
+        "en": "After was: adjective.",
+        "es": "Después de was: adjetivo."
+      }
+    },
+    {
+      "id": "am-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "He closed the door ___ so the baby didn't wake up. (quiet)",
+      "answers": [
+        "quietly"
+      ],
+      "tr": {
+        "en": "He closed the door quietly so the baby didn't wake up. (quiet)",
+        "es": "Cerró la puerta sin hacer ruido para no despertar al bebé."
+      },
+      "why": {
+        "en": "It says how he closed it: quietly.",
+        "es": "Dice cómo la cerró: quietly."
+      }
+    },
+    {
+      "id": "am-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "I ran ___, but I still missed the bus. (fast)",
+      "answers": [
+        "fast"
+      ],
+      "tr": {
+        "en": "I ran fast, but I still missed the bus. (fast)",
+        "es": "Corrí rápido, pero aun así perdí el camión."
+      },
+      "why": {
+        "en": "Fast does not change.",
+        "es": "Fast no cambia."
+      }
+    },
+    {
+      "id": "am-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "My brother drives very dangerous.",
+      "wrongIndex": 4,
+      "answer": "dangerously",
+      "explain": {
+        "en": "It says how he drives: add -ly.",
+        "es": "Dice cómo maneja: agrega -ly."
+      },
+      "tr": {
+        "en": "My brother drives very dangerously.",
+        "es": "Mi hermano maneja muy peligrosamente."
+      }
+    },
+    {
+      "id": "am-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "You did the homework very good.",
+      "wrongIndex": 5,
+      "answer": "well",
+      "explain": {
+        "en": "The adverb of good is well.",
+        "es": "El adverbio de good es well."
+      },
+      "tr": {
+        "en": "You did the homework very well.",
+        "es": "Hiciste la tarea muy bien."
+      }
+    },
+    {
+      "id": "am-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "She ran fastly to the station.",
+      "wrongIndex": 2,
+      "answer": "fast",
+      "accept": [
+        "quickly"
+      ],
+      "explain": {
+        "en": "The adverb of fast is fast.",
+        "es": "El adverbio de fast es fast."
+      },
+      "tr": {
+        "en": "She ran fast to the station.",
+        "es": "Corrió rápido a la estación."
+      }
+    },
+    {
+      "id": "am-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "This cake tastes wonderfully.",
+      "wrongIndex": 3,
+      "answer": "wonderful",
+      "accept": [
+        "great",
+        "delicious",
+        "good"
+      ],
+      "explain": {
+        "en": "After taste we use an adjective.",
+        "es": "Después de taste va un adjetivo."
+      },
+      "tr": {
+        "en": "This cake tastes wonderful.",
+        "es": "Este pastel sabe delicioso."
+      }
+    },
+    {
+      "id": "am-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "The old man walks slow.",
+      "wrongIndex": 4,
+      "answer": "slowly",
+      "explain": {
+        "en": "It says how he walks: slowly.",
+        "es": "Dice cómo camina: slowly."
+      },
+      "tr": {
+        "en": "The old man walks slowly.",
+        "es": "El señor mayor camina despacio."
+      }
+    },
+    {
+      "id": "am-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hardly",
+        "hard",
+        "late"
+      ],
+      "es": "I ___ ever watch TV. I'm too busy.",
+      "word": "hardly",
+      "answer": "hardly",
+      "tr": {
+        "en": "I hardly ever watch TV. I'm too busy.",
+        "es": "Casi nunca veo tele. Estoy muy ocupado."
+      },
+      "why": {
+        "en": "Hardly ever means almost never.",
+        "es": "Hardly ever significa casi nunca."
+      }
+    },
+    {
+      "id": "am-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "late",
+        "lately",
+        "hardly"
+      ],
+      "es": "Sorry, I'm ___. The traffic was bad.",
+      "word": "late",
+      "answer": "late",
+      "tr": {
+        "en": "Sorry, I'm late. The traffic was bad.",
+        "es": "Perdón por llegar tarde. Había mucho tráfico."
+      },
+      "why": {
+        "en": "Late = after the time you agreed.",
+        "es": "Late = después de la hora acordada."
+      }
+    },
+    {
+      "id": "am-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "quiet",
+        "quietly",
+        "quietness"
+      ],
+      "es": "The kids were ___ and watched the movie.",
+      "word": "quiet",
+      "answer": "quiet",
+      "tr": {
+        "en": "The kids were quiet and watched the movie.",
+        "es": "Los niños estaban callados y vieron la película."
+      },
+      "why": {
+        "en": "After were: adjective.",
+        "es": "Después de were: adjetivo."
+      }
+    },
+    {
+      "id": "am-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "happily",
+        "happy",
+        "happiness"
+      ],
+      "es": "He smiled ___ when he saw us.",
+      "word": "happily",
+      "answer": "happily",
+      "tr": {
+        "en": "He smiled happily when he saw us.",
+        "es": "Sonrió contento al vernos."
+      },
+      "why": {
+        "en": "It says how he smiled: adverb.",
+        "es": "Dice cómo sonrió: adverbio."
+      }
+    },
+    {
+      "id": "am-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "heavily",
+        "heavy",
+        "heaviness"
+      ],
+      "es": "It rained ___ all night.",
+      "word": "heavily",
+      "answer": "heavily",
+      "tr": {
+        "en": "It rained heavily all night.",
+        "es": "Llovió fuerte toda la noche."
+      },
+      "why": {
+        "en": "It says how it rained: heavily.",
+        "es": "Dice cómo llovió: heavily."
+      }
+    },
+    {
+      "id": "am-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mom cooks very well.",
+        "es": "Mi mamá cocina muy bien."
+      },
+      "es": "My mom cooks very well."
+    },
+    {
+      "id": "am-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He speaks English quite slowly.",
+        "es": "Él habla inglés bastante despacio."
+      },
+      "es": "He speaks English quite slowly."
+    },
+    {
+      "id": "am-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Please read the instructions carefully.",
+        "es": "Lee las instrucciones con cuidado, por favor."
+      },
+      "es": "Please read the instructions carefully.",
+      "accept": [
+        "Read the instructions carefully please.",
+        "Please carefully read the instructions."
+      ]
+    },
+    {
+      "id": "am-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You can easily walk to the park.",
+        "es": "Puedes ir al parque caminando sin problema."
+      },
+      "es": "You can easily walk to the park.",
+      "accept": [
+        "You can walk easily to the park.",
+        "You can walk to the park easily."
+      ]
+    },
+    {
+      "id": "am-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They didn't work hard last week.",
+        "es": "La semana pasada no trabajaron duro."
+      },
+      "es": "They didn't work hard last week.",
+      "accept": [
+        "Last week they didn't work hard."
+      ]
+    },
+    {
+      "id": "am-transform-01",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "They are careful drivers. (He drives ...)",
+        "es": "Ellos son conductores cuidadosos. (He drives ...)"
+      },
+      "answer": "He drives carefully.",
+      "wordIds": [],
+      "why": {
+        "en": "With he or she, the verb takes -s; the adverb adds -ly.",
+        "es": "Con he o she, el verbo lleva -s; el adverbio agrega -ly."
+      }
+    },
+    {
+      "id": "am-transform-02",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "We are slow readers. (She reads ...)",
+        "es": "Somos lectores lentos. (She reads ...)"
+      },
+      "answer": "She reads slowly.",
+      "wordIds": [],
+      "why": {
+        "en": "With he or she, the verb takes -s; the adverb adds -ly.",
+        "es": "Con he o she, el verbo lleva -s; el adverbio agrega -ly."
+      }
+    },
+    {
+      "id": "am-transform-03",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "They are good dancers. (He dances ...)",
+        "es": "Ellos son buenos bailarines. (He dances ...)"
+      },
+      "answer": "He dances well.",
+      "wordIds": [],
+      "why": {
+        "en": "With he, the verb takes -s; the adverb of good is well.",
+        "es": "Con he, el verbo lleva -s; el adverbio de good es well."
+      }
+    },
+    {
+      "id": "am-transform-04",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "You are fast runners. (She runs ...)",
+        "es": "Ustedes son corredores rápidos. (She runs ...)"
+      },
+      "answer": "She runs fast.",
+      "wordIds": [],
+      "why": {
+        "en": "Runs takes -s; fast keeps the same form.",
+        "es": "Runs lleva -s; fast no cambia."
+      }
+    },
+    {
+      "id": "am-transform-05",
+      "kind": "transform",
+      "tense": {
+        "from": "en-i-you-we-they",
+        "to": "en-he-she-it"
+      },
+      "prompt": {
+        "en": "We are hard workers. (He works ...)",
+        "es": "Somos muy trabajadores. (He works ...)"
+      },
+      "answer": "He works hard.",
+      "wordIds": [],
+      "why": {
+        "en": "Works takes -s; hard keeps the same form.",
+        "es": "Works lleva -s; hard no cambia."
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { BrutalBox, Sticker, softCaseStyle } from '@/components/grammar/Brutal';
 import { SkinCardFrame } from '@/components/skins/Slots';
 
@@ -35,11 +36,12 @@ export default function CardShell(props: Props) {
 
 function CardBody({ compact, chip, chipTone = 'neutral', onPress, colors, children }: Props) {
   const g = useGrammarColors();
+  const { look } = useSkin().skin;
   // on the brutalist palette a BrutalBox, the chip a sticker (new = b fill).
   if (g.brutal) {
     return (
       <BrutalBox testID="learn-card" onPress={onPress} boxStyle={[styles.brutalCard, compact && styles.brutalTyping]}>
-        {chip && <Sticker label={chip} fill={chipTone === 'new' ? 'b' : 'paper'} rotate={-4} style={styles.brutalChip} />}
+        {chip && <Sticker label={chip} fill={chipTone === 'new' ? 'b' : 'paper'} rotate={look === 'line' || look === 'sweet' ? 0 : -4} style={styles.brutalChip} />}
         {children}
       </BrutalBox>
     );

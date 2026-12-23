@@ -16,7 +16,8 @@ export interface ViewCtx {
   contentLang: ContentLang;
   strict: boolean;
   seed: number;
-  report: (ok: boolean, miss: PracticeMiss, spoken: string) => void;
+  /** `helped`: the verb of a table cell was shown on request, so the cell comes back in the next round even when `ok`. */
+  report: (ok: boolean, miss: PracticeMiss, spoken: string, helped?: boolean) => void;
   next: () => void;
   mistyped: () => void;
 }

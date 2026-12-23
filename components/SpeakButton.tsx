@@ -4,6 +4,7 @@ import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, type StyleP
 
 import { BrutalBox, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
 import { speechBusy, speechStatus, useSpeechStatus } from '@/lib/speechStatus';
 
@@ -51,12 +52,14 @@ type Props = {
   size?: number;
   /** Brutalist: the box's fill (default paper), e.g. 'a' for the accent-filled listening button. */
   fill?: BrutalFill;
-  /** Brutalist, with `size`: a circle instead of the skin's corner and a line icon instead of the emoji (the night skin's new-word card). */
+  /** Brutalist, with `size`: a circle instead of the skin's corner and a line icon instead of the emoji (the three looks' new-word cards). */
   round?: boolean;
+  /** With `round`: the circle's own background and icon colour, without a frame. */
+  tones?: { bg: string; icon: string };
 };
 
 /** The icon is a font glyph, which Android enlarges with the system font: divided back, so that the fixed-size button never cuts it. */
-function LineIcon({ name, color, size }: { name: SymbolViewProps['name']; color: string; size: number }) {
+export function LineIcon({ name, color, size }: { name: SymbolViewProps['name']; color: string; size: number }) {
   const { fontScale } = useWindowDimensions();
   return <SymbolView name={name} tintColor={color} size={size / (fontScale || 1)} style={{ width: size, height: size }} />;
 }
@@ -79,9 +82,12 @@ export default function SpeakButton({
   size,
   fill,
   round,
+  tones,
 }: Props) {
   const iconProp = iconOwn ?? (playing === undefined ? undefined : playing ? '🔉' : slow ? '🐢' : '🔊');
   const g = useGrammarColors();
+  // The three looks draw every speaker as a line icon, everywhere.
+  const { look } = useSkin().skin;
   const status = useSpeechStatus();
   const [pressedRun, setPressedRun] = useState<number | null>(null);
   const active = pressedRun === status.id && speechBusy(status.phase);
@@ -115,12 +121,12 @@ export default function SpeakButton({
         onPress={press}
         disabled={disabled}
         style={[styles.brutalOuter, brutalStyle]}
-        boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null, round && size ? { borderRadius: size / 2 } : null]}
+        boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null, round && size ? { borderRadius: size / 2 } : null, tones ? { backgroundColor: tones.bg, borderWidth: 0 } : null]}
       >
         {flashLayer}
-        {round && size ? (
+        {(round && size) || (look && LINE_ICON[icon]) ? (
           // The night tab bar's icon set (app/(tabs)/_layout.tsx), in the text color of the fill.
-          <LineIcon name={LINE_ICON[icon] ?? LINE_ICON['🔊']} color={fill === 'b' ? g.onB : g.ink} size={Math.round(size * 0.46)} />
+          <LineIcon name={LINE_ICON[icon] ?? LINE_ICON['🔊']} color={tones ? tones.icon : fill === 'b' ? g.onB : fill === 'a' ? g.onA : look === 'sweet' ? g.a : g.ink} size={size ? Math.round(size * 0.46) : 20} />
         ) : (
           <Text style={[styles.brutalIcon, size ? iconStyle : null]}>{icon}</Text>
         )}

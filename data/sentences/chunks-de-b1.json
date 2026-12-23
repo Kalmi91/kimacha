@@ -12899,20 +12899,6 @@
       "hu": "Nem hiszek neked."
     }
   ],
-  "d400122": [
-    {
-      "de": "Das Kind flüstert.",
-      "en": "The child whispers.",
-      "es": "El niño susurra.",
-      "hu": "A gyerek suttog."
-    },
-    {
-      "de": "Das Kind flüstert seiner Mutter etwas.",
-      "en": "The child whispers something to its mother.",
-      "es": "El niño le susurra algo a su mamá.",
-      "hu": "A gyerek valamit suttog az anyjának."
-    }
-  ],
   "d400136": [
     {
       "de": "Ich räume den Tisch ab.",
@@ -13319,14 +13305,6 @@
       "hu": "Változás van."
     }
   ],
-  "d400084": [
-    {
-      "de": "Ich trinke Kaffee.",
-      "en": "I drink coffee.",
-      "es": "Tomo café.",
-      "hu": "Kávét iszom."
-    }
-  ],
   "d400085": [
     {
       "de": "Ich schreibe eine Bewerbung.",
@@ -13387,14 +13365,6 @@
       "en": "I got lost.",
       "es": "Me perdí.",
       "hu": "Eltévedtem."
-    }
-  ],
-  "d400097": [
-    {
-      "de": "Ich schäme mich.",
-      "en": "I am ashamed.",
-      "es": "Me da vergüenza.",
-      "hu": "Szégyellem magam."
     }
   ],
   "d400098": [
@@ -14235,14 +14205,6 @@
       "hu": "Ő egy fickó."
     }
   ],
-  "d400090": [
-    {
-      "de": "Ich habe keine Zeit.",
-      "en": "I have no time.",
-      "es": "No tengo tiempo.",
-      "hu": "Nincs időm."
-    }
-  ],
   "d400105": [
     {
       "de": "Wir pflücken Äpfel.",
@@ -14281,28 +14243,12 @@
       "hu": "Igent mond."
     }
   ],
-  "d400126": [
-    {
-      "de": "Es ist dunkel geworden.",
-      "en": "It has gotten dark.",
-      "es": "Ya oscureció.",
-      "hu": "Besötétedett."
-    }
-  ],
   "d400127": [
     {
       "de": "Ich habe viel Arbeit.",
       "en": "I have a lot of work.",
       "es": "Tengo mucho trabajo.",
       "hu": "Sok munkám van."
-    }
-  ],
-  "d400128": [
-    {
-      "de": "Ich habe Geburtstag.",
-      "en": "It is my birthday.",
-      "es": "Es mi cumpleaños.",
-      "hu": "Szülinapom van."
     }
   ],
   "d400129": [
@@ -17191,6 +17137,1000 @@
       "en": "Happiness is spending time.",
       "es": "La felicidad es pasar tiempo.",
       "hu": "A boldogság az, hogy időt töltünk."
+    }
+  ],
+  "d324197": [
+    {
+      "de": "Ich habe es geschafft.",
+      "en": "I managed it.",
+      "es": "Lo logré.",
+      "hu": "Sikerült."
+    },
+    {
+      "de": "Ich habe es endlich geschafft.",
+      "en": "I finally managed it.",
+      "es": "Por fin lo logré.",
+      "hu": "Végre sikerült."
+    }
+  ],
+  "d324198": [
+    {
+      "de": "Mein Vater hat endlich eingewilligt.",
+      "en": "My dad finally agreed.",
+      "es": "Mi papá por fin aceptó.",
+      "hu": "Apám végül beleegyezett."
+    }
+  ],
+  "d324200": [
+    {
+      "de": "Ich war sehr enttäuscht.",
+      "en": "I was deeply disappointed.",
+      "es": "Me decepcioné mucho.",
+      "hu": "Nagyot csalódtam."
+    },
+    {
+      "de": "Ich war von meinem Freund enttäuscht.",
+      "en": "I was disappointed in my friend.",
+      "es": "Me decepcioné de mi amigo.",
+      "hu": "Csalódtam a barátomban."
+    }
+  ],
+  "d324201": [
+    {
+      "de": "Ich habe mich einer Gruppe angeschlossen.",
+      "en": "I joined a group.",
+      "es": "Me uní a un grupo.",
+      "hu": "Csatlakoztam egy csoporthoz."
+    },
+    {
+      "de": "Ich habe mich einer kleinen Gruppe angeschlossen.",
+      "en": "I joined a small group.",
+      "es": "Me uní a un pequeño grupo.",
+      "hu": "Csatlakoztam egy kis csoporthoz."
+    }
+  ],
+  "d324202": [
+    {
+      "de": "Anna ist heute so müde.",
+      "en": "Anna is so tired today.",
+      "es": "Anna está tan cansada hoy.",
+      "hu": "Anna ma ilyen fáradt."
+    }
+  ],
+  "d324205": [
+    {
+      "de": "Das Konzert ist ausgefallen.",
+      "en": "The concert was canceled.",
+      "es": "El concierto tuvo que cancelarse.",
+      "hu": "Elmaradt a koncert."
+    }
+  ],
+  "d324206": [
+    {
+      "de": "Lass dir nicht den Abend verderben!",
+      "en": "Don't let your evening be ruined!",
+      "es": "¡No dejes que te arruinen la noche!",
+      "hu": "Ne hagyd, hogy elrontsák az estédet!"
+    }
+  ],
+  "d324207": [
+    {
+      "de": "Man kann sich leicht verlaufen.",
+      "en": "It is easy to get lost.",
+      "es": "Es fácil perderse.",
+      "hu": "Könnyen el lehet tévedni."
+    }
+  ],
+  "d324208": [
+    {
+      "de": "Ich muss diese Arbeit erledigen.",
+      "en": "I have to finish this work.",
+      "es": "Tengo que terminar este trabajo.",
+      "hu": "El kell végeznem ezt a munkát."
+    }
+  ],
+  "d324209": [
+    {
+      "de": "Mir bleiben zwei Wochen.",
+      "en": "I have two weeks left.",
+      "es": "Me quedan dos semanas.",
+      "hu": "Két hetem maradt."
+    }
+  ],
+  "d324210": [
+    {
+      "de": "Ich bin auf dem Land aufgewachsen.",
+      "en": "I grew up in the country.",
+      "es": "Crecí en el campo.",
+      "hu": "Vidéken nőttem fel."
+    }
+  ],
+  "d324211": [
+    {
+      "de": "Möchte sich noch jemand äußern?",
+      "en": "Does anyone else want to comment?",
+      "es": "¿Alguien más quiere opinar?",
+      "hu": "Valaki szeretne még hozzászólni?"
+    }
+  ],
+  "d324213": [
+    {
+      "de": "Es war schwer, Leute kennenzulernen.",
+      "en": "It was hard to meet people.",
+      "es": "Me costó conocer gente.",
+      "hu": "Nehéz volt ismerkedni."
+    }
+  ],
+  "d324214": [
+    {
+      "de": "Zwischen uns entwickelte sich eine Freundschaft.",
+      "en": "A friendship developed between us.",
+      "es": "Se formó una amistad entre nosotros.",
+      "hu": "Kialakult köztünk egy barátság."
+    }
+  ],
+  "d324215": [
+    {
+      "de": "Peter versucht, sich das Rauchen abzugewöhnen.",
+      "en": "Peter is trying to quit smoking.",
+      "es": "Peter está intentando dejar de fumar.",
+      "hu": "Peter próbál leszokni a dohányzásról."
+    }
+  ],
+  "d324217": [
+    {
+      "de": "Ich bin sehr erschrocken.",
+      "en": "I got really scared.",
+      "es": "Me asusté mucho.",
+      "hu": "Nagyon megijedtem."
+    }
+  ],
+  "d324218": [
+    {
+      "de": "Ich habe versucht, den Jungen zu trösten.",
+      "en": "I tried to comfort the boy.",
+      "es": "Intenté consolar al niño.",
+      "hu": "Próbáltam megvigasztalni a fiút."
+    }
+  ],
+  "d324219": [
+    {
+      "de": "Diese Creme schützt die Haut.",
+      "en": "This cream protects your skin.",
+      "es": "Esta crema protege la piel.",
+      "hu": "Ez a krém óvja a bőrt."
+    }
+  ],
+  "d324220": [
+    {
+      "de": "Du könntest beim Umzug helfen.",
+      "en": "You could help with the move.",
+      "es": "Podrías ayudar con la mudanza.",
+      "hu": "Segíthetnél a költözésben."
+    }
+  ],
+  "d324221": [
+    {
+      "de": "Ich hatte meinen Schlüssel vergessen.",
+      "en": "I had forgotten my key.",
+      "es": "Había olvidado mi llave.",
+      "hu": "Otthon felejtettem a kulcsomat."
+    }
+  ],
+  "d324222": [
+    {
+      "de": "Jeder macht Fehler.",
+      "en": "Everybody makes mistakes.",
+      "es": "Todos se equivocan.",
+      "hu": "Mindenki hibázik."
+    },
+    {
+      "de": "Du musst dich nicht schämen.",
+      "en": "You have nothing to be ashamed of.",
+      "es": "No tienes por qué avergonzarte.",
+      "hu": "Nincs mit szégyellned."
+    }
+  ],
+  "d324223": [
+    {
+      "de": "Angestellte befürchten, entlassen zu werden.",
+      "en": "Employees are afraid of being laid off.",
+      "es": "Los empleados temen que los despidan.",
+      "hu": "A dolgozók tartanak az elbocsátástól."
+    }
+  ],
+  "d324225": [
+    {
+      "de": "Anna ist sehr wählerisch.",
+      "en": "Anna is very picky.",
+      "es": "Anna es muy exigente.",
+      "hu": "Anna nagyon válogat."
+    }
+  ],
+  "d324227": [
+    {
+      "de": "Ich habe mich mit meiner Schwester versöhnt.",
+      "en": "I made up with my sister.",
+      "es": "Me reconcilié con mi hermana.",
+      "hu": "Kibékültem a nővéremmel."
+    }
+  ],
+  "d324228": [
+    {
+      "de": "Peter hat sich mit dem Nachbarn zerstritten.",
+      "en": "Peter fell out with his neighbor.",
+      "es": "Peter se peleó con el vecino.",
+      "hu": "Peter összeveszett a szomszéddal."
+    }
+  ],
+  "d324229": [
+    {
+      "de": "Man kann diese Hitze aushalten.",
+      "en": "One can stand this heat.",
+      "es": "Este calor se puede aguantar.",
+      "hu": "Ezt a hőséget ki lehet bírni."
+    }
+  ],
+  "d324231": [
+    {
+      "de": "Du siehst müde aus.",
+      "en": "You look tired.",
+      "es": "Te ves cansado.",
+      "hu": "Fáradtnak nézel ki."
+    }
+  ],
+  "d324232": [
+    {
+      "de": "Ich hatte Angst.",
+      "en": "I was afraid.",
+      "es": "Tenía miedo.",
+      "hu": "Féltem."
+    }
+  ],
+  "d324234": [
+    {
+      "de": "Wir machen einen Ausflug.",
+      "en": "We'll go on an outing.",
+      "es": "Vamos a ir de excursión.",
+      "hu": "Kirándulunk."
+    },
+    {
+      "de": "Wir machen einen Ausflug in die Berge.",
+      "en": "We'll go on an outing to the mountains.",
+      "es": "Vamos a ir de excursión a la montaña.",
+      "hu": "Kirándulunk a hegyekben."
+    }
+  ],
+  "d324235": [
+    {
+      "de": "Man hat ihn gefeuert.",
+      "en": "They fired him.",
+      "es": "Lo despidieron.",
+      "hu": "Kirúgták."
+    },
+    {
+      "de": "Er kam ständig zu spät zur Arbeit.",
+      "en": "He was regularly late for work.",
+      "es": "Llegaba tarde al trabajo a cada rato.",
+      "hu": "Rendszeresen késett a munkahelyéről."
+    }
+  ],
+  "d324236": [
+    {
+      "de": "Ich möchte aussteigen.",
+      "en": "I'd like to get out.",
+      "es": "Quisiera bajarme.",
+      "hu": "Szeretnék kiszállni."
+    },
+    {
+      "de": "Ich möchte an der Ecke aussteigen.",
+      "en": "I'd like to get out at the corner.",
+      "es": "Quisiera bajarme en la esquina.",
+      "hu": "A saroknál szeretnék kiszállni."
+    }
+  ],
+  "d324237": [
+    {
+      "de": "Ich werde das Bad putzen.",
+      "en": "I'm going to clean the bathroom.",
+      "es": "Voy a limpiar el baño.",
+      "hu": "Kitakarítom a fürdőszobát."
+    }
+  ],
+  "d324238": [
+    {
+      "de": "Es wird Zeit.",
+      "en": "It's time.",
+      "es": "Ya es hora.",
+      "hu": "Ideje lenne."
+    }
+  ],
+  "d324239": [
+    {
+      "de": "Wir fahren in die falsche Richtung.",
+      "en": "We're going the wrong way.",
+      "es": "Vamos en la dirección equivocada.",
+      "hu": "Rossz irányba megyünk."
+    }
+  ],
+  "d324240": [
+    {
+      "de": "Das Problem wird sich nicht lösen.",
+      "en": "The problem is not going to get resolved.",
+      "es": "El problema no va a resolverse.",
+      "hu": "A probléma nem fog megoldódni."
+    }
+  ],
+  "d324241": [
+    {
+      "de": "Du wirst meine Eltern liebgewinnen.",
+      "en": "You will grow fond of my parents.",
+      "es": "Te vas a encariñar con mis papás.",
+      "hu": "Meg fogod szeretni a szüleimet."
+    }
+  ],
+  "d324242": [
+    {
+      "de": "Das Restaurant füllt sich schnell.",
+      "en": "The restaurant quickly fills up.",
+      "es": "El restaurante se llena rápido.",
+      "hu": "Az étterem gyorsan megtelik."
+    }
+  ],
+  "d324243": [
+    {
+      "de": "Ich werde nachschauen.",
+      "en": "I'll look it up.",
+      "es": "Voy a averiguarlo.",
+      "hu": "Utánanézek."
+    },
+    {
+      "de": "Wann fährt der letzte Zug?",
+      "en": "When does the last train leave?",
+      "es": "¿A qué hora sale el último tren?",
+      "hu": "Mikor indul az utolsó vonat?"
+    }
+  ],
+  "d324244": [
+    {
+      "de": "Beeil dich!",
+      "en": "Hurry up!",
+      "es": "¡Apúrate!",
+      "hu": "Siess!"
+    },
+    {
+      "de": "Wir kommen zu spät zur Schule!",
+      "en": "We're going to be late for school!",
+      "es": "¡Vamos a llegar tarde a la escuela!",
+      "hu": "Elkésünk az iskolából!"
+    }
+  ],
+  "d324246": [
+    {
+      "de": "Wir haben genug Zeit.",
+      "en": "We have plenty of time.",
+      "es": "Tenemos mucho tiempo.",
+      "hu": "Van elég időnk."
+    },
+    {
+      "de": "Wir haben noch genug Zeit.",
+      "en": "We still have plenty of time.",
+      "es": "Todavía tenemos mucho tiempo.",
+      "hu": "Még bőven van időnk."
+    }
+  ],
+  "d324247": [
+    {
+      "de": "Kein Kurs kann Erfahrung ersetzen.",
+      "en": "No course can replace experience.",
+      "es": "Ningún curso puede reemplazar la experiencia.",
+      "hu": "A tapasztalatot semmilyen tanfolyam nem pótolja."
+    }
+  ],
+  "d324248": [
+    {
+      "de": "Man darf nur flüstern.",
+      "en": "You're only allowed to whisper.",
+      "es": "Solo se puede susurrar.",
+      "hu": "Csak suttogni szabad."
+    }
+  ],
+  "d324249": [
+    {
+      "de": "Ich sehne mich nach einem Wochenende.",
+      "en": "I long for a weekend.",
+      "es": "Anhelo un fin de semana.",
+      "hu": "Egy hétvégére vágyom."
+    },
+    {
+      "de": "Ich sehne mich nach einem ruhigen Wochenende.",
+      "en": "I long for a quiet weekend.",
+      "es": "Anhelo un fin de semana tranquilo.",
+      "hu": "Egy csendes hétvégére vágyom."
+    }
+  ],
+  "d324250": [
+    {
+      "de": "Wir haben einen starken Gegner bekommen.",
+      "en": "We got a strong opponent.",
+      "es": "Nos tocó un rival muy fuerte.",
+      "hu": "Erős ellenfelet kaptunk."
+    }
+  ],
+  "d324251": [
+    {
+      "de": "Der Referent sprach frei.",
+      "en": "The speaker talked freely.",
+      "es": "El ponente habló sin notas.",
+      "hu": "Az előadó szabadon beszélt."
+    }
+  ],
+  "d324252": [
+    {
+      "de": "Das war nur ein Missverständnis.",
+      "en": "That was just a misunderstanding.",
+      "es": "Fue solo un malentendido.",
+      "hu": "Ez csak egy félreértés volt."
+    }
+  ],
+  "d324253": [
+    {
+      "de": "Die Renovierung beginnt im Frühling.",
+      "en": "The renovation starts in the spring.",
+      "es": "La remodelación empieza en primavera.",
+      "hu": "Tavasszal kezdődik a felújítás."
+    }
+  ],
+  "d324255": [
+    {
+      "de": "Der Veranstaltungsort steht noch nicht fest.",
+      "en": "The venue isn't known yet.",
+      "es": "Todavía no se sabe el lugar.",
+      "hu": "Még nem derült ki a helyszín."
+    }
+  ],
+  "d324256": [
+    {
+      "de": "Unterrichten ist eine Berufung.",
+      "en": "Teaching is a calling.",
+      "es": "Enseñar es una vocación.",
+      "hu": "A tanítás hivatás."
+    }
+  ],
+  "d324258": [
+    {
+      "de": "Mir ist die Bequemlichkeit am wichtigsten.",
+      "en": "Comfort matters most to me.",
+      "es": "Para mí lo más importante es la comodidad.",
+      "hu": "Nekem a kényelem a legfontosabb."
+    }
+  ],
+  "d324259": [
+    {
+      "de": "Alle müssen bezahlen.",
+      "en": "Everyone has to pay.",
+      "es": "Todos tienen que pagar.",
+      "hu": "Mindenkinek fizetnie kell."
+    },
+    {
+      "de": "Es gibt keine Ausnahme.",
+      "en": "There's no exception.",
+      "es": "No hay ninguna excepción.",
+      "hu": "Nincs kivétel."
+    }
+  ],
+  "d324260": [
+    {
+      "de": "Ich habe die Schachtel geöffnet.",
+      "en": "I opened the box.",
+      "es": "Abrí la caja.",
+      "hu": "Kinyitottam a dobozt."
+    }
+  ],
+  "d324261": [
+    {
+      "de": "Firmen geben Geld für den Umweltschutz aus.",
+      "en": "Companies spend money on environmental protection.",
+      "es": "Las empresas invierten en la protección del medio ambiente.",
+      "hu": "A cégek pénzt költenek környezetvédelemre."
+    }
+  ],
+  "d324262": [
+    {
+      "de": "Die Autos sorgen für Umweltverschmutzung.",
+      "en": "The cars cause pollution.",
+      "es": "Los carros provocan contaminación ambiental.",
+      "hu": "Az autók környezetszennyezést okoznak."
+    }
+  ],
+  "d324263": [
+    {
+      "de": "Ein Forscher hat den Fehler entdeckt.",
+      "en": "A researcher discovered the error.",
+      "es": "Un investigador descubrió el error.",
+      "hu": "Egy kutató fedezte fel a hibát."
+    }
+  ],
+  "d324264": [
+    {
+      "de": "Ich habe den Anfang verpasst.",
+      "en": "I missed the beginning.",
+      "es": "Me perdí el principio.",
+      "hu": "Lemaradtam az elejéről."
+    },
+    {
+      "de": "Ich habe den Anfang der Sendung verpasst.",
+      "en": "I missed the beginning of the show.",
+      "es": "Me perdí el principio del programa.",
+      "hu": "Lemaradtam a műsor elejéről."
+    }
+  ],
+  "d324265": [
+    {
+      "de": "Der Arzt hat mir Erholung empfohlen.",
+      "en": "The doctor recommended rest to me.",
+      "es": "El médico me recomendó descanso.",
+      "hu": "Az orvos pihenést javasolt nekem."
+    }
+  ],
+  "d324266": [
+    {
+      "de": "Unsere Nebenkosten sind viel höher.",
+      "en": "Our utility bills are much higher.",
+      "es": "Nuestros gastos de servicios son mucho más altos.",
+      "hu": "Sokkal magasabb a rezsink."
+    }
+  ],
+  "d324268": [
+    {
+      "de": "Welche Ausbildung braucht man?",
+      "en": "What qualification do you need?",
+      "es": "¿Qué formación académica se necesita?",
+      "hu": "Milyen végzettség kell?"
+    }
+  ],
+  "d324269": [
+    {
+      "de": "Es gibt Streit um das Badezimmer.",
+      "en": "There's a quarrel over the bathroom.",
+      "es": "Hay pelea por el baño.",
+      "hu": "Veszekedés van a fürdőszoba miatt."
+    }
+  ],
+  "d324271": [
+    {
+      "de": "Die Straße ist ganz gerade.",
+      "en": "The road is completely straight.",
+      "es": "La calle es completamente recta.",
+      "hu": "Az utca teljesen egyenes."
+    }
+  ],
+  "d324272": [
+    {
+      "de": "Viele Gäste waren unzufrieden.",
+      "en": "Many guests were dissatisfied.",
+      "es": "Muchos clientes quedaron insatisfechos.",
+      "hu": "Sok vendég elégedetlen volt."
+    }
+  ],
+  "d324273": [
+    {
+      "de": "Dieser Vertrag ist vorteilhaft.",
+      "en": "This contract is advantageous.",
+      "es": "Este contrato es ventajoso.",
+      "hu": "Ez a szerződés előnyös."
+    }
+  ],
+  "d324274": [
+    {
+      "de": "Es ist verantwortungslos.",
+      "en": "It's irresponsible.",
+      "es": "Es irresponsable.",
+      "hu": "Felelőtlen dolog."
+    }
+  ],
+  "d324275": [
+    {
+      "de": "Ich habe alle überflüssigen Sachen weggeworfen.",
+      "en": "I threw all the unnecessary stuff out.",
+      "es": "Tiré todas las cosas innecesarias.",
+      "hu": "Kidobtam minden felesleges holmit."
+    }
+  ],
+  "d324276": [
+    {
+      "de": "Wir können viel Geld sparen.",
+      "en": "We can save a lot of money.",
+      "es": "Podemos ahorrar mucho dinero.",
+      "hu": "Sok pénzt spórolhatunk."
+    }
+  ],
+  "d324277": [
+    {
+      "de": "Er ist sehr gebildet.",
+      "en": "He's very well-educated.",
+      "es": "Es muy culto.",
+      "hu": "Nagyon művelt."
+    },
+    {
+      "de": "Man kann mit ihm über alles reden.",
+      "en": "You can talk to him about anything.",
+      "es": "Se puede hablar de todo con él.",
+      "hu": "Bármiről lehet vele beszélgetni."
+    }
+  ],
+  "d324279": [
+    {
+      "de": "Sie hat die Prüfung bestanden.",
+      "en": "She passed the exam.",
+      "es": "Aprobó el examen.",
+      "hu": "Átment a vizsgán."
+    }
+  ],
+  "d324280": [
+    {
+      "de": "Sei nicht frech!",
+      "en": "Don't be cheeky!",
+      "es": "¡No seas insolente!",
+      "hu": "Ne légy szemtelen!"
+    }
+  ],
+  "d324282": [
+    {
+      "de": "Ein geheimnisvolles Paket wartete auf uns.",
+      "en": "A mysterious package was waiting for us.",
+      "es": "Un paquete misterioso nos esperaba.",
+      "hu": "Titokzatos csomag várt ránk."
+    }
+  ],
+  "d324283": [
+    {
+      "de": "Die Fahrgäste wurden immer ungeduldiger.",
+      "en": "The passengers grew more and more impatient.",
+      "es": "Los pasajeros se pusieron cada vez más impacientes.",
+      "hu": "Az utasok egyre türelmetlenebbek lettek."
+    }
+  ],
+  "d324285": [
+    {
+      "de": "Wir haben bei einer Familie gewohnt.",
+      "en": "We stayed with a family.",
+      "es": "Nos quedamos con una familia.",
+      "hu": "Egy családnál laktunk."
+    },
+    {
+      "de": "Wir haben bei einer gastfreundlichen Familie gewohnt.",
+      "en": "We stayed with a hospitable family.",
+      "es": "Nos quedamos con una familia hospitalaria.",
+      "hu": "Egy vendégszerető családnál laktunk."
+    }
+  ],
+  "d324286": [
+    {
+      "de": "Ich habe ein attraktives Angebot bekommen.",
+      "en": "I got an attractive offer.",
+      "es": "Recibí una oferta atractiva.",
+      "hu": "Vonzó ajánlatot kaptam."
+    }
+  ],
+  "d324287": [
+    {
+      "de": "Dieser Film hat mir nicht gefallen.",
+      "en": "I didn't like this movie.",
+      "es": "Esta película no me gustó.",
+      "hu": "Ez a film nem tetszett nekem."
+    }
+  ],
+  "d324288": [
+    {
+      "de": "Wie ist das Vorstellungsgespräch gelaufen?",
+      "en": "How did the interview go?",
+      "es": "¿Cómo te fue en la entrevista?",
+      "hu": "Hogy sikerült az interjú?"
+    }
+  ],
+  "d324289": [
+    {
+      "de": "Wir bleiben bei unserem Plan.",
+      "en": "We are sticking to our plan.",
+      "es": "Seguimos con nuestro plan.",
+      "hu": "Maradunk a tervünknél."
+    }
+  ],
+  "d324290": [
+    {
+      "de": "Es war für mich seltsam.",
+      "en": "It felt strange to me.",
+      "es": "Se me hacía raro.",
+      "hu": "Nekem furcsa volt."
+    }
+  ],
+  "d324291": [
+    {
+      "de": "Dieser Kurs ist für Leute ohne Erfahrung.",
+      "en": "This course is for people without experience.",
+      "es": "Este curso es para personas sin experiencia.",
+      "hu": "Ez a tanfolyam a tapasztalat nélküli embereknek szól."
+    }
+  ],
+  "d324293": [
+    {
+      "de": "Du musst diesen Kuchen probieren!",
+      "en": "You have to try this cake!",
+      "es": "¡Tienes que probar este pastel!",
+      "hu": "Meg kell kóstolnod ezt a süteményt!"
+    }
+  ],
+  "d324294": [
+    {
+      "de": "Im Sommer essen wir Salate.",
+      "en": "In summer we eat salads.",
+      "es": "En verano comemos ensaladas.",
+      "hu": "Nyáron salátákat eszünk."
+    }
+  ],
+  "d324295": [
+    {
+      "de": "Ich habe eine Stunde gewartet.",
+      "en": "I waited for an hour.",
+      "es": "Esperé una hora.",
+      "hu": "Vártam egy órát."
+    },
+    {
+      "de": "Ich habe vergeblich eine Stunde gewartet.",
+      "en": "I waited in vain for an hour.",
+      "es": "Esperé en vano una hora.",
+      "hu": "Hiába vártam egy órát."
+    }
+  ],
+  "d324297": [
+    {
+      "de": "Koch du die Nudeln!",
+      "en": "You cook the pasta!",
+      "es": "¡Cuece tú la pasta!",
+      "hu": "Te főzd meg a tésztát!"
+    },
+    {
+      "de": "Inzwischen decke ich den Tisch.",
+      "en": "Meanwhile I'll set the table.",
+      "es": "Mientras tanto yo pongo la mesa.",
+      "hu": "Közben én megterítek."
+    }
+  ],
+  "d324301": [
+    {
+      "de": "Ich stimme dir zu.",
+      "en": "I agree with you.",
+      "es": "Estoy de acuerdo contigo.",
+      "hu": "Egyetértek veled."
+    },
+    {
+      "de": "Darin stimme ich dir zu.",
+      "en": "I agree with you on this.",
+      "es": "En esto estoy de acuerdo contigo.",
+      "hu": "Ebben egyetértek veled."
+    }
+  ],
+  "d324302": [
+    {
+      "de": "Erzähl mir, was passiert ist!",
+      "en": "Tell me what happened!",
+      "es": "¡Cuéntame qué pasó!",
+      "hu": "Meséld el, mi történt!"
+    }
+  ],
+  "d324303": [
+    {
+      "de": "Sie sieht jünger aus.",
+      "en": "She looks younger.",
+      "es": "Parece más joven.",
+      "hu": "Fiatalabbnak látszik."
+    },
+    {
+      "de": "In Wirklichkeit ist sie schon fünfzig.",
+      "en": "In fact she's already fifty.",
+      "es": "En realidad ya tiene cincuenta años.",
+      "hu": "Valójában már ötvenéves."
+    }
+  ],
+  "d324304": [
+    {
+      "de": "Du hast Urlaub.",
+      "en": "You're on vacation.",
+      "es": "Estás de vacaciones.",
+      "hu": "Szabadságon vagy."
+    }
+  ],
+  "d324305": [
+    {
+      "de": "Ich habe alle Fotos gelöscht.",
+      "en": "I deleted all the photos.",
+      "es": "Borré todas las fotos.",
+      "hu": "Kitöröltem az összes fényképet."
+    }
+  ],
+  "d324307": [
+    {
+      "de": "Du könntest lieber helfen!",
+      "en": "You could help instead!",
+      "es": "¡Mejor podrías ayudar!",
+      "hu": "Inkább segíthetnél!"
+    }
+  ],
+  "d324309": [
+    {
+      "de": "Mein Akku war leer.",
+      "en": "My phone died.",
+      "es": "Se me acabó la pila.",
+      "hu": "Lemerült a telefonom."
+    },
+    {
+      "de": "Ich konnte dich nicht anrufen.",
+      "en": "I couldn't call you.",
+      "es": "No pude llamarte.",
+      "hu": "Nem tudtalak felhívni."
+    }
+  ],
+  "d324310": [
+    {
+      "de": "Das Spiel fällt heute aus.",
+      "en": "The match is off today.",
+      "es": "Hoy se cancela el partido.",
+      "hu": "Ma elmarad a meccs."
+    }
+  ],
+  "d324311": [
+    {
+      "de": "Heute hätte ich lieber Tee.",
+      "en": "I'd rather have tea today.",
+      "es": "Hoy prefiero un té.",
+      "hu": "Ma inkább teát kérek."
+    }
+  ],
+  "d324312": [
+    {
+      "de": "Das Interesse ist groß.",
+      "en": "There's a lot of interest.",
+      "es": "Hay mucho interés.",
+      "hu": "Nagy az érdeklődés."
+    }
+  ],
+  "d324313": [
+    {
+      "de": "Das Brot ist viel teurer geworden.",
+      "en": "Bread has become much more expensive.",
+      "es": "El pan está mucho más caro.",
+      "hu": "Sokkal drágább lett a kenyér."
+    }
+  ],
+  "d324314": [
+    {
+      "de": "Durch den Park sind wir schneller.",
+      "en": "We are faster through the park.",
+      "es": "A través del parque vamos más rápido.",
+      "hu": "A parkon keresztül gyorsabbak vagyunk."
+    }
+  ],
+  "d324315": [
+    {
+      "de": "Niemand kennt das Passwort.",
+      "en": "Nobody knows the password.",
+      "es": "Nadie sabe la contraseña.",
+      "hu": "Senki sem tudja a jelszót."
+    }
+  ],
+  "d324316": [
+    {
+      "de": "Ich wähle die erste.",
+      "en": "I choose the first.",
+      "es": "Elijo la primera.",
+      "hu": "Én az elsőt választom."
+    }
+  ],
+  "d324317": [
+    {
+      "de": "Ich kam zu spät.",
+      "en": "I was late.",
+      "es": "Llegué tarde.",
+      "hu": "Elkéstem."
+    },
+    {
+      "de": "Ich kam eine halbe Stunde zu spät.",
+      "en": "I was half an hour late.",
+      "es": "Llegué media hora tarde.",
+      "hu": "Fél órát késtem."
+    }
+  ],
+  "d324319": [
+    {
+      "de": "Der Eintritt ist frei.",
+      "en": "Admission is free.",
+      "es": "La entrada es gratis.",
+      "hu": "Ingyenes a belépés."
+    }
+  ],
+  "d324320": [
+    {
+      "de": "Wir sind in die Berge gefahren.",
+      "en": "We went to the mountains.",
+      "es": "Fuimos a la montaña.",
+      "hu": "Elmentünk a hegyekbe."
+    }
+  ],
+  "d324321": [
+    {
+      "de": "Meine Mutter weiß die Geburtstage auswendig.",
+      "en": "My mom knows the birthdays by heart.",
+      "es": "Mi mamá se sabe de memoria los cumpleaños.",
+      "hu": "Anyukám fejből tudja a születésnapokat."
+    }
+  ],
+  "d324322": [
+    {
+      "de": "Deine Hilfe wird mir gelegen kommen.",
+      "en": "Your help will come in handy for me.",
+      "es": "Tu ayuda me va a venir bien.",
+      "hu": "Jól fog jönni a segítséged."
+    }
+  ],
+  "d324324": [
+    {
+      "de": "Mir ist es egal.",
+      "en": "It does not matter to me.",
+      "es": "Me da igual.",
+      "hu": "Nekem mindegy."
+    }
+  ],
+  "d324325": [
+    {
+      "de": "Die Reparatur scheint sich nicht zu lohnen.",
+      "en": "The repair seems not to be worth it.",
+      "es": "La reparación parece no valer la pena.",
+      "hu": "Úgy tűnik, hogy a javítás nem éri meg."
+    }
+  ],
+  "d324326": [
+    {
+      "de": "Ich habe keine Lust zu kochen.",
+      "en": "I do not feel like cooking.",
+      "es": "No tengo ganas de cocinar.",
+      "hu": "Nincs kedvem főzni."
+    },
+    {
+      "de": "Heute habe ich keine Lust zu kochen.",
+      "en": "I do not feel like cooking today.",
+      "es": "Hoy no tengo ganas de cocinar.",
+      "hu": "Ma nincs kedvem főzni."
+    }
+  ],
+  "d324328": [
+    {
+      "de": "Ich möchte dich um einen Gefallen bitten.",
+      "en": "I'd like to ask a favor of you.",
+      "es": "Quisiera pedirte un favor.",
+      "hu": "Szeretnék tőled egy szívességet kérni."
+    }
+  ],
+  "d324329": [
+    {
+      "de": "Unser Hund will nur meinem Vater gehorchen.",
+      "en": "Our dog will only obey my father.",
+      "es": "Nuestro perro solo quiere obedecer a mi padre.",
+      "hu": "A kutyánk csak az apámnak akar szót fogadni."
+    }
+  ],
+  "d324330": [
+    {
+      "de": "Stell die Kiste bitte weg!",
+      "en": "Please move the box!",
+      "es": "¡Quita la caja, por favor!",
+      "hu": "Tedd arrébb a ládát, kérlek!"
+    },
+    {
+      "de": "Die Kiste steht uns im Weg!",
+      "en": "The box is in our way!",
+      "es": "¡La caja nos estorba!",
+      "hu": "A láda útban van nekünk!"
     }
   ]
 }
