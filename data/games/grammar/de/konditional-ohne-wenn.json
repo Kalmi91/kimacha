@@ -755,7 +755,7 @@
     {
       "id": "konditional-ohne-wenn-f01",
       "kind": "form",
-      "verb": "Sin wenn",
+      "verb": "Ohne wenn",
       "person": "wenn es regnet",
       "answer": "regnet es",
       "table": "konditional-ohne-wenn-verb"
@@ -763,7 +763,7 @@
     {
       "id": "konditional-ohne-wenn-f02",
       "kind": "form",
-      "verb": "Sin wenn",
+      "verb": "Ohne wenn",
       "person": "wenn es regnen sollte",
       "answer": "sollte es regnen",
       "table": "konditional-ohne-wenn-verb"
@@ -771,7 +771,7 @@
     {
       "id": "konditional-ohne-wenn-f03",
       "kind": "form",
-      "verb": "Sin wenn",
+      "verb": "Ohne wenn",
       "person": "wenn ich Zeit hätte",
       "answer": "hätte ich Zeit",
       "table": "konditional-ohne-wenn-verb"
@@ -779,7 +779,7 @@
     {
       "id": "konditional-ohne-wenn-f04",
       "kind": "form",
-      "verb": "Sin wenn",
+      "verb": "Ohne wenn",
       "person": "wenn er hier wäre",
       "answer": "wäre er hier",
       "table": "konditional-ohne-wenn-verb"
@@ -787,7 +787,7 @@
     {
       "id": "konditional-ohne-wenn-f05",
       "kind": "form",
-      "verb": "Sin wenn",
+      "verb": "Ohne wenn",
       "person": "wenn du nicht kommst",
       "answer": "kommst du nicht",
       "table": "konditional-ohne-wenn-verb"
@@ -795,7 +795,7 @@
     {
       "id": "konditional-ohne-wenn-f06",
       "kind": "form",
-      "verb": "Sin wenn",
+      "verb": "Ohne wenn",
       "person": "wenn ich das gewusst hätte",
       "answer": "hätte ich das gewusst",
       "table": "konditional-ohne-wenn-verb"
@@ -803,7 +803,7 @@
     {
       "id": "konditional-ohne-wenn-f07",
       "kind": "form",
-      "verb": "Conector",
+      "verb": "Konjunktion",
       "person": "außer wenn",
       "answer": "es sei denn",
       "table": "konditional-ohne-wenn-konnektoren"
@@ -811,7 +811,7 @@
     {
       "id": "konditional-ohne-wenn-f08",
       "kind": "form",
-      "verb": "Conector",
+      "verb": "Konjunktion",
       "person": "unter der Bedingung, dass",
       "answer": "vorausgesetzt, dass",
       "accept": [
@@ -824,7 +824,7 @@
     {
       "id": "konditional-ohne-wenn-f09",
       "kind": "form",
-      "verb": "Conector",
+      "verb": "Konjunktion",
       "person": "nehmen wir an, dass",
       "answer": "angenommen, dass",
       "accept": [
@@ -835,7 +835,7 @@
     {
       "id": "konditional-ohne-wenn-f10",
       "kind": "form",
-      "verb": "Conector",
+      "verb": "Konjunktion",
       "person": "abhängig davon, ob",
       "answer": "je nachdem, ob",
       "accept": [
@@ -846,7 +846,7 @@
     {
       "id": "konditional-ohne-wenn-f11",
       "kind": "form",
-      "verb": "Conector",
+      "verb": "Konjunktion",
       "person": "wenn (formeller)",
       "answer": "sofern",
       "accept": [
@@ -859,7 +859,7 @@
     {
       "id": "konditional-ohne-wenn-f12",
       "kind": "form",
-      "verb": "Conector",
+      "verb": "Konjunktion",
       "person": "wenn nicht, dann",
       "answer": "andernfalls",
       "accept": [
