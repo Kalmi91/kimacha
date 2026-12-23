@@ -18895,9 +18895,9 @@
     "lemma": "con razón",
     "es": "con razón",
     "en": "no wonder",
-    "sentence_es": "¿No comiste nada desde ayer? ¡Con razón te duele la cabeza!",
+    "sentence_es": "¿No has comido nada desde ayer? ¡Con razón te duele la cabeza!",
     "sentence_en": "You haven't eaten since yesterday? No wonder you have a headache!",
-    "sentence_lemmas": ["no", "comer", "nada", "desde", "ayer", "con razón", "con razón", "te", "doler", "el", "cabeza"]
+    "sentence_lemmas": ["no", "haber", "comer", "nada", "desde", "ayer", "con razón", "con razón", "te", "doler", "el", "cabeza"]
   },
   {
     "order": 5400,
@@ -19342,9 +19342,9 @@
     "pos": "phrase",
     "lemma": "de acuerdo",
     "es": "de acuerdo",
-    "en": "in agreement, agreed",
-    "sentence_es": "No estoy de acuerdo contigo, pero respeto tu idea.",
-    "sentence_en": "I'm not in agreement with you, but I respect your idea.",
-    "sentence_lemmas": ["no", "estar", "de acuerdo", "de acuerdo", "contigo", "pero", "respetar", "tu", "idea"]
+    "en": "agreed, in agreement",
+    "sentence_es": "¿Nos vemos a las ocho? De acuerdo, ahí estaré.",
+    "sentence_en": "Shall we meet at eight? Agreed, I'll be there.",
+    "sentence_lemmas": ["nos", "ver", "a", "el", "ocho", "de acuerdo", "de acuerdo", "ahí", "estar"]
   }
 ]
