@@ -24,6 +24,8 @@ import huA2 from '@/data/words/hu/a2.json';
 import huB1 from '@/data/words/hu/b1.json';
 import huB2 from '@/data/words/hu/b2.json';
 import huC1 from '@/data/words/hu/c1.json';
+// The ids of the easy A1 cards in teaching order; they come before the rest of A1 ("A1+", lib/pcicBands.ts).
+import huA1Easy from '@/data/words/hu/a1-easy.json';
 // Hungarian glosses laid over the es and en decks (for a Hungarian-speaking learner): arrays of
 // { k, hu, sentence_hu? }, keyed by the words-open `order` / the en card `id`. They may be empty or partial.
 import glossOpenA1 from '@/data/words-open/gloss-hu/a1.json';
@@ -328,8 +330,15 @@ function itemsFromHu(cards: HuCard[]): PcicItem[] {
   }));
 }
 
+// A1 = a0 + a1, the easy cards first (in the order of a1-easy.json), then the A1+ cards in file order.
+function easyFirst(cards: HuCard[], easyIds: number[]): HuCard[] {
+  const place = new Map(easyIds.map((id, i) => [id, i]));
+  const easy = cards.filter((c) => place.has(c.id)).sort((a, b) => place.get(a.id)! - place.get(b.id)!);
+  return [...easy, ...cards.filter((c) => !place.has(c.id))];
+}
+
 const ITEMS_BY_LEVEL_HU: Record<PcicLevel, PcicItem[]> = {
-  A1: itemsFromHu([...(huA0 as HuCard[]), ...(huA1 as HuCard[])]),
+  A1: itemsFromHu(easyFirst([...(huA0 as HuCard[]), ...(huA1 as HuCard[])], huA1Easy)),
   A2: itemsFromHu(huA2 as HuCard[]),
   B1: itemsFromHu(huB1 as HuCard[]),
   B2: itemsFromHu(huB2 as HuCard[]),

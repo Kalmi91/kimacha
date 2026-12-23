@@ -31,7 +31,7 @@ const GOLD: [string, string, string, Cls, Level | undefined, string | undefined,
   ['mult-ido', 'Péter írt egy e-mailt.', 'Péter', 'name', undefined, undefined],
   ['felteteles-mod', 'Péter, ___ egy teát? (innál)', 'teát', 'plain', 'A1', 'a tea'],
   ['felteteles-mod', 'Jó napot! ___ egy kávét.', 'kávét', 'plain', 'A1', 'kávét'],
-  ['mutato-nevmasok', 'Abban az autóban alszik a kutya.', 'alszik', 'tappable', 'A2', 'alszik'],
+  ['mutato-nevmasok', 'Abban az autóban alszik a kutya.', 'alszik', 'plain', 'A1', 'alszik / aludni'], // the base verb is an A1 card
   ['mutato-nevmasok', 'Abban az autóban alszik a kutya.', 'kutya', 'plain', 'A1', 'a kutya'], // the deck card is A0, a lesson counts it as A1,
   // B1 lessons: A1 forms of irregular verbs and A1 nouns are plain, a B1 word is tappable
   ['rendhagyo-igek', 'Anna tegnap a boltban új táskát ___, mert a régi kicsi volt.', 'táskát', 'plain', 'A1', 'a táska'],
@@ -74,7 +74,7 @@ describe('tap-to-translate golden fixture (hu)', () => {
   it('an inflected form takes its lemma\'s level and meaning (könyveim -> könyv, A1)', () => {
     const level = (t: string) => tokenFactsOf(t, { learnedLang: 'hu', glossary: {}, shared: formGlosses('hu') }).get(t)?.level;
     expect([level('könyv'), level('könyveim'), level('könyvünk')]).toEqual(['A1', 'A1', 'A1']);
-    expect(resolveGloss('könyveim', { learnedLang: 'hu', nativeLang: 'es', findWord: huCardOf })?.native).toBe('libro');
+    expect(resolveGloss('könyveim', { learnedLang: 'hu', nativeLang: 'es', findWord: huCardOf })?.native).toBe('el libro');
   });
 
   it('word fragments (endings, letter names, blanks), place-name forms and e-mail addresses are never words', () => {

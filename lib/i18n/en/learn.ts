@@ -176,6 +176,7 @@ export default {
     // labels and rows of the level-picker sheet (previously hard-coded in English
     // in LEVEL_LABELS of data/pcic.ts and in components/LevelRow.tsx).
     levelBeginner: 'Beginner',
+    levelBeginnerPlus: 'Beginner, harder words',
     levelElementary: 'Elementary',
     levelIntermediate: 'Intermediate',
     levelUpperIntermediate: 'Upper intermediate',

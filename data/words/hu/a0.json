@@ -778,9 +778,9 @@
     "en": "there is / it is",
     "topic": "alapigek",
     "topicOrder": 2,
-    "sentence_es": "¿Hay un hospital cerca?",
-    "sentence_hu": "Van a közelben kórház?",
-    "sentence_en": "Is there a hospital nearby?",
+    "sentence_es": "¿Hay un hospital aquí?",
+    "sentence_hu": "Van itt kórház?",
+    "sentence_en": "Is there a hospital here?",
     "pos": "phrase"
   },
   {
@@ -947,9 +947,9 @@
     "en": "cold",
     "topic": "melleknevek",
     "topicOrder": 10,
-    "sentence_es": "La cerveza ya está fría.",
-    "sentence_hu": "A sör már hideg.",
-    "sentence_en": "The beer is already cold.",
+    "sentence_es": "La cerveza está fría.",
+    "sentence_hu": "A sör hideg.",
+    "sentence_en": "The beer is cold.",
     "pos": "adj"
   },
   {

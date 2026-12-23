@@ -7,6 +7,7 @@ import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { PCIC_VIEW_LEVELS, pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { levelDone, levelProgress } from '@/lib/pcicLevels';
+import { levelName, splitBands, type PcicBand } from '@/lib/pcicBands';
 import { localDateString } from '@/lib/usageStats';
 import type { Sm2Card } from '@/lib/sm2';
 import LevelRow from './LevelRow';
@@ -26,6 +27,8 @@ type ExamRow = { status: ExamLevelStatus; onStart: () => void; onPractice: () =>
 type Props = {
   visible: boolean;
   active: PcicLevel;
+  // The part of the active level the learner is on, when the level is split (Hungarian A1 / A1+, lib/pcicBands.ts).
+  activeBand?: PcicBand | null;
   cards: Sm2Card[];
   srsDay?: string;
   colors: ColorScheme;
@@ -42,11 +45,12 @@ type Props = {
   onPlacement?: () => void;
   // FB699: today's new-word batch is done; the active level's row is green only then (or if it has no new cards left).
   dayDone?: boolean;
-  onSelect: (level: PcicLevel) => void;
+  // `band` comes only from the two rows of a split level.
+  onSelect: (level: PcicLevel, band?: PcicBand) => void;
   onClose: () => void;
 };
 
-export default function LevelPickerSheet({ visible, active, cards, srsDay, colors, title, exam, onPlacement, dayDone = true, onSelect, onClose }: Props) {
+export default function LevelPickerSheet({ visible, active, activeBand, cards, srsDay, colors, title, exam, onPlacement, dayDone = true, onSelect, onClose }: Props) {
   const s = t();
   const today = srsDay ?? localDateString();
   const g = useGrammarColors();
@@ -75,21 +79,47 @@ export default function LevelPickerSheet({ visible, active, cards, srsDay, color
           <ScrollView showsVerticalScrollIndicator={false}>
           {onPlacement && <PlacementEntry onPress={onPlacement} />}
           {levels.map((lvl) => {
-            const total = pcicItemsForLevel(lvl).length;
+            const ids = pcicItemsForLevel(lvl).map((i) => i.id);
+            const total = ids.length;
             const { introduced } = levelProgress(cards, lvl, total);
+            const bands = splitBands(ids);
             const examRow = examRows.find((row) => row.status.level === lvl && EXAM_LEVELS.includes(row.status.level));
             return (
               <View key={lvl}>
-                <LevelRow
-                  level={lvl}
-                  label={levelLabels[lvl] ?? lvl}
-                  introduced={introduced}
-                  total={total}
-                  active={lvl === active}
-                  done={levelDone(cards, lvl, today) && (lvl !== active || dayDone || introduced >= total)}
-                  colors={colors}
-                  onPress={() => onSelect(lvl)}
-                />
+                {bands ? (
+                  // A split level: a row for each part, measured against its own cards.
+                  (['easy', 'plus'] as const).map((band) => {
+                    const members = new Set(bands[band]);
+                    const own = cards.filter((c) => members.has(c.itemId));
+                    const count = levelProgress(own, lvl, members.size).introduced;
+                    const isActive = lvl === active && band === (activeBand ?? 'easy');
+                    return (
+                      <LevelRow
+                        key={band}
+                        level={lvl}
+                        name={levelName(lvl, band)}
+                        label={band === 'plus' ? s.pcic.levelBeginnerPlus : (levelLabels[lvl] ?? lvl)}
+                        introduced={count}
+                        total={members.size}
+                        active={isActive}
+                        done={levelDone(own, lvl, today) && (!isActive || dayDone || count >= members.size)}
+                        colors={colors}
+                        onPress={() => onSelect(lvl, band)}
+                      />
+                    );
+                  })
+                ) : (
+                  <LevelRow
+                    level={lvl}
+                    label={levelLabels[lvl] ?? lvl}
+                    introduced={introduced}
+                    total={total}
+                    active={lvl === active}
+                    done={levelDone(cards, lvl, today) && (lvl !== active || dayDone || introduced >= total)}
+                    colors={colors}
+                    onPress={() => onSelect(lvl)}
+                  />
+                )}
                 {examRow && (
                   <ExamLevelRow
                     status={examRow.status}

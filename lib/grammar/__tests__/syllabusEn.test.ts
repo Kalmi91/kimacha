@@ -148,7 +148,7 @@ describe('Hungarian grammar syllabus (lang = hu) keeps its size and content fing
     const fingerprint = createHash('sha1')
       .update(JSON.stringify([units, topics], (key, value) => (key === 'de' ? undefined : value)))
       .digest('hex');
-    expect({ units: units.length, topics: topics.length, fingerprint }).toEqual({ units: 18, topics: 76, fingerprint: 'c4ce9e5ebb1842c7de0e4f407c8847b63af2167d' });
+    expect({ units: units.length, topics: topics.length, fingerprint }).toEqual({ units: 18, topics: 76, fingerprint: 'b224f2e19c9dbffd42a7c8c1717690d2fbc6421d' });
     expect(syllabusTopic('lenni-van')).toBeUndefined();
     expect(syllabusTopic('lenni-van', 'en')).toBeUndefined();
     expect(syllabusTopic('lenni-van', 'hu')?.level).toBe('A1');

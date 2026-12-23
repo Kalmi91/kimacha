@@ -483,7 +483,7 @@
     "sentence_es": "¿Dónde trabajas?",
     "sentence_hu": "Hol dolgozol?",
     "sentence_en": "Where do you work?",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6232,
@@ -496,7 +496,7 @@
     "sentence_es": "Mi padre trabaja mucho.",
     "sentence_hu": "Az apám sokat dolgozik.",
     "sentence_en": "My father works a lot.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6233,
@@ -522,7 +522,7 @@
     "sentence_es": "¿Hablas húngaro?",
     "sentence_hu": "Beszélsz magyarul?",
     "sentence_en": "Do you speak Hungarian?",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6235,
@@ -548,7 +548,7 @@
     "sentence_es": "¿Dónde vives?",
     "sentence_hu": "Hol laksz?",
     "sentence_en": "Where do you live?",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6237,
@@ -561,7 +561,7 @@
     "sentence_es": "Mi amigo vive en Budapest.",
     "sentence_hu": "A barátom Budapesten lakik.",
     "sentence_en": "My friend lives in Budapest.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6238,
@@ -587,7 +587,7 @@
     "sentence_es": "¿Estudias mucho?",
     "sentence_hu": "Sokat tanulsz?",
     "sentence_en": "Do you study a lot?",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6240,
@@ -975,9 +975,9 @@
     "en": "the bed",
     "topic": "lakas",
     "topicOrder": 9,
-    "sentence_es": "La cama es cómoda.",
-    "sentence_hu": "Az ágy kényelmes.",
-    "sentence_en": "The bed is comfortable.",
+    "sentence_es": "La cama es grande.",
+    "sentence_hu": "Az ágy nagy.",
+    "sentence_en": "The bed is big.",
     "pos": "noun",
     "gender": "f"
   },
@@ -2568,9 +2568,9 @@
     "en": "Saturday",
     "topic": "napok",
     "topicOrder": 6,
-    "sentence_es": "El sábado descanso.",
-    "sentence_hu": "Szombaton pihenek.",
-    "sentence_en": "On Saturday I rest.",
+    "sentence_es": "El sábado nado.",
+    "sentence_hu": "Szombaton úszom.",
+    "sentence_en": "On Saturday I swim.",
     "pos": "noun",
     "gender": "m"
   },
@@ -2721,9 +2721,9 @@
     "en": "July",
     "topic": "honapok",
     "topicOrder": 7,
-    "sentence_es": "En julio descanso.",
-    "sentence_hu": "Júliusban pihenek.",
-    "sentence_en": "I rest in July.",
+    "sentence_es": "En julio hace calor.",
+    "sentence_hu": "Júliusban meleg van.",
+    "sentence_en": "It is warm in July.",
     "pos": "noun",
     "gender": "m"
   },
@@ -3400,7 +3400,7 @@
     "sentence_es": "¿Puedes ayudar?",
     "sentence_hu": "Tudsz segíteni?",
     "sentence_en": "Can you help?",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6466,
@@ -3413,7 +3413,7 @@
     "sentence_es": "¿Quieres té?",
     "sentence_hu": "Akarsz teát?",
     "sentence_en": "Do you want tea?",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6467,
@@ -3981,9 +3981,9 @@
     "en": "the country",
     "topic": "utazas",
     "topicOrder": 9,
-    "sentence_es": "Hungría es un país bonito.",
-    "sentence_hu": "Magyarország szép ország.",
-    "sentence_en": "Hungary is a beautiful country.",
+    "sentence_es": "Este es un país bonito.",
+    "sentence_hu": "Ez egy szép ország.",
+    "sentence_en": "This is a beautiful country.",
     "pos": "noun",
     "gender": "m"
   },
@@ -5080,9 +5080,9 @@
     "en": "the sport",
     "topic": "sport",
     "topicOrder": 1,
-    "sentence_es": "El deporte es sano.",
-    "sentence_hu": "A sport egészséges.",
-    "sentence_en": "Sport is healthy.",
+    "sentence_es": "El deporte es bueno.",
+    "sentence_hu": "A sport jó.",
+    "sentence_en": "Sport is good.",
     "pos": "noun",
     "gender": "m"
   },
@@ -5191,7 +5191,7 @@
     "sentence_es": "Voy en bicicleta al trabajo.",
     "sentence_hu": "A munkába kerékpározom.",
     "sentence_en": "I cycle to work.",
-    "pos": "noun",
+    "pos": "verb",
     "gender": "f"
   },
   {
@@ -5647,9 +5647,9 @@
     "en": "next to",
     "topic": "nevutok",
     "topicOrder": 3,
-    "sentence_es": "La farmacia está al lado del banco.",
-    "sentence_hu": "A patika a bank mellett van.",
-    "sentence_en": "The pharmacy is next to the bank.",
+    "sentence_es": "El correo está al lado del banco.",
+    "sentence_hu": "A posta a bank mellett van.",
+    "sentence_en": "The post office is next to the bank.",
     "pos": "phrase"
   },
   {
@@ -5842,9 +5842,9 @@
     "en": "late",
     "topic": "gyakorisag",
     "topicOrder": 8,
-    "sentence_es": "Llego tarde al trabajo.",
-    "sentence_hu": "Későn érkezem a munkába.",
-    "sentence_en": "I arrive late at work.",
+    "sentence_es": "Voy tarde a casa.",
+    "sentence_hu": "Későn megyek haza.",
+    "sentence_en": "I go home late.",
     "pos": "adv"
   },
   {
@@ -6184,7 +6184,7 @@
     "topic": "melleknevek2",
     "topicOrder": 3,
     "sentence_es": "La tienda está abierta.",
-    "sentence_hu": "Az üzlet nyitva van.",
+    "sentence_hu": "A bolt nyitva van.",
     "sentence_en": "The shop is open.",
     "pos": "adj"
   },
@@ -6343,7 +6343,7 @@
     "sentence_es": "Mañana estarás en el trabajo.",
     "sentence_hu": "Holnap a munkában leszel.",
     "sentence_en": "You will be at work tomorrow.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6705,
@@ -9032,9 +9032,9 @@
     "en": "Christmas",
     "topic": "unnepek",
     "topicOrder": 1,
-    "sentence_es": "La Navidad es una gran fiesta.",
-    "sentence_hu": "A karácsony nagy ünnep.",
-    "sentence_en": "Christmas is a big holiday.",
+    "sentence_es": "La Navidad es bonita.",
+    "sentence_hu": "A karácsony szép.",
+    "sentence_en": "Christmas is beautiful.",
     "pos": "noun",
     "gender": "f"
   },
@@ -9295,9 +9295,9 @@
     "en": "interesting",
     "topic": "media",
     "topicOrder": 10,
-    "sentence_es": "La serie es interesante.",
-    "sentence_hu": "A sorozat érdekes.",
-    "sentence_en": "The series is interesting.",
+    "sentence_es": "El museo es interesante.",
+    "sentence_hu": "A múzeum érdekes.",
+    "sentence_en": "The museum is interesting.",
     "pos": "adj"
   },
   {
@@ -9819,7 +9819,7 @@
     "sentence_es": "Trabajamos en la ciudad.",
     "sentence_hu": "A városban dolgozunk.",
     "sentence_en": "We work in the city.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6958,
@@ -9832,7 +9832,7 @@
     "sentence_es": "Vosotros trabajáis aquí.",
     "sentence_hu": "Ti itt dolgoztok.",
     "sentence_en": "You all work here.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6959,
@@ -9845,7 +9845,7 @@
     "sentence_es": "Ellos trabajan hoy.",
     "sentence_hu": "Ők ma dolgoznak.",
     "sentence_en": "They work today.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6960,
@@ -9858,7 +9858,7 @@
     "sentence_es": "Vivimos aquí.",
     "sentence_hu": "Mi itt lakunk.",
     "sentence_en": "We live here.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6961,
@@ -9871,7 +9871,7 @@
     "sentence_es": "Vosotros vivís en la ciudad.",
     "sentence_hu": "Ti a városban laktok.",
     "sentence_en": "You all live in the city.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6962,
@@ -9884,7 +9884,7 @@
     "sentence_es": "Ellos viven en la casa.",
     "sentence_hu": "Ők a házban laknak.",
     "sentence_en": "They live in the house.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6963,
@@ -9897,7 +9897,7 @@
     "sentence_es": "Aprendemos todos los días.",
     "sentence_hu": "Mi minden nap tanulunk.",
     "sentence_en": "We study every day.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6964,
@@ -9910,7 +9910,7 @@
     "sentence_es": "Vosotros estudiáis ahora.",
     "sentence_hu": "Ti most tanultok.",
     "sentence_en": "You all study now.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6965,
@@ -9923,7 +9923,7 @@
     "sentence_es": "Hablamos aquí.",
     "sentence_hu": "Mi itt beszélünk.",
     "sentence_en": "We speak here.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6966,
@@ -9936,7 +9936,7 @@
     "sentence_es": "Vosotros habláis ahora.",
     "sentence_hu": "Ti most beszéltek.",
     "sentence_en": "You all speak now.",
-    "pos": "adj"
+    "pos": "verb"
   },
   {
     "id": 6967,
@@ -10297,9 +10297,9 @@
     "en": "because",
     "topic": "kotoszavak",
     "topicOrder": 8,
-    "sentence_es": "Descanso porque estoy cansado.",
-    "sentence_hu": "Pihenek, mert fáradt vagyok.",
-    "sentence_en": "I rest because I am tired.",
+    "sentence_es": "Duermo porque estoy cansado.",
+    "sentence_hu": "Alszom, mert fáradt vagyok.",
+    "sentence_en": "I am sleeping because I am tired.",
     "pos": "adj"
   },
   {
@@ -11544,9 +11544,9 @@
     "en": "class",
     "topic": "munka_iskola",
     "topicOrder": 14,
-    "sentence_es": "La clase está en silencio.",
-    "sentence_hu": "Az osztály csendes.",
-    "sentence_en": "The class is quiet.",
+    "sentence_es": "La clase es grande.",
+    "sentence_hu": "Az osztály nagy.",
+    "sentence_en": "The class is big.",
     "pos": "noun",
     "gender": "f"
   },
@@ -12023,9 +12023,9 @@
     "en": "autumn",
     "topic": "idojaras",
     "topicOrder": 12,
-    "sentence_es": "El otoño es fresco.",
-    "sentence_hu": "Az ősz hűvös.",
-    "sentence_en": "The autumn is cool.",
+    "sentence_es": "El otoño es bonito.",
+    "sentence_hu": "Az ősz szép.",
+    "sentence_en": "Autumn is beautiful.",
     "pos": "noun",
     "gender": "m"
   },
@@ -13102,9 +13102,9 @@
     "en": "air",
     "topic": "termeszet",
     "topicOrder": 17,
-    "sentence_es": "El aire es fresco.",
-    "sentence_hu": "A levegő hűvös.",
-    "sentence_en": "The air is cool.",
+    "sentence_es": "El aire está frío.",
+    "sentence_hu": "A levegő hideg.",
+    "sentence_en": "The air is cold.",
     "pos": "noun",
     "gender": "m"
   },
@@ -14883,9 +14883,9 @@
     "en": "person",
     "topic": "csalad2",
     "topicOrder": 18,
-    "sentence_es": "La persona es paciente.",
-    "sentence_hu": "Az ember türelmes.",
-    "sentence_en": "The person is patient.",
+    "sentence_es": "La persona es amable.",
+    "sentence_hu": "Az ember kedves.",
+    "sentence_en": "The person is kind.",
     "pos": "noun",
     "gender": "f"
   },
@@ -14937,10 +14937,465 @@
     "en": "village",
     "topic": "varos",
     "topicOrder": 23,
-    "sentence_es": "El pueblo está tranquilo.",
-    "sentence_hu": "A falu csendes.",
-    "sentence_en": "The village is quiet.",
+    "sentence_es": "El pueblo es pequeño.",
+    "sentence_hu": "A falu kicsi.",
+    "sentence_en": "The village is small.",
     "pos": "noun",
     "gender": "m"
+  },
+  {
+    "id": 9890,
+    "level": "A1",
+    "es": "ir",
+    "hu": "megy / menni",
+    "en": "to go",
+    "topic": "igek",
+    "topicOrder": 1,
+    "sentence_es": "Mamá va hoy a la tienda.",
+    "sentence_hu": "Anya ma a boltba megy.",
+    "sentence_en": "Mum is going to the shop today.",
+    "pos": "verb"
+  },
+  {
+    "id": 9891,
+    "level": "A1",
+    "es": "venir",
+    "hu": "jön / jönni",
+    "en": "to come",
+    "topic": "igek",
+    "topicOrder": 2,
+    "sentence_es": "Viene el autobús.",
+    "sentence_hu": "Jön a busz.",
+    "sentence_en": "The bus is coming.",
+    "pos": "verb"
+  },
+  {
+    "id": 9892,
+    "level": "A1",
+    "es": "ver",
+    "hu": "lát / látni",
+    "en": "to see",
+    "topic": "igek",
+    "topicOrder": 3,
+    "sentence_es": "El gato ve un pájaro.",
+    "sentence_hu": "A macska egy madarat lát.",
+    "sentence_en": "The cat sees a bird.",
+    "pos": "verb"
+  },
+  {
+    "id": 9893,
+    "level": "A1",
+    "es": "comer",
+    "hu": "eszik / enni",
+    "en": "to eat",
+    "topic": "igek",
+    "topicOrder": 4,
+    "sentence_es": "El niño come una manzana.",
+    "sentence_hu": "A gyerek almát eszik.",
+    "sentence_en": "The child is eating an apple.",
+    "pos": "verb"
+  },
+  {
+    "id": 9894,
+    "level": "A1",
+    "es": "beber",
+    "hu": "iszik / inni",
+    "en": "to drink",
+    "topic": "igek",
+    "topicOrder": 5,
+    "sentence_es": "La niña bebe agua.",
+    "sentence_hu": "A lány vizet iszik.",
+    "sentence_en": "The girl is drinking water.",
+    "pos": "verb"
+  },
+  {
+    "id": 9895,
+    "level": "A1",
+    "es": "hablar",
+    "hu": "beszél / beszélni",
+    "en": "to speak",
+    "topic": "igek",
+    "topicOrder": 6,
+    "sentence_es": "El maestro habla húngaro.",
+    "sentence_hu": "A tanár magyarul beszél.",
+    "sentence_en": "The teacher speaks Hungarian.",
+    "pos": "verb"
+  },
+  {
+    "id": 9896,
+    "level": "A1",
+    "es": "dormir",
+    "hu": "alszik / aludni",
+    "en": "to sleep",
+    "topic": "igek",
+    "topicOrder": 7,
+    "sentence_es": "El bebé duerme.",
+    "sentence_hu": "A baba alszik.",
+    "sentence_en": "The baby is sleeping.",
+    "pos": "verb"
+  },
+  {
+    "id": 9897,
+    "level": "A1",
+    "es": "cocinar",
+    "hu": "főz / főzni",
+    "en": "to cook",
+    "topic": "igek",
+    "topicOrder": 8,
+    "sentence_es": "Papá cocina sopa.",
+    "sentence_hu": "Apa levest főz.",
+    "sentence_en": "Dad is cooking soup.",
+    "pos": "verb"
+  },
+  {
+    "id": 9898,
+    "level": "A1",
+    "es": "comprar",
+    "hu": "vesz / venni",
+    "en": "to buy",
+    "topic": "igek",
+    "topicOrder": 9,
+    "sentence_es": "Mamá compra pan.",
+    "sentence_hu": "Anya kenyeret vesz.",
+    "sentence_en": "Mum is buying bread.",
+    "pos": "verb"
+  },
+  {
+    "id": 9899,
+    "level": "A1",
+    "es": "escribir",
+    "hu": "ír / írni",
+    "en": "to write",
+    "topic": "igek",
+    "topicOrder": 10,
+    "sentence_es": "El estudiante escribe una carta.",
+    "sentence_hu": "A diák levelet ír.",
+    "sentence_en": "The student is writing a letter.",
+    "pos": "verb"
+  },
+  {
+    "id": 9900,
+    "level": "A1",
+    "es": "dar",
+    "hu": "ad / adni",
+    "en": "to give",
+    "topic": "igek",
+    "topicOrder": 11,
+    "sentence_es": "La abuela da una manzana.",
+    "sentence_hu": "A nagymama almát ad.",
+    "sentence_en": "Grandmother gives an apple.",
+    "pos": "verb"
+  },
+  {
+    "id": 9901,
+    "level": "A1",
+    "es": "preguntar",
+    "hu": "kérdez / kérdezni",
+    "en": "to ask",
+    "topic": "igek",
+    "topicOrder": 12,
+    "sentence_es": "El maestro pregunta y el estudiante contesta.",
+    "sentence_hu": "A tanár kérdez, a diák válaszol.",
+    "sentence_en": "The teacher asks and the student answers.",
+    "pos": "verb"
+  },
+  {
+    "id": 9902,
+    "level": "A1",
+    "es": "abrir",
+    "hu": "kinyit / kinyitni",
+    "en": "to open",
+    "topic": "igek",
+    "topicOrder": 13,
+    "sentence_es": "El niño abre una ventana.",
+    "sentence_hu": "A fiú kinyit egy ablakot.",
+    "sentence_en": "The boy opens a window.",
+    "pos": "verb"
+  },
+  {
+    "id": 9903,
+    "level": "A1",
+    "es": "cerrar",
+    "hu": "bezár / bezárni",
+    "en": "to close",
+    "topic": "igek",
+    "topicOrder": 14,
+    "sentence_es": "La tienda cierra en la noche.",
+    "sentence_hu": "A bolt este bezár.",
+    "sentence_en": "The shop closes in the evening.",
+    "pos": "verb"
+  },
+  {
+    "id": 9904,
+    "level": "A1",
+    "es": "esperar",
+    "hu": "vár / várni",
+    "en": "to wait",
+    "topic": "igek",
+    "topicOrder": 15,
+    "sentence_es": "Papá espera en el carro.",
+    "sentence_hu": "Apa az autóban vár.",
+    "sentence_en": "Dad is waiting in the car.",
+    "pos": "verb"
+  },
+  {
+    "id": 9905,
+    "level": "A1",
+    "es": "ayudar",
+    "hu": "segít / segíteni",
+    "en": "to help",
+    "topic": "igek",
+    "topicOrder": 16,
+    "sentence_es": "La niña ayuda a la abuela.",
+    "sentence_hu": "A lány segít a nagymamának.",
+    "sentence_en": "The girl helps grandmother.",
+    "pos": "verb"
+  },
+  {
+    "id": 9906,
+    "level": "A1",
+    "es": "querer",
+    "hu": "akar / akarni",
+    "en": "to want",
+    "topic": "igek",
+    "topicOrder": 17,
+    "sentence_es": "El niño quiere chocolate.",
+    "sentence_hu": "A gyerek csokoládét akar.",
+    "sentence_en": "The child wants chocolate.",
+    "pos": "verb"
+  },
+  {
+    "id": 9907,
+    "level": "A1",
+    "es": "saber / poder",
+    "hu": "tud / tudni",
+    "en": "to know, can",
+    "topic": "igek",
+    "topicOrder": 18,
+    "sentence_es": "El maestro sabe inglés.",
+    "sentence_hu": "A tanár tud angolul.",
+    "sentence_en": "The teacher knows English.",
+    "pos": "verb"
+  },
+  {
+    "id": 9908,
+    "level": "A1",
+    "es": "gustar / amar",
+    "hu": "szeret / szeretni",
+    "en": "to like, to love",
+    "topic": "igek",
+    "topicOrder": 19,
+    "sentence_es": "Al gato le gusta dormir.",
+    "sentence_hu": "A macska szeret aludni.",
+    "sentence_en": "The cat likes to sleep.",
+    "pos": "verb"
+  },
+  {
+    "id": 9909,
+    "level": "A1",
+    "es": "llamar",
+    "hu": "hív / hívni",
+    "en": "to call",
+    "topic": "igek",
+    "topicOrder": 20,
+    "sentence_es": "Mamá llama.",
+    "sentence_hu": "Anya hív.",
+    "sentence_en": "Mum is calling.",
+    "pos": "verb"
+  },
+  {
+    "id": 9910,
+    "level": "A1",
+    "es": "jugar",
+    "hu": "játszik / játszani",
+    "en": "to play",
+    "topic": "igek",
+    "topicOrder": 21,
+    "sentence_es": "El perro juega en el jardín.",
+    "sentence_hu": "A kutya a kertben játszik.",
+    "sentence_en": "The dog plays in the garden.",
+    "pos": "verb"
+  },
+  {
+    "id": 9911,
+    "level": "A1",
+    "es": "nadar",
+    "hu": "úszik / úszni",
+    "en": "to swim",
+    "topic": "igek",
+    "topicOrder": 22,
+    "sentence_es": "El pez nada en el agua.",
+    "sentence_hu": "A hal a vízben úszik.",
+    "sentence_en": "The fish swims in the water.",
+    "pos": "verb"
+  },
+  {
+    "id": 9912,
+    "level": "A1",
+    "es": "correr",
+    "hu": "fut / futni",
+    "en": "to run",
+    "topic": "igek",
+    "topicOrder": 23,
+    "sentence_es": "El perro corre en el parque.",
+    "sentence_hu": "A kutya a parkban fut.",
+    "sentence_en": "The dog runs in the park.",
+    "pos": "verb"
+  },
+  {
+    "id": 9913,
+    "level": "A1",
+    "es": "el libro",
+    "hu": "a könyv",
+    "en": "the book",
+    "topic": "munka_iskola",
+    "topicOrder": 50,
+    "sentence_es": "Este libro es interesante.",
+    "sentence_hu": "Ez a könyv érdekes.",
+    "sentence_en": "This book is interesting.",
+    "pos": "noun"
+  },
+  {
+    "id": 9914,
+    "level": "A1",
+    "es": "siete",
+    "hu": "hét",
+    "en": "seven",
+    "topic": "szamok_ido",
+    "topicOrder": 50,
+    "sentence_es": "La semana tiene siete días.",
+    "sentence_hu": "A hétben hét nap van.",
+    "sentence_en": "A week has seven days.",
+    "pos": "num"
+  },
+  {
+    "id": 20019,
+    "level": "A1",
+    "es": "pagar",
+    "hu": "fizet / fizetni",
+    "en": "to pay",
+    "topic": "igek",
+    "topicOrder": 40,
+    "sentence_es": "Papá paga en la tienda.",
+    "sentence_hu": "Apa fizet a boltban.",
+    "sentence_en": "Dad pays in the shop.",
+    "pos": "verb"
+  },
+  {
+    "id": 20020,
+    "level": "A1",
+    "es": "buscar / ganar",
+    "hu": "keres / keresni",
+    "en": "to look for, to search / to earn; to win",
+    "topic": "igek",
+    "topicOrder": 41,
+    "sentence_es": "La niña busca una llave.",
+    "sentence_hu": "A lány egy kulcsot keres.",
+    "sentence_en": "The girl is looking for a key.",
+    "pos": "verb"
+  },
+  {
+    "id": 20021,
+    "level": "A1",
+    "es": "encontrar",
+    "hu": "talál / megtalál / találni",
+    "en": "to find",
+    "topic": "igek",
+    "topicOrder": 42,
+    "sentence_es": "El perro encuentra una pelota.",
+    "sentence_hu": "A kutya egy labdát talál.",
+    "sentence_en": "The dog finds a ball.",
+    "pos": "verb"
+  },
+  {
+    "id": 20022,
+    "level": "A1",
+    "es": "mirar",
+    "hu": "néz / nézni",
+    "en": "to look at, to watch",
+    "topic": "igek",
+    "topicOrder": 43,
+    "sentence_es": "El niño mira la televisión.",
+    "sentence_hu": "A gyerek televíziót néz.",
+    "sentence_en": "The child is watching television.",
+    "pos": "verb"
+  },
+  {
+    "id": 20023,
+    "level": "A1",
+    "es": "escuchar",
+    "hu": "hallgat / hallgatni",
+    "en": "to listen",
+    "topic": "igek",
+    "topicOrder": 44,
+    "sentence_es": "El niño escucha música.",
+    "sentence_hu": "A fiú zenét hallgat.",
+    "sentence_en": "The boy is listening to music.",
+    "pos": "verb"
+  },
+  {
+    "id": 20031,
+    "level": "A1",
+    "es": "responder / contestar / responder",
+    "hu": "válaszol / válaszolni",
+    "en": "to answer, to reply",
+    "topic": "igek",
+    "topicOrder": 45,
+    "sentence_es": "El estudiante contesta al maestro.",
+    "sentence_hu": "A diák válaszol a tanárnak.",
+    "sentence_en": "The student answers the teacher.",
+    "pos": "verb"
+  },
+  {
+    "id": 20048,
+    "level": "A1",
+    "es": "recibir",
+    "hu": "kap / megkap / kapni",
+    "en": "to receive",
+    "topic": "igek",
+    "topicOrder": 46,
+    "sentence_es": "El niño recibe un regalo.",
+    "sentence_hu": "A gyerek ajándékot kap.",
+    "sentence_en": "The child gets a present.",
+    "pos": "verb"
+  },
+  {
+    "id": 20078,
+    "level": "A1",
+    "es": "levantarse",
+    "hu": "felkel / felkelni",
+    "en": "to get up",
+    "topic": "igek",
+    "topicOrder": 47,
+    "sentence_es": "Mamá se levanta temprano.",
+    "sentence_hu": "Anya korán felkel.",
+    "sentence_en": "Mum gets up early.",
+    "pos": "verb"
+  },
+  {
+    "id": 20091,
+    "level": "A1",
+    "es": "pasear",
+    "hu": "sétál / sétálni",
+    "en": "to take a walk",
+    "topic": "igek",
+    "topicOrder": 48,
+    "sentence_es": "La familia pasea por el parque.",
+    "sentence_hu": "A család a parkban sétál.",
+    "sentence_en": "The family is walking in the park.",
+    "pos": "verb"
+  },
+  {
+    "id": 21147,
+    "level": "A1",
+    "es": "aprender",
+    "hu": "tanul / tanulni",
+    "en": "learn",
+    "topic": "igek",
+    "topicOrder": 49,
+    "sentence_es": "El estudiante aprende en la escuela.",
+    "sentence_hu": "A diák az iskolában tanul.",
+    "sentence_en": "The student learns at school.",
+    "pos": "verb"
   }
 ]

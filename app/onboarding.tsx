@@ -9,7 +9,9 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { useLearner } from '@/lib/learner';
 import { t, setLanguage } from '@/lib/i18n';
 import { PCIC_VIEW_LEVELS, pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
+import { getDb } from '@/lib/database';
 import { languages, supportedPairs } from '@/lib/languages';
+import { levelName, saveBand, splitBands, type PcicBand } from '@/lib/pcicBands';
 import LevelRow from '@/components/LevelRow';
 import PlacementEntry from '@/components/exam/PlacementEntry';
 import { ActionButton } from '@/components/grammar/Themed';
@@ -54,9 +56,10 @@ export default function OnboardingScreen() {
     setStep('welcome');
   };
 
-  const handleSelectLevel = async (level: PcicLevel) => {
+  const handleSelectLevel = async (level: PcicLevel, band?: PcicBand) => {
     await setOnboarding(source, target);
     await setLevel(level);
+    if (band) await saveBand(getDb(), level, band);
     markThanksSeen();
     markLooksSheetSeen();
     router.replace('/(tabs)');
@@ -127,7 +130,25 @@ export default function OnboardingScreen() {
         {/* a visible button to the placement test above the level rows. */}
         <PlacementEntry onPress={() => router.push('/placement')} />
         {levels.map((lvl) => {
-          const total = pcicItemsForLevel(lvl).length;
+          const ids = pcicItemsForLevel(lvl).map((i) => i.id);
+          const total = ids.length;
+          const bands = splitBands(ids);
+          // A split level (Hungarian A1 / A1+, lib/pcicBands.ts) has a row for each part.
+          if (bands) {
+            return (['easy', 'plus'] as const).map((band) => (
+              <LevelRow
+                key={`${lvl}-${band}`}
+                level={lvl}
+                name={levelName(lvl, band)}
+                label={band === 'plus' ? s.pcic.levelBeginnerPlus : levelLabels[lvl]}
+                introduced={0}
+                total={bands[band].length}
+                active={false}
+                colors={colors}
+                onPress={() => handleSelectLevel(lvl, band)}
+              />
+            ));
+          }
           return (
             <View key={lvl}>
               <LevelRow

@@ -198,61 +198,6 @@
     "pos": "verb"
   },
   {
-    "id": 20019,
-    "level": "A2",
-    "es": "pagar",
-    "hu": "fizet",
-    "en": "to pay",
-    "sentence_es": "Ayer pagué el café y el pan.",
-    "sentence_hu": "Tegnap kifizettem a kávét és a kenyeret.",
-    "sentence_en": "Yesterday I paid for the coffee and the bread.",
-    "pos": "verb"
-  },
-  {
-    "id": 20020,
-    "level": "A2",
-    "es": "buscar / ganar",
-    "hu": "keres",
-    "en": "to look for, to search / to earn; to win",
-    "sentence_es": "Ayer busqué mi teléfono en la casa.",
-    "sentence_hu": "Tegnap a telefonomat kerestem a házban.",
-    "sentence_en": "Yesterday I looked for my phone in the house.",
-    "pos": "verb"
-  },
-  {
-    "id": 20021,
-    "level": "A2",
-    "es": "encontrar",
-    "hu": "talál / megtalál",
-    "en": "to find",
-    "sentence_es": "Ayer encontré mi libro sobre la cama.",
-    "sentence_hu": "Tegnap megtaláltam a könyvemet az ágyon.",
-    "sentence_en": "Yesterday I found my book on the bed.",
-    "pos": "verb"
-  },
-  {
-    "id": 20022,
-    "level": "A2",
-    "es": "mirar",
-    "hu": "néz",
-    "en": "to look at, to watch",
-    "sentence_es": "Mi madre miraba a los niños.",
-    "sentence_hu": "Anyám nézte a gyerekeket.",
-    "sentence_en": "My mother was looking at the children.",
-    "pos": "verb"
-  },
-  {
-    "id": 20023,
-    "level": "A2",
-    "es": "escuchar",
-    "hu": "hallgat",
-    "en": "to listen",
-    "sentence_es": "Mi hijo escuchó a su padre.",
-    "sentence_hu": "A fiam meghallgatta az apját.",
-    "sentence_en": "My son listened to his father.",
-    "pos": "verb"
-  },
-  {
     "id": 20024,
     "level": "A2",
     "es": "entender",
@@ -327,17 +272,6 @@
     "sentence_es": "Me siento bien hoy.",
     "sentence_hu": "Ma jól érzem magam.",
     "sentence_en": "I feel good today.",
-    "pos": "verb"
-  },
-  {
-    "id": 20031,
-    "level": "A2",
-    "es": "responder / contestar / responder",
-    "hu": "válaszol",
-    "en": "to answer, to reply",
-    "sentence_es": "Ayer respondí a mi madre con un sí.",
-    "sentence_hu": "Tegnap igennel válaszoltam anyámnak.",
-    "sentence_en": "Yesterday I answered my mother with a yes.",
     "pos": "verb"
   },
   {
@@ -522,17 +456,6 @@
     "sentence_es": "El profesor explica la palabra nueva.",
     "sentence_hu": "A tanár elmagyarázza az új szót.",
     "sentence_en": "The teacher explains the new word.",
-    "pos": "verb"
-  },
-  {
-    "id": 20048,
-    "level": "A2",
-    "es": "recibir",
-    "hu": "kap / megkap / fogad",
-    "en": "to receive",
-    "sentence_es": "Hoy recibo un mensaje de mi madre.",
-    "sentence_hu": "Ma üzenetet kapok anyámtól.",
-    "sentence_en": "Today I receive a message from my mother.",
     "pos": "verb"
   },
   {
@@ -857,17 +780,6 @@
     "pos": "verb"
   },
   {
-    "id": 20078,
-    "level": "A2",
-    "es": "levantarse",
-    "hu": "felkel",
-    "en": "to get up",
-    "sentence_es": "Mi hijo se levanta a las siete.",
-    "sentence_hu": "A fiam hétkor felkel.",
-    "sentence_en": "My son gets up at seven.",
-    "pos": "verb"
-  },
-  {
     "id": 20079,
     "level": "A2",
     "es": "sonar",
@@ -1002,17 +914,6 @@
     "sentence_en": "My life is very good here.",
     "pos": "noun",
     "gender": "f"
-  },
-  {
-    "id": 20091,
-    "level": "A2",
-    "es": "pasear",
-    "hu": "sétál",
-    "en": "to take a walk",
-    "sentence_es": "Mi familia pasea en el parque.",
-    "sentence_hu": "A családom a parkban sétál.",
-    "sentence_en": "My family takes a walk in the park.",
-    "pos": "verb"
   },
   {
     "id": 20092,
@@ -12398,17 +12299,6 @@
     "sentence_en": "The test was easy, and I finished early.",
     "pos": "noun",
     "gender": "m"
-  },
-  {
-    "id": 21147,
-    "level": "A2",
-    "es": "aprender",
-    "hu": "tanul",
-    "en": "learn",
-    "sentence_es": "Los niños aprenden rápido.",
-    "sentence_hu": "A gyerekek gyorsan tanulnak.",
-    "sentence_en": "Children learn fast.",
-    "pos": "verb"
   },
   {
     "id": 21148,

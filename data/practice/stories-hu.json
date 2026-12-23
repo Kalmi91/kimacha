@@ -4,9 +4,9 @@
     "level": "A1",
     "sentences": [
       { "hu": "Reggel otthon vagyok.", "es": "Por la mañana estoy en casa.", "en": "In the morning I am at home.", "de": "Morgens bin ich zu Hause.", "word": "h6288", "form": "otthon" },
-      { "hu": "A testvér a szobában van.", "es": "El hermano está en la habitación.", "en": "The sibling is in the room.", "de": "Mein Bruder ist im Zimmer.", "word": "h6281", "form": "szobában" },
-      { "hu": "Kenyeret eszem.", "es": "Como pan.", "en": "I eat bread.", "de": "Ich esse Brot.", "word": "h6250", "form": "Kenyeret" },
-      { "hu": "Tejet iszom.", "es": "Bebo leche.", "en": "I drink milk.", "de": "Ich trinke Milch.", "word": "h6257", "form": "Tejet" },
+      { "hu": "A testvér a szobában van.", "es": "El hermano está en la habitación.", "en": "The sibling is in the room.", "de": "Mein Bruder ist im Zimmer.", "word": "h6214", "form": "testvér" },
+      { "hu": "Kenyeret eszem.", "es": "Como pan.", "en": "I eat bread.", "de": "Ich esse Brot.", "word": "h6161", "form": "Kenyeret" },
+      { "hu": "Tejet iszom.", "es": "Bebo leche.", "en": "I drink milk.", "de": "Ich trinke Milch.", "word": "h6245", "form": "Tejet" },
       { "hu": "Boldog vagyok.", "es": "Estoy feliz.", "en": "I am happy.", "de": "Ich bin glücklich.", "word": "h6580", "form": "Boldog" }
     ],
     "false_es": ["Por la mañana estoy en la escuela.","Como pescado."],
@@ -17,9 +17,9 @@
     "id": "a1-etterem",
     "level": "A1",
     "sentences": [
-      { "hu": "Az étterembe megyek.", "es": "Voy al restaurante.", "en": "I go to the restaurant.", "de": "Ich gehe ins Restaurant.", "word": "h6292", "form": "étterembe" },
+      { "hu": "Az étterembe megyek.", "es": "Voy al restaurante.", "en": "I go to the restaurant.", "de": "Ich gehe ins Restaurant.", "word": "h6192", "form": "étterembe" },
       { "hu": "A pincér kedves.", "es": "El mesero es amable.", "en": "The waiter is kind.", "de": "Der Kellner ist freundlich.", "word": "h6490", "form": "pincér" },
-      { "hu": "Levest kérek.", "es": "Pido sopa.", "en": "I order soup.", "de": "Ich bestelle Suppe.", "word": "h6254", "form": "Levest" },
+      { "hu": "Levest kérek.", "es": "Pido sopa.", "en": "I order soup.", "de": "Ich bestelle Suppe.", "word": "h6144", "form": "kérek" },
       { "hu": "A leves forró és finom.", "es": "La sopa está caliente y rica.", "en": "The soup is hot and tasty.", "de": "Die Suppe ist heiß und lecker.", "word": "h6598", "form": "forró" },
       { "hu": "A számla olcsó, ezért boldog vagyok.", "es": "La cuenta es barata, por eso estoy feliz.", "en": "The bill is cheap, so I am happy.", "de": "Die Rechnung ist billig, deshalb bin ich glücklich.", "word": "h6492", "form": "számla" }
     ],
@@ -31,8 +31,8 @@
     "id": "a1-bolt",
     "level": "A1",
     "sentences": [
-      { "hu": "A boltba megyek.", "es": "Voy a la tienda.", "en": "I go to the store.", "de": "Ich gehe ins Geschäft.", "word": "h6290", "form": "boltba" },
-      { "hu": "Kenyeret és sajtot veszek.", "es": "Compro pan y queso.", "en": "I buy bread and cheese.", "de": "Ich kaufe Brot und Käse.", "word": "h6304", "form": "veszek" },
+      { "hu": "A boltba megyek.", "es": "Voy a la tienda.", "en": "I go to the store.", "de": "Ich gehe ins Geschäft.", "word": "h6191", "form": "boltba" },
+      { "hu": "Kenyeret és sajtot veszek.", "es": "Compro pan y queso.", "en": "I buy bread and cheese.", "de": "Ich kaufe Brot und Käse.", "word": "h6243", "form": "sajtot" },
       { "hu": "A kenyér olcsó, de a sajt drága.", "es": "El pan es barato, pero el queso es caro.", "en": "The bread is cheap, but the cheese is expensive.", "de": "Das Brot ist billig, aber der Käse ist teuer.", "word": "h6156", "form": "olcsó" },
       { "hu": "Ott van a pénztár, ott fizetek.", "es": "Ahí está la caja y ahí pago.", "en": "The checkout is over there, and I pay there.", "de": "Dort ist die Kasse, dort bezahle ich.", "word": "h6483", "form": "pénztár" },
       { "hu": "Köszönöm szépen, és megyek haza.", "es": "Muchas gracias, y me voy a casa.", "en": "Thank you very much, and I go home.", "de": "Vielen Dank, und ich gehe nach Hause.", "word": "h6111", "form": "Köszönöm" }
@@ -73,9 +73,9 @@
     "id": "a1-varos",
     "level": "A1",
     "sentences": [
-      { "hu": "Ma a városba megyek.", "es": "Hoy voy a la ciudad.", "en": "Today I go to the city.", "de": "Heute gehe ich in die Stadt.", "word": "h6291", "form": "városba" },
+      { "hu": "Ma a városba megyek.", "es": "Hoy voy a la ciudad.", "en": "Today I go to the city.", "de": "Heute gehe ich in die Stadt.", "word": "h6180", "form": "Ma" },
       { "hu": "A város nagy és szép.", "es": "La ciudad es grande y bonita.", "en": "The city is big and beautiful.", "de": "Die Stadt ist groß und schön.", "word": "h6154", "form": "szép" },
-      { "hu": "Az utcán sétálok.", "es": "Camino por la calle.", "en": "I walk along the street.", "de": "Ich gehe auf der Straße spazieren.", "word": "h6305", "form": "sétálok" },
+      { "hu": "Az utcán sétálok.", "es": "Camino por la calle.", "en": "I walk along the street.", "de": "Ich gehe auf der Straße spazieren.", "word": "h6178", "form": "utcán" },
       { "hu": "A mozi a bank mellett van.", "es": "El cine está junto al banco.", "en": "The movie theater is next to the bank.", "de": "Das Kino ist neben der Bank.", "word": "h6277", "form": "mozi" },
       { "hu": "A mozi nyitva van, és most oda megyek.", "es": "El cine está abierto y ahora voy para allá.", "en": "The movie theater is open, and now I go there.", "de": "Das Kino ist geöffnet, und jetzt gehe ich dorthin.", "word": "h6297", "form": "oda" }
     ],
@@ -101,7 +101,7 @@
     "id": "a1-utazas",
     "level": "A1",
     "sentences": [
-      { "hu": "Ma Budapestre megyek.", "es": "Hoy voy a Budapest.", "en": "Today I go to Budapest.", "de": "Heute fahre ich nach Budapest.", "word": "h6299", "form": "Budapestre" },
+      { "hu": "Ma Budapestre megyek.", "es": "Hoy voy a Budapest.", "en": "Today I go to Budapest.", "de": "Heute fahre ich nach Budapest.", "word": "h6180", "form": "Ma" },
       { "hu": "Az állomás közel van.", "es": "La estación está cerca.", "en": "The station is near.", "de": "Der Bahnhof ist nah.", "word": "h6190", "form": "állomás" },
       { "hu": "A jegy olcsó, és a vonat gyors.", "es": "El boleto es barato y el tren es rápido.", "en": "The ticket is cheap, and the train is fast.", "de": "Die Fahrkarte ist billig, und der Zug ist schnell.", "word": "h6168", "form": "jegy" },
       { "hu": "A szálloda szép és tiszta.", "es": "El hotel es bonito y limpio.", "en": "The hotel is beautiful and clean.", "de": "Das Hotel ist schön und sauber.", "word": "h6329", "form": "tiszta" },
@@ -130,9 +130,9 @@
     "level": "A1",
     "sentences": [
       { "hu": "Szombat van.", "es": "Es sábado.", "en": "It is Saturday.", "de": "Es ist Samstag.", "word": "h6395", "form": "Szombat" },
-      { "hu": "Ma nem dolgozom.", "es": "Hoy no trabajo.", "en": "Today I do not work.", "de": "Heute arbeite ich nicht.", "word": "h6230", "form": "dolgozom" },
-      { "hu": "Későn kelek.", "es": "Me levanto tarde.", "en": "I get up late.", "de": "Ich stehe spät auf.", "word": "h9882", "form": "kelek" },
-      { "hu": "Kávét iszom, és könyvet olvasok.", "es": "Tomo café y leo un libro.", "en": "I drink coffee and read a book.", "de": "Ich trinke Kaffee und lese ein Buch.", "word": "h6302", "form": "olvasok" },
+      { "hu": "Ma nem dolgozom.", "es": "Hoy no trabajo.", "en": "Today I do not work.", "de": "Heute arbeite ich nicht.", "word": "h6180", "form": "Ma" },
+      { "hu": "Későn kelek.", "es": "Me levanto tarde.", "en": "I get up late.", "de": "Ich stehe spät auf.", "word": "h6667", "form": "Későn" },
+      { "hu": "Kávét iszom, és könyvet olvasok.", "es": "Tomo café y leo un libro.", "en": "I drink coffee and read a book.", "de": "Ich trinke Kaffee und lese ein Buch.", "word": "h6166", "form": "Kávét" },
       { "hu": "A hétvége szép.", "es": "El fin de semana es bonito.", "en": "The weekend is nice.", "de": "Das Wochenende ist schön.", "word": "h6398", "form": "hétvége" }
     ],
     "false_es": ["Es lunes.","Hoy trabajo."],
@@ -146,7 +146,7 @@
       { "hu": "A kutya a házban van.", "es": "El perro está en la casa.", "en": "The dog is in the house.", "de": "Der Hund ist im Haus.", "word": "h6560", "form": "kutya" },
       { "hu": "A kutya nagy és barna.", "es": "El perro es grande y café.", "en": "The dog is big and brown.", "de": "Der Hund ist groß und braun.", "word": "h6386", "form": "barna" },
       { "hu": "Éhes és szomjas.", "es": "Tiene hambre y sed.", "en": "It is hungry and thirsty.", "de": "Er hat Hunger und Durst.", "word": "h6807", "form": "szomjas" },
-      { "hu": "Húst és vizet adok.", "es": "Le doy carne y agua.", "en": "I give it meat and water.", "de": "Ich gebe ihm Fleisch und Wasser.", "word": "h6440", "form": "adok" },
+      { "hu": "Húst és vizet adok.", "es": "Le doy carne y agua.", "en": "I give it meat and water.", "de": "Ich gebe ihm Fleisch und Wasser.", "word": "h6241", "form": "Húst" },
       { "hu": "Most a kutya boldog.", "es": "Ahora el perro está feliz.", "en": "Now the dog is happy.", "de": "Jetzt ist der Hund glücklich.", "word": "h6580", "form": "boldog" }
     ],
     "false_es": ["El perro es pequeño y blanco.","Le doy pan."],
@@ -171,7 +171,7 @@
     "id": "a1-munka",
     "level": "A1",
     "sentences": [
-      { "hu": "A munkában vagyok.", "es": "Estoy en el trabajo.", "en": "I am at work.", "de": "Ich bin bei der Arbeit.", "word": "h6289", "form": "munkában" },
+      { "hu": "A munkában vagyok.", "es": "Estoy en el trabajo.", "en": "I am at work.", "de": "Ich bin bei der Arbeit.", "word": "h6333", "form": "munkában" },
       { "hu": "Az iroda a városban van.", "es": "La oficina está en la ciudad.", "en": "The office is in the city.", "de": "Das Büro ist in der Stadt.", "word": "h6334", "form": "iroda" },
       { "hu": "A számítógép új és gyors.", "es": "La computadora es nueva y rápida.", "en": "The computer is new and fast.", "de": "Der Computer ist neu und schnell.", "word": "h6517", "form": "számítógép" },
       { "hu": "A főnök kedves.", "es": "El jefe es amable.", "en": "The boss is kind.", "de": "Der Chef ist freundlich.", "word": "h6336", "form": "főnök" },

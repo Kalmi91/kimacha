@@ -14,6 +14,8 @@ type ColorScheme = (typeof Colors)['light'];
 // AND on the onboarding level step too.
 type Props = {
   level: PcicLevel;
+  // The shown level name when it is not the level itself: "A1+" (lib/pcicBands.ts).
+  name?: string;
   label: string;
   introduced: number;
   total: number;
@@ -24,7 +26,7 @@ type Props = {
   onPress: () => void;
 };
 
-export default function LevelRow({ level, label, introduced, total, active, done = false, colors, onPress }: Props) {
+export default function LevelRow({ level, name = level, label, introduced, total, active, done = false, colors, onPress }: Props) {
   const pct = total > 0 ? (introduced / total) * 100 : 0;
   // The row used to show these two texts hardcoded in English, so they
   // stayed English on a Spanish UI too.
@@ -35,7 +37,7 @@ export default function LevelRow({ level, label, introduced, total, active, done
     const ink = done ? ON_FILL : active ? g.onFill : g.ink;
     return (
       <BrutalBox
-        testID={`level-row-${level}`}
+        testID={`level-row-${name}`}
         fill={active ? 'a' : 'paper'}
         offset={2}
         style={styles.brutalRow}
@@ -43,8 +45,8 @@ export default function LevelRow({ level, label, introduced, total, active, done
         onPress={onPress}
       >
         <View style={styles.topLine}>
-          <Text style={[styles.label, { color: ink, fontWeight: '500', textTransform: 'uppercase' }, softTitleStyle(g)]}>{`${level} · ${label}`}</Text>
-          {(active || done) && <Text testID={done ? `level-row-done-${level}` : undefined} style={[styles.check, done && styles.doneCheck, { color: ink }]}>✓</Text>}
+          <Text style={[styles.label, { color: ink, fontWeight: '500', textTransform: 'uppercase' }, softTitleStyle(g)]}>{`${name} · ${label}`}</Text>
+          {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: ink }]}>✓</Text>}
         </View>
         <SegmentBar filled={segmentsFilled(pct, 8)} segments={8} style={styles.brutalBar} />
         <Text style={[styles.progress, { color: done ? ON_FILL : active ? g.onFill : g.mu }]}>
@@ -62,10 +64,10 @@ export default function LevelRow({ level, label, introduced, total, active, done
     >
       <View style={styles.topLine}>
         <View style={[styles.badge, { backgroundColor: colors.tint }]}>
-          <Text style={styles.badgeText}>{level}</Text>
+          <Text style={styles.badgeText}>{name}</Text>
         </View>
         <Text style={[styles.label, { color: done ? ON_FILL : colors.text }]}>{label}</Text>
-        {(active || done) && <Text testID={done ? `level-row-done-${level}` : undefined} style={[styles.check, done && styles.doneCheck, { color: done ? ON_FILL : colors.tint }]}>✓</Text>}
+        {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: done ? ON_FILL : colors.tint }]}>✓</Text>}
       </View>
       <View style={[styles.track, { backgroundColor: colors.background }]}>
         <View style={[styles.fill, { backgroundColor: colors.tint, width: `${pct}%` }]} />

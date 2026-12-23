@@ -93,7 +93,6 @@
   "Nagy a család."
  ],
  "Én vagyok a barát.": [],
- "Van a közelben kórház?": [],
  "Nincs itt orvos.": [
   "Itt nincs orvos."
  ],
@@ -128,9 +127,6 @@
  ],
  "A kávé még meleg.": [
   "Még meleg a kávé."
- ],
- "A sör már hideg.": [
-  "Már hideg a sör."
  ],
  "Kérek egy kenyeret.": [
   "Egy kenyeret kérek."
@@ -700,9 +696,6 @@
   "Pénteken megyek a moziba.",
   "A moziba megyek pénteken."
  ],
- "Szombaton pihenek.": [
-  "Pihenek szombaton."
- ],
  "Vasárnap otthon vagyok.": [
   "Otthon vagyok vasárnap."
  ],
@@ -732,9 +725,6 @@
  ],
  "Júniusban meleg van.": [
   "Meleg van júniusban."
- ],
- "Júliusban pihenek.": [
-  "Pihenek júliusban."
  ],
  "Augusztusban Spanyolországba megyek.": [
   "Spanyolországba megyek augusztusban."
@@ -974,7 +964,6 @@
  "A hegy nagy.": [
   "Nagy a hegy."
  ],
- "Magyarország szép ország.": [],
  "A határ messze van.": [
   "Messze van a határ."
  ],
@@ -1210,9 +1199,6 @@
  "A leves hideg.": [
   "Hideg a leves."
  ],
- "A sport egészséges.": [
-  "Egészséges a sport."
- ],
  "A parkban futok.": [
   "Futok a parkban."
  ],
@@ -1352,7 +1338,6 @@
  "Hamarosan haza megyek.": [
   "Haza megyek hamarosan."
  ],
- "Későn érkezem a munkába.": [],
  "Nyolc órakor érkezem.": [],
  "Még mindig otthon vagyok.": [],
  "A kórház messze van.": [
@@ -1420,9 +1405,6 @@
  ],
  "A pohár üres.": [
   "Üres a pohár."
- ],
- "Az üzlet nyitva van.": [
-  "Nyitva van az üzlet."
  ],
  "A bank zárva van.": [
   "Zárva van a bank."
@@ -2015,9 +1997,6 @@
   "Néha jó a magány."
  ],
  "Bemutatkozom.": [],
- "A karácsony nagy ünnep.": [
-  "Nagy ünnep a karácsony."
- ],
  "Az újév is ünnep.": [],
  "A húsvét jó ünnep.": [
   "Jó ünnep a húsvét."
@@ -2062,9 +2041,6 @@
   "Rövid az időjárás-jelentés."
  ],
  "Ma nézek egy sorozatot.": [],
- "A sorozat érdekes.": [
-  "Érdekes a sorozat."
- ],
  "Az alkalmazás új.": [
   "Új az alkalmazás."
  ],
@@ -2223,7 +2199,6 @@
  "Először kávét kérek.": [],
  "Azután vizet kérek.": [],
  "Végül sört kérek.": [],
- "Pihenek, mert fáradt vagyok.": [],
  "Beteg vagyok, ezért az orvoshoz megyek.": [],
  "Amikor esik az eső, otthon vagyok.": [],
  "Itt nem lakik senki.": [
@@ -2473,9 +2448,6 @@
  "A gimnázium nagy.": [
   "Nagy a gimnázium."
  ],
- "Az osztály csendes.": [
-  "Csendes az osztály."
- ],
  "A dolgozat nehéz.": [
   "Nehéz a dolgozat."
  ],
@@ -2564,9 +2536,6 @@
   "Hideg az üres szoba."
  ],
  "A tavasz jön, meleg van.": [],
- "Az ősz hűvös.": [
-  "Hűvös az ősz."
- ],
  "Az eső hideg.": [
   "Hideg az eső."
  ],
@@ -2775,9 +2744,6 @@
  ],
  "A konyha világos.": [
   "Világos a konyha."
- ],
- "A levegő hűvös.": [
-  "Hűvös a levegő."
  ],
  "A természet szép.": [
   "Szép a természet."
@@ -3135,9 +3101,6 @@
  "Kétezer ember volt ott.": [
   "Ott volt kétezer ember."
  ],
- "Az ember türelmes.": [
-  "Türelmes az ember."
- ],
  "Az út hosszú.": [
   "Hosszú az út."
  ],
@@ -3147,7 +3110,153 @@
  "Korán kelek minden nap.": [
   "Minden nap korán kelek."
  ],
- "A falu csendes.": [
-  "Csendes a falu."
+ "Van itt kórház?": [
+  "Itt van kórház?"
+ ],
+ "A sör hideg.": [
+  "Hideg a sör."
+ ],
+ "Az ágy nagy.": [
+  "Nagy az ágy."
+ ],
+ "Szombaton úszom.": [
+  "Úszom szombaton."
+ ],
+ "Ez egy szép ország.": [],
+ "A sport jó.": [
+  "Jó a sport."
+ ],
+ "A posta a bank mellett van.": [
+  "A bank mellett van a posta."
+ ],
+ "Későn megyek haza.": [],
+ "A bolt nyitva van.": [
+  "Nyitva van a bolt."
+ ],
+ "A karácsony szép.": [
+  "Szép a karácsony."
+ ],
+ "A múzeum érdekes.": [
+  "Érdekes a múzeum."
+ ],
+ "Alszom, mert fáradt vagyok.": [],
+ "Az osztály nagy.": [
+  "Nagy az osztály."
+ ],
+ "Az ősz szép.": [
+  "Szép az ősz."
+ ],
+ "A levegő hideg.": [
+  "Hideg a levegő."
+ ],
+ "Az ember kedves.": [
+  "Kedves az ember."
+ ],
+ "A falu kicsi.": [
+  "Kicsi a falu."
+ ],
+ "Anya ma a boltba megy.": [
+  "Ma a boltba megy anya.",
+  "Ma anya a boltba megy."
+ ],
+ "Jön a busz.": [
+  "A busz jön."
+ ],
+ "A macska egy madarat lát.": [
+  "Egy madarat lát a macska."
+ ],
+ "A gyerek almát eszik.": [
+  "Almát eszik a gyerek."
+ ],
+ "A lány vizet iszik.": [
+  "Vizet iszik a lány."
+ ],
+ "A tanár magyarul beszél.": [
+  "Magyarul beszél a tanár."
+ ],
+ "A baba alszik.": [
+  "Alszik a baba."
+ ],
+ "Apa levest főz.": [
+  "Levest főz apa."
+ ],
+ "Anya kenyeret vesz.": [
+  "Kenyeret vesz anya."
+ ],
+ "A diák levelet ír.": [
+  "Levelet ír a diák."
+ ],
+ "A nagymama almát ad.": [
+  "Almát ad a nagymama."
+ ],
+ "A tanár kérdez, a diák válaszol.": [],
+ "A fiú kinyit egy ablakot.": [
+  "Kinyit egy ablakot a fiú."
+ ],
+ "A bolt este bezár.": [
+  "Este bezár a bolt."
+ ],
+ "Apa az autóban vár.": [
+  "Az autóban vár apa."
+ ],
+ "A lány segít a nagymamának.": [
+  "Segít a lány a nagymamának."
+ ],
+ "A gyerek csokoládét akar.": [
+  "Csokoládét akar a gyerek."
+ ],
+ "A tanár tud angolul.": [
+  "Tud angolul a tanár."
+ ],
+ "A macska szeret aludni.": [
+  "Szeret aludni a macska."
+ ],
+ "Anya hív.": [
+  "Hív anya."
+ ],
+ "A kutya a kertben játszik.": [
+  "A kertben játszik a kutya."
+ ],
+ "A hal a vízben úszik.": [
+  "A vízben úszik a hal."
+ ],
+ "A kutya a parkban fut.": [
+  "A parkban fut a kutya."
+ ],
+ "Ez a könyv érdekes.": [
+  "Érdekes ez a könyv."
+ ],
+ "A hétben hét nap van.": [
+  "Hét nap van a hétben."
+ ],
+ "Apa fizet a boltban.": [
+  "Fizet apa a boltban."
+ ],
+ "A lány egy kulcsot keres.": [
+  "Egy kulcsot keres a lány."
+ ],
+ "A kutya egy labdát talál.": [
+  "Egy labdát talál a kutya."
+ ],
+ "A gyerek televíziót néz.": [
+  "Televíziót néz a gyerek."
+ ],
+ "A fiú zenét hallgat.": [
+  "Zenét hallgat a fiú."
+ ],
+ "A diák válaszol a tanárnak.": [
+  "Válaszol a diák a tanárnak."
+ ],
+ "A gyerek ajándékot kap.": [
+  "Ajándékot kap a gyerek."
+ ],
+ "Anya korán felkel.": [
+  "Korán felkel anya."
+ ],
+ "A család a parkban sétál.": [
+  "A parkban sétál a család."
+ ],
+ "A diák az iskolában tanul.": [
+  "Az iskolában tanul a diák."
  ]
 }

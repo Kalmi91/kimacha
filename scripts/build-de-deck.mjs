@@ -70,6 +70,17 @@ const SOURCES = [
   },
 ];
 
+// Ten base verbs (fizet, keres ...) moved from the Hungarian A2 file to A1 with the A1 / A1+ split (lib/pcicBands.ts). The German
+// deck keeps them on A2, otherwise they would take over the ids of the German cards learners already have (d100205 bezahlen ...).
+const HU_A2_IDS_FROM = 20000;
+function sourceCards(src, file, dir) {
+  const rows = readIfExists(`${dir}/${file}.json`);
+  if (src.name !== 'hu' || (file !== 'a1' && file !== 'a2')) return rows;
+  const id = (r) => r.k ?? r.id;
+  if (file === 'a1') return rows.filter((r) => id(r) < HU_A2_IDS_FROM);
+  return [...rows, ...readIfExists(`${dir}/a1.json`).filter((r) => id(r) >= HU_A2_IDS_FROM)].sort((a, b) => id(a) - id(b));
+}
+
 // Dedupe key: lower-case, parentheticals and a leading article stripped from every " / " branch.
 export function headwordKey(de) {
   return de
@@ -147,8 +158,8 @@ export function buildDeck() {
   for (const [li, level] of LEVELS.entries()) {
     for (const src of SOURCES) {
       for (const file of src.levelFiles[level]) {
-        const cards = readIfExists(`${src.dir}/${file}.json`);
-        const glossDe = src.glossDe ? byKey(readIfExists(`${src.glossDe}/${file}.json`)) : null;
+        const cards = sourceCards(src, file, src.dir);
+        const glossDe = src.glossDe ? byKey(sourceCards(src, file, src.glossDe)) : null;
         const glossHu = src.glossHu ? byKey(readIfExists(`${src.glossHu}/${file}.json`)) : null;
         for (const card of cards) {
           stats.considered += 1;

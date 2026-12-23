@@ -80,6 +80,11 @@ export async function saveLearnResume(db: DB, resume: LearnResume): Promise<void
   await saveResumeValue(db, levelKey(resume.level), resume);
 }
 
+/** The snapshot of one level is dropped: another part of a split level was chosen (lib/pcicBands.ts), so its order is the wrong one. */
+export async function clearLevelResume(db: DB, level: string): Promise<void> {
+  await saveResumeValue(db, levelKey(level), null);
+}
+
 /** After the progress is reset the snapshot referred to the old state, so it is dropped (the old key and every level's). */
 export async function clearLearnResume(db: DB): Promise<void> {
   await saveResumeValue(db, LEARN_KEY, null);
