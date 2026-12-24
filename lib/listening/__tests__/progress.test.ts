@@ -1,4 +1,4 @@
-import { addPlayed, parseDay, parsePlace, placeIn, playedSince, secondsToday } from '../progress';
+import { addPlayed, parseBookPlaces, parseDay, parsePlace, placeIn, placeInBook, playedSince, secondsToday } from '../progress';
 
 const mark = { at: 1_000_000, position: 10, rate: 1 };
 
@@ -74,5 +74,23 @@ describe('the place', () => {
     expect(placeIn({ trackId: 'a', position: 99.5, rate: 1 }, tracks)).toEqual({ index: 0, position: 0 });
     expect(placeIn({ trackId: 'gone', position: 50, rate: 1 }, tracks)).toEqual({ index: 0, position: 0 });
     expect(placeIn({ trackId: 'a', position: 5, rate: 1 }, [])).toEqual({ index: 0, position: 0 });
+  });
+});
+
+describe('the places in the audiobooks', () => {
+  const parts = [{ id: 'q/1', durationSec: 100 }, { id: 'q/2', durationSec: 100, stopAfter: true }, { id: 'q/4', durationSec: 100 }];
+
+  it('drops what is not a place', () => {
+    expect(parseBookPlaces({ q: { trackId: 'q/1', position: 5 }, x: { position: 5 }, y: null, z: 7 })).toEqual({ q: { trackId: 'q/1', position: 5 } });
+    expect(parseBookPlaces(null)).toEqual({});
+  });
+
+  it('goes on where the book was left, and after a part that was heard to its end with the next', () => {
+    expect(placeInBook(undefined, parts)).toEqual({ index: 0, position: 0 });
+    expect(placeInBook({ trackId: 'q/2', position: 40 }, parts)).toEqual({ index: 1, position: 40 });
+    expect(placeInBook({ trackId: 'q/1', position: 100 }, parts)).toEqual({ index: 1, position: 0 });
+    expect(placeInBook({ trackId: 'q/2', position: 100 }, parts)).toEqual({ index: 1, position: 0 });
+    expect(placeInBook({ trackId: 'q/4', position: 100 }, parts)).toEqual({ index: 2, position: 0 });
+    expect(placeInBook({ trackId: 'gone', position: 10 }, parts)).toEqual({ index: 0, position: 0 });
   });
 });

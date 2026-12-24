@@ -250,3 +250,97 @@ it('says when a recording cannot be played, and loads it again on the next tap',
   expect(mockAudio.replace).toHaveBeenCalledWith({ uri: 'a' });
   expect(P.listeningState()).toMatchObject({ failed: false, playing: true });
 });
+
+describe('audiobooks', () => {
+  const part = (id: string, stopAfter = false): Track => ({
+    id: `q/${id}`, bookId: 'q', bookTitle: 'Quijote', title: id, level: 'C1', durationSec: 100, source: { kind: 'file', uri: `q${id}` }, ...(stopAfter ? { stopAfter } : null),
+  });
+  const setParts = (...parts: Track[]) => P.setBookQueues(new Map([['q', parts]]));
+  const restart = async () => {
+    await flush();
+    jest.resetModules();
+    P = require('../player');
+    setParts(part('1'), part('2'));
+    await P.openListening(tracks);
+  };
+
+  it('a book is a queue of its own: its parts follow each other and it stops at its end', () => {
+    setParts(part('1'), part('2'));
+    P.playPart('q', 'q/1');
+    expect(mockAudio.setActiveForLockScreen).toHaveBeenLastCalledWith(true, { title: '1', artist: 'Kimacha', albumTitle: 'Quijote' }, expect.anything());
+    listen(98, 1);
+    finish();
+    expect(P.listeningState()).toMatchObject({ bookId: 'q', index: 1, playing: true });
+    listen(98, 1);
+    finish();
+    expect(P.listeningState()).toMatchObject({ bookId: 'q', index: 1, playing: false, position: 0 });
+    expect(seconds()).toBeGreaterThanOrEqual(2);
+  });
+
+  it('stops before a part that is missing, and goes on with it once it is there', () => {
+    setParts(part('1', true), part('3'));
+    P.playBook('q');
+    listen(98, 1);
+    finish();
+    status({ playing: false, currentTime: 100 });
+    expect(P.listeningState()).toMatchObject({ index: 0, playing: false, position: 100 });
+    // still missing: the part once more
+    P.playBook('q');
+    expect(mockAudio.seekTo).toHaveBeenLastCalledWith(0);
+    expect(P.listeningState()).toMatchObject({ index: 0, playing: true, position: 0 });
+    listen(98, 1);
+    finish();
+    setParts(part('1'), part('2'), part('3'));
+    P.toggle();
+    expect(mockAudio.replace).toHaveBeenLastCalledWith({ uri: 'q2' });
+    expect(P.listeningState()).toMatchObject({ index: 1, playing: true });
+  });
+
+  it('remembers the place of the book and of the recordings, also over a restart', async () => {
+    setParts(part('1'), part('2'));
+    P.playPart('q', 'q/2');
+    listen(0, 30);
+    P.playRecording(2);
+    expect(P.listeningState()).toMatchObject({ bookId: null, index: 2, position: 0, playing: true });
+    listen(0, 5);
+    P.toggle();
+    await restart();
+    expect(P.listeningState()).toMatchObject({ bookId: null, index: 2, position: 5 });
+    mockAudio.addListener.mockClear();
+    P.playBook('q');
+    expect(P.listeningState()).toMatchObject({ bookId: 'q', index: 1, position: 30, playing: true });
+    expect(mockAudio.seekTo).toHaveBeenLastCalledWith(30);
+    P.playBook('q');
+    expect(P.listeningState().playing).toBe(false);
+    await restart();
+    expect(P.listeningState()).toMatchObject({ bookId: 'q', index: 1, position: 30, playing: false });
+  });
+
+  it('another part than the remembered one starts at its beginning; an unknown one does nothing', () => {
+    setParts(part('1'), part('2'));
+    P.playPart('q', 'q/2');
+    listen(0, 30);
+    P.playPart('q', 'q/1');
+    expect(P.listeningState()).toMatchObject({ index: 0, position: 0 });
+    P.playPart('q', 'q/9');
+    P.playBook('none');
+    expect(P.listeningState()).toMatchObject({ index: 0, playing: true });
+    P.playPart('q', 'q/1');
+    expect(P.listeningState().playing).toBe(false);
+  });
+
+  it('when the last part of the book goes, the recordings are back where they were', () => {
+    setParts(part('1'));
+    P.playRecording(1);
+    listen(0, 20);
+    P.playBook('q');
+    P.setBookQueues(new Map());
+    expect(P.listeningState()).toMatchObject({ bookId: null, index: 1, position: 20, playing: false });
+    // a late word of the deleted part changes nothing
+    status({ playing: false, currentTime: 77 });
+    expect(P.listeningState().position).toBe(20);
+    P.toggle();
+    expect(mockAudio.replace).toHaveBeenLastCalledWith({ uri: 'b' });
+    expect(mockAudio.seekTo).toHaveBeenLastCalledWith(20);
+  });
+});

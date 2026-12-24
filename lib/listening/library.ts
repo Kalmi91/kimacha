@@ -4,12 +4,13 @@ import type { PcicTarget } from '@/data/pcic';
 import { listeningAsset } from '@/lib/listeningPlayer';
 import { listenTitle, listeningItems } from '@/lib/speech/listening';
 
-// What the Listening screen (app/listening.tsx) can play: books of one or more chapters. Today every book is one bundled
-// recording of data/listening. A chapter may just as well be a file on the internet with a downloaded copy, or a file on the
-// phone: only sourceOf() knows the difference, the queue, the counter and the screen do not.
+// What the Listening screen (app/listening.tsx) can play: books of one or more chapters. Here are the bundled recordings of
+// data/listening, each a book of one chapter; the audiobooks are in audiobooks.ts. A chapter may be bundled, a file on the phone or
+// an address: only sourceOf() knows the difference, the queue, the counter and the screen do not.
 
 export type TrackSource =
   | { kind: 'bundled'; id: string }
+  /** On the phone (file://), or on the web an address. */
   | { kind: 'file'; uri: string }
   /** `file`: the downloaded copy, played instead of the address when there is one. */
   | { kind: 'remote'; url: string; file?: string };
@@ -35,6 +36,8 @@ export interface Track extends Chapter {
   bookId: string;
   bookTitle: string;
   level: string;
+  /** The next chapter of the book is not on the phone: the player stops here. */
+  stopAfter?: boolean;
 }
 
 /** What expo-audio is given for a source. */
