@@ -11,6 +11,9 @@ import { WORD_ART_4 } from './wordArtMap4';
 import { WORD_ART_5 } from './wordArtMap5';
 import { WORD_ART_6 } from './wordArtMap6';
 import { WORD_ART_7 } from './wordArtMap7';
+import { WORD_ART_8 } from './wordArtMap8';
+import { WORD_ART_9 } from './wordArtMap9';
+import { WORD_ART_10 } from './wordArtMap10';
 import { WORD_ART_LOOKS } from './wordArtLooks';
 import { WORD_ART_PLAIN } from './wordArtPlain';
 
@@ -20,7 +23,7 @@ export const DEFAULT_SCENE: ImageSourcePropType = require('../assets/word-art/ro
 // `source` is a getter: a picture is required only when it is asked for, not at startup.
 export type WordArt = { source: ImageSourcePropType; ids: string[] };
 
-export const WORD_ART: Record<string, WordArt> = { ...WORD_ART_1, ...WORD_ART_2, ...WORD_ART_3, ...WORD_ART_4, ...WORD_ART_5, ...WORD_ART_6, ...WORD_ART_7 };
+export const WORD_ART: Record<string, WordArt> = { ...WORD_ART_1, ...WORD_ART_2, ...WORD_ART_3, ...WORD_ART_4, ...WORD_ART_5, ...WORD_ART_6, ...WORD_ART_7, ...WORD_ART_8, ...WORD_ART_9, ...WORD_ART_10 };
 
 let byId: Map<string, string> | null = null;
 
