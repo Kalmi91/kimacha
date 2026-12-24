@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Kimacha's own drawing. Every top-level group is one moving part, every class is one color role of the look
+       (components/listening/troubleCatLayers.ts). After a change run: node assets/images/trouble-cat/render.mjs -->
+  <style>
+    .line { stroke: #1f1a24; stroke-width: 5 }
+    .thin { stroke: #1f1a24; stroke-width: 3.5 }
+    .cable { stroke: #1f1a24; stroke-width: 11 }
+    .core { stroke: #06b6d4; stroke-width: 4.5 }
+    .lineF { fill: #1f1a24 }
+    .fur { fill: #ffffff }
+    .patch { fill: #f3a5cc }
+    .tint { fill: #ec4899 }
+    .second { fill: #06b6d4 }
+    .shade { fill: #dcdce4 }
+    .white { fill: #ffffff }
+    .ink { fill: #1a1622 }
+    .spark { fill: #f59e0b }
+  </style>
+  <g id="tail">
+    <path class="fur" d="M84 272 C40 282 14 254 20 220 C24 198 44 190 42 170 C41 160 31 160 30 151 C29 141 41 135 52 142 C68 152 68 176 58 194 C48 212 50 236 88 238 Z"/>
+    <path class="patch" d="M30 151 C29 141 41 135 52 142 C60 147 64 155 65 165 L42 171 C41 160 31 160 30 151 Z M21 216 C23 206 29 199 34 191 L59 192 C53 203 50 212 52 219 Z"/>
+    <path class="line" d="M84 272 C40 282 14 254 20 220 C24 198 44 190 42 170 C41 160 31 160 30 151 C29 141 41 135 52 142 C68 152 68 176 58 194 C48 212 50 236 88 238"/>
+  </g>
+  <g id="still">
+    <g transform="rotate(4 285 230)">
+      <path class="thin" d="M300 152 C290 146 318 143 308 137 C298 131 326 128 316 122 C306 116 332 114 324 107"/>
+      <path class="second" d="M246 152 H324 Q336 152 336 164 V270 Q336 282 324 282 H246 Q234 282 234 270 V164 Q234 152 246 152 Z"/>
+      <path class="line" d="M246 152 H324 Q336 152 336 164 V270 Q336 282 324 282 H246 Q234 282 234 270 V164 Q234 152 246 152 Z"/>
+      <path class="shade" d="M320 152 H324 Q336 152 336 164 V270 Q336 282 324 282 H320 Z"/>
+      <path class="line" d="M246 152 H324 Q336 152 336 164 V270 Q336 282 324 282 H246 Q234 282 234 270 V164 Q234 152 246 152 Z"/>
+      <circle class="shade" cx="280" cy="236" r="32"/>
+      <circle class="line" cx="280" cy="236" r="32"/>
+      <circle class="fur" cx="280" cy="236" r="20"/>
+      <circle class="thin" cx="280" cy="236" r="20"/>
+      <circle class="lineF" cx="280" cy="236" r="8"/>
+      <circle class="shade" cx="304" cy="180" r="9"/>
+      <circle class="thin" cx="304" cy="180" r="9"/>
+      <g transform="translate(310 262)">
+        <g transform="rotate(42)"><rect class="fur" x="-20" y="-6.500" width="40" height="13" rx="6.500"/><rect class="thin" x="-20" y="-6.500" width="40" height="13" rx="6.500"/></g>
+        <g transform="rotate(-42)"><rect class="fur" x="-20" y="-6.500" width="40" height="13" rx="6.500"/><rect class="patch" x="-7" y="-6.500" width="14" height="13"/><rect class="thin" x="-20" y="-6.500" width="40" height="13" rx="6.500"/></g>
+      </g>
+    </g>
+    <g transform="translate(333 100)">
+      <path class="tint" d="M-4 -17 H4 L6 -11 L12 -14 L17 -8 L12 -3 L17 4 L12 10 L6 8 L4 15 H-4 L-6 8 L-12 10 L-17 4 L-12 -3 L-17 -8 L-12 -14 L-6 -11 Z"/>
+      <path class="thin" d="M-4 -17 H4 L6 -11 L12 -14 L17 -8 L12 -3 L17 4 L12 10 L6 8 L4 15 H-4 L-6 8 L-12 10 L-17 4 L-12 -3 L-17 -8 L-12 -14 L-6 -11 Z"/>
+      <circle class="fur" cx="0" cy="-1" r="5"/>
+      <circle class="thin" cx="0" cy="-1" r="5"/>
+    </g>
+    <path class="fur" d="M102 160 C76 184 58 222 62 254 C64 276 84 285 136 285 C190 285 210 276 211 252 C212 222 194 184 170 160 Z"/>
+    <path class="patch" d="M203 214 C209 228 212 242 211 252 C210 262 205 269 198 274 C176 268 164 252 168 238 C172 226 190 228 203 214 Z"/>
+    <path class="line" d="M102 160 C76 184 58 222 62 254 C64 276 84 285 136 285 C190 285 210 276 211 252 C212 222 194 184 170 160"/>
+    <!-- the loose cable, held with its plug -->
+    <circle class="lineF" cx="240" cy="264" r="8"/>
+    <path class="cable" d="M238 264 C220 276 212 236 178 234 C150 232 148 254 126 248 C110 243 105 236 102 224"/>
+    <path class="core" d="M238 264 C220 276 212 236 178 234 C150 232 148 254 126 248 C110 243 105 236 102 224"/>
+    <!-- feet -->
+    <g id="footL">
+      <path class="fur" d="M66 262 C64 244 78 236 92 238 C108 240 116 252 114 268 C112 282 102 287 88 287 C74 287 67 278 66 262 Z"/>
+      <path class="line" d="M66 262 C64 244 78 236 92 238 C108 240 116 252 114 268 C112 282 102 287 88 287 C74 287 67 278 66 262 Z"/>
+      <ellipse class="patch" cx="91" cy="270" rx="11" ry="8.500"/>
+      <circle class="patch" cx="76" cy="258" r="4.500"/><circle class="patch" cx="90" cy="251" r="4.800"/><circle class="patch" cx="104" cy="258" r="4.500"/>
+    </g>
+    <g>
+      <path class="fur" d="M156 268 C154 252 164 240 180 238 C194 236 206 246 205 262 C204 278 196 287 182 287 C168 287 157 282 156 268 Z"/>
+      <path class="line" d="M156 268 C154 252 164 240 180 238 C194 236 206 246 205 262 C204 278 196 287 182 287 C168 287 157 282 156 268 Z"/>
+      <ellipse class="patch" cx="180" cy="270" rx="11" ry="8.500"/>
+      <circle class="patch" cx="167" cy="258" r="4.500"/><circle class="patch" cx="181" cy="251" r="4.800"/><circle class="patch" cx="195" cy="258" r="4.500"/>
+    </g>
+    <!-- plug and the paw that holds it -->
+    <g transform="rotate(-12 100 205)">
+      <path class="thin" d="M93 178 V186 M106 178 V186"/>
+      <path class="tint" d="M86 186 H113 V200 Q113 214 99.500 214 Q86 214 86 200 Z"/>
+      <path class="thin" d="M86 186 H113 V200 Q113 214 99.500 214 Q86 214 86 200 Z"/>
+    </g>
+    <path class="fur" d="M84 186 C72 200 68 214 76 224 C86 234 106 234 114 224 C120 215 114 206 104 206 C98 206 95 208 92 206"/>
+    <path class="line" d="M80 191 C70 204 68 216 76 224 C86 234 106 234 114 224 C120 215 114 206 104 206 C98 206 95 208 92 206"/>
+    <path class="thin" d="M105 217 H112"/>
+  </g>
+  <g id="arm">
+    <path class="fur" d="M166 178 C184 172 208 176 220 184 L214 208 C200 208 184 214 170 211 C160 204 158 186 166 178 Z"/>
+    <path class="line" d="M166 178 C184 172 208 176 220 184 M214 208 C200 208 184 214 170 211"/>
+  </g>
+  <g id="head">
+    <g transform="rotate(5 136 160)">
+      <!-- ears -->
+      <path class="fur" d="M70 88 C62 58 62 34 70 22 C86 26 104 42 114 58 Z"/>
+      <path class="patch" d="M202 88 C210 58 210 34 202 22 C186 26 168 42 158 58 Z"/>
+      <path class="tint" d="M77 66 C73 52 73 42 76 36 C85 40 93 48 99 56 Z M195 66 C199 52 199 42 196 36 C187 40 179 48 173 56 Z"/>
+      <path class="line" d="M70 88 C62 58 62 34 70 22 C86 26 104 42 114 58 M202 88 C210 58 210 34 202 22 C186 26 168 42 158 58"/>
+      <!-- face -->
+      <path class="fur" d="M136 54 C182 54 214 80 216 118 C218 152 184 174 136 174 C88 174 54 152 56 118 C58 80 90 54 136 54 Z"/>
+      <path class="patch" d="M150 55 C188 58 214 82 216 118 C216 128 213 136 208 144 C188 150 162 140 154 118 C148 100 154 76 150 55 Z"/>
+      <path class="line" d="M136 54 C182 54 214 80 216 118 C218 152 184 174 136 174 C88 174 54 152 56 118 C58 80 90 54 136 54 Z"/>
+      <!-- eyes, on the nut -->
+      <ellipse class="white" cx="105" cy="118" rx="16" ry="18"/><ellipse class="line" cx="105" cy="118" rx="16" ry="18"/>
+      <ellipse class="white" cx="173" cy="118" rx="16" ry="18"/><ellipse class="line" cx="173" cy="118" rx="16" ry="18"/>
+      <ellipse class="ink" cx="108.500" cy="120.500" rx="11.500" ry="14"/><ellipse class="ink" cx="176.500" cy="120.500" rx="11.500" ry="14"/>
+      <circle class="white" cx="112" cy="113.500" r="4.800"/><circle class="white" cx="180" cy="113.500" r="4.800"/>
+      <circle class="white" cx="105" cy="127" r="2.600"/><circle class="white" cx="173" cy="127" r="2.600"/>
+      <!-- nose, mouth, tongue -->
+      <path class="tint" d="M146 146 C147 158 160 158 160 146 Z"/>
+      <path class="thin" d="M147 149 C147 159 159 159 160 147"/>
+      <path class="tint" d="M133 134 H147 Q149 138 140 143 Q131 138 133 134 Z"/>
+      <path class="thin" d="M140 143 V146 C138 152 126 153 122 146 M140 146 C143 152 156 152 160 145"/>
+      <path class="thin" d="M76 134 L44 129 M77 143 L47 147 M202 134 L234 129 M201 143 L231 147"/>
+      <!-- helmet -->
+      <path class="tint" d="M92 70 C90 34 108 12 137 12 C166 12 184 34 182 70 Z"/>
+      <path class="line" d="M92 70 C90 34 108 12 137 12 C166 12 184 34 182 70"/>
+      <path class="thin" d="M124 14 C120 28 119 44 119 62 M150 14 C154 28 155 44 155 62"/>
+      <path class="tint" d="M84 64 C116 56 158 56 190 64 C198 66 198 78 189 78 C158 71 116 71 85 78 C76 78 76 66 84 64 Z"/>
+      <path class="line" d="M84 64 C116 56 158 56 190 64 C198 66 198 78 189 78 C158 71 116 71 85 78 C76 78 76 66 84 64 Z"/>
+      <circle class="spark" cx="137" cy="46" r="10"/><circle class="thin" cx="137" cy="46" r="10"/>
+    </g>
+  </g>
+  <g id="lids">
+    <g transform="rotate(5 136 160)">
+      <ellipse class="fur" cx="105" cy="118" rx="20" ry="22"/>
+      <ellipse class="patch" cx="173" cy="118" rx="20" ry="22"/>
+      <path class="line" d="M90 120 C96 130 114 130 120 120 M158 120 C164 130 182 130 188 120"/>
+    </g>
+  </g>
+  <g id="spanner">
+    <path class="tint" d="M262 166 L268.500 169.800 V177.300 L262 181 L255.500 177.300 V169.800 Z" transform="translate(0 4)"/>
+    <path class="thin" d="M262 166 L268.500 169.800 V177.300 L262 181 L255.500 177.300 V169.800 Z" transform="translate(0 4)"/>
+    <g transform="rotate(-16 262 177)">
+      <path class="shade" d="M196 171 H240 C242 162 250 157 261 158 L268 160 V168 H254 V186 H268 V194 L261 196 C250 197 242 192 240 184 H196 Q189 184 189 177.500 Q189 171 196 171 Z"/>
+      <path class="line" d="M196 171 H240 C242 162 250 157 261 158 L268 160 V168 H254 V186 H268 V194 L261 196 C250 197 242 192 240 184 H196 Q189 184 189 177.500 Q189 171 196 171 Z"/>
+    </g>
+    <path class="fur" d="M202 182 C204 172 220 170 230 176 C240 182 240 200 230 207 C220 213 206 210 202 202 C199 196 200 188 202 182 Z"/>
+    <path class="line" d="M202 182 C204 172 220 170 230 176 C240 182 240 200 230 207 C220 213 206 210 202 202 C199 196 200 188 202 182 Z"/>
+    <path class="thin" d="M226 187 H236 M226 196 H236"/>
+  </g>
+  <g id="sparks">
+    <path class="spark" d="M276 116 L280 128 L292 132 L280 136 L276 148 L272 136 L260 132 L272 128 Z"/>
+    <path class="thin" d="M276 116 L280 128 L292 132 L280 136 L276 148 L272 136 L260 132 L272 128 Z"/>
+    <path class="line" d="M294 114 L300 106 M262 112 L257 102"/>
+  </g>
+</svg>
