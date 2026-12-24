@@ -22,12 +22,12 @@ jest.mock('@/data/pcic', () => ({
   setPcicTarget: () => {},
 }));
 
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import * as RN from 'react-native';
 import { TextInput } from 'react-native';
 
 import BeginnerCard from '@/components/learn/BeginnerCard';
-import LookHeader from '@/components/learn/LookHeader';
+import LookHeader, { rowScale } from '@/components/learn/LookHeader';
 import en from '@/lib/i18n/en';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
@@ -76,13 +76,44 @@ describe('Learn tab in the three looks', () => {
     const view = await open(skin);
     expect(view.getByTestId('learn-level-chip')).toHaveTextContent(/A1/);
     expect(view.getByTestId('learn-look-header')).toBeTruthy();
-    expect(view.getByText(/due 0/)).toBeTruthy();
-    expect(view.getByText(/new \d+/)).toBeTruthy();
-    expect(view.getByText(/done 0/)).toBeTruthy();
+    const columns = [['due', '0', 'due'], ['new', '2', 'new'], ['done', '0', 'done'], ['xp', '0/50', 'XP']];
+    for (const [id, value, label] of columns) {
+      expect(view.getByTestId(`learn-count-${id}-value`)).toHaveTextContent(value);
+      expect(view.getByTestId(`learn-count-${id}-label`)).toHaveTextContent(label);
+    }
+    expect(view.getByLabelText('due 0')).toBeTruthy();
+    expect(view.getByLabelText('XP today: 0 of 50')).toBeTruthy();
     expect(view.queryByText('2 words')).toBeNull();
-    expect(view.getByText('XP 0/50')).toBeTruthy();
     expect(view.getByTestId('learn-progress')).toBeTruthy();
     expect(view.getByTestId('learn-progress-fill')).toBeTruthy();
+  });
+
+  it.each(LOOKS)('%s: the level and the four numbers share one row', async (skin) => {
+    const view = await open(skin);
+    const row = view.getByTestId('learn-look-row');
+    expect(flat(row).flexDirection).toBe('row');
+    for (const id of ['learn-level-chip', 'learn-count-due-value', 'learn-count-new-value', 'learn-count-done-value', 'learn-count-xp-value']) {
+      expect(within(row).getByTestId(id)).toBeTruthy();
+    }
+  });
+
+  it('a long row shrinks to fit a narrow phone, a short one keeps its size, a large system font grows it a little', () => {
+    const short = [{ value: '23', label: 'due' }, { value: '5', label: 'new' }, { value: '12', label: 'done' }, { value: '30', small: '/50', label: 'XP' }];
+    const long = [{ value: '128', label: 'pendientes' }, { value: '15', label: 'nuevas' }, { value: '104', label: 'hechas' }, { value: '130 ✓', label: 'XP' }];
+    expect(rowScale(390, 1, 'A2', short)).toBe(1);
+    expect(rowScale(360, 1, 'B1+', long)).toBeLessThan(1);
+    expect(rowScale(320, 1, 'B1+', long)).toBeLessThan(rowScale(360, 1, 'B1+', long));
+    expect(rowScale(700, 2, 'A2', short)).toBe(1.15);
+  });
+
+  it('after the goal the XP shows a check mark in place of the goal', async () => {
+    (await open('night')).unmount();
+    const view = render(
+      <ThemeProvider><LookHeader level="A1" onLevel={() => {}} showTired={false} tired={false} onTired={() => {}} counts={{ due: 0, fresh: 2, done: 9, xp: 63 }} showCounts /></ThemeProvider>,
+    );
+    await flush();
+    expect(view.getByTestId('learn-count-xp-value')).toHaveTextContent('63 ✓');
+    expect(view.queryByTestId('learn-progress')).toBeNull();
   });
 
   it.each(LOOKS)('%s: the level sheet and the feedback open', async (skin) => {

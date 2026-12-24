@@ -29,7 +29,7 @@ import { compactTypingNeeded, dockScrollInsets, shortWindow } from '@/components
 import { useAnswerAboveKeys } from '@/components/learn/useAnswerAboveKeys'; import { useAnswerInput } from '@/components/learn/AnswerInput';
 import PcicRevealedAnswer, { SpainFormLabel } from '@/components/learn/PcicRevealedAnswer';
 import MistakesEntry from '@/components/learn/MistakesEntry'; import OtherWordNote from '@/components/learn/OtherWordNote';
-import LookHeader, { LineFooter } from '@/components/learn/LookHeader';
+import LookHeader from '@/components/learn/LookHeader';
 import { useSkin } from '@/lib/useSkin';
 import { ColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
@@ -115,9 +115,8 @@ export default function PcicCardView({
   const colors = Colors[theme];
   const g = useGrammarColors();
   const s = t();
-  // The three looks have their own header (LookHeader); One line also has a footer under the docked buttons.
+  // The four looks have their own header (LookHeader).
   const { look } = useSkin().skin;
-  const [footerH, setFooterH] = useState(36);
   // A laptop window: the buttons stand right under the card, and the revealed answer beside its question.
   const wide = useWideLayout();
   // On a phone browser the keyboard leaves room for little more than the card: the counts, the mistakes entry and the progress
@@ -177,12 +176,6 @@ export default function PcicCardView({
   const showCounts = !webKeyboardOpen && !compactTyping;
   const counts = { due: dueRemaining, fresh: newRemaining, done: doneToday, xp: xpToday };
   const onCard = !loading && !!current && !!currentItem && !askMoreNew && !fatigueOffer && !recallCard && !matchWindow;
-  const lineFooter = look === 'line' && showCounts && !kbHeight;
-  // One line: everything docked at the bottom stands above the footer.
-  const lift = dockLift + (lineFooter ? footerH : 0);
-  // ... and a screen without docked buttons ends above it.
-  const aboveFooter = lineFooter ? { paddingBottom: footerH + 8 } : null;
-  const footer = lineFooter ? <LineFooter counts={counts} pct={onCard ? barPct : undefined} onHeight={setFooterH} /> : null;
 
   const feedback = <ScreenFeedback placement="header" level={level} languagePair={languagePair} currentCard={feedbackCard} />;
   // On a short screen the level row steps aside while typing (as on Sentences), so the navigator header costs the card no room.
@@ -282,35 +275,33 @@ export default function PcicCardView({
 
   // The A1 next-day recall card (components/learn/RecallCard.tsx) comes first, before the matching window and the queue.
   if (recallCard && handleRecall) {
-    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<RecallCard key={recallCard.itemId} sides={recallCard.sides} target={target} colors={colors} onAnswer={handleRecall} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />{footer}</View>;
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<RecallCard key={recallCard.itemId} sides={recallCard.sides} target={target} colors={colors} onAnswer={handleRecall} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} /></View>;
   }
   // The A1 matching window (components/learn/LearnMatchWindow.tsx) comes before the next card; the header (with the 💬 button) stays.
   if (matchWindow && handleMatchDone) {
-    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} bottom={lineFooter ? footerH : 0} />{footer}</View>;
+    return <View style={[styles.container, { backgroundColor: colors.background }]}><SkinBackdrop />{headerRow}{levelSheet}<LearnMatchWindow key={matchWindow.key} window={matchWindow} colors={colors} onDone={handleMatchDone} /></View>;
   }
 
   // FB542: today's new words are done but reviews are left: the question replaces the card until it is answered.
   // The header (with the 💬 button) stays.
   if (askMoreNew && current && currentItem) {
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }, aboveFooter]}>
+      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
         <MoreNewAsk colors={colors} onPick={handleAskMoreNew} onDecline={handleDeclineMoreNew} />
-        {footer}
       </View>
     );
   }
 
   if (fatigueOffer && current && !grade) {
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }, aboveFooter]}>
+      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
         <FatigueOffer colors={colors} offer={fatigueOffer} onAccept={handleFatigueOfferAccept} onDecline={handleFatigueOfferDecline} />
-        {footer}
       </View>
     );
   }
@@ -321,7 +312,7 @@ export default function PcicCardView({
     const introducedCount = [...allCards.values()].filter(isIntroduced).length;
     const introducedPct = newOrder.length > 0 ? (introducedCount / newOrder.length) * 100 : 0;
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }, aboveFooter]}>
+      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
         <SkinBackdrop />
         {headerRow}
         {levelSheet}
@@ -387,7 +378,6 @@ export default function PcicCardView({
             </View>
           </View>
         )}
-        {footer}
       </View>
     );
   }
@@ -402,8 +392,7 @@ export default function PcicCardView({
         {headerRow}
         {levelSheet}
         {!look && <ProgressBar testID="learn-progress" pct={barPct} brutalStyle={styles.brutalProgress} trackStyle={styles.progressTrack} trackColor={colors.card} fillStyle={styles.progressFill} fillColor={colors.tint} fillProps={{ testID: 'learn-progress-fill' }} />}
-        <BeginnerCard key={introKey} sides={intro} itemId={currentItem.id} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={lift} />
-        {footer}
+        <BeginnerCard key={introKey} sides={intro} itemId={currentItem.id} target={target} colors={colors} onLearned={handleIntroLearned} onNotYet={handleIntroNotYet} onDockHeight={setDockH} dockH={dockH} dockLift={dockLift} />
       </View>
     );
   }
@@ -426,7 +415,7 @@ export default function PcicCardView({
   // The docked Check bar switches to "Next" after reveal,
   // in the same place/size, with the suggested grade in the label.
   const nextGrade = grade ? suggestedGrade(grade) : null;
-  const dockInsets = dockScrollInsets(dockH, lift, kbHeight > 0);
+  const dockInsets = dockScrollInsets(dockH, dockLift, kbHeight > 0);
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
 
   const columns = wide && !!grade;
@@ -461,7 +450,7 @@ export default function PcicCardView({
     color={grade && !retypeChecking ? colors.successFill : undefined}
     // One line's second colour is the red line and Sweet's is a pale pink: in both the Next stays the filled button.
     brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' && look !== 'line' && look !== 'sweet' ? 'b' : 'a') : undefined}
-    bottom={lift} colors={colors}
+    bottom={dockLift} colors={colors}
     onHeight={setDockH}
     inline={wide}
   />;
@@ -594,7 +583,6 @@ export default function PcicCardView({
 
       {/* After Check, the SAME docked bar switches to "Next" with the suggested grade; the card's two buttons override. */}
       {!wide && dock}
-      {footer}
     </KeyboardAvoidingView>
   );
 }
