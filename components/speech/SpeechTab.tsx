@@ -5,6 +5,7 @@ import SpeechDone from '@/components/speech/SpeechDone';
 import SpeechDrill from '@/components/speech/SpeechDrill';
 import { awardXpThen } from '@/lib/xpAward';
 import SpeechIntro from '@/components/speech/SpeechIntro';
+import MariaChat from '@/components/speech/MariaChat';
 import SpeechListen from '@/components/speech/SpeechListen';
 import SpeechList from '@/components/speech/SpeechList';
 import SpeechPlay from '@/components/speech/SpeechPlay';
@@ -19,6 +20,10 @@ import { activeSourceFor, pairOf } from '@/lib/languagePair';
 import { useLearner } from '@/lib/learner';
 import { dropOrphanCards } from '@/lib/pcicSession';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
+import { unreadLine } from '@/lib/speech/chat/session';
+import { loadChat } from '@/lib/speech/chat/store';
+import { subscribeWanted, takeWanted } from '@/lib/speech/chat/tap';
+import { talkAvailable } from '@/lib/speech/talk/config';
 import { learnedEntries } from '@/lib/sentenceCards';
 import { stopSpeaking } from '@/lib/speech';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -54,7 +59,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 // direction, the open run (kept in the resume store after every answer, so leaving the tab and coming back, also after the app was
 // killed, continues where the learner was) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'mariaChat';
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
@@ -106,6 +111,11 @@ export default function SpeechTab() {
   // The language pair on screen: a refocus keeps the screen, another pair replaces it. The pair, not only the target: the saved run,
   // the level, the way of answering and the progress rows are kept per pair (en->es and hu->es have their own).
   const shownPair = useRef<string | null>(null);
+  // María's last unread message, on her card
+  const [mariaLine, setMariaLine] = useState<string | null>(null);
+  const readMariaLine = useCallback(async () => {
+    if (talkAvailable()) setMariaLine(unreadLine(await loadChat(getDb()), Date.now()));
+  }, []);
 
   // A finished run: the progress row (`best` keeps the higher value, so writing it twice changes nothing) and the saved run
   // dropped. It is called the moment the run becomes done, not when the end screen is reached, so leaving in between loses
@@ -131,6 +141,7 @@ export default function SpeechTab() {
     setStrictAccents(learner.strictAccents);
     setProgress(progressById(await db.getGameProgress(SPEECH_PROGRESS_KEY)));
     const dir = learner.target;
+    await readMariaLine();
     const ids = listeningItems(dir).map((x) => x.id);
     setListenDone(new Set((await db.getGameProgress(LISTENING_PROGRESS_KEY)).filter((r) => r.state === 'done' && ids.includes(r.itemId)).map((r) => r.itemId)));
     const pair = pairOf(dir);
@@ -151,7 +162,7 @@ export default function SpeechTab() {
     setLoaded(true);
     // a saved run that is done (the app was killed after the last answer): the end screen still has to write the progress
     if (story && saved?.done) await recordFinish(story, saved);
-  }, [refresh, recordFinish]);
+  }, [refresh, recordFinish, readMariaLine]);
   // Leaving the tab stops the read-aloud (the tab stays mounted).
   useScreenLoad(load, { onBlur: stopSpeaking });
   const checkMic = useCallback(async () => {
@@ -166,7 +177,7 @@ export default function SpeechTab() {
   const backRef = useRef<() => boolean>(() => false);
   useEffect(() => {
     backRef.current = () => {
-      if (screen === 'listen' || screen === 'drill' || screen === 'talk') {
+      if (screen === 'listen' || screen === 'drill' || screen === 'talk' || screen === 'mariaChat') {
         setScreen('list');
         return true;
       }
@@ -180,6 +191,20 @@ export default function SpeechTab() {
       return true;
     };
   });
+  useEffect(() => {
+    if (loaded && screen === 'list' && talkAvailable()) void loadChat(getDb()).then((c) => setMariaLine(unreadLine(c, Date.now())));
+  }, [loaded, screen]);
+  // A tap on her notification: whatever is open is left the way its back button does, then the chat opens.
+  useEffect(() => {
+    if (!loaded) return;
+    const open = () => {
+      if (target !== 'es' || !talkAvailable() || !takeWanted()) return;
+      backRef.current();
+      setScreen('mariaChat');
+    };
+    open();
+    return subscribeWanted(open);
+  }, [loaded, target]);
   useFocusEffect(
     useCallback(() => {
       const subscription = BackHandler.addEventListener('hardwareBackPress', () => backRef.current());
@@ -251,6 +276,9 @@ export default function SpeechTab() {
   if (screen === 'talk') {
     return <SpeechTalk target={target} source={source} onBack={toList} />;
   }
+  if (screen === 'mariaChat') {
+    return <MariaChat source={source} onBack={toList} onTalk={() => setScreen('talk')} />;
+  }
   if (!story || screen === 'list') {
     return (
       <SpeechList
@@ -269,6 +297,8 @@ export default function SpeechTab() {
         }}
         onDrill={() => setScreen('drill')}
         onTalk={() => setScreen('talk')}
+        onMaria={() => setScreen('mariaChat')}
+        mariaLine={mariaLine}
       />
     );
   }

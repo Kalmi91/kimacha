@@ -13,13 +13,16 @@ import { startBoardSync } from '@/lib/cloud/boardSync';
 import { getDb } from '@/lib/database';
 import { initI18n, setLanguage, subscribeLanguage } from '@/lib/i18n';
 import { FORCED_PAIR, needsPairCorrection } from '@/lib/languages';
-import { LearnerProvider, LearnerStore } from '@/lib/learner';
+import { LearnerProvider, LearnerStore, useLearner } from '@/lib/learner';
+import { wantMaria, watchMariaTaps } from '@/lib/speech/chat/tap';
+import { talkAvailable } from '@/lib/speech/talk/config';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 import { brutalHeaderOptions } from '@/lib/brutalHeader';
 import { startUsageTimer, stopUsageTimer, noteInteraction } from '@/lib/usageTimer';
 import { touchCountsAsLearning } from '@/lib/usageRoutes';
+import { sectionOf } from '@/lib/usageSections';
 import { noteSpeechTouch, watchAppStateForSpeech } from '@/lib/speech';
 import { applyWebTestParams, getWebTestParams } from '@/lib/webTestHooks';
 import { useAppResume } from '@/lib/useAppResume';
@@ -142,6 +145,25 @@ export default function AppRoot() {
   );
 }
 
+// María's notification: a tap opens her chat on the Speak tab; a pair without Spanish drops what was planned.
+function MariaTaps() {
+  const { target } = useLearner();
+  useEffect(
+    () =>
+      watchMariaTaps(getDb(), () => {
+        wantMaria();
+        if (router.canDismiss?.()) router.dismissAll();
+        router.navigate('/speak');
+      }),
+    [],
+  );
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- loaded only when there is something to cancel
+    if (target !== 'es') void (require('@/lib/speech/chat/notify') as typeof import('@/lib/speech/chat/notify')).cancelMaria();
+  }, [target]);
+  return null;
+}
+
 function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resumeSettled: boolean }) {
   // Closing the thank-you popup renders this again, so the looks sheet can follow it.
   const [, setThanksClosed] = useState(false);
@@ -176,7 +198,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         // The gap below the screens is painted by the look, not by the white window.
         style={[{ flex: 1, paddingBottom: gutter }, skin.look && { backgroundColor: g.bg }]}
         onStartShouldSetResponderCapture={() => {
-          if (touchCountsAsLearning(segments)) noteInteraction(); // not on the board and settings screens
+          if (touchCountsAsLearning(segments)) noteInteraction(sectionOf(segments)); // not on the board and settings screens
           noteSpeechTouch(); // the first touch lets the automatic read-aloud speak again
           return false; // never claim the touch, just observe it
         }}
@@ -209,6 +231,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
           <Stack.Screen name="mock-exam" options={{ headerShown: false }} />
         </Stack>
         <SpeechFeedback />
+        {talkAvailable() && <MariaTaps />}
         <HuAccentIntro />
         <LearnTip />
         {/* Web only: the testers use the web app. Waits while the route is unknown or a first-run screen (onboarding, placement) is on top. */}

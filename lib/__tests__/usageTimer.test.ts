@@ -17,6 +17,9 @@ jest.mock('../database', () => ({
   getDb: () => ({ addUsageMinute: mockAddUsageMinute, getDayStats: mockGetDayStats }),
 }));
 
+const mockAddSectionMinute = jest.fn().mockResolvedValue(undefined);
+jest.mock('../usageSectionsDb', () => ({ addSectionMinute: (...args: unknown[]) => mockAddSectionMinute(...args) }));
+
 describe('usageTimer', () => {
   let changeHandler: (state: string) => void = () => {};
 
@@ -59,6 +62,16 @@ describe('usageTimer', () => {
     jest.advanceTimersByTime(1_000);
     expect(onMinute).toHaveBeenCalledTimes(1);
     expect(mockAddUsageMinute).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives the full minute to the part of the app touched last', () => {
+    mockAddSectionMinute.mockClear();
+    startUsageTimer();
+    for (let i = 0; i < 60; i++) {
+      noteInteraction(i < 50 ? 'words' : 'speaking');
+      jest.advanceTimersByTime(1_000);
+    }
+    expect(mockAddSectionMinute.mock.calls).toEqual([['speaking']]);
   });
 
   it('does not accrue seconds before the first interaction', () => {

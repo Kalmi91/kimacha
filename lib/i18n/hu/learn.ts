@@ -346,6 +346,22 @@ const hu: typeof en = {
     logRow: (date: string, min: number, n: number) => `${date}, ${min} perc, ${n} hiba`,
     hidden: '•••',
   },
+  // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
+  mariaChat: {
+    cardTitle: 'María · Chat',
+    cardTeaser: 'Írj spanyolul Maríának.',
+    consent: 'Amit írsz, az az AI-szolgáltatóhoz kerül. María rövid jegyzeteket tart rólad ezen a telefonon és az app biztonsági mentésében. A beszélgetések bekerülhetnek az app tulajdonosának naplójába, ha ebben a verzióban van ilyen. María naponta egy értesítést küld; kikapcsolhatod.',
+    writing: 'María ír…',
+    placeholder: 'Írj Maríának',
+    permLine: 'Engedélyezd az értesítést, hogy María naponta egyszer írhasson neked.',
+    talk: 'Beszélgetés Maríával',
+    bell: 'Értesítés és emlékezet',
+    notify: 'Értesítés',
+    forget: 'Felejtsd el, amit rólam tudsz',
+    forgetAsk: 'María elfelejti a rólad szóló jegyzeteit. Biztos?',
+    forgetYes: 'Igen, felejtse el',
+    cancel: 'Mégse',
+  },
   speechTab: {
     levelPickerLabel: 'Történetek szintje',
     levelOptionA11y: (level: string) => `${level} szint`,

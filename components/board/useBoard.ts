@@ -11,6 +11,7 @@ import { isValidName } from '@/lib/cloud/validate';
 import { getDb } from '@/lib/database';
 import { t } from '@/lib/i18n';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
+import { saveSectionsConsent } from '@/lib/usageSectionsDb';
 import { localDateString } from '@/lib/usageStats';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useReduceMotion } from './boardUi';
@@ -294,6 +295,7 @@ export function useBoard() {
     }
     try {
       await getDb().setBoardIdentity({ token: res.data.token, name: res.data.displayName });
+      await saveSectionsConsent(true); // the join form says it
     } catch {
       setBusy(false);
       setError('offline');
@@ -317,6 +319,7 @@ export function useBoard() {
     setError(null);
     const token = await boardToken();
     const res = token ? await rejoinBoard(token) : null;
+    if (res?.ok) await saveSectionsConsent(true).catch(() => {}); // the text above the button says it; unsaved, the board asks
     setBusy(false);
     if (res?.ok) {
       setPhase('loading');

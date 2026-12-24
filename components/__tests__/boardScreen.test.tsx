@@ -33,6 +33,7 @@ import { getDb } from '@/lib/database';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { setLanguage } from '@/lib/i18n';
 import { ThemeProvider } from '@/lib/ThemeContext';
+import { loadSectionsConsent, saveSectionsConsent } from '@/lib/usageSectionsDb';
 import { localDateString } from '@/lib/usageStats';
 import BoardScreen from '../board/BoardScreen';
 import { BOARD_REFRESH_MS, BOARD_TICK_MS } from '../board/useBoard';
@@ -83,6 +84,7 @@ describe('BoardScreen', () => {
     (globalThis as any).fetch = mockFetch;
     await getDb().setGrammarPalette('classic');
     await getDb().setBoardIdentity(null);
+    await getDb().setGameProgressFor('app', 'usage-sections', 'consent', 'saved', null);
     await saveResumeValue(getDb(), 'board-metric', null);
   });
   afterEach(() => {
@@ -99,7 +101,7 @@ describe('BoardScreen', () => {
       'GET /api/board': () => answer(200, BOARD),
     });
     const view = renderScreen();
-    expect(await view.findByText('Other learners can see your name and your weekly XP.')).toBeTruthy();
+    expect(await view.findByText(/Other learners can see your name.*The developer also sees how many minutes/)).toBeTruthy();
     expect(mockFetch).not.toHaveBeenCalled();
     // no data before joining: three faint "?" columns, no panel, no bottom bar
     expect(view.getAllByText('?', { includeHiddenElements: true })).toHaveLength(3);
@@ -111,11 +113,35 @@ describe('BoardScreen', () => {
     expect(await view.findByTestId('board-mebar')).toBeTruthy();
     expect(view.getByTestId('board-rank').props.children).toBe('6.');
     expect(await getDb().getBoardIdentity()).toEqual({ token: 'dev-tok', name: 'Kálmán' });
+    expect(await loadSectionsConsent()).toBe(true);
+    expect(view.queryByTestId('board-sections-ask')).toBeNull();
     expect(callsTo('POST', '/api/board/join')[0][0]).toBe(`${NATIVE_URL}/api/board/join`);
     expect(JSON.parse(callsTo('POST', '/api/board/join')[0][1].body)).toEqual({ name: 'Kálmán' });
     expect(callsTo('PUT', '/api/board/xp')[0][1].headers.Authorization).toBe('Bearer dev-tok');
     expect(callsTo('GET', '/api/board')[0][0]).toBe(`${NATIVE_URL}/api/board?today=${localDateString()}`);
     view.unmount();
+  });
+
+  it('who joined earlier is asked once whether the minutes per part may be sent; joining itself is a yes', async () => {
+    await getDb().setBoardIdentity({ token: 'dev-tok', name: 'Kálmán' });
+    serveBoard();
+    const first = renderScreen();
+    fireEvent.press(await first.findByTestId('board-sections-no'));
+    await waitFor(async () => expect(await loadSectionsConsent()).toBe(false));
+    expect(first.queryByTestId('board-sections-ask')).toBeNull();
+    first.unmount();
+
+    await getDb().setGameProgressFor('app', 'usage-sections', 'consent', 'saved', null);
+    const second = renderScreen();
+    fireEvent.press(await second.findByTestId('board-sections-yes'));
+    await waitFor(async () => expect(await loadSectionsConsent()).toBe(true));
+    second.unmount();
+
+    await saveSectionsConsent(true);
+    const third = renderScreen();
+    await third.findByTestId('board-mebar');
+    expect(third.queryByTestId('board-sections-ask')).toBeNull();
+    third.unmount();
   });
 
   it('the join button stays off until the name is valid', async () => {

@@ -8,6 +8,7 @@ import { AppState, Platform } from 'react-native';
 
 import { __resetForTests, addXp } from '@/lib/dailyXp';
 import { getDb } from '@/lib/database';
+import { addSectionMinute, saveSectionsConsent } from '@/lib/usageSectionsDb';
 import { putBoardXp } from '../board';
 import { BOARD_DAYS, PUSH_DEBOUNCE_MS, PUSH_MAX_WAIT_MS, boardMinutesPayload, boardPayload, pushBoardNow, startBoardSync } from '../boardSync';
 
@@ -77,6 +78,22 @@ describe('pushBoardNow', () => {
     expect(days).toEqual(await boardPayload());
     expect(days).toHaveLength(14);
     expect(minutes).toEqual(await boardMinutesPayload());
+  });
+
+  it('sends the minutes per part of the app only after a yes: only the days that have any, none older than the 14 days', async () => {
+    await getDb().setBoardIdentity(IDENTITY);
+    await addSectionMinute('grammar', new Date(2026, 9, 20, 10)); // day 15: too old
+    await addSectionMinute('words');
+    await addSectionMinute('words');
+    await addSectionMinute('speaking');
+    await pushBoardNow();
+    expect(mockPut.mock.calls[0][3]).toBeUndefined(); // not asked yet
+    await saveSectionsConsent(false);
+    await pushBoardNow();
+    expect(mockPut.mock.calls[1][3]).toBeUndefined();
+    await saveSectionsConsent(true);
+    await pushBoardNow();
+    expect(mockPut.mock.calls[2][3]).toEqual([['2026-11-03', { words: 2, speaking: 1 }]]);
   });
 
   it('runs one push at a time: triggers that arrive meanwhile add exactly one more push, with the newer payload, after it', async () => {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "build:web": "cd .. && npx expo export -p web && node scripts/build-web-content.mjs dist && node scripts/web-audio-copy.mjs copy dist",
+    "build:web": "cd .. && node -r ./scripts/limit-open-files.cjs node_modules/expo/bin/cli export -p web && node scripts/build-web-content.mjs dist && node scripts/web-audio-copy.mjs copy dist",
     "deploy": "npm run build:web && node ../scripts/web-audio-copy.mjs guard ../dist https://kimacha.kichata.workers.dev && node ../scripts/skew-check.mjs --packs ../dist && wrangler deploy"
   },
   "devDependencies": {

@@ -19,6 +19,7 @@ import MeBar from './MeBar';
 import MetricSwitch from './MetricSwitch';
 import MyWeekPanel from './MyWeekPanel';
 import Podium from './Podium';
+import SectionsConsent from './SectionsConsent';
 import { useBoard } from './useBoard';
 
 // The weekly XP leaderboard tab. One scroll: the podium on a colored band, then a sheet with the own-week panel, the list from the
@@ -120,6 +121,7 @@ export default function BoardScreen() {
               {button('board-join', s.join, b.join, canJoin)}
             </View>
           )}
+          {ready ? <SectionsConsent /> : null}
           {ready && b.week ? (
             <MyWeekPanel
               me={ready.me!}

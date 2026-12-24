@@ -23,7 +23,7 @@
 <h1>Kimacha, Privacy Policy</h1>
 <p class="meta">App: Kimacha (<code>com.kimachaapp.kimacha.app</code>) &middot; Developer: Kálmán Fekete &middot;
 Contact: <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/Kalmi91/kimacha/issues</a><br>
-Last updated: 22 December 2026</p>
+Last updated: 24 December 2026</p>
 
 <p>Kimacha is a language-learning app. In short: apart from an optional weekly leaderboard,
 the forum of the web version, the anonymous visit counters of the web version and anonymous crash reports (all in section 2), the app collects no personal data and makes no network requests of its own, and the Android app
@@ -52,14 +52,15 @@ this section. The app from Google Play sends no crash reports.</p>
 <p><strong>Weekly leaderboard (optional).</strong> In the Android app it stays off until you enter
 a nickname on the Stats tab and tap <em>Join</em>. Only then does the app send the following to the
 Kimacha server, which runs on Cloudflare: the nickname you entered, a random device token that the
-server generates so it can recognise your device, and the XP you earned on each of the last 14
-days. The app repeats this upload automatically while you use it. In the web version of Kimacha,
+server generates so it can recognise your device, and for each of the last 14 days the XP you earned,
+the minutes you spent learning, and how those minutes split between the parts of the app (words,
+grammar, sentences, speaking, practice, exams, other). The developer uses the split to see which parts are used; it is not shown to other learners. It does not contain your answers. If you joined before 24 December 2026, or use the web version, the split is sent only after you say yes to the question on the leaderboard. The app repeats this upload automatically while you use it. In the web version of Kimacha,
 where you sign in with a name and PIN, there is no nickname to enter: your account name and the
-same daily XP appear on the leaderboard automatically once you are signed in. <em>Leave the
-leaderboard</em> on the Stats tab deletes your name and your XP from the server (in the app it also
+same daily XP and minutes go to the leaderboard automatically once you are signed in; the split between the parts of the app only with your yes. <em>Leave the
+leaderboard</em> on the Stats tab deletes your name, your XP and your minutes from the server (in the app it also
 invalidates the device token; for a web account it keeps you off the leaderboard until you tap
 <em>Join</em> again). Other learners who use the leaderboard can see your nickname or account name
-and your XP for the current week. Leaderboard entries that have not been updated for 28 days are
+and your XP and learning minutes for the current week. Leaderboard entries that have not been updated for 28 days are
 deleted automatically. To limit abuse, the server keeps per-IP-address counts of joins only for
 the current day (UTC). For the leaderboard the app sends nothing else. Please use a nickname, not your real name or
 other personal information.</p>
@@ -114,7 +115,7 @@ sheet and file picker, which need no storage permission.</p>
 <h2>8. Retention and deletion</h2>
 <p>Forum messages are kept and deleted as described in section 2. If you never joined the weekly leaderboard and never chose a forum nickname, wrote in the forum or reported to it, the developer holds no leaderboard or forum data about you, so there is
 nothing to delete on the developer's side. If you joined (in the web version this happens
-automatically for a signed-in account), your name, and in the app a device token, and your daily XP
+automatically for a signed-in account), your name, and in the app a device token, and your daily XP and minutes
 stay on the server until you tap <em>Leave the leaderboard</em>, which deletes them, or until they
 have not been updated for 28 days, after which they are deleted automatically. Uninstalling the app
 does not remove them at once, so leave the leaderboard first; if you already uninstalled, write to
@@ -123,7 +124,7 @@ deleted by uninstalling the app. Backup files you exported and feedback messages
 the places you chose, and you manage them there.</p>
 
 <h2>9. Children</h2>
-<p>Kimacha is not directed at children under 13 and, apart from the nickname and XP of the optional
+<p>Kimacha is not directed at children under 13 and, apart from the nickname, XP and learning minutes of the optional
 leaderboard and what somebody writes in the web forum, does not collect personal data from anyone.</p>
 
 <h2>10. Changes</h2>
@@ -133,7 +134,7 @@ leaderboard and what somebody writes in the web forum, does not collect personal
 <hr>
 
 <h1>Kimacha, Adatkezelési tájékoztató (magyarul)</h1>
-<p class="meta">Utolsó frissítés: 2026. december 22. &middot; Kapcsolat:
+<p class="meta">Utolsó frissítés: 2026. december 24. &middot; Kapcsolat:
 <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/Kalmi91/kimacha/issues</a></p>
 
 <p>A Kimacha nyelvtanuló alkalmazás. Röviden: az opcionális heti rangsor, a webes változat fóruma, a webes változat névtelen látogatásszámlálói és a névtelen hibajelentések kivételével (mind a 2. pontban)
@@ -158,12 +159,14 @@ telepített alkalmazás nem küld hibajelentést.</p>
 amíg a Statisztika fülön meg nem adsz egy becenevet, és nem koppintasz a <em>Csatlakozom</em>
 gombra. Csak ezután küldi el az alkalmazás a Kimacha szervernek (Cloudflare-en fut): a megadott
 becenevet, egy véletlen eszköz-tokent, amelyet a szerver generál, hogy felismerje az eszközt, és az
-utolsó 14 nap napi XP-jét. A feltöltést az app használat közben automatikusan megismétli. A
+utolsó 14 nap mindegyikére az XP-det, a tanulással töltött perceidet, és azt, hogy ezek a percek hogyan
+oszlanak meg az app részei között (szavak, nyelvtan, mondatok, beszéd, gyakorlás, vizsga, egyéb). A megoszlásból a
+fejlesztő azt nézi, melyik részt használják; a többi tanuló nem látja, és a válaszaidat nem tartalmazza. Ha 2026. december 24. előtt csatlakoztál, vagy a webes változatot használod, a megoszlás csak akkor megy el, ha a rangsornál feltett kérdésre igent mondasz. A feltöltést az app használat közben automatikusan megismétli. A
 Kimacha webes változatában, ahol névvel és PIN-nel lépsz be, nincs becenév: a fiókod neve és ugyanez
-a napi XP a belépés után automatikusan megjelenik a rangsorban. A Statisztika fül <em>Kilépés a
-rangsorból</em> gombja törli a nevedet és az XP-det a szerverről (az appban a tokent is érvényteleníti;
+a napi XP és perc a belépés után automatikusan a rangsorba kerül, az app részei közti megoszlás viszont csak az igened után. A Statisztika fül <em>Kilépés a
+rangsorból</em> gombja törli a nevedet, az XP-det és a perceidet a szerverről (az appban a tokent is érvényteleníti;
 webes fióknál addig tart a rangsortól távol, amíg újra nem koppintasz a <em>Csatlakozom</em> gombra).
-A rangsort használó többi tanuló látja a beceneved vagy a fiókod nevét és az aktuális heti XP-d. Az
+A rangsort használó többi tanuló látja a beceneved vagy a fiókod nevét és az aktuális heti XP-det és tanulási perceidet. Az
 a bejegyzés, amelyet 28 napja nem frissítettek, automatikusan törlődik. A visszaélések korlátozására
 a szerver a csatlakozások IP-címenkénti számát csak az aktuális napra (UTC) tartja meg. A rangsorhoz az app ezen
 kívül semmit nem küld. Kérjük, becenevet használj, ne a valódi nevedet vagy más személyes adatot.</p>
@@ -217,7 +220,7 @@ ablakán át mozognak, ehhez nem kell tárhely-engedély.</p>
 <h2>8. Megőrzés és törlés</h2>
 <p>A fórumüzenetek megőrzését és törlését a 2. pont írja le. Ha nem csatlakoztál a heti rangsorhoz, és a fórumon sem választottál becenevet, nem írtál és nem küldtél jelentést, a fejlesztőnél nincs rólad rangsor- vagy fórumadat, így a fejlesztő
 oldalán nincs mit törölni. Ha csatlakoztál (a webes változatban ez a belépett fióknál magától
-megtörténik), a neved, az appban az eszköz-token és a napi XP-d a szerveren marad, amíg a
+megtörténik), a neved, az appban az eszköz-token és a napi XP-d és perceid a szerveren maradnak, amíg a
 <em>Kilépés a rangsorból</em> gombbal ki nem lépsz, ez törli őket, vagy amíg 28 napig nem
 frissülnek, utána automatikusan törlődnek. Az app eltávolítása nem törli őket azonnal, ezért előbb
 lépj ki a rangsorból; ha már eltávolítottad, írj a fenti kapcsolati címre a beceneveddel, és a
@@ -225,7 +228,7 @@ bejegyzést töröljük. A telefonon tárolt adatok az app eltávolításával t
 exportált mentés-fájlokat és az elküldött visszajelzéseket ott kezeled, ahová tetted őket.</p>
 
 <h2>9. Gyermekek</h2>
-<p>Az alkalmazás nem 13 év alattiaknak készült, és az opcionális rangsor beceneve és XP-je,
+<p>Az alkalmazás nem 13 év alattiaknak készült, és az opcionális rangsor beceneve, XP-je és tanulási percei,
 valamint a webes fórumra írtak kivételével senkitől nem gyűjt személyes adatot.</p>
 
 <h2>10. Változások</h2>

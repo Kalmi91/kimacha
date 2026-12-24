@@ -6,7 +6,7 @@ import { toAdminStats, usageSummary } from '../../../cloud/logic';
 import type { AdminUserRow, UsageSummary } from '../../../cloud/logic';
 
 const TODAY = '2026-10-28';
-const EMPTY_USAGE: UsageSummary = { pair: null, level: null, minutesTotal: 0, minutes7d: 0, activeDays: 0, lastActiveDay: null, xpTotal: 0, streak: 0, longestStreak: 0 };
+const EMPTY_USAGE: UsageSummary = { pair: null, level: null, minutesTotal: 0, minutes7d: 0, activeDays: 0, lastActiveDay: null, xpTotal: 0, streak: 0, longestStreak: 0, done: { words: 0, grammar: 0, sentences: 0, speaking: 0, exams: 0 } };
 
 // A cloud payload (`{ v, store, resume }`) around a hand-written web state; `store` is a string inside the payload.
 const payloadOf = (state: Record<string, unknown>) => JSON.stringify({ v: 1, store: JSON.stringify({ v: 1, ...state }), resume: {} });
