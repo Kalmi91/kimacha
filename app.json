@@ -45,6 +45,14 @@
       ],
       "expo-sqlite",
       "expo-sharing",
+      [
+        "expo-audio",
+        {
+          "recordAudioAndroid": false,
+          "microphonePermission": "Kimacha listens when you say a sentence aloud.",
+          "enableBackgroundPlayback": true
+        }
+      ],
       "./plugins/withPlaySigning",
       "./plugins/withNativeDebugSymbols",
       [

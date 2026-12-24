@@ -192,6 +192,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
           <Stack.Screen name="settings-learning" options={{ headerShown: false }} />
           <Stack.Screen name="missed-words" options={{ headerShown: false }} />
           <Stack.Screen name="biology" options={{ headerShown: false }} />
+          <Stack.Screen name="listening" options={{ headerShown: false }} />
           <Stack.Screen name="settings-voice" options={{ headerShown: false }} />
           <Stack.Screen name="settings-data" options={{ headerShown: false }} />
           <Stack.Screen name="themes" options={{ headerShown: false }} />

@@ -14,6 +14,7 @@ import { useDockLift } from '@/components/learn/useDockLift';
 import ScreenFeedback from '@/lib/screenFeedback';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
+import ListeningEntry from '@/components/listening/ListeningEntry';
 import LevelCounter from '@/components/practice/LevelCounter';
 import ModeChips from '@/components/practice/ModeChips';
 import { usePracticeMode } from '@/components/practice/modes';
@@ -332,11 +333,16 @@ export default function PracticeScreen() {
   return (
     <View style={[styles.screen, body]}>
       {modes.enabled.length > 0 && (
-        <ModeChips
-          chips={[{ id: READING_MODE, title: s.practiceTab.modeReading }, ...modes.enabled.map((m) => ({ id: m.id, title: m.title(s) }))]}
-          activeId={modes.activeId}
-          onSelect={modes.select}
-        />
+        <View style={styles.modesRow}>
+          <ListeningEntry />
+          <View style={styles.modes}>
+            <ModeChips
+              chips={[{ id: READING_MODE, title: s.practiceTab.modeReading }, ...modes.enabled.map((m) => ({ id: m.id, title: m.title(s) }))]}
+              activeId={modes.activeId}
+              onSelect={modes.select}
+            />
+          </View>
+        </View>
       )}
       {Game ? <Game /> : <ReadingMode />}
     </View>
@@ -345,6 +351,8 @@ export default function PracticeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  modesRow: { flexDirection: 'row' },
+  modes: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 16, paddingBottom: 12 },
   progress: { fontSize: 16, fontWeight: '600' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },

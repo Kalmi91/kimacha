@@ -1,6 +1,7 @@
 import en from '../en';
 import common from './common';
 import learn from './learn';
+import listening from './listening';
 import speechReview from './speechReview';
 import grammar from './grammar';
 import exam from './exam';
@@ -22,6 +23,7 @@ type Strings = typeof en;
 const es: Strings = {
   ...common,
   ...learn,
+  ...listening,
   ...speechReview,
   ...grammar,
   ...exam,

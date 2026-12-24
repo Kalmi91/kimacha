@@ -6,6 +6,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { nameKey } from '../lib/cloud/validate';
 import { ADMIN_PAGE } from './admin';
+import { handleBooks } from './books';
 import * as forum from './forum';
 import { handleMove } from './move';
 import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
@@ -16,6 +17,8 @@ import type { Crash } from './crash';
 interface Env {
   ASSETS: Fetcher;
   USERS: DurableObjectNamespace<KimachaUsers>;
+  // the audiobooks (books.ts)
+  BOOKS?: R2Bucket;
   ADMIN_KEY?: string;
   // where a new crash is announced (the feedback sheet's script). A secret, so that a local `wrangler dev` never writes there.
   CRASH_NOTIFY_URL?: string;
@@ -586,6 +589,8 @@ export default {
       return new Response(ADMIN_PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
     }
     if (pathname.startsWith('/api/')) return env.USERS.get(env.USERS.idFromName('users')).fetch(req);
+    const book = await handleBooks(req, env, caches.default);
+    if (book) return book;
     const moved = await handleMove(req, env);
     if (moved) return moved;
     return env.ASSETS.fetch(req);
