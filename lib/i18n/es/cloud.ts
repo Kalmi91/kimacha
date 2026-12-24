@@ -38,6 +38,7 @@ const es: typeof en = {
     errorNameTaken: 'Este nombre ya está en la clasificación. Elige otro.',
     errorServer: 'Algo salió mal. Inténtalo de nuevo en un momento.',
     loading: 'Cargando tu progreso...',
+    loadSlow: 'Esto está tardando más de lo normal.',
     loadFailed: 'No se pudo cargar tu progreso.',
     contentLoadFailed: 'No se pudieron cargar las lecciones. Revisa tu internet e inténtalo de nuevo.',
     retry: 'Reintentar',

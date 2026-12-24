@@ -3,7 +3,7 @@
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import { StyleSheet, Text } from 'react-native';
 
-import CloudGate from '@/components/cloud/CloudGate';
+import CloudGate, { SLOW_LOAD_MS } from '@/components/cloud/CloudGate';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
 import { GUEST_OFFER_AFTER, OFFER_DONE_KEY, VISITED_KEY, noteCardGraded, requestCloudSignIn, resetGuestStateForTests, useIsCloudGuest } from '@/lib/cloud/guest';
 import * as howto from '@/lib/cloud/howto';
@@ -115,6 +115,27 @@ describe('CloudGate: the lesson packs', () => {
     expect(screen.getByTestId('howto-screen')).toBeTruthy();
     expect(screen.queryByTestId('app')).toBeNull();
     expect(store.map.has(VISITED_KEY)).toBe(true);
+  });
+
+  it('a load that never answers gets the cat and a reload button, and still goes on if it arrives', async () => {
+    memoryStorage();
+    let done: () => void = () => {};
+    mockPrefetch.mockReturnValue(new Promise<void>((resolve) => (done = resolve)));
+    jest.useFakeTimers();
+    try {
+      gate();
+      await act(async () => jest.advanceTimersByTime(SLOW_LOAD_MS - 1));
+      expect(screen.queryByTestId('cloud-retry')).toBeNull();
+      await act(async () => jest.advanceTimersByTime(1));
+      expect(screen.getByTestId('cloud-trouble')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('cloud-retry'));
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.useRealTimers();
+    }
+    await act(async () => done());
+    await flush();
+    expect(screen.getByTestId('howto-screen')).toBeTruthy();
   });
 
   it('a failed fetch shows the lesson error; Try again fetches again and goes on', async () => {
