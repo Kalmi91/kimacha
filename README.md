@@ -5,30 +5,36 @@
 [![Hygiene](https://github.com/Kalmi91/kimacha/actions/workflows/hygiene.yml/badge.svg)](https://github.com/Kalmi91/kimacha/actions/workflows/hygiene.yml)
 
 Kimacha is a spaced-repetition language trainer for Android (an Expo build also runs on the web).
-English speakers learn Spanish, Spanish speakers learn English. You learn words on cards, practise
-grammar by building sentences, and check your progress with level exams. Spanish audio is Mexican
-Spanish (`es-MX`).
+It has four languages, English, Spanish, Hungarian and German, and you can pick any of them as your own and
+any other as the one you learn. You learn words on cards, practise grammar by building sentences, and check
+your progress with level exams. Spanish audio is Mexican Spanish (`es-MX`).
 
-Website: [kimacha-site.kichata.workers.dev](https://kimacha-site.kichata.workers.dev/)
+Website: [kimacha.com](https://kimacha.com/)
 
 The repository is published for viewing and evaluation. It is not open source: see
 [Licence](#licence).
 
 ## Features
 
-The app has four tabs.
+The Android app has eight tabs. The web version adds a Community tab, and shows the leaderboard only when
+you are signed in.
 
-- **Learn** (the `PCIC` tab): a deck per level, A1 to C1. Word cards ask you to type the answer, and
-  Spanish nouns come with an article picker. Sentence cards appear once you know the words in them.
-  A daily limit caps the new cards. Cards can be read aloud. The tab also holds the level exams and
-  the 3 minute placement test.
+- **Words**: a deck per level, A1 to C1. Word cards ask you to type the answer, and Spanish nouns come with
+  an article picker. A daily limit caps the new cards. Cards can be read aloud. The tab also holds the level
+  exams and the 3 minute placement test.
 - **Grammar**: a course from A1 to C1, split into units and lessons. A lesson explains a point and then
   drills it: choose, article, match, form the word, say why, transform, spot the mistake, order,
   dictation.
-- **Stats**: study minutes, streak, weekly goal, and the A1 and A2 practice exams.
-- **Settings**: direction (en to es or es to en), 24 themes plus a custom mix, colour palettes,
-  backup and restore to a file, loading your own mistakes from a file to practise them, credits,
-  feedback.
+- **Sentences** (beta): rounds of five sentences that you build from tiles, type after hearing them, and then
+  type from your own language.
+- **Speak** (beta): stories that you answer by voice or by typing.
+- **Practice** (beta): reading, dictation, scramble, match, opposites, situations and small talk, and the way
+  to the listening screen.
+- **Weekly leaderboard**: the XP of the week; optional.
+- **Stats**: study minutes, streak, weekly goal, and the practice exams from A1 to C1.
+- **Community** (web only): news and a forum.
+- **Settings**: direction (any pair of the four languages), 28 themes plus a custom mix, colour palettes,
+  backup and restore to a file, credits, feedback.
 
 ## How learning works
 
@@ -40,39 +46,44 @@ The app has four tabs.
   (`lib/knownSentence.ts`). A sentence also stays inside the grammar its level has unlocked
   (`lib/grammar/tenseGate.ts`).
 - **Grammar course.** Lessons live in `data/games/grammar/<lang>/`, one JSON file per topic, in the
-  order of the syllabus (`data/grammar/syllabus.json`, read by `lib/grammar/syllabus.ts`).
+  order of the course's syllabus (`data/grammar/syllabus*.json` and `lib/grammar/syllabusEn.ts`, read by
+  `lib/grammar/syllabus.ts`).
 - **Level exams.** A level exam (words, grammar, reading) unlocks when enough words of that level are
   learned and one grammar lesson of the level is done (`lib/exam/unlock.ts`). There are no lives: a
   missed question shows the right answer.
-- **Practice exams.** A1 and A2 practice exams with reading, writing, listening and speaking papers,
-  modelled on the official exam format. They are shorter than the real exams and the points are
-  scaled, so treat the result as a guide.
-- **UI languages.** English and Spanish. The interface follows your native language of the pair.
+- **Practice exams.** A1 to C1 practice exams with reading, writing, listening and speaking papers,
+  modelled on the official exam format. A1 and A2 are shorter than the real exams, B1 and up have the
+  official length. The points are scaled, so treat the result as a guide.
+- **UI languages.** English, Spanish, Hungarian and German. The interface follows your native language of
+  the pair.
 
 ## Tech stack
 
 - Expo SDK 56, React Native 0.85, React 19, TypeScript 6
-- `expo-router` for file-based navigation, `expo-sqlite` for the local store (progress never leaves
-  the device unless you export a backup), `expo-speech` for audio
+- `expo-router` for file-based navigation, `expo-sqlite` for the local store (in the Android app your
+  learning progress stays on the device, apart from the daily XP of the optional weekly leaderboard; if
+  you sign in to the web version, your progress, settings and place in the lessons are saved on the server),
+  `expo-speech` for audio
 - `react-native-reanimated`, `react-native-web`
 - Jest (`jest-expo`) and React Native Testing Library, ESLint with the Expo config
 
 ## Project structure
 
 ```text
-app/          screens and routes (expo-router); app/(tabs) holds the four tabs
+app/          screens and routes (expo-router); app/(tabs) holds the tabs
 components/   shared UI: learn cards, grammar drills, exam screens, themes
 constants/    colours, fonts, themes
 data/         word lists, grammar lessons, topics (JSON); .ts files only wire them up
 lib/          scheduler, exam logic, grammar syllabus, i18n, database, speech
-scripts/      content audits and checks run by hand (word lists, sentences, UI overlap)
+scripts/      content audits and checks (word lists, sentences, UI overlap)
 store/        Google Play listing assets and the privacy policy
 docs/         docs/NORTH-STAR.md, the product rules the code is built to
 assets/       fonts, images, word photos, branding
 ```
 
-Data layout: Spanish words are in `data/words-open/{a1,a2,b1,b2,c1}.json`, English words in
-`data/words/en/`. Add or edit entries in those JSON files, never in the `.ts` wiring files.
+Data layout: Spanish words are in `data/words-open/{a1,a2,b1,b2,c1}.json`, English, Hungarian and German
+words in `data/words/en/`, `data/words/hu/` and `data/words/de/`. Add or edit entries in those JSON files,
+never in the `.ts` wiring files.
 
 ## Getting started
 
@@ -90,7 +101,7 @@ npm run android                        # needs an emulator or device and the And
 
 ## Quality gates
 
-Run these before every push. CI runs the same three.
+Run these before every push. CI runs them too, with the data audits and the frozen-files check.
 
 ```bash
 npm run typecheck:ci   # tsc --noEmit
@@ -107,19 +118,23 @@ cannot see this. Run it before a web deploy (see [Web deploy](#web-deploy)).
 
 ## CI
 
-All workflows are in `.github/workflows/`. Superseded runs on the same ref are cancelled.
+All workflows are in `.github/workflows/`. Most of them cancel superseded runs on the same ref.
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `ci.yml` | push to `main`, pull request | one job with one `npm ci`: typecheck, lint, the data audits, then Jest (with coverage only on push to `main`) |
+| `ci.yml` | push to `main`, pull request | one job with one `npm ci`: typecheck, lint, the data audits, the frozen-files check (pull request only), then Jest (with coverage only on push to `main`) |
 | `smoke.yml` | push to `main`, pull request (not for documentation-only changes) | bundles the app for Android with Metro, so a broken import or data file fails the check; also bundles the Play flavour and fails if the feedback endpoint is in it |
 | `hygiene.yml` | push to `main`, pull request | no agent working documents, no file both tracked and ignored, Conventional Commits, no AI attribution lines, release tags exist |
+| `secret-scan.yml` | push to `main`, pull request, manual | gitleaks over the commits of the push or pull request (the full history when run by hand) |
+| `codeql.yml` | push to `main`, pull request, weekly, manual | CodeQL analysis of the JavaScript and TypeScript |
+| `tts-coverage.yml` | push to `main`, pull request (only when the word files or the voice pack code change) | checks that the downloadable voice pack covers the A0 to A2 deck sentences |
+| `pages.yml` | push to `main` that changes the privacy policy, manual | publishes the privacy policy to GitHub Pages |
 | `ui-overlap.yml` | nightly, manual | `npm run ui:overlap`: clipped text, overlaps, overflow and contrast in the web build per theme; uploads the report and screenshots |
 | `android.yml` | manual | `expo prebuild`, then a debug APK with Gradle |
 | `android-release.yml` | manual | prebuild, release build, signing from repository secrets, GitHub Release on a `v*` tag |
 | `eas-build.yml` | manual | optional EAS cloud build |
 
-The badges above show the three workflows that run on every change. The manual workflows are not
+The badges above show three of the workflows that run on changes. The manual workflows are not
 part of the normal release path.
 
 ## Release process
@@ -191,8 +206,9 @@ not run). `--pairs en-es,es-en`, `--limit <n>` and `--jobs <n>` shorten a run, `
 
 ## Privacy
 
-Learning progress and settings are stored in a local database on the device. The full policy, including
-what the app sends and what it does not, is in [`store/privacy-policy.html`](store/privacy-policy.html).
+Learning progress and settings are stored in a local database on the device; if you sign in to the web
+version, they are also saved on the server. The full policy, including what the app sends and what it does
+not, is in [`store/privacy-policy.html`](store/privacy-policy.html).
 
 ## Contributing
 
