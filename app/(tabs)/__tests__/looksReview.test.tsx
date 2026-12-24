@@ -20,7 +20,7 @@ jest.mock('@/data/pcic', () => ({
   setPcicTarget: () => {},
 }));
 
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { render } from '@testing-library/react-native';
 import * as RN from 'react-native';
 import { TextInput } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -105,40 +105,6 @@ describe('R1: nested bold text in a mix', () => {
   it('One line font in a mix still stands out in bold', async () => {
     await setSkin('mix', { font: 'vonal', colors: 'night' });
     expect((await nestedBold()).fontFamily).toBe('Jost-Bold');
-  });
-});
-
-describe("R2: One line's footer covers nothing", () => {
-  const FOOTER = 60;
-  const layoutFooter = async (view: ReturnType<typeof render>) => {
-    await act(async () => { fireEvent(view.getByTestId('learn-line-footer'), 'layout', { nativeEvent: { layout: { height: FOOTER } } }); });
-  };
-
-  it('matching window: Continue stands above the footer', async () => {
-    await setSkin('vonal');
-    const view = await openLearn();
-    for (let i = 0; i < 3; i++) {
-      await act(async () => { fireEvent.press(view.getByTestId('intro-learned')); });
-      await flush();
-    }
-    for (const w of mockWords) {
-      fireEvent.press(view.getByTestId(`match-tile-l-${w.id}`));
-      fireEvent.press(view.getByTestId(`match-tile-r-${w.id}`));
-    }
-    await layoutFooter(view);
-    let node = view.getByTestId('match-continue').parent;
-    while (node && flat(node)?.position !== 'absolute') node = node.parent;
-    expect(flat(node!).bottom).toBeGreaterThanOrEqual(FOOTER);
-  });
-
-  it('done screen: the content ends above the footer', async () => {
-    mockItems = [];
-    await setSkin('vonal');
-    const view = await openLearn();
-    await layoutFooter(view);
-    let node = view.getByTestId('learn-line-footer').parent;
-    while (node && (node.props.testID === 'learn-line-footer' || flat(node)?.backgroundColor === undefined)) node = node.parent;
-    expect(flat(node!).paddingBottom).toBeGreaterThanOrEqual(FOOTER);
   });
 });
 

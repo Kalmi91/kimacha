@@ -430,6 +430,7 @@ export function ContinuousBar({
   testID,
   fillTestID,
   tone,
+  height: ownHeight,
 }: {
   pct: number;
   style?: StyleProp<ViewStyle>;
@@ -437,12 +438,14 @@ export function ContinuousBar({
   fillTestID?: string;
   /** One plain fill colour instead of the theme's own fill (the level rows). */
   tone?: string;
+  /** Instead of the theme's bar height (the thin line of the Learn header). */
+  height?: number;
 }) {
   const g = useGrammarColors();
   const { shape } = useSkin().skin;
   const track = g.extra.progressTrack;
   const gradient = !tone && g.extra.progressFill && g.extra.progressFill2 ? { from: g.extra.progressFill, to: g.extra.progressFill2 } : null;
-  const height = (track && shape.barHeight) || BAR_HEIGHT;
+  const height = ownHeight ?? ((track && shape.barHeight) || BAR_HEIGHT);
   return (
     <View
       testID={testID}
