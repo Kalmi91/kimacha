@@ -31,6 +31,10 @@ export function answeredScrollTarget(rowTarget: number, boxY: number): number {
   if (Math.round(boxY + ABOVE_RESULT) >= lowest) return Math.round(boxY + ABOVE_RESULT);
   return Math.round(boxY + RESULT_MARGIN) >= lowest ? lowest : rowTarget;
 }
+/** The result box and the row under it are taller than the viewport together: the top of the box would be cut. */
+export function resultBoxCut(rowTarget: number, boxY: number): boolean {
+  return rowTarget > 0 && Math.round(boxY + RESULT_MARGIN) < rowTarget - ROW_GAP;
+}
 
 // On a short screen the header, the keys and the docked bar leave no room for the field itself (a field is ~58 dp plus a
 // gap): then the bar steps aside while typing (the keyboard's ✓ submits), as it already does for the retype field.

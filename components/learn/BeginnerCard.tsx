@@ -26,7 +26,7 @@ type ColorScheme = (typeof Colors)['light'];
 
 type Props = {
   sides: IntroSides;
-  /** The card's id: the night skin picks the word's picture by it. */
+  /** The card's id: the four looks pick the word's picture by it. */
   itemId?: string;
   /** The language the word is in: the voice of both speaker buttons. */
   target: Lang;
@@ -73,11 +73,11 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
         contentContainerStyle={pcicStyles.cardScrollContent}
       >
         {look === 'line' ? (
-          <LineWordCard sides={sides} target={target} colors={colors} g={g} />
+          <LineWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'sweet' ? (
-          <SweetWordCard sides={sides} target={target} colors={colors} g={g} />
+          <SweetWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'radio' ? (
-          <RadioWordCard sides={sides} target={target} colors={colors} g={g} />
+          <RadioWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (
