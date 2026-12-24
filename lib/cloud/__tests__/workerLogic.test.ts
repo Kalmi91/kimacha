@@ -323,7 +323,7 @@ describe('usageSummary', () => {
     await store.addUsageMinute('2026-10-27');
     await store.addUsageMinute('2026-10-28');
     await store.addDailyXpTenths('2026-10-28', 25);
-    await store.writeGameProgress('en-es', 'grammar-course', 'ser', 'done');
+    await store.writeGameProgress('en-es', 'grammar-course', 'ser', 'done', null);
     const payload = JSON.stringify({ v: PAYLOAD_VERSION, store: store.serializeState(), resume: {} });
     expect(usageSummary(payload, TODAY)).toEqual({
       pair: 'en→es',
