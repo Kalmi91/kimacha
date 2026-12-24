@@ -8,6 +8,7 @@ import { Button, Composer, ConfirmBox, LinkButton, NickForm, Note, SignInBox, er
 import { Card } from '@/components/grammar/Brutal';
 import { Text } from '@/components/KText';
 import { SkinBackdrop } from '@/components/skins/Slots';
+import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing } from '@/constants/Theme';
 import {
@@ -33,7 +34,7 @@ function LoadError({ failure, onRetry }: { failure: ForumFailure; onRetry: () =>
   const s = t().community;
   return (
     <View testID="forum-load-error" style={styles.gap}>
-      <Note text={failure.error === 'not_found' ? errorText(failure) : s.forumError} />
+      {failure.error === 'not_found' ? <Note text={errorText(failure)} /> : <TroubleCat testID="forum-trouble" detail={s.forumError} />}
       <Button testID="forum-retry" label={s.retry} onPress={onRetry} />
     </View>
   );

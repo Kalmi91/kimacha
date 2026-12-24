@@ -7,6 +7,7 @@ import { BackButton, themedEdgeStyle } from '@/components/grammar/Themed';
 import AnswerInput from '@/components/learn/AnswerInput';
 import GameFrame from '@/components/practice/GameFrame';
 import SpeakButton from '@/components/SpeakButton';
+import TroubleCat from '@/components/TroubleCat';
 import type { PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -58,6 +59,7 @@ export default function SpeechTalkChat({ target, focus, talk, blind, onBlind, on
   const mark = state?.current?.item?.text;
   const label = { words: sx.focusWords, mistakes: sx.focusMistakes, grammar: sx.focusGrammar, mixed: sx.focusMixed }[focus];
   const errText = { offline: sx.errOffline, auth: sx.errAuth, limit: sx.errLimit, busy: sx.errBusy, timeout: sx.errTimeout, bad: sx.errBad, aborted: '' }[error ?? 'aborted'];
+  const keyTrouble = error === 'auth' || error === 'limit'; // for the learner to solve, waiting does not help
   const micText = { speaking: sx.micSpeaking, listening: sx.micListening, thinking: sx.micThinking, idle: sx.micTap }[phase];
   const toggle = (k: string) => setShown((s) => {
     const n = new Set(s);
@@ -103,7 +105,11 @@ export default function SpeechTalkChat({ target, focus, talk, blind, onBlind, on
     <View style={styles.footer}>
       {error !== null && (
         <View style={styles.errRow}>
-          {errText !== '' && <Text testID="speech-talk-error" style={[styles.errText, { color: colors.danger }]}>{errText}</Text>}
+          {errText !== '' && (keyTrouble ? (
+            <Text testID="speech-talk-error" style={[styles.errText, { color: colors.danger }]}>{errText}</Text>
+          ) : (
+            <View style={styles.errCat}><TroubleCat testID="speech-talk-trouble" detailTestID="speech-talk-error" detail={errText} small /></View>
+          ))}
           <Pressable testID="speech-talk-retry" accessibilityRole="button" onPress={talk.retry} style={[styles.small, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: colors.card }]}>
             <Text style={[styles.smallText, { color: colors.text }]}>{sx.retry}</Text>
           </Pressable>
@@ -216,6 +222,7 @@ const styles = StyleSheet.create({
   barText: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
   footer: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm, gap: spacing.sm },
   errRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  errCat: { flex: 1 },
   errText: { flex: 1, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
   typeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   typeField: { flex: 1 },

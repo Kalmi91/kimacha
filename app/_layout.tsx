@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, useSegments, ErrorBoundary as RouterErrorBoundary, type ErrorBoundaryProps } from 'expo-router';
+import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, useSegments, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import 'react-native-reanimated';
@@ -35,12 +35,17 @@ import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import { ColumnFrame } from '@/components/WideColumn';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
+import TroubleScreen from '@/components/TroubleScreen';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
 
 export function ErrorBoundary(props: ErrorBoundaryProps) {
   useEffect(() => { logError('render-error', props.error); }, [props.error]);
-  return <RouterErrorBoundary {...props} />;
+  return (
+    <AppErrorBoundary plain>
+      <TroubleScreen onRetry={() => void props.retry()} />
+    </AppErrorBoundary>
+  );
 }
 
 installErrorLogging();

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
 
+import TroubleCat from '@/components/TroubleCat';
 import { ActionButton, TitleText, themedInputStyle } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -34,6 +35,9 @@ function errorText(failure: CloudFailure): string {
   }
 }
 
+// What the visitor can correct; anything else is an outage.
+const LEARNER_ERRORS: CloudFailure['error'][] = ['bad_pin', 'locked', 'bad_input', 'name_taken'];
+
 export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin' | 'create'; onLoggedIn: (data: LoginData) => void; onBack?: () => void }) {
   const s = t().cloud;
   const creating = mode === 'create';
@@ -43,7 +47,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
   const [name, setName] = useState('');
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<CloudFailure | null>(null);
   const canSubmit = isValidName(name) && isValidPin(pin) && !busy;
 
   const submit = async () => {
@@ -56,7 +60,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
       return;
     }
     setBusy(false);
-    setError(errorText(res));
+    setError(res);
   };
 
   const inputStyle = [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)];
@@ -97,7 +101,8 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
             autoCorrect={false}
             onSubmitEditing={submit}
           />
-          {error ? <Text testID="cloud-login-error" style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
+          {error && LEARNER_ERRORS.includes(error.error) ? <Text testID="cloud-login-error" style={[styles.error, { color: colors.danger }]}>{errorText(error)}</Text> : null}
+          {error && !LEARNER_ERRORS.includes(error.error) ? <TroubleCat testID="cloud-login-error" detail={errorText(error)} small /> : null}
           <ActionButton
             testID="cloud-login-submit"
             label={creating ? s.createSubmit : s.signinSubmit}

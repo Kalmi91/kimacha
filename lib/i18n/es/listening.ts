@@ -12,7 +12,6 @@ const es: typeof en = {
     back: (n: number) => `Retroceder ${n} segundos`,
     forward: (n: number) => `Avanzar ${n} segundos`,
     failed: 'No se pudo reproducir esta grabación.',
-    trouble: { title: 'Hubo un problema momentáneo.', cat: 'El gato ya está trabajando en eso.' },
     books: {
       title: 'Audiolibros',
       note: 'Los audiolibros ocupan mucho espacio en el teléfono, unos 30 MB por hora. Una vez descargados suenan sin internet, y puedes borrarlos cuando quieras.',
@@ -42,7 +41,6 @@ const es: typeof en = {
       file: 'No se pudo descargar una parte. Inténtalo más tarde.',
       space: (size: string) => `No hay espacio libre suficiente en el teléfono: hacen falta unos ${size}.`,
       deleteFailed: 'No se pudo borrar. Inténtalo otra vez.',
-      retry: 'Intentar otra vez',
       offline: 'No se pudo cargar la lista de audiolibros.',
     },
   },

@@ -5,6 +5,7 @@
 import { type ReactNode } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
+import TroubleCat from '@/components/TroubleCat';
 import { BrutalSwitch } from '@/components/grammar/Brutal';
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
@@ -90,9 +91,9 @@ export default function BetterVoiceRows({ Row }: { Row: RowComponent }) {
           <Text style={[styles.label, { color: colors.text }]}>{s.title}</Text>
           <Text style={[styles.hint, { color: colors.tabIconDefault }]}>{hint}</Text>
           {!running && failed.length > 0 && (
-            <Text testID="settings-better-voice-retry" accessibilityRole="button" onPress={askMissing} style={[styles.hint, { color: colors.text }]}>
-              {s.retry}
-            </Text>
+            <Pressable testID="settings-better-voice-retry" accessibilityRole="button" onPress={askMissing}>
+              <TroubleCat testID="settings-better-voice-retry-cat" detail={s.retry} small />
+            </Pressable>
           )}
           {!running && usable && failed.length === 0 && missing.length > 0 && (
             <Text accessibilityRole="button" onPress={askMissing} style={[styles.hint, { color: colors.text }]}>
@@ -136,9 +137,9 @@ export default function BetterVoiceRows({ Row }: { Row: RowComponent }) {
               </Text>
             )}
             {!running && packFailed.length > 0 && (
-              <Text testID="settings-recordings-retry" accessibilityRole="button" onPress={askRecordings} style={[styles.hint, { color: colors.text }]}>
-                {s.retry}
-              </Text>
+              <Pressable testID="settings-recordings-retry" accessibilityRole="button" onPress={askRecordings}>
+                <TroubleCat testID="settings-recordings-retry-cat" detail={s.retry} small />
+              </Pressable>
             )}
           </View>
           {running ? (

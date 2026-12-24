@@ -12,7 +12,6 @@ const hu: typeof en = {
     back: (n: number) => `Vissza ${n} másodpercet`,
     forward: (n: number) => `Előre ${n} másodpercet`,
     failed: 'Ezt a felvételt nem sikerült lejátszani.',
-    trouble: { title: 'Pillanatnyi probléma lépett fel.', cat: 'A macska már dolgozik a hibán.' },
     books: {
       title: 'Hangoskönyvek',
       note: 'A hangoskönyvek sok helyet foglalnak a telefonon, óránként kb. 30 MB-ot. Letöltés után internet nélkül is szólnak, és bármikor törölheted őket.',
@@ -42,7 +41,6 @@ const hu: typeof en = {
       file: 'Egy részt nem sikerült letölteni. Próbáld újra később.',
       space: (size: string) => `Nincs elég szabad hely a telefonon: kb. ${size} kell.`,
       deleteFailed: 'Nem sikerült törölni. Próbáld újra.',
-      retry: 'Újra',
       offline: 'A hangoskönyvek listáját nem sikerült betölteni.',
     },
   },

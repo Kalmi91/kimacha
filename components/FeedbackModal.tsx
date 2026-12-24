@@ -7,6 +7,7 @@ import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, BrutalButton } from '@/components/grammar/Brutal';
+import TroubleCat from '@/components/TroubleCat';
 import CheckMark from '@/components/CheckMark';
 import { LineIcon } from '@/components/SpeakButton';
 import { useSkin } from '@/lib/useSkin';
@@ -222,7 +223,7 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
               textAlignVertical="top"
             />
 
-            {sendError && <Text style={styles.sendError}>{s.feedback.errorTitle}</Text>}
+            {sendError && <View style={styles.sendError}><TroubleCat testID="feedback-send-error" detail={s.feedback.errorTitle} small /></View>}
 
             {g.brutal ? (
               <View style={styles.modalButtons}>
@@ -285,7 +286,7 @@ export default function FeedbackButton(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  sendError: { color: '#EF4444', fontWeight: '600', marginBottom: 8 },
+  sendError: { marginBottom: 8 },
   // The Learn card's button (the level chip's size, HEADER_CHIP): in the layout flow, no shadow. The brutal holder adds the box's 2 px shadow.
   slot: { width: HEADER_CHIP.width, height: HEADER_CHIP.height, borderRadius: HEADER_CHIP.height / 2, alignItems: 'center', justifyContent: 'center' },
   corner: { position: 'absolute', top: 8, right: 8, zIndex: 100 },

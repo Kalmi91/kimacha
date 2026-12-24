@@ -78,6 +78,10 @@ export function stringsFor(code: string): Pick<Strings, 'usage'> {
   return LANGS[code] ?? es;
 }
 
+export function troubleStringsFor(code: string): Strings['trouble'] {
+  return (LANGS[code] ?? en).trouble;
+}
+
 export function cloudStringsFor(code: string): Strings['cloud'] {
   return (LANGS[code] ?? en).cloud;
 }

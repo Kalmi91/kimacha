@@ -12,7 +12,6 @@ const de: typeof en = {
     back: (n: number) => `${n} Sekunden zurück`,
     forward: (n: number) => `${n} Sekunden vor`,
     failed: 'Diese Aufnahme konnte nicht abgespielt werden.',
-    trouble: { title: 'Gerade gibt es ein Problem.', cat: 'Die Katze arbeitet schon daran.' },
     books: {
       title: 'Hörbücher',
       note: 'Hörbücher brauchen viel Platz auf dem Handy, etwa 30 MB pro Stunde. Nach dem Herunterladen laufen sie ohne Internet, und du kannst sie jederzeit löschen.',
@@ -42,7 +41,6 @@ const de: typeof en = {
       file: 'Ein Teil konnte nicht heruntergeladen werden. Versuch es später noch einmal.',
       space: (size: string) => `Es ist nicht genug Platz auf dem Handy frei: etwa ${size} werden gebraucht.`,
       deleteFailed: 'Löschen hat nicht geklappt. Versuch es noch einmal.',
-      retry: 'Noch einmal',
       offline: 'Die Liste der Hörbücher konnte nicht geladen werden.',
     },
   },

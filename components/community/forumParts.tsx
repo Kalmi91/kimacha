@@ -4,6 +4,7 @@ import { Modal, Pressable, StyleSheet, TextInput, View, type TextInputProps } fr
 import { BrutalBox } from '@/components/grammar/Brutal';
 import { ActionButton, themedInputStyle } from '@/components/grammar/Themed';
 import { Text } from '@/components/KText';
+import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import {
@@ -42,6 +43,9 @@ export function errorText(failure: ForumFailure): string {
     default: return s.errorServer;
   }
 }
+
+/** Not something the learner did: the server cannot be reached, or it failed. */
+export const isOutage = (failure: ForumFailure): boolean => failure.error === 'network' || failure.error === 'server';
 
 export function Button({ testID, label, onPress, disabled, quiet }: { testID: string; label: string; onPress: () => void; disabled?: boolean; quiet?: boolean }) {
   const { theme } = useTheme();
@@ -92,7 +96,7 @@ export function SendError({ failure }: { failure: ForumFailure | null }) {
   if (!failure) return null;
   return (
     <View style={styles.form}>
-      <Note testID="forum-error" text={errorText(failure)} danger />
+      {isOutage(failure) ? <TroubleCat testID="forum-error" detail={errorText(failure)} small /> : <Note testID="forum-error" text={errorText(failure)} danger />}
       {failure.error === 'bad_token' ? <Button testID="forum-signin" label={s.signIn} onPress={openSignIn} /> : null}
     </View>
   );

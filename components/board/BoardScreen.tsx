@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native
 import { useRouter } from 'expo-router';
 
 import { Text } from '@/components/KText';
+import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, shadow, spacing, tapTarget } from '@/constants/Theme';
 import { getPcicTarget } from '@/data/pcic';
@@ -45,8 +46,12 @@ export default function BoardScreen() {
   const canJoin = isValidName(b.name) && !b.busy;
   const rest = data ? data.rows.filter((r) => r.rank > 3) : [];
   const time = b.shown === 'time';
-  const errorLine = b.error ? <Text testID="board-error" style={[styles.note, { color: colors.danger }]}>{b.error}</Text> : null;
-  const joinButton = (testID: string, onPress: () => void, enabled: boolean) => (
+  const errorLine = b.error === 'offline' ? (
+    <TroubleCat testID="board-error" detail={s.offline} small />
+  ) : b.error ? (
+    <Text testID="board-error" style={[styles.note, { color: colors.danger }]}>{s[b.error]}</Text>
+  ) : null;
+  const button = (testID: string, label: string, onPress: () => void, enabled = true) => (
     <Pressable
       testID={testID}
       accessibilityRole="button"
@@ -55,7 +60,7 @@ export default function BoardScreen() {
       disabled={!enabled}
       style={[styles.cta, { backgroundColor: colors.tint, opacity: enabled ? 1 : 0.4 }]}
     >
-      <Text style={[styles.ctaText, { color: colors.onTint }]}>{s.join}</Text>
+      <Text style={[styles.ctaText, { color: colors.onTint }]}>{label}</Text>
     </Pressable>
   );
 
@@ -87,7 +92,12 @@ export default function BoardScreen() {
           }}
         >
           {(phase === 'loading' || (b.pending && hasData)) && <Text testID="board-loading" style={[styles.note, styles.pad, { color: colors.textMuted }]}>{s.loading}</Text>}
-          {phase === 'offline' && <Text testID="board-offline" style={[styles.note, styles.pad, { color: colors.textMuted }]}>{s.offline}</Text>}
+          {phase === 'offline' && (
+            <View style={styles.form}>
+              <TroubleCat testID="board-offline" detail={s.offline} />
+              {button('board-retry', t().trouble.retry, b.retry)}
+            </View>
+          )}
           {phase === 'join' && (
             <View style={styles.form}>
               <Text style={[styles.prompt, { color: colors.text }]}>{s.joinPrompt}</Text>
@@ -107,7 +117,7 @@ export default function BoardScreen() {
               />
               <Text style={[styles.note, { color: colors.textMuted }]}>{s.joinWarning}</Text>
               {errorLine}
-              {joinButton('board-join', b.join, canJoin)}
+              {button('board-join', s.join, b.join, canJoin)}
             </View>
           )}
           {ready && b.week ? (
@@ -134,7 +144,7 @@ export default function BoardScreen() {
             <View style={styles.form}>
               <Text style={[styles.note, { color: colors.textMuted }]}>{s.joinWarning}</Text>
               {errorLine}
-              {joinButton('board-rejoin', b.rejoin, !b.busy)}
+              {button('board-rejoin', s.join, b.rejoin, !b.busy)}
             </View>
           )}
           {phase === 'ready' && (

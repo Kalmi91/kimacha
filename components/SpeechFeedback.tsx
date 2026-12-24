@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { spacing } from '@/constants/Theme';
 import { t } from '@/lib/i18n';
@@ -20,9 +21,14 @@ export default function SpeechFeedback() {
   const colors = Colors[theme];
   return (
     <View testID="speech-feedback-overlay" pointerEvents="none" style={[styles.toast, { backgroundColor: colors.card }]}>
-      <Text testID="speech-feedback" accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
-        {t().audio[error.phase]}
-      </Text>
+      {error.phase === 'failed' ? (
+        <TroubleCat testID="speech-feedback" detail={t().audio.failed} small />
+      ) : (
+        // a missing voice or engine is for the learner to install
+        <Text testID="speech-feedback" accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
+          {t().audio[error.phase]}
+        </Text>
+      )}
     </View>
   );
 }

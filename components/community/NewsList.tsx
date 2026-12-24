@@ -5,6 +5,7 @@ import { useFocusEffect } from 'expo-router';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { Text } from '@/components/KText';
 import { SkinBackdrop } from '@/components/skins/Slots';
+import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { loadNews, markNewsSeen, newsText, useNews } from '@/lib/cloud/news';
@@ -54,8 +55,8 @@ export default function NewsList({ hidden = false }: { hidden?: boolean }) {
     if (items.length === 0) {
       if (status === 'error') {
         return (
-          <View testID="news-error" style={styles.error}>
-            <Text style={muted}>{s.error}</Text>
+          <View style={styles.error}>
+            <TroubleCat testID="news-error" detail={s.error} />
             <Pressable testID="news-retry" accessibilityRole="button" onPress={() => void loadNews()} style={[styles.retry, { backgroundColor: colors.tint }]}>
               <Text style={[styles.retryText, { color: colors.onTint }]}>{s.retry}</Text>
             </Pressable>

@@ -4,6 +4,13 @@ const de: typeof en = {
   common: {
     beta: 'Beta',
   },
+  // the message with the cat in a helmet (components/TroubleCat.tsx)
+  trouble: {
+    title: 'Gerade gibt es ein Problem.',
+    cat: 'Die Katze arbeitet schon daran.',
+    retry: 'Erneut versuchen',
+    notSaved: 'Das Ergebnis konnte nicht gespeichert werden.',
+  },
   audio: {
     loading: 'Audio wird vorbereitet…',
     playing: 'Audio wird abgespielt…',

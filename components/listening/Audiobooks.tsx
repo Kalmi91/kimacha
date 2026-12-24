@@ -5,7 +5,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { softCaseStyle } from '@/components/grammar/Brutal';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import TrackRow from '@/components/listening/TrackRow';
-import TroubleCat from '@/components/listening/TroubleCat';
+import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -72,7 +72,7 @@ export function AudiobooksHead({ usedBytes, offline, empty }: Pick<AudiobookStat
       {offline && empty && (
         <View style={styles.trouble}>
           <TroubleCat testID="audiobooks-offline" detail={s.offline} />
-          <Button testID="audiobooks-reload" label={s.retry} onPress={() => void refreshCatalogue()} />
+          <Button testID="audiobooks-reload" label={t().trouble.retry} onPress={() => void refreshCatalogue()} />
         </View>
       )}
     </View>

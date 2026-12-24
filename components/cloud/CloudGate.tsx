@@ -6,6 +6,7 @@ import { Text } from '@/components/KText';
 import CloudLogin from '@/components/cloud/CloudLogin';
 import CloudWelcome from '@/components/cloud/CloudWelcome';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
+import TroubleCat from '@/components/TroubleCat';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { FONT_FILES } from '@/constants/Fonts';
@@ -38,14 +39,15 @@ function restartAtLogin() {
   window.location.reload();
 }
 
-function Notice({ title, text, spinner = false, children }: { title?: string; text: string; spinner?: boolean; children?: ReactNode }) {
+// `trouble`: the text is about an outage, the cat says it.
+function Notice({ title, text, spinner = false, trouble = false, children }: { title?: string; text: string; spinner?: boolean; trouble?: boolean; children?: ReactNode }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   return (
     <View testID="cloud-notice" style={[styles.notice, { backgroundColor: colors.background }]}>
       {title ? <TitleText variant="title" style={[styles.noticeTitle, { color: g.ink }]}>{title}</TitleText> : null}
-      <Text style={[styles.noticeText, { color: g.ink }]}>{text}</Text>
+      {trouble ? <View style={styles.trouble}><TroubleCat testID="cloud-trouble" detail={text} /></View> : <Text style={[styles.noticeText, { color: g.ink }]}>{text}</Text>}
       {spinner ? <ActivityIndicator color={colors.tint} /> : null}
       {children}
     </View>
@@ -155,6 +157,9 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   // The lesson packs come first (lib/games/content/webPacks.ts: the web bundle holds no lesson JSON), then the decision.
   // Meanwhile the bundle check (lib/cloud/staleBundle.ts) runs: a bundle older than the deployed one reloads instead of going on.
   const start = useCallback(async () => {
+    // the language of the last visit, for the lesson error and the welcome screen; a restored session's own language replaces it later
+    const lang = rememberedLanguage();
+    if (lang) setLanguage(lang);
     const stale = reloadIfStale();
     try {
       await prefetchContentPacks();
@@ -165,9 +170,6 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     }
     if (await stale) return;
     const returning = hasVisited();
-    // the language of the last visit, for the welcome screen; a restored session's own language replaces it later
-    const lang = rememberedLanguage();
-    if (lang) setLanguage(lang);
     // from now on this browser is a returning one, with or without a session (a dead token then lands on the welcome screen)
     markVisited();
     initFunnel();
@@ -246,7 +248,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     <ThemeProvider newVisitor={phase === 'howto' || phase === 'welcome'}>
       {phase === 'boot' ? <Notice text={s.loading} spinner /> : null}
       {phase === 'contentError' ? (
-        <Notice text={s.contentLoadFailed}>
+        <Notice text={s.contentLoadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
         </Notice>
       ) : null}
@@ -254,7 +256,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
       {phase === 'welcome' ? <CloudWelcome onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
       {phase === 'loading' ? <Notice text={s.loading} spinner /> : null}
       {phase === 'error' ? (
-        <Notice text={s.loadFailed}>
+        <Notice text={s.loadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
           <NoticeButton testID="cloud-back" label={s.backToLogin} onPress={restartAtLogin} />
         </Notice>
@@ -267,6 +269,7 @@ const styles = StyleSheet.create({
   notice: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
   noticeTitle: { fontSize: fontSize.xl, lineHeight: lineHeight.xl, textAlign: 'center' },
   noticeText: { fontSize: fontSize.md, lineHeight: lineHeight.md, textAlign: 'center' },
+  trouble: { width: '100%', maxWidth: 360 },
   // full width on a phone, a centred 360 on a wide screen (a stretched button with a cap starts at the left edge)
   button: { alignSelf: 'center', width: '100%', maxWidth: 360 },
   classicButton: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xl },

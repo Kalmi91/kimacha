@@ -1,5 +1,5 @@
 // Cuts cat.svg into tintable WebP layers: one picture per moving part and color role, white on transparent, at 3x.
-// Writes the pictures next to this file and components/listening/troubleCatLayers.ts. Needs Playwright (not a dependency
+// Writes the pictures next to this file and components/troubleCatLayers.ts. Needs Playwright (not a dependency
 // of the app): NODE_PATH=$(npm root -g) node assets/images/trouble-cat/render.mjs
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const OUT_TS = path.join(HERE, '../../../components/listening/troubleCatLayers.ts');
+const OUT_TS = path.join(HERE, '../../../components/troubleCatLayers.ts');
 const SIZE = { width: 168, height: 140 };
 const DENSITY = 3;
 
@@ -94,7 +94,7 @@ for (const [body, id] of parts) {
     const data = Buffer.from(webp, 'base64');
     bytes += data.length;
     fs.writeFileSync(path.join(HERE, file), data);
-    rows.push(`      { role: '${role}', source: require('../../assets/images/trouble-cat/${file}') },`);
+    rows.push(`      { role: '${role}', source: require('../assets/images/trouble-cat/${file}') },`);
   }
   rows.push('    ],', '  },');
 }

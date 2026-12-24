@@ -19,6 +19,7 @@ import { Card } from '@/components/grammar/Brutal';
 import ExamButton from '@/components/exam/ExamButton';
 import ExamDockAction from '@/components/exam/ExamDockAction';
 import ScreenFeedback from '@/lib/screenFeedback';
+import TroubleCat from '@/components/TroubleCat';
 import RoundHeader from '@/components/RoundHeader';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
@@ -364,7 +365,7 @@ export default function MockExamScreen() {
   if (closeError) {
     return shell(
       <View style={styles.body}>
-        {card(<Text testID="mock-close-error" style={[styles.line, { color: colors.warning }]}>{t().backup.errorTitle}</Text>)}
+        {card(<TroubleCat testID="mock-close-error" detail={t().trouble.notSaved} />)}
         <ExamButton testID="mock-close-retry" label={s.tryAgain} onPress={() => void closePaper(timedOut)} />
       </View>,
       'close-error',

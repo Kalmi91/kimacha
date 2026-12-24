@@ -2,6 +2,13 @@ export default {
   common: {
     beta: 'Beta',
   },
+  // the message with the cat in a helmet (components/TroubleCat.tsx)
+  trouble: {
+    title: 'There is a problem right now.',
+    cat: 'The cat is already working on it.',
+    retry: 'Try again',
+    notSaved: 'The result could not be saved.',
+  },
   audio: {
     loading: 'Preparing audio…',
     playing: 'Playing audio…',
