@@ -149,6 +149,7 @@ export function useMariaChat(source: Lang) {
   const permission = useCallback(async () => {
     setAsking(true);
     const granted = await askNotify();
+    setAsking(false);
     alert.current = { asked: true, on: granted && alert.current.on };
     void saveAlert(getDb(), alert.current);
     setBell(alert.current.on);

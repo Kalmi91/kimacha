@@ -44,5 +44,5 @@ export const saveChatConsent = (db: DB): Promise<boolean> => saveResumeValue(db,
 export async function sharedChatLines(db: DB): Promise<string[]> {
   const facts = await loadFacts(db);
   const { memo } = await loadChat(db);
-  return [...(facts.length ? [`Facts about the learner: ${facts.join('; ')}.`] : []), ...(memo ? [`Memo of the written chat: ${memo}`] : [])];
+  return [...(facts.length ? [`Facts about the learner: ${facts.map((f) => f.replace(/\.$/, '')).join('; ')}.`] : []), ...(memo ? [`Memo of the written chat: ${memo}`] : [])];
 }

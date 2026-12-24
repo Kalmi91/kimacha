@@ -38,7 +38,7 @@ export function buildChatSystem(c: ChatContext): TalkSystemBlock[] {
   if (c.sure.length) lines.push(`Words the learner surely knows: ${c.sure.join('; ')}.`);
   if (c.words.length) lines.push(`Words to use now: ${c.words.join('; ')}.`);
   if (c.mistakes.length) lines.push(`Open mistakes of the learner: ${c.mistakes.map((m) => `${m.wrong} -> ${m.right}`).join('; ')}.`);
-  if (c.facts.length) lines.push(`Facts about the learner: ${c.facts.join('; ')}.`);
+  if (c.facts.length) lines.push(`Facts about the learner: ${c.facts.map((f) => f.replace(/\.$/, '')).join('; ')}.`);
   if (c.memo) lines.push(`Memo of this chat: ${c.memo}`);
   if (c.talkMemo) lines.push(`Memo of the last spoken talk: ${c.talkMemo}`);
   return [

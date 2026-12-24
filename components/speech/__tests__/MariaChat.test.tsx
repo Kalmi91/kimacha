@@ -91,6 +91,7 @@ it('notice, opener, a reply, back and again, the next day, offline and Try again
   await act(async () => view.getByTestId('maria-word-queso').props.onPress());
   expect(view.getByTestId('maria-gloss-queso')).toBeTruthy();
   expect(n.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  expect(view.queryByTestId('maria-permission')).toBeNull();
   expect(await loadFacts(getDb())).toEqual(['Tiene un gato']);
   expect((n.__scheduled.get('maria-1') as { content: { body: string } }).content.body).toBe('¿Comiste queso?');
   expect(await sharedChatLines(getDb())).toEqual(['Facts about the learner: Tiene un gato.', 'Memo of the written chat: El queso.']);
