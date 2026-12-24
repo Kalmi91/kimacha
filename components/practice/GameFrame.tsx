@@ -15,6 +15,7 @@ import { keyboardDismissOnDrag } from '@/lib/keyboardTap';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 // The frame every Practice tab game sits in (see components/practice/modes.ts): level counter and progress on top, the
 // content in a scroller (or centered, for the empty state and the summary), the docked action bar above the keyboard,
@@ -65,6 +66,9 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const [footerH, setFooterH] = useState(DOCK_RESERVE);
   // Without a dock or a footer nothing sits at the bottom, so no room is kept for one there (the Speak tab's listening
   // round showed a ~120 dp empty band above the tab bar: the dock reserve plus the navigation-bar inset).
+  // A laptop window: the footer stands right under the content, not at the bottom of a tall empty window; a long content
+  // still scrolls above it.
+  const below = useWideLayout() && Boolean(footer);
   const docked = Boolean(dock || footer);
   const insets = dockScrollInsets(footer ? footerH : docked ? dockH : 0, docked || kbHeight > 0 ? dockLift : 0, kbHeight > 0);
   const scroll = useRef<ScrollView>(null);
@@ -123,8 +127,8 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
       ) : (
         <ScrollView
           ref={scroll}
-          style={[styles.scroll, { marginBottom: insets.marginBottom }]}
-          contentContainerStyle={{ paddingBottom: insets.paddingBottom }}
+          style={[styles.scroll, { marginBottom: insets.marginBottom }, below && styles.scrollBelow]}
+          contentContainerStyle={{ paddingBottom: below ? 0 : insets.paddingBottom }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={keyboardDismissOnDrag()}
           onContentSizeChange={keepFieldAboveDock ? () => { if (keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); } : undefined}
@@ -135,7 +139,7 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
       {footer && (
         <View
           testID="game-footer"
-          style={[styles.footer, { bottom: dockLift, backgroundColor: colors.background }]}
+          style={[styles.footer, { bottom: dockLift, backgroundColor: colors.background }, below && styles.footerBelow]}
           onLayout={(e) => setFooterH(e.nativeEvent.layout.height)}
         >
           {footer}
@@ -202,6 +206,8 @@ const styles = StyleSheet.create({
   counterRow: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
   progress: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   scroll: { flex: 1 },
+  scrollBelow: { flexGrow: 0, flexShrink: 1, flexBasis: 'auto', marginBottom: 0 },
+  footerBelow: { position: 'relative', bottom: 0 },
   footer: { position: 'absolute', left: 0, right: 0, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
   emptyText: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center' },

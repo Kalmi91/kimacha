@@ -40,7 +40,6 @@ const es: typeof en = {
     ],
   },
   stats: {
-    title: 'Estadísticas de uso',
     today: 'Hoy',
     thisWeek: 'Esta semana',
     allTime: 'Total histórico',

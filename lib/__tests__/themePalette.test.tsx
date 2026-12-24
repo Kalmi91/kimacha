@@ -10,7 +10,7 @@ import * as RN from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { BASE, ON_FILL, PALETTE_FILLS } from '@/constants/GrammarPalettes';
-import { BrutalBox, SegmentBar, Sticker, segmentsFilled } from '@/components/grammar/Brutal';
+import { BrutalBox, ContinuousBar, Sticker } from '@/components/grammar/Brutal';
 import { getDb } from '@/lib/database';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -184,19 +184,17 @@ describe('BrutalBox / Sticker / SegmentBar', () => {
     expect(RN.StyleSheet.flatten(closed.props.style).borderStyle).toBe('dashed');
   });
 
-  it('the sticker is rotated, the segmented bar gives the done blocks with ink fill', () => {
+  it('the sticker is rotated, the bar is one track whose ink fill is as wide as the percentage', () => {
     render(
       <ThemeProvider>
         <View>
           <Sticker testID="st" label="core" rotate={-6} />
-          <SegmentBar testID="bar" segments={6} filled={segmentsFilled(64, 6)} />
+          <ContinuousBar testID="bar" fillTestID="bar-fill" pct={64} />
         </View>
       </ThemeProvider>
     );
     expect(RN.StyleSheet.flatten(screen.getByTestId('st').props.style).transform).toEqual([{ rotate: '-6deg' }]);
-    const blocks = [0, 1, 2, 3, 4, 5].map((i) => RN.StyleSheet.flatten(screen.getByTestId(`bar-${i}`).props.style).backgroundColor);
-    expect(blocks.filter((b) => b !== 'transparent')).toHaveLength(4);
-    expect(segmentsFilled(100, 6)).toBe(6);
-    expect(segmentsFilled(0, 6)).toBe(0);
+    expect(screen.queryByTestId('bar-0')).toBeNull();
+    expect(RN.StyleSheet.flatten(screen.getByTestId('bar-fill').props.style).width).toBe('64%');
   });
 });

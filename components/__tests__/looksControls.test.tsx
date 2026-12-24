@@ -7,7 +7,7 @@ jest.mock('@/lib/useSkin', () => ({ useSkin: () => ({ id: mockSkin, skin: jest.r
 import { render } from '@testing-library/react-native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 
-import { ContinuousBar, SegmentBar } from '@/components/grammar/Brutal';
+import { ContinuousBar } from '@/components/grammar/Brutal';
 import Colors from '@/constants/Colors';
 import { SKINS } from '@/constants/Skins';
 import { grammarColorsFor } from '@/lib/grammarColors';
@@ -33,13 +33,6 @@ describe.each(LOOKS)('%s', (look) => {
   it('an empty continuous bar shows on the card and on the ground', () => {
     const view = render(<ContinuousBar pct={0} testID="bar" />);
     const style = StyleSheet.flatten(view.getByTestId('bar').props.style) as ViewStyle;
-    expect(seen(style, g.paper)).toBe(true);
-    expect(seen(style, g.bg)).toBe(true);
-  });
-
-  it('an empty block of a segment bar shows on the card and on the ground', () => {
-    const view = render(<SegmentBar filled={0} testID="bar" />);
-    const style = StyleSheet.flatten(view.getByTestId('bar-0').props.style) as ViewStyle;
     expect(seen(style, g.paper)).toBe(true);
     expect(seen(style, g.bg)).toBe(true);
   });

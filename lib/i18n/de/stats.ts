@@ -35,7 +35,6 @@ const de: typeof en = {
     ],
   },
   stats: {
-    title: 'Nutzungsstatistik',
     today: 'Heute',
     thisWeek: 'Diese Woche',
     allTime: 'Gesamt',

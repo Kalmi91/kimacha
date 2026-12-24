@@ -270,7 +270,6 @@ function SmallTestLevel() {
   const progress = (
     <ProgressBar
       testID="small-test-progress"
-      continuous
       trackProps={{ testID: 'small-test-progress' }}
       fillProps={{ testID: 'small-test-progress-fill' }}
       pct={progressPct}
@@ -439,7 +438,6 @@ function SmallTestLevel() {
             <Text testID="small-test-end-level" style={[styles.line, { color: colors.text }]}>{s.levelLine(level, prog.learned, prog.total)}</Text>
             <ProgressBar
               testID="small-test-end-level-bar"
-              continuous
               trackProps={{ testID: 'small-test-end-level-bar' }}
               fillProps={{ testID: 'small-test-end-level-fill' }}
               pct={levelPct}

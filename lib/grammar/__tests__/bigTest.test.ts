@@ -73,9 +73,10 @@ describe('big test thresholds', () => {
 
   it('has data for Spanish and English, none for German', () => {
     expect(hasBigTest('es')).toBe(true);
-    expect(hasBigTest('de')).toBe(false);
-    expect(bigTestItems('de', 'A1')).toEqual([]);
-    expect(bigTestPool('de')).toEqual([]);
+    for (const lang of ['en', 'de', 'hu']) expect({ lang, has: hasBigTest(lang) }).toEqual({ lang, has: true });
+    expect(hasBigTest('sv')).toBe(false);
+    expect(bigTestItems('sv', 'A1')).toEqual([]);
+    expect(bigTestPool('sv')).toEqual([]);
     expect(bigTestItems('es', 'A1').length).toBeGreaterThan(0);
   });
 });
@@ -481,7 +482,7 @@ describe('big test persistence', () => {
     expect(parseBigTestRun({ ...good, seed: 'x' }, real)).toBeNull();
     expect(parseBigTestRun('junk', real)).toBeNull();
     expect(parseBigTestRun(null, real)).toBeNull();
-    expect(parseBigTestRun(good, bigTestPool('de'))).toBeNull();
+    expect(parseBigTestRun(good, bigTestPool('sv'))).toBeNull();
   });
 
   it('drops an old v1 run (the 45-question one)', () => {

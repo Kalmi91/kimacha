@@ -374,12 +374,9 @@ export default function SentencesScreen() {
       </View>
       {kbHeight === 0 && showsXpChip(ownLevel) && <XpChip earned={earned} flush />}
       {total > 0 && (
-        // One block per step while the round is short, so the bar and the "4 / 5" next to it count the same steps.
         <ProgressBar
           testID="sentences-progress"
           pct={(done / total) * 100}
-          filled={total <= 12 ? done : undefined}
-          segments={total <= 12 ? total : undefined}
           brutalStyle={styles.brutalProgress}
           trackStyle={styles.progressTrack}
           trackColor={colors.card}

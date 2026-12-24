@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
-import { BrutalBox, SegmentBar, segmentsFilled } from '@/components/grammar/Brutal';
+import { BrutalBox } from '@/components/grammar/Brutal';
+import { ProgressBar } from '@/components/grammar/Themed';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { ExamLevelStatus } from '@/lib/exam/unlock';
@@ -47,13 +48,7 @@ export default function ExamLevelRow({ status, colors, onStart, onPractice, onGr
             {s.exam.rowNeedLesson(level)}
           </Text>
         )}
-        {!unlocked && total > 0 && (g.brutal ? (
-          <SegmentBar filled={segmentsFilled(pct, 8)} segments={8} />
-        ) : (
-          <View style={[styles.track, { backgroundColor: colors.border }]}>
-            <View style={[styles.fill, { backgroundColor: colors.tint, width: `${pct}%` }]} />
-          </View>
-        ))}
+        {!unlocked && total > 0 && <ProgressBar testID="exam-row-bar" pct={pct} trackColor={colors.border} fillStyle={styles.fill} fillColor={colors.tint} />}
         {unlocked && (
           <Text testID="exam-row-ready" style={[styles.meta, { color: colors.textMuted }]}>
             {s.exam.rowReady}
@@ -100,7 +95,6 @@ const styles = StyleSheet.create({
   main: { flex: 1, gap: spacing.xs },
   title: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   meta: { fontSize: fontSize.sm },
-  track: { height: 8, borderRadius: radius.xs, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: radius.xs },
   action: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
 });

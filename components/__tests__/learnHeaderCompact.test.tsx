@@ -154,11 +154,10 @@ describe('fitLabels (web: no adjustsFontSizeToFit)', () => {
   });
 });
 
-describe('ProgressBar continuous', () => {
-  const bar = (pct: number, continuous: boolean) => (
+describe('ProgressBar', () => {
+  const bar = (pct: number) => (
     <ProgressBar
       testID="bar"
-      continuous={continuous}
       pct={pct}
       trackColor="#eee"
       fillColor="#00f"
@@ -168,31 +167,31 @@ describe('ProgressBar continuous', () => {
 
   it('brand palette: one track, the fill width is the percentage (clamped 0-100)', async () => {
     await getDb().setGrammarPalette('brand');
-    const view = render(wrap(bar(40, true)));
+    const view = render(wrap(bar(40)));
     await waitFor(() => {
       expect(view.queryByTestId('bar-0')).toBeNull();
       expect(StyleSheet.flatten(view.getByTestId('bar-fill').props.style).width).toBe('40%');
     }, SETTLE);
-    view.rerender(wrap(bar(150, true)));
+    view.rerender(wrap(bar(150)));
     expect(StyleSheet.flatten(view.getByTestId('bar-fill').props.style).width).toBe('100%');
-    view.rerender(wrap(bar(-5, true)));
+    view.rerender(wrap(bar(-5)));
     expect(StyleSheet.flatten(view.getByTestId('bar-fill').props.style).width).toBe('0%');
     view.unmount();
   });
 
-  it('brand palette: without continuous the blocks stay (8 segments)', async () => {
+  it('brand palette: there are no blocks', async () => {
     await getDb().setGrammarPalette('brand');
-    const view = render(wrap(bar(50, false)));
+    const view = render(wrap(bar(50)));
     await waitFor(() => {
-      expect(view.queryByTestId('bar-7')).toBeTruthy();
-      expect(view.queryByTestId('bar-fill')).toBeNull();
+      expect(view.queryByTestId('bar-0')).toBeNull();
+      expect(view.getByTestId('bar-fill')).toBeTruthy();
     }, SETTLE);
     view.unmount();
   });
 
-  it('classic palette: continuous changes nothing, the track + fill stay', async () => {
+  it('classic palette: the track + fill stay', async () => {
     await getDb().setGrammarPalette('classic');
-    const view = render(wrap(bar(40, true)));
+    const view = render(wrap(bar(40)));
     await waitFor(() => {
       expect(StyleSheet.flatten(view.getByTestId('bar-fill').props.style).width).toBe('40%');
     }, SETTLE);

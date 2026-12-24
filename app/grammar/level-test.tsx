@@ -261,7 +261,6 @@ export default function LevelTestScreen() {
   const progress = (
     <ProgressBar
       testID="level-test-progress"
-      continuous
       trackProps={{ testID: 'level-test-progress' }}
       fillProps={{ testID: 'level-test-progress-fill' }}
       pct={shownPctOf(shown, pct)}

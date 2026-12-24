@@ -94,8 +94,9 @@ describe('beta tab headers', () => {
       const header = view.queryByTestId(`header-${tab}`);
       if (header) expect(within(header).queryByLabelText(t().a11y.beta)).toBeNull();
     }
-    expect(view.queryByTestId('header-index')).toBeNull();
-    expect(Boolean(view.queryByTestId('header-course'))).toBe(skin === 'classic');
+    // every tab has the one shared header, Words and Grammar too
+    expect(view.getByTestId('header-index')).toBeTruthy();
+    expect(view.getByTestId('header-course')).toBeTruthy();
   });
 
   it.each([

@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import { wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -44,7 +45,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   // beside the card (wide window) the cup is bigger and does not take the card's height
-  const scale = wide ? 1.5 : artScale(height, fontScale);
+  const scale = wide ? 1.5 : artScale(height - TAB_HEADER_HEIGHT, fontScale);
   const art = itemId && wordArtFor(itemId) ? itemId : undefined;
   // "feliz / contento" stands in two tall lines: a smaller picture stays above the buttons
   const share = sides.word.includes(' / ') ? 0.72 : 1;

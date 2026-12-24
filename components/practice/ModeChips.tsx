@@ -19,7 +19,7 @@ export default function ModeChips({ chips, activeId, onSelect }: { chips: ModeCh
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  // A wide window: the chips wrap, a mouse cannot swipe a sideways row.
+  // A wide window: the chips stand in full rows of at most four, a mouse cannot swipe a sideways row.
   const wide = useWideLayout();
   const row = useRef<ScrollView>(null);
   // The row opens with the active chip in view (the last chips are off screen otherwise), once, when that chip is first laid out.
@@ -55,6 +55,7 @@ export default function ModeChips({ chips, activeId, onSelect }: { chips: ModeCh
             }
             style={[
               styles.chip,
+              wide && styles.wideChip,
               themedEdgeStyle(g),
               { backgroundColor: selected ? colors.tint : colors.card, borderColor: selected ? colors.tint : colors.border },
             ]}
@@ -72,5 +73,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, gap: spacing.sm },
   wrapped: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: { minHeight: tapTarget, borderRadius: radius.full, borderWidth: 1, paddingHorizontal: spacing.lg, justifyContent: 'center' },
+  // a fourth of the row, growing: no chip is left alone at the start of a second row
+  wideChip: { flexGrow: 1, flexBasis: '22%', alignItems: 'center' },
   chipText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
 });

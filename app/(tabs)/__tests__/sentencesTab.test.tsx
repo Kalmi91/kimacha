@@ -73,6 +73,7 @@ jest.mock('@/lib/sentenceHint', () => {
 });
 
 import { act, fireEvent, render, within } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import ResultBadge from '@/components/ResultBadge';
 import { __resetForTests as resetDailyXp } from '@/lib/dailyXp';
@@ -611,7 +612,7 @@ describe('the `focus` route parameter', () => {
   });
 });
 
-describe('the progress bar counts the same steps as the number (a block per step while the round is short)', () => {
+describe('the progress bar counts the same steps as the number', () => {
   it('classic bar: max = the steps of the round, now = the steps done', async () => {
     await learnWords([1, 2, 3, 4, 5, 6]);
     const r = render(<SentencesScreen />);
@@ -622,7 +623,7 @@ describe('the progress bar counts the same steps as the number (a block per step
     expect(r.getByTestId('sentences-progress').props.accessibilityValue).toEqual({ min: 0, max: 5, now: 1 });
   });
 
-  it('brand (segmented) bar: one block per step, "x / 5" has exactly 5', async () => {
+  it('brand bar: one continuous bar over the steps of the round, no blocks', async () => {
     await getDb().setGrammarPalette('brand');
     await learnWords([1, 2, 3, 4, 5, 6]);
     const r = render(
@@ -631,11 +632,11 @@ describe('the progress bar counts the same steps as the number (a block per step
       </ThemeProvider>,
     );
     await flush();
-    for (let i = 0; i < 5; i++) expect(r.queryByTestId(`sentences-progress-${i}`)).toBeTruthy();
-    expect(r.queryByTestId('sentences-progress-5')).toBeNull();
+    expect(StyleSheet.flatten(r.getByTestId('sentences-progress-fill').props.style).width).toBe('0%');
+    expect(r.queryByTestId('sentences-progress-0')).toBeNull();
     expect(progress(r)).toBe('0 / 5');
     r.unmount();
-    // a round of other length: the blocks follow the count
+    // a round of other length: the bar follows the count
     await clearSentenceRound(getDb());
     await getDb().resetPcicCards();
     await learnWords([1, 2, 3]);
@@ -646,11 +647,11 @@ describe('the progress bar counts the same steps as the number (a block per step
     );
     await flush();
     expect(progress(small)).toBe('0 / 3');
-    expect(small.queryByTestId('sentences-progress-2')).toBeTruthy();
-    expect(small.queryByTestId('sentences-progress-3')).toBeNull();
+    expect(StyleSheet.flatten(small.getByTestId('sentences-progress-fill').props.style).width).toBe('0%');
+    expect(small.queryByTestId('sentences-progress-0')).toBeNull();
   });
 
-  it('brand bar, a long round (more than 12 steps): the usual 8 blocks, filled by the share done', async () => {
+  it('brand bar, a long round (more than 12 steps): the same continuous bar', async () => {
     await getDb().setGrammarPalette('brand');
     await learnWords([1, 2, 3, 4, 5, 6]);
     // 5 split sentences x (2 parts + the whole build) = 15 steps; the parts are data of the real ids, so the round is saved
@@ -666,8 +667,8 @@ describe('the progress bar counts the same steps as the number (a block per step
     );
     await flush();
     expect(progress(r)).toBe('0 / 15');
-    for (let i = 0; i < 8; i++) expect(r.queryByTestId(`sentences-progress-${i}`)).toBeTruthy();
-    expect(r.queryByTestId('sentences-progress-8')).toBeNull();
+    expect(StyleSheet.flatten(r.getByTestId('sentences-progress-fill').props.style).width).toBe('0%');
+    expect(r.queryByTestId('sentences-progress-0')).toBeNull();
   });
 });
 

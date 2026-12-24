@@ -18,3 +18,6 @@ export const shadow: Record<'card' | 'modal', ViewStyle> = {
 };
 export type ThemeColors = typeof Colors.light;
 export { Colors };
+
+// React Navigation's default header height on Android and web (getDefaultHeaderHeight; the tabs add no status bar inset).
+export const TAB_HEADER_HEIGHT = 64;

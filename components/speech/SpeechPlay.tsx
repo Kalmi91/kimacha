@@ -357,9 +357,6 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
             <ProgressBar
               testID="speech-progress"
               pct={(run.answers.length / progress.total) * 100}
-              filled={run.answers.length}
-              segments={progress.total}
-              brutalStyle={styles.bar}
               trackStyle={styles.track}
               trackColor={colors.border}
               fillStyle={styles.fill}
@@ -488,7 +485,6 @@ const styles = StyleSheet.create({
   backPress: { minHeight: tapTarget, minWidth: tapTarget, justifyContent: 'center' },
   backArrow: { fontSize: fontSize.xxl },
   progress: { flex: 1 },
-  bar: { flex: 1 },
   track: { height: 8, borderRadius: radius.xs, overflow: 'hidden' },
   fill: { height: '100%' },
   chat: { marginHorizontal: spacing.xl, gap: spacing.md },

@@ -77,21 +77,22 @@ describe.each([
     expect(mockPush).toHaveBeenCalledWith('/grammar/big-test?new=1');
   });
 
-  it('does not show the card for a course without test data', async () => {
-    await getDb().setOnboarding('en', 'de');
+  it.each([['en', 'de'], ['es', 'de'], ['hu', 'de'], ['en', 'hu'], ['de', 'hu']] as const)('the %s to %s course shows the card too', async (source, target) => {
+    await getDb().setOnboarding(source, target);
     await open();
-    expect(screen.queryByTestId('big-test-card')).toBeNull();
-    expect(screen.queryByTestId('big-test-start')).toBeNull();
+    expect(screen.getByTestId('grammar-level-buttons')).toBeTruthy();
+    expect(screen.getByTestId('big-test-card')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('big-test-start'));
+    expect(mockPush).toHaveBeenCalledWith('/grammar/big-test?new=1');
   });
 
-  it('a course that has lessons but no Big test data (Spanish speaker learning German): the normal list, no card', async () => {
-    await getDb().setOnboarding('es', 'de');
-    await open();
-    // the marker of the normal list was the random round card until 2026-12-03 (Kálmán: "Igen, mind a 7")
-    expect(screen.getByTestId('grammar-level-buttons')).toBeTruthy();
-    expect(screen.queryByTestId('grammar-no-course')).toBeNull();
+  it('a language without test data gets no card', () => {
+    render(
+      <ThemeProvider>
+        <BigTestCard learnedLang="sv" running={false} level={null} ready />
+      </ThemeProvider>
+    );
     expect(screen.queryByTestId('big-test-card')).toBeNull();
-    expect(screen.queryByTestId('big-test-start')).toBeNull();
   });
 
   it('before the saved state is loaded the button opens the screen without ?new=1, so a run in progress is never dropped', async () => {

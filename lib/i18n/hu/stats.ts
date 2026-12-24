@@ -35,7 +35,6 @@ const hu: typeof en = {
     ],
   },
   stats: {
-    title: 'Használati statisztika',
     today: 'Ma',
     thisWeek: 'Ezen a héten',
     allTime: 'Összesen',

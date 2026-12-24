@@ -113,14 +113,15 @@ describe('LevelCard', () => {
     view.unmount();
   });
 
-  it('on the brutalist palette the bars are segmented (SegmentBar) and the sticker carries the level', async () => {
+  it('on the brutalist palette the bars are continuous and the sticker carries the level', async () => {
     await getDb().setGrammarPalette('brand');
     const view = await renderCard(A2_TO_B1);
     expect(view.getByTestId('level-card')).toBeTruthy();
     expect(view.getByTestId('level-card-badge')).toBeTruthy();
     expect(view.getByTestId('level-card-words-bar')).toBeTruthy();
     expect(view.getByTestId('level-card-grammar-bar')).toBeTruthy();
-    expect(view.queryByTestId('level-card-words-fill')).toBeNull();
+    expect(view.getByTestId('level-card-words-fill')).toBeTruthy();
+    expect(view.queryByTestId('level-card-words-bar-0')).toBeNull();
     view.unmount();
   });
 });

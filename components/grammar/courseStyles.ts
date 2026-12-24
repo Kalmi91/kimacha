@@ -19,12 +19,7 @@ export const styles = StyleSheet.create({
   topicBadgeCol: { alignItems: 'flex-end', gap: 2 },
   topicBadge: { fontSize: 12, fontWeight: '700' },
   // neo-brutalist form styles (titles and buttons uppercase, weight 500).
-  brutalBody: { padding: 16, paddingTop: 0, paddingBottom: 32, gap: 10 },
-  brutalHeaderWrap: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 10 },
-  brutalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  brutalHeaderRight: { flexShrink: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  brutalTitle: { flexShrink: 1, fontSize: 30, fontWeight: '500', textTransform: 'uppercase' },
-  brutalTitleNarrow: { fontSize: 22 },
+  brutalBody: { padding: 16, paddingBottom: 32, gap: 10 },
   brutalSmall: { fontSize: 11, fontWeight: '500' },
   brutalUnit: { gap: 10 },
   brutalUnitName: { fontSize: 11, fontWeight: '500', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 6 },

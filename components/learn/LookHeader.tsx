@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { ProgressBar } from '@/components/grammar/Themed';
@@ -11,11 +10,11 @@ import { t } from '@/lib/i18n';
 
 // The Learn header of the three looks (the older themes keep the header inside PcicCardView). Same testIDs, actions and
 // accessibility labels as that one.
-//   night, sweet: level button and feedback button; the count pills; the progress bar with the word total at its end.
-//   radio: level and feedback boxes with a green frame; four columns, the number above its label; the progress bar.
-//   line: one row (level as text, the counts as one muted text, feedback); XP, word total and the red line are LineFooter.
+//   night, sweet: level button; the count pills; the progress bar.
+//   radio: level box with a green frame; four columns, the number above its label; the progress bar.
+//   line: one row (level as text, the counts as one muted text); XP and the red line are LineFooter.
 
-export type LookCounts = { total: number; due: number; fresh: number; done: number; xp: number };
+export type LookCounts = { due: number; fresh: number; done: number; xp: number };
 
 type Props = {
   level: string;
@@ -24,7 +23,6 @@ type Props = {
   tired: boolean;
   onTired: () => void;
   onUndo?: () => void;
-  feedback: ReactNode;
   counts: LookCounts;
   /** false while typing with the keyboard up: only the buttons stay. */
   showCounts: boolean;
@@ -33,10 +31,10 @@ type Props = {
 };
 
 function Progress({ pct, g }: { pct: number; g: GrammarColors }) {
-  return <ProgressBar testID="learn-progress" continuous pct={pct} brutalStyle={styles.bar} trackColor={g.paper} fillColor={g.a} fillProps={{ testID: 'learn-progress-fill' }} />;
+  return <ProgressBar testID="learn-progress" pct={pct} brutalStyle={styles.bar} trackColor={g.paper} fillColor={g.a} fillProps={{ testID: 'learn-progress-fill' }} />;
 }
 
-export default function LookHeader({ level, onLevel, showTired, tired, onTired, onUndo, feedback, counts, showCounts, pct }: Props) {
+export default function LookHeader({ level, onLevel, showTired, tired, onTired, onUndo, counts, showCounts, pct }: Props) {
   const g = useGrammarColors();
   const { skin } = useSkin();
   const s = t();
@@ -83,7 +81,6 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
             <Text style={[styles.undoText, { color: g.ink }]}>↶</Text>
           </Pressable>
         )}
-        {feedback}
       </View>
       {!line && showCounts && (
         <>
@@ -104,7 +101,6 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
           )}
           <View style={styles.barRow}>
             {pct === undefined ? <View style={styles.bar} /> : <Progress pct={pct} g={g} />}
-            <Text style={[styles.total, { color: skin.look === 'night' ? g.mu : g.ink }]}>{s.pcic.badgeTotal(counts.total)}</Text>
           </View>
         </>
       )}
@@ -112,7 +108,7 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
   );
 }
 
-/** One line: the XP and the word total under the buttons, the thin red progress line right above the tab bar. */
+/** One line: the XP under the buttons, the thin red progress line right above the tab bar. */
 export function LineFooter({ counts, pct, onHeight }: { counts: LookCounts; pct?: number; onHeight: (h: number) => void }) {
   const g = useGrammarColors();
   const s = t();
@@ -120,7 +116,6 @@ export function LineFooter({ counts, pct, onHeight }: { counts: LookCounts; pct?
     <View testID="learn-line-footer" style={[styles.footer, { backgroundColor: g.bg }]} onLayout={(e) => onHeight(e.nativeEvent.layout.height)}>
       <View style={styles.footerRow}>
         <Text accessibilityLabel={s.pcic.badgeXpA11y(counts.xp, DAILY_XP_GOAL)} style={[styles.footerText, { color: g.mu }]}>{s.pcic.badgeXp(counts.xp, DAILY_XP_GOAL)}</Text>
-        <Text style={[styles.footerText, { color: g.mu }]}>{s.pcic.badgeTotal(counts.total)}</Text>
       </View>
       <View style={styles.footerBar}>{pct === undefined ? null : <Progress pct={pct} g={g} />}</View>
     </View>
@@ -148,9 +143,7 @@ const styles = StyleSheet.create({
   columnValue: { fontSize: 22, lineHeight: 26, fontWeight: '700' },
   columnLabel: { fontSize: 15, lineHeight: 19 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  // On the ground the track shows without the edge a card needs (extra.barEdge).
-  bar: { flex: 1, borderWidth: 0 },
-  total: { fontSize: 15, fontWeight: '600' },
+  bar: { flex: 1 },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   footerRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingHorizontal: 28, paddingBottom: 8 },
   footerText: { fontSize: 15, lineHeight: 20 },

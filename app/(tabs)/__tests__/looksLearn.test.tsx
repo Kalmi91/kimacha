@@ -79,7 +79,7 @@ describe('Learn tab in the three looks', () => {
     expect(view.getByText(/due 0/)).toBeTruthy();
     expect(view.getByText(/new \d+/)).toBeTruthy();
     expect(view.getByText(/done 0/)).toBeTruthy();
-    expect(view.getByText('2 words')).toBeTruthy();
+    expect(view.queryByText('2 words')).toBeNull();
     expect(view.getByText('XP 0/50')).toBeTruthy();
     expect(view.getByTestId('learn-progress')).toBeTruthy();
     expect(view.getByTestId('learn-progress-fill')).toBeTruthy();
@@ -100,7 +100,7 @@ describe('Learn tab in the three looks', () => {
     const onTired = jest.fn();
     const onUndo = jest.fn();
     const view = render(
-      <ThemeProvider><LookHeader level="A1" onLevel={() => {}} showTired tired={false} onTired={onTired} onUndo={onUndo} feedback={null} counts={{ total: 2, due: 0, fresh: 2, done: 0, xp: 0 }} showCounts pct={0} /></ThemeProvider>,
+      <ThemeProvider><LookHeader level="A1" onLevel={() => {}} showTired tired={false} onTired={onTired} onUndo={onUndo} counts={{ due: 0, fresh: 2, done: 0, xp: 0 }} showCounts pct={0} /></ThemeProvider>,
     );
     await flush();
     fireEvent.press(view.getByTestId('learn-tired'));
