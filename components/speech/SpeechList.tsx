@@ -37,9 +37,13 @@ interface Props {
   onDrill: () => void;
   /** Opens the AI conversation (the card shows only where `talkAvailable()` and the target is Spanish). */
   onTalk: () => void;
+  /** Opens the written chat with María (same condition as the talk card). */
+  onMaria: () => void;
+  /** Her last message the learner has not seen. */
+  mariaLine: string | null;
 }
 
-export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill, onTalk }: Props) {
+export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill, onTalk, onMaria, mariaLine }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -75,6 +79,17 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
     </Pressable>
   );
   const tx = t().speechTalk;
+  const mx = t().mariaChat;
+  const mariaCard = target === 'es' && talkAvailable() && (
+    <Pressable testID="speech-maria-card" accessibilityRole="button" onPress={onMaria}>
+      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
+        <View style={styles.cardText}>
+          <Text style={[styles.title, { color: colors.text }]}>{mx.cardTitle}</Text>
+          <Text testID="speech-maria-line" numberOfLines={2} style={[styles.teaser, { color: colors.textMuted }]}>{mariaLine ?? mx.cardTeaser}</Text>
+        </View>
+      </Card>
+    </Pressable>
+  );
   const talkCard = target === 'es' && talkAvailable() && (
     <Pressable testID="speech-talk-card" accessibilityRole="button" onPress={onTalk}>
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
@@ -101,6 +116,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
         <View style={styles.box}>
           {listenCard}
           {drillCard}
+          {mariaCard}
           {talkCard}
         </View>
       </GameFrame>
@@ -158,6 +174,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
             </Pressable>
           );
         })}
+        {mariaCard}
         {talkCard}
         {drillCard}
         {listenCard}
