@@ -2,6 +2,7 @@
 // Practice tab. The player is the real one (lib/listening/player.ts) on a stubbed expo-audio player.
 const mockPush = jest.fn();
 const mockBack = jest.fn();
+jest.mock('@/lib/listening/audiobookConfig', () => ({ AUDIOBOOK_CATALOGUE_URL: '' }));
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: mockBack, push: mockPush }),
   router: { push: (href: string) => mockPush(href) },
