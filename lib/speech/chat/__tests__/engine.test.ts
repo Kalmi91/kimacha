@@ -45,7 +45,7 @@ describe('the prompt', () => {
   const ctx: ChatContext = { level: 'A2', uiLang: 'hu', tenses: ['pretérito'], sure: ['gato = macska'], words: ['perro'], mistakes: [{ wrong: 'yo es', right: 'yo soy', why: '' }], facts: ['Tiene un gato'], memo: 'El gato.', talkMemo: 'Los tacos.' };
 
   it('carries every rule', () => {
-    for (const key of ['history teacher', 'taco stand', 'asked whether she is a real person', 'vosotros', 'switches language', 'stay in the other language', 'exactly one question', 'React first', 'Never ask again', 'never ignored', 'One small story', 'not a drill', 'at most one mistake', 'accents', 'Never invent a memory', 'tired', 'politics', 'emergency number', 'passwords', 'never guilt']) {
+    for (const key of ['history teacher', 'taco stand', 'asked whether she is a real person', 'vosotros', 'writes in another language', 'asks to speak that language', 'exactly one question', 'React first', 'Never ask again', 'never ignored', 'One small story', 'not a drill', 'at most one mistake', 'accents', 'Never invent a memory', 'tired', 'politics', 'emergency number', 'passwords', 'never guilt']) {
       expect(CHAT_RULES).toContain(key);
     }
   });

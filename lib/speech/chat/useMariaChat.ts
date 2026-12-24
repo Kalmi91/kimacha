@@ -22,7 +22,7 @@ import type { ChatContext, ChatReply, ChatState } from './types';
 // The hook of the chat screen: it orders the side effects (call, store, notifications, voice); the decisions are session.ts's.
 
 /** The model of the written chat, its own setting (not the spoken talk's). */
-const CHAT_MODEL: JsonRequest<ChatReply>['model'] = 'fast';
+const CHAT_MODEL: JsonRequest<ChatReply>['model'] = 'strong';
 const CHAT_MAX_TOKENS = 600;
 
 // a few items, a different start each day
