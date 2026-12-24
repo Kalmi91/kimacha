@@ -30,3 +30,16 @@ export async function loadSectionDays(count: number, now: Date = new Date()): Pr
   const days = await readDays();
   return buildDayRange(count, now).flatMap((date): SectionDay[] => (days[date] ? [[date, days[date]]] : []));
 }
+
+const CONSENT_ID = 'consent';
+
+// May the minutes per section go to the server? null: the learner has not been asked yet. Joining the leaderboard is a yes, because
+// the join form says it; who joined earlier answers on the leaderboard (components/board/SectionsConsent.tsx).
+export async function loadSectionsConsent(): Promise<boolean | null> {
+  const row = (await getDb().getGameProgressFor(PAIR, GAME_ID)).find((r) => r.itemId === CONSENT_ID);
+  return typeof row?.data === 'boolean' ? row.data : null;
+}
+
+export async function saveSectionsConsent(yes: boolean): Promise<void> {
+  await getDb().setGameProgressFor(PAIR, GAME_ID, CONSENT_ID, 'saved', yes);
+}
