@@ -5,6 +5,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { Card } from '@/components/grammar/Brutal';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
 import SeekBar from '@/components/listening/SeekBar';
+import TroubleCat from '@/components/listening/TroubleCat';
 import RateChips from '@/components/speech/RateChips';
 import SpeedBar from '@/components/speech/SpeedBar';
 import Colors from '@/constants/Colors';
@@ -72,7 +73,7 @@ export default function PlayerCard({ player }: { player: ListeningState }) {
         {control('forward', sx.forward(SKIP_SEC), `+${SKIP_SEC}`, () => skip(SKIP_SEC))}
         {control('next', sx.next, 'next', next, isLast)}
       </View>
-      {player.failed && <Text testID="listening-failed" accessibilityRole="alert" style={[styles.detail, { color: colors.danger }]}>{sx.failed}</Text>}
+      {player.failed && <TroubleCat testID="listening-failed" detail={sx.failed} />}
       {look ? (
         <SpeedBar value={player.rate} onChange={setRate} onCommit={saveRate} />
       ) : (

@@ -41,7 +41,7 @@ import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import ListeningScreen from '../listening';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
-import { audiobookState, deleteBook } from '@/lib/listening/audiobooks';
+import { audiobookState, deleteBook, download } from '@/lib/listening/audiobooks';
 import { renderScreen } from '@/test-utils/renderScreen';
 
 const MB = 1048576;
@@ -148,4 +148,20 @@ it('says how much space is missing', async () => {
   await answer(1);
   await settle();
   expect(view.getByTestId('audiobook-problem-quijote')).toHaveTextContent('Nincs elég szabad hely a telefonon: kb. 484 MB kell.');
+});
+
+test('a lost connection shows the cat that works on the fault, and what has arrived stays', async () => {
+  mockFree = 1e12;
+  const view = await open();
+  const { PartError } = jest.requireMock('@/lib/listening/audiobookFiles');
+  const files = jest.requireMock('@/lib/listening/audiobookFiles');
+  const real = files.fetchPart;
+  files.fetchPart = () => ({ done: Promise.reject(Object.assign(new PartError(), { kind: 'network' })), stop: () => {} });
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+  await act(async () => { void download(audiobookState().books.find((b) => b.id === 'quijote')!); });
+  await settle();
+  files.fetchPart = real;
+  const trouble = view.getByTestId('audiobook-problem-quijote');
+  expect(trouble).toHaveTextContent(/Pillanatnyi probléma lépett fel\..*A macska már dolgozik a hibán\..*A letöltés leállt/);
+  expect(view.getByTestId('decor-trouble-cat', { includeHiddenElements: true })).toBeTruthy();
 });

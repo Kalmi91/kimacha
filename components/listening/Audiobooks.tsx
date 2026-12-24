@@ -5,6 +5,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { softCaseStyle } from '@/components/grammar/Brutal';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import TrackRow from '@/components/listening/TrackRow';
+import TroubleCat from '@/components/listening/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -69,8 +70,8 @@ export function AudiobooksHead({ usedBytes, offline, empty }: Pick<AudiobookStat
       <Text testID="audiobooks-note" style={[styles.small, { color: colors.textMuted }]}>{canDownload ? s.note : s.webNote}</Text>
       {canDownload && <Text testID="audiobooks-used" style={[styles.used, { color: colors.text }]}>{s.used(size(usedBytes))}</Text>}
       {offline && empty && (
-        <View style={styles.buttons}>
-          <Text testID="audiobooks-offline" accessibilityRole="alert" style={[styles.small, { color: colors.danger }]}>{s.offline}</Text>
+        <View style={styles.trouble}>
+          <TroubleCat testID="audiobooks-offline" detail={s.offline} />
           <Button testID="audiobooks-reload" label={s.retry} onPress={() => void refreshCatalogue()} />
         </View>
       )}
@@ -123,6 +124,8 @@ export const BookRow = memo(function BookRow({ book, open, foreign, have, haveBy
       { text: s.deleteYes, style: 'destructive', onPress: () => void deleteBook(book.id) },
     ]);
   const trouble = problem && (problem.kind === 'space' ? s.space(size(problem.bytes ?? 0)) : { network: s.network, file: s.file, delete: s.deleteFailed }[problem.kind]);
+  // too little space on the phone is nothing a cat could repair
+  const unreachable = problem?.kind === 'network' || problem?.kind === 'file';
 
   return (
     <View style={[styles.book, themedEdgeStyle(g), { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -138,7 +141,8 @@ export const BookRow = memo(function BookRow({ book, open, foreign, have, haveBy
         <LineIcon name={open ? ICON.open : ICON.closed} color={colors.text} size={24} />
       </Pressable>
       {loading && <ProgressBar testID={`audiobook-progress-${book.id}`} pct={(have / all) * 100} trackColor={colors.border} fillColor={colors.tint} />}
-      {trouble && (
+      {trouble && unreachable && <TroubleCat testID={`audiobook-problem-${book.id}`} detail={trouble} />}
+      {trouble && !unreachable && (
         <Text testID={`audiobook-problem-${book.id}`} accessibilityRole="alert" style={[styles.small, { color: colors.danger }]}>{trouble}</Text>
       )}
       {open && (
@@ -237,6 +241,7 @@ const styles = StyleSheet.create({
   bookText: { flex: 1, gap: spacing.xs },
   title: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
   link: { fontSize: fontSize.sm, textDecorationLine: 'underline', paddingVertical: spacing.xs },
+  trouble: { alignItems: 'flex-start', gap: spacing.sm },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   button: { minHeight: tapTarget, justifyContent: 'center', borderRadius: radius.md, borderWidth: 1, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   buttonText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
