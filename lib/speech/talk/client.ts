@@ -5,7 +5,10 @@ import type { TalkReply } from './types';
 
 export interface TalkUsage { input: number; output: number; cacheRead: number; cacheWrite: number }
 export type TalkFail = 'offline' | 'auth' | 'limit' | 'busy' | 'timeout' | 'bad' | 'aborted';
-export type TalkResult = { ok: true; reply: TalkReply; usage: TalkUsage } | { ok: false; kind: TalkFail };
+export type JsonResult<T> = { ok: true; reply: T; usage: TalkUsage } | { ok: false; kind: TalkFail };
+export type TalkResult = JsonResult<TalkReply>;
+// One schema-forced call: what the answer must look like, how long it may be and how it is read (null = wrong shape).
+export interface JsonRequest<T> extends TalkRequest { schema: object; maxTokens: number; parse: (raw: unknown) => T | null }
 export interface TalkRequest { model: TalkModelChoice; system: TalkSystemBlock[]; messages: TalkMessage[] }
 
 const URL = 'https://api.anthropic.com/v1/messages';
@@ -13,11 +16,11 @@ const VERSION = '2026-10-21';
 const TIMEOUT_MS = 20000;
 const BUSY = [500, 502, 503, 504, 529];
 
-type One = { kind: 'done'; reply: TalkReply; usage: TalkUsage } | { kind: 'shape'; usage?: TalkUsage } | { kind: TalkFail };
+type One<T> = { kind: 'done'; reply: T; usage: TalkUsage } | { kind: 'shape'; usage?: TalkUsage } | { kind: TalkFail };
 
 const num = (v: unknown): number => (typeof v === 'number' ? v : 0);
 
-async function callOnce(req: TalkRequest, key: string, f: typeof fetch, outer?: AbortSignal): Promise<One> {
+async function callOnce<T>(req: JsonRequest<T>, key: string, f: typeof fetch, outer?: AbortSignal): Promise<One<T>> {
   const ctrl = new AbortController();
   let timedOut = false;
   const onOuter = () => ctrl.abort();
@@ -32,11 +35,11 @@ async function callOnce(req: TalkRequest, key: string, f: typeof fetch, outer?: 
   try {
     const body = {
       model: TALK_MODELS[req.model],
-      max_tokens: 300,
+      max_tokens: req.maxTokens,
       system: req.system,
       messages: req.messages,
       thinking: req.model === 'fast' ? { type: 'disabled' } : { type: 'between_tools' },
-      output_config: { effort: 'low', format: { type: 'json_schema', schema: TALK_REPLY_SCHEMA } },
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: req.schema } },
     };
     let res: Response;
     try {
@@ -80,7 +83,7 @@ async function callOnce(req: TalkRequest, key: string, f: typeof fetch, outer?: 
     };
     if (j.stop_reason === 'refusal' || j.stop_reason === 'max_tokens') return { kind: 'shape', usage };
     const block = Array.isArray(j.content) ? j.content.find((c) => c?.type === 'text') : undefined;
-    const reply = parseReply(block?.text);
+    const reply = req.parse(block?.text);
     if (!reply) return { kind: 'shape', usage };
     return { kind: 'done', reply, usage };
   } finally {
@@ -89,8 +92,10 @@ async function callOnce(req: TalkRequest, key: string, f: typeof fetch, outer?: 
   }
 }
 
-// One turn to the AI partner. A wrong-shaped answer gets one retry; the key never leaves this function.
-export async function sendTalk(req: TalkRequest, opts?: { signal?: AbortSignal; fetchImpl?: typeof fetch }): Promise<TalkResult> {
+type SendOpts = { signal?: AbortSignal; fetchImpl?: typeof fetch };
+
+// One call to the model. A wrong-shaped answer gets one retry; the key never leaves this module.
+export async function sendJson<T>(req: JsonRequest<T>, opts?: SendOpts): Promise<JsonResult<T>> {
   const key = talkKey();
   if (!key) return { ok: false, kind: 'auth' };
   const f = opts?.fetchImpl ?? fetch;
@@ -112,4 +117,9 @@ export async function sendTalk(req: TalkRequest, opts?: { signal?: AbortSignal; 
     if (r.kind !== 'shape') return { ok: false, kind: r.kind };
   }
   return { ok: false, kind: 'bad' };
+}
+
+// One turn to the AI partner.
+export function sendTalk(req: TalkRequest, opts?: SendOpts): Promise<TalkResult> {
+  return sendJson({ ...req, schema: TALK_REPLY_SCHEMA, maxTokens: 300, parse: parseReply }, opts);
 }
