@@ -5,7 +5,7 @@ const de: typeof en = {
     diagnostics: {
       export: 'Diagnoseprotokoll exportieren',
       exportError: 'Das Diagnoseprotokoll konnte nicht exportiert werden.',
-      renderError: 'Ein Fehler ist aufgetreten. Starte die App neu.',
+      renderError: 'Wenn ein neuer Versuch nicht hilft, starte die App neu.',
     },
     folders: {
       learning: 'Lernen',

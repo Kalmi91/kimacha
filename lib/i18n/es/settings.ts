@@ -5,7 +5,7 @@ const es: typeof en = {
     diagnostics: {
       export: 'Exportar registro de diagnóstico',
       exportError: 'No se pudo exportar el registro de diagnóstico.',
-      renderError: 'Se produjo un error. Reinicia la aplicación.',
+      renderError: 'Si no se arregla al reintentar, reinicia la aplicación.',
     },
     folders: {
       learning: 'Aprendizaje',

@@ -19,6 +19,7 @@ import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { Card } from '@/components/grammar/Brutal';
+import TroubleCat from '@/components/TroubleCat';
 import RoundHeader from '@/components/RoundHeader';
 import ResultBadge from '@/components/ResultBadge';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -250,7 +251,7 @@ export default function ExamScreen() {
     const again = finishFailed;
     return shell(
       <View style={styles.body}>
-        <Text testID="exam-finish-error" style={[styles.line, { color: colors.textMuted }]}>{s.backup.errorTitle}</Text>
+        <TroubleCat testID="exam-finish-error" detail={s.trouble.notSaved} />
         <ExamButton
           testID="exam-finish-retry"
           label={s.exam.tryAgain}

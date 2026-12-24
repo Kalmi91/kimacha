@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
-import { CAT_PARTS, CAT_SIZE, type CatRole } from '@/components/listening/troubleCatLayers';
+import { CAT_PARTS, CAT_SIZE, type CatRole } from '@/components/troubleCatLayers';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, spacing } from '@/constants/Theme';
 import { contrastRatio } from '@/lib/contrast';
@@ -9,7 +9,9 @@ import { t } from '@/lib/i18n';
 import { mixColor } from '@/lib/mixColor';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The sound cannot be reached right now: a cat in a helmet mends a loudspeaker. The drawing is assets/images/trouble-cat/cat.svg,
+// Something does not work right now (no connection, the server is down, a save failed, the app broke): a cat in a helmet mends a
+// loudspeaker. Not for a wrong answer, nor for what the learner has to correct (a wrong PIN, a taken name).
+// The drawing is assets/images/trouble-cat/cat.svg,
 // cut into one-color layers that take the colors of the active look, so it fits every skin. It stands still when the phone
 // asks for less motion.
 
@@ -86,18 +88,26 @@ function Cat() {
   );
 }
 
-/** The message with the cat; `detail` says what the learner can do or what happened. */
-export default function TroubleCat({ testID, detail }: { testID: string; detail: string }) {
+/**
+ * The message with the cat; `detail` says what the learner can do or what happened. `small`: a half-size cat, for a form, a dialog
+ * or a toast. `strings`: for a screen that does not speak the interface language.
+ */
+export default function TroubleCat({ testID, detailTestID, detail, small = false, strings: s = t().trouble }: {
+  testID: string;
+  detailTestID?: string;
+  detail: string;
+  small?: boolean;
+  strings?: ReturnType<typeof t>['trouble'];
+}) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const s = t().listening.trouble;
   return (
     <View testID={testID} accessibilityRole="alert" style={styles.row}>
-      <Cat />
+      {small ? <View style={styles.smallBox}><Cat /></View> : <Cat />}
       <View style={styles.texts}>
         <Text style={[styles.title, { color: colors.text }]}>{s.title}</Text>
         <Text style={[styles.small, { color: colors.text }]}>{s.cat}</Text>
-        <Text style={[styles.small, { color: colors.textMuted }]}>{detail}</Text>
+        <Text testID={detailTestID} style={[styles.small, { color: colors.textMuted }]}>{detail}</Text>
       </View>
     </View>
   );
@@ -110,6 +120,8 @@ const styles = StyleSheet.create({
   title: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
   small: { fontSize: fontSize.sm },
   cat: CAT_SIZE,
+  // the drawing is placed in pixels, so it is scaled as a whole
+  smallBox: { width: CAT_SIZE.width / 2, height: CAT_SIZE.height / 2, transformOrigin: 'top left', transform: [{ scale: 0.5 }] },
   layer: { position: 'absolute' },
   part: { ...StyleSheet.absoluteFill },
   // What each part turns around: the root of the tail, the shoulder, the neck, the nut, the spot of the spark.

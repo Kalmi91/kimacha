@@ -38,17 +38,19 @@ export interface WeekData {
   streak: number;
 }
 
-function joinError(failure: BoardFailure): string {
-  const s = t().board;
+/** Keys of the board's texts; 'offline' is an outage, the rest is for the learner to correct. */
+export type BoardError = 'nameTaken' | 'badName' | 'tooManyJoins' | 'offline';
+
+function joinError(failure: BoardFailure): BoardError {
   switch (failure.error) {
     case 'name_taken':
-      return s.nameTaken;
+      return 'nameTaken';
     case 'bad_input':
-      return s.badName;
+      return 'badName';
     case 'locked':
-      return s.tooManyJoins;
+      return 'tooManyJoins';
     default:
-      return s.offline;
+      return 'offline';
   }
 }
 
@@ -76,7 +78,7 @@ export function useBoard() {
   const [gains, setGains] = useState<Gains>({});
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<BoardError | null>(null);
   // The switch: what the learner chose (kept), and whether the worker can rank by time at all (an old worker answers by XP: the switch hides).
   const [choice, setChoice] = useState<BoardMetric>('xp');
   const [timeSupported, setTimeSupported] = useState(true);
@@ -294,12 +296,17 @@ export function useBoard() {
       await getDb().setBoardIdentity({ token: res.data.token, name: res.data.displayName });
     } catch {
       setBusy(false);
-      setError(t().board.offline);
+      setError('offline');
       return;
     }
     setBusy(false);
     setPhase('loading');
     await load();
+  };
+
+  const retry = () => {
+    setPhase('loading');
+    void load();
   };
 
   // Web: an account that left joins again under its account name (no name to enter).
@@ -315,7 +322,7 @@ export function useBoard() {
       setPhase('loading');
       await load();
     } else {
-      setError(res ? joinError(res) : t().board.offline);
+      setError(res ? joinError(res) : 'offline');
     }
   };
 
@@ -326,7 +333,7 @@ export function useBoard() {
       const res = await leaveBoard(token);
       // A failed delete keeps the identity: without the token the name could never be removed again.
       if (!res.ok && res.error !== 'bad_token') {
-        setError(t().board.offline);
+        setError('offline');
         return;
       }
     }
@@ -365,5 +372,5 @@ export function useBoard() {
   const shown: BoardMetric = data?.metric === 'time' ? 'time' : 'xp';
   // the learner's choice has no answer yet (just switched): the list on screen is still the other ranking
   const pending = timeSupported && answeredFor !== null && answeredFor !== choice;
-  return { phase, data, week, gains, gainDone, choice, shown, pending, timeSupported, switchMetric, name, changeName, busy, error, join, rejoin, confirmLeave, reduceMotion };
+  return { phase, data, week, gains, gainDone, choice, shown, pending, timeSupported, switchMetric, name, changeName, busy, error, join, rejoin, retry, confirmLeave, reduceMotion };
 }

@@ -340,6 +340,11 @@ describe('BoardScreen', () => {
     expect(await view.findByTestId('board-offline')).toBeTruthy();
     expect(view.getByText('The leaderboard is not available right now.')).toBeTruthy();
     expect(await getDb().getBoardIdentity()).not.toBeNull();
+    // the retry under the cat loads the board
+    serveBoard();
+    fireEvent.press(view.getByTestId('board-retry'));
+    expect(await view.findByTestId('board-panel')).toBeTruthy();
+    expect(view.queryByTestId('board-offline')).toBeNull();
     view.unmount();
   });
 

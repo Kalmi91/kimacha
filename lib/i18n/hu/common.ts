@@ -4,6 +4,13 @@ const hu: typeof en = {
   common: {
     beta: 'Béta',
   },
+  // the message with the cat in a helmet (components/TroubleCat.tsx)
+  trouble: {
+    title: 'Pillanatnyi probléma lépett fel.',
+    cat: 'A macska már dolgozik a hibán.',
+    retry: 'Újra',
+    notSaved: 'Az eredményt nem sikerült menteni.',
+  },
   audio: {
     loading: 'Hang előkészítése…',
     playing: 'Hang lejátszása…',

@@ -11,7 +11,6 @@ export default {
     back: (n: number) => `Back ${n} seconds`,
     forward: (n: number) => `Forward ${n} seconds`,
     failed: 'This recording could not be played.',
-    trouble: { title: 'There is a problem right now.', cat: 'The cat is already working on it.' },
     books: {
       title: 'Audiobooks',
       note: 'Audiobooks take up a lot of space on the phone, about 30 MB for every hour. Once downloaded they play without internet, and you can delete them at any time.',
@@ -41,7 +40,6 @@ export default {
       file: 'A part could not be downloaded. Try again later.',
       space: (size: string) => `There is not enough free space on the phone: about ${size} is needed.`,
       deleteFailed: 'It could not be deleted. Try again.',
-      retry: 'Try again',
       offline: 'The list of audiobooks could not be loaded.',
     },
   },

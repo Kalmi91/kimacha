@@ -4,6 +4,13 @@ const es: typeof en = {
   common: {
     beta: 'Beta',
   },
+  // the message with the cat in a helmet (components/TroubleCat.tsx)
+  trouble: {
+    title: 'Hubo un problema momentáneo.',
+    cat: 'El gato ya está trabajando en eso.',
+    retry: 'Reintentar',
+    notSaved: 'No se pudo guardar el resultado.',
+  },
   audio: {
     loading: 'Preparando audio…',
     playing: 'Reproduciendo audio…',

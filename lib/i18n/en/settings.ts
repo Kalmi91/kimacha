@@ -3,7 +3,7 @@ export default {
     diagnostics: {
       export: 'Export diagnostic log',
       exportError: 'The diagnostic log could not be exported.',
-      renderError: 'Something went wrong. Restart the app.',
+      renderError: 'If trying again does not help, restart the app.',
     },
     folders: {
       learning: 'Learning',

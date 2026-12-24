@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { Text } from '@/components/KText';
 
+import TroubleCat from '@/components/TroubleCat';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { browserLanguage, howtoSources } from '@/lib/cloud/howto';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { cloudStringsFor } from '@/lib/i18n';
+import { cloudStringsFor, troubleStringsFor } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
@@ -80,7 +80,7 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
             </View>
           ) : null}
         </View>
-        {failed ? <Text style={[styles.failed, { color: g.ink }]}>{s.howtoFailed}</Text> : null}
+        {failed ? <View style={styles.failed}><TroubleCat testID="howto-failed" detail={s.howtoFailed} strings={troubleStringsFor(src.lang)} /></View> : null}
         <View style={styles.buttons}>
           <HowtoButton testID="howto-skip" label={playing ? s.howtoContinue : s.howtoSkip} onPress={onDone} />
           <HowtoButton testID="howto-signin" label={s.welcomeSignIn} onPress={onSignIn} />
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, paddingTop: spacing.xxl + spacing.xl, gap: spacing.md },
   title: { fontSize: fontSize.xl, lineHeight: lineHeight.xl, textAlign: 'center' },
   playOverlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
-  failed: { fontSize: fontSize.md, lineHeight: lineHeight.md, textAlign: 'center' },
+  failed: { width: '100%', maxWidth: 360 },
   buttons: { width: '100%', maxWidth: 360, gap: spacing.md },
   button: { alignSelf: 'stretch', maxWidth: 360 },
   classicButton: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xl },

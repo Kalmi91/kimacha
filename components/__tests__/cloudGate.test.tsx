@@ -277,7 +277,7 @@ describe('HowtoIntro', () => {
     const onDone = jest.fn();
     render(<HowtoIntro onDone={onDone} onSignIn={jest.fn()} />);
     fireEvent(screen.root.findByType('video'), 'error');
-    expect(screen.getByText(en.cloud.howtoFailed)).toBeTruthy();
+    expect(screen.getByTestId('howto-failed')).toHaveTextContent(new RegExp(en.cloud.howtoFailed));
     fireEvent.press(screen.getByTestId('howto-skip'));
     expect(onDone).toHaveBeenCalledTimes(1);
   });
@@ -328,6 +328,18 @@ describe('CloudGate: a returning visitor without a saved sign-in', () => {
 
     fireEvent.press(screen.getByTestId('cloud-welcome-create'));
     expect(screen.getByText('PIN (4 digits, you make it up)')).toBeTruthy();
+  });
+
+  it('the cat says an outage at sign-in, a wrong PIN stays a plain line', async () => {
+    memoryStorage({ [VISITED_KEY]: '1' });
+    mockLogin.mockResolvedValueOnce({ ok: false, error: 'network' }).mockResolvedValueOnce({ ok: false, error: 'bad_pin' });
+    gate();
+    await flush();
+    fireEvent.press(screen.getByTestId('cloud-welcome-signin'));
+    await signInAs('Kálmán', '1234');
+    expect(screen.getByTestId('cloud-login-error')).toHaveTextContent(new RegExp(en.trouble.cat));
+    await signInAs('Kálmán', '4321');
+    expect(screen.getByTestId('cloud-login-error')).toHaveTextContent(en.cloud.errorBadPin);
   });
 
   it('signing in from the welcome screen takes the usual restore path', async () => {
