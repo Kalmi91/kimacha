@@ -195,8 +195,8 @@ export function usageSummary(payload: string | null, today: string): UsageSummar
   const levels = mapEntries(state.userLevels);
   if (ob && typeof ob.source === 'string' && typeof ob.target === 'string') {
     sum.pair = ob.source + '→' + ob.target;
-    const own = levels.find(([pair]) => pair === ob.source + '-' + ob.target);
-    const lv = asRecord(own?.[1])?.level;
+    const own = (entries: [string, unknown][]) => asRecord(entries.find(([pair]) => pair === ob.source + '-' + ob.target)?.[1]);
+    const lv = own(mapEntries(state.settings))?.pcic_level ?? own(levels)?.level; // userLevels is where older builds kept it
     if (typeof lv === 'string') sum.level = lv;
   }
   if (sum.level === null && levels.length > 0) {

@@ -317,7 +317,7 @@ describe('usageSummary', () => {
   it('reads the real MemoryStore output (a format change breaks this test)', async () => {
     const store = new MemoryStore();
     await store.writeOnboarding('en', 'es');
-    store.userLevels.set('en-es', { level: 'B1', correct_streak: 0, mistakes_in_window: 0, fail_streak: 0 });
+    await store.writeSettings('en-es', { pcic_level: 'B1' });
     await store.writeStreak({ current_count: 3, last_date: '2026-10-27', longest_count: 7 });
     await store.addUsageMinute('2026-10-27');
     await store.addUsageMinute('2026-10-27');
