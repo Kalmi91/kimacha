@@ -1,117 +1,169 @@
-#!/usr/bin/env python
-"""The recordings of the Hungarian "letters and sounds" card (components/grammar/LetterSounds.tsx).
+"""Makes the recordings of the letter lesson (data/games/grammar/hu/kiejtes-abc.json, block "sounds") as bundled mp3 files and
+the table of them (lib/letterSoundFiles.ts). The voice is Supertonic 3; Whisper listens to every word, and a word that it hears
+as something else is made again, so a take that says the wrong word is not kept.
 
-Every word and every single letter sound of the `sounds` block in data/games/grammar/hu/kiejtes-abc.json is spoken by Piper's
-Imre voice (CC0, the Hungarian voice of the web build), so the card sounds the same everywhere, also where no Hungarian voice is
-installed. A speech engine reads a lone letter by its name, so the single sounds are made from phonemes, not from text.
+    pip install sherpa-onnx numpy     (and ffmpeg)
+    python scripts/letter-sounds.py <sherpa-onnx-supertonic-3-tts-int8 folder> <sherpa-onnx-whisper-turbo folder>
 
-  pip install piper-tts numpy
-  python -I -X utf8 scripts/letter-sounds.py <model.onnx>        (vits-piper-hu_HU-imre-medium of k2-fsa/sherpa-onnx tts-models)
-
-Writes assets/letter-sounds/*.mp3 (ffmpeg on the PATH) and lib/letterSoundFiles.ts. Only missing files are made: delete one to redo it.
+Both models are in the releases of k2-fsa/sherpa-onnx (tts-models, asr-models). Only missing files are made: delete one to redo it.
 """
 import json
+import re
 import subprocess
 import sys
 import unicodedata
 from pathlib import Path
 
 import numpy as np
-from piper import PiperVoice, SynthesisConfig
+import sherpa_onnx
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'assets' / 'letter-sounds'
-RATE = 22050
-HOP = 110
-MIN_SOUND = 14  # a stop's release and its vowel can have a gap between them
-MARKS = {'\u0301': '1', '\u0308': '2', '\u030b': '3'}  # ó -> o1, ö -> o2, ő -> o3
-# The model does not speak a lone phoneme well, so a sound is the first stretch between silences of a made-up word: a vowel out of
-# "Vtta", a consonant with the start of a short ö after it out of "Cötta" (as teachers say it), and of s and sz only the hiss.
-VOWELS = {'a': 'ɑ', 'á': 'aː', 'e': 'ɛ', 'é': 'eː', 'i': 'i', 'í': 'iː', 'o': 'o', 'ó': 'oː', 'ö': 'ø', 'ő': 'øː', 'u': 'u', 'ú': 'uː', 'ü': 'y', 'ű': 'yː'}
-HISS = {'s': 'ʃ', 'sz': 's'}
-CONSONANTS = {'b': 'b', 'cs': 'tʃ', 'f': 'f', 'gy': 'ɟ', 'h': 'h', 'j': 'j', 'k': 'k', 'l': 'l', 'm': 'm', 'n': 'n', 'ny': 'ɲ', 'r': 'r', 't': 't', 'ty': 'c', 'v': 'v', 'z': 'z', 'zs': 'ʒ'}
+OUT = ROOT / 'assets/letter-sounds'
+MARKS = {'\u0301': '1', '\u0308': '2', '\u030b': '3'}
+RATE = 44100
+STEP = RATE // 100
+SPEAKER = 0
+TRIES = 8
+BATCH = 8
+
+# In Hungarian the voice says "zs" as "s", so words with it are spoken in a language that writes the same sounds as ž.
+FOREIGN = {'zseb': ('Žeb.', 'hr'), 'zsír': ('Žír.', 'sk')}
+SHORT_VOWELS = 'aeöü'
+LONG_VOWELS = 'áéíőúű'
+# These can be said alone; the other consonants keep the start of an ö after them.
+NOISES = {'s': ('Sö.', 'hu'), 'sz': ('Szö.', 'hu'), 'f': ('Fö.', 'hu'), 'cs': ('Csö.', 'hu'), 'z': ('Zö.', 'hu'), 'zs': ('Žir.', 'hr')}
+VOICED = ('z', 'zs')  # the hum starts before the hiss
+SHORT_VOWEL_S = 0.15
+AFTER_CONSONANT_S = 0.12
+NOISE_S = 0.32
 
 
 def slug(text: str) -> str:
     return ''.join(MARKS.get(c, c) for c in unicodedata.normalize('NFD', text))
 
 
-def trim(audio: np.ndarray, is_word: bool) -> np.ndarray:
-    """Cuts the silence off both ends of a word (20 ms / 60 ms are kept) and fades the edges, so that no clip clicks."""
-    frame = RATE // 100
-    level = np.array([np.sqrt(np.mean(audio[i:i + frame] ** 2)) for i in range(0, len(audio) - frame, frame)])
-    loud = np.nonzero(level > level.max() * 0.03)[0]
-    cut = audio[max(0, (loud[0] - 2) * frame):(loud[-1] + 7) * frame].copy() if is_word else audio.copy()
-    fade = min(len(cut) // 4, RATE // 100 if is_word else RATE // 40)
-    cut[:fade // 3] *= np.linspace(0, 1, fade // 3)
-    cut[-fade:] *= np.linspace(1, 0, fade)
-    return cut * (0.8 / np.abs(cut).max())
+def load_voice(folder: Path) -> sherpa_onnx.OfflineTts:
+    files = {name: str(folder / f'{name}.int8.onnx') for name in ('duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder')}
+    model = sherpa_onnx.OfflineTtsSupertonicModelConfig(
+        **files, tts_json=str(folder / 'tts.json'), unicode_indexer=str(folder / 'unicode_indexer.bin'), voice_style=str(folder / 'voice.bin'))
+    return sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(supertonic=model, num_threads=4)))
 
 
-def speak(voice: PiperVoice, phonemes: str, length: float) -> np.ndarray:
-    config = SynthesisConfig(length_scale=length, noise_scale=0.3, noise_w_scale=0.0)
-    return np.asarray(voice.phoneme_ids_to_audio(voice.phonemes_to_ids(list(phonemes)), config), dtype=np.float32)
+def load_listener(folder: Path) -> sherpa_onnx.OfflineRecognizer:
+    return sherpa_onnx.OfflineRecognizer.from_whisper(
+        encoder=str(folder / 'turbo-encoder.int8.onnx'), decoder=str(folder / 'turbo-decoder.int8.onnx'),
+        tokens=str(folder / 'turbo-tokens.txt'), language='hu', num_threads=4)
 
 
-def bands(audio: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Per HOP: the loudness, and the share of it above 2 kHz."""
-    size = 512
-    spectra = np.array([np.abs(np.fft.rfft(audio[k:k + size] * np.hanning(size))) ** 2 for k in range(0, len(audio) - size, HOP)])
-    total = spectra.sum(1) + 1e-9
-    return np.sqrt(total), spectra[:, int(2000 * size / RATE):].sum(1) / total
+def speak(voice: sherpa_onnx.OfflineTts, text: str, lang: str = 'hu') -> np.ndarray:
+    config = sherpa_onnx.GenerationConfig()
+    config.sid, config.speed, config.num_steps, config.extra = SPEAKER, 0.85, 16, {'lang': lang}
+    return trim(np.array(voice.generate(text, config).samples, dtype=np.float32))
 
 
-def cut_sound(voice: PiperVoice, letter: str) -> np.ndarray:
-    if letter in VOWELS:
-        audio = speak(voice, 'ˈ' + VOWELS[letter] + 'tːɑ', 1.7)
-    elif letter in HISS:
-        audio = speak(voice, 'mɑ' + HISS[letter] + 'ːːɑ', 3.0)
-    else:
-        audio = speak(voice, CONSONANTS[letter] + 'ˈøtːɑ', 1.5)
-    level, high = bands(audio)
-    if letter in HISS:
-        # the frame where the hiss is purest, and as far around it as it stays one
-        audible = np.where(level > level.max() * 0.01, high, 0)
-        start = end = int(np.argmax(audible))
-        while start > 0 and audible[start - 1] > 0.4 * audible.max():
-            start -= 1
-        while end + 1 < len(audible) and audible[end + 1] > 0.4 * audible.max():
-            end += 1
-        return audio[start * HOP:end * HOP]
-    loud = level > level.max() * 0.12
-    start = int(np.argmax(level > level.max() * 0.015)) if letter in CONSONANTS else int(np.argmax(loud))
-    end = int(np.argmax(loud)) + MIN_SOUND
-    while end < len(loud) and loud[end]:
-        end += 1
-    if letter in CONSONANTS:
-        end -= (end - int(np.argmax(loud))) // 5
-    return audio[max(0, start - 1) * HOP:end * HOP]
+def trim(audio: np.ndarray) -> np.ndarray:
+    """Cuts the silence off both ends; 20 ms before and 60 ms after are kept."""
+    level = np.array([np.sqrt(np.mean(audio[i:i + STEP] ** 2)) for i in range(0, len(audio) - STEP, STEP)])
+    loud = np.nonzero(level > level.max() * 0.02)[0]
+    return audio[max(0, loud[0] - 2) * STEP:(loud[-1] + 7) * STEP]
+
+
+def noise_frames(audio: np.ndarray) -> np.ndarray:
+    """Per STEP: is it the hiss of a consonant (a good part of the sound above 2 kHz) and not a vowel or silence."""
+    size = 3 * STEP
+    frames = np.array([audio[i:i + size] for i in range(0, len(audio) - size, STEP)])
+    power = np.abs(np.fft.rfft(frames * np.hanning(size))) ** 2
+    high = power[:, int(2000 * size / RATE):].sum(1) / (power.sum(1) + 1e-9)
+    level = np.sqrt((frames ** 2).mean(1))
+    return (high > 0.25) & (level > level.max() * 0.03)
+
+
+def longest_run(flags: np.ndarray) -> tuple[int, int]:
+    best, start = (0, 0), None
+    for i, flag in enumerate([*flags, False]):
+        if flag and start is None:
+            start = i
+        elif not flag and start is not None:
+            best, start = max(best, (start, i), key=lambda run: run[1] - run[0]), None
+    return best
+
+
+def vowel_start(audio: np.ndarray) -> int:
+    size = 3 * STEP
+    level = np.array([np.sqrt(np.mean(audio[i:i + size] ** 2)) for i in range(0, len(audio) - size, STEP)])
+    return int(np.argmax((level > level.max() * 0.5) & ~noise_frames(audio))) * STEP
+
+
+def sound(voice: sherpa_onnx.OfflineTts, letter: str) -> tuple[np.ndarray, float]:
+    """The sound of a letter, and how much ffmpeg has to slow it down."""
+    if letter in LONG_VOWELS:
+        return speak(voice, letter.upper() + '.'), 1
+    if letter in SHORT_VOWELS:
+        audio = speak(voice, letter.upper() + '.')
+        return audio[:vowel_start(audio) + int(SHORT_VOWEL_S * RATE)], 1
+    if letter not in NOISES:
+        audio = speak(voice, letter.capitalize() + 'ö.')
+        return audio[:vowel_start(audio) + int(AFTER_CONSONANT_S * RATE)], 1
+    audio = speak(voice, *NOISES[letter])
+    start, end = longest_run(noise_frames(audio))
+    cut = audio[(1 if letter in VOICED else start) * STEP:(end + 1) * STEP]
+    return cut, min(1, max(0.6, len(cut) / RATE / NOISE_S))
+
+
+def heard(listener: sherpa_onnx.OfflineRecognizer, takes: list[np.ndarray]) -> list[str]:
+    stream = listener.create_stream()
+    stream.accept_waveform(RATE, np.concatenate([part for take in takes for part in (take, np.zeros(int(0.7 * RATE), dtype=np.float32))]))
+    listener.decode_stream(stream)
+    return re.findall(r'\w+', stream.result.text.lower())
+
+
+def save(name: str, audio: np.ndarray, tempo: float = 1) -> None:
+    audio = audio.copy()
+    rise, fall = min(len(audio) // 4, RATE // 200), min(len(audio) // 4, RATE // 30)
+    audio[:rise] *= np.linspace(0, 1, rise)
+    audio[-fall:] *= np.linspace(1, 0, fall)
+    audio *= 0.8 / np.abs(audio).max()
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}',
+                    '-map_metadata', '-1', '-b:a', '64k', str(OUT / f'{name}.mp3')], input=audio.astype('<f4').tobytes(), check=True)
 
 
 def main() -> None:
-    voice = PiperVoice.load(sys.argv[1], sys.argv[1] + '.json')
+    voice = load_voice(Path(sys.argv[1]))
+    listener = load_listener(Path(sys.argv[2]))
     lesson = json.loads((ROOT / 'data/games/grammar/hu/kiejtes-abc.json').read_text('utf-8'))
     block = next(b for b in lesson['body'] if b['kind'] == 'sounds')
-    words = {w['word'] for w in block['words']} | {w['word'] for d in block['duels'] for w in d} | {l['word'] for g in block['groups'] for l in g}
-    letters = {p for w in block['words'] for p in w['parts']} | {l['letter'] for g in block['groups'] for l in g}
+    words = sorted({w['word'] for w in block['words']} | {w['word'] for d in block['duels'] for w in d} | {l['word'] for g in block['groups'] for l in g})
+    letters = sorted({p for w in block['words'] for p in w['parts']} | {l['letter'] for g in block['groups'] for l in g})
     OUT.mkdir(parents=True, exist_ok=True)
-    names = [(f'w-{slug(w)}', w, True) for w in sorted(words)] + [(f'l-{slug(x)}', x, False) for x in sorted(letters)]
-    for name, text, is_word in names:
-        target = OUT / f'{name}.mp3'
-        if target.exists():
-            continue
-        if is_word:
-            config = SynthesisConfig(length_scale=1.25, noise_scale=0.35, noise_w_scale=0.2)
-            raw = voice.phoneme_ids_to_audio(voice.phonemes_to_ids(voice.phonemize(text)[0]), config)
-        else:
-            raw = cut_sound(voice, text)
-        audio = trim(np.asarray(raw, dtype=np.float32), is_word)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-map_metadata', '-1', '-b:a', '48k', str(target)],
-                       input=audio.astype('<f4').tobytes(), check=True)
-    table = ''.join(f"  '{n}': () => require('../assets/letter-sounds/{n}.mp3'),\n" for n, _, _ in names)
+    missing = [w for w in words if not (OUT / f'w-{slug(w)}.mp3').exists()]
+    for word in [w for w in missing if w in FOREIGN]:
+        save(f'w-{slug(word)}', speak(voice, *FOREIGN[word]))
+    todo = [w for w in missing if w not in FOREIGN]
+    # Whisper knows a word better among others, so the words that are left are heard after a few that it has got right.
+    clear = [speak(voice, word) for word in ('Kor.', 'Anya.', 'Nyár.')]
+    for _ in range(TRIES):
+        wrong = []
+        for i in range(0, len(todo), BATCH):
+            batch = todo[i:i + BATCH]
+            takes = [speak(voice, word.capitalize() + '.') for word in batch]
+            text = heard(listener, clear + takes)[len(clear):]
+            for n, (word, take) in enumerate(zip(batch, takes)):
+                if len(text) == len(batch) and text[n] == word:
+                    save(f'w-{slug(word)}', take)
+                else:
+                    wrong.append(word)
+            print(batch, '->', text, flush=True)
+        todo = wrong
+    for letter in letters:
+        if not (OUT / f'l-{slug(letter)}.mp3').exists():
+            save(f'l-{slug(letter)}', *sound(voice, letter))
+    names = [f'w-{slug(w)}' for w in words] + [f'l-{slug(l)}' for l in letters]
+    table = ''.join(f"  '{n}': () => require('../assets/letter-sounds/{n}.mp3'),\n" for n in names)
     (ROOT / 'lib/letterSoundFiles.ts').write_text(
         '// Generated by scripts/letter-sounds.py. Metro needs the literal paths.\n'
         f'export const LETTER_SOUND_FILES: Record<string, () => number> = {{\n{table}}};\n', 'utf-8', newline='\n')
+    if todo:
+        sys.exit(f'never heard right, no file made: {todo}')
 
 
 main()
