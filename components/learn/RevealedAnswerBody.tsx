@@ -16,7 +16,7 @@ import SpeakButton from '@/components/SpeakButton';
 import AnswerWordArt from '@/components/learn/AnswerWordArt';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { legibleOn, textContrastMin } from '@/constants/Skins';
-import { wrongFill } from '@/components/grammar/AnswerFeedbackBox';
+import { resultFill } from '@/components/grammar/AnswerFeedbackBox';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import { useSkin } from '@/lib/useSkin';
@@ -84,7 +84,8 @@ export default function RevealedAnswerBody({
   );
   // on an empty / wrong answer, the other accepted forms are shown next to the displayed form
   // in the same kind of row (not only in a small "also" row); on a right answer the "also" row stays.
-  const answerColor = legibleOn(colors.tint, nextGrade === 'good' || g.soft ? colors.card : wrongFill(g.extra?.danger ?? colors.danger, g.paper), textContrastMin(skin, 'word', 22, true));
+  const tone = nextGrade === 'good' ? g.extra?.success ?? colors.success : g.extra?.danger ?? colors.danger;
+  const answerColor = legibleOn(colors.tint, g.soft ? colors.card : resultFill(tone, g.paper), textContrastMin(skin, 'word', 22, true));
   const showAllAccepted = nextGrade !== 'good';
 
   return (
