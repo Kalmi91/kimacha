@@ -100,7 +100,7 @@ describe('Kitchen radio on a laptop', () => {
   it.each([[1440, 900], [1280, 720]])('%i x %i: the shelf stands beside the card, the buttons under them', async (w, h) => {
     size(w, h);
     const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la madre.', translation: 'This is the mother.' } };
-    const view = await open(<BeginnerCard sides={sides} itemId="h6210" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={0} />);
+    const view = await open(<BeginnerCard sides={sides} itemId="h20011" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={0} />);
     expect(style(view.getByTestId('radio-word')).flexDirection).toBe('row-reverse');
     expect(view.getByTestId('look-art')).toBeTruthy();
     expect(style(view.getByTestId('learn-dock')).position).toBe('relative');

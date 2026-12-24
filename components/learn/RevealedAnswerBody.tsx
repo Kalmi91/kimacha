@@ -45,6 +45,8 @@ export default function RevealedAnswerBody({
   currentItem,
   target,
   sourceLang,
+  noArt,
+  compact,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -54,6 +56,10 @@ export default function RevealedAnswerBody({
   currentItem: PcicItem;
   target: PcicTarget;
   sourceLang?: Lang;
+  /** The box has no room for the word's picture. */
+  noArt?: boolean;
+  /** Still no room without the picture: the lines stand closer. */
+  compact?: boolean;
 }) {
   const { skin } = useSkin();
   const diff = useDiffStyles();
@@ -81,7 +87,7 @@ export default function RevealedAnswerBody({
   return (
     <>
         {!typedExact && (
-        <Text testID="pcic-diff-line" style={styles.diffLine}>
+        <Text testID="pcic-diff-line" style={[styles.diffLine, compact && styles.compactDiff]}>
           {charDiff(typedAnswer, grade.best, { case: true, accents: false }).map((d, i) => (
             <Text
               key={i}
@@ -98,7 +104,7 @@ export default function RevealedAnswerBody({
           ))}
         </Text>
         )}
-        <View style={styles.answerRow}>
+        <View style={[styles.answerRow, compact && styles.compactRow]}>
           <Text testID="pcic-correct-answer" variant="word" style={[styles.correctAnswer, { color: answerColor }]}>
             {grade.best}
             <SpainFormLabel forms={target === 'es' ? spainFormsInAnswer(grade.best) : []} label={s.pcic.spainLabel} color={colors.text} testID="pcic-answer-spain" />
@@ -109,7 +115,7 @@ export default function RevealedAnswerBody({
           </View>
         </View>
         {showAllAccepted && alsoAlternatives.map((alt, i) => (
-          <View key={alt} style={styles.answerRow}>
+          <View key={alt} style={[styles.answerRow, compact && styles.compactRow]}>
             <Text testID={`pcic-correct-answer-${i + 2}`} variant="word" style={[styles.correctAnswer, { color: answerColor }]}>
               {alt}
               <SpainFormLabel forms={target === 'es' ? spainFormsInAnswer(alt) : []} label={s.pcic.spainLabel} color={colors.text} testID={`pcic-alternative-spain-${i}`} />
@@ -152,13 +158,13 @@ export default function RevealedAnswerBody({
         {nextGrade !== 'good' && currentItem.kind !== 'sentence' && typedSentenceForWord(typedAnswer, grade.best) && (
           <Text testID="pcic-word-only-hint" style={[styles.accentNote,{ color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
         )}
-        <AnswerWordArt item={currentItem} />
+        {!noArt && <AnswerWordArt item={currentItem} small={showAllAccepted} />}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).
             It is in the target language, the other language is the gloss. */}
         {example && (
           <>
-            <View style={[styles.frontRow, styles.exampleRow]}>
+            <View style={[styles.frontRow, styles.exampleRow, compact && styles.compactExample]}>
               <Text testID="pcic-example" style={[styles.exampleEs, { color: colors.text }]}>{example}</Text>
               <View style={{ alignItems: 'center' }}>
                 <SpeakButton testID="pcic-example-speak" onPress={() => speak(example, speechLang(target), { gender: speakerGenderFor(grade.best, speechLang(target)) })} style={styles.speakBtn} iconStyle={styles.speakIcon} />
@@ -189,6 +195,10 @@ const styles = StyleSheet.create({
     marginTop: 12,
     marginBottom: 6,
   },
+  compactDiff: { marginTop: 4, marginBottom: 2 },
+  // as high as the speaker button, which stands outside the text's flow: the buttons of two rows must not touch.
+  compactRow: { marginTop: 2, minHeight: 36, alignItems: 'center' },
+  compactExample: { marginTop: 4 },
   correctAnswer: {
     flex: 1,
     flexShrink: 1,

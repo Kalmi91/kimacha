@@ -214,7 +214,7 @@ describe('the new-word card', () => {
     open(
       skin,
       <WideColumn>
-        <BeginnerCard sides={sides} itemId="h6210" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />
+        <BeginnerCard sides={sides} itemId="h20011" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />
       </WideColumn>,
     );
 

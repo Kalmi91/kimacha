@@ -374,11 +374,13 @@ export function BrutalSwitch({
 }) {
   const g = useGrammarColors();
   const { theme } = useTheme();
-  const { shape } = useSkin().skin;
+  const { shape, look } = useSkin().skin;
   if (!g.brutal) {
     return <Switch testID={testID} accessibilityLabel={accessibilityLabel} value={value} onValueChange={onValueChange} disabled={disabled} trackColor={{ false: Colors[theme].tabIconDefault, true: Colors[theme].tint }} />;
   }
   const round = smallRadius(shape, 14);
+  // The light looks fill the track with a dark colour: the ink knob would vanish on it.
+  const knob = value && look && look !== 'night' ? textOnFill(g, 'a') : g.ink;
   return (
     <Pressable
       testID={testID}
@@ -401,7 +403,7 @@ export function BrutalSwitch({
       <View
         style={[
           styles.switchThumb,
-          { backgroundColor: g.ink },
+          { backgroundColor: knob },
           'borderRadius' in round ? { borderRadius: 999 } : null,
           value ? { right: 4 } : { left: 4 },
         ]}
