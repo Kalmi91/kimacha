@@ -38,6 +38,7 @@ const hu: typeof en = {
     errorNameTaken: 'Ez a név foglalt a rangsorban. Válassz másikat.',
     errorServer: 'Valami hiba történt. Próbáld újra egy kicsit később.',
     loading: 'Töltöm a haladásodat...',
+    loadSlow: 'Ez most a szokásosnál tovább tart.',
     loadFailed: 'Nem sikerült betölteni a haladásodat.',
     contentLoadFailed: 'Nem sikerült betölteni a leckéket. Ellenőrizd az internetkapcsolatot, és próbáld újra.',
     retry: 'Újra',

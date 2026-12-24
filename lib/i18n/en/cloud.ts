@@ -38,6 +38,7 @@ export default {
     errorNameTaken: 'This name is taken on the leaderboard. Pick another one.',
     errorServer: 'Something went wrong. Try again in a moment.',
     loading: 'Loading your progress...',
+    loadSlow: 'This is taking longer than usual.',
     loadFailed: 'Could not load your progress.',
     contentLoadFailed: 'Could not load the lessons. Check your internet and try again.',
     retry: 'Try again',

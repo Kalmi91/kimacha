@@ -31,6 +31,9 @@ import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
 // the welcome screen first (Sign in / Create account / Skip). A guest has no restore and no sync; a modal over the app offers
 // the save after a few cards, and the Settings row opens the sign-in chooser.
 type Phase = 'boot' | 'contentError' | 'howto' | 'welcome' | 'guest' | 'loading' | 'error' | 'ready';
+// A request that never answers must not leave the visitor with a spinner: after this long the cat offers a page reload. The load
+// goes on behind it, so a slow connection still arrives.
+export const SLOW_LOAD_MS = 20_000;
 type GuestStep = 'ask' | 'create' | 'declined' | 'choose';
 
 // The web DB lives in memory and still holds the old account's progress, so the way back to a clean sign-in is a page restart.
@@ -51,6 +54,21 @@ function Notice({ title, text, spinner = false, trouble = false, children }: { t
       {spinner ? <ActivityIndicator color={colors.tint} /> : null}
       {children}
     </View>
+  );
+}
+
+function LoadingNotice() {
+  const s = t().cloud;
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SLOW_LOAD_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  if (!slow) return <Notice text={s.loading} spinner />;
+  return (
+    <Notice text={s.loadSlow} spinner trouble>
+      <NoticeButton testID="cloud-retry" label={s.retry} onPress={() => window.location.reload()} />
+    </Notice>
   );
 }
 
@@ -246,7 +264,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   const s = t().cloud;
   return (
     <ThemeProvider newVisitor={phase === 'howto' || phase === 'welcome'}>
-      {phase === 'boot' ? <Notice text={s.loading} spinner /> : null}
+      {phase === 'boot' || phase === 'loading' ? <LoadingNotice key={phase} /> : null}
       {phase === 'contentError' ? (
         <Notice text={s.contentLoadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
@@ -254,7 +272,6 @@ export default function CloudGate({ children }: { children: ReactNode }) {
       ) : null}
       {phase === 'howto' ? <HowtoIntro onDone={() => setPhase('guest')} onSignIn={() => setPhase('welcome')} /> : null}
       {phase === 'welcome' ? <CloudWelcome onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
-      {phase === 'loading' ? <Notice text={s.loading} spinner /> : null}
       {phase === 'error' ? (
         <Notice text={s.loadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
