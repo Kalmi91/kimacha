@@ -12,7 +12,9 @@ import { isMicOffError, isNothingHeardError, recognitionAvailable, useRecognizer
 import { localDateString } from '@/lib/usageStats';
 
 import { sendTalk, type TalkFail, type TalkRequest } from './client';
+import { makeEasier } from './easier';
 import { loadTalkMaterial } from './focus';
+import { guardRepeat } from './guard';
 import { buildDirective, buildMessages, buildSystem } from './prompt';
 import {
   DUE_RELOAD_STEP, addHeard, applyReply, closeTask, endTalk, memoryAfter, needsMoreDue, newTalk, nextTask, talkMinutes, withDueOffset,
@@ -22,7 +24,7 @@ import {
   appendTalkLog, loadSentCursor, loadTalkMemory, loadTalkPrefs, saveSentCursor, saveTalkMemory, saveTalkPrefs, saveTalkState,
 } from './store';
 import { sendTranscriptPart, talkLogOn, type TalkLogEnd } from './transcript';
-import type { TalkFocus, TalkMaterial } from './types';
+import type { TalkFocus, TalkMaterial, TalkReply } from './types';
 
 // The hook of the AI conversation screens: it only orders the side effects (call, voice, microphone, store); every decision is the
 // engine's (session.ts). It writes nothing to the learning data: the only writer is the resume store (store.ts).
@@ -34,6 +36,8 @@ export type TalkErrorKind = TalkFail;
 const EMPTY_CLOSE = { say: '', verdict: 'info', done: true, newWords: [] } as const;
 // two "nothing heard" in a row: the microphone opens again only on a tap (M8)
 const MAX_SILENT = 2;
+// a learner thinks between two words: the phone's own short default would end the turn there
+const TALK_SILENCE_MS = 2500;
 
 export function useTalk({ target, source }: { target: PcicTarget; source: Lang }) {
   const lang = speechLang(target);
@@ -60,7 +64,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
   const heardRef = useRef<(text: string) => void>(() => {});
   const logSend = useRef<Promise<void> | null>(null);
 
-  const rec = useRecognizer(lang, (text) => heardRef.current(text));
+  const rec = useRecognizer(lang, (text) => heardRef.current(text), { silenceMs: TALK_SILENCE_MS });
   const { abort: abortRec, start: startRec } = rec;
 
   const commit = useCallback((s: TalkState | null) => {
@@ -108,8 +112,12 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     });
   }, [abortRec, lang, listen]);
 
-  // One call: the request is kept, so "Try again" sends the very same one.
-  const dispatch = useCallback(async (req: TalkRequest, onOk: (reply: Parameters<typeof applyReply>[1]) => Promise<void>) => {
+  // One call: the request is kept, so "Try again" sends the very same one. `shape` may change the reply while "thinking" is still on.
+  const dispatch = useCallback(async (
+    req: TalkRequest,
+    onOk: (reply: TalkReply) => Promise<void>,
+    shape?: (reply: TalkReply, signal: AbortSignal) => Promise<TalkReply>,
+  ) => {
     const run = async () => {
       ctl.current?.abort();
       const c = new AbortController();
@@ -118,14 +126,21 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       setBusy(true);
       const r = await sendTalk(req, { signal: c.signal });
       if (ctl.current !== c) return;
-      setBusy(false);
       if (!r.ok) {
+        setBusy(false);
         // an aborted call shows no text, only the way to send it again
         setError(r.kind);
         return;
       }
+      const reply = shape ? await shape(r.reply, c.signal) : r.reply;
+      if (ctl.current !== c) return;
+      setBusy(false);
+      if (shape && c.signal.aborted) {
+        setError('aborted');
+        return;
+      }
       again.current = null;
-      await onOk(r.reply);
+      await onOk(reply);
     };
     again.current = run;
     await run();
@@ -153,6 +168,10 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
       commit(next);
       void flushLog(next);
       sayMaria(reply.say, !typingRef.current);
+    }, async (reply, signal) => {
+      const guarded = guardRepeat(s, reply);
+      if (guarded !== reply) return guarded;
+      return makeEasier(req, reply, { level: task.level }, sendTalk, signal);
     });
   }, [commit, dispatch, flushLog, sayMaria, source, target]);
 
