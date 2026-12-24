@@ -273,11 +273,16 @@ describe('HowtoIntro', () => {
     expect(pause).toHaveBeenCalledTimes(1);
   });
 
-  it('a failed video keeps Skip available', () => {
+  it('a failed video gives its place to the cat, keeps Skip, and Retry brings the video back', () => {
     const onDone = jest.fn();
     render(<HowtoIntro onDone={onDone} onSignIn={jest.fn()} />);
     fireEvent(screen.root.findByType('video'), 'error');
     expect(screen.getByTestId('howto-failed')).toHaveTextContent(new RegExp(en.cloud.howtoFailed));
+    expect(screen.root.findAllByType('video')).toHaveLength(0);
+    fireEvent.press(screen.getByTestId('howto-retry'));
+    expect(screen.queryByTestId('howto-failed')).toBeNull();
+    expect(screen.getByTestId('howto-play')).toBeTruthy();
+    fireEvent(screen.root.findByType('video'), 'error');
     fireEvent.press(screen.getByTestId('howto-skip'));
     expect(onDone).toHaveBeenCalledTimes(1);
   });
