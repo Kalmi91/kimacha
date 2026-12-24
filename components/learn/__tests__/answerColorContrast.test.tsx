@@ -3,7 +3,7 @@
 import { render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
-import { resultFill } from '@/components/grammar/AnswerFeedbackBox';
+import { feedbackTint } from '@/components/grammar/AnswerFeedbackBox';
 import RevealedAnswerBody from '@/components/learn/RevealedAnswerBody';
 import Colors from '@/constants/Colors';
 import { SKIN_IDS, SKINS, textContrastMin, type SkinId } from '@/constants/Skins';
@@ -31,7 +31,7 @@ it.each(looks)('$id $mode: the answer reads on the box in both results', ({ id, 
     );
     const color = StyleSheet.flatten(view.getByTestId('pcic-correct-answer').props.style).color as string;
     const tone = good ? c.extra?.success ?? colors.success : c.extra?.danger ?? colors.danger;
-    expect(contrastRatio(color, resultFill(tone, colors.card))).toBeGreaterThanOrEqual(textContrastMin(SKINS[id], 'word', 22, true));
+    expect(contrastRatio(color, feedbackTint(tone, colors.card))).toBeGreaterThanOrEqual(textContrastMin(SKINS[id], 'word', 22, true));
     view.unmount();
   }
 });
