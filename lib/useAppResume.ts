@@ -3,6 +3,8 @@ import { router, useGlobalSearchParams, usePathname } from 'expo-router';
 
 import { getDb } from '@/lib/database';
 import { loadResumePath, resumablePath, resumeSteps, saveResumePath } from '@/lib/resumeRoute';
+import { launchedByTap } from '@/lib/speech/chat/tap';
+import { talkAvailable } from '@/lib/speech/talk/config';
 
 // On cold start it steps to the saved place (only if onboarding is done and the app started on the home screen), then saves every resumable
 // screen change. Saving starts AFTER the restore has FINISHED, and the starting point of the restoring navigation
@@ -25,7 +27,9 @@ export function useAppResume(onboardingDone: boolean | null): boolean {
     let alive = true;
     (async () => {
       // Only an app started on the home screen (Learn, '/') is restored; one started with a deep link / on another route is not.
-      if (onboardingDone && pathRef.current === '/') {
+      // A start by a tap on María's notification goes to her chat instead (app/_layout.tsx).
+      const byTap = onboardingDone && talkAvailable() && (await launchedByTap(getDb()));
+      if (onboardingDone && !byTap && pathRef.current === '/') {
         const db = getDb();
         const lang = (await db.getOnboarding())?.target ?? 'es';
         const steps = resumeSteps(await loadResumePath(db), lang);

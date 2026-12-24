@@ -4,6 +4,7 @@ import { useFocusEffect } from 'expo-router';
 import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { currentLanguage } from '@/lib/i18n';
+import { sharedChatLines } from '@/lib/speech/chat/store';
 import type { Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
 import { speak, stopSpeaking } from '@/lib/speech';
@@ -49,6 +50,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
   const stRef = useRef<TalkState | null>(null);
   const material = useRef<TalkMaterial | null>(null);
   const memRef = useRef<TalkMemory | null>(null);
+  const chatLines = useRef<string[]>([]);
   const alive = useRef(true);
   const ctl = useRef<AbortController | null>(null);
   const silent = useRef(0);
@@ -136,7 +138,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     commit(s);
     const req: TalkRequest = {
       model: s.model,
-      system: buildSystem(mat, memRef.current, currentLanguage()),
+      system: buildSystem(mat, memRef.current, currentLanguage(), chatLines.current),
       messages: buildMessages(s.turns, buildDirective(task)),
     };
     await dispatch(req, async (reply) => {
@@ -172,6 +174,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     material.current = await loadTalkMaterial(db, target, source, level);
     const mem = await loadTalkMemory(db);
     memRef.current = mem;
+    chatLines.current = await sharedChatLines(db);
     setMemory(mem);
     return mem;
   }, [source, target]);
@@ -265,7 +268,7 @@ export function useTalk({ target, source }: { target: PcicTarget; source: Lang }
     setEnding(true);
     const req: TalkRequest = {
       model: 'strong', // the closing summary always goes to the stronger model, whatever the talk uses
-      system: buildSystem(material.current ?? { sure: [], due: [], hard: [], mistakes: [], grammar: [], tenses: [], level: 'A1' }, memRef.current, currentLanguage()),
+      system: buildSystem(material.current ?? { sure: [], due: [], hard: [], mistakes: [], grammar: [], tenses: [], level: 'A1' }, memRef.current, currentLanguage(), chatLines.current),
       messages: buildMessages(s.turns, buildDirective(closeTask(s))),
     };
     await dispatch(req, (reply) => conclude(reply, true));

@@ -352,6 +352,22 @@ const es: typeof en = {
     logRow: (date: string, min: number, n: number) => `${date}, ${min} min, ${n} errores`,
     hidden: '•••',
   },
+  // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
+  mariaChat: {
+    cardTitle: 'María · Chat',
+    cardTeaser: 'Escribe con María en español.',
+    consent: 'Lo que escribes va al proveedor de IA. María guarda notas cortas sobre ti en este teléfono y en la copia de seguridad de la app. Las charlas pueden guardarse en el registro del dueño de la app, si esta versión lo tiene. María envía una notificación al día; puedes desactivarla.',
+    writing: 'María está escribiendo…',
+    placeholder: 'Escribe a María',
+    permLine: 'Permite las notificaciones para que María te escriba una vez al día.',
+    talk: 'Hablar con María',
+    bell: 'Notificaciones y memoria',
+    notify: 'Notificaciones',
+    forget: 'Olvida lo que sabes de mí',
+    forgetAsk: 'María olvidará sus notas sobre ti. ¿Seguro?',
+    forgetYes: 'Sí, olvidar',
+    cancel: 'Cancelar',
+  },
   // Pestaña Hablar (beta speechTab, PLAN-beszed): una historia en la que el alumno habla (components/speech/).
   speechTab: {
     levelPickerLabel: 'Nivel de las historias',

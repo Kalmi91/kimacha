@@ -21,7 +21,7 @@ const SURE_IN_PROMPT = 15;
 const cache = { type: 'ephemeral' } as const;
 
 // Two cached blocks: the fixed rules, and the per-conversation block (level, UI language, tenses, sure words, memo).
-export function buildSystem(material: TalkMaterial, memory: TalkMemoryLite | null, uiLang: string): TalkSystemBlock[] {
+export function buildSystem(material: TalkMaterial, memory: TalkMemoryLite | null, uiLang: string, extra: string[] = []): TalkSystemBlock[] {
   const lines = [
     `Learner level (CEFR): ${material.level}.`,
     `Language of the app (write gloss and why in this language): ${uiLang}.`,
@@ -30,6 +30,7 @@ export function buildSystem(material: TalkMaterial, memory: TalkMemoryLite | nul
   const sure = material.sure.slice(0, SURE_IN_PROMPT).map((w) => (w.gloss ? `${w.text} = ${w.gloss}` : w.text));
   if (sure.length) lines.push(`Words the learner surely knows: ${sure.join('; ')}.`);
   if (memory?.memo) lines.push(`Yesterday's memo: ${memory.memo}. Open with one sentence that refers back to it.`);
+  lines.push(...extra);
   return [
     { type: 'text', text: TALK_RULES, cache_control: cache },
     { type: 'text', text: lines.join('\n'), cache_control: cache },

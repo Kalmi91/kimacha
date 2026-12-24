@@ -381,6 +381,22 @@ export default {
     logRow: (date: string, min: number, n: number) => `${date}, ${min} min, ${n} mistakes`,
     hidden: '•••',
   },
+  // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
+  mariaChat: {
+    cardTitle: 'María · Chat',
+    cardTeaser: 'Write with María in Spanish.',
+    consent: 'What you write goes to the AI provider. María keeps short notes about you on this phone and in your app backup. Chats may be saved to the app owner’s log, where this build has one. María sends one notification a day; you can switch it off.',
+    writing: 'María is writing…',
+    placeholder: 'Write to María',
+    permLine: 'Allow notifications so María can write to you once a day.',
+    talk: 'Talk with María',
+    bell: 'Notifications and memory',
+    notify: 'Notifications',
+    forget: 'Forget what you know about me',
+    forgetAsk: 'María will forget her notes about you. Sure?',
+    forgetYes: 'Yes, forget',
+    cancel: 'Cancel',
+  },
   // Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into (components/speech/).
   speechTab: {
     levelPickerLabel: 'Story level',
