@@ -2,6 +2,7 @@
 // worker.ts calls these; lib/cloud/__tests__/workerLogic.test.ts tests them under jest. Keep this file free of Workers
 // globals and types, because the root typecheck pulls it in through that test.
 import { isValidName, isValidPin } from '../lib/cloud/validate';
+import { USAGE_SECTIONS, type SectionDay, type SectionMinutes } from '../lib/usageSections';
 
 export const MAX_FAILS = 5;
 export const LOCK_SEC = 15 * 60;
@@ -111,6 +112,16 @@ export type UsageSummary = {
   xpTotal: number;
   streak: number;
   longestStreak: number;
+  done: DoneSummary;
+};
+
+/** What the account has done so far, per part of the app, over all its language pairs. */
+export type DoneSummary = {
+  words: number; // cards answered at least once
+  grammar: number; // lessons done
+  sentences: number; // sentences that passed at least one rung of the ladder
+  speaking: number; // stories and listenings done
+  exams: number; // level exams and practice exams with a result
 };
 
 /** `day` (YYYY-MM-DD) moved by `delta` days, in UTC; '' when `day` is not a date. */
@@ -142,21 +153,50 @@ function numberEntries(value: unknown): [string, number][] {
   return mapEntries(value).filter((e): e is [string, number] => typeof e[1] === 'number' && Number.isFinite(e[1]));
 }
 
+const noneDone = (): DoneSummary => ({ words: 0, grammar: 0, sentences: 0, speaking: 0, exams: 0 });
+
+// game_progress key (lib: GRAMMAR_PROGRESS_KEY, LADDER_KEY, SPEECH_PROGRESS_KEY, LISTENING_PROGRESS_KEY, EXAM_PROGRESS_KEY,
+// MOCK_EXAM_PROGRESS_KEY) -> what a row counts as, and the row states that count. The strings are copied: those modules pull in the app.
+const DONE_GAMES = new Map<string, [keyof DoneSummary, readonly string[]]>([
+  ['grammar-course', ['grammar', ['done']]],
+  ['sentence-ladder', ['sentences', ['rung2', 'rung3', 'learned']]],
+  ['speech-stories', ['speaking', ['done']]],
+  ['speech-listening', ['speaking', ['done']]],
+  ['level-exam', ['exams', ['passed', 'failed']]],
+  ['mock-exam', ['exams', ['passed', 'failed']]],
+]);
+
+function doneSummary(state: Record<string, unknown>): DoneSummary {
+  const done = noneDone();
+  for (const [, card] of mapEntries(state.pcicCards)) if (typeof asRecord(card)?.lastReview === 'string') done.words += 1;
+  for (const [key, rows] of mapEntries(state.gameProgress)) {
+    const game = DONE_GAMES.get(key.slice(key.lastIndexOf(':') + 1)); // the key is `${pair}:${gameId}`
+    if (!game) continue;
+    for (const [, row] of mapEntries(rows)) {
+      const rowState = asRecord(row)?.state;
+      if (typeof rowState === 'string' && game[1].includes(rowState)) done[game[0]] += 1;
+    }
+  }
+  return done;
+}
+
 /**
  * The usage figures out of a stored progress payload (`{ v, store, resume }`, lib/cloud/sync.ts; `store` is
  * MemoryStore.serializeState). `today` is YYYY-MM-DD (UTC). Never throws: whatever cannot be read stays null / 0.
  */
 export function usageSummary(payload: string | null, today: string): UsageSummary {
-  const sum: UsageSummary = { pair: null, level: null, minutesTotal: 0, minutes7d: 0, activeDays: 0, lastActiveDay: null, xpTotal: 0, streak: 0, longestStreak: 0 };
+  const sum: UsageSummary = { pair: null, level: null, minutesTotal: 0, minutes7d: 0, activeDays: 0, lastActiveDay: null, xpTotal: 0, streak: 0, longestStreak: 0, done: noneDone() };
   const state = parseObject(parseObject(payload)?.store);
   if (!state) return sum;
+
+  sum.done = doneSummary(state);
 
   const ob = asRecord(state.onboarding);
   const levels = mapEntries(state.userLevels);
   if (ob && typeof ob.source === 'string' && typeof ob.target === 'string') {
     sum.pair = ob.source + '→' + ob.target;
-    const own = levels.find(([pair]) => pair === ob.source + '-' + ob.target);
-    const lv = asRecord(own?.[1])?.level;
+    const own = (entries: [string, unknown][]) => asRecord(entries.find(([pair]) => pair === ob.source + '-' + ob.target)?.[1]);
+    const lv = own(mapEntries(state.settings))?.pcic_level ?? own(levels)?.level; // userLevels is where older builds kept it
     if (typeof lv === 'string') sum.level = lv;
   }
   if (sum.level === null && levels.length > 0) {
@@ -313,6 +353,81 @@ export function mergeBoardMinutes(stored: string, pushed: [string, number][], ut
   if (Array.isArray(old)) for (const e of old) if (Array.isArray(e) && isIsoDay(e[0]) && Number.isInteger(e[1])) add(e[0], Math.min(Math.max(e[1], 0), BOARD_MAX_MINUTES));
   for (const [date, minutes] of pushed) add(date, minutes);
   return [...byDay].sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0));
+}
+
+function sectionMinutes(value: unknown): SectionMinutes {
+  const record = asRecord(value);
+  const out: SectionMinutes = {};
+  for (const section of USAGE_SECTIONS) {
+    const minutes = record?.[section];
+    if (typeof minutes === 'number' && Number.isInteger(minutes) && minutes > 0) out[section] = Math.min(minutes, BOARD_MAX_MINUTES);
+  }
+  return out;
+}
+
+/**
+ * The PUT /api/board/xp body's learning minutes per part of the app: `sections` is a list of [date, { section: whole minutes }], its
+ * days filtered like parseBoardDays, unknown sections dropped. Null when it is missing or not an array (an old client). Never throws.
+ */
+export function parseBoardSections(body: unknown, utcToday: string): SectionDay[] | null {
+  const sections = asRecord(body)?.sections;
+  if (!Array.isArray(sections)) return null;
+  const from = shiftDay(utcToday, 1 - BOARD_WINDOW_DAYS);
+  const to = shiftDay(utcToday, 1);
+  return sections
+    .slice(0, BOARD_MAX_DAYS)
+    .filter((e): e is [string, unknown] => Array.isArray(e) && isIsoDay(e[0]) && e[0] >= from && e[0] <= to)
+    .map(([date, minutes]): SectionDay => [date, sectionMinutes(minutes)]);
+}
+
+/** The stored [date, { section: minutes }] JSON text as days; whatever cannot be read counts as nothing. Never throws. */
+function storedSections(stored: string): SectionDay[] {
+  try {
+    const days: unknown = JSON.parse(stored);
+    return Array.isArray(days) ? days.filter((e) => Array.isArray(e) && isIsoDay(e[0])).map((e): SectionDay => [e[0], sectionMinutes(e[1])]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The stored section minutes with a push merged in, by the rule of mergeBoardMinutes: per day and section the larger figure. */
+export function mergeBoardSections(stored: string, pushed: SectionDay[], utcToday: string): SectionDay[] {
+  const from = shiftDay(utcToday, 1 - BOARD_WINDOW_DAYS);
+  const byDay = new Map<string, SectionMinutes>();
+  for (const [date, minutes] of [...storedSections(stored), ...pushed]) {
+    if (date < from) continue;
+    const day = byDay.get(date) ?? {};
+    for (const section of USAGE_SECTIONS) {
+      const larger = Math.max(day[section] ?? 0, minutes[section] ?? 0);
+      if (larger > 0) day[section] = larger;
+    }
+    byDay.set(date, day);
+  }
+  return [...byDay].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+/** One row of the admin SQL over `board`; `kind` is the first letter of the owner: 'u' a web account, 'd' a device of the app. */
+export type AdminPlayerRow = { display_name: string; kind: string; daily_xp: string; daily_minutes: string; daily_sections: string; updated_at: string };
+
+/** One player of the leaderboard as the admin page gets it, summed over the stored days (the last BOARD_WINDOW_DAYS before the last push). */
+export type AdminPlayer = { name: string; web: boolean; xp: number; minutes: number; sections: SectionMinutes; lastPush: string };
+
+/** The board rows for the admin page, the latest push first. Never throws. */
+export function toAdminPlayers(rows: AdminPlayerRow[]): AdminPlayer[] {
+  const total = (stored: string): number => {
+    try {
+      return numberEntries(JSON.parse(stored)).reduce((sum, [, n]) => sum + n, 0);
+    } catch {
+      return 0;
+    }
+  };
+  return rows
+    .map((r) => {
+      const sections: SectionMinutes = {};
+      for (const [, day] of storedSections(r.daily_sections)) for (const s of USAGE_SECTIONS) if (day[s]) sections[s] = (sections[s] ?? 0) + day[s];
+      return { name: r.display_name, web: r.kind === 'u', xp: Math.round(total(r.daily_xp) / 10), minutes: total(r.daily_minutes), sections, lastPush: r.updated_at };
+    })
+    .sort((a, b) => (a.lastPush < b.lastPush ? 1 : a.lastPush > b.lastPush ? -1 : 0));
 }
 
 export type BoardMetric = 'xp' | 'time';

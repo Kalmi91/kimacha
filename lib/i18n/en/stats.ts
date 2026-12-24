@@ -71,7 +71,7 @@ export default {
     title: 'Weekly leaderboard',
     rankLine: (rank: number, xp: number) => `Rank ${rank} · ${xp} XP`,
     joinPrompt: 'Pick a name and see where you stand among the other learners.',
-    joinWarning: 'Other learners can see your name and your weekly XP.',
+    joinWarning: 'Other learners can see your name, your weekly XP and your learning time. The developer also sees how many minutes you spend in each part of the app.',
     namePlaceholder: 'Nickname',
     join: 'Join',
     nameTaken: 'That name is taken, pick another one.',

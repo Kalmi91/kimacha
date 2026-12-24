@@ -48,7 +48,7 @@ const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
 
 let sqlJs: Promise<any> | null = null;
 
-async function startCloud() {
+async function startCloud(env: Record<string, string> = {}) {
   const SQL = await (sqlJs ??= initSqlJs());
   const db = new SQL.Database();
   // The surface of DurableObjectStorage.sql that worker.ts uses: exec(query, ...bindings) -> { toArray() }, run at once.
@@ -66,7 +66,7 @@ async function startCloud() {
     },
   };
   const { KimachaUsers } = jest.requireActual<{ KimachaUsers: new (ctx: unknown, env: unknown) => { fetch(req: Request): Promise<Response> } }>('../../../cloud/worker');
-  let obj = new KimachaUsers({ storage: { sql } }, {});
+  let obj = new KimachaUsers({ storage: { sql } }, env);
   const call = async (method: string, path: string, o: CallOptions = {}): Promise<Reply> => {
     const headers: Record<string, string> = {};
     if (o.token !== undefined) headers.Authorization = 'Bearer ' + o.token;
@@ -87,7 +87,7 @@ async function startCloud() {
     call,
     // A second start of the Durable Object on the same storage (the constructor runs the table setup again).
     restart: () => {
-      obj = new KimachaUsers({ storage: { sql } }, {});
+      obj = new KimachaUsers({ storage: { sql } }, env);
     },
     rows: (query: string, ...bindings: unknown[]): Row[] => sql.exec(query, ...bindings).toArray(),
     run: (query: string, ...bindings: unknown[]): void => void sql.exec(query, ...bindings),
@@ -121,7 +121,7 @@ describe('POST /api/board/join', () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ token: expect.stringMatching(/^[0-9a-f]{64}$/), displayName: 'Mari Néni' });
     const rows = cloud.rows('SELECT * FROM board');
-    expect(rows).toEqual([{ owner: 'd:' + sha256(res.body.token), name_key: 'mari néni', display_name: 'Mari Néni', daily_xp: '[]', daily_minutes: '[]', updated_at: '2026-11-03T12:00:00.000Z' }]);
+    expect(rows).toEqual([{ owner: 'd:' + sha256(res.body.token), name_key: 'mari néni', display_name: 'Mari Néni', daily_xp: '[]', daily_minutes: '[]', daily_sections: '[]', updated_at: '2026-11-03T12:00:00.000Z' }]);
     expect(JSON.stringify(cloud.rows('SELECT * FROM board_joins'))).not.toContain(res.body.token);
     expect(JSON.stringify(rows)).not.toContain(res.body.token);
     expect(cloud.rows('SELECT * FROM board_joins')).toEqual([{ ip: '10.0.0.1', day: '2026-11-03', count: 1 }]);
@@ -222,7 +222,7 @@ describe('PUT /api/board/xp', () => {
     const { token } = (await cloud.login('  ana ', '1234')).body; // typed in lower case with spaces: the account keeps the typed form, trimmed
     expect(boardCount(cloud)).toBe(0); // logging in alone puts nobody on the board
     expect((await cloud.push(token, [[TUE, 125]])).status).toBe(200);
-    expect(cloud.rows('SELECT * FROM board')).toEqual([{ owner: 'u:ana', name_key: 'ana', display_name: 'ana', daily_xp: '[["2026-11-03",125]]', daily_minutes: '[]', updated_at: '2026-11-03T12:00:00.000Z' }]);
+    expect(cloud.rows('SELECT * FROM board')).toEqual([{ owner: 'u:ana', name_key: 'ana', display_name: 'ana', daily_xp: '[["2026-11-03",125]]', daily_minutes: '[]', daily_sections: '[]', updated_at: '2026-11-03T12:00:00.000Z' }]);
     await cloud.push(token, [[MON, 5]]);
     expect(boardCount(cloud)).toBe(1);
     expect(storedDays(cloud, 'ana')).toBe('[["2026-11-02",5]]');
@@ -694,5 +694,44 @@ describe('the board tables', () => {
       const res = await cloud.call(method, path);
       expect([method, path, res.status]).toEqual([method, path, 405]);
     }
+  });
+});
+
+describe('the minutes per part of the app', () => {
+  const KEY = 'k'.repeat(32);
+  const pushSections = (cloud: Cloud, token: string, sections: unknown) => cloud.call('PUT', '/api/board/xp', { token, body: { days: [[TUE, 100]], minutes: [[TUE, 9]], sections } });
+
+  it('reach the admin page summed per section, for a device and a web account, and nobody else', async () => {
+    const cloud = await startCloud({ ADMIN_KEY: KEY });
+    const bela = (await cloud.join('Bela')).body.token as string;
+    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    await pushSections(cloud, bela, [[MON, { words: 4 }], [TUE, { words: 5, speaking: 2 }]]);
+    clock += 1000;
+    await pushSections(cloud, ana, [[TUE, { grammar: 3 }]]);
+    const { status, body, text } = await cloud.call('GET', '/api/admin/stats', { token: KEY });
+    expect(status).toBe(200);
+    expect(body.players).toEqual([
+      { name: 'Ana', web: true, xp: 10, minutes: 9, sections: { grammar: 3 }, lastPush: '2026-11-03T12:00:01.000Z' },
+      { name: 'Bela', web: false, xp: 10, minutes: 9, sections: { words: 9, speaking: 2 }, lastPush: '2026-11-03T12:00:00.000Z' },
+    ]);
+    expect(text).not.toContain(sha256(bela));
+    expect((await cloud.board(bela)).text).not.toMatch(/speaking|sections/);
+    expect((await cloud.call('GET', '/api/admin/stats', { token: bela })).status).toBe(401);
+  });
+
+  it('keep the larger figure, survive an old client, junk and a restart, and go when the player leaves', async () => {
+    const cloud = await startCloud({ ADMIN_KEY: KEY });
+    const { token } = (await cloud.join('Bela')).body;
+    const stored = () => cloud.rows('SELECT daily_sections FROM board')[0]?.daily_sections;
+    await pushSections(cloud, token, [[TUE, { words: 5 }]]);
+    await pushSections(cloud, token, [[TUE, { words: 2, exam: 1 }], ['2026-01-01', { words: 9 }], [MON, { hack: 3, words: -1, grammar: 1.5 }], 'x', [TUE, null]]);
+    const kept = '[["2026-11-02",{}],["2026-11-03",{"words":5,"exam":1}]]';
+    expect(stored()).toBe(kept);
+    expect((await cloud.push(token, [[TUE, 1]], [[TUE, 1]])).status).toBe(200);
+    expect((await pushSections(cloud, token, 'junk')).status).toBe(200);
+    cloud.restart();
+    expect(stored()).toBe(kept);
+    await cloud.leave(token);
+    expect(stored()).toBeUndefined();
   });
 });

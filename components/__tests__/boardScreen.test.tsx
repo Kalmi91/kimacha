@@ -99,7 +99,7 @@ describe('BoardScreen', () => {
       'GET /api/board': () => answer(200, BOARD),
     });
     const view = renderScreen();
-    expect(await view.findByText('Other learners can see your name and your weekly XP.')).toBeTruthy();
+    expect(await view.findByText(/Other learners can see your name.*The developer also sees how many minutes/)).toBeTruthy();
     expect(mockFetch).not.toHaveBeenCalled();
     // no data before joining: three faint "?" columns, no panel, no bottom bar
     expect(view.getAllByText('?', { includeHiddenElements: true })).toHaveLength(3);

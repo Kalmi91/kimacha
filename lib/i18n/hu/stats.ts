@@ -71,7 +71,7 @@ const hu: typeof en = {
     title: 'Heti rangsor',
     rankLine: (rank: number, xp: number) => `${rank}. hely · ${xp} XP`,
     joinPrompt: 'Adj meg egy nevet, és meglátod, hol állsz a többiekhez képest.',
-    joinWarning: 'A neved és a heti XP-d a többi tanuló is látja.',
+    joinWarning: 'A nevedet, a heti XP-det és a tanulási idődet a többi tanuló is látja. A fejlesztő azt is látja, hány percet töltesz az app egyes részeiben.',
     namePlaceholder: 'Becenév',
     join: 'Csatlakozom',
     nameTaken: 'Ez a név foglalt, válassz másikat.',

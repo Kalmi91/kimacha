@@ -156,9 +156,16 @@ textarea {
 <div class="wrap" id="wrap" hidden>
 <table>
 <thead>
-<tr><th>Név</th><th>Nyelvpár</th><th>Szint</th><th class="num">Perc (7 nap)</th><th class="num">Perc összesen</th><th class="num">Aktív napok</th><th>Utolsó aktív nap</th><th class="num">XP</th><th class="num">Sorozat (most/max)</th><th class="num">Belépések</th><th>Utolsó belépés</th><th>Első belépés</th><th>Utolsó mentés</th><th class="num">Haladás (KB)</th></tr>
+<tr><th>Név</th><th>Nyelvpár</th><th>Szint</th><th class="num">Szó</th><th class="num">Nyelvtan lecke</th><th class="num">Mondat</th><th class="num">Történet, hallgatás</th><th class="num">Vizsga</th><th class="num">Perc (7 nap)</th><th class="num">Perc összesen</th><th class="num">Aktív napok</th><th>Utolsó aktív nap</th><th class="num">XP</th><th class="num">Sorozat (most/max)</th><th class="num">Belépések</th><th>Utolsó belépés</th><th>Első belépés</th><th>Utolsó mentés</th><th class="num">Haladás (KB)</th></tr>
 </thead>
 <tbody id="rows"></tbody>
+</table>
+<h2>Ki mit használ (perc, legutóbbi 14 nap)</h2>
+<table>
+<thead>
+<tr><th>Név</th><th>Hol</th><th class="num">XP</th><th class="num">Perc</th><th class="num">Szavak</th><th class="num">Nyelvtan</th><th class="num">Mondatok</th><th class="num">Beszéd</th><th class="num">Gyakorlás</th><th class="num">Vizsga</th><th class="num">Egyéb</th><th>Utolsó küldés</th></tr>
+</thead>
+<tbody id="playerRows"></tbody>
 </table>
 <h2>Források (megosztott linkek)</h2>
 <table>
@@ -220,6 +227,9 @@ textarea {
       cell(tr, u.name);
       cell(tr, u.pair || '-');
       cell(tr, u.level || '-');
+      ['words', 'grammar', 'sentences', 'speaking', 'exams'].forEach(function (part) {
+        cell(tr, String(u.done[part]), 'num');
+      });
       cell(tr, String(u.minutes7d), 'num');
       cell(tr, String(u.minutesTotal), 'num');
       cell(tr, String(u.activeDays), 'num');
@@ -234,6 +244,22 @@ textarea {
       rowsEl.appendChild(tr);
     });
     wrap.hidden = false;
+  }
+  function showPlayers(players) {
+    var el = document.getElementById('playerRows');
+    el.textContent = '';
+    (players || []).forEach(function (p) {
+      var tr = document.createElement('tr');
+      cell(tr, p.name);
+      cell(tr, p.web ? 'web' : 'app');
+      cell(tr, String(p.xp), 'num');
+      cell(tr, String(p.minutes), 'num');
+      ['words', 'grammar', 'sentences', 'speaking', 'practice', 'exam', 'other'].forEach(function (section) {
+        cell(tr, String(p.sections[section] || 0), 'num');
+      });
+      cell(tr, when(p.lastPush));
+      el.appendChild(tr);
+    });
   }
   function showFunnel(funnel) {
     var el = document.getElementById('funnelRows');
@@ -507,6 +533,7 @@ textarea {
       .then(function (data) {
         if (data) {
           show(data.users);
+          showPlayers(data.players);
           showFunnel(data.funnel);
           loadCrashes(key);
           adminKey = key;

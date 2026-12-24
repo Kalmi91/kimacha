@@ -5,6 +5,7 @@
 import { Platform } from 'react-native';
 
 import { getDb } from '@/lib/database';
+import type { SectionDay } from '@/lib/usageSections';
 import type { CloudErrorCode } from './api';
 import { NATIVE_BASE_URL } from './origin';
 import { loadSession } from './session';
@@ -100,12 +101,12 @@ export function rejoinBoard(token: string): Promise<BoardResult<{ displayName: s
 }
 
 // Replaces the server's copy of the caller's daily XP (the last days, tenths of an XP) and, with `minutes`, of the daily learning
-// minutes. A worker from before the time ranking ignores the minutes; a client from before it sent none (the worker keeps the old ones).
-export function putBoardXp(token: string, days: BoardDay[], minutes?: BoardMinuteDay[]): Promise<BoardResult<Record<string, never>>> {
+// minutes and, with `sections`, of the minutes per part of the app (only the owner's admin page shows those). A worker from before the time ranking ignores the minutes; a client from before it sent none (the worker keeps the old ones).
+export function putBoardXp(token: string, days: BoardDay[], minutes?: BoardMinuteDay[], sections?: SectionDay[]): Promise<BoardResult<Record<string, never>>> {
   return call<Record<string, never>>('/api/board/xp', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...bearer(token) },
-    body: JSON.stringify(minutes ? { days, minutes } : { days }),
+    body: JSON.stringify({ days, minutes, sections }),
   });
 }
 

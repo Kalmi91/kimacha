@@ -103,7 +103,7 @@ describe('toAdminStats with damaged or hostile rows', () => {
       TODAY,
     );
     expect(Object.keys(stat).sort()).toEqual(
-      ['activeDays', 'firstLogin', 'lastActiveDay', 'lastLogin', 'lastSave', 'level', 'logins', 'longestStreak', 'minutes7d', 'minutesTotal', 'name', 'pair', 'progressKb', 'streak', 'xpTotal'].sort(),
+      ['activeDays', 'done', 'firstLogin', 'lastActiveDay', 'lastLogin', 'lastSave', 'level', 'logins', 'longestStreak', 'minutes7d', 'minutesTotal', 'name', 'pair', 'progressKb', 'streak', 'xpTotal'].sort(),
     );
     expect(JSON.stringify(stat)).not.toContain(secret);
   });
