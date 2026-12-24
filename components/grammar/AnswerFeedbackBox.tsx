@@ -32,6 +32,9 @@ function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 // Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge (except with `frame`).
 export const RESULT_TINT = 0.12;
 
+/** The fill of a wrong answer's box in the classic and brutal looks: what a coloured word inside has to be readable on. */
+export const wrongFill = (danger: string, paper: string) => mixColor(danger, paper, RESULT_TINT);
+
 export default function AnswerFeedbackBox({
   correct,
   children,
