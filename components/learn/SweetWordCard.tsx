@@ -46,7 +46,8 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
   const wide = useWideLayout();
   const art = itemId && wordArtFor(itemId) ? itemId : undefined;
   // beside the card (wide window) the cup is bigger and does not take the card's height
-  const scale = wide ? 1.5 : artScale(art ? height : height - TAB_HEADER_HEIGHT, fontScale);
+  // a word picture takes more height than the cup: at most three quarters, so that all of it is above the buttons
+  const scale = wide ? 1.5 : Math.min(artScale(height - TAB_HEADER_HEIGHT, fontScale), art ? 0.75 : 1);
   // "feliz / contento" stands in two tall lines: a smaller picture stays above the buttons
   const share = sides.word.includes(' / ') ? 0.72 : 1;
   return (
