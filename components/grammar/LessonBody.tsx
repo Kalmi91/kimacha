@@ -19,6 +19,7 @@ import { isVerbTable, planGridTable } from '@/lib/grammar/tableShape';
 import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 import { chipRunAt, isChipFollower } from '@/lib/grammar/chipGroups';
 import VerbChipsTable from '@/components/grammar/VerbChipsTable';
+import LetterSounds from '@/components/grammar/LetterSounds';
 import TapUsage from '@/components/grammar/TapUsage';
 import { useContentWidth, useWideLayout } from '@/lib/useWideLayout';
 
@@ -382,6 +383,15 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
                   ))}
                 </Card>
               ))}
+            </View>
+          );
+        }
+
+        if (block.kind === 'sounds') {
+          return (
+            <View key={i} style={[styles.section, reading]}>
+              <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
+              <LetterSounds block={block} contentLang={contentLang} />
             </View>
           );
         }

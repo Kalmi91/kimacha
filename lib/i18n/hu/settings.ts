@@ -106,6 +106,8 @@ const hu: typeof en = {
     noPileUpHint: 'A szavak napja csak akkor lép tovább, ha az aznapi ismétléssel végeztél, így a kihagyott nap nem tesz hozzá semmit.',
     newAmongReviews: 'Új szó az ismétlések közé',
     newAmongReviewsHint: '5 ismétlés után 1 új szó jön, a napi új szó kereten belül.',
+    dailyReminder: 'Napi emlékeztető',
+    dailyReminderHint: 'Értesítés azokon a napokon, amikor még nem nyitottad meg az appot, abban az időben, amikor legutóbb használtad (9:00 és 20:00 között). Egy hét kihagyás után leáll.',
     missCap: 'Elrontott kártya legfeljebb 3-szor',
     missCapHint: 'Az elrontott kártya aznap legfeljebb háromszor jön vissza, utána holnapig vár. Az ismétlés ütemezése nem változik.',
     strictAccentsHint: (letters: string) => `A hiányzó ékezet (${letters}) hibának számít gépeléskor.`,

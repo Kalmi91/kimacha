@@ -106,6 +106,8 @@ const es: typeof en = {
     noPileUpHint: 'Tus palabras solo avanzan un día cuando terminas los repasos de ese día, así que un día sin estudiar no añade nada.',
     newAmongReviews: 'Palabras nuevas entre los repasos',
     newAmongReviewsHint: 'Una palabra nueva después de cada 5 repasos, dentro de tu límite diario de palabras nuevas.',
+    dailyReminder: 'Recordatorio diario',
+    dailyReminderHint: 'Una notificación los días en que aún no has abierto la app, a la hora en que la usaste por última vez (entre las 9:00 y las 20:00). Se detiene tras una semana sin practicar.',
     missCap: 'Las tarjetas falladas vuelven como máximo 3 veces',
     missCapHint: 'Una tarjeta fallada vuelve como máximo tres veces ese día; después espera hasta mañana. Su calendario de repaso no cambia.',
     strictAccentsHint: (letters: string) => `Un acento que falta (${letters}) cuenta como error al escribir.`,

@@ -38,6 +38,7 @@ const de: typeof en = {
     errorNameTaken: 'Dieser Name ist in der Rangliste vergeben. Wähle einen anderen.',
     errorServer: 'Etwas ist schiefgelaufen. Versuche es gleich noch einmal.',
     loading: 'Dein Fortschritt wird geladen...',
+    loadSlow: 'Das dauert länger als sonst.',
     loadFailed: 'Dein Fortschritt konnte nicht geladen werden.',
     contentLoadFailed: 'Die Lektionen konnten nicht geladen werden. Prüfe deine Internetverbindung und versuche es noch einmal.',
     retry: 'Noch einmal',
