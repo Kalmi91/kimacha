@@ -105,6 +105,8 @@ const de: typeof en = {
     noPileUpHint: 'Deine Wörter rücken erst einen Tag weiter, wenn du die Wiederholungen dieses Tages erledigt hast. Ein ausgelassener Tag fügt nichts hinzu.',
     newAmongReviews: 'Neue Wörter zwischen den Wiederholungen',
     newAmongReviewsHint: 'Nach je 5 Wiederholungen kommt ein neues Wort, innerhalb deines Tageslimits für neue Wörter.',
+    dailyReminder: 'Tägliche Erinnerung',
+    dailyReminderHint: 'Eine Benachrichtigung an Tagen, an denen du die App noch nicht geöffnet hast, zu der Uhrzeit, zu der du sie zuletzt benutzt hast (zwischen 9:00 und 20:00 Uhr). Nach einer Woche ohne Üben hört sie auf.',
     missCap: 'Falsch beantwortete Karten höchstens 3-mal wiederholen',
     missCapHint: 'Eine falsch beantwortete Karte kommt an diesem Tag höchstens dreimal zurück und wartet danach bis morgen. Ihr Wiederholungsplan bleibt unverändert.',
     strictAccentsHint: (letters: string) => `Ein fehlender Akzent (${letters}) gilt beim Tippen als Fehler.`,

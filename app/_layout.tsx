@@ -13,6 +13,7 @@ import { startBoardSync } from '@/lib/cloud/boardSync';
 import { getDb } from '@/lib/database';
 import { initI18n, setLanguage, subscribeLanguage } from '@/lib/i18n';
 import { FORCED_PAIR, needsPairCorrection } from '@/lib/languages';
+import { watchDailyReminder } from '@/lib/dailyReminder';
 import { LearnerProvider, LearnerStore, useLearner } from '@/lib/learner';
 import { wantMaria, watchMariaTaps } from '@/lib/speech/chat/tap';
 import { talkAvailable } from '@/lib/speech/talk/config';
@@ -184,9 +185,11 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
     startUsageTimer();
     // The TTS engine stops when switching to the background / foreground, so it does not get stuck.
     const unwatchSpeech = watchAppStateForSpeech();
+    const unwatchReminder = watchDailyReminder();
     return () => {
       stopUsageTimer();
       unwatchSpeech();
+      unwatchReminder();
     };
   }, []);
 

@@ -17,3 +17,11 @@ export function setFlag(key: string): void {
     // not stored: the next start behaves as the first one
   }
 }
+
+export function clearFlag(key: string): void {
+  try {
+    Storage.removeItemSync(key);
+  } catch {
+    // still set: the next clear tries again
+  }
+}

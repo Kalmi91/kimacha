@@ -124,6 +124,12 @@ ones are by Joseph Sardin, [bigsoundbank.com](https://bigsoundbank.com), release
 | Spoon in a mug | [bigsoundbank.com](https://bigsoundbank.com/spoon-into-a-mug-of-coffee-s0410.html) |
 | Apartment door | [bigsoundbank.com](https://bigsoundbank.com/apartment-door-closing-1-s1704.html) |
 
+## Letter sounds of the Hungarian lesson: Supertonic 3
+
+The recordings in `assets/letter-sounds/` are machine-generated speech, made with the Supertonic 3 model of Supertone Inc.
+(github.com/supertone-inc/supertonic; code under the MIT License, model under OpenRAIL-M) by `scripts/letter-sounds.py`. The model
+itself is not part of the app.
+
 ## Fonts
 
 The fonts in `assets/fonts/` are bundled so the app themes look the same on every device. The copyright

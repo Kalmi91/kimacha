@@ -5,6 +5,48 @@
   "title": { "en": "Sounds and letters: the Hungarian ABC", "es": "Sonidos y letras: el abecedario húngaro" },
   "body": [
     {
+      "kind": "sounds",
+      "id": "letter-sounds",
+      "title": {"en": "Letters and sounds", "es": "Letras y sonidos"},
+      "ipa": {"a": "ɒ", "á": "aː", "b": "b", "cs": "tʃ", "e": "ɛ", "é": "eː", "f": "f", "gy": "ɟ", "h": "h", "í": "iː", "j": "j", "k": "k", "l": "l", "ny": "ɲ", "ö": "ø", "ő": "øː", "r": "r", "s": "ʃ", "sz": "s", "t": "t", "ty": "c", "ú": "uː", "ü": "y", "ű": "yː", "v": "v", "z": "z", "zs": "ʒ"},
+      "words": [
+        {"word": "szív", "parts": ["sz", "í", "v"], "tr": {"en": "heart", "es": "corazón"}},
+        {"word": "ház", "parts": ["h", "á", "z"], "tr": {"en": "house", "es": "casa"}},
+        {"word": "sajt", "parts": ["s", "a", "j", "t"], "tr": {"en": "cheese", "es": "queso"}},
+        {"word": "zseb", "parts": ["zs", "e", "b"], "tr": {"en": "pocket", "es": "bolsillo"}},
+        {"word": "cső", "parts": ["cs", "ő"], "tr": {"en": "pipe", "es": "tubo"}},
+        {"word": "nyár", "parts": ["ny", "á", "r"], "tr": {"en": "summer", "es": "verano"}},
+        {"word": "tyúk", "parts": ["ty", "ú", "k"], "tr": {"en": "hen", "es": "gallina"}},
+        {"word": "gyík", "parts": ["gy", "í", "k"], "tr": {"en": "lizard", "es": "lagartija"}},
+        {"word": "kör", "parts": ["k", "ö", "r"], "tr": {"en": "circle", "es": "círculo"}},
+        {"word": "fű", "parts": ["f", "ű"], "tr": {"en": "grass", "es": "hierba"}},
+        {"word": "fül", "parts": ["f", "ü", "l"], "tr": {"en": "ear", "es": "oreja"}},
+        {"word": "kéz", "parts": ["k", "é", "z"], "tr": {"en": "hand", "es": "mano"}}
+      ],
+      "groups": [
+        [{"letter": "s", "word": "sapka", "tr": {"en": "cap", "es": "gorra"}}, {"letter": "sz", "word": "szia", "tr": {"en": "hi", "es": "hola"}}, {"letter": "zs", "word": "zseb", "tr": {"en": "pocket", "es": "bolsillo"}}, {"letter": "cs", "word": "csirke", "tr": {"en": "chicken", "es": "pollo"}}],
+        [{"letter": "gy", "word": "gyerek", "tr": {"en": "child", "es": "niño"}}, {"letter": "ny", "word": "anya", "tr": {"en": "mother", "es": "madre"}}, {"letter": "ty", "word": "tyúk", "tr": {"en": "hen", "es": "gallina"}}],
+        [{"letter": "ö", "word": "öt", "tr": {"en": "five", "es": "cinco"}}, {"letter": "ő", "word": "nő", "tr": {"en": "woman", "es": "mujer"}}],
+        [{"letter": "ü", "word": "ül", "tr": {"en": "sits", "es": "está sentado"}}, {"letter": "ű", "word": "fű", "tr": {"en": "grass", "es": "hierba"}}]
+      ],
+      "duels": [
+        [{"word": "kor", "tr": {"en": "age", "es": "edad"}}, {"word": "kór", "tr": {"en": "disease", "es": "enfermedad"}}],
+        [{"word": "öt", "tr": {"en": "five", "es": "cinco"}}, {"word": "őt", "tr": {"en": "him or her", "es": "a él o a ella"}}],
+        [{"word": "hat", "tr": {"en": "six", "es": "seis"}}, {"word": "hát", "tr": {"en": "back (of the body)", "es": "espalda"}}],
+        [{"word": "út", "tr": {"en": "road", "es": "camino"}}, {"word": "üt", "tr": {"en": "hits", "es": "golpea"}}],
+        [{"word": "só", "tr": {"en": "salt", "es": "sal"}}, {"word": "szó", "tr": {"en": "word", "es": "palabra"}}],
+        [{"word": "sík", "tr": {"en": "flat", "es": "plano"}}, {"word": "csík", "tr": {"en": "stripe", "es": "raya"}}],
+        [{"word": "sír", "tr": {"en": "cries", "es": "llora"}}, {"word": "zsír", "tr": {"en": "fat", "es": "grasa"}}],
+        [{"word": "vagy", "tr": {"en": "or", "es": "o"}}, {"word": "vaj", "tr": {"en": "butter", "es": "mantequilla"}}],
+        [{"word": "kor", "tr": {"en": "age", "es": "edad"}}, {"word": "kör", "tr": {"en": "circle", "es": "círculo"}}],
+        [{"word": "kerek", "tr": {"en": "round", "es": "redondo"}}, {"word": "kérek", "tr": {"en": "I ask for", "es": "pido"}}],
+        [{"word": "zár", "tr": {"en": "lock", "es": "cerradura"}}, {"word": "szár", "tr": {"en": "stem", "es": "tallo"}}],
+        [{"word": "hurok", "tr": {"en": "loop", "es": "lazo"}}, {"word": "húrok", "tr": {"en": "strings (of a guitar)", "es": "cuerdas (de guitarra)"}}],
+        [{"word": "kar", "tr": {"en": "arm", "es": "brazo"}}, {"word": "kár", "tr": {"en": "damage", "es": "daño"}}],
+        [{"word": "ver", "tr": {"en": "beats", "es": "pega"}}, {"word": "vér", "tr": {"en": "blood", "es": "sangre"}}]
+      ]
+    },
+    {
       "kind": "text",
       "text": {
         "en": "Hungarian is spelled the way it is said: each letter has one sound, always, so once you know the sounds you can read any word aloud. Three things are new. First, vowels come in short and long pairs (a and á, o and ó, ö and ő ...), and the accent only marks LENGTH, never stress. Second, some sounds are written with two or three signs (cs, sz, zs, gy, ny, ty, ly, dz, dzs), but each is one letter of the alphabet. Third, the stress is always on the FIRST syllable, and a doubled consonant (tt, ll, ssz) is held twice as long. The alphabet: a á b c cs d dz dzs e é f g gy h i í j k l ly m n ny o ó ö ő p q r s sz t ty u ú ü ű v w x y z zs.",

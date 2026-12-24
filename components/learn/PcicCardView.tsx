@@ -32,6 +32,7 @@ import MistakesEntry from '@/components/learn/MistakesEntry'; import OtherWordNo
 import LookHeader from '@/components/learn/LookHeader';
 import { useSkin } from '@/lib/useSkin';
 import { ColumnWidth, useWideLayout } from '@/lib/useWideLayout';
+import TomorrowNote from '@/components/learn/TomorrowNote';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
 import FatigueOffer from '@/components/learn/FatigueOffer';
 import RetypePractice, { useRetypeRowScroll, type RetypeHandle } from '@/components/learn/RetypePractice';
@@ -321,9 +322,7 @@ export default function PcicCardView({
           <DoneBadge />
           <TitleText variant="title" style={[styles.title, { color: colors.text }]}>{s.pcic.doneTitle}</TitleText>
         </View>
-        {parkedCards.length > 0 && (
-          <Text testID="learn-parked-note" style={{ color: colors.text, textAlign: 'center' }}>{s.pcic.parkedNote(parkedCards.length)}</Text>
-        )}
+        <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} color={colors.text} />
         {g.brutal ? (
           <View style={styles.tilesRow}>
             {([['b', sessionAnswered, s.pcic.tileAnswered], ['paper', sessionNew, s.pcic.tileNew], ['a', sessionAgain, s.pcic.tileAgain]] as const).map(([fill, n, label]) => (
