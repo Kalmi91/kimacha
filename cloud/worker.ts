@@ -8,8 +8,8 @@ import { nameKey } from '../lib/cloud/validate';
 import { ADMIN_PAGE } from './admin';
 import * as forum from './forum';
 import { handleMove } from './move';
-import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
-import type { AdminUserRow, FunnelRow } from './logic';
+import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, mergeBoardSections, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseBoardSections, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminPlayers, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
+import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
 
@@ -126,6 +126,8 @@ export class KimachaUsers extends DurableObject<Env> {
     // it gets the column here, and a row nobody pushed minutes to keeps '[]'.
     const boardColumns = new Set(sql.exec<{ name: string }>('PRAGMA table_info(board)').toArray().map((c) => c.name));
     if (!boardColumns.has('daily_minutes')) sql.exec("ALTER TABLE board ADD COLUMN daily_minutes TEXT NOT NULL DEFAULT '[]'");
+    // `daily_sections`: the learning minutes per day and part of the app, a JSON array of [date, { section: minutes }]; only /admin reads it.
+    if (!boardColumns.has('daily_sections')) sql.exec("ALTER TABLE board ADD COLUMN daily_sections TEXT NOT NULL DEFAULT '[]'");
     sql.exec('CREATE TABLE IF NOT EXISTS board_joins (ip TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, day))');
     // An account that left the board (DELETE /api/board/me) stays off it: its next automatic push would otherwise put it back.
     sql.exec('CREATE TABLE IF NOT EXISTS board_optout (name_key TEXT PRIMARY KEY)');
@@ -431,6 +433,11 @@ export class KimachaUsers extends DurableObject<Env> {
       const stored = sql.exec<{ daily_minutes: string }>('SELECT daily_minutes FROM board WHERE owner = ?', caller.owner).toArray()[0]?.daily_minutes ?? '[]';
       sql.exec('UPDATE board SET daily_minutes = ? WHERE owner = ?', JSON.stringify(mergeBoardMinutes(stored, minutes, utcToday)), caller.owner);
     }
+    const sections = parseBoardSections(body, utcToday);
+    if (sections) {
+      const stored = sql.exec<{ daily_sections: string }>('SELECT daily_sections FROM board WHERE owner = ?', caller.owner).toArray()[0]?.daily_sections ?? '[]';
+      sql.exec('UPDATE board SET daily_sections = ? WHERE owner = ?', JSON.stringify(mergeBoardSections(stored, sections, utcToday)), caller.owner);
+    }
     return json({});
   }
 
@@ -472,7 +479,8 @@ export class KimachaUsers extends DurableObject<Env> {
       )
       .toArray();
     const funnel = this.ctx.storage.sql.exec<FunnelRow>('SELECT day, src, event, count FROM funnel').toArray();
-    return json({ users: toAdminStats(rows, new Date().toISOString().slice(0, 10)), funnel: toFunnelStats(funnel) });
+    const players = this.ctx.storage.sql.exec<AdminPlayerRow>("SELECT display_name, substr(owner, 1, 1) AS kind, daily_xp, daily_minutes, daily_sections, updated_at FROM board").toArray();
+    return json({ users: toAdminStats(rows, new Date().toISOString().slice(0, 10)), players: toAdminPlayers(players), funnel: toFunnelStats(funnel) });
   }
 
   private getNews(): Response {

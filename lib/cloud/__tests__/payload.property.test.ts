@@ -89,12 +89,12 @@ describe('usageSummary properties', () => {
 
   it('does not throw on any string, nor on a payload with any JSON in the fields it reads', () => {
     const junk = fc.jsonValue();
-    const states = fc.record({ onboarding: junk, userLevels: junk, usageMinutes: junk, dailyXp: junk, streak: junk }, { requiredKeys: [] });
+    const states = fc.record({ onboarding: junk, userLevels: junk, usageMinutes: junk, dailyXp: junk, streak: junk, pcicCards: junk, gameProgress: junk }, { requiredKeys: [] });
     const payloads = fc.oneof(fc.string({ unit: 'binary', maxLength: 300 }), fc.json(), states.map((s) => payloadOf({ v: 1, ...s })), states.map((s) => JSON.stringify({ v: 1, store: s, resume: {} })));
     fc.assert(
       fc.property(payloads, (payload) => {
         const sum = usageSummary(payload, TODAY);
-        expect(Object.keys(sum).sort()).toEqual(['activeDays', 'lastActiveDay', 'level', 'longestStreak', 'minutes7d', 'minutesTotal', 'pair', 'streak', 'xpTotal']);
+        expect(Object.keys(sum).sort()).toEqual(['activeDays', 'done', 'lastActiveDay', 'level', 'longestStreak', 'minutes7d', 'minutesTotal', 'pair', 'streak', 'xpTotal']);
         for (const k of ['pair', 'level', 'lastActiveDay'] as const) expect(sum[k] === null || typeof sum[k] === 'string').toBe(true);
         for (const k of COUNTERS) expect(typeof sum[k]).toBe('number');
       }),

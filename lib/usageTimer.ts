@@ -1,5 +1,7 @@
 import { AppState, type AppStateStatus } from 'react-native';
 import { getDb } from './database';
+import type { UsageSection } from './usageSections';
+import { addSectionMinute } from './usageSectionsDb';
 import { isDailyMilestone } from './usageMilestones';
 import { localDateString } from './usageStats';
 
@@ -43,6 +45,7 @@ let intervalId: ReturnType<typeof setInterval> | null = null;
 let appStateSub: { remove: () => void } | null = null;
 let appState: AppStateStatus = 'active';
 let lastInteractionAt = 0;
+let lastSection: UsageSection = 'other'; // where the last counted touch was; a full minute goes to it
 let activeSeconds = 0; // partial progress toward the next full minute (0-59)
 let sessionMinutes = 0; // full active minutes accrued in this app run
 let currentDay: string | null = null; // local calendar day the ticks belong to
@@ -85,6 +88,9 @@ function tick() {
       .catch(() => {
         // a failed write skips the daily milestone check of this minute
       });
+    addSectionMinute(lastSection).catch(() => {
+      // a failed write only loses this minute's section
+    });
     if (SESSION_MILESTONES.includes(sessionMinutes)) {
       emitMilestone({ scope: 'session', minutes: sessionMinutes });
     }
@@ -165,7 +171,8 @@ export function stopUsageTimer(): void {
   appStateSub = null;
 }
 
-export function noteInteraction(): void {
+export function noteInteraction(section: UsageSection = 'other'): void {
+  lastSection = section;
   lastInteractionAt = Date.now();
 }
 
@@ -192,6 +199,7 @@ export function __resetForTests(): void {
   stopUsageTimer();
   appState = 'active';
   lastInteractionAt = 0;
+  lastSection = 'other';
   activeSeconds = 0;
   sessionMinutes = 0;
   currentDay = null;

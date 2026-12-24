@@ -20,6 +20,7 @@ import { useSkin } from '@/lib/useSkin';
 import { brutalHeaderOptions } from '@/lib/brutalHeader';
 import { startUsageTimer, stopUsageTimer, noteInteraction } from '@/lib/usageTimer';
 import { touchCountsAsLearning } from '@/lib/usageRoutes';
+import { sectionOf } from '@/lib/usageSections';
 import { noteSpeechTouch, watchAppStateForSpeech } from '@/lib/speech';
 import { applyWebTestParams, getWebTestParams } from '@/lib/webTestHooks';
 import { useAppResume } from '@/lib/useAppResume';
@@ -171,7 +172,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         // The gap below the screens is painted by the look, not by the white window.
         style={[{ flex: 1, paddingBottom: gutter }, skin.look && { backgroundColor: g.bg }]}
         onStartShouldSetResponderCapture={() => {
-          if (touchCountsAsLearning(segments)) noteInteraction(); // not on the board and settings screens
+          if (touchCountsAsLearning(segments)) noteInteraction(sectionOf(segments)); // not on the board and settings screens
           noteSpeechTouch(); // the first touch lets the automatic read-aloud speak again
           return false; // never claim the touch, just observe it
         }}

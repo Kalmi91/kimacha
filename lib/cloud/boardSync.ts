@@ -5,6 +5,7 @@ import { AppState, Platform } from 'react-native';
 
 import { getDb } from '@/lib/database';
 import { onXpChanged } from '@/lib/dailyXp';
+import { loadSectionDays } from '@/lib/usageSectionsDb';
 import { buildDayRange } from '@/lib/usageStats';
 import { boardToken, putBoardXp, type BoardDay, type BoardMinuteDay } from './board';
 
@@ -31,7 +32,7 @@ async function pushOnce(): Promise<void> {
   try {
     const token = await boardToken();
     if (!token) return;
-    const res = await putBoardXp(token, await boardPayload(), await boardMinutesPayload());
+    const res = await putBoardXp(token, await boardPayload(), await boardMinutesPayload(), await loadSectionDays(BOARD_DAYS));
     if (!res.ok && res.error === 'bad_token' && Platform.OS !== 'web') await getDb().setBoardIdentity(null);
   } catch {
     // the next trigger tries again

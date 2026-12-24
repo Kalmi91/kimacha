@@ -180,7 +180,7 @@ describe('adminAuthorized', () => {
   });
 });
 
-const EMPTY_USAGE: UsageSummary = { pair: null, level: null, minutesTotal: 0, minutes7d: 0, activeDays: 0, lastActiveDay: null, xpTotal: 0, streak: 0, longestStreak: 0 };
+const EMPTY_USAGE: UsageSummary = { pair: null, level: null, minutesTotal: 0, minutes7d: 0, activeDays: 0, lastActiveDay: null, xpTotal: 0, streak: 0, longestStreak: 0, done: { words: 0, grammar: 0, sentences: 0, speaking: 0, exams: 0 } };
 const TODAY = '2026-10-28';
 
 describe('toAdminStats', () => {
@@ -256,6 +256,27 @@ describe('usageSummary', () => {
     expect(sum).toEqual({ ...EMPTY_USAGE, pair: 'en→es', minutesTotal: 4, minutes7d: 4, activeDays: 1, lastActiveDay: TODAY });
   });
 
+  it('counts what was done in each part of the app, over every language pair', () => {
+    const rows = (...states: string[]) => states.map((state, i) => ['i' + i, { state, data: null }]);
+    const { done } = usageSummary(
+      payloadOf({
+        pcicCards: [['en-es|o1', { lastReview: '2026-10-01' }], ['en-es|o2', { lastReview: null }], ['hu-en|e1', { lastReview: '2026-10-02' }]],
+        gameProgress: [
+          ['en-es:grammar-course', rows('done', 'open')],
+          ['hu-en:grammar-course', rows('done')],
+          ['en-es:sentence-ladder', rows('rung2', 'learned', 'rung1')],
+          ['en-es:speech-stories', rows('done')],
+          ['en-es:speech-listening', rows('done')],
+          ['en-es:level-exam', rows('failed')],
+          ['en-es:mock-exam', rows('passed', 'open')],
+          ['en-es:app-resume', rows('done')],
+        ],
+      }),
+      TODAY,
+    );
+    expect(done).toEqual({ words: 2, grammar: 2, sentences: 2, speaking: 2, exams: 2 });
+  });
+
   it('takes the level of the onboarding pair, else the first entry', () => {
     const levels = [
       ['es-en', { level: 'A2' }],
@@ -302,6 +323,7 @@ describe('usageSummary', () => {
     await store.addUsageMinute('2026-10-27');
     await store.addUsageMinute('2026-10-28');
     await store.addDailyXpTenths('2026-10-28', 25);
+    await store.writeGameProgress('en-es', 'grammar-course', 'ser', 'done');
     const payload = JSON.stringify({ v: PAYLOAD_VERSION, store: store.serializeState(), resume: {} });
     expect(usageSummary(payload, TODAY)).toEqual({
       pair: 'en→es',
@@ -313,6 +335,7 @@ describe('usageSummary', () => {
       xpTotal: 3,
       streak: 3,
       longestStreak: 7,
+      done: { words: 0, grammar: 1, sentences: 0, speaking: 0, exams: 0 },
     });
   });
 });

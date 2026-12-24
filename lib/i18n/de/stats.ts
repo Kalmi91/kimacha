@@ -72,7 +72,7 @@ const de: typeof en = {
     title: 'Wochenrangliste',
     rankLine: (rank: number, xp: number) => `Platz ${rank} · ${xp} XP`,
     joinPrompt: 'Wähle einen Namen und sieh, wo du unter den anderen Lernenden stehst.',
-    joinWarning: 'Andere Lernende sehen deinen Namen und deine Wochen-XP.',
+    joinWarning: 'Andere Lernende sehen deinen Namen, deine Wochen-XP und deine Lernzeit. Der Entwickler sieht auch, wie viele Minuten du in jedem Teil der App verbringst.',
     namePlaceholder: 'Spitzname',
     join: 'Mitmachen',
     nameTaken: 'Dieser Name ist vergeben, wähle einen anderen.',
