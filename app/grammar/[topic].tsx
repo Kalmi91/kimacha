@@ -24,6 +24,7 @@ import { onActiveMinute } from '@/lib/usageTimer';
 import GrammarRoundEnd from '@/components/grammar/GrammarRoundEnd';
 import ToExercisesButton from '@/components/grammar/ToExercisesButton';
 import LessonBody from '@/components/grammar/LessonBody';
+import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import LessonTest from '@/components/grammar/LessonTest';
 import A2Lesson from '@/components/grammar/practice/A2Lesson';
 import PracticeLesson from '@/components/grammar/practice/PracticeLesson';
@@ -443,6 +444,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
               ? lessonButton('grammar-start-tabledeck', s.grammar.practiceTable(tableDeckCells.length), () => router.push(`/grammar/deck/${topicId}` as never), true, true)
               : undefined
           }
+          soundBoard={lesson.body.some((b) => b.kind === 'sounds') ? <SoundBoard contentLang={contentLang as ContentLang} /> : undefined}
           renderTableDrill={(tables, index) => {
             // a tableDrill block: a group's own deck (only these tables' cells); the bottom button keeps the whole lesson.
             const n = tableDrillCells(tableDeckCells, tables).length;

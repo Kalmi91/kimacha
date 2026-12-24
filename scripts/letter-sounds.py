@@ -1,4 +1,4 @@
-"""Makes the recordings of the letter lesson (data/games/grammar/hu/kiejtes-abc.json, block "sounds") as bundled mp3 files and
+"""Makes the recordings of the sound lessons (data/grammar/sounds-hu.json) as bundled mp3 files and
 the table of them (lib/letterSoundFiles.ts). The voice is Supertonic 3; Whisper listens to every word, and a word that it hears
 as something else is made again, so a take that says the wrong word is not kept.
 
@@ -27,11 +27,15 @@ TRIES = 8
 BATCH = 8
 
 # In Hungarian the voice says "zs" as "s", so words with it are spoken in a language that writes the same sounds as ž.
-FOREIGN = {'zseb': ('Žeb.', 'hr'), 'zsír': ('Žír.', 'sk')}
-SHORT_VOWELS = 'aeöü'
-LONG_VOWELS = 'áéíőúű'
+FOREIGN = {'zseb': ('Žeb.', 'hr'), 'zsír': ('Žír.', 'sk'), 'dzsem': ('Džem.', 'hr'), 'dzseki': ('Džeki.', 'hr')}
+# A syllable that Whisper writes as the nearest real word.
+HEARD_AS = {'tí': 'ti'}
+SHORT_VOWELS = 'aeioöuü'
+LONG_VOWELS = 'áéíóőúű'
 # These can be said alone; the other consonants keep the start of an ö after them.
-NOISES = {'s': ('Sö.', 'hu'), 'sz': ('Szö.', 'hu'), 'f': ('Fö.', 'hu'), 'cs': ('Csö.', 'hu'), 'z': ('Zö.', 'hu'), 'zs': ('Žir.', 'hr')}
+NOISES = {'s': ('Sö.', 'hu'), 'sz': ('Szö.', 'hu'), 'f': ('Fö.', 'hu'), 'cs': ('Csö.', 'hu'), 'c': ('Cö.', 'hu'), 'z': ('Zö.', 'hu'), 'zs': ('Žir.', 'hr')}
+# Said with the start of a vowel after them, but in a language that writes the sound the voice gets right.
+FOREIGN_LETTERS = {'dzs': ('Džö.', 'hr')}
 VOICED = ('z', 'zs')  # the hum starts before the hiss
 SHORT_VOWEL_S = 0.15
 AFTER_CONSONANT_S = 0.12
@@ -102,7 +106,7 @@ def sound(voice: sherpa_onnx.OfflineTts, letter: str) -> tuple[np.ndarray, float
         audio = speak(voice, letter.upper() + '.')
         return audio[:vowel_start(audio) + int(SHORT_VOWEL_S * RATE)], 1
     if letter not in NOISES:
-        audio = speak(voice, letter.capitalize() + 'ö.')
+        audio = speak(voice, *FOREIGN_LETTERS.get(letter, (letter.capitalize() + 'ö.', 'hu')))
         return audio[:vowel_start(audio) + int(AFTER_CONSONANT_S * RATE)], 1
     audio = speak(voice, *NOISES[letter])
     start, end = longest_run(noise_frames(audio))
@@ -130,10 +134,11 @@ def save(name: str, audio: np.ndarray, tempo: float = 1) -> None:
 def main() -> None:
     voice = load_voice(Path(sys.argv[1]))
     listener = load_listener(Path(sys.argv[2]))
-    lesson = json.loads((ROOT / 'data/games/grammar/hu/kiejtes-abc.json').read_text('utf-8'))
-    block = next(b for b in lesson['body'] if b['kind'] == 'sounds')
-    words = sorted({w['word'] for w in block['words']} | {w['word'] for d in block['duels'] for w in d} | {l['word'] for g in block['groups'] for l in g})
-    letters = sorted({p for w in block['words'] for p in w['parts']} | {l['letter'] for g in block['groups'] for l in g})
+    course = json.loads((ROOT / 'data/grammar/sounds-hu.json').read_text('utf-8'))
+    # the steps of a word that is read together (h, hé, hét) are recorded like words, except the first, which is a letter
+    steps = {step for lesson in course['lessons'] for word in lesson['blend'] for step in word[1:]}
+    words = sorted(steps | set(course['words']))
+    letters = sorted(course['letters'])
     OUT.mkdir(parents=True, exist_ok=True)
     missing = [w for w in words if not (OUT / f'w-{slug(w)}.mp3').exists()]
     for word in [w for w in missing if w in FOREIGN]:
@@ -148,7 +153,7 @@ def main() -> None:
             takes = [speak(voice, word.capitalize() + '.') for word in batch]
             text = heard(listener, clear + takes)[len(clear):]
             for n, (word, take) in enumerate(zip(batch, takes)):
-                if len(text) == len(batch) and text[n] == word:
+                if len(text) == len(batch) and text[n] == HEARD_AS.get(word, word):
                     save(f'w-{slug(word)}', take)
                 else:
                     wrong.append(word)

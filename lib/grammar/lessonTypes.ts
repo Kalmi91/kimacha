@@ -132,11 +132,6 @@ export interface FormColumn {
 }
 
 /** A word in the learned language with its meaning. */
-export interface SoundWord {
-  word: string;
-  tr: Lang4;
-}
-
 export type LessonBlock =
   | { kind: 'text'; text: Lang4 }
   // `noExamples`: the points are short rules on their own, every `examples` is an empty array on purpose (never missing:
@@ -183,18 +178,9 @@ export type LessonBlock =
       confusables?: string;
     }
   | { kind: 'tip'; text: Lang4 }
-  // the letter sounds of Hungarian in four short parts (components/grammar/LetterSounds.tsx): words cut into their letters,
-  // groups of hard letters, pairs of words that differ in one sound, and the words again to build. The sounds are bundled
-  // files (scripts/letter-sounds.py). An older app ignores the block.
-  | {
-      kind: 'sounds';
-      id: string;
-      title: Lang4;
-      ipa: Record<string, string>;
-      words: ({ parts: string[] } & SoundWord)[];
-      groups: ({ letter: string } & SoundWord)[][];
-      duels: [SoundWord, SoundWord][];
-    }
+  // the board of the Hungarian letters and the sound lessons behind it (components/grammar/sounds/SoundBoard.tsx,
+  // data/grammar/sounds-hu.json). An older app ignores the block.
+  | { kind: 'sounds'; id: string; title: Lang4 }
   // a "practice these tables" button (app/grammar/[topic].tsx): the table deck with only the cells of the named tables
   // (their `id`s), progress kept apart from the full-lesson deck. Put right after the last of its tables.
   | { kind: 'tableDrill'; tables: string[] };
