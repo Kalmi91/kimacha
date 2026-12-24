@@ -24,7 +24,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_URL = 'https://kimacha.kichata.workers.dev';
+// the address players use; the old workers.dev one only shows a hand-over page and jumps here, which the check can miss
+const DEFAULT_URL = 'https://app.kimacha.com';
 
 const SPEECH_MUTE =
   "(()=>{const s=window.speechSynthesis;if(!s)return;s.speak=(u)=>setTimeout(()=>u.dispatchEvent(new Event('end')),0);})()";
