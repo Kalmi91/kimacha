@@ -1,7 +1,6 @@
 import { feedbackBuildTag } from '@/lib/appBuild';
 
-import type { TalkErrRow, TalkState } from './session';
-import type { TalkTurn } from './types';
+import type { TalkErrRow } from './session';
 
 // The talk transcript goes to the learner's own Google Drive (Apps Script, contract v1). The URL is inlined by Metro at bundle
 // time (EXPO_PUBLIC_*), like config.ts reads the talk key. Empty (web, Play, CI, tests) = every function is a no-op.
@@ -18,11 +17,14 @@ export interface TalkLogEnd { minutes: number; summary: string; errors: TalkErrR
 export interface SentCursor { talkId: string; part: number; sentAt: number }
 export interface SendResult { ok: boolean; sentAt: number; posted: boolean }
 
-export function unsentTurns(turns: TalkTurn[], sentAt: number): SentTurn[] {
+/** What a part is made of: the spoken talk's state, or the written chat's turns. */
+export interface TranscriptTalk { startedAt: number; model: string; focus: string; turns: SentTurn[] }
+
+export function unsentTurns(turns: SentTurn[], sentAt: number): SentTurn[] {
   return turns.filter((t) => t.at > sentAt).sort((a, b) => a.at - b.at).map((t) => ({ who: t.who, text: t.text, at: t.at }));
 }
 
-export async function sendTranscriptPart(state: TalkState, part: number, sentAt: number, end?: TalkLogEnd): Promise<SendResult> {
+export async function sendTranscriptPart(state: TranscriptTalk, part: number, sentAt: number, end?: TalkLogEnd): Promise<SendResult> {
   const url = logUrl();
   if (!url) return { ok: false, sentAt, posted: false };
   const turns = unsentTurns(state.turns, sentAt);
