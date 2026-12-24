@@ -5,6 +5,7 @@
 
 import { useSyncExternalStore } from 'react';
 
+import { otherAudioStarts } from './listening/audioInterrupt';
 import type { NeuralEngine, NeuralLang } from './neuralVoices';
 import { hasSample, sampleKey, type SampleGender, type SampleKey } from './voiceSampleData';
 import { makeSamplePlayer } from './voiceSamplePlayer';
@@ -71,6 +72,7 @@ export function playVoiceSample(lang: NeuralLang, engine: NeuralEngine, gender: 
     timer = setTimeout(finish, SAMPLE_MAX_MS);
     stopCurrent = finish;
     setPlaying(key);
+    otherAudioStarts();
     created.play();
   } catch {
     finish();

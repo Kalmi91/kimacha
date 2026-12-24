@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { otherAudioStarts } from '@/lib/listening/audioInterrupt';
+
 // A thin wrapper around expo-speech-recognition for the Situations mode (components/practice/SituationGame.tsx): one sentence by
 // voice, final result only. Everything that can go wrong (no service on the device, the emulator, a denied microphone permission,
 // a thrown native error) ends as `error` and never as an exception, so the screen can offer typing instead.
@@ -130,6 +132,7 @@ export function createSpeechRecognition(lib: Lib | null) {
         }
         accepting.current = true;
         active.current = true;
+        otherAudioStarts();
         native.start({ lang, interimResults: false, continuous: false, maxAlternatives: 1 });
       } catch {
         accepting.current = false;

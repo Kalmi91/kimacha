@@ -186,6 +186,19 @@ export default {
     levelNotStarted: 'not started',
     levelRowIntroduced: (n: number, total: number) => `${n} / ${total} introduced`,
   },
+  // the Listening screen (app/listening.tsx): the recordings one after another, 60 minutes a day.
+  listening: {
+    title: 'Listening',
+    today: 'Today',
+    goal: (done: number, goal: number) => `${done} / ${goal} min`,
+    goalDone: 'Goal reached',
+    empty: 'There are no recordings for this language yet.',
+    previous: 'Previous recording',
+    next: 'Next recording',
+    back: (n: number) => `Back ${n} seconds`,
+    forward: (n: number) => `Forward ${n} seconds`,
+    failed: 'This recording could not be played.',
+  },
   // the Practice tab (beta): a short text of words that are due, questions about it, then the same words in sentences.
   practiceTab: {
     emptyTitle: 'Learn a few more words, then there will be something to read here',

@@ -155,6 +155,18 @@ const hu: typeof en = {
     levelNotStarted: 'nincs elkezdve',
     levelRowIntroduced: (n: number, total: number) => `${n} / ${total} bevezetve`,
   },
+  listening: {
+    title: 'Hallgatás',
+    today: 'Ma',
+    goal: (done: number, goal: number) => `${done} / ${goal} perc`,
+    goalDone: 'Megvan a napi cél',
+    empty: 'Ehhez a nyelvhez még nincs hanganyag.',
+    previous: 'Előző felvétel',
+    next: 'Következő felvétel',
+    back: (n: number) => `Vissza ${n} másodpercet`,
+    forward: (n: number) => `Előre ${n} másodpercet`,
+    failed: 'Ezt a felvételt nem sikerült lejátszani.',
+  },
   practiceTab: {
     emptyTitle: 'Tanulj még néhány szót, és lesz itt mit olvasni',
     readAloud: 'Felolvasás',

@@ -157,6 +157,18 @@ const de: typeof en = {
     levelNotStarted: 'nicht begonnen',
     levelRowIntroduced: (n: number, total: number) => `${n} / ${total} eingeführt`,
   },
+  listening: {
+    title: 'Hören',
+    today: 'Heute',
+    goal: (done: number, goal: number) => `${done} / ${goal} Min.`,
+    goalDone: 'Tagesziel erreicht',
+    empty: 'Für diese Sprache gibt es noch keine Aufnahmen.',
+    previous: 'Vorherige Aufnahme',
+    next: 'Nächste Aufnahme',
+    back: (n: number) => `${n} Sekunden zurück`,
+    forward: (n: number) => `${n} Sekunden vor`,
+    failed: 'Diese Aufnahme konnte nicht abgespielt werden.',
+  },
   practiceTab: {
     emptyTitle: 'Lerne noch ein paar Wörter, dann gibt es hier etwas zu lesen',
     readAloud: 'Vorlesen',

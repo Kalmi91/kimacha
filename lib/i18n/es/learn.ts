@@ -161,6 +161,18 @@ const es: typeof en = {
     levelNotStarted: 'sin empezar',
     levelRowIntroduced: (n: number, total: number) => `${n} / ${total} presentadas`,
   },
+  listening: {
+    title: 'Escuchar',
+    today: 'Hoy',
+    goal: (done: number, goal: number) => `${done} / ${goal} min`,
+    goalDone: 'Meta cumplida',
+    empty: 'Todavía no hay grabaciones para este idioma.',
+    previous: 'Grabación anterior',
+    next: 'Grabación siguiente',
+    back: (n: number) => `Retroceder ${n} segundos`,
+    forward: (n: number) => `Avanzar ${n} segundos`,
+    failed: 'No se pudo reproducir esta grabación.',
+  },
   practiceTab: {
     emptyTitle: 'Aprende unas palabras más y aquí habrá algo para leer',
     readAloud: 'Leer en voz alta',

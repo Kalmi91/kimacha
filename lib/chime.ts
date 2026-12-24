@@ -8,6 +8,7 @@
 import { Platform } from 'react-native';
 
 import { makeChimePlayer } from './chimePlayer';
+import { otherAudioStarts } from './listening/audioInterrupt';
 
 // The file is 250 ms long; a chime that has not finished by now did not load.
 const CHIME_MAX_MS = 1500;
@@ -50,6 +51,7 @@ function playSound(sound: 'right' | 'wrong', onDone?: () => void): void {
       if (status.didJustFinish) finish();
     });
     timer = setTimeout(finish, CHIME_MAX_MS);
+    otherAudioStarts();
     created.play();
   } catch {
     finish();

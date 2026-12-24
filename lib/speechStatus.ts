@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
+import { otherAudioStarts } from '@/lib/listening/audioInterrupt';
+
 export type SpeechPhase = 'idle' | 'loading' | 'playing' | 'noEngine' | 'noVoice' | 'failed';
 type SpeechFailure = { phase: 'noEngine' | 'noVoice' | 'failed'; text: string };
 let status = { id: 0, phase: 'idle' as SpeechPhase, text: '', error: null as SpeechFailure | null };
@@ -11,6 +13,7 @@ export function speechStatus() {
 
 export function setSpeechStatus(id: number, phase: SpeechPhase, text = status.text) {
   if (id < status.id) return;
+  if (speechBusy(phase)) otherAudioStarts(); // every read-aloud passes here: the Listening player pauses
   const error = phase === 'noEngine' || phase === 'noVoice' || phase === 'failed'
     ? { phase, text }
     : id === status.id ? status.error : null;
