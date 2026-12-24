@@ -27,10 +27,12 @@ import { useBiologySwitch } from '@/lib/biology/useBiologySwitch';
 import { BIOLOGY_WORD_COUNT } from '@/lib/biology/count';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
+import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
+import { reminderAvailable } from '@/lib/dailyReminder';
 import { useNeuralState } from '@/lib/neuralModels';
 import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideDialog } from '@/lib/useWideLayout';
 
@@ -300,6 +302,8 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <BrutalSwitch testID="settings-article-picker" accessibilityLabel={s.settings.articlePicker} value={articlePicker} onValueChange={handleArticlePickerToggle} />
         </Row>
       )}
+
+      {reminderAvailable() && <Row><DailyReminderToggle /></Row>}
 
       <Row>
         <View style={styles.difficultyLabelBox}>

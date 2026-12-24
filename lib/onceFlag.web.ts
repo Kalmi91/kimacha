@@ -14,3 +14,11 @@ export function setFlag(key: string): void {
     // not stored: the next start behaves as the first one
   }
 }
+
+export function clearFlag(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // still set: the next clear tries again
+  }
+}

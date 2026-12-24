@@ -123,7 +123,7 @@ describe('Learn fatigue settings and daily queue', () => {
       if (n < 4) expect(screen.getByText('word0')).toBeTruthy();
     }
     expect(screen.queryByText('word0')).toBeNull();
-    expect(screen.getByTestId('learn-parked-note').props.children).toBe('1 card will return tomorrow.');
+    expect(screen.getByTestId('learn-tomorrow').props.children).toBe('1 word is waiting for you tomorrow.');
     fireEvent.press(screen.getByLabelText('Undo'));
     await flush();
     expect(screen.getByText('word0')).toBeTruthy();
@@ -134,7 +134,7 @@ describe('Learn fatigue settings and daily queue', () => {
     const again = render(<PcicScreen />);
     await flush();
     expect(again.queryByText('word0')).toBeNull();
-    expect(again.getByTestId('learn-parked-note')).toBeTruthy();
+    expect(again.getByTestId('learn-tomorrow')).toBeTruthy();
     expect(await loadResumeValue(getDb(), 'fatigue')).toMatchObject({ tired: true, parked: ['a1-w0'] });
     again.unmount();
     await getDb().setMissCap(false);

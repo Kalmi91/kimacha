@@ -106,6 +106,8 @@ export default {
     noPileUpHint: "Your words move on a day only after you finish that day's reviews, so a missed day adds nothing.",
     newAmongReviews: 'New words among the reviews',
     newAmongReviewsHint: 'One new word after every 5 reviews, within your daily new-word limit.',
+    dailyReminder: 'Daily reminder',
+    dailyReminderHint: 'A notification on the days you have not opened the app yet, at the time you last used it (between 9:00 and 20:00). It stops after a week without practice.',
     missCap: 'Missed cards return at most 3 times',
     missCapHint: 'A missed card returns at most three times that day, then waits until tomorrow. Its review schedule stays the same.',
     strictAccentsHint: (letters: string) => `A missing accent (${letters}) is a mistake when typing.`,

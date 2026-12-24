@@ -103,7 +103,11 @@ export default {
       again: 'Retype',
     },
     tired: "I'm tired",
-    parkedNote: (n: number) => `${n} ${n === 1 ? 'card will' : 'cards will'} return tomorrow.`,
+    tomorrowNote: (n: number) => `${n} ${n === 1 ? 'word is' : 'words are'} waiting for you tomorrow.`,
+    remindAsk: 'Remind me tomorrow',
+    remindOn: 'You will get a reminder tomorrow.',
+    remindDenied: 'Notifications are off for Kimacha. Turn them on in the phone settings.',
+    remindBody: 'Your words are waiting. A short round is enough.',
     spainLabel: 'Spain',
     // the four separate labels of the BadgeRow chip line.
     badgeTotal: (n: number) => `${n} words`,
