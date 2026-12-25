@@ -25,7 +25,11 @@ it('a short key is refused', () => {
 });
 
 it('a Play build of such an android/ folder fails', () => {
-  const gradle = withSelfUpdate.addPlayGuard('apply plugin: "x"\n');
+  const gradle = withSelfUpdate.addToGradle('apply plugin: "x"\n');
   expect(gradle).toMatch(/findProperty\('playStore'\)[\s\S]*throw new GradleException/);
-  expect(withSelfUpdate.addPlayGuard(gradle)).toBe(gradle);
+  expect(withSelfUpdate.addToGradle(gradle)).toBe(gradle);
+});
+
+it('every build gets an update id of its own', () => {
+  expect(withSelfUpdate.addToGradle('')).toMatch(/UpdatesResources\/\) it\.outputs\.upToDateWhen \{ false \}/);
 });

@@ -10,14 +10,19 @@ const UPDATES_URL = 'https://app.kimacha.com/updates';
 const PERMISSIONS = ['android.permission.REQUEST_INSTALL_PACKAGES', 'android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'];
 const MARKER = '// kimacha-self-update';
 
-const GUARD = `${MARKER}
+const GRADLE = `${MARKER}
 if ((findProperty('playStore') ?: 'false').toString() == 'true') {
     throw new GradleException("This android/ folder was made with EXPO_PUBLIC_KIMACHA_UPDATE_KEY: it updates itself, which Google Play does not allow. Remove the variable and run expo prebuild --clean again.")
+}
+// Gradle does not know that the build number belongs to the embedded update: without this a second build takes over the id of the
+// first, and on the phone that update belongs to the old build number, so the new app does not find its own.
+tasks.configureEach {
+    if (it.name ==~ /create.*UpdatesResources/) it.outputs.upToDateWhen { false }
 }
 
 `;
 
-const addPlayGuard = (gradle) => (gradle.includes(MARKER) ? gradle : GUARD + gradle);
+const addToGradle = (gradle) => (gradle.includes(MARKER) ? gradle : GRADLE + gradle);
 
 function withSelfUpdate(config) {
   const key = process.env.EXPO_PUBLIC_KIMACHA_UPDATE_KEY;
@@ -36,10 +41,10 @@ function withSelfUpdate(config) {
   config.runtimeVersion = String(config.android.versionCode);
   config.android.permissions = [...new Set([...(config.android.permissions ?? []), ...PERMISSIONS])];
   return withAppBuildGradle(config, (cfg) => {
-    cfg.modResults.contents = addPlayGuard(cfg.modResults.contents);
+    cfg.modResults.contents = addToGradle(cfg.modResults.contents);
     return cfg;
   });
 }
 
 module.exports = withSelfUpdate;
-module.exports.addPlayGuard = addPlayGuard;
+module.exports.addToGradle = addToGradle;
