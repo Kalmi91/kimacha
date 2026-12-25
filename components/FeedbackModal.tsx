@@ -307,18 +307,20 @@ export default function FeedbackButton(props: Props) {
   const { placement = 'corner', level, languagePair, currentCard } = props;
   // Set by the tabs layout around every screen; null where there is no navigator header (a test renders the screen bare).
   const setHeaderRight = useContext(FeedbackHeaderContext);
-  const look = useSkin().skin.look;
+  // these headers have the right margin themselves: the four looks', and every one on a wide window
+  const hasLook = !!useSkin().skin.look;
+  const plainEnd = !useWideLayout() && !hasLook;
   const inHeader = placement === 'header' && setHeaderRight !== null;
 
   // The control lives in the navigator's header (headerRight) and carries this screen's context (level, pair, card).
   useEffect(() => {
     if (!inHeader) return;
     setHeaderRight(() => (
-      <View testID="feedback-header-end" style={[styles.headerEnd, !look && styles.headerEndPlain]}>
+      <View testID="feedback-header-end" style={[styles.headerEnd, plainEnd && styles.headerEndPlain]}>
         <FeedbackControl level={level} languagePair={languagePair} currentCard={currentCard} slot="inline" />
       </View>
     ));
-  }, [inHeader, setHeaderRight, level, languagePair, currentCard, look]);
+  }, [inHeader, setHeaderRight, level, languagePair, currentCard, plainEnd]);
   useEffect(() => {
     if (!inHeader) return;
     return () => setHeaderRight(undefined);

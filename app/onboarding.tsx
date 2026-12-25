@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { router } from 'expo-router';
 
@@ -15,7 +15,9 @@ import { levelName, saveBand, splitBands, type PcicBand } from '@/lib/pcicBands'
 import LevelRow from '@/components/LevelRow';
 import PlacementEntry from '@/components/exam/PlacementEntry';
 import { ActionButton } from '@/components/grammar/Themed';
+import StartStage, { STAGE_CONTENT, stageTitle } from '@/components/StartStage';
 import { OnboardingIntro, OnboardingThemeStep } from '@/components/OnboardingSteps';
+import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { markLooksSheetSeen } from '@/lib/looksSheet';
 import { markThanksSeen } from '@/lib/thanksPopup';
 
@@ -26,13 +28,23 @@ import { markThanksSeen } from '@/lib/thanksPopup';
 // steps already appear in it (a source without UI strings yet, German, falls back to English). An existing installation never sees this screen
 // (app/_layout.tsx decides based on getOnboarding()), so the picker does not show up there.
 export default function OnboardingScreen() {
+  const wide = useWideLayout();
+  useColumnWidth(wide ? 'full' : null);
+  return (
+    <StartStage>
+      <OnboardingStepView wide={wide} />
+    </StartStage>
+  );
+}
+
+function OnboardingStepView({ wide }: { wide: boolean }) {
   const { theme, startFresh } = useTheme();
   // A new user sees the start look from the first screen on (lib/ThemeContext.tsx).
   useEffect(() => startFresh?.(), [startFresh]);
   const colors = Colors[theme];
   const g = useGrammarColors();
   // on the brutalist palette a large, uppercase, ink-coloured title.
-  const welcomeStyle = [styles.welcome, { color: colors.tint }, g.brutal && [styles.brutalWelcome, { color: g.ink }]];
+  const welcomeStyle = [styles.welcome, { color: colors.tint }, g.brutal && [styles.brutalWelcome, { color: g.ink }], wide && [stageTitle, styles.wideWelcome]];
   const s = t();
   const [step, setStep] = useState<'language' | 'target' | 'welcome' | 'intro' | 'theme' | 'level'>('language');
   const [source, setSource] = useState<string>('en');
@@ -68,13 +80,13 @@ export default function OnboardingScreen() {
   if (step === 'language') {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        <View style={styles.content}>
+        <View style={[styles.content, wide && styles.wideContent]}>
           <Text variant="title" style={welcomeStyle}>
             Which language do you speak? / ¿Qué idioma hablas?
           </Text>
-          <View style={styles.langButtonGroup}>
+          <View style={[styles.langButtonGroup, wide && styles.wideButtonGroup]}>
             {languages.map((lang, i) => (
-              <ActionButton key={lang.code} brutalTestID={`onboarding-lang-${lang.code}`} fill={i % 2 === 0 ? 'a' : 'b'} label={lang.name} onPress={() => handleChooseLanguage(lang.code)} brutalStyle={styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />
+              <ActionButton key={lang.code} brutalTestID={`onboarding-lang-${lang.code}`} fill={wide ? 'paper' : i % 2 === 0 ? 'a' : 'b'} label={lang.name} onPress={() => handleChooseLanguage(lang.code)} brutalStyle={wide ? styles.wideBtn : styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />
             ))}
           </View>
         </View>
@@ -85,11 +97,11 @@ export default function OnboardingScreen() {
   if (step === 'target') {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        <View style={styles.content}>
+        <View style={[styles.content, wide && styles.wideContent]}>
           <Text variant="title" style={welcomeStyle}>{s.onboarding.learnTitle}</Text>
-          <View style={styles.langButtonGroup}>
+          <View style={[styles.langButtonGroup, wide && styles.wideButtonGroup]}>
             {targetsOf(source).map((code, i) => (
-              <ActionButton key={code} brutalTestID={`onboarding-target-${code}`} fill={i % 2 === 0 ? 'a' : 'b'} label={languages.find((l) => l.code === code)?.name ?? code} onPress={() => handleChooseTarget(code as PcicTarget)} brutalStyle={styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />
+              <ActionButton key={code} brutalTestID={`onboarding-target-${code}`} fill={wide ? 'paper' : i % 2 === 0 ? 'a' : 'b'} label={languages.find((l) => l.code === code)?.name ?? code} onPress={() => handleChooseTarget(code as PcicTarget)} brutalStyle={wide ? styles.wideBtn : styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />
             ))}
           </View>
         </View>
@@ -125,7 +137,8 @@ export default function OnboardingScreen() {
       C1: s.pcic.levelAdvanced,
     };
     return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.scroll}>
+        <View style={wide && styles.wideContent}>
         <Text variant="title" style={welcomeStyle}>{s.pcic.chooseLevel}</Text>
         {/* a visible button to the placement test above the level rows. */}
         <PlacementEntry onPress={() => router.push('/placement')} />
@@ -166,15 +179,16 @@ export default function OnboardingScreen() {
             </View>
           );
         })}
-      </View>
+        </View>
+      </ScrollView>
     );
   }
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={styles.content}>
+      <View style={[styles.content, wide && styles.wideContent]}>
         <Text variant="title" style={welcomeStyle}>{s.onboarding.welcome}</Text>
-        <ActionButton brutalTestID="onboarding-start" label={s.onboarding.start} onPress={() => setStep('intro')} brutalStyle={styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />
+        <ActionButton brutalTestID="onboarding-start" label={s.onboarding.start} fill={wide ? 'a' : undefined} onPress={() => setStep('intro')} brutalStyle={wide ? styles.wideBtn : styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />
       </View>
     </View>
   );
@@ -186,6 +200,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
+  scroll: { flexGrow: 1, justifyContent: 'center', padding: 24 },
   content: {
     alignItems: 'center',
   },
@@ -198,6 +213,10 @@ const styles = StyleSheet.create({
   },
   brutalWelcome: { fontSize: 24, fontWeight: '500', textTransform: 'uppercase' },
   brutalBtn: { minWidth: 240 },
+  wideContent: { width: '100%', maxWidth: STAGE_CONTENT, alignSelf: 'center', alignItems: 'stretch' },
+  wideWelcome: { marginBottom: 28, paddingHorizontal: 0 },
+  wideButtonGroup: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch' },
+  wideBtn: { flexGrow: 1, flexBasis: '45%' },
   // the two language buttons one under the other, with the existing startBtn style.
   langButtonGroup: {
     gap: 14,

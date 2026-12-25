@@ -12,6 +12,7 @@ import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
 import DockedAction from '@/components/learn/DockedAction';
+import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from './pcicStyles';
@@ -37,6 +38,7 @@ type Props = {
 // (lib/learn/usePcicSession.ts). The parent keys it per word, so the next word starts hidden.
 export default function RecallCard({ sides, target, colors, onAnswer, onDockHeight, dockH, dockLift = 0 }: Props) {
   const wide = useWideLayout();
+  const { look } = useSkin().skin;
   const s = t();
   const locale = speechLang(target);
   const [revealed, setRevealed] = useState(false);
@@ -63,8 +65,9 @@ export default function RecallCard({ sides, target, colors, onAnswer, onDockHeig
     <>
       <ScrollView
         style={[pcicStyles.cardScroll, { marginBottom: wide ? 0 : dockH + dockLift }]}
-        contentContainerStyle={pcicStyles.cardScrollContent}
+        contentContainerStyle={[pcicStyles.cardScrollContent, wide && pcicStyles.wideContent]}
       >
+        <View style={wide && (look ? pcicStyles.wideCard : pcicStyles.wideBox)}>
         <CardShell compact colors={colors}>
           <Text testID="recall-source" style={[styles.source, { color: colors.text }]}>{sides.translation}</Text>
           <CardNote image={sides.image} colors={colors} />
@@ -94,6 +97,7 @@ export default function RecallCard({ sides, target, colors, onAnswer, onDockHeig
             </View>
           )}
         </CardShell>
+        </View>
         {wide && dock}
       </ScrollView>
       {!wide && dock}

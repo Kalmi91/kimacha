@@ -5,6 +5,7 @@ import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
 import { ONBOARDING_SKINS, SKINS, SKIN_IDS, legibleOn, type SkinId } from '@/constants/Skins';
 import { radiusStyle, roleColor } from '@/components/grammar/Brutal';
+import { STAGE_CONTENT } from '@/components/StartStage';
 import { ActionButton } from '@/components/grammar/Themed';
 import { useGrammarColors, grammarColorsFor } from '@/lib/grammarColors';
 import { getPcicTarget } from '@/data/pcic';
@@ -12,7 +13,7 @@ import { t } from '@/lib/i18n';
 import { sampleWordFor } from '@/lib/languages';
 import { themeKeyFor } from '@/lib/skinTheme';
 import { useSkin } from '@/lib/useSkin';
-import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
+import { useWideLayout } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 
 // The two new onboarding steps, the intro ("How it works") and the theme picker.
@@ -21,12 +22,14 @@ import { useTheme } from '@/lib/ThemeContext';
 
 function StartButton({ testID, label, onPress }: { testID: string; label: string; onPress: () => void }) {
   const { theme } = useTheme();
+  const wide = useWideLayout();
   return (
     <ActionButton
       testID={testID}
       label={label}
       onPress={onPress}
-      brutalStyle={styles.brutalBtn}
+      fill={wide ? 'a' : undefined}
+      brutalStyle={wide ? styles.wideBtn : styles.brutalBtn}
       classicStyle={[styles.startBtn, { backgroundColor: Colors[theme].tint }]}
       classicTextStyle={[styles.startBtnText, { color: Colors[theme].onTint }]}
     />
@@ -38,6 +41,7 @@ export function OnboardingIntro({ titleStyle, onStart }: { titleStyle: StyleProp
   const { theme } = useTheme();
   const g = useGrammarColors();
   const { shape } = useSkin().skin;
+  const wide = useWideLayout();
   const i = t().intro;
   const box = g.brutal ? { borderWidth: shape.borderWidth, ...radiusStyle(shape.radius) } : { borderWidth: 2, borderRadius: 12 };
   const lines = [i.words, i.grammar, i.exam, i.repetition];
@@ -45,9 +49,9 @@ export function OnboardingIntro({ titleStyle, onStart }: { titleStyle: StyleProp
     <ScrollView
       testID="onboarding-intro"
       style={{ backgroundColor: Colors[theme].background }}
-      contentContainerStyle={styles.scroll}
+      contentContainerStyle={[styles.scroll, wide && styles.wideScroll]}
     >
-      <Text variant="title" style={titleStyle}>{i.title}</Text>
+      <Text variant="title" style={[titleStyle, wide && styles.wideTitle]}>{i.title}</Text>
       <View testID="intro-first" style={[styles.box, box, { borderColor: g.a, backgroundColor: g.paper }]}>
         <Text style={[styles.itemText, { color: g.ink }]}>{i.first}</Text>
       </View>
@@ -112,16 +116,15 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
   const g = useGrammarColors();
   const { id } = useSkin();
   const o = t().onboardingTheme;
-  // A wide window: the looks side by side.
+  // A wide window: the looks two by two beside the picture of the chosen one (components/StartStage.tsx).
   const wide = useWideLayout();
-  useColumnWidth(wide ? 960 : null);
   return (
     <ScrollView
       testID="onboarding-theme"
       style={{ backgroundColor: Colors[theme].background }}
-      contentContainerStyle={styles.scroll}
+      contentContainerStyle={[styles.scroll, wide && styles.wideLooksScroll]}
     >
-      <Text variant="title" style={titleStyle}>{o.title}</Text>
+      <Text variant="title" style={[titleStyle, wide && styles.wideTitle]}>{o.title}</Text>
       <View testID="onboarding-looks-row" style={[styles.looks, wide && styles.wideLooks]}>
         {ONBOARDING_SKINS.map((skinId) => (
           <LookSampleRow key={skinId} id={skinId} selected={id === skinId} wide={wide} onPress={() => setSkin(skinId)} />
@@ -132,6 +135,8 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
     </ScrollView>
   );
 }
+
+const STAGE_LOOKS = 640;
 
 const styles = StyleSheet.create({
   scroll: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
@@ -145,12 +150,16 @@ const styles = StyleSheet.create({
   bullet: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
   closing: { fontSize: 14, textAlign: 'center', marginTop: 4, marginBottom: 12 },
   looks: { alignSelf: 'stretch', gap: 8 },
-  wideLooks: { flexDirection: 'row' },
+  wideLooks: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'center', width: '100%', maxWidth: STAGE_LOOKS },
+  wideScroll: { alignSelf: 'center', width: '100%', maxWidth: STAGE_CONTENT + 48 },
+  wideLooksScroll: { alignSelf: 'center', width: '100%', maxWidth: STAGE_LOOKS + 48 },
+  wideTitle: { alignSelf: 'stretch' },
+  wideBtn: { alignSelf: 'stretch' },
   ring: { alignSelf: 'stretch', borderWidth: 3, padding: 3 },
-  wideRing: { flex: 1 },
+  wideRing: { flexGrow: 1, flexBasis: '45%' },
   compactSample: { minHeight: 100, paddingVertical: 4 },
   compactWord: { fontSize: 26 },
-  wideSample: { flex: 1, minHeight: 260, flexDirection: 'column', justifyContent: 'center', gap: 20, paddingVertical: 20 },
+  wideSample: { flex: 1, minHeight: 170 },
   sample: { minHeight: 120, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
   sampleText: { flexShrink: 1, alignItems: 'flex-start', gap: 6 },
   word: { fontSize: 32 },

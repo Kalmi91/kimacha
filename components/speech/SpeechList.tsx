@@ -13,6 +13,8 @@ import type { Lang } from '@/lib/languagePair';
 import { DRILL_SOURCES } from '@/lib/speech/errorDrill';
 import { clock, listenTeaser, listenTitle, listeningItems } from '@/lib/speech/listening';
 import { storiesOfLevel, type SpeechStory, type StoryProgress } from '@/lib/speech/stories';
+import { useWideGrid } from '@/components/WideColumn';
+import { PAGE, useColumnWidth } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 
 // The first screen of the Speak tab: the level row, one card per story of the level, the talk and the drill, then the recordings of
@@ -48,6 +50,8 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   const colors = Colors[theme];
   const g = useGrammarColors();
   const sx = t().speechTab;
+  useColumnWidth(PAGE);
+  const grid = useWideGrid();
   const recordings = listeningItems(target).filter((x) => !hasStories || x.level === level);
   const listenCard = recordings.map((listening) => (
         <Pressable key={listening.id} testID={`speech-listen-card-${listening.id}`} accessibilityRole="button" onPress={() => onListen(listening.id)}>
@@ -113,7 +117,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
     }
     return (
       <GameFrame {...frame}>
-        <View style={styles.box}>
+        <View style={[styles.box, grid.box]}>
           {listenCard}
           {drillCard}
           {mariaCard}
@@ -126,8 +130,8 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   const stories: readonly SpeechStory[] = storiesOfLevel(target, level, source);
   return (
     <GameFrame {...frame}>
-      <View style={styles.box}>
-        <View testID="speech-levels" accessibilityLabel={sx.levelPickerLabel} style={styles.levels}>
+      <View style={[styles.box, grid.box]}>
+        <View testID="speech-levels" accessibilityLabel={sx.levelPickerLabel} style={[styles.levels, grid.wholeRow]}>
           {PCIC_LEVELS.map((l) => {
             const selected = l === level;
             return (
