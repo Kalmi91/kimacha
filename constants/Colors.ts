@@ -108,6 +108,7 @@ export default {
   'bauhaus-light': skinColors('bauhaus', 'light'),
   'popart-light': skinColors('popart', 'light'),
   'szecesszio-light': skinColors('szecesszio', 'light'),
+  'szecesszio-dark': skinColors('szecesszio', 'dark'),
   'kalocsai-light': skinColors('kalocsai', 'light'),
   'memphis-light': skinColors('memphis', 'light'),
   'kodex-light': skinColors('kodex', 'light'),

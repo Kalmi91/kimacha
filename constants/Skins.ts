@@ -435,12 +435,14 @@ export const SKINS: Record<SkinId, Skin> = {
     fontScale: 1,
     letterSpacing: 0,
   },
+  // Night: a deep peacock green room, the frame and the buttons in lit verdigris, brighter gold and terracotta flowers.
   szecesszio: {
     id: 'szecesszio',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#F3EAD3', paper: '#FBF5E6', ink: '#1F3D3A', mu: '#4F6461', a: '#1F6F68', onA: '#F3EAD3', b: '#C8A24A', c: '#B5523B' },
+      dark: { bg: '#0D1F1E', paper: '#16302E', ink: '#F3EAD3', mu: '#B3BFB2', a: '#6DB8AC', onA: '#0D1F1E', b: '#D9B45C', c: '#DB7457' },
     },
     shape: {
       borderWidth: 2, borderStyle: 'solid', radius: [70, 70, 8, 8], buttonRadius: [14, 14, 4, 4], shadowOffset: 0,
