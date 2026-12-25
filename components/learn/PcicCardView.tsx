@@ -417,7 +417,7 @@ export default function PcicCardView({
   const dockInsets = dockScrollInsets(dockH, dockLift, kbHeight > 0);
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
 
-  const columns = wide && !!look && !!grade;
+  const columns = wide && !!grade;
   const leaveOut = (
     <View style={styles.bottomRow}>
       <Pressable testID="learn-dont-learn" onPress={handleDontLearn} hitSlop={8}>
@@ -454,8 +454,8 @@ export default function PcicCardView({
     inline={wide}
   />;
 
-  // The two halves of the card. The three looks always wrap them (a resize keeps the typed text), every other skin has
-  // them as the card's own children.
+  // The two halves of the card. The three looks always wrap them (a resize keeps the typed text), every other skin only on
+  // a wide window; elsewhere they are the card's own children.
   const question = (
     <>
       {/* the 🔊 next to the word speaks the English again (added afterwards),
@@ -561,7 +561,7 @@ export default function PcicCardView({
           chipTone={current.state === 'new' ? 'new' : 'neutral'}
           onPress={dismissKeyboardOnTap}
         >
-          {look ? (
+          {look || wide ? (
             <View testID="learn-card-columns" style={[styles.columns, columns && styles.columnsRow]}>
               <View testID="learn-card-question" style={[styles.column, columns && styles.half]}>
                 {question.props.children}
@@ -572,7 +572,7 @@ export default function PcicCardView({
           ) : (
             question.props.children
           )}
-          {!look && answer.props.children}
+          {!look && !wide && answer.props.children}
 
           {!columns && leaveOut}
         </CardShell>

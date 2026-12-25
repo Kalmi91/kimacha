@@ -13,7 +13,7 @@ import { cloudStringsFor, troubleStringsFor } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
-import { useWideLayout } from '@/lib/useWideLayout';
+import { useWideLayout, wideZoom } from '@/lib/useWideLayout';
 
 function HowtoButton({ testID, label, onPress, fill }: { testID?: string; label: string; fill?: BrutalFill; onPress: () => void }) {
   const { theme } = useTheme();
@@ -45,6 +45,7 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
   // A laptop window: the video on the left, as tall as the window allows, the title and the buttons beside it. The three
   // keep their place in the tree, so a resize does not stop the video.
   const wide = useWideLayout();
+  const zoom = web({ zoom: wideZoom(width, height, 'full') });
   const videoWidth = Math.max(0, wide ? Math.min(width * 0.36, (height - WIDE_MARGIN * 2) * 9 / 16) : Math.min(width - spacing.xl * 2, height * 0.7 * 9 / 16));
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
   return (
     <View testID="howto-screen" style={[styles.container, { backgroundColor: Colors[theme].background }]}>
       <ScrollView contentContainerStyle={[styles.scroll, wide && WIDE_GRID]}>
-        <TitleText variant="title" style={[styles.title, { color: g.ink }, wide && [stageTitle, WIDE_TITLE]]}>{s.howtoTitle}</TitleText>
+        <TitleText variant="title" style={[styles.title, { color: g.ink }, wide && [stageTitle, WIDE_TITLE, zoom as TextStyle]]}>{s.howtoTitle}</TitleText>
         {/* the cat takes the place of the video: under it, it pushed Skip off a small screen */}
         {failed ? (
           <View style={[styles.failed, wide && WIDE_VIDEO]}>
@@ -102,7 +103,7 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
             ) : null}
           </View>
         )}
-        <View style={[styles.buttons, wide && WIDE_BUTTONS]}>
+        <View style={[styles.buttons, wide && [WIDE_BUTTONS, zoom]]}>
           <HowtoButton testID="howto-skip" label={playing && !failed ? s.howtoContinue : s.howtoSkip} fill={wide ? 'a' : undefined} onPress={onDone} />
           <HowtoButton testID="howto-signin" label={s.welcomeSignIn} fill={wide ? 'paper' : undefined} onPress={onSignIn} />
         </View>
@@ -115,9 +116,9 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
 const WIDE_MARGIN = 48;
 // CSS grid is react-native-web's; RN's types do not have it.
 const web = (style: object) => style as unknown as ViewStyle;
-const WIDE_GRID = web({ display: 'grid', gridTemplateColumns: `auto minmax(0, ${STAGE_CONTENT}px)`, gridTemplateRows: '1fr 1fr', columnGap: 88, rowGap: 28, alignItems: 'stretch', justifyContent: 'center', padding: WIDE_MARGIN, paddingTop: WIDE_MARGIN });
+const WIDE_GRID = web({ display: 'grid', gridTemplateColumns: `auto minmax(0, ${STAGE_CONTENT * 1.4}px)`, gridTemplateRows: '1fr 1fr', columnGap: 88, rowGap: 28, alignItems: 'stretch', justifyContent: 'center', padding: WIDE_MARGIN, paddingTop: WIDE_MARGIN });
 const WIDE_VIDEO = web({ gridColumn: 1, gridRow: '1 / 3', alignSelf: 'center' });
-const WIDE_TITLE: TextStyle = { ...(web({ gridColumn: 2, gridRow: 1, alignSelf: 'end' }) as TextStyle), fontSize: 44, lineHeight: 54 };
+const WIDE_TITLE: TextStyle = { ...(web({ gridColumn: 2, gridRow: 1, alignSelf: 'end' }) as TextStyle), fontSize: 36, lineHeight: 44 };
 const WIDE_BUTTONS = web({ gridColumn: 2, gridRow: 2, alignSelf: 'start' });
 
 const styles = StyleSheet.create({

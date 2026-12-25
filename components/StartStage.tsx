@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   side: { width: '44%', borderRightWidth: 1, padding: 40, justifyContent: 'space-between', overflow: 'hidden' },
   name: { fontSize: 28, fontWeight: '700' },
-  hellos: { gap: 4 },
-  hello: { fontSize: 52, lineHeight: 68 },
+  hellos: { gap: 2, marginVertical: 16 },
+  hello: { fontSize: 40, lineHeight: 50 },
   art: { width: '100%', maxWidth: 560, alignSelf: 'center' },
   scene: { borderRadius: 20 },
 });

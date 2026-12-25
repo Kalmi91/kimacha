@@ -84,13 +84,16 @@ describe('the side menu beside a settings page', () => {
     expect(view.getAllByRole('tab').map((n) => n.props.accessibilityLabel)).toEqual(expected);
   });
 
-  it('is not there on a phone, in an old theme, or beside a lesson', async () => {
+  it('an older theme has it, and Listening belongs to Practice', async () => {
+    const view = await open('brutal', page('listening'));
+    expect(view.getByTestId('side-menu-practice').props.accessibilityState.selected).toBe(true);
+    expect(view.getByTestId('side-menu-settings').props.accessibilityState.selected).toBe(false);
+  });
+
+  it('is not there on a phone or beside a lesson', async () => {
     const lesson = await open('night', page('grammar'));
     expect(lesson.queryByTestId('side-menu')).toBeNull();
     lesson.unmount();
-    const old = await open('brutal', page('themes'));
-    expect(old.queryByTestId('side-menu')).toBeNull();
-    old.unmount();
     mockWindow = { ...mockWindow, width: 390 };
     expect((await open('night', page('themes'))).queryByTestId('side-menu')).toBeNull();
   });

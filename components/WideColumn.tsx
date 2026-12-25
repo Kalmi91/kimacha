@@ -29,7 +29,7 @@ export function WideColumn({ children }: { children: ReactNode }) {
 }
 
 // CSS grid is react-native-web's; RN's types do not have it.
-const grid = (min: number) => ({ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}px), 1fr))`, alignItems: 'stretch' }) as unknown as ViewStyle;
+const grid = (min: number) => ({ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}px), 1fr))`, columnGap: 16, alignItems: 'stretch' }) as unknown as ViewStyle;
 const WHOLE_ROW = { gridColumn: '1 / -1' } as unknown as ViewStyle;
 
 /** Cards side by side on a wide window, one under the other as ever elsewhere. `min` = the narrowest a card may be. */
