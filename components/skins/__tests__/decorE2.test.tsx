@@ -179,6 +179,16 @@ describe('decor of the 9 E2 themes', () => {
     title.unmount();
   });
 
+  it('szecesszio at night: the outer border and the petals take the night gold', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('szecesszio');
+    const gold = SKINS.szecesszio.colors.dark!.b;
+    expect(gold).not.toBe(light('szecesszio').b);
+    expect(flat(view.getByTestId('decor-szecesszio-outer').props.style).borderColor).toBe(gold);
+    expect(flat(view.getAllByTestId('decor-szecesszio-bloom-petal')[0].props.style).backgroundColor).toBe(gold);
+    view.unmount();
+  });
+
   it('kalocsai: five-color flower row, plant icon in the two top corners, the secondary button has a dashed b border', async () => {
     const view = await mountSkin(
       'kalocsai',
