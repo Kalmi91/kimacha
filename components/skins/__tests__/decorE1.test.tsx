@@ -260,6 +260,16 @@ describe('decor of the 9 E1 themes', () => {
     view.unmount();
   });
 
+  it('y2k at night: dark text on the pink sticker, lime stars', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('y2k');
+    const night = SKINS.y2k.colors.dark;
+    expect(flat(view.getByTestId('decor-y2k-sticker').props.style).backgroundColor).toBe(night?.extra?.sticker);
+    expect(flat(view.getByText('new word').props.style).color).toBe(night?.bg);
+    expect(flat(view.getAllByText('✦')[0].props.style).color).toBe(night?.extra?.star);
+    view.unmount();
+  });
+
   it("kawaii: smiling face above the word, heart in the header, with the theme's pink icon color", async () => {
     const view = await mountSkin('kawaii');
     const icon = SKINS.kawaii.colors.light?.extra?.icon;
