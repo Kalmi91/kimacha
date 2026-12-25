@@ -60,9 +60,11 @@ LETTERS = {
 
 # In Hungarian the voice says "zs" as "s", so words with it are spoken in a language that writes the same sounds as ž.
 FOREIGN = {'hu': {'zseb': ('Žeb.', 'hr'), 'zsír': ('Žír.', 'sk'), 'dzsem': ('Džem.', 'hr'), 'dzseki': ('Džeki.', 'hr')}}.get(LANG, {})
+# Said in two parts, so that the voice holds the consonant; it is long here though it is written once.
+SAID = {'hu': {'bodza': 'Bod-dza.'}}.get(LANG, {})
 # What Whisper may write for a word: a syllable as the nearest real word, another spelling of the same sound, a number.
 HEARD_AS = {
-    'hu': {'tí': 'ti'},
+    'hu': {'tí': 'ti', 'tu': 'tú', 'sö': 'ső', 'fü': 'fű', 'csikk': 'csik', 'ín': 'in', 'ponty': 'ponti', 'bánja': 'bánya', 'esett': 'eset', 'kasza': 'kassa', 'kassza': 'kasza kassa', 'vassal': 'vasal'},
     'es': {'ba': 'va', 'kínder': 'kinder', 'lla': 'ya', 'ola': 'hola', 'vez': 'ves bes'},
     'de': {'Bah': 'ba', 'Bie': 'bi', 'Bu': 'buh', 'Lehre': 'leere', 'Na': 'nah', 'Schu': 'schuh', 'Va': 'fa', 'Wahl': 'wal', 'ro': 'roh', 'vie': 'vieh fi',
            'zwei': '2', 'drei': '3', 'vier': '4', 'fünf': '5', 'acht': '8', 'neun': '9', 'zehn': '10'},
@@ -71,6 +73,11 @@ HEARD_AS = {
            'tea': 'tee', 'wait': 'weight', 'white': 'wight', 'wine': 'whine', 'write': 'right',
            'three': '3', 'five': '5', 'six': '6', 'seven': '7', 'nine': '9', 'ten': '10'},
 }[LANG]
+# So these pairs are not told apart by Whisper but by the length of the consonant, in ms: a short one has at most, a long one at least this.
+SHORT_MS = {'eset': 100, 'épen': 90, 'keten': 90, 'kasza': 130, 'vasal': 120}
+LONG_MS = {'esett': 120, 'éppen': 120, 'ketten': 120, 'kassza': 160, 'vassal': 150, 'bodza': 110}
+# The voice holds these too short even so: the consonant is played this much slower.
+STRETCH = {'bodza': 0.6, 'esett': 0.8, 'kassza': 0.75, 'vassal': 0.75}
 # Whisper knows a word better among others, so the words are heard after a few that it has got right.
 CLEAR = {'hu': 'Kor Anya Nyár', 'es': 'Casa Perro Verde', 'de': 'Garten Blume Lampe', 'en': 'Garden Table Window'}[LANG].split()
 
@@ -148,6 +155,30 @@ def sound(voice: sherpa_onnx.OfflineTts, text: str, lang: str, kept: str) -> tup
     return cut, min(1, max(0.6, len(cut) / RATE / NOISE_S))
 
 
+def consonant(audio: np.ndarray) -> tuple[int, int]:
+    """The consonant in the middle of a word, in STEPs: the longest stretch that is quiet or hisses, away from both ends."""
+    size = 3 * STEP
+    level = np.array([np.sqrt(np.mean(audio[i:i + size] ** 2)) for i in range(0, len(audio) - size, STEP)])
+    flags = noise_frames(audio) | (level < level.max() * 0.2)
+    edge = len(flags) // 5
+    flags[:edge] = flags[-edge:] = False
+    return longest_run(flags)
+
+
+def good_length(word: str, audio: np.ndarray) -> bool:
+    start, end = consonant(audio)
+    return LONG_MS.get(word, 0) <= (end - start) * 10 <= SHORT_MS.get(word, 10_000)
+
+
+def slower(audio: np.ndarray, start: int, end: int, tempo: float) -> np.ndarray:
+    """The same sound with one part of it slowed down, at the same pitch."""
+    graph = (f'[0]atrim=end_sample={start},asetpts=PTS-STARTPTS[a];[0]atrim={start / RATE}:{end / RATE},asetpts=PTS-STARTPTS,atempo={tempo}[b];'
+             f'[0]atrim=start_sample={end},asetpts=PTS-STARTPTS[c];[a][b]acrossfade=d=0.006[ab];[ab][c]acrossfade=d=0.006')
+    raw = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
+    done = subprocess.run(['ffmpeg', '-loglevel', 'error', *raw, '-i', '-', '-filter_complex', graph, *raw, '-'], input=audio.astype('<f4').tobytes(), capture_output=True, check=True)
+    return np.frombuffer(done.stdout, dtype='<f4')
+
+
 def heard(listener: sherpa_onnx.OfflineRecognizer, takes: list[np.ndarray]) -> list[str]:
     stream = listener.create_stream()
     stream.accept_waveform(RATE, np.concatenate([part for take in takes for part in (take, np.zeros(int(0.7 * RATE), dtype=np.float32))]))
@@ -183,15 +214,20 @@ def main() -> None:
         wrong = []
         for i in range(0, len(todo), BATCH):
             batch = todo[i:i + BATCH]
-            takes = [speak(voice, spoken(word)) for word in batch]
+            takes = [speak(voice, SAID.get(word, spoken(word))) for word in batch]
             text = heard(listener, clear + takes)[len(clear):]
             for n, (word, take) in enumerate(zip(batch, takes)):
-                if len(text) == len(batch) and text[n] in (word.lower(), spoken(word)[:-1].lower(), *HEARD_AS.get(word, '').split()):
+                if len(text) == len(batch) and text[n] in (word.lower(), spoken(word)[:-1].lower(), *HEARD_AS.get(word, '').split()) and good_length(word, take):
+                    if word in STRETCH:
+                        start, end = consonant(take)
+                        take = slower(take, start * STEP, (end + 1) * STEP, STRETCH[word])
                     save(f'w-{slug(word)}', take)
                 else:
                     wrong.append(word)
             print(batch, '->', text, flush=True)
         todo = wrong
+        if not todo:
+            break
     made = {}  # letters that sound the same get the same recording
     for letter in letters:
         if not (OUT / f'l-{slug(letter)}.mp3').exists():

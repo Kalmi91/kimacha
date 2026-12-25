@@ -5,7 +5,7 @@ import SoundsScreen from '@/app/grammar/sounds';
 import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
 import { lessonFor } from '@/lib/grammar/syllabus';
-import { BUILD_QUESTIONS, consonantsOf, letterOf, letterState, PAIR_QUESTIONS, soundCourse, soundRound, soundWord } from '@/lib/grammar/sounds';
+import { BUILD_QUESTIONS, consonantsOf, letterOf, letterState, likeLetter, PAIR_QUESTIONS, soundCourse, soundRound, soundSign, soundWord } from '@/lib/grammar/sounds';
 import type { Lang } from '@/lib/languagePair';
 import { letterKey, wordKey } from '@/lib/letterSound';
 import { makeLetterSoundPlayer, SOUND_FILES } from '@/lib/letterSoundPlayer';
@@ -52,7 +52,7 @@ const COURSES: [Lang, number, Lang[]][] = [
 
 describe.each(COURSES)('the data of %s', (lang, count, sources) => {
   const course = soundCourse(lang);
-  const { words, lessons } = course;
+  const { words, lessons, spellings = {} } = course;
   const letters = Object.keys(course.letters);
 
   it('every letter and word has its recording, and no recording is left over', () => {
@@ -73,11 +73,32 @@ describe.each(COURSES)('the data of %s', (lang, count, sources) => {
   it('every word that a letter or a lesson names is in the word list', () => {
     const named = [
       ...letters.flatMap((l) => [...course.letters[l].words, course.letters[l].say ?? []].flat()),
+      ...Object.values(spellings).flatMap((spelling) => spelling.words),
       ...lessons.flatMap((l) => [...l.pairs.flatMap((p) => p.words), ...l.blend.map((steps) => steps[steps.length - 1]), ...l.build.map(soundWord)]),
     ];
     expect([...new Set(named)].sort()).toEqual(Object.keys(words).sort());
     expect(letters.filter((l) => !course.letters[l].words.every((w) => new RegExp(l.replace('_', '.'), 'i').test(w)))).toEqual([]);
     expect(letters.flatMap((l) => [...course.letters[l].mix, ...(course.letters[l].same ?? [])]).filter((l) => !letters.includes(l))).toEqual([]);
+  });
+
+  it('the lessons teach the whole board', () => {
+    const taught = lessons.flatMap((l) => l.letters);
+    expect([...new Set(taught)].sort()).toEqual([...letters, ...Object.keys(spellings)].sort());
+    expect(Object.values(spellings).filter((spelling) => !letters.includes(spelling.like))).toEqual([]);
+  });
+
+  it('a word to build has the letter its spelling sounds like as a wrong tile, and never two tiles with one sound', () => {
+    for (const lesson of lessons) {
+      for (const step of Array.from({ length: 20 }, () => soundRound(course, lesson)).flat()) {
+        if (step.kind !== 'build') continue;
+        const parts = step.parts.map(letterOf);
+        parts.filter((part) => part in spellings).slice(0, 2).forEach((part) => expect(step.tiles).toContain(likeLetter(course, part)));
+        const wrong = step.tiles.map(letterOf);
+        parts.forEach((part) => wrong.splice(wrong.indexOf(part), 1));
+        const sameAs = (tile: string, part: string) => soundSign(course, part).ipa === soundSign(course, tile).ipa || course.letters[tile].same?.includes(part);
+        expect(wrong.filter((tile) => parts.some((part) => sameAs(tile, part)))).toEqual([]);
+      }
+    }
   });
 
   it('every text is there in each language the course is learned from', () => {

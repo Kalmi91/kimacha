@@ -13,10 +13,8 @@ const EXTRA_LETTERS = 2;
 type Text = Partial<Record<ContentLang, string>>;
 /** `art`: a card id whose picture (data/wordArt.ts) belongs to the word. */
 type SoundWord = Text & { art?: string };
-type SoundLetter = {
-  ipa: string;
-  hint: Text;
-  words: string[];
+type SoundSign = { ipa: string; hint: Text; words: string[] };
+type SoundLetter = SoundSign & {
   mix: string[];
   /** Letters that sound the same, so nobody can tell them apart by ear. */
   same?: string[];
@@ -27,6 +25,7 @@ type SoundPair = { words: string[]; letters: string[] };
 export type SoundLesson = {
   id: string;
   title: Text;
+  /** What it teaches: letters of the board, or spellings. */
   letters: string[];
   tip: Text;
   pairs: SoundPair[];
@@ -43,6 +42,9 @@ export type SoundCourse = {
   vowels: string[][];
   words: Record<string, SoundWord>;
   letters: Record<string, SoundLetter>;
+  /** Two or more letters that are said as one sound and are not on the board: a long consonant (ggy), or t and j that meet (tj).
+   * `like`: the letter it sounds like. */
+  spellings?: Record<string, SoundSign & { like: string }>;
   lessons: SoundLesson[];
 };
 
@@ -67,6 +69,15 @@ export const soundWord = (parts: string[]): string => parts.join('').replace(/([
 
 /** A part of a word as the letter it is: German nouns start with a capital. */
 export const letterOf = (part: string): string => part.toLowerCase();
+
+export const soundSign = ({ letters, spellings }: SoundCourse, sign: string): SoundSign => letters[sign] ?? spellings![sign];
+
+/** The letter whose sound a part of a word has. */
+export const likeLetter = ({ spellings }: SoundCourse, sign: string): string => spellings?.[sign]?.like ?? sign;
+
+function sameSound(course: SoundCourse, a: string, b: string): boolean {
+  return soundSign(course, a).ipa === soundSign(course, b).ipa || !!course.letters[a]?.same?.includes(b);
+}
 
 export const inLang = (text: Text, lang: ContentLang): string => text[lang] ?? text.en ?? text.es ?? '';
 
@@ -95,14 +106,17 @@ const seed = () => Math.floor(Math.random() * 2 ** 32);
 const pick = <T>(from: T[], n: number) => shuffleArray(from, seed()).slice(0, n);
 
 /** One round of a lesson: PAIR_QUESTIONS + BUILD_QUESTIONS scored questions, the rest is not scored. */
-export function soundRound({ letters }: SoundCourse, lesson: SoundLesson): SoundStep[] {
+export function soundRound(course: SoundCourse, lesson: SoundLesson): SoundStep[] {
   return [
     { kind: 'listen' },
     ...pick(lesson.pairs, PAIR_QUESTIONS).map(({ words, letters }): SoundStep => ({ kind: 'pair', options: words, said: pick(words, 1)[0], letters })),
     ...lesson.blend.map((steps): SoundStep => ({ kind: 'blend', steps })),
     ...pick(lesson.build, BUILD_QUESTIONS).map((parts): SoundStep => {
       const used = parts.map(letterOf);
-      const extra = pick(lesson.letters.filter((l) => !used.includes(l) && !letters[l].same?.some((other) => used.includes(other))), EXTRA_LETTERS);
+      // the letter a spelling sounds like is the best wrong tile; a letter that sounds the same (j and ly) would be unfair
+      const like = used.filter((part) => likeLetter(course, part) !== part).map((part) => likeLetter(course, part));
+      const others = lesson.letters.filter((l) => !used.some((part) => sameSound(course, l, part)));
+      const extra = [...like, ...pick(others, EXTRA_LETTERS)].slice(0, EXTRA_LETTERS);
       return { kind: 'build', parts, tiles: shuffleArray([...parts, ...extra], seed()) };
     }),
   ];

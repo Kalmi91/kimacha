@@ -1,10 +1,18 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
-import { soundCourse, type SoundCourse } from '@/lib/grammar/sounds';
+import { letterOf, likeLetter, soundCourse, type SoundCourse } from '@/lib/grammar/sounds';
 import type { Lang } from '@/lib/languagePair';
 import { letterKey, playLetterSound, wordKey } from '@/lib/letterSound';
 
-type Value = { lang: Lang; course: SoundCourse; playLetter: (letter: string) => void; playWord: (word: string) => void };
+type Value = {
+  lang: Lang;
+  course: SoundCourse;
+  /** What a letter or spelling plays when it is taught: a letter its sound, a spelling a word with it. */
+  playLetter: (sign: string) => void;
+  /** What it plays inside a word that is being built. */
+  playPart: (sign: string) => void;
+  playWord: (word: string) => void;
+};
 
 const Context = createContext<Value | null>(null);
 
@@ -13,12 +21,18 @@ export function SoundCourseProvider({ lang, children }: { lang: Lang; children: 
   const value = useMemo((): Value => {
     const course = soundCourse(lang);
     const playWord = (word: string) => playLetterSound(wordKey(word), lang);
-    const playLetter = (letter: string) => {
-      const say = course.letters[letter.toLowerCase()]?.say;
+    const playPart = (sign: string) => {
+      const letter = likeLetter(course, letterOf(sign));
+      const say = course.letters[letter].say;
       if (say) playWord(say);
       else playLetterSound(letterKey(letter), lang);
     };
-    return { lang, course, playLetter, playWord };
+    const playLetter = (sign: string) => {
+      const spelling = course.spellings?.[sign];
+      if (spelling) playWord(spelling.words[0]);
+      else playPart(sign);
+    };
+    return { lang, course, playLetter, playPart, playWord };
   }, [lang]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
