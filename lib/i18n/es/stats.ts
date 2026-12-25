@@ -13,6 +13,7 @@ const es: typeof en = {
   // kept 1:1 with the pre-cut Spanish strings, nothing paraphrased.
   usage: {
     plusOneMinute: '¡+1 minuto, guau!',
+    plusOneMinuteShort: '+1 min',
     milestoneSession: '🔥 ¡Guau, {min} minutos seguidos!',
     milestoneDaily: '🎉 ¡{min} minutos hoy, lo estás haciendo genial!',
     // past the first hour, every quarter of an hour, random line.

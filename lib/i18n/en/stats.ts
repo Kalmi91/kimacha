@@ -4,6 +4,7 @@ export default {
   },
   usage: {
     plusOneMinute: '+1 minute wooo!',
+    plusOneMinuteShort: '+1 min',
     milestoneSession: '🔥 Wow, {min} minutes in one go!',
     milestoneDaily: '🎉 {min} minutes today, you are doing great!',
     // past the first hour, every quarter of an hour, random line.
