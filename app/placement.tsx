@@ -22,6 +22,7 @@ import { Card } from '@/components/grammar/Brutal';
 import LevelRow from '@/components/LevelRow';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import ExamButton from '@/components/exam/ExamButton';
 import ExamTypeCard from '@/components/exam/ExamTypeCard';
 import PlacementQuestionCard from '@/components/exam/PlacementQuestionCard';
@@ -180,7 +181,7 @@ export default function PlacementScreen() {
   const fbTarget = run?.target ?? learner.target;
   const pair = pairOf(fbTarget, learner.source ?? activeSourceFor(fbTarget));
   const shell = (children: ReactNode, part?: string) => (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, !!part && { paddingTop: FEEDBACK_CORNER_BELOW }, { backgroundColor: colors.background }]}>
       {children}
       {part ? <ScreenFeedback level={run?.placement.current ?? 'A1'} languagePair={pair} currentCard={`placement:${part}`} /> : null}
     </View>

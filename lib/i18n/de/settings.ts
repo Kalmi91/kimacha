@@ -202,6 +202,7 @@ const de: typeof en = {
     send: 'Senden',
     cancel: 'Abbrechen',
     thanks: 'Danke!',
+    thanksNote: 'Jede Rückmeldung hilft, Kimacha besser zu machen.',
     errorTitle: 'Senden fehlgeschlagen. Bitte versuche es noch einmal.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.

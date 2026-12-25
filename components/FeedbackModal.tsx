@@ -1,8 +1,9 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, View, Pressable, TextInput, Modal, Share, Platform, Keyboard } from 'react-native';
+import { StyleSheet, View, Pressable, TextInput, Modal, Share, Platform, Keyboard, Image, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { TitleText, themedInputStyle } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
+import { lookArtFor } from '@/constants/lookArt';
 import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -18,7 +19,7 @@ import { IS_PLAY_BUILD, FEEDBACK_URL } from '@/lib/buildFlavor';
 import { FeedbackHeaderContext } from '@/lib/feedbackHeader';
 import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { loadSession } from '@/lib/cloud/session';
-import { useWideDialog } from '@/lib/useWideLayout';
+import { useWideDialog, useWideLayout } from '@/lib/useWideLayout';
 
 // Maintainer: "if feedback comes from the web, show the account it was sent from".
 // Web only: the APK has no cloud account, its rows stay as they were. A web visitor
@@ -49,12 +50,51 @@ function ModalBox({ children }: { children: ReactNode }) {
   const dialog = useWideDialog();
   if (g.brutal) {
     return (
-      <BrutalBox testID="feedback-modal" style={styles.brutalModalOuter} boxStyle={styles.brutalModal}>
+      <BrutalBox testID="feedback-modal" style={dialog.frame} boxStyle={styles.brutalModal}>
         {children}
       </BrutalBox>
     );
   }
   return <View testID="feedback-box" style={[styles.modal, { backgroundColor: g.paper }, dialog.box]}>{children}</View>;
+}
+
+// The thanks after sending: the look's own picture across the top (an old look has none: the drawn checkmark on its main
+// color), the words under it. The same two kinds of box as the form; a screen reader reads it out.
+function ThanksCard() {
+  const g = useGrammarColors();
+  const { skin: { look }, mode } = useSkin();
+  const s = t().feedback;
+  const art = look && lookArtFor(look, mode);
+  const content = (
+    <>
+      {art ? (
+        <View style={[styles.thanksTop, { backgroundColor: g.bg }]}>
+          {/* the night scene fills the top edge to edge, the others are cut-out figures and get air around them */}
+          <Image testID="feedback-thanks-art" source={art.source} resizeMode={look === 'night' ? 'cover' : 'contain'} style={look === 'night' ? styles.thanksScene : styles.thanksFigure} accessible={false} />
+        </View>
+      ) : (
+        <View style={[styles.thanksTop, { backgroundColor: g.a }]}>
+          <CheckMark size={72} color={g.onA} thickness={11} />
+        </View>
+      )}
+      <View style={styles.thanksBody}>
+        <View style={styles.thanksTitle}>
+          {art ? <CheckMark size={26} color={g.a} thickness={4} /> : null}
+          <TitleText variant="title" style={[styles.thanksText, { color: g.ink }]}>{s.thanks}</TitleText>
+        </View>
+        <Text style={[styles.thanksNote, { color: g.mu }]}>{s.thanksNote}</Text>
+      </View>
+    </>
+  );
+  return (
+    <View accessibilityLiveRegion="polite" style={styles.thanksOuter}>
+      {g.brutal ? (
+        <BrutalBox testID="feedback-thanks" offset={5} boxStyle={styles.thanksBox}>{content}</BrutalBox>
+      ) : (
+        <View testID="feedback-thanks" style={[styles.modal, styles.thanksBox, styles.thanksPlain, { backgroundColor: g.paper }]}>{content}</View>
+      )}
+    </View>
+  );
 }
 
 function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props, 'placement'> & { slot: Slot }) {
@@ -64,6 +104,10 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
   // The three looks: the button in the look's own shape with a line icon, on every screen.
   const look = useSkin().skin.look;
   const s = t();
+  // A wide window: the corner is the window's, beside the centered column, so the button never lies on the screen's content.
+  const wide = useWideLayout();
+  // The mouse is over the button (a browser on a PC; a touch screen never sets it).
+  const [hovered, setHovered] = useState(false);
 
   const [visible, setVisible] = useState(false);
   // The modal is its own window on Android: its field asks for the keyboard only once that window is up (onShow),
@@ -92,6 +136,11 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [showThanks, setShowThanks] = useState(false);
+  useEffect(() => {
+    if (!showThanks) return;
+    const timer = setTimeout(() => setShowThanks(false), THANKS_MS);
+    return () => clearTimeout(timer);
+  }, [showThanks]);
   const [sendError, setSendError] = useState(false);
 
   const handleSend = async () => {
@@ -159,7 +208,6 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
     setText('');
     hide();
     setShowThanks(true);
-    setTimeout(() => setShowThanks(false), 2000);
   };
 
   return (
@@ -171,20 +219,25 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
         style={[
           styles.slot,
           slot === 'corner' && styles.corner,
-          { backgroundColor: colors.tint },
+          slot === 'corner' && wide && WINDOW_CORNER,
+          { backgroundColor: hovered ? colors.text : colors.tint },
           g.brutal && styles.brutalSlot,
           look && styles.lookSlot,
+          HOVER_MOTION,
+          hovered && styles.hovered,
         ]}
+        onHoverIn={() => setHovered(true)}
+        onHoverOut={() => setHovered(false)}
         onPress={open}
       >
         {look ? (
           // The three looks: a line icon in the shape of the level button (One line: no box).
-          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && { backgroundColor: g.paper, borderColor: g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' ? 24 : look === 'radio' ? 10 : 14 }]}>
-            <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={look === 'night' ? g.b : look === 'sweet' || look === 'radio' ? g.a : g.ink} size={24} />
+          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && { backgroundColor: hovered ? g.a : g.paper, borderColor: hovered ? g.a : g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' ? 24 : look === 'radio' ? 10 : 14 }]}>
+            <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={hovered ? (look === 'line' ? g.b : g.onA) : look === 'night' ? g.b : look === 'sweet' || look === 'radio' ? g.a : g.ink} size={24} />
           </View>
         ) : g.brutal ? (
           // A square BrutalBox with the fill instead of the circle; the offset is the Learn level chip's, so the shadows match.
-          <BrutalBox testID="feedback-fab" fill="a" offset={2} boxStyle={styles.brutalSlotBox}>
+          <BrutalBox testID="feedback-fab" fill={!hovered ? 'a' : g.b === g.a ? 'ink' : 'b'} offset={2} boxStyle={styles.brutalSlotBox}>
             <Text style={styles.slotText}>💬</Text>
           </BrutalBox>
         ) : (
@@ -192,15 +245,11 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
         )}
       </Pressable>
 
-      <Modal visible={showThanks} transparent animationType="fade">
-        <View style={styles.toastOverlay}>
-          {/* a checkmark drawn from the token instead of the green ✅ emoji,
-              in a box with a thick ink border and an offset shadow (neo-brutalist style). */}
-          <BrutalBox testID="feedback-thanks" fill="a" offset={5} boxStyle={styles.toastBox}>
-            <CheckMark size={32} color={g.ink} thickness={7} />
-            <Text style={[styles.toastText, { color: g.onFill }]}>{s.feedback.thanks}</Text>
-          </BrutalBox>
-        </View>
+      <Modal visible={showThanks} transparent animationType="fade" onRequestClose={() => setShowThanks(false)}>
+        {/* it closes by itself, or at a tap anywhere */}
+        <Pressable testID="feedback-thanks-overlay" style={styles.toastOverlay} onPress={() => setShowThanks(false)}>
+          <ThanksCard />
+        </Pressable>
       </Modal>
 
       <Modal visible={visible} transparent animationType="fade" onShow={() => setShown(true)}>
@@ -258,17 +307,20 @@ export default function FeedbackButton(props: Props) {
   const { placement = 'corner', level, languagePair, currentCard } = props;
   // Set by the tabs layout around every screen; null where there is no navigator header (a test renders the screen bare).
   const setHeaderRight = useContext(FeedbackHeaderContext);
+  // these headers have the right margin themselves: the four looks', and every one on a wide window
+  const hasLook = !!useSkin().skin.look;
+  const plainEnd = !useWideLayout() && !hasLook;
   const inHeader = placement === 'header' && setHeaderRight !== null;
 
   // The control lives in the navigator's header (headerRight) and carries this screen's context (level, pair, card).
   useEffect(() => {
     if (!inHeader) return;
     setHeaderRight(() => (
-      <View testID="feedback-header-end" style={styles.headerEnd}>
+      <View testID="feedback-header-end" style={[styles.headerEnd, plainEnd && styles.headerEndPlain]}>
         <FeedbackControl level={level} languagePair={languagePair} currentCard={currentCard} slot="inline" />
       </View>
     ));
-  }, [inHeader, setHeaderRight, level, languagePair, currentCard]);
+  }, [inHeader, setHeaderRight, level, languagePair, currentCard, plainEnd]);
   useEffect(() => {
     if (!inHeader) return;
     return () => setHeaderRight(undefined);
@@ -285,20 +337,28 @@ export default function FeedbackButton(props: Props) {
   );
 }
 
+// How long the thanks stay up: two lines to read.
+const THANKS_MS = 3200;
+// Browser-only styles, not in React Native's types: fixed = against the window, not the column.
+const WINDOW_CORNER = { position: 'fixed', right: 16 } as unknown as ViewStyle;
+const HOVER_MOTION = Platform.OS === 'web' ? ({ transitionProperty: 'transform', transitionDuration: '150ms' } as unknown as ViewStyle) : null;
+
 const styles = StyleSheet.create({
+  hovered: { transform: [{ translateY: -2 }, { scale: 1.06 }] },
   sendError: { marginBottom: 8 },
   // The Learn card's button (the level chip's size, HEADER_CHIP): in the layout flow, no shadow. The brutal holder adds the box's 2 px shadow.
   slot: { width: HEADER_CHIP.width, height: HEADER_CHIP.height, borderRadius: HEADER_CHIP.height / 2, alignItems: 'center', justifyContent: 'center' },
   corner: { position: 'absolute', top: 8, right: 8, zIndex: 100 },
   // the native header has no padding at its right end (the web one does): the button's shadow would sit on the screen edge.
   headerEnd: { marginRight: Platform.OS === 'web' ? 0 : 16 },
+  // the old looks' web header: the corner button's margin (the four looks have it from the tab navigator)
+  headerEndPlain: { marginRight: Platform.OS === 'web' ? 8 : 16 },
   // The three looks' Learn header: as high as the level button.
   lookSlot: { width: 48, height: 48, backgroundColor: 'transparent' },
   lookBox: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   brutalSlot: { width: HEADER_CHIP.width + 2, height: HEADER_CHIP.height + 2, borderRadius: 0, backgroundColor: 'transparent' },
   brutalSlotBox: { width: HEADER_CHIP.width, height: HEADER_CHIP.height, alignItems: 'center', justifyContent: 'center' },
   slotText: { fontSize: 15 },
-  brutalModalOuter: {},
   brutalModal: { padding: 24 },
   brutalModalBtn: { flex: 1 },
   overlay: {
@@ -351,16 +411,17 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    padding: 24,
+    backgroundColor: 'rgba(0,0,0,0.5)',
   },
-  toastBox: {
-    paddingHorizontal: 32,
-    paddingVertical: 20,
-    alignItems: 'center',
-    gap: 10,
-  },
-  toastText: {
-    fontSize: 18,
-    fontWeight: '700',
-  },
+  thanksOuter: { width: '100%', maxWidth: 380 },
+  thanksBox: { overflow: 'hidden' },
+  thanksPlain: { padding: 0 },
+  thanksTop: { height: 170, alignItems: 'center', justifyContent: 'center' },
+  thanksScene: { width: '100%', height: '100%' },
+  thanksFigure: { width: '80%', height: 134 },
+  thanksBody: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 24, gap: 8 },
+  thanksTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  thanksText: { fontSize: 24, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  thanksNote: { fontSize: 15, lineHeight: 22, textAlign: 'center' },
 });

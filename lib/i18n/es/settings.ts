@@ -208,6 +208,7 @@ const es: typeof en = {
     send: 'Enviar',
     cancel: 'Cancelar',
     thanks: '¡Gracias!',
+    thanksNote: 'Cada comentario ayuda a mejorar Kimacha.',
     errorTitle: 'No se pudo enviar. Inténtalo de nuevo.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.

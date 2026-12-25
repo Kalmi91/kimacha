@@ -57,6 +57,7 @@ import ExamButton from '@/components/exam/ExamButton';
 import ExamDockAction from '@/components/exam/ExamDockAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
 
@@ -202,7 +203,7 @@ export default function RandomRoundScreen() {
   // the 💬 is on every part of the round; `part` tells the Feedback sheet exactly which one it is about
   // (grammar-random:<phase>:<question id or empty>). On a typed question the 💬 sits above the docked bar.
   const shell = (children: ReactNode, part?: string, bottomOffset?: number, overlay?: ReactNode) => (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, part !== undefined && { paddingTop: FEEDBACK_CORNER_BELOW }, { backgroundColor: colors.background }]}>
       {children}
       {overlay}
       {part !== undefined && data ? (
@@ -566,7 +567,7 @@ export default function RandomRoundScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, paddingTop: spacing.xl },
-  overlay: { paddingTop: spacing.xl },
+  overlay: { paddingTop: FEEDBACK_CORNER_BELOW },
   flex: { flex: 1 },
   centered: { flex: 1 },
   body: { padding: spacing.lg, paddingBottom: FAB_CLEARANCE, gap: spacing.md },

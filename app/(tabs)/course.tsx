@@ -1,12 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
-import { useWideGrid } from '@/components/WideColumn';
-import { PAGE, useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -46,6 +44,9 @@ import BigTestCard from '@/components/grammar/BigTestCard';
 import { LevelButtons, LevelTestRow, OverallBar } from '@/components/grammar/GrammarLevelPanel';
 import NextLessonButton from '@/components/grammar/NextLessonButton';
 import LessonSearch from '@/components/grammar/LessonSearch';
+import CourseLayout from '@/components/grammar/CourseLayout';
+import { useWideGrid } from '@/components/WideColumn';
+import { useWideLayout } from '@/lib/useWideLayout';
 import { styles } from '@/components/grammar/courseStyles';
 import { filterTopicsBySearch, normalizeSearch } from '@/lib/grammar/lessonSearch';
 import { BrutalBox, ContinuousBar, Sticker, softCaseStyle, softTitleStyle } from '@/components/grammar/Brutal';
@@ -78,7 +79,6 @@ export default function GrammarSyllabusScreen() {
   const router = useRouter();
   const wide = useWideLayout();
   const grid = useWideGrid(280);
-  useColumnWidth(PAGE);
 
   const [learnedLang, setLearnedLang] = useState('es');
   const [contentLang, setContentLang] = useState('en');
@@ -170,6 +170,7 @@ export default function GrammarSyllabusScreen() {
   const shownLevel: Level = openLevel ?? level;
   const selectLevel = (l: Level) => {
     setOpenLevel(l);
+    setQuery(''); // on a laptop the level buttons stay beside a search
     void saveResumeValue(getDb(), grammarTabLevelKey(`${contentLang}→${learnedLang}`), l);
   };
   const tabLevels = syllabusLevels(learnedLang);
@@ -195,7 +196,7 @@ export default function GrammarSyllabusScreen() {
         topics: topicsForUnit(unit.id, learnedLang),
       }));
   // one button to the next lesson of the selected level; a lesson known from a test counts as done here
-  const levelTopics = searching ? [] : groups.flatMap((unit) => unit.topics).filter((tp) => hasLesson(learnedLang, tp.id));
+  const levelTopics = syllabusForLevel(shownLevel, learnedLang).filter((tp) => hasLesson(learnedLang, tp.id));
   const next = nextLesson(
     levelTopics.map((tp) => ({
       id: tp.id,
@@ -218,6 +219,18 @@ export default function GrammarSyllabusScreen() {
     ) : null;
   // Hungarian and German have the board of letters inside their first lesson
   const soundsEntry = !searching && shownLevel === 'A1' && (learnedLang === 'es' || learnedLang === 'en') ? <SoundsEntry lang={learnedLang} /> : null;
+  // the parts around the lesson list, the same in both skins; CourseLayout puts them in order
+  const parts = {
+    searching,
+    bigTestFirst: bigTest.level === null,
+    overall: <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} />,
+    bigTest: <BigTestCard learnedLang={learnedLang} {...bigTest} />,
+    levels: <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} />,
+    next: nextButton,
+    testRow: <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} />,
+    search: <LessonSearch value={query} onChange={setQuery} inline={wide} />,
+    footNote: <Text style={[styles.footNote, { color: g.brutal ? g.mu : colors.tabIconDefault }]}>{s.grammar.footNote}</Text>,
+  };
   const noMatch = searching && groups[0].topics.length === 0;
   const levelTag = (topic: { level: string }) => (searching ? ` · ${topic.level}` : '');
 
@@ -235,10 +248,6 @@ export default function GrammarSyllabusScreen() {
     );
   }
 
-  const overallBar = !searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null;
-  const bigTestCard = !searching ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null;
-  const levelTestRow = !searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null;
-
   // Neo-brutalist:
   // the classic palette renders today's look below.
   if (g.brutal) {
@@ -246,110 +255,91 @@ export default function GrammarSyllabusScreen() {
       <View style={[styles.container, { backgroundColor: g.bg }]}>
         <SkinBackdrop />
         <ScreenFeedback placement="header" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
-        <ScrollView contentContainerStyle={[styles.brutalBody, wide && WIDE_BODY]} keyboardShouldPersistTaps="handled">
-          {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
-              The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-          {/* A laptop window: the lessons on the left, the progress and the tests on the right. */}
-          {wide && !searching ? (
-            <View testID="grammar-rail" style={WIDE_RAIL}>
-              {nextButton}
-              {overallBar}
-              {bigTestCard}
-              {levelTestRow}
-            </View>
-          ) : null}
-          {!wide ? overallBar : null}
-          {!wide && bigTest.level === null ? bigTestCard : null}
-          {!searching ? <View style={wide && WIDE_MAIN}><LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /></View> : null}
-          {!wide ? nextButton : null}
-          {!wide ? levelTestRow : null}
-          <View style={wide && (searching ? grid.wholeRow : WIDE_MAIN)}><LessonSearch value={query} onChange={setQuery} /></View>
+        <CourseLayout {...parts} bodyStyle={styles.brutalBody}>
           {noMatch ? <Text testID="grammar-search-none" style={[styles.brutalSmall, { color: g.mu }]}>{s.grammar.searchNone}</Text> : null}
-          {soundsEntry ? <View style={wide && WIDE_MAIN}>{soundsEntry}</View> : null}
+          {soundsEntry}
           {groups.map((unit) => (
-            <View key={unit.id} style={[styles.brutalUnit, grid.box, wide && (searching ? grid.wholeRow : WIDE_MAIN)]}>
+            <View key={unit.id} style={styles.brutalUnit}>
               {unit.name ? (
-                <Text style={[styles.brutalUnitName, { color: g.mu }, softTitleStyle(g), grid.wholeRow as TextStyle]}>
+                <Text style={[styles.brutalUnitName, { color: g.mu }, softTitleStyle(g)]}>
                   {unit.name}
                 </Text>
               ) : null}
-              {unit.topics.map((topic) => {
-                const written2 = hasLesson(learnedLang, topic.id);
-                const p = progress.get(topic.id);
-                const pct = percents.get(topic.id) ?? null;
-                // the lesson % or the random-round test % (the larger one), 🎯 behind a test %, ✓ 🎯 once the test ticked the topic.
-                const bd = badgeForTopic(lessonBadgePercent(pct, p?.correct, p?.total), evidence.get(topic.id), () => topicKindCount(learnedLang, contentLang, topic.id));
-                const badgePct = bd.pct;
-                const isDone = p?.state === 'done';
-                const tickedOpen = bd.ticked && !isDone;
-                const testMark = bd.fromTest || tickedOpen ? ' 🎯' : '';
-                const inProgress = written2 && !isDone && (badgePct !== null || !!p);
-                const badge = !written2
-                  ? `🔒 ${s.grammar.soon}`
-                  : isDone
-                    ? badgePct !== null
-                      ? `✓ ${badgePct}%${testMark}`
-                      : `✓ ${p.correct ?? 0}/${p.total ?? 0}`
-                    : badgePct !== null
-                      ? tickedOpen
+              <View style={[styles.brutalUnit, grid.box]}>
+                {unit.topics.map((topic) => {
+                  const written2 = hasLesson(learnedLang, topic.id);
+                  const p = progress.get(topic.id);
+                  const pct = percents.get(topic.id) ?? null;
+                  // the lesson % or the random-round test % (the larger one), 🎯 behind a test %, ✓ 🎯 once the test ticked the topic.
+                  const bd = badgeForTopic(lessonBadgePercent(pct, p?.correct, p?.total), evidence.get(topic.id), () => topicKindCount(learnedLang, contentLang, topic.id));
+                  const badgePct = bd.pct;
+                  const isDone = p?.state === 'done';
+                  const tickedOpen = bd.ticked && !isDone;
+                  const testMark = bd.fromTest || tickedOpen ? ' 🎯' : '';
+                  const inProgress = written2 && !isDone && (badgePct !== null || !!p);
+                  const badge = !written2
+                    ? `🔒 ${s.grammar.soon}`
+                    : isDone
+                      ? badgePct !== null
                         ? `✓ ${badgePct}%${testMark}`
-                        : `${badgePct}%${testMark} · ${s.grammar.continueTag}`
-                      : p
-                        ? s.grammar.started
-                        : s.grammar.notStarted;
-                const tier = getGrammarTier(topic.id);
-                const textColor = inProgress ? g.onB : written2 ? g.ink : g.mu;
-                return (
-                  <BrutalBox
-                    key={topic.id}
-                    testID={`grammar-topic-${topic.id}`}
-                    fill={inProgress ? 'b' : 'paper'}
-                    dashed={!written2}
-                    disabled={!written2}
-                    onPress={() => router.push(`/grammar/${topic.id}` as never)}
-                    boxStyle={styles.brutalTopic}
-                  >
-                    <View style={styles.brutalTopicTop}>
-                      <Text variant="title" style={[styles.brutalTopicTitle, { color: textColor }, softTitleStyle(g)]}>
-                        {`${topic.title[contentLang] ?? topic.title.en}${levelTag(topic)}`}
-                      </Text>
-                    </View>
-                    {tier || isDone || testPassed.has(topic.id) || knownFromTest.has(topic.id) ? (
-                      <View style={styles.brutalStickers}>
-                        {tier === 'core-plus' ? (
-                          <Sticker testID={`grammar-core-plus-${topic.id}`} label={s.grammar.corePlusTag} fill="paper" rotate={-4} />
-                        ) : tier === 'core' ? (
-                          <Sticker testID={`grammar-core-${topic.id}`} label={s.grammar.coreTag} fill="paper" rotate={-4} />
-                        ) : tier === 'exam' ? (
-                          <Sticker testID={`grammar-exam-tag-${topic.id}`} label={s.grammar.examTag} fill="paper" rotate={-4} />
-                        ) : null}
-                        {isDone ? <Sticker label={s.grammar.doneTag} fill="a" rotate={5} /> : null}
-                        {testPassed.has(topic.id) ? (
-                          <Sticker testID={`grammar-test-passed-${topic.id}`} label={s.lessonTest.passedTag} fill="b" rotate={-3} />
-                        ) : null}
-                        {knownFromTest.has(topic.id) ? <Sticker testID={`grammar-known-${topic.id}`} label={s.grammar.knownFromTestTag} fill="paper" rotate={3} /> : null}
+                        : `✓ ${p.correct ?? 0}/${p.total ?? 0}`
+                      : badgePct !== null
+                        ? tickedOpen
+                          ? `✓ ${badgePct}%${testMark}`
+                          : `${badgePct}%${testMark} · ${s.grammar.continueTag}`
+                        : p
+                          ? s.grammar.started
+                          : s.grammar.notStarted;
+                  const tier = getGrammarTier(topic.id);
+                  const textColor = inProgress ? g.onB : written2 ? g.ink : g.mu;
+                  return (
+                    <BrutalBox
+                      key={topic.id}
+                      testID={`grammar-topic-${topic.id}`}
+                      fill={inProgress ? 'b' : 'paper'}
+                      dashed={!written2}
+                      disabled={!written2}
+                      onPress={() => router.push(`/grammar/${topic.id}` as never)}
+                      boxStyle={[styles.brutalTopic, wide && styles.wideTopic]}
+                    >
+                      <View style={styles.brutalTopicTop}>
+                        <Text variant="title" style={[styles.brutalTopicTitle, { color: textColor }, softTitleStyle(g)]}>
+                          {`${topic.title[contentLang] ?? topic.title.en}${levelTag(topic)}`}
+                        </Text>
                       </View>
-                    ) : null}
-                    {/* No numberOfLines clipping: a theme with a wide / tall font wraps onto 3+ lines, we do not truncate it. */}
-                    <Text style={[styles.brutalBlurb, { color: textColor }]}>
-                      {topic.blurb[contentLang] ?? topic.blurb.en}
-                    </Text>
-                    {inProgress && badgePct !== null ? (
-                      <ContinuousBar testID={`grammar-bar-${topic.id}`} fillTestID={`grammar-bar-${topic.id}-fill`} pct={badgePct} style={styles.brutalBar} />
-                    ) : null}
-                    <Text testID={`grammar-percent-${topic.id}`} style={[styles.brutalBadge, { color: textColor }, softTitleStyle(g)]}>
-                      {badge}
-                    </Text>
-                  </BrutalBox>
-                );
-              })}
+                      {tier || isDone || testPassed.has(topic.id) || knownFromTest.has(topic.id) ? (
+                        <View style={styles.brutalStickers}>
+                          {tier === 'core-plus' ? (
+                            <Sticker testID={`grammar-core-plus-${topic.id}`} label={s.grammar.corePlusTag} fill="paper" rotate={-4} />
+                          ) : tier === 'core' ? (
+                            <Sticker testID={`grammar-core-${topic.id}`} label={s.grammar.coreTag} fill="paper" rotate={-4} />
+                          ) : tier === 'exam' ? (
+                            <Sticker testID={`grammar-exam-tag-${topic.id}`} label={s.grammar.examTag} fill="paper" rotate={-4} />
+                          ) : null}
+                          {isDone ? <Sticker label={s.grammar.doneTag} fill="a" rotate={5} /> : null}
+                          {testPassed.has(topic.id) ? (
+                            <Sticker testID={`grammar-test-passed-${topic.id}`} label={s.lessonTest.passedTag} fill="b" rotate={-3} />
+                          ) : null}
+                          {knownFromTest.has(topic.id) ? <Sticker testID={`grammar-known-${topic.id}`} label={s.grammar.knownFromTestTag} fill="paper" rotate={3} /> : null}
+                        </View>
+                      ) : null}
+                      {/* No numberOfLines clipping: a theme with a wide / tall font wraps onto 3+ lines, we do not truncate it. */}
+                      <Text style={[styles.brutalBlurb, { color: textColor }]}>
+                        {topic.blurb[contentLang] ?? topic.blurb.en}
+                      </Text>
+                      {inProgress && badgePct !== null ? (
+                        <ContinuousBar testID={`grammar-bar-${topic.id}`} fillTestID={`grammar-bar-${topic.id}-fill`} pct={badgePct} style={styles.brutalBar} />
+                      ) : null}
+                      <Text testID={`grammar-percent-${topic.id}`} style={[styles.brutalBadge, wide && styles.wideBadge, { color: textColor }, softTitleStyle(g)]}>
+                        {badge}
+                      </Text>
+                    </BrutalBox>
+                  );
+                })}
+              </View>
             </View>
           ))}
-
-          {!wide && bigTest.level !== null ? bigTestCard : null}
-
-          {!searching ? <Text style={[styles.footNote, { color: g.mu }, wide && (WIDE_MAIN as TextStyle)]}>{s.grammar.footNote}</Text> : null}
-        </ScrollView>
+        </CourseLayout>
       </View>
     );
   }
@@ -360,15 +350,7 @@ export default function GrammarSyllabusScreen() {
           the title+back row comes from the tab navigator's own header (s.tabs.grammar). */}
       <View style={{ height: 12 }} />
 
-      <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
-        {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
-            The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-        {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null}
-        {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
-        {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
-        {nextButton}
-        {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
-        <LessonSearch value={query} onChange={setQuery} />
+      <CourseLayout {...parts} bodyStyle={styles.body}>
         {noMatch ? <Text testID="grammar-search-none" style={[styles.levelMeta, { color: colors.tabIconDefault }]}>{s.grammar.searchNone}</Text> : null}
 
         {soundsEntry}
@@ -379,121 +361,113 @@ export default function GrammarSyllabusScreen() {
             <View key={lvl} style={styles.levelBlock}>
               {isOpen
                 ? groups.map((unit) => (
-                    <View key={unit.id} style={styles.unitBlock}>
+                    <View key={unit.id} style={[styles.unitBlock, wide && styles.wideUnit]}>
                       {unit.name ? (
                         <Text style={[styles.unitName, { color: colors.tintText }, softCaseStyle(g)]}>
                           {unit.name}
                         </Text>
                       ) : null}
-                      {unit.topics.map((topic) => {
-                        const written2 = hasLesson(learnedLang, topic.id);
-                        const p = progress.get(topic.id);
-                        // null until a round has been played on the topic.
-                        const pct = percents.get(topic.id) ?? null;
-                        // ONE badge, not two. On a done topic the cumulative
-                        // percentage (or, for the old progress, the round's result)
-                        // sits next to the ✓; on a started, not done topic it stands alone.
-                        // the larger of the lesson % and the random-round test %; 🎯 behind a test %, ✓ 🎯 once the test ticked the topic.
-                        const bd = badgeForTopic(lessonBadgePercent(pct, p?.correct, p?.total), evidence.get(topic.id), () => topicKindCount(learnedLang, contentLang, topic.id));
-                        const badgePct = bd.pct;
-                        const tickedOpen = bd.ticked && p?.state !== 'done';
-                        const testMark = bd.fromTest || tickedOpen ? ' 🎯' : '';
-                        const badge = !written2
-                          ? s.grammar.soon
-                          : p?.state === 'done'
-                            ? badgePct !== null
-                              ? `✓ ${badgePct}%${testMark}`
-                              : `✓ ${p.correct ?? 0}/${p.total ?? 0}`
-                            : badgePct !== null
-                              ? `${tickedOpen ? '✓ ' : ''}${badgePct}%${testMark}`
-                              : p
-                                ? s.grammar.started
-                                : s.grammar.notStarted;
-                        const badgeColor =
-                          badgePct !== null
-                            ? badgePct >= 80
-                              ? colors.successFill
-                              : badgePct >= 50
-                                ? colors.warningFill
-                                : colors.tabIconDefault
+                      <View style={[styles.topicList, grid.box]}>
+                        {unit.topics.map((topic) => {
+                          const written2 = hasLesson(learnedLang, topic.id);
+                          const p = progress.get(topic.id);
+                          // null until a round has been played on the topic.
+                          const pct = percents.get(topic.id) ?? null;
+                          // ONE badge, not two. On a done topic the cumulative
+                          // percentage (or, for the old progress, the round's result)
+                          // sits next to the ✓; on a started, not done topic it stands alone.
+                          // the larger of the lesson % and the random-round test %; 🎯 behind a test %, ✓ 🎯 once the test ticked the topic.
+                          const bd = badgeForTopic(lessonBadgePercent(pct, p?.correct, p?.total), evidence.get(topic.id), () => topicKindCount(learnedLang, contentLang, topic.id));
+                          const badgePct = bd.pct;
+                          const tickedOpen = bd.ticked && p?.state !== 'done';
+                          const testMark = bd.fromTest || tickedOpen ? ' 🎯' : '';
+                          const badge = !written2
+                            ? s.grammar.soon
                             : p?.state === 'done'
-                              ? colors.successFill
-                              : colors.tabIconDefault;
-                        return (
-                          <Pressable
-                            key={topic.id}
-                            testID={`grammar-topic-${topic.id}`}
-                            disabled={!written2}
-                            onPress={() => router.push(`/grammar/${topic.id}` as never)}
-                            style={[
-                              styles.topicRow,
-                              {
-                                backgroundColor: colors.card,
-                                opacity: !written2 ? 0.45 : 1,
-                              },
-                              p?.state === 'done' ? { borderLeftWidth: 4, borderLeftColor: colors.successFill } : null,
-                            ]}
-                          >
-                            <View style={{ flex: 1 }}>
-                              <View style={styles.topicTitleRow}>
-                                <Text variant="title" style={[styles.topicTitle, { color: colors.text }]}>
-                                  {`${topic.title[contentLang] ?? topic.title.en}${levelTag(topic)}`}
+                              ? badgePct !== null
+                                ? `✓ ${badgePct}%${testMark}`
+                                : `✓ ${p.correct ?? 0}/${p.total ?? 0}`
+                              : badgePct !== null
+                                ? `${tickedOpen ? '✓ ' : ''}${badgePct}%${testMark}`
+                                : p
+                                  ? s.grammar.started
+                                  : s.grammar.notStarted;
+                          const badgeColor =
+                            badgePct !== null
+                              ? badgePct >= 80
+                                ? colors.successFill
+                                : badgePct >= 50
+                                  ? colors.warningFill
+                                  : colors.tabIconDefault
+                              : p?.state === 'done'
+                                ? colors.successFill
+                                : colors.tabIconDefault;
+                          return (
+                            <Pressable
+                              key={topic.id}
+                              testID={`grammar-topic-${topic.id}`}
+                              disabled={!written2}
+                              onPress={() => router.push(`/grammar/${topic.id}` as never)}
+                              style={[
+                                styles.topicRow,
+                                {
+                                  backgroundColor: colors.card,
+                                  opacity: !written2 ? 0.45 : 1,
+                                },
+                                p?.state === 'done' ? { borderLeftWidth: 4, borderLeftColor: colors.successFill } : null,
+                              ]}
+                            >
+                              <View style={{ flex: 1 }}>
+                                <View style={styles.topicTitleRow}>
+                                  <Text variant="title" style={[styles.topicTitle, { color: colors.text }]}>
+                                    {`${topic.title[contentLang] ?? topic.title.en}${levelTag(topic)}`}
+                                  </Text>
+                                  {getGrammarTier(topic.id) === 'core-plus' ? (
+                                    <Text testID={`grammar-core-plus-${topic.id}`} style={[tagStyles.corePlusTag, softCaseStyle(g)]}>
+                                      {s.grammar.corePlusTag}
+                                    </Text>
+                                  ) : getGrammarTier(topic.id) === 'core' ? (
+                                    <Text testID={`grammar-core-${topic.id}`} style={[tagStyles.coreTag, { color: legibleOn('#7C3AED', colors.card) }, softCaseStyle(g)]}>
+                                      {s.grammar.coreTag}
+                                    </Text>
+                                  ) : getGrammarTier(topic.id) === 'exam' ? (
+                                    <ExamTagClassic topicId={topic.id} />
+                                  ) : null}
+                                </View>
+                                <Text style={[styles.topicBlurb, { color: colors.tabIconDefault }]} numberOfLines={2}>
+                                  {topic.blurb[contentLang] ?? topic.blurb.en}
                                 </Text>
-                                {getGrammarTier(topic.id) === 'core-plus' ? (
-                                  <Text testID={`grammar-core-plus-${topic.id}`} style={[tagStyles.corePlusTag, softCaseStyle(g)]}>
-                                    {s.grammar.corePlusTag}
-                                  </Text>
-                                ) : getGrammarTier(topic.id) === 'core' ? (
-                                  <Text testID={`grammar-core-${topic.id}`} style={[tagStyles.coreTag, { color: legibleOn('#7C3AED', colors.card) }, softCaseStyle(g)]}>
-                                    {s.grammar.coreTag}
-                                  </Text>
-                                ) : getGrammarTier(topic.id) === 'exam' ? (
-                                  <ExamTagClassic topicId={topic.id} />
-                                ) : null}
                               </View>
-                              <Text style={[styles.topicBlurb, { color: colors.tabIconDefault }]} numberOfLines={2}>
-                                {topic.blurb[contentLang] ?? topic.blurb.en}
-                              </Text>
-                            </View>
-                            <View style={styles.topicBadgeCol}>
-                              <Text
-                                testID={`grammar-percent-${topic.id}`}
-                                style={[styles.topicBadge, { color: badgeColor }]}
-                              >
-                                {badge}
-                              </Text>
-                              {testPassed.has(topic.id) ? (
-                                <Text testID={`grammar-test-passed-${topic.id}`} style={[styles.topicBadge, { color: colors.successText }]}>
-                                  ✓ {s.lessonTest.passedTag}
+                              <View style={styles.topicBadgeCol}>
+                                <Text
+                                  testID={`grammar-percent-${topic.id}`}
+                                  style={[styles.topicBadge, { color: badgeColor }]}
+                                >
+                                  {badge}
                                 </Text>
-                              ) : null}
-                              {knownFromTest.has(topic.id) ? <Text testID={`grammar-known-${topic.id}`} style={[styles.topicBadge, { color: colors.tabIconDefault }]}>{s.grammar.knownFromTestTag}</Text> : null}
-                            </View>
-                          </Pressable>
-                        );
-                      })}
+                                {testPassed.has(topic.id) ? (
+                                  <Text testID={`grammar-test-passed-${topic.id}`} style={[styles.topicBadge, { color: colors.successText }]}>
+                                    ✓ {s.lessonTest.passedTag}
+                                  </Text>
+                                ) : null}
+                                {knownFromTest.has(topic.id) ? <Text testID={`grammar-known-${topic.id}`} style={[styles.topicBadge, { color: colors.tabIconDefault }]}>{s.grammar.knownFromTestTag}</Text> : null}
+                              </View>
+                            </Pressable>
+                          );
+                        })}
+                      </View>
                     </View>
                   ))
                 : null}
             </View>
           );
         })}
-
-        {!searching && bigTest.level !== null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
-
-        {!searching ? <Text style={[styles.footNote, { color: colors.tabIconDefault }]}>{s.grammar.footNote}</Text> : null}
-      </ScrollView>
+      </CourseLayout>
 
       <ScreenFeedback placement="header" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
     </View>
   );
 }
-
-// CSS grid is react-native-web's; RN's types do not have it. The right column stays in view while the lessons scroll.
-const web = (style: object) => style as unknown as ViewStyle;
-const WIDE_BODY = web({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', columnGap: 28, alignItems: 'start' });
-const WIDE_MAIN = web({ gridColumn: 1 });
-const WIDE_RAIL = web({ gridColumn: 2, gridRow: '1 / span 60', position: 'sticky', top: 16, gap: 12 });
 
 // The tier tags carry their own purple (a fixed brand colour, not a theme token).
 const tagBase = { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 } as const;
