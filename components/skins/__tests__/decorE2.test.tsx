@@ -199,6 +199,17 @@ describe('decor of the 9 E2 themes', () => {
     view.unmount();
   });
 
+  it('kalocsai in dark mode: the flower row and the flower centers use the night thread and cloth colors', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kalocsai', <BrutalBox testID="secondary" kind="button" fill="paper" />);
+    const c = SKINS.kalocsai.colors.dark!;
+    const flowers = view.getAllByTestId('decor-kalocsai-flower');
+    const petalColors = flowers.map((f) => flat(f.findAll((n) => typeof n.props.testID === 'string' && n.props.testID.endsWith('-petal'))[0].props.style).backgroundColor);
+    expect(petalColors).toEqual(Object.values(c.extra!));
+    expect(flat(view.getByTestId('secondary').props.style)).toMatchObject({ backgroundColor: c.paper, borderStyle: 'dashed', borderColor: c.b });
+    view.unmount();
+  });
+
   it('memphis: zigzag (b), yellow circle, turquoise (c) triangle in the background', async () => {
     const view = await mountSkin('memphis');
     const c = light('memphis');
