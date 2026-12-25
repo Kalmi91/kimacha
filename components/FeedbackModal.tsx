@@ -3,7 +3,7 @@ import { StyleSheet, View, Pressable, TextInput, Modal, Share, Platform, Keyboar
 import { Text } from '@/components/KText';
 import { TitleText, themedInputStyle } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
-import { LOOK_ART } from '@/constants/lookArt';
+import { lookArtFor } from '@/constants/lookArt';
 import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -62,9 +62,9 @@ function ModalBox({ children }: { children: ReactNode }) {
 // color), the words under it. The same two kinds of box as the form; a screen reader reads it out.
 function ThanksCard() {
   const g = useGrammarColors();
-  const look = useSkin().skin.look;
+  const { skin: { look }, mode } = useSkin();
   const s = t().feedback;
-  const art = look && LOOK_ART[look];
+  const art = look && lookArtFor(look, mode);
   const content = (
     <>
       {art ? (
