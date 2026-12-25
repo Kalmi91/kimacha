@@ -114,8 +114,11 @@ async function apk(notebook, file, send) {
   if (android.versionCode <= newest) fail(`${newest} is out already: raise the versionCode`);
 
   const parts = cut(zip.length, PIECE_BYTES).map(({ start, bytes }) => zip.subarray(start, start + bytes));
-  const present = JSON.parse(readZipEntry(zip, 'assets/app.manifest').toString('utf8')).assets.map((asset) => asset.packagerHash);
-  notebook.apks[android.versionCode] = { fingerprint: await nativeFingerprint(), env: envNames(), present };
+  const { id, assets } = JSON.parse(readZipEntry(zip, 'assets/app.manifest').toString('utf8'));
+  // a phone that knows the id from an older APK ties it to that build, and the new app does not find its own update
+  if (Object.values(notebook.apks).some((other) => other.id === id)) fail('this APK has the update id of an older one: build it again from a clean android/ folder');
+  const present = assets.map((asset) => asset.packagerHash);
+  notebook.apks[android.versionCode] = { id, fingerprint: await nativeFingerprint(), env: envNames(), present };
   console.log(`APK ${version} (${android.versionCode}), ${mb(zip.length)}`);
   await publish(
     notebook,
