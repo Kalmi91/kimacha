@@ -264,14 +264,19 @@ export const SKINS: Record<SkinId, Skin> = {
   },
   // One line (look H): white, near-black buttons, one red line (the picture, the active tab, the progress).
   // The mockup red #E0402A is 4.25 under white text, so it is darkened to #D73D28.
+  // Dark: the same red line on pure black. The pictures are drawn in that red, and on any lighter ground it falls under 4.5.
   vonal: {
     id: 'vonal',
     group: 'looks',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', b: '#D73D28', onB: '#FFFFFF', border: '#E6E7EA',
         extra: { progressTrack: '#E6E7EA', progressFill: '#D73D28', wrong: '#D73D28', statusBar: '#FFFFFF', tabBar: '#FFFFFF', feedbackPaper: '#F4F5F7', plainBlank: '1', artBg: '#EDE4D3' },
+      },
+      dark: {
+        bg: '#000000', paper: '#000000', ink: '#F2F3F5', mu: '#A3A8B1', a: '#F2F3F5', onA: '#15171C', b: '#D73D28', onB: '#FFFFFF', border: '#2B2E35',
+        extra: { progressTrack: '#2B2E35', progressFill: '#D73D28', wrong: '#D73D28', statusBar: '#000000', tabBar: '#000000', feedbackPaper: '#15171C', plainBlank: '1', artBg: '#6B6355' },
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 16, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 4, barRadius: 0 },
@@ -288,11 +293,17 @@ export const SKINS: Record<SkinId, Skin> = {
   edes: {
     id: 'edes',
     group: 'looks',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', onB: '#5A1238', c: '#E3D0FF', border: '#FFD3E4',
         extra: { progressTrack: '#FFFFFF', progressFill: '#FF8DB8', wrong: '#B5135B', statusBar: '#FFD3E4', tabBar: '#FFFFFF', feedbackPaper: '#FFF0F6', plainBlank: '1', barEdge: '#FF9CC4', artBg: '#E6DAFA' },
+      },
+      // Night: berry dark ground, plum cards, the light mode's pink on the buttons. artBg stays a mid lilac: the word
+      // pictures have dark plum lines and white parts, both must show.
+      dark: {
+        bg: '#2A0E20', paper: '#3F1932', ink: '#FFE3EF', mu: '#DDA6C2', a: '#FF8DB8', onA: '#3A0A24', b: '#C2185F', onB: '#FFFFFF', c: '#5B3F87', border: '#64304F',
+        extra: { progressTrack: '#200A18', progressFill: '#FF8DB8', wrong: '#FF8DB8', danger: '#FF8A80', statusBar: '#2A0E20', tabBar: '#3F1932', feedbackPaper: '#4D2240', plainBlank: '1', barEdge: '#A34F7C', artBg: '#A48DCB' },
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 7 },
@@ -309,11 +320,20 @@ export const SKINS: Record<SkinId, Skin> = {
   radio: {
     id: 'radio',
     group: 'looks',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#DCE8E1', paper: '#FFFFFF', ink: '#17332C', mu: '#3F5C54', a: '#1F5A4A', onA: '#FFFFFF', b: '#F2C14E', onB: '#17332C', c: '#A83A2C', border: '#1F5A4A',
         extra: { progressTrack: '#FFFFFF', progressFill: '#1F5A4A', wrong: '#A83A2C', statusBar: '#DCE8E1', tabBar: '#1F5A4A', feedbackPaper: '#EEF4F1', plainBlank: '1', barEdge: '#1F5A4A', artBg: '#EADBB8' },
+      },
+      // The kitchen at night: a dark green room, cream text, the lamp-lit ochre wall behind the word pictures. `a` is light here
+      // (text and fill alike), so the green bar has its own text colour: onTabBar.
+      dark: {
+        bg: '#10211C', paper: '#1A332B', ink: '#F3EBD6', mu: '#A9C0B5', a: '#7CC7A6', onA: '#0E211B', b: '#F2C14E', onB: '#17332C', c: '#F08A78', border: '#4C8F79',
+        extra: {
+          progressTrack: '#10211C', progressFill: '#7CC7A6', wrong: '#F08A78', success: '#5FD39A', danger: '#F08A78', warning: '#F2C14E',
+          statusBar: '#10211C', tabBar: '#1A4A3D', onTabBar: '#F3EBD6', feedbackPaper: '#234238', plainBlank: '1', barEdge: '#4C8F79', artBg: '#C2A66E',
+        },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 12, buttonRadius: 12, shadowOffset: 0, borderColor: 'border', barHeight: 12, barRadius: 6 },

@@ -28,7 +28,7 @@
 // uses rectangles at their unrotated size (the bounding rectangle would make lines / letters that just
 // touch overlap by 1-2 px).
 // Elements that draw decorations (data-testid="decor-...") and their descendants are skipped; so is
-// the transient UsageToast, deliberately drawn over the content (data-testid="usage-toast").
+// the transient UsageToast (data-testid="usage-toast"): it opens its own slot above the content, cut off while it slides.
 // The 💬 button (data-testid="feedback-fab" on the neo-brutalist themes) sits in the navigator header's right end (the
 // Learn tab and the neo-brutalist Course tab: in their own top row), so it is part of the overlap check like any control.
 //
@@ -428,7 +428,7 @@ function pageAnalyze(checks, opts = {}) {
   const trunc = (s) => String(s).replace(/\s+/g, ' ').trim().slice(0, 40);
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TITLE', 'META', 'LINK', 'HEAD']);
   const visible = (el) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
-  // decorations + floating elements deliberately drawn over the content (UsageToast, 💬 button)
+  // decorations, the UsageToast while it slides in its slot, the floating 💬 button
   const IGNORE = `[data-testid^="decor-"], [data-testid^="usage-toast"]${opts.fab === false ? ', [data-testid="feedback-fab"]' : ''}`;
   const inDecor = (el) => !!el.closest(IGNORE) || (opts.fab === false && (el.innerText ?? '').trim() === '💬');
   const desc = (el) => {

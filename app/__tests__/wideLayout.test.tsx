@@ -36,6 +36,7 @@ import TabLayout from '@/app/(tabs)/_layout';
 import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import ModeChips from '@/components/practice/ModeChips';
 import BeginnerCard from '@/components/learn/BeginnerCard';
+import LookHeader from '@/components/learn/LookHeader';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
 import StartStage from '@/components/StartStage';
 import { ColumnFrame, WideColumn } from '@/components/WideColumn';
@@ -258,6 +259,34 @@ describe('the new-word card', () => {
   });
 });
 
+describe('the numbers above the word card', () => {
+  const header = () => (
+    <LookHeader level="A1" onLevel={() => {}} showTired={false} tired={false} onTired={() => {}} counts={{ due: 512, fresh: 5, done: 0, xp: 0 }} showCounts />
+  );
+
+  it('share the whole row equally on a wide window, a phone keeps them as they were', async () => {
+    const wide = await open('night', header());
+    for (const id of ['due', 'new', 'done', 'xp']) expect(style(wide.getByTestId(`learn-count-${id}`)).flex).toBe(1);
+    size(390, 844);
+    const phone = await open('night', header());
+    expect(style(phone.getByTestId('learn-count-due')).flex).toBeUndefined();
+  });
+
+  it('an older skin: the card is as wide as its buttons, a phone has no limit', async () => {
+    size(1440, 900);
+    const framed = async () => {
+      const view = await open('classic', <BeginnerCard sides={{ word: 'yo', translation: 'I' }} itemId="h1" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />);
+      let node = view.getByTestId('intro-word').parent;
+      while (node && style(node).maxWidth !== 440) node = node.parent;
+      view.unmount();
+      return node !== null;
+    };
+    expect(await framed()).toBe(true);
+    size(390, 844);
+    expect(await framed()).toBe(false);
+  });
+});
+
 it('the practice chips wrap instead of a sideways scroll', async () => {
   const chips = <ModeChips chips={[{ id: 'reading', title: 'Reading' }]} activeId="reading" onSelect={() => {}} />;
   const wide = await open('edes', chips);
@@ -304,7 +333,7 @@ describe('a start screen', () => {
   });
 
   it('the how-to video has the title and the buttons beside it, a phone has them in a column', async () => {
-    const intro = <HowtoIntro onDone={() => {}} onSignIn={() => {}} />;
+    const intro = <HowtoIntro onDone={() => {}} onSignIn={() => {}} onLanguage={() => {}} />;
     const wide = await open('night', intro);
     expect(style(wide.getByTestId('howto-video'))).toMatchObject({ gridColumn: 1 });
     wide.unmount();

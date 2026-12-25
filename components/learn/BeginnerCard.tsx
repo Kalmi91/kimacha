@@ -19,6 +19,7 @@ import { useSkin } from '@/lib/useSkin';
 import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useGrammarColors } from '@/lib/grammarColors';
 import WebSoundHint from '@/components/learn/WebSoundHint';
+import WordMeaning from '@/components/learn/WordMeaning';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from './pcicStyles';
 
@@ -39,8 +40,8 @@ type Props = {
   dockLift?: number;
 };
 
-// The A1 beginner card (Learn tab): ONE side, nothing to tap through. The learner's own word on top, the word to learn
-// large with its speaker, the picture when the card has one, the example sentence with its speaker and its translation
+// The A1 beginner card (Learn tab): ONE side, nothing to tap through. The word to learn large with its speaker, its
+// meaning under it, the picture when the card has one, the example sentence with its speaker and its translation
 // under it, and "I learned it" / "Not yet". The session reads the word and then the example aloud on entry and decides
 // what the two buttons do (lib/learn/usePcicSession.ts). It replaces the three-side IntroCard in the Learn tab.
 export default function BeginnerCard({ sides, itemId, target, colors, onLearned, onNotYet, onDockHeight, dockH, dockLift = 0 }: Props) {
@@ -81,8 +82,8 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
         ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (
-        <CardShell compact colors={colors} chip={s.pcic.newBadge} chipTone="new">
-          <Text testID="intro-translation" style={[styles.source, { color: colors.tabIconDefault }]}>{sides.translation}</Text>
+        <View style={wide && pcicStyles.wideBox}>
+        <CardShell compact colors={colors} chip={s.pcic.newWord} chipTone="new">
           <View style={pcicStyles.wordRow}>
             <Text testID="intro-word" style={[styles.word, { color: colors.text }]}>{sides.word}</Text>
             <View style={{ alignItems: 'center' }}>
@@ -90,6 +91,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
               <SkinSpeakLabel />
             </View>
           </View>
+          <WordMeaning text={sides.translation} style={[styles.source, { color: colors.text }]} />
           <WebSoundHint langs={[target]} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
@@ -107,6 +109,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
             </View>
           )}
         </CardShell>
+        </View>
         )}
         {wide && dock}
       </ScrollView>
@@ -117,7 +120,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
 
 const styles = StyleSheet.create({
   bleed: { width: 'auto', marginHorizontal: -20 },
-  source: { fontSize: 20, textAlign: 'center', marginBottom: 8 },
+  source: { fontSize: 20, textAlign: 'center', marginTop: 8 },
   word: { fontSize: 36, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
   exampleBlock: { marginTop: 12, alignItems: 'center' },
   example: { fontSize: 18, lineHeight: 26, textAlign: 'center', flexShrink: 1 },

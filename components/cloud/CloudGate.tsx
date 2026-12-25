@@ -14,13 +14,14 @@ import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/
 import { getProgress, putProgress, type LoginData } from '@/lib/cloud/api';
 import { GUEST_OFFER_AFTER, hasVisited, isOfferDone, markOfferDone, markVisited, setCloudGuest, subscribeCardsGraded, subscribeSignInRequests } from '@/lib/cloud/guest';
 import { initFunnel, noteFunnel } from '@/lib/cloud/funnel';
+import { browserLanguage } from '@/lib/cloud/howto';
 import { mergeCloudPayloads } from '@/lib/cloud/merge';
 import { clearSession, loadSession, saveSession } from '@/lib/cloud/session';
 import { reloadIfStale } from '@/lib/cloud/staleBundle';
 import { exportCloudPayload, restoreFromCloud, snapshotKey, startSync } from '@/lib/cloud/sync';
 import { prefetchContentPacks } from '@/lib/games/content/webPacks';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { rememberedLanguage, setLanguage, t } from '@/lib/i18n';
+import { chooseGateLanguage, gateLanguage, setLanguage, t } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
@@ -138,6 +139,8 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   const [initial] = useState(loadSession);
   // the phase is decided after mount: the static web export renders without localStorage, and the first client render must match it
   const [phase, setPhase] = useState<Phase>('boot');
+  // the first render is English (see above); a change here renders the loading text again in the visitor's language
+  const [gateLang, setGateLang] = useState('en');
   const token = useRef<string | null>(initial?.token ?? null);
   const stopSync = useRef<(() => void) | null>(null);
   const started = useRef(false);
@@ -175,9 +178,10 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   // The lesson packs come first (lib/games/content/webPacks.ts: the web bundle holds no lesson JSON), then the decision.
   // Meanwhile the bundle check (lib/cloud/staleBundle.ts) runs: a bundle older than the deployed one reloads instead of going on.
   const start = useCallback(async () => {
-    // the language of the last visit, for the lesson error and the welcome screen; a restored session's own language replaces it later
-    const lang = rememberedLanguage();
-    if (lang) setLanguage(lang);
+    // for the lesson error, the loading text and the welcome screen; a restored session's own language replaces it later
+    const lang = gateLanguage(browserLanguage());
+    setLanguage(lang);
+    setGateLang(lang);
     const stale = reloadIfStale();
     try {
       await prefetchContentPacks();
@@ -261,17 +265,22 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   }
   if (!fontsLoaded && !fontsError) return null;
 
+  const chooseLanguage = (code: string) => {
+    chooseGateLanguage(code);
+    setGateLang(code);
+  };
+
   const s = t().cloud;
   return (
     <ThemeProvider newVisitor={phase === 'howto' || phase === 'welcome'}>
-      {phase === 'boot' || phase === 'loading' ? <LoadingNotice key={phase} /> : null}
+      {phase === 'boot' || phase === 'loading' ? <LoadingNotice key={`${phase}-${gateLang}`} /> : null}
       {phase === 'contentError' ? (
         <Notice text={s.contentLoadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
         </Notice>
       ) : null}
-      {phase === 'howto' ? <HowtoIntro onDone={() => setPhase('guest')} onSignIn={() => setPhase('welcome')} /> : null}
-      {phase === 'welcome' ? <CloudWelcome onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
+      {phase === 'howto' ? <HowtoIntro key={gateLang} onLanguage={chooseLanguage} onDone={() => setPhase('guest')} onSignIn={() => setPhase('welcome')} /> : null}
+      {phase === 'welcome' ? <CloudWelcome key={gateLang} onLanguage={chooseLanguage} onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
       {phase === 'error' ? (
         <Notice text={s.loadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />

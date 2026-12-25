@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet } from 'react-native';
+import { Animated, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
+import { measureHeaderGap } from '@/lib/headerGap';
 import { t, stringsFor } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
@@ -15,8 +16,12 @@ import { pickDayRolloverMessage } from '@/lib/dayRollover';
 import { isLongHaulMilestone, pickMilestoneLine } from '@/lib/usageMilestones';
 
 // "+1 minute wauuuuuuuu" popup: fires once per full active minute (usageTimer's
-// onActiveMinute), fades/slides in, sits for a couple seconds, fades out.
-// Mounted once in the root layout so it can appear over any screen/tab.
+// onActiveMinute), slides in, sits for a couple seconds, slides out.
+// Mounted once in the root layout, in the flow between the status bar strip and
+// the navigator: it opens a slot of its own height and the screen below gets
+// that much shorter, so it never covers a title or a button on any screen/tab.
+// On a phone, on a tab, a message that fits between the header's title and its
+// feedback button goes there instead, and the screen does not move at all.
 //
 // the same pill doubles as the milestone celebration (30 min in one go,
 // 30/60 min today). A milestone stays up longer and is written in the language
@@ -27,9 +32,17 @@ const MILESTONE_VISIBLE_MS = 4000;
 // the midnight line carries the day's numbers, so it needs reading time.
 const ROLLOVER_VISIBLE_MS = 8000;
 const ANIM_MS = 250;
+const PHONE_MAX = 600; // a window narrower than this is a phone
+const SLOT_PADDING = 4; // above and below the box
+const GAP_MARGIN = 6; // left and right of the box in the header
+
+// Where the toast stands: null until its box is measured, then the slot, or the box's place in the header of `route`.
+type Place = null | 'slot' | { route: string; shiftX: number; top: number };
 
 // `hidden` (during onboarding) draws nothing, so it does not cover the title.
-export default function UsageToast({ hidden = false }: { hidden?: boolean }) {
+// `route`: the current route's segments; only the tabs have a header with a gap in it.
+export default function UsageToast({ hidden = false, route = '' }: { hidden?: boolean; route?: string }) {
+  const { width: windowWidth } = useWindowDimensions();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -40,14 +53,18 @@ export default function UsageToast({ hidden = false }: { hidden?: boolean }) {
   // (seen on the emulator, Spanish UI with an English "+1 minute" pill). Read the
   // strings when the toast actually fires instead.
   const [message, setMessage] = useState(() => t().usage.plusOneMinute);
+  const [shortMessage, setShortMessage] = useState<string | null>(null); // tried when the full one is too wide for the header
   const [isMilestone, setIsMilestone] = useState(false);
+  const [place, setPlace] = useState<Place>(null);
+  const origin = useRef<View>(null);
   // Lazy useState rather than useRef().current: the animated values must
   // survive re-renders, but reading a ref during render is not allowed.
-  const [opacity] = useState(() => new Animated.Value(0));
-  const [translateY] = useState(() => new Animated.Value(-16));
+  const [open] = useState(() => new Animated.Value(0)); // 0 = closed slot, 1 = fully open
+  const [contentHeight] = useState(() => new Animated.Value(0)); // measured, a long line wraps
+  const [slotHeight] = useState(() => Animated.multiply(open, contentHeight));
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // Which toast is up. A fade-out's end callback hides the toast only if it is still its own: a new
-  // toast resets the animated values, which ends the old fade-out early, and that callback must not hide it.
+  // Which toast is up. A slide-out's end callback hides the toast only if it is still its own: a new
+  // toast's own slide ends the old slide-out early, and that callback must not hide it.
   const toastSeq = useRef(0);
   // language being learned, for the milestone text. Read once on mount,
   // it only changes on the onboarding screen (before this toast can fire).
@@ -74,29 +91,26 @@ export default function UsageToast({ hidden = false }: { hidden?: boolean }) {
   }, [refresh]);
 
   useEffect(() => {
-    const show = (text: string, milestone: boolean, visibleMs?: number) => {
+    const show = (text: string, milestone: boolean, visibleMs?: number, short: string | null = null) => {
       if (hideTimer.current) clearTimeout(hideTimer.current);
       const seq = ++toastSeq.current;
       setMessage(text);
+      setShortMessage(short);
       setIsMilestone(milestone);
       setVisible(true);
-      opacity.setValue(0);
-      translateY.setValue(-16);
-      Animated.parallel([
-        Animated.timing(opacity, { toValue: 1, duration: ANIM_MS, useNativeDriver: true }),
-        Animated.timing(translateY, { toValue: 0, duration: ANIM_MS, useNativeDriver: true }),
-      ]).start();
+      // From where the slot stands: a toast that replaces another one does not close it first. Height has no native driver.
+      Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: false }).start();
       hideTimer.current = setTimeout(() => {
-        Animated.parallel([
-          Animated.timing(opacity, { toValue: 0, duration: ANIM_MS, useNativeDriver: true }),
-          Animated.timing(translateY, { toValue: -16, duration: ANIM_MS, useNativeDriver: true }),
-        ]).start(() => {
-          if (toastSeq.current === seq) setVisible(false);
+        Animated.timing(open, { toValue: 0, duration: ANIM_MS, useNativeDriver: false }).start(() => {
+          if (toastSeq.current !== seq) return;
+          setVisible(false);
+          setPlace(null);
+          contentHeight.setValue(0);
         });
       }, visibleMs ?? (milestone ? MILESTONE_VISIBLE_MS : VISIBLE_MS));
     };
 
-    const unsubscribeMinute = onActiveMinute(() => show(t().usage.plusOneMinute, false));
+    const unsubscribeMinute = onActiveMinute(() => show(t().usage.plusOneMinute, false, undefined, t().usage.plusOneMinuteShort));
     const unsubscribeMilestone = onUsageMilestone(({ scope, minutes }) => {
       const learned = stringsFor(learnedLang.current).usage;
       // the quarter-hour crossings past the first hour draw from their own
@@ -131,67 +145,92 @@ export default function UsageToast({ hidden = false }: { hidden?: boolean }) {
       unsubscribeGoal();
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
-    // opacity and translateY are stable useState values; they are listed only
-    // because show() animates them.
-  }, [greeting, opacity, translateY]);
+    // open and contentHeight are stable useState values; they are listed only because show() sets them.
+  }, [greeting, open, contentHeight]);
 
-  if (!visible || hidden) return null;
+  const onBoxLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    const openSlot = () => {
+      contentHeight.setValue(height + 2 * SLOT_PADDING);
+      setPlace('slot');
+    };
+    // an open slot stays the place of the message that replaces the one in it
+    if (place === 'slot' || windowWidth >= PHONE_MAX || !route.startsWith('(tabs)')) {
+      openSlot();
+      return;
+    }
+    const seq = toastSeq.current;
+    measureHeaderGap(origin.current, (gap) => {
+      if (toastSeq.current !== seq) return;
+      if (gap && width + 2 * GAP_MARGIN <= gap.width) {
+        // the box is centred in the window, so it is shifted from there to the middle of the gap
+        setPlace({ route, shiftX: gap.x + gap.width / 2 - windowWidth / 2, top: gap.y + (gap.height - height) / 2 - SLOT_PADDING });
+      } else if (gap && shortMessage && message !== shortMessage) {
+        setMessage(shortMessage); // measured again
+      } else {
+        openSlot();
+      }
+    });
+  };
 
-  // brutalist palette: BrutalBox (corner 0, solid shadow), not a pill.
-  if (g.brutal) {
-    const fill = isMilestone ? 'b' : 'a';
-    return (
-      <Animated.View pointerEvents="none" testID="usage-toast" style={[styles.brutalToast, { opacity, transform: [{ translateY }] }]}>
-        <BrutalBox fill={fill} boxStyle={isMilestone ? styles.brutalMilestoneBox : styles.brutalBox}>
-          <Text style={[styles.brutalText, { color: textOnFill(g, fill) }, isMilestone && styles.milestoneText]}>{message}</Text>
-        </BrutalBox>
-      </Animated.View>
-    );
-  }
+  const inHeader = place !== null && place !== 'slot';
+  // the learner has left the header it was placed in: the next one's title may be longer
+  if (!visible || hidden || (inHeader && place.route !== route)) return null;
 
+  const fill = isMilestone ? 'b' : 'a';
   return (
+    <>
+    <View ref={origin} collapsable={false} style={styles.origin} />
     <Animated.View
       pointerEvents="none"
-      testID="usage-toast-pill"
-      style={[
-        styles.pill,
-        { backgroundColor: isMilestone ? legibleOn(colors.successFill, '#FFFFFF') : colors.tint, opacity, transform: [{ translateY }] },
-        isMilestone && styles.milestonePill,
-      ]}
+      testID={inHeader ? 'usage-toast-header' : 'usage-toast-slot'}
+      style={inHeader ? [styles.inHeader, { top: place.top, opacity: open, transform: [{ translateX: place.shiftX }] }] : [styles.slot, { height: slotHeight, backgroundColor: g.bg }]}
     >
-      <Text style={[styles.text, !isMilestone && { color: colors.onTint }, isMilestone && styles.milestoneText]}>{message}</Text>
+      <View style={styles.content}>
+        {g.brutal ? (
+          // brutalist palette: BrutalBox (corner 0, solid shadow), not a pill.
+          <View testID="usage-toast" style={styles.toast} onLayout={onBoxLayout}>
+            <BrutalBox fill={fill} boxStyle={isMilestone ? styles.milestoneBox : styles.box}>
+              <Text style={[styles.brutalText, { color: textOnFill(g, fill) }, isMilestone && styles.milestoneText]}>{message}</Text>
+            </BrutalBox>
+          </View>
+        ) : (
+          <View
+            testID="usage-toast-pill"
+            onLayout={onBoxLayout}
+            style={[
+              styles.toast,
+              styles.pill,
+              isMilestone ? styles.milestoneBox : styles.box,
+              { backgroundColor: isMilestone ? legibleOn(colors.successFill, '#FFFFFF') : colors.tint },
+            ]}
+          >
+            <Text style={[styles.text, !isMilestone && { color: colors.onTint }, isMilestone && styles.milestoneText]}>{message}</Text>
+          </View>
+        )}
+      </View>
     </Animated.View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  pill: {
-    position: 'absolute',
-    top: 56,
-    alignSelf: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 999,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    elevation: 4,
-  },
-  brutalToast: { position: 'absolute', top: 56, alignSelf: 'center', maxWidth: '90%' },
-  brutalBox: { paddingHorizontal: 18, paddingVertical: 10 },
-  brutalMilestoneBox: { paddingHorizontal: 22, paddingVertical: 14 },
+  // the content hangs from the slot's lower edge, so it slides down as the slot opens.
+  slot: { overflow: 'hidden', justifyContent: 'flex-end' },
+  content: { flexShrink: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
+  origin: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
+  // over the navigator, which is drawn after it
+  inHeader: { position: 'absolute', left: 0, right: 0, zIndex: 1, elevation: 1 },
+  toast: { maxWidth: '90%' },
+  pill: { borderRadius: 999 },
+  box: { paddingHorizontal: 18, paddingVertical: 4 },
+  // a milestone gets a wider, bolder box than the every-minute toast.
+  milestoneBox: { paddingHorizontal: 22, paddingVertical: 8 },
   brutalText: { fontSize: 15, fontWeight: '500', textTransform: 'uppercase' },
   text: {
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
-  },
-  // a milestone gets a wider, bolder pill than the every-minute toast.
-  milestonePill: {
-    maxWidth: '90%',
-    paddingHorizontal: 24,
-    paddingVertical: 14,
   },
   milestoneText: {
     fontSize: 17,

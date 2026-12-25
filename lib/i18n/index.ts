@@ -11,7 +11,7 @@ let current: Strings = en;
 let currentCode = 'en';
 
 // The web DB lives in memory, so on the next visit the language is not known until a sign-in restores it: setLanguage()
-// remembers the last one here, and the web gate (components/cloud/CloudGate.tsx) reads it so its welcome screen speaks it.
+// remembers the last one here, and the web gate (components/cloud/CloudGate.tsx) falls back on it (gateLanguage).
 export const UI_LANG_KEY = 'kimacha.uiLang';
 
 // the interface language is now the pair's
@@ -42,13 +42,35 @@ export function setLanguage(code: string) {
 }
 
 // null = none stored (or not one of LANGS).
-export function rememberedLanguage(): string | null {
+export function rememberedLanguage(key: string = UI_LANG_KEY): string | null {
   try {
-    const code = localStorage.getItem(UI_LANG_KEY);
+    const code = localStorage.getItem(key);
     return code !== null && code in LANGS ? code : null;
   } catch {
     return null;
   }
+}
+
+// What the visitor picked in the gate's own language row (components/cloud/GateLanguages.tsx); it beats every guess below.
+const GATE_LANG_KEY = 'kimacha.gateLang';
+
+export function chooseGateLanguage(code: string) {
+  setLanguage(code);
+  try {
+    localStorage.setItem(GATE_LANG_KEY, code);
+  } catch {
+    // blocked site data: the choice lasts for this visit
+  }
+}
+
+// The web gate's language, before any progress is loaded. A supported browser language other than English comes first: the remembered
+// one is only the last pair's source, so a Hungarian who tried English to Spanish would meet an English sign-in. An English browser
+// says little (it is the usual default), so there the remembered one decides.
+export function gateLanguage(browserLang: string | null | undefined): string {
+  const chosen = rememberedLanguage(GATE_LANG_KEY);
+  if (chosen) return chosen;
+  const code = browserLang?.slice(0, 2).toLowerCase() ?? '';
+  return code !== 'en' && code in LANGS ? code : (rememberedLanguage() ?? 'en');
 }
 
 export function currentLanguage(): string {
@@ -76,12 +98,4 @@ export function notifyLanguageChange() {
 // language's `usage` block the caller asks for (the active pair's target).
 export function stringsFor(code: string): Pick<Strings, 'usage'> {
   return LANGS[code] ?? es;
-}
-
-export function troubleStringsFor(code: string): Strings['trouble'] {
-  return (LANGS[code] ?? en).trouble;
-}
-
-export function cloudStringsFor(code: string): Strings['cloud'] {
-  return (LANGS[code] ?? en).cloud;
 }
