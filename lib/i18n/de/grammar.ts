@@ -131,6 +131,8 @@ const de: typeof en = {
     soundsKnown: 'kann ich',
     soundsMixed: 'verwechsle ich noch',
     soundsLesson: (n: string, title: string) => `Lektion ${n}: ${title}`,
+    soundsBehind: 'Die Laute dahinter:',
+    soundsLessons: 'Alle Lektionen',
     soundsListen: 'Tippe auf jeden Buchstaben und hör zu.',
     soundsCompare: 'Tippe auf beide und vergleiche.',
     soundsBlend: 'Lies es Schritt für Schritt zusammen.',

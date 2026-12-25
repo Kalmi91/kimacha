@@ -8,7 +8,7 @@ import InlineAction from '@/components/learn/InlineAction';
 import Colors from '@/constants/Colors';
 import { fontSize, spacing } from '@/constants/Theme';
 import { getDb } from '@/lib/database';
-import { CONSONANTS, inLang, letterState, SOUND_LESSONS, SOUND_LETTERS, soundResults, SOUNDS_PROGRESS_KEY, VOWEL_ROWS, type SoundResult } from '@/lib/grammar/sounds';
+import { CONSONANTS, inLang, letterState, SOUND_LESSONS, SOUND_LETTERS, soundResults, SOUNDS_PROGRESS_KEY, VOWEL_ROWS, type SoundLesson, type SoundResult } from '@/lib/grammar/sounds';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
@@ -45,6 +45,8 @@ export default function SoundBoard({ contentLang }: { contentLang: ContentLang }
       {Array.from({ length: COLUMNS - tiles.length }, (_, i) => <View key={i} style={styles.gap} />)}
     </View>
   );
+  const lessonName = (lesson: SoundLesson) => s.soundsLesson(lesson.id, inLang(lesson.title, contentLang));
+  const openLesson = (lesson: SoundLesson) => router.push({ pathname: '/grammar/sounds', params: { lesson: lesson.id } });
   const caption = (text: string) => <Text style={[styles.text, { color: colors.textMuted }]}>{text}</Text>;
   return (
     <View testID="sound-board" style={styles.board}>
@@ -61,10 +63,18 @@ export default function SoundBoard({ contentLang }: { contentLang: ContentLang }
         <InlineAction
           tone="next"
           testID="sound-board-next"
-          label={s.soundsLesson(next.id, inLang(next.title, contentLang))}
-          onPress={() => router.push({ pathname: '/grammar/sounds', params: { lesson: next.id } })}
+          label={lessonName(next)}
+          onPress={() => openLesson(next)}
         />
       ) : null}
+      {caption(s.soundsLessons)}
+      <View style={styles.row}>
+        {SOUND_LESSONS.map((lesson) => {
+          const result = results.get(lesson.id);
+          const state = !result ? 'new' : result.mixed.length > 0 ? 'mixed' : 'known';
+          return <SoundTile key={lesson.id} fill small testID={`sound-lesson-${lesson.id}`} letter={lesson.id} name={lessonName(lesson)} state={state} onPress={() => openLesson(lesson)} />;
+        })}
+      </View>
     </View>
   );
 }

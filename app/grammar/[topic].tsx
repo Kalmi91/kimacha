@@ -24,6 +24,7 @@ import { onActiveMinute } from '@/lib/usageTimer';
 import GrammarRoundEnd from '@/components/grammar/GrammarRoundEnd';
 import ToExercisesButton from '@/components/grammar/ToExercisesButton';
 import LessonBody from '@/components/grammar/LessonBody';
+import SoundBackLinks from '@/components/grammar/sounds/SoundBackLinks';
 import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import LessonTest from '@/components/grammar/LessonTest';
 import A2Lesson from '@/components/grammar/practice/A2Lesson';
@@ -452,6 +453,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             return n > 0 ? lessonButton(`grammar-start-tabledrill-${index}`, s.grammar.practiceTableGroup(n), open, false, false) : null;
           }}
         />
+        {learnedLang === 'hu' ? <SoundBackLinks topic={String(topicId)} contentLang={contentLang as ContentLang} /> : null}
 
         {/* one button per kind, so that sentences / matching / conjugation can be
             started separately, not the whole lesson at once.
