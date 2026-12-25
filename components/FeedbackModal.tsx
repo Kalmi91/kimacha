@@ -1,8 +1,9 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, View, Pressable, TextInput, Modal, Share, Platform, Keyboard, type ViewStyle } from 'react-native';
+import { StyleSheet, View, Pressable, TextInput, Modal, Share, Platform, Keyboard, Image, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { TitleText, themedInputStyle } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
+import { LOOK_ART } from '@/constants/lookArt';
 import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -57,15 +58,40 @@ function ModalBox({ children }: { children: ReactNode }) {
   return <View testID="feedback-box" style={[styles.modal, { backgroundColor: g.paper }, dialog.box]}>{children}</View>;
 }
 
-// The same two kinds of box for the thanks after sending; a screen reader reads it out.
-function ThanksBox({ children }: { children: ReactNode }) {
+// The thanks after sending: the look's own picture across the top (an old look has none: the drawn checkmark on its main
+// color), the words under it. The same two kinds of box as the form; a screen reader reads it out.
+function ThanksCard() {
   const g = useGrammarColors();
-  return (
-    <View accessibilityLiveRegion="polite" style={styles.toastOuter}>
-      {g.brutal ? (
-        <BrutalBox testID="feedback-thanks" offset={5} boxStyle={styles.toastBox}>{children}</BrutalBox>
+  const look = useSkin().skin.look;
+  const s = t().feedback;
+  const art = look && LOOK_ART[look];
+  const content = (
+    <>
+      {art ? (
+        <View style={[styles.thanksTop, { backgroundColor: g.bg }]}>
+          {/* the night scene fills the top edge to edge, the others are cut-out figures and get air around them */}
+          <Image testID="feedback-thanks-art" source={art.source} resizeMode={look === 'night' ? 'cover' : 'contain'} style={look === 'night' ? styles.thanksScene : styles.thanksFigure} accessible={false} />
+        </View>
       ) : (
-        <View testID="feedback-thanks" style={[styles.modal, styles.toastBox, { backgroundColor: g.paper }]}>{children}</View>
+        <View style={[styles.thanksTop, { backgroundColor: g.a }]}>
+          <CheckMark size={72} color={g.onA} thickness={11} />
+        </View>
+      )}
+      <View style={styles.thanksBody}>
+        <View style={styles.thanksTitle}>
+          {art ? <CheckMark size={26} color={g.a} thickness={4} /> : null}
+          <TitleText variant="title" style={[styles.thanksText, { color: g.ink }]}>{s.thanks}</TitleText>
+        </View>
+        <Text style={[styles.thanksNote, { color: g.mu }]}>{s.thanksNote}</Text>
+      </View>
+    </>
+  );
+  return (
+    <View accessibilityLiveRegion="polite" style={styles.thanksOuter}>
+      {g.brutal ? (
+        <BrutalBox testID="feedback-thanks" offset={5} boxStyle={styles.thanksBox}>{content}</BrutalBox>
+      ) : (
+        <View testID="feedback-thanks" style={[styles.modal, styles.thanksBox, styles.thanksPlain, { backgroundColor: g.paper }]}>{content}</View>
       )}
     </View>
   );
@@ -222,14 +248,7 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
       <Modal visible={showThanks} transparent animationType="fade" onRequestClose={() => setShowThanks(false)}>
         {/* it closes by itself, or at a tap anywhere */}
         <Pressable testID="feedback-thanks-overlay" style={styles.toastOverlay} onPress={() => setShowThanks(false)}>
-          {/* the look's own card: the drawn checkmark on a round badge in the main color, the thanks and one line under it. */}
-          <ThanksBox>
-            <View style={[styles.toastBadge, { backgroundColor: g.a }]}>
-              <CheckMark size={30} color={g.onA} thickness={5} />
-            </View>
-            <TitleText variant="title" style={[styles.toastText, { color: g.ink }]}>{s.feedback.thanks}</TitleText>
-            <Text style={[styles.toastNote, { color: g.mu }]}>{s.feedback.thanksNote}</Text>
-          </ThanksBox>
+          <ThanksCard />
         </Pressable>
       </Modal>
 
@@ -393,9 +412,14 @@ const styles = StyleSheet.create({
     padding: 24,
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
-  toastOuter: { width: '100%', maxWidth: 340 },
-  toastBox: { paddingHorizontal: 28, paddingVertical: 28, alignItems: 'center', gap: 8 },
-  toastBadge: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  toastText: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
-  toastNote: { fontSize: 15, lineHeight: 22, textAlign: 'center' },
+  thanksOuter: { width: '100%', maxWidth: 380 },
+  thanksBox: { overflow: 'hidden' },
+  thanksPlain: { padding: 0 },
+  thanksTop: { height: 170, alignItems: 'center', justifyContent: 'center' },
+  thanksScene: { width: '100%', height: '100%' },
+  thanksFigure: { width: '80%', height: 134 },
+  thanksBody: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 24, gap: 8 },
+  thanksTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  thanksText: { fontSize: 24, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  thanksNote: { fontSize: 15, lineHeight: 22, textAlign: 'center' },
 });

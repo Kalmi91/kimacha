@@ -70,3 +70,17 @@ it('the button changes its fill under the mouse and back', async () => {
   fireEvent(view.getByLabelText('Feedback'), 'hoverOut');
   expect(fill()).toBe(rest);
 });
+
+it.each([['night', true], ['brutal', false]] as const)('%s: the thanks show the look\'s own picture (%s), and a tap closes them', async (skin, picture) => {
+  const send = jest.spyOn(global, 'fetch').mockResolvedValue({ ok: true } as Response);
+  const view = await open(skin);
+  fireEvent.press(view.getByLabelText('Feedback'));
+  fireEvent.changeText(view.getByPlaceholderText('Share your thoughts...'), 'hi');
+  fireEvent.press(view.getByText('Send'));
+  await flush();
+  expect(view.getByText('Thank you!')).toBeTruthy();
+  expect(view.queryAllByTestId('feedback-thanks-art')).toHaveLength(picture ? 1 : 0);
+  fireEvent.press(view.getByTestId('feedback-thanks-overlay'));
+  expect(view.queryByText('Thank you!')).toBeNull();
+  send.mockRestore();
+});
