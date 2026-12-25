@@ -64,4 +64,14 @@ describe('tab bar in Kitchen radio', () => {
     on.unmount();
     expect(press(false).getByTestId('sym-school').props.accessibilityHint).toBe('#FFFFFF');
   });
+
+  it('at night: a darker green bar, cream icons, the active one still dark on yellow', async () => {
+    await getDb().setThemeMode('dark');
+    const { press, tabBar } = await bar('radio', '#1A4A3D');
+    expect(tabBar.backgroundColor).toBe('#1A4A3D');
+    const on = press(true);
+    expect(on.getByTestId('sym-school').props.accessibilityHint).toBe('#17332C');
+    on.unmount();
+    expect(press(false).getByTestId('sym-school').props.accessibilityHint).toBe('#F3EBD6');
+  });
 });
