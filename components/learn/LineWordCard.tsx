@@ -13,6 +13,7 @@ import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
+import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
@@ -69,7 +70,7 @@ export default function LineWordCard({ sides, itemId, target, colors, g }: Props
           <Text variant="word" testID="intro-word" accessibilityLabel={`${s.pcic.newWord}: ${sides.word}`} style={[styles.word, { color: g.ink, fontSize: size, lineHeight: Math.round(size * 1.2) }]}>{sides.word}</Text>
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={44} round tones={{ bg: 'transparent', icon: g.ink }} />
         </View>
-        <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>
+        <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
         <WebSoundHint langs={[target]} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (

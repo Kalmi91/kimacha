@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import CloudLogin from '@/components/cloud/CloudLogin';
+import GateLanguages from '@/components/cloud/GateLanguages';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -15,10 +16,11 @@ import { useTheme } from '@/lib/ThemeContext';
 
 // The web welcome screen of a returning visitor without a saved sign-in (and, from the Settings row, the sign-in chooser
 // inside the guest mode): Sign in, Create account and a third button the caller names ("Skip" or "Cancel").
+// onLanguage: only before the app is open, inside it the language is the pair's.
 // Both sign-in screens come back here with their Back button.
 type Step = 'choose' | 'signin' | 'create';
 
-export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird }: { onLoggedIn: (data: LoginData) => void; thirdLabel: string; onThird: () => void }) {
+export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird, onLanguage }: { onLoggedIn: (data: LoginData) => void; thirdLabel: string; onThird: () => void; onLanguage?: (code: string) => void }) {
   const s = t().cloud;
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -32,6 +34,7 @@ export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird }: { onLo
     <View testID="cloud-welcome" style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.form}>
+          {onLanguage ? <GateLanguages onChoose={onLanguage} /> : null}
           <TitleText variant="title" style={[styles.title, { color: g.ink }]}>{s.welcomeTitle}</TitleText>
           <Text style={[styles.hint, { color: g.mu }]}>{s.welcomeText}</Text>
           <ActionButton
