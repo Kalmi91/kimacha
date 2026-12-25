@@ -12,6 +12,7 @@ import { SKIN_GROUPS, SKINS, type SkinId } from '@/constants/Skins';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import { PAGE, useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 import { openVotePage } from '@/lib/voteLink';
 import { useSkin } from '@/lib/useSkin';
@@ -75,6 +76,8 @@ export default function ThemesScreen() {
 
   // The Classic tile also sets the old 'classic' palette value (today's behaviour); the Neo-brutal
   // tile, when stepping back from classic, sets the 'brand' sub-palette.
+  useColumnWidth(PAGE);
+  const wide = useWideLayout();
   const pick = (id: SkinId) => {
     setSkin(id);
     if (id === 'classic') setGrammarPalette('classic');
@@ -123,7 +126,7 @@ export default function ThemesScreen() {
                     accessibilityRole="button"
                     accessibilityState={{ selected }}
                     onPress={() => pick(id)}
-                    style={styles.tile}
+                    style={[styles.tile, wide && styles.wideTile]}
                   >
                     <View testID={id === 'classic' ? 'palette-classic' : undefined} style={[styles.ring, { borderColor: selected ? g.ink : 'transparent' }]}>
                       <ThemeSwatch skin={SKINS[id]} mode={mode} />
@@ -186,6 +189,7 @@ const styles = StyleSheet.create({
   groupTitle: { fontSize: 12, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1, marginTop: 8, marginBottom: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, rowGap: 12, marginBottom: 12 },
   tile: { width: '22.5%' },
+  wideTile: { width: 148 },
   ring: { padding: 3, borderWidth: 2 },
   tileName: { fontSize: 11, textAlign: 'center', marginTop: 4 },
   paletteRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 12 },

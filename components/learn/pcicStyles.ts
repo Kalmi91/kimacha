@@ -36,6 +36,8 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   },
   headerActions: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  headerActionsWide: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', flexWrap: 'nowrap' },
+  badgeRowWide: { flex: 1, minWidth: 0 },
   tiredButton: { flexShrink: 1, maxWidth: '100%' },
   tiredButtonBox: { paddingHorizontal: 8, paddingVertical: 5 },
   tiredButtonText: { fontSize: 13, fontWeight: '500' },
@@ -147,8 +149,10 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
   // Wide window (the three looks): the card, and after Check the question left and the answer right.
-  wideContent: { paddingTop: 8, paddingBottom: 16 },
+  wideContent: { flexGrow: 1, justifyContent: 'center', paddingTop: 8, paddingBottom: 48 },
   wideCard: { width: '100%', maxWidth: 720, alignSelf: 'center' },
+  // the older themes' framed card: as wide as the buttons under it (DockedAction)
+  wideBox: { width: '100%', maxWidth: 440, alignSelf: 'center' },
   columns: { alignSelf: 'stretch', alignItems: 'center' },
   // Phone, the three looks: measured for the scroll after an answer.
   resultAnchor: { alignSelf: 'stretch' },

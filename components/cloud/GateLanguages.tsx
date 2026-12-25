@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import { fontSize, fontWeight, spacing, tapTarget } from '@/constants/Theme';
@@ -8,11 +8,11 @@ import { languages } from '@/lib/languages';
 
 // The language row of the web gate's first screens (the how-to video, the welcome screen): the browser's language is only a guess,
 // an English browser with a Hungarian reader is common.
-export default function GateLanguages({ onChoose }: { onChoose: (code: string) => void }) {
+export default function GateLanguages({ onChoose, style }: { onChoose: (code: string) => void; style?: StyleProp<ViewStyle> }) {
   const g = useGrammarColors();
   const active = currentLanguage();
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, style]}>
       {languages.map(({ code, name }) => (
         <Pressable
           key={code}

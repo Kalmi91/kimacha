@@ -8,7 +8,7 @@ import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { BetaSticker } from '@/components/BetaSticker';
 import { WideColumn } from '@/components/WideColumn';
 import { lookTabIcon } from '@/components/lookTabIcon';
-import { RADIO_HOVER, sideMenuStyles } from '@/components/SideMenu';
+import { RADIO_HOVER, sideLabelColor, sideMenuStyles } from '@/components/SideMenu';
 import Colors from '@/constants/Colors';
 import { radius, spacing } from '@/constants/Theme';
 
@@ -35,6 +35,8 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
   const { theme } = useTheme();
   const g = useGrammarColors();
   const { HeaderOrnament } = useSkinDecor();
+  // a skin with its own ornament around the title has no room for a bigger one
+  const big = useWideLayout() && !HeaderOrnament && styles.wideTitle;
   const title = HeaderOrnament ? (
     <HeaderOrnament>
       <Text
@@ -52,7 +54,7 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
       </Text>
     </HeaderOrnament>
   ) : (
-    <HeaderTitle {...props} onLayout={beta ? undefined : onLayout} />
+    <HeaderTitle {...props} style={[props.style, big]} onLayout={beta ? undefined : onLayout} />
   );
   if (!beta) return title;
   return (
@@ -77,7 +79,7 @@ export default function TabLayout() {
   useEffect(() => {
     void loadNews();
   }, []);
-  // A laptop browser in the three looks: a side bar with labels instead of the bottom bar.
+  // A laptop browser: a side bar with labels instead of the bottom bar.
   const wide = useWideLayout();
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
@@ -130,7 +132,7 @@ export default function TabLayout() {
         state.hovered && { backgroundColor: radio ? RADIO_HOVER : g.extra.feedbackPaper ?? g.bg },
         radio && focused && { backgroundColor: g.b },
       ];
-      const labelColor = radio ? (focused ? g.onB : g.extra.onTabBar ?? g.onA) : focused ? (skin.look === 'line' ? g.b : g.a) : g.mu;
+      const labelColor = sideLabelColor(focused, skin.look, g);
       return (
         <Pressable {...rest} style={sideStyle}>
           {icon}
@@ -156,7 +158,7 @@ export default function TabLayout() {
         tabBarBackground: wide ? () => <Text variant="title" style={[sideMenuStyles.appName, { color: skin.look === 'radio' ? g.extra.onTabBar ?? g.onA : g.ink }]}>Kimacha</Text> : undefined,
         // The three looks on a phone: the header's feedback button keeps the margin of the Learn tab.
         ...(skin.look && !wide ? { headerRightContainerStyle: { paddingRight: 20 } } : null),
-        ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
+        ...(wide ? { headerTitleAlign: 'left' as const, headerTitleContainerStyle: { marginHorizontal: 28 }, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
         tabBarActiveTintColor: colors.tint,
         tabBarInactiveTintColor: colors.tabIconDefault,
         tabBarStyle: {
@@ -287,6 +289,7 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '100%' },
+  wideTitle: { fontSize: 22 },
   headerTitle: { flexShrink: 1, minWidth: 0 },
   // the place React Navigation gives the icon (uikit variant, 31 x 28), so the icon sits where it did before
   iconSlot: { width: 31, height: 28, alignItems: 'center', justifyContent: 'center' },

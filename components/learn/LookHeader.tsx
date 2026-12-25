@@ -6,6 +6,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { DAILY_XP_GOAL } from '@/lib/dailyXp';
 import { t } from '@/lib/i18n';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 // The Learn header of the four looks (the older themes keep the header inside PcicCardView). Same testIDs, actions and
 // accessibility labels as that one. One row in every look: the level, then due / new / done / XP as big numbers with a small
@@ -47,6 +48,7 @@ export function rowScale(width: number, fontScale: number, level: string, column
 export default function LookHeader({ level, onLevel, showTired, tired, onTired, onUndo, counts, showCounts, pct }: Props) {
   const g = useGrammarColors();
   const s = t();
+  const wide = useWideLayout();
   const { width, fontScale } = useWindowDimensions();
   // What is still due stands out: in the look's red where it has one, otherwise in its accent.
   const dueColor = g.extra.wrong ?? g.a;
@@ -70,9 +72,9 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
           <Text allowFontScaling={false} style={[styles.bold, { color: g.ink, fontSize: SIZE.level * scale, lineHeight: 34 * scale }]}>{level}</Text>
           <LineIcon name={{ ios: 'chevron.down', android: 'keyboard_arrow_down', web: 'keyboard_arrow_down' }} color={g.ink} size={18} />
         </Pressable>
-        <View style={styles.counts}>
+        <View style={[styles.counts, wide && styles.countsWide]}>
           {showCounts && columns.map((c) => (
-            <View key={c.id} style={styles.column} accessible accessibilityLabel={c.a11y}>
+            <View key={c.id} testID={`learn-count-${c.id}`} style={[styles.column, wide && styles.columnWide]} accessible accessibilityLabel={c.a11y}>
               <Text testID={`learn-count-${c.id}-value`} numberOfLines={1} allowFontScaling={false} style={[styles.bold, valueLine, { color: c.color }]}>
                 {c.value}
                 {c.small ? <Text allowFontScaling={false} style={[styles.goal, { color: g.mu, fontSize: SIZE.goal * scale, lineHeight: 15 * scale }]}>{c.small}</Text> : null}
@@ -81,11 +83,11 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
             </View>
           ))}
         </View>
-        {onUndo && (
+        {onUndo ? (
           <Pressable onPress={onUndo} hitSlop={12} style={styles.undo} accessibilityRole="button" accessibilityLabel={s.pcic.undo}>
             <Text style={[styles.undoText, { color: g.ink }]}>↶</Text>
           </Pressable>
-        )}
+        ) : wide && <View style={styles.undo} />}
       </View>
       {showCounts && pct !== undefined && <ContinuousBar testID="learn-progress" fillTestID="learn-progress-fill" pct={pct} height={g.extra.barEdge ? 6 : 4} />}
       {showTired && (
@@ -103,9 +105,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   level: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 44, minHeight: 44 },
   bold: { fontWeight: '700', fontVariant: ['tabular-nums'] },
-  // On a laptop the numbers stay together beside the level.
   counts: { flex: 1, minWidth: 0, maxWidth: 360, flexDirection: 'row', justifyContent: 'space-between', gap: 6, paddingLeft: 4 },
+  // On a laptop the four numbers share the whole row equally; the undo button's place is kept, so they do not jump.
+  countsWide: { maxWidth: '100%' },
   column: { alignItems: 'center' },
+  columnWide: { flex: 1 },
   goal: { fontWeight: '400' },
   undo: { width: 28, marginLeft: 'auto', minHeight: 32, alignItems: 'center', justifyContent: 'center' },
   undoText: { fontSize: 18 },
