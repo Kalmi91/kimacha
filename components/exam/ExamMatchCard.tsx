@@ -118,7 +118,7 @@ export default function ExamMatchCard({ pairs, instant, onDone }: Props) {
             <ResultBadge correct={false} label={s.games.wrongFeedback} />
             <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.correctAnswer}</Text>
             {pairs.map((pair) => (
-              <Text key={pair.left} testID="exam-correct-pair" style={[styles.revealText, { color: colors.success }]}>
+              <Text key={pair.left} testID="exam-correct-pair" style={[styles.revealText, { color: colors.successText }]}>
                 {pair.left} = {pair.right}
               </Text>
             ))}

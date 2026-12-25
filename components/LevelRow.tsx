@@ -79,7 +79,7 @@ export default function LevelRow({ level, name = level, label, introduced, total
           <Text style={styles.badgeText}>{name}</Text>
         </View>
         <Text style={[styles.label, { color: done ? ON_FILL : colors.text }]}>{label}</Text>
-        {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: done ? ON_FILL : colors.tint }]}>✓</Text>}
+        {(active || done) && <Text testID={done ? `level-row-done-${name}` : undefined} style={[styles.check, done && styles.doneCheck, { color: done ? ON_FILL : colors.tintText }]}>✓</Text>}
       </View>
       <ProgressBar testID={`level-row-bar-${name}`} pct={pct} brutalStyle={styles.bar} trackStyle={styles.bar} trackColor={colors.background} fillStyle={styles.fill} fillColor={colors.tint} />
       <Text style={[styles.progress, { color: done ? ON_FILL : colors.tabIconDefault }]}>

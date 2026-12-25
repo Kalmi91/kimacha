@@ -153,7 +153,7 @@ export function WhyDrillItem({
             {targetSpan ? (
               <>
                 <GlossRuns text={item.es.slice(0, targetSpan.start)} />
-                <Text style={[styles.whyTargetBold, { color: colors.tint }]}>
+                <Text style={[styles.whyTargetBold, { color: colors.tintText }]}>
                   <GlossRuns text={item.es.slice(targetSpan.start, targetSpan.end)} />
                 </Text>
                 <GlossRuns text={item.es.slice(targetSpan.end)} />
@@ -170,12 +170,12 @@ export function WhyDrillItem({
           </Text>
         ) : (
           <Pressable testID="why-show-translation" onPress={() => setShowTr(true)} style={styles.whyTrButton}>
-            <Text style={[styles.whyTrButtonText, { color: colors.tint }]}>{s.grammar.showTranslation}</Text>
+            <Text style={[styles.whyTrButtonText, { color: colors.tintText }]}>{s.grammar.showTranslation}</Text>
           </Pressable>
         )}
       </View>
       {item.target ? (
-        <Text style={[styles.whyQuestion, { color: colors.tint }]}>
+        <Text style={[styles.whyQuestion, { color: colors.tintText }]}>
           {s.games.grammarChoice.whyQuestion(item.target)}
         </Text>
       ) : null}
@@ -360,7 +360,7 @@ export function TransformDrillItem({
             onPress={() => setShowF((v) => !v)}
             style={[styles.fButton, { borderColor: colors.tint, backgroundColor: showF ? colors.tint : 'transparent' }]}
           >
-            <Text style={[styles.fButtonText, { color: showF ? colors.onTint : colors.tint }]}>F</Text>
+            <Text style={[styles.fButtonText, { color: showF ? colors.onTint : colors.tintText }]}>F</Text>
           </Pressable>
         </View>
         {showF ? (

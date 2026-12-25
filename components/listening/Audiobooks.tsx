@@ -143,7 +143,7 @@ export const BookRow = memo(function BookRow({ book, open, foreign, have, haveBy
       {loading && <ProgressBar testID={`audiobook-progress-${book.id}`} pct={(have / all) * 100} trackColor={colors.border} fillColor={colors.tint} />}
       {trouble && unreachable && <TroubleCat testID={`audiobook-problem-${book.id}`} detail={trouble} />}
       {trouble && !unreachable && (
-        <Text testID={`audiobook-problem-${book.id}`} accessibilityRole="alert" style={[styles.small, { color: colors.danger }]}>{trouble}</Text>
+        <Text testID={`audiobook-problem-${book.id}`} accessibilityRole="alert" style={[styles.small, { color: colors.dangerText }]}>{trouble}</Text>
       )}
       {open && (
         <>

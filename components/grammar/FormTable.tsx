@@ -10,6 +10,8 @@ import { fontWeight } from '@/constants/Theme';
 import { useTheme } from '@/lib/ThemeContext';
 import { useSkin } from '@/lib/useSkin';
 import { contrastRatio } from '@/lib/contrast';
+import { legibleOn } from '@/constants/Skins';
+import { mixColor } from '@/lib/mixColor';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { themedInkEdgeStyle } from '@/components/grammar/Themed';
 import { breakCompound, colorForm, type FormSegment } from '@/lib/grammar/formColors';
@@ -20,12 +22,15 @@ import { useContentWidth } from '@/lib/useWideLayout';
 // larger system font sizes would push the columns off the screen
 const MAX_FONT_SCALE = 1.3;
 
+// the share of the column's colour in the fill of its head
+const HEAD_TINT = 0.12;
+
 /** The column's colour from the app's verb palette, in the shade that reads better on `background`. */
 export function columnColor(index: number, isDark: boolean, background: string): string {
   const own = verbColumnColor(index, isDark);
   if (contrastRatio(own, background) >= 4.5) return own;
   const other = verbColumnColor(index, !isDark);
-  return contrastRatio(other, background) > contrastRatio(own, background) ? other : own;
+  return legibleOn(contrastRatio(other, background) > contrastRatio(own, background) ? other : own, background);
 }
 
 interface FormTextProps {
@@ -184,12 +189,13 @@ export default function FormTable({ model, learnedLang, highlight, compact = fal
           {shown.map((ci) => {
             const column = model.columns[ci];
             const color = colorOf(ci);
+            const fill = mixColor(color, colors.card, HEAD_TINT);
             return (
-              <View key={ci} testID={`form-head-${ci}`} style={[styles.head, { flexGrow: plan.widths[ci], backgroundColor: color + '1F' }]}>
-                <Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.verb, { color, fontSize: fontSize - 1 }]}>{column.title}</Text>
+              <View key={ci} testID={`form-head-${ci}`} style={[styles.head, { flexGrow: plan.widths[ci], backgroundColor: fill }]}>
+                <Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.verb, { color: legibleOn(color, fill), fontSize: fontSize - 1 }]}>{column.title}</Text>
                 {[column.note, column.meaning, column.ending].map((sub, i) =>
                   sub ? (
-                    <Text key={i} maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.sub, { color: muted }]}>
+                    <Text key={i} maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.sub, { color: legibleOn(muted, fill) }]}>
                       {sub}
                     </Text>
                   ) : null,

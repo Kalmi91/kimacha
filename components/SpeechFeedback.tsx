@@ -25,7 +25,7 @@ export default function SpeechFeedback() {
         <TroubleCat testID="speech-feedback" detail={t().audio.failed} small />
       ) : (
         // a missing voice or engine is for the learner to install
-        <Text testID="speech-feedback" accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
+        <Text testID="speech-feedback" accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: colors.dangerText }}>
           {t().audio[error.phase]}
         </Text>
       )}

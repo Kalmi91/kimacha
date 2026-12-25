@@ -363,7 +363,7 @@ export default function GrammarSyllabusScreen() {
                 ? groups.map((unit) => (
                     <View key={unit.id} style={styles.unitBlock}>
                       {unit.name ? (
-                        <Text style={[styles.unitName, { color: colors.tint }, softCaseStyle(g)]}>
+                        <Text style={[styles.unitName, { color: colors.tintText }, softCaseStyle(g)]}>
                           {unit.name}
                         </Text>
                       ) : null}
@@ -445,7 +445,7 @@ export default function GrammarSyllabusScreen() {
                                 {badge}
                               </Text>
                               {testPassed.has(topic.id) ? (
-                                <Text testID={`grammar-test-passed-${topic.id}`} style={[styles.topicBadge, { color: colors.success }]}>
+                                <Text testID={`grammar-test-passed-${topic.id}`} style={[styles.topicBadge, { color: colors.successText }]}>
                                   ✓ {s.lessonTest.passedTag}
                                 </Text>
                               ) : null}

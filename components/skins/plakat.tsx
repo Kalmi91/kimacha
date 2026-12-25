@@ -3,19 +3,30 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import type { SkinDecor } from '@/components/skins/types';
-import { useGrammarColors } from '@/lib/grammarColors';
+import { contrastRatio } from '@/lib/contrast';
+import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import { mixColor } from '@/lib/mixColor';
 
 // Poster: a diagonal red band (-22°) and a black circle on the right in the background, a
 // slogan strip with a megaphone icon under the header. The word's -6° rotation is the theme's `wordRotate` field
 // (KText). No hammer and sickle or red star (forbidden motif).
 
+// The band and the disc lie under the text of the screen: their colour is as strong as the muted text allows.
+function underText(color: string, g: GrammarColors): string {
+  for (let share = 1; share > 0; share -= 0.02) {
+    const fill = mixColor(color, g.bg, share);
+    if (contrastRatio(g.mu, fill) >= 4.5) return fill;
+  }
+  return g.bg;
+}
+
 function PlakatBackdrop() {
   const g = useGrammarColors();
   return (
     <View testID="decor-plakat-art" pointerEvents="none" style={[StyleSheet.absoluteFill, styles.clip]}>
-      <View testID="decor-plakat-stripe" style={[styles.stripe, { backgroundColor: g.a }]} />
-      <View testID="decor-plakat-disc" style={[styles.disc, { backgroundColor: g.ink }]} />
+      <View testID="decor-plakat-stripe" style={[styles.stripe, { backgroundColor: underText(g.a, g) }]} />
+      <View testID="decor-plakat-disc" style={[styles.disc, { backgroundColor: underText(g.ink, g) }]} />
     </View>
   );
 }

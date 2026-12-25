@@ -222,7 +222,7 @@ export default function BigTestScreen() {
               <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>{s.needsPractice}</Text>
               {result.needsPractice.map((id) => (
                 <View key={id} testID={`big-test-practice-${id}`} style={styles.topicRow}>
-                  <Text style={[styles.topicName, { color: colors.danger }]} numberOfLines={2}>{titleOf(id)}</Text>
+                  <Text style={[styles.topicName, { color: colors.dangerText }]} numberOfLines={2}>{titleOf(id)}</Text>
                   {hasLesson(ctx.learnedLang, id) ? (
                     <Pressable
                       testID={`big-test-lesson-${id}`}
@@ -342,7 +342,7 @@ export default function BigTestScreen() {
         {answered ? (
           <AnswerFeedbackBox correct={last.right} testID="big-test-feedback" badgeTestID="big-test-feedback-badge" style={styles.brutalCard}>
             <Text style={[styles.instruction, { color: colors.textMuted }]}>{t().exam.correctAnswer}</Text>
-            <Text testID="big-test-feedback-answer" style={[styles.text, { color: colors.success }]}>{original[item.correct]}</Text>
+            <Text testID="big-test-feedback-answer" style={[styles.text, { color: colors.successText }]}>{original[item.correct]}</Text>
           </AnswerFeedbackBox>
         ) : null}
         {!answered ? (
@@ -364,7 +364,7 @@ export default function BigTestScreen() {
           />
         )}
         {answered && last.mistyped ? (
-          <Text testID="big-test-mistyped-done" style={[styles.line, { color: colors.success }]}>{s.countedRight}</Text>
+          <Text testID="big-test-mistyped-done" style={[styles.line, { color: colors.successText }]}>{s.countedRight}</Text>
         ) : null}
       </ScrollView>
       </DockSlotProvider>

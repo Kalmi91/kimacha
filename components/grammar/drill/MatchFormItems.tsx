@@ -409,7 +409,7 @@ export function FormDrillItem({
       {table ? (
         <>
           <Pressable onPress={() => setTableOpen((v) => !v)} hitSlop={8}>
-            <Text style={[styles.moreToggle, { color: colors.tint }]}>
+            <Text style={[styles.moreToggle, { color: colors.tintText }]}>
               {tableOpen ? `▾ ${s.grammar.showTable}` : `▸ ${s.grammar.showTable}`}
             </Text>
           </Pressable>

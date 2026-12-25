@@ -32,7 +32,7 @@ export default function OnboardingScreen() {
   const colors = Colors[theme];
   const g = useGrammarColors();
   // on the brutalist palette a large, uppercase, ink-coloured title.
-  const welcomeStyle = [styles.welcome, { color: colors.tint }, g.brutal && [styles.brutalWelcome, { color: g.ink }]];
+  const welcomeStyle = [styles.welcome, { color: colors.tintText }, g.brutal && [styles.brutalWelcome, { color: g.ink }]];
   const s = t();
   const [step, setStep] = useState<'language' | 'target' | 'welcome' | 'intro' | 'theme' | 'level'>('language');
   const [source, setSource] = useState<string>('en');

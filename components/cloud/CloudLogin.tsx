@@ -101,7 +101,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
             autoCorrect={false}
             onSubmitEditing={submit}
           />
-          {error && LEARNER_ERRORS.includes(error.error) ? <Text testID="cloud-login-error" style={[styles.error, { color: colors.danger }]}>{errorText(error)}</Text> : null}
+          {error && LEARNER_ERRORS.includes(error.error) ? <Text testID="cloud-login-error" style={[styles.error, { color: colors.dangerText }]}>{errorText(error)}</Text> : null}
           {error && !LEARNER_ERRORS.includes(error.error) ? <TroubleCat testID="cloud-login-error" detail={errorText(error)} small /> : null}
           <ActionButton
             testID="cloud-login-submit"
@@ -120,7 +120,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
               fill="paper"
               brutalStyle={styles.button}
               classicStyle={[styles.button, styles.classicButton, { borderWidth: 1, borderColor: colors.tint }]}
-              classicTextStyle={[styles.classicButtonText, { color: colors.tint }]}
+              classicTextStyle={[styles.classicButtonText, { color: colors.tintText }]}
             />
           ) : null}
         </View>

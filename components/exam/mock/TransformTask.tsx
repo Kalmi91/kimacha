@@ -23,7 +23,7 @@ export default function TransformTask({ task, answer, onAnswer, target, glossary
             {i + 1}. {item.first}
           </Text>
           <View style={[styles.keyBox, { borderColor: colors.tint }]}>
-            <Text testID={`mock-transform-word-${i}`} accessibilityLabel={`${s.mockWordToUse}: ${item.key}`} style={[styles.bold, { color: colors.tint }]}>
+            <Text testID={`mock-transform-word-${i}`} accessibilityLabel={`${s.mockWordToUse}: ${item.key}`} style={[styles.bold, { color: colors.tintText }]}>
               {item.key.toUpperCase()}
             </Text>
           </View>

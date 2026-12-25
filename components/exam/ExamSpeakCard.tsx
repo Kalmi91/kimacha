@@ -114,9 +114,9 @@ export default function ExamSpeakCard({ prompt, expected, mode, targetLang, stri
           <View style={styles.reveal}>
             <ResultBadge correct={false} label={s.games.wrongFeedback} />
             <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.speakYouSaid}</Text>
-            <Words testID="exam-speak-heard" words={result.heard} flag="exam-speak-extra" base={colors.text} mark={colors.danger} />
+            <Words testID="exam-speak-heard" words={result.heard} flag="exam-speak-extra" base={colors.text} mark={colors.dangerText} />
             <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.correctAnswer}</Text>
-            <Words testID="exam-speak-correct" words={result.expected} flag="exam-speak-missing" base={colors.success} mark={colors.danger} />
+            <Words testID="exam-speak-correct" words={result.expected} flag="exam-speak-missing" base={colors.successText} mark={colors.dangerText} />
           </View>
         )}
       </Card>

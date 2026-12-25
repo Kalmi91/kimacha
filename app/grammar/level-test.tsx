@@ -387,7 +387,7 @@ export default function LevelTestScreen() {
                   <Text testID={`level-test-round-topic-score-${r.id}`} style={[styles.topicScore, { color: colors.text }]}>{s.roundTopicRow(r.right, r.n)}</Text>
                   <Text
                     testID={`level-test-round-topic-delta-${r.id}`}
-                    style={[styles.topicDelta, { color: r.delta === null ? colors.textMuted : r.delta > 0 ? colors.success : r.delta < 0 ? colors.danger : colors.textMuted }]}
+                    style={[styles.topicDelta, { color: r.delta === null ? colors.textMuted : r.delta > 0 ? colors.successText : r.delta < 0 ? colors.dangerText : colors.textMuted }]}
                   >
                     {r.delta === null ? s.topicFew : s.topicDelta(r.delta)}
                   </Text>

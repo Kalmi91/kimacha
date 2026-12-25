@@ -141,7 +141,7 @@ function ChoiceTranslation({
           onPress={onToggle}
           style={[styles.fButton, { borderColor: colors.tint, backgroundColor: show ? colors.tint : 'transparent' }]}
         >
-          <Text style={[styles.fButtonText, { color: show ? colors.onTint : colors.tint }]}>F</Text>
+          <Text style={[styles.fButtonText, { color: show ? colors.onTint : colors.tintText }]}>F</Text>
         </Pressable>
       )}
     </View>
@@ -524,7 +524,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
                 const wordIndex = wordIndexByToken[i];
                 const isRightAnswer = wordIndex === current.correctIndex;
                 const isPicked = selected === wordIndex;
-                const color = answered && isRightAnswer ? colors.successFill : answered && isPicked ? '#EF4444' : colors.tint;
+                const color = answered && isRightAnswer ? colors.successText : answered && isPicked ? colors.dangerText : colors.tintText;
                 return (
                   <Text
                     key={`w${i}`}
@@ -543,7 +543,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
         <View style={[styles.sentenceCard, { backgroundColor: colors.card }]}>
           <Text style={[styles.sentence, { color: colors.text }]}>
             <GlossRuns text={before} />
-            <Text style={{ color: answered ? (isCorrect ? colors.successFill : '#EF4444') : colors.tint, fontWeight: '700' }}>
+            <Text style={{ color: answered ? (isCorrect ? colors.successText : colors.dangerText) : colors.tintText, fontWeight: '700' }}>
               {answered ? pickedText : '____'}
             </Text>
             <GlossRuns text={after} />

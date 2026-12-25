@@ -4,9 +4,9 @@
 import { render, screen, within } from '@testing-library/react-native';
 import { StyleSheet, Text } from 'react-native';
 
-import AnswerFeedbackBox, { RESULT_TINT } from '@/components/grammar/AnswerFeedbackBox';
+import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
-import Colors from '@/constants/Colors';
+import Colors, { RESULT_TINT } from '@/constants/Colors';
 import { grammarColorsFor } from '@/lib/grammarColors';
 import { contrastRatio } from '@/lib/contrast';
 import { mixColor } from '@/lib/mixColor';

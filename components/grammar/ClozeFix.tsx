@@ -13,7 +13,7 @@ import { useTheme } from '@/lib/ThemeContext';
 export default function ClozeFix({ text, answers, typed, right }: { text: string; answers: string[]; typed: string[]; right: boolean[] }) {
   const g = useGrammarColors();
   const { theme } = useTheme();
-  const red = g.extra?.danger ?? Colors[theme].danger;
+  const red = Colors[theme].dangerText;
   return (
     <Text testID="cloze-fix" style={[styles.line, { color: g.ink }]}>
       {clozeParts(text).map((piece, i) => (

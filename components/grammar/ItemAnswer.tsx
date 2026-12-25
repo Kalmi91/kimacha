@@ -56,7 +56,7 @@ export default function ItemAnswer({ item, contentLang, given, strictAccents = f
   return (
     <Card testID="small-test-miss-card" classicStyle={styles.card} boxStyle={styles.box}>
       {compare ?? <Text style={[styles.label, { color: colors.textMuted }]}>{t().exam.correctAnswer}</Text>}
-      {compare && item.kind === 'opencloze' ? null : <Text testID="small-test-miss-answer" style={[styles.answer, { color: colors.success }]}>{answer}</Text>}
+      {compare && item.kind === 'opencloze' ? null : <Text testID="small-test-miss-answer" style={[styles.answer, { color: colors.successText }]}>{answer}</Text>}
       {tr ? <Text testID="small-test-miss-tr" style={[styles.line, { color: colors.textMuted }]}>{tr}</Text> : null}
       {why ? <Text testID="small-test-miss-why" style={[styles.line, { color: colors.text }]}>{why}</Text> : null}
     </Card>

@@ -287,7 +287,7 @@ export default function TenseDrillScreen() {
           {checked && (
             <AnswerFeedbackBox correct={checked.correct} testID="tensedrill-result" badgeLabel={checked.correct ? s.grammar.correct : s.randomRound.wrong} style={styles.resultSection}>
               {checked.correct ? (
-                <Text testID="tensedrill-correct" style={[styles.correctLine, { color: colors.success }]}>{`✓ ${current.answer}`}</Text>
+                <Text testID="tensedrill-correct" style={[styles.correctLine, { color: colors.successText }]}>{`✓ ${current.answer}`}</Text>
               ) : (
                 <>
                   <Text style={styles.diffLine}>
@@ -298,7 +298,7 @@ export default function TenseDrillScreen() {
                     ))}
                   </Text>
                   <View style={styles.frontRow}>
-                    <Text testID="tensedrill-answer" variant="word" style={[styles.correctAnswer, { color: colors.tint }]}>{current.answer}</Text>
+                    <Text testID="tensedrill-answer" variant="word" style={[styles.correctAnswer, { color: colors.tintText }]}>{current.answer}</Text>
                     <SpeakButton onPress={() => speak(current.answer, speechLang('de'))} style={styles.speakBtn} iconStyle={styles.speakIcon} />
                   </View>
                 </>

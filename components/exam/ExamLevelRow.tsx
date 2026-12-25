@@ -56,7 +56,7 @@ export default function ExamLevelRow({ status, colors, onStart, onPractice, onGr
           </Text>
         )}
       </View>
-      <Text style={[styles.action, { color: g.brutal ? colors.text : colors.tint }]}>{action} ›</Text>
+      <Text style={[styles.action, { color: g.brutal ? colors.text : colors.tintText }]}>{action} ›</Text>
     </>
   );
 

@@ -72,7 +72,7 @@ export default function EssayTask({ task, answer, onAnswer, target, canSpeak, gl
       <Text testID="mock-essay-words" style={[styles.small, { color: colors.textMuted }]}>
         {s.mockWords(words, choice.minWords, choice.maxWords)}
       </Text>
-      <Text testID={`mock-essay-band-${band}`} style={[styles.small, { color: band === 'in' ? colors.textMuted : colors.warning }]}>
+      <Text testID={`mock-essay-band-${band}`} style={[styles.small, { color: band === 'in' ? colors.textMuted : colors.warningText }]}>
         {band === 'below' ? `↓ ${s.mockWordsBelow}` : band === 'above' ? `↑ ${s.mockWordsAbove}` : `✓ ${s.mockWordsIn}`}
       </Text>
     </MockTaskFrame>

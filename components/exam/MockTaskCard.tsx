@@ -176,14 +176,14 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
       testID="mock-text-box"
       style={[styles.box, styles.textBox, { backgroundColor: colors.background, borderColor: colors.border, borderLeftColor: colors.tint }]}
     >
-      <Text style={[styles.textLabel, { color: colors.tint }, softCaseStyle(g)]}>{label}</Text>
+      <Text style={[styles.textLabel, { color: colors.tintText }, softCaseStyle(g)]}>{label}</Text>
       {children}
     </View>
   );
 
   return (
     <View style={styles.wrap}>
-      <Text testID="mock-instruction" style={[styles.instruction, { color: colors.tint }]}>
+      <Text testID="mock-instruction" style={[styles.instruction, { color: colors.tintText }]}>
         {task.instruction}
       </Text>
       <Text style={[styles.hint, { color: colors.textMuted }]}>{s.hint[hintKey]}</Text>
@@ -209,9 +209,9 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
           ) : null}
           {(!canSpeak || audioFailed) && (
             <>
-              {!canSpeak && <Text style={[styles.body, { color: colors.warning }]}>{s.noVoice}</Text>}
+              {!canSpeak && <Text style={[styles.body, { color: colors.warningText }]}>{s.noVoice}</Text>}
               <Pressable testID="mock-transcript-toggle" accessibilityRole="button" style={styles.linkBox} onPress={() => setShowTranscript((v) => !v)}>
-                <Text style={[styles.link, { color: colors.tint }]}>{showTranscript ? s.hideTranscript : s.showTranscript}</Text>
+                <Text style={[styles.link, { color: colors.tintText }]}>{showTranscript ? s.hideTranscript : s.showTranscript}</Text>
               </Pressable>
             </>
           )}
@@ -299,7 +299,7 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
               {box(
                 task.options.map((opt) => (
                   <Text key={opt.id} style={[styles.body, { color: colors.text }]}>
-                    <Text style={{ fontWeight: fontWeight.bold, color: colors.tint }}>{opt.id.toUpperCase()}. </Text>
+                    <Text style={{ fontWeight: fontWeight.bold, color: colors.tintText }}>{opt.id.toUpperCase()}. </Text>
                     {opt.text}
                   </Text>
                 )),
@@ -422,7 +422,7 @@ export default function MockTaskCard({ task, answer, onAnswer, target, canSpeak,
       {glossary.length > 0 && (
         <View style={styles.glossary}>
           <Pressable testID="mock-glossary-toggle" accessibilityRole="button" style={styles.linkBox} onPress={() => setShowGlossary((v) => !v)}>
-            <Text style={[styles.link, { color: colors.tint }]}>{showGlossary ? s.glossaryHide : s.glossaryShow(glossary.length)}</Text>
+            <Text style={[styles.link, { color: colors.tintText }]}>{showGlossary ? s.glossaryHide : s.glossaryShow(glossary.length)}</Text>
           </Pressable>
           {showGlossary &&
             glossary.map((e) => (

@@ -28,7 +28,7 @@ export default function ExamSkillRow({ result, label, colors }: Props) {
         <Text testID={`exam-skill-${skill}-score`} style={[styles.score, { color: colors.textMuted }]}>
           {s.exam.score(correct, total, pct)}
         </Text>
-        <Text testID={`exam-skill-${skill}-verdict`} style={[styles.verdict, { color: tone }]}>
+        <Text testID={`exam-skill-${skill}-verdict`} style={[styles.verdict, { color: weak ? colors.dangerText : colors.successText }]}>
           {weak ? s.exam.skillWeak : s.exam.skillStrong}
         </Text>
       </View>

@@ -81,7 +81,7 @@ const RetypePractice = forwardRef<RetypeHandle, {
       {result !== null && !exact && (
         <Text testID="learn-retype-diff" style={[styles.moreNewAsk, { color: colors.text }]}>
           {charDiff(typed, result.best, { case: true, accents: false }).map((d, i) => (
-            <Text key={i} style={d.missing ? diff.missing : d.wrong ? diff.wrong : { color: result.right ? colors.successFill : colors.text }}>{d.ch}</Text>
+            <Text key={i} style={d.missing ? diff.missing : d.wrong ? diff.wrong : { color: result.right ? colors.successText : colors.text }}>{d.ch}</Text>
           ))}
         </Text>
       )}

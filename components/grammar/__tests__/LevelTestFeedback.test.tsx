@@ -20,7 +20,7 @@ function Probe({ q, ok }: { q: LessonTestQuestion; ok: boolean }) {
     </>
   );
 }
-const successColor = () => Colors[screen.getByTestId('theme-name').props.children as keyof typeof Colors].success;
+const successColor = () => Colors[screen.getByTestId('theme-name').props.children as keyof typeof Colors].successText;
 const show = (q: LessonTestQuestion, ok: boolean) =>
   render(
     <ThemeProvider>

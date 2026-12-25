@@ -325,7 +325,7 @@ function SmallTestLevel() {
                 <Text style={[styles.topicName, { color: colors.text }]} numberOfLines={2}>{titleOf(tp.id)}</Text>
                 <Text
                   testID={`small-test-intro-tag-${tp.id}`}
-                  style={[styles.tag, { color: { gap: colors.danger, weak: colors.warning, new: colors.tint, repeat: colors.textMuted }[topicWhy(tp)] }, topicWhy(tp) !== 'repeat' && { fontWeight: fontWeight.bold }]}
+                  style={[styles.tag, { color: { gap: colors.dangerText, weak: colors.warningText, new: colors.tintText, repeat: colors.textMuted }[topicWhy(tp)] }, topicWhy(tp) !== 'repeat' && { fontWeight: fontWeight.bold }]}
                 >
                   {{ gap: s.tagMissed, weak: s.tagWeak, new: s.tagNew, repeat: s.tagRepeat }[topicWhy(tp)]}
                 </Text>
@@ -350,7 +350,7 @@ function SmallTestLevel() {
         <ScrollView testID="small-test-stop" contentContainerStyle={styles.body}>
           <Text testID="small-test-stop-title" style={[styles.title, { color: colors.text }]}>{s.stopTitle}</Text>
           <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-            <Text testID="small-test-stop-misses" style={[styles.misses, { color: colors.danger }]}>{s.stopMisses(3)}</Text>
+            <Text testID="small-test-stop-misses" style={[styles.misses, { color: colors.dangerText }]}>{s.stopMisses(3)}</Text>
             <Text testID="small-test-stop-topic" style={[styles.topicHead, { color: colors.text }]}>{titleOf(topic)}</Text>
             <Text style={[styles.line, { color: colors.textMuted }]}>{s.stopNeeds}</Text>
           </Card>
@@ -430,7 +430,7 @@ function SmallTestLevel() {
           {gapsLine || clean || run.drilled ? (
             <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
               {gapsLine ? <Text testID="small-test-end-gaps" style={[styles.line, { color: colors.text }]}>{s.endGaps(gapCount(st), st.fixed)}</Text> : null}
-              {clean ? <Text testID="small-test-end-clean" style={[styles.line, { color: colors.success }]}>{s.endClean(level)}</Text> : null}
+              {clean ? <Text testID="small-test-end-clean" style={[styles.line, { color: colors.successText }]}>{s.endClean(level)}</Text> : null}
               {run.drilled ? <Text testID="small-test-end-drilled" style={[styles.line, { color: colors.text }]}>{s.endDrilled(run.drilled.right, run.drilled.total)}</Text> : null}
             </Card>
           ) : null}
@@ -448,7 +448,7 @@ function SmallTestLevel() {
               fillColor={colors.success}
             />
             <Text testID="small-test-end-gain" style={[styles.line, { color: colors.text }]}>{s.endGain(level, shownLabel(run.startPct ?? levelPct), shownLabel(levelPct))}</Text>
-            {isLevelDone(st, view.coreIds) ? <Text testID="small-test-end-level-done" style={[styles.line, { color: colors.success }]}>{s.levelDone(level)}</Text> : null}
+            {isLevelDone(st, view.coreIds) ? <Text testID="small-test-end-level-done" style={[styles.line, { color: colors.successText }]}>{s.levelDone(level)}</Text> : null}
           </Card>
           <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
             <Text style={[styles.rowsTitle, { color: colors.textMuted }]}>{s.yourRounds}</Text>
@@ -509,7 +509,7 @@ function SmallTestLevel() {
           <AnswerFeedbackBox correct={false} badgeLabel={s.missTitle} testID="small-test-miss" style={styles.brutalCard}>
             <Text style={[styles.line, { color: colors.textMuted }]}>{titleOf(cur.topic)}</Text>
             {found.item ? <ItemAnswer item={found.item} contentLang={data.contentLang as never} given={result.given} strictAccents={strictAccents} /> : result.given ? (
-              <Text testID="small-test-miss-given" style={[styles.line, { color: colors.danger }]}>{`${t().levelTest.youTyped}: ${result.given}`}</Text>
+              <Text testID="small-test-miss-given" style={[styles.line, { color: colors.dangerText }]}>{`${t().levelTest.youTyped}: ${result.given}`}</Text>
             ) : null}
           </AnswerFeedbackBox>
           <MistypedButton testID="small-test-mistyped" onPress={() => settle(true, true)} />

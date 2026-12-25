@@ -47,7 +47,7 @@ export function SpeakingPhotos({ keys }: { keys: string[] }) {
                 });
               }}
             >
-              <Text style={[local.credit, { color: colors.tint }]}>{t().pcic.photoCredit(photo.author, photo.license, false)}</Text>
+              <Text style={[local.credit, { color: colors.tintText }]}>{t().pcic.photoCredit(photo.author, photo.license, false)}</Text>
             </Pressable>
           </View>
         );
@@ -69,7 +69,7 @@ export default function SpeakingSheet({ choice, talkMinutes, photos = true }: Pr
   const s = t().mockExam;
   return (
     <View testID="mock-speaking-sheet" style={styles.wrap}>
-      <Text testID="mock-speaking-title" style={[styles.question, { color: colors.tint }]}>
+      <Text testID="mock-speaking-title" style={[styles.question, { color: colors.tintText }]}>
         {choice.title}
       </Text>
       <Text testID="mock-speaking-prompt" style={[styles.body, { color: colors.text }]}>

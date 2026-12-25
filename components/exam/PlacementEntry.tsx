@@ -28,7 +28,7 @@ export default function PlacementEntry({ onPress }: { onPress: () => void }) {
         onPress={onPress}
         style={[styles.entry, { backgroundColor: colors.card, borderColor: colors.tint }]}
       >
-        <Text style={[styles.label, { color: colors.tint }]}>{t().placement.entry}</Text>
+        <Text style={[styles.label, { color: colors.tintText }]}>{t().placement.entry}</Text>
       </Pressable>
     </View>
   );

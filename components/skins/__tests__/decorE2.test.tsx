@@ -3,6 +3,7 @@
 // skin- = an element wrapping content / showing real data), plain View/Text, no SVG.
 
 
+import { contrastRatio } from '@/lib/contrast';
 import fs from 'fs';
 import path from 'path';
 
@@ -96,11 +97,13 @@ describe('decor of the 9 E2 themes', () => {
       </>,
     );
     const c = light('plakat');
-    expect(flat(view.getByTestId('decor-plakat-stripe').props.style)).toMatchObject({
-      backgroundColor: c.a,
-      transform: [{ rotate: '-22deg' }],
-    });
-    expect(flat(view.getByTestId('decor-plakat-disc').props.style).backgroundColor).toBe(c.ink);
+    expect(flat(view.getByTestId('decor-plakat-stripe').props.style)).toMatchObject({ transform: [{ rotate: '-22deg' }] });
+    // the text of the screen runs over the band and the disc
+    for (const id of ['decor-plakat-stripe', 'decor-plakat-disc']) {
+      const fill = flat(view.getByTestId(id).props.style).backgroundColor as string;
+      expect(fill).not.toBe(c.bg);
+      expect(contrastRatio(c.mu, fill)).toBeGreaterThanOrEqual(4.5);
+    }
     expect(view.getByText('LEARN, LEARN, LEARN!')).toBeTruthy();
     expect(view.getByText('📣')).toBeTruthy();
     expect(flat(view.getByText('szo').props.style).transform).toEqual([{ rotate: '-6deg' }]);

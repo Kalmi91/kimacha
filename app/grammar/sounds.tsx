@@ -152,7 +152,7 @@ function RoundEnd({ lesson, right, mixed, contentLang, onAgain }: { lesson: Soun
   const { lang, course, playLetter } = useSoundCourse();
   const following = course.lessons[course.lessons.indexOf(lesson) + 1];
   const button = (testID: string, label: string, onPress: () => void) => (
-    <ActionButton testID={testID} label={label} onPress={onPress} fill="paper" classicStyle={[styles.button, { borderColor: colors.tint }]} classicTextStyle={[styles.buttonText, { color: colors.tint }]} />
+    <ActionButton testID={testID} label={label} onPress={onPress} fill="paper" classicStyle={[styles.button, { borderColor: colors.tint }]} classicTextStyle={[styles.buttonText, { color: colors.tintText }]} />
   );
   return (
     <>

@@ -49,7 +49,7 @@ export default function GappedTextTask({ task, answer, onAnswer, glossary }: Moc
       <View style={[styles.box, { backgroundColor: colors.card, borderColor: colors.border }]}>
         {task.fragments.map((f, i) => (
           <Text key={f.id} testID={`mock-fragment-card-${f.id}`} style={[styles.body, { color: colors.text }]}>
-            <Text style={[styles.bold, { color: colors.tint }]}>{letterOf(i)}. </Text>
+            <Text style={[styles.bold, { color: colors.tintText }]}>{letterOf(i)}. </Text>
             {f.text}
             {gapOf(f.id) !== undefined ? <Text style={{ color: colors.textMuted }}>{`  → ${gapOf(f.id)}`}</Text> : null}
           </Text>

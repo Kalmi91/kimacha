@@ -166,7 +166,7 @@ export default function MissedWordsScreen() {
                 <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame style={styles.resultBox}>
                   <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} />
                 </AnswerFeedbackBox>
-                {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.success }]}>{m.cleared}</Text> : null}
+                {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.successText }]}>{m.cleared}</Text> : null}
               </>
             ) : null}
           </Card>

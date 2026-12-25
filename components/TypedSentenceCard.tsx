@@ -243,7 +243,7 @@ export default function TypedSentenceCard({
             editable={result !== 'correct'}
           />
 
-          {showCorrect && !cmp && <Text style={[styles.correctLine, { color: colors.success }]}>{targetSentence}</Text>}
+          {showCorrect && !cmp && <Text style={[styles.correctLine, { color: colors.successText }]}>{targetSentence}</Text>}
           {cmp && (
             <View style={styles.compare}>
               <Text style={[styles.compareLabel, { color: colors.tabIconDefault }]}>{s.grammar.yourAnswer}</Text>
@@ -253,7 +253,7 @@ export default function TypedSentenceCard({
                 ))}
               </Text>
               <Text style={[styles.compareLabel, { color: colors.tabIconDefault }]}>{s.grammar.correctAnswer}</Text>
-              <Text testID="sentence-diff-correct" style={[styles.correctLine, { color: colors.success }]}>
+              <Text testID="sentence-diff-correct" style={[styles.correctLine, { color: colors.successText }]}>
                 {cmp.correct.map((sg, i) => (
                   <Text key={i} testID={sg.kind === 'ok' ? undefined : 'sentence-diff-correct-mark'} style={sg.kind === 'ok' ? undefined : diff.missing}>{sg.text}</Text>
                 ))}

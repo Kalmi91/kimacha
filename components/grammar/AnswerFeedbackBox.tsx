@@ -5,7 +5,7 @@ import { Text } from '@/components/KText';
 import { BrutalBox } from '@/components/grammar/Brutal';
 import ResultBadge from '@/components/ResultBadge';
 import { SadFigure, useSadLook } from '@/components/SadVerdict';
-import Colors from '@/constants/Colors';
+import Colors, { RESULT_TINT } from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { mixColor } from '@/lib/mixColor';
@@ -30,7 +30,6 @@ function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 // The four looks, a wrong answer: the sad figure (components/SadVerdict.tsx), the frame in the look's colour, plain paper
 // (Night's framed box keeps its fill).
 // Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge (except with `frame`).
-export const RESULT_TINT = 0.12;
 
 /** The box's fill in the classic and brutal looks (`tone`: success or danger): what a coloured word inside has to be readable on. */
 export const feedbackTint = (tone: string, paper: string) => mixColor(tone, paper, RESULT_TINT);
@@ -81,7 +80,7 @@ export default function AnswerFeedbackBox({
     const label = badgeLabel ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
     // Night keeps its stripe and the cross; the other looks frame a wrong answer and drop the cross.
     const framed = !!sad && sad.look !== 'night';
-    const titleStyle = { color: tone, fontSize: 19, fontWeight: '700' } as const;
+    const titleStyle = { color: correct ? colors.successText : sad?.tone ?? colors.dangerText, fontSize: 19, fontWeight: '700' } as const;
     const title = framed ? (
       <Text testID={badgeTestID} accessibilityRole="text" style={titleStyle}>{label}</Text>
     ) : (

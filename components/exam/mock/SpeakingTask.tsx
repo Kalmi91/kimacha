@@ -253,7 +253,7 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
             <SpeakingSheet choice={choice} talkMinutes={task.talkMinutes} />
             {prep > 0 && (
               <>
-                <Text testID="mock-speaking-prep-left" style={[styles.bold, { color: prepLeft <= 60 ? colors.warning : colors.tint }]}>
+                <Text testID="mock-speaking-prep-left" style={[styles.bold, { color: prepLeft <= 60 ? colors.warningText : colors.tintText }]}>
                   {s.speakPrepLeft(formatClock(prepLeft))}
                 </Text>
                 {notes}
@@ -266,7 +266,7 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
           <>
             {choice.photos?.length ? <SpeakingPhotos keys={choice.photos} /> : null}
             <Pressable testID="mock-speaking-sheet-toggle" accessibilityRole="button" style={styles.linkBox} onPress={() => setSheetToggled(!sheetOpen)}>
-              <Text style={[styles.link, { color: colors.tint }]}>{sheetOpen ? s.speakSheetHide : s.speakSheetShow}</Text>
+              <Text style={[styles.link, { color: colors.tintText }]}>{sheetOpen ? s.speakSheetHide : s.speakSheetShow}</Text>
             </Pressable>
             {sheetOpen && (
               <View style={[styles.box, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -295,11 +295,11 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
                     label={audio.text === turn.ask && speechBusy(audio.phase) ? t().audio[audio.phase === 'loading' ? 'loading' : 'playing'] : s.speakReplay}
                     onPress={replay}
                     style={[styles.linkBox, styles.playRow]}
-                    iconStyle={[styles.link, { color: colors.tint }]}
-                    labelStyle={[styles.link, { color: colors.tint }]}
+                    iconStyle={[styles.link, { color: colors.tintText }]}
+                    labelStyle={[styles.link, { color: colors.tintText }]}
                   />
                 ) : (
-                  <Text testID="mock-speaking-no-voice" style={[styles.small, { color: colors.warning }]}>
+                  <Text testID="mock-speaking-no-voice" style={[styles.small, { color: colors.warningText }]}>
                     {s.speakNoVoice}
                   </Text>
                 )}
@@ -349,26 +349,26 @@ export default function SpeakingTask({ task, answer, onAnswer, target, canSpeak,
                 </Pressable>
               )}
               {webMic && micError && (
-                <Text testID="mock-speaking-mic-error" style={[styles.small, { color: colors.warning }]}>
+                <Text testID="mock-speaking-mic-error" style={[styles.small, { color: colors.warningText }]}>
                   {isMicOffError(micError) ? sx.micOff : isNothingHeardError(micError) ? sx.micMiss : sx.micRetry}
                 </Text>
               )}
               <Text testID="mock-speaking-hint" style={[styles.small, { color: colors.textMuted }]}>
                 {webMic && micOk ? s.speakAnswerHintMic(target) : s.speakAnswerHint(target)}
               </Text>
-              <Text testID="mock-speaking-words" style={[styles.small, { color: countWords(textOf(turn.id)) >= turn.minWords ? colors.success : colors.textMuted }]}>
+              <Text testID="mock-speaking-words" style={[styles.small, { color: countWords(textOf(turn.id)) >= turn.minWords ? colors.successText : colors.textMuted }]}>
                 {s.speakWords(countWords(textOf(turn.id)), turn.minWords)}
               </Text>
               {turnIdx > 0 && (
                 <Pressable testID="mock-speaking-prev" accessibilityRole="button" style={styles.linkBox} onPress={() => setTurnIdx(turnIdx - 1)}>
-                  <Text style={[styles.link, { color: colors.tint }]}>← {s.speakPrevQuestion}</Text>
+                  <Text style={[styles.link, { color: colors.tintText }]}>← {s.speakPrevQuestion}</Text>
                 </Pressable>
               )}
             </View>
             {prep > 0 && (
               <>
                 <Pressable testID="mock-speaking-notes-toggle" accessibilityRole="button" style={styles.linkBox} onPress={() => setNotesOpen((v) => !v)}>
-                  <Text style={[styles.link, { color: colors.tint }]}>{notesOpen ? s.speakNotesHide : s.speakNotesShow}</Text>
+                  <Text style={[styles.link, { color: colors.tintText }]}>{notesOpen ? s.speakNotesHide : s.speakNotesShow}</Text>
                 </Pressable>
                 {notesOpen && notes}
               </>

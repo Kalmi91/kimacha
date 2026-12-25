@@ -320,7 +320,7 @@ export default function TableDeckScreen() {
             onPress={handleHarder}
             brutalStyle={styles.brutalBtn}
             classicStyle={[styles.btn, styles.btnOutline, { borderColor: colors.tint }]}
-            classicTextStyle={[styles.btnTextOnTint, { color: colors.tint }]}
+            classicTextStyle={[styles.btnTextOnTint, { color: colors.tintText }]}
             classicRole={null}
           />
           <Pressable style={styles.ghostBtn} onPress={() => closeOrCourse(router)}>
@@ -332,8 +332,8 @@ export default function TableDeckScreen() {
               {misses.map((m, i) => (
                 <View key={i} testID="tabledeck-mistake" style={styles.miss}>
                   <Text style={[styles.missPrompt, { color: colors.text }]}>{m.prompt}</Text>
-                  {m.given ? <Text style={[styles.missPrompt, { color: colors.danger, textDecorationLine: 'line-through' }]}>{m.given}</Text> : null}
-                  <Text style={[styles.missPrompt, { color: colors.success }]}>{m.correct}</Text>
+                  {m.given ? <Text style={[styles.missPrompt, { color: colors.dangerText, textDecorationLine: 'line-through' }]}>{m.given}</Text> : null}
+                  <Text style={[styles.missPrompt, { color: colors.successText }]}>{m.correct}</Text>
                 </View>
               ))}
             </View>
@@ -385,7 +385,7 @@ export default function TableDeckScreen() {
               onPress={() => setHintFor(current.id)}
               style={styles.hintBtn}
               brutalStyle={styles.hintBtnBrutal}
-              labelStyle={[styles.hintLabel, { color: colors.tint }]}
+              labelStyle={[styles.hintLabel, { color: colors.tintText }]}
             />
           ) : (current.hintVerb || current.enPrompt) && current.verb ? (
             <View testID="tabledeck-infinitive" style={[styles.infChip, { backgroundColor: colors.background, borderColor: colors.tabIconDefault }, themedEdgeStyle(g)]}>
@@ -420,7 +420,7 @@ export default function TableDeckScreen() {
                   {typed.trim() ? (
                     <AnswerCompare typed={typed.trim()} correct={current.answer} g={g} />
                   ) : (
-                    <Text variant="word" style={[styles.correctAnswer, { color: colors.success }]}>{current.answer}</Text>
+                    <Text variant="word" style={[styles.correctAnswer, { color: colors.successText }]}>{current.answer}</Text>
                   )}
                   <SpeakButton onPress={() => speak(current.answer, speechLang(learnedLang))} style={styles.speakBtn} iconStyle={styles.speakIcon} />
                 </>

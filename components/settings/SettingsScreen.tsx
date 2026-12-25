@@ -262,7 +262,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
         <Text style={[styles.wordsOnlyLabel, { color: colors.text }, stepLabel]}>{s.settings.weeklyGoal}</Text>
         <View style={styles.goalStepper}>
           <StepBtn label="−" accessibilityLabel={s.a11y.weeklyGoal.down} onPress={() => handleWeeklyGoalChange(-WEEKLY_GOAL_STEP_MINUTES)} />
-          <Text style={[styles.goalValue, { color: goalReached ? colors.successFill : colors.text }]}>
+          <Text style={[styles.goalValue, { color: goalReached ? colors.successText : colors.text }]}>
             {s.settings.weeklyGoalHours(String(Math.round(weeklyGoal / 60)))}
             {goalReached ? ` ${s.settings.weeklyGoalDoneTag}` : ''}
           </Text>
@@ -415,7 +415,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <Text testID="dev-seed-exam" style={[styles.wordsOnlyLabel, { color: colors.text }]}>
             {examSeeded ? s.settings.devSeedExamA1Done : s.settings.devSeedExamA1}
           </Text>
-          <Text style={[styles.rowArrow, { color: colors.tint }]}>→</Text>
+          <Text style={[styles.rowArrow, { color: colors.tintText }]}>→</Text>
         </Row>
       )}
       </>

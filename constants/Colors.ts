@@ -1,5 +1,7 @@
 import { BASE, ON_FILL, PALETTE_FILLS, type FillPaletteId } from './GrammarPalettes';
 import { SKINS, skinColorsFor, type SkinId, type SkinMode } from './Skins';
+import { legibleOnAll } from '../lib/contrast';
+import { mixColor } from '../lib/mixColor';
 
 const darkBlue = '#2563EB';
 const navy = '#0F172A';
@@ -70,7 +72,7 @@ function skinColors(id: SkinId, mode: SkinMode) {
 // The mode follows the classic light/dark key names.
 export const isDarkTheme = (theme: string) => theme === 'dark' || theme.endsWith('-dark');
 
-export default {
+const THEMES = {
   'brand-light': brutalColors('brand', 'light'),
   'brand-dark': brutalColors('brand', 'dark'),
   'electric-light': brutalColors('electric', 'light'),
@@ -122,11 +124,11 @@ export default {
     background: '#F8FAFC',
     tint: darkBlue,
     card: '#FFFFFF',
-    tabIconDefault: '#64748B',
+    tabIconDefault: '#5C6B80',
     tabIconSelected: darkBlue,
     accent: pink,
     secondary: cyan,
-    textMuted: '#64748B',
+    textMuted: '#5C6B80',
     success: '#15803D',
     successFill: '#22C55E',
     danger: '#DC2626',
@@ -160,3 +162,27 @@ export default {
     onTint: navy,
   },
 };
+
+/** The share of the state colour in the fill of a result box (components/grammar/AnswerFeedbackBox.tsx). */
+export const RESULT_TINT = 0.12;
+
+type ThemeColors = (typeof THEMES)['light'];
+
+// success / danger / warning / tint are frame and fill colours, nearly the same in every theme, so as text they do not read
+// on every background. The *Text keys are the same colours moved, only where needed, until they reach 4.5:1 on the page, the
+// card and the result boxes. When no shade reads on all of these, the card and the boxes decide.
+function withTextColors(key: string, c: ThemeColors) {
+  const id = key.slice(0, key.lastIndexOf('-'));
+  const skin = Object.values(SKINS).find((s) => s.id === id);
+  // the four looks have plain result boxes, the other themes tinted ones
+  const boxes = skin?.soft
+    ? [skinColorsFor(skin, isDarkTheme(key) ? 'dark' : 'light').extra?.feedbackPaper ?? c.card]
+    : [mixColor(c.success, c.card, RESULT_TINT), mixColor(c.danger, c.card, RESULT_TINT)];
+  const text = (color: string) =>
+    legibleOnAll(color, [c.background, c.card, ...boxes]) ?? legibleOnAll(color, [c.card, ...boxes]) ?? c.text;
+  return { ...c, successText: text(c.success), dangerText: text(c.danger), warningText: text(c.warning), tintText: text(skin?.colors.light?.extra?.tintText ?? c.tint) };
+}
+
+export default Object.fromEntries(
+  Object.entries(THEMES).map(([key, c]) => [key, withTextColors(key, c)]),
+) as Record<keyof typeof THEMES, ReturnType<typeof withTextColors>>;

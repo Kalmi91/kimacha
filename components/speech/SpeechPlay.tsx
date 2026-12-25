@@ -197,7 +197,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
   const micOff = rec.error !== null && isMicOffError(rec.error);
   const voice = run.mode === 'voice' && micOk && !micOff;
   const meText = g.brutal ? textOnFill(g, 'b') : colors.onTint;
-  const mark = (right: boolean) => ({ color: right ? colors.success : colors.danger });
+  const mark = (right: boolean) => ({ color: right ? colors.successText : colors.dangerText });
   // With the keyboard open the fixed part is just the input row and one link row: Next is a link then, in the place of Help
   const keyboardOpen = kbHeight > 0;
   const canSkip = !waiting && run.tries >= MAX_TRIES;
@@ -296,7 +296,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
           fill="paper"
           brutalStyle={styles.skip}
           classicStyle={[styles.skip, styles.classicButton, { borderWidth: 1, borderColor: colors.tint }]}
-          classicTextStyle={[styles.classicButtonText, { color: colors.tint }]}
+          classicTextStyle={[styles.classicButtonText, { color: colors.tintText }]}
         />
       )}
       <View style={styles.links}>
