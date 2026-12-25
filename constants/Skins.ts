@@ -371,9 +371,10 @@ export const SKINS: Record<SkinId, Skin> = {
   szocreal: {
     id: 'szocreal',
     group: 'ajanlott',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#E8D9B5', paper: '#F5E9C8', ink: '#3B2A1A', mu: '#6E5A40', a: '#A4161A', onA: '#F5E9C8', b: '#C98B2B' },
+      dark: { bg: '#1B1210', paper: '#2A1C17', ink: '#F5E9C8', mu: '#C2AE88', a: '#BF2A22', onA: '#F5E9C8', b: '#E0A33A' },
     },
     shape: { borderWidth: 4, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, doubleFrame: true },
     fonts: { title: 'Playfair-Black', word: 'Playfair-Black', body: null },
