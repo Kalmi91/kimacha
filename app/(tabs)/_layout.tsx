@@ -130,7 +130,7 @@ export default function TabLayout() {
         state.hovered && { backgroundColor: radio ? RADIO_HOVER : g.extra.feedbackPaper ?? g.bg },
         radio && focused && { backgroundColor: g.b },
       ];
-      const labelColor = radio ? (focused ? g.ink : g.onA) : focused ? (skin.look === 'line' ? g.b : g.a) : g.mu;
+      const labelColor = radio ? (focused ? g.onB : g.extra.onTabBar ?? g.onA) : focused ? (skin.look === 'line' ? g.b : g.a) : g.mu;
       return (
         <Pressable {...rest} style={sideStyle}>
           {icon}
@@ -153,7 +153,7 @@ export default function TabLayout() {
       screenOptions={{
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
-        tabBarBackground: wide ? () => <Text variant="title" style={[sideMenuStyles.appName, { color: skin.look === 'radio' ? g.onA : g.ink }]}>Kimacha</Text> : undefined,
+        tabBarBackground: wide ? () => <Text variant="title" style={[sideMenuStyles.appName, { color: skin.look === 'radio' ? g.extra.onTabBar ?? g.onA : g.ink }]}>Kimacha</Text> : undefined,
         // The three looks on a phone: the header's feedback button keeps the margin of the Learn tab.
         ...(skin.look && !wide ? { headerRightContainerStyle: { paddingRight: 20 } } : null),
         ...(wide ? { headerTitleAlign: 'center' as const, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),

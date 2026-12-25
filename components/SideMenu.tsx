@@ -39,7 +39,7 @@ export default function SideMenu() {
   const big = radio || look === 'sweet';
   return (
     <View testID="side-menu" accessibilityRole="tablist" style={[styles.bar, { backgroundColor: look === 'line' ? g.bg : look === 'sweet' ? g.paper : g.extra.tabBar ?? g.bg, borderRightColor: g.border }]}>
-      <Text variant="title" style={[sideMenuStyles.appName, { color: radio ? g.onA : g.ink }]}>Kimacha</Text>
+      <Text variant="title" style={[sideMenuStyles.appName, { color: radio ? g.extra.onTabBar ?? g.onA : g.ink }]}>Kimacha</Text>
       {ITEMS.filter(([key]) => key !== 'board' || Platform.OS !== 'web' || hasSession).map(([key, href, icon]) => {
         const focused = key === 'settings';
         const label = t().tabs[key];
@@ -60,7 +60,7 @@ export default function SideMenu() {
             ]}
           >
             <View style={[styles.slot, big && styles.slotBig]}>{lookTabIcon({ ios: 'circle', android: icon, web: icon } as SymbolViewProps['name'], focused, look, g)}</View>
-            <Text numberOfLines={1} style={[sideMenuStyles.sideLabel, { color: radio ? (focused ? g.ink : g.onA) : focused ? (look === 'line' ? g.b : g.a) : g.mu, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
+            <Text numberOfLines={1} style={[sideMenuStyles.sideLabel, { color: radio ? (focused ? g.onB : g.extra.onTabBar ?? g.onA) : focused ? (look === 'line' ? g.b : g.a) : g.mu, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
           </Pressable>
         );
       })}
