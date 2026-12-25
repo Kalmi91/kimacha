@@ -31,13 +31,22 @@ FOREIGN = {'zseb': ('Žeb.', 'hr'), 'zsír': ('Žír.', 'sk'), 'dzsem': ('Džem.
 # Said in two parts, so that the voice holds the consonant; it is long here though it is written once.
 SAID = {'bodza': 'Bod-dza.'}
 # What Whisper writes for a syllable, for a word that sounds like another, or for a long consonant that it does not tell from a short one.
-HEARD_AS = {'tí': {'ti'}, 'tu': {'tú'}, 'sö': {'ső'}, 'fü': {'fű'}, 'csikk': {'csik'}, 'ín': {'in'}, 'ponty': {'ponti'}, 'bánja': {'bánya'},
-            'esett': {'eset'}, 'kasza': {'kassa'}, 'kassza': {'kasza', 'kassa'}, 'vassal': {'vasal'}}
+HEARD_AS = {'tí': {'ti'}, 'tu': {'tú'}, 'sö': {'ső'}, 'fü': {'fű'}, 'csikk': {'csik'}, 'ín': {'in'}, 'bánja': {'bánya'},
+            'esett': {'eset'}, 'kasza': {'kassa'}, 'kassza': {'kasza', 'kassa'}, 'vassal': {'vasal'}, 'őt': {'öt'}, 'tőr': {'tör'}}
 # So these pairs are not told apart by Whisper but by the length of the consonant, in ms: a short one has at most, a long one at least this.
 SHORT_MS = {'eset': 100, 'épen': 90, 'keten': 90, 'kasza': 130, 'vasal': 120}
 LONG_MS = {'esett': 120, 'éppen': 120, 'ketten': 120, 'kassza': 160, 'vassal': 150, 'bodza': 110}
 # The voice holds these too short even so: the consonant is played this much slower.
 STRETCH = {'bodza': 0.6, 'esett': 0.8, 'kassza': 0.75, 'vassal': 0.75}
+# At the end of a word the voice says gy with a hiss. Between vowels it is right, so these are said with a vowel after them, which is
+# then cut off. The second is how Whisper's text for it begins. (A ty at the end comes out as "ti", and this does not mend it:
+# the lessons have no word that ends in ty.)
+BEFORE_VOWEL = {'agy': ('Agya.', 'agy'), 'vagy': ('Vagya.', 'vagy'), 'hagy': ('Hagya.', 'hagy'), 'megy': ('Megye.', 'megy'),
+                'meggy': ('Meggye.', 'meggy'), 'nagy': ('Nagya.', 'nagy'), 'egy': ('Egye.', 'egy')}
+# In these pairs only the length of the first vowel differs, and the voice says both almost alike: the vowel is brought to this length.
+SHORT_VOWEL_MS, LONG_VOWEL_MS = 125, 290
+VOWEL_MS = {**dict.fromkeys(['kor', 'öt', 'tör', 'kör', 'hurok', 'szurok', 'szint'], SHORT_VOWEL_MS),
+            **dict.fromkeys(['kór', 'őt', 'tőr', 'kőr', 'húrok', 'szúrok', 'színt'], LONG_VOWEL_MS)}
 SHORT_VOWELS = 'aeioöuü'
 LONG_VOWELS = 'áéíóőúű'
 # These can be said alone; the other consonants keep the start of an ö after them.
@@ -146,6 +155,43 @@ def slower(audio: np.ndarray, start: int, end: int, tempo: float) -> np.ndarray:
     return np.frombuffer(done.stdout, dtype='<f4')
 
 
+def levels(audio: np.ndarray, low: int, high: int) -> np.ndarray:
+    """Per half STEP: how loud the sound is between two frequencies, smoothed."""
+    size = 3 * STEP
+    frames = np.array([audio[i:i + size] for i in range(0, len(audio) - size, STEP // 2)])
+    power = np.abs(np.fft.rfft(frames * np.hanning(size))) ** 2
+    return np.convolve(np.sqrt(power[:, low * size // RATE:high * size // RATE].sum(1)), np.ones(5) / 5, 'same')
+
+
+def first_vowel(audio: np.ndarray, nasal: bool) -> tuple[int, int]:
+    """Where the first vowel is, in samples. It ends where the voice stops, at the dip of a tapped r, or where an n dulls it."""
+    voice, bright, hiss = levels(audio, 150, 4000), levels(audio, 1200, 5000), levels(audio, 4000, 16000)
+    loud = (voice > voice.max() * 0.35) & (hiss < voice * 0.6)
+    start = next((i for i in range(len(loud) - 16) if loud[i:i + 16].all()), 0)
+    end = start + 14
+    while end < len(loud) - 1 and loud[end]:
+        dip = voice[end] < 0.72 * voice[start:end].max() and voice[end] < 0.8 * voice[end:end + 12].max()
+        dull = nasal and bright[end:end + 8].max() < 0.4 * bright[start + 4:end].max()
+        if dip or dull:
+            break
+        end += 1
+    return (start + 2) * (STEP // 2), (end + 2) * (STEP // 2)
+
+
+def without_last_vowel(audio: np.ndarray) -> np.ndarray:
+    """Ends a word just after its last consonant opens, with silence after it."""
+    level = levels(audio, 100, 4000)
+    level /= level.max()
+    last = np.nonzero(level > 0.3)[0][-1]
+    before = max(0, last - 70)
+    closed = before + int(np.argmin(level[before:last - 15]))
+    opens = closed + int(np.argmax(level[closed:last + 1] >= 0.5 * level[closed:last + 1].max()))
+    fade = RATE // 20
+    audio = audio[:(opens + 2) * (STEP // 2) + fade].copy()
+    audio[-fade:] *= np.linspace(1, 0, fade) ** 2
+    return np.concatenate([audio, np.zeros(RATE // 20, dtype=np.float32)])
+
+
 def heard(listener: sherpa_onnx.OfflineRecognizer, takes: list[np.ndarray]) -> list[str]:
     stream = listener.create_stream()
     stream.accept_waveform(RATE, np.concatenate([part for take in takes for part in (take, np.zeros(int(0.7 * RATE), dtype=np.float32))]))
@@ -175,20 +221,34 @@ def main() -> None:
     missing = [w for w in words if not (OUT / f'w-{slug(w)}.mp3').exists()]
     for word in [w for w in missing if w in FOREIGN]:
         save(f'w-{slug(word)}', speak(voice, *FOREIGN[word]))
-    todo = [w for w in missing if w not in FOREIGN]
+    todo = [w for w in missing if w not in FOREIGN and w not in BEFORE_VOWEL]
     # Whisper knows a word better among others, so the words that are left are heard after a few that it has got right.
     clear = [speak(voice, word) for word in ('Kor.', 'Anya.', 'Nyár.')]
+    for word in [w for w in missing if w in BEFORE_VOWEL]:
+        said, sounds = BEFORE_VOWEL[word]
+        takes = (speak(voice, said) for _ in range(TRIES))
+        take = next((t for t in takes if ''.join(heard(listener, [*clear, t])[len(clear):]).startswith(sounds)), None)
+        if take is None:
+            todo.append(word)
+        else:
+            save(f'w-{slug(word)}', without_last_vowel(take), 0.9)
     for _ in range(TRIES):
         wrong = []
         for i in range(0, len(todo), BATCH):
             batch = todo[i:i + BATCH]
             takes = [speak(voice, SAID.get(word, word.capitalize() + '.')) for word in batch]
             text = heard(listener, clear + takes)[len(clear):]
+            if len(text) != len(batch):  # it left one out: hear them one by one
+                text = [''.join(heard(listener, [*clear, take])[len(clear):]) for take in takes]
             for n, (word, take) in enumerate(zip(batch, takes)):
-                if len(text) == len(batch) and text[n] in {word} | HEARD_AS.get(word, set()) and good_length(word, take):
+                if text[n] in {word} | HEARD_AS.get(word, set()) and good_length(word, take):
                     if word in STRETCH:
                         start, end = consonant(take)
                         take = slower(take, start * STEP, (end + 1) * STEP, STRETCH[word])
+                    if word in VOWEL_MS:
+                        start, end = first_vowel(take, 'n' in word)
+                        print(word, 'vowel ms', (end - start) * 1000 // RATE)
+                        take = slower(take, start, end, max(0.5, (end - start) * 1000 / RATE / VOWEL_MS[word]))
                     save(f'w-{slug(word)}', take)
                 else:
                     wrong.append(word)
