@@ -467,11 +467,17 @@ export const SKINS: Record<SkinId, Skin> = {
   memphis: {
     id: 'memphis',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFFFFF', paper: '#FFD23F', ink: '#111111', mu: '#333333', a: '#6C5CE7', onA: '#FFFFFF', b: '#FF5C8A', c: '#00B8A9',
         extra: { yellow: '#FFD23F' },
+      },
+      // At night the yellow and the purple swap places: purple card, yellow button. The background circle and triangle
+      // are deep, because light text can scroll over them.
+      dark: {
+        bg: '#14101F', paper: '#2E2459', ink: '#FFF8E7', mu: '#CDC4E6', a: '#FFD23F', onA: '#14101F', b: '#FF5C8A', c: '#00B8A9',
+        extra: { circle: '#4A3A8F', triangle: '#005F57' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 999, shadowOffset: 6, shadowColor: 'b' },

@@ -110,6 +110,7 @@ export default {
   'szecesszio-light': skinColors('szecesszio', 'light'),
   'kalocsai-light': skinColors('kalocsai', 'light'),
   'memphis-light': skinColors('memphis', 'light'),
+  'memphis-dark': skinColors('memphis', 'dark'),
   'kodex-light': skinColors('kodex', 'light'),
   'graffiti-dark': skinColors('graffiti', 'dark'),
   'ukiyoe-light': skinColors('ukiyoe', 'light'),
