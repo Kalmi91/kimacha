@@ -210,7 +210,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         }}
       >
         <StatusBarStrip />
-        <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
+        <UsageToast hidden={(segments as string[])[0] === 'onboarding'} route={segments.join('/')} />
         {/* the one 💬 button of the stack screens (exam, placement, grammar, mistakes...): a screen only names its card (lib/screenFeedback.tsx). */}
         <Stack
           screenOptions={brutalHeaderOptions(g, skin)}
