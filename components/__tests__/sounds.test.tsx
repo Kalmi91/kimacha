@@ -45,7 +45,7 @@ beforeEach(() => jest.clearAllMocks());
 const HU = soundCourse('hu');
 // how many letters the board has, and the languages that the course can be learned from
 const COURSES: [Lang, number, Lang[]][] = [
-  ['hu', 40, ['en', 'es', 'de']],
+  ['hu', 40, ['en', 'es']],
   ['es', 46, ['en', 'hu', 'de']],
   ['de', 50, ['en', 'es', 'hu']],
   ['en', 52, ['es', 'hu', 'de']],
@@ -252,4 +252,11 @@ it.each(ROUNDS)('a lesson from listening to the score (%s, %i): a wrong pair and
   expect(mockRouter.push).toHaveBeenCalledWith(`/grammar/${lesson.grammar.topic}`);
   tap('sound-following');
   expect(mockRouter.replace).toHaveBeenCalledWith({ pathname: '/grammar/sounds', params: { lang, lesson: String(index + 2) } });
+});
+
+it('the whole Hungarian course is in German too', () => {
+  const { words, letters, spellings, lessons } = soundCourse('hu');
+  const signs = [...Object.values(letters), ...Object.values(spellings!)];
+  const texts = [...Object.values(words), ...signs.map((sign) => sign.hint), ...lessons.flatMap((l) => [l.title, l.tip, l.grammar.text])];
+  expect(texts.filter((text) => !text.de)).toEqual([]);
 });
