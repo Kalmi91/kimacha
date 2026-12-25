@@ -277,7 +277,7 @@ describe('HowtoIntro', () => {
     const play = jest.fn(() => reject ? Promise.reject(new Error('blocked')) : Promise.resolve());
     const pause = jest.fn();
     const onDone = jest.fn();
-    const intro = render(<HowtoIntro onDone={onDone} onSignIn={jest.fn()} />, {
+    const intro = render(<HowtoIntro onDone={onDone} onSignIn={jest.fn()} onLanguage={jest.fn()} />, {
       createNodeMock: (element) => element.type === 'video' ? { play, pause } : null,
     });
     expect(play).not.toHaveBeenCalled();
@@ -296,7 +296,7 @@ describe('HowtoIntro', () => {
 
   it('a failed video gives its place to the cat, keeps Skip, and Retry brings the video back', () => {
     const onDone = jest.fn();
-    render(<HowtoIntro onDone={onDone} onSignIn={jest.fn()} />);
+    render(<HowtoIntro onDone={onDone} onSignIn={jest.fn()} onLanguage={jest.fn()} />);
     fireEvent(screen.root.findByType('video'), 'error');
     expect(screen.getByTestId('howto-failed')).toHaveTextContent(new RegExp(en.cloud.howtoFailed));
     expect(screen.root.findAllByType('video')).toHaveLength(0);
@@ -308,14 +308,25 @@ describe('HowtoIntro', () => {
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
-  it('uses the browser language for the video and labels, without changing the UI language', () => {
-    jest.spyOn(howto, 'browserLanguage').mockReturnValue('es-MX');
-    setLanguage('hu');
-    render(<HowtoIntro onDone={jest.fn()} onSignIn={jest.fn()} />);
+  it('speaks the gate language: texts, video cut and subtitles', () => {
+    setLanguage('es');
+    const intro = render(<HowtoIntro onDone={jest.fn()} onSignIn={jest.fn()} onLanguage={jest.fn()} />);
     expect(screen.getByText('Cómo empezar con Kimacha')).toBeTruthy();
     expect(screen.root.findByType('video').props.src).toBe(`${howto.HOWTO_BASE}howto-es.mp4`);
     expect(screen.root.findAllByType('track')).toHaveLength(0);
-    expect(screen.queryByText(hu.cloud.howtoTitle)).toBeNull();
+    intro.unmount();
+    setLanguage('hu');
+    render(<HowtoIntro onDone={jest.fn()} onSignIn={jest.fn()} onLanguage={jest.fn()} />);
+    expect(screen.getByText(hu.cloud.howtoTitle)).toBeTruthy();
+    expect(screen.root.findByType('track').props.srcLang).toBe('hu');
+  });
+
+  // Kálmán's report (2026-12-25): Play started at the left edge of the video and hid its level list.
+  it('Play is centred and stays low on the poster', () => {
+    render(<HowtoIntro onDone={jest.fn()} onSignIn={jest.fn()} onLanguage={jest.fn()} />);
+    const button = StyleSheet.flatten(screen.getByTestId('howto-play').props.style);
+    expect(button.alignSelf).toBe('center');
+    expect(screen.UNSAFE_root.findAll((n) => StyleSheet.flatten(n.props.style)?.justifyContent === 'flex-end').length).toBeGreaterThan(0);
   });
 });
 
@@ -499,6 +510,24 @@ describe('CloudGate: the remembered language', () => {
     gate();
     await flush();
     expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
+    expect(screen.getByText(hu.cloud.welcomeTitle)).toBeTruthy();
+  });
+
+  it('an English browser: a tap on Magyar turns the intro and the welcome screen Hungarian, and the next visit keeps it', async () => {
+    jest.spyOn(howto, 'browserLanguage').mockReturnValue('en-US');
+    memoryStorage();
+    const first = gate();
+    await flush();
+    expect(screen.getByText(en.cloud.howtoTitle)).toBeTruthy();
+    fireEvent.press(screen.getByTestId('gate-lang-hu'));
+    expect(screen.getByText(hu.cloud.howtoTitle)).toBeTruthy();
+    fireEvent.press(screen.getByTestId('howto-signin'));
+    expect(screen.getByText(hu.cloud.welcomeTitle)).toBeTruthy();
+    first.unmount();
+
+    setLanguage('en'); // an English pair used in between does not undo the pick
+    gate();
+    await flush();
     expect(screen.getByText(hu.cloud.welcomeTitle)).toBeTruthy();
   });
 

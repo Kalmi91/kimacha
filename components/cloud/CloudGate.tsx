@@ -21,7 +21,7 @@ import { reloadIfStale } from '@/lib/cloud/staleBundle';
 import { exportCloudPayload, restoreFromCloud, snapshotKey, startSync } from '@/lib/cloud/sync';
 import { prefetchContentPacks } from '@/lib/games/content/webPacks';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { gateLanguage, setLanguage, t } from '@/lib/i18n';
+import { chooseGateLanguage, gateLanguage, setLanguage, t } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
@@ -265,6 +265,11 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   }
   if (!fontsLoaded && !fontsError) return null;
 
+  const chooseLanguage = (code: string) => {
+    chooseGateLanguage(code);
+    setGateLang(code);
+  };
+
   const s = t().cloud;
   return (
     <ThemeProvider newVisitor={phase === 'howto' || phase === 'welcome'}>
@@ -274,8 +279,8 @@ export default function CloudGate({ children }: { children: ReactNode }) {
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
         </Notice>
       ) : null}
-      {phase === 'howto' ? <HowtoIntro onDone={() => setPhase('guest')} onSignIn={() => setPhase('welcome')} /> : null}
-      {phase === 'welcome' ? <CloudWelcome onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
+      {phase === 'howto' ? <HowtoIntro key={gateLang} onLanguage={chooseLanguage} onDone={() => setPhase('guest')} onSignIn={() => setPhase('welcome')} /> : null}
+      {phase === 'welcome' ? <CloudWelcome key={gateLang} onLanguage={chooseLanguage} onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
       {phase === 'error' ? (
         <Notice text={s.loadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
