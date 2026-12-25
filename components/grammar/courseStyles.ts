@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
   levelName: { fontSize: 17, fontWeight: '800' },
   levelMeta: { fontSize: 12 },
   unitBlock: { gap: 6, paddingLeft: 6 },
+  topicList: { gap: 6 },
   unitName: { fontSize: 13, fontWeight: '700', marginTop: 6, textTransform: 'uppercase', letterSpacing: 0.5 },
   topicRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, padding: 12 },
   topicTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
@@ -30,5 +31,9 @@ export const styles = StyleSheet.create({
   brutalBlurb: { fontSize: 12, lineHeight: 17 },
   brutalBar: { marginTop: 2 },
   brutalBadge: { fontSize: 12, fontWeight: '500', textTransform: 'uppercase' },
+  // a laptop: the cards of a row are equally tall, their state at the bottom
+  wideTopic: { flexGrow: 1 },
+  wideUnit: { paddingLeft: 0 },
+  wideBadge: { marginTop: 'auto' },
   footNote: { fontSize: 12, textAlign: 'center', marginTop: 18, lineHeight: 17 },
 });
