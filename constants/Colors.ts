@@ -103,6 +103,7 @@ export default {
   'diszlexia-light': skinColors('diszlexia', 'light'),
   'diszlexia-dark': skinColors('diszlexia', 'dark'),
   'szocreal-light': skinColors('szocreal', 'light'),
+  'szocreal-dark': skinColors('szocreal', 'dark'),
   'plakat-light': skinColors('plakat', 'light'),
   'csillampony-light': skinColors('csillampony', 'light'),
   'bauhaus-light': skinColors('bauhaus', 'light'),

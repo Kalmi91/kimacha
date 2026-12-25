@@ -102,7 +102,7 @@ describe('Themes screen', () => {
     expect(view.queryByTestId('themes-mode')).toBeTruthy();
     expect(view.queryByTestId('themes-one-look')).toBeNull();
 
-    fireEvent.press(view.getByTestId('theme-tile-szocreal'));
+    fireEvent.press(view.getByTestId('theme-tile-gamer'));
     await flush();
     expect(view.queryByTestId('themes-mode')).toBeNull();
     expect(view.getByTestId('themes-one-look')).toBeTruthy();
