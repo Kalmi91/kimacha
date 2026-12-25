@@ -14,13 +14,14 @@ import { localDateString } from '@/lib/usageStats';
 //   pal=<sub-palette>   the Neo-brutalist sub-palette (brand|electric|lime|cyan|orange|classic)
 //   onboarded=1         puts onboarding into the done state with basic data (en→es, A1)
 //   seed=practice       every A1 card learned and due today (so the Practice tab has a reading to show)
+//   seed=review         the same cards, last answered days ago (so the Learn tab opens on a typing card)
 type WebTestParams = {
   skin?: SkinSelection;
   mix?: SkinMix;
   mode?: SkinMode;
   pal?: GrammarPaletteId;
   onboarded?: boolean;
-  seed?: 'practice';
+  seed?: 'practice' | 'review';
 };
 
 // An invalid / unknown parameter is left out; if none is valid, null.
@@ -40,7 +41,8 @@ export function parseWebTestParams(search: string): WebTestParams | null {
   const pal = q.get('pal');
   if (isGrammarPaletteId(pal)) out.pal = pal;
   if (q.get('onboarded') === '1') out.onboarded = true;
-  if (q.get('seed') === 'practice') out.seed = 'practice';
+  const seed = q.get('seed');
+  if (seed === 'practice' || seed === 'review') out.seed = seed;
   return Object.keys(out).length > 0 ? out : null;
 }
 
@@ -55,10 +57,11 @@ export async function applyWebTestParams(db: DB, p: WebTestParams): Promise<void
     await db.setOnboarding('en', 'es');
     await db.setPcicLevel('A1');
   }
-  if (p.seed === 'practice') {
+  if (p.seed) {
     const today = localDateString();
+    const seen = p.seed === 'review' ? localDateString(new Date(Date.now() - 3 * 86_400_000)) : today;
     for (const item of pcicItemsForLevel('A1')) {
-      await db.upsertPcicCard({ itemId: item.id, state: 'review', step: 0, ease: 2.5, interval: 3, reps: 3, lapses: 0, due: today, lastReview: today, introducedAt: today });
+      await db.upsertPcicCard({ itemId: item.id, state: 'review', step: 0, ease: 2.5, interval: 3, reps: 3, lapses: 0, due: today, lastReview: seen, introducedAt: seen });
     }
   }
   if (p.pal) await db.setGrammarPalette(p.pal);
