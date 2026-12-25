@@ -198,11 +198,16 @@ export const SKINS: Record<SkinId, Skin> = {
   y2k: {
     id: 'y2k',
     group: 'hangulat',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#E9E3FF', paper: '#FFFFFF', ink: '#111111', mu: '#4A4560', a: '#111111', onA: '#B8FF5C', b: '#B8FF5C',
         extra: { sticker: '#FF9BD2' },
+      },
+      // Night: deep violet; lime stays where it is by day, the sticker's pink replaces the black fill.
+      dark: {
+        bg: '#150F2E', paper: '#241B47', ink: '#F4F0FF', mu: '#B8AEDD', a: '#FF9BD2', onA: '#111111', b: '#B8FF5C', onB: '#111111',
+        extra: { sticker: '#FF9BD2', star: '#B8FF5C' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 22, buttonRadius: 999, shadowOffset: 0 },

@@ -90,6 +90,7 @@ export default {
   'konnyu-dark': skinColors('konnyu', 'dark'),
   'retro95-light': skinColors('retro95', 'light'),
   'y2k-light': skinColors('y2k', 'light'),
+  'y2k-dark': skinColors('y2k', 'dark'),
   'kawaii-light': skinColors('kawaii', 'light'),
   'gamer-dark': skinColors('gamer', 'dark'),
   'night-dark': skinColors('night', 'dark'),
