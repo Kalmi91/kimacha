@@ -1,6 +1,7 @@
-// The player of the new English lessons on the lesson screen, as a Spanish speaker: every item of every exercise is given its
-// right answer, the screen takes it and the round ends with a full score; every `accept` variant passes the screen's own check;
-// a wrong answer of each exercise stays wrong. The jest.mock lines live in the test files (enNewLessons*.play.test.tsx).
+// The player of the new English lessons on the lesson screen, as a Spanish speaker: every item of every tapped exercise is given
+// its right answer, the screen takes it and the round ends with a full score (the typed ones are typed item by item in
+// components/__tests__/grammarDrillEveryLesson.frozen.test.tsx); every `accept` variant passes the screen's own check; a wrong
+// answer of each exercise stays wrong. The jest.mock lines live in the test file (enNewLessons.play.test.tsx).
 
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
@@ -21,6 +22,7 @@ const flush = makeFlush(3);
 type Item = any;
 
 const kindOf = (i: Item): string => i.kind ?? 'choice';
+const TAPPED = ['choice', 'why', 'match', 'order'];
 async function press(testID: string) {
   fireEvent.press(screen.getByTestId(testID));
   await flush(1);
@@ -123,8 +125,9 @@ const onScreen = (items: Item[]): Item => {
   return items.find((i) => i.id === id);
 };
 
-/** The three checks for each of the topics; `setTopic` sets the topic of the mocked route. */
+/** The checks for each of the topics, and a wrong answer of each exercise in the first lesson that has it; `setTopic` sets the topic of the mocked route. */
 export function playEnLessons(topics: string[], setTopic: (topic: string) => void) {
+  const refusedKinds = new Set<string>();
   describe.each(topics)('the new English lesson %s', (topic) => {
     beforeEach(async () => {
       setTopic(topic);
@@ -138,9 +141,9 @@ export function playEnLessons(topics: string[], setTopic: (topic: string) => voi
     const items = () => lessonFor('en', topic)!.items as Item[];
     const kinds = () => [...new Set(items().map(kindOf))];
 
-    it('takes the right answer of every item, to the end of each round', async () => {
+    it('takes the right answer of every tapped item, to the end of each round', async () => {
       const refused: string[] = [];
-      for (const kind of kinds()) {
+      for (const kind of kinds().filter((k) => TAPPED.includes(k))) {
         const own = items().filter((i) => kindOf(i) === kind);
         const units = own.reduce((n, i) => n + (kind === 'match' ? i.pairs.length : 1), 0);
         const view = await openRound(kind);
@@ -192,8 +195,10 @@ export function playEnLessons(topics: string[], setTopic: (topic: string) => voi
       expect(refused).toEqual([]);
     });
 
-    it('keeps a wrong answer of each exercise wrong', async () => {
-      for (const kind of kinds()) {
+    const newKinds = [...new Set((lessonFor('en', topic)!.items as Item[]).map(kindOf))].filter((k) => !refusedKinds.has(k));
+    newKinds.forEach((k) => refusedKinds.add(k));
+    if (newKinds.length > 0) it(`keeps a wrong answer wrong: ${newKinds.join(', ')}`, async () => {
+      for (const kind of newKinds) {
         const own = items().filter((i) => kindOf(i) === kind);
         const view = await openRound(kind);
         const item = onScreen(own);

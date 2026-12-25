@@ -1,4 +1,4 @@
-// The new English lessons on the lesson screen, part 1 of 2 (the player: test-utils/playEnLessons.tsx). Mock pattern: typedKinds.play.test.tsx.
+// The new English lessons on the lesson screen (the player: test-utils/playEnLessons.tsx). Mock pattern: typedKinds.play.test.tsx.
 
 jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(), getAvailableVoicesAsync: jest.fn(async () => []) }));
 jest.mock('@/lib/speech', () => ({ ...require('@/test-utils/mocks').speechMock(), stop: jest.fn() }));
@@ -29,6 +29,20 @@ playEnLessons(
     'would_like',
     'indefinite_pronouns',
     'subject_questions',
+    'adverbs_manner',
+    'ed_ing_adjectives',
+    'make_do',
+    'reflexive_pronouns',
+    'indirect_questions',
+    'so_such',
+    'possessive_pronouns',
+    'zero_conditional',
+    'adjective_order',
+    'so_do_i',
+    'too_enough',
+    'was_going_to',
+    'adjective_verb_prepositions',
+    'the_or_no_article',
   ],
   (topic) => {
     mockTopicId = topic;

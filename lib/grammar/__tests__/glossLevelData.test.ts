@@ -42,7 +42,7 @@ const glossaryOf = (lesson: LessonV2, lang: string): Record<string, Record<strin
 
 describe('tap-to-translate over every es grammar lesson', () => {
   it('tappable words have en/hu/de meanings; lower levels and names are plain', () => {
-    const shared = formGlosses('es');
+    const allShared = formGlosses('es');
     const ids = getGrammarTopicIds('es');
     let tokens = 0;
     let tappable = 0;
@@ -55,7 +55,11 @@ describe('tap-to-translate over every es grammar lesson', () => {
       const glossary = glossaryOf(lesson, 'en');
       const facts = new Map<string, TokenFacts>();
       const maps = Object.fromEntries(NATIVE.map((l) => [l, new Map<string, unknown>()]));
-      for (const text of new Set(textsOf(lesson))) {
+      const texts = new Set(textsOf(lesson));
+      // only the shared glosses of this lesson's words: buildLevelGlossMap walks the whole list again for every text
+      const words = new Set([...texts].flatMap((text) => text.split(/\s+/).map(normalizeWordToken)));
+      const shared = Object.fromEntries(Object.entries(allShared).filter(([w]) => words.has(w)));
+      for (const text of texts) {
         for (const [norm, f] of tokenFactsOf(text, { learnedLang: 'es', glossary, shared })) {
           const prev = facts.get(norm);
           // a name only where every text spells it as one ("Ciudad de México" here, "la ciudad" there: the lower-case use is tappable)

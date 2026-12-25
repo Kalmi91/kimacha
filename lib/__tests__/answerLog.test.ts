@@ -39,7 +39,12 @@ it('persists pair answers and deletes only that pair latest matching item', () =
 });
 it('retains at most MAX_ANSWER_ROWS and exports in order', () => {
   expect(answerLog.exportText()).toBe('');
-  for (let i = 0; i <= max; i++) answerLog.append(entry(i));
+  answerLog.append(entry(0));
+  // the rows in between go straight into the table: each append also prunes, which is slow thousands of times
+  raw.run(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ${max - 1})
+    INSERT INTO answer_log (at, pair, itemId, thinkMs, knew) SELECT i, 'en-es', CAST(i AS TEXT), 1234, 1 FROM n`);
+  expect(answerLog.recent('en-es', max)[0]).toEqual(entry(0));
+  answerLog.append(entry(max));
   expect(answerLog.recent('en-es', max)).toHaveLength(max);
   expect(answerLog.recent('en-es', max)[0]).toEqual(entry(1));
   expect(answerLog.exportText()).toContain('1970-01-01T00:00:00.001Z en-es 1 thinkMs=1234 knew=1\n');
