@@ -253,3 +253,10 @@ it.each(ROUNDS)('a lesson from listening to the score (%s, %i): a wrong pair and
   tap('sound-following');
   expect(mockRouter.replace).toHaveBeenCalledWith({ pathname: '/grammar/sounds', params: { lang, lesson: String(index + 2) } });
 });
+
+it('the whole Hungarian course is in German too', () => {
+  const { words, letters, spellings, lessons } = soundCourse('hu');
+  const signs = [...Object.values(letters), ...Object.values(spellings!)];
+  const texts = [...Object.values(words), ...signs.map((sign) => sign.hint), ...lessons.flatMap((l) => [l.title, l.tip, l.grammar.text])];
+  expect(texts.filter((text) => !text.de)).toEqual([]);
+});
