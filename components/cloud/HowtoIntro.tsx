@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
+import { Text } from '@/components/KText';
+import { LineIcon } from '@/components/SpeakButton';
 import TroubleCat from '@/components/TroubleCat';
 import GateLanguages from '@/components/cloud/GateLanguages';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
@@ -12,6 +14,11 @@ import { currentLanguage, t } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
+
+const PLAY_ICON = { ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' } as const;
+// On the dimmed poster, the same in every theme.
+const POSTER_LIGHT = 'white';
+const POSTER_DARK = 'black';
 
 function HowtoButton({ testID, label, onPress }: { testID?: string; label: string; onPress: () => void }) {
   const { theme } = useTheme();
@@ -92,9 +99,13 @@ export default function HowtoIntro({ onDone, onSignIn, onLanguage }: { onDone: (
               label: src.lang,
             }) : null)}
             {!playing ? (
-              <View style={styles.playOverlay}>
-                <HowtoButton testID="howto-play" label={s.howtoPlay} onPress={play} />
-              </View>
+              <Pressable testID="howto-play" accessibilityRole="button" accessibilityLabel={`${s.howtoPlay}, ${src.length}`} style={styles.playOverlay} onPress={play}>
+                <View style={styles.playCircle}>
+                  <LineIcon name={PLAY_ICON} color={POSTER_DARK} size={48} />
+                </View>
+                <Text style={styles.playLabel}>{s.howtoPlay}</Text>
+                <Text style={styles.playLabel}>{src.length}</Text>
+              </Pressable>
             ) : null}
           </View>
         )}
@@ -113,8 +124,10 @@ const styles = StyleSheet.create({
   // the top padding keeps the title clear of the feedback button in the top right corner
   scroll: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, paddingTop: spacing.xxl + spacing.xl, gap: spacing.md },
   title: { fontSize: fontSize.xl, lineHeight: lineHeight.xl, textAlign: 'center' },
-  // near the bottom: there the poster's phone is empty, in the middle the button hid its level list
-  playOverlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'flex-end', paddingHorizontal: spacing.xl, paddingBottom: '25%' },
+  // the poster is a picture of the app's own level list: undimmed, with a plain button on it, it read as a live screen
+  playOverlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.md, backgroundColor: 'rgba(0,0,0,0.6)' },
+  playCircle: { width: 80, height: 80, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center', backgroundColor: POSTER_LIGHT },
+  playLabel: { color: POSTER_LIGHT, fontSize: fontSize.lg, lineHeight: lineHeight.lg, fontWeight: fontWeight.bold, textAlign: 'center' },
   failed: { width: '100%', maxWidth: 360, gap: spacing.md },
   buttons: { width: '100%', maxWidth: 360, gap: spacing.md },
   // not stretch: with a max width that starts at the left edge once the parent is wider

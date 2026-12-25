@@ -321,12 +321,12 @@ describe('HowtoIntro', () => {
     expect(screen.root.findByType('track').props.srcLang).toBe('hu');
   });
 
-  // Kálmán's report (2026-12-25): Play started at the left edge of the video and hid its level list.
-  it('Play is centred and stays low on the poster', () => {
+  // Kálmán's report (2026-12-25): it was not clear that this is a video.
+  it('the poster says it is a video: its length and a play button over the whole picture', () => {
     render(<HowtoIntro onDone={jest.fn()} onSignIn={jest.fn()} onLanguage={jest.fn()} />);
-    const button = StyleSheet.flatten(screen.getByTestId('howto-play').props.style);
-    expect(button.alignSelf).toBe('center');
-    expect(screen.UNSAFE_root.findAll((n) => StyleSheet.flatten(n.props.style)?.justifyContent === 'flex-end').length).toBeGreaterThan(0);
+    expect(screen.getByText('Play the video')).toBeTruthy();
+    expect(screen.getByText('3:53')).toBeTruthy();
+    expect(StyleSheet.flatten(screen.getByTestId('howto-play').props.style)).toMatchObject({ position: 'absolute', alignItems: 'center', justifyContent: 'center' });
   });
 });
 

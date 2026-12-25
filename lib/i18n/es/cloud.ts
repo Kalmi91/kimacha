@@ -3,8 +3,8 @@ import type en from '../en/cloud';
 const es: typeof en = {
   cloud: {
     howtoTitle: 'Cómo empezar con Kimacha',
-    howtoPlay: 'Reproducir',
-    howtoSkip: 'Omitir',
+    howtoPlay: 'Ver el video',
+    howtoSkip: 'Omitir el video',
     howtoContinue: 'Ir a la app',
     howtoFailed: 'No se pudo cargar el video. Puedes omitirlo.',
     signinTitle: 'Iniciar sesión',
