@@ -19,7 +19,7 @@ export function widenScrollers(column: Box, area: Box, scrollers: Box[], read: (
   for (const el of scrollers) {
     const style = el.style as Record<string, string>;
     const at = el.getBoundingClientRect();
-    if (at.width < inner.width - 48 || done.some((d) => d.el.contains?.(el as never))) continue;
+    if (at.width < inner.width - 48 * zoom || done.some((d) => d.el.contains?.(el as never))) continue;
     // measured on the window, written inside the zoomed column
     const left = (at.left - outer.left) / zoom;
     const right = (outer.right - at.right) / zoom;

@@ -35,7 +35,8 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
   const { theme } = useTheme();
   const g = useGrammarColors();
   const { HeaderOrnament } = useSkinDecor();
-  const big = useWideLayout() && styles.wideTitle;
+  // a skin with its own ornament around the title has no room for a bigger one
+  const big = useWideLayout() && !HeaderOrnament && styles.wideTitle;
   const title = HeaderOrnament ? (
     <HeaderOrnament>
       <Text
@@ -47,7 +48,6 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
             : { color: Colors[theme].text, fontSize: 17, fontWeight: '600' },
           softTitleStyle(g),
           beta && styles.headerTitle,
-          big,
         ]}
       >
         {props.children}

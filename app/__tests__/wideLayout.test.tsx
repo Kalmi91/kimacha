@@ -1,5 +1,5 @@
-// A laptop browser (web, 900 px and wider) in the three looks: side bar, centered column, the new-word card beside its
-// picture, the three looks side by side at the first start. Phones, narrow windows and old looks do not change.
+// A laptop browser (web, 900 px and wider) in every skin: side bar, centered column that grows with the window, the
+// new-word card beside its picture, the start screens beside the look's picture. Phones and narrow windows do not change.
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 0 }) }));
 jest.mock('expo-symbols', () => {
@@ -36,13 +36,15 @@ import TabLayout from '@/app/(tabs)/_layout';
 import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import ModeChips from '@/components/practice/ModeChips';
 import BeginnerCard from '@/components/learn/BeginnerCard';
+import HowtoIntro from '@/components/cloud/HowtoIntro';
+import StartStage from '@/components/StartStage';
 import { ColumnFrame, WideColumn } from '@/components/WideColumn';
 import Colors from '@/constants/Colors';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import en from '@/lib/i18n/en';
 import { ThemeProvider } from '@/lib/ThemeContext';
-import { useContentWidth, useWideDialog, useWideLayout } from '@/lib/useWideLayout';
+import { COLUMN, PAGE, useContentWidth, useWideDialog, useWideLayout, wideZoom } from '@/lib/useWideLayout';
 import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(30000);
@@ -105,11 +107,9 @@ describe('when the window is wide', () => {
     expect(view.getByTestId('wide')).toHaveTextContent('phone');
   });
 
-  it('an old look is never wide', async () => {
-    const view = await open('csillampony', <Probe />);
-    expect(view.getByTestId('wide')).toHaveTextContent('phone');
-    expect(view.getByTestId('content')).toHaveTextContent('1440');
-    expect(view.getByTestId('probe').props.style).toBeFalsy();
+  it.each(['csillampony', 'brutal', 'classic'] as const)('the older skin %s is wide too', async (skin) => {
+    const view = await open(skin, <Probe />);
+    expect(view.getByTestId('wide')).toHaveTextContent('wide');
   });
 
   it('a dialog is at most 560 px wide', async () => {
@@ -188,15 +188,19 @@ describe('the side bar', () => {
     expect(TABS.filter(button).length).toBeGreaterThanOrEqual(7);
   });
 
-  it('under 900 px and in an old look it is the bottom bar, without labels', async () => {
+  it('an older skin has it too', async () => {
+    await open('gamer', <TabLayout />);
+    expect(captured.screenOptions!.tabBarPosition).toBe('left');
+    const Btn = button('course')!;
+    expect((await open('gamer', <Btn />)).getByText(en.tabs.grammar)).toBeTruthy();
+  });
+
+  it('under 900 px it is the bottom bar, without labels', async () => {
     size(899);
     await open('night', <TabLayout />);
     expect(captured.screenOptions!.tabBarPosition).toBe('bottom');
     const Btn = button('course')!;
     expect((await open('night', <Btn />)).queryByText(en.tabs.grammar)).toBeNull();
-    size(1440);
-    await open('gamer', <TabLayout />);
-    expect(captured.screenOptions!.tabBarPosition).toBe('bottom');
     expect(captured.screenOptions!.tabBarBackground).toBeUndefined();
   });
 
@@ -261,6 +265,52 @@ it('the practice chips wrap instead of a sideways scroll', async () => {
   wide.unmount();
   size(390, 844);
   expect((await open('edes', chips)).getByTestId('practice-modes').props.horizontal).toBe(true);
+});
+
+describe('the content grows with the window', () => {
+  it.each([
+    [900, 600, COLUMN, 1],
+    [1366, 650, COLUMN, 1.05],
+    [1440, 900, COLUMN, 1.27],
+    [1920, 1080, COLUMN, 1.6],
+    [3840, 2160, COLUMN, 1.6],
+    [3840, 2160, PAGE, 1.2],
+    [3840, 2160, 'full', 1.6],
+  ] as const)('%i x %i, column %s: %f', (w, h, column, zoom) => {
+    expect(wideZoom(w, h, column)).toBe(zoom);
+  });
+
+  it('the column carries the zoom, a phone has none', async () => {
+    size(1920, 1080);
+    const wide = await open('night', <WideColumn><Probe /></WideColumn>);
+    expect(style(wide.getByTestId('wide-column')).zoom).toBe(1.6);
+    expect(wide.getByTestId('content')).toHaveTextContent('720');
+    wide.unmount();
+    size(390, 844);
+    expect(style((await open('night', <WideColumn><Probe /></WideColumn>)).getByTestId('wide-column')).zoom).toBeUndefined();
+  });
+});
+
+describe('a start screen', () => {
+  const stage = <StartStage><TextInput testID="name" /></StartStage>;
+  it.each(['night', 'vonal', 'edes', 'radio', 'brutal'] as const)('%s: the picture beside the content on a wide window only', async (skin) => {
+    const wide = await open(skin, stage);
+    expect(wide.getByTestId('stage-art')).toBeTruthy();
+    wide.unmount();
+    size(390, 844);
+    const phone = await open(skin, stage);
+    expect(phone.queryByTestId('stage-art')).toBeNull();
+    expect(phone.getByTestId('name')).toBeTruthy();
+  });
+
+  it('the how-to video has the title and the buttons beside it, a phone has them in a column', async () => {
+    const intro = <HowtoIntro onDone={() => {}} onSignIn={() => {}} />;
+    const wide = await open('night', intro);
+    expect(style(wide.getByTestId('howto-video'))).toMatchObject({ gridColumn: 1 });
+    wide.unmount();
+    size(390, 844);
+    expect(style((await open('night', intro)).getByTestId('howto-video')).gridColumn).toBeUndefined();
+  });
 });
 
 describe('the first start', () => {

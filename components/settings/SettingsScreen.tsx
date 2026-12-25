@@ -81,8 +81,7 @@ export type SettingsSection = 'home' | 'learning' | 'voice' | 'data';
 
 export default function SettingsScreen({ section = 'home' }: { section?: SettingsSection }) {
   const dialog = useWideDialog();
-  const wideGrid = useWideGrid(300);
-  const grid = section === 'home' ? wideGrid.box : null;
+  const grid = useWideGrid(300).box;
   const { theme } = useTheme();
   // The active theme in the Themes row (name + sample).
   const { id: skinId, skin: activeSkin, mode } = useSkin();
@@ -137,7 +136,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           unreachable), so the settings list scrolls. The modal stays outside, pinned to the screen. */}
       <ScrollView contentContainerStyle={styles.container}>
 
-      <View testID="settings-list" style={grid && [grid, styles.grid]}>
+      <View testID="settings-list" style={section === 'home' && grid}>
       {/* web guest only, first on the page so it is found: opens the sign-in chooser of the cloud gate (components/cloud/CloudGate.tsx). */}
       {section === 'home' && Platform.OS === 'web' && isCloudGuest && (
         <Row onPress={requestCloudSignIn}>
@@ -157,7 +156,6 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           </Text>
         </Row>
       )}
-
       <Row onPress={() => router.push('/settings-learning')}>
         <View style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.folders.learning}</Text>
@@ -185,7 +183,6 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <Text style={[styles.themeChevron, { color: g.ink }]}>›</Text>
         </View>
       </Row>
-
       <Row onPress={() => router.push('/settings-data')}>
         <View style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.folders.data}</Text>
@@ -200,7 +197,6 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       </>
       )}
       </View>
-
       {section === 'voice' && Platform.OS !== 'web' && (
         <>
           <SpeakerPickerRows Row={Row} languages={voiceLanguages} />
@@ -485,7 +481,6 @@ const styles = StyleSheet.create({
     paddingTop: 4,
     paddingBottom: 32,
   },
-  grid: { columnGap: 16 },
   versionText: {
     marginTop: 12,
     fontSize: 12,

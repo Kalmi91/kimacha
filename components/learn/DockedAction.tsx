@@ -3,7 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { useWideLayout } from '@/lib/useWideLayout';
+import { useWideLayout, wideZoom } from '@/lib/useWideLayout';
 import { useSkin } from '@/lib/useSkin';
 import { BrutalButton, type BrutalFill } from '@/components/grammar/Brutal';
 import ExamButton from '@/components/exam/ExamButton';
@@ -142,7 +142,9 @@ const LOW_WINDOW = 800;
 
 export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill, pair, inline }: Props) {
   const wide = useWideLayout();
-  const low = useWindowDimensions().height < LOW_WINDOW;
+  const { width, height } = useWindowDimensions();
+  // the height the zoomed column has room for
+  const low = height / (wide ? wideZoom(width, height, null) : 1) < LOW_WINDOW;
   // 'sticky' is react-native-web's (inline is only used there); RN's types do not have it.
   // The new-word card's pair is left in the flow: that card fits a 720 px window.
   const sticky = low && !pair ? ({ position: 'sticky', bottom, zIndex: 1, maxWidth: '100%', backgroundColor: colors.background } as unknown as ViewStyle) : null;
