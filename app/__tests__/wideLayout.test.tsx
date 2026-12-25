@@ -332,7 +332,7 @@ describe('a start screen', () => {
   });
 
   it('the how-to video has the title and the buttons beside it, a phone has them in a column', async () => {
-    const intro = <HowtoIntro onDone={() => {}} onSignIn={() => {}} />;
+    const intro = <HowtoIntro onDone={() => {}} onSignIn={() => {}} onLanguage={() => {}} />;
     const wide = await open('night', intro);
     expect(style(wide.getByTestId('howto-video'))).toMatchObject({ gridColumn: 1 });
     wide.unmount();

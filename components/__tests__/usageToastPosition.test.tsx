@@ -1,4 +1,5 @@
-// UsageToast has one position, the top one, on every screen (FB757): no `bottom`, no `low` variant.
+// UsageToast has one position, the top one, on every screen (FB757): no `bottom`, no `low` variant. It stands in the
+// layout flow above the navigator and opens a slot of its own height, so it never covers a title or a button.
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
@@ -19,7 +20,7 @@ jest.mock('@/lib/usageTimer', () => {
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { act, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { getDb } from '@/lib/database';
@@ -41,19 +42,33 @@ afterEach(() => {
 });
 
 describe('UsageToast position', () => {
-  it('the shown toast has a numeric top and no bottom', async () => {
+  it('opens a slot as high as its content in the flow, and closes it again', async () => {
     jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
     const { __fireMinute } = jest.requireMock('@/lib/usageTimer');
     await getDb().claimDailyGreeting();
     await getDb().setGrammarPalette('brand');
     const screen = render(wrap(<UsageToast />));
     await flush();
+    expect(screen.queryByTestId('usage-toast-slot')).toBeNull();
     act(() => __fireMinute());
-    const toast = screen.getByTestId('usage-toast');
-    const style = StyleSheet.flatten(toast.props.style);
-    expect(typeof style.top).toBe('number');
-    expect(style.bottom).toBeUndefined();
+    const slotStyle = () => StyleSheet.flatten(screen.getByTestId('usage-toast-slot', { includeHiddenElements: true }).props.style);
+    expect(slotStyle().height).toBe(0);
+    fireEvent(screen.getByTestId('usage-toast', { includeHiddenElements: true }), 'layout', { nativeEvent: { layout: { height: 42 } } });
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+    expect(slotStyle().height).toBe(42);
+    expect(slotStyle().position).toBeUndefined();
+    act(() => {
+      jest.advanceTimersByTime(2000);
+    });
+    expect(screen.queryByTestId('usage-toast-slot')).toBeNull();
     screen.unmount();
+  });
+
+  it('the root layout draws it between the status bar strip and the navigator', () => {
+    expect(read('app/_layout.tsx')).toMatch(/<StatusBarStrip \/>\s*<UsageToast[^>]*\/>[\s\S]*<Stack\b/);
+    expect(read('components/UsageToast.tsx')).not.toMatch(/position: 'absolute'/);
   });
 
   it('the source has no bottom key and no low prop', () => {

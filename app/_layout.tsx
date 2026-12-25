@@ -210,6 +210,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         }}
       >
         <StatusBarStrip />
+        <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
         {/* the one 💬 button of the stack screens (exam, placement, grammar, mistakes...): a screen only names its card (lib/screenFeedback.tsx). */}
         <Stack
           screenOptions={brutalHeaderOptions(g, skin)}
@@ -247,7 +248,6 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         {/* The one-time "Four new looks" sheet: after the thank-you popup, and only once the app is where it resumes to. */}
         <LooksSheet returning={returning} waiting={!resumeSettled || (Platform.OS === 'web' && thanksDue())} />
         {selfUpdateAvailable() && <SelfUpdateSheet waiting={!resumeSettled || (returning && isLooksSheetDue())} />}
-        <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
       </View>
     </NavThemeProvider>
   );

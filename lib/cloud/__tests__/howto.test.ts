@@ -6,6 +6,7 @@ describe('howtoSources', () => {
       lang: 'es',
       video: `${HOWTO_BASE}howto-es.mp4`,
       poster: `${HOWTO_BASE}howto-es-poster.jpg`,
+      length: '3:43',
       track: null,
     });
   });
@@ -24,6 +25,7 @@ describe('howtoSources', () => {
       lang,
       video: `${HOWTO_BASE}howto.mp4`,
       poster: `${HOWTO_BASE}howto-poster.jpg`,
+      length: '3:53',
       track: { src: `${HOWTO_BASE}howto-${lang}.vtt`, srclang: lang },
     });
   });

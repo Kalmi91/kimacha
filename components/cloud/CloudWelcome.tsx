@@ -4,6 +4,7 @@ import { Text } from '@/components/KText';
 
 import CloudLogin from '@/components/cloud/CloudLogin';
 import StartStage, { STAGE_CONTENT, stageTitle } from '@/components/StartStage';
+import GateLanguages from '@/components/cloud/GateLanguages';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -17,10 +18,11 @@ import { useWideLayout } from '@/lib/useWideLayout';
 
 // The web welcome screen of a returning visitor without a saved sign-in (and, from the Settings row, the sign-in chooser
 // inside the guest mode): Sign in, Create account and a third button the caller names ("Skip" or "Cancel").
+// onLanguage: only before the app is open, inside it the language is the pair's.
 // Both sign-in screens come back here with their Back button.
 type Step = 'choose' | 'signin' | 'create';
 
-export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird }: { onLoggedIn: (data: LoginData) => void; thirdLabel: string; onThird: () => void }) {
+export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird, onLanguage }: { onLoggedIn: (data: LoginData) => void; thirdLabel: string; onThird: () => void; onLanguage?: (code: string) => void }) {
   const s = t().cloud;
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -37,6 +39,7 @@ export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird }: { onLo
       <StartStage>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={[styles.form, wide && styles.wideForm]}>
+          {onLanguage ? <GateLanguages onChoose={onLanguage} style={wide && styles.wideLanguages} /> : null}
           <TitleText variant="title" style={[styles.title, { color: g.ink }, wide && stageTitle]}>{s.welcomeTitle}</TitleText>
           <Text style={[styles.hint, { color: g.mu }, wide && styles.wideHint]}>{s.welcomeText}</Text>
           <ActionButton
@@ -82,6 +85,7 @@ const styles = StyleSheet.create({
   title: { fontSize: fontSize.xl, lineHeight: lineHeight.xl, textAlign: 'center' },
   hint: { fontSize: fontSize.sm, lineHeight: lineHeight.sm, textAlign: 'center', marginBottom: spacing.md },
   wideForm: { maxWidth: STAGE_CONTENT },
+  wideLanguages: { justifyContent: 'flex-start', marginLeft: -spacing.sm },
   wideHint: { fontSize: fontSize.lg, lineHeight: 28, textAlign: 'left' },
   button: { alignSelf: 'stretch', marginTop: spacing.md },
   classicButton: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
