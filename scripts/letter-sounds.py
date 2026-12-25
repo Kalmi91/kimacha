@@ -66,7 +66,7 @@ SAID = {'hu': {'bodza': 'Bod-dza.'}}.get(LANG, {})
 HEARD_AS = {
     'hu': {'tí': 'ti', 'tu': 'tú', 'sö': 'ső', 'fü': 'fű', 'csikk': 'csik', 'ín': 'in', 'ponty': 'ponti', 'bánja': 'bánya', 'esett': 'eset', 'kasza': 'kassa', 'kassza': 'kasza kassa', 'vassal': 'vasal'},
     'es': {'ba': 'va', 'kínder': 'kinder', 'lla': 'ya', 'ola': 'hola', 'vez': 'ves bes'},
-    'de': {'Bah': 'ba bar', 'Bie': 'bi', 'Bu': 'buh', 'Lehre': 'leere', 'Na': 'nah', 'Schu': 'schuh', 'Va': 'fa fahr', 'Wei': 'weih', 'Wahl': 'wal', 'ro': 'roh', 'vie': 'vieh fi',
+    'de': {'Bah': 'ba bar', 'kam': 'kamm', 'Bie': 'bi', 'Bu': 'buh', 'Lehre': 'leere', 'Na': 'nah', 'Schu': 'schuh', 'Va': 'fa fahr', 'Wei': 'weih', 'Wahl': 'wal', 'ro': 'roh', 'vie': 'vieh fi',
            'zwei': '2', 'drei': '3', 'vier': '4', 'fünf': '5', 'acht': '8', 'neun': '9', 'zehn': '10'},
     'en': {'ate': '8 eight', 'berry': 'bury', 'feet': 'feat', 'high': 'hi', 'in': 'inn', 'knit': 'nit', 'meat': 'meet', 'night': 'knight', 'nose': 'knows', 'not': 'knot',
            'plane': 'plain', 'rain': 'reign rein', 'red': 'read', 'right': 'write', 'road': 'rode', 'sail': 'sale', 'sell': 'cell', 'sink': 'sync', 'sun': 'son',
@@ -78,6 +78,10 @@ SHORT_MS = {'eset': 100, 'épen': 90, 'keten': 90, 'kasza': 130, 'vasal': 120}
 LONG_MS = {'esett': 120, 'éppen': 120, 'ketten': 120, 'kassza': 160, 'vassal': 150, 'bodza': 110}
 # The voice holds these too short even so: the consonant is played this much slower.
 STRETCH = {'bodza': 0.6, 'esett': 0.8, 'kassza': 0.75, 'vassal': 0.75}
+# German pairs where only the length of the vowel differs, or mostly that. In ms: a short one has at most, a long one at least this.
+SHORT_VOWEL_MS = {'Wall': 160, 'Kamm': 120}
+LONG_VOWEL_MS = {'Wahl': 210, 'kam': 170, 'Ofen': 90}
+STRETCH_VOWEL = {'Ofen': 0.55}
 # Whisper knows a word better among others, so the words are heard after a few that it has got right.
 CLEAR = {'hu': 'Kor Anya Nyár', 'es': 'Casa Perro Verde', 'de': 'Garten Blume Lampe', 'en': 'Garden Table Window'}[LANG].split()
 
@@ -165,9 +169,20 @@ def consonant(audio: np.ndarray) -> tuple[int, int]:
     return longest_run(flags)
 
 
+def vowel(audio: np.ndarray) -> tuple[int, int]:
+    """The main vowel of a word, in STEPs: the longest stretch that is loud between 600 and 3000 Hz, where l, m and n are weak."""
+    size = 3 * STEP
+    frames = np.array([audio[i:i + size] for i in range(0, len(audio) - size, STEP)])
+    power = np.abs(np.fft.rfft(frames * np.hanning(size))) ** 2
+    middle = power[:, 600 * size // RATE:3000 * size // RATE].sum(1)
+    return longest_run((middle > middle.max() * 0.08) & ~noise_frames(audio))
+
+
 def good_length(word: str, audio: np.ndarray) -> bool:
     start, end = consonant(audio)
-    return LONG_MS.get(word, 0) <= (end - start) * 10 <= SHORT_MS.get(word, 10_000)
+    first, last = vowel(audio)
+    return (LONG_MS.get(word, 0) <= (end - start) * 10 <= SHORT_MS.get(word, 10_000)
+            and LONG_VOWEL_MS.get(word, 0) <= (last - first) * 10 <= SHORT_VOWEL_MS.get(word, 10_000))
 
 
 def slower(audio: np.ndarray, start: int, end: int, tempo: float) -> np.ndarray:
@@ -218,9 +233,9 @@ def main() -> None:
             text = heard(listener, clear + takes)[len(clear):]
             for n, (word, take) in enumerate(zip(batch, takes)):
                 if len(text) == len(batch) and text[n] in (word.lower(), spoken(word)[:-1].lower(), *HEARD_AS.get(word, '').split()) and good_length(word, take):
-                    if word in STRETCH:
-                        start, end = consonant(take)
-                        take = slower(take, start * STEP, (end + 1) * STEP, STRETCH[word])
+                    if word in STRETCH or word in STRETCH_VOWEL:
+                        start, end = consonant(take) if word in STRETCH else vowel(take)
+                        take = slower(take, start * STEP, (end + 1) * STEP, STRETCH.get(word) or STRETCH_VOWEL[word])
                     save(f'w-{slug(word)}', take)
                 else:
                     wrong.append(word)
