@@ -60,7 +60,7 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
     { id: 'xp', value: xpValue, small: xpGoal ? `/${xpGoal}` : '', label: 'XP', a11y: s.pcic.badgeXpA11y(counts.xp, DAILY_XP_GOAL), color: g.ink },
   ];
   const scale = rowScale(width, fontScale, level, columns);
-  const valueLine = { fontSize: SIZE.value * scale, lineHeight: 27 * scale, height: 27 * scale };
+  const valueLine = { fontSize: SIZE.value * scale, lineHeight: 30 * scale, height: 30 * scale };
   const labelLine = { fontSize: SIZE.label * scale, lineHeight: 15 * scale };
 
   return (
@@ -75,7 +75,7 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
             <View key={c.id} style={styles.column} accessible accessibilityLabel={c.a11y}>
               <Text testID={`learn-count-${c.id}-value`} numberOfLines={1} allowFontScaling={false} style={[styles.bold, valueLine, { color: c.color }]}>
                 {c.value}
-                {c.small ? <Text allowFontScaling={false} style={[styles.goal, { color: g.mu, fontSize: SIZE.goal * scale }]}>{c.small}</Text> : null}
+                {c.small ? <Text allowFontScaling={false} style={[styles.goal, { color: g.mu, fontSize: SIZE.goal * scale, lineHeight: 15 * scale }]}>{c.small}</Text> : null}
               </Text>
               <Text testID={`learn-count-${c.id}-label`} numberOfLines={1} allowFontScaling={false} style={[labelLine, { color: g.mu }]}>{c.label}</Text>
             </View>
@@ -99,7 +99,7 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 8, marginBottom: 12 },
+  wrap: { gap: 8, marginBottom: 9 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   level: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 44, minHeight: 44 },
   bold: { fontWeight: '700', fontVariant: ['tabular-nums'] },

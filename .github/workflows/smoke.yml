@@ -7,19 +7,16 @@ name: Smoke
 on:
   push:
     branches: [main]
-  # A pull request that only touches documentation cannot break the bundle.
+  # No path filter: "JS bundle" is a required check, and a required check that does not run blocks the merge for good.
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - 'LICENSE'
 
 permissions:
   contents: read
+  actions: read  # the jobs after the bundle download its artifact
 
 concurrency:
-  group: smoke-${{ github.ref }}
-  cancel-in-progress: true
+  group: smoke-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   bundle:
@@ -46,7 +43,16 @@ jobs:
       # that exists only on a phone, such as a react-native/Libraries/... path, breaks the web deploy
       # while the Android bundle stays green (12-09, lib/learn/useFocusOnNewCard.ts).
       - name: Bundle for web
-        run: npx expo export --platform web --output-dir dist-smoke-web
+        run: npx expo export --platform web --output-dir dist && node scripts/build-web-content.mjs dist
+
+      # The next jobs test this very build.
+      - name: Hand the web build on
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: web-build
+          path: dist/
+          retention-days: 3
+          if-no-files-found: error
 
       # The Play build must never carry the feedback endpoint (lib/buildFlavor.ts).
       # Metro inlines EXPO_PUBLIC_PLAY_STORE at bundle time, so this bundle is
@@ -64,3 +70,93 @@ jobs:
           fi
           echo "Clean."
 
+  # The web build on the real Worker in a real browser: a first visit, an account that survives a reload, and a server that
+  # fails or never answers (scripts/release-check.mjs).
+  release-check:
+    name: Release check
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          # Node 22: the scripts drive Chrome with its global WebSocket.
+          node-version: 22
+
+      - name: Fetch the web build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download ${{ github.run_id }} --name web-build --dir dist
+
+      - name: Install the Worker's tools
+        working-directory: cloud
+        run: npm ci
+
+      - name: Run the release check
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/release-check.mjs
+
+      - name: Upload the pictures of the failures
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: release-check
+          path: ui-shots/
+          if-no-files-found: ignore
+
+  # Clipped text, overlaps, overhang and contrast on every theme x mode x screen x phone size (scripts/ui-overlap.mjs). It was
+  # one nightly job; that hit its 60 minute limit every night from 2026-12-16 on and never gave a result.
+  ui-overlap-part:
+    name: UI overlap ${{ matrix.part }}/8
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch the web build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download ${{ github.run_id }} --name web-build --dir dist
+
+      # Exit 1 = findings, 2 = the check itself failed.
+      - name: Run the UI overlap check
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run ui:overlap -- --no-build --shard ${{ matrix.part }}/8
+
+      - name: Upload the report and the pictures of the failures
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ui-overlap-${{ matrix.part }}
+          path: |
+            ui-overlap-report.json
+            ui-shots/
+          if-no-files-found: ignore
+
+  # One name for the branch rule and the release gate, whatever the number of parts.
+  ui-overlap:
+    name: UI overlap
+    needs: ui-overlap-part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part is green
+        run: test "${{ needs.ui-overlap-part.result }}" = success

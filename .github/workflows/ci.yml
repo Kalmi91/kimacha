@@ -8,10 +8,11 @@ on:
 permissions:
   contents: read
 
-# Cancel superseded runs on the same ref to save minutes.
+# A newer push to a pull request replaces the run of the older one. On main every commit keeps its own run: any of them can be
+# released, and scripts/release-gate.mjs asks for the result of exactly that commit.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # One job, one `npm ci` (the install was done three times before). The cheap
@@ -19,7 +20,8 @@ jobs:
   ci:
     name: Typecheck, lint, data and tests
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # with coverage the tests alone took over 17 minutes on 2026-12-24, and the old limit of 20 cut main's runs off without a result
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -41,6 +43,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The Worker (cloud/) is its own package, outside the app's tsconfig: without this nothing checks its types.
+      - name: Typecheck the Worker
+        working-directory: cloud
+        run: npm ci && npx tsc -p .
+
       # Word list, en-track, corpus and games audits (scripts/*.mjs).
       - name: Audit data
         run: npm run audit:data
@@ -52,11 +59,15 @@ jobs:
           FROZEN_BASE: origin/${{ github.base_ref }}
         run: npm run frozen:check
 
+      # The release gate itself: what it lets through, and that its list matches the jobs in these workflows.
+      - name: Release gate
+        run: npm run release:gate:test
+
       # Coverage and its threshold (jest.config.js) are measured on main only;
       # a pull request runs the plain suite, which is faster.
       - name: Run tests
         if: github.event_name == 'pull_request'
-        run: npx jest --ci --maxWorkers=2
+        run: npx jest --ci --maxWorkers=4
 
       - name: Run tests with coverage
         if: github.event_name != 'pull_request'

@@ -32,8 +32,9 @@ describe('parseWebTestParams', () => {
     expect(parseWebTestParams('?skin=zen&mode=auto')).toEqual({ skin: 'zen' });
   });
 
-  it('seed is accepted only as practice', () => {
+  it('seed is accepted only as practice or review', () => {
     expect(parseWebTestParams('?seed=practice')).toEqual({ seed: 'practice' });
+    expect(parseWebTestParams('?seed=review')).toEqual({ seed: 'review' });
     expect(parseWebTestParams('?seed=x')).toBeNull();
   });
 
@@ -83,6 +84,14 @@ describe('applyWebTestParams', () => {
     const card = db.upsertPcicCard.mock.calls[0][0];
     expect(card.state).toBe('review');
     expect(card.due).toBe(card.lastReview);
+  });
+
+  it('seed=review writes the cards as due today and last answered earlier, so the Learn tab asks them', async () => {
+    const db = fakeDb();
+    await applyWebTestParams(db as never, { seed: 'review' });
+    const card = db.upsertPcicCard.mock.calls[0][0];
+    expect(card.lastReview < card.due).toBe(true);
+    expect(card.introducedAt).toBe(card.lastReview);
   });
 
   it('without parameters it writes nothing', async () => {
