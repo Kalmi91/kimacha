@@ -21,6 +21,31 @@ it('a start does not write a log line for every asset', () => {
   expect(kotlin('launcher/DatabaseLauncher.kt')).not.toContain('embeddedAssetFileMap: ${asset.key},${asset.type} =>');
 });
 
+it('the content of the APK starts without a list of its assets', () => {
+  expect(kotlin('loader/LoaderTask.kt')).not.toContain('EmbeddedLoader(');
+  expect(kotlin('launcher/DatabaseLauncher.kt')).toContain('if (launchedUpdate!!.id == embedded?.id) {');
+  // the first download registers them, or every picture would be downloaded again
+  expect(kotlin('loader/RemoteLoader.kt')).toContain('EmbeddedLoader(context, configuration, logger, database, updatesDirectory).load');
+  // what the quick read of app.manifest expects: the id and the time first
+  expect(read('node_modules/expo-updates/utils/build/createManifestForBuildAsync.js')).toMatch(/id: [\s\S]{0,60}commitTime: [\s\S]{0,60}assets: /);
+});
+
+describe('the files of the assets, as expo-asset gets them', () => {
+  const uri = (native: object) => {
+    let found: string | null = null;
+    jest.isolateModules(() => {
+      jest.doMock('expo-modules-core', () => ({ ...jest.requireActual('expo-modules-core'), requireOptionalNativeModule: () => ({ isEnabled: true, ...native }) }));
+      jest.doMock('expo-constants', () => ({ __esModule: true, default: {} }));
+      found = require('../../node_modules/expo-asset/build/LocalAssets').getLocalAssetUri('k1', 'png');
+    });
+    return found;
+  };
+
+  it('in one string', () => expect(uri({ localAssetsJson: '{"k1":"file:///a.png"}', localAssets: {} })).toBe('file:///a.png'));
+  it('as an object, from the app of build 165', () => expect(uri({ localAssets: { k1: 'file:///b.png' } })).toBe('file:///b.png'));
+  it('none', () => expect(uri({})).toBeNull());
+});
+
 it('npm ci runs it, on the exact version it is written for', () => {
   const pkg = JSON.parse(read('package.json'));
   expect(pkg.scripts.postinstall).toContain('scripts/patch-expo-updates.mjs');
