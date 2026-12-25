@@ -13,7 +13,8 @@ import { useSkin } from '@/lib/useSkin';
 // The fixed colors (the theme's extra.flag1-5 are the same); they are used with other colors too, in My mix.
 export const PAPEL_PICADO = ['#E4007C', '#FF8200', '#00A651', '#0072CE', '#FFD100'];
 
-const FLAG_COUNT = 10;
+// Eight: with ten the row pushed the Beta sticker under the 💬 button on a 360 px phone.
+const FLAG_COUNT = 8;
 const FLAG_W = 24;
 const FLAG_H = 14;
 const TOOTH_H = 6;

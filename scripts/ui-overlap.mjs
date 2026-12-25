@@ -37,7 +37,7 @@
 // itself failed.
 //
 // Usage: node scripts/ui-overlap.mjs [--skins a,b|mix] [--routes r1,r2]
-//            [--viewports 360x740,412x915] [--shots] [--no-build]
+//            [--viewports 360x740,412x915] [--shots] [--no-build] [--shard 1/6]
 //            [--checks clip,overlap,offscreen,contrast]   (all by default)
 // (npm run ui:overlap -- --skins brutal,deco)
 import { spawn, spawnSync } from 'node:child_process';
@@ -59,7 +59,10 @@ const SPEECH_MUTE =
 
 // The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
 // set its once flag before the app loads. An older build does not know the flag.
-const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1')}catch(e){}";
+// The thank-you popup of a version (components/ThanksPopup.tsx) covered every page the same way from 4.2.34 on, and the check
+// measured the popup instead of the app: every entry of data/thanks.json counts as closed.
+const SEEN_FLAGS = ['kimacha.looksSheetSeen', ...Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'thanks.json'), 'utf8'))).map((v) => `kimacha.thanksSeen.${v}`)];
+const NO_ONE_TIME_SHEETS = `try{for(const k of ${JSON.stringify(SEEN_FLAGS)})localStorage.setItem(k,'1')}catch(e){}`;
 
 // The custom-mix sample: wide font (Rubik Mono One), curvy shape, colours and decor of other themes.
 const SAMPLE_MIX = { colors: 'ukiyoe', font: 'memphis', shape: 'szecesszio', decor: 'deco' };
@@ -89,8 +92,9 @@ const ROUTES = {
   'onboarding-theme': { path: '/', onboarded: false, steps: [LANG, TARGET, START, INTRO_START], ready: 'onboarding-theme' },
   // The state after Check: `reveal` = the text typed into the answer field (wrong: "xyz"; ok: the card's correct
   // answer, which is read from the revealed answer after a preliminary "xyz" + Check, then the page is reloaded).
-  'learn-revealed': { path: '/', onboarded: true, reveal: 'wrong' },
-  'learn-revealed-ok': { path: '/', onboarded: true, reveal: 'ok' },
+  // `seed`: a new learner starts with a card that has no answer field, a card due for review asks for typing.
+  'learn-revealed': { path: '/', onboarded: true, seed: 'review', reveal: 'wrong' },
+  'learn-revealed-ok': { path: '/', onboarded: true, seed: 'review', reveal: 'ok' },
   // Practice tab (behind a beta flag, but the route is reachable by URL): the reading card, then a question, then its answered state.
   // `docked`: the content scrolls under a docked bar, so it is also checked scrolled to the bottom (same as `reveal`).
   practice: { path: '/practice', onboarded: true, seed: 'practice', docked: true, ready: 'practice-text' },
@@ -106,7 +110,7 @@ const CHECK = { testId: 'learn-docked-action', text: '✓ Check' };
 // Parameters
 
 function parseArgs(argv) {
-  const o = { skins: null, routes: null, viewports: null, checks: null, shots: false, build: true };
+  const o = { skins: null, routes: null, viewports: null, checks: null, shots: false, build: true, shard: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const list = () => (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -114,7 +118,14 @@ function parseArgs(argv) {
     else if (a === '--routes') o.routes = list();
     else if (a === '--viewports') o.viewports = list();
     else if (a === '--checks') o.checks = list();
-    else if (a === '--shots') o.shots = true;
+    else if (a === '--shard') {
+      const m = /^([1-9]\d*)\/([1-9]\d*)$/.exec(argv[++i] ?? '');
+      if (!m || Number(m[1]) > Number(m[2])) {
+        console.error('--shard: i/n, 1 <= i <= n (pl. 2/6)');
+        process.exit(2);
+      }
+      o.shard = { index: Number(m[1]) - 1, of: Number(m[2]) };
+    } else if (a === '--shots') o.shots = true;
     else if (a === '--no-build') o.build = false;
     else {
       console.error(`Ismeretlen kapcsoló: ${a}`);
@@ -819,13 +830,15 @@ async function main() {
   if (!isFile(path.join(DIST, 'index.html'))) throw new Error('Nincs dist/index.html (futtasd build-del).');
 
   // combinations
-  const combos = [];
+  const all = [];
   for (const skin of skinList) {
     const modes = skin === 'mix' ? SKINS[SAMPLE_MIX.colors].modes : SKINS[skin].modes;
     for (const mode of modes) {
-      for (const route of routes) for (const vp of viewports) combos.push({ skin, mode, route, vp });
+      for (const route of routes) for (const vp of viewports) all.push({ skin, mode, route, vp });
     }
   }
+  // --shard i/n: every n-th combination, so each part gets the same mix of slow and fast pages
+  const combos = opt.shard ? all.filter((_, i) => i % opt.shard.of === opt.shard.index) : all;
   console.log(`${combos.length} kombináció`);
 
   const server = await startServer();
@@ -840,7 +853,7 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH_MUTE });
-    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_LOOKS_SHEET });
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_ONE_TIME_SHEETS });
     fs.mkdirSync(SHOTS, { recursive: true });
 
     const poll = async (expr, timeoutMs) => {
@@ -956,6 +969,8 @@ async function main() {
       }
       for (const i of comboIssues) {
         issues.push({ skin: c.skin, mode: c.mode, route: c.route, viewport: c.vp.name, ...i });
+        // at once, so a run that is stopped by a time limit still says what it found
+        console.log(`  ${i.type} ${c.skin}/${c.mode} ${c.route} ${c.vp.name}: ${i.text}${i.other ? ` x ${i.other}` : ''}`);
       }
       // for the revealed state the screenshot from the top is the one above (without -bottom), the one scrolled to the bottom is a separate file
       if ((def.reveal || def.docked) && !loadFailed) {
@@ -987,7 +1002,6 @@ async function main() {
     issues,
   };
   fs.writeFileSync(REPORT, `${JSON.stringify(report, null, 2)}\n`);
-  for (const i of issues) console.log(`  ${i.type} ${i.skin}/${i.mode} ${i.route} ${i.viewport}: ${i.text}${i.other ? ` x ${i.other}` : ''}`);
   console.log(
     `Kész: ${combos.length} kombináció, ${report.secondsPerCombo} s/kombináció, hibák: ${JSON.stringify(totals)} -> ${path.relative(ROOT, REPORT)}`,
   );
