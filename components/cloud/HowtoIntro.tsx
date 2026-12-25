@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions, type TextStyle, type ViewStyle } from 'react-native';
 
 import TroubleCat from '@/components/TroubleCat';
+import { STAGE_CONTENT, stageTitle } from '@/components/StartStage';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
+import type { BrutalFill } from '@/components/grammar/Brutal';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { browserLanguage, howtoSources } from '@/lib/cloud/howto';
@@ -11,8 +13,9 @@ import { cloudStringsFor, troubleStringsFor } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
+import { useWideLayout } from '@/lib/useWideLayout';
 
-function HowtoButton({ testID, label, onPress }: { testID?: string; label: string; onPress: () => void }) {
+function HowtoButton({ testID, label, onPress, fill }: { testID?: string; label: string; fill?: BrutalFill; onPress: () => void }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   return (
@@ -20,6 +23,7 @@ function HowtoButton({ testID, label, onPress }: { testID?: string; label: strin
       testID={testID}
       label={label}
       onPress={onPress}
+      fill={fill}
       brutalStyle={styles.button}
       classicStyle={[styles.button, styles.classicButton, { backgroundColor: colors.tint }]}
       classicTextStyle={[styles.classicButtonText, { color: colors.onTint }]}
@@ -38,7 +42,10 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const videoWidth = Math.max(0, Math.min(width - spacing.xl * 2, height * 0.7 * 9 / 16));
+  // A laptop window: the video on the left, as tall as the window allows, the title and the buttons beside it. The three
+  // keep their place in the tree, so a resize does not stop the video.
+  const wide = useWideLayout();
+  const videoWidth = Math.max(0, wide ? Math.min(width * 0.36, (height - WIDE_MARGIN * 2) * 9 / 16) : Math.min(width - spacing.xl * 2, height * 0.7 * 9 / 16));
 
   useEffect(() => {
     const video = videoRef.current;
@@ -60,16 +67,16 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
 
   return (
     <View testID="howto-screen" style={[styles.container, { backgroundColor: Colors[theme].background }]}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <TitleText variant="title" style={[styles.title, { color: g.ink }]}>{s.howtoTitle}</TitleText>
+      <ScrollView contentContainerStyle={[styles.scroll, wide && WIDE_GRID]}>
+        <TitleText variant="title" style={[styles.title, { color: g.ink }, wide && [stageTitle, WIDE_TITLE]]}>{s.howtoTitle}</TitleText>
         {/* the cat takes the place of the video: under it, it pushed Skip off a small screen */}
         {failed ? (
-          <View style={styles.failed}>
+          <View style={[styles.failed, wide && WIDE_VIDEO]}>
             <TroubleCat testID="howto-failed" detail={s.howtoFailed} strings={trouble} />
             <HowtoButton testID="howto-retry" label={trouble.retry} onPress={retry} />
           </View>
         ) : (
-          <View style={{ width: videoWidth, aspectRatio: 9 / 16 }}>
+          <View testID="howto-video" style={[{ width: videoWidth, aspectRatio: 9 / 16 }, wide && WIDE_VIDEO, wide && styles.wideFrame]}>
             {React.createElement('video', {
               ref: videoRef,
               src: src.video,
@@ -90,20 +97,28 @@ export default function HowtoIntro({ onDone, onSignIn }: { onDone: () => void; o
             }) : null)}
             {!playing ? (
               <View style={styles.playOverlay}>
-                <HowtoButton testID="howto-play" label={s.howtoPlay} onPress={play} />
+                <HowtoButton testID="howto-play" label={s.howtoPlay} fill={wide ? 'a' : undefined} onPress={play} />
               </View>
             ) : null}
           </View>
         )}
-        <View style={styles.buttons}>
-          <HowtoButton testID="howto-skip" label={playing && !failed ? s.howtoContinue : s.howtoSkip} onPress={onDone} />
-          <HowtoButton testID="howto-signin" label={s.welcomeSignIn} onPress={onSignIn} />
+        <View style={[styles.buttons, wide && WIDE_BUTTONS]}>
+          <HowtoButton testID="howto-skip" label={playing && !failed ? s.howtoContinue : s.howtoSkip} fill={wide ? 'a' : undefined} onPress={onDone} />
+          <HowtoButton testID="howto-signin" label={s.welcomeSignIn} fill={wide ? 'paper' : undefined} onPress={onSignIn} />
         </View>
       </ScrollView>
       <ScreenFeedback level="-" languagePair={pairOf('es')} currentCard="cloud-howto" />
     </View>
   );
 }
+
+const WIDE_MARGIN = 48;
+// CSS grid is react-native-web's; RN's types do not have it.
+const web = (style: object) => style as unknown as ViewStyle;
+const WIDE_GRID = web({ display: 'grid', gridTemplateColumns: `auto minmax(0, ${STAGE_CONTENT}px)`, gridTemplateRows: '1fr 1fr', columnGap: 88, rowGap: 28, alignItems: 'stretch', justifyContent: 'center', padding: WIDE_MARGIN, paddingTop: WIDE_MARGIN });
+const WIDE_VIDEO = web({ gridColumn: 1, gridRow: '1 / 3', alignSelf: 'center' });
+const WIDE_TITLE: TextStyle = { ...(web({ gridColumn: 2, gridRow: 1, alignSelf: 'end' }) as TextStyle), fontSize: 44, lineHeight: 54 };
+const WIDE_BUTTONS = web({ gridColumn: 2, gridRow: 2, alignSelf: 'start' });
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
@@ -112,8 +127,9 @@ const styles = StyleSheet.create({
   title: { fontSize: fontSize.xl, lineHeight: lineHeight.xl, textAlign: 'center' },
   playOverlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
   failed: { width: '100%', maxWidth: 360, gap: spacing.md },
+  wideFrame: { borderRadius: 28, overflow: 'hidden' },
   buttons: { width: '100%', maxWidth: 360, gap: spacing.md },
-  button: { alignSelf: 'stretch', maxWidth: 360 },
+  button: { alignSelf: 'center', width: '100%', maxWidth: 360 },
   classicButton: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xl },
   classicButtonText: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
 });

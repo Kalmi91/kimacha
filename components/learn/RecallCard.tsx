@@ -63,7 +63,7 @@ export default function RecallCard({ sides, target, colors, onAnswer, onDockHeig
     <>
       <ScrollView
         style={[pcicStyles.cardScroll, { marginBottom: wide ? 0 : dockH + dockLift }]}
-        contentContainerStyle={pcicStyles.cardScrollContent}
+        contentContainerStyle={[pcicStyles.cardScrollContent, wide && pcicStyles.wideContent]}
       >
         <CardShell compact colors={colors}>
           <Text testID="recall-source" style={[styles.source, { color: colors.text }]}>{sides.translation}</Text>

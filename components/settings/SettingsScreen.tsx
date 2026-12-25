@@ -35,7 +35,8 @@ import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
 import { selfUpdateAvailable, versionLabel } from '@/lib/selfUpdate';
 import { reminderAvailable } from '@/lib/dailyReminder';
 import { useNeuralState } from '@/lib/neuralModels';
-import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideDialog } from '@/lib/useWideLayout';
+import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideGrid } from '@/components/WideColumn';
+import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = versionLabel();
 
@@ -80,6 +81,8 @@ export type SettingsSection = 'home' | 'learning' | 'voice' | 'data';
 
 export default function SettingsScreen({ section = 'home' }: { section?: SettingsSection }) {
   const dialog = useWideDialog();
+  const wideGrid = useWideGrid(300);
+  const grid = section === 'home' ? wideGrid.box : null;
   const { theme } = useTheme();
   // The active theme in the Themes row (name + sample).
   const { id: skinId, skin: activeSkin, mode } = useSkin();
@@ -134,6 +137,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           unreachable), so the settings list scrolls. The modal stays outside, pinned to the screen. */}
       <ScrollView contentContainerStyle={styles.container}>
 
+      <View testID="settings-list" style={grid && [grid, styles.grid]}>
       {/* web guest only, first on the page so it is found: opens the sign-in chooser of the cloud gate (components/cloud/CloudGate.tsx). */}
       {section === 'home' && Platform.OS === 'web' && isCloudGuest && (
         <Row onPress={requestCloudSignIn}>
@@ -195,6 +199,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       </Row>
       </>
       )}
+      </View>
 
       {section === 'voice' && Platform.OS !== 'web' && (
         <>
@@ -480,6 +485,7 @@ const styles = StyleSheet.create({
     paddingTop: 4,
     paddingBottom: 32,
   },
+  grid: { columnGap: 16 },
   versionText: {
     marginTop: 12,
     fontSize: 12,

@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import TroubleCat from '@/components/TroubleCat';
+import StartStage, { STAGE_CONTENT, stageTitle } from '@/components/StartStage';
 import { ActionButton, TitleText, themedInputStyle } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -13,6 +14,7 @@ import { t } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
+import { useWideLayout } from '@/lib/useWideLayout';
 
 // The web sign-in screen: name + 4-digit PIN. A new name makes a new account, a known name with the right PIN
 // brings the saved progress back. The caller (CloudGate) takes over once login() answered with a token.
@@ -44,6 +46,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  const wide = useWideLayout();
   const [name, setName] = useState('');
   const [pin, setPin] = useState('');
   const [busy, setBusy] = useState(false);
@@ -66,10 +69,11 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
   const inputStyle = [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)];
   return (
     <View testID="cloud-login" style={[styles.container, { backgroundColor: colors.background }]}>
+      <StartStage>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <View style={styles.form}>
-          <TitleText variant="title" style={[styles.title, { color: g.ink }]}>{creating ? s.createTitle : s.signinTitle}</TitleText>
-          <Text style={[styles.hint, { color: g.mu }]}>{creating ? s.createHint : s.signinHint}</Text>
+        <View style={[styles.form, wide && styles.wideForm]}>
+          <TitleText variant="title" style={[styles.title, { color: g.ink }, wide && stageTitle]}>{creating ? s.createTitle : s.signinTitle}</TitleText>
+          <Text style={[styles.hint, { color: g.mu }, wide && styles.wideHint]}>{creating ? s.createHint : s.signinHint}</Text>
           <Text style={[styles.label, { color: g.ink }]}>{s.nameLabel}</Text>
           <TextInput
             testID="cloud-login-name"
@@ -107,6 +111,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
             testID="cloud-login-submit"
             label={creating ? s.createSubmit : s.signinSubmit}
             onPress={submit}
+            fill={wide ? 'a' : undefined}
             disabled={!canSubmit}
             brutalStyle={styles.button}
             classicStyle={[styles.button, styles.classicButton, { backgroundColor: colors.tint, opacity: canSubmit ? 1 : 0.4 }]}
@@ -125,6 +130,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
           ) : null}
         </View>
       </ScrollView>
+      </StartStage>
       {/* the feedback button works before sign-in too: it sends the text to the feedback sheet, no account needed.
           The pair is not known yet, so it is the default of a fresh install (en→es). */}
       <ScreenFeedback level="-" languagePair={pairOf('es')} currentCard="cloud-login" />
@@ -141,6 +147,8 @@ const styles = StyleSheet.create({
   label: { fontSize: fontSize.sm, lineHeight: lineHeight.sm },
   input: { minHeight: tapTarget, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, fontSize: fontSize.md },
   error: { fontSize: fontSize.sm, lineHeight: lineHeight.sm },
+  wideForm: { maxWidth: STAGE_CONTENT },
+  wideHint: { fontSize: fontSize.md, lineHeight: 24, textAlign: 'left' },
   button: { alignSelf: 'stretch', marginTop: spacing.md },
   classicButton: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
   classicButtonText: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },

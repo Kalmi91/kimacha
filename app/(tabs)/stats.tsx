@@ -1,9 +1,10 @@
-import { StyleSheet, View, Pressable, ScrollView } from 'react-native';
+import { StyleSheet, View, Pressable, ScrollView, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { ProgressBar, Badge } from '@/components/grammar/Themed';
 import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
+import { PAGE, useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -68,10 +69,16 @@ export default function StatsScreen() {
     return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 2);
   };
 
+  // A laptop window: the blocks flow in two columns.
+  const wide = useWideLayout();
+  useColumnWidth(PAGE);
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <SkinBackdrop />
       <ScrollView style={styles.container} contentContainerStyle={[styles.content, g.brutal && styles.brutalContent]}>
+      <View style={wide && WIDE_COLUMNS}>
+      <View style={wide && WIDE_BLOCK}>
       {/* badge of the PCIC level + known/total (interval
           >= 21 days), below it the known count of the other 3 PCIC levels. */}
       <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.progress.wordsKnown}</Text>
@@ -99,8 +106,13 @@ export default function StatsScreen() {
         </Text>
       </Card>
 
-      {progressLevel && <LevelCard progress={progressLevel} />}
+      </View>
 
+      <View style={wide && WIDE_BLOCK}>
+      {progressLevel && <LevelCard progress={progressLevel} />}
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
       {mockLevels.length > 0 && (
         <MockExamCard
           levels={mockLevels}
@@ -109,7 +121,9 @@ export default function StatsScreen() {
           onStart={level => router.push({ pathname: '/mock-exam', params: { level } })}
         />
       )}
+      </View>
 
+      <View style={wide && WIDE_BLOCK}>
       <View style={styles.tileRow}>
         <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
           {/* spell out the unit, a bare number left it unclear that
@@ -142,6 +156,9 @@ export default function StatsScreen() {
         </Card>
       )}
 
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
       {/* weekly goal, the rolling 7-day total measured against the target
           set in Settings, with an explicit warning while it's still short. */}
       <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.stats.weeklyGoal}</Text>
@@ -170,6 +187,9 @@ export default function StatsScreen() {
         )}
       </Card>
 
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
       <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.stats.last7Days}</Text>
       {!hasChartData ? (
         <Text style={[styles.noData, { color: colors.tabIconDefault }]}>{s.stats.noData}</Text>
@@ -199,7 +219,10 @@ export default function StatsScreen() {
         </Pressable>
       )}
 
-      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault, marginTop: 24 }, softCaseStyle(g)]}>
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
+      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, !wide && styles.later, softCaseStyle(g)]}>
         {s.stats.learningProgress}
       </Text>
       <View style={styles.tileRow}>
@@ -219,9 +242,12 @@ export default function StatsScreen() {
         </Card>
       </View>
 
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
       {/* where the words went, how many wait now and how many sit in
           each distance bucket, plus the moment the queue next refills. */}
-      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault, marginTop: 24 }, softCaseStyle(g)]}>
+      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, !wide && styles.later, softCaseStyle(g)]}>
         {s.stats.schedule}
       </Text>
       {schedule.dueNow === 0 && schedule.scheduled === 0 ? (
@@ -250,6 +276,8 @@ export default function StatsScreen() {
           </Text>
         </Card>
       )}
+      </View>
+      </View>
       </ScrollView>
 
       {/* the 💬 button goes into the navigator's header (right end), not over the list. */}
@@ -258,7 +286,12 @@ export default function StatsScreen() {
   );
 }
 
+// CSS columns are react-native-web's; RN's types do not have them. A block is never cut in two.
+const WIDE_COLUMNS = { display: 'block', columnCount: 2, columnGap: 24 } as unknown as ViewStyle;
+const WIDE_BLOCK = { breakInside: 'avoid', marginBottom: 12 } as unknown as ViewStyle;
+
 const styles = StyleSheet.create({
+  later: { marginTop: 24 },
   container: {
     flex: 1,
   },

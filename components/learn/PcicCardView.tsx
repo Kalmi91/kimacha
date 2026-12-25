@@ -417,7 +417,7 @@ export default function PcicCardView({
   const dockInsets = dockScrollInsets(dockH, dockLift, kbHeight > 0);
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
 
-  const columns = wide && !!grade;
+  const columns = wide && !!look && !!grade;
   const leaveOut = (
     <View style={styles.bottomRow}>
       <Pressable testID="learn-dont-learn" onPress={handleDontLearn} hitSlop={8}>

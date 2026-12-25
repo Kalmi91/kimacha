@@ -3,6 +3,7 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
+import { useWideLayout } from '@/lib/useWideLayout';
 import { useSkin } from '@/lib/useSkin';
 import { BrutalButton, type BrutalFill } from '@/components/grammar/Brutal';
 import ExamButton from '@/components/exam/ExamButton';
@@ -140,6 +141,7 @@ function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 
 const LOW_WINDOW = 800;
 
 export default function DockedAction({ label, onPress, tone, color, bottom, colors, onHeight, testID, disabled, secondary, brutalFill, pair, inline }: Props) {
+  const wide = useWideLayout();
   const low = useWindowDimensions().height < LOW_WINDOW;
   // 'sticky' is react-native-web's (inline is only used there); RN's types do not have it.
   // The new-word card's pair is left in the flow: that card fits a 720 px window.
@@ -167,7 +169,7 @@ export default function DockedAction({ label, onPress, tone, color, bottom, colo
       style={[styles.dockedAction, inline ? [styles.inline, sticky] : { bottom, backgroundColor: colors.background }]}
       onLayout={onHeight ? (e: LayoutChangeEvent) => onHeight(e.nativeEvent.layout.height) : undefined}
     >
-      {inline ? <View style={styles.inlineBody}>{body}</View> : body}
+      {inline || wide ? <View style={styles.inlineBody}>{body}</View> : body}
     </View>
   );
 }

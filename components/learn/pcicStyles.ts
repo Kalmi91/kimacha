@@ -147,7 +147,7 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
   // Wide window (the three looks): the card, and after Check the question left and the answer right.
-  wideContent: { paddingTop: 8, paddingBottom: 16 },
+  wideContent: { flexGrow: 1, justifyContent: 'center', paddingTop: 8, paddingBottom: 48 },
   wideCard: { width: '100%', maxWidth: 720, alignSelf: 'center' },
   columns: { alignSelf: 'stretch', alignItems: 'center' },
   // Phone, the three looks: measured for the scroll after an answer.

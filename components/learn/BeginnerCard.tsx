@@ -70,7 +70,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
       <ScrollView
         // One line: the picture runs to the screen's edges, over the page's padding.
         style={[pcicStyles.cardScroll, { marginBottom: wide ? 0 : dockH + dockLift }, look === 'line' && styles.bleed]}
-        contentContainerStyle={pcicStyles.cardScrollContent}
+        contentContainerStyle={[pcicStyles.cardScrollContent, wide && pcicStyles.wideContent]}
       >
         {look === 'line' ? (
           <LineWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
