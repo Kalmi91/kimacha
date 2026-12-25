@@ -17,6 +17,7 @@ import { NAME_MAX } from '@/lib/cloud/validate';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+import { useWideDialog } from '@/lib/useWideLayout';
 
 // A guest opens the sign-in chooser over the app, as the Settings row does. With a stored session (the server refused its
 // token), or after another tab removed it, nothing listens for the chooser: the page restarts at the sign-in (the drafts
@@ -213,6 +214,7 @@ export function ConfirmBox({ id, question, yes, request, onDone, onClose }: {
   const g = useGrammarColors();
   const s = t().community;
   const { sending, failure, clear, run } = useSend(id);
+  const dialog = useWideDialog();
   const close = () => {
     clear();
     onClose();
@@ -229,9 +231,9 @@ export function ConfirmBox({ id, question, yes, request, onDone, onClose }: {
     <Modal visible transparent animationType="fade" onRequestClose={close}>
       <View testID="forum-confirm" style={[styles.overlay, { backgroundColor: colors.overlay }]}>
         {g.brutal ? (
-          <BrutalBox boxStyle={styles.box}>{content}</BrutalBox>
+          <BrutalBox style={dialog.frame} boxStyle={styles.box}>{content}</BrutalBox>
         ) : (
-          <View style={[styles.box, styles.classicBox, { backgroundColor: g.paper }]}>{content}</View>
+          <View style={[styles.box, styles.classicBox, { backgroundColor: g.paper }, dialog.box]}>{content}</View>
         )}
       </View>
     </Modal>

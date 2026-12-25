@@ -208,6 +208,7 @@ const hu: typeof en = {
     send: 'Küldés',
     cancel: 'Mégse',
     thanks: 'Köszönjük!',
+    thanksNote: 'Minden visszajelzés segít jobbá tenni a Kimachát.',
     errorTitle: 'Nem sikerült elküldeni. Próbáld újra.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.

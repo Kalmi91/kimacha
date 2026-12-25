@@ -213,6 +213,7 @@ export default {
     send: 'Send',
     cancel: 'Cancel',
     thanks: 'Thank you!',
+    thanksNote: 'Every message helps make Kimacha better.',
     errorTitle: 'Could not send. Please try again.',
   },
   // "Practice missed words (beta)": Settings row + app/missed-words.tsx.

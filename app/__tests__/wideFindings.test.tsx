@@ -188,8 +188,9 @@ describe('F5: line icons in the three looks', () => {
 describe('the done badge', () => {
   it.each(['vonal', 'edes'] as const)('%s: the check mark is visible on the filled square', async (skin) => {
     const view = await open(skin, <DoneBadge />);
-    const json = JSON.stringify(view.toJSON());
-    expect(json).toContain('"backgroundColor":"#FFFFFF"');
+    // the mark is the two drawn sides of one box (components/CheckMark.tsx)
+    const mark = view.UNSAFE_root.findAll((n) => typeof n.type === 'string' && style(n).borderRightWidth === 12);
+    expect(mark.map((n) => style(n).borderColor)).toEqual(['#FFFFFF']);
   });
 });
 

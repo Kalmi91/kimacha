@@ -1,7 +1,10 @@
 // A laptop browser (web, window at least 900 px), in every skin: every wide style hangs on this.
 // Phones and narrower windows do not change.
 import { createContext, useContext, useEffect } from 'react';
-import { Platform, useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions, type ViewStyle } from 'react-native';
+
+import { useGrammarColors } from '@/lib/grammarColors';
+import { useSkin } from '@/lib/useSkin';
 
 export const WIDE_MIN = 900;
 /** The column of the reading and typing screens. */
@@ -57,13 +60,38 @@ export function useContentWidth(): number {
   return column.size === 'full' ? inner : Math.min(inner, column.size ?? COLUMN);
 }
 
-const NO_DIALOG = { overlay: null, box: null };
-const WIDE_DIALOG = {
-  overlay: { justifyContent: 'center', alignItems: 'center' },
-  box: { width: '100%', maxWidth: DIALOG, alignSelf: 'center', borderRadius: 20 },
-} as const;
+type WideDialog = { overlay: ViewStyle | null; frame: ViewStyle | null; box: ViewStyle | null };
+const NO_DIALOG: WideDialog = { overlay: null, frame: null, box: null };
+const OVERLAY: ViewStyle = { justifyContent: 'center', alignItems: 'center' };
+const FRAME: ViewStyle = { width: '100%', maxWidth: DIALOG, alignSelf: 'center' };
+const DIALOG_RADIUS = 20;
 
-/** Sheets and dialogs on a wide window: centered, at most DIALOG wide. */
-export function useWideDialog() {
-  return useWideLayout() ? WIDE_DIALOG : NO_DIALOG;
+/**
+ * Sheets and dialogs on a wide window, in every look: centered, at most DIALOG wide. `frame` is the size alone, for a box
+ * that draws its own edge (BrutalBox); `box` also closes the edge of a bottom sheet all around, with the look's own corner and line.
+ */
+export function useWideDialog(): WideDialog {
+  const wide = useWideLayout();
+  const { shape, look } = useSkin().skin;
+  const g = useGrammarColors();
+  if (!wide) return NO_DIALOG;
+  const own = g.brutal && !look;
+  const radius = own ? shape.radius : DIALOG_RADIUS;
+  const [topLeft, topRight, bottomRight, bottomLeft] = typeof radius === 'number' ? [radius, radius, radius, radius] : radius;
+  const line = own ? shape.borderWidth : g.brutal ? 1 : 0;
+  return {
+    overlay: OVERLAY,
+    frame: FRAME,
+    // every corner and the top line by name: the bottom sheets set those, and the longer name wins over `borderRadius`
+    box: {
+      ...FRAME,
+      borderTopLeftRadius: topLeft,
+      borderTopRightRadius: topRight,
+      borderBottomRightRadius: bottomRight,
+      borderBottomLeftRadius: bottomLeft,
+      borderWidth: line,
+      borderTopWidth: line,
+      borderColor: own ? g[shape.borderColor ?? 'ink'] : g.border,
+    },
+  };
 }
