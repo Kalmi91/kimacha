@@ -426,9 +426,11 @@ export const SKINS: Record<SkinId, Skin> = {
   popart: {
     id: 'popart',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#FFE14D', paper: '#FFFFFF', ink: '#111111', mu: '#333333', a: '#E42B1B', onA: '#FFFFFF' },
+      // Night comic page: ink-blue ground, black bubbles, the light page's yellow as the line and the letters.
+      dark: { bg: '#15205E', paper: '#090C22', ink: '#FFEC8A', mu: '#C3C8E8', a: '#FF5240', onA: '#111111' },
     },
     shape: { borderWidth: 3, borderStyle: 'solid', radius: 40, buttonRadius: 0, shadowOffset: 0 },
     fonts: { title: 'Bangers', word: 'Bangers', body: null },
