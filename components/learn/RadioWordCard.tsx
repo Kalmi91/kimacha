@@ -2,7 +2,7 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
-import { LOOK_ART } from '@/constants/lookArt';
+import { lookArtFor } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import { wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
@@ -15,6 +15,7 @@ import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
@@ -39,7 +40,7 @@ export default function RadioWordCard({ sides, itemId, target, colors, g }: Prop
   const wide = useWideLayout();
   const picture = itemId && wordArtFor(itemId) ? itemId : undefined;
   const scale = wide ? 1 : artScale(picture ? height : height - TAB_HEADER_HEIGHT, fontScale);
-  const art = LOOK_ART.radio;
+  const art = lookArtFor('radio', useSkin().mode);
   return (
     <View testID="radio-word" style={[styles.wrap, wide && styles.wideWrap]}>
       {/* row-reverse on a wide window: the card stays first in the reading and Tab order, the shelf stands left of it */}

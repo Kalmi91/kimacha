@@ -2,7 +2,7 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
-import { SAD_ART } from '@/constants/lookArt';
+import { sadArtFor } from '@/constants/lookArt';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
 import { useSkin } from '@/lib/useSkin';
@@ -20,9 +20,10 @@ const LOW_SCREEN = 750;
 
 export function SadFigure() {
   const sad = useSadLook();
+  const { mode } = useSkin();
   const { height, fontScale } = useWindowDimensions();
   if (!sad) return null;
-  const art = SAD_ART[sad.look];
+  const art = sadArtFor(sad.look, mode);
   const tall = height < LOW_SCREEN || fontScale > 1.15 ? 44 : 60;
   // Decorative: the words beside it say what happened.
   return <Image testID="sad-figure" source={art.source} style={{ width: tall * art.ratio, height: tall }} resizeMode="contain" accessible={false} />;
