@@ -106,6 +106,7 @@ export default {
   'plakat-light': skinColors('plakat', 'light'),
   'csillampony-light': skinColors('csillampony', 'light'),
   'bauhaus-light': skinColors('bauhaus', 'light'),
+  'bauhaus-dark': skinColors('bauhaus', 'dark'),
   'popart-light': skinColors('popart', 'light'),
   'szecesszio-light': skinColors('szecesszio', 'light'),
   'kalocsai-light': skinColors('kalocsai', 'light'),

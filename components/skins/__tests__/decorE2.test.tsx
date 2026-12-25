@@ -127,6 +127,16 @@ describe('decor of the 9 E2 themes', () => {
     expect(flat(view.getByTestId('decor-bauhaus-sun').props.style)).toMatchObject({ backgroundColor: c.c, borderRadius: 32 });
     expect(flat(view.getByTestId('decor-bauhaus-bar').props.style)).toMatchObject({ backgroundColor: c.b, left: 0, width: 10 });
     view.unmount();
+
+    // at night the three shapes keep their hue in the night set
+    scheme.mockReturnValue('dark');
+    const dark = await mountSkin('bauhaus');
+    const d = SKINS.bauhaus.colors.dark!;
+    expect(flat(dark.getByTestId('decor-bauhaus-circle').props.style).backgroundColor).toBe(d.a);
+    expect(flat(dark.getByTestId('decor-bauhaus-square').props.style).backgroundColor).toBe(d.b);
+    expect(flat(dark.getByTestId('decor-bauhaus-sun').props.style).backgroundColor).toBe(d.c);
+    expect(flat(dark.getByTestId('decor-bauhaus-bar').props.style).backgroundColor).toBe(d.b);
+    dark.unmount();
   });
 
   it('popart: at most 150 Ben-Day dots (a, 40%), speech-bubble tail at the bottom-left corner of the card', async () => {
