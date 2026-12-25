@@ -182,11 +182,17 @@ export const SKINS: Record<SkinId, Skin> = {
   retro95: {
     id: 'retro95',
     group: 'hangulat',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#008383', paper: '#C0C0C0', ink: '#000000', mu: '#000000', a: '#000080', onA: '#FFFFFF',
         extra: { field: '#FFFFFF', bevelLight: '#FFFFFF', bevelDark: '#808080' },
+      },
+      // Night: charcoal windows on the teal desktop after dark. The navy is unreadable as text on them, so `a` is its
+      // light tint and only the title bar stays navy.
+      dark: {
+        bg: '#002B2B', paper: '#303030', ink: '#E6E6E6', mu: '#BDBDBD', a: '#7FA3E8', onA: '#00003C',
+        extra: { field: '#141414', bevelLight: '#8A8A8A', bevelDark: '#0A0A0A', titleBar: '#000080', onTitleBar: '#FFFFFF' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, bevel: true },

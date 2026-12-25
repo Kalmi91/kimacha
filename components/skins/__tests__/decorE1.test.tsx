@@ -247,6 +247,21 @@ describe('decor of the 9 E1 themes', () => {
     view.unmount();
   });
 
+  it('retro95 at night: the title bar stays navy with white text, though a is a light blue', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountUi(
+      'retro95',
+      <SkinHeader>
+        <Text>fejlec</Text>
+      </SkinHeader>,
+    );
+    const { a } = SKINS.retro95.colors.light!;
+    expect(flat(view.getByTestId('decor-retro95-titlebar').props.style).backgroundColor).toBe(a);
+    expect(flat(view.getByText('kimacha.exe').props.style).color).toBe('#FFFFFF');
+    expect(flat(view.getByTestId('decor-retro95-close').props.style).backgroundColor).toBe(SKINS.retro95.colors.dark!.paper);
+    view.unmount();
+  });
+
   it('y2k: +8° "new word" sticker, stars, no streak chip', async () => {
     await getDb().updateStreak();
     const view = await mountSkin('y2k');

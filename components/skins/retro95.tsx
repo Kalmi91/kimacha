@@ -8,7 +8,8 @@ import { t } from '@/lib/i18n';
 
 // Retro 95: the 3D edge (light top-left, dark bottom-right) on the card and the buttons comes from the
 // shape's `bevel` flag (BrutalBox), the first letter of the buttons is underlined (buttonVariant 'bevel',
-// BrutalButton). The decor: a "kimacha.exe" title bar above the header (dark blue = color a), with an x button on the right.
+// BrutalButton). The decor: a "kimacha.exe" title bar above the header (dark blue = color a; at night, where a is a light
+// blue, extra.titleBar), with an x button on the right.
 
 function RetroHeader({ children }: { children: ReactNode }) {
   const g = useGrammarColors();
@@ -16,8 +17,8 @@ function RetroHeader({ children }: { children: ReactNode }) {
   const dark = g.extra.bevelDark ?? '#808080';
   return (
     <View>
-      <View testID="decor-retro95-titlebar" pointerEvents="none" style={[styles.bar, { backgroundColor: g.a }]}>
-        <Text numberOfLines={1} style={[styles.title, { color: g.onA }]}>
+      <View testID="decor-retro95-titlebar" pointerEvents="none" style={[styles.bar, { backgroundColor: g.extra.titleBar ?? g.a }]}>
+        <Text numberOfLines={1} style={[styles.title, { color: g.extra.onTitleBar ?? g.onA }]}>
           {t().settings.themes.retroTitle}
         </Text>
         <View
