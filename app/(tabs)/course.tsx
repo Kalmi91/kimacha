@@ -35,6 +35,7 @@ import {
 } from '@/lib/grammar/randomRound';
 import { nextLesson } from '@/lib/grammar/nextLesson';
 import ScreenFeedback from '@/lib/screenFeedback';
+import SoundsEntry from '@/components/grammar/sounds/SoundsEntry';
 import { hasBigTest, loadBigTestCard, loadBigTestKnownTopics } from '@/lib/grammar/bigTest';
 import { bigTestStartRoute } from '@/lib/grammar/bigTestRoute';
 import { grammarTabLevelKey, parseTabLevel } from '@/lib/grammar/levelTestRoute';
@@ -210,6 +211,8 @@ export default function GrammarSyllabusScreen() {
         onPress={() => router.push(`/grammar/${next.id}` as never)}
       />
     ) : null;
+  // Hungarian and German have the board of letters inside their first lesson
+  const soundsEntry = !searching && shownLevel === 'A1' && (learnedLang === 'es' || learnedLang === 'en') ? <SoundsEntry lang={learnedLang} /> : null;
   const noMatch = searching && groups[0].topics.length === 0;
   const levelTag = (topic: { level: string }) => (searching ? ` · ${topic.level}` : '');
 
@@ -244,6 +247,7 @@ export default function GrammarSyllabusScreen() {
           {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
           <LessonSearch value={query} onChange={setQuery} />
           {noMatch ? <Text testID="grammar-search-none" style={[styles.brutalSmall, { color: g.mu }]}>{s.grammar.searchNone}</Text> : null}
+          {soundsEntry}
           {groups.map((unit) => (
             <View key={unit.id} style={styles.brutalUnit}>
               {unit.name ? (
@@ -349,6 +353,7 @@ export default function GrammarSyllabusScreen() {
         <LessonSearch value={query} onChange={setQuery} />
         {noMatch ? <Text testID="grammar-search-none" style={[styles.levelMeta, { color: colors.tabIconDefault }]}>{s.grammar.searchNone}</Text> : null}
 
+        {soundsEntry}
         {[shownLevel].map((lvl) => {
           const isOpen = lvl === shownLevel;
 

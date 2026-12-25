@@ -684,32 +684,10 @@ function auditLessonBody(topic, path, learned) {
           auditExamplePairs(pair?.examples, `${blockPath} pair[${pi}]`, 2);
         });
         break;
-      case 'sounds': {
+      case 'sounds':
+        // the letters and words are data/grammar/sounds-<lang>.json (components/__tests__/sounds.test.tsx checks them)
         checkLangs(block.title, `${blockPath} title`);
-        const soundWord = (w, path) => {
-          if (!w?.word) p1.push({ path, issue: 'sound word missing' });
-          checkLangs(w?.tr, `${path} tr`);
-        };
-        const letter = (l, path) => {
-          if (!block.ipa?.[l]) p1.push({ path, issue: `no IPA for the letter "${l}"` });
-        };
-        (block.words ?? []).forEach((w, wi) => {
-          soundWord(w, `${blockPath} word[${wi}]`);
-          if (w?.parts?.join('') !== w?.word) p1.push({ path: `${blockPath} word[${wi}]`, issue: 'the parts do not make up the word' });
-          (w?.parts ?? []).forEach((l) => letter(l, `${blockPath} word[${wi}]`));
-        });
-        (block.groups ?? []).flat().forEach((l) => {
-          soundWord(l, `${blockPath} group letter "${l?.letter}"`);
-          letter(l?.letter, `${blockPath} groups`);
-          if (!l?.letter || !l.word?.includes(l.letter)) p1.push({ path: `${blockPath} group letter "${l?.letter}"`, issue: 'the word does not contain its letter' });
-        });
-        (block.duels ?? []).forEach((d, di) => {
-          if (!Array.isArray(d) || d.length !== 2 || d[0]?.word === d[1]?.word) p1.push({ path: `${blockPath} duel[${di}]`, issue: 'a duel is two different words' });
-          else d.forEach((w) => soundWord(w, `${blockPath} duel[${di}]`));
-        });
-        if (!block.words?.length || !block.groups?.length || !block.duels?.length) p1.push({ path: blockPath, issue: 'sounds block needs words, groups and duels' });
         break;
-      }
       case 'tableDrill':
         // a group practice button: it names tables that stand before it in this lesson
         if (!Array.isArray(block.tables) || block.tables.length === 0) {

@@ -19,7 +19,6 @@ import { isVerbTable, planGridTable } from '@/lib/grammar/tableShape';
 import { groupTableRuns, type TableBlock } from '@/lib/grammar/tableGroups';
 import { chipRunAt, isChipFollower } from '@/lib/grammar/chipGroups';
 import VerbChipsTable from '@/components/grammar/VerbChipsTable';
-import LetterSounds from '@/components/grammar/LetterSounds';
 import TapUsage from '@/components/grammar/TapUsage';
 import { useContentWidth, useWideLayout } from '@/lib/useWideLayout';
 
@@ -44,6 +43,8 @@ interface Props {
   afterChips?: ReactNode;
   /** draws a tableDrill block's button (the lesson screen owns navigation); without it the block draws nothing. */
   renderTableDrill?: (tables: string[], index: number) => ReactNode;
+  /** the board of a `sounds` block, from the lesson screen for the same reason; without it the block draws nothing. */
+  soundBoard?: ReactNode;
 }
 
 // A hand-marked text ("S[i]guió el camino."): the unchanged letters in `plainColor`, the changed letters
@@ -249,7 +250,7 @@ function TableTabs({ tables, contentLang, learnedLang, colors, titleColor }: {
   );
 }
 
-export default function LessonBody({ blocks, contentLang, learnedLang, afterChips, renderTableDrill }: Props) {
+export default function LessonBody({ blocks, contentLang, learnedLang, afterChips, renderTableDrill, soundBoard }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const isDark = isDarkTheme(theme);
@@ -388,12 +389,12 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
         }
 
         if (block.kind === 'sounds') {
-          return (
+          return soundBoard ? (
             <View key={i} style={[styles.section, reading]}>
               <Text variant="title" style={[styles.sectionTitle, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
-              <LetterSounds block={block} contentLang={contentLang} />
+              {soundBoard}
             </View>
-          );
+          ) : null;
         }
 
         if (block.kind === 'tableDrill') {

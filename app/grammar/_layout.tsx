@@ -17,6 +17,8 @@ export default function GrammarLayout() {
       <Stack.Screen name="exam-round" />
       {/* the German tense drill. */}
       <Stack.Screen name="tense-drill" />
+      {/* the letters and sounds of the learned language: the board, a letter, a sound lesson. */}
+      <Stack.Screen name="sounds" />
       <Stack.Screen name="[topic]" />
       {/* the table-deck practice screen. */}
       <Stack.Screen name="deck/[topic]" />
