@@ -15,7 +15,7 @@ import { SKIN_DECOR } from '@/components/skins';
 import { previewTextStyle } from '@/components/skins/previewText';
 import { SkinBackdrop, SkinCardFrame, SkinHeader, SkinWord } from '@/components/skins/Slots';
 import { Text as KText } from '@/components/KText';
-import { SKINS, type SkinId } from '@/constants/Skins';
+import { SKINS, contrastRatio, type SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
@@ -223,6 +223,16 @@ describe('decor of the 9 E2 themes', () => {
       borderWidth: 1,
       borderColor: c.border,
     });
+    view.unmount();
+  });
+
+  it('kodex at night: the initial stays gold with a red letter that reads on it', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kodex');
+    const c = SKINS.kodex.colors.dark!;
+    expect(flat(view.getByTestId('skin-kodex-initial').props.style)).toMatchObject({ backgroundColor: c.b, borderColor: c.border });
+    expect(contrastRatio(flat(view.getByText('C').props.style).color as string, c.b!)).toBeGreaterThanOrEqual(4.5);
+    expect(flat(view.getByTestId('decor-kodex-inner').props.style)).toMatchObject({ borderColor: c.border });
     view.unmount();
   });
 

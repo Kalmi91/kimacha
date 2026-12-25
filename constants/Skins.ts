@@ -483,9 +483,11 @@ export const SKINS: Record<SkinId, Skin> = {
   kodex: {
     id: 'kodex',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#EAD9B0', paper: '#F4E8C8', ink: '#2B1D0E', mu: '#5C4630', a: '#7A1F1F', onA: '#F4E8C8', b: '#D4AF37', border: '#8B6B3A' },
+      // Night: a leather binding by candlelight, cream letters, rubric red and gold.
+      dark: { bg: '#1B130B', paper: '#2A1E12', ink: '#F0E2BF', mu: '#BFAA82', a: '#E66A4E', onA: '#1B130B', b: '#D4AF37', border: '#9A7840' },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, borderColor: 'border', doubleFrame: true },
     fonts: { title: 'UnifrakturMaguntia', word: 'IMFellEnglish', body: 'IMFellEnglish' },
