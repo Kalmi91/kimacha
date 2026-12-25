@@ -309,11 +309,20 @@ export const SKINS: Record<SkinId, Skin> = {
   radio: {
     id: 'radio',
     group: 'looks',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#DCE8E1', paper: '#FFFFFF', ink: '#17332C', mu: '#3F5C54', a: '#1F5A4A', onA: '#FFFFFF', b: '#F2C14E', onB: '#17332C', c: '#A83A2C', border: '#1F5A4A',
         extra: { progressTrack: '#FFFFFF', progressFill: '#1F5A4A', wrong: '#A83A2C', statusBar: '#DCE8E1', tabBar: '#1F5A4A', feedbackPaper: '#EEF4F1', plainBlank: '1', barEdge: '#1F5A4A', artBg: '#EADBB8' },
+      },
+      // The kitchen at night: a dark green room, cream text, the lamp-lit ochre wall behind the word pictures. `a` is light here
+      // (text and fill alike), so the green bar has its own text colour: onTabBar.
+      dark: {
+        bg: '#10211C', paper: '#1A332B', ink: '#F3EBD6', mu: '#A9C0B5', a: '#7CC7A6', onA: '#0E211B', b: '#F2C14E', onB: '#17332C', c: '#F08A78', border: '#4C8F79',
+        extra: {
+          progressTrack: '#10211C', progressFill: '#7CC7A6', wrong: '#F08A78', success: '#5FD39A', danger: '#F08A78', warning: '#F2C14E',
+          statusBar: '#10211C', tabBar: '#1A4A3D', onTabBar: '#F3EBD6', feedbackPaper: '#234238', plainBlank: '1', barEdge: '#4C8F79', artBg: '#C2A66E',
+        },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 12, buttonRadius: 12, shadowOffset: 0, borderColor: 'border', barHeight: 12, barRadius: 6 },

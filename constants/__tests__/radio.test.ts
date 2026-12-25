@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { ONBOARDING_SKINS, SKINS, SKIN_GROUPS, contrastRatio } from '../Skins';
-import { LOOK_ART } from '../lookArt';
+import { LOOK_ART, SAD_ART, lookArtFor, sadArtFor } from '../lookArt';
 import de from '@/lib/i18n/de';
 import en from '@/lib/i18n/en';
 import es from '@/lib/i18n/es';
@@ -48,7 +48,7 @@ describe('the Kitchen radio look', () => {
     expect(SKINS.radio.look).toBe('radio');
     expect(SKINS.radio.soft).toBeDefined();
     expect(SKINS.radio.tabIcons).toBe('alt');
-    expect(SKINS.radio.modes).toEqual(['light']);
+    expect(SKINS.radio.modes).toEqual(['light', 'dark']);
     expect(SKINS.radio.colors.light).toMatchObject({ bg: '#DCE8E1', paper: '#FFFFFF', ink: '#17332C', mu: '#3F5C54', a: '#1F5A4A', onA: '#FFFFFF', b: '#F2C14E', c: '#A83A2C', border: '#1F5A4A' });
     expect(SKINS.radio.colors.light!.extra).toMatchObject({ progressTrack: '#FFFFFF', progressFill: '#1F5A4A', tabBar: '#1F5A4A' });
     expect(SKINS.radio.shape).toMatchObject({ borderWidth: 2, radius: 12, buttonRadius: 12 });
@@ -69,6 +69,25 @@ describe('the Kitchen radio look', () => {
     expect(contrastRatio(c.ink, c.b!)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#FFFFFF', c.extra!.tabBar!)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(c.c!, c.paper)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('at night everything written is readable, on the bar too', () => {
+    const c = SKINS.radio.colors.dark!;
+    const x = c.extra!;
+    const pairs = [
+      ...[c.ink, c.mu, c.a, c.c!, x.wrong, x.success, x.danger, x.warning].flatMap((fg) => [[fg, c.paper], [fg, c.bg]]),
+      [c.onA, c.a], [c.onB!, c.b!], [x.onTabBar, x.tabBar],
+    ];
+    for (const [fg, bg] of pairs) expect({ fg, bg, ok: contrastRatio(fg, bg) >= 4.5 }).toEqual({ fg, bg, ok: true });
+  });
+
+  it('has its own night pictures; by day, and in a look without them, the picture stays', () => {
+    expect(lookArtFor('radio', 'dark').source).not.toEqual(LOOK_ART.radio.source);
+    expect(sadArtFor('radio', 'dark').source).not.toEqual(SAD_ART.radio.source);
+    expect(lookArtFor('radio', 'light')).toBe(LOOK_ART.radio);
+    expect(sadArtFor('radio', 'light')).toBe(SAD_ART.radio);
+    expect(lookArtFor('night', 'dark')).toBe(LOOK_ART.night);
+    expect(fs.statSync('assets/looks/radio-shelf-night.webp').size).toBeLessThanOrEqual(20 * 1024);
   });
 
   it('is fourth in the picker and fourth in the group "New looks"', () => {
