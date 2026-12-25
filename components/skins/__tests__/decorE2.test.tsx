@@ -129,7 +129,7 @@ describe('decor of the 9 E2 themes', () => {
     view.unmount();
   });
 
-  it('popart: at most 150 Ben-Day dots (a, 40%), speech-bubble tail at the bottom-left corner of the card', async () => {
+  it('popart: at most 150 Ben-Day dots (a, 40%), speech-bubble tail at the bottom-left corner of the card, in dark mode the night colors', async () => {
     const view = await mountSkin('popart');
     const c = light('popart');
     const dots = view.getAllByTestId('decor-popart-dot');
@@ -140,6 +140,14 @@ describe('decor of the 9 E2 themes', () => {
     expect(flat(view.getByTestId('decor-popart-tail-fill').props.style).borderTopColor).toBe(c.paper);
     expect(flat(view.getByTestId('decor-popart-tail').props.style).left).toBeLessThan(80);
     view.unmount();
+
+    scheme.mockReturnValue('dark');
+    const night = await mountSkin('popart');
+    const d = SKINS.popart.colors.dark!;
+    expect(flat(night.getAllByTestId('decor-popart-dot')[0].props.style).backgroundColor).toBe(d.a);
+    expect(flat(night.getByTestId('decor-popart-tail-edge').props.style).borderTopColor).toBe(d.ink);
+    expect(flat(night.getByTestId('decor-popart-tail-fill').props.style).borderTopColor).toBe(d.paper);
+    night.unmount();
   });
 
   it('szecesszio: 1 px b outer border with a 3 px gap (arched top), flower above the word and on both sides of the title', async () => {

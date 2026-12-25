@@ -107,6 +107,7 @@ export default {
   'csillampony-light': skinColors('csillampony', 'light'),
   'bauhaus-light': skinColors('bauhaus', 'light'),
   'popart-light': skinColors('popart', 'light'),
+  'popart-dark': skinColors('popart', 'dark'),
   'szecesszio-light': skinColors('szecesszio', 'light'),
   'kalocsai-light': skinColors('kalocsai', 'light'),
   'memphis-light': skinColors('memphis', 'light'),
