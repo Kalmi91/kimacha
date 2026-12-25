@@ -119,6 +119,21 @@ describe('decor of the 4 starter themes', () => {
     view.unmount();
   });
 
+  it('csillampony at night: the moon, more stars and the glow; none of them by day', async () => {
+    const day = await mountSkin('csillampony');
+    expect(day.queryByTestId('decor-csillampony-moon')).toBeNull();
+    expect(day.queryByTestId('decor-csillampony-glow')).toBeNull();
+    const dayStars = day.getAllByText('✦').length;
+    day.unmount();
+    scheme.mockReturnValue('dark');
+    const night = await mountSkin('csillampony');
+    expect(night.getByTestId('decor-csillampony-moon')).toBeTruthy();
+    expect(night.getAllByTestId('decor-csillampony-glow').length).toBeGreaterThan(0);
+    expect(night.getAllByText('✦').length).toBeGreaterThan(dayStars);
+    expect(night.getAllByTestId('decor-csillampony-band').map((b) => flat(b.props.style).borderColor)).toEqual(RAINBOW);
+    night.unmount();
+  });
+
   it('ukiyoe: two rows of semicircle waves at the card bottom, red seal (語) top right', async () => {
     const view = await mountSkin('ukiyoe');
     const discs = view.getAllByTestId('decor-ukiyoe-disc');

@@ -398,11 +398,15 @@ export const SKINS: Record<SkinId, Skin> = {
   csillampony: {
     id: 'csillampony',
     group: 'ajanlott',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFE6F7', paper: '#FFFFFF', ink: '#6B2D7B', mu: '#8A5998', a: '#E3008C', onA: '#FFFFFF', b: '#E3D4FF', onB: '#5B3A8C',
         border: '#F3B7E6',
+      },
+      dark: {
+        bg: '#1E1035', paper: '#2D1A4C', ink: '#FFE3F6', mu: '#CDB0E3', a: '#FF7AC8', onA: '#2A0A2E', b: '#4B3480', onB: '#EADCFF',
+        border: '#76489C',
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border' },
