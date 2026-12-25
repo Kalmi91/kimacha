@@ -473,7 +473,26 @@ describe('CloudGate: a guest signs in', () => {
 });
 
 describe('CloudGate: the remembered language', () => {
-  afterEach(() => setLanguage('en'));
+  afterEach(() => {
+    jest.restoreAllMocks();
+    setLanguage('en');
+  });
+
+  // Kálmán's report (2026-12-25): a Hungarian browser met an English welcome screen, because the last pair tried was English to Spanish.
+  it.each([
+    ['hu-HU', 'en', hu],
+    ['hu-HU', null, hu],
+    ['en-US', 'hu', hu],
+    ['fr-FR', 'hu', hu],
+    ['en-US', null, en],
+  ])('browser %s, remembered %s: the welcome screen picks the right language', async (browser, remembered, strings) => {
+    jest.spyOn(howto, 'browserLanguage').mockReturnValue(browser);
+    memoryStorage({ [VISITED_KEY]: '1', ...(remembered ? { [UI_LANG_KEY]: remembered } : {}) });
+    gate();
+    await flush();
+    expect(screen.getByText(strings.cloud.welcomeTitle)).toBeTruthy();
+    expect(screen.getByText(strings.cloud.welcomeSkip)).toBeTruthy();
+  });
 
   it('the welcome screen speaks the language of the last visit', async () => {
     memoryStorage({ [VISITED_KEY]: '1', [UI_LANG_KEY]: 'hu' });
@@ -481,6 +500,15 @@ describe('CloudGate: the remembered language', () => {
     await flush();
     expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
     expect(screen.getByText(hu.cloud.welcomeTitle)).toBeTruthy();
+  });
+
+  it('the loading text is already in the browser language while the packs load', async () => {
+    jest.spyOn(howto, 'browserLanguage').mockReturnValue('hu-HU');
+    memoryStorage();
+    mockPrefetch.mockReturnValue(new Promise<void>(() => {}));
+    gate();
+    await flush();
+    expect(screen.getByText(hu.cloud.loading)).toBeTruthy();
   });
 
   it('a stored code that is not a UI language leaves English', async () => {

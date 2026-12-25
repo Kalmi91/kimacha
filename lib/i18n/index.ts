@@ -11,7 +11,7 @@ let current: Strings = en;
 let currentCode = 'en';
 
 // The web DB lives in memory, so on the next visit the language is not known until a sign-in restores it: setLanguage()
-// remembers the last one here, and the web gate (components/cloud/CloudGate.tsx) reads it so its welcome screen speaks it.
+// remembers the last one here, and the web gate (components/cloud/CloudGate.tsx) falls back on it (gateLanguage).
 export const UI_LANG_KEY = 'kimacha.uiLang';
 
 // the interface language is now the pair's
@@ -49,6 +49,14 @@ export function rememberedLanguage(): string | null {
   } catch {
     return null;
   }
+}
+
+// The web gate's language, before any progress is loaded. A supported browser language other than English comes first: the remembered
+// one is only the last pair's source, so a Hungarian who tried English to Spanish would meet an English sign-in. An English browser
+// says little (it is the usual default), so there the remembered one decides.
+export function gateLanguage(browserLang: string | null | undefined): string {
+  const code = browserLang?.slice(0, 2).toLowerCase() ?? '';
+  return code !== 'en' && code in LANGS ? code : (rememberedLanguage() ?? 'en');
 }
 
 export function currentLanguage(): string {
