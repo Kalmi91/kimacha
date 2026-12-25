@@ -384,9 +384,15 @@ export const SKINS: Record<SkinId, Skin> = {
   plakat: {
     id: 'plakat',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#F2E8D5', paper: '#F2E8D5', ink: '#111111', mu: '#3A3A3A', a: '#CC241C', onA: '#F2E8D5', b: '#111111' },
+      // The same poster printed on black: cream ink (and disc), the red is brighter so it reads on black too.
+      // The background band is a deeper red: cream text can run over it.
+      dark: {
+        bg: '#141210', paper: '#141210', ink: '#F2E8D5', mu: '#C4B9A3', a: '#EE4A38', onA: '#141210', b: '#F2E8D5',
+        extra: { stripe: '#8C1B15' },
+      },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },
     fonts: { title: 'RussoOne', word: 'Oswald-Bold', body: null },

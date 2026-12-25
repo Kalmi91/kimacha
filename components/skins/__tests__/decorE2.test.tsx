@@ -15,7 +15,7 @@ import { SKIN_DECOR } from '@/components/skins';
 import { previewTextStyle } from '@/components/skins/previewText';
 import { SkinBackdrop, SkinCardFrame, SkinHeader, SkinWord } from '@/components/skins/Slots';
 import { Text as KText } from '@/components/KText';
-import { SKINS, type SkinId } from '@/constants/Skins';
+import { SKINS, contrastRatio, type SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
@@ -109,6 +109,17 @@ describe('decor of the 9 E2 themes', () => {
     expect(previewTextStyle(SKINS.plakat, 'word', 30).transform).toEqual([{ rotate: '-6deg' }]);
     expect(previewTextStyle(SKINS.plakat, 'body', 14).transform).toBeUndefined();
     expect(previewTextStyle(SKINS.bauhaus, 'word', 30).transform).toBeUndefined();
+    view.unmount();
+  });
+
+  it('plakat at night: cream circle, a deeper red band the text stays readable on', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('plakat');
+    const c = SKINS.plakat.colors.dark!;
+    const band = flat(view.getByTestId('decor-plakat-stripe').props.style).backgroundColor as string;
+    expect(band).toBe(c.extra!.stripe);
+    for (const text of [c.ink, c.mu]) expect(contrastRatio(text, band)).toBeGreaterThanOrEqual(4.5);
+    expect(flat(view.getByTestId('decor-plakat-disc').props.style).backgroundColor).toBe(c.ink);
     view.unmount();
   });
 
