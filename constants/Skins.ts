@@ -109,6 +109,7 @@ export function brutalSkinColors(id: FillPaletteId): Record<SkinMode, SkinColors
 }
 
 const flowers = { flower1: '#E2231A', flower2: '#F28AB2', flower3: '#2B6CB0', flower4: '#2E8B3A', flower5: '#F2B705' };
+const nightFlowers = { flower1: '#FF4A3D', flower2: '#FF9CC2', flower3: '#6FAEF0', flower4: '#4FB85C', flower5: '#FFCB2E' };
 
 export const SKINS: Record<SkinId, Skin> = {
   brutal: {
@@ -453,9 +454,11 @@ export const SKINS: Record<SkinId, Skin> = {
   kalocsai: {
     id: 'kalocsai',
     group: 'kultura',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#FFFFFF', paper: '#FFFFFF', ink: '#1A1A1A', mu: '#555555', a: '#E2231A', onA: '#FFFFFF', b: '#2B6CB0', extra: flowers },
+      // Night: the same embroidery on black cloth, the thread colors lifted so they stay vivid on it.
+      dark: { bg: '#120F12', paper: '#1E191D', ink: '#FFF6EA', mu: '#C6BAB6', a: '#FF4A3D', onA: '#1A0A0A', b: '#6FAEF0', extra: nightFlowers },
     },
     shape: {
       borderWidth: 2, borderStyle: 'dashed', radius: 10, buttonRadius: 10, shadowOffset: 0, borderColor: 'a', secondaryBorderColor: 'b',
