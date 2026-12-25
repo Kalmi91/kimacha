@@ -125,7 +125,11 @@ const de: typeof en = {
     spotDelete: '(streichen)',
     orderHint: 'Bring die Wörter in die richtige Reihenfolge',
     dictationHint: 'Höre zu und tippe, was du hörst',
-    // the letter sounds of the ABC lesson (components/grammar/LetterSounds.tsx)
+    // the letters and sounds (components/grammar/sounds)
+    soundsTitle: 'Buchstaben und Laute',
+    soundsBlurb: 'Jeder Buchstabe mit seinem Laut und acht kurze Lektionen',
+    soundsVowelsPlain: 'Vokale',
+    soundsSame: 'Klingt genau wie:',
     soundsVowels: 'Vokale: oben kurz, unten lang',
     soundsConsonants: 'Konsonanten',
     soundsKnown: 'kann ich',

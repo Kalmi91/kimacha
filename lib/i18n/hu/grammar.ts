@@ -129,7 +129,11 @@ const hu: typeof en = {
     spotDelete: '(hagyd el)',
     orderHint: 'Tedd sorrendbe a szavakat',
     dictationHint: 'Hallgasd meg, és írd le, amit hallasz',
-    // the letter sounds of the ABC lesson (components/grammar/LetterSounds.tsx)
+    // the letters and sounds (components/grammar/sounds)
+    soundsTitle: 'Betűk és hangok',
+    soundsBlurb: 'Minden betű a hangjával, és nyolc rövid lecke',
+    soundsVowelsPlain: 'Magánhangzók',
+    soundsSame: 'Ugyanúgy szól, mint:',
     soundsVowels: 'Magánhangzók: felül a rövid, alul a hosszú',
     soundsConsonants: 'Mássalhangzók',
     soundsKnown: 'tudom',

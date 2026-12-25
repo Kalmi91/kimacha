@@ -8,6 +8,14 @@
   },
   "body": [
     {
+      "kind": "sounds",
+      "id": "letter-sounds",
+      "title": {
+        "en": "Letters and sounds",
+        "es": "Letras y sonidos"
+      }
+    },
+    {
       "kind": "text",
       "text": {
         "en": "German is written almost the way it sounds, so a handful of rules takes you a long way. The vowels ä, ö and ü carry two dots (umlauts) and are sounds of their own: schon (already) and schön (beautiful) are different words. The letter ß is a sharp s. And every noun starts with a capital letter: der Hund, das Haus.",

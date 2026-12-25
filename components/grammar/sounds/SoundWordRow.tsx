@@ -4,26 +4,27 @@ import { Text } from '@/components/KText';
 import SpeakButton from '@/components/SpeakButton';
 import Colors from '@/constants/Colors';
 import { fontSize, spacing, tapTarget } from '@/constants/Theme';
-import { inLang, SOUND_WORDS } from '@/lib/grammar/sounds';
+import { inLang } from '@/lib/grammar/sounds';
+import { useSoundCourse } from '@/lib/grammar/useSoundCourse';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
-import { playLetterSound, wordKey } from '@/lib/letterSound';
 import { useTheme } from '@/lib/ThemeContext';
 
 // A word that says itself on a tap, with its meaning beside it.
 export default function SoundWordRow({ word, contentLang }: { word: string; contentLang: ContentLang }) {
   const colors = Colors[useTheme().theme];
+  const { course, playWord } = useSoundCourse();
   return (
     <View style={styles.row}>
       <SpeakButton
         testID={`sound-word-${word}`}
         playing={false}
         label={word}
-        onPress={() => playLetterSound(wordKey(word))}
+        onPress={() => playWord(word)}
         style={styles.play}
         iconStyle={styles.word}
         labelStyle={[styles.word, { color: colors.text }]}
       />
-      <Text style={[styles.meaning, { color: colors.textMuted }]}>{inLang(SOUND_WORDS[word], contentLang)}</Text>
+      <Text style={[styles.meaning, { color: colors.textMuted }]}>{inLang(course.words[word], contentLang)}</Text>
     </View>
   );
 }

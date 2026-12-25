@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { NightWordArt } from '@/components/learn/NightWordCard';
 import PlainWordArt from '@/components/learn/PlainWordArt';
-import { SOUND_WORDS } from '@/lib/grammar/sounds';
+import { useSoundCourse } from '@/lib/grammar/useSoundCourse';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 
@@ -10,7 +10,7 @@ import { useSkin } from '@/lib/useSkin';
 export default function SoundArt({ word }: { word: string }) {
   const { look } = useSkin().skin;
   const g = useGrammarColors();
-  const { art } = SOUND_WORDS[word];
+  const { art } = useSoundCourse().course.words[word];
   if (!art || !look) return null;
   return <View style={styles.box}>{look === 'night' ? <NightWordArt itemId={art} g={g} /> : <PlainWordArt itemId={art} look={look} width="100%" />}</View>;
 }
