@@ -23,7 +23,7 @@
     "expo-sqlite": "~56.0.6",
     "expo-status-bar": "~56.0.4",
     "expo-symbols": "~56.0.6",
-    "expo-updates": "~56.0.28",
+    "expo-updates": "56.0.28",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.85.3",
@@ -77,7 +77,7 @@
     "smoke:audio": "node scripts/audio-smoke.mjs",
     "ui:overlap": "node scripts/ui-overlap.mjs",
     "dead": "knip --include files,exports,types",
-    "postinstall": "node scripts/patch-expo-speech.mjs && node scripts/patch-sherpa-onnx.mjs"
+    "postinstall": "node scripts/patch-expo-speech.mjs && node scripts/patch-sherpa-onnx.mjs && node scripts/patch-expo-updates.mjs"
   },
   "expo": {
     "autolinking": {

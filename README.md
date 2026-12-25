@@ -153,6 +153,8 @@ part of the normal release path.
    $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
    npm ci
    npx expo prebuild --platform android --clean
+   # without this Windows may run out of open files (EMFILE)
+   $env:NODE_OPTIONS = '-r "' + ($PWD.Path -replace '\\','/') + '/scripts/limit-open-files.cjs"'
    cd android
    .\gradlew.bat assembleRelease   # android\app\build\outputs\apk\release\app-release.apk
    ```
