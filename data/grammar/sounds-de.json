@@ -135,7 +135,6 @@
     "zelten": {"en": "to camp in a tent", "es": "acampar", "hu": "sátorozni"},
     "selten": {"en": "seldom", "es": "rara vez", "hu": "ritkán", "art": "h9852"},
     "Reise": {"en": "journey", "es": "viaje", "hu": "utazás", "art": "h6500"},
-    "reiße": {"en": "(I) tear", "es": "rompo, desgarro", "hu": "tépek"},
     "weise": {"en": "wise", "es": "sabio", "hu": "bölcs"},
     "weiße": {"en": "white (with an ending)", "es": "blanca", "hu": "fehér (raggal)", "art": "h6385"},
     "zwei": {"en": "two", "es": "dos", "hu": "kettő", "art": "h6185"},
@@ -167,8 +166,6 @@
     "Tag": {"en": "day", "es": "día", "hu": "nap (24 óra)", "art": "h9885"},
     "Butter": {"en": "butter", "es": "mantequilla", "hu": "vaj", "art": "h9500"},
     "Zimmer": {"en": "room", "es": "cuarto", "hu": "szoba", "art": "h6262"},
-    "Pfand": {"en": "deposit", "es": "depósito (por un envase)", "hu": "betétdíj"},
-    "fand": {"en": "found", "es": "encontró", "hu": "talált", "art": "h6445"},
     "Pfeile": {"en": "arrows", "es": "flechas", "hu": "nyilak"},
     "Feile": {"en": "file (the tool)", "es": "lima (herramienta)", "hu": "reszelő"},
     "Pfund": {"en": "pound", "es": "libra", "hu": "font (súly, pénz)"},
@@ -359,7 +356,6 @@
         {"words": ["Zoo", "so"], "letters": ["z", "s"]},
         {"words": ["Zahl", "Saal"], "letters": ["z", "s"]},
         {"words": ["zelten", "selten"], "letters": ["z", "s"]},
-        {"words": ["Reise", "reiße"], "letters": ["s", "ß"]},
         {"words": ["weise", "weiße"], "letters": ["s", "ß"]}
       ],
       "blend": [["W", "Wei", "Wein"], ["v", "vie", "vier"]],
@@ -392,7 +388,6 @@
       "letters": ["pf", "ng", "nk", "qu", "j"],
       "tip": {"en": "pf is one sound made of two, and in ng you never hear a \"g\".", "es": "pf es un solo golpe con dos sonidos, y en ng nunca se oye la «g».", "hu": "A pf két hang egyszerre, az ng-ben pedig sosem hallatszik a „g”."},
       "pairs": [
-        {"words": ["Pfand", "fand"], "letters": ["pf", "f"]},
         {"words": ["Pfeile", "Feile"], "letters": ["pf", "f"]},
         {"words": ["Pfund", "Fund"], "letters": ["pf", "f"]},
         {"words": ["Pflug", "Flug"], "letters": ["pf", "f"]},

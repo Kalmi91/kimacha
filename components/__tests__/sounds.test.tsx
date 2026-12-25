@@ -95,7 +95,7 @@ describe.each(COURSES)('the data of %s', (lang, count, sources) => {
         parts.filter((part) => part in spellings).slice(0, 2).forEach((part) => expect(step.tiles).toContain(likeLetter(course, part)));
         const wrong = step.tiles.map(letterOf);
         parts.forEach((part) => wrong.splice(wrong.indexOf(part), 1));
-        const sameAs = (tile: string, part: string) => soundSign(course, part).ipa === soundSign(course, tile).ipa || course.letters[tile].same?.includes(part);
+        const sameAs = (tile: string, part: string) => soundSign(course, part).ipa === soundSign(course, tile).ipa || course.letters[tile]?.same?.includes(part);
         expect(wrong.filter((tile) => parts.some((part) => sameAs(tile, part)))).toEqual([]);
       }
     }
@@ -222,7 +222,7 @@ it.each(ROUNDS)('a lesson from listening to the score (%s, %i): a wrong pair and
     // the same letter can stand in a word twice: take a tile that is still there
     const put = (letter: string) => fireEvent.press(screen.getAllByTestId(`sound-tile-${letter}`).find((tile) => !tile.props.accessibilityState.disabled)!);
     if (i === 0) {
-      [...parts].reverse().forEach(put);
+      [...parts.slice(1), parts[0]].forEach(put);
       expect(screen.getByTestId('sound-result')).toHaveTextContent(/^✗/);
       parts.forEach(() => tap('sound-slot-0'));
     }

@@ -48,8 +48,8 @@ LETTERS = {
     'hu': recipes(WHOLE, 'á=Á é=É í=Í ó=Ó ő=Ő ú=Ú ű=Ű') | recipes(VOWEL, 'a=A e=E i=I o=O ö=Ö u=U ü=Ü')
     | recipes(NOISE, 's=Sö sz=Szö f=Fö cs=Csö c=Cö') | recipes(HUM, 'z=Zö') | recipes(HUM, 'zs=Žir', 'hr') | recipes(START, 'dzs=Džö', 'hr')
     | recipes(START, ' '.join(f'{c}={c.capitalize()}ö' for c in 'b d dz g gy h j k l ly m n ny p r t ty v'.split())),
-    'es': recipes(WHOLE, 'á=Á é=É í=Í ó=Ó ú=Ú ie=Ye ue=Ue ia=Ya ai=Ay ei=Ey au=Au ce=Se ci=Si ge=Je gi=Ji gü=Güe r=Ere') | recipes(VOWEL, 'a=A e=E i=I o=O u=U')
-    | recipes(NOISE, 'ch=Che f=Fe j=Je s,z=Se') | recipes(START, 'b,v=Be c,k,qu=Que d=De g,gu=Gue l=Le ll,y=Ye m=Me n=Ne ñ=Ñe p=Pe rr=Rre t=Te'),
+    'es': recipes(WHOLE, 'á=Á é=É í=Í ó=Ó ú=Ú ie=Ye ue=Ue ia=Ya ai=Ay ei=Ey au=Au ce=Se ci=Si ge=Je gi=Ji gü=Güe r=Ere rr=Rre') | recipes(VOWEL, 'a=A e=E i=I o=O u=U')
+    | recipes(NOISE, 'ch=Che f=Fe j=Je s,z=Se') | recipes(START, 'b,v=Be c,k,qu=Que d=De g,gu=Gue l=Le ll,y=Ye m=Me n=Ne ñ=Ñe p=Pe t=Te'),
     'de': recipes(WHOLE, 'a,ah=A e,eh=E i,ie=I o,oh=O u=U ä=Ä ö=Ö ü=Ü ei=Ei eu,äu=Eu au=Au ng=Ang nk=Ank')
     | recipes(NOISE, 'ch=Ich f,ff,v=Fe sch=Sche ss,ß=Heiß z=Ze') | recipes(HUM, 's=Se')
     | recipes(START, 'b=Be d=De g=Ge h=He j=Je k,ck=Ke l,ll=Le m,mm=Me n,nn=Ne p=Pe pf=Pfe qu=Que r=Re sp=Spe st=Ste t,tt=Te w=We'),
@@ -66,9 +66,9 @@ SAID = {'hu': {'bodza': 'Bod-dza.'}}.get(LANG, {})
 HEARD_AS = {
     'hu': {'tí': 'ti', 'tu': 'tú', 'sö': 'ső', 'fü': 'fű', 'csikk': 'csik', 'ín': 'in', 'ponty': 'ponti', 'bánja': 'bánya', 'esett': 'eset', 'kasza': 'kassa', 'kassza': 'kasza kassa', 'vassal': 'vasal'},
     'es': {'ba': 'va', 'kínder': 'kinder', 'lla': 'ya', 'ola': 'hola', 'vez': 'ves bes'},
-    'de': {'Bah': 'ba', 'Bie': 'bi', 'Bu': 'buh', 'Lehre': 'leere', 'Na': 'nah', 'Schu': 'schuh', 'Va': 'fa', 'Wahl': 'wal', 'ro': 'roh', 'vie': 'vieh fi',
+    'de': {'Bah': 'ba bar', 'Bie': 'bi', 'Bu': 'buh', 'Lehre': 'leere', 'Na': 'nah', 'Schu': 'schuh', 'Va': 'fa fahr', 'Wei': 'weih', 'Wahl': 'wal', 'ro': 'roh', 'vie': 'vieh fi',
            'zwei': '2', 'drei': '3', 'vier': '4', 'fünf': '5', 'acht': '8', 'neun': '9', 'zehn': '10'},
-    'en': {'ate': '8 eight', 'berry': 'bury', 'feet': 'feat', 'high': 'hi', 'knit': 'nit', 'meat': 'meet', 'night': 'knight', 'nose': 'knows', 'not': 'knot',
+    'en': {'ate': '8 eight', 'berry': 'bury', 'feet': 'feat', 'high': 'hi', 'in': 'inn', 'knit': 'nit', 'meat': 'meet', 'night': 'knight', 'nose': 'knows', 'not': 'knot',
            'plane': 'plain', 'rain': 'reign rein', 'red': 'read', 'right': 'write', 'road': 'rode', 'sail': 'sale', 'sell': 'cell', 'sink': 'sync', 'sun': 'son',
            'tea': 'tee', 'wait': 'weight', 'white': 'wight', 'wine': 'whine', 'write': 'right',
            'three': '3', 'five': '5', 'six': '6', 'seven': '7', 'nine': '9', 'ten': '10'},
