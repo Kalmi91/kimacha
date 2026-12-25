@@ -3,8 +3,8 @@
 export default {
   cloud: {
     howtoTitle: 'How to start with Kimacha',
-    howtoPlay: 'Play',
-    howtoSkip: 'Skip',
+    howtoPlay: 'Play the video',
+    howtoSkip: 'Skip the video',
     howtoContinue: 'Go to the app',
     howtoFailed: 'The video could not load. You can skip it.',
     signinTitle: 'Sign in',

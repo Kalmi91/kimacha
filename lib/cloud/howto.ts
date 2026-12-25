@@ -4,6 +4,7 @@ export function howtoSources(browserLang: string | undefined | null): {
   lang: 'en' | 'es' | 'de' | 'hu';
   video: string;
   poster: string;
+  length: string;
   track: { src: string; srclang: string } | null;
 } {
   const code = browserLang?.slice(0, 2).toLowerCase();
@@ -13,6 +14,7 @@ export function howtoSources(browserLang: string | undefined | null): {
       lang,
       video: `${HOWTO_BASE}howto-es.mp4`,
       poster: `${HOWTO_BASE}howto-es-poster.jpg`,
+      length: '3:43',
       track: null,
     };
   }
@@ -20,6 +22,7 @@ export function howtoSources(browserLang: string | undefined | null): {
     lang,
     video: `${HOWTO_BASE}howto.mp4`,
     poster: `${HOWTO_BASE}howto-poster.jpg`,
+    length: '3:53',
     track: { src: `${HOWTO_BASE}howto-${lang}.vtt`, srclang: lang },
   };
 }

@@ -3,8 +3,8 @@ import type en from '../en/cloud';
 const hu: typeof en = {
   cloud: {
     howtoTitle: 'Így kezdj a Kimachával',
-    howtoPlay: 'Lejátszás',
-    howtoSkip: 'Kihagyás',
+    howtoPlay: 'Videó lejátszása',
+    howtoSkip: 'Videó kihagyása',
     howtoContinue: 'Tovább az appba',
     howtoFailed: 'A videó nem töltődött be. Kihagyhatod.',
     signinTitle: 'Bejelentkezés',
