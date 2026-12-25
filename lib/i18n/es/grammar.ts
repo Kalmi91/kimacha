@@ -139,6 +139,8 @@ const es: typeof en = {
     soundsKnown: 'ya la sé',
     soundsMixed: 'todavía la confundo',
     soundsLesson: (n: string, title: string) => `Lección ${n}: ${title}`,
+    soundsBehind: 'Los sonidos que hay detrás:',
+    soundsLessons: 'Todas las lecciones',
     soundsListen: 'Toca cada letra y escucha.',
     soundsCompare: 'Toca las dos y compara.',
     soundsBlend: 'Léela paso a paso.',

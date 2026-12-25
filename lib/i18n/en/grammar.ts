@@ -155,6 +155,8 @@ export default {
     soundsKnown: 'I know it',
     soundsMixed: 'still mixing up',
     soundsLesson: (n: string, title: string) => `Lesson ${n}: ${title}`,
+    soundsBehind: 'The sounds behind it:',
+    soundsLessons: 'All lessons',
     soundsListen: 'Tap each letter and listen.',
     soundsCompare: 'Tap both and compare.',
     soundsBlend: 'Read it together, step by step.',

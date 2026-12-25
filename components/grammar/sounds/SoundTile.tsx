@@ -21,6 +21,8 @@ export function useStateColor(): (state: LetterState) => string | undefined {
 
 interface Props {
   letter: string;
+  /** What a screen reader says for it, when that is not the letter. */
+  name?: string;
   onPress: () => void;
   testID: string;
   selected?: boolean;
@@ -34,12 +36,12 @@ interface Props {
 }
 
 // One letter (or syllable) of the sound lessons.
-export default function SoundTile({ letter, onPress, testID, selected = false, empty = false, state = 'new', fill = false, small = false }: Props) {
+export default function SoundTile({ letter, name = letter, onPress, testID, selected = false, empty = false, state = 'new', fill = false, small = false }: Props) {
   const colors = Colors[useTheme().theme];
   const g = useGrammarColors();
   const stateColor = useStateColor()(state);
   const s = t().grammar;
-  const label = { known: `${letter}, ${s.soundsKnown}`, mixed: `${letter}, ${s.soundsMixed}`, new: letter }[state];
+  const label = { known: `${name}, ${s.soundsKnown}`, mixed: `${name}, ${s.soundsMixed}`, new: name }[state];
   return (
     <Pressable
       testID={testID}

@@ -139,6 +139,8 @@ const hu: typeof en = {
     soundsKnown: 'tudom',
     soundsMixed: 'még keverem',
     soundsLesson: (n: string, title: string) => `${n}. lecke: ${title}`,
+    soundsBehind: 'A hangok mögötte:',
+    soundsLessons: 'Minden lecke',
     soundsListen: 'Koppints minden betűre, és hallgasd meg.',
     soundsCompare: 'Koppints mindkettőre, és hasonlítsd össze.',
     soundsBlend: 'Olvasd össze, lépésről lépésre.',

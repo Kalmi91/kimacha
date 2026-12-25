@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { existsSync } from 'node:fs';
 
 import SoundsScreen from '@/app/grammar/sounds';
+import SoundBackLinks from '@/components/grammar/sounds/SoundBackLinks';
 import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
 import { lessonFor } from '@/lib/grammar/syllabus';
@@ -160,12 +161,24 @@ describe('the board', () => {
     expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/grammar/sounds', params: { lang: 'hu', letter: 'gy' } });
     tap('sound-board-next');
     expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/grammar/sounds', params: { lang: 'hu', lesson: '2' } });
+    expect(screen.getByTestId('sound-lesson-1').props.accessibilityLabel).toBe('Lesson 1: Familiar letters, still mixing up');
+    tap('sound-lesson-8');
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/grammar/sounds', params: { lang: 'hu', lesson: '8' } });
   });
 
   it('a letter mixed up in one lesson stays so when another lesson went well', () => {
     const results = new Map([['1', { right: 9, mixed: ['o'] }], ['3', { right: 10, mixed: [] }]]);
     expect(['o', 'ú', 'sz'].map((l) => letterState(HU, l, results))).toEqual(['mixed', 'known', 'new']);
   });
+});
+
+it('a grammar lesson leads back to its sound lessons, and one without them shows nothing', () => {
+  render(<SoundBackLinks lang="hu" topic="val-vel" contentLang="en" />);
+  expect(screen.getAllByTestId(/^sound-back-\d$/).map((chip) => chip.props.testID)).toEqual(['sound-back-5', 'sound-back-6', 'sound-back-7']);
+  tap('sound-back-5');
+  expect(mockRouter.push).toHaveBeenCalledWith({ pathname: '/grammar/sounds', params: { lang: 'hu', lesson: '5' } });
+  screen.rerender(<SoundBackLinks lang="hu" topic="nevelok" contentLang="en" />);
+  expect(screen.queryByTestId('sound-back-links')).toBeNull();
 });
 
 it('a letter: its sound at once, its words, and the letters it is mixed up with', async () => {

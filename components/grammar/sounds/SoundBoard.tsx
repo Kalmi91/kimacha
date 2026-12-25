@@ -8,7 +8,7 @@ import InlineAction from '@/components/learn/InlineAction';
 import Colors from '@/constants/Colors';
 import { fontSize, spacing } from '@/constants/Theme';
 import { getDb } from '@/lib/database';
-import { consonantsOf, inLang, letterState, soundResults, soundsProgressKey, type SoundResult } from '@/lib/grammar/sounds';
+import { consonantsOf, inLang, letterState, soundResults, soundsProgressKey, type SoundLesson, type SoundResult } from '@/lib/grammar/sounds';
 import { SoundCourseProvider, useSoundCourse } from '@/lib/grammar/useSoundCourse';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
@@ -58,6 +58,8 @@ function Board({ contentLang }: Props) {
       {Array.from({ length: COLUMNS - tiles.length }, (_, i) => <View key={i} style={styles.gap} />)}
     </View>
   );
+  const lessonName = (lesson: SoundLesson) => s.soundsLesson(lesson.id, inLang(lesson.title, contentLang));
+  const openLesson = (lesson: SoundLesson) => router.push({ pathname: '/grammar/sounds', params: { lang, lesson: lesson.id } });
   const caption = (text: string) => <Text style={[styles.text, { color: colors.textMuted }]}>{text}</Text>;
   return (
     <View testID="sound-board" style={styles.board}>
@@ -74,10 +76,18 @@ function Board({ contentLang }: Props) {
         <InlineAction
           tone="next"
           testID="sound-board-next"
-          label={s.soundsLesson(next.id, inLang(next.title, contentLang))}
-          onPress={() => router.push({ pathname: '/grammar/sounds', params: { lang, lesson: next.id } })}
+          label={lessonName(next)}
+          onPress={() => openLesson(next)}
         />
       ) : null}
+      {caption(s.soundsLessons)}
+      <View style={styles.row}>
+        {course.lessons.map((lesson) => {
+          const result = results.get(lesson.id);
+          const state = !result ? 'new' : result.mixed.length > 0 ? 'mixed' : 'known';
+          return <SoundTile key={lesson.id} fill small testID={`sound-lesson-${lesson.id}`} letter={lesson.id} name={lessonName(lesson)} state={state} onPress={() => openLesson(lesson)} />;
+        })}
+      </View>
     </View>
   );
 }
