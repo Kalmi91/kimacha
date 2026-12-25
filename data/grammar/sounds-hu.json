@@ -137,8 +137,8 @@
     "agy": {"en": "brain", "es": "cerebro"},
     "vén": {"en": "very old", "es": "viejo"},
     "vény": {"en": "prescription", "es": "receta médica", "art": "h9809"},
-    "pont": {"en": "dot", "es": "punto"},
-    "ponty": {"en": "carp", "es": "carpa"},
+    "atya": {"en": "father (a priest)", "es": "padre (un cura)"},
+    "agya": {"en": "his or her brain", "es": "su cerebro"},
     "ín": {"en": "tendon", "es": "tendón"},
     "íny": {"en": "gum (of the teeth)", "es": "encía"},
     "nagy": {"en": "big", "es": "grande", "art": "h6152"},
@@ -330,7 +330,7 @@
         {"words": ["ad", "agy"], "letters": ["d", "gy"]},
         {"words": ["vén", "vény"], "letters": ["n", "ny"]},
         {"words": ["ín", "íny"], "letters": ["n", "ny"]},
-        {"words": ["pont", "ponty"], "letters": ["t", "ty"]}
+        {"words": ["atya", "agya"], "letters": ["ty", "gy"]}
       ],
       "blend": [["gy", "gye", "gyerek"], ["ny", "nyú", "nyúl"]],
       "build": [["e", "gy"], ["n", "a", "gy"], ["a", "ny", "a"], ["l", "á", "ny"], ["ny", "á", "r"], ["k", "u", "ty", "a"], ["gy", "e", "r", "e", "k"], ["f", "o", "ly", "ó"]],
