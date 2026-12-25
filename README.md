@@ -118,18 +118,18 @@ cannot see this. Run it before a web deploy (see [Web deploy](#web-deploy)).
 
 ## CI
 
-All workflows are in `.github/workflows/`. Most of them cancel superseded runs on the same ref.
+All workflows are in `.github/workflows/`. A newer push to a pull request cancels the older run; on `main` every
+commit keeps its own result, because any of them can be released.
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `ci.yml` | push to `main`, pull request | one job with one `npm ci`: typecheck, lint, the data audits, the frozen-files check (pull request only), then Jest (with coverage only on push to `main`) |
-| `smoke.yml` | push to `main`, pull request (not for documentation-only changes) | bundles the app for Android with Metro, so a broken import or data file fails the check; also bundles the Play flavour and fails if the feedback endpoint is in it |
+| `ci.yml` | push to `main`, pull request | one job: typecheck (the app and the Worker), lint, the data audits, the frozen-files check (pull request only), then Jest (with coverage only on push to `main`) |
+| `smoke.yml` | push to `main`, pull request | bundles the app for Android and for the web with Metro, so a broken import or data file fails the check; also bundles the Play flavour and fails if the feedback endpoint is in it. Then it tests that web build in Chrome: `Release check` (`npm run release:check`) and `UI overlap` (`npm run ui:overlap`, in 8 parallel parts) |
 | `hygiene.yml` | push to `main`, pull request | no agent working documents, no file both tracked and ignored, Conventional Commits, no AI attribution lines, release tags exist |
 | `secret-scan.yml` | push to `main`, pull request, manual | gitleaks over the commits of the push or pull request (the full history when run by hand) |
 | `codeql.yml` | push to `main`, pull request, weekly, manual | CodeQL analysis of the JavaScript and TypeScript |
 | `tts-coverage.yml` | push to `main`, pull request (only when the word files or the voice pack code change) | checks that the downloadable voice pack covers the A0 to A2 deck sentences |
 | `pages.yml` | push to `main` that changes the privacy policy, manual | publishes the privacy policy to GitHub Pages |
-| `ui-overlap.yml` | nightly, manual | `npm run ui:overlap`: clipped text, overlaps, overflow and contrast in the web build per theme; uploads the report and screenshots |
 | `android.yml` | manual | `expo prebuild`, then a debug APK with Gradle |
 | `android-release.yml` | manual | prebuild, release build, signing from repository secrets, GitHub Release on a `v*` tag |
 | `eas-build.yml` | manual | optional EAS cloud build |
@@ -138,6 +138,10 @@ The badges above show three of the workflows that run on changes. The manual wor
 part of the normal release path.
 
 ## Release process
+
+Whether a version is stable is what the checks of its commit say. `npm run release:gate` (`scripts/release-gate.mjs`) answers it:
+go only for a clean checkout of a commit on `main` on which every required check ran and is green. The web deploy starts with it
+and cannot skip it; run it as well before an APK or a bundle is handed out.
 
 1. Bump `expo.version` and `expo.android.versionCode` in `app.json` and commit as
    `chore(release): X.Y.Z (versionCode)`.
@@ -203,7 +207,7 @@ The web build is served by the Cloudflare Worker in `cloud/`, and goes out by ha
 
 ```bash
 npm run smoke:web-keyboard   # builds dist/; 0 = go on, 1 = do not deploy, 2 = the check could not run
-cd cloud && npm run deploy   # builds dist/ again, runs the skew check on it, then wrangler deploy
+cd cloud && npm run deploy   # release gate, builds dist/ again, skew check, release check, wrangler deploy, live check
 ```
 
 A new crash is announced as a row of the feedback sheet. The address is a secret of the Worker, set once with `npx wrangler secret put CRASH_NOTIFY_URL` in `cloud/` (the value is `FEEDBACK_URL` in `lib/buildFlavor.ts`); without it crashes are only listed on `/admin`, which says so.
@@ -223,6 +227,11 @@ and since web deploys are manual, the step before the deploy already stops a bad
 check opens the site as it is deployed now, answers its `/content/*.json` requests with the packs in `dist/`, onboards
 every language pair and opens every grammar lesson in headless Chrome; any page error fails it (exit 1, 2 = it could
 not run). `--pairs en-es,es-en`, `--limit <n>` and `--jobs <n>` shorten a run, `--url` checks another deployment.
+
+The release check (`scripts/release-check.mjs`, `npm run release:check`, needs `npm ci` in `cloud/`) runs `dist/` on the real
+Worker locally and drives it in headless Chrome: a first visit through every tab, an account whose progress survives a reload and
+a second device, a small phone, and a server that fails or never answers. After the deploy the same script visits the live site;
+when that fails it prints the rollback command.
 
 ## Privacy
 

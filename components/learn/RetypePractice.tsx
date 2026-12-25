@@ -6,6 +6,7 @@ import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useAnswerInput } from './AnswerInput';
 import Colors from '@/constants/Colors';
 import { charDiff } from '@/lib/charDiff';
+import { textOn } from '@/lib/contrast';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -63,7 +64,7 @@ const RetypePractice = forwardRef<RetypeHandle, {
   if (!open) {
     return (
       <View ref={rowScroll?.rowRef} collapsable={false} onLayout={rowScroll?.onRowLayout}><ActionButton testID="learn-retype" label={s.button} accessibilityLabel={s.button} onPress={() => { setOpen(true); onOpen?.(); }} fill="paper"
-        brutalStyle={styles.retypeBtn} classicStyle={[styles.retypeBtn, styles.checkBtn, { backgroundColor: colors.tabIconDefault }]} classicTextStyle={styles.checkBtnText} /></View>
+        brutalStyle={styles.retypeBtn} classicStyle={[styles.retypeBtn, styles.checkBtn, { backgroundColor: colors.tabIconDefault }]} classicTextStyle={[styles.checkBtnText, { color: textOn(colors.tabIconDefault, colors.onTint, colors.background) }]} /></View>
     );
   }
   const exact = result !== null && typed.trim().toLowerCase() === result.best.trim().toLowerCase();

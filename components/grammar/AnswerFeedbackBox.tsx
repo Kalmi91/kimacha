@@ -32,6 +32,9 @@ function splitMargin(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 // Night skin: no frame, a 6 px stripe on the left in the state colour and the title as coloured text instead of the badge (except with `frame`).
 export const RESULT_TINT = 0.12;
 
+/** The box's fill in the classic and brutal looks (`tone`: success or danger): what a coloured word inside has to be readable on. */
+export const feedbackTint = (tone: string, paper: string) => mixColor(tone, paper, RESULT_TINT);
+
 export default function AnswerFeedbackBox({
   correct,
   children,
@@ -72,7 +75,7 @@ export default function AnswerFeedbackBox({
     borderStyle: correct || g.soft ? 'solid' : 'dashed',
   };
   // Night's framed box stays filled (FB779): the words stand on their own plain plate there (SadVerdict).
-  const fill = sad && sad.look !== 'night' ? g.paper : mixColor(tone, g.paper, RESULT_TINT);
+  const fill = sad && sad.look !== 'night' ? g.paper : feedbackTint(tone, g.paper);
   if (g.soft && !frame) {
     const s = t();
     const label = badgeLabel ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
