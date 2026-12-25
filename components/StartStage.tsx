@@ -5,7 +5,7 @@ import { useContext, type ReactNode } from 'react';
 import { Image, StyleSheet, View, useWindowDimensions, type TextStyle, type ViewStyle } from 'react-native';
 
 import { Text } from '@/components/KText';
-import { LOOK_ART } from '@/constants/lookArt';
+import { lookArtFor } from '@/constants/lookArt';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 import { ColumnContext, useWideLayout, wideZoom } from '@/lib/useWideLayout';
@@ -21,11 +21,12 @@ const HELLOS = ['Hola', 'Hello', 'Szia', 'Hallo'];
 
 function ArtSide() {
   const g = useGrammarColors();
-  const { skin } = useSkin();
+  const { skin, mode } = useSkin();
   const look = skin.look ?? 'night';
-  const art = LOOK_ART[look];
-  const ink = look === 'radio' ? g.onA : g.ink;
-  const accents = look === 'radio' ? [g.b, g.onA] : look === 'line' ? [g.b, g.ink] : [g.a, look === 'night' ? g.b : g.ink];
+  const art = lookArtFor(look, mode);
+  const onBar = g.extra.onTabBar ?? g.onA;
+  const ink = look === 'radio' ? onBar : g.ink;
+  const accents = look === 'radio' ? [g.b, onBar] : look === 'line' ? [g.b, g.ink] : [g.a, look === 'night' ? g.b : g.ink];
   return (
     <View testID="stage-art" style={[styles.side, { backgroundColor: g.extra.tabBar ?? g.paper, borderRightColor: g.border }]}>
       <Text variant="title" style={[styles.name, { color: ink }]}>Kimacha</Text>

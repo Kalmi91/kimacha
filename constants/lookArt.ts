@@ -2,7 +2,7 @@
 // Only the picture of the look on screen is mounted (the picker mounts all four while its step is open).
 import type { ImageSourcePropType } from 'react-native';
 
-import type { Skin } from '@/constants/Skins';
+import type { Skin, SkinMode } from '@/constants/Skins';
 import { DEFAULT_SCENE } from '@/data/wordArt';
 
 // ratio = width / height of the drawing.
@@ -20,3 +20,17 @@ export const SAD_ART: typeof LOOK_ART = {
   sweet: { source: require('../assets/looks/sad-cup.webp'), ratio: 126 / 88 },
   radio: { source: require('../assets/looks/sad-radio.webp'), ratio: 140 / 88 },
 };
+
+// The night drawing of a look with a dark mode; a look that is not here keeps its one picture.
+const NIGHT_ART: Partial<typeof LOOK_ART> = {
+  sweet: { source: require('../assets/looks/teacup-night.webp'), ratio: LOOK_ART.sweet.ratio },
+  radio: { source: require('../assets/looks/radio-shelf-night.webp'), ratio: LOOK_ART.radio.ratio },
+};
+const NIGHT_SAD_ART: Partial<typeof LOOK_ART> = {
+  sweet: { source: require('../assets/looks/sad-cup-night.webp'), ratio: SAD_ART.sweet.ratio },
+  radio: { source: require('../assets/looks/sad-radio-night.webp'), ratio: SAD_ART.radio.ratio },
+};
+
+type Look = NonNullable<Skin['look']>;
+export const lookArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_ART[look]) || LOOK_ART[look];
+export const sadArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_SAD_ART[look]) || SAD_ART[look];

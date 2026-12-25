@@ -12,11 +12,11 @@ import type { useSkin } from '@/lib/useSkin';
 export function lookTabIcon(name: SymbolViewProps['name'], focused: boolean, look: ReturnType<typeof useSkin>['skin']['look'], g: ReturnType<typeof useGrammarColors>) {
   const light = { ios: 'light', android: lightWeight } as const;
   const radio = look === 'radio';
-  if (!focused) return <SymbolView name={name} tintColor={radio ? g.onA : g.mu} size={28} weight={light} />;
+  if (!focused) return <SymbolView name={name} tintColor={radio ? g.extra.onTabBar ?? g.onA : g.mu} size={28} weight={light} />;
   if (radio) {
     return (
       <View testID="tab-icon-active" collapsable={false} style={[styles.square, { backgroundColor: g.b }]}>
-        <SymbolView name={name} tintColor={g.ink} size={28} weight={light} />
+        <SymbolView name={name} tintColor={g.onB} size={28} weight={light} />
       </View>
     );
   }

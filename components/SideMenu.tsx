@@ -53,7 +53,7 @@ export default function SideMenu({ active }: { active: Item }) {
   const big = radio || look === 'sweet';
   return (
     <View testID="side-menu" accessibilityRole="tablist" style={[styles.bar, { backgroundColor: look === 'line' ? g.bg : look === 'sweet' ? g.paper : look ? g.extra.tabBar ?? g.bg : Colors[theme].background, borderRightColor: g.border }]}>
-      <Text variant="title" style={[sideMenuStyles.appName, { color: radio ? g.onA : g.ink }]}>Kimacha</Text>
+      <Text variant="title" style={[sideMenuStyles.appName, { color: radio ? g.extra.onTabBar ?? g.onA : g.ink }]}>Kimacha</Text>
       {ITEMS.filter(([key]) => key !== 'board' || Platform.OS !== 'web' || hasSession).map(([key, href, lookIcon, plainIcon]) => {
         const focused = key === active;
         const icon = look ? lookIcon : plainIcon;
@@ -86,7 +86,7 @@ export default function SideMenu({ active }: { active: Item }) {
 
 /** A side bar label's colour. The older skins have no picked-out accent for text, so theirs is the accent only where it reads. */
 export function sideLabelColor(focused: boolean, look: Skin['look'], g: ReturnType<typeof useGrammarColors>): string {
-  if (look === 'radio') return focused ? g.ink : g.onA;
+  if (look === 'radio') return focused ? g.onB : g.extra.onTabBar ?? g.onA;
   if (!focused) return g.mu;
   return look === 'line' ? g.b : look ? g.a : g.ink;
 }
