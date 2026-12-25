@@ -179,6 +179,22 @@ export default function PcicCardView({
   const onCard = !loading && !!current && !!currentItem && !askMoreNew && !fatigueOffer && !recallCard && !matchWindow;
 
   const feedback = <ScreenFeedback placement="header" level={level} languagePair={languagePair} currentCard={feedbackCard} />;
+  // The older themes' count chips: under the level on a phone, beside it across the whole row on a laptop.
+  const badges = showCounts && (
+    <View style={wide ? styles.badgeRowWide : styles.badgeRowWrap}>
+      <BadgeRow
+        singleLine
+        spread={wide}
+        colors={colors}
+        items={[
+          { label: s.pcic.badgeDue(dueRemaining), tone: 'blue' },
+          { label: s.pcic.badgeNew(newRemaining), tone: 'green' },
+          { label: s.pcic.badgeDone(doneToday) },
+          { label: s.pcic.badgeXp(xpToday, DAILY_XP_GOAL), tone: 'accent', accessibilityLabel: s.pcic.badgeXpA11y(xpToday, DAILY_XP_GOAL), tabular: true },
+        ]}
+      />
+    </View>
+  );
   // On a short screen the level row steps aside while typing (as on Sentences), so the navigator header costs the card no room.
   const headerRow = compactTyping ? feedback : look ? (
     <SkinHeader>
@@ -203,7 +219,7 @@ export default function PcicCardView({
         land between the two rows (SkinHeader is a fragment when the skin has no header ornament). */}
     <View>
     <View style={styles.headerRow}>
-      <View style={styles.headerActions}>
+      <View style={[styles.headerActions, wide && styles.headerActionsWide]}>
       {g.brutal ? (
         // The level chip box (active = filled).
         <BrutalBox testID="learn-level-chip" fill="a" offset={2} boxStyle={styles.brutalLevelChip} onPress={() => setLevelSheetOpen(true)}>
@@ -223,6 +239,8 @@ export default function PcicCardView({
         </Pressable>
       )}
       </View>
+      {wide && badges}
+      {(!wide || !!lastGraded) && (
       <View style={styles.headerIcons}>
         {lastGraded && (
           <Pressable onPress={handleUndo} hitSlop={12} style={styles.resetBtn} accessibilityLabel={s.pcic.undo}>
@@ -230,21 +248,9 @@ export default function PcicCardView({
           </Pressable>
         )}
       </View>
+      )}
     </View>
-    {!webKeyboardOpen && !compactTyping && (
-    <View style={styles.badgeRowWrap}>
-      <BadgeRow
-        singleLine
-        colors={colors}
-        items={[
-          { label: s.pcic.badgeDue(dueRemaining), tone: 'blue' },
-          { label: s.pcic.badgeNew(newRemaining), tone: 'green' },
-          { label: s.pcic.badgeDone(doneToday) },
-          { label: s.pcic.badgeXp(xpToday, DAILY_XP_GOAL), tone: 'accent', accessibilityLabel: s.pcic.badgeXpA11y(xpToday, DAILY_XP_GOAL), tabular: true },
-        ]}
-      />
-    </View>
-    )}
+    {!wide && badges}
     </View>
     {!webKeyboardOpen && !compactTyping && <MistakesEntry colors={colors} />}
     </SkinHeader>

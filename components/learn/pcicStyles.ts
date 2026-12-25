@@ -36,6 +36,8 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   },
   headerActions: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  headerActionsWide: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', flexWrap: 'nowrap' },
+  badgeRowWide: { flex: 1, minWidth: 0 },
   tiredButton: { flexShrink: 1, maxWidth: '100%' },
   tiredButtonBox: { paddingHorizontal: 8, paddingVertical: 5 },
   tiredButtonText: { fontSize: 13, fontWeight: '500' },

@@ -35,7 +35,9 @@ import { Platform, StyleSheet, Text, TextInput, View, type ViewStyle } from 'rea
 import TabLayout from '@/app/(tabs)/_layout';
 import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import ModeChips from '@/components/practice/ModeChips';
+import BadgeRow from '@/components/learn/BadgeRow';
 import BeginnerCard from '@/components/learn/BeginnerCard';
+import LookHeader from '@/components/learn/LookHeader';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
 import StartStage from '@/components/StartStage';
 import { ColumnFrame, WideColumn } from '@/components/WideColumn';
@@ -255,6 +257,32 @@ describe('the new-word card', () => {
     size(390, 844);
     const view = await card('night');
     expect(style(view.getByTestId('night-word')).flexDirection).toBeUndefined();
+  });
+});
+
+describe('the numbers above the word card', () => {
+  const header = () => (
+    <LookHeader level="A1" onLevel={() => {}} showTired={false} tired={false} onTired={() => {}} counts={{ due: 512, fresh: 5, done: 0, xp: 0 }} showCounts />
+  );
+
+  it('share the whole row equally on a wide window, a phone keeps them as they were', async () => {
+    const wide = await open('night', header());
+    for (const id of ['due', 'new', 'done', 'xp']) expect(style(wide.getByTestId(`learn-count-${id}`)).flex).toBe(1);
+    size(390, 844);
+    const phone = await open('night', header());
+    expect(style(phone.getByTestId('learn-count-due')).flex).toBeUndefined();
+  });
+
+  it('an older skin: the chips are equally wide only when asked to spread', async () => {
+    const items = [{ label: 'due 5' }, { label: 'new 3' }];
+    const spreads = (view: Awaited<ReturnType<typeof open>>) =>
+      items.map(({ label }) => {
+        let node = view.getByText(label).parent;
+        while (node && style(node).borderRadius === undefined) node = node.parent;
+        return node && style(node).flex;
+      });
+    expect(spreads(await open('classic', <BadgeRow spread colors={Colors.light} items={items} />))).toEqual([1, 1]);
+    expect(spreads(await open('classic', <BadgeRow colors={Colors.light} items={items} />))).toEqual([undefined, undefined]);
   });
 });
 
