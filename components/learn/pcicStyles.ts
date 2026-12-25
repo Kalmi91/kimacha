@@ -5,6 +5,9 @@ export const HEADER_CHIP = { width: 56, height: 30 };
 // A top row that has the 💬 in the screen's top right corner (placement 'corner') ends with a gap this wide, so the row's own
 // right end (a badge, a clock, an empty spacer) never sits under it: the button + its 2 px shadow + the 8 px corner margin.
 export const FEEDBACK_CORNER_CLEAR = HEADER_CHIP.width + 2 + 8;
+// The top padding of a screen that has that corner button and no top row: the bottom edge of the largest button (the looks' 48 px
+// one at top 8). It belongs to the screen, not to the scrolled content, or a card would slide under the button.
+export const FEEDBACK_CORNER_BELOW = 8 + 48;
 
 export const styles = StyleSheet.create({
   container: {

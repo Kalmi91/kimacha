@@ -25,6 +25,7 @@ import TestQuestionView from '@/components/grammar/TestQuestionView';
 import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
@@ -172,7 +173,7 @@ export default function LessonTest({
   // the 💬 is on every part of the lesson test; `part` tells the Feedback sheet exactly which
   // part it is about (grammar:<lesson>:lessontest:<part>). On a typed question the 💬 sits above the docked bar.
   const shell = (children: ReactNode, part?: string, bottomOffset?: number) => (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, !!part && { paddingTop: FEEDBACK_CORNER_BELOW }, { backgroundColor: colors.background }]}>
       {children}
       {part ? (
         <ScreenFeedback

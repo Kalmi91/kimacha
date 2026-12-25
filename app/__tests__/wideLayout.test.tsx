@@ -109,12 +109,22 @@ describe('when the window is wide', () => {
     const view = await open('csillampony', <Probe />);
     expect(view.getByTestId('wide')).toHaveTextContent('phone');
     expect(view.getByTestId('content')).toHaveTextContent('1440');
-    expect(view.getByTestId('probe').props.style).toBeFalsy();
   });
 
   it('a dialog is at most 560 px wide', async () => {
     const view = await open('edes', <Probe />);
     expect(style(view.getByTestId('probe')).maxWidth).toBe(560);
+  });
+
+  it('an old look has the same dialog, with its own corner and an edge all around', async () => {
+    const view = await open('brutal', <Probe />);
+    expect(style(view.getByTestId('probe'))).toMatchObject({ maxWidth: 560, alignSelf: 'center', borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderWidth: 2.5, borderTopWidth: 2.5 });
+  });
+
+  it('a phone keeps the bottom sheet in every look', async () => {
+    size(899);
+    const view = await open('brutal', <Probe />);
+    expect(view.getByTestId('probe').props.style).toBeFalsy();
   });
 });
 

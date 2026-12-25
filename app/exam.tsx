@@ -31,6 +31,7 @@ import ExamSpeakCard from '@/components/exam/ExamSpeakCard';
 import ExamTilesCard from '@/components/exam/ExamTilesCard';
 import ExamTypeCard from '@/components/exam/ExamTypeCard';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { buildExam } from '@/lib/exam/builder';
 import { gapSourcesForLevel, type GapSource } from '@/lib/exam/grammarItems';
@@ -241,7 +242,7 @@ export default function ExamScreen() {
   // which part it is (exam:<level>:<part>). On a typing question the 💬 sits above the docked bar.
   const pair = pairOf(source?.target ?? 'es');
   const shell = (children: ReactNode, part?: string, bottomOffset?: number) => (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, !!part && { paddingTop: FEEDBACK_CORNER_BELOW }, { backgroundColor: colors.background }]}>
       {children}
       {part ? <ScreenFeedback level={level} languagePair={pair} currentCard={`exam:${level}:${part}`} /> : null}
     </View>

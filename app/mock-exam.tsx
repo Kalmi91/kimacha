@@ -21,7 +21,7 @@ import ExamDockAction from '@/components/exam/ExamDockAction';
 import ScreenFeedback from '@/lib/screenFeedback';
 import TroubleCat from '@/components/TroubleCat';
 import RoundHeader from '@/components/RoundHeader';
-import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
+import { FEEDBACK_CORNER_BELOW, FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { useDockLift } from '@/components/learn/useDockLift';
@@ -339,7 +339,7 @@ export default function MockExamScreen() {
   // exactly which part it is about (mock-exam:<level>:<part>).
   const pair = pairOf(target);
   const shell = (children: ReactNode, part?: string, bottomOffset?: number) => (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, !!part && { paddingTop: FEEDBACK_CORNER_BELOW }, { backgroundColor: colors.background }]}>
       {children}
       {part ? <ScreenFeedback level={level} languagePair={pair} currentCard={`mock-exam:${level}:${part}`} /> : null}
     </View>
