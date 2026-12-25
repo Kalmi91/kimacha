@@ -6,7 +6,7 @@ import type { SkinDecor } from '@/components/skins/types';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 
-// Poster: a diagonal red band (-22°) and a black circle on the right in the background, a
+// Poster: a diagonal red band (-22°) and an ink circle (black, cream at night) on the right in the background, a
 // slogan strip with a megaphone icon under the header. The word's -6° rotation is the theme's `wordRotate` field
 // (KText). No hammer and sickle or red star (forbidden motif).
 
@@ -14,7 +14,7 @@ function PlakatBackdrop() {
   const g = useGrammarColors();
   return (
     <View testID="decor-plakat-art" pointerEvents="none" style={[StyleSheet.absoluteFill, styles.clip]}>
-      <View testID="decor-plakat-stripe" style={[styles.stripe, { backgroundColor: g.a }]} />
+      <View testID="decor-plakat-stripe" style={[styles.stripe, { backgroundColor: g.extra.stripe ?? g.a }]} />
       <View testID="decor-plakat-disc" style={[styles.disc, { backgroundColor: g.ink }]} />
     </View>
   );
