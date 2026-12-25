@@ -32,7 +32,7 @@ export default function CreditsScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  const linkColor = accentColor(g, colors.tint);
+  const linkColor = accentColor(g, colors.tintText);
   const s = t();
   const router = useRouter();
 

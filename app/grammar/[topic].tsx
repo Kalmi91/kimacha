@@ -218,7 +218,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     </View>
   );
   // the title color on the brutalist palette is ink (the filled a / b colors are unreadable as text on paper).
-  const accentText = accentColor(g, colors.tint);
+  const accentText = accentColor(g, colors.tintText);
 
   // main button: on the brutalist palette the filled box, on classic today's button.
   const lessonButton = (testID: string, label: string, onPress: () => void, filled: boolean, first: boolean, disabled = false) =>

@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type TextStyle, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
+import { useWideGrid } from '@/components/WideColumn';
+import { PAGE, useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
@@ -74,6 +76,9 @@ export default function GrammarSyllabusScreen() {
   const s = t();
   const { refresh } = useLearner();
   const router = useRouter();
+  const wide = useWideLayout();
+  const grid = useWideGrid(280);
+  useColumnWidth(PAGE);
 
   const [learnedLang, setLearnedLang] = useState('es');
   const [contentLang, setContentLang] = useState('en');
@@ -230,6 +235,10 @@ export default function GrammarSyllabusScreen() {
     );
   }
 
+  const overallBar = !searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null;
+  const bigTestCard = !searching ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null;
+  const levelTestRow = !searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null;
+
   // Neo-brutalist:
   // the classic palette renders today's look below.
   if (g.brutal) {
@@ -237,21 +246,30 @@ export default function GrammarSyllabusScreen() {
       <View style={[styles.container, { backgroundColor: g.bg }]}>
         <SkinBackdrop />
         <ScreenFeedback placement="header" level={level} languagePair={`${contentLang}→${learnedLang}`} currentCard="grammar-syllabus" />
-        <ScrollView contentContainerStyle={styles.brutalBody} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[styles.brutalBody, wide && WIDE_BODY]} keyboardShouldPersistTaps="handled">
           {/* While searching, the rest of the tab (course bar, cards, level buttons, test row) steps aside so only the matching lessons show.
               The search field sits at a fixed child position, so it is the same mounted element while typing. */}
-          {!searching ? <OverallBar label={courseBarLabel} pct={overallPct} onStart={hasBigTest(learnedLang) ? startBigTest : undefined} running={bigTest.running} /> : null}
-          {!searching && bigTest.level === null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
-          {!searching ? <LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /> : null}
-          {nextButton}
-          {!searching ? <LevelTestRow level={shownLevel} learnedLang={learnedLang} contentLang={contentLang} lessonPcts={lessonPcts} evidence={evidence} /> : null}
-          <LessonSearch value={query} onChange={setQuery} />
+          {/* A laptop window: the lessons on the left, the progress and the tests on the right. */}
+          {wide && !searching ? (
+            <View testID="grammar-rail" style={WIDE_RAIL}>
+              {nextButton}
+              {overallBar}
+              {bigTestCard}
+              {levelTestRow}
+            </View>
+          ) : null}
+          {!wide ? overallBar : null}
+          {!wide && bigTest.level === null ? bigTestCard : null}
+          {!searching ? <View style={wide && WIDE_MAIN}><LevelButtons levels={tabLevels} selected={shownLevel} current={level} onSelect={selectLevel} /></View> : null}
+          {!wide ? nextButton : null}
+          {!wide ? levelTestRow : null}
+          <View style={wide && (searching ? grid.wholeRow : WIDE_MAIN)}><LessonSearch value={query} onChange={setQuery} /></View>
           {noMatch ? <Text testID="grammar-search-none" style={[styles.brutalSmall, { color: g.mu }]}>{s.grammar.searchNone}</Text> : null}
-          {soundsEntry}
+          {soundsEntry ? <View style={wide && WIDE_MAIN}>{soundsEntry}</View> : null}
           {groups.map((unit) => (
-            <View key={unit.id} style={styles.brutalUnit}>
+            <View key={unit.id} style={[styles.brutalUnit, grid.box, wide && (searching ? grid.wholeRow : WIDE_MAIN)]}>
               {unit.name ? (
-                <Text style={[styles.brutalUnitName, { color: g.mu }, softTitleStyle(g)]}>
+                <Text style={[styles.brutalUnitName, { color: g.mu }, softTitleStyle(g), grid.wholeRow as TextStyle]}>
                   {unit.name}
                 </Text>
               ) : null}
@@ -328,9 +346,9 @@ export default function GrammarSyllabusScreen() {
             </View>
           ))}
 
-          {!searching && bigTest.level !== null ? <BigTestCard learnedLang={learnedLang} {...bigTest} /> : null}
+          {!wide && bigTest.level !== null ? bigTestCard : null}
 
-          {!searching ? <Text style={[styles.footNote, { color: g.mu }]}>{s.grammar.footNote}</Text> : null}
+          {!searching ? <Text style={[styles.footNote, { color: g.mu }, wide && (WIDE_MAIN as TextStyle)]}>{s.grammar.footNote}</Text> : null}
         </ScrollView>
       </View>
     );
@@ -470,6 +488,12 @@ export default function GrammarSyllabusScreen() {
     </View>
   );
 }
+
+// CSS grid is react-native-web's; RN's types do not have it. The right column stays in view while the lessons scroll.
+const web = (style: object) => style as unknown as ViewStyle;
+const WIDE_BODY = web({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', columnGap: 28, alignItems: 'start' });
+const WIDE_MAIN = web({ gridColumn: 1 });
+const WIDE_RAIL = web({ gridColumn: 2, gridRow: '1 / span 60', position: 'sticky', top: 16, gap: 12 });
 
 // The tier tags carry their own purple (a fixed brand colour, not a theme token).
 const tagBase = { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 } as const;

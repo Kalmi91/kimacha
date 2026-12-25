@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions, type TextStyle, type ViewStyle } from 'react-native';
 
 import { Text } from '@/components/KText';
 import { LineIcon } from '@/components/SpeakButton';
 import TroubleCat from '@/components/TroubleCat';
+import { STAGE_CONTENT, stageTitle } from '@/components/StartStage';
 import GateLanguages from '@/components/cloud/GateLanguages';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
+import type { BrutalFill } from '@/components/grammar/Brutal';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { howtoSources } from '@/lib/cloud/howto';
@@ -14,13 +16,14 @@ import { currentLanguage, t } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
+import { useWideLayout, wideZoom } from '@/lib/useWideLayout';
 
 const PLAY_ICON = { ios: 'play.fill', android: 'play_arrow', web: 'play_arrow' } as const;
 // On the dimmed poster, the same in every theme.
 const POSTER_LIGHT = 'white';
 const POSTER_DARK = 'black';
 
-function HowtoButton({ testID, label, onPress }: { testID?: string; label: string; onPress: () => void }) {
+function HowtoButton({ testID, label, onPress, fill }: { testID?: string; label: string; fill?: BrutalFill; onPress: () => void }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   return (
@@ -28,6 +31,7 @@ function HowtoButton({ testID, label, onPress }: { testID?: string; label: strin
       testID={testID}
       label={label}
       onPress={onPress}
+      fill={fill}
       brutalStyle={styles.button}
       classicStyle={[styles.button, styles.classicButton, { backgroundColor: colors.tint }]}
       classicTextStyle={[styles.classicButtonText, { color: colors.onTint }]}
@@ -46,8 +50,12 @@ export default function HowtoIntro({ onDone, onSignIn, onLanguage }: { onDone: (
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  // the language row's height comes off the video, so Skip stays on a small screen
-  const videoWidth = Math.max(0, Math.min(width - spacing.xl * 2, (height * 0.7 - tapTarget - spacing.md) * 9 / 16));
+  // A laptop window: the video on the left, as tall as the window allows, the title and the buttons beside it. All of them
+  // keep their place in the tree, so a resize does not stop the video.
+  const wide = useWideLayout();
+  const zoom = web({ zoom: wideZoom(width, height, 'full') });
+  // on a phone the language row's height comes off the video, so Skip stays on a small screen
+  const videoWidth = Math.max(0, wide ? Math.min(width * 0.36, (height - WIDE_MARGIN * 2) * 9 / 16) : Math.min(width - spacing.xl * 2, (height * 0.7 - tapTarget - spacing.md) * 9 / 16));
 
   useEffect(() => {
     const video = videoRef.current;
@@ -69,17 +77,17 @@ export default function HowtoIntro({ onDone, onSignIn, onLanguage }: { onDone: (
 
   return (
     <View testID="howto-screen" style={[styles.container, { backgroundColor: Colors[theme].background }]}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <GateLanguages onChoose={onLanguage} />
-        <TitleText variant="title" style={[styles.title, { color: g.ink }]}>{s.howtoTitle}</TitleText>
+      <ScrollView contentContainerStyle={[styles.scroll, wide && WIDE_GRID]}>
+        <GateLanguages onChoose={onLanguage} style={wide && [WIDE_LANGUAGES, zoom]} />
+        <TitleText variant="title" style={[styles.title, { color: g.ink }, wide && [stageTitle, WIDE_TITLE, zoom as TextStyle]]}>{s.howtoTitle}</TitleText>
         {/* the cat takes the place of the video: under it, it pushed Skip off a small screen */}
         {failed ? (
-          <View style={styles.failed}>
+          <View style={[styles.failed, wide && WIDE_VIDEO]}>
             <TroubleCat testID="howto-failed" detail={s.howtoFailed} strings={trouble} />
             <HowtoButton testID="howto-retry" label={trouble.retry} onPress={retry} />
           </View>
         ) : (
-          <View style={{ width: videoWidth, aspectRatio: 9 / 16 }}>
+          <View testID="howto-video" style={[{ width: videoWidth, aspectRatio: 9 / 16 }, wide && WIDE_VIDEO, wide && styles.wideFrame]}>
             {React.createElement('video', {
               ref: videoRef,
               src: src.video,
@@ -109,15 +117,24 @@ export default function HowtoIntro({ onDone, onSignIn, onLanguage }: { onDone: (
             ) : null}
           </View>
         )}
-        <View style={styles.buttons}>
-          <HowtoButton testID="howto-skip" label={playing && !failed ? s.howtoContinue : s.howtoSkip} onPress={onDone} />
-          <HowtoButton testID="howto-signin" label={s.welcomeSignIn} onPress={onSignIn} />
+        <View style={[styles.buttons, wide && [WIDE_BUTTONS, zoom]]}>
+          <HowtoButton testID="howto-skip" label={playing && !failed ? s.howtoContinue : s.howtoSkip} fill={wide ? 'a' : undefined} onPress={onDone} />
+          <HowtoButton testID="howto-signin" label={s.welcomeSignIn} fill={wide ? 'paper' : undefined} onPress={onSignIn} />
         </View>
       </ScrollView>
       <ScreenFeedback level="-" languagePair={pairOf('es')} currentCard="cloud-howto" />
     </View>
   );
 }
+
+const WIDE_MARGIN = 48;
+// CSS grid is react-native-web's; RN's types do not have it.
+const web = (style: object) => style as unknown as ViewStyle;
+const WIDE_GRID = web({ display: 'grid', gridTemplateColumns: `auto minmax(0, ${STAGE_CONTENT * 1.4}px)`, gridTemplateRows: '1fr auto auto 1fr', columnGap: 88, rowGap: 28, alignItems: 'stretch', justifyContent: 'center', padding: WIDE_MARGIN, paddingTop: WIDE_MARGIN });
+const WIDE_VIDEO = web({ gridColumn: 1, gridRow: '1 / 5', alignSelf: 'center' });
+const WIDE_LANGUAGES = web({ gridColumn: 2, gridRow: 1, alignSelf: 'end', justifyContent: 'flex-start', marginLeft: -spacing.sm });
+const WIDE_TITLE: TextStyle = { ...(web({ gridColumn: 2, gridRow: 2 }) as TextStyle), fontSize: 36, lineHeight: 44 };
+const WIDE_BUTTONS = web({ gridColumn: 2, gridRow: 3 });
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
@@ -129,6 +146,7 @@ const styles = StyleSheet.create({
   playCircle: { width: 80, height: 80, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center', backgroundColor: POSTER_LIGHT },
   playLabel: { color: POSTER_LIGHT, fontSize: fontSize.lg, lineHeight: lineHeight.lg, fontWeight: fontWeight.bold, textAlign: 'center' },
   failed: { width: '100%', maxWidth: 360, gap: spacing.md },
+  wideFrame: { borderRadius: 28, overflow: 'hidden' },
   buttons: { width: '100%', maxWidth: 360, gap: spacing.md },
   // not stretch: with a max width that starts at the left edge once the parent is wider
   button: { alignSelf: 'center', width: '100%', maxWidth: 360 },

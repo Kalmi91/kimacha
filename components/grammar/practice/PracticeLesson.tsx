@@ -140,7 +140,7 @@ export default function PracticeLesson({
   const { page } = practice;
   const progress = useMemo(() => progressFromRows(progressRows, practice), [progressRows, practice]);
   const pct = topicLessonPercent(progressRows, learnedLang, topicId) ?? 0;
-  const accentText = accentColor(g, colors.tint);
+  const accentText = accentColor(g, colors.tintText);
   return (
     <View style={[topicStyles.container, { backgroundColor: colors.background }]}>
       {/* sticky: the title row and the bar stay above the scrolling lesson */}

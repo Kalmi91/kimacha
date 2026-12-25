@@ -36,7 +36,7 @@ export default function TapUsage({ block, contentLang, renderExample }: Props) {
   const isDark = isDarkTheme(theme);
   const g = useGrammarColors();
   const [sel, setSel] = useState(0);
-  const titleColor = accentColor(g, colors.tint);
+  const titleColor = accentColor(g, colors.tintText);
   const title = block.title ? (
     <Text variant="title" style={[styles.title, { color: titleColor }, softCaseStyle(g)]}>{block.title[contentLang] ?? block.title.en}</Text>
   ) : null;

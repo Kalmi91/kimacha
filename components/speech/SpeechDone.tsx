@@ -59,7 +59,7 @@ export default function SpeechDone({ story, run, target, source, fixed, onReview
   );
   const link = (testID: string, label: string, onPress: () => void) => (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={styles.link}>
-      <Text style={[styles.linkText, { color: accentColor(g, colors.tint) }]}>{label}</Text>
+      <Text style={[styles.linkText, { color: accentColor(g, colors.tintText) }]}>{label}</Text>
     </Pressable>
   );
   const frame = { testID: 'speech-screen', target, currentCard: `speech-done:${story.id}`, hideLevelCounter: true } as const;
