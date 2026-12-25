@@ -17,6 +17,10 @@ it('JS hears of the progress once per percent', () => {
   expect(kotlin('loader/Loader.kt')).toContain('    notifiedProgress = 0.0\n    assetLoadProgressBlock = null');
 });
 
+it('a start does not write a log line for every asset', () => {
+  expect(kotlin('launcher/DatabaseLauncher.kt')).not.toContain('embeddedAssetFileMap: ${asset.key},${asset.type} =>');
+});
+
 it('npm ci runs it, on the exact version it is written for', () => {
   const pkg = JSON.parse(read('package.json'));
   expect(pkg.scripts.postinstall).toContain('scripts/patch-expo-updates.mjs');

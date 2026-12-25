@@ -3,6 +3,8 @@
 //     "Row too big to fit into CursorWindow", so a downloaded update never started. The assets have their own table, so the row is
 //     stored without the list; nothing reads the list back from there.
 //   - every finished asset sends the state, with the whole manifest in it, to JS. Now only every percent does.
+//   - every start writes a log line for every asset, each with its own opening of the log file. The file grows by
+//     megabytes with every start. Those lines are gone.
 // Runs as postinstall. The package is pinned to VERSION in package.json, and the install stops (exit 1) when another version is
 // installed or the code to patch is gone: check whether expo-updates copes by itself by then.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -45,6 +47,10 @@ internal fun withoutAssets(manifest: org.json.JSONObject) =
     ],
     ['      assetLoadProgressBlock?.invoke(progress)\n', '      if (progress < 1.0 && progress - notifiedProgress < 0.01) return\n      notifiedProgress = progress\n      assetLoadProgressBlock?.invoke(progress)\n'],
     ['    assetProgressMap = ConcurrentHashMap()\n    assetLoadProgressBlock = null\n', '    assetProgressMap = ConcurrentHashMap()\n    notifiedProgress = 0.0\n    assetLoadProgressBlock = null\n'],
+  ],
+  'launcher/DatabaseLauncher.kt': [
+    ['            this[asset] = filename\n            logger.info("embeddedAssetFileMap: ${asset.key},${asset.type} => ${this[asset]}")\n', `            this[asset] = filename // ${MARK}: not logged one by one\n`],
+    ['          this[asset] = Uri.fromFile(assetFile).toString()\n          logger.info("embeddedAssetFileMap: ${asset.key},${asset.type} => ${this[asset]}")\n', '          this[asset] = Uri.fromFile(assetFile).toString()\n'],
   ],
 };
 
