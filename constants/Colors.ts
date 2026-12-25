@@ -84,6 +84,7 @@ export default {
   'deco-dark': skinColors('deco', 'dark'),
   'deco-light': skinColors('deco', 'light'),
   'loteria-light': skinColors('loteria', 'light'),
+  'loteria-dark': skinColors('loteria', 'dark'),
   'senior-light': skinColors('senior', 'light'),
   'senior-dark': skinColors('senior', 'dark'),
   'konnyu-light': skinColors('konnyu', 'light'),
