@@ -15,7 +15,7 @@ import { SKIN_DECOR } from '@/components/skins';
 import { previewTextStyle } from '@/components/skins/previewText';
 import { SkinBackdrop, SkinCardFrame, SkinHeader, SkinWord } from '@/components/skins/Slots';
 import { Text as KText } from '@/components/KText';
-import { SKINS, type SkinId } from '@/constants/Skins';
+import { SKINS, contrastRatio, type SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
@@ -207,6 +207,19 @@ describe('decor of the 9 E2 themes', () => {
     expect(bars.every((b) => flat(b.props.style).backgroundColor === c.b)).toBe(true);
     expect(flat(view.getByTestId('decor-memphis-circle').props.style).backgroundColor).toBe('#FFD23F');
     expect(flat(view.getByTestId('decor-memphis-triangle').props.style).borderBottomColor).toBe(c.c);
+    view.unmount();
+  });
+
+  it('memphis: at night the shapes take the dark colours, the text over them stays readable', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('memphis');
+    const c = SKINS.memphis.colors.dark!;
+    expect(flat(view.getAllByTestId('decor-memphis-zigzag-bar')[0].props.style).backgroundColor).toBe(c.b);
+    expect(flat(view.getByTestId('decor-memphis-circle').props.style).backgroundColor).toBe(c.extra!.circle);
+    expect(flat(view.getByTestId('decor-memphis-triangle').props.style).borderBottomColor).toBe(c.extra!.triangle);
+    for (const shape of [c.extra!.circle, c.extra!.triangle]) {
+      for (const text of [c.ink, c.mu]) expect(contrastRatio(text, shape)).toBeGreaterThanOrEqual(4.5);
+    }
     view.unmount();
   });
 
