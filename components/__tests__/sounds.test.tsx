@@ -45,7 +45,7 @@ beforeEach(() => jest.clearAllMocks());
 const HU = soundCourse('hu');
 // how many letters the board has, and the languages that the course can be learned from
 const COURSES: [Lang, number, Lang[]][] = [
-  ['hu', 40, ['en', 'es']],
+  ['hu', 40, ['en', 'es', 'de']],
   ['es', 46, ['en', 'hu', 'de']],
   ['de', 50, ['en', 'es', 'hu']],
   ['en', 52, ['es', 'hu', 'de']],
