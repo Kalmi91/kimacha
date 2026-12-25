@@ -1,0 +1,7 @@
+{
+  "name": "app-installer",
+  "version": "1.0.0",
+  "description": "Installs the app's own next APK (sideload build only)",
+  "main": "index.ts",
+  "private": true
+}

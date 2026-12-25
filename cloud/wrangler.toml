@@ -16,7 +16,8 @@ APP_ORIGIN = "https://app.kimacha.com"
 # the hand-over from the old address (move.ts): without this line the old address serves the app itself again
 OLD_ORIGIN = "https://kimacha.kichata.workers.dev"
 
-# the audiobooks (books.ts). Free up to 10 GB: fill it only with scripts/audiobook-upload.mjs, which stops at 8 GB
+# the audiobooks (books.ts) and the updates of the sideload app (updates.ts, under app/). Free up to 10 GB: fill it only with
+# scripts/audiobook-upload.mjs and scripts/app-update.mjs, which stop at 8 GB
 [[r2_buckets]]
 binding = "BOOKS"
 bucket_name = "kimacha-audiobooks"

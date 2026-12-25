@@ -1,0 +1,159 @@
+// The sideload app keeps itself up to date (cloud/updates.ts serves it, scripts/app-update.mjs publishes). Two ways:
+//   - a JS update (lessons, looks, fixes) downloads by itself and runs from the next start on, or at once with "Restart"
+//   - a new APK (native change) is offered; one tap downloads and installs it
+// Only a build with the update key does this: never the web, never the Play build (plugins/withSelfUpdate.js).
+import { useSyncExternalStore } from 'react';
+import { Platform } from 'react-native';
+
+import { appBuildTag } from '@/lib/appBuild';
+import { appInstaller } from '@/modules/app-installer';
+
+const BASE_URL = 'https://app.kimacha.com/updates';
+const CHECK_EVERY_MS = 60 * 60 * 1000;
+
+// Metro inlines both; see lib/buildFlavor.ts.
+const updateKey = (): string | null => (process.env.EXPO_PUBLIC_PLAY_STORE === '1' ? null : process.env.EXPO_PUBLIC_KIMACHA_UPDATE_KEY || null);
+
+export const selfUpdateAvailable = (): boolean => Platform.OS === 'android' && !__DEV__ && updateKey() !== null;
+
+/** /updates/native: the newest APK, in pieces, so a broken download goes on where it stopped. */
+export type NativeUpdate = { versionCode: number; version: string; parts: { bytes: number; sha256: string }[] };
+
+export type UpdateState =
+  | { step: 'idle' | 'checking' | 'latest' | 'offline' }
+  | { step: 'restart' }
+  | { step: 'apk' | 'permission' | 'installing' | 'no-space' | 'failed'; apk: NativeUpdate }
+  | { step: 'downloading'; apk: NativeUpdate; done: number };
+
+/* eslint-disable @typescript-eslint/no-require-imports -- loaded only in a build that updates itself */
+const updates = () => require('expo-updates') as typeof import('expo-updates');
+const files = () => require('@dr.pogodin/react-native-fs') as typeof import('@dr.pogodin/react-native-fs');
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+let state: UpdateState = { step: 'idle' };
+let checkedAt = 0;
+const listeners = new Set<() => void>();
+
+function set(next: UpdateState): void {
+  state = next;
+  listeners.forEach((l) => l());
+}
+
+export function useSelfUpdate(): UpdateState {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => void listeners.delete(l);
+    },
+    () => state,
+  );
+}
+
+export const apkBytes = (apk: NativeUpdate): number => apk.parts.reduce((sum, part) => sum + part.bytes, 0);
+
+/** The running version. After a JS update also when that was published, because the version may be the same as in the APK. */
+export function versionLabel(): string {
+  if (!selfUpdateAvailable()) return appBuildTag();
+  const { isEmbeddedLaunch, createdAt } = updates();
+  return isEmbeddedLaunch || !createdAt ? appBuildTag() : `${appBuildTag()} · ${createdAt.toLocaleString()}`;
+}
+
+const headers = (): Record<string, string> => ({ 'Kimacha-Update-Key': updateKey() ?? '' });
+const apkRoot = (): string => `${files().CachesDirectoryPath}/kimacha-apk`;
+
+async function newerApk(): Promise<NativeUpdate | null> {
+  const res = await fetch(`${BASE_URL}/native`, { headers: headers() });
+  if (res.status === 404) return null; // none published yet
+  if (!res.ok) throw new Error(`update: HTTP ${res.status}`);
+  const apk = (await res.json()) as NativeUpdate;
+  return apk.versionCode > Number(updates().runtimeVersion) ? apk : null;
+}
+
+/** Looks for an update; a JS update is downloaded right away. The automatic check (`byHand` false) runs at most once an hour. */
+export async function checkForUpdate(byHand = false): Promise<void> {
+  if (!selfUpdateAvailable()) return;
+  // something is found or running already
+  if (!['idle', 'latest', 'offline'].includes(state.step)) return;
+  if (!byHand && Date.now() - checkedAt < CHECK_EVERY_MS) return;
+  checkedAt = Date.now();
+  set({ step: 'checking' });
+  try {
+    const apk = await newerApk();
+    if (apk) return set({ step: 'apk', apk });
+    const fs = files();
+    if (await fs.exists(apkRoot())) await fs.unlink(apkRoot()); // the pieces of the APK that runs now
+    const { isAvailable, isRollBackToEmbedded } = await updates().checkForUpdateAsync();
+    if (!isAvailable && !isRollBackToEmbedded) return set({ step: 'latest' });
+    await updates().fetchUpdateAsync();
+    set({ step: 'restart' });
+  } catch (e) {
+    console.warn('selfUpdate: check', e);
+    checkedAt = 0; // the next time the app comes to the front it tries again
+    set({ step: 'offline' });
+  }
+}
+
+export const restartToUpdate = (): Promise<void> => updates().reloadAsync();
+
+async function fetchPieces(apk: NativeUpdate): Promise<string[]> {
+  const fs = files();
+  const dir = `${apkRoot()}/${apk.versionCode}`;
+  await fs.mkdir(dir);
+  const paths: string[] = [];
+  let before = 0;
+  for (const [i, part] of apk.parts.entries()) {
+    const path = `${dir}/${i}`;
+    paths.push(path);
+    // a piece gets its name only when it is whole
+    if (!(await fs.exists(path))) {
+      const start = before;
+      const { promise } = fs.downloadFile({
+        fromUrl: `${BASE_URL}/apk/${apk.versionCode}/${i}`,
+        toFile: `${path}.tmp`,
+        headers: headers(),
+        progressInterval: 500,
+        connectionTimeout: 15000,
+        readTimeout: 20000,
+        progress: ({ bytesWritten }) => set({ step: 'downloading', apk, done: start + Math.min(bytesWritten, part.bytes) }),
+      });
+      const { statusCode } = await promise;
+      if (statusCode !== 200) throw new Error(`piece ${i}: HTTP ${statusCode}`);
+      if ((await fs.hash(`${path}.tmp`, 'sha256')).toLowerCase() !== part.sha256) throw new Error(`piece ${i}: another content`);
+      await fs.moveFile(`${path}.tmp`, path);
+    }
+    before += part.bytes;
+    set({ step: 'downloading', apk, done: before });
+  }
+  return paths;
+}
+
+/** Downloads the offered APK and installs it. It stops at `permission` until the learner allowed it in the phone's settings. */
+export async function installApk(): Promise<void> {
+  if (!('apk' in state) || state.step === 'downloading' || state.step === 'installing') return;
+  const { apk } = state;
+  const installer = appInstaller();
+  if (!installer) return;
+  if (!installer.canInstall()) {
+    if (state.step === 'permission') installer.openInstallSettings();
+    return set({ step: 'permission', apk });
+  }
+  set({ step: 'downloading', apk, done: 0 });
+  try {
+    // the pieces, Android's copy of them, and the installed app next to the old one
+    const { freeSpace } = await files().getFSInfo();
+    if (freeSpace < apkBytes(apk) * 3) return set({ step: 'no-space', apk });
+    const paths = await fetchPieces(apk);
+    set({ step: 'installing', apk });
+    await installer.install(paths); // Android closes the app here
+  } catch (e) {
+    // "Cancel" on Android's own question is not a failure
+    if ((e as { code?: string }).code === 'ERR_INSTALL_ABORTED') return set({ step: 'apk', apk });
+    console.warn('selfUpdate: apk', e);
+    set({ step: 'failed', apk });
+  }
+}
+
+/** Back from the phone's settings with the permission: go on. */
+export function resumeInstall(): void {
+  if (state.step === 'permission' && appInstaller()?.canInstall()) void installApk();
+}

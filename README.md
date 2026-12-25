@@ -177,6 +177,24 @@ part of the normal release path.
 6. Tag the commit `vX.Y.Z` and publish a GitHub Release. `hygiene.yml` warns when a release commit has
    no tag.
 
+### The sideload app updates itself
+
+A sideload APK built with `EXPO_PUBLIC_KIMACHA_UPDATE_KEY` (any 32 or more letters, digits, `-`, `_`; the same value is the
+Worker's secret: `npx wrangler secret put UPDATE_KEY` in `cloud/`) looks for updates by itself (`lib/selfUpdate.ts`). Set it before
+`expo prebuild` and keep it set for Gradle. The variable is never set for the Play build: Google Play does not allow an app that
+updates itself, and Gradle stops when `-PplayStore=true` meets an `android/` folder that was made with it.
+
+```bash
+node scripts/app-update.mjs apk <file.apk>   # a new APK: offered on the phone, one tap downloads and installs it
+node scripts/app-update.mjs js               # only JS and assets changed (about 15 MB): downloads by itself, runs from the next start
+node scripts/app-update.mjs back             # take the JS updates of the newest APK back
+```
+
+Each only says what it would do until `--send` is added. `js` refuses when the native part changed since the APK that is out, or
+when the `EXPO_PUBLIC_*` variables are not the ones that APK had. `apk` and `js` start with the release gate. The files are in the R2
+bucket under `app/`, within the same 8 GB limit as the audiobooks. They carry the keys that are inside the APK, so
+`cloud/updates.ts` gives them only to an app that sends the update key.
+
 ## Web deploy
 
 The web build is served by the Cloudflare Worker in `cloud/`, and goes out by hand from an up-to-date `main`:

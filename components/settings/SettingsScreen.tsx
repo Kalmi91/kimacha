@@ -16,7 +16,6 @@ import { BrutalBox, BrutalSwitch } from '@/components/grammar/Brutal';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import ThemeSwatch from '@/components/skins/ThemeSwatch';
 // version line in Settings, the same tag the feedback rows carry.
-import { appBuildTag } from '@/lib/appBuild';
 import { exportAppLog } from '@/lib/exportAppLog';
 import { languages, pairLabel, supportedPairs } from '@/lib/languages';
 import { articleOptionsFor } from '@/lib/articlePicker';
@@ -28,15 +27,17 @@ import { BIOLOGY_WORD_COUNT } from '@/lib/biology/count';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
+import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
+import { selfUpdateAvailable, versionLabel } from '@/lib/selfUpdate';
 import { reminderAvailable } from '@/lib/dailyReminder';
 import { useNeuralState } from '@/lib/neuralModels';
 import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideDialog } from '@/lib/useWideLayout';
 
-const appVersionLabel = appBuildTag();
+const appVersionLabel = versionLabel();
 
 // The settings row: BrutalBox on the brutalist palette, today's card row on the classic palette.
 function Row({ onPress, children }: { onPress?: () => void; children: ReactNode }) {
@@ -403,6 +404,8 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
 
       {section === 'home' && (
       <>
+      {selfUpdateAvailable() && <SelfUpdateRow Row={Row} />}
+
       {/* app version, small and grey, so the user can tell which build runs. */}
       <Text style={[styles.versionText, { color: colors.tabIconDefault }]}>{appVersionLabel}</Text>
 
