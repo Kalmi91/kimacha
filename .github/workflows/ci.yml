@@ -37,7 +37,10 @@ jobs:
 
       # Full-project typecheck (tsc --noEmit). The exam/data refactor has
       # landed, so no files are excluded anymore.
+      # The course data is typed too, which takes tsc over Node's default 2 GB heap.
       - name: Typecheck
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run typecheck:ci
 
       - name: Lint
