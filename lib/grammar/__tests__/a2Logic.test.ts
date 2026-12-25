@@ -36,7 +36,8 @@ describe.each(A2_TOPICS)('the data of %s', (topic) => {
   it('has unique ids and parsable markup everywhere', () => {
     const ids = [...roundEntries(p, 'test').keys(), ...a2.tables.flatMap((t) => t.cells.map((c) => c.id))];
     expect(new Set(ids).size).toBe(ids.length);
-    for (const e of roundEntries(p, 'test').values()) for (const v of Object.values(e.item)) if (typeof v === 'string') expect(() => parseMarkup(v)).not.toThrow();
+    const texts = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(texts) : []);
+    for (const e of roundEntries(p, 'test').values()) for (const v of texts(e.item)) expect(() => parseMarkup(v)).not.toThrow();
   });
 
   it('has valid categories, answers and unchanged sentences that are not accepted', () => {

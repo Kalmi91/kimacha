@@ -9,6 +9,8 @@ jest.mock('expo-speech', () => ({
   getAvailableVoicesAsync: jest.fn(async () => []),
 }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
+// which word is tappable is checked on every lesson by glossLevelData / huGlossLevelData; looking it up here was most of the run
+jest.mock('@/lib/grammar/glossLevel', () => ({ ...jest.requireActual('@/lib/grammar/glossLevel'), buildLevelGlossMap: () => new Map() }));
 
 let mockTopicId = 'imperfecto';
 jest.mock('expo-router', () => ({

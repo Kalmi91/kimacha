@@ -1,4 +1,5 @@
-// Every item of the 24 A2 lessons renders in its view, its right answer is accepted (English, Hungarian, German) and a wrong one is not.
+// Every item of the 24 A2 lessons renders in its view and its right answer is accepted; the first item of each view also refuses a
+// wrong answer. The items take the three languages in turns: every answer in every language is graded in lib/grammar/__tests__/a2Logic.test.ts.
 
 jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(), getAvailableVoicesAsync: jest.fn(async () => []) }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
@@ -65,13 +66,17 @@ function play(topic: string, lang: Lang, view: string, item: unknown, ok: boolea
 describe.each(A2_TOPICS)('A2 lesson %s', (topic) => {
   const practice = practiceFor('es', topic)!;
   const entries = [...practice.a2!.tables.flatMap((tb) => [...roundEntries(practice, tb.id as never).values()]), ...[...roundEntries(practice, 'test').values()]];
-  it.each(LANGS)('every item renders and its right answer is accepted, a wrong one is not (%s)', (lang) => {
-    setLanguage(lang);
-    for (const e of entries) {
+  it('every item renders and its right answer is accepted, a wrong one is not', () => {
+    const refusedOnce = new Set<string>();
+    entries.forEach((e, n) => {
+      const lang = LANGS[n % LANGS.length];
+      setLanguage(lang);
       const id = (e.item as { id: string }).id;
       expect({ id, lang, ok: play(topic, lang, e.view, e.item, true) }).toEqual({ id, lang, ok: true });
-      if (lang === 'en') expect({ id, lang, ok: play(topic, lang, e.view, e.item, false) }).toEqual({ id, lang, ok: false });
-    }
+      if (refusedOnce.has(e.view)) return;
+      refusedOnce.add(e.view);
+      expect({ id, lang, ok: play(topic, lang, e.view, e.item, false) }).toEqual({ id, lang, ok: false });
+    });
     setLanguage('en');
   });
 });
