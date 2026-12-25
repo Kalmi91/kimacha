@@ -138,11 +138,16 @@ export const SKINS: Record<SkinId, Skin> = {
   loteria: {
     id: 'loteria',
     group: 'kultura',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#F4E3C1', paper: '#FFFFFF', ink: '#111111', mu: '#5A4320', a: '#C8102E', onA: '#FFFFFF', b: '#0072CE',
         extra: { flag1: '#E4007C', flag2: '#FF8200', flag3: '#00A651', flag4: '#0072CE', flag5: '#FFD100' },
+      },
+      // The fiesta after dark: the card's cream becomes the ink, the flags glow and bulbs hang between them.
+      dark: {
+        bg: '#17112B', paper: '#251B42', ink: '#FFEFCF', mu: '#CDB68E', a: '#FF6159', onA: '#17112B', b: '#4DB5FF',
+        extra: { flag1: '#FF4FA3', flag2: '#FF9A2E', flag3: '#2FCB74', flag4: '#3FA9F5', flag5: '#FFD83D', bulb: '#FFE9A8' },
       },
     },
     shape: { borderWidth: 3, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },

@@ -117,6 +117,19 @@ describe('decor of the 9 E1 themes', () => {
     view.unmount();
   });
 
+  it('loteria: at night glowing flags with a bulb between each two, by day no bulbs', async () => {
+    const day = await mountSkin('loteria');
+    expect(day.queryAllByTestId('decor-loteria-bulb')).toHaveLength(0);
+    day.unmount();
+    scheme.mockReturnValue('dark');
+    const night = await mountSkin('loteria');
+    const dark = SKINS.loteria.colors.dark!;
+    expect(night.getAllByTestId('decor-loteria-bulb')).toHaveLength(7);
+    expect(flat(night.getAllByTestId('decor-loteria-bulb')[0].props.style).backgroundColor).toBe(dark.extra!.bulb);
+    expect(flat(night.getByTestId('decor-loteria-number').props.style).backgroundColor).toBe(dark.a);
+    night.unmount();
+  });
+
   it('loteria: the card number is computed from the word (1-54), the card and the word share it through context', async () => {
     const view = await mountUi(
       'loteria',
