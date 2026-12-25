@@ -151,6 +151,8 @@ export const styles = StyleSheet.create({
   // Wide window (the three looks): the card, and after Check the question left and the answer right.
   wideContent: { flexGrow: 1, justifyContent: 'center', paddingTop: 8, paddingBottom: 48 },
   wideCard: { width: '100%', maxWidth: 720, alignSelf: 'center' },
+  // the older themes' framed card: as wide as the buttons under it (DockedAction)
+  wideBox: { width: '100%', maxWidth: 440, alignSelf: 'center' },
   columns: { alignSelf: 'stretch', alignItems: 'center' },
   // Phone, the three looks: measured for the scroll after an answer.
   resultAnchor: { alignSelf: 'stretch' },

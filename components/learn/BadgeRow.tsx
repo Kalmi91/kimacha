@@ -4,7 +4,6 @@ import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
-import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill, type BrutalFill } from '@/components/grammar/Brutal';
 
@@ -38,7 +37,7 @@ type Props = {
   colors: ColorScheme;
   // one line, never wraps: the chips shrink and their labels scale down to fit (the Learn header's five count chips).
   singleLine?: boolean;
-  // the chips share the whole row equally (the Learn header on a laptop).
+  // the chips keep their size and stand evenly over the whole row (the Learn header on a laptop).
   spread?: boolean;
 };
 
@@ -87,7 +86,7 @@ export default function BadgeRow({ items, colors, singleLine = false, spread = f
   const onRowLayout = webFit ? refit : undefined;
   if (g.brutal) {
     return (
-      <View ref={row} style={[styles.row, singleLine && styles.rowSingle]} onLayout={onRowLayout}>
+      <View ref={row} style={[styles.row, singleLine && styles.rowSingle, spread && styles.rowSpread]} onLayout={onRowLayout}>
         {items.map((item, i) => {
           const fill = TONE_FILL[item.tone ?? 'default'];
           return (
@@ -95,8 +94,8 @@ export default function BadgeRow({ items, colors, singleLine = false, spread = f
               key={i}
               fill={fill}
               offset={2}
-              style={[singleLine && styles.chipShrink, spread && styles.chipSpread]}
-              boxStyle={[styles.brutalBadge, singleLine && styles.brutalBadgeSingle, spread && styles.spreadBox]}
+              style={singleLine ? styles.chipShrink : undefined}
+              boxStyle={[styles.brutalBadge, singleLine && styles.brutalBadgeSingle]}
             >
               <Text
                 {...fit}
@@ -115,9 +114,9 @@ export default function BadgeRow({ items, colors, singleLine = false, spread = f
     );
   }
   return (
-    <View ref={row} style={[styles.row, singleLine && styles.rowSingle]} onLayout={onRowLayout}>
+    <View ref={row} style={[styles.row, singleLine && styles.rowSingle, spread && styles.rowSpread]} onLayout={onRowLayout}>
       {items.map((item, i) => (
-        <View key={i} style={[styles.badge, singleLine && styles.chipShrink, spread && styles.chipSpread, spread && styles.spreadBox, { backgroundColor: colors.card }]}>
+        <View key={i} style={[styles.badge, singleLine && styles.chipShrink, { backgroundColor: colors.card }]}>
           <Text
             {...fit}
             ref={(node) => {
@@ -150,8 +149,7 @@ const styles = StyleSheet.create({
   rowSingle: { flexWrap: 'nowrap' },
   // minWidth 0 lets a flex child shrink below its text's natural width.
   chipShrink: { flexShrink: 1, minWidth: 0 },
-  chipSpread: { flex: 1 },
-  spreadBox: { minHeight: HEADER_CHIP.height, alignItems: 'center', justifyContent: 'center' },
+  rowSpread: { justifyContent: 'space-around' },
   badge: {
     paddingHorizontal: 10,
     paddingVertical: 4,

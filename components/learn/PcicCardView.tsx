@@ -559,7 +559,7 @@ export default function PcicCardView({
         keyboardDismissMode={keyboardDismissOnDrag()}
       >
         {wide && <ColumnWidth size={960} />}
-        <View style={wide && !columns && styles.wideCard}>
+        <View style={wide && !columns && (look ? styles.wideCard : styles.wideBox)}>
         <CardShell
           compact
           colors={colors}

@@ -35,7 +35,6 @@ import { Platform, StyleSheet, Text, TextInput, View, type ViewStyle } from 'rea
 import TabLayout from '@/app/(tabs)/_layout';
 import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import ModeChips from '@/components/practice/ModeChips';
-import BadgeRow from '@/components/learn/BadgeRow';
 import BeginnerCard from '@/components/learn/BeginnerCard';
 import LookHeader from '@/components/learn/LookHeader';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
@@ -273,16 +272,18 @@ describe('the numbers above the word card', () => {
     expect(style(phone.getByTestId('learn-count-due')).flex).toBeUndefined();
   });
 
-  it('an older skin: the chips are equally wide only when asked to spread', async () => {
-    const items = [{ label: 'due 5' }, { label: 'new 3' }];
-    const spreads = (view: Awaited<ReturnType<typeof open>>) =>
-      items.map(({ label }) => {
-        let node = view.getByText(label).parent;
-        while (node && style(node).borderRadius === undefined) node = node.parent;
-        return node && style(node).flex;
-      });
-    expect(spreads(await open('classic', <BadgeRow spread colors={Colors.light} items={items} />))).toEqual([1, 1]);
-    expect(spreads(await open('classic', <BadgeRow colors={Colors.light} items={items} />))).toEqual([undefined, undefined]);
+  it('an older skin: the card is as wide as its buttons, a phone has no limit', async () => {
+    size(1440, 900);
+    const framed = async () => {
+      const view = await open('classic', <BeginnerCard sides={{ word: 'yo', translation: 'I' }} itemId="h1" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />);
+      let node = view.getByTestId('intro-word').parent;
+      while (node && style(node).maxWidth !== 440) node = node.parent;
+      view.unmount();
+      return node !== null;
+    };
+    expect(await framed()).toBe(true);
+    size(390, 844);
+    expect(await framed()).toBe(false);
   });
 });
 

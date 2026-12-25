@@ -82,6 +82,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
         ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (
+        <View style={wide && pcicStyles.wideBox}>
         <CardShell compact colors={colors} chip={s.pcic.newWord} chipTone="new">
           <View style={pcicStyles.wordRow}>
             <Text testID="intro-word" style={[styles.word, { color: colors.text }]}>{sides.word}</Text>
@@ -108,6 +109,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
             </View>
           )}
         </CardShell>
+        </View>
         )}
         {wide && dock}
       </ScrollView>
