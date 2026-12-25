@@ -10,6 +10,7 @@ import {
   contrastRatio,
   type SkinId,
 } from '../Skins';
+import { LOOK_ART, SAD_ART, lookArtFor, sadArtFor } from '../lookArt';
 import de from '@/lib/i18n/de';
 import en from '@/lib/i18n/en';
 import es from '@/lib/i18n/es';
@@ -26,9 +27,9 @@ describe('the three looks', () => {
     }
   });
 
-  it('One line (light and dark) and Sweet (light only), with the mockup colours (Sweet text in Lexend: Fredoka has no ő ű)', () => {
+  it('One line and Sweet have a night version, with the mockup colours by day (Sweet text in Lexend: Fredoka has no ő ű)', () => {
     expect(SKINS.vonal.modes).toEqual(['light', 'dark']);
-    expect(SKINS.edes.modes).toEqual(['light']);
+    expect(SKINS.edes.modes).toEqual(['light', 'dark']);
     expect(SKINS.vonal.colors.light).toMatchObject({ bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', border: '#E6E7EA' });
     expect(SKINS.edes.colors.light).toMatchObject({ bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', c: '#E3D0FF' });
     expect(SKINS.vonal.fonts).toEqual({ title: 'Jost', word: 'Jost', body: 'Jost' });
@@ -73,5 +74,25 @@ describe('the three looks', () => {
     expect([en, es, hu, de].map((l) => l.skins.names.vonal)).toEqual(['One line', 'Una línea', 'Egyetlen vonal', 'Eine Linie']);
     expect([en, es, hu, de].map((l) => l.skins.names.edes)).toEqual(['Sweet', 'Dulce', 'Édes', 'Süß']);
     expect([en, es, hu, de].map((l) => l.skins.groups.looks)).toEqual(['New looks', 'Aspectos nuevos', 'Új kinézetek', 'Neue Looks']);
+  });
+});
+
+describe('Sweet at night', () => {
+  const c = SKINS.edes.colors.dark!;
+
+  it('the pink word, the wrong answer, the badge and the word pictures can be read', () => {
+    for (const [fg, bg] of [[c.a, c.paper], [c.a, c.bg], [c.extra!.wrong, c.paper], [c.extra!.danger, c.paper], [c.ink, c.c!], [c.mu, c.extra!.feedbackPaper]]) {
+      expect({ fg, bg, ok: contrastRatio(fg, bg) >= 4.5 }).toEqual({ fg, bg, ok: true });
+    }
+    // the drawings' plum lines and their white parts on the picture's own ground
+    expect(contrastRatio('#5A1238', c.extra!.artBg)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio('#FFFFFF', c.extra!.artBg)).toBeGreaterThanOrEqual(2.5);
+  });
+
+  it('has its own teacups; the light mode keeps the old ones', () => {
+    expect(lookArtFor('sweet', 'light')).toBe(LOOK_ART.sweet);
+    expect(sadArtFor('sweet', 'light')).toBe(SAD_ART.sweet);
+    expect(lookArtFor('sweet', 'dark')).not.toBe(LOOK_ART.sweet);
+    expect(sadArtFor('sweet', 'dark')).not.toBe(SAD_ART.sweet);
   });
 });

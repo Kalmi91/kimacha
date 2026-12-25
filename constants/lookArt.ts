@@ -23,11 +23,14 @@ export const SAD_ART: typeof LOOK_ART = {
 
 // The night drawing of a look with a dark mode; a look that is not here keeps its one picture.
 const NIGHT_ART: Partial<typeof LOOK_ART> = {
-  radio: { source: require('../assets/looks/radio-shelf-night.webp'), ratio: 350 / 172 },
+  sweet: { source: require('../assets/looks/teacup-night.webp'), ratio: LOOK_ART.sweet.ratio },
+  radio: { source: require('../assets/looks/radio-shelf-night.webp'), ratio: LOOK_ART.radio.ratio },
 };
 const NIGHT_SAD_ART: Partial<typeof LOOK_ART> = {
-  radio: { source: require('../assets/looks/sad-radio-night.webp'), ratio: 140 / 88 },
+  sweet: { source: require('../assets/looks/sad-cup-night.webp'), ratio: SAD_ART.sweet.ratio },
+  radio: { source: require('../assets/looks/sad-radio-night.webp'), ratio: SAD_ART.radio.ratio },
 };
 
-export const lookArtFor = (look: NonNullable<Skin['look']>, mode: SkinMode) => (mode === 'dark' && NIGHT_ART[look]) || LOOK_ART[look];
-export const sadArtFor = (look: NonNullable<Skin['look']>, mode: SkinMode) => (mode === 'dark' && NIGHT_SAD_ART[look]) || SAD_ART[look];
+type Look = NonNullable<Skin['look']>;
+export const lookArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_ART[look]) || LOOK_ART[look];
+export const sadArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_SAD_ART[look]) || SAD_ART[look];

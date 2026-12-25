@@ -2,7 +2,7 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
-import { LOOK_ART } from '@/constants/lookArt';
+import { lookArtFor } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
 import { wordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
@@ -15,6 +15,7 @@ import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
@@ -44,6 +45,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
   const size = fitLookWord(sides.word, 54, Math.min(width, NIGHT_MAX_WIDTH) - 80 - 62 - 16, 0.55, fontScale);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
+  const cup = lookArtFor('sweet', useSkin().mode);
   const art = itemId && wordArtFor(itemId) ? itemId : undefined;
   // beside the card (wide window) the cup is bigger and does not take the card's height
   // a word picture takes more height than the cup: at most three quarters, so that all of it is above the buttons
@@ -82,7 +84,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
       )}
       {!sides.image && scale > 0 && !art && (
         <View testID="look-art" style={wide && [styles.side, styles.cup]}>
-          <Image source={LOOK_ART.sweet.source} style={{ width: 210 * scale, height: (210 * scale) / LOOK_ART.sweet.ratio }} accessible={false} />
+          <Image source={cup.source} style={{ width: 210 * scale, height: (210 * scale) / cup.ratio }} accessible={false} />
         </View>
       )}
     </View>

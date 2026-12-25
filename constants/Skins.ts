@@ -293,11 +293,17 @@ export const SKINS: Record<SkinId, Skin> = {
   edes: {
     id: 'edes',
     group: 'looks',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', onB: '#5A1238', c: '#E3D0FF', border: '#FFD3E4',
         extra: { progressTrack: '#FFFFFF', progressFill: '#FF8DB8', wrong: '#B5135B', statusBar: '#FFD3E4', tabBar: '#FFFFFF', feedbackPaper: '#FFF0F6', plainBlank: '1', barEdge: '#FF9CC4', artBg: '#E6DAFA' },
+      },
+      // Night: berry dark ground, plum cards, the light mode's pink on the buttons. artBg stays a mid lilac: the word
+      // pictures have dark plum lines and white parts, both must show.
+      dark: {
+        bg: '#2A0E20', paper: '#3F1932', ink: '#FFE3EF', mu: '#DDA6C2', a: '#FF8DB8', onA: '#3A0A24', b: '#C2185F', onB: '#FFFFFF', c: '#5B3F87', border: '#64304F',
+        extra: { progressTrack: '#200A18', progressFill: '#FF8DB8', wrong: '#FF8DB8', danger: '#FF8A80', statusBar: '#2A0E20', tabBar: '#3F1932', feedbackPaper: '#4D2240', plainBlank: '1', barEdge: '#A34F7C', artBg: '#A48DCB' },
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 7 },
