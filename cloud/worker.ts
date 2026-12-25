@@ -13,12 +13,15 @@ import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EV
 import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
+import { handleUpdates } from './updates';
 
 interface Env {
   ASSETS: Fetcher;
   USERS: DurableObjectNamespace<KimachaUsers>;
-  // the audiobooks (books.ts)
+  // the audiobooks (books.ts) and the updates of the sideload app (updates.ts)
   BOOKS?: R2Bucket;
+  // the key the sideload app sends for its updates. A secret; without it there are none.
+  UPDATE_KEY?: string;
   ADMIN_KEY?: string;
   // where a new crash is announced (the feedback sheet's script). A secret, so that a local `wrangler dev` never writes there.
   CRASH_NOTIFY_URL?: string;
@@ -599,6 +602,8 @@ export default {
     if (pathname.startsWith('/api/')) return env.USERS.get(env.USERS.idFromName('users')).fetch(req);
     const book = await handleBooks(req, env, caches.default);
     if (book) return book;
+    const update = await handleUpdates(req, env);
+    if (update) return update;
     const moved = await handleMove(req, env);
     if (moved) return moved;
     return env.ASSETS.fetch(req);

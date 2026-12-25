@@ -34,6 +34,9 @@ import SpeechFeedback from '@/components/SpeechFeedback';
 import HuAccentIntro from '@/components/HuAccentIntro';
 import ThanksPopup from '@/components/ThanksPopup';
 import LooksSheet from '@/components/LooksSheet';
+import SelfUpdateSheet from '@/components/SelfUpdateSheet';
+import { selfUpdateAvailable } from '@/lib/selfUpdate';
+import { isLooksSheetDue } from '@/lib/looksSheet';
 import { thanksDue } from '@/lib/thanksPopup';
 import LearnTip from '@/components/learn/LearnTip';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
@@ -243,6 +246,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         )}
         {/* The one-time "Four new looks" sheet: after the thank-you popup, and only once the app is where it resumes to. */}
         <LooksSheet returning={returning} waiting={!resumeSettled || (Platform.OS === 'web' && thanksDue())} />
+        {selfUpdateAvailable() && <SelfUpdateSheet waiting={!resumeSettled || (returning && isLooksSheetDue())} />}
         <UsageToast hidden={(segments as string[])[0] === 'onboarding'} />
       </View>
     </NavThemeProvider>
