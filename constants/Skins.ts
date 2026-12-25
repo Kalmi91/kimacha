@@ -264,14 +264,19 @@ export const SKINS: Record<SkinId, Skin> = {
   },
   // One line (look H): white, near-black buttons, one red line (the picture, the active tab, the progress).
   // The mockup red #E0402A is 4.25 under white text, so it is darkened to #D73D28.
+  // Dark: the same red line on pure black. The pictures are drawn in that red, and on any lighter ground it falls under 4.5.
   vonal: {
     id: 'vonal',
     group: 'looks',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', b: '#D73D28', onB: '#FFFFFF', border: '#E6E7EA',
         extra: { progressTrack: '#E6E7EA', progressFill: '#D73D28', wrong: '#D73D28', statusBar: '#FFFFFF', tabBar: '#FFFFFF', feedbackPaper: '#F4F5F7', plainBlank: '1', artBg: '#EDE4D3' },
+      },
+      dark: {
+        bg: '#000000', paper: '#000000', ink: '#F2F3F5', mu: '#A3A8B1', a: '#F2F3F5', onA: '#15171C', b: '#D73D28', onB: '#FFFFFF', border: '#2B2E35',
+        extra: { progressTrack: '#2B2E35', progressFill: '#D73D28', wrong: '#D73D28', statusBar: '#000000', tabBar: '#000000', feedbackPaper: '#15171C', plainBlank: '1', artBg: '#6B6355' },
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 16, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 4, barRadius: 0 },

@@ -26,8 +26,8 @@ describe('the three looks', () => {
     }
   });
 
-  it('One line and Sweet are light only, with the mockup colours (Sweet text in Lexend: Fredoka has no ő ű)', () => {
-    expect(SKINS.vonal.modes).toEqual(['light']);
+  it('One line (light and dark) and Sweet (light only), with the mockup colours (Sweet text in Lexend: Fredoka has no ő ű)', () => {
+    expect(SKINS.vonal.modes).toEqual(['light', 'dark']);
     expect(SKINS.edes.modes).toEqual(['light']);
     expect(SKINS.vonal.colors.light).toMatchObject({ bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', border: '#E6E7EA' });
     expect(SKINS.edes.colors.light).toMatchObject({ bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', c: '#E3D0FF' });
@@ -38,6 +38,13 @@ describe('the three looks', () => {
   it('the red of One line is readable as a fill with white text', () => {
     const c = SKINS.vonal.colors.light!;
     expect(contrastRatio(c.onB!, c.b!)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('One line at night keeps the red of the pictures, readable as text on the ground and as a fill', () => {
+    const { light, dark } = SKINS.vonal.colors;
+    expect(dark!.b).toBe(light!.b);
+    expect(contrastRatio(dark!.b!, dark!.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(dark!.onB!, dark!.b!)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('old looks have no look field', () => {
