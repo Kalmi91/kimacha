@@ -11,10 +11,10 @@ import InlineAction from '@/components/learn/InlineAction';
 import SpeakButton from '@/components/SpeakButton';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, spacing } from '@/constants/Theme';
-import { inLang, SOUND_LETTERS, type SoundLesson, type SoundStep } from '@/lib/grammar/sounds';
+import { inLang, letterOf, soundWord, type SoundLesson, type SoundStep } from '@/lib/grammar/sounds';
+import { useSoundCourse } from '@/lib/grammar/useSoundCourse';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
-import { letterKey, playLetterSound, wordKey } from '@/lib/letterSound';
 import { useTheme } from '@/lib/ThemeContext';
 
 type Step<K extends SoundStep['kind']> = Extract<SoundStep, { kind: K }>;
@@ -35,15 +35,17 @@ function Line({ children, testID }: { children: ReactNode; testID?: string }) {
 
 /** The word of the question: it says itself when the question comes up, and again on every tap. */
 function Heard({ word }: { word: string }) {
-  useEffect(() => playLetterSound(wordKey(word)), [word]);
+  const { playWord } = useSoundCourse();
+  useEffect(() => playWord(word), [playWord, word]);
   return (
     <View style={styles.center}>
-      <SpeakButton testID="sound-play" playing={false} round fill="a" size={96} accessibilityLabel={t().grammar.dictationPlay} iconStyle={styles.playIcon} style={styles.play} onPress={() => playLetterSound(wordKey(word))} />
+      <SpeakButton testID="sound-play" playing={false} round fill="a" size={96} accessibilityLabel={t().grammar.dictationPlay} iconStyle={styles.playIcon} style={styles.play} onPress={() => playWord(word)} />
     </View>
   );
 }
 
 export function ListenStep({ lesson, contentLang, onNext }: Omit<Props<'listen'>, 'step'> & { lesson: SoundLesson }) {
+  const { playLetter } = useSoundCourse();
   const [open, setOpen] = useState<string | null>(null);
   return (
     <>
@@ -58,7 +60,7 @@ export function ListenStep({ lesson, contentLang, onNext }: Omit<Props<'listen'>
             selected={open === letter}
             onPress={() => {
               setOpen(letter);
-              playLetterSound(letterKey(letter));
+              playLetter(letter);
             }}
           />
         ))}
@@ -72,6 +74,7 @@ export function ListenStep({ lesson, contentLang, onNext }: Omit<Props<'listen'>
 // Two words that differ in one sound: hear one, pick it, then hear both and see what the difference is.
 export function PairStep({ step, contentLang, onNext }: Props<'pair'>) {
   const s = t().grammar;
+  const { course, playWord } = useSoundCourse();
   const [picked, setPicked] = useState<string | null>(null);
   const right = picked === step.said;
   return (
@@ -88,7 +91,7 @@ export function PairStep({ step, contentLang, onNext }: Props<'pair'>) {
             state={picked === null ? 'new' : word === step.said ? 'known' : word === picked ? 'mixed' : 'new'}
             onPress={() => {
               if (picked === null) setPicked(word);
-              else playLetterSound(wordKey(word));
+              else playWord(word);
             }}
           />
         ))}
@@ -99,7 +102,7 @@ export function PairStep({ step, contentLang, onNext }: Props<'pair'>) {
           <SoundArt word={step.said} />
           <Line>{s.soundsCompare}</Line>
           {step.options.map((word) => <SoundWordRow key={word} word={word} contentLang={contentLang} />)}
-          {step.letters.map((letter) => <Line key={letter}>{`${letter}: ${inLang(SOUND_LETTERS[letter].hint, contentLang)}`}</Line>)}
+          {step.letters.map((letter) => <Line key={letter}>{`${letter}: ${inLang(course.letters[letter].hint, contentLang)}`}</Line>)}
           <InlineAction tone="next" testID="sound-next" onPress={() => onNext(right ? [] : step.letters)} />
         </>
       ) : null}
@@ -110,6 +113,7 @@ export function PairStep({ step, contentLang, onNext }: Props<'pair'>) {
 // Reads a word together: each step adds a sound. The learner says the whole word first, the last tap checks it.
 export function BlendStep({ step, contentLang, onNext }: Props<'blend'>) {
   const s = t().grammar;
+  const { playLetter, playWord } = useSoundCourse();
   const [heard, setHeard] = useState(0);
   const word = step.steps[step.steps.length - 1];
   const done = heard === step.steps.length;
@@ -125,7 +129,8 @@ export function BlendStep({ step, contentLang, onNext }: Props<'blend'>) {
             empty={i > heard}
             selected={i === heard}
             onPress={() => {
-              playLetterSound(i === 0 ? letterKey(part) : wordKey(part));
+              if (i === 0) playLetter(part);
+              else playWord(part);
               setHeard(Math.max(heard, i + 1));
             }}
           />
@@ -148,7 +153,8 @@ export function BlendStep({ step, contentLang, onNext }: Props<'blend'>) {
 export function BuildStep({ step, contentLang, onNext }: Props<'build'>) {
   const s = t().grammar;
   const { parts, tiles } = step;
-  const word = parts.join('');
+  const { playLetter, playWord } = useSoundCourse();
+  const word = soundWord(parts);
   // the places in `tiles` that are used, in the order of the word
   const [placed, setPlaced] = useState<number[]>([]);
   const [firstTry, setFirstTry] = useState<string[] | null>(null);
@@ -159,11 +165,11 @@ export function BuildStep({ step, contentLang, onNext }: Props<'build'>) {
     const now = [...placed, tile];
     setPlaced(now);
     if (now.length < parts.length) {
-      playLetterSound(letterKey(tiles[tile]));
+      playLetter(tiles[tile]);
       return;
     }
-    playLetterSound(wordKey(word));
-    setFirstTry(firstTry ?? parts.filter((letter, i) => letter !== tiles[now[i]]));
+    playWord(word);
+    setFirstTry(firstTry ?? parts.filter((part, i) => part !== tiles[now[i]]).map(letterOf));
   };
   return (
     <>
@@ -177,7 +183,7 @@ export function BuildStep({ step, contentLang, onNext }: Props<'build'>) {
             letter={tiles[placed[i]] ?? ''}
             empty={i >= placed.length}
             state={done ? 'known' : 'new'}
-            onPress={() => (done ? playLetterSound(letterKey(parts[i])) : setPlaced(placed.filter((_p, n) => n !== i)))}
+            onPress={() => (done ? playLetter(parts[i]) : setPlaced(placed.filter((_p, n) => n !== i)))}
           />
         ))}
       </ChipRow>

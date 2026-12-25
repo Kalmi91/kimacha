@@ -164,7 +164,7 @@ function levelChecks(text, at, level, topicId) {
 const deDir = join(root, 'data', 'games', 'grammar', 'de');
 const huDir = join(root, 'data', 'games', 'grammar-hu', 'de');
 const files = existsSync(deDir) ? readdirSync(deDir).filter((f) => f.endsWith('.json')).sort() : [];
-const BODY_KINDS = new Set(['text', 'table', 'list', 'usage', 'contrast', 'tip']);
+const BODY_KINDS = new Set(['text', 'table', 'list', 'usage', 'contrast', 'tip', 'sounds']);
 const LESSON_KEYS = new Set(['schema', 'topic', 'level', 'title', 'body', 'speak', 'glossary', 'items']);
 const caps = (s) => /^\p{Lu}/u.test(s);
 

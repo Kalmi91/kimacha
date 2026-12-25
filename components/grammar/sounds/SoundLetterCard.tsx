@@ -6,19 +6,22 @@ import SoundArt from '@/components/grammar/sounds/SoundArt';
 import SoundWordRow from '@/components/grammar/sounds/SoundWordRow';
 import Colors from '@/constants/Colors';
 import { fontSize, radius, spacing } from '@/constants/Theme';
-import { inLang, SOUND_LETTERS } from '@/lib/grammar/sounds';
+import { inLang } from '@/lib/grammar/sounds';
+import { useSoundCourse } from '@/lib/grammar/useSoundCourse';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
+import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 
 // How a letter is said: its sign, a line of help, and words with it. The first word shows its picture.
 export default function SoundLetterCard({ letter, contentLang }: { letter: string; contentLang: ContentLang }) {
   const colors = Colors[useTheme().theme];
-  const { ipa, hint, words } = SOUND_LETTERS[letter];
+  const { ipa, hint, words, same } = useSoundCourse().course.letters[letter];
   return (
     <View testID={`sound-card-${letter}`} style={styles.gap}>
       <Card classicStyle={styles.card}>
         <Text style={[styles.text, { color: colors.text }]}>{`${letter}  /${ipa}/`}</Text>
         <Text style={[styles.text, { color: colors.text }]}>{inLang(hint, contentLang)}</Text>
+        {same ? <Text style={[styles.text, { color: colors.text }]}>{`${t().grammar.soundsSame} ${same.join(', ')}`}</Text> : null}
       </Card>
       <SoundArt word={words[0]} />
       {words.map((word) => <SoundWordRow key={word} word={word} contentLang={contentLang} />)}

@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Text } from '@/components/KText';
 import { Card } from '@/components/grammar/Brutal';
 import { ChipRow } from '@/components/grammar/LessonChip';
+import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import SoundLetterCard from '@/components/grammar/sounds/SoundLetterCard';
 import { BlendStep, BuildStep, ListenStep, PairStep } from '@/components/grammar/sounds/SoundSteps';
 import SoundTile from '@/components/grammar/sounds/SoundTile';
@@ -14,40 +15,52 @@ import RoundHeader from '@/components/RoundHeader';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { closeOrCourse } from '@/lib/closeScreen';
-import { inLang, SCORED_QUESTIONS, SOUND_LESSONS, SOUND_LETTERS, soundRound, SOUNDS_PROGRESS_KEY, type SoundLesson } from '@/lib/grammar/sounds';
+import { inLang, SCORED_QUESTIONS, soundCourse, soundRound, soundsProgressKey, soundWord, type SoundLesson } from '@/lib/grammar/sounds';
+import { SoundCourseProvider, useSoundCourse } from '@/lib/grammar/useSoundCourse';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
-import { sourceFor } from '@/lib/languagePair';
+import { sourceFor, type Lang } from '@/lib/languagePair';
 import { useLearner } from '@/lib/learner';
 import { countLearningToday } from '@/lib/learningDay';
-import { letterKey, playLetterSound, stopLetterSound } from '@/lib/letterSound';
+import { stopLetterSound } from '@/lib/letterSound';
 import { useTheme } from '@/lib/ThemeContext';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
 import { awardXp } from '@/lib/xpAward';
 
-const ABC_LESSON = '/grammar/kiejtes-abc';
+const LANGS: readonly string[] = ['hu', 'es', 'de', 'en'] satisfies Lang[];
 
-// The sound lessons of Hungarian, opened from the board on the ABC lesson (components/grammar/sounds/SoundBoard.tsx):
-// `letter` = one letter's card, `lesson` = a round of that lesson.
+// The sound lessons of a language, opened from its board (components/grammar/sounds/SoundBoard.tsx): `letter` = one letter's
+// card, `lesson` = a round of that lesson, neither = the board itself.
 export default function SoundsScreen() {
   const colors = Colors[useTheme().theme];
   const router = useRouter();
-  const { letter, lesson: lessonId } = useLocalSearchParams<{ letter?: string; lesson?: string }>();
+  const params = useLocalSearchParams<{ lang?: string; letter?: string; lesson?: string }>();
+  const lang = (params.lang && LANGS.includes(params.lang) ? params.lang : 'hu') as Lang;
   const { refresh } = useLearner();
   const [contentLang, setContentLang] = useState<ContentLang>('en');
-  useLoadOnMount(useCallback(async () => setContentLang(sourceFor('hu', (await refresh(['direction'])).source) as ContentLang), [refresh]));
+  useLoadOnMount(useCallback(async () => setContentLang(sourceFor(lang, (await refresh(['direction'])).source)), [refresh, lang]));
   useEffect(() => stopLetterSound, []);
 
-  const lesson = SOUND_LESSONS.find((l) => l.id === lessonId);
+  const { lessons, letters } = soundCourse(lang);
+  const lesson = lessons.find((l) => l.id === params.lesson);
   const close = () => closeOrCourse(router);
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      {lesson ? (
-        <LessonRound key={lesson.id} lesson={lesson} contentLang={contentLang} onClose={close} />
-      ) : (
-        <Letter letter={letter && letter in SOUND_LETTERS ? letter : 'a'} contentLang={contentLang} onClose={close} />
-      )}
+      <SoundCourseProvider lang={lang}>
+        {lesson ? (
+          <LessonRound key={lesson.id} lesson={lesson} contentLang={contentLang} onClose={close} />
+        ) : params.letter && params.letter in letters ? (
+          <Letter letter={params.letter} contentLang={contentLang} onClose={close} />
+        ) : (
+          <>
+            <RoundHeader onExit={close} exitTestID="sound-close" xp={false} />
+            <ScrollView contentContainerStyle={styles.body}>
+              <SoundBoard lang={lang} contentLang={contentLang} />
+            </ScrollView>
+          </>
+        )}
+      </SoundCourseProvider>
     </View>
   );
 }
@@ -58,15 +71,16 @@ function Letter({ letter, contentLang, onClose }: PartProps & { letter: string }
   const colors = Colors[useTheme().theme];
   const router = useRouter();
   const s = t().grammar;
-  useEffect(() => playLetterSound(letterKey(letter)), [letter]);
-  const lesson = SOUND_LESSONS.find((l) => l.letters.includes(letter));
-  const similar = SOUND_LETTERS[letter].mix;
+  const { lang, course, playLetter } = useSoundCourse();
+  useEffect(() => playLetter(letter), [playLetter, letter]);
+  const lesson = course.lessons.find((l) => l.letters.includes(letter));
+  const similar = course.letters[letter].mix;
   return (
     <>
       <RoundHeader onExit={onClose} exitTestID="sound-close" xp={false} />
       <ScrollView contentContainerStyle={styles.body}>
         <ChipRow style={styles.center}>
-          <SoundTile testID="sound-letter" letter={letter} selected onPress={() => playLetterSound(letterKey(letter))} />
+          <SoundTile testID="sound-letter" letter={letter} selected onPress={() => playLetter(letter)} />
         </ChipRow>
         <SoundLetterCard letter={letter} contentLang={contentLang} />
         {similar.length > 0 ? (
@@ -77,7 +91,7 @@ function Letter({ letter, contentLang, onClose }: PartProps & { letter: string }
             </ChipRow>
           </>
         ) : null}
-        {lesson ? <InlineAction tone="next" testID="sound-practise" label={s.soundsLesson(lesson.id, inLang(lesson.title, contentLang))} onPress={() => router.replace({ pathname: '/grammar/sounds', params: { lesson: lesson.id } })} /> : null}
+        {lesson ? <InlineAction tone="next" testID="sound-practise" label={s.soundsLesson(lesson.id, inLang(lesson.title, contentLang))} onPress={() => router.replace({ pathname: '/grammar/sounds', params: { lang, lesson: lesson.id } })} /> : null}
       </ScrollView>
     </>
   );
@@ -85,7 +99,8 @@ function Letter({ letter, contentLang, onClose }: PartProps & { letter: string }
 
 function LessonRound({ lesson, contentLang, onClose }: PartProps & { lesson: SoundLesson }) {
   const { persistRow } = useSessionProgress();
-  const [steps, setSteps] = useState(() => soundRound(lesson));
+  const { lang, course } = useSoundCourse();
+  const [steps, setSteps] = useState(() => soundRound(course, lesson));
   const [at, setAt] = useState(0);
   const [right, setRight] = useState(0);
   const [mixed, setMixed] = useState<string[]>([]);
@@ -96,19 +111,19 @@ function LessonRound({ lesson, contentLang, onClose }: PartProps & { lesson: Sou
     const nowRight = right + (wrong?.length === 0 ? 1 : 0);
     const nowMixed = [...new Set([...mixed, ...(wrong ?? [])])];
     if (nowRight > right) {
-      const word = step.kind === 'pair' ? step.said : step.kind === 'build' ? step.parts.join('') : '';
-      awardXp('grammar', `sounds-${lesson.id}:${word}`).catch(() => undefined);
+      const word = step.kind === 'pair' ? step.said : step.kind === 'build' ? soundWord(step.parts) : '';
+      awardXp('grammar', `sounds-${lang}-${lesson.id}:${word}`).catch(() => undefined);
     }
     setRight(nowRight);
     setMixed(nowMixed);
     setAt(at + 1);
     if (at + 1 === steps.length) {
-      persistRow(SOUNDS_PROGRESS_KEY, lesson.id, 'done', { right: nowRight, mixed: nowMixed });
+      persistRow(soundsProgressKey(lang), lesson.id, 'done', { right: nowRight, mixed: nowMixed });
       void countLearningToday().catch(() => undefined);
     }
   };
   const again = () => {
-    setSteps(soundRound(lesson));
+    setSteps(soundRound(course, lesson));
     setAt(0);
     setRight(0);
     setMixed([]);
@@ -134,7 +149,8 @@ function RoundEnd({ lesson, right, mixed, contentLang, onAgain }: { lesson: Soun
   const colors = Colors[useTheme().theme];
   const router = useRouter();
   const s = t().grammar;
-  const following = SOUND_LESSONS[SOUND_LESSONS.indexOf(lesson) + 1];
+  const { lang, course, playLetter } = useSoundCourse();
+  const following = course.lessons[course.lessons.indexOf(lesson) + 1];
   const button = (testID: string, label: string, onPress: () => void) => (
     <ActionButton testID={testID} label={label} onPress={onPress} fill="paper" classicStyle={[styles.button, { borderColor: colors.tint }]} classicTextStyle={[styles.buttonText, { color: colors.tint }]} />
   );
@@ -145,7 +161,7 @@ function RoundEnd({ lesson, right, mixed, contentLang, onAgain }: { lesson: Soun
         <Text style={[styles.text, { color: colors.text }]}>{mixed.length > 0 ? s.soundsStillMixed : s.soundsNoneMixed}</Text>
         {mixed.length > 0 ? (
           <ChipRow>
-            {mixed.map((letter) => <SoundTile key={letter} testID={`sound-mixed-${letter}`} letter={letter} state="mixed" onPress={() => playLetterSound(letterKey(letter))} />)}
+            {mixed.map((letter) => <SoundTile key={letter} testID={`sound-mixed-${letter}`} letter={letter} state="mixed" onPress={() => playLetter(letter)} />)}
           </ChipRow>
         ) : null}
       </Card>
@@ -156,9 +172,9 @@ function RoundEnd({ lesson, right, mixed, contentLang, onAgain }: { lesson: Soun
         {button('sound-grammar', s.soundsToGrammar, () => router.push(`/grammar/${lesson.grammar.topic}` as never))}
       </Card>
       {following ? (
-        <InlineAction tone="next" testID="sound-following" label={s.soundsLesson(following.id, inLang(following.title, contentLang))} onPress={() => router.replace({ pathname: '/grammar/sounds', params: { lesson: following.id } })} />
+        <InlineAction tone="next" testID="sound-following" label={s.soundsLesson(following.id, inLang(following.title, contentLang))} onPress={() => router.replace({ pathname: '/grammar/sounds', params: { lang, lesson: following.id } })} />
       ) : (
-        <InlineAction tone="next" testID="sound-board-back" label={s.soundsBack} onPress={() => (router.canGoBack() ? router.back() : router.replace(ABC_LESSON as never))} />
+        <InlineAction tone="next" testID="sound-board-back" label={s.soundsBack} onPress={() => (router.canGoBack() ? router.back() : router.replace({ pathname: '/grammar/sounds', params: { lang } }))} />
       )}
       {button('sound-again', s.soundsAgain, onAgain)}
     </>

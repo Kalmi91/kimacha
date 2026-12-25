@@ -145,7 +145,11 @@ export default {
     spotDelete: '(remove it)',
     orderHint: 'Put the words in order',
     dictationHint: 'Listen and type what you hear',
-    // the letter sounds of the ABC lesson (components/grammar/LetterSounds.tsx)
+    // the letters and sounds (components/grammar/sounds)
+    soundsTitle: 'Letters and sounds',
+    soundsBlurb: 'Every letter with its sound, and eight short lessons',
+    soundsVowelsPlain: 'Vowels',
+    soundsSame: 'Sounds the same as:',
     soundsVowels: 'Vowels: short on top, long below',
     soundsConsonants: 'Consonants',
     soundsKnown: 'I know it',

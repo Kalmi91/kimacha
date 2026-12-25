@@ -5,6 +5,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import type { Lang } from '@/lib/languagePair';
 import { closeOrCourse } from '@/lib/closeScreen';
 import { grammarKindCounts } from '@/lib/games/content';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
@@ -444,7 +445,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
               ? lessonButton('grammar-start-tabledeck', s.grammar.practiceTable(tableDeckCells.length), () => router.push(`/grammar/deck/${topicId}` as never), true, true)
               : undefined
           }
-          soundBoard={lesson.body.some((b) => b.kind === 'sounds') ? <SoundBoard contentLang={contentLang as ContentLang} /> : undefined}
+          soundBoard={lesson.body.some((b) => b.kind === 'sounds') ? <SoundBoard lang={learnedLang as Lang} contentLang={contentLang as ContentLang} /> : undefined}
           renderTableDrill={(tables, index) => {
             // a tableDrill block: a group's own deck (only these tables' cells); the bottom button keeps the whole lesson.
             const n = tableDrillCells(tableDeckCells, tables).length;

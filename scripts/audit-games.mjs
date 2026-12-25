@@ -685,7 +685,7 @@ function auditLessonBody(topic, path, learned) {
         });
         break;
       case 'sounds':
-        // the letters and words are data/grammar/sounds-hu.json (components/__tests__/sounds.test.tsx checks them)
+        // the letters and words are data/grammar/sounds-<lang>.json (components/__tests__/sounds.test.tsx checks them)
         checkLangs(block.title, `${blockPath} title`);
         break;
       case 'tableDrill':

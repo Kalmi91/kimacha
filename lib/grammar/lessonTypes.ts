@@ -178,8 +178,8 @@ export type LessonBlock =
       confusables?: string;
     }
   | { kind: 'tip'; text: Lang4 }
-  // the board of the Hungarian letters and the sound lessons behind it (components/grammar/sounds/SoundBoard.tsx,
-  // data/grammar/sounds-hu.json). An older app ignores the block.
+  // the board of the letters and the sound lessons behind it (components/grammar/sounds/SoundBoard.tsx,
+  // data/grammar/sounds-<lang>.json). An older app ignores the block.
   | { kind: 'sounds'; id: string; title: Lang4 }
   // a "practice these tables" button (app/grammar/[topic].tsx): the table deck with only the cells of the named tables
   // (their `id`s), progress kept apart from the full-lesson deck. Put right after the last of its tables.

@@ -1,4 +1,5 @@
 {
+  "vowels": [["a", "e", "i", "o", "ö", "u", "ü"], ["á", "é", "í", "ó", "ő", "ú", "ű"]],
   "words": {
     "alma": {"en": "apple", "es": "manzana", "art": "h6760"},
     "hat": {"en": "six", "es": "seis", "art": "h6310"},
