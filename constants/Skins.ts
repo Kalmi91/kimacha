@@ -413,9 +413,10 @@ export const SKINS: Record<SkinId, Skin> = {
   bauhaus: {
     id: 'bauhaus',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#F1EDE4', paper: '#FFFFFF', ink: '#111111', mu: '#444444', a: '#E32D1D', onA: '#FFFFFF', b: '#1E4E9C', c: '#F2C12E' },
+      dark: { bg: '#141311', paper: '#23211D', ink: '#F1EDE4', mu: '#B9B3A6', a: '#F2503B', onA: '#141311', b: '#5C8FE6', onB: '#141311', c: '#F2C12E' },
     },
     shape: { borderWidth: 0, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },
     fonts: { title: 'Jost-Bold', word: 'Jost-Bold', body: 'Jost' },
