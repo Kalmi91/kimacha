@@ -213,11 +213,16 @@ export const SKINS: Record<SkinId, Skin> = {
   kawaii: {
     id: 'kawaii',
     group: 'hangulat',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFF1EC', paper: '#FFFFFF', ink: '#5A3E4B', mu: '#896673', a: '#BFF0DC', onA: '#1E5E46', b: '#E5DBFF', onB: '#4B3A80',
         border: '#FFD1C1', extra: { icon: '#FF8FA3' },
+      },
+      // Bedtime: a plum room, the same mint and lavender pastels, a dusty pink frame; the face sleeps (components/skins/kawaii.tsx).
+      dark: {
+        bg: '#2B1D31', paper: '#3A2943', ink: '#FFEAE4', mu: '#D6B4C6', a: '#BFF0DC', onA: '#1B523D', b: '#D3C4FF', onB: '#3B2B6E',
+        border: '#7A5470', extra: { icon: '#FF9DB0' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border' },

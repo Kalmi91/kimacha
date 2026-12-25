@@ -91,6 +91,7 @@ export default {
   'retro95-light': skinColors('retro95', 'light'),
   'y2k-light': skinColors('y2k', 'light'),
   'kawaii-light': skinColors('kawaii', 'light'),
+  'kawaii-dark': skinColors('kawaii', 'dark'),
   'gamer-dark': skinColors('gamer', 'dark'),
   'night-dark': skinColors('night', 'dark'),
   'vonal-light': skinColors('vonal', 'light'),

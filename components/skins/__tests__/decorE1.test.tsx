@@ -266,6 +266,16 @@ describe('decor of the 9 E1 themes', () => {
     expect(flat(view.getByTestId('decor-kawaii-face').props.style).borderColor).toBe(icon);
     expect(view.getByTestId('decor-kawaii-heart')).toBeTruthy();
     expect(flat(view.getByText('♥').props.style).color).toBe(icon);
+    expect(view.queryByTestId('decor-kawaii-zz')).toBeNull();
+    view.unmount();
+  });
+
+  it('kawaii: in dark mode the face sleeps ("z z") in the dark icon color', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kawaii');
+    const icon = SKINS.kawaii.colors.dark?.extra?.icon;
+    expect(flat(view.getByTestId('decor-kawaii-face').props.style).borderColor).toBe(icon);
+    expect(view.getByTestId('decor-kawaii-zz')).toBeTruthy();
     view.unmount();
   });
 
