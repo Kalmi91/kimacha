@@ -13,13 +13,14 @@ import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
+import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
-// Look D (Sweet), the new-word card: a white card with scalloped top and bottom, a lilac "new" badge, the word in the
+// Look D (Sweet), the new-word card: a white card with scalloped top and bottom, a lilac "New word" badge, the word in the
 // handwritten font with a round pink speaker, the teacup (or the word's own picture) under the card. Short screen /
 // large font: the picture goes first.
 
@@ -55,12 +56,12 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
       <View style={[styles.cardBlock, wide && styles.side]}>
         <Scallops color={g.paper} top />
         <View testID="learn-card" style={[styles.card, { backgroundColor: g.paper }]}>
-          <Text style={[styles.badge, { backgroundColor: g.c, color: g.ink }]}>{s.pcic.newBadge}</Text>
-          <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>
+          <Text style={[styles.badge, { backgroundColor: g.c, color: g.ink }]}>{s.pcic.newWord}</Text>
           <View style={styles.row}>
             <Text variant="word" testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.ceil(size * 1.76), paddingHorizontal: Math.ceil(size * 0.15) }]}>{sides.word}</Text>
             <SpeakButton testID="intro-speak-word" onPress={say.word} size={52} round tones={{ bg: g.bg, icon: g.a }} />
           </View>
+          <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
           <WebSoundHint langs={[target]} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (

@@ -11,13 +11,14 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
+import WordMeaning from '@/components/learn/WordMeaning';
 import { wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
 // Look E (Rooftop night), the new-word card of the night skin only: a picture box above the card, the card with the
-// meaning and the "New word" badge on top, the word big in the accent with a round speaker button, the example below.
+// "New word" badge on top, the word big in the accent with a round speaker button, its meaning and the example below.
 // The picture is never on a question before the answer: this card is only the A1 beginner card of a word shown for the first time.
 // Short screen / large system font: the picture box shrinks first and goes away; the word and the buttons never.
 const BOX_RATIO = 348 / 180;
@@ -88,14 +89,12 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
     <View testID="night-word" style={[styles.wrap, wide && styles.wideWrap]}>
       {!sides.image && (wide ? <View style={styles.side}><NightWordArt itemId={itemId} g={g} /></View> : <NightWordArt itemId={itemId} g={g} />)}
       <View testID="learn-card" style={[styles.card, wide && styles.side, { backgroundColor: g.paper, borderColor: g.b }]}>
-        <View style={styles.topRow}>
-          <Text testID="intro-translation" style={[styles.meaning, { color: g.mu }]}>{sides.translation}</Text>
-          <Text style={[styles.badge, { color: g.b, borderColor: g.b }]}>{s.pcic.newBadge}</Text>
-        </View>
+        <Text style={[styles.badge, { color: g.b, borderColor: g.b }]}>{s.pcic.newWord}</Text>
         <View style={styles.wordRow}>
           <Text testID="intro-word" style={[styles.word, { color: g.a, fontSize: size, lineHeight: Math.round(size * 1.18) }]}>{sides.word}</Text>
           {speakBtn('intro-speak-word', say.word)}
         </View>
+        <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.text }]} />
         <WebSoundHint langs={[target]} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
@@ -119,9 +118,8 @@ const styles = StyleSheet.create({
   artBox: { alignSelf: 'center', borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
   art: { width: '100%', height: 'auto', aspectRatio: BOX_RATIO },
   card: { width: '100%', borderWidth: 1, borderRadius: 16, paddingVertical: 18, paddingHorizontal: 20, gap: 8 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  meaning: { fontSize: 20, flexShrink: 1 },
-  badge: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 3, fontSize: 15, fontWeight: '600', overflow: 'hidden' },
+  meaning: { fontSize: 22, lineHeight: 30 },
+  badge: { alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 3, fontSize: 15, fontWeight: '600', overflow: 'hidden' },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   word: { fontWeight: '600', flexShrink: 1 },
   exampleBlock: { marginTop: 6, gap: 2 },
