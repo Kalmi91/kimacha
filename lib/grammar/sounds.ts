@@ -2,6 +2,7 @@
 // the same way: listen, which one do you hear, read together, build. The recordings are made by scripts/letter-sounds.py.
 import course from '@/data/grammar/sounds-hu.json';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
+import { letterKey, wordKey } from '@/lib/letterSound';
 import { shuffleArray } from '@/lib/shuffle';
 
 export const SOUNDS_PROGRESS_KEY = 'grammar-sounds';
@@ -13,11 +14,13 @@ const EXTRA_LETTERS = 2;
 type Text = { en: string; es: string };
 /** `art`: a card id whose picture (data/wordArt.ts) belongs to the word. */
 type SoundWord = Text & { art?: string };
-type SoundLetter = { ipa: string; hint: Text; words: string[]; mix: string[] };
+type SoundSign = { ipa: string; hint: Text; words: string[] };
+type SoundLetter = SoundSign & { mix: string[] };
 type SoundPair = { words: string[]; letters: string[] };
 export type SoundLesson = {
   id: string;
   title: Text;
+  /** What it teaches: letters of the board, or spellings (SOUND_SPELLINGS). */
   letters: string[];
   tip: Text;
   pairs: SoundPair[];
@@ -31,7 +34,17 @@ export type SoundLesson = {
 
 export const SOUND_WORDS: Record<string, SoundWord> = course.words;
 export const SOUND_LETTERS: Record<string, SoundLetter> = course.letters;
+/** Two or more letters that are said as one sound and are not on the board: a long consonant (ggy), or t and j that meet (tj).
+ * `like`: the letter it sounds like. */
+export const SOUND_SPELLINGS: Record<string, SoundSign & { like: string }> = course.spellings;
 export const SOUND_LESSONS: SoundLesson[] = course.lessons;
+
+export const soundSign = (sign: string): SoundSign => SOUND_LETTERS[sign] ?? SOUND_SPELLINGS[sign];
+const likeLetter = (sign: string) => SOUND_SPELLINGS[sign]?.like ?? sign;
+/** What a sign plays when it is taught: a letter its sound, a spelling a word with it. */
+export const signKey = (sign: string) => (sign in SOUND_SPELLINGS ? wordKey(SOUND_SPELLINGS[sign].words[0]) : letterKey(sign));
+/** What a sign plays inside a word that is being built. */
+export const partKey = (sign: string) => letterKey(likeLetter(sign));
 
 const VOWEL_PAIRS = ['aá', 'eé', 'ií', 'oó', 'öő', 'uú', 'üű'];
 /** The board, seven letters a row: the short vowels, their long pairs under them, then the consonants. */
@@ -71,7 +84,11 @@ export function soundRound(lesson: SoundLesson): SoundStep[] {
     ...pick(lesson.pairs, PAIR_QUESTIONS).map(({ words, letters }): SoundStep => ({ kind: 'pair', options: words, said: pick(words, 1)[0], letters })),
     ...lesson.blend.map((steps): SoundStep => ({ kind: 'blend', steps })),
     ...pick(lesson.build, BUILD_QUESTIONS).map((parts): SoundStep => {
-      const extra = pick(lesson.letters.filter((l) => !parts.includes(l)), EXTRA_LETTERS);
+      // the letter a spelling sounds like is the best wrong tile; a letter that sounds the same (j and ly) would be unfair
+      const like = parts.filter((part) => part in SOUND_SPELLINGS).map(likeLetter);
+      const sounds = parts.map((part) => soundSign(part).ipa);
+      const others = lesson.letters.filter((l) => !sounds.includes(soundSign(l).ipa));
+      const extra = [...like, ...pick(others, EXTRA_LETTERS)].slice(0, EXTRA_LETTERS);
       return { kind: 'build', parts, tiles: shuffleArray([...parts, ...extra], seed()) };
     }),
   ];

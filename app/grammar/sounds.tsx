@@ -14,7 +14,7 @@ import RoundHeader from '@/components/RoundHeader';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { closeOrCourse } from '@/lib/closeScreen';
-import { inLang, SCORED_QUESTIONS, SOUND_LESSONS, SOUND_LETTERS, soundRound, SOUNDS_PROGRESS_KEY, type SoundLesson } from '@/lib/grammar/sounds';
+import { inLang, SCORED_QUESTIONS, signKey, SOUND_LESSONS, SOUND_LETTERS, soundRound, SOUNDS_PROGRESS_KEY, type SoundLesson } from '@/lib/grammar/sounds';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
 import { sourceFor } from '@/lib/languagePair';
@@ -145,7 +145,7 @@ function RoundEnd({ lesson, right, mixed, contentLang, onAgain }: { lesson: Soun
         <Text style={[styles.text, { color: colors.text }]}>{mixed.length > 0 ? s.soundsStillMixed : s.soundsNoneMixed}</Text>
         {mixed.length > 0 ? (
           <ChipRow>
-            {mixed.map((letter) => <SoundTile key={letter} testID={`sound-mixed-${letter}`} letter={letter} state="mixed" onPress={() => playLetterSound(letterKey(letter))} />)}
+            {mixed.map((letter) => <SoundTile key={letter} testID={`sound-mixed-${letter}`} letter={letter} state="mixed" onPress={() => playLetterSound(signKey(letter))} />)}
           </ChipRow>
         ) : null}
       </Card>

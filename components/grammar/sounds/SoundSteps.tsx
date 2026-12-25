@@ -11,7 +11,7 @@ import InlineAction from '@/components/learn/InlineAction';
 import SpeakButton from '@/components/SpeakButton';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, spacing } from '@/constants/Theme';
-import { inLang, SOUND_LETTERS, type SoundLesson, type SoundStep } from '@/lib/grammar/sounds';
+import { inLang, partKey, signKey, soundSign, type SoundLesson, type SoundStep } from '@/lib/grammar/sounds';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { t } from '@/lib/i18n';
 import { letterKey, playLetterSound, wordKey } from '@/lib/letterSound';
@@ -58,7 +58,7 @@ export function ListenStep({ lesson, contentLang, onNext }: Omit<Props<'listen'>
             selected={open === letter}
             onPress={() => {
               setOpen(letter);
-              playLetterSound(letterKey(letter));
+              playLetterSound(signKey(letter));
             }}
           />
         ))}
@@ -99,7 +99,7 @@ export function PairStep({ step, contentLang, onNext }: Props<'pair'>) {
           <SoundArt word={step.said} />
           <Line>{s.soundsCompare}</Line>
           {step.options.map((word) => <SoundWordRow key={word} word={word} contentLang={contentLang} />)}
-          {step.letters.map((letter) => <Line key={letter}>{`${letter}: ${inLang(SOUND_LETTERS[letter].hint, contentLang)}`}</Line>)}
+          {step.letters.map((letter) => <Line key={letter}>{`${letter}: ${inLang(soundSign(letter).hint, contentLang)}`}</Line>)}
           <InlineAction tone="next" testID="sound-next" onPress={() => onNext(right ? [] : step.letters)} />
         </>
       ) : null}
@@ -159,7 +159,7 @@ export function BuildStep({ step, contentLang, onNext }: Props<'build'>) {
     const now = [...placed, tile];
     setPlaced(now);
     if (now.length < parts.length) {
-      playLetterSound(letterKey(tiles[tile]));
+      playLetterSound(partKey(tiles[tile]));
       return;
     }
     playLetterSound(wordKey(word));
@@ -177,7 +177,7 @@ export function BuildStep({ step, contentLang, onNext }: Props<'build'>) {
             letter={tiles[placed[i]] ?? ''}
             empty={i >= placed.length}
             state={done ? 'known' : 'new'}
-            onPress={() => (done ? playLetterSound(letterKey(parts[i])) : setPlaced(placed.filter((_p, n) => n !== i)))}
+            onPress={() => (done ? playLetterSound(partKey(parts[i])) : setPlaced(placed.filter((_p, n) => n !== i)))}
           />
         ))}
       </ChipRow>

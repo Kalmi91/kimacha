@@ -28,8 +28,16 @@ BATCH = 8
 
 # In Hungarian the voice says "zs" as "s", so words with it are spoken in a language that writes the same sounds as ž.
 FOREIGN = {'zseb': ('Žeb.', 'hr'), 'zsír': ('Žír.', 'sk'), 'dzsem': ('Džem.', 'hr'), 'dzseki': ('Džeki.', 'hr')}
-# A syllable that Whisper writes as the nearest real word.
-HEARD_AS = {'tí': 'ti'}
+# Said in two parts, so that the voice holds the consonant; it is long here though it is written once.
+SAID = {'bodza': 'Bod-dza.'}
+# What Whisper writes for a syllable, for a word that sounds like another, or for a long consonant that it does not tell from a short one.
+HEARD_AS = {'tí': {'ti'}, 'tu': {'tú'}, 'sö': {'ső'}, 'fü': {'fű'}, 'csikk': {'csik'}, 'ín': {'in'}, 'ponty': {'ponti'}, 'bánja': {'bánya'},
+            'esett': {'eset'}, 'kasza': {'kassa'}, 'kassza': {'kasza', 'kassa'}, 'vassal': {'vasal'}}
+# So these pairs are not told apart by Whisper but by the length of the consonant, in ms: a short one has at most, a long one at least this.
+SHORT_MS = {'eset': 100, 'épen': 90, 'keten': 90, 'kasza': 130, 'vasal': 120}
+LONG_MS = {'esett': 120, 'éppen': 120, 'ketten': 120, 'kassza': 160, 'vassal': 150, 'bodza': 110}
+# The voice holds these too short even so: the consonant is played this much slower.
+STRETCH = {'bodza': 0.6, 'esett': 0.8, 'kassza': 0.75, 'vassal': 0.75}
 SHORT_VOWELS = 'aeioöuü'
 LONG_VOWELS = 'áéíóőúű'
 # These can be said alone; the other consonants keep the start of an ö after them.
@@ -114,6 +122,30 @@ def sound(voice: sherpa_onnx.OfflineTts, letter: str) -> tuple[np.ndarray, float
     return cut, min(1, max(0.6, len(cut) / RATE / NOISE_S))
 
 
+def consonant(audio: np.ndarray) -> tuple[int, int]:
+    """The consonant in the middle of a word, in STEPs: the longest stretch that is quiet or hisses, away from both ends."""
+    size = 3 * STEP
+    level = np.array([np.sqrt(np.mean(audio[i:i + size] ** 2)) for i in range(0, len(audio) - size, STEP)])
+    flags = noise_frames(audio) | (level < level.max() * 0.2)
+    edge = len(flags) // 5
+    flags[:edge] = flags[-edge:] = False
+    return longest_run(flags)
+
+
+def good_length(word: str, audio: np.ndarray) -> bool:
+    start, end = consonant(audio)
+    return LONG_MS.get(word, 0) <= (end - start) * 10 <= SHORT_MS.get(word, 10_000)
+
+
+def slower(audio: np.ndarray, start: int, end: int, tempo: float) -> np.ndarray:
+    """The same sound with one part of it slowed down, at the same pitch."""
+    graph = (f'[0]atrim=end_sample={start},asetpts=PTS-STARTPTS[a];[0]atrim={start / RATE}:{end / RATE},asetpts=PTS-STARTPTS,atempo={tempo}[b];'
+             f'[0]atrim=start_sample={end},asetpts=PTS-STARTPTS[c];[a][b]acrossfade=d=0.006[ab];[ab][c]acrossfade=d=0.006')
+    raw = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
+    done = subprocess.run(['ffmpeg', '-loglevel', 'error', *raw, '-i', '-', '-filter_complex', graph, *raw, '-'], input=audio.astype('<f4').tobytes(), capture_output=True, check=True)
+    return np.frombuffer(done.stdout, dtype='<f4')
+
+
 def heard(listener: sherpa_onnx.OfflineRecognizer, takes: list[np.ndarray]) -> list[str]:
     stream = listener.create_stream()
     stream.accept_waveform(RATE, np.concatenate([part for take in takes for part in (take, np.zeros(int(0.7 * RATE), dtype=np.float32))]))
@@ -150,15 +182,20 @@ def main() -> None:
         wrong = []
         for i in range(0, len(todo), BATCH):
             batch = todo[i:i + BATCH]
-            takes = [speak(voice, word.capitalize() + '.') for word in batch]
+            takes = [speak(voice, SAID.get(word, word.capitalize() + '.')) for word in batch]
             text = heard(listener, clear + takes)[len(clear):]
             for n, (word, take) in enumerate(zip(batch, takes)):
-                if len(text) == len(batch) and text[n] == HEARD_AS.get(word, word):
+                if len(text) == len(batch) and text[n] in {word} | HEARD_AS.get(word, set()) and good_length(word, take):
+                    if word in STRETCH:
+                        start, end = consonant(take)
+                        take = slower(take, start * STEP, (end + 1) * STEP, STRETCH[word])
                     save(f'w-{slug(word)}', take)
                 else:
                     wrong.append(word)
             print(batch, '->', text, flush=True)
         todo = wrong
+        if not todo:
+            break
     for letter in letters:
         if not (OUT / f'l-{slug(letter)}.mp3').exists():
             save(f'l-{slug(letter)}', *sound(voice, letter))

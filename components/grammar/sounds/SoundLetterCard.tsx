@@ -6,14 +6,14 @@ import SoundArt from '@/components/grammar/sounds/SoundArt';
 import SoundWordRow from '@/components/grammar/sounds/SoundWordRow';
 import Colors from '@/constants/Colors';
 import { fontSize, radius, spacing } from '@/constants/Theme';
-import { inLang, SOUND_LETTERS } from '@/lib/grammar/sounds';
+import { inLang, soundSign } from '@/lib/grammar/sounds';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { useTheme } from '@/lib/ThemeContext';
 
 // How a letter is said: its sign, a line of help, and words with it. The first word shows its picture.
 export default function SoundLetterCard({ letter, contentLang }: { letter: string; contentLang: ContentLang }) {
   const colors = Colors[useTheme().theme];
-  const { ipa, hint, words } = SOUND_LETTERS[letter];
+  const { ipa, hint, words } = soundSign(letter);
   return (
     <View testID={`sound-card-${letter}`} style={styles.gap}>
       <Card classicStyle={styles.card}>

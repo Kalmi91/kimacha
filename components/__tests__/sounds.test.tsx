@@ -5,7 +5,7 @@ import SoundsScreen from '@/app/grammar/sounds';
 import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
 import { lessonFor } from '@/lib/grammar/syllabus';
-import { BUILD_QUESTIONS, CONSONANTS, letterState, PAIR_QUESTIONS, SOUND_LESSONS, SOUND_LETTERS, SOUND_WORDS, soundRound, VOWEL_ROWS } from '@/lib/grammar/sounds';
+import { BUILD_QUESTIONS, CONSONANTS, letterState, PAIR_QUESTIONS, SOUND_LESSONS, SOUND_LETTERS, SOUND_SPELLINGS, SOUND_WORDS, soundRound, soundSign, VOWEL_ROWS } from '@/lib/grammar/sounds';
 import { letterKey, wordKey } from '@/lib/letterSound';
 import { LETTER_SOUND_FILES } from '@/lib/letterSoundFiles';
 import { makeLetterSoundPlayer } from '@/lib/letterSoundPlayer';
@@ -57,11 +57,31 @@ describe('the data', () => {
   it('every word that a letter or a lesson names is in the word list', () => {
     const named = [
       ...letters.flatMap((l) => SOUND_LETTERS[l].words),
+      ...Object.values(SOUND_SPELLINGS).flatMap((spelling) => spelling.words),
       ...SOUND_LESSONS.flatMap((l) => [...l.pairs.flatMap((p) => p.words), ...l.blend.map((steps) => steps[steps.length - 1]), ...l.build.map((parts) => parts.join(''))]),
     ];
     expect([...new Set(named)].sort()).toEqual(Object.keys(SOUND_WORDS).sort());
     expect(letters.filter((l) => !SOUND_LETTERS[l].words.every((w) => w.includes(l)))).toEqual([]);
     expect(letters.flatMap((l) => SOUND_LETTERS[l].mix).filter((l) => !letters.includes(l))).toEqual([]);
+  });
+
+  it('the lessons teach the whole board', () => {
+    const taught = SOUND_LESSONS.flatMap((l) => l.letters);
+    expect(new Set(taught).size).toBe(taught.length);
+    expect([...taught].sort()).toEqual([...letters, ...Object.keys(SOUND_SPELLINGS)].sort());
+    expect(Object.values(SOUND_SPELLINGS).filter((spelling) => !letters.includes(spelling.like))).toEqual([]);
+  });
+
+  it('a word to build has the letter its spelling sounds like as a wrong tile, and never two tiles with one sound', () => {
+    for (const lesson of SOUND_LESSONS) {
+      for (const step of Array.from({ length: 20 }, () => soundRound(lesson)).flat()) {
+        if (step.kind !== 'build') continue;
+        step.parts.filter((part) => part in SOUND_SPELLINGS).slice(0, 2).forEach((part) => expect(step.tiles).toContain(SOUND_SPELLINGS[part].like));
+        const wrong = [...step.tiles];
+        step.parts.forEach((part) => wrong.splice(wrong.indexOf(part), 1));
+        expect(wrong.filter((tile) => step.parts.some((part) => soundSign(part).ipa === soundSign(tile).ipa))).toEqual([]);
+      }
+    }
   });
 
   it('a lesson asks only letters that it or a lesson before it taught, and leads to a grammar lesson', () => {
