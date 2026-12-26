@@ -219,8 +219,8 @@ const styles = StyleSheet.create({
   slot: { overflow: 'hidden', justifyContent: 'flex-end' },
   content: { flexShrink: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
   origin: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
-  // over the navigator, which is drawn after it
-  inHeader: { position: 'absolute', left: 0, right: 0, zIndex: 1, elevation: 1 },
+  // over the navigator, which is drawn after it. No elevation: Android draws its shadow as a grey bar across the header while the view fades.
+  inHeader: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
   toast: { maxWidth: '90%' },
   pill: { borderRadius: 999 },
   box: { paddingHorizontal: 18, paddingVertical: 4 },
