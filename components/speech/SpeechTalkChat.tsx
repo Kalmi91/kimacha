@@ -106,7 +106,7 @@ export default function SpeechTalkChat({ target, focus, talk, blind, onBlind, on
       {error !== null && (
         <View style={styles.errRow}>
           {errText !== '' && (keyTrouble ? (
-            <Text testID="speech-talk-error" style={[styles.errText, { color: colors.danger }]}>{errText}</Text>
+            <Text testID="speech-talk-error" style={[styles.errText, { color: colors.dangerText }]}>{errText}</Text>
           ) : (
             <View style={styles.errCat}><TroubleCat testID="speech-talk-trouble" detailTestID="speech-talk-error" detail={errText} small /></View>
           ))}

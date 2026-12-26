@@ -280,9 +280,9 @@ export default function ExamRoundScreen() {
           {rows.map((r, i) => (
             <View key={r.n} testID={`exam-round-gap-${r.n}`} style={styles.gapRow}>
               {r.ok ? (
-                <Text style={[styles.gapLine, { color: colors.success }]}>{`✓ ${r.n} ${wordOf(i, r.picked)}`}</Text>
+                <Text style={[styles.gapLine, { color: colors.successText }]}>{`✓ ${r.n} ${wordOf(i, r.picked)}`}</Text>
               ) : (
-                <Text style={[styles.gapLine, { color: colors.danger }]}>
+                <Text style={[styles.gapLine, { color: colors.dangerText }]}>
                   {`✗ ${r.n} ${wordOf(i, r.picked)} → `}
                   <Text style={styles.bold}>{wordOf(i, r.right)}</Text>
                 </Text>

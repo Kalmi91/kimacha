@@ -28,7 +28,7 @@ function expectWordFix() {
   expect(screen.getByTestId('cloze-fix-typed-1')).toHaveTextContent('por');
   expect(style('cloze-fix-typed-1').textDecorationLine).toBe('line-through');
   expect(screen.getByTestId('cloze-fix-right-1')).toHaveTextContent('para');
-  expect(style('cloze-fix-right-1').color).toBe(Colors[mockTheme as 'light'].danger);
+  expect(style('cloze-fix-right-1').color).toBe(Colors[mockTheme as 'light'].dangerText);
   for (const i of [0, 2]) expect(screen.queryByTestId(`cloze-fix-typed-${i}`)).toBeNull();
   // no letter comparison beside it
   expect(screen.queryByTestId('answer-compare-typed')).toBeNull();

@@ -149,7 +149,7 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
       {chat.asking && <Text testID="maria-permission" style={[styles.note, { color: colors.textMuted }]}>{mx.permLine}</Text>}
       {!busy && unanswered(state) && (
         <View style={styles.row}>
-          <Text testID="maria-error" style={[styles.errText, { color: colors.danger }]}>{errText}</Text>
+          <Text testID="maria-error" style={[styles.errText, { color: colors.dangerText }]}>{errText}</Text>
           {button('maria-retry', sx.retry, () => void chat.retry())}
         </View>
       )}
@@ -173,12 +173,12 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
             <View key={`${turn.at}-${i}`} style={mine ? styles.rowMe : styles.rowAi}>
               <View testID={mine ? 'maria-bubble-me' : 'maria-bubble-ai'} style={[styles.bubble, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: mine ? colors.tint : colors.card }]}>
                 <Text style={[styles.bubbleText, { color: mine ? colors.onTint : colors.text }]}>
-                  {mine ? turn.text : marked(turn, colors.success, (w) => toggle(`${turn.at}:${w}`))}
+                  {mine ? turn.text : marked(turn, colors.successText, (w) => toggle(`${turn.at}:${w}`))}
                 </Text>
                 {!mine && <SpeakButton testID={`maria-replay-${i}`} accessibilityLabel={sx.listenAgain} onPress={() => chat.say(turn.text)} style={styles.press} iconStyle={styles.toolIcon} />}
               </View>
               {!mine && turn.fix && !turn.text.toLowerCase().includes(turn.fix.right.toLowerCase()) && (
-                <Text testID="maria-fix" style={[styles.note, { color: colors.success }]}>{turn.fix.right}</Text>
+                <Text testID="maria-fix" style={[styles.note, { color: colors.successText }]}>{turn.fix.right}</Text>
               )}
               {!mine && turn.words?.filter((w) => shown.has(`${turn.at}:${w.word}`)).map((w) => (
                 <Text key={w.word} testID={`maria-gloss-${w.word}`} style={[styles.note, { color: colors.textMuted }]}>{sx.meaning(w.word, w.gloss)}</Text>

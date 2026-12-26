@@ -101,7 +101,7 @@ export default function ExamTilesCard({ prompt, answerTokens, acceptTokens, sent
           <View style={styles.reveal}>
             <ResultBadge correct={false} label={s.games.wrongFeedback} />
             <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.correctAnswer}</Text>
-            <Text testID="exam-correct-answer" style={[styles.revealText, { color: colors.success }]}>
+            <Text testID="exam-correct-answer" style={[styles.revealText, { color: colors.successText }]}>
               {sentence ?? answerTokens.join(' ')}
             </Text>
           </View>

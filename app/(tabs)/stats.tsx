@@ -128,21 +128,21 @@ export default function StatsScreen() {
         <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
           {/* spell out the unit, a bare number left it unclear that
               today's app time is counted in minutes. */}
-          <Text style={tileValueStyle(colors.tint)}>{s.stats.minutes(usage.today)}</Text>
+          <Text style={tileValueStyle(colors.tintText)}>{s.stats.minutes(usage.today)}</Text>
           <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.today}</Text>
         </Card>
         <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          <Text style={tileValueStyle(colors.tint)}>{usage.thisWeek}</Text>
+          <Text style={tileValueStyle(colors.tintText)}>{usage.thisWeek}</Text>
           <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.thisWeek}</Text>
         </Card>
       </View>
       <View style={styles.tileRow}>
         <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          <Text style={tileValueStyle(colors.tint)}>{usage.allTimeTotal}</Text>
+          <Text style={tileValueStyle(colors.tintText)}>{usage.allTimeTotal}</Text>
           <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.allTime}</Text>
         </Card>
         <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          <Text style={tileValueStyle(colors.tint)}>{usage.daysActive}</Text>
+          <Text style={tileValueStyle(colors.tintText)}>{usage.daysActive}</Text>
           <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.daysActive}</Text>
         </Card>
       </View>
@@ -182,7 +182,7 @@ export default function StatsScreen() {
         ) : (
           <>
             <Text style={styles.goalDoneEmoji}>🏆</Text>
-            <Text variant="title" style={[styles.goalDoneTitle, { color: colors.success }]}>{s.stats.goalReached}</Text>
+            <Text variant="title" style={[styles.goalDoneTitle, { color: colors.successText }]}>{s.stats.goalReached}</Text>
           </>
         )}
       </Card>
@@ -256,7 +256,7 @@ export default function StatsScreen() {
         <Card classicStyle={styles.scheduleCard} style={styles.scheduleOuter}>
           <View style={styles.scheduleRow}>
             <Text style={[styles.scheduleLabel, { color: colors.text }]}>{s.stats.scheduleDueNow}</Text>
-            <Text style={[styles.scheduleValue, { color: colors.tint }]}>
+            <Text style={[styles.scheduleValue, { color: colors.tintText }]}>
               {s.stats.scheduleWords(schedule.dueNow)}
             </Text>
           </View>

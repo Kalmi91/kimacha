@@ -249,7 +249,7 @@ export default function SmallTalkGame() {
       keepFieldAboveDock={typing && answering}
     >
       <View style={styles.box}>
-        <Text style={[styles.caption, { color: colors.tint }]}>{titles[part]}</Text>
+        <Text style={[styles.caption, { color: colors.tintText }]}>{titles[part]}</Text>
         <Text style={[styles.setting, { color: colors.textMuted }]}>{topic.title[currentLanguage() as keyof SmallTalkTopic['title']] ?? topic.title.en}</Text>
 
         {part === 'build' && item && buildText && (
@@ -268,7 +268,7 @@ export default function SmallTalkGame() {
         {pair && (
           <>
             <Card {...card}>
-              <Text style={[styles.caption, { color: colors.tint }]}>{part === 'asks' ? sx.answerIt : sx.askIt}</Text>
+              <Text style={[styles.caption, { color: colors.tintText }]}>{part === 'asks' ? sx.answerIt : sx.askIt}</Text>
               {part === 'asks' ? (
                 <>
                   <Text testID="smalltalk-question" style={[styles.big, { color: colors.text }]}>{pair.q.es}</Text>
@@ -297,13 +297,13 @@ export default function SmallTalkGame() {
                 <Text style={[styles.hint, { color: colors.textMuted }]}>{state.right ? sx.matched : sx.rightAnswers}</Text>
                 {state.right ? (
                   <View testID="smalltalk-matched">
-                    <Text style={[styles.big, { color: colors.success }]}>{picked.es}</Text>
+                    <Text style={[styles.big, { color: colors.successText }]}>{picked.es}</Text>
                     <Text style={[styles.meaning, { color: colors.textMuted }]}>{picked.en}</Text>
                   </View>
                 ) : (
                   pair.answers.map((a, n) => (
                     <View key={n} testID={`smalltalk-right-${n}`}>
-                      <Text style={[styles.lineText, { color: colors.success }]}>{a.es}</Text>
+                      <Text style={[styles.lineText, { color: colors.successText }]}>{a.es}</Text>
                       <Text style={[styles.meaning, { color: colors.textMuted }]}>{a.en}</Text>
                     </View>
                   ))
@@ -313,7 +313,7 @@ export default function SmallTalkGame() {
             {part === 'swap' && state.done && state.right === false && (
               <Card {...card}>
                 <Text style={[styles.hint, { color: colors.textMuted }]}>{sx.rightQuestion}</Text>
-                <Text testID="smalltalk-right-question" style={[styles.big, { color: colors.success }]}>{pair.q.es}</Text>
+                <Text testID="smalltalk-right-question" style={[styles.big, { color: colors.successText }]}>{pair.q.es}</Text>
                 <SpeakButton testID="smalltalk-listen-question" accessibilityLabel={sx.listen} onPress={() => say(pair.q.es)} style={styles.speakBtn} iconStyle={styles.speakIcon} />
               </Card>
             )}
@@ -367,7 +367,7 @@ export default function SmallTalkGame() {
             )}
             {answering && micOk && !typing && (
               <Pressable testID="smalltalk-type" accessibilityRole="button" onPress={() => setTypingOpen(true)} style={styles.link}>
-                <Text style={[styles.linkText, { color: colors.tint }]}>{sx.typeInstead}</Text>
+                <Text style={[styles.linkText, { color: colors.tintText }]}>{sx.typeInstead}</Text>
               </Pressable>
             )}
           </>

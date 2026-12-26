@@ -67,7 +67,7 @@ export default function CloudWelcome({ onLoggedIn, thirdLabel, onThird, onLangua
             fill="paper"
             brutalStyle={styles.button}
             classicStyle={[styles.button, styles.classicButton, { borderWidth: 1, borderColor: colors.tint }]}
-            classicTextStyle={[styles.classicButtonText, { color: colors.tint }]}
+            classicTextStyle={[styles.classicButtonText, { color: colors.tintText }]}
           />
         </View>
       </ScrollView>

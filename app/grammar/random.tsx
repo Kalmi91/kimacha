@@ -352,7 +352,7 @@ export default function RandomRoundScreen() {
               <>
                 <Text style={[styles.missedLabel, { color: colors.textMuted, textAlign: 'center' }]}>{t().exam.correctAnswer}</Text>
                 <View testID={ok ? 'random-feedback-green' : undefined}>
-                  <Text testID="random-feedback-answer" style={[styles.missedAnswer, { color: colors.success }]}>
+                  <Text testID="random-feedback-answer" style={[styles.missedAnswer, { color: colors.successText }]}>
                     {q.review.answer}
                   </Text>
                 </View>
@@ -490,7 +490,7 @@ export default function RandomRoundScreen() {
                       {pct === null ? s.answersSoFar(ev?.answers.length ?? 0) : `${pct}%`}
                     </Text>
                     {topicTicked(ev, () => topicKindCount(data.learnedLang, data.contentLang, id)) && (
-                      <Text testID={`random-end-ticked-${id}`} style={[styles.rowValue, { color: colors.success }]}>
+                      <Text testID={`random-end-ticked-${id}`} style={[styles.rowValue, { color: colors.successText }]}>
                         {`✓ ${s.ticked}`}
                       </Text>
                     )}

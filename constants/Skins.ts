@@ -216,8 +216,8 @@ export const SKINS: Record<SkinId, Skin> = {
     modes: ['light'],
     colors: {
       light: {
-        bg: '#FFF1EC', paper: '#FFFFFF', ink: '#5A3E4B', mu: '#896673', a: '#BFF0DC', onA: '#1E5E46', b: '#E5DBFF', onB: '#4B3A80',
-        border: '#FFD1C1', extra: { icon: '#FF8FA3' },
+        bg: '#FFF1EC', paper: '#FFFFFF', ink: '#5A3E4B', mu: '#81606C', a: '#BFF0DC', onA: '#1E5E46', b: '#E5DBFF', onB: '#4B3A80',
+        border: '#FFD1C1', extra: { icon: '#FF8FA3', tintText: '#1C7852' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border' },
@@ -363,7 +363,7 @@ export const SKINS: Record<SkinId, Skin> = {
     group: 'hangulat',
     modes: ['light', 'dark'],
     colors: {
-      light: { bg: '#FAFAF7', paper: '#FAFAF7', ink: '#1A1A1A', mu: '#6A6A65', a: '#1A1A1A', onA: '#FAFAF7', extra: { dot: '#D2462F' } },
+      light: { bg: '#FAFAF7', paper: '#FAFAF7', ink: '#1A1A1A', mu: '#666661', a: '#1A1A1A', onA: '#FAFAF7', extra: { dot: '#D2462F' } },
       dark: { bg: '#121212', paper: '#121212', ink: '#EDEDE8', mu: '#9A9A95', a: '#EDEDE8', onA: '#121212', extra: { dot: '#E0583F' } },
     },
     shape: { borderWidth: 0, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },
@@ -421,7 +421,7 @@ export const SKINS: Record<SkinId, Skin> = {
     modes: ['light'],
     colors: {
       light: {
-        bg: '#FFE6F7', paper: '#FFFFFF', ink: '#6B2D7B', mu: '#8A5998', a: '#E3008C', onA: '#FFFFFF', b: '#E3D4FF', onB: '#5B3A8C',
+        bg: '#FFE6F7', paper: '#FFFFFF', ink: '#6B2D7B', mu: '#875795', a: '#E3008C', onA: '#FFFFFF', b: '#E3D4FF', onB: '#5B3A8C',
         border: '#F3B7E6',
       },
     },
@@ -545,7 +545,7 @@ export const SKINS: Record<SkinId, Skin> = {
     group: 'hangulat',
     modes: ['light', 'dark'],
     colors: {
-      light: { bg: '#F8FAFC', paper: '#FFFFFF', ink: '#1E293B', mu: '#64748B', a: '#2563EB', onA: '#FFFFFF', b: '#EC4899' },
+      light: { bg: '#F8FAFC', paper: '#FFFFFF', ink: '#1E293B', mu: '#5C6B80', a: '#2563EB', onA: '#FFFFFF', b: '#EC4899' },
       dark: { bg: '#0F172A', paper: '#1E293B', ink: '#F1F5F9', mu: '#94A3B8', a: '#3B82F6', onA: '#0F172A', b: '#EC4899' },
     },
     shape: BRUTAL_SHAPE,

@@ -266,7 +266,7 @@ export default function SituationGame() {
                   wrong && styles.chipWrong,
                 ]}
               >
-                <Text style={[styles.chipText, { color: used ? colors.tabIconDefault : wrong ? colors.danger : colors.onTint }, used && styles.hidden]}>{wrong ? `✗ ${w}` : w}</Text>
+                <Text style={[styles.chipText, { color: used ? colors.tabIconDefault : colors.onTint }, used && styles.hidden]}>{wrong ? `✗ ${w}` : w}</Text>
               </Pressable>
             );
           })}
@@ -288,7 +288,7 @@ export default function SituationGame() {
       scrollKey={step === 'build' ? `${state.index}:${cardH}` : step === 'fill' && state.index > 0 ? `fill:${state.index}` : undefined}
     >
       <View style={styles.box}>
-        <Text style={[styles.caption, { color: colors.tint }]}>{titles[step]}</Text>
+        <Text style={[styles.caption, { color: colors.tintText }]}>{titles[step]}</Text>
         <Text style={[styles.setting, { color: colors.textMuted }]}>{`${situation.title[source]}: ${situation.setting[source]}`}</Text>
 
         {word && (
@@ -324,7 +324,7 @@ export default function SituationGame() {
                   <Text style={[styles.lineText, styles.lineBody, { color: colors.text }]}>
                     {parts ? parts.before : text}
                     {parts && (
-                      <Text style={{ color: filled ? colors.success : gapNo === state.index ? colors.tint : colors.tabIconDefault, fontWeight: fontWeight.bold }}>
+                      <Text style={{ color: filled ? colors.successText : gapNo === state.index ? colors.tintText : colors.tabIconDefault, fontWeight: fontWeight.bold }}>
                         {filled ? parts.answer : BLANK}
                       </Text>
                     )}
@@ -359,7 +359,7 @@ export default function SituationGame() {
               {step === 'questions' && !state.done && <Text style={[styles.hint, { color: colors.textMuted }]}>{sx.answerHint(target)}</Text>}
             </Card>
             {step === 'questions' && state.wrong > 0 && line.answers && (
-              <Text testID="situations-model" style={[styles.model, { color: colors.success }]}>{sx.model(line.answers[0])}</Text>
+              <Text testID="situations-model" style={[styles.model, { color: colors.successText }]}>{sx.model(line.answers[0])}</Text>
             )}
             {heard && (
               <AnswerFeedbackBox
@@ -376,7 +376,7 @@ export default function SituationGame() {
                       <Text
                         key={n}
                         testID={w.right ? 'situations-said-right' : 'situations-said-wrong'}
-                        style={[styles.saidWord, { color: w.right ? colors.success : colors.danger }, !w.right && styles.struck]}
+                        style={[styles.saidWord, { color: w.right ? colors.successText : colors.dangerText }, !w.right && styles.struck]}
                       >
                         {w.word}
                       </Text>
@@ -425,7 +425,7 @@ export default function SituationGame() {
             )}
             {!state.done && micOk && !typing && (
               <Pressable testID="situations-type" accessibilityRole="button" onPress={() => setTypingOpen(true)} style={styles.link}>
-                <Text style={[styles.linkText, { color: colors.tint }]}>{sx.typeInstead}</Text>
+                <Text style={[styles.linkText, { color: colors.tintText }]}>{sx.typeInstead}</Text>
               </Pressable>
             )}
           </>

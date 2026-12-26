@@ -52,9 +52,9 @@ export default function MockPlayer({ audio, id, lines, canSpeak, testKey }: Prop
       ) : null}
       {(!canSpeak || audio.failed) && (
         <>
-          {!canSpeak && <Text style={[styles.body, { color: colors.warning }]}>{s.noVoice}</Text>}
+          {!canSpeak && <Text style={[styles.body, { color: colors.warningText }]}>{s.noVoice}</Text>}
           <Pressable testID={`mock-transcript-toggle${suffix}`} accessibilityRole="button" style={styles.linkBox} onPress={() => setShowTranscript((v) => !v)}>
-            <Text style={[styles.link, { color: colors.tint }]}>{showTranscript ? s.hideTranscript : s.showTranscript}</Text>
+            <Text style={[styles.link, { color: colors.tintText }]}>{showTranscript ? s.hideTranscript : s.showTranscript}</Text>
           </Pressable>
           {showTranscript && (
             <Text testID={`mock-transcript${suffix}`} style={[styles.small, { color: colors.textMuted }]}>

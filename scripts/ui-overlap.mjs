@@ -102,6 +102,10 @@ const ROUTES = {
   'practice-answered': { path: '/practice', onboarded: true, seed: 'practice', docked: true, steps: [{ testId: 'practice-action' }, { testId: 'practice-option-0' }], ready: 'practice-explanation' },
   // Speak tab (beta speechTab, on by default): the story list with the level row.
   speak: { path: '/speak', onboarded: true, ready: 'speech-levels' },
+  // Texts in the state colours (known / mixed up, new, the correct answer): on the page, on a card and in a result box.
+  sounds: { path: '/grammar/sounds', onboarded: true, ready: 'sound-board' },
+  'small-test': { path: '/grammar/small-test', onboarded: true, ready: 'small-test-intro' },
+  'big-test-answered': { path: '/grammar/big-test', onboarded: true, steps: [{ testId: 'big-test-option-0' }], ready: 'big-test-feedback' },
 };
 // The docked Check button of the Learn card: a testID on the Neo-brutalist branch, the label on the Classic one.
 const CHECK = { testId: 'learn-docked-action', text: '✓ Check' };

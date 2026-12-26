@@ -69,7 +69,7 @@ export default function LearnMatchWindow({ window: win, colors, onDone }: Props)
         onPress={press}
         style={[styles.tile, { backgroundColor: bg, borderColor: border }]}
       >
-        <Text style={[styles.tileText, { color: matched ? success : colors.text }]}>{matched ? `${item.text} ✓` : item.text}</Text>
+        <Text style={[styles.tileText, { color: matched ? colors.successText : colors.text }]}>{matched ? `${item.text} ✓` : item.text}</Text>
       </Pressable>
     );
   };

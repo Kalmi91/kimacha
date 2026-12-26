@@ -50,7 +50,7 @@ export default function BoardScreen() {
   const errorLine = b.error === 'offline' ? (
     <TroubleCat testID="board-error" detail={s.offline} small />
   ) : b.error ? (
-    <Text testID="board-error" style={[styles.note, { color: colors.danger }]}>{s[b.error]}</Text>
+    <Text testID="board-error" style={[styles.note, { color: colors.dangerText }]}>{s[b.error]}</Text>
   ) : null;
   const button = (testID: string, label: string, onPress: () => void, enabled = true) => (
     <Pressable

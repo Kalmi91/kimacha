@@ -24,7 +24,7 @@ export default function MockTaskFrame({ instruction, hint, glossary, children }:
   const [showGlossary, setShowGlossary] = useState(false);
   return (
     <View style={styles.wrap}>
-      <Text testID="mock-instruction" style={[styles.instruction, { color: colors.tint }]}>
+      <Text testID="mock-instruction" style={[styles.instruction, { color: colors.tintText }]}>
         {instruction}
       </Text>
       <Text style={[styles.hint, { color: colors.textMuted }]}>{hint}</Text>
@@ -32,7 +32,7 @@ export default function MockTaskFrame({ instruction, hint, glossary, children }:
       {glossary.length > 0 && (
         <View style={styles.glossary}>
           <Pressable testID="mock-glossary-toggle" accessibilityRole="button" style={styles.linkBox} onPress={() => setShowGlossary((v) => !v)}>
-            <Text style={[styles.link, { color: colors.tint }]}>{showGlossary ? s.glossaryHide : s.glossaryShow(glossary.length)}</Text>
+            <Text style={[styles.link, { color: colors.tintText }]}>{showGlossary ? s.glossaryHide : s.glossaryShow(glossary.length)}</Text>
           </Pressable>
           {showGlossary &&
             glossary.map((e) => (

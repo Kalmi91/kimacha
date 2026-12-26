@@ -28,7 +28,7 @@ export default function PickStatementsTask({ task, answer, onAnswer, target, can
   return (
     <MockTaskFrame instruction={task.instruction} hint={s.mockHintPick(task.pick)} glossary={glossary}>
       {task.audio?.length ? <MockPlayer audio={audio} id="task" lines={task.audio} canSpeak={canSpeak} /> : task.text ? <MockTextBox testID="mock-passage" text={task.text} scroll /> : null}
-      <Text testID="mock-pick-count" style={[styles.bold, { color: picked >= task.pick ? colors.tint : colors.textMuted }]}>
+      <Text testID="mock-pick-count" style={[styles.bold, { color: picked >= task.pick ? colors.tintText : colors.textMuted }]}>
         {s.mockPickCount(picked, task.pick)}
       </Text>
       <View style={styles.options}>

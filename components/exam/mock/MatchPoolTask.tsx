@@ -46,7 +46,7 @@ export default function MatchPoolTask({ task, answer, onAnswer, target, canSpeak
         const unfolded = !!open[opt.id];
         return (
           <Card key={opt.id} classicStyle={styles.optionCard} boxStyle={styles.optionCardBox}>
-            <Text testID={`mock-card-${opt.id}`} style={[styles.bold, { color: colors.tint }]}>
+            <Text testID={`mock-card-${opt.id}`} style={[styles.bold, { color: colors.tintText }]}>
               {`${letterOf(i)}${opt.title ? `. ${opt.title}` : ''}`}
             </Text>
             <Text style={[styles.body, { color: colors.text }]} numberOfLines={long && !unfolded ? 3 : undefined}>
@@ -54,7 +54,7 @@ export default function MatchPoolTask({ task, answer, onAnswer, target, canSpeak
             </Text>
             {long && (
               <Pressable testID={`mock-card-toggle-${opt.id}`} accessibilityRole="button" style={styles.linkBox} onPress={() => setOpen((o) => ({ ...o, [opt.id]: !unfolded }))}>
-                <Text style={[styles.link, { color: colors.tint }]}>{unfolded ? s.mockShowLess : s.mockShowMore}</Text>
+                <Text style={[styles.link, { color: colors.tintText }]}>{unfolded ? s.mockShowLess : s.mockShowMore}</Text>
               </Pressable>
             )}
           </Card>

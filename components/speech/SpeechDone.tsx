@@ -59,7 +59,7 @@ export default function SpeechDone({ story, run, target, source, fixed, onReview
   );
   const link = (testID: string, label: string, onPress: () => void) => (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={styles.link}>
-      <Text style={[styles.linkText, { color: accentColor(g, colors.tint) }]}>{label}</Text>
+      <Text style={[styles.linkText, { color: accentColor(g, colors.tintText) }]}>{label}</Text>
     </Pressable>
   );
   const frame = { testID: 'speech-screen', target, currentCard: `speech-done:${story.id}`, hideLevelCounter: true } as const;
@@ -88,7 +88,7 @@ export default function SpeechDone({ story, run, target, source, fixed, onReview
               <Text style={[styles.question, { color: colors.textMuted }]}>{x.turn[story.target]}</Text>
               <Text style={[styles.small, { color: colors.textMuted }]}>{rx.yours}</Text>
               {x.wrong.map((text) => (
-                <Text key={text} testID={`speech-miss-wrong-${x.at}`} style={[styles.line, { color: colors.danger }]}>{text}</Text>
+                <Text key={text} testID={`speech-miss-wrong-${x.at}`} style={[styles.line, { color: colors.dangerText }]}>{text}</Text>
               ))}
               <View style={styles.row}>
                 <View style={styles.texts}>
@@ -98,7 +98,7 @@ export default function SpeechDone({ story, run, target, source, fixed, onReview
                 </View>
                 <SpeakButton testID={`speech-miss-listen-${x.at}`} accessibilityLabel={sx.listen} onPress={() => say(x.model[story.target])} style={styles.tool} iconStyle={styles.toolIcon} />
               </View>
-              {fixed.has(x.at) && <Text testID={`speech-miss-fixed-${x.at}`} style={[styles.small, { color: colors.success }]}>{`✓ ${rx.fixed}`}</Text>}
+              {fixed.has(x.at) && <Text testID={`speech-miss-fixed-${x.at}`} style={[styles.small, { color: colors.successText }]}>{`✓ ${rx.fixed}`}</Text>}
             </View>
           </Card>
         ))}

@@ -213,12 +213,12 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
       <FitText variant="title" base={17} maxLines={2} reserve={130 + FEEDBACK_CORNER_CLEAR} style={[styles.title, { color: colors.text }]}>
         {lessonTitle}
       </FitText>
-      <Text style={[styles.levelTag, { color: colors.tint }]}>{lesson.level}</Text>
+      <Text style={[styles.levelTag, { color: colors.tintText }]}>{lesson.level}</Text>
       <View style={styles.cornerClear} />
     </View>
   );
   // the title color on the brutalist palette is ink (the filled a / b colors are unreadable as text on paper).
-  const accentText = accentColor(g, colors.tint);
+  const accentText = accentColor(g, colors.tintText);
 
   // main button: on the brutalist palette the filled box, on classic today's button.
   const lessonButton = (testID: string, label: string, onPress: () => void, filled: boolean, first: boolean, disabled = false) =>
@@ -246,7 +246,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         ]}
         onPress={onPress}
       >
-        <Text style={[styles.btnText, filled ? { color: colors.onTint } : { color: colors.tint }]}>{label}</Text>
+        <Text style={[styles.btnText, filled ? { color: colors.onTint } : { color: colors.tintText }]}>{label}</Text>
       </Pressable>
     );
 
@@ -254,7 +254,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
   const testBlock = (
     <>
       {lessonTestResult?.passed ? (
-        <Text testID="grammar-test-passed" style={[styles.testPassedNote, { color: g.brutal ? g.ink : colors.success }]}>
+        <Text testID="grammar-test-passed" style={[styles.testPassedNote, { color: g.brutal ? g.ink : colors.successText }]}>
           ✓ {s.lessonTest.passedBest(lessonTestResult.best)}
         </Text>
       ) : null}

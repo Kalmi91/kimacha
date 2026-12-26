@@ -171,7 +171,7 @@ export default function MistakesReportScreen() {
                 <Text
                   testID="mistakes-live-tally"
                   accessibilityLabel={s.mistakes.liveStreakA11y(Math.min(w.streak, CLEAR_STREAK), CLEAR_STREAK)}
-                  style={[styles.tally, { color: colors.tint }]}
+                  style={[styles.tally, { color: colors.tintText }]}
                 >
                   {'|'.repeat(Math.min(w.streak, CLEAR_STREAK))}
                   <Text style={{ color: colors.tabIconDefault }}>{'·'.repeat(CLEAR_STREAK - Math.min(w.streak, CLEAR_STREAK))}</Text>
@@ -180,7 +180,7 @@ export default function MistakesReportScreen() {
             ))}
             {live.length > LIVE_FIRST && (
               <Pressable testID="mistakes-live-toggle" accessibilityRole="button" onPress={() => setLiveOpen((o) => !o)}>
-                <Text style={[styles.lessonBtnText, { color: colors.tint }]}>
+                <Text style={[styles.lessonBtnText, { color: colors.tintText }]}>
                   {liveOpen ? s.mistakes.liveShowFewer : s.mistakes.liveShowAll(live.length)}
                 </Text>
               </Pressable>
@@ -245,7 +245,7 @@ export default function MistakesReportScreen() {
                             style={[styles.lessonBtn, { borderColor: colors.tint }, themedInkEdgeStyle(g)]}
                             onPress={() => router.push(`/grammar/${lessonId}` as never)}
                           >
-                            <Text style={[styles.lessonBtnText, { color: colors.tint }]}>
+                            <Text style={[styles.lessonBtnText, { color: colors.tintText }]}>
                               {lessonTitle(lessonId)}
                             </Text>
                           </Pressable>
@@ -285,7 +285,7 @@ export default function MistakesReportScreen() {
           label={s.mistakes.clear}
           onPress={confirmClear}
           classicStyle={[styles.clearBtn, { borderColor: colors.danger }]}
-          classicTextStyle={[styles.clearBtnText, { color: colors.danger }]}
+          classicTextStyle={[styles.clearBtnText, { color: colors.dangerText }]}
         />
       </ScrollView>
       <ScreenFeedback level={level} languagePair={pairOf(getPcicTarget())} currentCard="mistakes:report" />

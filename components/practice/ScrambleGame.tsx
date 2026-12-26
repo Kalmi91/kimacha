@@ -218,7 +218,7 @@ export default function ScrambleGame() {
           <Text testID="scramble-mistakes" style={[styles.mistakes, { color: colors.textMuted }]}>{s.practiceTab.scramble.mistakes(state.mistakes)}</Text>
           {!state.finished && (
             <Pressable testID="scramble-skip" accessibilityRole="button" onPress={skip} style={styles.link}>
-              <Text style={[styles.linkText, { color: colors.tint }]}>{s.practiceTab.scramble.skip}</Text>
+              <Text style={[styles.linkText, { color: colors.tintText }]}>{s.practiceTab.scramble.skip}</Text>
             </Pressable>
           )}
           {state.finished && (

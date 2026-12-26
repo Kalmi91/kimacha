@@ -36,7 +36,7 @@ describe('Stats tab: weekly goal reached', () => {
     await flush();
     const title = view.getByText('🏆 Weekly goal reached!');
     const color = StyleSheet.flatten(title.props.style).color;
-    expect(color).toBe(Colors.light.success);
+    expect(color).toBe(Colors.light.successText);
     view.unmount();
   });
 });

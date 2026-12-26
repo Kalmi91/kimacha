@@ -213,7 +213,7 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
       </View>
 
       {result && (result === 'wrong' || missed) && (
-        <Text style={[styles.correctLine, { color: colors.success }]}>{targetSentence}</Text>
+        <Text style={[styles.correctLine, { color: colors.successText }]}>{targetSentence}</Text>
       )}
 
       <View style={styles.wordRow}>

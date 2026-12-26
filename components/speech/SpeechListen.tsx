@@ -305,7 +305,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
         onPress={() => answer(qi, k)}
         style={[styles.cell, themedEdgeStyle(g), { backgroundColor: colors.card, borderColor: edge }, (answered ? right || picked : picked) && styles.cellOn]}
       >
-        <Text style={[styles.cellText, { color: answered ? (right ? colors.success : picked ? colors.danger : colors.text) : picked ? colors.tint : colors.text }]}>{q.options[k]}</Text>
+        <Text style={[styles.cellText, { color: answered ? (right ? colors.successText : picked ? colors.dangerText : colors.text) : picked ? colors.tintText : colors.text }]}>{q.options[k]}</Text>
       </Pressable>
     );
   };
@@ -333,7 +333,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
           style={[
             styles.cellText,
             {
-              color: done ? colors.success : bad ? colors.danger : colors.text,
+              color: done ? colors.successText : bad ? colors.dangerText : colors.text,
             },
           ]}
         >
@@ -443,7 +443,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             </View>
             {complete && (
               <View style={styles.result}>
-                <Text testID="speech-listen-result" style={[styles.resultText, { color: colors.success }]}>
+                <Text testID="speech-listen-result" style={[styles.resultText, { color: colors.successText }]}>
                   {sx.matchResult(run.mistakes)}
                 </Text>
                 <Pressable
@@ -492,11 +492,11 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
             )}
             {quizComplete(quiz) && (
               <View style={styles.result}>
-                <Text testID="speech-listen-quiz-result" style={[styles.resultText, { color: colors.success }]}>
+                <Text testID="speech-listen-quiz-result" style={[styles.resultText, { color: colors.successText }]}>
                   {sx.quizResult(quizRight(quiz, questions), questions.length)}
                 </Text>
                 {quiz.earned > 0 && (
-                  <Text testID="speech-listen-quiz-xp" style={[styles.resultText, { color: colors.success }]}>
+                  <Text testID="speech-listen-quiz-xp" style={[styles.resultText, { color: colors.successText }]}>
                     {sx.quizXp(quiz.earned)}
                   </Text>
                 )}

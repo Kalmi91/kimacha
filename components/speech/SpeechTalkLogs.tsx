@@ -53,7 +53,7 @@ export default function SpeechTalkLogs({ target, logs, onBack }: Props) {
               {isOpen && log.errors.length === 0 && <Text style={[styles.text, { color: colors.textMuted }]}>{sx.noErrors}</Text>}
               {isOpen && log.errors.map((e, i) => (
                 <View key={i} testID={`speech-talk-log-err-${i}`} style={[styles.row, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: colors.card }]}>
-                  <Text style={[styles.cell, { color: colors.danger }]}>{`${sx.colWrong}: ${e.wrong}`}</Text>
+                  <Text style={[styles.cell, { color: colors.dangerText }]}>{`${sx.colWrong}: ${e.wrong}`}</Text>
                   <Text style={[styles.cell, { color: colors.text }]}>{`${sx.colMeant}: ${e.meant}`}</Text>
                   <Text style={[styles.cell, { color: colors.text }]}>{`${sx.colRight}: ${e.correct}`}</Text>
                   <Text style={[styles.cell, { color: colors.textMuted }]}>{`${sx.colWhy}: ${e.why}`}{e.resolved ? ` ${sx.solved}` : ''}</Text>

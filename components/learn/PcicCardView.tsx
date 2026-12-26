@@ -508,7 +508,7 @@ export default function PcicCardView({
               onPress={() => setNoteOpenFor(noteOpen ? null : currentItem.id)}
               style={[styles.infoBtn, { borderColor: colors.tint, backgroundColor: noteOpen ? colors.tint : 'transparent' }]}
             >
-              <Text style={[styles.infoBtnText, { color: noteOpen ? colors.background : colors.tint }]}>i</Text>
+              <Text style={[styles.infoBtnText, { color: noteOpen ? colors.background : colors.tintText }]}>i</Text>
             </Pressable>
           ))}
       </View>

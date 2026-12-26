@@ -135,7 +135,7 @@ export default function DictationGame() {
             brutalStyle={styles.bigBrutal}
           />
           <Pressable testID="dictation-replay" accessibilityRole="button" onPress={play} style={styles.link}>
-            <Text style={[styles.linkText, { color: colors.tint }]}>{active ? s.audio[audio.phase === 'loading' ? 'loading' : 'playing'] : s.practiceTab.dictation.listenAgain}</Text>
+            <Text style={[styles.linkText, { color: colors.tintText }]}>{active ? s.audio[audio.phase === 'loading' ? 'loading' : 'playing'] : s.practiceTab.dictation.listenAgain}</Text>
           </Pressable>
           <AnswerInput
             target={target}

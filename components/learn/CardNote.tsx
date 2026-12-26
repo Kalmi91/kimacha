@@ -26,7 +26,7 @@ type Props = {
 export default function CardNote({ note, lesson, image, colors }: Props) {
   const g = useGrammarColors();
   if (!note && !image) return null;
-  const linkColor = accentColor(g, colors.tint);
+  const linkColor = accentColor(g, colors.tintText);
   return (
     <View style={styles.wrap}>
       {image && (

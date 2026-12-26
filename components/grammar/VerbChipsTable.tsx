@@ -46,7 +46,7 @@ export default function VerbChipsTable({ tables, contentLang, learnedLang, foote
   const ci = sel[1] + 1;
   const verb = table.header[ci].es;
   const showEn = contentLang === 'en' && !!table.enPrompt;
-  const titleColor = accentColor(g, colors.tint);
+  const titleColor = accentColor(g, colors.tintText);
 
   return (
     <View style={styles.section} testID={`verbchips-${tables[0].id}`}>

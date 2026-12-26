@@ -70,7 +70,7 @@ export function LinkButton({ testID, label, onPress, danger }: { testID: string;
   const colors = Colors[theme];
   return (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={styles.link}>
-      <Text style={[styles.linkText, { color: danger ? colors.danger : colors.textMuted }]}>{label}</Text>
+      <Text style={[styles.linkText, { color: danger ? colors.dangerText : colors.textMuted }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -78,7 +78,7 @@ export function LinkButton({ testID, label, onPress, danger }: { testID: string;
 export function Note({ testID, text, danger }: { testID?: string; text: string; danger?: boolean }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  return <Text testID={testID} style={[styles.note, { color: danger ? colors.danger : colors.textMuted }]}>{text}</Text>;
+  return <Text testID={testID} style={[styles.note, { color: danger ? colors.dangerText : colors.textMuted }]}>{text}</Text>;
 }
 
 /** The sentence and the button in place of a field: a guest, or an expired sign-in. */

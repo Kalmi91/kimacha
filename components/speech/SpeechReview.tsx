@@ -163,7 +163,7 @@ export default function SpeechReview({ story, items, target, source, mode, stric
             {open && heard && (
               <View style={styles.said}>
                 {heard.match.words.map((w, n) => (
-                  <Text key={n} style={[styles.saidWord, { color: w.right ? colors.success : colors.danger }, !w.right && styles.missing]}>{w.word}</Text>
+                  <Text key={n} style={[styles.saidWord, { color: w.right ? colors.successText : colors.dangerText }, !w.right && styles.missing]}>{w.word}</Text>
                 ))}
               </View>
             )}

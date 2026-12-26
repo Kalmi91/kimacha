@@ -17,7 +17,7 @@ const GRAMMAR_PALETTE_IDS: GrammarPaletteId[] = ['brand', 'electric', 'lime', 'c
 export const ON_FILL = '#111111';
 
 export const BASE: Record<'light' | 'dark', PaletteBase> = {
-  light: { bg: '#FFFBEA', paper: '#FFFFFF', ink: '#111111', mu: '#6B6B6B' },
+  light: { bg: '#FFFBEA', paper: '#FFFFFF', ink: '#111111', mu: '#696969' },
   dark: { bg: '#111111', paper: '#1C1C1C', ink: '#F5F5F5', mu: '#A0A0A0' },
 };
 

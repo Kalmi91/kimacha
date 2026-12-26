@@ -73,11 +73,11 @@ export default function GrammarResult({
               <View key={i} testID="grammar-mistake" style={styles.miss}>
                 <Text style={[styles.prompt, { color: colors.text }]}>{m.prompt}</Text>
                 {m.given ? (
-                  <Text testID="grammar-mistake-given" style={[styles.given, { color: colors.danger }]}>
+                  <Text testID="grammar-mistake-given" style={[styles.given, { color: colors.dangerText }]}>
                     {m.given}
                   </Text>
                 ) : null}
-                <Text testID="grammar-mistake-correct" style={[styles.correct, { color: colors.success }]}>
+                <Text testID="grammar-mistake-correct" style={[styles.correct, { color: colors.successText }]}>
                   {m.correct}
                 </Text>
               </View>

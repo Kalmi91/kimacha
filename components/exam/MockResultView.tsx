@@ -41,7 +41,7 @@ export function MockResultView({ result, timedOut, onReview, onRetry, onExit, fu
             {result.rule.kind === 'total' ? s.provisionalNoteTotal : result.rule.kind === 'average' ? s.provisionalNoteAverage : s.provisionalNote}
           </Text>
         )}
-        {timedOut && <Text style={[styles.note, { color: colors.warning }]}>{s.timeUp}</Text>}
+        {timedOut && <Text style={[styles.note, { color: colors.warningText }]}>{s.timeUp}</Text>}
         {result.skills.map((p) => (
           <Fragment key={p.skill}>
             <Text testID={`mock-band-${p.skill}`} style={[styles.line, { color: p.included ? colors.text : colors.textMuted }]}>
@@ -56,17 +56,17 @@ export function MockResultView({ result, timedOut, onReview, onRetry, onExit, fu
         ))}
         {result.rule.kind === 'groups' &&
           result.rule.groups.map((g, i) => (
-            <Text key={i} testID={`mock-group-${i + 1}`} style={[styles.line, { color: g.passed ? colors.success : colors.danger }]}>
+            <Text key={i} testID={`mock-group-${i + 1}`} style={[styles.line, { color: g.passed ? colors.successText : colors.dangerText }]}>
               {s.groupLine(i + 1, g.points, g.of, g.needed, g.passed, g.provisional)}
             </Text>
           ))}
         {result.rule.kind === 'total' && (
-          <Text testID="mock-total" style={[styles.line, { color: result.rule.passed ? colors.success : colors.danger }]}>
+          <Text testID="mock-total" style={[styles.line, { color: result.rule.passed ? colors.successText : colors.dangerText }]}>
             {s.totalLine(result.rule.points, result.rule.of, result.rule.needed, result.rule.passed, result.rule.provisional)}
           </Text>
         )}
         {result.rule.kind === 'average' && (
-          <Text testID="mock-average" style={[styles.line, { color: result.rule.passed ? colors.success : colors.danger }]}>
+          <Text testID="mock-average" style={[styles.line, { color: result.rule.passed ? colors.successText : colors.dangerText }]}>
             {result.rule.each
               ? s.eachLine(
                   result.rule.passPct,
@@ -79,7 +79,7 @@ export function MockResultView({ result, timedOut, onReview, onRetry, onExit, fu
         )}
         {result.rule.kind === 'scale' && (
           <>
-            <Text testID="mock-scale" style={[styles.line, { color: result.rule.passed ? colors.success : colors.danger }]}>
+            <Text testID="mock-scale" style={[styles.line, { color: result.rule.passed ? colors.successText : colors.dangerText }]}>
               {s.mockScaleLine(result.rule.points, result.rule.needed, result.rule.passed, result.rule.provisional)}
             </Text>
             <Text testID="mock-scale-note" style={[styles.note, { color: colors.textMuted }]}>
@@ -138,12 +138,12 @@ function SpeakingReview({ taskId, items }: { taskId: string; items: ReviewItem[]
               {s.yourAnswer}: {first.answer?.trim() || s.noAnswer}
             </Text>
             {points.map((p, pi) => (
-              <Text key={pi} testID={`mock-review-${taskId}-turn-${ti}-point-${pi}`} style={[styles.small, { color: p.ok ? colors.success : colors.danger }]}>
+              <Text key={pi} testID={`mock-review-${taskId}-turn-${ti}-point-${pi}`} style={[styles.small, { color: p.ok ? colors.successText : colors.dangerText }]}>
                 {p.ok ? '✓' : '✗'} {p.label}
               </Text>
             ))}
             {words && (
-              <Text testID={`mock-review-${taskId}-turn-${ti}-words`} style={[styles.small, { color: words.ok ? colors.success : colors.danger }]}>
+              <Text testID={`mock-review-${taskId}-turn-${ti}-words`} style={[styles.small, { color: words.ok ? colors.successText : colors.dangerText }]}>
                 {s.speakReviewWords(Number(words.given), Number(words.expected), words.ok)}
               </Text>
             )}
@@ -171,7 +171,7 @@ export function MockReviewView({ result, onBack }: { result: MockResult; onBack:
         .filter((p) => p.tasks.length > 0)
         .map((p) => (
           <View key={p.id} style={styles.paper}>
-            <Text style={[styles.paperName, { color: colors.tint }]}>{p.name}</Text>
+            <Text style={[styles.paperName, { color: colors.tintText }]}>{p.name}</Text>
             {p.tasks.map((task, ti) => (
               <View key={task.taskId} style={[styles.task, { backgroundColor: colors.card, borderColor: colors.border }]}>
                 <Text style={[styles.small, { color: colors.textMuted }]}>{s.taskOf(ti + 1, p.tasks.length)}</Text>
@@ -183,7 +183,7 @@ export function MockReviewView({ result, onBack }: { result: MockResult; onBack:
                       <Text style={[styles.line, { color: colors.text }]}>
                         {it.ok ? '✓' : '✗'} {it.skill === undefined && /^\d+$/.test(it.label) ? s.mockGapLabel(Number(it.label)) : it.label}
                       </Text>
-                      <Text style={[styles.small, { color: it.ok ? colors.success : colors.danger }]}>
+                      <Text style={[styles.small, { color: it.ok ? colors.successText : colors.dangerText }]}>
                         {s.yourAnswer}: {it.given || s.noAnswer}
                       </Text>
                       {!it.ok && (

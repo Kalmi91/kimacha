@@ -412,7 +412,7 @@ export default function MockExamScreen() {
       <ScrollView contentContainerStyle={styles.body}>
         {card(
           <>
-            <Text style={[styles.note, { color: colors.tint }]}>{s.paperOf(paperIdx + 1, exam.papers.length)}</Text>
+            <Text style={[styles.note, { color: colors.tintText }]}>{s.paperOf(paperIdx + 1, exam.papers.length)}</Text>
             <Text style={[styles.title, { color: colors.text }]}>{paper.name}</Text>
             <Text style={[styles.line, { color: colors.textMuted }]}>
               {paper.placeholder
@@ -421,8 +421,8 @@ export default function MockExamScreen() {
                   ? s.mockPaperMeta(paper.minutes, paper.tasks.length)
                   : s.paperMeta(paper.minutes, paper.tasks.length, paper.points)}
             </Text>
-            {paper.tasks.some((tk) => tk.skill === 'listening') && !canSpeak && <Text style={[styles.note, { color: colors.warning }]}>{s.noVoice}</Text>}
-            {timedOut && <Text style={[styles.note, { color: colors.warning }]}>{s.timeUp}</Text>}
+            {paper.tasks.some((tk) => tk.skill === 'listening') && !canSpeak && <Text style={[styles.note, { color: colors.warningText }]}>{s.noVoice}</Text>}
+            {timedOut && <Text style={[styles.note, { color: colors.warningText }]}>{s.timeUp}</Text>}
           </>,
         )}
         <ExamButton testID="mock-start-paper" label={s.startPaper} onPress={startPaper} />
@@ -490,7 +490,7 @@ export default function MockExamScreen() {
           progress={{ done: taskIdx, total: paper.tasks.length }}
           progressTestID="mock-progress"
           center={
-            <Text testID="mock-clock" style={[styles.clock, { color: left <= CLOCK_WARNING_SECONDS ? colors.warning : colors.tint }]}>
+            <Text testID="mock-clock" style={[styles.clock, { color: left <= CLOCK_WARNING_SECONDS ? colors.warningText : colors.tintText }]}>
               ⏱ {formatClock(left)}
             </Text>
           }

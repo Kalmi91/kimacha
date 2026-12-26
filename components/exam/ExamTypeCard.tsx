@@ -179,7 +179,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
             ) : (
               <>
                 <Text style={[styles.revealLabel, { color: colors.textMuted }]}>{s.exam.correctAnswer}</Text>
-                <Text testID="exam-correct-answer" style={[styles.revealText, { color: colors.success }]}>
+                <Text testID="exam-correct-answer" style={[styles.revealText, { color: colors.successText }]}>
                   {answer}
                 </Text>
               </>

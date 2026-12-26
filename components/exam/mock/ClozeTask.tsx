@@ -71,7 +71,7 @@ export default function ClozeTask({ task, answer, onAnswer, target, canSpeak, gl
               style={[styles.input, styles.inlineInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}
             />
             {gap.stem ? (
-              <Text testID={`mock-cloze-stem-${i}`} style={[styles.bold, { color: colors.tint }]}>
+              <Text testID={`mock-cloze-stem-${i}`} style={[styles.bold, { color: colors.tintText }]}>
                 {gap.stem.toUpperCase()}
               </Text>
             ) : null}

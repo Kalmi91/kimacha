@@ -64,7 +64,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
               {listening.durationSec > 0 && <Text testID={`speech-listen-length-${listening.id}`} style={[styles.teaser, { color: colors.textMuted }]}>{clock(listening.durationSec)}</Text>}
             </View>
             {listenDone.has(listening.id) && (
-              <Text testID={`speech-listen-done-${listening.id}`} accessibilityLabel={sx.listenDoneA11y} style={[styles.badge, { color: colors.success }]}>
+              <Text testID={`speech-listen-done-${listening.id}`} accessibilityLabel={sx.listenDoneA11y} style={[styles.badge, { color: colors.successText }]}>
                 ✓
               </Text>
             )}
@@ -164,12 +164,12 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
                   <Text style={[styles.teaser, { color: colors.textMuted }]}>{story.teaser[source]}</Text>
                 </View>
                 {openId === story.id ? (
-                  <Text testID={`speech-story-continue-${story.id}`} style={[styles.badge, { color: accentColor(g, colors.tint) }]}>{sx.continueStory}</Text>
+                  <Text testID={`speech-story-continue-${story.id}`} style={[styles.badge, { color: accentColor(g, colors.tintText) }]}>{sx.continueStory}</Text>
                 ) : best ? (
                   <Text
                     testID={`speech-story-best-${story.id}`}
                     accessibilityLabel={sx.finishedA11y(best.best, best.total)}
-                    style={[styles.badge, { color: colors.success }]}
+                    style={[styles.badge, { color: colors.successText }]}
                   >
                     {`✓ ${sx.scoreChip(best.best, best.total)}`}
                   </Text>

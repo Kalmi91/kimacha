@@ -94,8 +94,8 @@ export default function LevelTestFeedback({
         style={
           x.diff
             ? bad
-              ? { color: colors.danger, textDecorationLine: 'line-through' }
-              : { color: colors.success, fontWeight: fontWeight.bold }
+              ? { color: colors.dangerText, textDecorationLine: 'line-through' }
+              : { color: colors.successText, fontWeight: fontWeight.bold }
             : undefined
         }
       >
@@ -116,7 +116,7 @@ export default function LevelTestFeedback({
           {ok && d?.filled ? (
             <Text testID="level-test-feedback-sentence" style={[styles.question, { color: colors.text }]}>
               {d.filled.before}
-              <Text style={{ color: colors.success, fontWeight: fontWeight.bold }}>{d.filled.word}</Text>
+              <Text style={{ color: colors.successText, fontWeight: fontWeight.bold }}>{d.filled.word}</Text>
               {d.filled.after}
             </Text>
           ) : (
@@ -130,13 +130,13 @@ export default function LevelTestFeedback({
           {!letterDiff && !ok && given !== undefined && given !== '' ? (
             <Text testID="level-test-feedback-given" style={[styles.line, { color: colors.text }]}>
               {`${givenLabel}: `}
-              {diff ? words(diff.typed, true) : <Text style={{ color: colors.danger, textDecorationLine: 'line-through' }}>{given}</Text>}
+              {diff ? words(diff.typed, true) : <Text style={{ color: colors.dangerText, textDecorationLine: 'line-through' }}>{given}</Text>}
             </Text>
           ) : null}
           {!letterDiff && q.review.answer !== '' && (ok ? !d?.filled : true) ? (
             <>
               <Text style={[styles.label, { color: colors.textMuted, textAlign: 'center' }]}>{t().exam.correctAnswer}</Text>
-              <Text testID="level-test-feedback-answer" style={[styles.answer, { color: colors.success }]}>
+              <Text testID="level-test-feedback-answer" style={[styles.answer, { color: colors.successText }]}>
                 {diff ? words(diff.right, false) : q.review.answer}
               </Text>
             </>
@@ -147,7 +147,7 @@ export default function LevelTestFeedback({
             </Text>
           ) : null}
           {q.review.why && q.review.why !== d?.tr ? (
-            <Text testID="level-test-feedback-why" style={[styles.why, { color: colors.success }]}>
+            <Text testID="level-test-feedback-why" style={[styles.why, { color: colors.successText }]}>
               {q.review.why}
             </Text>
           ) : null}
@@ -162,7 +162,7 @@ export default function LevelTestFeedback({
               whyNotList
             ) : (
               <Pressable testID="level-test-whynot-link" accessibilityRole="button" onPress={() => setWhyNotOpen(true)}>
-                <Text style={[styles.link, { color: colors.tint }]}>{l.whyNotLink}</Text>
+                <Text style={[styles.link, { color: colors.tintText }]}>{l.whyNotLink}</Text>
               </Pressable>
             )
           ) : null}

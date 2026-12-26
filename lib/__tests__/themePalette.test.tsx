@@ -55,7 +55,7 @@ describe('palette infrastructure', () => {
     expect(c.secondary).toBe('#22D3EE');
     expect(c.border).toBe('#111111');
     expect(c.onTint).toBe(ON_FILL);
-    expect(gc).toMatchObject({ brutal: true, bg: '#FFFBEA', paper: '#FFFFFF', ink: '#111111', mu: '#6B6B6B', a: '#EC4899', b: '#22D3EE', onFill: '#111111' });
+    expect(gc).toMatchObject({ brutal: true, bg: '#FFFBEA', paper: '#FFFFFF', ink: '#111111', mu: '#696969', a: '#EC4899', b: '#22D3EE', onFill: '#111111' });
   });
 
   it('in dark mode ink, follows the Auto / Light / Dark setting', async () => {
@@ -149,7 +149,7 @@ describe('palette infrastructure', () => {
   });
 
   it('the palette values match the approved table', () => {
-    expect(BASE.light).toEqual({ bg: '#FFFBEA', paper: '#FFFFFF', ink: '#111111', mu: '#6B6B6B' });
+    expect(BASE.light).toEqual({ bg: '#FFFBEA', paper: '#FFFFFF', ink: '#111111', mu: '#696969' });
     expect(BASE.dark).toEqual({ bg: '#111111', paper: '#1C1C1C', ink: '#F5F5F5', mu: '#A0A0A0' });
     expect(PALETTE_FILLS).toEqual({
       brand: { a: '#EC4899', b: '#22D3EE' },

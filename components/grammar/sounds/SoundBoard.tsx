@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Text } from '@/components/KText';
-import SoundTile, { STATE_MARK, useStateColor } from '@/components/grammar/sounds/SoundTile';
+import SoundTile, { STATE_MARK } from '@/components/grammar/sounds/SoundTile';
 import InlineAction from '@/components/learn/InlineAction';
 import Colors from '@/constants/Colors';
 import { fontSize, spacing } from '@/constants/Theme';
@@ -33,7 +33,6 @@ export default function SoundBoard({ lang, contentLang }: Props & { lang: Lang }
 function Board({ contentLang }: Props) {
   const { lang, course } = useSoundCourse();
   const colors = Colors[useTheme().theme];
-  const stateColor = useStateColor();
   const router = useRouter();
   const s = t().grammar;
   const [results, setResults] = useState<Map<string, SoundResult>>(new Map());
@@ -69,8 +68,8 @@ function Board({ contentLang }: Props) {
       {caption(s.soundsConsonants)}
       {inRows(consonantsOf(course)).map(row)}
       <View style={styles.legend}>
-        <Text style={[styles.text, { color: stateColor('known') }]}>{`${STATE_MARK.known} ${s.soundsKnown}`}</Text>
-        <Text style={[styles.text, { color: stateColor('mixed') }]}>{`${STATE_MARK.mixed} ${s.soundsMixed}`}</Text>
+        <Text style={[styles.text, { color: colors.successText }]}>{`${STATE_MARK.known} ${s.soundsKnown}`}</Text>
+        <Text style={[styles.text, { color: colors.warningText }]}>{`${STATE_MARK.mixed} ${s.soundsMixed}`}</Text>
       </View>
       {next ? (
         <InlineAction

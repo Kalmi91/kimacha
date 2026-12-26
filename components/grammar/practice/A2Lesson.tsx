@@ -118,7 +118,7 @@ export default function A2Lesson({
   const a2 = practice.a2!;
   const progress = useMemo(() => progressFromRows(progressRows, practice), [progressRows, practice]);
   const pct = topicLessonPercent(progressRows, learnedLang, topicId) ?? 0;
-  const accentText = accentColor(g, colors.tint);
+  const accentText = accentColor(g, colors.tintText);
   const lessonColor = marks[a2.color];
   return (
     <View style={[topicStyles.container, { backgroundColor: colors.background }]}>

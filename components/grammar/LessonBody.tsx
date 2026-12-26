@@ -257,7 +257,7 @@ export default function LessonBody({ blocks, contentLang, learnedLang, afterChip
   const g = useGrammarColors();
   // on the brutalist palette the headings are ink-coloured (the lime / cyan fill
   // is unreadable as text on paper).
-  const titleColor = accentColor(g, colors.tint);
+  const titleColor = accentColor(g, colors.tintText);
   const markColor = columnColor(0, isDark, colors.card);
   // a marked example takes the table colour of its verb ("S[i]guió" -> the seguir column, row 831); a word in
   // no table keeps the first column's colour

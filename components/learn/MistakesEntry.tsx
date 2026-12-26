@@ -94,7 +94,7 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
 
   return (
     <Pressable style={styles.row} onPress={() => router.push('/mistakes' as never)}>
-      <Text style={[styles.label, { color: colors.tint }]}>{t().mistakes.entry(dueCount)}</Text>
+      <Text style={[styles.label, { color: colors.tintText }]}>{t().mistakes.entry(dueCount)}</Text>
     </Pressable>
   );
 }

@@ -57,8 +57,9 @@ function NightResult({ prefix, g, correct, typedRight, typed, answer, filled, wh
   extra?: string;
 }) {
   const s = t();
-  const ok = g.extra.success ?? Colors.dark.successFill;
-  const bad = g.extra.danger ?? Colors.dark.danger;
+  const colors = Colors[useTheme().theme];
+  const ok = colors.successText;
+  const bad = colors.dangerText;
   const at = correct ? filled.indexOf(answer) : -1;
   const rightChars = charDiff(answer, typed, { case: true, accents: false }).filter((d) => !d.missing);
   return (
@@ -87,7 +88,7 @@ function NightResult({ prefix, g, correct, typedRight, typed, answer, filled, wh
             <Text style={[styles.nightLabel, { color: g.mu }]}>{s.grammar.correctAnswer}</Text>
             <Text testID="answer-compare-correct" style={[styles.nightBig, { color: ok }]}>
               {rightChars.map((d, i) => (
-                <Text key={i} style={d.wrong ? { backgroundColor: ok, color: ON_FILL } : undefined}>
+                <Text key={i} style={d.wrong ? { backgroundColor: colors.successFill, color: ON_FILL } : undefined}>
                   {d.ch}
                 </Text>
               ))}

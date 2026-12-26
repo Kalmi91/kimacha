@@ -167,7 +167,7 @@ export default function SpeechDrill({ target, source, strictAccents, micOk, onBa
     void saveResumeValue(getDb(), DRILL_RESUME_KEY, savedDrillRun(setDrillMode(run, mode)));
     void saveResumeValue(getDb(), speechAnswerKey(pairOf(target)), mode);
   };
-  const mark = (right: boolean) => ({ color: right ? colors.success : colors.danger });
+  const mark = (right: boolean) => ({ color: right ? colors.successText : colors.dangerText });
 
   const top = (
     <View style={styles.top}>
@@ -220,7 +220,7 @@ export default function SpeechDrill({ target, source, strictAccents, micOk, onBa
 
         {run.step === 'repeat' && <Text testID="speech-drill-prompt" style={[styles.prompt, { color: colors.textMuted }]}>{dx.repeatPrompt}</Text>}
         {run.step === 'own' && <Text testID="speech-drill-own" style={[styles.prompt, { color: colors.textMuted }]}>{dx.ownPrompt}</Text>}
-        {run.step === 'right' && <Text testID="speech-drill-bien" style={[styles.bien, { color: colors.success }]}>{dx.right}</Text>}
+        {run.step === 'right' && <Text testID="speech-drill-bien" style={[styles.bien, { color: colors.successText }]}>{dx.right}</Text>}
         {run.step === 'shown' && (
           <View style={[styles.sentence, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: colors.card }]}>
             <Text style={[styles.prompt, { color: colors.textMuted }]}>{dx.answerIs}</Text>
@@ -244,7 +244,7 @@ export default function SpeechDrill({ target, source, strictAccents, micOk, onBa
         {judging && run.tries > 0 && (
           <>
             <Text testID="speech-drill-hint" style={[styles.hint, { color: colors.text }]}>{item.hint}</Text>
-            <Text testID="speech-drill-retry" style={[styles.retry, { color: colors.danger }]}>{dx.retry}</Text>
+            <Text testID="speech-drill-retry" style={[styles.retry, { color: colors.dangerText }]}>{dx.retry}</Text>
           </>
         )}
         {rec.error && judging && (

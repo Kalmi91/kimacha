@@ -46,7 +46,7 @@ export function TenseBadge({
   }
   return (
     <View style={[styles.tenseBadge, { backgroundColor: colors.tint + '22' }]}>
-      <Text style={[styles.tenseBadgeText, { color: colors.tint }]}>
+      <Text style={[styles.tenseBadgeText, { color: colors.tintText }]}>
         {fromName} → <Text style={styles.tenseBadgeTarget}>{toName}</Text>
       </Text>
     </View>

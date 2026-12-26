@@ -15,11 +15,7 @@ import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import SpeakButton from '@/components/SpeakButton';
 import AnswerWordArt from '@/components/learn/AnswerWordArt';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
-import { legibleOn, textContrastMin } from '@/constants/Skins';
-import { feedbackTint } from '@/components/grammar/AnswerFeedbackBox';
-import { useGrammarColors } from '@/lib/grammarColors';
 import { useDiffStyles } from '@/lib/useDiffStyles';
-import { useSkin } from '@/lib/useSkin';
 import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 
 export function SpainFormLabel({ forms, label, color, testID }: {
@@ -63,9 +59,7 @@ export default function RevealedAnswerBody({
   /** Still no room without the picture: the lines stand closer. */
   compact?: boolean;
 }) {
-  const { skin } = useSkin();
   const diff = useDiffStyles();
-  const g = useGrammarColors();
   const example = currentItem ? exampleIn(currentItem, target) : undefined;
   const exampleGloss = currentItem ? exampleIn(currentItem, sourceLang ?? sourceFor(target)) : undefined;
   const sentenceForms = target === 'es' || (sourceLang ?? sourceFor(target)) === 'es'
@@ -84,8 +78,7 @@ export default function RevealedAnswerBody({
   );
   // on an empty / wrong answer, the other accepted forms are shown next to the displayed form
   // in the same kind of row (not only in a small "also" row); on a right answer the "also" row stays.
-  const tone = nextGrade === 'good' ? g.extra?.success ?? colors.success : g.extra?.danger ?? colors.danger;
-  const answerColor = legibleOn(colors.tint, g.soft ? colors.card : feedbackTint(tone, g.paper), textContrastMin(skin, 'word', 22, true));
+  const answerColor = colors.tintText;
   const showAllAccepted = nextGrade !== 'good';
 
   return (
@@ -100,7 +93,7 @@ export default function RevealedAnswerBody({
                   ? diff.missing
                   : d.wrong
                     ? diff.wrong
-                    : { color: nextGrade === 'good' ? colors.successFill : colors.text }
+                    : { color: nextGrade === 'good' ? colors.successText : colors.text }
               }
             >
               {d.ch}
