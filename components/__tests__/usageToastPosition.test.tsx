@@ -102,6 +102,8 @@ describe('UsageToast position', () => {
       expect(style.top).toBe(43); // 30 + (64 - 30) / 2, less the 4 px above the box
       expect(style.transform).toEqual([{ translateX: -15 }]); // 80 + 200 / 2, from the window's middle (195)
       expect(style.height).toBeUndefined();
+      expect(style.zIndex).toBe(1);
+      expect(style.elevation).toBeUndefined(); // its shadow would show as a grey bar on Android
       screen.rerender(wrap(<UsageToast route="(tabs)/sentences" />));
       expect(screen.queryByTestId('usage-toast', hidden)).toBeNull();
       screen.unmount();
