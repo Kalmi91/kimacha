@@ -81,9 +81,7 @@ function OnboardingStepView({ wide }: { wide: boolean }) {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={[styles.content, wide && styles.wideContent]}>
-          <Text variant="title" style={welcomeStyle}>
-            Which language do you speak? / ¿Qué idioma hablas?
-          </Text>
+          <Text variant="title" style={welcomeStyle}>{s.onboarding.speakTitle}</Text>
           <View style={[styles.langButtonGroup, wide && styles.wideButtonGroup]}>
             {languages.map((lang, i) => (
               <ActionButton key={lang.code} brutalTestID={`onboarding-lang-${lang.code}`} fill={wide ? 'paper' : i % 2 === 0 ? 'a' : 'b'} label={lang.name} onPress={() => handleChooseLanguage(lang.code)} brutalStyle={wide ? styles.wideBtn : styles.brutalBtn} classicStyle={[styles.startBtn, { backgroundColor: colors.tint }]} classicTextStyle={[styles.startBtnText, { color: colors.onTint }]} />

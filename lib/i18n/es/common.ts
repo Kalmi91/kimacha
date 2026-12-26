@@ -49,6 +49,7 @@ const es: typeof en = {
   onboarding: {
     welcome: '¡Bienvenido a Kimacha! Gracias por usar la app, significa mucho.',
     start: 'Empezar',
+    speakTitle: '¿Qué idioma hablas?',
     learnTitle: '¿Qué idioma quieres aprender?',
   },
   intro: {

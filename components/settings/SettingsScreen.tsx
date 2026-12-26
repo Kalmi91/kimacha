@@ -521,7 +521,7 @@ const styles = StyleSheet.create({
   // brutalist shapes.
   brutalRowOuter: { marginTop: 12 },
   // flexWrap + rowGap: if a theme with a wide font makes the stepper too wide, it wraps below the label.
-  brutalRow: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 14 },
+  brutalRow: { flexGrow: 1, alignContent: 'center', flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 14 },
   brutalStepOuter: { width: 38 },
   brutalStep: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
   brutalOptionText: { fontWeight: '500', textTransform: 'uppercase' },
