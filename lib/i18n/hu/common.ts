@@ -49,6 +49,7 @@ const hu: typeof en = {
   onboarding: {
     welcome: 'Üdv a Kimachában! Köszönöm, hogy használod az appot, sokat jelent.',
     start: 'Kezdjük',
+    speakTitle: 'Milyen nyelven beszélsz?',
     learnTitle: 'Milyen nyelvet szeretnél tanulni?',
   },
   intro: {
