@@ -3,6 +3,7 @@
 // table, except for adjustments made for the contrast rule. The font names are strings:
 // loading (useFonts) is done by constants/Fonts.ts under the same names.
 import { BASE, ON_FILL, PALETTE_FILLS, type FillPaletteId, type GrammarPaletteId } from './GrammarPalettes';
+import { FOLK_NIGHT } from './folkNight';
 
 export type SkinMode = 'light' | 'dark';
 
@@ -10,7 +11,7 @@ export type SkinId =
   | 'brutal' | 'deco' | 'loteria' | 'senior' | 'konnyu' | 'retro95' | 'y2k' | 'kawaii'
   | 'gamer' | 'botanikus' | 'zen' | 'diszlexia' | 'szocreal' | 'plakat' | 'csillampony'
   | 'bauhaus' | 'popart' | 'szecesszio' | 'kalocsai' | 'memphis' | 'kodex' | 'graffiti'
-  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'verseny' | 'classic';
+  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'verseny' | 'nepi' | 'classic';
 
 export type SkinGroupId = 'looks' | 'ajanlott' | 'muveszet' | 'kultura' | 'hangulat' | 'olvasas';
 
@@ -89,12 +90,12 @@ export type Skin = {
   soft?: { radius: number };
   // Night: the alternative tab icon set + capsule (app/(tabs)/_layout.tsx).
   tabIcons?: 'alt';
-  // The five looks (E Rooftop night, H One line, D Sweet, A Kitchen radio, B Race day): their own header, new-word card and tab bar.
+  // The six looks (E Rooftop night, H One line, D Sweet, A Kitchen radio, B Race day, C Folk night): their own header, new-word card and tab bar.
   // Everything new hangs on this field; a theme without it looks as before.
-  look?: 'night' | 'line' | 'sweet' | 'radio' | 'race';
+  look?: 'night' | 'line' | 'sweet' | 'radio' | 'race' | 'folk';
   // A one-weight font: how a bold part stands out (a bold file of its own, or the accent colour). It goes with the font
   // into a mix.
-  boldAs?: 'jost' | 'bitter' | 'barlow' | 'lexend';
+  boldAs?: 'jost' | 'bitter' | 'barlow' | 'karla' | 'lexend';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -381,6 +382,7 @@ export const SKINS: Record<SkinId, Skin> = {
     look: 'race',
     boldAs: 'barlow',
   },
+  nepi: FOLK_NIGHT,
   botanikus: {
     id: 'botanikus',
     group: 'hangulat',
@@ -595,7 +597,7 @@ export const SKIN_IDS = Object.keys(SKINS) as SkinId[];
 
 // Order in Settings (groups).
 export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
-  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny'] },
+  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] },
   { id: 'ajanlott', skins: ['brutal', 'deco', 'szocreal', 'csillampony', 'ukiyoe'] },
   { id: 'muveszet', skins: ['plakat', 'bauhaus', 'popart', 'szecesszio', 'memphis', 'kodex', 'graffiti'] },
   { id: 'kultura', skins: ['loteria', 'kalocsai'] },
@@ -603,8 +605,8 @@ export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
   { id: 'olvasas', skins: ['senior', 'konnyu', 'diszlexia'] },
 ];
 
-// The first-start picker: the five looks (the older themes are in Settings).
-export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio', 'verseny'];
+// The first-start picker: the six looks (the older themes are in Settings).
+export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'];
 
 // The fallback of a user who never chose a theme (and existed before the looks).
 export const DEFAULT_SKIN: SkinId = 'brutal';

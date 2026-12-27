@@ -38,6 +38,8 @@ export const FONT_NAMES = [
   'BarlowCondensed',
   'BarlowCondensed-Bold',
   'BarlowCondensed-ExtraBold',
+  'Karla',
+  'Karla-Bold',
 ] as const;
 
 type FontName = (typeof FONT_NAMES)[number];
@@ -78,6 +80,8 @@ export const FONT_FILES: Record<FontName, number> = {
   BarlowCondensed: require('../assets/fonts/BarlowCondensed-MediumItalic.ttf'),
   'BarlowCondensed-Bold': require('../assets/fonts/BarlowCondensed-BoldItalic.ttf'),
   'BarlowCondensed-ExtraBold': require('../assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf'),
+  Karla: require('../assets/fonts/Karla-Regular.ttf'),
+  'Karla-Bold': require('../assets/fonts/Karla-Bold.ttf'),
 };
 
 type FontLicense = { family: string; license: string; url: string };
@@ -128,4 +132,6 @@ export const FONT_LICENSES: Record<FontName, FontLicense> = {
   BarlowCondensed: gf('Barlow Condensed'),
   'BarlowCondensed-Bold': gf('Barlow Condensed'),
   'BarlowCondensed-ExtraBold': gf('Barlow Condensed'),
+  Karla: gf('Karla'),
+  'Karla-Bold': gf('Karla'),
 };

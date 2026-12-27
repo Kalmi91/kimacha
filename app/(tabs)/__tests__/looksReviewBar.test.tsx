@@ -60,7 +60,7 @@ describe('R8: the active tab draws its icon', () => {
 });
 
 describe('R13: the feedback button of the other tabs', () => {
-  it.each(['night', 'vonal', 'edes', 'radio', 'verseny'] as const)('%s: keeps the margin of the Learn tab on a phone', async (skin) => {
+  it.each(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('%s: keeps the margin of the Learn tab on a phone', async (skin) => {
     const { screenOptions } = await layout(skin);
     expect(StyleSheet.flatten(screenOptions!.headerRightContainerStyle as ViewStyle)).toMatchObject({ paddingRight: 20 });
   });

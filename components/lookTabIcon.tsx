@@ -8,10 +8,11 @@ import { gradientStyle } from '@/lib/gradientStyle';
 import SlantFill from '@/components/SlantFill';
 import type { Skin } from '@/constants/Skins';
 
-/** Kitchen radio and Race day: a filled bar in a dark colour, the active item on a square of its own colour. null = the other looks. */
+/** Kitchen radio, Race day and Folk night: a filled bar in a dark colour, the active item on a shape of its own colour. null = the other looks. */
 export function filledBar(look: Skin['look'], g: ReturnType<typeof useGrammarColors>) {
   if (look === 'radio') return { active: g.b, onActive: g.onB, rest: g.extra.onTabBar ?? g.onA, radius: 16 };
   if (look === 'race') return { active: g.a, onActive: g.onA, rest: g.extra.onTabBar, radius: 0 };
+  if (look === 'folk') return { active: g.b, onActive: g.onB, rest: g.extra.onTabBar, radius: 26 };
   return null;
 }
 
@@ -24,7 +25,7 @@ export function lookTabIcon(name: SymbolViewProps['name'], focused: boolean, loo
   if (bar) {
     const slanted = look === 'race';
     return (
-      <View testID="tab-icon-active" collapsable={false} style={[styles.square, slanted ? null : { backgroundColor: bar.active }]}>
+      <View testID="tab-icon-active" collapsable={false} style={[styles.square, slanted ? null : { backgroundColor: bar.active }, look === 'folk' && styles.round]}>
         {slanted ? <SlantFill color={bar.active} cut={10} /> : null}
         <SymbolView name={name} tintColor={bar.onActive} size={28} weight={light} />
       </View>
@@ -58,4 +59,5 @@ const styles = StyleSheet.create({
   capsuleClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 17, overflow: 'hidden' },
   circle: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   square: { width: 48, height: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  round: { borderRadius: 24 },
 });

@@ -67,7 +67,7 @@ describe('Themes screen', () => {
       const tiles = within(view.getByTestId(`themes-group-${group.id}`)).getAllByTestId(/^theme-tile-/);
       expect(idsOf(tiles, 'theme-tile-')).toEqual(group.skins);
     }
-    expect(view.getAllByTestId(/^theme-tile-/)).toHaveLength(29);
+    expect(view.getAllByTestId(/^theme-tile-/)).toHaveLength(30);
 
     // group and theme names from i18n
     expect(view.getByText('Recommended')).toBeTruthy();

@@ -58,9 +58,9 @@ export type DockActionButtonProps = {
 export function DockActionButton({ label, onPress, tone, color, testID, disabled, brutalFill }: DockActionButtonProps) {
   const g = useGrammarColors();
   const checkFill = useSkinDecor().checkFill;
-  // Sweet, Kitchen radio, Race day: the main button is the look's colour (raspberry, green, orange), not the ink.
+  // Sweet, Kitchen radio, Race day, Folk night: the main button is the look's colour (raspberry, green, orange, cream), not the ink.
   const look = useSkin().skin.look;
-  const own = look === 'sweet' || look === 'radio' || look === 'race';
+  const own = look === 'sweet' || look === 'radio' || look === 'race' || look === 'folk';
   const text = label ?? defaultActionLabel(tone);
   return g.brutal ? (
     // Check = ink fill, Next = the fill.
@@ -103,7 +103,7 @@ type Props = {
 };
 
 // The button pair of the three looks: side by side; long labels or a large system font put them under each other, never cut.
-// Night: equal width, outlined + filled accent. Kitchen radio: the same, thicker frame, rounded square. Sweet: equal pills, white + raspberry. One line: plain text + a black pill. Race day: equal parallelograms, white + orange.
+// Night: equal width, outlined + filled accent. Kitchen radio: the same, thicker frame, rounded square. Sweet: equal pills, white + raspberry. One line: plain text + a black pill. Race day: equal parallelograms, white + orange. Folk night: equal pills, outlined + filled cream.
 function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 'label' | 'onPress' | 'secondary'>> & Pick<Props, 'testID'>) {
   const g = useGrammarColors();
   const { width, fontScale } = useWindowDimensions();

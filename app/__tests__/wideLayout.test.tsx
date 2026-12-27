@@ -333,7 +333,7 @@ describe('the content grows with the window', () => {
 
 describe('a start screen', () => {
   const stage = <StartStage><TextInput testID="name" /></StartStage>;
-  it.each(['night', 'vonal', 'edes', 'radio', 'verseny', 'brutal'] as const)('%s: the picture beside the content on a wide window only', async (skin) => {
+  it.each(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi', 'brutal'] as const)('%s: the picture beside the content on a wide window only', async (skin) => {
     const wide = await open(skin, stage);
     expect(wide.getByTestId('stage-art')).toBeTruthy();
     wide.unmount();

@@ -54,6 +54,10 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = 'BarlowCondensed-Bold';
     changed = true;
   }
+  if (skin.boldAs === 'karla' && family === 'Karla' && (bold || flat?.fontWeight === '600')) {
+    next.fontFamily = 'Karla-Bold';
+    changed = true;
+  }
   // Sweet: the mockup sets its labels, buttons and numbers in 600 and 700. (Its Quicksand is not used:
   // there a lone "I" is a bare stroke, which a beginner took for a text cursor.)
   if (skin.boldAs === 'lexend' && family === 'Lexend' && (bold || flat?.fontWeight === '600')) {
