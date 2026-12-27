@@ -32,6 +32,10 @@ describe('data/wordArtLooks.ts', () => {
     }
   });
 
+  it('Sweet has its own drawing for every picture', () => {
+    expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS.sweet[k])).toEqual([]);
+  });
+
   it('every entry is a getter and asking for one card loads only its own', () => {
     for (const look of LOOKS) {
       const art = WORD_ART_LOOKS[look];
