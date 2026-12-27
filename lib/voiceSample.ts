@@ -5,6 +5,7 @@
 
 import { useSyncExternalStore } from 'react';
 
+import { freePlayer } from './freePlayer';
 import { otherAudioStarts } from './listening/audioInterrupt';
 import type { NeuralEngine, NeuralLang } from './neuralVoices';
 import { hasSample, sampleKey, type SampleGender, type SampleKey } from './voiceSampleData';
@@ -56,11 +57,10 @@ export function playVoiceSample(lang: NeuralLang, engine: NeuralEngine, gender: 
     if (stopCurrent === finish) stopCurrent = null;
     try {
       sub?.remove();
-      player?.pause();
-      player?.remove();
     } catch {
-      // already released
+      // already removed
     }
+    freePlayer(player);
     if (playing === key) setPlaying(null);
   };
   try {

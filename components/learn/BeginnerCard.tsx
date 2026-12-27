@@ -10,6 +10,7 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
+import { rowText } from '@/components/learn/wordCardParts';
 import DockedAction from '@/components/learn/DockedAction';
 import NightWordCard from '@/components/learn/NightWordCard';
 import LineWordCard from '@/components/learn/LineWordCard';
@@ -127,7 +128,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
 const styles = StyleSheet.create({
   bleed: { width: 'auto', marginHorizontal: -20 },
   source: { fontSize: 20, textAlign: 'center', marginTop: 8 },
-  word: { fontSize: 36, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  word: { ...rowText.centered, fontSize: 36, fontWeight: '700', textAlign: 'center' },
   exampleBlock: { marginTop: 12, alignItems: 'center' },
-  example: { fontSize: 18, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  example: { ...rowText.centered, fontSize: 18, lineHeight: 26, textAlign: 'center' },
 });
