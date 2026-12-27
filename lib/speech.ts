@@ -34,6 +34,7 @@ import { chosenNeuralEngine, neuralEngineFor, neuralFallbackEngine, neuralPackFi
 import { playPackFile, stopPack } from './packAudio';
 import { neuralTimeLimitMs, voiceFor, type NeuralEngine, type NeuralLang, type VoiceGender } from './neuralVoices';
 import { onVoiceSettingsChange, preferredGender } from './voicePreference';
+import type { BetterOptions, SpeechRunSegment } from './speechTypes';
 import { setSpeechStatus } from './speechStatus';
 import { setWebSound } from './webSoundHint';
 
@@ -348,15 +349,6 @@ function neuralLangFor(locale: string): NeuralLang | null {
 // learner never gets silence for a text the phone could have read. Returns false when neither of the
 // first two is ready: nothing was started, the caller speaks with the phone. The speech in flight is cut
 // first, like the next phone speech cuts it; onDone / onStopped mean what they mean for the phone.
-interface BetterOptions {
-  rate?: number;
-  gender?: VoiceGender;
-  /** A line whose speaker must never be swapped for the other sex (the practice exam's dialogue): no fast fallback. */
-  strict?: boolean;
-  onDone?: () => void;
-  onStopped?: () => void;
-}
-
 function speakBetter(text: string, locale: string, opts: BetterOptions, phone: () => void): boolean {
   // A completed neural segment can still have its PCM release pending when the next segment uses the phone.
   stopPlayback();
@@ -371,7 +363,8 @@ function speakBetter(text: string, locale: string, opts: BetterOptions, phone: (
   // the chosen engine, and then the recording of the speaking sex (none of the other). With Piper chosen `pack` stays
   // null and the Piper engine speaks the text, so a language never mixes two people (Kálmán 2026-11-17).
   // The sentence pack's speaker is the explicit gender (a sequence's shared speaker, a card's word), else the picked one.
-  const wordFile = chosenNeuralEngine(lang) === 'kokoro' ? neuralPackFile(lang, text, gender) : null;
+  const shared = opts.recordedWith && chosenNeuralEngine(opts.recordedWith) === 'kokoro' ? neuralPackFile(opts.recordedWith, text, gender) : null;
+  const wordFile = shared ?? (chosenNeuralEngine(lang) === 'kokoro' ? neuralPackFile(lang, text, gender) : null);
   const pack = wordFile ?? (chosenNeuralEngine(lang) === 'kokoro' ? neuralSentenceFile(lang, text, gender) : null);
   // A recording plays at once and asks for no engine (asking starts its load); the engine is asked for only without
   // a recording, or when the recording fails (viaEngine).
@@ -502,17 +495,6 @@ export function watchAppStateForSpeech(): () => void {
 let speakingRun = 0;
 let cancelSpeech: (() => void) | null = null;
 
-export interface SpeechRunSegment {
-  text: string;
-  locale: string;
-  /** Voice pitch of the segment (1 = the engine's own); the practice exam gives each speaker a different one. */
-  pitch?: number;
-  /** m / f picks the male / female voice of the better voice; n or nothing leaves it to the text. */
-  gender?: VoiceGender;
-  /** The practice exam's dialogue speakers: never swapped for the other sex when the picked person has no recording. */
-  strict?: boolean;
-}
-
 // FB543: one speaker per language in a sequence. A segment without a gender of its own gets the sex of the
 // voice that speaks the first segment of its language, so a word and its example sentence do not change
 // voice (the Kokoro and Piper pairs are both ordered f, m: the engine that is ready does not change the
@@ -580,7 +562,7 @@ export function speakSequence(segments: SpeechRunSegment[], onEnd?: () => void, 
         },
       }, run);
     };
-    const better = { gender: segment.gender, strict: segment.strict, onDone: done, onStopped: stopped };
+    const better = { gender: segment.gender, strict: segment.strict, recordedWith: segment.recordedWith, onDone: done, onStopped: stopped };
     if (!speakBetter(segment.text, segment.locale, better, viaPhone)) viaPhone();
   };
 

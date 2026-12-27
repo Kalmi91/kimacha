@@ -158,6 +158,7 @@ export function useGrammarTopic() {
     const segments = lessonSpeechSegments(lesson!.speak, contentLang, learnedLang).map((seg) => ({
       text: seg.text,
       locale: speechLang(seg.lang),
+      recordedWith: learnedLang === 'hu' ? ('hu' as const) : undefined,
     }));
     setSpeaking(true);
     speakSequence(segments, () => setSpeaking(false));
