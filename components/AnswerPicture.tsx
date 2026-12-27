@@ -12,6 +12,8 @@ const BOX_PADDING = 16;
 
 export type AnswerPictureProps = {
   source?: ImageSourcePropType;
+  /** A picture that all the look's drawings share, behind the source at the same size. */
+  frame?: ImageSourcePropType;
   /** The look's colour beside a picture that is narrower than the box. */
   ground?: string;
   /** Share of the full width (a screen that does not measure its room). */
@@ -21,7 +23,7 @@ export type AnswerPictureProps = {
 };
 
 // The top of the result box after a wrong word: the word's picture from edge to edge, the "Not quite" label on its lower edge.
-export default function AnswerPicture({ source, ground, scale = 1, shrink = 0, label, testID }: AnswerPictureProps & { label: string; testID?: string }) {
+export default function AnswerPicture({ source, frame, ground, scale = 1, shrink = 0, label, testID }: AnswerPictureProps & { label: string; testID?: string }) {
   const [width, setWidth] = useState(0);
   // the width of the box inside its frame, with or without the picture
   const full = Math.min(width, MAX_WIDTH) / RATIO;
@@ -32,6 +34,7 @@ export default function AnswerPicture({ source, ground, scale = 1, shrink = 0, l
       {shown && (
         <View testID="answer-word-art" style={[styles.art, { backgroundColor: ground }]}>
           <View testID="word-art" style={width === 0 ? styles.unmeasured : { width: height * RATIO, height }}>
+            {frame && <Image testID="word-art-frame" source={frame} style={[styles.image, styles.frame]} resizeMode="contain" accessible={false} />}
             <Image source={source} style={styles.image} resizeMode="contain" accessible={false} />
           </View>
         </View>
@@ -46,6 +49,7 @@ const styles = StyleSheet.create({
   bleed: { marginTop: -BOX_PADDING, marginHorizontal: -BOX_PADDING },
   art: { alignSelf: 'stretch', alignItems: 'center' },
   unmeasured: { width: '100%', maxWidth: MAX_WIDTH, aspectRatio: RATIO },
+  frame: { position: 'absolute' },
   image: { width: '100%', height: '100%' },
   onPicture: { alignSelf: 'flex-start', marginLeft: 12, marginTop: -16 },
   // into the box's padding: a phone without room for the picture needs every line

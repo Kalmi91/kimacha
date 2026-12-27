@@ -6,6 +6,8 @@
  * bundle the lesson JSON (the `<x>.index.web.ts` twins read these packs, lib/games/content/webPacks.ts fetches them at start).
  * Hidden legacy entries (data/legacy-packs/<pack>/<id>.json) are added for ids a merge removed, so an older open tab still finds them.
  * The topic id is the lesson's `topic` field (file name if it has none); a sidecar takes the id of the lesson with the same file name.
+ * It also writes the looks' word pictures: <dist>/word-art-packs/ and content/word-art.json (scripts/lib/word-art-packs.mjs).
+ * More than 20,000 files in <dist> fail the build too: Cloudflare takes no more in one version.
  * A pack over 24 MiB fails the build (Cloudflare Workers assets stop at 25 MiB per file).
  *
  * Run: npm run build:web-content            (writes into ./dist, after `npx expo export -p web`)
@@ -15,9 +17,11 @@
 import { mkdirSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { basename, dirname, join, resolve } from 'path';
+import { writeWordArtPacks } from './lib/word-art-packs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LIMIT = 24 * 1024 * 1024;
+const MAX_FILES = 20000;
 const outDir = join(resolve(process.argv[2] ?? 'dist'), 'content');
 
 const list = readFileSync(join(root, 'lib', 'games', 'content', 'webPacks.generated.ts'), 'utf8');
@@ -50,4 +54,12 @@ for (const { name, dir } of packs) {
   }
   writeFileSync(join(outDir, `${name}.json`), text);
   console.log(`wrote content/${name}.json (${Object.keys(pack).length} entries, ${(bytes / 1048576).toFixed(2)} MiB)`);
+}
+
+for (const [look, count] of Object.entries(writeWordArtPacks(root, dirname(outDir)))) console.log(`packed ${count} word pictures of ${look}`);
+const files = readdirSync(dirname(outDir), { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).length;
+console.log(`${files} files in the web build`);
+if (files > MAX_FILES) {
+  console.error(`over the ${MAX_FILES} files that Cloudflare takes in one version`);
+  process.exit(1);
 }
