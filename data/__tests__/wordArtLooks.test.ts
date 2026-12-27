@@ -32,7 +32,7 @@ describe('data/wordArtLooks.ts', () => {
     expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...own].sort());
   });
 
-  it.each(['sweet', 'radio'] as const)('%s has its own drawing for every picture', (look) => {
+  it.each([['One line', 'line'], ['Sweet', 'sweet'], ['Kitchen radio', 'radio']] as const)('%s has its own drawing for every picture of the map', (_, look) => {
     expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS[look][k])).toEqual([]);
   });
 

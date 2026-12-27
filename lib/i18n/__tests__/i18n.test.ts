@@ -90,30 +90,30 @@ describe('lib/i18n: full coverage of es.ts + t()/setLanguage()', () => {
   it('after setLanguage("en") t() gives the English text', () => {
     setLanguage('en');
     expect(currentLanguage()).toBe('en');
-    expect(t().onboarding.start).toBe('Get started');
+    expect(t().onboardingTheme.next).toBe('Continue');
   });
 
   it('after setLanguage("es") t() gives the Spanish text', () => {
     setLanguage('es');
     expect(currentLanguage()).toBe('es');
-    expect(t().onboarding.start).toBe('Empezar');
+    expect(t().onboardingTheme.next).toBe('Continuar');
   });
 
   it('after setLanguage("hu") t() gives the Hungarian text', () => {
     setLanguage('hu');
     expect(currentLanguage()).toBe('hu');
-    expect(t().onboarding.start).toBe('Kezdjük');
+    expect(t().onboardingTheme.next).toBe('Tovább');
   });
 
   it('after setLanguage("de") t() gives the German text', () => {
     setLanguage('de');
     expect(currentLanguage()).toBe('de');
-    expect(t().onboarding.start).toBe("Los geht's");
+    expect(t().onboardingTheme.next).toBe('Weiter');
   });
 
   it('for an unknown code it falls back to English', () => {
     setLanguage('xx');
-    expect(t().onboarding.start).toBe('Get started');
+    expect(t().onboardingTheme.next).toBe('Continue');
   });
 
   it('stringsFor gives the usage block of the requested language (for the toasts of the learned language)', () => {

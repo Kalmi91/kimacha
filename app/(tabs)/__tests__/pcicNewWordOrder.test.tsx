@@ -70,7 +70,7 @@ it.each(mockLevels.flatMap((level) => [[level, 5], [level, 90]] as [string, numb
     expect(shown(screen)).toBe('word4');
     await typeRight(screen);
     for (let i = 0; i < 4; i++) { expect(shown(screen)).toBe(`word${i}`); await typeRight(screen); }
-    expect(shown(screen)).toBeNull();
+    expect(screen.getByTestId('learn-first-day')).toBeTruthy();
   });
 
 it('B1: closing and reopening the app after each miss keeps the order', async () => {
@@ -113,5 +113,5 @@ it('the missed-card cap still parks a word on its fourth miss', async () => {
   for (let i = 0; i < 7; i++) { expect(shown(screen)).toBe(`word${i % 2}`); await miss(screen); }
   expect(shown(screen)).toBe('word1');
   await miss(screen);
-  expect(shown(screen)).toBeNull();
+  expect(screen.getByTestId('learn-first-day')).toBeTruthy();
 });

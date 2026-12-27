@@ -3,6 +3,15 @@ import type { ImageSourcePropType } from 'react-native';
 import { WORD_ART_LINE } from './wordArtLine';
 import { WORD_ART_LINE_2 } from './wordArtLine2';
 import { WORD_ART_LINE_3 } from './wordArtLine3';
+import { WORD_ART_LINE_4 } from './wordArtLine4';
+import { WORD_ART_LINE_5 } from './wordArtLine5';
+import { WORD_ART_LINE_6 } from './wordArtLine6';
+import { WORD_ART_LINE_7 } from './wordArtLine7';
+import { WORD_ART_LINE_8 } from './wordArtLine8';
+import { WORD_ART_LINE_9 } from './wordArtLine9';
+import { WORD_ART_LINE_10 } from './wordArtLine10';
+import { WORD_ART_LINE_11 } from './wordArtLine11';
+import { WORD_ART_LINE_12 } from './wordArtLine12';
 import { WORD_ART_SWEET } from './wordArtSweet';
 import { WORD_ART_SWEET_2 } from './wordArtSweet2';
 import { WORD_ART_SWEET_3 } from './wordArtSweet3';
@@ -31,7 +40,10 @@ import { WORD_ART_RADIO_12 } from './wordArtRadio12';
 import { WORD_ART_RADIO_13 } from './wordArtRadio13';
 
 export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio', Record<string, { source: ImageSourcePropType }>> = {
-  line: { ...WORD_ART_LINE, ...WORD_ART_LINE_2, ...WORD_ART_LINE_3 },
+  line: {
+    ...WORD_ART_LINE, ...WORD_ART_LINE_2, ...WORD_ART_LINE_3, ...WORD_ART_LINE_4, ...WORD_ART_LINE_5, ...WORD_ART_LINE_6,
+    ...WORD_ART_LINE_7, ...WORD_ART_LINE_8, ...WORD_ART_LINE_9, ...WORD_ART_LINE_10, ...WORD_ART_LINE_11, ...WORD_ART_LINE_12,
+  },
   sweet: {
     ...WORD_ART_SWEET,
     ...WORD_ART_SWEET_2,

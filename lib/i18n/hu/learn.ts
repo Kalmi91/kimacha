@@ -88,6 +88,8 @@ const hu: typeof en = {
     },
     tired: 'Fáradt vagyok',
     tomorrowNote: (n: number) => `Holnap ${n} szó vár rád.`,
+    firstDayTitle: (n: number) => `${n} szót tanultál!`,
+    firstDayTomorrow: (n: number, fresh: number) => `Holnap visszajön ${n} szó, és ${fresh} új vár rád.`,
     remindAsk: 'Emlékeztess holnap',
     remindOn: 'Holnap kapsz egy emlékeztetőt.',
     remindDenied: 'A Kimacha értesítései ki vannak kapcsolva. A telefon beállításaiban kapcsolhatod be őket.',

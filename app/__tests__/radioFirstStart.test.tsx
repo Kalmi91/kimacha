@@ -10,7 +10,7 @@ import * as RN from 'react-native';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
-import OnboardingScreen from '../onboarding';
+import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import ThemesScreen from '../themes';
 import { makeFlush } from '@/test-utils/flush';
 
@@ -24,8 +24,8 @@ function ActiveTheme() {
 }
 
 const App = () => (
-  <ThemeProvider>
-    <OnboardingScreen />
+  <ThemeProvider newVisitor>
+    <OnboardingThemeStep titleStyle={{}} onNext={() => {}} />
     <ActiveTheme />
   </ThemeProvider>
 );
@@ -43,10 +43,6 @@ describe('Kitchen radio at the first start and in Settings', () => {
   async function toThemeStep() {
     const view = render(<App />);
     await flush();
-    fireEvent.press(view.getByText('English'));
-    fireEvent.press(view.getByText('Español'));
-    fireEvent.press(view.getByTestId('onboarding-start'));
-    fireEvent.press(view.getByTestId('onboarding-intro-start'));
     return view;
   }
 

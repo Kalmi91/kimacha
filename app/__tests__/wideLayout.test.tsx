@@ -257,7 +257,7 @@ describe('the new-word card', () => {
   it('line: the line runs across the whole content area', async () => {
     const view = await card('vonal');
     expect(style(view.getByTestId('wide-column')).maxWidth).toBe('100%');
-    expect(view.getByTestId('look-art')).toBeTruthy();
+    expect(view.getByTestId('word-art')).toBeTruthy();
   });
 
   it.each(['night', 'vonal', 'edes'] as const)('%s: both buttons are keyboard buttons', async (skin) => {

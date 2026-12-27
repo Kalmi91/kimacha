@@ -1,19 +1,16 @@
 import { act, renderHook } from '@testing-library/react-native';
 
 import {
-  GUEST_OFFER_AFTER,
-  OFFER_DONE_KEY,
   VISITED_KEY,
   hasVisited,
-  isOfferDone,
-  markOfferDone,
   markVisited,
   noteCardGraded,
   requestCloudSignIn,
+  requestGate,
   resetGuestStateForTests,
   setCloudGuest,
   subscribeCardsGraded,
-  subscribeSignInRequests,
+  subscribeGateRequests,
   useIsCloudGuest,
 } from '../guest';
 
@@ -59,16 +56,6 @@ describe('guest flags', () => {
     expect(hasVisited()).toBe(true);
   });
 
-  it('the save offer is open until markOfferDone (under the agreed key)', () => {
-    const store = memoryStorage();
-    setStorage(store);
-    expect(isOfferDone()).toBe(false);
-    markOfferDone();
-    expect(OFFER_DONE_KEY).toBe('kimacha.cloud.saveOfferDone');
-    expect(store.map.has(OFFER_DONE_KEY)).toBe(true);
-    expect(isOfferDone()).toBe(true);
-  });
-
   it.each([
     ['does not exist', undefined],
     ['throws', THROWING],
@@ -76,10 +63,8 @@ describe('guest flags', () => {
     if (storage) setStorage(storage);
     expect(() => {
       markVisited();
-      markOfferDone();
     }).not.toThrow();
     expect(hasVisited()).toBe(false);
-    expect(isOfferDone()).toBe(false);
   });
 });
 
@@ -95,11 +80,11 @@ describe('graded-card counter', () => {
   });
 
   it('counts with nobody listening (native) and keeps counting for a later subscriber', () => {
-    for (let i = 0; i < GUEST_OFFER_AFTER - 1; i++) noteCardGraded();
+    for (let i = 0; i < 4; i++) noteCardGraded();
     const seen: number[] = [];
     subscribeCardsGraded((n) => seen.push(n));
     noteCardGraded();
-    expect(seen).toEqual([GUEST_OFFER_AFTER]);
+    expect(seen).toEqual([5]);
   });
 
   it('starts again from 1 after the test reset', () => {
@@ -124,12 +109,13 @@ describe('guest state and sign-in requests', () => {
     expect(result.current).toBe(false);
   });
 
-  it('requestCloudSignIn reaches the subscribers until they unsubscribe', () => {
+  it('a request reaches the subscribers until they unsubscribe, and says whether anybody listens', () => {
     const cb = jest.fn();
-    const off = subscribeSignInRequests(cb);
-    requestCloudSignIn();
+    const off = subscribeGateRequests(cb);
+    expect(requestGate('create')).toBe(true);
+    expect(requestCloudSignIn()).toBe(true);
     off();
-    requestCloudSignIn();
-    expect(cb).toHaveBeenCalledTimes(1);
+    expect(requestGate('howto')).toBe(false);
+    expect(cb.mock.calls).toEqual([['create'], ['choose']]);
   });
 });
