@@ -50,6 +50,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { readWordArt } from './lib/word-art-packs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -206,6 +207,11 @@ function startServer() {
     let file = null;
     if (p.startsWith(DIST)) {
       file = [p, `${p}.html`, path.join(p, 'index.html')].find(isFile) ?? null;
+    }
+    const picture = file ? null : readWordArt(DIST, urlPath);
+    if (picture) {
+      res.writeHead(200, { 'Content-Type': 'image/webp' }).end(picture);
+      return;
     }
     // A missing file with an extension (asset): 404; every other route: the SPA entry.
     if (!file && path.extname(urlPath) && path.extname(urlPath) !== '.html') {
