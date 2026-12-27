@@ -64,7 +64,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
             <SpeakButton testID="intro-speak-word" onPress={say.word} size={52} round tones={{ bg: g.bg, icon: g.a }} />
           </View>
           <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-          <WebSoundHint langs={[target]} color={colors.warning} />
+          <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
             <>

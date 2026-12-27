@@ -31,6 +31,8 @@ interface Props {
   onResult: (correct: boolean) => void;
   // The tiles as built (joined), handed over right before onResult fires: the grammar result screen lists a wrong build.
   onBuilt?: (built: string) => void;
+  // Check was pressed (the result shows now): the screen can bring the result into view.
+  onChecked?: () => void;
   // speech locale of the learned language, so a placed tile can be heard.
   speechLocale?: string;
   // The prompt sentence (in the source language) is spoken when the card opens,
@@ -54,7 +56,7 @@ interface Props {
   speakOnPress?: boolean;
 }
 
-export default function EasySentenceCard({ sourceSentence, targetWords, acceptWords, altOrderUsual, trapWords, onResult, onBuilt, speechLocale, sourceSpeechLocale, gradeButtons = false, sourceHints, onSourceHint, speakerGender, spokenSentence, speakOnPress = false }: Props) {
+export default function EasySentenceCard({ sourceSentence, targetWords, acceptWords, altOrderUsual, trapWords, onResult, onBuilt, onChecked, speechLocale, sourceSpeechLocale, gradeButtons = false, sourceHints, onSourceHint, speakerGender, spokenSentence, speakOnPress = false }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -140,6 +142,7 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
     const isCorrect = [targetWords, ...(acceptWords ?? [])].some((words) => sentenceBuildMatch(placed.map(i => bank[i]), words));
     setResult(isCorrect ? 'correct' : 'wrong');
     setMissed(!isCorrect);
+    onChecked?.();
     // The correct sentence is ALWAYS spoken, after a good and after a bad
     // build alike (after a bad build it is also shown); not with speakOnPress.
     if (speechLocale && !speakOnPress) {

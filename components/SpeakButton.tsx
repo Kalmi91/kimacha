@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
+import { KText } from '@/components/KText';
 import SlantFill from '@/components/SlantFill';
 import { BrutalBox, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -136,7 +137,7 @@ export default function SpeakButton({
         ) : (
           <Text style={[styles.brutalIcon, size ? iconStyle : null]}>{icon}</Text>
         )}
-        {label ? <Text style={[labelStyle, { color: g.ink }]}>{label}</Text> : null}
+        {label ? <KText style={[labelStyle, { color: g.ink }]}>{label}</KText> : null}
       </BrutalBox>
     );
   }
@@ -144,7 +145,7 @@ export default function SpeakButton({
     <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={a11yLabel} accessibilityState={{ busy: active }} style={[style, size ? { width: size, height: size } : null]} onPress={press} hitSlop={hitSlop} disabled={disabled}>
       {flashLayer}
       <Text style={iconStyle}>{icon}</Text>
-      {label ? <Text style={labelStyle}>{label}</Text> : null}
+      {label ? <KText style={labelStyle}>{label}</KText> : null}
     </Pressable>
   );
 }

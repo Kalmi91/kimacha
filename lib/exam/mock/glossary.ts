@@ -6,6 +6,7 @@
 // give away the meaning of the sentence that was heard.
 
 import type { PcicItem } from '@/data/pcic';
+import { sourceFor, type Lang } from '@/lib/languagePair';
 import { wordIn } from '@/lib/pcicItemText';
 import { sentenceWords } from './build';
 import type { MockTarget, MockTask } from './types';
@@ -22,8 +23,8 @@ interface GlossaryIndex {
   singles: Map<string, { item: PcicItem; form: string }>;
   phrases: { words: string; item: PcicItem; form: string }[];
   target: MockTarget;
-  /** Targets hu and de only: the learner's language the meaning is given in (hu: es or en; de: es, en or hu); es / en targets have their one counterpart. */
-  source: 'es' | 'en' | 'hu';
+  /** The learner's language the meaning is given in. */
+  source: Lang;
 }
 
 const ARTICLE: Record<MockTarget, RegExp> = {
@@ -50,7 +51,7 @@ export function buildGlossaryIndex(items: PcicItem[], target: MockTarget, source
       }
     }
   }
-  return { singles, phrases, target, source: source === 'es' ? 'es' : source === 'hu' && target === 'de' ? 'hu' : 'en' };
+  return { singles, phrases, target, source: sourceFor(target, source ?? 'en') };
 }
 
 /** The `{{n}}` gap marker of the authored texts. */
@@ -115,8 +116,7 @@ export function mockGlossary(task: MockTask, index: GlossaryIndex, learned: Read
   const seen = new Set<string>();
   const push = (item: PcicItem, form: string) => {
     if (learned.has(item.id) || seen.has(item.id)) return;
-    const meaningSide = index.target === 'es' ? item.en : index.target === 'en' ? item.es : item[index.source];
-    const meaning = (meaningSide ?? '').split(' / ')[0].trim();
+    const meaning = (wordIn(item, index.source) ?? '').split(' / ')[0].trim();
     if (!meaning) return;
     seen.add(item.id);
     out.push({ itemId: item.id, term: form, meaning });

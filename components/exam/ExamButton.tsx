@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { BrutalButton } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
+import { useSkin } from '@/lib/useSkin';
 
 // the button of the exam screens. On the classic palette the primary (tint + onTint) or
 // secondary (card + border + text) button as designed, on the brutalist palette the existing
@@ -23,8 +25,10 @@ export default function ExamButton({ label, onPress, disabled, secondary, accent
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  // the main button of a look is its own colour on every other screen, so here too, never the ink
+  const { look } = useSkin().skin;
   if (g.brutal) {
-    return <BrutalButton testID={testID} label={label} onPress={onPress} disabled={disabled} fill={secondary ? 'paper' : accent ? 'a' : 'ink'} style={styles.stretch} />;
+    return <BrutalButton testID={testID} label={label} onPress={onPress} disabled={disabled} fill={secondary ? 'paper' : accent || look ? 'a' : 'ink'} style={styles.stretch} />;
   }
   return (
     <Pressable

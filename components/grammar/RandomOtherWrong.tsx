@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 import { useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';

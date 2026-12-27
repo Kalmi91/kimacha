@@ -98,7 +98,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
             </View>
           </View>
           <WordMeaning text={sides.translation} style={[styles.source, { color: colors.text }]} />
-          <WebSoundHint langs={[target]} color={colors.warning} />
+          <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
             <View style={styles.exampleBlock}>

@@ -57,7 +57,7 @@ export default function FolkWordCard({ sides, itemId, target, colors, g }: Props
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={SPEAKER} round tones={tones} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <>

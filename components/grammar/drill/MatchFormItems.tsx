@@ -276,7 +276,7 @@ function FormExamples({ examples, textColor, accent }: { examples: string[]; tex
     <View testID="form-examples">
       {examples.map((ex, i) => (
         <Text key={i} testID={`form-example-${i}`} style={[styles.example, { color: textColor }]}>
-          {starSegments(ex).map((seg, j) => (seg.bold ? <Text key={j} style={accent ? { color: accent, fontWeight: '700' } : { color: textColor, fontWeight: '900', textDecorationLine: 'underline' }}><GlossRuns text={seg.text} /></Text> : <GlossRuns key={j} text={seg.text} />))}
+          {starSegments(ex).map((seg, j) => (seg.bold ? <Text key={j} style={accent ? { color: accent, fontWeight: '700' } : { color: textColor, fontWeight: '900', textDecorationLine: 'underline' }}><GlossRuns keepColor text={seg.text} /></Text> : <GlossRuns key={j} text={seg.text} />))}
         </Text>
       ))}
     </View>
