@@ -1,16 +1,15 @@
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/KText';
-import { errorText } from '@/components/cloud/CloudLogin';
-import { ActionButton, themedInputStyle } from '@/components/grammar/Themed';
+import { PinInput, errorText } from '@/components/cloud/CloudLogin';
+import { ActionButton } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { changePin } from '@/lib/cloud/api';
 import { loadSession } from '@/lib/cloud/session';
 import { useHasSession } from '@/lib/cloud/useHasSession';
-import { PIN_MAX, isValidNewPin, isValidPin } from '@/lib/cloud/validate';
-import { useGrammarColors } from '@/lib/grammarColors';
+import { isValidNewPin, isValidPin } from '@/lib/cloud/validate';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -21,7 +20,6 @@ export default function ChangePinRow({ Row }: { Row: (props: { onPress?: () => v
   const signedIn = useHasSession();
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const [open, setOpen] = useState(false);
   const [pin, setPin] = useState('');
   const [newPin, setNewPin] = useState('');
@@ -46,20 +44,7 @@ export default function ChangePinRow({ Row }: { Row: (props: { onPress?: () => v
   };
 
   const field = (testID: string, label: string, value: string, onChange: (v: string) => void) => (
-    <TextInput
-      testID={testID}
-      accessibilityLabel={label}
-      style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
-      value={value}
-      onChangeText={(v) => { onChange(v.replace(/\D/g, '')); setNote(null); }}
-      placeholder={label}
-      placeholderTextColor={colors.tabIconDefault}
-      maxLength={PIN_MAX}
-      secureTextEntry
-      keyboardType="number-pad"
-      inputMode="numeric"
-      autoCorrect={false}
-    />
+    <PinInput testID={testID} label={label} placeholder={label} value={value} onChange={(v) => { onChange(v); setNote(null); }} onSubmit={save} />
   );
 
   return (
@@ -91,7 +76,6 @@ const styles = StyleSheet.create({
   label: { flex: 1, fontSize: fontSize.md, lineHeight: lineHeight.md, fontWeight: '600' },
   form: { gap: spacing.sm, paddingVertical: spacing.sm, maxWidth: 360, width: '100%' },
   text: { fontSize: fontSize.sm, lineHeight: lineHeight.sm },
-  input: { minHeight: tapTarget, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, fontSize: fontSize.md },
   button: { minHeight: tapTarget, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
   buttonText: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
 });

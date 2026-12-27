@@ -44,6 +44,31 @@ export function errorText(failure: CloudFailure): string {
 // What the visitor can correct; anything else is an outage.
 const LEARNER_ERRORS: CloudFailure['error'][] = ['bad_pin', 'locked', 'bad_input', 'name_taken', 'no_account', 'signup_limit'];
 
+// A PIN field: digits only, hidden. Also the two fields of the PIN change (components/settings/ChangePinRow.tsx).
+export function PinInput({ testID, label, placeholder, value, onChange, onSubmit }: { testID: string; label: string; placeholder: string; value: string; onChange: (v: string) => void; onSubmit: () => void }) {
+  const { theme } = useTheme();
+  const colors = Colors[theme];
+  const g = useGrammarColors();
+  return (
+    <TextInput
+      testID={testID}
+      accessibilityLabel={label}
+      style={[styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g)]}
+      value={value}
+      onChangeText={(v) => onChange(v.replace(/\D/g, ''))}
+      placeholder={placeholder}
+      placeholderTextColor={colors.tabIconDefault}
+      maxLength={PIN_MAX}
+      secureTextEntry
+      keyboardType="number-pad"
+      inputMode="numeric"
+      autoCapitalize="none"
+      autoCorrect={false}
+      onSubmitEditing={onSubmit}
+    />
+  );
+}
+
 export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin' | 'create'; onLoggedIn: (data: LoginData) => void; onBack?: () => void }) {
   const s = t().cloud;
   const creating = mode === 'create';
@@ -93,21 +118,13 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
             returnKeyType="next"
           />
           <Text style={[styles.label, { color: g.ink }]}>{creating ? s.createPinLabel : s.pinLabel}</Text>
-          <TextInput
+          <PinInput
             testID="cloud-login-pin"
-            accessibilityLabel={creating ? s.createPinLabel : s.pinLabel}
-            style={inputStyle}
-            value={pin}
-            onChangeText={(v) => { setPin(v.replace(/\D/g, '')); setError(null); }}
+            label={creating ? s.createPinLabel : s.pinLabel}
             placeholder={creating ? s.createPinPlaceholder : s.pinLabel}
-            placeholderTextColor={colors.tabIconDefault}
-            maxLength={PIN_MAX}
-            secureTextEntry
-            keyboardType="number-pad"
-            inputMode="numeric"
-            autoCapitalize="none"
-            autoCorrect={false}
-            onSubmitEditing={submit}
+            value={pin}
+            onChange={(v) => { setPin(v); setError(null); }}
+            onSubmit={submit}
           />
           {error && LEARNER_ERRORS.includes(error.error) ? <Text testID="cloud-login-error" style={[styles.error, { color: colors.dangerText }]}>{errorText(error)}</Text> : null}
           {error && !LEARNER_ERRORS.includes(error.error) ? <TroubleCat testID="cloud-login-error" detail={errorText(error)} small /> : null}
