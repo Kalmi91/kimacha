@@ -16,6 +16,7 @@ import MockPlayer from '@/components/exam/mock/MockPlayer';
 import { useMockAudio } from '@/components/exam/mock/useMockAudio';
 import { hasVoiceFor, loadVoices, missingVoiceLanguages, noteSpeechTouch, resetVoiceCache, speak, speakAuto, speakSequence, stop } from '@/lib/speech';
 import { setLanguage, t } from '@/lib/i18n';
+import { noteMissingShown } from '@/lib/webSoundHint';
 
 const speech = Speech as jest.Mocked<typeof Speech>;
 const originalOS = Platform.OS;
@@ -219,18 +220,30 @@ it.each(['ios', 'web'])('bounds an unresolved Expo voice query on %s without blo
   expect(view.queryByTestId('speech-feedback')).toBeNull();
 });
 
-it('places failures outside layout without capturing touches and hides them after six seconds', async () => {
+it('places failures in the flow, over nothing, without capturing touches and hides them after six seconds', async () => {
   speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US' }] as Speech.Voice[]);
   await loadVoices();
   const view = render(<ListeningScreen />);
   fireEvent.press(view.getByTestId('listen'));
   const overlay = view.getByTestId('speech-feedback-overlay');
   expect(overlay.props.pointerEvents).toBe('none');
-  expect(StyleSheet.flatten(overlay.props.style).position).toBe('absolute');
+  expect(StyleSheet.flatten(overlay.props.style).position).toBeUndefined();
   act(() => jest.advanceTimersByTime(5999));
   expect(view.getByText(t().audio.noVoice)).toBeTruthy();
   act(() => jest.advanceTimersByTime(1));
   expect(view.queryByTestId('speech-feedback')).toBeNull();
+});
+
+it('leaves a missing voice to the card in front when that says it, not a failure', async () => {
+  speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US' }] as Speech.Voice[]);
+  await loadVoices();
+  const view = render(<ListeningScreen />);
+  let cardGone = () => {};
+  act(() => { cardGone = noteMissingShown(); });
+  fireEvent.press(view.getByTestId('listen'));
+  expect(view.queryByTestId('speech-feedback')).toBeNull();
+  act(() => cardGone());
+  expect(view.getByText(t().audio.noVoice)).toBeTruthy();
 });
 
 it.each(['speech', 'stop'])('clears a failure immediately on a new %s', async (action) => {

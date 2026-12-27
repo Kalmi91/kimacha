@@ -184,7 +184,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
     <Animated.View
       pointerEvents="none"
       testID={inHeader ? 'usage-toast-header' : 'usage-toast-slot'}
-      style={inHeader ? [styles.inHeader, { top: place.top, opacity: open, transform: [{ translateX: place.shiftX }] }] : [styles.slot, { height: slotHeight, backgroundColor: g.bg }]}
+      style={inHeader ? [styles.inHeader, { top: place.top, opacity: open, transform: [{ translateX: place.shiftX }] }] : [styles.slot, windowWidth >= PHONE_MAX && styles.wideSlot, { height: slotHeight, backgroundColor: g.bg }]}
     >
       <View style={styles.content}>
         {g.brutal ? (
@@ -217,6 +217,8 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
 const styles = StyleSheet.create({
   // the content hangs from the slot's lower edge, so it slides down as the slot opens.
   slot: { overflow: 'hidden', justifyContent: 'flex-end', zIndex: 1 },
+  // On a laptop the feedback button stands in the window's corner, beside the message, not under it.
+  wideSlot: { zIndex: 0 },
   content: { flexShrink: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
   origin: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
   // over the navigator, which is drawn after it. No elevation: Android draws its shadow as a grey bar across the header while the view fades.
