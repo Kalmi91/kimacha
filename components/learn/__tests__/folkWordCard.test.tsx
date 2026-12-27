@@ -1,4 +1,4 @@
-// The new-word card of Folk night: a garland above and below the word, no picture of another look, both speakers.
+// The new-word card of Folk night: the word's own picture above it and a garland below, two garlands without one, both speakers.
 let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 jest.mock('@/lib/ThemeContext', () => ({ useTheme: () => ({ theme: 'nepi-dark', skin: 'nepi', skinMix: null }) }));
@@ -12,19 +12,31 @@ import { Image, StyleSheet, type TextStyle } from 'react-native';
 import BeginnerCard from '@/components/learn/BeginnerCard';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import { speak } from '@/lib/speech';
 
 const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la madre.', translation: 'This is the mother.' } };
 const flat = (n: { props: { style?: unknown } }) => StyleSheet.flatten(n.props.style as TextStyle);
 const onLearned = jest.fn();
 const onNotYet = jest.fn();
-// h20011 has a word picture in the other looks
-const card = (word = 'madre') =>
-  render(<BeginnerCard sides={{ ...sides, word }} itemId="h20011" target="es" colors={Colors['nepi-dark']} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} />);
+const card = (word = 'madre', itemId = 'zz-no-art', example = true) =>
+  render(<BeginnerCard sides={{ ...sides, word, example: example ? sides.example : undefined }} itemId={itemId} target="es" colors={Colors['nepi-dark']} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} />);
 
 afterEach(() => { mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 }; });
 
-it('the garland above the word and mirrored below it, no picture of another look', () => {
+it("the word's own picture between the shared flowers takes the place of the garland above", () => {
+  const view = card('madre', 'h20011');
+  const [frame, picture] = view.getByTestId('word-art').findAllByType(Image).map((i) => i.props.source);
+  expect(picture).toBe(ownWordArtFor('h20011', 'folk'));
+  expect(frame).not.toBe(picture);
+  expect(view.queryByTestId('look-art')).toBeNull();
+  // the example sentence needs the room of the garland below
+  expect(view.queryByTestId('look-art-below')).toBeNull();
+  view.unmount();
+  expect(card('madre', 'h20011', false).getByTestId('look-art-below')).toBeTruthy();
+});
+
+it('without an own picture: the garland above the word and mirrored below it, no picture of another look', () => {
   const view = card();
   const [above, below] = ['look-art', 'look-art-below'].map((id) => view.getByTestId(id).findByType(Image).props);
   expect([above.source, below.source]).toEqual([LOOK_ART.folk.source, LOOK_ART.folk.source]);
