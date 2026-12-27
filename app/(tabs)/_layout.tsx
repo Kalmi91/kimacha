@@ -115,7 +115,7 @@ export default function TabLayout() {
       const focused = rest['aria-selected'] === true;
       const name: SymbolViewProps['name'] = alt && altName && typeof baseName === 'object' ? { ...baseName, android: altName, web: altName } as SymbolViewProps['name'] : baseName;
       const icon = (
-        <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, (skin.look === 'sweet' || skin.look === 'radio') && styles.iconSlotSweet]}>
+        <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, (skin.look === 'sweet' || skin.look === 'radio') && styles.iconSlotSweet, skin.look === 'sweet' && styles.iconSlotCircle]}>
           {tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}
           {dotTestID ? <View testID={dotTestID} style={[styles.dot, (skin.look === 'sweet' || skin.look === 'radio') && styles.dotSweet, { backgroundColor: colors.danger }]} /> : null}
         </View>
@@ -173,7 +173,7 @@ export default function TabLayout() {
           // Night: its own bar colour, a 1 px border line and rounded top corners.
           ...(alt ? { backgroundColor: g.extra.tabBar ?? colors.background, borderTopColor: g.border, borderTopWidth: 1, borderTopLeftRadius: 20, borderTopRightRadius: 20 } : null),
           ...(skin.look === 'line' ? { backgroundColor: g.bg, borderTopLeftRadius: 0, borderTopRightRadius: 0 } : null),
-          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70 + navigationBar, paddingTop: 8 } : null),
+          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70 + navigationBar, paddingTop: 8, ...(wide ? null : { paddingHorizontal: 10 }) } : null),
           ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
           // tabBarHideOnKeyboard listens for Keyboard events, which the web build never gets.
           ...(wide ? { width: SIDE_BAR, minWidth: SIDE_BAR, height: '100%', paddingTop: 72, borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, borderRightWidth: 1, borderRightColor: g.border } : null),
@@ -302,6 +302,8 @@ const styles = StyleSheet.create({
   // from the middle of the slot, so it sits on the icon's corner in the wide Night slot too
   dot: { position: 'absolute', top: 0, left: '50%', marginLeft: spacing.sm, width: spacing.sm, height: spacing.sm, borderRadius: radius.full },
   iconSlotSweet: { width: 48, height: 48 },
+  // nine tabs on a 360 px phone are 37 px apart in Sweet's bar (10 px kept at both ends): the circle stays off its neighbours
+  iconSlotCircle: { width: 44 },
   // the 48 px slot is 14 px taller than Night's: half of it down, so the dot stays on the icon's corner
   dotSweet: { top: 7 },
 });

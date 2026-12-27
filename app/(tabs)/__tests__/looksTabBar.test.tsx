@@ -65,8 +65,10 @@ describe('tab bar in the three looks', () => {
   it('Sweet: white bar with a rounded top, the active icon white in a filled circle', async () => {
     const { press, tabBar } = await bar('edes', '#FFFFFF');
     expect(tabBar.borderTopLeftRadius).toBe(30);
+    // the first tab's circle does not touch the screen edge, under the bar's rounded corner
+    expect(tabBar.paddingHorizontal).toBe(10);
     const on = press(true);
-    expect(style(on.getByTestId('tab-icon-active'))).toMatchObject({ backgroundColor: '#B5135B', width: 48, height: 48, borderRadius: 24 });
+    expect(style(on.getByTestId('tab-icon-active'))).toMatchObject({ backgroundColor: '#B5135B', width: 44, height: 44, borderRadius: 22 });
     expect(on.getByTestId('sym-school').props.accessibilityHint).toBe('#FFFFFF');
   });
 

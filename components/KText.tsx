@@ -23,7 +23,7 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
   { variant = 'body', style, children, ...rest },
   ref,
 ) {
-  const { skin, mode } = useSkin();
+  const { skin } = useSkin();
   const inherited = useContext(ParentFont);
   const nested = inherited !== undefined;
   const flat = StyleSheet.flatten(style) as TextStyle | undefined;
@@ -38,7 +38,7 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = themeFont;
     changed = true;
   }
-  // One line and Sweet have one-weight fonts: a bold part takes Jost-Bold, or in Sweet (no bold Lexend) the accent.
+  // One line: a bold part takes Jost-Bold.
   const bold = flat?.fontWeight === 'bold' || Number(flat?.fontWeight) >= 700;
   if (bold && skin.boldAs === 'jost' && family === 'Jost') {
     next.fontFamily = 'Jost-Bold';
@@ -49,8 +49,10 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = 'Bitter-Bold';
     changed = true;
   }
-  if (bold && nested && skin.boldAs === 'accent' && !flat?.color) {
-    next.color = skin.colors[mode === 'dark' ? 'dark' : 'light']!.a;
+  // Sweet: the mockup sets its labels, buttons and numbers in 600 and 700. (Its Quicksand is not used:
+  // there a lone "I" is a bare stroke, which a beginner took for a text cursor.)
+  if (skin.boldAs === 'lexend' && family === 'Lexend' && (bold || flat?.fontWeight === '600')) {
+    next.fontFamily = 'Lexend-SemiBold';
     changed = true;
   }
   // With a custom font fontWeight is left out: on Android it would otherwise fall back to the system font.

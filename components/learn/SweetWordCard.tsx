@@ -105,10 +105,10 @@ const styles = StyleSheet.create({
   bumpTop: { borderTopLeftRadius: 999, borderTopRightRadius: 999 },
   bumpBottom: { borderBottomLeftRadius: 999, borderBottomRightRadius: 999 },
   card: { width: '100%', paddingVertical: 10, paddingHorizontal: 20, alignItems: 'center', gap: 6 },
-  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15 },
-  meaning: { fontSize: 20, textAlign: 'center' },
+  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15, fontWeight: '700' },
+  meaning: { fontSize: 20, fontWeight: '600', textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   word: { flexShrink: 1, textAlign: 'center' },
-  example: { fontSize: 20, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  example: { fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
   exampleTr: { fontSize: 16, lineHeight: 22, textAlign: 'center' },
 });

@@ -97,9 +97,9 @@ describe('R1: nested bold text in a mix', () => {
     return flat(view.getByText('bold'));
   };
 
-  it('Sweet font with the dark-only Night colors takes the accent of the dark mode', async () => {
+  it('Sweet font in a mix gets the bold face', async () => {
     await setSkin('mix', { font: 'edes', colors: 'night' });
-    expect((await nestedBold()).color).toBe(SKINS.night.colors.dark!.a);
+    expect((await nestedBold()).fontFamily).toBe('Lexend-SemiBold');
   });
 
   it('One line font in a mix still stands out in bold', async () => {

@@ -138,9 +138,9 @@ describe('theme list', () => {
     expect(SKIN_GROUPS.map((g) => g.id)).toEqual(['looks', 'ajanlott', 'muveszet', 'kultura', 'hangulat', 'olvasas']);
   });
 
-  it('the font names are among the 30 registered names (Spectral-Light instead of ShipporiMincho)', () => {
+  it('the font names are among the 31 registered names (Spectral-Light instead of ShipporiMincho)', () => {
     const registered = new Set([
-      'PoiretOne', 'JosefinSans', 'AlfaSlabOne', 'Atkinson', 'Atkinson-Bold', 'Lexend', 'VT323',
+      'PoiretOne', 'JosefinSans', 'AlfaSlabOne', 'Atkinson', 'Atkinson-Bold', 'Lexend', 'Lexend-SemiBold', 'VT323',
       'Syne-ExtraBold', 'Fredoka-Medium', 'Orbitron-Bold', 'Cormorant-MediumItalic', 'Spectral-Light', 'Playfair-Black',
       'Oswald-Bold', 'RussoOne', 'Pacifico', 'Jost', 'Jost-Bold', 'Bangers', 'CinzelDecorative-Bold', 'Marcellus',
       'YesevaOne', 'RubikMonoOne', 'UnifrakturMaguntia', 'IMFellEnglish', 'RubikSprayPaint', 'PermanentMarker', 'OpenDyslexic', 'Bitter', 'Bitter-Bold',
