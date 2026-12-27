@@ -50,7 +50,7 @@
     "hu": "kapcsol / összekapcsol / köt (valamihez)",
     "en": "to link, to tie",
     "sentence_es": "Este proyecto se vincula con la universidad.",
-    "sentence_hu": "Ez a projekt az egyetemhez kapcsolódik.",
+    "sentence_hu": "Ezt a projektet az egyetemhez kapcsolják.",
     "sentence_en": "This project is linked to the university.",
     "pos": "verb"
   },
@@ -160,9 +160,9 @@
     "es": "el alcance",
     "hu": "hatókör / elérhetőség",
     "en": "reach, range",
-    "sentence_es": "Esa casa está fuera de mi alcance.",
-    "sentence_hu": "Az a ház a lehetőségeim hatókörén kívül esik.",
-    "sentence_en": "That house is beyond my reach.",
+    "sentence_es": "Este asunto está fuera de mi alcance.",
+    "sentence_hu": "Ez az ügy kívül esik a hatókörömön.",
+    "sentence_en": "This matter is beyond my reach.",
     "pos": "noun",
     "gender": "m"
   },
@@ -221,7 +221,7 @@
     "hu": "hajlandóság / rendelkezés",
     "en": "willingness; provision",
     "sentence_es": "Tengo disposición para ayudar.",
-    "sentence_hu": "Hajlandó vagyok segíteni.",
+    "sentence_hu": "Megvan bennem a hajlandóság, hogy segítsek.",
     "sentence_en": "I am willing to help.",
     "pos": "noun",
     "gender": "f"
@@ -371,7 +371,7 @@
     "hu": "eltöröl",
     "en": "to abolish",
     "sentence_es": "Quieren abolir las reglas viejas.",
-    "sentence_hu": "Eltörölni akarják a régi szabályokat.",
+    "sentence_hu": "El akarják törölni a régi szabályokat.",
     "sentence_en": "They want to abolish the old rules.",
     "pos": "verb"
   },
@@ -491,9 +491,9 @@
     "es": "cesar",
     "hu": "megszűnik / elál",
     "en": "to cease",
-    "sentence_es": "La lluvia no cesa en todo el día.",
-    "sentence_hu": "Az eső egész nap nem szűnik meg.",
-    "sentence_en": "The rain does not cease all day.",
+    "sentence_es": "El dolor no cesa en todo el día.",
+    "sentence_hu": "A fájdalom egész nap nem szűnik meg.",
+    "sentence_en": "The pain does not cease all day.",
     "pos": "verb"
   },
   {
@@ -909,7 +909,7 @@
     "hu": "meredek emelkedés / eszkaláció",
     "en": "escalation, steep rise",
     "sentence_es": "Hay una escalada de precios en el mercado.",
-    "sentence_hu": "A piacon az árak meredeken emelkednek.",
+    "sentence_hu": "A piacon az árak meredek emelkedése tapasztalható.",
     "sentence_en": "There is an escalation of prices at the market.",
     "pos": "noun",
     "gender": "f"
@@ -993,8 +993,8 @@
     "hu": "pártatlanság",
     "en": "impartiality",
     "sentence_es": "El árbitro debe tener imparcialidad.",
-    "sentence_hu": "A játékvezetőnek pártatlannak kell lennie.",
-    "sentence_en": "The referee must have impartiality.",
+    "sentence_hu": "A játékvezető számára kötelező a pártatlanság.",
+    "sentence_en": "The referee must show impartiality.",
     "pos": "noun",
     "gender": "f"
   },
@@ -1120,7 +1120,7 @@
     "hu": "szétszórt",
     "en": "scattered, dispersed",
     "sentence_es": "Las casas están dispersas en el campo.",
-    "sentence_hu": "A házak szétszórtan állnak a vidéken.",
+    "sentence_hu": "A házak vidéken szétszórtan állnak.",
     "sentence_en": "The houses are scattered in the countryside.",
     "pos": "adj"
   },
@@ -1186,7 +1186,7 @@
     "hu": "felgyorsít",
     "en": "to streamline, to expedite",
     "sentence_es": "La empresa quiere agilizar el proceso.",
-    "sentence_hu": "A cég felgyorsítani akarja a folyamatot.",
+    "sentence_hu": "A cég fel akarja gyorsítani a folyamatot.",
     "sentence_en": "The company wants to speed up the process.",
     "pos": "verb"
   },
@@ -1263,7 +1263,7 @@
     "hu": "kivált",
     "en": "to trigger",
     "sentence_es": "Una discusión puede desencadenar un conflicto grave.",
-    "sentence_hu": "Egy vita súlyos konfliktust kiválthat.",
+    "sentence_hu": "Egy vita súlyos konfliktust válthat ki.",
     "sentence_en": "An argument can trigger a serious conflict.",
     "pos": "verb"
   },
@@ -1296,7 +1296,7 @@
     "hu": "felszámol / kiirt",
     "en": "to eradicate",
     "sentence_es": "El gobierno quiere erradicar la pobreza.",
-    "sentence_hu": "A kormány felszámolni akarja a szegénységet.",
+    "sentence_hu": "A kormány fel akarja számolni a szegénységet.",
     "sentence_en": "The government wants to eradicate poverty.",
     "pos": "verb"
   },
@@ -1527,7 +1527,7 @@
     "hu": "fellendülés / virágzás",
     "en": "boom, upswing",
     "sentence_es": "La tecnología está en auge.",
-    "sentence_hu": "A technológia fellendülőben van.",
+    "sentence_hu": "A technológia fellendülést él át.",
     "sentence_en": "Technology is booming.",
     "pos": "noun",
     "gender": "m"
@@ -1634,9 +1634,9 @@
     "es": "el litigio",
     "hu": "per / jogvita",
     "en": "legal dispute",
-    "sentence_es": "El litigio dura tres años en el tribunal.",
+    "sentence_es": "El litigio lleva tres años en el tribunal.",
     "sentence_hu": "A per három éve húzódik a bíróságon.",
-    "sentence_en": "The legal dispute lasts three years in court.",
+    "sentence_en": "The legal dispute has been in court for three years.",
     "pos": "noun",
     "gender": "m"
   },
@@ -1671,7 +1671,7 @@
     "hu": "mozgástér / margó",
     "en": "margin",
     "sentence_es": "Hay poco margen de error.",
-    "sentence_hu": "Kevés a mozgástér a hibára.",
+    "sentence_hu": "Kicsi a mozgástér, nem szabad hibázni.",
     "sentence_en": "There is little margin for error.",
     "pos": "noun",
     "gender": "m"
@@ -1696,7 +1696,7 @@
     "en": "paradigm",
     "sentence_es": "La ciencia cambia de paradigma.",
     "sentence_hu": "A tudomány paradigmát vált.",
-    "sentence_en": "Science changes paradigm.",
+    "sentence_en": "Science changes its paradigm.",
     "pos": "noun",
     "gender": "m"
   },
@@ -1779,7 +1779,7 @@
     "hu": "utóhatás / maradandó következmény",
     "en": "after-effect",
     "sentence_es": "El accidente deja una secuela en la pierna.",
-    "sentence_hu": "A baleset utóhatást hagy a lábán.",
+    "sentence_hu": "A balesetnek utóhatása van a lábában.",
     "sentence_en": "The accident leaves an after-effect on the leg.",
     "pos": "noun",
     "gender": "f"
@@ -2342,7 +2342,7 @@
     "hu": "telepítés / élesítés",
     "en": "deployment, rollout",
     "sentence_es": "Haremos el despliegue de la nueva versión en la madrugada.",
-    "sentence_hu": "Az új verziót hajnalban fogjuk telepíteni.",
+    "sentence_hu": "Az új verzió telepítése hajnalban lesz.",
     "sentence_en": "We will do the deployment of the new version in the early morning.",
     "pos": "noun",
     "gender": "m"
@@ -2972,7 +2972,7 @@
     "hu": "megtorol",
     "en": "to avenge",
     "sentence_es": "El héroe de la película quiere vengar a toda costa el agravio contra su amigo.",
-    "sentence_hu": "A film hőse minden áron meg akarja torolni a barátját ért sérelmet.",
+    "sentence_hu": "A film hőse mindenáron meg akarja torolni a barátját ért sérelmet.",
     "sentence_en": "The film's hero is determined to avenge the wrong done to his friend.",
     "pos": "verb"
   },
@@ -3394,10 +3394,10 @@
     "id": 24851,
     "level": "C1",
     "es": "el conflicto de intereses",
-    "hu": "érdekellentét",
+    "hu": "összeférhetetlenség",
     "en": "conflict of interest",
     "sentence_es": "Como su hermano también concursaba, no participó en la decisión por conflicto de intereses.",
-    "sentence_hu": "Mivel a testvére is pályázott, érdekellentét miatt kimaradt a döntésből.",
+    "sentence_hu": "Mivel a testvére is pályázott, összeférhetetlenség miatt kimaradt a döntésből.",
     "sentence_en": "Since his brother had also applied, he stayed out of the decision due to a conflict of interest.",
     "pos": "noun",
     "gender": "m"
@@ -4736,7 +4736,7 @@
     "en": "logically",
     "sentence_es": "Si se cancela el vuelo, lógicamente tampoco alcanzas la conexión.",
     "sentence_hu": "Ha elmarad a járat, a csatlakozást értelemszerűen te sem éred el.",
-    "sentence_en": "If the flight is cancelled, you logically won't make your connection either.",
+    "sentence_en": "If the flight is canceled, you logically won't make your connection either.",
     "pos": "adv"
   },
   {
@@ -5373,7 +5373,7 @@
     "hu": "szem előtt tart",
     "en": "to keep in mind",
     "sentence_es": "Al diseñar debemos tener presentes también las necesidades de las personas con discapacidad.",
-    "sentence_hu": "Tervezéskor mindig tartsuk szem előtt a mozgássérültek igényeit is.",
+    "sentence_hu": "Tervezéskor mindig tartsuk szem előtt a fogyatékkal élők igényeit is.",
     "sentence_en": "When planning, we should always keep in mind the needs of people with disabilities.",
     "pos": "phrase"
   },

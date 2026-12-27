@@ -1419,7 +1419,7 @@
     "topic": "animals",
     "topicOrder": 7,
     "sentence_es": "¡Hay un ratón en la cocina!",
-    "sentence_en": "A mouse is in the kitchen!",
+    "sentence_en": "There's a mouse in the kitchen!",
     "pos": "noun",
     "gender": "m"
   },
@@ -1836,7 +1836,7 @@
     "topic": "days_months",
     "topicOrder": 10,
     "sentence_es": "Este año estudio inglés.",
-    "sentence_en": "I study English this year.",
+    "sentence_en": "I'm studying English this year.",
     "pos": "noun",
     "gender": "m"
   },
@@ -4175,8 +4175,8 @@
     "en": "am not doing",
     "topic": "present_continuous",
     "topicOrder": 9,
-    "sentence_es": "Hoy no me siento muy bien.",
-    "sentence_en": "I'm not doing very well today.",
+    "sentence_es": "No estoy haciendo mucho ahora.",
+    "sentence_en": "I'm not doing much now.",
     "pos": "phrase"
   },
   {
@@ -4497,7 +4497,7 @@
     "topic": "food_drink",
     "topicOrder": 30,
     "sentence_es": "Pon los platos en la mesa.",
-    "sentence_en": "Put the dishes on the table.",
+    "sentence_en": "Put the plates on the table.",
     "pos": "noun",
     "gender": "m"
   },
@@ -4528,7 +4528,7 @@
   {
     "id": 7616,
     "level": "A1",
-    "es": "el caballo pequeño",
+    "es": "el poni",
     "en": "pony",
     "topic": "animals",
     "topicOrder": 17,
@@ -4540,12 +4540,12 @@
   {
     "id": 7617,
     "level": "A1",
-    "es": "el pez",
+    "es": "el pez dorado / el pez",
     "en": "goldfish / fish",
     "topic": "animals",
     "topicOrder": 18,
-    "sentence_es": "Mi hijo tiene un pez en su cuarto.",
-    "sentence_en": "My son has a fish in his room.",
+    "sentence_es": "Mi hijo tiene un pez dorado en su cuarto.",
+    "sentence_en": "My son has a goldfish in his room.",
     "pos": "noun",
     "gender": "m"
   },
@@ -4557,7 +4557,7 @@
     "topic": "animals",
     "topicOrder": 19,
     "sentence_es": "Hay una abeja en la flor.",
-    "sentence_en": "A bee is on the flower.",
+    "sentence_en": "There's a bee on the flower.",
     "pos": "noun",
     "gender": "f"
   },
@@ -4581,7 +4581,7 @@
     "topic": "animals",
     "topicOrder": 21,
     "sentence_es": "Hay una mariposa amarilla en el jardín.",
-    "sentence_en": "A yellow butterfly is in the garden.",
+    "sentence_en": "There's a yellow butterfly in the garden.",
     "pos": "noun",
     "gender": "f"
   },
@@ -4624,7 +4624,7 @@
   {
     "id": 7624,
     "level": "A1",
-    "es": "el ratón pequeño",
+    "es": "la rata",
     "en": "rat",
     "topic": "animals",
     "topicOrder": 25,
@@ -4660,7 +4660,7 @@
   {
     "id": 7627,
     "level": "A1",
-    "es": "la vaca joven",
+    "es": "el becerro",
     "en": "calf",
     "topic": "animals",
     "topicOrder": 28,
@@ -4892,7 +4892,7 @@
     "en": "shower",
     "topic": "house",
     "topicOrder": 23,
-    "sentence_es": "En verano me doy una regadera fría.",
+    "sentence_es": "En verano me doy una ducha fría.",
     "sentence_en": "I take a cold shower in summer.",
     "pos": "noun",
     "gender": "f"
@@ -5084,7 +5084,7 @@
     "en": "voice",
     "topic": "body",
     "topicOrder": 27,
-    "sentence_es": "Tu voz se oye muy bien por teléfono.",
+    "sentence_es": "Tu voz es muy bonita por teléfono.",
     "sentence_en": "Your voice is very nice on the phone.",
     "pos": "noun",
     "gender": "f"
@@ -5510,7 +5510,7 @@
   {
     "id": 7737,
     "level": "A1",
-    "es": "la lluvia fuerte",
+    "es": "el chubasco",
     "en": "shower (rain)",
     "topic": "weather",
     "topicOrder": 18,
@@ -5998,8 +5998,8 @@
     "hint_es": "Mira hacia *arriba*, hay un pájaro.",
     "topic": "prepositions",
     "topicOrder": 19,
-    "sentence_es": "Las recámaras están arriba, cerca de las escaleras.",
-    "sentence_en": "The bedrooms are up, near the stairs.",
+    "sentence_es": "¡Mira hacia arriba, hay un pájaro!",
+    "sentence_en": "Look up, there's a bird!",
     "pos": "adv"
   },
   {
@@ -6084,7 +6084,7 @@
   {
     "id": 7820,
     "level": "A1",
-    "es": "cuántas veces",
+    "es": "cada cuánto / con qué frecuencia",
     "en": "how often",
     "topic": "question_words",
     "topicOrder": 17,
@@ -7345,7 +7345,7 @@
   {
     "id": 8015,
     "level": "A1",
-    "es": "el gato pequeño",
+    "es": "el gatito",
     "en": "kitten",
     "topic": "animals",
     "topicOrder": 33,
@@ -7357,7 +7357,7 @@
   {
     "id": 8016,
     "level": "A1",
-    "es": "el perro pequeño",
+    "es": "el cachorro / el perrito",
     "en": "puppy",
     "topic": "animals",
     "topicOrder": 34,
@@ -7458,7 +7458,7 @@
     "topic": "clothes",
     "topicOrder": 30,
     "sentence_es": "Hoy ella lleva un vestido rojo.",
-    "sentence_en": "She wears a red dress today.",
+    "sentence_en": "She's wearing a red dress today.",
     "pos": "noun",
     "gender": "m"
   },
@@ -7871,7 +7871,7 @@
     "topic": "present_simple",
     "topicOrder": 29,
     "sentence_es": "Cerramos la tienda a las seis.",
-    "sentence_en": "We shut the store at six.",
+    "sentence_en": "We close the store at six.",
     "pos": "verb"
   },
   {
@@ -7915,7 +7915,7 @@
     "topic": "present_simple",
     "topicOrder": 33,
     "sentence_es": "Hablo en inglés en el trabajo.",
-    "sentence_en": "I talk in English at work.",
+    "sentence_en": "I speak English at work.",
     "pos": "verb"
   },
   {
@@ -7991,8 +7991,8 @@
     "en": "to dance",
     "topic": "present_simple",
     "topicOrder": 40,
-    "sentence_es": "Bailamos en la fiesta del sábado.",
-    "sentence_en": "We dance at the party on Saturday.",
+    "sentence_es": "Queremos bailar en la fiesta del sábado.",
+    "sentence_en": "We want to dance at the party on Saturday.",
     "pos": "verb"
   },
   {
@@ -8245,8 +8245,8 @@
     "en": "I can pay",
     "topic": "can_ability",
     "topicOrder": 30,
-    "sentence_es": "Puedo pagar en efectivo o con tarjeta.",
-    "sentence_en": "I can pay with money or with a card.",
+    "sentence_es": "Puedo pagar hoy o mañana.",
+    "sentence_en": "I can pay today or tomorrow.",
     "pos": "phrase"
   },
   {
@@ -8458,7 +8458,7 @@
     "topic": "articles",
     "topicOrder": 27,
     "sentence_es": "El agua está fría, pero me gusta.",
-    "sentence_en": "Water is cold, but I like it.",
+    "sentence_en": "The water is cold, but I like it.",
     "pos": "noun",
     "gender": "m"
   },
@@ -8573,7 +8573,7 @@
     "topic": "house",
     "topicOrder": 48,
     "sentence_es": "Los viernes vamos al cine.",
-    "sentence_en": "We go to the cinema on Friday.",
+    "sentence_en": "We go to the movie theater on Fridays.",
     "pos": "noun",
     "gender": "m"
   },
@@ -8787,7 +8787,7 @@
     "topic": "jobs",
     "topicOrder": 37,
     "sentence_es": "Pague en la caja, por favor.",
-    "sentence_en": "Please pay at the till.",
+    "sentence_en": "Please pay at the checkout.",
     "pos": "noun",
     "gender": "f"
   },
@@ -8895,7 +8895,7 @@
     "topic": "body",
     "topicOrder": 36,
     "sentence_es": "Estoy contento con mi departamento nuevo.",
-    "sentence_en": "I am glad about my new apartment.",
+    "sentence_en": "I am pleased with my new apartment.",
     "pos": "adj"
   },
   {
@@ -9228,8 +9228,8 @@
     "en": "wall clock",
     "topic": "house",
     "topicOrder": 70,
-    "sentence_es": "El reloj de pared va diez minutos atrasado.",
-    "sentence_en": "The wall clock is ten minutes late.",
+    "sentence_es": "El reloj de pared es nuevo y muy grande.",
+    "sentence_en": "The wall clock is new and very big.",
     "pos": "noun",
     "gender": "m"
   },
@@ -9337,7 +9337,7 @@
     "topic": "food_drink",
     "topicOrder": 51,
     "sentence_es": "Me gusta el limón en el té.",
-    "sentence_en": "I like lime in my tea.",
+    "sentence_en": "I like lemon in my tea.",
     "pos": "noun",
     "gender": "m"
   },
@@ -9446,7 +9446,7 @@
     "topic": "animals",
     "topicOrder": 40,
     "sentence_es": "Un pajarito está en la ventana.",
-    "sentence_en": "A small bird is on the window.",
+    "sentence_en": "There's a small bird at the window.",
     "pos": "noun",
     "gender": "m"
   },
@@ -9506,7 +9506,7 @@
     "topic": "animals",
     "topicOrder": 45,
     "sentence_es": "Hay un insecto en la ventana.",
-    "sentence_en": "An insect is on the window.",
+    "sentence_en": "There's an insect on the window.",
     "pos": "noun",
     "gender": "m"
   },
@@ -9530,7 +9530,7 @@
     "topic": "animals",
     "topicOrder": 47,
     "sentence_es": "Un gato negro está en nuestra barda.",
-    "sentence_en": "A black cat is on our wall.",
+    "sentence_en": "There's a black cat on our wall.",
     "pos": "noun",
     "gender": "m"
   },
@@ -9750,7 +9750,7 @@
   {
     "id": 8356,
     "level": "A1",
-    "es": "el trabajo de casa",
+    "es": "los quehaceres de la casa",
     "en": "housework",
     "topic": "jobs",
     "topicOrder": 44,
@@ -10271,8 +10271,8 @@
     "en": "I have two children",
     "topic": "have_got",
     "topicOrder": 24,
-    "sentence_es": "Tenemos dos hijos, un niño y una niña.",
-    "sentence_en": "We have two children, a boy and a girl.",
+    "sentence_es": "Tengo dos hijos, un niño y una niña.",
+    "sentence_en": "I have two children, a boy and a girl.",
     "pos": "phrase"
   },
   {
@@ -10382,8 +10382,8 @@
     "en": "to know",
     "topic": "present_simple",
     "topicOrder": 59,
-    "sentence_es": "Conozco a tu hermano de la escuela.",
-    "sentence_en": "I know your brother from school.",
+    "sentence_es": "Quiero saber la respuesta.",
+    "sentence_en": "I want to know the answer.",
     "pos": "verb"
   },
   {
@@ -10448,8 +10448,8 @@
     "en": "to teach / to show",
     "topic": "present_simple",
     "topicOrder": 65,
-    "sentence_es": "Mi tía me muestra su escuela.",
-    "sentence_en": "My aunt shows me her school.",
+    "sentence_es": "Mi tía quiere enseñar inglés en una escuela.",
+    "sentence_en": "My aunt wants to teach English at a school.",
     "pos": "verb"
   },
   {
@@ -10460,7 +10460,7 @@
     "topic": "present_simple",
     "topicOrder": 66,
     "sentence_es": "Contesto la pregunta del maestro.",
-    "sentence_en": "I reply to the teacher's question.",
+    "sentence_en": "I answer the teacher's question.",
     "pos": "verb"
   },
   {
@@ -10493,7 +10493,7 @@
     "topic": "present_simple",
     "topicOrder": 69,
     "sentence_es": "Te enseño las fotos de mi viaje.",
-    "sentence_en": "I show you the photos from my trip.",
+    "sentence_en": "I'll show you the photos from my trip.",
     "pos": "verb"
   },
   {
@@ -10563,7 +10563,7 @@
     "topic": "jobs",
     "topicOrder": 48,
     "sentence_es": "Vemos una película todos los viernes.",
-    "sentence_en": "We watch a film every Friday.",
+    "sentence_en": "We watch a movie every Friday.",
     "pos": "noun",
     "gender": "f"
   },
@@ -11019,7 +11019,7 @@
     "topic": "house",
     "topicOrder": 81,
     "sentence_es": "El pueblo tiene una escuela pequeña y un mercado.",
-    "sentence_en": "The town has a small school and a market.",
+    "sentence_en": "The village has a small school and a market.",
     "pos": "noun",
     "gender": "m"
   },
@@ -11617,7 +11617,7 @@
   {
     "id": 8700,
     "level": "A1",
-    "es": "el bolso pequeño",
+    "es": "la bolsa pequeña",
     "en": "small bag",
     "topic": "clothes",
     "topicOrder": 44,
@@ -11736,7 +11736,7 @@
   {
     "id": 8710,
     "level": "A1",
-    "es": "la cena de familia",
+    "es": "la cena familiar",
     "en": "family dinner",
     "topic": "food_drink",
     "topicOrder": 76,
@@ -11784,7 +11784,7 @@
   {
     "id": 8714,
     "level": "A1",
-    "es": "el pez del lago",
+    "es": "el pescado del lago",
     "en": "lake fish",
     "topic": "animals",
     "topicOrder": 53,
@@ -11809,11 +11809,11 @@
     "id": 8716,
     "level": "A1",
     "es": "la vaca del campo",
-    "en": "field cow",
+    "en": "cow in the field",
     "topic": "animals",
     "topicOrder": 55,
     "sentence_es": "La vaca del campo toma agua del río.",
-    "sentence_en": "The field cow drinks water from the river.",
+    "sentence_en": "The cow in the field drinks water from the river.",
     "pos": "noun",
     "gender": "f"
   },
@@ -12012,7 +12012,7 @@
   {
     "id": 8733,
     "level": "A1",
-    "es": "la lámpara de la mesa",
+    "es": "la lámpara de mesa",
     "en": "table lamp",
     "topic": "house",
     "topicOrder": 90,
@@ -12048,7 +12048,7 @@
   {
     "id": 8736,
     "level": "A1",
-    "es": "la comida del trabajo",
+    "es": "la comida de trabajo",
     "en": "work lunch",
     "topic": "jobs",
     "topicOrder": 65,
@@ -12124,8 +12124,8 @@
     "en": "afternoon rain",
     "topic": "weather",
     "topicOrder": 52,
-    "sentence_es": "La lluvia de la tarde es corta pero fuerte.",
-    "sentence_en": "The afternoon rain is short but strong.",
+    "sentence_es": "La lluvia de la tarde es fría.",
+    "sentence_en": "The afternoon rain is cold.",
     "pos": "noun",
     "gender": "f"
   },

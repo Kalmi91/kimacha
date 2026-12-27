@@ -475,7 +475,7 @@
     "topic": "actions",
     "topicOrder": 12,
     "sentence_es": "Mi tío construye una casa grande cerca del lago con sus amigos.",
-    "sentence_en": "My uncle builds a big house near the lake with his friends.",
+    "sentence_en": "My uncle is building a big house near the lake with his friends.",
     "pos": "verb"
   },
   {
@@ -1222,7 +1222,7 @@
     "topic": "ideas",
     "topicOrder": 25,
     "sentence_es": "El mal clima tuvo un gran impacto en nuestras vacaciones la semana pasada.",
-    "sentence_en": "The bad weather had a big impact on our holiday last week.",
+    "sentence_en": "The bad weather had a big impact on our vacation last week.",
     "pos": "noun",
     "gender": "m"
   },
@@ -1699,7 +1699,7 @@
     "topic": "describing",
     "topicOrder": 31,
     "sentence_es": "Nuestras vacaciones en el mar fueron inolvidables y queremos regresar el próximo año.",
-    "sentence_en": "Our holiday by the sea was unforgettable, and we want to go back next year.",
+    "sentence_en": "Our vacation by the sea was unforgettable, and we want to go back next year.",
     "pos": "adj"
   },
   {
@@ -1864,7 +1864,7 @@
     "topic": "feelings_mind",
     "topicOrder": 13,
     "sentence_es": "Un buen servicio satisface a los clientes, por eso regresan.",
-    "sentence_en": "A good service satisfies the customers, so they come back.",
+    "sentence_en": "Good service satisfies the customers, so they come back.",
     "pos": "verb"
   },
   {
@@ -2822,8 +2822,8 @@
     "en": "to trip",
     "topic": "actions",
     "topicOrder": 52,
-    "sentence_es": "Mira las escaleras o vas a tropezar y lastimarte la rodilla.",
-    "sentence_en": "Look at the stairs, or you will trip and hurt your knee.",
+    "sentence_es": "Fíjate en las escaleras o vas a tropezar y lastimarte la rodilla.",
+    "sentence_en": "Watch the stairs, or you will trip and hurt your knee.",
     "pos": "verb"
   },
   {
@@ -3612,7 +3612,7 @@
     "topic": "actions",
     "topicOrder": 70,
     "sentence_es": "Decoramos la sala para la fiesta de cumpleaños.",
-    "sentence_en": "We decorate the living room for the birthday party.",
+    "sentence_en": "We are decorating the living room for the birthday party.",
     "pos": "verb"
   },
   {
@@ -4016,7 +4016,7 @@
     "topic": "things_places",
     "topicOrder": 27,
     "sentence_es": "Mi hija va a la fiesta con un disfraz de perro el sábado.",
-    "sentence_en": "My daughter wears a dog costume to the party on Saturday.",
+    "sentence_en": "My daughter is wearing a dog costume to the party on Saturday.",
     "pos": "noun",
     "gender": "m"
   },
@@ -5104,7 +5104,7 @@
     "topic": "feelings_mind",
     "topicOrder": 35,
     "sentence_es": "Anoche tuve una pesadilla y no pude volver a dormir.",
-    "sentence_en": "I had a nightmare last night, and I could not sleep again.",
+    "sentence_en": "I had a nightmare last night, and I could not go back to sleep.",
     "pos": "noun",
     "gender": "f"
   },
@@ -5462,7 +5462,7 @@
     "topic": "actions",
     "topicOrder": 115,
     "sentence_es": "El avión empieza a descender, así que por favor regresa a tu asiento.",
-    "sentence_en": "The plane starts to descend, so please go back to your seat.",
+    "sentence_en": "The plane is starting to descend, so please go back to your seat.",
     "pos": "verb"
   },
   {
@@ -7260,7 +7260,7 @@
     "topic": "describing",
     "topicOrder": 110,
     "sentence_es": "Nos quedamos en un hotel lujoso cerca de la playa.",
-    "sentence_en": "We stay in a luxurious hotel near the beach.",
+    "sentence_en": "We are staying in a luxurious hotel near the beach.",
     "pos": "adj"
   },
   {
@@ -7304,7 +7304,7 @@
     "topic": "politics_world",
     "topicOrder": 19,
     "sentence_es": "Hay una leyenda sobre una ciudad de oro en las montañas.",
-    "sentence_en": "There is a legend about a gold city in the mountains.",
+    "sentence_en": "There is a legend about a city of gold in the mountains.",
     "pos": "noun",
     "gender": "f"
   },
@@ -8817,8 +8817,8 @@
     "en": "confession",
     "topic": "law_society",
     "topicOrder": 46,
-    "sentence_es": "Su confesión sorprendió a la policía, porque no habló durante días.",
-    "sentence_en": "His confession surprised the police, because he did not talk for days.",
+    "sentence_es": "Su confesión sorprendió a la policía, porque no había hablado durante días.",
+    "sentence_en": "His confession surprised the police, because he had not talked for days.",
     "pos": "noun",
     "gender": "f"
   },
@@ -9788,7 +9788,7 @@
     "en": "supervisor",
     "topic": "work_money",
     "topicOrder": 83,
-    "sentence_es": "Mi supervisor quiere el reporte el viernes por la tarde.",
+    "sentence_es": "Mi supervisor quiere el reporte para el viernes por la tarde.",
     "sentence_en": "My supervisor wants the report by Friday afternoon.",
     "pos": "noun",
     "gender": "m"
@@ -12887,7 +12887,7 @@
     "en": "stake",
     "topic": "ideas",
     "topicOrder": 121,
-    "sentence_es": "Hoy hay mucho en juego para los dos equipos.",
+    "sentence_es": "Esta noche hay mucho en juego para los dos equipos.",
     "sentence_en": "The stakes are high for both teams tonight.",
     "pos": "noun",
     "gender": "m"

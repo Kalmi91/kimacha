@@ -92,7 +92,7 @@
       "de": "Um wie viel Uhr gehst du?",
       "en": "What time do you leave?",
       "es": "¿A qué hora sales?",
-      "hu": "Hánykor jössz ki?"
+      "hu": "Hánykor mész el?"
     }
   ],
   "d100200": [
@@ -216,9 +216,9 @@
   "d100237": [
     {
       "de": "Es scheint, dass es regnet.",
-      "en": "It seems it is going to rain.",
-      "es": "Parece que va a llover.",
-      "hu": "Úgy tűnik, esni fog."
+      "en": "It seems that it is raining.",
+      "es": "Parece que está lloviendo.",
+      "hu": "Úgy tűnik, esik az eső."
     }
   ],
   "d100239": [
@@ -440,7 +440,7 @@
   "d100754": [
     {
       "de": "Ich lese meine E-Mails.",
-      "en": "I read my mail.",
+      "en": "I read my emails.",
       "es": "Leo mi correo.",
       "hu": "Olvasom a leveleimet."
     }
@@ -621,14 +621,6 @@
       "hu": "Ez az út hosszú."
     }
   ],
-  "d100999": [
-    {
-      "de": "Wann beginnt die Lektion?",
-      "en": "When does the lesson start?",
-      "es": "¿Cuándo empieza la lección?",
-      "hu": "Mikor kezdődik az óra?"
-    }
-  ],
   "d101002": [
     {
       "de": "Der Tanzabend beginnt um neun Uhr.",
@@ -696,8 +688,8 @@
   "d101028": [
     {
       "de": "Wir sehen es nie schneien.",
-      "en": "We never see it snow here.",
-      "es": "Nunca vemos nevar aquí.",
+      "en": "We never see it snow.",
+      "es": "Nunca vemos nevar.",
       "hu": "Soha nem látjuk havazni."
     }
   ],
@@ -714,7 +706,7 @@
       "de": "Rate, was ich habe.",
       "en": "Guess what I have.",
       "es": "Adivina qué tengo.",
-      "hu": "Találd ki, mi van."
+      "hu": "Találd ki, mi van nálam."
     }
   ],
   "d101034": [
@@ -731,14 +723,6 @@
       "en": "My uncle shaves.",
       "es": "Mi tío se afeita.",
       "hu": "A nagybátyám borotválkozik."
-    }
-  ],
-  "d101036": [
-    {
-      "de": "Du kannst deine Jacke hängen.",
-      "en": "You can hang your jacket.",
-      "es": "Puedes colgar tu chamarra.",
-      "hu": "Felakaszthatod a kabátodat."
     }
   ],
   "d101038": [
@@ -776,22 +760,14 @@
   "d101045": [
     {
       "de": "Ich bewahre meine Schuhe auf.",
-      "en": "I put my shoes away.",
+      "en": "I keep my shoes.",
       "es": "Guardo mis zapatos.",
-      "hu": "Elteszem a cipőimet."
-    }
-  ],
-  "d101046": [
-    {
-      "de": "Mein Handy leihe ich.",
-      "en": "I never lend my phone.",
-      "es": "Nunca presto mi teléfono.",
-      "hu": "Soha nem kölcsönzöm a telefonomat."
+      "hu": "Megőrzöm a cipőimet."
     }
   ],
   "d101047": [
     {
-      "de": "Morgen bringe ich das Buch.",
+      "de": "Morgen bringe ich das Buch zurück.",
       "en": "Tomorrow I return the book.",
       "es": "Mañana devuelvo el libro.",
       "hu": "Holnap visszaviszem a könyvet."
@@ -1135,10 +1111,10 @@
   ],
   "d101182": [
     {
-      "de": "Am Samstag spielen wir gegen.",
-      "en": "On Saturday we play against.",
-      "es": "El sábado jugamos contra.",
-      "hu": "Szombaton játszunk ellen."
+      "de": "Am Samstag spielen wir.",
+      "en": "On Saturday we play.",
+      "es": "El sábado jugamos.",
+      "hu": "Szombaton játszunk."
     }
   ],
   "d101483": [
@@ -1200,9 +1176,9 @@
   "d101511": [
     {
       "de": "Welches Müsli magst du?",
-      "en": "Which cereal do you want?",
-      "es": "¿Qué cereal quieres?",
-      "hu": "Melyik gabonapelyhet kéred?"
+      "en": "Which cereal do you like?",
+      "es": "¿Qué cereal te gusta?",
+      "hu": "Melyik gabonapelyhet szereted?"
     }
   ],
   "d101514": [
@@ -1346,7 +1322,7 @@
       "de": "Die Eier muss man kochen.",
       "en": "You have to boil the eggs.",
       "es": "Hay que hervir los huevos.",
-      "hu": "A tojást kell főzni."
+      "hu": "Meg kell főzni a tojást."
     }
   ],
   "d101580": [
@@ -1362,7 +1338,7 @@
       "de": "Wir fahren im Park Rollschuh.",
       "en": "We skate in the park.",
       "es": "Patinamos en el parque.",
-      "hu": "A parkban korcsolyázunk."
+      "hu": "A parkban görkorcsolyázunk."
     }
   ],
   "d101583": [
@@ -1439,7 +1415,7 @@
   ],
   "d101641": [
     {
-      "de": "Ich will mich nicht irren.",
+      "de": "Ich will keinen Fehler machen.",
       "en": "I don't want to make a mistake.",
       "es": "No quiero equivocarme.",
       "hu": "Nem akarok hibázni."
@@ -1520,7 +1496,7 @@
   "d101698": [
     {
       "de": "Es gibt eine Steckdose.",
-      "en": "There is a plug.",
+      "en": "There is an outlet.",
       "es": "Hay un enchufe.",
       "hu": "Van egy konnektor."
     }
@@ -1587,14 +1563,6 @@
       "en": "I am going to the ATM.",
       "es": "Voy al cajero.",
       "hu": "Megyek a bankautomatához."
-    }
-  ],
-  "d101730": [
-    {
-      "de": "Heute ist unser Jahrestag.",
-      "en": "Today is our anniversary.",
-      "es": "Hoy es nuestro aniversario.",
-      "hu": "Ma van az évfordulónk."
     }
   ],
   "d101732": [
@@ -1695,10 +1663,10 @@
   ],
   "d101777": [
     {
-      "de": "Ich lege alle Quittungen.",
+      "de": "Ich bewahre alle Quittungen auf.",
       "en": "I keep all the receipts.",
       "es": "Guardo todos los recibos.",
-      "hu": "Minden blokkot a táskámban."
+      "hu": "Minden blokkot megtartok."
     }
   ],
   "d101781": [
@@ -1706,7 +1674,7 @@
       "de": "Ein Kredit ist Geld.",
       "en": "A loan is money.",
       "es": "Un préstamo es dinero.",
-      "hu": "A kölcsön olyan pénz."
+      "hu": "A kölcsön pénz."
     }
   ],
   "d102087": [
@@ -1975,10 +1943,10 @@
   ],
   "d102315": [
     {
-      "de": "Ich stelle meine Schuhe.",
-      "en": "I put my shoes.",
-      "es": "Pongo mis zapatos.",
-      "hu": "A cipőimet teszem."
+      "de": "Ich stelle meine Schuhe ans Ufer.",
+      "en": "I put my shoes on the shore.",
+      "es": "Pongo mis zapatos en la orilla.",
+      "hu": "A partra teszem a cipőimet."
     }
   ],
   "d102335": [
@@ -2087,10 +2055,10 @@
   ],
   "d102369": [
     {
-      "de": "Zum Rudern auf dem See.",
-      "en": "To row on the lake.",
-      "es": "Para remar en el lago.",
-      "hu": "Evezéshez a tavon."
+      "de": "Du brauchst ein Boot.",
+      "en": "You need a boat.",
+      "es": "Necesitas un bote.",
+      "hu": "Csónakra van szükséged."
     }
   ],
   "d102371": [
@@ -2136,17 +2104,17 @@
   "d102733": [
     {
       "de": "Ich habe einen Regenmantel.",
-      "en": "I carry a raincoat.",
-      "es": "Llevo un impermeable.",
-      "hu": "Esőkabátot viszek."
+      "en": "I have a raincoat.",
+      "es": "Tengo un impermeable.",
+      "hu": "Van esőkabátom."
     }
   ],
   "d102736": [
     {
       "de": "Nimm meine Mütze.",
-      "en": "Use my hat.",
+      "en": "Take my hat.",
       "es": "Usa mi gorro.",
-      "hu": "Használd a sapkámat."
+      "hu": "Vedd fel a sapkámat."
     }
   ],
   "d102745": [
@@ -2159,18 +2127,18 @@
   ],
   "d102746": [
     {
-      "de": "Der Gorilla ist der Affe.",
-      "en": "The gorilla is the ape.",
-      "es": "El gorila es el mono.",
-      "hu": "A gorilla a majom."
+      "de": "Der Gorilla ist der größte Affe.",
+      "en": "The gorilla is the largest ape.",
+      "es": "El gorila es el mono más grande.",
+      "hu": "A gorilla a legnagyobb majom."
     }
   ],
   "d102760": [
     {
-      "de": "Ich gebe Sellerie.",
-      "en": "I put celery.",
-      "es": "Pongo apio.",
-      "hu": "Zellert teszek."
+      "de": "Ich gebe Sellerie in die Suppe.",
+      "en": "I put celery in the soup.",
+      "es": "Pongo apio en la sopa.",
+      "hu": "Zellert teszek a levesbe."
     }
   ],
   "d102769": [
@@ -2179,14 +2147,6 @@
       "en": "Do you want chilaquiles?",
       "es": "¿Quieres chilaquiles?",
       "hu": "Chilaquilest kérsz?"
-    }
-  ],
-  "d102773": [
-    {
-      "de": "Ich gebe Chorizo.",
-      "en": "I put chorizo.",
-      "es": "Pongo chorizo.",
-      "hu": "Chorizót teszek."
     }
   ],
   "d102779": [
@@ -2208,9 +2168,9 @@
   "d102797": [
     {
       "de": "Dieser Herr ist unsympathisch.",
-      "en": "That man is unfriendly.",
-      "es": "Ese señor es antipático.",
-      "hu": "Az az úr ellenszenves."
+      "en": "This man is unpleasant.",
+      "es": "Este señor es antipático.",
+      "hu": "Ez az úr ellenszenves."
     }
   ],
   "d102798": [
@@ -2279,10 +2239,10 @@
   ],
   "d102844": [
     {
-      "de": "Ich bleibe wach.",
+      "de": "Ich bleibe lange wach.",
       "en": "I stay up late.",
       "es": "Me desvelo.",
-      "hu": "Fent maradok."
+      "hu": "Sokáig fent maradok."
     }
   ],
   "d102845": [
@@ -2306,7 +2266,7 @@
       "de": "Mein Freund gibt immer an.",
       "en": "My friend always shows off.",
       "es": "Mi amigo siempre presume.",
-      "hu": "A barátom mindig fitogtat."
+      "hu": "A barátom mindig felvág."
     }
   ],
   "d102853": [
@@ -2328,9 +2288,9 @@
   "d102860": [
     {
       "de": "Dein Fuß heilt.",
-      "en": "Your foot is going to heal.",
-      "es": "Tu pie va a sanar.",
-      "hu": "A lábad meggyógyul."
+      "en": "Your foot is healing.",
+      "es": "Tu pie está sanando.",
+      "hu": "Gyógyul a lábad."
     }
   ],
   "d102863": [
@@ -2343,7 +2303,7 @@
   ],
   "d102867": [
     {
-      "de": "Ich lehne mich zurück.",
+      "de": "Ich lehne mich kurz zurück.",
       "en": "I lie back for a while.",
       "es": "Me recuesto un rato.",
       "hu": "Kicsit hátradőlök."
@@ -2407,10 +2367,10 @@
   ],
   "d102927": [
     {
-      "de": "Ein verletzter Mann.",
-      "en": "There is an injured man.",
-      "es": "Hay un hombre herido.",
-      "hu": "Egy sérült férfi van."
+      "de": "Auf der Straße liegt ein Mann.",
+      "en": "A man is lying in the street.",
+      "es": "Hay un hombre tirado en la calle.",
+      "hu": "Egy férfi fekszik az utcán."
     }
   ],
   "d102928": [
@@ -2447,10 +2407,10 @@
   ],
   "d102939": [
     {
-      "de": "Wo kann ich anschließen?",
-      "en": "Where can I plug in?",
-      "es": "¿Dónde puedo enchufar?",
-      "hu": "Hol dughatom be?"
+      "de": "Kann ich meinen Computer anschließen?",
+      "en": "Can I plug in my computer?",
+      "es": "¿Puedo enchufar mi computadora?",
+      "hu": "Bedughatom a számítógépemet?"
     }
   ],
   "d102964": [
@@ -2487,10 +2447,10 @@
   ],
   "d103318": [
     {
-      "de": "Ich kann nicht kommen.",
-      "en": "I cannot go.",
-      "es": "No puedo ir.",
-      "hu": "Nem tudok menni."
+      "de": "Das Kind sagt nichts.",
+      "en": "The child says nothing.",
+      "es": "El niño no dice nada.",
+      "hu": "A gyerek nem mond semmit."
     }
   ],
   "d103336": [
@@ -2527,10 +2487,10 @@
   ],
   "d103355": [
     {
-      "de": "Nach langem Warten.",
-      "en": "After a long wait.",
-      "es": "Después de una espera larga.",
-      "hu": "Hosszú várakozás után."
+      "de": "Der Arzt ruft mich.",
+      "en": "The doctor calls me.",
+      "es": "El médico me llama.",
+      "hu": "Hív az orvos."
     }
   ],
   "d103367": [
@@ -2661,14 +2621,6 @@
       "hu": "Rumot nem iszom."
     }
   ],
-  "d103922": [
-    {
-      "de": "Ich gebe Chipotle.",
-      "en": "I put chipotle.",
-      "es": "Pongo chipotle.",
-      "hu": "Chipotlét teszek."
-    }
-  ],
   "d103944": [
     {
       "de": "Lasagne hat Käse.",
@@ -2712,9 +2664,9 @@
   "d104013": [
     {
       "de": "Vor meinem Haus steht eine Bank.",
-      "en": "There is a green bench.",
-      "es": "Hay una banca verde.",
-      "hu": "Egy zöld pad van."
+      "en": "There is a bench in front of my house.",
+      "es": "Hay una banca frente a mi casa.",
+      "hu": "A házam előtt van egy pad."
     }
   ],
   "d104046": [
@@ -2775,7 +2727,7 @@
   ],
   "d104075": [
     {
-      "de": "Ich schaue mir die Fotos an.",
+      "de": "Ich schaue mir die Fotos im Album an.",
       "en": "I look at the photos in the album.",
       "es": "Veo las fotos del álbum.",
       "hu": "Nézem az album fotóit."
@@ -2792,7 +2744,7 @@
   "d104092": [
     {
       "de": "Ich gehe zum Kiosk.",
-      "en": "I am going to the corner shop.",
+      "en": "I am going to the corner store.",
       "es": "Voy a la tiendita.",
       "hu": "A kisboltba megyek."
     }
@@ -3089,10 +3041,10 @@
   ],
   "d320280": [
     {
-      "de": "Meine Freunde laufen Rollschuh.",
-      "en": "My friends roller-skate.",
+      "de": "Meine Freunde laufen Schlittschuh.",
+      "en": "My friends skate.",
       "es": "Mis amigos patinan.",
-      "hu": "A barátaim görkorcsolyáznak."
+      "hu": "A barátaim korcsolyáznak."
     }
   ],
   "d320282": [
@@ -3109,14 +3061,6 @@
       "en": "My mother lets me know.",
       "es": "Mi madre me avisa.",
       "hu": "Az anyám szól nekem."
-    }
-  ],
-  "d320313": [
-    {
-      "de": "Das Auto ist zusammengestoßen.",
-      "en": "The car collided.",
-      "es": "El carro chocó.",
-      "hu": "Az autó ütközött."
     }
   ],
   "d320390": [
@@ -3590,7 +3534,7 @@
       "de": "Wir haben Sightseeing gemacht.",
       "en": "We went sightseeing.",
       "es": "Hicimos turismo.",
-      "hu": "Városnézést tettünk."
+      "hu": "Várost néztünk."
     }
   ],
   "d321204": [
@@ -3962,13 +3906,13 @@
       "de": "Ich übe Englisch.",
       "en": "I practice English.",
       "es": "Practico inglés.",
-      "hu": "Angolul gyakorlok."
+      "hu": "Gyakorlom az angolt."
     },
     {
       "de": "Ich übe jeden Tag Englisch.",
       "en": "I practice English every day.",
       "es": "Practico inglés todos los días.",
-      "hu": "Minden nap angolul gyakorlok."
+      "hu": "Minden nap gyakorlom az angolt."
     }
   ],
   "d321455": [
@@ -4055,16 +3999,10 @@
   ],
   "d320028": [
     {
-      "de": "Ich habe den Tag verbracht.",
-      "en": "I spent the day.",
-      "es": "Pasé el día.",
-      "hu": "Eltöltöttem a napot."
-    },
-    {
-      "de": "Gestern habe ich den Tag verbracht.",
-      "en": "Yesterday I spent the day.",
-      "es": "Ayer pasé el día.",
-      "hu": "Tegnap eltöltöttem a napot."
+      "de": "Ich habe den Tag zu Hause verbracht.",
+      "en": "I spent the day at home.",
+      "es": "Pasé el día en casa.",
+      "hu": "Otthon töltöttem a napot."
     }
   ],
   "d101647": [
@@ -4073,14 +4011,6 @@
       "en": "I want to step on the sand.",
       "es": "Quiero pisar la arena.",
       "hu": "A homokra akarok lépni."
-    }
-  ],
-  "d320325": [
-    {
-      "de": "Ich bin auf den Fuß getreten.",
-      "en": "I stepped on the foot.",
-      "es": "Pisé el pie.",
-      "hu": "Ráléptem a lábra."
     }
   ],
   "d102788": [
@@ -4109,10 +4039,10 @@
   ],
   "d101664": [
     {
-      "de": "Mit dem Gehirn.",
-      "en": "With the brain.",
-      "es": "Con el cerebro.",
-      "hu": "Az agyammal."
+      "de": "Ich denke.",
+      "en": "I think.",
+      "es": "Pienso.",
+      "hu": "Gondolkodom."
     }
   ],
   "d101767": [
@@ -4195,7 +4125,7 @@
   ],
   "d100156": [
     {
-      "de": "Der Schuh ist groß.",
+      "de": "Der Schuh da ist groß.",
       "en": "That shoe is big.",
       "es": "Ese zapato es grande.",
       "hu": "Az a cipő nagy."
@@ -4270,14 +4200,14 @@
       "de": "Kannst du wählen?",
       "en": "Can you dial?",
       "es": "¿Puedes marcar?",
-      "hu": "Fel tudod hívni?"
+      "hu": "Tudsz tárcsázni?"
     }
   ],
   "d101650": [
     {
       "de": "Der Kellner serviert.",
-      "en": "The waiter is going to serve.",
-      "es": "El mesero va a servir.",
+      "en": "The waiter serves.",
+      "es": "El mesero sirve.",
       "hu": "A pincér felszolgál."
     }
   ],
@@ -4298,8 +4228,8 @@
   "d101656": [
     {
       "de": "Wir wählen.",
-      "en": "We are going to vote.",
-      "es": "Vamos a votar.",
+      "en": "We vote.",
+      "es": "Votamos.",
       "hu": "Szavazunk."
     }
   ],
@@ -4329,7 +4259,7 @@
   ],
   "d101691": [
     {
-      "de": "Wir essen Steak.",
+      "de": "Wir essen zum Abendessen Steak.",
       "en": "We have steak for dinner.",
       "es": "Cenamos bistec.",
       "hu": "Vacsorára bifszteket eszünk."
@@ -4425,7 +4355,7 @@
   ],
   "d101782": [
     {
-      "de": "Ich zahle mit Kredit.",
+      "de": "Ich zahle auf Kredit.",
       "en": "I pay on credit.",
       "es": "Pago con crédito.",
       "hu": "Hitelből fizetek."
@@ -4441,10 +4371,10 @@
   ],
   "d102094": [
     {
-      "de": "Ich tue gelben Senf.",
-      "en": "I put yellow mustard.",
-      "es": "Pongo mostaza amarilla.",
-      "hu": "Sárga mustárt teszek."
+      "de": "Ich tue Senf auf die Wurst.",
+      "en": "I put mustard on the sausage.",
+      "es": "Pongo mostaza en la salchicha.",
+      "hu": "Mustárt teszek a kolbászra."
     }
   ],
   "d102096": [
@@ -4481,18 +4411,18 @@
   ],
   "d102139": [
     {
-      "de": "Die Ferse ist der Teil vom Fuß.",
-      "en": "The heel is the part of the foot.",
-      "es": "El talón es la parte del pie.",
+      "de": "Die Ferse ist Teil vom Fuß.",
+      "en": "The heel is part of the foot.",
+      "es": "El talón es parte del pie.",
       "hu": "A sarok a láb része."
     }
   ],
   "d102145": [
     {
       "de": "Mein Kumpel ist mein bester Freund.",
-      "en": "My compadre is my best friend.",
+      "en": "My buddy is my best friend.",
       "es": "Mi compadre es mi mejor amigo.",
-      "hu": "A koma a legjobb barátom."
+      "hu": "A haverom a legjobb barátom."
     }
   ],
   "d102166": [
@@ -4505,10 +4435,10 @@
   ],
   "d102167": [
     {
-      "de": "Das Zebra ist weiß.",
-      "en": "The zebra is white.",
-      "es": "La cebra es blanca.",
-      "hu": "A zebra fehér."
+      "de": "Das Zebra ist weiß und schwarz.",
+      "en": "The zebra is white and black.",
+      "es": "La cebra es blanca y negra.",
+      "hu": "A zebra fekete-fehér."
     }
   ],
   "d102171": [
@@ -4537,7 +4467,7 @@
   ],
   "d102187": [
     {
-      "de": "Es ist viel Rauch.",
+      "de": "Da ist viel Rauch.",
       "en": "There is a lot of smoke.",
       "es": "Hay mucho humo.",
       "hu": "Sok a füst."
@@ -4562,8 +4492,8 @@
   "d102200": [
     {
       "de": "Ich will auf die Rutsche.",
-      "en": "I want to go to the slide.",
-      "es": "Quiero ir a la resbaladilla.",
+      "en": "I want to go on the slide.",
+      "es": "Quiero subirme a la resbaladilla.",
       "hu": "A csúszdára akarok menni."
     }
   ],
@@ -4596,7 +4526,7 @@
       "de": "Wir stellen das Zelt auf.",
       "en": "We put up the tent.",
       "es": "Ponemos la carpa.",
-      "hu": "A sátrat felállítjuk."
+      "hu": "Felállítjuk a sátrat."
     }
   ],
   "d102247": [
@@ -4770,9 +4700,9 @@
   "d102714": [
     {
       "de": "Wir sehen uns am Busbahnhof.",
-      "en": "See you at the terminal.",
+      "en": "See you at the bus station.",
       "es": "Nos vemos en la terminal.",
-      "hu": "A terminálnál találkozunk."
+      "hu": "A buszpályaudvaron találkozunk."
     }
   ],
   "d102762": [
@@ -4786,9 +4716,9 @@
   "d102766": [
     {
       "de": "Ich möchte ein Glas Hibiskustee.",
-      "en": "I want a glass of hibiscus water.",
+      "en": "I want a glass of hibiscus tea.",
       "es": "Quiero un vaso de agua de jamaica.",
-      "hu": "Egy pohár hibiszkusz italt kérek."
+      "hu": "Egy pohár hibiszkuszteát kérek."
     }
   ],
   "d102804": [
@@ -4842,17 +4772,17 @@
   "d102822": [
     {
       "de": "Kennst du diesen Jungen?",
-      "en": "Do you know that boy?",
-      "es": "¿Conoces a ese niño?",
-      "hu": "Ismered azt a fiút?"
+      "en": "Do you know this boy?",
+      "es": "¿Conoces a este niño?",
+      "hu": "Ismered ezt a fiút?"
     }
   ],
   "d102825": [
     {
       "de": "Ich nehme Kaffee mit.",
-      "en": "I carry coffee in the thermos.",
-      "es": "Llevo café en el termo.",
-      "hu": "Kávét viszek a termoszban."
+      "en": "I take coffee with me.",
+      "es": "Llevo café.",
+      "hu": "Kávét viszek magammal."
     }
   ],
   "d320736": [
@@ -4906,7 +4836,7 @@
   "d102877": [
     {
       "de": "Wir wohnen in einem Mietshaus.",
-      "en": "We live in a tenement.",
+      "en": "We live in an apartment building.",
       "es": "Vivimos en una vecindad.",
       "hu": "Bérházban lakunk."
     }
@@ -4929,10 +4859,10 @@
   ],
   "d102882": [
     {
-      "de": "Ein Programmierer verbringt viele Stunden.",
-      "en": "A programmer spends many hours.",
-      "es": "Un programador pasa muchas horas.",
-      "hu": "Egy programozó sok órát tölt."
+      "de": "Ein Programmierer verbringt Stunden vor dem Computer.",
+      "en": "A programmer spends hours at the computer.",
+      "es": "Un programador pasa horas frente a la computadora.",
+      "hu": "Egy programozó órákat tölt a számítógép előtt."
     }
   ],
   "d102895": [
@@ -4945,10 +4875,10 @@
   ],
   "d102907": [
     {
-      "de": "Ohne Ausweis kannst du nicht.",
-      "en": "Without an ID you cannot enter.",
-      "es": "Sin credencial no puedes entrar.",
-      "hu": "Igazolvány nélkül nem léphetsz be."
+      "de": "Du kannst nicht ins Gebäude.",
+      "en": "You cannot go into the building.",
+      "es": "No puedes entrar al edificio.",
+      "hu": "Nem mehetsz be az épületbe."
     }
   ],
   "d102923": [
@@ -5009,10 +4939,10 @@
   ],
   "d103296": [
     {
-      "de": "Am Anfang verstehe ich.",
-      "en": "At the beginning I do not understand.",
-      "es": "Al comienzo no entiendo.",
-      "hu": "Az elején nem értek."
+      "de": "Ich verstehe nichts.",
+      "en": "I do not understand anything.",
+      "es": "No entiendo nada.",
+      "hu": "Nem értek semmit."
     }
   ],
   "d320841": [
@@ -5033,10 +4963,10 @@
   ],
   "d103306": [
     {
-      "de": "Nach dem Lesen.",
-      "en": "After the reading.",
-      "es": "Después de la lectura.",
-      "hu": "Az olvasás után."
+      "de": "Ich stelle Fragen.",
+      "en": "I ask questions.",
+      "es": "Hago preguntas.",
+      "hu": "Kérdéseket teszek fel."
     }
   ],
   "d320848": [
@@ -5460,7 +5390,7 @@
   "d100742": [
     {
       "de": "Keiner wohnt hier.",
-      "en": "None lives here.",
+      "en": "Nobody lives here.",
       "es": "Ninguno vive aquí.",
       "hu": "Senki sem lakik itt."
     }
@@ -5665,10 +5595,10 @@
   ],
   "d101169": [
     {
-      "de": "Bei bewölktem Himmel.",
-      "en": "With a cloudy sky.",
-      "es": "Con el cielo nublado.",
-      "hu": "Borús égbolttal."
+      "de": "Es ist weniger heiß.",
+      "en": "It is less hot.",
+      "es": "Hace menos calor.",
+      "hu": "Kevésbé van meleg."
     }
   ],
   "d101172": [
@@ -5769,10 +5699,10 @@
   ],
   "d101609": [
     {
-      "de": "Die Kinder geben Brot.",
-      "en": "The children give bread.",
-      "es": "Los niños dan pan.",
-      "hu": "A gyerekek kenyeret adnak."
+      "de": "Die Kinder geben den Enten Brot.",
+      "en": "The children give the ducks bread.",
+      "es": "Los niños les dan pan a los patos.",
+      "hu": "A gyerekek kenyeret adnak a kacsáknak."
     }
   ],
   "d101617": [
@@ -5810,8 +5740,8 @@
   "d101654": [
     {
       "de": "Viele Menschen fürchten sich.",
-      "en": "Many people fear.",
-      "es": "Mucha gente teme.",
+      "en": "Many people are afraid.",
+      "es": "Mucha gente tiene miedo.",
       "hu": "Sok ember fél."
     }
   ],
@@ -5826,8 +5756,8 @@
   "d101661": [
     {
       "de": "Wir backen einen Kuchen.",
-      "en": "We are going to bake a cake.",
-      "es": "Vamos a hornear un pastel.",
+      "en": "We are baking a cake.",
+      "es": "Horneamos un pastel.",
       "hu": "Tortát sütünk."
     }
   ],
@@ -5882,9 +5812,9 @@
   "d101760": [
     {
       "de": "Dieses Kind ist sehr höflich.",
-      "en": "That boy is very polite.",
-      "es": "Ese niño es muy educado.",
-      "hu": "Az a fiú nagyon udvarias."
+      "en": "This child is very polite.",
+      "es": "Este niño es muy educado.",
+      "hu": "Ez a gyerek nagyon udvarias."
     }
   ],
   "d101762": [
@@ -5922,9 +5852,9 @@
   "d102157": [
     {
       "de": "Wir schwimmen neben einem Delfin.",
-      "en": "We swim near a dolphin.",
-      "es": "Nadamos cerca de un delfín.",
-      "hu": "Egy delfin közelében úszunk."
+      "en": "We swim next to a dolphin.",
+      "es": "Nadamos junto a un delfín.",
+      "hu": "Egy delfin mellett úszunk."
     }
   ],
   "d102159": [
@@ -5961,10 +5891,10 @@
   ],
   "d102309": [
     {
-      "de": "Bei einem Erdbeben.",
-      "en": "In an earthquake.",
-      "es": "En un terremoto.",
-      "hu": "Földrengéskor."
+      "de": "Die Leute haben Angst.",
+      "en": "People are afraid.",
+      "es": "La gente tiene miedo.",
+      "hu": "Az emberek félnek."
     }
   ],
   "d102330": [
@@ -6137,10 +6067,10 @@
   ],
   "d102973": [
     {
-      "de": "Ich lege eine Scheibe Käse.",
-      "en": "I put a slice of cheese.",
-      "es": "Pongo una rebanada de queso.",
-      "hu": "Egy szelet sajtot teszek."
+      "de": "Ich lege Käse auf das Brot.",
+      "en": "I put cheese on the bread.",
+      "es": "Pongo queso en el pan.",
+      "hu": "Sajtot teszek a kenyérre."
     }
   ],
   "d103298": [
@@ -6170,9 +6100,9 @@
   "d103327": [
     {
       "de": "Grüß deine Familie.",
-      "en": "Give my regards.",
-      "es": "Dale mis saludos.",
-      "hu": "Add át üdvözletem."
+      "en": "Say hello to your family.",
+      "es": "Saluda a tu familia.",
+      "hu": "Add át üdvözletem a családodnak."
     }
   ],
   "d103343": [
@@ -6201,18 +6131,18 @@
   ],
   "d103363": [
     {
-      "de": "Eine Million Pesos.",
-      "en": "A million pesos.",
-      "es": "Un millón de pesos.",
-      "hu": "Egymillió peso."
+      "de": "Eine Million ist viel Geld.",
+      "en": "A million is a lot of money.",
+      "es": "Un millón es mucho dinero.",
+      "hu": "Egymillió sok pénz."
     }
   ],
   "d103371": [
     {
       "de": "Dieses Restaurant ist beliebt.",
-      "en": "That restaurant is popular.",
-      "es": "Ese restaurante es popular.",
-      "hu": "Az az étterem népszerű."
+      "en": "This restaurant is popular.",
+      "es": "Este restaurante es popular.",
+      "hu": "Ez az étterem népszerű."
     }
   ],
   "d103379": [
@@ -6237,14 +6167,6 @@
       "en": "Today we eat lamb.",
       "es": "Hoy comemos cordero.",
       "hu": "Ma bárányhúst eszünk."
-    }
-  ],
-  "d103933": [
-    {
-      "de": "Sollen wir Oliven tun?",
-      "en": "Shall we put olives?",
-      "es": "¿Ponemos aceitunas?",
-      "hu": "Rakjunk olívabogyót?"
     }
   ],
   "d103938": [
@@ -6332,7 +6254,7 @@
       "de": "Die Party ist lustig.",
       "en": "The party is fun.",
       "es": "La fiesta es divertida.",
-      "hu": "A buli vicces."
+      "hu": "A buli szórakoztató."
     }
   ],
   "d320245": [
@@ -6417,10 +6339,10 @@
   ],
   "d320851": [
     {
-      "de": "Ringen ist ein Kampfsport.",
-      "en": "Wrestling is a combat sport.",
-      "es": "La lucha es un deporte de combate.",
-      "hu": "A birkózás küzdősport."
+      "de": "Der Kampf ist lang.",
+      "en": "The fight is long.",
+      "es": "La lucha es larga.",
+      "hu": "A küzdelem hosszú."
     }
   ],
   "d320975": [
@@ -6437,14 +6359,6 @@
       "en": "The flash is strong.",
       "es": "El flash es fuerte.",
       "hu": "A vaku erős."
-    }
-  ],
-  "d321043": [
-    {
-      "de": "Ich will gehen.",
-      "en": "I want to go.",
-      "es": "Quiero irme.",
-      "hu": "Menni akarok."
     }
   ],
   "d321106": [
@@ -6547,7 +6461,7 @@
     {
       "de": "Meine Handykamera macht Fotos.",
       "en": "My phone camera takes photos.",
-      "es": "Mi cámara del celular toma fotos.",
+      "es": "La cámara de mi celular toma fotos.",
       "hu": "A telefonom kamerája fotókat készít."
     }
   ],
@@ -6578,7 +6492,7 @@
   "d321424": [
     {
       "de": "Mannschaftssport ist gut.",
-      "en": "Team sport is good.",
+      "en": "Team sports are good.",
       "es": "El deporte de equipo es bueno.",
       "hu": "A csapatsport jó."
     }
@@ -6596,7 +6510,7 @@
       "de": "Die Endnote kommt.",
       "en": "The final grade is coming.",
       "es": "La calificación final llega.",
-      "hu": "A végjegy jön."
+      "hu": "Jön az év végi jegy."
     }
   ],
   "d321453": [
@@ -6855,7 +6769,7 @@
     {
       "de": "Ich kaufe einen Schokoladenkuchen.",
       "en": "I buy a chocolate cake.",
-      "es": "Compro un pastel.",
+      "es": "Compro un pastel de chocolate.",
       "hu": "Veszek egy csokitortát."
     }
   ],
@@ -7038,9 +6952,9 @@
   "d102971": [
     {
       "de": "Was ist in dieser Ecke?",
-      "en": "What is in that corner?",
-      "es": "¿Qué hay en ese rincón?",
-      "hu": "Mi van abban a sarokban?"
+      "en": "What is in this corner?",
+      "es": "¿Qué hay en este rincón?",
+      "hu": "Mi van ebben a sarokban?"
     }
   ],
   "d321055": [
@@ -7092,7 +7006,7 @@
   "d321512": [
     {
       "de": "Meine Schwester hat einen Teilzeitjob.",
-      "en": "My sister has a part time job.",
+      "en": "My sister has a part-time job.",
       "es": "Mi hermana tiene un trabajo de medio tiempo.",
       "hu": "A nővéremnek részmunkaidős állása van."
     }
@@ -7145,10 +7059,10 @@
   ],
   "d320181": [
     {
-      "de": "Mein Bruder hat eine Erkältung.",
-      "en": "My brother has a cold.",
-      "es": "Mi hermano tiene un resfriado.",
-      "hu": "A fivérem megfázott."
+      "de": "Mein Bruder isst nichts.",
+      "en": "My brother is not eating.",
+      "es": "Mi hermano no come.",
+      "hu": "A fivérem nem eszik."
     }
   ],
   "d101626": [
@@ -7196,7 +7110,7 @@
       "de": "Ich kaufe drei Dosen.",
       "en": "I buy three cans.",
       "es": "Compro tres latas.",
-      "hu": "Három doboz babot."
+      "hu": "Három konzervet veszek."
     }
   ],
   "d320429": [
@@ -7322,7 +7236,7 @@
       "de": "Das Museum hat Kunst.",
       "en": "The museum has art.",
       "es": "El museo tiene arte.",
-      "hu": "A múzeumban van művészet."
+      "hu": "A múzeumban műalkotások vannak."
     }
   ],
   "d400031": [
@@ -7414,9 +7328,9 @@
   "d100385": [
     {
       "de": "Mein Nachbar spricht.",
-      "en": "My neighbor doesn't talk.",
-      "es": "Mi vecino no habla.",
-      "hu": "A szomszédom nem beszél."
+      "en": "My neighbor is talking.",
+      "es": "Mi vecino habla.",
+      "hu": "A szomszédom beszél."
     }
   ],
   "d100946": [
@@ -7456,7 +7370,7 @@
       "de": "Ich habe eine Wunde.",
       "en": "I have a wound.",
       "es": "Tengo una herida.",
-      "hu": "Seb van."
+      "hu": "Van egy sebem."
     }
   ],
   "d101492": [
@@ -7494,9 +7408,9 @@
   "d101749": [
     {
       "de": "Dieser Schriftsteller schreibt Bücher.",
-      "en": "That writer writes books.",
-      "es": "Ese escritor escribe libros.",
-      "hu": "Az az író könyveket ír."
+      "en": "This writer writes books.",
+      "es": "Este escritor escribe libros.",
+      "hu": "Ez az író könyveket ír."
     }
   ],
   "d101776": [
@@ -7517,10 +7431,10 @@
   ],
   "d102183": [
     {
-      "de": "Eine Pflanze ohne Wurzel.",
-      "en": "A plant without a root.",
-      "es": "Una planta sin raíz.",
-      "hu": "Gyökér nélküli növény."
+      "de": "Eine Pflanze lebt.",
+      "en": "A plant is alive.",
+      "es": "Una planta está viva.",
+      "hu": "A növény él."
     }
   ],
   "d102196": [
@@ -7552,7 +7466,7 @@
       "de": "Zauberer machen seltsame Dinge.",
       "en": "Magicians do strange things.",
       "es": "Los magos hacen cosas raras.",
-      "hu": "A varázslók furcsa dolgokat csinálnak."
+      "hu": "A bűvészek furcsa dolgokat csinálnak."
     }
   ],
   "d102685": [
@@ -7568,7 +7482,7 @@
       "de": "Der Bauchnabel ist in der Mitte.",
       "en": "The belly button is in the middle.",
       "es": "El ombligo está en el centro.",
-      "hu": "A köldök a közepén van."
+      "hu": "A köldök középen van."
     }
   ],
   "d103300": [
@@ -7968,7 +7882,7 @@
       "de": "Ich möchte lernen.",
       "en": "I want to learn.",
       "es": "Quiero aprender.",
-      "hu": "Meg akarok tanulni."
+      "hu": "Tanulni akarok."
     }
   ],
   "d100767": [
@@ -7981,10 +7895,10 @@
   ],
   "d100775": [
     {
-      "de": "Der Film dauert.",
-      "en": "The movie lasts.",
-      "es": "La película dura.",
-      "hu": "A film tart."
+      "de": "Der Film dauert Stunden.",
+      "en": "The movie lasts hours.",
+      "es": "La película dura horas.",
+      "hu": "A film órákig tart."
     }
   ],
   "d100384": [
@@ -8037,7 +7951,7 @@
   ],
   "d100912": [
     {
-      "de": "Wie scharf ist!",
+      "de": "Wie scharf!",
       "en": "How spicy it is!",
       "es": "¡Qué picante está!",
       "hu": "Milyen csípős!"
@@ -8088,7 +8002,7 @@
       "de": "Kannst du riechen?",
       "en": "Can you smell?",
       "es": "¿Puedes oler?",
-      "hu": "Megszagolod?"
+      "hu": "Tudsz szagolni?"
     }
   ],
   "d101056": [
@@ -8184,39 +8098,15 @@
       "de": "Ich frage den Fahrer.",
       "en": "I ask the driver.",
       "es": "Le pregunto al chofer.",
-      "hu": "Megkérdezem a sofőrtől."
+      "hu": "Megkérdezem a sofőrt."
     }
   ],
   "d101140": [
     {
       "de": "Der Pilot fliegt.",
       "en": "The pilot flies.",
-      "es": "El piloto maneja.",
-      "hu": "A pilóta vezeti."
-    }
-  ],
-  "d101143": [
-    {
-      "de": "Mein Neffe ist der Sohn.",
-      "en": "My nephew is the son.",
-      "es": "Mi sobrino es el hijo.",
-      "hu": "Az unokaöcsém a fia."
-    }
-  ],
-  "d101144": [
-    {
-      "de": "Der Enkel ist der Sohn.",
-      "en": "The grandson is the son.",
-      "es": "El nieto es el hijo.",
-      "hu": "Az unoka a fia."
-    }
-  ],
-  "d101145": [
-    {
-      "de": "Mein Schwiegervater ist der Vater.",
-      "en": "My father-in-law is the father.",
-      "es": "Mi suegro es el padre.",
-      "hu": "Az apósom az apja."
+      "es": "El piloto vuela.",
+      "hu": "A pilóta repül."
     }
   ],
   "d101149": [
@@ -8272,7 +8162,7 @@
       "de": "Es hängt ein schönes Bild.",
       "en": "There is a pretty picture.",
       "es": "Hay un cuadro bonito.",
-      "hu": "Egy szép kép van."
+      "hu": "Van egy szép kép."
     }
   ],
   "d101522": [
@@ -8318,7 +8208,7 @@
   "d101595": [
     {
       "de": "Ich bin nicht dumm.",
-      "en": "I am not silly.",
+      "en": "I am not stupid.",
       "es": "No soy tonto.",
       "hu": "Nem vagyok buta."
     }
@@ -8352,7 +8242,7 @@
       "de": "Da ist eine Fliege.",
       "en": "There is a fly.",
       "es": "Hay una mosca.",
-      "hu": "Egy légy van."
+      "hu": "Van ott egy légy."
     }
   ],
   "d101623": [
@@ -8377,22 +8267,6 @@
       "en": "Add the meat.",
       "es": "Echa la carne.",
       "hu": "Add hozzá a húst."
-    }
-  ],
-  "d101649": [
-    {
-      "de": "Der Arzt kann retten.",
-      "en": "The doctor can save.",
-      "es": "El médico puede salvar.",
-      "hu": "Az orvos meg tudja menteni."
-    }
-  ],
-  "d101658": [
-    {
-      "de": "Bei dieser Hitze.",
-      "en": "In this heat.",
-      "es": "Con este calor.",
-      "hu": "Ebben a melegben."
     }
   ],
   "d101668": [
@@ -8433,14 +8307,6 @@
       "en": "Lentils are good.",
       "es": "Las lentejas son buenas.",
       "hu": "A lencse jó."
-    }
-  ],
-  "d101692": [
-    {
-      "de": "Meine Schwester macht eine Quesadilla.",
-      "en": "My sister makes quesadillas.",
-      "es": "Mi hermana hace quesadillas.",
-      "hu": "A húgom quesadillát készít."
     }
   ],
   "d101695": [
@@ -8494,9 +8360,9 @@
   "d101712": [
     {
       "de": "Der Schlüssel geht nicht.",
-      "en": "The key doesn't fit.",
-      "es": "La llave no entra.",
-      "hu": "A kulcs nem megy be."
+      "en": "The key doesn't work.",
+      "es": "La llave no funciona.",
+      "hu": "A kulcs nem működik."
     }
   ],
   "d101714": [
@@ -8504,7 +8370,7 @@
       "de": "Da ist ein Brief.",
       "en": "There is a letter.",
       "es": "Hay una carta.",
-      "hu": "Egy levél van."
+      "hu": "Van ott egy levél."
     }
   ],
   "d101716": [
@@ -8550,9 +8416,9 @@
   "d101728": [
     {
       "de": "Mein Auto ist in der Werkstatt.",
-      "en": "My car is in the workshop.",
+      "en": "My car is in the repair shop.",
       "es": "Mi carro está en el taller.",
-      "hu": "Az autóm a műhelyben van."
+      "hu": "Az autóm a szervizben van."
     }
   ],
   "d101751": [
@@ -8566,9 +8432,9 @@
   "d101753": [
     {
       "de": "Dieser Spieler läuft.",
-      "en": "That player runs.",
-      "es": "Ese jugador corre.",
-      "hu": "Az a játékos fut."
+      "en": "This player runs.",
+      "es": "Este jugador corre.",
+      "hu": "Ez a játékos fut."
     }
   ],
   "d101766": [
@@ -8601,14 +8467,6 @@
       "en": "Who wants broccoli?",
       "es": "¿Quién quiere brócoli?",
       "hu": "Ki kér brokkolit?"
-    }
-  ],
-  "d102095": [
-    {
-      "de": "Ich gebe keine Mayonnaise.",
-      "en": "I don't put mayonnaise.",
-      "es": "No pongo mayonesa.",
-      "hu": "Nem teszek majonézt."
     }
   ],
   "d102097": [
@@ -8675,14 +8533,6 @@
       "hu": "Az ing hűvös."
     }
   ],
-  "d102143": [
-    {
-      "de": "Mein Schwager ist der Mann.",
-      "en": "My brother-in-law is the husband.",
-      "es": "Mi cuñado es el esposo.",
-      "hu": "A sógorom a férje."
-    }
-  ],
   "d102146": [
     {
       "de": "Der Gast braucht mehr Handtücher.",
@@ -8733,10 +8583,10 @@
   ],
   "d102205": [
     {
-      "de": "Wenn das Lied zu Ende ist.",
-      "en": "When the song ends.",
-      "es": "Cuando termina la canción.",
-      "hu": "Amikor véget ér a dal."
+      "de": "Das Lied ist zu Ende.",
+      "en": "The song is over.",
+      "es": "La canción terminó.",
+      "hu": "Véget ért a dal."
     }
   ],
   "d102208": [
@@ -8765,10 +8615,10 @@
   ],
   "d102222": [
     {
-      "de": "Vom Turm aus.",
-      "en": "From the tower.",
-      "es": "Desde la torre.",
-      "hu": "A toronyból."
+      "de": "Man sieht die ganze Stadt.",
+      "en": "You can see the whole city.",
+      "es": "Se ve toda la ciudad.",
+      "hu": "Az egész város látszik."
     }
   ],
   "d102227": [
@@ -8821,10 +8671,10 @@
   ],
   "d102238": [
     {
-      "de": "Ein goldener Ring.",
-      "en": "A gold ring.",
-      "es": "Un anillo de oro.",
-      "hu": "Egy arany gyűrű."
+      "de": "Ein Ring kostet viel Geld.",
+      "en": "A ring costs a lot of money.",
+      "es": "Un anillo cuesta mucho dinero.",
+      "hu": "Egy gyűrű sok pénzbe kerül."
     }
   ],
   "d102239": [
@@ -8869,7 +8719,7 @@
   ],
   "d102261": [
     {
-      "de": "Zum Nachtisch gibt es Gelee.",
+      "de": "Zum Nachtisch gibt es Wackelpudding.",
       "en": "For dessert there is jello.",
       "es": "De postre hay gelatina.",
       "hu": "Desszertnek zselé van."
@@ -8915,14 +8765,6 @@
       "hu": "Dühösen nem lehet gondolkodni."
     }
   ],
-  "d102300": [
-    {
-      "de": "Stell die Bücher.",
-      "en": "Put the books.",
-      "es": "Pon los libros.",
-      "hu": "Tedd a könyveket."
-    }
-  ],
   "d102301": [
     {
       "de": "Was steht auf dem Wandregal?",
@@ -8941,10 +8783,10 @@
   ],
   "d102308": [
     {
-      "de": "Nach der Überschwemmung.",
-      "en": "After the flood.",
-      "es": "Después de la inundación.",
-      "hu": "Az árvíz után."
+      "de": "Es gibt keinen Strom.",
+      "en": "There is no electricity.",
+      "es": "No hay electricidad.",
+      "hu": "Nincs áram."
     }
   ],
   "d102311": [
@@ -8981,10 +8823,10 @@
   ],
   "d102329": [
     {
-      "de": "Ein Matrose verbringt Monate.",
-      "en": "A sailor spends months.",
-      "es": "Un marinero pasa meses.",
-      "hu": "Egy tengerész hónapokat tölt."
+      "de": "Ein Matrose verbringt Monate weit weg.",
+      "en": "A sailor spends months far away.",
+      "es": "Un marinero pasa meses muy lejos.",
+      "hu": "Egy tengerész hónapokat tölt távol."
     }
   ],
   "d102331": [
@@ -9021,10 +8863,10 @@
   ],
   "d102362": [
     {
-      "de": "Es ist nicht schön zu beleidigen.",
-      "en": "It is ugly to insult.",
-      "es": "Es feo insultar.",
-      "hu": "Csúnya sértegetni."
+      "de": "Es ist nicht schön, Leute zu beleidigen.",
+      "en": "It is not nice to insult people.",
+      "es": "Es feo insultar a la gente.",
+      "hu": "Nem szép dolog embereket sértegetni."
     }
   ],
   "d102364": [
@@ -9088,7 +8930,7 @@
       "de": "Fährt dieser Kleinbus?",
       "en": "Does this minibus pass?",
       "es": "¿Este microbús pasa?",
-      "hu": "Ez a mikrobusz elmegy?"
+      "hu": "Jár ez a kisbusz?"
     }
   ],
   "d102719": [
@@ -9103,7 +8945,7 @@
     {
       "de": "Es gibt keinen Mülleimer.",
       "en": "There is no trash can.",
-      "es": "No hay un bote.",
+      "es": "No hay bote de basura.",
       "hu": "Nincs szemetes."
     }
   ],
@@ -9117,10 +8959,10 @@
   ],
   "d102731": [
     {
-      "de": "Dieses Hemd hat einen Ärmel.",
-      "en": "This shirt has the sleeve.",
-      "es": "Esta camisa tiene la manga.",
-      "hu": "Ennek az ingnek van ujja."
+      "de": "Dieses Hemd hat einen kurzen Ärmel.",
+      "en": "This shirt has a short sleeve.",
+      "es": "Esta camisa tiene la manga corta.",
+      "hu": "Ennek az ingnek rövid az ujja."
     }
   ],
   "d102732": [
@@ -9144,7 +8986,7 @@
       "de": "Ein Jaguar läuft.",
       "en": "A jaguar walks.",
       "es": "Un jaguar camina.",
-      "hu": "A jaguár jár."
+      "hu": "Egy jaguár sétál."
     }
   ],
   "d102774": [
@@ -9174,9 +9016,9 @@
   "d102777": [
     {
       "de": "Ich möchte ein Fischfilet.",
-      "en": "I want a fillet.",
-      "es": "Quiero un filete.",
-      "hu": "Filét kérek."
+      "en": "I want a fish fillet.",
+      "es": "Quiero un filete de pescado.",
+      "hu": "Halfilét kérek."
     }
   ],
   "d102781": [
@@ -9208,7 +9050,7 @@
       "de": "Ich habe eine Wunde.",
       "en": "I have a wound.",
       "es": "Tengo una herida.",
-      "hu": "Seb van rajtam."
+      "hu": "Van egy sebem."
     }
   ],
   "d102794": [
@@ -9262,9 +9104,9 @@
   "d102381": [
     {
       "de": "Wir braten Fleisch.",
-      "en": "We are going to grill meat.",
-      "es": "Vamos a asar carne.",
-      "hu": "Húst fogunk sütni."
+      "en": "We are grilling meat.",
+      "es": "Asamos carne.",
+      "hu": "Húst sütünk."
     }
   ],
   "d102744": [
@@ -9334,9 +9176,9 @@
   "d102854": [
     {
       "de": "Dieser Mann schnarcht.",
-      "en": "That man snores.",
-      "es": "Ese hombre ronca.",
-      "hu": "Az az ember horkol."
+      "en": "This man snores.",
+      "es": "Este hombre ronca.",
+      "hu": "Ez az ember horkol."
     }
   ],
   "d102875": [
@@ -9390,8 +9232,8 @@
   "d102911": [
     {
       "de": "Ich glaube diesen Tratsch nicht.",
-      "en": "I do not believe that gossip.",
-      "es": "No creo ese chisme.",
+      "en": "I do not believe this gossip.",
+      "es": "No creo este chisme.",
       "hu": "Nem hiszek ebben a pletykában."
     }
   ],
@@ -9421,10 +9263,10 @@
   ],
   "d102963": [
     {
-      "de": "Wie viele Räder hat?",
-      "en": "How many wheels does it have?",
-      "es": "¿Cuántas ruedas tiene?",
-      "hu": "Hány kereke van?"
+      "de": "Wie viele Räder?",
+      "en": "How many wheels?",
+      "es": "¿Cuántas ruedas?",
+      "hu": "Hány kerék?"
     }
   ],
   "d102965": [
@@ -9437,10 +9279,10 @@
   ],
   "d102968": [
     {
-      "de": "Ich gebe einen Tropfen Zitrone.",
-      "en": "I put a drop of lemon.",
-      "es": "Echo una gota de limón.",
-      "hu": "Egy csepp citromot teszek."
+      "de": "Ich gebe Zitrone ins Wasser.",
+      "en": "I put lemon in the water.",
+      "es": "Echo limón en el agua.",
+      "hu": "Citromot teszek a vízbe."
     }
   ],
   "d102978": [
@@ -9542,9 +9384,9 @@
   "d103334": [
     {
       "de": "Das Dorf liegt in einem Tal.",
-      "en": "The town is in a valley.",
+      "en": "The village is in a valley.",
       "es": "El pueblo está en un valle.",
-      "hu": "A város egy völgyben van."
+      "hu": "A falu egy völgyben van."
     }
   ],
   "d103335": [
@@ -9581,7 +9423,7 @@
   ],
   "d103882": [
     {
-      "de": "Ein Kiwi kostet mehr.",
+      "de": "Eine Kiwi kostet mehr.",
       "en": "A kiwi costs more.",
       "es": "Un kiwi cuesta más.",
       "hu": "A kivi drágább."
@@ -9598,7 +9440,7 @@
   "d103969": [
     {
       "de": "Ich mache Püree.",
-      "en": "I make mash.",
+      "en": "I make puree.",
       "es": "Hago puré.",
       "hu": "Pürét készítek."
     }
@@ -9611,14 +9453,6 @@
       "hu": "Anyukám süt egy empanadát."
     }
   ],
-  "d104301": [
-    {
-      "de": "Pumas leben.",
-      "en": "Pumas live there.",
-      "es": "Viven pumas.",
-      "hu": "Pumák élnek ott."
-    }
-  ],
   "d101113": [
     {
       "de": "Die Bettlaken sind weiß.",
@@ -9629,26 +9463,26 @@
   ],
   "d102165": [
     {
-      "de": "Ein starker Esel lebt.",
-      "en": "A strong donkey lives.",
-      "es": "Vive un burro fuerte.",
-      "hu": "Él egy erős szamár."
+      "de": "Auf dem Land lebt ein Esel.",
+      "en": "A donkey lives in the countryside.",
+      "es": "Un burro vive en el campo.",
+      "hu": "Vidéken él egy szamár."
     }
   ],
   "d104302": [
     {
-      "de": "Der Panda ist weiß.",
-      "en": "The panda is white.",
-      "es": "El panda es blanco.",
-      "hu": "A panda fehér."
+      "de": "Der Panda frisst Pflanzen.",
+      "en": "The panda eats plants.",
+      "es": "El panda come plantas.",
+      "hu": "A panda növényeket eszik."
     }
   ],
   "d102789": [
     {
-      "de": "Ich tue grüne Petersilie.",
-      "en": "I put green parsley.",
-      "es": "Pongo perejil verde.",
-      "hu": "Zöld petrezselymet teszek."
+      "de": "Ich tue Petersilie in die Suppe.",
+      "en": "I put parsley in the soup.",
+      "es": "Pongo perejil en la sopa.",
+      "hu": "Petrezselymet teszek a levesbe."
     }
   ],
   "d104123": [
@@ -9691,14 +9525,6 @@
       "hu": "Két lehetőséged van."
     }
   ],
-  "d104104": [
-    {
-      "de": "Hundert Centavos.",
-      "en": "A hundred centavos.",
-      "es": "Cien centavos.",
-      "hu": "Száz centavo."
-    }
-  ],
   "d102310": [
     {
       "de": "Hagel ist Eis.",
@@ -9717,10 +9543,10 @@
   ],
   "d102160": [
     {
-      "de": "Lebt die Krabbe im Wasser.",
-      "en": "The crab lives in the water.",
-      "es": "El cangrejo vive en el agua.",
-      "hu": "A rák vízben él."
+      "de": "Lebt die Krabbe im Wasser?",
+      "en": "Does the crab live in the water?",
+      "es": "¿El cangrejo vive en el agua?",
+      "hu": "A rák vízben él?"
     }
   ],
   "d320572": [
@@ -9834,13 +9660,13 @@
   "d325049": [
     {
       "de": "Mama geht.",
-      "en": "Mum is going.",
+      "en": "Mom is going.",
       "es": "Mamá se va.",
       "hu": "Anya megy."
     },
     {
       "de": "Mama geht nach unten.",
-      "en": "Mum is going down.",
+      "en": "Mom is going down.",
       "es": "Mamá va hacia abajo.",
       "hu": "Anya lemegy."
     }
@@ -10430,13 +10256,13 @@
   "d325208": [
     {
       "de": "Wir reisen.",
-      "en": "We are travelling.",
+      "en": "We are traveling.",
       "es": "Vamos de viaje.",
       "hu": "Utazunk."
     },
     {
       "de": "Wir reisen durch Europa.",
-      "en": "We are travelling around Europe.",
+      "en": "We are traveling around Europe.",
       "es": "Vamos a recorrer Europa.",
       "hu": "Körbeutazzuk Európát."
     }
@@ -10510,7 +10336,7 @@
     },
     {
       "de": "Im Kurs habe ich ein Mädchen kennengelernt.",
-      "en": "I got to know a girl on the course.",
+      "en": "I got to know a girl in the course.",
       "es": "En el curso conocí a una chica.",
       "hu": "A tanfolyamon megismerkedtem egy lánnyal."
     }
@@ -10541,10 +10367,10 @@
   ],
   "d325235": [
     {
-      "de": "Der Fahrkartenkontrolleur will sehen.",
-      "en": "The ticket inspector wants to see.",
-      "es": "El revisor quiere ver.",
-      "hu": "A jegyellenőr látni akarja."
+      "de": "Der Fahrkartenkontrolleur will Fahrkarten sehen.",
+      "en": "The ticket inspector wants to see tickets.",
+      "es": "El revisor quiere ver boletos.",
+      "hu": "A jegyellenőr jegyeket akar látni."
     }
   ],
   "d325236": [
@@ -10561,14 +10387,6 @@
       "en": "The bride is wearing a dress.",
       "es": "La novia lleva un vestido.",
       "hu": "A menyasszony ruhát visel."
-    }
-  ],
-  "d325241": [
-    {
-      "de": "Ich gebe Sauerrahm.",
-      "en": "I add sour cream.",
-      "es": "Pongo crema agria.",
-      "hu": "Tejfölt teszek bele."
     }
   ],
   "d325243": [
@@ -10623,14 +10441,6 @@
       "en": "The salad is in a bowl.",
       "es": "La ensalada está en un tazón.",
       "hu": "A saláta egy tálban van."
-    }
-  ],
-  "d325252": [
-    {
-      "de": "Gib Salbe!",
-      "en": "Put some ointment on!",
-      "es": "¡Ponte pomada!",
-      "hu": "Kenj rá kenőcsöt!"
     }
   ],
   "d325253": [
@@ -10707,7 +10517,7 @@
     {
       "de": "Der Stuhl ist meiner.",
       "en": "The chair is mine.",
-      "es": "La silla es la mía.",
+      "es": "La silla es mía.",
       "hu": "A szék az enyém."
     }
   ]

@@ -683,6 +683,7 @@
     "lemma": "grande",
     "es": "grande",
     "en": "big, large",
+    "hint_en": "My city is very *big*.",
     "sentence_es": "¿Tu ciudad es grande?",
     "sentence_en": "Is your city big?",
     "sentence_lemmas": ["tu", "ciudad", "ser", "grande"]
@@ -1744,7 +1745,7 @@
     "es": "gris",
     "en": "gray",
     "sentence_es": "Mi gato es gris y muy pequeño.",
-    "sentence_en": "My cat is grey and very small.",
+    "sentence_en": "My cat is gray and very small.",
     "sentence_lemmas": ["mi", "gato", "ser", "gris", "y", "muy", "pequeño"]
   },
   {
@@ -2461,7 +2462,7 @@
     "es": "llover",
     "en": "to rain",
     "sentence_es": "Hoy llueve mucho en la ciudad.",
-    "sentence_en": "It rains a lot in the city today.",
+    "sentence_en": "It is raining a lot in the city today.",
     "sentence_lemmas": ["hoy", "llover", "mucho", "en", "el", "ciudad"]
   },
   {
@@ -2752,7 +2753,7 @@
     "en": "to play",
     "hint_en": "I *play* soccer with my friends.",
     "sentence_es": "Los niños juegan fútbol en la calle.",
-    "sentence_en": "The children play football in the street.",
+    "sentence_en": "The children play soccer in the street.",
     "sentence_lemmas": ["el", "niño", "jugar", "fútbol", "en", "el", "calle"]
   },
   {
@@ -3075,6 +3076,7 @@
     "lemma": "pregunta",
     "es": "la pregunta",
     "en": "question",
+    "hint_en": "I have a *question* for you.",
     "sentence_es": "¿Tienes una pregunta?",
     "sentence_en": "Do you have a question?",
     "sentence_lemmas": ["tener", "un", "pregunta"]
@@ -4460,9 +4462,9 @@
     "lemma": "izquierda",
     "es": "la izquierda",
     "en": "left (side)",
-    "sentence_es": "¿La plaza es a la izquierda?",
+    "sentence_es": "¿La plaza está a la izquierda?",
     "sentence_en": "Is the square on the left?",
-    "sentence_lemmas": ["el", "plaza", "ser", "a", "el", "izquierda"]
+    "sentence_lemmas": ["el", "plaza", "estar", "a", "el", "izquierda"]
   },
   {
     "order": 979,
@@ -4627,7 +4629,7 @@
     "es": "el juego",
     "en": "game",
     "sentence_es": "El fútbol es un juego para muchas personas.",
-    "sentence_en": "Football is a game for many people.",
+    "sentence_en": "Soccer is a game for many people.",
     "sentence_lemmas": ["el", "fútbol", "ser", "un", "juego", "para", "mucho", "persona"]
   },
   {
@@ -5299,7 +5301,7 @@
     "es": "el sábado",
     "en": "Saturday",
     "sentence_es": "El sábado no trabajo, juego fútbol.",
-    "sentence_en": "On Saturday I don't work, I play football.",
+    "sentence_en": "On Saturday I don't work, I play soccer.",
     "sentence_lemmas": ["el", "sábado", "no", "trabajar", "jugar", "fútbol"]
   },
   {
