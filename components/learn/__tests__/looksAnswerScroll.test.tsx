@@ -16,7 +16,8 @@ function scrolledTo(rowY: number, resultY: number | null): number[] {
   result.current.rowRef.current = box(rowY, 56);
   act(() => result.current.setViewportH(500));
   minHeight = result.current.minHeight;
-  return scrollTo.mock.calls.map((c) => c[0].y);
+  // measuring again after a step may ask for the same place again
+  return scrollTo.mock.calls.map((c) => c[0].y).filter((y, i, all) => y !== all[i - 1]);
 }
 let minHeight: number | undefined;
 
@@ -84,24 +85,35 @@ it('a box that fits keeps its picture, and so does the next card', () => {
   expect(result.current.tight).toBe(false);
 });
 
+// The greeting strip above the card slides away in many small steps: the picture grows with the room, it is never left out.
+it('a viewport that grows step by step gives the room back to the picture', () => {
+  const scroll = { current: { getInnerViewRef: () => ({}), scrollTo: jest.fn() } as unknown as ScrollView };
+  const { result } = renderHook(() => useRetypeRowScroll(scroll, { current: box(100, 300) }, 'card-1'));
+  // the row's place follows the picture's height, read at the moment of measuring
+  result.current.rowRef.current = { measureLayout: (_to: unknown, done: (...n: number[]) => void) => done(0, 600 - result.current.shrink, 300, 56) } as unknown as View;
+  act(() => result.current.setViewportH(440));
+  expect(result.current.shrink).toBe(100);
+  for (let h = 441; h <= 500; h++) {
+    act(() => result.current.setViewportH(h));
+    act(() => result.current.onContentSize());
+    expect([result.current.shrink, result.current.compact]).toEqual([540 - h, false]);
+  }
+});
+
 // Two or three right answers on a short phone: without the picture (60) it is still 20 too tall, the closer lines (40) make it fit.
 it('when leaving out the picture is not enough the lines stand closer, and the box is whole', () => {
   const scrollTo = jest.fn();
   const scroll = { current: { getInnerViewRef: () => ({}), scrollTo } as unknown as ScrollView };
   const { result } = renderHook(() => useRetypeRowScroll(scroll, { current: box(60, 300) }, 'card-1'));
-  const layout = () => { result.current.rowRef.current = box(result.current.compact ? 500 : result.current.tight ? 540 : 600, 56); };
-  layout();
+  // the row's place at the moment of measuring
+  const rowY = () => (result.current.compact ? 500 : result.current.tight ? 540 : 600);
+  result.current.rowRef.current = { measureLayout: (_to: unknown, done: (...n: number[]) => void) => done(0, rowY(), 300, 56) } as unknown as View;
   act(() => result.current.setViewportH(500));
-  expect([result.current.tight, result.current.compact]).toEqual([true, false]);
-  layout();
   act(() => result.current.onContentSize());
   expect([result.current.tight, result.current.compact]).toEqual([true, true]);
-  layout();
-  act(() => result.current.onContentSize());
   expect(scrollTo.mock.calls.pop()[0].y).toBe(68);
   // a taller viewport starts over: with room for everything both come back
   act(() => result.current.setViewportH(700));
-  layout();
   act(() => result.current.onContentSize());
   expect([result.current.tight, result.current.compact]).toEqual([false, false]);
 });

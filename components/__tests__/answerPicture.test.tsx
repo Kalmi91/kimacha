@@ -4,7 +4,7 @@ const mockWindow = { width: 412, height: 915, fontScale: 1, scale: 3 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 
 import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
-import { Image, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import type { AnswerPictureProps } from '@/components/AnswerPicture';
@@ -22,7 +22,7 @@ async function draw(skin: SkinId, picture: AnswerPictureProps | null, correct = 
 }
 type View = Awaited<ReturnType<typeof draw>>;
 const measure = (view: View, width: number) => fireEvent(view.getByTestId('answer-word-art'), 'layout', { nativeEvent: { layout: { width, height: 0 } } });
-const size = (view: View) => StyleSheet.flatten(view.getByTestId('answer-word-art').findByType(Image).props.style);
+const size = (view: View) => StyleSheet.flatten(view.getByTestId('word-art').props.style);
 
 it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: the picture fills the width of the box, the small label is on it', async (skin) => {
   const view = await draw(skin, { source });
@@ -42,6 +42,16 @@ it('gives up the missing height and keeps its proportions', async () => {
   view.rerender(<ThemeProvider><AnswerFeedbackBox frame correct={false} badgeTestID="badge" picture={{ source, shrink: 130 }} /></ThemeProvider>);
   await waitFor(() => expect(view.queryByTestId('answer-word-art')).toBeNull());
   expect(view.getByTestId('badge')).toBeTruthy();
+  view.unmount();
+});
+
+it('a card told to shrink before it was measured still gets its picture', async () => {
+  const view = await draw('radio', { source, shrink: 60 });
+  await waitFor(() => expect(view.getByTestId('badge')).toBeTruthy());
+  expect(view.queryByTestId('answer-word-art')).toBeNull();
+  // 316 inside the padding = 348 inside the frame
+  fireEvent(view.getByTestId('badge'), 'layout', { nativeEvent: { layout: { width: 316, height: 30 } } });
+  expect(size(view)).toMatchObject({ width: 232, height: 120 });
   view.unmount();
 });
 

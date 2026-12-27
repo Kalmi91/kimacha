@@ -19,7 +19,7 @@ export function useAnswerArt(item: PcicItem): boolean {
   return !!(skin.look === 'night' ? wordArtFor(item.id) : ownWordArtFor(item.id, skin.look));
 }
 
-/** The picture for the result box of a wrong answer (AnswerFeedbackBox `picture`); null: the word has none in this look. `shrink`: the
+/** The picture for the result box of a wrong answer (AnswerFeedbackBox `picture`); null: the word has none in this look, or the screen is short. `shrink`: the
  *  card measures its room (useRetypeRowScroll), so the picture starts at full width and gives up what is missing. */
 export function useWrongAnswerPicture(item: PcicItem | undefined, shrink?: number): AnswerPictureProps | null {
   const { look } = useSkin().skin;
@@ -29,8 +29,9 @@ export function useWrongAnswerPicture(item: PcicItem | undefined, shrink?: numbe
   if (!look || !item || item.image || look === 'race' || look === 'folk') return null;
   const source = look === 'night' ? wordArtFor(item.id) : ownWordArtFor(item.id, look);
   if (!source) return null;
-  const scale = wide || shrink !== undefined ? 1 : artScale(height, fontScale);
-  return { source, scale, shrink, ground: look === 'night' ? g.extra.tabBar : look === 'line' ? undefined : g.extra.artBg };
+  const room = wide ? 1 : artScale(height, fontScale);
+  if (room === 0) return null;
+  return { source, scale: shrink === undefined ? room : 1, shrink, ground: look === 'night' ? g.extra.tabBar : look === 'line' ? undefined : g.extra.artBg ?? g.bg };
 }
 
 // A right answer's picture, under the word (a wrong one has it on top of the box: useWrongAnswerPicture).

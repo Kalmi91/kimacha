@@ -23,14 +23,17 @@ export type AnswerPictureProps = {
 // The top of the result box after a wrong word: the word's picture from edge to edge, the "Not quite" label on its lower edge.
 export default function AnswerPicture({ source, ground, scale = 1, shrink = 0, label, testID }: AnswerPictureProps & { label: string; testID?: string }) {
   const [width, setWidth] = useState(0);
+  // the width of the box inside its frame, with or without the picture
   const full = Math.min(width, MAX_WIDTH) / RATIO;
   const height = full * scale - shrink;
   const shown = !!source && scale > 0 && (width === 0 ? shrink === 0 : height >= MIN_PICTURE);
   return (
-    <View style={[styles.wrap, shown && styles.bleed]} onLayout={(e) => { if (shown) setWidth(Math.round(e.nativeEvent.layout.width)); }}>
+    <View style={[styles.wrap, shown && styles.bleed]} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width) + (shown ? 0 : 2 * BOX_PADDING))}>
       {shown && (
         <View testID="answer-word-art" style={[styles.art, { backgroundColor: ground }]}>
-          <Image source={source} style={width === 0 ? styles.unmeasured : { width: height * RATIO, height }} resizeMode="contain" accessible={false} />
+          <View testID="word-art" style={width === 0 ? styles.unmeasured : { width: height * RATIO, height }}>
+            <Image source={source} style={styles.image} resizeMode="contain" accessible={false} />
+          </View>
         </View>
       )}
       <SadChip text={label} testID={testID} style={shown ? styles.onPicture : styles.alone} />
@@ -42,8 +45,9 @@ const styles = StyleSheet.create({
   wrap: { alignSelf: 'stretch' },
   bleed: { marginTop: -BOX_PADDING, marginHorizontal: -BOX_PADDING },
   art: { alignSelf: 'stretch', alignItems: 'center' },
-  // height: 'auto': on web the file's own pixel height would override the aspect ratio.
-  unmeasured: { width: '100%', maxWidth: MAX_WIDTH, height: 'auto', aspectRatio: RATIO },
+  unmeasured: { width: '100%', maxWidth: MAX_WIDTH, aspectRatio: RATIO },
+  image: { width: '100%', height: '100%' },
   onPicture: { alignSelf: 'flex-start', marginLeft: 12, marginTop: -16 },
-  alone: { alignSelf: 'center' },
+  // into the box's padding: a phone without room for the picture needs every line
+  alone: { alignSelf: 'center', marginTop: -4 },
 });

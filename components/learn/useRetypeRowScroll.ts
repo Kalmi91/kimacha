@@ -1,4 +1,4 @@
-import { useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { ScrollView, View } from 'react-native';
 import { answeredScrollTarget, missingRoom, resultBoxCut, retypeRowScrollTarget } from './dockScrollInsets';
 
@@ -7,14 +7,24 @@ import { answeredScrollTarget, missingRoom, resultBoxCut, retypeRowScrollTarget 
 // and `minHeight` (for the card `key` it was measured on) gives the scroller the room to get there on a short card.
 // `tight`: even so the top of the box would be cut, so this card leaves out a right answer's picture, and a
 // wrong answer's gets `shrink` dp lower (or goes, AnswerPicture); `compact`: that was not enough (a short phone, two or three
-// right answers), so no picture and the lines of the box stand closer. A new viewport asks again.
+// right answers), so no picture and the lines of the box stand closer. A new viewport takes its
+// difference off (or adds it to) what is missing, so the picture does not jump to full size while a strip above the card slides away.
+const levelOf = (step: Step, key: string) => (step && step.key === key ? step.n : 0);
+type Step = { key: string; n: number; short: number } | null;
+
 export function useRetypeRowScroll(scrollRef: RefObject<ScrollView | null>, resultRef?: RefObject<View | null>, key = '') {
   const viewportH = useRef(0);
   const rowRef = useRef<View>(null);
   const pending = useRef<number | null>(null);
   const [floor, setFloor] = useState<{ key: string; height: number } | null>(null);
-  const [step, setStep] = useState<{ key: string; n: number; short: number } | null>(null);
-  const level = step && step.key === key ? step.n : 0;
+  const [step, setStepState] = useState<Step>(null);
+  // `wanted` is the last step asked for, `shown` the one on the screen: a measurement counts only when they are the same.
+  // `missed`: measure once more when the new step is on the screen (its content may end up as high as before, then no size event comes).
+  const wanted = useRef<Step>(null);
+  const shown = useRef<Step>(null);
+  const missed = useRef(false);
+  const setStep = (next: Step) => { wanted.current = next; setStepState(next); };
+  const level = levelOf(step, key);
   const again = useRef(false);
   const go = (at: number) => scrollRef.current?.scrollTo({ y: at, animated: false });
   const onRowLayout = () => {
@@ -24,19 +34,29 @@ export function useRetypeRowScroll(scrollRef: RefObject<ScrollView | null>, resu
       if (to <= 0) return;
       if (!resultRef?.current) { go(to); return; }
       resultRef.current.measureLayout(inner as never, (_bx, boxY) => {
+        if (wanted.current !== shown.current) { missed.current = true; return; }
         const at = answeredScrollTarget(to, boxY);
+        const now = levelOf(shown.current, key);
         if (at !== to) {
           pending.current = at;
           setFloor({ key, height: at + viewportH.current });
-        } else if (resultBoxCut(to, boxY) && level < 2) {
+        } else if (resultBoxCut(to, boxY) && now < 2) {
           again.current = true;
+          missed.current = true;
           setFloor(null);
-          setStep({ key, n: level + 1, short: missingRoom(to, boxY) });
+          setStep({ key, n: now + 1, short: now > 0 && shown.current ? shown.current.short : missingRoom(to, boxY) });
         }
         go(at);
       }, () => go(to));
     }, () => {});
   };
+  useEffect(() => {
+    shown.current = step;
+    if (missed.current) {
+      missed.current = false;
+      if (rowRef.current) onRowLayout();
+    }
+  });
   // The picture went or came back, or the lines moved closer: measure again. The content has grown to `minHeight`: now the scroller can reach the target.
   const onContentSize = () => {
     if (again.current) {
@@ -50,10 +70,17 @@ export function useRetypeRowScroll(scrollRef: RefObject<ScrollView | null>, resu
   };
   // The viewport also changes after the row showed (the keyboard closes on Enter): measure the row again then.
   const setViewportH = (h: number) => {
-    const changed = viewportH.current !== h;
+    const grown = h - viewportH.current;
     viewportH.current = h;
-    if (!changed || !rowRef.current) return;
-    if (level > 0) { again.current = true; setFloor(null); setStep(null); return; }
+    if (!grown || !rowRef.current) return;
+    const last = wanted.current;
+    if (last && levelOf(last, key) > 0) {
+      again.current = true;
+      missed.current = true;
+      setFloor(null);
+      setStep(last.short > grown ? { key, n: 1, short: last.short - grown } : null);
+      return;
+    }
     onRowLayout();
   };
   return { setViewportH, rowRef, onRowLayout, onContentSize, minHeight: floor && floor.key === key ? floor.height : undefined, tight: level > 0, shrink: level > 0 && step ? step.short : 0, compact: level > 1 };
