@@ -1,20 +1,21 @@
 import { Image, StyleSheet, View, type DimensionValue } from 'react-native';
 
-import { lookWordArtFor, ownWordArtFor, type LightLook } from '@/data/wordArt';
+import { ownWordArtFor, type LightLook } from '@/data/wordArt';
 import { useGrammarColors } from '@/lib/grammarColors';
 
-// The word's picture in the light looks: a rounded box in the look's own colour (the night backdrop is cut from the file),
-// dark enough for white things. A picture with its own scene fills the box. One line's own drawing has no box: it stands on
-// the page's ground.
+// The word's picture in a light look, drawn in the look's own style: a rounded box in the look's own colour, dark enough for
+// white things. One line's drawing has no box: it stands on the page's ground. Nothing for a word this look has no drawing of.
 type Props = { itemId: string; look: LightLook; width: DimensionValue };
 
 export default function PlainWordArt({ itemId, look, width }: Props) {
   const g = useGrammarColors();
-  const bare = look === 'line' && !!ownWordArtFor(itemId, look);
+  const source = ownWordArtFor(itemId, look);
+  if (!source) return null;
+  const bare = look === 'line';
   return (
     <View testID="word-art" style={bare ? { width, alignSelf: 'center' } : [styles.box, { width, backgroundColor: g.extra.artBg }]}>
       {/* height: 'auto' as in CardNote: on web the file's own pixel height would override the aspect ratio. */}
-      <Image source={lookWordArtFor(itemId, look)} style={styles.art} resizeMode="cover" accessible={false} />
+      <Image source={source} style={styles.art} resizeMode="cover" accessible={false} />
     </View>
   );
 }
