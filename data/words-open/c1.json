@@ -51,6 +51,7 @@
     "lemma": "otorgar",
     "es": "otorgar",
     "en": "to award, to bestow",
+    "hint_en": "They *award* a scholarship every year.",
     "sentence_es": "¿Sabías que esta escuela otorga una beca completa a los diez mejores estudiantes?",
     "sentence_en": "Did you know that this school awards a full scholarship to the ten best students?",
     "sentence_lemmas": ["saber", "que", "este", "escuela", "otorgar", "un", "beca", "completo", "a", "el", "diez", "mejor", "estudiante"]
@@ -329,6 +330,7 @@
     "lemma": "circulación",
     "es": "la circulación",
     "en": "circulation, flow",
+    "hint_en": "Exercise is good for blood *circulation*.",
     "sentence_es": "Por las obras en la avenida, la circulación se detiene cada tarde.",
     "sentence_en": "Because of the roadworks on the avenue, the flow of traffic stops every afternoon.",
     "sentence_lemmas": ["por", "el", "obra", "en", "el", "avenida", "el", "circulación", "se", "detener", "cada", "tarde"]
@@ -592,9 +594,10 @@
     "pos": "verb",
     "lemma": "adjudicar",
     "es": "adjudicar",
-    "en": "to adjudge, to allot",
+    "en": "to award, to allot",
+    "hint_en": "The city *allots* the work to a company.",
     "sentence_es": "La ciudad adjudicó la obra de la nueva escuela a la empresa más barata.",
-    "sentence_en": "The city allotted the construction of the new school to the cheapest company.",
+    "sentence_en": "The city awarded the construction of the new school to the cheapest company.",
     "sentence_lemmas": ["el", "ciudad", "adjudicar", "el", "obra", "de", "el", "nuevo", "escuela", "a", "el", "empresa", "más", "barato"]
   },
   {
@@ -726,7 +729,7 @@
     "es": "concebir",
     "en": "to conceive (an idea)",
     "sentence_es": "Mi hermano no concibe que alguien viva sin teléfono.",
-    "sentence_en": "My brother cannot conceive that someone lives without a phone.",
+    "sentence_en": "My brother cannot conceive of someone living without a phone.",
     "sentence_lemmas": ["mi", "hermano", "no", "concebir", "que", "alguien", "vivir", "sin", "teléfono"]
   },
   {
@@ -946,7 +949,7 @@
     "es": "evocar",
     "en": "to evoke",
     "sentence_es": "Al oler el pan evoco mi infancia, las tardes de lluvia y la cocina llena.",
-    "sentence_en": "When I smell bread, I evoke my childhood, rainy afternoons and the crowded kitchen.",
+    "sentence_en": "The smell of bread evokes my childhood, rainy afternoons and the crowded kitchen.",
     "sentence_lemmas": ["a", "oler", "el", "pan", "evocar", "mi", "infancia", "el", "tarde", "de", "lluvia", "y", "el", "cocina", "lleno"]
   },
   {
@@ -1275,9 +1278,10 @@
     "pos": "noun",
     "lemma": "flujo",
     "es": "el flujo",
-    "en": "stream, flux",
+    "en": "flow, stream",
+    "hint_en": "The *flow* of the river is strong.",
     "sentence_es": "¿Cuánto crece el flujo de agua en el río durante la temporada de lluvias?",
-    "sentence_en": "How much does the stream of water in the river increase during the rainy season?",
+    "sentence_en": "How much does the flow of water in the river increase during the rainy season?",
     "sentence_lemmas": ["cuánto", "crecer", "el", "flujo", "de", "agua", "en", "el", "río", "durante", "el", "temporada", "de", "lluvia"]
   },
   {
@@ -1386,6 +1390,7 @@
     "lemma": "acorde",
     "es": "acorde",
     "en": "in line, consistent",
+    "hint_en": "His words are in *line* with ours.",
     "sentence_es": "Elige ropa acorde con el clima de la montaña, porque allá hace mucho frío.",
     "sentence_en": "Choose clothes consistent with the mountain climate, because it is very cold there.",
     "sentence_lemmas": ["elegir", "ropa", "acorde", "con", "el", "clima", "de", "el", "montaña", "porque", "allá", "hacer", "mucho", "frío"]
@@ -1994,7 +1999,7 @@
     "es": "suscitar",
     "en": "to arouse",
     "sentence_es": "Su discurso suscitó aplausos y también muchas dudas entre los presentes.",
-    "sentence_en": "His speech aroused applause and also many doubts among those present.",
+    "sentence_en": "His speech drew applause and also aroused many doubts among those present.",
     "sentence_lemmas": ["su", "discurso", "suscitar", "aplauso", "y", "también", "mucho", "duda", "entre", "el", "presente"]
   },
   {
@@ -2038,7 +2043,7 @@
     "es": "la convocatoria",
     "en": "call for applications",
     "sentence_es": "¿Cuándo publicó la universidad la convocatoria para las becas de maestría?",
-    "sentence_en": "When did the university publish the call for master's scholarships?",
+    "sentence_en": "When did the university publish the call for applications for the master's scholarships?",
     "sentence_lemmas": ["cuándo", "publicar", "el", "universidad", "el", "convocatoria", "para", "el", "beca", "de", "maestría"]
   },
   {
@@ -2047,9 +2052,9 @@
     "pos": "noun",
     "lemma": "cotización",
     "es": "la cotización",
-    "en": "market price",
+    "en": "exchange rate, market price",
     "sentence_es": "El dólar cuesta hoy veinte pesos en el banco, y esa cotización puede cambiar mañana.",
-    "sentence_en": "The dollar costs twenty pesos at the bank today, and that market price may change tomorrow.",
+    "sentence_en": "The dollar costs twenty pesos at the bank today, and that exchange rate may change tomorrow.",
     "sentence_lemmas": ["el", "dólar", "costar", "hoy", "veinte", "peso", "en", "el", "banco", "y", "ese", "cotización", "poder", "cambiar", "mañana"]
   },
   {
@@ -2717,12 +2722,12 @@
     "order": 3785,
     "level": "C1",
     "pos": "verb",
-    "lemma": "jubilar",
-    "es": "jubilar",
+    "lemma": "jubilarse",
+    "es": "jubilarse",
     "en": "to retire (stop working)",
-    "sentence_es": "Mi tío se jubila el año próximo y quiere vivir en la playa.",
-    "sentence_en": "My uncle retires next year and wants to live on the beach.",
-    "sentence_lemmas": ["mi", "tío", "se", "jubilar", "el", "año", "próximo", "y", "querer", "vivir", "en", "el", "playa"]
+    "sentence_es": "Mi tío va a jubilarse el año próximo y quiere vivir en la playa.",
+    "sentence_en": "My uncle is going to retire next year and wants to live on the beach.",
+    "sentence_lemmas": ["mi", "tío", "ir", "a", "jubilarse", "el", "año", "próximo", "y", "querer", "vivir", "en", "el", "playa"]
   },
   {
     "order": 3791,
@@ -2930,7 +2935,7 @@
     "es": "el fiador",
     "en": "rental co-signer",
     "sentence_es": "Mi casero me pidió un fiador porque soy extranjero y no tengo historial.",
-    "sentence_en": "My landlord asked me for a co-signer because I am a foreigner and have no record.",
+    "sentence_en": "My landlord asked me for a co-signer because I am a foreigner and have no credit history.",
     "sentence_lemmas": ["mi", "casero", "me", "pedir", "un", "fiador", "porque", "ser", "extranjero", "y", "no", "tener", "historial"]
   },
   {
@@ -3095,7 +3100,7 @@
     "es": "refutar",
     "en": "to refute",
     "sentence_es": "Nadie ha podido refutar su teoría, aunque muchos la critican.",
-    "sentence_en": "Nobody has been able to refute her theory, although many criticise it.",
+    "sentence_en": "Nobody has been able to refute her theory, although many criticize it.",
     "sentence_lemmas": ["nadie", "haber", "poder", "refutar", "su", "teoría", "aunque", "mucho", "el", "criticar"]
   },
   {
@@ -3194,7 +3199,7 @@
     "es": "ejemplificar",
     "en": "to exemplify",
     "sentence_es": "La profesora eligió un caso real para ejemplificar el problema de la basura.",
-    "sentence_en": "The teacher chose a real case to exemplify the problem of rubbish.",
+    "sentence_en": "The teacher chose a real case to exemplify the problem of trash.",
     "sentence_lemmas": ["el", "profesora", "elegir", "un", "caso", "real", "para", "ejemplificar", "el", "problema", "de", "el", "basura"]
   },
   {
@@ -3227,7 +3232,7 @@
     "es": "ratificar",
     "en": "to ratify",
     "sentence_es": "Falta que el Senado vote para ratificar el acuerdo con los países vecinos.",
-    "sentence_en": "The Senate still has to vote to ratify the agreement with the neighbouring countries.",
+    "sentence_en": "The Senate still has to vote to ratify the agreement with the neighboring countries.",
     "sentence_lemmas": ["faltar", "que", "el", "senado", "votar", "para", "ratificar", "el", "acuerdo", "con", "el", "país", "vecino"]
   },
   {
@@ -3280,9 +3285,9 @@
     "pos": "verb",
     "lemma": "desglosar",
     "es": "desglosar",
-    "en": "to itemise",
+    "en": "to itemize",
     "sentence_es": "Pedimos a la empresa que volviera a desglosar los costos antes de firmar.",
-    "sentence_en": "We asked the company to itemise the costs again before signing.",
+    "sentence_en": "We asked the company to itemize the costs again before signing.",
     "sentence_lemmas": ["pedir", "a", "el", "empresa", "que", "volver", "a", "desglosar", "el", "costo", "antes", "de", "firmar"]
   },
   {
@@ -3302,7 +3307,7 @@
     "pos": "verb",
     "lemma": "sintetizar",
     "es": "sintetizar",
-    "en": "to synthesise, to condense",
+    "en": "to synthesize, to condense",
     "sentence_es": "¿Podrías sintetizar en una página todo lo que se discutió ayer?",
     "sentence_en": "Could you condense everything discussed yesterday into one page?",
     "sentence_lemmas": ["poder", "sintetizar", "en", "un", "página", "todo", "lo", "que", "se", "discutir", "ayer"]
@@ -3381,7 +3386,7 @@
     "es": "revocar",
     "en": "to revoke",
     "sentence_es": "Si no cumples las normas, pueden revocar tu licencia para vender comida.",
-    "sentence_en": "If you don't follow the rules, they can revoke your licence to sell food.",
+    "sentence_en": "If you don't follow the rules, they can revoke your license to sell food.",
     "sentence_lemmas": ["si", "no", "cumplir", "el", "norma", "poder", "revocar", "tu", "licencia", "para", "vender", "comida"]
   },
   {
@@ -3445,9 +3450,9 @@
     "pos": "verb",
     "lemma": "movilizar",
     "es": "movilizar",
-    "en": "to mobilise",
+    "en": "to mobilize",
     "sentence_es": "En menos de una semana logramos movilizar a miles de trabajadores.",
-    "sentence_en": "In less than a week we managed to mobilise thousands of workers.",
+    "sentence_en": "In less than a week we managed to mobilize thousands of workers.",
     "sentence_lemmas": ["en", "menos", "de", "un", "semana", "lograr", "movilizar", "a", "mil", "de", "trabajador"]
   },
   {
@@ -3478,9 +3483,9 @@
     "pos": "verb",
     "lemma": "privatizar",
     "es": "privatizar",
-    "en": "to privatise",
+    "en": "to privatize",
     "sentence_es": "Muchos vecinos temen que el gobierno quiera privatizar el servicio de agua.",
-    "sentence_en": "Many residents fear that the government wants to privatise the water service.",
+    "sentence_en": "Many residents fear that the government wants to privatize the water service.",
     "sentence_lemmas": ["mucho", "vecino", "temer", "que", "el", "gobierno", "querer", "privatizar", "el", "servicio", "de", "agua"]
   },
   {
@@ -3588,9 +3593,9 @@
     "pos": "verb",
     "lemma": "digitalizar",
     "es": "digitalizar",
-    "en": "to digitise",
+    "en": "to digitize",
     "sentence_es": "La biblioteca quiere digitalizar miles de documentos para que no desaparezcan.",
-    "sentence_en": "The library wants to digitise thousands of documents so that they are not lost.",
+    "sentence_en": "The library wants to digitize thousands of documents so that they are not lost.",
     "sentence_lemmas": ["el", "biblioteca", "querer", "digitalizar", "mil", "de", "documento", "para", "que", "no", "desaparecer"]
   },
   {
@@ -3678,7 +3683,7 @@
     "es": "soslayar",
     "en": "to skirt around",
     "sentence_es": "No podemos soslayar el hecho de que la mitad del barrio no tiene agua.",
-    "sentence_en": "We cannot skirt around the fact that half the neighbourhood has no water.",
+    "sentence_en": "We cannot skirt around the fact that half the neighborhood has no water.",
     "sentence_lemmas": ["no", "poder", "soslayar", "el", "hecho", "de", "que", "el", "mitad", "de", "barrio", "no", "tener", "agua"]
   },
   {
@@ -3700,7 +3705,7 @@
     "es": "recabar",
     "en": "to request and gather (information)",
     "sentence_es": "La policía todavía tiene que recabar pruebas e información entre los vecinos.",
-    "sentence_en": "The police still have to gather evidence and request information from the neighbours.",
+    "sentence_en": "The police still have to gather evidence and request information from the neighbors.",
     "sentence_lemmas": ["el", "policía", "todavía", "tener", "que", "recabar", "prueba", "y", "información", "entre", "el", "vecino"]
   },
   {
@@ -3885,9 +3890,9 @@
     "pos": "noun",
     "lemma": "escepticismo",
     "es": "el escepticismo",
-    "en": "scepticism",
+    "en": "skepticism",
     "sentence_es": "La propuesta fue recibida con bastante escepticismo por parte de los vecinos.",
-    "sentence_en": "The proposal was received with considerable scepticism by the residents.",
+    "sentence_en": "The proposal was received with considerable skepticism by the residents.",
     "sentence_lemmas": ["el", "propuesta", "ser", "recibir", "con", "bastante", "escepticismo", "por", "parte", "de", "el", "vecino"]
   },
   {
@@ -4227,9 +4232,9 @@
     "pos": "noun",
     "lemma": "marginación",
     "es": "la marginación",
-    "en": "marginalisation",
+    "en": "marginalization",
     "sentence_es": "Donde faltan las escuelas, crece la marginación.",
-    "sentence_en": "Where schools are lacking, marginalisation grows.",
+    "sentence_en": "Where schools are lacking, marginalization grows.",
     "sentence_lemmas": ["donde", "faltar", "el", "escuela", "crecer", "el", "marginación"]
   },
   {
@@ -4249,9 +4254,9 @@
     "pos": "noun",
     "lemma": "polarización",
     "es": "la polarización",
-    "en": "polarisation",
+    "en": "polarization",
     "sentence_es": "La polarización política ha llegado incluso a las comidas familiares.",
-    "sentence_en": "Political polarisation has even reached family meals.",
+    "sentence_en": "Political polarization has even reached family meals.",
     "sentence_lemmas": ["el", "polarización", "política", "haber", "llegar", "incluso", "a", "el", "comida", "familiar"]
   },
   {
@@ -4559,7 +4564,7 @@
     "es": "retroactivo",
     "en": "retroactive",
     "sentence_es": "¿El aumento de sueldo tendrá efecto retroactivo desde enero?",
-    "sentence_en": "Will the pay rise be retroactive to January?",
+    "sentence_en": "Will the pay raise be retroactive to January?",
     "sentence_lemmas": ["el", "aumento", "de", "salario", "tener", "efecto", "retroactivo", "desde", "enero"]
   },
   {
@@ -4570,7 +4575,7 @@
     "es": "punible",
     "en": "punishable",
     "sentence_es": "En muchos países, maltratar a los animales es un acto punible.",
-    "sentence_en": "In many countries, cruelty to animals is a punishable offence.",
+    "sentence_en": "In many countries, cruelty to animals is a punishable offense.",
     "sentence_lemmas": ["en", "mucho", "país", "maltratar", "a", "el", "animal", "ser", "un", "acto", "punible"]
   },
   {
@@ -4702,7 +4707,7 @@
     "es": "fidedigno",
     "en": "credible (source)",
     "sentence_es": "Solo citamos fuentes fidedignas para no difundir rumores.",
-    "sentence_en": "We only cite credible sources so as not to spread rumours.",
+    "sentence_en": "We only cite credible sources so as not to spread rumors.",
     "sentence_lemmas": ["solo", "citar", "fuente", "fidedigno", "para", "no", "difundir", "rumor"]
   },
   {
@@ -4779,7 +4784,7 @@
     "es": "trascendental",
     "en": "momentous, far-reaching",
     "sentence_es": "La junta tomará mañana una decisión trascendental para el futuro de la empresa.",
-    "sentence_en": "Tomorrow the board will take a momentous decision for the company's future.",
+    "sentence_en": "Tomorrow the board will make a momentous decision for the company's future.",
     "sentence_lemmas": ["el", "junta", "tomar", "mañana", "un", "decisión", "trascendental", "para", "el", "futuro", "de", "el", "empresa"]
   },
   {
@@ -4790,7 +4795,7 @@
     "es": "apremiante",
     "en": "pressing",
     "sentence_es": "¿Cuál es el problema más apremiante del barrio?",
-    "sentence_en": "What is the neighbourhood's most pressing problem?",
+    "sentence_en": "What is the neighborhood's most pressing problem?",
     "sentence_lemmas": ["cuál", "ser", "el", "problema", "más", "apremiante", "de", "barrio"]
   },
   {
@@ -4847,7 +4852,7 @@
     "es": "primordialmente",
     "en": "primarily",
     "sentence_es": "El programa está dirigido primordialmente a niños de zonas rurales.",
-    "sentence_en": "The programme is aimed primarily at children from rural areas.",
+    "sentence_en": "The program is aimed primarily at children from rural areas.",
     "sentence_lemmas": ["el", "programa", "estar", "dirigir", "primordialmente", "a", "niño", "de", "zona", "rural"]
   },
   {
@@ -4913,7 +4918,7 @@
     "es": "agobiar",
     "en": "to overwhelm",
     "sentence_es": "Me va a agobiar tener tantas tareas pendientes antes de las vacaciones.",
-    "sentence_en": "It is going to overwhelm me to have so many pending tasks before the holidays.",
+    "sentence_en": "It is going to overwhelm me to have so many pending tasks before my vacation.",
     "sentence_lemmas": ["me", "ir", "a", "agobiar", "tener", "tan", "tarea", "pendiente", "antes", "de", "el", "vacaciones"]
   },
   {
@@ -5871,7 +5876,7 @@
     "es": "toparse",
     "en": "to run into by chance",
     "sentence_es": "Al salir del cine, fui a toparme con mi antiguo jefe y no supe qué decirle.",
-    "sentence_en": "Leaving the cinema, I ran into my former boss and did not know what to say to him.",
+    "sentence_en": "Leaving the movie theater, I ran into my former boss and did not know what to say to him.",
     "sentence_lemmas": ["a", "salir", "de", "cine", "ir", "a", "toparse", "con", "mi", "antiguo", "jefe", "y", "no", "saber", "qué", "decir"]
   },
   {
@@ -5904,7 +5909,7 @@
     "es": "friolento",
     "en": "sensitive to the cold",
     "sentence_es": "Como soy muy friolenta, duermo con calcetines hasta en abril.",
-    "sentence_en": "Since I feel the cold badly, I sleep in socks even in April.",
+    "sentence_en": "Since I am very sensitive to the cold, I sleep in socks even in April.",
     "sentence_lemmas": ["comer", "ser", "muy", "friolento", "dormir", "con", "calcetín", "hasta", "en", "abril"]
   },
   {
@@ -6169,7 +6174,7 @@
     "es": "el desenlace",
     "en": "outcome, ending of a story",
     "sentence_es": "No te voy a contar el desenlace para no arruinarte la película.",
-    "sentence_en": "I will not tell you the ending so as not to spoil the film for you.",
+    "sentence_en": "I will not tell you the ending so as not to spoil the movie for you.",
     "sentence_lemmas": ["no", "te", "ir", "a", "contar", "el", "desenlace", "para", "no", "arruinar", "el", "película"]
   },
   {
@@ -6497,9 +6502,9 @@
     "pos": "verb",
     "lemma": "moldear",
     "es": "moldear",
-    "en": "to shape, to mould",
+    "en": "to shape, to mold",
     "sentence_es": "En el taller, los niños van a moldear pequeñas figuras con masa de colores.",
-    "sentence_en": "At the workshop, the children are going to shape little figures out of coloured dough.",
+    "sentence_en": "At the workshop, the children are going to shape little figures out of colored dough.",
     "sentence_lemmas": ["en", "el", "taller", "el", "niño", "ir", "a", "moldear", "pequeño", "figura", "con", "masa", "de", "color"]
   },
   {
@@ -6554,7 +6559,7 @@
     "es": "remendar",
     "en": "to mend, to patch",
     "sentence_es": "En lugar de comprar otros, prefiero remendar los pantalones de mi hermano.",
-    "sentence_en": "Instead of buying new ones, I prefer to mend my brother's trousers.",
+    "sentence_en": "Instead of buying new ones, I prefer to mend my brother's pants.",
     "sentence_lemmas": ["en", "lugar", "de", "comprar", "otro", "preferir", "remendar", "el", "pantalón", "de", "mi", "hermano"]
   },
   {
@@ -6876,7 +6881,7 @@
     "es": "el buey",
     "en": "ox",
     "sentence_es": "Antes trabajaban con bueyes; ahora el tractor está descompuesto.",
-    "sentence_en": "They used to plough with ox teams; now the tractor is broken.",
+    "sentence_en": "They used to work with oxen; now the tractor is broken.",
     "sentence_lemmas": ["antes", "trabajar", "con", "buey", "ahora", "el", "tractor", "estar", "descompuesto"]
   },
   {
@@ -6973,9 +6978,9 @@
     "pos": "noun",
     "lemma": "limpiaparabrisas",
     "es": "el limpiaparabrisas",
-    "en": "windscreen wiper",
+    "en": "windshield wiper",
     "sentence_es": "Justo cuando empezó a llover, se rompió el limpiaparabrisas.",
-    "sentence_en": "Just as it started to rain, the windscreen wiper broke.",
+    "sentence_en": "Just as it started to rain, the windshield wiper broke.",
     "sentence_lemmas": ["justo", "cuando", "empezar", "a", "llover", "se", "romper", "el", "limpiaparabrisas"]
   },
   {
@@ -7030,7 +7035,7 @@
     "es": "el baldío",
     "en": "vacant lot",
     "sentence_es": "Los niños juegan fútbol en el baldío que está junto a la iglesia.",
-    "sentence_en": "The children play football on the vacant lot next to the church.",
+    "sentence_en": "The children play soccer on the vacant lot next to the church.",
     "sentence_lemmas": ["el", "niño", "jugar", "fútbol", "en", "el", "baldío", "que", "estar", "junto", "a", "el", "iglesia"]
   },
   {
@@ -7086,7 +7091,7 @@
     "en": "garish, loud",
     "hint_en": "He wore a very *loud* orange tie.",
     "sentence_es": "Pintó la casa de un rosa chillante y los vecinos todavía no la saludan.",
-    "sentence_en": "She painted the house a garish pink and the neighbours still don't say hello to her.",
+    "sentence_en": "She painted the house a garish pink and the neighbors still don't say hello to her.",
     "sentence_lemmas": ["pintar", "el", "casa", "de", "un", "rosa", "chillante", "y", "el", "vecino", "todavía", "no", "el", "saludar"]
   },
   {
@@ -7274,7 +7279,7 @@
     "es": "la detención",
     "en": "arrest, detention",
     "sentence_es": "La detención duró dos horas y el chisme en el barrio, un mes.",
-    "sentence_en": "The arrest lasted two hours and the neighbourhood gossip a month.",
+    "sentence_en": "The arrest lasted two hours and the neighborhood gossip a month.",
     "sentence_lemmas": ["el", "detención", "durar", "dos", "hora", "y", "el", "chisme", "en", "el", "barrio", "un", "mes"]
   },
   {
@@ -7429,7 +7434,7 @@
     "es": "la loseta",
     "en": "floor tile",
     "sentence_es": "Hay una loseta floja en la banqueta que moja a todos.",
-    "sentence_en": "There's a loose tile on the pavement that splashes everyone.",
+    "sentence_en": "There's a loose tile on the sidewalk that splashes everyone.",
     "sentence_lemmas": ["haber", "un", "loseta", "flojo", "en", "el", "banqueta", "que", "mojar", "a", "todo"]
   },
   {
@@ -7693,7 +7698,7 @@
     "es": "el doctorado",
     "en": "doctorate",
     "sentence_es": "Tardó siete años en el doctorado y tres en explicarlo.",
-    "sentence_en": "He took seven years over his doctorate and three to explain it.",
+    "sentence_en": "He took seven years to finish his doctorate and three to explain it.",
     "sentence_lemmas": ["tardar", "siete", "año", "en", "el", "doctorado", "y", "tres", "en", "explicar"]
   },
   {
@@ -7715,7 +7720,7 @@
     "es": "el tercio",
     "en": "one third",
     "sentence_es": "Un tercio del salario se va en la renta, con suerte.",
-    "sentence_en": "A third of the salary goes on rent, with luck.",
+    "sentence_en": "A third of the salary goes to rent, with luck.",
     "sentence_lemmas": ["un", "tercio", "de", "salario", "se", "ir", "en", "el", "renta", "con", "suerte"]
   },
   {
@@ -7837,7 +7842,7 @@
     "es": "desechar",
     "en": "to throw away",
     "sentence_es": "Las pilas no se deben desechar con la basura de la cocina.",
-    "sentence_en": "You must not throw away batteries with the kitchen rubbish.",
+    "sentence_en": "You must not throw away batteries with the kitchen trash.",
     "sentence_lemmas": ["el", "pila", "no", "se", "deber", "desechar", "con", "el", "basura", "de", "el", "cocina"]
   },
   {
@@ -7860,7 +7865,7 @@
     "es": "ponchar",
     "en": "to puncture",
     "sentence_es": "Un solo clavo basta para ponchar la llanta.",
-    "sentence_en": "A single nail is enough to puncture the tyre.",
+    "sentence_en": "A single nail is enough to puncture the tire.",
     "sentence_lemmas": ["un", "solo", "clavo", "bastar", "para", "ponchar", "el", "llanta"]
   },
   {
@@ -7871,7 +7876,7 @@
     "es": "rasgar",
     "en": "to tear",
     "sentence_es": "Al rasgar el sobre con tanta prisa, rompió también el cheque.",
-    "sentence_en": "Tearing the envelope open in such a hurry, he ripped the cheque too.",
+    "sentence_en": "Tearing the envelope open in such a hurry, he ripped the check too.",
     "sentence_lemmas": ["a", "rasgar", "el", "sobre", "con", "tanto", "prisa", "romper", "también", "el", "cheque"]
   },
   {
@@ -7913,9 +7918,9 @@
     "pos": "verb",
     "lemma": "saborear",
     "es": "saborear",
-    "en": "to savour",
+    "en": "to savor",
     "sentence_es": "Se levanta temprano para saborear el primer café sin ruido.",
-    "sentence_en": "She gets up early to savour the first coffee in peace.",
+    "sentence_en": "She gets up early to savor the first coffee in peace.",
     "sentence_lemmas": ["se", "levantar", "temprano", "para", "saborear", "el", "primero", "café", "sin", "ruido"]
   },
   {
@@ -7937,7 +7942,7 @@
     "es": "suplicar",
     "en": "to implore",
     "sentence_es": "Tuve que suplicar al policía que no llamara a mi mamá.",
-    "sentence_en": "I had to implore the policeman not to call my mum.",
+    "sentence_en": "I had to implore the policeman not to call my mom.",
     "sentence_lemmas": ["tener", "que", "suplicar", "a", "policía", "que", "no", "llamar", "a", "mi", "mamá"]
   },
   {
@@ -7946,9 +7951,10 @@
     "pos": "verb",
     "lemma": "surtir",
     "es": "surtir",
-    "en": "to supply, to stock",
+    "en": "to supply, to stock; to fill (a prescription)",
+    "hint_en": "They *supply* all the stores in town.",
     "sentence_es": "La farmacia no puede surtir una receta que no se entiende.",
-    "sentence_en": "The pharmacy can't supply a prescription that nobody can read.",
+    "sentence_en": "The pharmacy can't fill a prescription that nobody can read.",
     "sentence_lemmas": ["el", "farmacia", "no", "poder", "surtir", "un", "receta", "que", "no", "se", "entender"]
   },
   {
@@ -7981,7 +7987,7 @@
     "es": "el ciclón",
     "en": "cyclone",
     "sentence_es": "El ciclón cambió de rumbo y las vacaciones también.",
-    "sentence_en": "The cyclone changed course, and so did the holiday.",
+    "sentence_en": "The cyclone changed course, and so did our vacation.",
     "sentence_lemmas": ["el", "ciclón", "cambiar", "de", "rumbo", "y", "el", "vacaciones", "también"]
   },
   {
@@ -8003,7 +8009,7 @@
     "es": "la ráfaga",
     "en": "gust",
     "sentence_es": "Una ráfaga se llevó mi sombrero hasta el jardín del vecino.",
-    "sentence_en": "A gust carried my hat off into the neighbour's garden.",
+    "sentence_en": "A gust carried my hat off into the neighbor's garden.",
     "sentence_lemmas": ["un", "ráfaga", "se", "llevar", "mi", "sombrero", "hasta", "el", "jardín", "de", "vecino"]
   },
   {

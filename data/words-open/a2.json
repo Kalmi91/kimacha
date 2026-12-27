@@ -622,7 +622,7 @@
     "es": "la respuesta",
     "en": "answer",
     "sentence_es": "¿Esperas mi respuesta, esperas hasta la noche?",
-    "sentence_en": "Do you wait for my answer, wait until night?",
+    "sentence_en": "Are you waiting for my answer, waiting until night?",
     "sentence_lemmas": ["esperar", "mi", "respuesta", "esperar", "hasta", "el", "noche"]
   },
   {
@@ -2745,9 +2745,10 @@
     "lemma": "quitar",
     "es": "quitar",
     "en": "to take off, to remove",
-    "sentence_es": "Me quito los zapatos, la camisa para dormir.",
-    "sentence_en": "I take off my shoes and shirt to sleep.",
-    "sentence_lemmas": ["me", "quitar", "el", "zapato", "el", "camisa", "para", "dormir"]
+    "hint_en": "I *take* off my shoes at home.",
+    "sentence_es": "Voy a quitar los libros de la mesa.",
+    "sentence_en": "I'm going to take the books off the table.",
+    "sentence_lemmas": ["ir", "a", "quitar", "el", "libro", "de", "el", "mesa"]
   },
   {
     "order": 1051,
@@ -2768,7 +2769,7 @@
     "es": "tardar",
     "en": "to take (a long) time",
     "sentence_es": "El tren tarda una hora en llegar.",
-    "sentence_en": "The train takes an hour's time to arrive.",
+    "sentence_en": "The train takes an hour to arrive.",
     "sentence_lemmas": ["el", "tren", "tardar", "un", "hora", "en", "llegar"]
   },
   {
@@ -3810,6 +3811,7 @@
     "lemma": "parte",
     "es": "la parte",
     "en": "part, piece",
+    "hint_en": "This *part* of the book is difficult.",
     "sentence_es": "Esta parte del libro es difícil.",
     "sentence_en": "This part of the book is difficult.",
     "sentence_lemmas": ["este", "parte", "de", "libro", "ser", "difícil"]
@@ -4590,6 +4592,7 @@
     "lemma": "alfombra",
     "es": "la alfombra",
     "en": "rug, carpet",
+    "hint_en": "The *carpet* covers the whole floor.",
     "sentence_es": "¿De qué color es la alfombra de la sala?",
     "sentence_en": "What color is the rug in the living room?",
     "sentence_lemmas": ["de", "qué", "color", "ser", "el", "alfombra", "de", "el", "sala"]
@@ -4935,7 +4938,7 @@
     "es": "la papelería",
     "en": "stationery store",
     "sentence_es": "En la papelería compro colores, en casa dibujo flores.",
-    "sentence_en": "I buy colors at the stationery store; at home I draw flowers.",
+    "sentence_en": "I buy colored pencils at the stationery store; at home I draw flowers.",
     "sentence_lemmas": ["en", "el", "papelería", "comprar", "color", "en", "casa", "dibujar", "flor"]
   },
   {
@@ -5719,9 +5722,10 @@
     "pos": "verb",
     "lemma": "juntar",
     "es": "juntar",
-    "en": "to gather, to save up",
+    "en": "to put together, to gather, to save up",
+    "hint_en": "I *gather* everyone for the photo.",
     "sentence_es": "Junta las dos mesas, somos muchos.",
-    "sentence_en": "Gather the two tables together; there are many of us.",
+    "sentence_en": "Put the two tables together; there are many of us.",
     "sentence_lemmas": ["juntar", "el", "dos", "mesa", "ser", "mucho"]
   },
   {
@@ -6317,9 +6321,9 @@
     "pos": "noun",
     "lemma": "enchufe",
     "es": "el enchufe",
-    "en": "plug",
+    "en": "outlet, plug",
     "sentence_es": "Hay un enchufe cerca de la cama.",
-    "sentence_en": "There is a plug near the bed.",
+    "sentence_en": "There is an outlet near the bed.",
     "sentence_lemmas": ["haber", "un", "enchufe", "cerca", "de", "el", "cama"]
   },
   {
@@ -6519,7 +6523,7 @@
     "es": "la estatua",
     "en": "statue",
     "sentence_es": "¿Quién es el hombre de la estatua?",
-    "sentence_en": "Who is the man of the statue?",
+    "sentence_en": "Who is the man in the statue?",
     "sentence_lemmas": ["quién", "ser", "el", "hombre", "de", "el", "estatua"]
   },
   {
@@ -7559,9 +7563,9 @@
     "lemma": "cochera",
     "es": "la cochera",
     "en": "garage",
-    "sentence_es": "¿Guardas el carro en la cochera, guardas la bicicleta?",
-    "sentence_en": "Do you put the car in the garage, put the bicycle away too?",
-    "sentence_lemmas": ["guardar", "el", "carro", "en", "el", "cochera", "guardar", "el", "bicicleta"]
+    "sentence_es": "¿Guardas el carro en la cochera por la noche?",
+    "sentence_en": "Do you put the car in the garage at night?",
+    "sentence_lemmas": ["guardar", "el", "carro", "en", "el", "cochera", "por", "el", "noche"]
   },
   {
     "order": 2124,
@@ -7636,9 +7640,9 @@
     "lemma": "mezclilla",
     "es": "la mezclilla",
     "en": "denim",
-    "sentence_es": "¿Viajas en pantalón de mezclilla, viajas siempre conmigo?",
-    "sentence_en": "Do you travel in denim pants, always travel with me?",
-    "sentence_lemmas": ["viajar", "en", "pantalón", "de", "mezclilla", "viajar", "siempre", "conmigo"]
+    "sentence_es": "¿Siempre viajas en pantalón de mezclilla?",
+    "sentence_en": "Do you always travel in denim pants?",
+    "sentence_lemmas": ["siempre", "viajar", "en", "pantalón", "de", "mezclilla"]
   },
   {
     "order": 2133,
@@ -7780,9 +7784,9 @@
     "lemma": "gallo",
     "es": "el gallo",
     "en": "rooster",
-    "sentence_es": "Escuchamos al gallo temprano, escuchamos mientras la familia duerme.",
-    "sentence_en": "We listen to the rooster early, listen while the family sleeps.",
-    "sentence_lemmas": ["escuchar", "a", "gallo", "temprano", "escuchar", "mientras", "el", "familia", "dormir"]
+    "sentence_es": "Escuchamos al gallo temprano, mientras la familia duerme.",
+    "sentence_en": "We hear the rooster early, while the family sleeps.",
+    "sentence_lemmas": ["escuchar", "a", "gallo", "temprano", "mientras", "el", "familia", "dormir"]
   },
   {
     "order": 2153,
@@ -8111,7 +8115,7 @@
     "es": "el polvo",
     "en": "dust",
     "sentence_es": "Limpio los muebles porque tienen polvo.",
-    "sentence_en": "I clean the furniture because it has dust.",
+    "sentence_en": "I clean the furniture because it has dust on it.",
     "sentence_lemmas": ["limpiar", "el", "mueble", "porque", "tener", "polvo"]
   },
   {
@@ -8265,9 +8269,9 @@
     "lemma": "silbar",
     "es": "silbar",
     "en": "to whistle",
-    "sentence_es": "Silbo por el camino, mi guitarra responde en casa.",
-    "sentence_en": "I whistle along the way, my guitar answers at home.",
-    "sentence_lemmas": ["silbar", "por", "el", "camino", "mi", "guitarra", "responder", "en", "casa"]
+    "sentence_es": "Me gusta silbar cuando camino a casa.",
+    "sentence_en": "I like to whistle when I walk home.",
+    "sentence_lemmas": ["me", "gustar", "silbar", "cuando", "camino", "a", "casa"]
   },
   {
     "order": 2205,
@@ -8544,7 +8548,7 @@
     "es": "el tornillo",
     "en": "screw",
     "sentence_es": "Falta un tornillo en esta silla.",
-    "sentence_en": "A screw is missing in this chair.",
+    "sentence_en": "A screw is missing from this chair.",
     "sentence_lemmas": ["faltar", "un", "tornillo", "en", "este", "silla"]
   },
   {
@@ -9109,9 +9113,9 @@
     "lemma": "cuadra",
     "es": "la cuadra",
     "en": "block (street)",
-    "sentence_es": "En cada cuadra camino, en cada esquina miro.",
-    "sentence_en": "I walk on every block; I look around at every corner.",
-    "sentence_lemmas": ["en", "cada", "cuadra", "caminar", "en", "cada", "esquina", "mirar"]
+    "sentence_es": "La tienda está a una cuadra de mi casa.",
+    "sentence_en": "The store is one block from my house.",
+    "sentence_lemmas": ["el", "tienda", "estar", "a", "un", "cuadra", "de", "mi", "casa"]
   },
   {
     "order": 2293,
@@ -9475,7 +9479,7 @@
     "es": "el repartidor",
     "en": "delivery man",
     "sentence_es": "¿Dónde está mi pizza? El repartidor no llega.",
-    "sentence_en": "Where is my pizza? The delivery man is not arriving.",
+    "sentence_en": "Where is my pizza? The delivery man is not here yet.",
     "sentence_lemmas": ["dónde", "estar", "mi", "pizza", "el", "repartidor", "no", "llegar"]
   },
   {
@@ -10093,6 +10097,7 @@
     "lemma": "armar",
     "es": "armar",
     "en": "to assemble, to put together",
+    "hint_en": "I *assemble* the new furniture.",
     "sentence_es": "¿Me ayudas a armar esta mesa?",
     "sentence_en": "Can you help me put this table together?",
     "sentence_lemmas": ["me", "ayudar", "a", "armar", "este", "mesa"]
@@ -10159,6 +10164,7 @@
     "lemma": "línea",
     "es": "la línea",
     "en": "line",
+    "hint_en": "Draw a straight *line* here.",
     "sentence_es": "Haz una línea aquí, por favor.",
     "sentence_en": "Draw a line here, please.",
     "sentence_lemmas": ["hacer", "un", "línea", "aquí", "por", "favor"]
@@ -10214,9 +10220,9 @@
     "lemma": "plumón",
     "es": "el plumón",
     "en": "marker pen (MX)",
-    "sentence_es": "Con mi plumón dibujo, dibujo un camino al mar.",
-    "sentence_en": "With my marker pen I draw, draw a path to the sea.",
-    "sentence_lemmas": ["con", "mi", "plumón", "dibujar", "dibujar", "un", "camino", "a", "mar"]
+    "sentence_es": "Con mi plumón dibujo un camino al mar.",
+    "sentence_en": "With my marker pen I draw a path to the sea.",
+    "sentence_lemmas": ["con", "mi", "plumón", "dibujar", "un", "camino", "a", "mar"]
   },
   {
     "order": 2702,
@@ -10501,7 +10507,7 @@
     "es": "el gorro",
     "en": "knit hat, beanie",
     "sentence_es": "¿Tienes frío? Usa mi gorro.",
-    "sentence_en": "Are you cold? Use my hat.",
+    "sentence_en": "Are you cold? Wear my hat.",
     "sentence_lemmas": ["tener", "frío", "usar", "mi", "gorro"]
   },
   {
@@ -10533,9 +10539,9 @@
     "lemma": "foca",
     "es": "la foca",
     "en": "seal",
-    "sentence_es": "Mira una foca nadar, nadar en el agua fría.",
-    "sentence_en": "Watch a seal swim, swim in the cold water.",
-    "sentence_lemmas": ["mirar", "un", "foca", "nadar", "nadar", "en", "el", "agua", "frío"]
+    "sentence_es": "Mira cómo nada la foca en el agua fría.",
+    "sentence_en": "Look how the seal swims in the cold water.",
+    "sentence_lemmas": ["mirar", "cómo", "nadar", "el", "foca", "en", "el", "agua", "frío"]
   },
   {
     "order": 2744,
@@ -11382,7 +11388,7 @@
     "es": "repartir",
     "en": "to hand out, to deal out",
     "sentence_es": "Reparto los dulces entre los niños.",
-    "sentence_en": "I hand out the sweets among the children.",
+    "sentence_en": "I hand out the candy to the children.",
     "sentence_lemmas": ["repartir", "el", "dulce", "entre", "el", "niño"]
   },
   {
@@ -11809,9 +11815,10 @@
     "pos": "noun",
     "lemma": "fila",
     "es": "la fila",
-    "en": "queue",
+    "en": "line (of people)",
+    "hint_en": "We wait in *line* at the store.",
     "sentence_es": "Esperamos en la fila casi una hora.",
-    "sentence_en": "We wait in the queue for almost an hour.",
+    "sentence_en": "We wait in line for almost an hour.",
     "sentence_lemmas": ["esperar", "en", "el", "fila", "casi", "un", "hora"]
   },
   {
@@ -11964,9 +11971,9 @@
     "lemma": "mentiroso",
     "es": "mentiroso",
     "en": "lying, dishonest",
-    "sentence_es": "Mi vecino es mentiroso, no creo nada.",
-    "sentence_en": "My neighbor is dishonest; I do not believe anything.",
-    "sentence_lemmas": ["mi", "vecino", "ser", "mentiroso", "no", "creer", "nada"]
+    "sentence_es": "Mi vecino es mentiroso, no le creo nada.",
+    "sentence_en": "My neighbor is dishonest; I do not believe anything he says.",
+    "sentence_lemmas": ["mi", "vecino", "ser", "mentiroso", "no", "le", "creer", "nada"]
   },
   {
     "order": 2922,
@@ -12538,6 +12545,7 @@
     "lemma": "figura",
     "es": "la figura",
     "en": "shape, silhouette",
+    "hint_en": "I see a *silhouette* in the dark.",
     "sentence_es": "¿Esta figura es un triángulo o un rectángulo?",
     "sentence_en": "Is this shape a triangle or a rectangle?",
     "sentence_lemmas": ["este", "figura", "ser", "un", "triángulo", "o", "un", "rectángulo"]
@@ -12594,6 +12602,7 @@
     "lemma": "lucha",
     "es": "la lucha",
     "en": "fight, struggle",
+    "hint_en": "The *struggle* for freedom was long.",
     "sentence_es": "¿Vemos la lucha en la televisión esta noche?",
     "sentence_en": "Shall we watch the fight on TV tonight?",
     "sentence_lemmas": ["ver", "el", "lucha", "en", "el", "televisión", "este", "noche"]
@@ -13311,9 +13320,9 @@
     "lemma": "plantar",
     "es": "plantar",
     "en": "to plant",
-    "sentence_es": "Planto flores en mi patio, planto un día de color.",
-    "sentence_en": "I plant flowers in my yard, I plant a colorful day.",
-    "sentence_lemmas": ["plantar", "flor", "en", "mi", "patio", "plantar", "un", "día", "de", "color"]
+    "sentence_es": "Quiero plantar flores en mi patio.",
+    "sentence_en": "I want to plant flowers in my yard.",
+    "sentence_lemmas": ["querer", "plantar", "flor", "en", "mi", "patio"]
   },
   {
     "order": 3378,
@@ -13532,7 +13541,7 @@
     "es": "los patines",
     "en": "roller skates",
     "sentence_es": "Aprendo a andar en patines.",
-    "sentence_en": "I am learning to ride roller skates.",
+    "sentence_en": "I am learning to roller-skate.",
     "sentence_lemmas": ["aprender", "a", "andar", "en", "patines"]
   },
   {
@@ -14234,7 +14243,7 @@
     "pos": "noun",
     "lemma": "carrito",
     "es": "el carrito",
-    "en": "small cart, shopping trolley",
+    "en": "small cart, shopping cart",
     "sentence_es": "El carrito del supermercado tiene una rueda rota.",
     "sentence_en": "The supermarket cart has a broken wheel.",
     "sentence_lemmas": ["el", "carrito", "de", "supermercado", "tener", "un", "rueda", "roto"]
@@ -14356,9 +14365,9 @@
     "lemma": "mariachi",
     "es": "el mariachi",
     "en": "mariachi musician",
-    "sentence_es": "El mariachi toca en la plaza, toca para mi casa.",
-    "sentence_en": "The mariachi musician plays in the square, plays for my home.",
-    "sentence_lemmas": ["el", "mariachi", "tocar", "en", "el", "plaza", "tocar", "para", "mi", "casa"]
+    "sentence_es": "El mariachi toca en la plaza.",
+    "sentence_en": "The mariachi musician plays in the square.",
+    "sentence_lemmas": ["el", "mariachi", "tocar", "en", "el", "plaza"]
   },
   {
     "order": 4177,
@@ -14784,9 +14793,9 @@
     "pos": "noun",
     "lemma": "muchacho",
     "es": "el muchacho",
-    "en": "lad, young man",
+    "en": "young man, guy",
     "sentence_es": "Ese muchacho me ayudó con las maletas.",
-    "sentence_en": "That lad helped me with the suitcases.",
+    "sentence_en": "That young man helped me with the suitcases.",
     "sentence_lemmas": ["ese", "muchacho", "me", "ayudar", "con", "el", "maleta"]
   },
   {
@@ -15148,9 +15157,9 @@
     "lemma": "festivo",
     "es": "festivo",
     "en": "festive",
-    "sentence_es": "El veinticinco de diciembre es un día festivo.",
-    "sentence_en": "December twenty-fifth is a festive day.",
-    "sentence_lemmas": ["el", "veinticinco", "de", "diciembre", "ser", "un", "día", "festivo"]
+    "sentence_es": "Con tanta música, el patio se ve festivo.",
+    "sentence_en": "With so much music, the yard looks festive.",
+    "sentence_lemmas": ["con", "tanto", "música", "el", "patio", "se", "ver", "festivo"]
   },
   {
     "order": 4441,
@@ -15170,9 +15179,9 @@
     "lemma": "oído",
     "es": "el oído",
     "en": "hearing",
-    "sentence_es": "Las paredes tienen oídos.",
-    "sentence_en": "Walls have ears.",
-    "sentence_lemmas": ["el", "pared", "tener", "oído"]
+    "sentence_es": "Los perros tienen muy buen oído.",
+    "sentence_en": "Dogs have very good hearing.",
+    "sentence_lemmas": ["el", "perro", "tener", "muy", "bueno", "oído"]
   },
   {
     "order": 4444,
