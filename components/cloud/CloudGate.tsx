@@ -12,7 +12,7 @@ import Colors from '@/constants/Colors';
 import { FONT_FILES } from '@/constants/Fonts';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { getProgress, putProgress, type LoginData } from '@/lib/cloud/api';
-import { GUEST_OFFER_AFTER, hasVisited, isOfferDone, markOfferDone, markVisited, setCloudGuest, subscribeCardsGraded, subscribeSignInRequests } from '@/lib/cloud/guest';
+import { hasVisited, markVisited, setCloudGuest, subscribeGateRequests, type GateRequest } from '@/lib/cloud/guest';
 import { initFunnel, noteFunnel } from '@/lib/cloud/funnel';
 import { browserLanguage } from '@/lib/cloud/howto';
 import { mergeCloudPayloads } from '@/lib/cloud/merge';
@@ -21,21 +21,18 @@ import { reloadIfStale } from '@/lib/cloud/staleBundle';
 import { exportCloudPayload, restoreFromCloud, snapshotKey, startSync } from '@/lib/cloud/sync';
 import { prefetchContentPacks } from '@/lib/games/content/webPacks';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { chooseGateLanguage, gateLanguage, setLanguage, t } from '@/lib/i18n';
-import { pairOf } from '@/lib/languagePair';
-import ScreenFeedback from '@/lib/screenFeedback';
+import { chooseGateLanguage, currentLanguage, gateLanguage, setLanguage, t } from '@/lib/i18n';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
 
 // The web gate above the whole app (app/_layout.tsx, web only): with a session there is no app tree until the saved
 // progress is in the local DB, so the app's own DB start-up already sees it. Then the sync runs for as long as the page lives.
-// Without a session the visitor is a guest (lib/cloud/guest.ts): a first visit sees the how-to video first, a later one meets
-// the welcome screen first (Sign in / Create account / Skip). A guest has no restore and no sync; a modal over the app offers
-// the save after a few cards, and the Settings row opens the sign-in chooser.
-type Phase = 'boot' | 'contentError' | 'howto' | 'welcome' | 'guest' | 'loading' | 'error' | 'ready';
+// Without a session the visitor is a guest (lib/cloud/guest.ts): a first visit goes straight to the onboarding, a later one meets
+// the welcome screen first (Sign in / Create account / Skip). A guest has no restore and no sync; a modal over the app shows
+// what a screen asks for: the how-to video and the sign-in from the first question, the create-account form from the done screen.
+type Phase = 'boot' | 'contentError' | 'welcome' | 'guest' | 'loading' | 'error' | 'ready';
 // A request that never answers must not leave the visitor with a spinner: after this long the cat offers a page reload. The load
 // goes on behind it, so a slow connection still arrives.
 export const SLOW_LOAD_MS = 20_000;
-type GuestStep = 'ask' | 'create' | 'declined' | 'choose';
 
 // The web DB lives in memory and still holds the old account's progress, so the way back to a clean sign-in is a page restart.
 function restartAtLogin() {
@@ -88,47 +85,24 @@ function NoticeButton({ testID, label, onPress }: { testID: string; label: strin
   );
 }
 
-// The guest's modal over the app: the save offer (after GUEST_OFFER_AFTER graded cards), its two answers, and the sign-in
-// chooser the Settings row asks for. It has its own ThemeProvider: the gate sits above the app's one.
+// The guest's modal over the app, opened by a screen's request (lib/cloud/guest.ts requestGate). It has its own ThemeProvider:
+// the gate sits above the app's one.
 function GuestOverlay({ onLoggedIn }: { onLoggedIn: (data: LoginData) => void }) {
-  const s = t().cloud;
-  const [step, setStep] = useState<GuestStep | null>(null);
-
-  useEffect(() => {
-    const offCards = subscribeCardsGraded((count) => {
-      if (count >= GUEST_OFFER_AFTER && !isOfferDone()) setStep((cur) => cur ?? 'ask');
-    });
-    const offRequests = subscribeSignInRequests(() => setStep('choose'));
-    return () => {
-      offCards();
-      offRequests();
-    };
-  }, []);
-
-  // either answer ends the offer for good (the declined note points to Settings)
-  const answer = (next: GuestStep) => {
-    markOfferDone();
-    setStep(next);
+  const [step, setStep] = useState<GateRequest | null>(null);
+  const [, setLang] = useState('');
+  useEffect(() => subscribeGateRequests(setStep), []);
+  const close = () => setStep(null);
+  const chooseLanguage = (code: string) => {
+    chooseGateLanguage(code);
+    setLang(code);
   };
 
   return (
-    <Modal visible={step !== null} animationType="fade" onRequestClose={() => setStep((cur) => (cur === 'ask' ? cur : null))}>
-      <ThemeProvider>
-        {step === 'ask' ? (
-          <Notice title={s.askTitle} text={s.askText}>
-            <NoticeButton testID="cloud-ask-yes" label={s.askYes} onPress={() => answer('create')} />
-            <NoticeButton testID="cloud-ask-no" label={s.askNo} onPress={() => answer('declined')} />
-          </Notice>
-        ) : null}
-        {step === 'create' ? <CloudLogin mode="create" onLoggedIn={onLoggedIn} onBack={() => setStep('declined')} /> : null}
-        {step === 'declined' ? (
-          <Notice text={s.declinedText}>
-            <NoticeButton testID="cloud-declined-ok" label={s.declinedOk} onPress={() => setStep(null)} />
-          </Notice>
-        ) : null}
-        {step === 'choose' ? <CloudWelcome onLoggedIn={onLoggedIn} thirdLabel={s.welcomeCancel} onThird={() => setStep(null)} /> : null}
-        {/* the two notes have no feedback button of their own (CloudLogin and CloudWelcome do) */}
-        {step === 'ask' || step === 'declined' ? <ScreenFeedback level="-" languagePair={pairOf('es')} currentCard={`cloud-${step}`} /> : null}
+    <Modal visible={step !== null} animationType="fade" onRequestClose={close}>
+      <ThemeProvider newVisitor>
+        {step === 'howto' ? <HowtoIntro key={currentLanguage()} onLanguage={chooseLanguage} onDone={close} onSignIn={() => setStep('choose')} /> : null}
+        {step === 'create' ? <CloudLogin mode="create" onLoggedIn={onLoggedIn} onBack={close} /> : null}
+        {step === 'choose' ? <CloudWelcome onLoggedIn={onLoggedIn} thirdLabel={t().cloud.welcomeCancel} onThird={close} /> : null}
       </ThemeProvider>
     </Modal>
   );
@@ -196,7 +170,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     markVisited();
     initFunnel();
     if (token.current) void restore(token.current);
-    else setPhase(returning ? 'welcome' : 'howto');
+    else setPhase(returning ? 'welcome' : 'guest');
   }, [restore]);
 
   useEffect(() => {
@@ -213,7 +187,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     return () => setCloudGuest(false);
   }, [phase]);
 
-  // the first time app content is visible (past the intro), once per browser
+  // the first time app content is visible, once per browser
   useEffect(() => {
     if (phase === 'guest' || phase === 'ready') noteFunnel('start');
   }, [phase]);
@@ -272,14 +246,13 @@ export default function CloudGate({ children }: { children: ReactNode }) {
 
   const s = t().cloud;
   return (
-    <ThemeProvider newVisitor={phase === 'howto' || phase === 'welcome'}>
+    <ThemeProvider newVisitor={phase === 'welcome'}>
       {phase === 'boot' || phase === 'loading' ? <LoadingNotice key={`${phase}-${gateLang}`} /> : null}
       {phase === 'contentError' ? (
         <Notice text={s.contentLoadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />
         </Notice>
       ) : null}
-      {phase === 'howto' ? <HowtoIntro key={gateLang} onLanguage={chooseLanguage} onDone={() => setPhase('guest')} onSignIn={() => setPhase('welcome')} /> : null}
       {phase === 'welcome' ? <CloudWelcome key={gateLang} onLanguage={chooseLanguage} onLoggedIn={onLoggedIn} thirdLabel={s.welcomeSkip} onThird={() => setPhase('guest')} /> : null}
       {phase === 'error' ? (
         <Notice text={s.loadFailed} trouble>

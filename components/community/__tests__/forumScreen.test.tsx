@@ -16,7 +16,7 @@ import { Platform } from 'react-native';
 
 import CommunityScreen from '@/components/community/CommunityScreen';
 import { resetForumDraftsForTests } from '@/lib/cloud/forum';
-import { resetGuestStateForTests, subscribeSignInRequests } from '@/lib/cloud/guest';
+import { resetGuestStateForTests, subscribeGateRequests } from '@/lib/cloud/guest';
 import { hasUnseenNews, resetNewsForTests } from '@/lib/cloud/news';
 import { SESSION_KEY, clearSession, loadSession, saveSession } from '@/lib/cloud/session';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -177,7 +177,7 @@ it('sends no forum request before the Forum half is opened, and keeps one feedba
 
 it('lets a guest read, and shows the sign-in instead of the fields', async () => {
   const asked = jest.fn();
-  const off = subscribeSignInRequests(asked);
+  const off = subscribeGateRequests(asked);
   const { view, press } = await show();
   await press('community-half-forum');
   expect(view.queryByTestId('forum-new-topic')).toBeNull();

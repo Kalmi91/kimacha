@@ -104,6 +104,8 @@ export default {
     },
     tired: "I'm tired",
     tomorrowNote: (n: number) => `${n} ${n === 1 ? 'word is' : 'words are'} waiting for you tomorrow.`,
+    firstDayTitle: (n: number) => `You learned ${n} ${n === 1 ? 'word' : 'words'}!`,
+    firstDayTomorrow: (n: number, fresh: number) => `Tomorrow ${n === 1 ? 'this word comes' : `these ${n} words come`} back, and ${fresh} new ones wait for you.`,
     remindAsk: 'Remind me tomorrow',
     remindOn: 'You will get a reminder tomorrow.',
     remindDenied: 'Notifications are off for Kimacha. Turn them on in the phone settings.',

@@ -206,16 +206,22 @@ async function runWorker(pairs, ctx) {
 async function enterCourse(page, pair, ctx) {
   const [src, tgt] = pair.split('-');
   await page.open(`${ctx.url}/`);
-  // a first visit opens the how-to video before the onboarding (components/cloud/HowtoIntro.tsx, since #177); older
-  // bundles go straight to the onboarding, so wait for either, after the pack prefetch of the gate
+  // a deployed bundle may open the how-to video before the onboarding (#177 and on, until the three questions); others
+  // go straight to the onboarding, so wait for either, after the pack prefetch of the gate
   await page.poll(`!!document.querySelector('[data-testid="howto-skip"], [data-testid="onboarding-lang-${src}"]')`, 60000);
   const skip = await page.find({ testId: 'howto-skip' }, 0);
   if (skip) {
     await page.click(skip);
     await page.settle();
   }
-  const steps = [`onboarding-lang-${src}`, `onboarding-target-${tgt}`, 'onboarding-start', 'onboarding-intro-start', 'onboarding-theme-next', 'level-row-A1'];
-  for (const [i, testId] of steps.entries()) {
+  // the deployed bundle may be older than the three questions: it has a welcome and an intro step instead of "how much do you know"
+  const steps = [`onboarding-lang-${src}`, `onboarding-target-${tgt}`, 'onboarding-know-level', 'onboarding-theme-next', 'level-row-A1'];
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i] === 'onboarding-know-level') {
+      await page.poll(`!!document.querySelector('[data-testid="onboarding-know-level"], [data-testid="onboarding-start"]')`, 15000);
+      if (await page.find({ testId: 'onboarding-start' }, 0)) steps.splice(i, 1, 'onboarding-start', 'onboarding-intro-start');
+    }
+    const testId = steps[i];
     // the first step waits for the pack prefetch of the gate (components/cloud/CloudGate.tsx)
     const pos = await page.find({ testId }, i === 0 ? 60000 : 15000);
     if (!pos) {

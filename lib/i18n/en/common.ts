@@ -46,25 +46,14 @@ export default {
     webNoEngine: 'This browser cannot read aloud.',
   },
   onboarding: {
-    welcome: 'Welcome to Kimacha! Thank you for using the app, it means a lot.',
-    // Kimacha Play: single en-es pair, no more language
-    // picker here, just a way to start the course.
-    start: 'Get started',
     learnTitle: 'Which language do you want to learn?',
+    knowTitle: 'How much do you know already?',
+    knowNew: "I'm new to it",
+    knowTest: 'I know some: 3-minute test',
+    knowLevel: 'I know my level',
+    video: 'How it works (video)',
   },
-  // the intro step after the welcome, and the theme step after it.
-  intro: {
-    title: 'How it works',
-    start: "Let's start",
-    first: 'Learning a language is a long, hard road. There will be tough days, but everyone can do it, and so can you.',
-    words: 'Words: on cards, a small batch every day.',
-    grammar: 'Grammar: short lessons where you build sentences.',
-    exam: 'Then an exam: show what you know.',
-    repetition: "Repetition is the key: a word comes back right when you're about to forget it.",
-    overdo:
-      "Don't overdo it: what's new today is a review tomorrow. Lots of new words today = lots of work tomorrow, when you might feel less like it.",
-    closing: "Every day you'll know a little more than yesterday.",
-  },
+  // the look picker after the three questions.
   onboardingTheme: {
     title: 'Pick a look',
     know: 'I know',
