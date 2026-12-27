@@ -652,7 +652,8 @@ def cmd_gen_supertonic(args):
                 encoder=str(w / "turbo-encoder.int8.onnx"), decoder=str(w / "turbo-decoder.int8.onnx"),
                 tokens=str(w / "turbo-tokens.txt"), language=spoken, num_threads=args.threads)
         stream = ears[spoken].create_stream()
-        stream.accept_waveform(rate, audio)
+        # without silence around it Whisper leaves out the last word
+        stream.accept_waveform(rate, np.concatenate([np.zeros(rate // 2, dtype="float32"), audio, np.zeros(rate, dtype="float32")]))
         ears[spoken].decode_stream(stream)
         return stream.result.text
 
@@ -674,17 +675,18 @@ def cmd_gen_supertonic(args):
         spoken = lang if key in own else kind.split("-")[1]
         text = supertonic_text(key) if spoken == lang else (key if key[-1] in ".?!" else key.rstrip(",:;") + ",")
         best = None
-        for _ in range(3 if args.listener else 1):
+        listen = args.listener and len(letters(key)) > 3  # Whisper does not know a word this short
+        for _ in range(3 if listen else 1):
             config = sherpa_onnx.GenerationConfig()
             config.sid, config.speed, config.num_steps, config.extra = 0, 0.85 if spoken == lang else 0.92, 16, {"lang": spoken}
             made = tts.generate(text, config)
             rate = int(made.sample_rate)
-            s = trim_silence(np.asarray(made.samples, dtype="float32"), rate, 0.01, 40)
+            s = trim_silence(np.asarray(made.samples, dtype="float32"), rate, 0.004, 60)
             peak = float(np.abs(s).max()) if s.size else 0.0
             if len(s) / max(rate, 1) < MIN_DUR or peak <= MIN_PEAK:
                 continue
             s = s * (0.8 / peak)
-            text_heard = heard(s, rate, spoken) if args.listener else key
+            text_heard = heard(s, rate, spoken) if listen else key
             match = difflib.SequenceMatcher(None, letters(key), letters(text_heard)).ratio()
             if best is None or match > best[0]:
                 best = (match, text_heard, s, rate)
