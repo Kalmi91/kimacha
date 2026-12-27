@@ -7,11 +7,13 @@ import { fontSize, spacing } from '@/constants/Theme';
 import { closeHuAccentIntro, useHuAccentIntroOpen } from '@/lib/huAccentIntro';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 
 // One-time explanation of the "Accents count" switch for Hungarian learners (lib/huAccentIntro.ts).
 export default function HuAccentIntro() {
   const open = useHuAccentIntroOpen();
   const { theme } = useTheme();
+  const modalInsets = useModalInsets();
   const router = useRouter();
   const s = t();
   if (!open) return null;
@@ -19,7 +21,7 @@ export default function HuAccentIntro() {
   const where = `${s.settings.folders.learning} › ${s.settings.strictAccents}`;
   return (
     <Modal transparent animationType="fade" onRequestClose={closeHuAccentIntro}>
-      <View style={styles.backdrop}>
+      <View style={[styles.backdrop, modalInsets.overlay(spacing.lg)]}>
         <View testID="hu-accent-intro" style={[styles.card, { backgroundColor: colors.card }]}>
           <Text style={[styles.title, { color: colors.text }]}>{s.huAccentIntro.title}</Text>
           <Text style={[styles.body, { color: colors.text }]}>{s.huAccentIntro.body(where)}</Text>

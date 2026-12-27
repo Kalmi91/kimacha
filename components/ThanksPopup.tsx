@@ -7,12 +7,14 @@ import { fontSize, radius, spacing } from '@/constants/Theme';
 import { t } from '@/lib/i18n';
 import { markThanksSeen, thanksDue, thanksFor } from '@/lib/thanksPopup';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 
 // One-time thank-you for the feedback of this version's testers (lib/thanksPopup.ts). `waiting` is true while another
 // first-run screen (onboarding, placement) is on top: the popup comes after it, never over it.
 export default function ThanksPopup({ waiting, onClose }: { waiting: boolean; onClose?: () => void }) {
   const [closed, setClosed] = useState(false);
   const { theme } = useTheme();
+  const modalInsets = useModalInsets();
   const s = t();
   const entry = thanksFor();
   if (closed || waiting || !entry || !thanksDue()) return null;
@@ -24,7 +26,7 @@ export default function ThanksPopup({ waiting, onClose }: { waiting: boolean; on
   };
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
+      <View style={[styles.backdrop, { backgroundColor: colors.overlay }, modalInsets.overlay(spacing.lg)]}>
         <View testID="thanks-popup" style={[styles.card, { backgroundColor: colors.card }]}>
           <ScrollView>
             <Text style={[styles.title, { color: colors.text }]}>{s.thanksPopup.title}</Text>

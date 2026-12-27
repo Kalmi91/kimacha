@@ -7,6 +7,7 @@ import SlantFill from '@/components/SlantFill';
 import { lookArtFor } from '@/constants/lookArt';
 import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, BrutalButton } from '@/components/grammar/Brutal';
 import TroubleCat from '@/components/TroubleCat';
@@ -100,6 +101,7 @@ function ThanksCard() {
 
 function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props, 'placement'> & { slot: Slot }) {
   const { theme } = useTheme();
+  const modalInsets = useModalInsets();
   const colors = Colors[theme];
   const g = useGrammarColors();
   // The three looks: the button in the look's own shape with a line icon, on every screen.
@@ -249,7 +251,7 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
 
       <Modal visible={showThanks} transparent animationType="fade" onRequestClose={() => setShowThanks(false)}>
         {/* it closes by itself, or at a tap anywhere */}
-        <Pressable testID="feedback-thanks-overlay" style={styles.toastOverlay} onPress={() => setShowThanks(false)}>
+        <Pressable testID="feedback-thanks-overlay" style={[styles.toastOverlay, modalInsets.overlay(24)]} onPress={() => setShowThanks(false)}>
           <ThanksCard />
         </Pressable>
       </Modal>
@@ -258,7 +260,7 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
         {/* the dimmed area around the box is the "beside" the learner
             taps, so it closes the keyboard (the modal itself stays open, Cancel
             closes that). */}
-        <Pressable style={styles.overlay} onPress={dismissKeyboardOnTap}>
+        <Pressable style={[styles.overlay, modalInsets.overlay(24)]} onPress={dismissKeyboardOnTap}>
           <ModalBox>
             <TitleText variant="title" style={[styles.modalTitle, { color: colors.text }]}>{s.feedback.button}</TitleText>
 

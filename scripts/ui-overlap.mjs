@@ -19,6 +19,9 @@
 //            graphical object); the TextInput placeholder
 //            (::placeholder) on the field's background 4.5. Disabled (disabled / aria-disabled) elements,
 //            icon glyphs (private-use code points) and emoji are skipped
+//   navbar   something reaches under Android's navigation bar. Every combination runs with the three-button bar's inset
+//            (NAV_BAR, --navbar 0 turns it off): no visible text or button may reach into the bottom NAV_BAR px. On the web a
+//            Modal covers the window just as an edge-to-edge Android one does, so sheets and dialogs are measured too
 //   load     the combination did not load / the step did not find the button
 // Route states: `learn-revealed` / `learn-revealed-ok` are the state AFTER Check on the Learn tab
 // (a wrong answer "xyz", or the card's correct answer, which is read from the reveal after a preliminary
@@ -38,7 +41,7 @@
 //
 // Usage: node scripts/ui-overlap.mjs [--skins a,b|mix] [--routes r1,r2]
 //            [--viewports 360x740,412x915] [--shots] [--no-build] [--shard 1/6]
-//            [--checks clip,overlap,offscreen,contrast]   (all by default)
+//            [--checks clip,overlap,offscreen,contrast,navbar]   (all by default) [--navbar 48]
 // (npm run ui:overlap -- --skins brutal,deco)
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -68,6 +71,8 @@ const NO_ONE_TIME_SHEETS = `try{for(const k of ${JSON.stringify(SEEN_FLAGS)})loc
 const SAMPLE_MIX = { colors: 'ukiyoe', font: 'memphis', shape: 'szecesszio', decor: 'deco' };
 
 const VIEWPORTS = ['360x740', '412x915'];
+// The height of Android's three-button navigation bar in dp: the tallest system bar a phone has at the bottom.
+const NAV_BAR = 48;
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -81,6 +86,8 @@ const LANG = { testId: 'onboarding-lang-en', text: 'English' };
 const TARGET = { testId: 'onboarding-target-es', text: 'Español' };
 const START = { testId: 'onboarding-start', text: 'Get started' };
 const INTRO_START = { testId: 'onboarding-intro-start' };
+// A sheet or dialog lies over the page on purpose, so the overlap check has nothing to say there.
+const OVER_PAGE = ['clip', 'offscreen', 'navbar'];
 const ROUTES = {
   learn: { path: '/', onboarded: true },
   course: { path: '/course', onboarded: true },
@@ -103,6 +110,10 @@ const ROUTES = {
   // Speak tab (beta speechTab, on by default): the story list with the level row.
   speak: { path: '/speak', onboarded: true, ready: 'speech-levels' },
   // Texts in the state colours (known / mixed up, new, the correct answer): on the page, on a card and in a result box.
+  // The two sheets on the bottom edge and a dialog, over a tab and over a stack screen.
+  'level-sheet': { path: '/', onboarded: true, seed: 'review', steps: [{ testId: 'learn-level-chip' }], readyText: 'a2', checks: OVER_PAGE },
+  'direction-sheet': { path: '/settings-learning', onboarded: true, steps: [{ text: 'Learning direction' }], readyText: 'choose learning direction', checks: OVER_PAGE },
+  'feedback-dialog': { path: '/stats', onboarded: true, steps: [{ testId: 'feedback-fab', text: '💬' }], readyText: 'cancel', checks: OVER_PAGE },
   sounds: { path: '/grammar/sounds', onboarded: true, ready: 'sound-board' },
   'small-test': { path: '/grammar/small-test', onboarded: true, ready: 'small-test-intro' },
   'big-test-answered': { path: '/grammar/big-test', onboarded: true, steps: [{ testId: 'big-test-option-0' }], ready: 'big-test-feedback' },
@@ -114,7 +125,7 @@ const CHECK = { testId: 'learn-docked-action', text: '✓ Check' };
 // Parameters
 
 function parseArgs(argv) {
-  const o = { skins: null, routes: null, viewports: null, checks: null, shots: false, build: true, shard: null };
+  const o = { skins: null, routes: null, viewports: null, checks: null, shots: false, build: true, shard: null, navbar: NAV_BAR };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const list = () => (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -122,6 +133,7 @@ function parseArgs(argv) {
     else if (a === '--routes') o.routes = list();
     else if (a === '--viewports') o.viewports = list();
     else if (a === '--checks') o.checks = list();
+    else if (a === '--navbar') o.navbar = Number(argv[++i]);
     else if (a === '--shard') {
       const m = /^([1-9]\d*)\/([1-9]\d*)$/.exec(argv[++i] ?? '');
       if (!m || Number(m[1]) > Number(m[2])) {
@@ -630,6 +642,21 @@ function pageAnalyze(checks, opts = {}) {
     });
   }
 
+  // (e) under the navigation bar. A button that holds other buttons (a sheet, the dimmed area) may go behind it.
+  if (opts.navbar > 0) {
+    const edge = window.innerHeight - opts.navbar + 1;
+    const underBar = new Set();
+    for (const kind of ['click', 'text']) {
+      items.forEach((it, i) => {
+        if (it.kind !== kind || (kind === 'text' && underBar.has(it.lift))) return;
+        if (kind === 'click' && items.some((o) => o !== it && it.el.contains(o.el) && (o.kind === 'click' || it.el.clientHeight > window.innerHeight / 2))) return;
+        if (!clipRects(it.raw, it.cl).some((r) => r.b > edge && r.t < window.innerHeight)) return;
+        if (kind === 'click') underBar.add(i);
+        issues.push({ type: 'navbar', text: it.label, at: desc(it.el) });
+      });
+    }
+  }
+
   // (b) overlap: two visible text / clickable elements, intersection larger than 4 px²
   const area = (a, b) => {
     const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
@@ -824,7 +851,7 @@ async function main() {
     return { name: v, width: Number(m[1]), height: Number(m[2]) };
   });
   if (skippedRoutes.length) console.log(`Kimarad (nincs a projektben): ${skippedRoutes.join(', ')}`);
-  const ALL_CHECKS = ['clip', 'overlap', 'offscreen', 'contrast'];
+  const ALL_CHECKS = ['clip', 'overlap', 'offscreen', 'contrast', 'navbar'];
   const checks = opt.checks ?? ALL_CHECKS;
   for (const k of checks) if (!ALL_CHECKS.includes(k)) throw new Error(`Ismeretlen vizsgálat: ${k} (${ALL_CHECKS.join(', ')})`);
 
@@ -928,6 +955,7 @@ async function main() {
           deviceScaleFactor: 1,
           mobile: false,
         });
+        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: opt.navbar } });
         await open(url);
         // loading the fonts reflows the page: we wait for it before clicking (otherwise the click lands beside the target)
         if (def.steps?.length || def.reveal) await settle();
@@ -940,6 +968,9 @@ async function main() {
         }
         if (def.ready && !(await poll(`!!document.querySelector('[data-testid="${def.ready}"]')`, 15000))) {
           throw new Error(`nincs ${def.ready}`);
+        }
+        if (def.readyText && !(await poll(`document.body.innerText.toLowerCase().includes(${JSON.stringify(def.readyText)})`, 15000))) {
+          throw new Error(`nincs ${def.readyText}`);
         }
         if (def.reveal) {
           let typed = 'xyz';
@@ -954,7 +985,8 @@ async function main() {
           await typeAndCheck(typed);
         }
         await settle();
-        const res = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(checks)}, ${JSON.stringify({ underDock: !!(def.reveal || def.docked) })})`);
+        const own = def.checks ? checks.filter((k) => def.checks.includes(k)) : checks;
+        const res = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(own)}, ${JSON.stringify({ underDock: !!(def.reveal || def.docked), navbar: opt.navbar })})`);
         comboIssues.push(...res.issues);
         if (def.reveal || def.docked) {
           // the content reaches under the docked bar: whether it comes out from under it when scrolled to the bottom (at the top,
@@ -963,7 +995,7 @@ async function main() {
           const rest = checks.filter((k) => k !== 'contrast');
           if (rest.length && (await cdp.evaluate(`(${pageScrollBottom})()`))) {
             await settle();
-            const res2 = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(rest)}, { fab: true })`);
+            const res2 = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(rest)}, { fab: true, navbar: ${opt.navbar} })`);
             const seen = new Set(comboIssues.map((i) => `${i.type}|${i.text}|${i.other ?? ''}`));
             bottomIssues = res2.issues.filter((i) => !seen.has(`${i.type}|${i.text}|${i.other ?? ''}`));
             comboIssues.push(...bottomIssues);

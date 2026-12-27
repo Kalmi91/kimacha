@@ -2,8 +2,8 @@ import { useEffect, type ComponentProps } from 'react';
 import { Platform, Pressable, StyleSheet, View, type ColorValue } from 'react-native';
 import { Text } from '@/components/KText';
 import { Tabs } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HeaderTitle, useRoute } from 'expo-router/react-navigation';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 
 import { BetaSticker } from '@/components/BetaSticker';
@@ -82,7 +82,9 @@ export default function TabLayout() {
   }, []);
   // A laptop browser: a side bar with labels instead of the bottom bar.
   const wide = useWideLayout();
-  const insets = useSafeAreaInsets();
+  // The bar pads its icons by this much (Android's three buttons: 48 dp). Its default height grows with it, a height set
+  // here does not: without the addition Sweet's and Kitchen radio's icons ran under the buttons.
+  const navigationBar = useSafeAreaInsets().bottom;
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
   // The three looks (skin.tabIcons 'alt'): Light-weight alternative icons. The active one: night in a pink-cyan capsule,
@@ -172,10 +174,9 @@ export default function TabLayout() {
           // Night: its own bar colour, a 1 px border line and rounded top corners.
           ...(alt ? { backgroundColor: g.extra.tabBar ?? colors.background, borderTopColor: g.border, borderTopWidth: 1, borderTopLeftRadius: 20, borderTopRightRadius: 20 } : null),
           ...(skin.look === 'line' ? { backgroundColor: g.bg, borderTopLeftRadius: 0, borderTopRightRadius: 0 } : null),
-          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70, paddingTop: 8 } : null),
-          ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74, paddingTop: 10 } : null),
-          // A height of its own replaces the one with the inset: the phone's own buttons (square, circle, triangle) come under the 74.
-          ...(skin.look === 'race' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + insets.bottom, paddingTop: 10 } : null),
+          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70 + navigationBar, paddingTop: 8 } : null),
+          ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
+          ...(skin.look === 'race' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
           // tabBarHideOnKeyboard listens for Keyboard events, which the web build never gets.
           ...(wide ? { width: SIDE_BAR, minWidth: SIDE_BAR, height: '100%', paddingTop: 72, borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, borderRightWidth: 1, borderRightColor: g.border } : null),
           ...(webKeyboardOpen ? { display: 'none' } : null),

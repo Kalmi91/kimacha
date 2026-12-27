@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View, type StyleProp, type TextStyle } fr
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import SpeakButton from '@/components/SpeakButton';
 import { say } from '@/lib/say';
 import { t } from '@/lib/i18n';
@@ -51,6 +52,7 @@ export default function GlossText({
   onForceClose,
 }: Props) {
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const { theme } = useTheme();
   const colors = Colors[theme];
 
@@ -102,7 +104,7 @@ export default function GlossText({
 
       <Modal visible={!!shown} transparent animationType="fade" onRequestClose={close}>
         <Pressable style={[styles.overlay, dialog.overlay]} onPress={close}>
-          <Pressable style={[styles.bubble, { backgroundColor: colors.card }, dialog.box]} onPress={() => {}}>
+          <Pressable style={[styles.bubble, { backgroundColor: colors.card }, modalInsets.sheet(24), dialog.box]} onPress={() => {}}>
             <Text style={[styles.learned, { color: colors.text }]}>{shown?.learned}</Text>
             <Text style={[styles.native, { color: colors.tabIconDefault }]}>{shown?.native}</Text>
             <View style={styles.row}>
