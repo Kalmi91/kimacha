@@ -1,5 +1,6 @@
 import { useWindowDimensions, View } from 'react-native';
 
+import { SKINS } from '@/constants/Skins';
 import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
 import type { PcicItem } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -8,6 +9,9 @@ import type { AnswerPictureProps } from '@/components/AnswerPicture';
 import { useWideLayout } from '@/lib/useWideLayout';
 import { artScale, NIGHT_MAX_WIDTH, NightWordArt } from '@/components/learn/NightWordCard';
 import PlainWordArt from '@/components/learn/PlainWordArt';
+
+// The grey that Race day's drawings bring along, day and night
+const RACE_GROUND = SKINS.verseny.colors.light?.bg;
 
 // The word's picture on the revealed answer of the looks that have word pictures (Folk night has none yet): only the word's own
 // picture in this look's style (never the default scene or another look's picture), not on a card with a photo, and gone on a
@@ -26,12 +30,12 @@ export function useWrongAnswerPicture(item: PcicItem | undefined, shrink?: numbe
   const g = useGrammarColors();
   const { height, fontScale } = useWindowDimensions();
   const wide = useWideLayout();
-  if (!look || !item || item.image || look === 'race' || look === 'folk') return null;
+  if (!look || !item || item.image || look === 'folk') return null;
   const source = look === 'night' ? wordArtFor(item.id) : ownWordArtFor(item.id, look);
   if (!source) return null;
   const room = wide ? 1 : artScale(height, fontScale);
   if (room === 0) return null;
-  return { source, scale: shrink === undefined ? room : 1, shrink, ground: look === 'night' ? g.extra.tabBar : look === 'line' ? undefined : g.extra.artBg ?? g.bg };
+  return { source, scale: shrink === undefined ? room : 1, shrink, ground: look === 'race' ? RACE_GROUND : look === 'night' ? g.extra.tabBar : look === 'line' ? undefined : g.extra.artBg ?? g.bg };
 }
 
 // A right answer's picture, under the word (a wrong one has it on top of the box: useWrongAnswerPicture).
