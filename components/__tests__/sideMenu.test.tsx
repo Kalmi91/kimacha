@@ -44,7 +44,7 @@ import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(30000);
 const flush = makeFlush(8);
-const LOOKS: SkinId[] = ['night', 'vonal', 'edes', 'radio'];
+const LOOKS: SkinId[] = ['night', 'vonal', 'edes', 'radio', 'verseny'];
 const style = (n: { props: { style?: unknown } }) => (StyleSheet.flatten(n.props.style as ViewStyle) ?? {}) as ViewStyle;
 
 (window as unknown as { location: unknown }).location = { search: '', hostname: 'localhost', pathname: '/' };

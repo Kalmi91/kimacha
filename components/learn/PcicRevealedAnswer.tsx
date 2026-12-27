@@ -91,8 +91,8 @@ export default function PcicRevealedAnswer({
             // identical (same shadow offset, the row spans the card's full width).
             // The theme's button variant: senior = stacked + icon, zen = text only,
             // the "Knew it" underlined.
-            // One line and Sweet: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
-            const filled = look === 'line' || look === 'sweet' || look === 'radio';
+            // Every look but Night: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
+            const filled = !!look && look !== 'night';
             const fill = !filled ? (gr === 'good' ? 'b' : 'a') : gr === 'good' ? 'a' : 'paper';
             const labelColor = actionTextColor(g, fill, variant);
             return (

@@ -49,6 +49,11 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = 'Bitter-Bold';
     changed = true;
   }
+  // Race day: the same, on its three weights.
+  if (skin.boldAs === 'barlow' && family === 'BarlowCondensed' && (bold || flat?.fontWeight === '600')) {
+    next.fontFamily = 'BarlowCondensed-Bold';
+    changed = true;
+  }
   if (bold && nested && skin.boldAs === 'accent' && !flat?.color) {
     next.color = skin.colors[mode === 'dark' ? 'dark' : 'light']!.a;
     changed = true;

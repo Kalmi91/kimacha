@@ -6,6 +6,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { useWideLayout, wideZoom } from '@/lib/useWideLayout';
 import { useSkin } from '@/lib/useSkin';
 import { BrutalButton, type BrutalFill } from '@/components/grammar/Brutal';
+import SlantFill from '@/components/SlantFill';
 import ExamButton from '@/components/exam/ExamButton';
 import { useSkinDecor } from '@/components/skins';
 import { legibleOn } from '@/constants/Skins';
@@ -57,13 +58,13 @@ export type DockActionButtonProps = {
 export function DockActionButton({ label, onPress, tone, color, testID, disabled, brutalFill }: DockActionButtonProps) {
   const g = useGrammarColors();
   const checkFill = useSkinDecor().checkFill;
-  // Sweet and Kitchen radio: the main button is the look's colour (raspberry, green), not the ink.
+  // Sweet, Kitchen radio, Race day: the main button is the look's colour (raspberry, green, orange), not the ink.
   const look = useSkin().skin.look;
-  const sweet = look === 'sweet' || look === 'radio';
+  const own = look === 'sweet' || look === 'radio' || look === 'race';
   const text = label ?? defaultActionLabel(tone);
   return g.brutal ? (
     // Check = ink fill, Next = the fill.
-    <BrutalButton testID={testID ?? 'learn-docked-action'} label={text} fill={brutalFill ?? (tone === 'next' || sweet ? 'a' : checkFill ?? 'ink')} icon={tone === 'next' ? '→' : '✓'} disabled={disabled} onPress={onPress} />
+    <BrutalButton testID={testID ?? 'learn-docked-action'} label={text} fill={brutalFill ?? (tone === 'next' || own ? 'a' : checkFill ?? 'ink')} icon={tone === 'next' ? '→' : '✓'} disabled={disabled} onPress={onPress} />
   ) : (
     <Pressable
       testID={testID}
@@ -102,11 +103,12 @@ type Props = {
 };
 
 // The button pair of the three looks: side by side; long labels or a large system font put them under each other, never cut.
-// Night: equal width, outlined + filled accent. Kitchen radio: the same, thicker frame, rounded square. Sweet: equal pills, white + raspberry. One line: plain text + a black pill.
+// Night: equal width, outlined + filled accent. Kitchen radio: the same, thicker frame, rounded square. Sweet: equal pills, white + raspberry. One line: plain text + a black pill. Race day: equal parallelograms, white + orange.
 function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 'label' | 'onPress' | 'secondary'>> & Pick<Props, 'testID'>) {
   const g = useGrammarColors();
   const { width, fontScale } = useWindowDimensions();
-  const { look } = useSkin().skin;
+  const { look, shape } = useSkin().skin;
+  const race = look === 'race';
   const line = look === 'line';
   // Room for the text in a half-width button (17 px bold is about 9 px a letter).
   const half = (Math.min(width, PAIR_MAX_WIDTH) - 40 - 12) / 2 - 20;
@@ -120,13 +122,15 @@ function ButtonPair({ label, onPress, testID, secondary }: Required<Pick<Props, 
         styles.pairBtn,
         stacked || line ? null : styles.pairHalf,
         { borderColor: g.a, backgroundColor: filled ? g.a : 'transparent' },
-        look !== 'night' && look !== 'radio' && styles.pill,
+        look !== 'night' && look !== 'radio' && !race && styles.pill,
         look === 'sweet' && { borderColor: filled ? g.a : g.paper, backgroundColor: filled ? g.a : g.paper },
         look === 'radio' && [styles.radioBtn, !filled && { backgroundColor: g.paper }],
         line && (filled ? styles.linePill : styles.linePlain),
+        race && styles.raceBtn,
       ]}
     >
-      <Text style={[styles.pairText, { color: filled ? g.onA : line ? g.mu : g.a }]}>{text}</Text>
+      {race ? <SlantFill testID={id && `${id}-slant`} color={filled ? g.a : g.paper} cut={shape.slant ?? 0} height={58} /> : null}
+      <Text style={[styles.pairText, race && styles.raceText, { color: filled ? g.onA : line ? g.mu : race ? g.ink : g.a }]}>{text}</Text>
     </Pressable>
   );
   return (
@@ -211,6 +215,8 @@ const styles = StyleSheet.create({
   pairHalf: { flex: 1 },
   pill: { borderRadius: 999 },
   radioBtn: { minHeight: 62, borderWidth: 2, borderRadius: 12 },
+  raceBtn: { minHeight: 58, borderWidth: 0, borderRadius: 0, paddingHorizontal: 18, backgroundColor: 'transparent' },
+  raceText: { fontSize: 21 },
   lineRow: { justifyContent: 'space-between', alignItems: 'center' },
   linePill: { paddingHorizontal: 30 },
   linePlain: { borderWidth: 0, paddingHorizontal: 8 },

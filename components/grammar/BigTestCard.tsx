@@ -7,6 +7,8 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import SlantFill from '@/components/SlantFill';
+import { useSkin } from '@/lib/useSkin';
 import { useTheme } from '@/lib/ThemeContext';
 import { hasBigTest } from '@/lib/grammar/bigTest';
 import { bigTestStartRoute } from '@/lib/grammar/bigTestRoute';
@@ -17,6 +19,7 @@ export default function BigTestCard({ learnedLang, running, level, ready }: { le
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  const { slant } = useSkin().skin.shape;
   const router = useRouter();
   const s = t().bigTest;
   if (!hasBigTest(learnedLang)) return null;
@@ -40,9 +43,10 @@ export default function BigTestCard({ learnedLang, running, level, ready }: { le
         testID="big-test-start"
         accessibilityRole="button"
         accessibilityLabel={label}
-        style={[styles.button, g.brutal && styles.brutalButton, softEdgeStyle(g), { backgroundColor: colors.tint }]}
+        style={[styles.button, g.brutal && styles.brutalButton, softEdgeStyle(g), { backgroundColor: colors.tint }, slant ? styles.slanted : null]}
         onPress={() => router.push(bigTestStartRoute(running, ready) as never)}
       >
+        {slant ? <SlantFill color={colors.tint} cut={slant} /> : null}
         <Text style={[styles.title, { color: colors.onTint }]}>{label}</Text>
       </Pressable>
     </>
@@ -69,6 +73,7 @@ const styles = StyleSheet.create({
   // both are finger targets on a phone, so neither may be smaller than the tap target
   lastResult: { minHeight: tapTarget, justifyContent: 'center' },
   // the brutal skin has square buttons everywhere else on the tab
+  slanted: { backgroundColor: 'transparent', borderWidth: 0 },
   brutalButton: { borderRadius: 0 },
   button: { minHeight: tapTarget, justifyContent: 'center', borderRadius: radius.md, paddingVertical: spacing.sm, alignItems: 'center', marginTop: spacing.sm },
 });

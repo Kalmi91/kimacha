@@ -7,13 +7,13 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { useWebSoundHint } from '@/lib/webSoundHint';
 
 // Row 768: one short line on a web card whose read-aloud cannot be heard (lib/webSoundHint.ts); nothing on Android.
-export default function WebSoundHint({ langs, color }: { langs: string[]; color: string }) {
+export default function WebSoundHint({ langs, color, ground }: { langs: string[]; color: string; ground?: string }) {
   const hint = useWebSoundHint(langs);
   const g = useGrammarColors();
   if (!hint) return null;
   const s = t().audio;
   const text = hint.kind === 'noVoice' ? s.webNoVoice(hint.lang) : hint.kind === 'noEngine' ? s.webNoEngine : s.webTap;
-  return <Text testID="web-sound-hint" style={[styles.hint, { color: legibleOn(color, g.paper) }]}>{text}</Text>;
+  return <Text testID="web-sound-hint" style={[styles.hint, { color: legibleOn(color, ground ?? g.paper) }]}>{text}</Text>;
 }
 
 const styles = StyleSheet.create({

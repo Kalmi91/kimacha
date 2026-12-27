@@ -81,6 +81,8 @@ it.each([
   ['edes-light', 'edes'],
   ['radio-light', 'radio'],
   ['radio-dark', 'radio'],
+  ['verseny-light', 'verseny'],
+  ['verseny-dark', 'verseny'],
 ])('%s: the gap under the screen has the look\'s own background', async (theme, skin) => {
   const style = await frame(theme, skin);
   expect(style.paddingBottom).toBe(48);
@@ -102,6 +104,8 @@ it.each([
   ['edes-light', 'edes', false],
   ['radio-light', 'radio', false],
   ['radio-dark', 'radio', true],
+  ['verseny-light', 'verseny', false],
+  ['verseny-dark', 'verseny', true],
 ])('%s: the navigator has the look\'s own background', async (theme, skin, dark) => {
   await frame(theme, skin);
   expect(mockNavTheme).toEqual({ dark, colors: { background: grammarColorsFor(theme as never).bg } });

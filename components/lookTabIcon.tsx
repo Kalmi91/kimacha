@@ -5,18 +5,28 @@ import lightWeight from 'expo-symbols/androidWeights/light';
 import GradientFill from '@/components/GradientFill';
 import type { useGrammarColors } from '@/lib/grammarColors';
 import { gradientStyle } from '@/lib/gradientStyle';
-import type { useSkin } from '@/lib/useSkin';
+import SlantFill from '@/components/SlantFill';
+import type { Skin } from '@/constants/Skins';
+
+/** Kitchen radio and Race day: a filled bar in a dark colour, the active item on a square of its own colour. null = the other looks. */
+export function filledBar(look: Skin['look'], g: ReturnType<typeof useGrammarColors>) {
+  if (look === 'radio') return { active: g.b, onActive: g.onB, rest: g.extra.onTabBar ?? g.onA, radius: 16 };
+  if (look === 'race') return { active: g.a, onActive: g.onA, rest: g.extra.onTabBar, radius: 0 };
+  return null;
+}
 
 // A tab's icon in the looks with light icons (skin.tabIcons 'alt'), for the tab bar and the side menu alike.
 // A plain function, not a component: the tab bar's view tree stays as it is.
-export function lookTabIcon(name: SymbolViewProps['name'], focused: boolean, look: ReturnType<typeof useSkin>['skin']['look'], g: ReturnType<typeof useGrammarColors>) {
+export function lookTabIcon(name: SymbolViewProps['name'], focused: boolean, look: Skin['look'], g: ReturnType<typeof useGrammarColors>) {
   const light = { ios: 'light', android: lightWeight } as const;
-  const radio = look === 'radio';
-  if (!focused) return <SymbolView name={name} tintColor={radio ? g.extra.onTabBar ?? g.onA : g.mu} size={28} weight={light} />;
-  if (radio) {
+  const bar = filledBar(look, g);
+  if (!focused) return <SymbolView name={name} tintColor={bar?.rest ?? g.mu} size={28} weight={light} />;
+  if (bar) {
+    const slanted = look === 'race';
     return (
-      <View testID="tab-icon-active" collapsable={false} style={[styles.square, { backgroundColor: g.b }]}>
-        <SymbolView name={name} tintColor={g.onB} size={28} weight={light} />
+      <View testID="tab-icon-active" collapsable={false} style={[styles.square, slanted ? null : { backgroundColor: bar.active }]}>
+        {slanted ? <SlantFill color={bar.active} cut={10} /> : null}
+        <SymbolView name={name} tintColor={bar.onActive} size={28} weight={light} />
       </View>
     );
   }

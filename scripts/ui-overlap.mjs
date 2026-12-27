@@ -750,7 +750,9 @@ function pageAnalyze(checks, opts = {}) {
       const layers = [];
       for (let i = 0; i < chain.length; i++) {
         if (chain[i].matches('[data-testid^="decor-"]') || css[i].backgroundImage !== 'none') return null;
-        const c = parseColor(css[i].backgroundColor);
+        // Race day's slanted fill lies behind the text as a sibling (components/SlantFill.tsx); the last one is over its edge
+        const slant = [...chain[i].querySelectorAll(':scope > * > * > [data-testid="slant-color"]')].pop();
+        const c = parseColor(slant ? getComputedStyle(slant).backgroundColor : css[i].backgroundColor);
         if (!c) return null;
         if (c.a <= 0) continue;
         const eff = { ...c, a: c.a * suffix[i] };

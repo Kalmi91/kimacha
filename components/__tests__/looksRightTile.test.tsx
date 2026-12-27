@@ -35,7 +35,7 @@ it('Night: the tile is the gradient of the label, with its text colour', () => {
   expect(ink(/^Correct$/)).toBe(onA);
 });
 
-it.each(['vonal', 'edes', 'radio'])('%s: the tile and the label have one fill and one text colour', (look) => {
+it.each(['vonal', 'edes', 'radio', 'verseny'])('%s: the tile and the label have one fill and one text colour', (look) => {
   const { view, box, ink } = draw(look);
   expect(view.queryByTestId('right-fill-gradient')).toBeNull();
   expect(box('tile').backgroundColor).toBe(box('label').backgroundColor);

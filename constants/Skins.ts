@@ -10,7 +10,7 @@ export type SkinId =
   | 'brutal' | 'deco' | 'loteria' | 'senior' | 'konnyu' | 'retro95' | 'y2k' | 'kawaii'
   | 'gamer' | 'botanikus' | 'zen' | 'diszlexia' | 'szocreal' | 'plakat' | 'csillampony'
   | 'bauhaus' | 'popart' | 'szecesszio' | 'kalocsai' | 'memphis' | 'kodex' | 'graffiti'
-  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'classic';
+  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'verseny' | 'classic';
 
 export type SkinGroupId = 'looks' | 'ajanlott' | 'muveszet' | 'kultura' | 'hangulat' | 'olvasas';
 
@@ -56,6 +56,8 @@ export type SkinShape = {
   // night: the continuous progress bar's height and corner (read with colors.extra.progressTrack / progressFill).
   barHeight?: number;
   barRadius?: number;
+  // verseny: the push buttons are parallelograms leaning right, this many px at each side (components/SlantFill.tsx).
+  slant?: number;
 };
 
 export type SkinFonts = { title: string | null; word: string | null; body: string | null };
@@ -87,12 +89,12 @@ export type Skin = {
   soft?: { radius: number };
   // Night: the alternative tab icon set + capsule (app/(tabs)/_layout.tsx).
   tabIcons?: 'alt';
-  // The four looks (E Rooftop night, H One line, D Sweet, A Kitchen radio): their own header, new-word card and tab bar.
+  // The five looks (E Rooftop night, H One line, D Sweet, A Kitchen radio, B Race day): their own header, new-word card and tab bar.
   // Everything new hangs on this field; a theme without it looks as before.
-  look?: 'night' | 'line' | 'sweet' | 'radio';
+  look?: 'night' | 'line' | 'sweet' | 'radio' | 'race';
   // A one-weight font: how a bold part stands out (a bold file of its own, or the accent colour). It goes with the font
   // into a mix.
-  boldAs?: 'jost' | 'accent' | 'bitter';
+  boldAs?: 'jost' | 'accent' | 'bitter' | 'barlow';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -345,6 +347,40 @@ export const SKINS: Record<SkinId, Skin> = {
     look: 'radio',
     boldAs: 'bitter',
   },
+  // Race day (look B): steel ground, black bar and word panel, orange for the main button, slanted buttons, Barlow
+  // Condensed italic on the whole screen. Orange does not read as text on white or steel: there the ink is used.
+  verseny: {
+    id: 'verseny',
+    group: 'looks',
+    modes: ['light', 'dark'],
+    colors: {
+      light: {
+        bg: '#C9CED6', paper: '#FFFFFF', ink: '#0E1116', mu: '#454C57', a: '#FF5A1F', onA: '#0E1116', b: '#0E1116', onB: '#FFFFFF', border: '#0E1116',
+        extra: {
+          progressTrack: '#FFFFFF', progressFill: '#FF5A1F', wrong: '#A02A08', danger: '#F0443A', statusBar: '#C9CED6', tabBar: '#0E1116', onTabBar: '#C9CED6', feedbackPaper: '#EEF0F3',
+          plainBlank: '1', barEdge: '#0E1116', panel: '#0E1116', onPanel: '#FFFFFF', panelMu: '#C9CED6',
+        },
+      },
+      // The night race: the track in the dark, the same orange.
+      dark: {
+        bg: '#14181F', paper: '#1F252E', ink: '#F4F6F9', mu: '#A9B1BD', a: '#FF5A1F', onA: '#0E1116', b: '#C9CED6', onB: '#0E1116', border: '#6E7888',
+        extra: {
+          progressTrack: '#0B0E13', progressFill: '#FF5A1F', wrong: '#FF8A5C', success: '#4ADE80', danger: '#FF8A7A', warning: '#FBBF24', statusBar: '#14181F', tabBar: '#07090C', onTabBar: '#C9CED6',
+          feedbackPaper: '#333B48', plainBlank: '1', barEdge: '#6E7888', panel: '#262D38', onPanel: '#FFFFFF', panelMu: '#C9CED6',
+        },
+      },
+    },
+    shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 0, slant: 12 },
+    fonts: { title: 'BarlowCondensed-ExtraBold', word: 'BarlowCondensed-ExtraBold', body: 'BarlowCondensed' },
+    // a condensed font looks smaller than the others at the same size; displayScale takes it back on the large title and word
+    fontScale: 1.12,
+    displayScale: 0.9,
+    letterSpacing: 0,
+    soft: { radius: 2 },
+    tabIcons: 'alt',
+    look: 'race',
+    boldAs: 'barlow',
+  },
   botanikus: {
     id: 'botanikus',
     group: 'hangulat',
@@ -559,7 +595,7 @@ export const SKIN_IDS = Object.keys(SKINS) as SkinId[];
 
 // Order in Settings (groups).
 export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
-  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio'] },
+  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny'] },
   { id: 'ajanlott', skins: ['brutal', 'deco', 'szocreal', 'csillampony', 'ukiyoe'] },
   { id: 'muveszet', skins: ['plakat', 'bauhaus', 'popart', 'szecesszio', 'memphis', 'kodex', 'graffiti'] },
   { id: 'kultura', skins: ['loteria', 'kalocsai'] },
@@ -567,8 +603,8 @@ export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
   { id: 'olvasas', skins: ['senior', 'konnyu', 'diszlexia'] },
 ];
 
-// The first-start picker: the three looks (the older themes are in Settings).
-export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio'];
+// The first-start picker: the five looks (the older themes are in Settings).
+export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio', 'verseny'];
 
 // The fallback of a user who never chose a theme (and existed before the looks).
 export const DEFAULT_SKIN: SkinId = 'brutal';

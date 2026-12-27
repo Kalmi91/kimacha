@@ -8,6 +8,7 @@ import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
 import { ProgressBar } from '@/components/grammar/Themed';
 import { useSkin } from '@/lib/useSkin';
 import { ON_FILL } from '@/constants/GrammarPalettes';
+import { legibleOn } from '@/constants/Skins';
 import type { PcicLevel } from '@/data/pcic';
 
 type ColorScheme = (typeof Colors)['light'];
@@ -37,11 +38,11 @@ export default function LevelRow({ level, name = level, label, introduced, total
   const { look } = useSkin().skin;
   // brutalist palette: a box (active = the fill) + the progress bar.
   if (g.brutal) {
-    // Night, Kitchen radio: their bar has the colour of the filled row and vanished on it, so the active and the done
+    // Night, Kitchen radio, Race day: their bar has the colour of the filled row and vanished on it, so the active and the done
     // row stay on paper, and the frame, the name, the check and the bar carry the colour.
-    const outlined = look === 'night' || look === 'radio';
+    const outlined = look === 'night' || look === 'radio' || look === 'race';
     const tone = !outlined ? undefined : done ? (look === 'night' ? colors.successFill : colors.success) : active ? g.a : undefined;
-    const ink = outlined ? tone ?? g.ink : done ? ON_FILL : active ? g.onFill : g.ink;
+    const ink = outlined ? (tone && legibleOn(tone, g.paper)) ?? g.ink : done ? ON_FILL : active ? g.onFill : g.ink;
     const muted = outlined ? g.mu : done ? ON_FILL : active ? g.onFill : g.mu;
     return (
       <BrutalBox
@@ -52,7 +53,7 @@ export default function LevelRow({ level, name = level, label, introduced, total
         boxStyle={[
           styles.brutalBox,
           done && !outlined && { backgroundColor: colors.successFill },
-          tone ? { borderColor: tone, borderWidth: look === 'radio' ? 3 : 2 } : null,
+          tone ? { borderColor: tone, borderWidth: look === 'radio' || look === 'race' ? 3 : 2 } : null,
         ]}
         onPress={onPress}
       >

@@ -50,7 +50,7 @@ import { makeFlush } from '@/test-utils/flush';
 jest.setTimeout(30000);
 const flush = makeFlush(8);
 const ALL = Object.keys(SKINS) as SkinId[];
-const LOOKS: SkinId[] = ['night', 'vonal', 'edes', 'radio'];
+const LOOKS: SkinId[] = ['night', 'vonal', 'edes', 'radio', 'verseny'];
 
 async function useSkinId(skin: SkinId) {
   await getDb().setGrammarPalette(skin === 'classic' ? 'classic' : 'brand');
