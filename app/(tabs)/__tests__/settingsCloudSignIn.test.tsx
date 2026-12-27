@@ -16,7 +16,7 @@ import { Platform } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { setPcicTarget } from '@/data/pcic';
-import { resetGuestStateForTests, setCloudGuest, subscribeSignInRequests } from '@/lib/cloud/guest';
+import { resetGuestStateForTests, setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
 import { getDb } from '@/lib/database';
 import { FeedbackHeaderProvider } from '@/lib/feedbackHeader';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -70,10 +70,10 @@ describe('Settings: the web guest sign-in row', () => {
 
     act(() => setCloudGuest(true));
     const requested = jest.fn();
-    const off = subscribeSignInRequests(requested);
+    const off = subscribeGateRequests(requested);
     fireEvent.press(screen.getByText('Sign in'));
     off();
-    expect(requested).toHaveBeenCalledTimes(1);
+    expect(requested.mock.calls).toEqual([['choose']]);
   });
 
   it('is gone once the user is signed in (not a guest)', async () => {

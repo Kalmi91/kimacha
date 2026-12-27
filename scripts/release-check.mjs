@@ -4,7 +4,7 @@
  *
  * It runs the exported site on the real Worker (`wrangler dev`: the same code, routes and database as live, all local) and
  * drives it in headless Chrome:
- *   first-visit   the how-to video, the onboarding, the first word, every tab, a grammar lesson; no error on the way
+ *   first-visit   the onboarding, the first word, every tab, a grammar lesson; no error on the way
  *   account       create an account, learn a word, reload, then sign in from a clean browser: the word is still learned
  *   small-screen  the how-to video fails on a small phone: Skip can still be tapped (PR 452)
  *   packs-*       the lesson files fail / never answer: "Try again" shows up in time and works (the endless "Loading...")
@@ -199,7 +199,7 @@ const word = `document.querySelector('[data-testid="intro-word"]')?.textContent`
 
 // English speaker learning Hungarian: the pair most learners have.
 async function onboard(page) {
-  for (const id of ['onboarding-lang-en', 'onboarding-target-hu', 'onboarding-start', 'onboarding-intro-start', 'onboarding-theme-next', 'level-row-A1']) await page.tap(id);
+  for (const id of ['onboarding-lang-en', 'onboarding-target-hu', 'onboarding-know-new', 'onboarding-theme-next']) await page.tap(id);
   await page.until(`${has('intro-word')} || ${has('learn-tip')}`, 'no first word after the onboarding');
   if (await page.eval(has('learn-tip'))) await page.tap('learn-tip-off');
 }
@@ -207,7 +207,6 @@ async function onboard(page) {
 async function firstVisit(page) {
   await page.reset();
   await page.open();
-  await page.tap('howto-skip');
   await onboard(page);
   const first = await page.eval(word);
   await page.tap('intro-learned');
@@ -273,6 +272,7 @@ async function account(page) {
 async function smallScreen(page) {
   await page.reset();
   await page.open();
+  await page.tap('onboarding-video');
   await page.tap('howto-play');
   await page.until(has('howto-failed'), 'a video that does not load gives no message');
   await page.settle();
@@ -290,14 +290,13 @@ const recovers = (faultPath, how, stored) => async (page) => {
   page.faults = [];
   await page.tap('cloud-retry');
   // a made-up session is refused by the server, so both ways end on a screen that leads on
-  await page.until(`${has('howto-skip')} || ${has('cloud-welcome')}`, '"Try again" does not lead on');
+  await page.until(`${has('onboarding-lang-en')} || ${has('cloud-welcome')}`, '"Try again" does not lead on');
 };
 
 async function apiSilent(page) {
   await page.reset();
   page.faults = [{ path: /^\/api\//, how: 'silent' }];
   await page.open();
-  await page.tap('howto-skip');
   await onboard(page);
 }
 
