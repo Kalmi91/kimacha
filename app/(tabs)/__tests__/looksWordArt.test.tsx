@@ -136,13 +136,13 @@ describe.each(['vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('Learn tab
     expect(RN.StyleSheet.flatten(wrong.getByTestId('sad-figure').props.style).height).toBe(22);
   });
 
-  it('the revealed answer of a word without a picture or with a photo has none', async () => {
+  it('the revealed answer of a word without a picture has none, of a card with a photo the own drawing', async () => {
     mockFirst = { ...NO_ART, order: 0 };
     const view = await reveal(skin);
     expect(view.queryByTestId('word-art')).toBeNull();
     view.unmount();
     mockFirst = { ...CAT, image: mockPhoto };
-    expect((await reveal(skin)).queryByTestId('word-art')).toBeNull();
+    expect(picture(await reveal(skin))).toBe(ownWordArtFor(CAT.id, look));
   });
 
   it('on a short screen or with a huge font the picture goes, on the card and on the answer', async () => {

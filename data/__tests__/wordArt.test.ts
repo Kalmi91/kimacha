@@ -1,6 +1,6 @@
 // The gate of data/wordArt.ts (the Rooftop-night word pictures): every picture file exists, is a small webp and is used once,
 // every card id exists in its level list with an English meaning the generator saw for that picture; no card id has two pictures;
-// and no card of the four languages is left without a picture (a card with a photo shows the photo).
+// and no card of the four languages is left without a picture (a card with a photo shows its drawing on the answer).
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_SCENE, WORD_ART, wordArtFor } from '../wordArt';
@@ -79,7 +79,6 @@ describe('data/wordArt.ts word pictures', () => {
         setPcicTarget(target);
         const item = findPcicItem(id);
         if (!item) bad.push(`${id}: no such card`);
-        else if (item.image) bad.push(`${id}: the card has a photo`);
         else if (!MEANINGS[k]?.includes(item.en)) bad.push(`${id}: "${item.en}" is not a meaning of ${k}`);
         else if (MEANING[k] && !MEANING[k].test(item.en.toLowerCase())) bad.push(`${id}: "${item.en}" does not fit ${k}`);
       }
@@ -87,9 +86,9 @@ describe('data/wordArt.ts word pictures', () => {
     expect(bad).toEqual([]);
   });
 
-  it.each(Object.values(TARGET))('every %s card has a picture or a photo, on every level', (target) => {
+  it.each(Object.values(TARGET))('every %s card has a picture, a card with a photo too, on every level', (target) => {
     setPcicTarget(target);
-    const missing = PCIC_LEVELS.flatMap((level) => pcicItemsForLevel(level).filter((item) => !item.image && !wordArtFor(item.id)).map((item) => `${level} ${item.id}: ${item.en}`));
+    const missing = PCIC_LEVELS.flatMap((level) => pcicItemsForLevel(level).filter((item) => !wordArtFor(item.id)).map((item) => `${level} ${item.id}: ${item.en}`));
     expect(missing).toEqual([]);
   });
 

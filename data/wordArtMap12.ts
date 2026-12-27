@@ -3,7 +3,7 @@ import type { WordArt } from './wordArt';
 
 export const WORD_ART_12: Record<string, WordArt> = {
   'warm-climate-welcome': { get source() { return require('../assets/word-art/rooftop/12/warm-climate-welcome.webp'); }, ids: ['o2504'] },
-  'warm-corn-drink': { get source() { return require('../assets/word-art/rooftop/12/warm-corn-drink.webp'); }, ids: ['h20542', 'd102263'] },
+  'warm-corn-drink': { get source() { return require('../assets/word-art/rooftop/12/warm-corn-drink.webp'); }, ids: ['h20542', 'd102263', 'o2263'] },
   warning: { get source() { return require('../assets/word-art/rooftop/12/warning.webp'); }, ids: ['o5183', 'h22995', 'e10132', 'd322995'] },
   warrant: { get source() { return require('../assets/word-art/rooftop/12/warrant.webp'); }, ids: ['e13164'] },
   'warranty-guarantee': { get source() { return require('../assets/word-art/rooftop/12/warranty-guarantee.webp'); }, ids: ['o2478', 'h21318', 'e8835', 'd321318'] },

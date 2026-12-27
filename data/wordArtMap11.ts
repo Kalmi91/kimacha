@@ -315,7 +315,7 @@ export const WORD_ART_11: Record<string, WordArt> = {
   'topic-subject': { get source() { return require('../assets/word-art/rooftop/11/topic-subject.webp'); }, ids: ['h21650', 'o379', 'e13141', 'd100379'] },
   'torn-cracked': { get source() { return require('../assets/word-art/rooftop/11/torn-cracked.webp'); }, ids: ['h20809', 'o2930', 'd102930', 'o4955'] },
   tornado: { get source() { return require('../assets/word-art/rooftop/11/tornado.webp'); }, ids: ['o5264', 'd105264'] },
-  tortilla: { get source() { return require('../assets/word-art/rooftop/11/tortilla.webp'); }, ids: ['d100938'] },
+  tortilla: { get source() { return require('../assets/word-art/rooftop/11/tortilla.webp'); }, ids: ['d100938', 'o938'] },
   'tortilla-chip': { get source() { return require('../assets/word-art/rooftop/11/tortilla-chip.webp'); }, ids: ['o5019', 'd105019'] },
   'tortilla-seller': { get source() { return require('../assets/word-art/rooftop/11/tortilla-seller.webp'); }, ids: ['h22861', 'o4430', 'd104430'] },
   'tortilla-shop': { get source() { return require('../assets/word-art/rooftop/11/tortilla-shop.webp'); }, ids: ['o1552', 'd101552'] },
