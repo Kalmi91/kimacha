@@ -10,6 +10,7 @@ import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { gradientStyle } from '@/lib/gradientStyle';
 import GradientFill from '@/components/GradientFill';
+import SlantFill from '@/components/SlantFill';
 import { useSkin } from '@/lib/useSkin';
 import { useTheme } from '@/lib/ThemeContext';
 
@@ -108,6 +109,7 @@ export function BrutalBox({
   onPress,
   disabled,
   action = false,
+  slanted = action,
   testID,
   accessibilityLabel,
   accessibilityState,
@@ -126,6 +128,8 @@ export function BrutalBox({
   disabled?: boolean;
   // push button (BrutalButton, the Knew it / Didn't know buttons): the theme's button variant applies to it.
   action?: boolean;
+  // the theme's slant on a box that is a push button without the variants (default: `action`).
+  slanted?: boolean;
   testID?: string;
   accessibilityLabel?: string;
   accessibilityState?: AccessibilityState;
@@ -138,6 +142,9 @@ export function BrutalBox({
   const radius = radiusStyle(kind === 'button' ? shape.buttonRadius : shape.radius);
   const borderRole = (kind === 'button' && fill === 'paper' && shape.secondaryBorderColor) || shape.borderColor;
   const shift = textOnly ? 0 : (offset * shape.shadowOffset) / BRUTAL_SHADOW;
+  // verseny: a push button is a parallelogram behind the content; a white one gets an edge, it may stand on a white card.
+  const slant = slanted && !textOnly ? shape.slant : undefined;
+  const ownFill = slant ? StyleSheet.flatten(boxStyle)?.backgroundColor : undefined;
   const front: StyleProp<ViewStyle> = [
     {
       backgroundColor: textOnly ? 'transparent' : fillColor(g, fill),
@@ -149,7 +156,14 @@ export function BrutalBox({
     },
     boxStyle,
     wide ? { minHeight: Math.max(48, minHeightOf(boxStyle)) } : null,
+    slant ? styles.slanted : null,
   ];
+  const content = (
+    <>
+      {slant ? <SlantFill color={typeof ownFill === 'string' ? ownFill : fillColor(g, fill)} edge={fill === 'paper' ? roleColor(g, borderRole) : undefined} cut={slant} /> : null}
+      {children}
+    </>
+  );
   return (
     <View style={[{ marginRight: shift, marginBottom: shift }, wide ? { alignSelf: 'stretch' } : null, style]}>
       {dashed || shift <= 0 ? null : (
@@ -176,11 +190,11 @@ export function BrutalBox({
           onPress={onPress}
           style={front}
         >
-          {children}
+          {content}
         </Pressable>
       ) : (
         <View testID={testID} accessibilityLabel={accessibilityLabel} style={front}>
-          {children}
+          {content}
         </View>
       )}
     </View>
@@ -482,6 +496,7 @@ export function ContinuousBar({
 }
 
 const styles = StyleSheet.create({
+  slanted: { backgroundColor: 'transparent', borderWidth: 0, borderRadius: 0 },
   card: { padding: 14, gap: 6 },
   sticker: {
     alignSelf: 'flex-start',

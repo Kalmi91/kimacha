@@ -104,8 +104,8 @@ describe('contrast gate (theme spec)', () => {
 });
 
 describe('theme list', () => {
-  it('28 themes, each has an en + es name, and so does Custom mix', () => {
-    expect(SKIN_IDS).toHaveLength(28);
+  it('29 themes, each has an en + es name, and so does Custom mix', () => {
+    expect(SKIN_IDS).toHaveLength(29);
     for (const id of [...SKIN_IDS, 'mix'] as const) {
       expect(en.skins.names[id]).toBeTruthy();
       expect(es.skins.names[id]).toBeTruthy();
@@ -121,16 +121,16 @@ describe('theme list', () => {
     expect(all).not.toMatch(/[¿¡]/);
   });
 
-  it('the onboarding offer is the 4 new looks, the fallback default is brutal', () => {
-    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio']);
-    expect(ONBOARDING_SKINS).toHaveLength(4);
+  it('the onboarding offer is the 5 new looks, the fallback default is brutal', () => {
+    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio', 'verseny']);
+    expect(ONBOARDING_SKINS).toHaveLength(5);
     for (const id of ONBOARDING_SKINS) expect(SKINS[id]).toBeDefined();
     expect(DEFAULT_SKIN).toBe('brutal');
   });
 
-  it("the groups together cover exactly the 28 ids, without repetition, and a theme's own group matches", () => {
+  it("the groups together cover exactly the 29 ids, without repetition, and a theme's own group matches", () => {
     const flat = SKIN_GROUPS.flatMap((g) => g.skins);
-    expect(flat).toHaveLength(28);
+    expect(flat).toHaveLength(29);
     expect([...flat].sort()).toEqual([...SKIN_IDS].sort());
     for (const group of SKIN_GROUPS) {
       for (const id of group.skins) expect(SKINS[id].group).toBe(group.id);
@@ -138,12 +138,13 @@ describe('theme list', () => {
     expect(SKIN_GROUPS.map((g) => g.id)).toEqual(['looks', 'ajanlott', 'muveszet', 'kultura', 'hangulat', 'olvasas']);
   });
 
-  it('the font names are among the 30 registered names (Spectral-Light instead of ShipporiMincho)', () => {
+  it('the font names are among the 33 registered names (Spectral-Light instead of ShipporiMincho)', () => {
     const registered = new Set([
       'PoiretOne', 'JosefinSans', 'AlfaSlabOne', 'Atkinson', 'Atkinson-Bold', 'Lexend', 'VT323',
       'Syne-ExtraBold', 'Fredoka-Medium', 'Orbitron-Bold', 'Cormorant-MediumItalic', 'Spectral-Light', 'Playfair-Black',
       'Oswald-Bold', 'RussoOne', 'Pacifico', 'Jost', 'Jost-Bold', 'Bangers', 'CinzelDecorative-Bold', 'Marcellus',
       'YesevaOne', 'RubikMonoOne', 'UnifrakturMaguntia', 'IMFellEnglish', 'RubikSprayPaint', 'PermanentMarker', 'OpenDyslexic', 'Bitter', 'Bitter-Bold',
+      'BarlowCondensed', 'BarlowCondensed-Bold', 'BarlowCondensed-ExtraBold',
     ]);
     for (const id of SKIN_IDS) {
       for (const name of Object.values(SKINS[id].fonts)) {

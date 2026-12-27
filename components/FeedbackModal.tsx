@@ -3,6 +3,7 @@ import { StyleSheet, View, Pressable, TextInput, Modal, Share, Platform, Keyboar
 import { Text } from '@/components/KText';
 import { TitleText, themedInputStyle } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
+import SlantFill from '@/components/SlantFill';
 import { lookArtFor } from '@/constants/lookArt';
 import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
@@ -232,8 +233,9 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
       >
         {look ? (
           // The three looks: a line icon in the shape of the level button (One line: no box).
-          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && { backgroundColor: hovered ? g.a : g.paper, borderColor: hovered ? g.a : g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' ? 24 : look === 'radio' ? 10 : 14 }]}>
-            <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={hovered ? (look === 'line' ? g.b : g.onA) : look === 'night' ? g.b : look === 'sweet' || look === 'radio' ? g.a : g.ink} size={24} />
+          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && look !== 'race' && { backgroundColor: hovered ? g.a : g.paper, borderColor: hovered ? g.a : g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' ? 24 : look === 'radio' ? 10 : 14 }]}>
+            {look === 'race' ? <SlantFill color={hovered ? g.a : g.b} cut={10} /> : null}
+            <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={hovered ? (look === 'line' ? g.b : g.onA) : look === 'night' ? g.b : look === 'race' ? g.onB : look === 'sweet' || look === 'radio' ? g.a : g.ink} size={24} />
           </View>
         ) : g.brutal ? (
           // A square BrutalBox with the fill instead of the circle; the offset is the Learn level chip's, so the shadows match.

@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 
 import { Text } from '@/components/KText';
-import { lookTabIcon } from '@/components/lookTabIcon';
+import { filledBar, lookTabIcon } from '@/components/lookTabIcon';
 import Colors from '@/constants/Colors';
 import type { Skin } from '@/constants/Skins';
 import { useTheme } from '@/lib/ThemeContext';
@@ -40,8 +40,8 @@ export const SIDE_MENU_ROUTES: Record<string, Item> = {
   listening: 'practice',
 };
 
-// A lighter green under the pointer on Kitchen radio's green side bar (translucent white over the bar).
-export const RADIO_HOVER = 'rgba(255,255,255,0.14)';
+// A lighter shade under the pointer on a filled side bar (Kitchen radio's green, Race day's black) (translucent white over the bar).
+export const BAR_HOVER = 'rgba(255,255,255,0.14)';
 
 export default function SideMenu({ active }: { active: Item }) {
   const router = useRouter();
@@ -49,11 +49,11 @@ export default function SideMenu({ active }: { active: Item }) {
   const { look } = useSkin().skin;
   const hasSession = useHasSession();
   const { theme } = useTheme();
-  const radio = look === 'radio';
-  const big = radio || look === 'sweet';
+  const bar = filledBar(look, g);
+  const big = !!bar || look === 'sweet';
   return (
     <View testID="side-menu" accessibilityRole="tablist" style={[styles.bar, { backgroundColor: look === 'line' ? g.bg : look === 'sweet' ? g.paper : look ? g.extra.tabBar ?? g.bg : Colors[theme].background, borderRightColor: g.border }]}>
-      <Text variant="title" style={[sideMenuStyles.appName, { color: radio ? g.extra.onTabBar ?? g.onA : g.ink }]}>Kimacha</Text>
+      <Text variant="title" style={[sideMenuStyles.appName, { color: bar?.rest ?? g.ink }]}>Kimacha</Text>
       {ITEMS.filter(([key]) => key !== 'board' || Platform.OS !== 'web' || hasSession).map(([key, href, lookIcon, plainIcon]) => {
         const focused = key === active;
         const icon = look ? lookIcon : plainIcon;
@@ -71,8 +71,9 @@ export default function SideMenu({ active }: { active: Item }) {
               sideMenuStyles.sideItem,
               styles.item,
               big && styles.itemBig,
-              state.hovered && { backgroundColor: radio ? RADIO_HOVER : g.extra.feedbackPaper ?? g.bg },
-              radio && focused && { backgroundColor: g.b },
+              state.hovered && { backgroundColor: bar ? BAR_HOVER : g.extra.feedbackPaper ?? g.bg },
+              bar && { borderRadius: bar.radius },
+              bar && focused && { backgroundColor: bar.active },
             ]}
           >
             <View style={[styles.slot, big && styles.slotBig]}>{look ? lookTabIcon(symbol, focused, look, g) : <SymbolView name={symbol} tintColor={sideLabelColor(focused, look, g)} size={28} />}</View>
@@ -86,7 +87,8 @@ export default function SideMenu({ active }: { active: Item }) {
 
 /** A side bar label's colour. The older skins have no picked-out accent for text, so theirs is the accent only where it reads. */
 export function sideLabelColor(focused: boolean, look: Skin['look'], g: ReturnType<typeof useGrammarColors>): string {
-  if (look === 'radio') return focused ? g.onB : g.extra.onTabBar ?? g.onA;
+  const bar = filledBar(look, g);
+  if (bar) return focused ? bar.onActive : bar.rest;
   if (!focused) return g.mu;
   return look === 'line' ? g.b : look ? g.a : g.ink;
 }

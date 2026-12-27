@@ -23,10 +23,11 @@ function ArtSide() {
   const g = useGrammarColors();
   const { skin, mode } = useSkin();
   const look = skin.look ?? 'night';
-  const art = lookArtFor(look, mode);
+  // Race day's side is black: the car of the night race shows on it
+  const art = lookArtFor(look, look === 'race' ? 'dark' : mode);
   const onBar = g.extra.onTabBar ?? g.onA;
-  const ink = look === 'radio' ? onBar : g.ink;
-  const accents = look === 'radio' ? [g.b, onBar] : look === 'line' ? [g.b, g.ink] : [g.a, look === 'night' ? g.b : g.ink];
+  const ink = look === 'radio' || look === 'race' ? onBar : g.ink;
+  const accents = look === 'radio' ? [g.b, onBar] : look === 'race' ? [g.a, onBar] : look === 'line' ? [g.b, g.ink] : [g.a, look === 'night' ? g.b : g.ink];
   return (
     <View testID="stage-art" style={[styles.side, { backgroundColor: g.extra.tabBar ?? g.paper, borderRightColor: g.border }]}>
       <Text variant="title" style={[styles.name, { color: ink }]}>Kimacha</Text>

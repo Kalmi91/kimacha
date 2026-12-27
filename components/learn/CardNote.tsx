@@ -21,12 +21,14 @@ type Props = {
   lesson?: NoteLesson;
   image?: WordImage;
   colors: ColorScheme;
+  /** On a panel with its own ground (Race day). */
+  linkColor?: string;
 };
 
-export default function CardNote({ note, lesson, image, colors }: Props) {
+export default function CardNote({ note, lesson, image, colors, linkColor: ownLink }: Props) {
   const g = useGrammarColors();
   if (!note && !image) return null;
-  const linkColor = accentColor(g, colors.tintText);
+  const linkColor = ownLink ?? accentColor(g, colors.tintText);
   return (
     <View style={styles.wrap}>
       {image && (
