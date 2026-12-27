@@ -55,7 +55,7 @@ export function LessonGlossProvider({ lesson, learnedLang, contentLang, children
         }
         return map;
       },
-      open: setShown,
+      open: (info) => setShown(learnedLang === 'hu' ? withoutArticle(info) : info),
     };
   }, [supported, level, glossaryList, learnedLang, contentLang]);
   const close = useCallback(() => setShown(null), []);
@@ -66,6 +66,9 @@ export function LessonGlossProvider({ lesson, learnedLang, contentLang, children
     </LessonGlossContext.Provider>
   );
 }
+
+// The deck's Hungarian nouns carry their article ("az alma"); a lesson shows and says the word alone.
+const withoutArticle = (info: GlossInfo): GlossInfo => ({ ...info, learned: info.learned.replace(/^az? (?=\p{L})/u, '') });
 
 const EMPTY = new Map<string, GlossInfo>();
 
