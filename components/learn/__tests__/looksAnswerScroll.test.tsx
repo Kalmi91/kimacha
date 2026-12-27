@@ -56,6 +56,8 @@ it('when the top of the box would be cut the picture goes, and a taller viewport
   layout();
   act(() => result.current.setViewportH(500));
   expect(result.current.tight).toBe(true);
+  // 40 dp of the box's top would be cut: a wrong answer's picture gets that much lower
+  expect(result.current.shrink).toBe(40);
   layout();
   act(() => result.current.onContentSize());
   // the box starts at 100 and stands whole in the view now
