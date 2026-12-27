@@ -13,7 +13,7 @@ describe('data/wordArtLooks.ts', () => {
     const own = Object.keys(WORD_ART_LOOKS[look]);
     expect(own.length).toBeGreaterThanOrEqual(1262);
     const bad: string[] = [];
-    // a look's pictures may be split into numbered folders: Metro lists the whole folder again for every picture
+    // a look's pictures may be split into numbered folders (see data/wordArt.ts)
     const files = (fs.readdirSync(path.join(DIR, look), { recursive: true }) as string[]).filter((f) => f.endsWith('.webp'));
     const fileOf = new Map(files.map((f) => [path.basename(f, '.webp'), f]));
     for (const k of own) {
@@ -32,8 +32,8 @@ describe('data/wordArtLooks.ts', () => {
     expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...own].sort());
   });
 
-  it('Sweet has its own drawing for every picture', () => {
-    expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS.sweet[k])).toEqual([]);
+  it.each(['sweet', 'radio'] as const)('%s has its own drawing for every picture', (look) => {
+    expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS[look][k])).toEqual([]);
   });
 
   it('a look shows its own drawing or none, never the picture of another look', () => {
