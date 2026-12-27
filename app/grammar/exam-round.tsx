@@ -304,7 +304,7 @@ export default function ExamRoundScreen() {
                 style={styles.repeatRow}
                 onPress={() => router.push(`/grammar/${id}` as never)}
               >
-                <Text style={[styles.repeatName, { color: colors.text }]} numberOfLines={2}>{titleOf(id)}</Text>
+                <Text style={[styles.repeatName, { color: colors.text }]}>{titleOf(id)}</Text>
               </Pressable>
             ))}
           </Card>
