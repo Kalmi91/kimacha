@@ -22,6 +22,12 @@ OLD_ORIGIN = "https://kimacha.kichata.workers.dev"
 binding = "BOOKS"
 bucket_name = "kimacha-audiobooks"
 
+# someone guessing PINs is reported to the owner's monitor (deploy felho-or first: it has to have the entrypoint)
+[[services]]
+binding = "GUARD"
+service = "felho-or"
+entrypoint = "Jelzo"
+
 [[durable_objects.bindings]]
 name = "USERS"
 class_name = "KimachaUsers"

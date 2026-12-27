@@ -9,6 +9,8 @@ export const LOCK_SEC = 15 * 60;
 // Wrong PINs for one name from all addresses together, inside one window of LOCK_SEC, before the whole name is locked.
 // MAX_FAILS is the limit of one address (name + IP), so a stranger who knows only the name locks his own address, not the owner's.
 export const MAX_NAME_FAILS = 50;
+// Wrong PINs from one address over all names, per UTC day; then nobody signs in from there that day, except a device already signed in.
+export const MAX_ADDRESS_FAILS_PER_DAY = 20;
 export const MAX_PAYLOAD_CHARS = 1_000_000;
 // The largest request bodies that are read at all. Progress is JSON inside JSON, so its quotes take more bytes than characters.
 export const SMALL_BODY_MAX_BYTES = 64 * 1024;

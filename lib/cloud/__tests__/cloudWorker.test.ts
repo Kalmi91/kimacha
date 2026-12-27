@@ -87,7 +87,8 @@ function makeSql(legacy = false) {
       Object.assign(users.get(b[0]) ?? {}, { fail_count: 0, locked_until: null });
       return cursor([]);
     }
-    // the count of new accounts per address and day: run for real in accountSafety.test.ts
+    // the counts per address and day: run for real in accountSafety.test.ts
+    if (q.includes('address_fails')) return cursor([]);
     if (q.startsWith('delete from signups') || q.startsWith('select count from signups') || q.startsWith('insert into signups')) return cursor([]);
     if (q === 'select name_key from tokens where token = ?') return cursor(tokens.has(b[0]) ? [{ name_key: tokens.get(b[0])!.name_key }] : []);
     if (q === 'select owner from board where name_key = ?') return cursor([]); // login asks whether a device holds the new name; the board itself is tested in boardWorker.test.ts

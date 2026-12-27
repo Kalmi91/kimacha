@@ -30,7 +30,7 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
-async function startCloud() {
+async function startCloud(guess: (report: unknown) => Promise<unknown> = async () => true) {
   const db = new (await initSqlJs()).Database();
   const exec = (query: string, ...bindings: unknown[]) => {
     const stmt = db.prepare(query);
@@ -44,7 +44,7 @@ async function startCloud() {
     }
   };
   const { KimachaUsers } = jest.requireActual('../../../cloud/worker');
-  const obj = new KimachaUsers({ storage: { sql: { exec } } }, {});
+  const obj = new KimachaUsers({ storage: { sql: { exec } }, waitUntil: () => undefined }, { GUARD: { guess } });
   const call = async (method: string, path: string, o: Options = {}): Promise<{ status: number; body: any }> => {
     const headers: Record<string, string> = { 'CF-Connecting-IP': o.ip ?? '10.0.0.1' };
     if (o.token) headers.Authorization = 'Bearer ' + o.token;
@@ -125,6 +125,32 @@ describe('the board never shows an account name', () => {
     const { body } = await cloud.call('GET', '/api/board', { token: ana });
     expect(body.rows.map((r: Row) => r.name).sort()).toEqual(['Macska', 'Player 1']);
     expect(JSON.stringify(body)).not.toMatch(/ana|bela/i);
+  });
+});
+
+describe('someone guessing PINs', () => {
+  it('is blocked for the day after 20 wrong PINs over any names, and reported once', async () => {
+    const guess = jest.fn().mockRejectedValue(new Error('monitor down')); // which must not reach the sign-in
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const cloud = await startCloud(guess);
+    const mine = (await cloud.login('User 0', '123456')).body.token as string;
+    for (let i = 1; i < 8; i++) await cloud.login('User ' + i, '123456');
+    for (let i = 0; i < 25; i++) await cloud.login('User ' + (i % 8), '000000', { ip: '6.6.6.6' });
+    expect(guess.mock.calls).toEqual([[{ app: 'Kimacha', kind: 'address', fails: 20, from: '6.6.6.6' }]]);
+    const blocked = await cloud.login('User 7', '123456', { ip: '6.6.6.6' });
+    expect(blocked).toEqual({ status: 429, body: { error: 'locked', retryAfterSec: 43200 } });
+    expect((await cloud.login('User 0', '123456', { ip: '6.6.6.6', token: mine })).status).toBe(200); // already signed in
+    expect((await cloud.login('User 7', '123456')).status).toBe(200); // another address
+    clock += 86_400_000;
+    expect((await cloud.login('User 7', '123456', { ip: '6.6.6.6' })).status).toBe(200);
+  });
+
+  it('from many addresses at one account is reported, without the name', async () => {
+    const guess = jest.fn().mockResolvedValue(true);
+    const cloud = await startCloud(guess);
+    await cloud.login('Ana', '123456');
+    for (let i = 0; i < 50; i++) await cloud.login('Ana', '000000', { ip: '7.7.7.' + i });
+    expect(guess.mock.calls).toEqual([[{ app: 'Kimacha', kind: 'account', fails: 50 }]]);
   });
 });
 
