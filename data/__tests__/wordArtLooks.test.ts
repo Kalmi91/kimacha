@@ -13,15 +13,27 @@ describe('data/wordArtLooks.ts', () => {
     const own = Object.keys(WORD_ART_LOOKS[look]);
     expect(own.length).toBeGreaterThanOrEqual(1262);
     const bad: string[] = [];
+    // a look's pictures may be split into numbered folders: Metro lists the whole folder again for every picture
+    const files = (fs.readdirSync(path.join(DIR, look), { recursive: true }) as string[]).filter((f) => f.endsWith('.webp'));
+    const fileOf = new Map(files.map((f) => [path.basename(f, '.webp'), f]));
     for (const k of own) {
       if (!WORD_ART[k]) bad.push(`${k}: no such picture`);
-      const buf = fs.readFileSync(path.join(DIR, look, `${k}.webp`));
+      const file = fileOf.get(k);
+      if (!file) {
+        bad.push(`${k}: no file`);
+        continue;
+      }
+      const buf = fs.readFileSync(path.join(DIR, look, file));
       // lossless webp: signature byte, width and height in 28 bits, then the alpha bit
       if (buf.subarray(8, 16).toString() !== 'WEBPVP8L' || !((buf.readUInt32LE(21) >>> 28) & 1)) bad.push(`${k}: no alpha`);
       if (buf.length > 16 * 1024) bad.push(`${k}: ${buf.length} bytes`);
     }
     expect(bad).toEqual([]);
-    expect(fs.readdirSync(path.join(DIR, look)).sort()).toEqual(own.map((k) => `${k}.webp`).sort());
+    expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...own].sort());
+  });
+
+  it('Sweet has its own drawing for every picture', () => {
+    expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS.sweet[k])).toEqual([]);
   });
 
   it('a look shows its own drawing or none, never the picture of another look', () => {
@@ -30,10 +42,6 @@ describe('data/wordArtLooks.ts', () => {
       expect(wrong).toEqual([]);
       expect(ownWordArtFor('h1', look)).toBeUndefined();
     }
-  });
-
-  it('Sweet has its own drawing for every picture', () => {
-    expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS.sweet[k])).toEqual([]);
   });
 
   it('every entry is a getter and asking for one card loads only its own', () => {
