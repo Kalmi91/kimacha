@@ -20,9 +20,10 @@ export const GERMAN_ARTICLE_RE = /^(der|die|das|den|dem|des|ein|eine|einen|einem
 /**
  * The first form of a card's word in the learned language, the way a game shows it and reads it aloud: the first of its
  * alternatives. A German headword has no optional-word brackets (its bracketed gloss, "sein (Zustand, Ort)" or "die Leute (Pl.)",
- * only tells meanings apart and is optional when typing), so the gloss is dropped and never read out as a word.
+ * only tells meanings apart and is optional when typing), and neither has a Hungarian one ("hideg (étel)"), so the gloss is dropped
+ * and never read out as a word.
  */
 export function firstForm(text: string, lang: Lang): string {
-  if (lang === 'de') return (text.split(' / ')[0] ?? text).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  if (lang === 'de' || lang === 'hu') return (text.split(' / ')[0] ?? text).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   return (pcicAlternatives(text)[0] ?? text).trim();
 }

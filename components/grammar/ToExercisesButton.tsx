@@ -9,7 +9,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 
-// Docked over the bottom of the lesson text (both skins): scrolls to the exercises, which start several screens down.
+// Docked over the bottom of the lesson text (both skins), on the page's ground so no text shows around it: scrolls to the exercises, which start several screens down.
 export default function ToExercisesButton({ scrollRef, y }: { scrollRef: RefObject<ScrollView | null>; y: number }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -17,7 +17,7 @@ export default function ToExercisesButton({ scrollRef, y }: { scrollRef: RefObje
   const label = t().grammar.toExercises;
   const jump = () => scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: true });
   return (
-    <View style={styles.dock} pointerEvents="box-none">
+    <View style={[styles.dock, { backgroundColor: colors.background }]}>
       {g.brutal ? (
         <BrutalBox testID="lesson-to-exercises" fill="a" boxStyle={styles.box} accessibilityLabel={label} onPress={jump}>
           <Text style={[styles.text, { color: g.onFill }, softTitleStyle(g)]}>{label}</Text>
@@ -38,7 +38,7 @@ export default function ToExercisesButton({ scrollRef, y }: { scrollRef: RefObje
 }
 
 const styles = StyleSheet.create({
-  dock: { position: 'absolute', left: spacing.lg, right: spacing.lg, bottom: spacing.lg },
+  dock: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
   box: { minHeight: tapTarget, justifyContent: 'center', paddingVertical: spacing.sm },
   classic: { borderRadius: radius.md },
   text: { fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'center' },

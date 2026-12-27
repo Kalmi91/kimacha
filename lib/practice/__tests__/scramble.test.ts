@@ -7,6 +7,7 @@ import {
   isScrambleUsable,
   nextScramble,
   parseScramble,
+  phraseWords,
   scrambleDone,
   scramblePosition,
   scrambleScore,
@@ -189,5 +190,14 @@ describe('parseScramble', () => {
     expect(parseScramble({ ...good, mistakes: -1 }, ids, ctx)).toBeNull();
     expect(parseScramble({ ...good, finished: 'maybe' }, ids, ctx)).toBeNull();
     expect(parseScramble({ ...good, queue: [], used: [0] }, ids, ctx)).toBeNull();
+  });
+});
+
+describe('phraseWords', () => {
+  it('keeps the places of a word together, so a phrase wraps between its words', () => {
+    const { article, chars } = scrambleWord(item('p', 'az anya', 'the mother'), 'es');
+    expect(article).toBe('');
+    expect(phraseWords(chars).map((w) => w.map((i) => chars[i].ch).join(''))).toEqual(['az', 'anya']);
+    expect(phraseWords(scrambleWord(CASA, 'es').chars)).toEqual([[0, 1, 2, 3]]);
   });
 });

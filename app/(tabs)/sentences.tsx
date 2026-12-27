@@ -83,7 +83,7 @@ import { useSingleFlight } from '@/lib/useSingleFlight';
 // The tile step: a part of a sentence or the whole one. The decoys are picked once when the step mounts (a retry remounts it:
 // key). A mistake step is a sentence from the learner's own mistakes (its decoys come from the faulty sentence). `hints`: the
 // tappable words of the English prompt (lib/sentenceHint.ts); a looked-at word reports its cards through `onHint`.
-function BuildStep({ entry, target, step, hints, onHint, onResult }: { entry: SentenceEntry; target: PcicTarget; step: RoundStep; hints: HintPiece[] | null; onHint: (ids: string[]) => void; onResult: (correct: boolean) => void }) {
+function BuildStep({ entry, target, step, hints, onHint, onChecked, onResult }: { entry: SentenceEntry; target: PcicTarget; step: RoundStep; hints: HintPiece[] | null; onHint: (ids: string[]) => void; onChecked: () => void; onResult: (correct: boolean) => void }) {
   const [tiles] = useState(() => {
     // A part step builds one part (its English is the prompt); every other step builds the whole sentence.
     const chunk = step.kind === 'chunk' && step.chunk !== undefined ? entry.chunks?.[step.chunk] : undefined;
@@ -113,6 +113,7 @@ function BuildStep({ entry, target, step, hints, onHint, onResult }: { entry: Se
       sourceSpeechLocale={speechLang(activeSourceFor(target))}
       speakerGender={wordSpeakerGender(findPcicItem(entry.itemId), target)}
       spokenSentence={tiles.target}
+      onChecked={onChecked}
       onResult={onResult}
       gradeButtons
       sourceHints={hints}
@@ -174,6 +175,8 @@ export default function SentencesScreen() {
   // A new day empties it; a mistake sentence is kept apart (lib/sentenceLadder.ts PlayedRounds).
   const played = useRef(new PlayedRounds());
   const buildScroll = useRef<ScrollView>(null);
+  // The build step whose Check was pressed (`stepKey`).
+  const checkedStep = useRef<string | null>(null);
   const runOnce = useSingleFlight();
   // The round on screen, for the focus effect (its state is stale in the callback).
   const roundRef = useRef<SentenceRound | null>(null);
@@ -270,6 +273,7 @@ export default function SentencesScreen() {
   }, [round]);
 
   const step = round ? currentStep(round) : undefined;
+  const stepKey = step ? `${step.id}-${seq}` : '';
   const current = round ? currentEntry(round) : undefined;
   const { done, total } = round ? roundProgress(round) : { done: 0, total: 0 };
   // The tappable words of the prompt on screen (Spanish direction only; a part of a sentence and the listening step have none).
@@ -475,7 +479,7 @@ export default function SentencesScreen() {
         newWordItem && (
           <ScrollView style={styles.cardScroll} contentContainerStyle={{ paddingBottom: 24 }}>
             <NewWordCard
-              key={`${step.id}-${seq}`}
+              key={stepKey}
               word={firstForm(wordIn(newWordItem, target) ?? '', target)}
               meaning={wordIn(newWordItem, activeSourceFor(target)) ?? ''}
               speechLocale={speechLang(target)}
@@ -487,7 +491,7 @@ export default function SentencesScreen() {
       ) : step.kind === 'listen' || step.kind === 'type' ? (
         // The typing cards have their own scroller + the docked Check bar above the keyboard (no outer ScrollView).
         <TypedSentenceCard
-          key={`${step.id}-${seq}`}
+          key={stepKey}
           sourceSentence={current.source}
           targetSentence={current.target}
           strictAccents={strictAccents}
@@ -508,15 +512,19 @@ export default function SentencesScreen() {
         />
       ) : (
         <ScrollView
+          key={stepKey}
           ref={buildScroll}
           style={styles.cardScroll}
           contentContainerStyle={{ paddingBottom: 24 }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={keyboardDismissOnDrag()}
           // The result and Next appear below the tiles: with a long sentence under the level row they fell off the screen.
-          onContentSizeChange={() => buildScroll.current?.scrollToEnd({ animated: true })}
+          // Before Check it stays at the top: the prompt is what the learner has to read.
+          onContentSizeChange={() => {
+            if (checkedStep.current === stepKey) buildScroll.current?.scrollToEnd({ animated: true });
+          }}
         >
-          <BuildStep key={`${step.id}-${seq}`} entry={current} target={target} step={step} hints={hints} onHint={onHint} onResult={(correct) => void onStepResult(correct)} />
+          <BuildStep entry={current} target={target} step={step} hints={hints} onHint={onHint} onChecked={() => (checkedStep.current = stepKey)} onResult={(correct) => void onStepResult(correct)} />
         </ScrollView>
       )}
       {feedback}

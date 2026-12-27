@@ -10,7 +10,7 @@ import { t } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useFocusLoad } from '@/lib/useFocusLoad';
 import { useLearner } from '@/lib/learner';
-import { loadMissedExisting, subscribeMissedChange } from '@/lib/missedWords';
+import { loadMissedExisting, MISTAKES_MIN_MISSES, subscribeMissedChange } from '@/lib/missedWords';
 import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { cardsForBatches, pickMistakeSession } from '@/lib/mistakes/deck';
@@ -20,7 +20,7 @@ type ColorScheme = (typeof Colors)['light'];
 
 // PCIC entry point: standalone, loads its own data too, so that
 // app/(tabs)/index.tsx (785 lines) does not grow past 800 because of one state + loading.
-// Only renders if there is at least one loaded "Hibáim" ("My mistakes") batch or one live missed word; the PCIC's
+// Only renders if there is at least one loaded "Hibáim" ("My mistakes") batch or one missed word the report lists; the PCIC's
 // existing fields/buttons (BadgeRow, chips) stay untouched.
 export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
   const g = useGrammarColors();
@@ -39,7 +39,8 @@ export default function MistakesEntry({ colors }: { colors: ColorScheme }) {
     const db = getDb();
     const rows = await db.getMistakeBatches();
     // Only the missed-word rows that already exist: the entry never starts the seeding (card table + answer log).
-    const live = (await loadMissedExisting(target, source)).length;
+    // Counted as the report lists them (app/mistakes/index.tsx), or the entry would open an empty page.
+    const live = (await loadMissedExisting(target, source)).filter((w) => w.misses >= MISTAKES_MIN_MISSES).length;
     let due = 0;
     if (rows.length > 0) {
       const batches: MistakesBatch[] = [];

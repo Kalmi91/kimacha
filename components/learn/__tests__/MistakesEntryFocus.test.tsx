@@ -24,7 +24,7 @@ import { cardsForBatches } from '@/lib/mistakes/deck';
 import { validateMistakesPayload } from '@/lib/mistakes/format';
 import sample from '@/lib/mistakes/__fixtures__/sample.json';
 import { answerLog } from '@/lib/answerLog';
-import { MISSED_GAME_ID, resetMissedSeedCache } from '@/lib/missedWords';
+import { MISSED_GAME_ID, resetMissedSeedCache, MISTAKES_MIN_MISSES } from '@/lib/missedWords';
 import { sm2NewCard } from '@/lib/sm2';
 import MistakesEntry from '../MistakesEntry';
 import { makeFlush } from '@/test-utils/flush';
@@ -79,7 +79,7 @@ describe('MistakesEntry on focus', () => {
   });
 
   it('9. rendered when there is no batch but at least one live missed word; the count is due + live', async () => {
-    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: 2, streak: 0 });
+    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: MISTAKES_MIN_MISSES, streak: 0 });
     const { getByText } = render(<MistakesEntry colors={Colors.light} />);
     await flush();
     expect(getByText('📕 My mistakes (1)')).toBeTruthy();
@@ -88,7 +88,7 @@ describe('MistakesEntry on focus', () => {
   it('9b. a batch and a live word: the number is the due cards plus the live words', async () => {
     const b = batch();
     await getDb().saveMistakeBatch(b.batchId, JSON.stringify(b), '2026-09-23T10:00:00.000Z');
-    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: 2, streak: 0 });
+    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: MISTAKES_MIN_MISSES, streak: 0 });
     const { getByText } = render(<MistakesEntry colors={Colors.light} />);
     await flush();
     expect(getByText('📕 My mistakes (8)')).toBeTruthy();
@@ -118,7 +118,7 @@ describe('MistakesEntry load rules', () => {
   });
 
   it('R1b. existing missed-word rows without the marker are counted', async () => {
-    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: 2, streak: 0 });
+    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: MISTAKES_MIN_MISSES, streak: 0 });
     const { getByText } = render(<MistakesEntry colors={Colors.light} />);
     await flush();
     expect(getByText('📕 My mistakes (1)')).toBeTruthy();
@@ -126,7 +126,7 @@ describe('MistakesEntry load rules', () => {
 
   it('R2. a Learn focus does not read the direction row (no learner refresh through the entry)', async () => {
     await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
-    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: 2, streak: 0 });
+    await getDb().setGameProgress(MISSED_GAME_ID, word.id, 'active', { misses: MISTAKES_MIN_MISSES, streak: 0 });
     const onboarding = jest.spyOn(getDb(), 'getOnboarding');
     const { getByText } = render(<MistakesEntry colors={Colors.light} />);
     await flush();

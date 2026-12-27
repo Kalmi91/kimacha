@@ -58,7 +58,7 @@ const hu: typeof en = {
     continueTag: 'folytatás →',
     comboLabel: (n: number) => `kombó x${n}`,
     perfect: 'Helyes',
-    nextArrow: 'tovább →',
+    nextArrow: 'Tovább →',
     mistakesTitle: 'Rontott:',
     progressChange: (from: number | null, to: number) => (from === null ? `${to}%` : `${from}% → ${to}%`),
     oneMoreRound: 'még egy kör',

@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -81,10 +82,12 @@ export default function ExamLevelRow({ status, colors, onStart, onPractice, onGr
 
 const styles = StyleSheet.create({
   outer: { marginBottom: spacing.md },
-  brutalBox: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
+  // flexWrap: with too little room beside the text the link goes under it, or the text is squeezed into a narrow column (360 dp)
+  brutalBox: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, padding: spacing.md },
   row: {
     minHeight: tapTarget,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: spacing.md,
     borderRadius: radius.md,
@@ -92,9 +95,9 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginBottom: spacing.md,
   },
-  main: { flex: 1, gap: spacing.xs },
+  main: { flexGrow: 1, flexShrink: 1, flexBasis: 220, gap: spacing.xs },
   title: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   meta: { fontSize: fontSize.sm },
   fill: { height: '100%', borderRadius: radius.xs },
-  action: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
+  action: { marginLeft: 'auto', fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
 });

@@ -6,14 +6,15 @@ import { useGrammarColors } from '@/lib/grammarColors';
 
 // The word's picture in a light look, drawn in the look's own style: a rounded box in the look's own colour, dark enough for
 // white things. One line's drawing has no box: it stands on the page's ground. So does Folk
-// night's, between the flowers and the dotted ground that all its pictures share. Nothing for a word this look has no drawing of.
+// night's, between the flowers and the dotted ground that all its pictures share. Race day's brings its own ground.
+// Nothing for a word this look has no drawing of.
 type Props = { itemId: string; look: LightLook; width: DimensionValue };
 
 export default function PlainWordArt({ itemId, look, width }: Props) {
   const g = useGrammarColors();
   const source = ownWordArtFor(itemId, look);
   if (!source) return null;
-  const bare = look === 'line' || look === 'folk';
+  const bare = look === 'line' || look === 'race' || look === 'folk';
   return (
     <View testID="word-art" style={bare ? { width, alignSelf: 'center' } : [styles.box, { width, backgroundColor: g.extra.artBg }]}>
       {look === 'folk' && <Image testID="word-art-frame" source={FOLK_FRAME} style={[styles.art, styles.frame]} resizeMode="cover" accessible={false} />}

@@ -65,8 +65,8 @@ export function chunksFor(itemId: string, target: PcicTarget, sentence: string):
     return german.map((p) => ({ source: p[source], target: p.de }));
   }
   if (target !== 'es') return undefined;
-  // the Spanish steps are prompted in English: a German learner gets the sentence built whole
-  if (activeSourceFor('es') === 'de') return undefined;
+  // the Spanish steps are written with an English prompt only: any other learner gets the sentence built whole
+  if (activeSourceFor('es') !== 'en') return undefined;
   const parts = CHUNKS[itemId];
   if (!parts || parts.length === 0) return undefined;
   if (!parts.every((p) => partFitsSentence(p.es, sentence))) return undefined;

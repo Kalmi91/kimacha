@@ -211,6 +211,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
       >
         <StatusBarStrip />
         <UsageToast hidden={(segments as string[])[0] === 'onboarding'} route={segments.join('/')} />
+        <SpeechFeedback />
         {/* the one 💬 button of the stack screens (exam, placement, grammar, mistakes...): a screen only names its card (lib/screenFeedback.tsx). */}
         <Stack
           screenOptions={brutalHeaderOptions(g, skin)}
@@ -237,7 +238,6 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
           <Stack.Screen name="placement" options={{ headerShown: false }} />
           <Stack.Screen name="mock-exam" options={{ headerShown: false }} />
         </Stack>
-        <SpeechFeedback />
         {talkAvailable() && <MariaTaps />}
         <HuAccentIntro />
         <LearnTip />

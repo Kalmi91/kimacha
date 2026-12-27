@@ -73,7 +73,7 @@ jest.mock('@/lib/sentenceHint', () => {
 });
 
 import { act, fireEvent, render, within } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import ResultBadge from '@/components/ResultBadge';
 import { __resetForTests as resetDailyXp } from '@/lib/dailyXp';
@@ -277,6 +277,27 @@ describe('Sentences tab', () => {
     expect(await buildCurrent(r)).toBe('The table and the book.');
     expect(r.getByText('Round done: 3 sentences')).toBeTruthy();
     expect(r.queryByTestId('sentences-learned')).toBeNull(); // rung 1 learns nothing yet
+  });
+
+  it('a build opens at its prompt, and only the result (after Check) is scrolled into view', async () => {
+    await learnWords([1, 2, 3]);
+    const r = render(<SentencesScreen />);
+    await flush();
+    const grow = () => {
+      const scroller = r.UNSAFE_getAllByType(ScrollView).find((n) => n.props.onContentSizeChange)!;
+      const toEnd = jest.spyOn(scroller.instance as ScrollView, 'scrollToEnd').mockImplementation(() => {});
+      toEnd.mockClear();
+      scroller.props.onContentSizeChange(300, 700);
+      return toEnd.mock.calls.length;
+    };
+    expect(grow()).toBe(0);
+    build(r, SENT[current(r)].tiles);
+    expect(grow()).toBe(0);
+    check(r);
+    expect(grow()).toBe(1);
+    next(r);
+    await flush();
+    expect(grow()).toBe(0);
   });
 
   it('Spanish UI: the step labels (the rung in front of the step) and the progress label', async () => {

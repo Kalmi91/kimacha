@@ -10,11 +10,33 @@ export type WebSoundHint = { kind: 'tap' } | { kind: 'noVoice'; lang: string } |
 let state = { waitingForTouch: false, voiceLangs: null as ReadonlySet<string> | null };
 const listeners = new Set<() => void>();
 
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+};
+
 export function setWebSound(patch: Partial<typeof state>): void {
   const next = { ...state, ...patch };
   if (next.waitingForTouch === state.waitingForTouch && next.voiceLangs === state.voiceLangs) return;
   state = next;
   listeners.forEach((listener) => listener());
+}
+
+// How many cards on the screen in front say that the sound is missing: the app's red line for the same thing stays away then
+// (components/SpeechFeedback.tsx).
+let missingShown = 0;
+
+export function noteMissingShown(): () => void {
+  const change = (by: number) => {
+    missingShown += by;
+    listeners.forEach((listener) => listener());
+  };
+  change(1);
+  return () => change(-1);
+}
+
+export function useMissingShown(): boolean {
+  return useSyncExternalStore(subscribe, () => missingShown > 0, () => false);
 }
 
 // The first problem of the card's languages (base codes, 'hu'); a missing voice comes before the touch, a tap would not help.
@@ -28,9 +50,6 @@ export function webSoundHint(langs: string[]): WebSoundHint {
 }
 
 export function useWebSoundHint(langs: string[]): WebSoundHint {
-  useSyncExternalStore((listener) => {
-    listeners.add(listener);
-    return () => { listeners.delete(listener); };
-  }, () => state, () => state);
+  useSyncExternalStore(subscribe, () => state, () => state);
   return webSoundHint(langs);
 }
