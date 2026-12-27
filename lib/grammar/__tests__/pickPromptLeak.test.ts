@@ -37,7 +37,8 @@ function leaks(): string[] {
     for (const item of pick.items as unknown as A2PickItem[]) {
       for (const lang of LANGS) {
         const prompt = norm('rule' in item ? textOf(item.rule as PText, lang) : plainMarkup(item.sentence));
-        const answer = textOf(a2.cats[item.cat].name, lang);
+        const options = 'rule' in item ? undefined : item.options;
+        const answer = textOf(options ? a2.reasons![options[0]] : a2.cats[item.cat].name, lang);
         if (answerParts(answer).some((p) => prompt.includes(p))) out.add(`${topic}:${item.id}`);
       }
     }

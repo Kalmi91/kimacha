@@ -31,7 +31,8 @@ function play(topic: string, lang: Lang, view: string, item: unknown, ok: boolea
   if (view === 'pick') {
     const it = item as A2PickItem;
     const cats = practiceFor('es', topic)!.a2!.cats.length;
-    press(`practice-option-${ok ? it.cat : (it.cat + 1) % cats}`);
+    const right = 'options' in it && it.options ? 0 : it.cat; // an item with its own options: the first is right
+    press(`practice-option-${ok ? right : (right + 1) % cats}`);
   } else if (view === 'match') {
     press(`practice-option-${ok ? 0 : 1}`);
   } else if (view === 'why') {

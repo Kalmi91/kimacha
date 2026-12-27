@@ -157,6 +157,18 @@ describe('usageTimer', () => {
     expect(onMilestone).toHaveBeenCalledTimes(1);
   });
 
+  it('tells the session milestone after the plain minute, so the one toast ends up showing the milestone', () => {
+    // User feedback 2026-12-27: nothing was seen of the 30 minute message, the "+1 minute" of the same second replaced it.
+    mockAddUsageMinute.mockResolvedValue(500);
+    const order: string[] = [];
+    onUsageMilestone(() => order.push('milestone'));
+    onActiveMinute(() => order.push('minute'));
+    startUsageTimer();
+
+    for (let i = 0; i < 30; i++) advanceOneMinute();
+    expect(order.slice(-2)).toEqual(['minute', 'milestone']);
+  });
+
   it('fires the daily milestone on the minute that reaches the day total', async () => {
     const onMilestone = jest.fn();
     onUsageMilestone(onMilestone);
