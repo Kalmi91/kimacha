@@ -2,6 +2,8 @@ import { StyleSheet } from 'react-native';
 
 // The Learn header's level chip and the compact 💬 button share this size (dp); FeedbackModal.tsx reads it.
 export const HEADER_CHIP = { width: 56, height: 30 };
+/** The padding of the Learn screen around its content. */
+export const SCREEN_PADDING = 20;
 // A top row that has the 💬 in the screen's top right corner (placement 'corner') ends with a gap this wide, so the row's own
 // right end (a badge, a clock, an empty spacer) never sits under it: the button + its 2 px shadow + the 8 px corner margin.
 export const FEEDBACK_CORNER_CLEAR = HEADER_CHIP.width + 2 + 8;
@@ -12,7 +14,7 @@ export const FEEDBACK_CORNER_BELOW = 8 + 48;
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
+    padding: SCREEN_PADDING,
     justifyContent: 'flex-start',
   },
   // The loading branch also uses the shared container, but the spinner
