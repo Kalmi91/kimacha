@@ -58,7 +58,7 @@ const es: typeof en = {
     continueTag: 'continuar →',
     comboLabel: (n: number) => `combo x${n}`,
     perfect: 'Correcto',
-    nextArrow: 'siguiente →',
+    nextArrow: 'Siguiente →',
     mistakesTitle: 'Errores:',
     progressChange: (from: number | null, to: number) => (from === null ? `${to}%` : `${from}% → ${to}%`),
     oneMoreRound: 'una ronda más',

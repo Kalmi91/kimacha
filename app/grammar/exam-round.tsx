@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -303,7 +304,7 @@ export default function ExamRoundScreen() {
                 style={styles.repeatRow}
                 onPress={() => router.push(`/grammar/${id}` as never)}
               >
-                <Text style={[styles.repeatName, { color: colors.text }]} numberOfLines={2}>{titleOf(id)}</Text>
+                <Text style={[styles.repeatName, { color: colors.text }]}>{titleOf(id)}</Text>
               </Pressable>
             ))}
           </Card>

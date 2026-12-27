@@ -38,6 +38,11 @@ describe('parseWebTestParams', () => {
     expect(parseWebTestParams('?seed=x')).toBeNull();
   });
 
+  it('pair is accepted only as one of the supported pairs', () => {
+    expect(parseWebTestParams('?pair=hu-es')).toEqual({ pair: ['hu', 'es'] });
+    expect(parseWebTestParams('?pair=hu-hu')).toBeNull();
+  });
+
   it('onboarded is true only for 1', () => {
     expect(parseWebTestParams('?onboarded=1')).toEqual({ onboarded: true });
     expect(parseWebTestParams('?onboarded=true')).toBeNull();

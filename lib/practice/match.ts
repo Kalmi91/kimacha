@@ -52,10 +52,12 @@ function columnLangs(target: PcicTarget): { left: Lang; right: Lang } {
   return { left: 'es', right: 'en' };
 }
 
-/** What a card shows: the left word (Spanish with its article) as `es`, and the right meaning (English as written, its notes in brackets too) as `en`; the keys name the columns. */
+/** What a card shows: the left word (Spanish with its article; a Hungarian prompt as written, its note tells two "lenni" apart) as `es`, and the right meaning (English as written, its notes in brackets too) as `en`; the keys name the columns. */
 export function matchCard(item: PcicItem, target: PcicTarget = 'es'): { es: string; en: string } {
   const { left, right } = columnLangs(target);
-  return { es: firstForm(wordIn(item, left) ?? '', left), en: (wordIn(item, right) ?? '').trim() };
+  const leftWord = (wordIn(item, left) ?? '').trim();
+  const asWritten = left === 'hu' && target !== 'hu';
+  return { es: asWritten ? leftWord : firstForm(leftWord, left), en: (wordIn(item, right) ?? '').trim() };
 }
 
 /** A word needs both texts. */

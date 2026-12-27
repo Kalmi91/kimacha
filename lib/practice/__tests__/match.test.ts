@@ -1,6 +1,7 @@
 // Quick match round logic (lib/practice/match.ts): the tables, the pairs, the clock, the saved-state check, the best time.
 
 import type { PcicItem } from '@/data/pcic';
+import { setActiveSource } from '@/lib/languagePair';
 import {
   MATCH_BOARD_SIZE,
   MATCH_ROUND_MS,
@@ -48,6 +49,15 @@ describe('the tables', () => {
     expect(matchCard(word('x', 'el carro / el coche', 'car'))).toEqual({ es: 'el carro', en: 'car' });
     // the English keeps its note in brackets: "to like be pleasing" on the emulator was wrong
     expect(matchCard(word('y', 'gustar', 'to like (be pleasing)')).en).toBe('to like (be pleasing)');
+  });
+
+  it('a Hungarian prompt keeps its note in brackets, a Hungarian word to learn is shown without it', () => {
+    const item = { ...word('z', 'estar', 'to be'), hu: 'lenni (állapot, hely)' };
+    setActiveSource('hu');
+    expect(matchCard(item, 'es')).toEqual({ es: 'lenni (állapot, hely)', en: 'estar' });
+    setActiveSource('es');
+    expect(matchCard(item, 'hu')).toEqual({ es: 'lenni', en: 'estar' });
+    setActiveSource(null);
   });
 
   it('both columns hold the same cards, shuffled the same way every time, not in table order', () => {

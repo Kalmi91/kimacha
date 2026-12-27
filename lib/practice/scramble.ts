@@ -141,6 +141,14 @@ export function splitRows<T>(items: T[], perRow: number): T[][] {
   return balancedRows(items.length, perRow).map((n) => items.slice(start, (start += n)));
 }
 
+/** The indexes of `chars`, word by word: a phrase wraps between its words, never inside one. */
+export function phraseWords(chars: ScrambleChar[]): number[][] {
+  return chars.reduce<number[][]>((words, c, i) => {
+    if (c.slot === null && c.ch.trim() === '') return [...words, []];
+    return [...words.slice(0, -1), [...words[words.length - 1], i]];
+  }, [[]]);
+}
+
 export function currentWordId(state: ScrambleState): string | undefined {
   return state.queue[0];
 }

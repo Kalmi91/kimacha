@@ -1,4 +1,4 @@
-import { Text } from 'react-native';
+import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import type { MockPassageMcTask } from '@/lib/exam/mock/types';

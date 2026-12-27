@@ -1,11 +1,11 @@
-import { FOOTER_PAD, MIN_HELP, MIN_UPPER, TOP_ROW, upperFooterMax } from '../layout';
+import { FOOTER_PAD, MIN_HELP, MIN_UPPER, TOP_ROW, TYPE_ROOM, upperFooterMax } from '../layout';
 
 // a tall phone, keyboard closed: the frame is 700 dp, the footer sits on the bottom
 const tall = { room: 700, windowH: 914, kbHeight: 0, topH: TOP_ROW, fixedH: 100, voice: false };
 
 describe('upperFooterMax', () => {
-  it('keyboard closed: the room that is left after the footer padding, the fixed part and the back row, never less than the minimum', () => {
-    expect(upperFooterMax(tall)).toBe(700 - FOOTER_PAD - 100 - TOP_ROW);
+  it('keyboard closed: the room that is left after the footer padding, the fixed part, the back row and the answer field, never less than the minimum', () => {
+    expect(upperFooterMax(tall)).toBe(700 - FOOTER_PAD - 100 - TOP_ROW - TYPE_ROOM);
     expect(upperFooterMax({ ...tall, room: 200 })).toBe(MIN_UPPER);
     expect(upperFooterMax({ ...tall, fixedH: 900 })).toBe(MIN_UPPER);
   });
@@ -15,7 +15,7 @@ describe('upperFooterMax', () => {
   });
 
   it('by voice the chat keeps about a third of the window', () => {
-    expect(upperFooterMax(tall) - upperFooterMax({ ...tall, voice: true })).toBeGreaterThanOrEqual(Math.floor(914 / 3) - 1);
+    expect(upperFooterMax(tall) + TYPE_ROOM - upperFooterMax({ ...tall, voice: true })).toBeGreaterThanOrEqual(Math.floor(914 / 3) - 1);
     expect(upperFooterMax({ ...tall, room: 300, voice: true })).toBe(MIN_UPPER);
   });
 
@@ -40,10 +40,10 @@ describe('upperFooterMax', () => {
     expect(FOOTER_PAD + upper + fixedH).toBeLessThanOrEqual(276 - 145);
   });
 
-  it('the keyboard height is counted once: it is in the lift, so a bigger lift takes exactly that much from the room (and the back row stops counting)', () => {
+  it('the keyboard height is counted once: it is in the lift, so a bigger lift takes exactly that much from the room (and the back row and the answer field stop counting)', () => {
     const closed = upperFooterMax({ ...tall, room: 700 - 48 });
     const open = upperFooterMax({ ...tall, room: 700 - 48 - 300, kbHeight: 300 });
-    expect(closed - open).toBe(300 - TOP_ROW);
+    expect(closed - open).toBe(300 - TOP_ROW - TYPE_ROOM);
   });
 
   it('Help open (keyboard closed): the list keeps room for about three rows and scrolls, also on a small phone', () => {

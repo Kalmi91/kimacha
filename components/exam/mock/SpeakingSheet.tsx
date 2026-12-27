@@ -1,4 +1,5 @@
-import { Image, Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { radius, spacing } from '@/constants/Theme';

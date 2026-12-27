@@ -60,7 +60,7 @@ export default {
     // brutalist drill.
     comboLabel: (n: number) => `combo x${n}`,
     perfect: 'Correct',
-    nextArrow: 'next →',
+    nextArrow: 'Next →',
     // brutalist round end.
     mistakesTitle: 'Mistakes:',
     progressChange: (from: number | null, to: number) => (from === null ? `${to}%` : `${from}% → ${to}%`),

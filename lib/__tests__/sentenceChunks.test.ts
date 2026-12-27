@@ -4,6 +4,7 @@
 
 import type { PcicItem } from '@/data/pcic';
 import { chunksFor, partFitsSentence } from '../sentenceChunks';
+import { setActiveSource } from '../languagePair';
 import { buildSentenceQueue } from '../sentenceTab';
 import { sm2NewCard, type Sm2Card } from '../sm2';
 
@@ -17,6 +18,12 @@ const SENTENCE = 'Cambio las sábanas cada semana.';
 describe('chunksFor', () => {
   it('Spanish direction: the shorter sentences, English as the prompt and Spanish as the target', () => {
     expect(chunksFor('o1113', 'es', SENTENCE)).toEqual([{ source: 'I change the sheets.', target: 'Cambio las sábanas.' }]);
+  });
+
+  it.each(['hu', 'de'])('a learner whose own language is %s gets no English prompt: the sentence is built whole', (source) => {
+    setActiveSource(source);
+    expect(chunksFor('o1113', 'es', SENTENCE)).toBeUndefined();
+    setActiveSource(null);
   });
 
   it('the English direction has none', () => {
