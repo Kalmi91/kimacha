@@ -4,6 +4,7 @@
 // Slice 5 of the looks: on the web, Enter on a focused button of the new-word card does that button's job. Drawn with
 // react-native-web into a DOM, as the laptop browser gets it.
 jest.mock('react-native', () => jest.requireActual('react-native-web'));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }) }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
 import { act } from 'react';

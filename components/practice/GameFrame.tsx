@@ -65,7 +65,7 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const [footerH, setFooterH] = useState(DOCK_RESERVE);
   // Without a dock or a footer nothing sits at the bottom, so no room is kept for one there (the Speak tab's listening
-  // round showed a ~120 dp empty band above the tab bar: the dock reserve plus the navigation-bar inset).
+  // round showed a ~120 dp empty band above the tab bar: the dock reserve).
   // A laptop window: the footer stands right under the content, not at the bottom of a tall empty window; a long content
   // still scrolls above it.
   const below = useWideLayout() && Boolean(footer);

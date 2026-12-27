@@ -8,6 +8,7 @@ import Colors from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { useSkin } from '@/lib/useSkin';
 import { useWideDialog } from '@/lib/useWideLayout';
 
@@ -46,6 +47,7 @@ function UkiyoeCardFrame({ children }: { children: ReactNode }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const [open, setOpen] = useState(false);
   const sealColor = g.extra.seal ?? g.a;
   return (
@@ -64,7 +66,7 @@ function UkiyoeCardFrame({ children }: { children: ReactNode }) {
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable testID="decor-ukiyoe-seal-overlay" style={[styles.overlay, dialog.overlay]} onPress={() => setOpen(false)}>
-          <View testID="decor-ukiyoe-seal-bubble" style={[styles.bubble, { backgroundColor: colors.card }, dialog.box]}>
+          <View testID="decor-ukiyoe-seal-bubble" style={[styles.bubble, { backgroundColor: colors.card }, modalInsets.sheet(24), dialog.box]}>
             <Text style={[styles.bubbleSign, { color: sealColor }]}>語</Text>
             <Text style={[styles.bubbleMeaning, { color: colors.text }]}>{t().skins.ukiyoeSealMeaning}</Text>
             <Text style={[styles.bubbleNote, { color: colors.tabIconDefault }]}>{t().skins.ukiyoeSealNote}</Text>
