@@ -105,7 +105,7 @@ const boardCount = (cloud: Cloud): number => cloud.rows('SELECT owner FROM board
 
 // An account (web token) and two devices on one board: Ana 13 XP this week (125 tenths rounds up), Bela 30, Cili only last week.
 async function seedBoard(cloud: Cloud) {
-  const ana = (await cloud.login('Ana', '1234')).body.token as string;
+  const ana = (await cloud.login('Ana', '123456')).body.token as string;
   const bela = (await cloud.join('Bela')).body.token as string;
   const cili = (await cloud.join('Cili')).body.token as string;
   await cloud.push(ana, [[TUE, 125]]);
@@ -130,7 +130,7 @@ describe('POST /api/board/join', () => {
 
   it('answers 409 name_taken for a name an account has, in any case or spacing', async () => {
     const cloud = await startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     const res = await cloud.join('  ANA ');
     expect(res.status).toBe(409);
     expect(res.body).toEqual({ error: 'name_taken' });
@@ -193,7 +193,7 @@ describe('POST /api/board/join', () => {
 
   it('is serialized with login: a join and a login for one new name cannot both succeed', async () => {
     const cloud = await startCloud();
-    const replies = await Promise.all([cloud.join('Race'), cloud.login('Race', '1234')]);
+    const replies = await Promise.all([cloud.join('Race'), cloud.login('Race', '123456')]);
     expect(replies.map((r) => r.status).sort()).toEqual([200, 409]);
     expect(replies.find((r) => r.status === 409)!.body).toEqual({ error: 'name_taken' });
     expect(boardCount(cloud) + cloud.rows('SELECT name_key FROM users').length).toBe(1);
@@ -219,7 +219,7 @@ describe('PUT /api/board/xp', () => {
 
   it('creates the row of an account on its first push, with the name from the account, and replaces the days after that', async () => {
     const cloud = await startCloud();
-    const { token } = (await cloud.login('  ana ', '1234')).body; // typed in lower case with spaces: the account keeps the typed form, trimmed
+    const { token } = (await cloud.login('  ana ', '123456')).body; // typed in lower case with spaces: the account keeps the typed form, trimmed
     expect(boardCount(cloud)).toBe(0); // logging in alone puts nobody on the board
     expect((await cloud.push(token, [[TUE, 125]])).status).toBe(200);
     expect(cloud.rows('SELECT * FROM board')).toEqual([{ owner: 'u:ana', name_key: 'ana', display_name: 'ana', daily_xp: '[["2026-11-03",125]]', daily_minutes: '[]', daily_sections: '[]', updated_at: '2026-11-03T12:00:00.000Z' }]);
@@ -273,16 +273,16 @@ describe('GET /api/board', () => {
       metric: 'xp',
       rows: [
         { rank: 1, name: 'Bela', xp: 30, minutes: 0, me: false },
-        { rank: 2, name: 'Ana', xp: 13, minutes: 0, me: true },
+        { rank: 2, name: 'Player 1', xp: 13, minutes: 0, me: true },
       ],
-      me: { rank: 2, xp: 13, minutes: 0, name: 'Ana' },
+      me: { rank: 2, xp: 13, minutes: 0, name: 'Player 1' },
     });
     const asBela = await cloud.board(bela);
     expect(asBela.body.me).toEqual({ rank: 1, xp: 30, minutes: 0, name: 'Bela' });
     expect(asBela.body.rows.map((r: Row) => r.me)).toEqual([true, false]);
     // Cili has no XP this week (only last week's): off the list for the others, last for herself
     const asCili = await cloud.board(cili);
-    expect(asCili.body.rows.map((r: Row) => [r.rank, r.name, r.xp, r.me])).toEqual([[1, 'Bela', 30, false], [2, 'Ana', 13, false], [3, 'Cili', 0, true]]);
+    expect(asCili.body.rows.map((r: Row) => [r.rank, r.name, r.xp, r.me])).toEqual([[1, 'Bela', 30, false], [2, 'Player 1', 13, false], [3, 'Cili', 0, true]]);
     expect(asCili.body.me).toEqual({ rank: 3, xp: 0, minutes: 0, name: 'Cili' });
   });
 
@@ -299,11 +299,11 @@ describe('GET /api/board', () => {
   it('shows an account that has not pushed yet at the end with 0 XP, without creating its row', async () => {
     const cloud = await startCloud();
     await seedBoard(cloud);
-    const zita = (await cloud.login('Zita', '1234')).body.token as string;
+    const zita = (await cloud.login('Zita', '123456')).body.token as string;
     const before = boardCount(cloud);
     const res = await cloud.board(zita);
-    expect(res.body.rows.map((r: Row) => [r.rank, r.name, r.xp, r.me])).toEqual([[1, 'Bela', 30, false], [2, 'Ana', 13, false], [3, 'Zita', 0, true]]);
-    expect(res.body.me).toEqual({ rank: 3, xp: 0, minutes: 0, name: 'Zita' });
+    expect(res.body.rows.map((r: Row) => [r.rank, r.name, r.xp, r.me])).toEqual([[1, 'Bela', 30, false], [2, 'Player 1', 13, false], [3, 'Player 2', 0, true]]);
+    expect(res.body.me).toEqual({ rank: 3, xp: 0, minutes: 0, name: 'Player 2' });
     expect(boardCount(cloud)).toBe(before);
   });
 
@@ -321,15 +321,15 @@ describe('GET /api/board', () => {
     clock = Date.UTC(2026, 10, 8, 23, 30); // Sunday 23:30 UTC
     const bela = (await cloud.join('Bela')).body.token as string;
     await cloud.push(bela, [['2026-11-08', 400]]);
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
 
     const utc = await cloud.board(ana);
     expect(utc.body.weekStart).toBe(MON);
-    expect(utc.body.rows.map((r: Row) => [r.name, r.xp])).toEqual([['Bela', 40], ['Ana', 0]]);
+    expect(utc.body.rows.map((r: Row) => [r.name, r.xp])).toEqual([['Bela', 40], ['Player 1', 0]]);
 
     const mondayThere = await cloud.board(ana, '?today=2026-11-09'); // a client east of UTC, already on Monday
     expect(mondayThere.body.weekStart).toBe('2026-11-09');
-    expect(mondayThere.body.rows).toEqual([{ rank: 1, name: 'Ana', xp: 0, minutes: 0, me: true }]);
+    expect(mondayThere.body.rows).toEqual([{ rank: 1, name: 'Player 1', xp: 0, minutes: 0, me: true }]);
 
     for (const q of ['?today=2026-11-12', '?today=garbage', '?today=', '?today=2026-02-30']) expect((await cloud.board(ana, q)).body.weekStart).toBe(MON);
   });
@@ -347,7 +347,7 @@ describe('DELETE /api/board/me', () => {
     expect((await cloud.push(bela, [[TUE, 10]])).status).toBe(401);
     expect((await cloud.leave(bela)).status).toBe(401);
     expect(storedDays(cloud, 'bela')).toBeUndefined(); // the push did not bring the row back
-    expect((await cloud.board(ana)).body.rows.map((r: Row) => r.name)).toEqual(['Ana']);
+    expect((await cloud.board(ana)).body.rows.map((r: Row) => r.name)).toEqual(['Player 1']);
     expect((await cloud.join('Bela')).status).toBe(200);
   });
 
@@ -400,7 +400,7 @@ describe('DELETE /api/board/me', () => {
     for (let i = 0; i <= BOARD_JOINS_PER_DAY; i++) {
       const back = await cloud.call('POST', '/api/board/join', { token: ana, ip: '7.7.7.7' }); // no body at all
       expect(back.status).toBe(200);
-      expect(back.body).toEqual({ displayName: 'Ana' });
+      expect(back.body).toEqual({ displayName: 'Player 1' });
     }
     expect(cloud.rows('SELECT * FROM board_optout')).toEqual([]);
     expect(cloud.rows('SELECT * FROM board_joins')).toEqual(joins);
@@ -413,9 +413,9 @@ describe('DELETE /api/board/me', () => {
       metric: 'xp',
       rows: [
         { rank: 1, name: 'Bela', xp: 30, minutes: 0, me: false },
-        { rank: 2, name: 'Ana', xp: 13, minutes: 0, me: true },
+        { rank: 2, name: 'Player 1', xp: 13, minutes: 0, me: true },
       ],
-      me: { rank: 2, xp: 13, minutes: 0, name: 'Ana' },
+      me: { rank: 2, xp: 13, minutes: 0, name: 'Player 1' },
     });
   });
 
@@ -424,7 +424,7 @@ describe('DELETE /api/board/me', () => {
     const { ana } = await seedBoard(cloud);
     const res = await cloud.join('Other name', { token: ana });
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ displayName: 'Ana' });
+    expect(res.body).toEqual({ displayName: 'Player 1' });
     expect(cloud.rows('SELECT name_key FROM board ORDER BY name_key')).toEqual([{ name_key: 'ana' }, { name_key: 'bela' }, { name_key: 'cili' }]);
     expect(storedDays(cloud, 'ana')).toBe('[["2026-11-03",125]]');
   });
@@ -456,7 +456,7 @@ describe('learning minutes: PUT /api/board/xp minutes and GET /api/board?metric=
   it('stores the minutes of a device and of an account next to the XP, and a second push can only raise a day', async () => {
     const cloud = await startCloud();
     const bela = (await cloud.join('Bela')).body.token as string;
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
     expect((await cloud.push(bela, [[TUE, 50]], [[TUE, 25], [MON, 40]])).status).toBe(200);
     expect((await cloud.push(ana, [[TUE, 10]], [[TUE, 7]])).status).toBe(200);
     expect(storedMinutes(cloud, 'bela')).toBe('[["2026-11-02",40],["2026-11-03",25]]');
@@ -509,7 +509,7 @@ describe('learning minutes: PUT /api/board/xp minutes and GET /api/board?metric=
 
   it('ranks by minutes with ?metric=time, by XP without it, and says which one it answered', async () => {
     const cloud = await startCloud();
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
     const bela = (await cloud.join('Bela')).body.token as string;
     const cili = (await cloud.join('Cili')).body.token as string;
     await cloud.push(ana, [[TUE, 900]], [[TUE, 20]]);
@@ -522,17 +522,17 @@ describe('learning minutes: PUT /api/board/xp minutes and GET /api/board?metric=
       metric: 'time',
       rows: [
         { rank: 1, name: 'Bela', xp: 10, minutes: 75, me: false },
-        { rank: 2, name: 'Ana', xp: 90, minutes: 20, me: true },
+        { rank: 2, name: 'Player 1', xp: 90, minutes: 20, me: true },
       ],
-      me: { rank: 2, xp: 90, minutes: 20, name: 'Ana' },
+      me: { rank: 2, xp: 90, minutes: 20, name: 'Player 1' },
     });
     const xp = await cloud.board(ana);
     expect(xp.body.metric).toBe('xp');
-    expect(xp.body.rows.map((r: Row) => [r.rank, r.name, r.xp, r.minutes])).toEqual([[1, 'Ana', 90, 20], [2, 'Cili', 50, 0], [3, 'Bela', 10, 75]]);
+    expect(xp.body.rows.map((r: Row) => [r.rank, r.name, r.xp, r.minutes])).toEqual([[1, 'Player 1', 90, 20], [2, 'Cili', 50, 0], [3, 'Bela', 10, 75]]);
     expect((await cloud.board(ana, '?metric=banana')).body.metric).toBe('xp');
     // the caller without minutes stands last in the time ranking, with 0
     const asCili = await cloud.board(cili, '?metric=time');
-    expect(asCili.body.rows.map((r: Row) => [r.rank, r.name, r.minutes, r.me])).toEqual([[1, 'Bela', 75, false], [2, 'Ana', 20, false], [3, 'Cili', 0, true]]);
+    expect(asCili.body.rows.map((r: Row) => [r.rank, r.name, r.minutes, r.me])).toEqual([[1, 'Bela', 75, false], [2, 'Player 1', 20, false], [3, 'Cili', 0, true]]);
   });
 
   it('adds the column to a board table made before it, keeping the rows, and works at once', async () => {
@@ -555,7 +555,7 @@ describe('login and the names of the devices', () => {
     const cloud = await startCloud();
     await cloud.join('Kiki');
     for (const name of ['Kiki', '  KIKI', 'kiki ']) {
-      const res = await cloud.login(name, '1234');
+      const res = await cloud.login(name, '123456');
       expect(res.status).toBe(409);
       expect(res.body).toEqual({ error: 'name_taken' });
     }
@@ -567,21 +567,21 @@ describe('login and the names of the devices', () => {
     const cloud = await startCloud();
     const { token } = (await cloud.join('Kiki')).body;
     await cloud.leave(token);
-    const res = await cloud.login('Kiki', '1234');
+    const res = await cloud.login('Kiki', '123456');
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ created: true, displayName: 'Kiki' });
   });
 
   it('still logs an existing account in, also while devices play, and also when a device row with its name was planted', async () => {
     const cloud = await startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     await cloud.join('Kiki');
-    const again = await cloud.login('ana', '1234');
+    const again = await cloud.login('ana', '123456');
     expect(again.status).toBe(200);
     expect(again.body).toMatchObject({ created: false, displayName: 'Ana' });
     // Not possible through the API (join checks the accounts); the check is for NEW accounts only, whatever is in the table.
     cloud.run("INSERT INTO board (owner, name_key, display_name, daily_xp, updated_at) VALUES ('d:planted', 'ana', 'Ana', '[]', 'x')");
-    const planted = await cloud.login('Ana', '1234');
+    const planted = await cloud.login('Ana', '123456');
     expect(planted.status).toBe(200);
     expect(planted.body).toMatchObject({ created: false });
     expect((await cloud.login('Ana', '0000')).status).toBe(401); // the PIN rules are the same as before
@@ -589,10 +589,10 @@ describe('login and the names of the devices', () => {
 
   it('does not stop an account from a name that only an account board row holds (an account pushed, then logs in again)', async () => {
     const cloud = await startCloud();
-    const { token } = (await cloud.login('Ana', '1234')).body;
+    const { token } = (await cloud.login('Ana', '123456')).body;
     await cloud.push(token, [[TUE, 10]]);
-    expect((await cloud.login('Ana', '1234')).body).toMatchObject({ created: false });
-    expect((await cloud.login('Bo', '1234')).body).toMatchObject({ created: true });
+    expect((await cloud.login('Ana', '123456')).body).toMatchObject({ created: false });
+    expect((await cloud.login('Bo', '123456')).body).toMatchObject({ created: true });
   });
 });
 
@@ -606,7 +606,7 @@ describe('retention: old rows and old join counters go', () => {
     clock = START + 14 * DAY_MS;
     const cili = (await cloud.join('Cili')).body.token as string;
     await cloud.push(cili, [[TUE, 50]]);
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
     await cloud.push(ana, [['2026-11-17', 50]]);
 
     clock = START + 28 * DAY_MS; // exactly 28 days: not older than the limit yet
@@ -632,7 +632,7 @@ describe('retention: old rows and old join counters go', () => {
     const cloud = await startCloud();
     const orphan = (await cloud.join('Orphan')).body.token as string;
     clock = START + 29 * DAY_MS;
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
     expect(names(cloud)).toEqual(['orphan']); // nothing purged yet: login does not
     expect((await act(cloud, ana)).status).toBe(200);
     expect(names(cloud)).toEqual([...added]);
@@ -641,8 +641,8 @@ describe('retention: old rows and old join counters go', () => {
 
   it('puts an account whose row was purged back with its next push, and keeps its opt-out', async () => {
     const cloud = await startCloud();
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
-    const zita = (await cloud.login('Zita', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
+    const zita = (await cloud.login('Zita', '123456')).body.token as string;
     await cloud.push(ana, [[TUE, 125]]);
     await cloud.push(zita, [[TUE, 50]]);
     await cloud.leave(zita);
@@ -650,7 +650,7 @@ describe('retention: old rows and old join counters go', () => {
     const gone = await cloud.board(ana); // the web token has no expiry: it still works, the row does not
     expect(gone.status).toBe(200);
     expect(names(cloud)).toEqual([]);
-    expect(gone.body.me).toEqual({ rank: 1, xp: 0, minutes: 0, name: 'Ana' });
+    expect(gone.body.me).toEqual({ rank: 1, xp: 0, minutes: 0, name: 'Player 1' });
     expect(cloud.rows('SELECT * FROM board_optout')).toEqual([{ name_key: 'zita' }]);
     expect((await cloud.board(zita)).body).toMatchObject({ me: null, left: true });
     await cloud.push(ana, [['2026-12-02', 30]]);
@@ -704,7 +704,7 @@ describe('the minutes per part of the app', () => {
   it('reach the admin page summed per section, for a device and a web account, and nobody else', async () => {
     const cloud = await startCloud({ ADMIN_KEY: KEY });
     const bela = (await cloud.join('Bela')).body.token as string;
-    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const ana = (await cloud.login('Ana', '123456')).body.token as string;
     await pushSections(cloud, bela, [[MON, { words: 4 }], [TUE, { words: 5, speaking: 2 }]]);
     clock += 1000;
     await pushSections(cloud, ana, [[TUE, { grammar: 3 }]]);

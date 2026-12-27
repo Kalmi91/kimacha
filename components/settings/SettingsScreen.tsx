@@ -29,7 +29,7 @@ import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
 import MariaRows from '@/components/settings/MariaRows';
-import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
+import ChangePinRow from '@/components/settings/ChangePinRow'; import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -146,7 +146,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
           <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
         </Row>
       )}
-
+      {section === 'home' && Platform.OS === 'web' && <ChangePinRow Row={Row} />}
       {section === 'home' && (
       <>
       {/* a course language with no installed voice, named so the fix

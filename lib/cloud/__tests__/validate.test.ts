@@ -1,4 +1,4 @@
-import { NAME_MAX, NAME_MIN, isValidName, isValidPin, nameKey } from '../validate';
+import { NAME_MAX, NAME_MIN, isValidName, isValidNewPin, isValidPin, nameKey } from '../validate';
 
 describe('nameKey', () => {
   it('trims, collapses inner whitespace and lowercases', () => {
@@ -25,11 +25,21 @@ describe('isValidName', () => {
 });
 
 describe('isValidPin', () => {
-  it.each(['0000', '1234', '9876'])('accepts %s', (pin) => {
+  it.each(['0000', '1234', '12345', '98765432'])('accepts %s', (pin) => {
     expect(isValidPin(pin)).toBe(true);
   });
 
-  it.each(['', '123', '12345', 'abcd', '12 4', '12-4', '١٢٣٤'])('rejects "%s"', (pin) => {
+  it.each(['', '123', '123456789', 'abcd', '12 4', '12-4', '١٢٣٤'])('rejects "%s"', (pin) => {
     expect(isValidPin(pin)).toBe(false);
+  });
+});
+
+describe('isValidNewPin', () => {
+  it.each(['123456', '1234567', '12345678'])('accepts %s', (pin) => {
+    expect(isValidNewPin(pin)).toBe(true);
+  });
+
+  it.each(['1234', '12345', '123456789', 'abcdef'])('rejects "%s"', (pin) => {
+    expect(isValidNewPin(pin)).toBe(false);
   });
 });

@@ -15,6 +15,17 @@ export function isValidName(raw: string): boolean {
   return k.length >= NAME_MIN && k.length <= NAME_MAX;
 }
 
+// A new PIN (new account, PIN change) has at least PIN_NEW_MIN digits; accounts made before that rule still sign in with their 4.
+export const PIN_MIN = 4;
+export const PIN_NEW_MIN = 6;
+export const PIN_MAX = 8;
+
+/** A PIN someone may sign in with. */
 export function isValidPin(pin: string): boolean {
-  return /^\d{4}$/.test(pin);
+  return /^\d+$/.test(pin) && pin.length >= PIN_MIN && pin.length <= PIN_MAX;
+}
+
+/** A PIN an account may get from now on. */
+export function isValidNewPin(pin: string): boolean {
+  return isValidPin(pin) && pin.length >= PIN_NEW_MIN;
 }

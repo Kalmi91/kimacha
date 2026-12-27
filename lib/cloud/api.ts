@@ -3,7 +3,7 @@
 // Nothing here throws: every call answers { ok: true, data } or { ok: false, error }.
 import { loadSession } from './session';
 
-export type CloudErrorCode = 'network' | 'bad_input' | 'locked' | 'bad_pin' | 'bad_token' | 'too_large' | 'conflict' | 'name_taken' | 'server';
+export type CloudErrorCode = 'network' | 'bad_input' | 'locked' | 'bad_pin' | 'bad_token' | 'too_large' | 'conflict' | 'name_taken' | 'no_account' | 'signup_limit' | 'server';
 
 // `current`: with 'conflict', the state the server holds now (PUT /api/progress was based on an older revision).
 export type CloudFailure = { ok: false; error: CloudErrorCode; retryAfterSec?: number; current?: ProgressData };
@@ -26,7 +26,7 @@ export interface ProgressData {
   rev: number;
 }
 
-const SERVER_CODES: readonly CloudErrorCode[] = ['bad_input', 'locked', 'bad_pin', 'bad_token', 'too_large', 'conflict', 'name_taken'];
+const SERVER_CODES: readonly CloudErrorCode[] = ['bad_input', 'locked', 'bad_pin', 'bad_token', 'too_large', 'conflict', 'name_taken', 'no_account', 'signup_limit'];
 
 // fetch() is allowed to outlive the page only with a body under 64 KiB; 3 bytes per char at most.
 const KEEPALIVE_MAX_CHARS = 20000;
@@ -59,6 +59,15 @@ export function login(name: string, pin: string): Promise<CloudResult<LoginData>
     method: 'POST',
     headers: token ? { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } : { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, pin }),
+  });
+}
+
+// A new PIN for the signed-in account; every other device is signed out, this one keeps its token.
+export function changePin(token: string, pin: string, newPin: string): Promise<CloudResult<Record<string, never>>> {
+  return call<Record<string, never>>('/api/pin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ pin, newPin }),
   });
 }
 

@@ -1,7 +1,7 @@
 // The decisions of the web cloud API that need no Workers runtime: input parsing, the lock rule, the token header.
 // worker.ts calls these; lib/cloud/__tests__/workerLogic.test.ts tests them under jest. Keep this file free of Workers
 // globals and types, because the root typecheck pulls it in through that test.
-import { isValidName, isValidPin } from '../lib/cloud/validate';
+import { isValidName, isValidNewPin, isValidPin } from '../lib/cloud/validate';
 import { USAGE_SECTIONS, type SectionDay, type SectionMinutes } from '../lib/usageSections';
 
 export const MAX_FAILS = 5;
@@ -10,6 +10,10 @@ export const LOCK_SEC = 15 * 60;
 // MAX_FAILS is the limit of one address (name + IP), so a stranger who knows only the name locks his own address, not the owner's.
 export const MAX_NAME_FAILS = 50;
 export const MAX_PAYLOAD_CHARS = 1_000_000;
+// The largest request bodies that are read at all. Progress is JSON inside JSON, so its quotes take more bytes than characters.
+export const SMALL_BODY_MAX_BYTES = 64 * 1024;
+export const PROGRESS_BODY_MAX_BYTES = 4 * MAX_PAYLOAD_CHARS;
+export const NEW_ACCOUNTS_PER_DAY = 20; // accounts made from one address per UTC day (a school class behind one address still fits)
 
 function asRecord(body: unknown): Record<string, unknown> | null {
   return typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
@@ -21,6 +25,14 @@ export function parseLogin(body: unknown): { name: string; pin: string } | null 
   if (!rec || typeof rec.name !== 'string' || typeof rec.pin !== 'string') return null;
   if (!isValidName(rec.name) || !isValidPin(rec.pin)) return null;
   return { name: rec.name, pin: rec.pin };
+}
+
+/** The POST /api/pin body: the current PIN and the new one, or null (-> 400 bad_input). */
+export function parsePinChange(body: unknown): { pin: string; newPin: string } | null {
+  const rec = asRecord(body);
+  if (!rec || typeof rec.pin !== 'string' || typeof rec.newPin !== 'string') return null;
+  if (!isValidPin(rec.pin) || !isValidNewPin(rec.newPin)) return null;
+  return { pin: rec.pin, newPin: rec.newPin };
 }
 
 export type PayloadResult = { ok: true; payload: string } | { ok: false; status: 400 | 413; error: 'bad_input' | 'too_large' };

@@ -92,13 +92,13 @@ describe('safeEqual does not stop at the first difference', () => {
 
 describe('parseLogin edges', () => {
   it('bounds the key of the name, not the typed form (padding does not count)', () => {
-    expect(parseLogin({ name: '  ' + 'x'.repeat(24) + '   ', pin: '1234' })).not.toBeNull();
-    expect(parseLogin({ name: 'x'.repeat(25), pin: '1234' })).toBeNull();
-    expect(parseLogin({ name: 'a   b', pin: '1234' })).not.toBeNull();
+    expect(parseLogin({ name: '  ' + 'x'.repeat(24) + '   ', pin: '123456' })).not.toBeNull();
+    expect(parseLogin({ name: 'x'.repeat(25), pin: '123456' })).toBeNull();
+    expect(parseLogin({ name: 'a   b', pin: '123456' })).not.toBeNull();
   });
 
   it('keeps only name and pin, whatever else the body carries', () => {
-    expect(parseLogin({ name: 'Ana', pin: '1234', admin: true, token: 't' })).toEqual({ name: 'Ana', pin: '1234' });
+    expect(parseLogin({ name: 'Ana', pin: '123456', admin: true, token: 't' })).toEqual({ name: 'Ana', pin: '123456' });
   });
 
   it('does not read fields from a __proto__ key of the JSON body', () => {
@@ -106,13 +106,13 @@ describe('parseLogin edges', () => {
   });
 
   it.each([
-    ['a name array', { name: ['Ana'], pin: '1234' }],
-    ['a name object', { name: { toString: 'Ana' }, pin: '1234' }],
+    ['a name array', { name: ['Ana'], pin: '123456' }],
+    ['a name object', { name: { toString: 'Ana' }, pin: '123456' }],
     ['a null PIN', { name: 'Ana', pin: null }],
     ['a PIN with a line break at the end', { name: 'Ana', pin: '1234\n' }],
     ['a PIN with a space', { name: 'Ana', pin: ' 1234' }],
     ['a full-width PIN', { name: 'Ana', pin: '１２３４' }],
-    ['a whitespace-only name', { name: '    ', pin: '1234' }],
+    ['a whitespace-only name', { name: '    ', pin: '123456' }],
     ['a number', 42],
     ['undefined', undefined],
   ])('rejects %s', (_label, body) => {
@@ -178,7 +178,7 @@ describe('where the PIN and the token travel', () => {
   });
 
   it('keeps the name, the PIN and the token out of every URL', async () => {
-    await login('Ana Secret', '4821');
+    await login('Ana Secret', '482167');
     await getProgress('TOKEN-abc123');
     await putProgress('TOKEN-abc123', '{"a":1}');
     for (const [url] of mockFetch.mock.calls) {
@@ -197,7 +197,7 @@ describe('where the PIN and the token travel', () => {
   });
 
   it('sends the token of the stored session as the bearer of the login, and no Authorization without a session', async () => {
-    await login('Ana', '4821');
+    await login('Ana', '482167');
     expect(mockFetch.mock.calls[0][1].headers.Authorization).toBeUndefined();
     Object.defineProperty(globalThis, 'localStorage', {
       value: { getItem: (k: string) => (k === SESSION_KEY ? JSON.stringify({ name: 'Ana', token: 'TOKEN-abc123' }) : null) },
@@ -205,20 +205,20 @@ describe('where the PIN and the token travel', () => {
       writable: true,
     });
     try {
-      await login('Ana', '4821');
+      await login('Ana', '482167');
     } finally {
       delete (globalThis as any).localStorage;
     }
     const [url, init] = mockFetch.mock.calls[1];
     expect(url).toBe('/api/login');
     expect(init.headers.Authorization).toBe('Bearer TOKEN-abc123');
-    expect(JSON.parse(init.body)).toEqual({ name: 'Ana', pin: '4821' });
+    expect(JSON.parse(init.body)).toEqual({ name: 'Ana', pin: '482167' });
   });
 
   it('sends the PIN only in the login body, never in a header', async () => {
-    await login('Ana', '4821');
+    await login('Ana', '482167');
     const [, init] = mockFetch.mock.calls[0];
-    expect(JSON.stringify(init.headers)).not.toContain('4821');
-    expect(JSON.parse(init.body)).toEqual({ name: 'Ana', pin: '4821' });
+    expect(JSON.stringify(init.headers)).not.toContain('482167');
+    expect(JSON.parse(init.body)).toEqual({ name: 'Ana', pin: '482167' });
   });
 });

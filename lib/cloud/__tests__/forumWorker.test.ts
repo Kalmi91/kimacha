@@ -62,7 +62,7 @@ async function startCloud() {
     if (!path.startsWith('/api/admin') && path !== '/api/login' && !path.startsWith('/api/board')) answers.push(text);
     return { status: res.status, body: JSON.parse(text) as any };
   };
-  const account = async (name: string): Promise<string> => (await call('POST', '/api/login', { name, pin: '1234' })).body.token;
+  const account = async (name: string): Promise<string> => (await call('POST', '/api/login', { name, pin: '123456' })).body.token;
   // an account that already chose its nick
   const writer = async (name: string, nick = name + ' nick'): Promise<string> => {
     const token = await account(name);
@@ -446,7 +446,7 @@ describe('forum: request size', () => {
 
   it('takes a body under the limit, and leaves the login and save routes as they were', async () => {
     const cloud = await startCloud();
-    const login = await cloud.call('POST', '/api/login', { name: 'anna', pin: '1234', padding: 'x'.repeat(40 * 1024) });
+    const login = await cloud.call('POST', '/api/login', { name: 'anna', pin: '123456', padding: 'x'.repeat(40 * 1024) });
     expect(login.status).toBe(200);
     expect((await cloud.call('PUT', '/api/progress', { payload: 'x'.repeat(100 * 1024) }, login.body.token)).status).toBe(200);
     expect((await cloud.nick(login.body.token, 'Anna N')).status).toBe(200);
