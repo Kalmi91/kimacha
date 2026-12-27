@@ -27,8 +27,8 @@ describe('CreditsScreen (app/credits.tsx)', () => {
   it('lists the font licenses, once per family', () => {
     const { getAllByTestId, getByText } = render(<CreditsScreen />);
 
-    // 31 font files, but Atkinson, Jost, Bitter and Lexend come in two weights: 27 families.
-    expect(getAllByTestId('credits-font')).toHaveLength(27);
+    // 34 font files, but Atkinson, Jost, Bitter and Lexend come in two weights, Barlow Condensed in three: 28 families.
+    expect(getAllByTestId('credits-font')).toHaveLength(28);
     expect(getByText('Permanent Marker · Apache License 2.0')).toBeTruthy();
     expect(getByText('OpenDyslexic · SIL Open Font License 1.1')).toBeTruthy();
   });

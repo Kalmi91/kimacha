@@ -169,6 +169,9 @@ from there; OpenDyslexic comes from its own repository.
 - OpenDyslexic (`assets/fonts/OpenDyslexic-Regular.otf`, https://github.com/antijingoist/opendyslexic): Copyright © 2019 by Abbie Gonzalez. All rights reserved.
 - Bitter (`assets/fonts/Bitter-Regular.ttf`, https://fonts.google.com/specimen/Bitter): Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro), with Reserved Font Name "Bitter Pro". Latin subset of the variable font, 400 weight.
 - Bitter (`assets/fonts/Bitter-Bold.ttf`, https://fonts.google.com/specimen/Bitter): Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro), with Reserved Font Name "Bitter Pro". Latin subset of the variable font, 700 weight.
+- Barlow Condensed (`assets/fonts/BarlowCondensed-MediumItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 500 weight, italic.
+- Barlow Condensed (`assets/fonts/BarlowCondensed-BoldItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 700 weight, italic.
+- Barlow Condensed (`assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 800 weight, italic.
 - Space Mono (`assets/fonts/SpaceMono-Regular.ttf`): Copyright 2016 Google Inc. All Rights Reserved.
 
 The full licence text is also embedded in the metadata of the font files and is reproduced below

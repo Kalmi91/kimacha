@@ -35,6 +35,9 @@ export const FONT_NAMES = [
   'OpenDyslexic',
   'Bitter',
   'Bitter-Bold',
+  'BarlowCondensed',
+  'BarlowCondensed-Bold',
+  'BarlowCondensed-ExtraBold',
 ] as const;
 
 type FontName = (typeof FONT_NAMES)[number];
@@ -71,6 +74,10 @@ export const FONT_FILES: Record<FontName, number> = {
   OpenDyslexic: require('../assets/fonts/OpenDyslexic-Regular.otf'),
   Bitter: require('../assets/fonts/Bitter-Regular.ttf'),
   'Bitter-Bold': require('../assets/fonts/Bitter-Bold.ttf'),
+  // the three weights of Race day, all italic
+  BarlowCondensed: require('../assets/fonts/BarlowCondensed-MediumItalic.ttf'),
+  'BarlowCondensed-Bold': require('../assets/fonts/BarlowCondensed-BoldItalic.ttf'),
+  'BarlowCondensed-ExtraBold': require('../assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf'),
 };
 
 type FontLicense = { family: string; license: string; url: string };
@@ -118,4 +125,7 @@ export const FONT_LICENSES: Record<FontName, FontLicense> = {
   },
   Bitter: gf('Bitter'),
   'Bitter-Bold': gf('Bitter'),
+  BarlowCondensed: gf('Barlow Condensed'),
+  'BarlowCondensed-Bold': gf('Barlow Condensed'),
+  'BarlowCondensed-ExtraBold': gf('Barlow Condensed'),
 };

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { Animated, Pressable, StyleSheet, Text, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
+import SlantFill from '@/components/SlantFill';
 import { BrutalBox, type BrutalFill } from '@/components/grammar/Brutal';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
@@ -87,7 +88,9 @@ export default function SpeakButton({
   const iconProp = iconOwn ?? (playing === undefined ? undefined : playing ? '🔉' : slow ? '🐢' : '🔊');
   const g = useGrammarColors();
   // The three looks draw every speaker as a line icon, everywhere.
-  const { look } = useSkin().skin;
+  const { look, shape } = useSkin().skin;
+  // Race day: the speakers of its word panel are slanted like its buttons.
+  const slant = round && size && tones && look === 'race' ? shape.slant : undefined;
   const status = useSpeechStatus();
   const [pressedRun, setPressedRun] = useState<number | null>(null);
   const active = pressedRun === status.id && speechBusy(status.phase);
@@ -105,8 +108,10 @@ export default function SpeakButton({
     <Animated.View
       testID={testID ? `${testID}-flash` : undefined}
       pointerEvents="none"
-      style={[StyleSheet.absoluteFill, g.brutal ? null : styles.classicFlash, { backgroundColor: g.a, opacity: flash }]}
-    />
+      style={[StyleSheet.absoluteFill, g.brutal ? null : styles.classicFlash, slant ? null : { backgroundColor: g.a }, { opacity: flash }]}
+    >
+      {slant ? <SlantFill color={g.a} cut={slant} height={size} /> : null}
+    </Animated.View>
   );
   const icon = iconProp ?? (speaking ? '⏹' : active ? (status.phase === 'loading' ? '⏳' : '🔉') : '🔊');
   // icon-only (no visible label): a spoken name for the screen reader.
@@ -121,8 +126,9 @@ export default function SpeakButton({
         onPress={press}
         disabled={disabled}
         style={[styles.brutalOuter, brutalStyle]}
-        boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null, round && size ? { borderRadius: size / 2 } : null, tones ? { backgroundColor: tones.bg, borderWidth: 0 } : null]}
+        boxStyle={[label ? styles.brutalBoxLabel : styles.brutalBox, styles.clip, size ? { width: size, height: size } : null, round && size ? { borderRadius: size / 2 } : null, tones ? { backgroundColor: tones.bg, borderWidth: 0 } : null, slant && size ? { width: Math.round(size * 1.2), borderRadius: 0, backgroundColor: 'transparent' } : null]}
       >
+        {slant && tones ? <SlantFill color={tones.bg} cut={slant} height={size} /> : null}
         {flashLayer}
         {(round && size) || (look && LINE_ICON[icon]) ? (
           // The night tab bar's icon set (app/(tabs)/_layout.tsx), in the text color of the fill.

@@ -453,8 +453,8 @@ export default function PcicCardView({
     onPress={retypeChecking ? () => retypeRef.current?.check() : grade && nextGrade ? () => handleGrade(nextGrade) : handleCheck}
     tone={grade && !retypeChecking ? 'next' : 'check'}
     color={grade && !retypeChecking ? colors.successFill : undefined}
-    // One line's second colour is the red line and Sweet's is a pale pink: in both the Next stays the filled button.
-    brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' && look !== 'line' && look !== 'sweet' ? 'b' : 'a') : undefined}
+    // One line's second colour is the red line and Sweet's is a pale pink, Race day's is black: there the Next stays the filled button.
+    brutalFill={grade && nextGrade && !retypeChecking ? (nextGrade === 'good' && look !== 'line' && look !== 'sweet' && look !== 'race' ? 'b' : 'a') : undefined}
     bottom={dockLift} colors={colors}
     onHeight={setDockH}
     inline={wide}

@@ -21,7 +21,7 @@ import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(60000);
 const flush = makeFlush(6);
-const LOOKS = [['night', 'night', '#F87171'], ['vonal', 'line', '#D73D28'], ['edes', 'sweet', '#B5135B'], ['radio', 'radio', '#A83A2C']] as const;
+const LOOKS = [['night', 'night', '#F87171'], ['vonal', 'line', '#D73D28'], ['edes', 'sweet', '#B5135B'], ['radio', 'radio', '#A83A2C'], ['verseny', 'race', '#A02A08']] as const;
 
 async function draw(skin: SkinSelection, ui: React.ReactElement) {
   await getDb().setGrammarPalette('brand');

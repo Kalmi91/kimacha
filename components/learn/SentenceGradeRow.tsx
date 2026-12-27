@@ -35,8 +35,8 @@ export default function SentenceGradeRow({
       {GRADES.map((gr) => {
         const isPre = (result === 'correct') === (gr === 'good');
         if (g.brutal) {
-          // One line and Sweet: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
-          const filled = look === 'line' || look === 'sweet' || look === 'radio';
+          // Every look but Night: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
+          const filled = !!look && look !== 'night';
           const fill = !filled ? (gr === 'good' ? 'b' : 'a') : gr === 'good' ? 'a' : 'paper';
           const labelColor = actionTextColor(g, fill, variant);
           return (

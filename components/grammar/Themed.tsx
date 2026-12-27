@@ -32,7 +32,7 @@ export function themedEdgeStyle(g: GrammarColors): ViewStyle | null {
 
 // The bottom sheet card: square top corners, a 2.5 px ink top edge on the brutalist palette.
 export function themedSheetStyle(g: GrammarColors): ViewStyle | null {
-  if (g.soft) return { borderTopLeftRadius: 20, borderTopRightRadius: 20, borderTopWidth: 1, borderColor: g.border };
+  if (g.soft) return { borderTopLeftRadius: g.soft.radius < 8 ? 0 : 20, borderTopRightRadius: g.soft.radius < 8 ? 0 : 20, borderTopWidth: 1, borderColor: g.border };
   return g.brutal ? { borderTopLeftRadius: 0, borderTopRightRadius: 0, borderTopWidth: 2.5, borderColor: g.ink } : null;
 }
 

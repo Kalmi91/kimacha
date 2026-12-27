@@ -1,4 +1,4 @@
-// First start and Settings with the fourth look, Kitchen radio: it can be picked, stays on, and there are four.
+// First start and Settings with the fourth look, Kitchen radio: it can be picked, stays on, and stands fourth.
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: jest.fn(), navigate: jest.fn(), back: jest.fn() }),
   router: { replace: jest.fn(), push: jest.fn() },
@@ -50,10 +50,10 @@ describe('Kitchen radio at the first start and in Settings', () => {
     return view;
   }
 
-  it('four looks are offered, the radio with its picture and name', async () => {
+  it('five looks are offered, the radio with its picture and name', async () => {
     await toThemeStep();
     const rows = screen.getAllByTestId(/^onboarding-theme-(?!name-|next|art-)/);
-    expect(rows.map((n) => n.props.testID)).toEqual(['onboarding-theme-night', 'onboarding-theme-vonal', 'onboarding-theme-edes', 'onboarding-theme-radio']);
+    expect(rows.map((n) => n.props.testID)).toEqual(['onboarding-theme-night', 'onboarding-theme-vonal', 'onboarding-theme-edes', 'onboarding-theme-radio', 'onboarding-theme-verseny']);
     expect(screen.getByTestId('onboarding-theme-art-radio')).toBeTruthy();
     expect(screen.getByText('Kitchen radio')).toBeTruthy();
     expect(screen.getByText('24 more looks are in Settings.')).toBeTruthy();
@@ -78,7 +78,7 @@ describe('Kitchen radio at the first start and in Settings', () => {
     const view = render(<ThemeProvider><ThemesScreen /><ActiveTheme /></ThemeProvider>);
     await flush();
     const first = view.getAllByTestId(/^themes-group-/)[0];
-    expect(within(first).getAllByTestId(/^theme-tile-/).map((n) => n.props.testID)).toEqual(['theme-tile-night', 'theme-tile-vonal', 'theme-tile-edes', 'theme-tile-radio']);
+    expect(within(first).getAllByTestId(/^theme-tile-/).map((n) => n.props.testID)).toEqual(['theme-tile-night', 'theme-tile-vonal', 'theme-tile-edes', 'theme-tile-radio', 'theme-tile-verseny']);
     fireEvent.press(view.getByTestId('theme-tile-radio'));
     await flush();
     expect(active()).toBe('radio|radio-light');
