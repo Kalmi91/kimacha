@@ -1,9 +1,8 @@
 import { Image, StyleSheet, View, type DimensionValue } from 'react-native';
 
+import { FOLK_FRAME } from '@/constants/lookArt';
 import { ownWordArtFor, type LightLook } from '@/data/wordArt';
 import { useGrammarColors } from '@/lib/grammarColors';
-
-const FOLK_FRAME = require('../../assets/word-art/folk-frame.webp');
 
 // The word's picture in a light look, drawn in the look's own style: a rounded box in the look's own colour, dark enough for
 // white things. One line's drawing has no box: it stands on the page's ground. So does Folk

@@ -1,4 +1,4 @@
-import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
@@ -18,13 +18,13 @@ export function useSadLook() {
 
 const LOW_SCREEN = 750;
 
-export function SadFigure() {
+export function SadFigure({ size }: { size?: number }) {
   const sad = useSadLook();
   const { mode } = useSkin();
   const { height, fontScale } = useWindowDimensions();
   if (!sad) return null;
   const art = sadArtFor(sad.look, mode);
-  const tall = height < LOW_SCREEN || fontScale > 1.15 ? 44 : 60;
+  const tall = size ?? (height < LOW_SCREEN || fontScale > 1.15 ? 44 : 60);
   // Decorative: the words beside it say what happened.
   return <Image testID="sad-figure" source={art.source} style={{ width: tall * art.ratio, height: tall }} resizeMode="contain" accessible={false} />;
 }
@@ -43,10 +43,25 @@ export default function SadVerdict({ text, testID, align = 'center', beside }: {
   );
 }
 
+// The same verdict as a small label: it lies on the lower edge of the word's picture (AnswerPicture), so the picture gets the room.
+export function SadChip({ text, testID, style }: { text: string; testID?: string; style?: StyleProp<ViewStyle> }) {
+  const g = useGrammarColors();
+  const sad = useSadLook();
+  if (!sad) return null;
+  return (
+    <View testID={testID} accessibilityRole="text" style={[styles.chip, { borderColor: sad.tone, backgroundColor: g.paper, borderRadius: g.soft && g.soft.radius < 8 ? 0 : 16 }, style]}>
+      <SadFigure size={22} />
+      <Text style={[styles.chipText, { color: sad.tone }]}>{text}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   // no visible frame; dashed like every wrong label
   box: { alignItems: 'center', gap: 4, paddingVertical: 4, paddingHorizontal: 12, borderWidth: 0, borderStyle: 'dashed' },
   // pulled into the box's padding: the lower box lets the card scroll stop above it on a short phone
   beside: { flexDirection: 'row', gap: 10, paddingVertical: 0, marginTop: -8, marginBottom: -6 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 2, paddingLeft: 8, paddingRight: 12, borderWidth: 2 },
+  chipText: { fontSize: 14, fontWeight: '700', flexShrink: 1 },
   text: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
 });

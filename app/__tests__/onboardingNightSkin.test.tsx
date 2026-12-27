@@ -1,4 +1,4 @@
-// The Night skin in the first-start theme picker: the first choice, drawn in its own navy and pink,
+// The Night skin in the new learner's look picker: the first choice, drawn in its own navy and pink,
 // preselected for a new user, saved and still there after a restart.
 
 jest.mock('expo-router', () => ({
@@ -12,7 +12,7 @@ import { DEFAULT_SKIN, ONBOARDING_SKINS } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
-import OnboardingScreen from '../onboarding';
+import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(30000);
@@ -24,19 +24,16 @@ function ActiveTheme() {
 }
 
 const App = () => (
-  <ThemeProvider>
-    <OnboardingScreen />
+  <ThemeProvider newVisitor>
+    <OnboardingThemeStep titleStyle={{}} onNext={() => {}} />
     <ActiveTheme />
   </ThemeProvider>
 );
 
-async function toThemeStep(speak = 'English', learn = 'Español') {
+async function toThemeStep(lang = 'en') {
+  setLanguage(lang);
   const view = render(<App />);
   await flush();
-  fireEvent.press(view.getByText(speak));
-  fireEvent.press(view.getByText(learn));
-  fireEvent.press(view.getByTestId('onboarding-start'));
-  fireEvent.press(view.getByTestId('onboarding-intro-start'));
   return view;
 }
 
@@ -70,12 +67,12 @@ describe('Onboarding: the Night skin', () => {
   });
 
   it.each([
-    ['English', 'Español', 'Night'],
-    ['Español', 'English', 'Noche'],
-    ['Magyar', 'English', 'Éjszaka'],
-    ['Deutsch', 'English', 'Nacht'],
-  ])('is named on the %s UI', async (speak, learn, name) => {
-    await toThemeStep(speak, learn);
+    ['en', 'Night'],
+    ['es', 'Noche'],
+    ['hu', 'Éjszaka'],
+    ['de', 'Nacht'],
+  ])('is named on the %s UI', async (lang, name) => {
+    await toThemeStep(lang);
     expect(screen.getByTestId('onboarding-theme-name-night').props.children).toBe(name);
     expect(screen.getByRole('button', { name })).toBeTruthy();
   });

@@ -53,7 +53,7 @@ describe('Learn tab: the exam row "Practice words" button draws from the missing
     const needed = Math.ceil(0.8 * pcicItemsForLevel('A1').length);
     const screen = render(<PcicScreen />);
     await flush();
-    expect(screen.getByText('Done for today')).toBeTruthy();
+    expect(screen.getByTestId('learn-first-day')).toBeTruthy();
 
     fireEvent.press(screen.getByText('A1 ▾'));
     await flush();
@@ -63,7 +63,7 @@ describe('Learn tab: the exam row "Practice words" button draws from the missing
 
     fireEvent.press(screen.getByTestId('exam-row-A1'));
     await flush();
-    expect(screen.queryByText('Done for today')).toBeNull();
+    expect(screen.queryByTestId('learn-first-day')).toBeNull();
     expect(screen.getByText(`new ${needed - 10}`)).toBeTruthy();
     expect(await getDb().getPcicNewBonus(today)).toBe(needed - 10);
   });

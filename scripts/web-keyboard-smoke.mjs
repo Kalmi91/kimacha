@@ -744,8 +744,7 @@ async function walkScreens(s) {
     await s.open('/', testId('onboarding-lang-en', 'English'));
     await s.tap(testId('onboarding-lang-en', 'English'), 'the language button');
     await s.tap(testId('onboarding-target-es', 'Español'), 'the target button');
-    await s.tap(testId('onboarding-start', 'Get started'), 'Get started');
-    await s.tap(testId('onboarding-intro-start'), 'the intro button');
+    await s.tap(testId('onboarding-know-level'), 'the level question');
     await s.tap(testId('onboarding-theme-next'), 'the theme button');
     // Not A1: its new words start on a card without a typing field (lib/learn/introCard.ts).
     await s.tap(testId('level-row-A2'), 'the A2 level');

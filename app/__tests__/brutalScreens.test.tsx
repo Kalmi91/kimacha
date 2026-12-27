@@ -139,15 +139,13 @@ const ROWS: Row[] = [
     steps: [{ lacks: ['feedback-fab'], pressText: '💬' }, { lacks: ['feedback-modal'], text: ['Feedback'] }],
   },
   {
-    name: 'Onboarding, brand palette: the language and start buttons are BrutalBox, the steps work',
+    name: 'Onboarding, brand palette: the language and level buttons are BrutalBox, the steps work',
     palette: 'brand',
     ui: <OnboardingScreen />,
     steps: [
       { has: ['onboarding-lang-es', 'onboarding-lang-hu'], press: 'onboarding-lang-en' },
       { has: ['onboarding-target-es', 'onboarding-target-hu'], press: 'onboarding-target-es' },
-      { has: ['onboarding-start'], press: 'onboarding-start' },
-      // intro + theme step before the level.
-      { press: 'onboarding-intro-start' },
+      { has: ['onboarding-know-new', 'onboarding-know-test'], press: 'onboarding-know-level' },
       { press: 'onboarding-theme-next' },
       { text: ['Choose level'] },
     ],

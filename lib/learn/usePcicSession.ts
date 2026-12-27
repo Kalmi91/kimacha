@@ -1133,6 +1133,7 @@ export function usePcicSession() {
     recallCard: recallOpen ? recallModel : null,
     handleRecall,
     flowRows,
+    dailyNewLimit,
     tired,
     showTired,
     handleTired,
