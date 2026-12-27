@@ -2,7 +2,7 @@
 // that the learner sees after submitting an empty answer.
 import fs from 'fs';
 import path from 'path';
-import { gradePcicAnswer, pcicAlternatives } from '@/lib/pcicMatch';
+import { gradePcicAnswer, pcicAlternatives, preferExampleForm } from '@/lib/pcicMatch';
 import { conjugate, TENSES } from '@/lib/games/conjugate';
 
 const OUT = process.env.SCAN_OUT;
@@ -26,7 +26,7 @@ const IRR: Record<string, string[]> = {
   fly: ['flew', 'flown', 'flies'], draw: ['drew', 'drawn'], dig: ['dug'], feed: ['fed'], forgive: ['forgave', 'forgiven'],
   freeze: ['froze', 'frozen'], bite: ['bit', 'bitten'], blow: ['blew', 'blown'], bend: ['bent'], deal: ['dealt'], hear: ['heard'],
   light: ['lit'], seek: ['sought'], tear: ['tore', 'torn'], wind: ['wound'], lie: ['lay', 'lain', 'lying'], die: ['dying'],
-  child: ['children'], man: ['men'], woman: ['women'], person: ['people'], foot: ['feet'], tooth: ['teeth'], mouse: ['mice'],
+  child: ['children'], ox: ['oxen'], man: ['men'], woman: ['women'], person: ['people'], foot: ['feet'], tooth: ['teeth'], mouse: ['mice'],
   good: ['better', 'best'], gray: ['grey'], grey: ['gray'], bad: ['worse', 'worst'], i: ['me', 'my', 'mine', "i'm"], we: ['us', 'our', 'ours'], he: ['him', 'his'],
   she: ['her', 'hers'], they: ['them', 'their', 'theirs'], you: ['your', 'yours'], can: ['could'], will: ['would'], shall: ['should'],
   may: ['might'], sell_: [], wet: ['wet'], set: ['set'], put: ['put'], hurt: ['hurt'], cut: ['cut'], let: ['let'], read: ['read'],
@@ -51,7 +51,7 @@ function enWordMatches(w: string, toks: string[]): boolean {
     }
     const base = t.replace(/'s$/, '');
     if (base === w) return true;
-    if (w.endsWith('y') && w.length > 1 && /^(ies|ied|ying|y)$/.test(base.slice(w.length - 1)) && base.startsWith(w.slice(0, -1))) return true;
+    if (w.endsWith('y') && w.length > 1 && /^(ies|ied|ier|iest|ying|y)$/.test(base.slice(w.length - 1)) && base.startsWith(w.slice(0, -1))) return true;
     if (w.endsWith('e') && base.startsWith(w.slice(0, -1)) && /^(e|es|ed|ing|er|ers|est|ely)$/.test(base.slice(w.length - 1))) return true;
     if (base.startsWith(w) && /^(s|es|ed|d|ing|er|ers|est|ly|ness|\w(ed|ing|er))$/.test(base.slice(w.length))) return true;
     return false;
@@ -169,7 +169,8 @@ it('uses the card word and the answer shown for an empty submission', () => {
       if (!c.sentence_en) continue;
       checked++;
       const why: string[] = [];
-      const shown = gradePcicAnswer('', c.en, false, 'en').best;
+      // the app reveals the form the example uses, else the first listed one (preferExampleForm)
+      const shown = preferExampleForm(gradePcicAnswer('', c.en, false, 'en'), c.en, c.sentence_en).best;
       const toks = enTokens(c.sentence_en);
       if (!enAltMatches(shown, toks)) why.push(`en-shown:${shown}`);
       if (!pcicAlternatives(c.en).some((a) => enAltMatches(a, toks))) why.push('en-word-missing');
