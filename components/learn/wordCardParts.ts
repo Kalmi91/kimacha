@@ -32,8 +32,8 @@ export function wordSpeakers(sides: IntroSides, target: Lang) {
  */
 export function fitLookWord(word: string, base: number, room: number, letter: number, fontScale: number, line = letter): number {
   const longest = Math.max(...word.split(/\s+/).map((w) => w.length));
-  // several long variants ("a / b / c"): smaller, so that the example stays above the buttons
-  const cap = word.length > 24 ? Math.round(base * 0.6) : base;
+  // several variants ("nem értem / én nem értem"): smaller, or four full-size lines push the translation behind the buttons
+  const cap = word.length > 24 || (word.length > 16 && word.includes(' / ')) ? Math.round(base * 0.6) : base;
   if (/\s/.test(word)) {
     const whole = Math.min(cap, Math.floor(room / (word.length * line * fontScale)));
     if (whole >= 0.6 * base) return whole;

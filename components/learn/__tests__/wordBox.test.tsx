@@ -10,6 +10,7 @@ import NightWordCard from '@/components/learn/NightWordCard';
 import RaceWordCard from '@/components/learn/RaceWordCard';
 import RadioWordCard from '@/components/learn/RadioWordCard';
 import SweetWordCard from '@/components/learn/SweetWordCard';
+import { fitLookWord } from '@/components/learn/wordCardParts';
 import { grammarColorsFor } from '@/lib/grammarColors';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
@@ -24,4 +25,11 @@ it.each(Object.entries(CARDS))('%s: the word and the example grow beyond their o
     const { flex, flexGrow } = StyleSheet.flatten(screen.getByTestId(id).props.style);
     expect(flex ?? flexGrow ?? 0).toBeGreaterThan(0);
   }
+});
+
+// Emulator, 2026-12-27: "NEM ÉRTEM / ÉN NEM ÉRTEM" filled the Race day card with four lines, the translation was behind the buttons.
+it('a pair of phrases is smaller than one phrase, a short pair is not', () => {
+  const size = (word: string) => fitLookWord(word, 64, 230, 0.58, 1, 0.5);
+  for (const pair of ['nem értem / én nem értem', 'hogy vagy? / hogy van?', 'vagyok / én vagyok']) expect(size(pair)).toBe(38);
+  expect(size('lát / látni')).toBeGreaterThan(38);
 });
