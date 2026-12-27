@@ -51,7 +51,7 @@ it('the placement test from the first start marks the sheet as seen', async () =
 
 it('the end of the first start marks the sheet as seen', async () => {
   const view = render(<OnboardingScreen />);
-  for (const label of ['English', 'Magyar', 'Get started', "Let's start", 'Continue']) fireEvent.press(view.getByText(label));
+  for (const label of ['English', 'Magyar', 'I know my level', 'Continue']) fireEvent.press(view.getByText(label));
   await act(async () => { fireEvent.press(view.getByText('A1')); });
   await flush();
   expect(isLooksSheetDue()).toBe(false);

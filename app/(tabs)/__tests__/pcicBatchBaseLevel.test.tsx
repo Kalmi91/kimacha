@@ -53,6 +53,8 @@ describe('PCIC tab: the progress bar also advances on the other level', () => {
     await getDb().resetPcicCards();
     await getDb().setPcicNewBonus(0, today);
     for (const item of mockA1Items.slice(0, 10)) await getDb().upsertPcicCard(sm2Review(sm2NewCard(item.id), 'good', today));
+    // a word of an earlier day: the first day has a done screen of its own (components/learn/LearnDone.tsx)
+    await getDb().upsertPcicCard({ ...sm2NewCard('b1-w49'), state: 'review', introducedAt: '2026-01-01', lastReview: '2026-01-01', due: '2999-01-01' });
     await getDb().setPcicLevel('A1');
   });
 

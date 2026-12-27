@@ -25,8 +25,8 @@ jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1'],
   PCIC_VIEW_LEVELS: ['A1'],
   pcicItemsForLevel: () => mockItems,
-  findPcicItem: (id: string) => mockItems.find((i) => i.id === id),
-  levelOfItem: () => 'A1',
+  findPcicItem: (id: string) => mockItems.find((i) => i.id === id) ?? (id === 'b1-old' ? { ...mockItems[0], id } : undefined),
+  levelOfItem: (id: string) => (id.startsWith('a1') ? 'A1' : 'B1'),
   setPcicTarget: () => {},
 }));
 
@@ -38,6 +38,7 @@ import { getXp } from '@/lib/dailyXp';
 import { t } from '@/lib/i18n';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
+import { sm2NewCard } from '@/lib/sm2';
 import PcicScreen from '../index';
 
 const flush = async (times = 6) => {
@@ -71,6 +72,8 @@ describe('Learn tab: the first day of an A1 beginner, the end screen', () => {
     await db.resetPcicCards();
     await db.resetGameProgress(RESUME_GAME_ID);
     await db.resetGameProgress(FLOW_GAME_ID);
+    // a word of another level from an earlier day: the very first day has a done screen without tiles (LearnDone.test.tsx)
+    await db.upsertPcicCard({ ...sm2NewCard('b1-old'), state: 'review', introducedAt: '2026-01-01', lastReview: '2026-01-01', due: '2999-01-01' });
     await db.setPcicLevel('A1');
     await db.setDailyNewLimit(3);
     await db.setIntroCard(true);

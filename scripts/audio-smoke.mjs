@@ -566,7 +566,7 @@ class Session {
   async find(spec, ms = FIND_MS) {
     let previous = null;
     return until(async () => {
-      for (const id of ['cloud-ask-no', 'cloud-declined-ok', 'learn-tip-off']) {
+      for (const id of ['learn-tip-off']) {
         const noticeSpec = testId(id);
         if (spec.sel === noticeSpec.sel) continue;
         const notice = await this.ev(`window.__audio.find(${JSON.stringify(noticeSpec)})`);
@@ -1021,8 +1021,7 @@ async function walkPair(s, source) {
   await installFeedbackObserver(s);
   await s.tap(testId(`onboarding-lang-${source}`), 'source language');
   await s.tap(testId('onboarding-target-es'), 'Spanish target');
-  await s.tap(testId('onboarding-start'), 'Get started');
-  await s.tap(testId('onboarding-intro-start'), 'intro');
+  await s.tap(testId('onboarding-know-level'), 'level question');
   await s.tap(testId('onboarding-theme-next'), 'theme');
   // Not A1: its new words start on an intro card without a typing field (lib/learn/introCard.ts).
   await s.tap(testId('level-row-A2'), 'A2');
