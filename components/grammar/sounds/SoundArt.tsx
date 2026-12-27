@@ -11,7 +11,7 @@ export default function SoundArt({ word }: { word: string }) {
   const { look } = useSkin().skin;
   const g = useGrammarColors();
   const { art } = useSoundCourse().course.words[word];
-  if (!art || !look || look === 'race') return null;
+  if (!art || !look) return null;
   return <View style={styles.box}>{look === 'night' ? <NightWordArt itemId={art} g={g} /> : <PlainWordArt itemId={art} look={look} width="100%" />}</View>;
 }
 

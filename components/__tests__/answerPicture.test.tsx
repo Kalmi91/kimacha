@@ -24,7 +24,7 @@ type View = Awaited<ReturnType<typeof draw>>;
 const measure = (view: View, width: number) => fireEvent(view.getByTestId('answer-word-art'), 'layout', { nativeEvent: { layout: { width, height: 0 } } });
 const size = (view: View) => StyleSheet.flatten(view.getByTestId('word-art').props.style);
 
-it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: the picture fills the width of the box, the small label is on it', async (skin) => {
+it.each(['night', 'vonal', 'edes', 'radio', 'verseny'] as const)('%s: the picture fills the width of the box, the small label is on it', async (skin) => {
   const view = await draw(skin, { source });
   await waitFor(() => expect(StyleSheet.flatten(view.getByTestId('sad-figure').props.style).height).toBe(22));
   expect(within(view.getByTestId('badge')).getByText('Not quite')).toBeTruthy();

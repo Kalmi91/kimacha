@@ -15,6 +15,16 @@ import { WORD_ART_LINE_12 } from './wordArtLine12';
 import { WORD_ART_SWEET } from './wordArtSweet';
 import { WORD_ART_SWEET_2 } from './wordArtSweet2';
 import { WORD_ART_SWEET_3 } from './wordArtSweet3';
+import { WORD_ART_SWEET_4 } from './wordArtSweet4';
+import { WORD_ART_SWEET_5 } from './wordArtSweet5';
+import { WORD_ART_SWEET_6 } from './wordArtSweet6';
+import { WORD_ART_SWEET_7 } from './wordArtSweet7';
+import { WORD_ART_SWEET_8 } from './wordArtSweet8';
+import { WORD_ART_SWEET_9 } from './wordArtSweet9';
+import { WORD_ART_SWEET_10 } from './wordArtSweet10';
+import { WORD_ART_SWEET_11 } from './wordArtSweet11';
+import { WORD_ART_SWEET_12 } from './wordArtSweet12';
+import { WORD_ART_SWEET_13 } from './wordArtSweet13';
 import { WORD_ART_RADIO } from './wordArtRadio';
 import { WORD_ART_RADIO_2 } from './wordArtRadio2';
 import { WORD_ART_RADIO_3 } from './wordArtRadio3';
@@ -40,13 +50,39 @@ import { WORD_ART_RADIO_10 } from './wordArtRadio10';
 import { WORD_ART_RADIO_11 } from './wordArtRadio11';
 import { WORD_ART_RADIO_12 } from './wordArtRadio12';
 import { WORD_ART_RADIO_13 } from './wordArtRadio13';
+import { WORD_ART_RACE } from './wordArtRace';
+import { WORD_ART_RACE_2 } from './wordArtRace2';
+import { WORD_ART_RACE_3 } from './wordArtRace3';
+import { WORD_ART_RACE_4 } from './wordArtRace4';
+import { WORD_ART_RACE_5 } from './wordArtRace5';
+import { WORD_ART_RACE_6 } from './wordArtRace6';
+import { WORD_ART_RACE_7 } from './wordArtRace7';
+import { WORD_ART_RACE_8 } from './wordArtRace8';
+import { WORD_ART_RACE_9 } from './wordArtRace9';
+import { WORD_ART_RACE_10 } from './wordArtRace10';
+import { WORD_ART_RACE_11 } from './wordArtRace11';
+import { WORD_ART_RACE_12 } from './wordArtRace12';
 
-export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio' | 'folk', Record<string, { source: ImageSourcePropType }>> = {
+export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio' | 'race' | 'folk', Record<string, { source: ImageSourcePropType }>> = {
   line: {
     ...WORD_ART_LINE, ...WORD_ART_LINE_2, ...WORD_ART_LINE_3, ...WORD_ART_LINE_4, ...WORD_ART_LINE_5, ...WORD_ART_LINE_6,
     ...WORD_ART_LINE_7, ...WORD_ART_LINE_8, ...WORD_ART_LINE_9, ...WORD_ART_LINE_10, ...WORD_ART_LINE_11, ...WORD_ART_LINE_12,
   },
-  sweet: { ...WORD_ART_SWEET, ...WORD_ART_SWEET_2, ...WORD_ART_SWEET_3 },
+  sweet: {
+    ...WORD_ART_SWEET,
+    ...WORD_ART_SWEET_2,
+    ...WORD_ART_SWEET_3,
+    ...WORD_ART_SWEET_4,
+    ...WORD_ART_SWEET_5,
+    ...WORD_ART_SWEET_6,
+    ...WORD_ART_SWEET_7,
+    ...WORD_ART_SWEET_8,
+    ...WORD_ART_SWEET_9,
+    ...WORD_ART_SWEET_10,
+    ...WORD_ART_SWEET_11,
+    ...WORD_ART_SWEET_12,
+    ...WORD_ART_SWEET_13,
+  },
   folk: {
     ...WORD_ART_FOLK, ...WORD_ART_FOLK_2, ...WORD_ART_FOLK_3, ...WORD_ART_FOLK_4, ...WORD_ART_FOLK_5, ...WORD_ART_FOLK_6,
     ...WORD_ART_FOLK_7, ...WORD_ART_FOLK_8, ...WORD_ART_FOLK_9, ...WORD_ART_FOLK_10, ...WORD_ART_FOLK_11, ...WORD_ART_FOLK_12,
@@ -55,4 +91,5 @@ export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio' | 'folk', Record<
     ...WORD_ART_RADIO, ...WORD_ART_RADIO_2, ...WORD_ART_RADIO_3, ...WORD_ART_RADIO_4, ...WORD_ART_RADIO_5, ...WORD_ART_RADIO_6, ...WORD_ART_RADIO_7,
     ...WORD_ART_RADIO_8, ...WORD_ART_RADIO_9, ...WORD_ART_RADIO_10, ...WORD_ART_RADIO_11, ...WORD_ART_RADIO_12, ...WORD_ART_RADIO_13,
   },
+  race: { ...WORD_ART_RACE, ...WORD_ART_RACE_2, ...WORD_ART_RACE_3, ...WORD_ART_RACE_4, ...WORD_ART_RACE_5, ...WORD_ART_RACE_6, ...WORD_ART_RACE_7, ...WORD_ART_RACE_8, ...WORD_ART_RACE_9, ...WORD_ART_RACE_10, ...WORD_ART_RACE_11, ...WORD_ART_RACE_12 },
 };
