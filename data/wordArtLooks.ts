@@ -15,6 +15,16 @@ import { WORD_ART_LINE_12 } from './wordArtLine12';
 import { WORD_ART_SWEET } from './wordArtSweet';
 import { WORD_ART_SWEET_2 } from './wordArtSweet2';
 import { WORD_ART_SWEET_3 } from './wordArtSweet3';
+import { WORD_ART_SWEET_4 } from './wordArtSweet4';
+import { WORD_ART_SWEET_5 } from './wordArtSweet5';
+import { WORD_ART_SWEET_6 } from './wordArtSweet6';
+import { WORD_ART_SWEET_7 } from './wordArtSweet7';
+import { WORD_ART_SWEET_8 } from './wordArtSweet8';
+import { WORD_ART_SWEET_9 } from './wordArtSweet9';
+import { WORD_ART_SWEET_10 } from './wordArtSweet10';
+import { WORD_ART_SWEET_11 } from './wordArtSweet11';
+import { WORD_ART_SWEET_12 } from './wordArtSweet12';
+import { WORD_ART_SWEET_13 } from './wordArtSweet13';
 import { WORD_ART_RADIO } from './wordArtRadio';
 import { WORD_ART_RADIO_2 } from './wordArtRadio2';
 import { WORD_ART_RADIO_3 } from './wordArtRadio3';
@@ -46,7 +56,21 @@ export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio' | 'folk', Record<
     ...WORD_ART_LINE, ...WORD_ART_LINE_2, ...WORD_ART_LINE_3, ...WORD_ART_LINE_4, ...WORD_ART_LINE_5, ...WORD_ART_LINE_6,
     ...WORD_ART_LINE_7, ...WORD_ART_LINE_8, ...WORD_ART_LINE_9, ...WORD_ART_LINE_10, ...WORD_ART_LINE_11, ...WORD_ART_LINE_12,
   },
-  sweet: { ...WORD_ART_SWEET, ...WORD_ART_SWEET_2, ...WORD_ART_SWEET_3 },
+  sweet: {
+    ...WORD_ART_SWEET,
+    ...WORD_ART_SWEET_2,
+    ...WORD_ART_SWEET_3,
+    ...WORD_ART_SWEET_4,
+    ...WORD_ART_SWEET_5,
+    ...WORD_ART_SWEET_6,
+    ...WORD_ART_SWEET_7,
+    ...WORD_ART_SWEET_8,
+    ...WORD_ART_SWEET_9,
+    ...WORD_ART_SWEET_10,
+    ...WORD_ART_SWEET_11,
+    ...WORD_ART_SWEET_12,
+    ...WORD_ART_SWEET_13,
+  },
   folk: {
     ...WORD_ART_FOLK, ...WORD_ART_FOLK_2, ...WORD_ART_FOLK_3, ...WORD_ART_FOLK_4, ...WORD_ART_FOLK_5, ...WORD_ART_FOLK_6,
     ...WORD_ART_FOLK_7, ...WORD_ART_FOLK_8, ...WORD_ART_FOLK_9, ...WORD_ART_FOLK_10, ...WORD_ART_FOLK_11, ...WORD_ART_FOLK_12,
