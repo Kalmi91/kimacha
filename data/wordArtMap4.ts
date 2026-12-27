@@ -79,7 +79,7 @@ export const WORD_ART_4: Record<string, WordArt> = {
   'gate-2': { get source() { return require('../assets/word-art/rooftop/gate-2.webp'); }, ids: ['o2122'] },
   'gender-genre': { get source() { return require('../assets/word-art/rooftop/gender-genre.webp'); }, ids: ['o3404', 'e11688', 'd103404'] },
   general: { get source() { return require('../assets/word-art/rooftop/general.webp'); }, ids: ['h21660', 'o429', 'e10006', 'd100429'] },
-  'general-elections': { get source() { return require('../assets/word-art/rooftop/general-elections.webp'); }, ids: ['o3539', 'd103539'] },
+  'general-elections': { get source() { return require('../assets/word-art/rooftop/general-elections.webp'); }, ids: ['o3539', 'o4777', 'o4779', 'd103539', 'd104779'] },
   generalization: { get source() { return require('../assets/word-art/rooftop/generalization.webp'); }, ids: ['h24835', 'd324835'] },
   generally: { get source() { return require('../assets/word-art/rooftop/generally.webp'); }, ids: ['o5405', 'e10365'] },
   generation: { get source() { return require('../assets/word-art/rooftop/generation.webp'); }, ids: ['o2025', 'h23579', 'e11105', 'd102025'] },

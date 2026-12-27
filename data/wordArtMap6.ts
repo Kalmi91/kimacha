@@ -470,7 +470,7 @@ export const WORD_ART_6: Record<string, WordArt> = {
   patch: { get source() { return require('../assets/word-art/rooftop/patch.webp'); }, ids: ['h24188', 'o4628', 'o4999', 'e11862', 'd104628', 'd104999', 'd324188'] },
   'path-way': { get source() { return require('../assets/word-art/rooftop/path-way.webp'); }, ids: ['o975', 'd100975'] },
   patience: { get source() { return require('../assets/word-art/rooftop/patience.webp'); }, ids: ['h9723', 'o2290', 'd309723', 'h24052', 'o2608', 'e8859', 'e12165', 'd102608', 'd324052'] },
-  patient: { get source() { return require('../assets/word-art/rooftop/patient.webp'); }, ids: ['h6873', 'o716', 'd306873', 'e10110', 'd400026'] },
+  patient: { get source() { return require('../assets/word-art/rooftop/patient.webp'); }, ids: ['h6873', 'o716', 'd306873', 'e10110'] },
   'pattern-boss-mx': { get source() { return require('../assets/word-art/rooftop/pattern-boss-mx.webp'); }, ids: ['o3225', 'h22482', 'e10287', 'd322482'] },
   'pause-short-break': { get source() { return require('../assets/word-art/rooftop/pause-short-break.webp'); }, ids: ['o3592'] },
   pavement: { get source() { return require('../assets/word-art/rooftop/pavement.webp'); }, ids: ['h9529', 'd309529'] },
