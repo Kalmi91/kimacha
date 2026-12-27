@@ -9,7 +9,7 @@ import { ADMIN_PAGE } from './admin';
 import { handleBooks } from './books';
 import * as forum from './forum';
 import { handleMove } from './move';
-import { MAX_ADDRESS_FAILS_PER_DAY, MAX_NAME_FAILS, BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, NEW_ACCOUNTS_PER_DAY, PROGRESS_BODY_MAX_BYTES, SMALL_BODY_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, forumAddress, lockRemainingSec, mergeBoardMinutes, mergeBoardSections, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseBoardSections, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, parsePinChange, rankBoard, safeEqual, secondsToNextUtcDay, toAdminPlayers, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
+import { FORGET_SEC, MAX_NAME_FAILS, BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, NEW_ACCOUNTS_PER_DAY, PROGRESS_BODY_MAX_BYTES, SMALL_BODY_MAX_BYTES, adminAuthorized, afterBadPinForName, banSec, bearerToken, boardToday, clientIp, displayName, forumAddress, lockRemainingSec, mergeBoardMinutes, mergeBoardSections, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseBoardSections, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, parsePinChange, rankBoard, safeEqual, secondsToNextUtcDay, toAdminPlayers, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
 import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
@@ -34,7 +34,7 @@ interface Env {
 }
 
 // `address`: one address tried too often; `account`: one account from many addresses. No name and no address of the account in it.
-type GuessReport = { app: 'Kimacha'; kind: 'address' | 'account'; fails: number; from?: string };
+type GuessReport = { app: 'Kimacha'; kind: 'address' | 'account'; fails: number; minutes?: number; from?: string };
 
 type UserRow = {
   display_name: string;
@@ -118,11 +118,10 @@ export class KimachaUsers extends DurableObject<Env> {
         payload TEXT, updated_at TEXT, fail_count INTEGER NOT NULL DEFAULT 0, locked_until INTEGER)`,
     );
     sql.exec('CREATE TABLE IF NOT EXISTS tokens (token TEXT PRIMARY KEY, name_key TEXT NOT NULL, created_at INTEGER NOT NULL)');
-    // The lock of one name from one address: users.fail_count / locked_until count the name over all addresses (MAX_NAME_FAILS).
-    sql.exec(
-      `CREATE TABLE IF NOT EXISTS login_fails (
-        name_key TEXT NOT NULL, ip TEXT NOT NULL, fail_count INTEGER NOT NULL DEFAULT 0, locked_until INTEGER, PRIMARY KEY (name_key, ip))`,
-    );
+    // The wrong PINs of one address, over all names (banSec), `last_at` epoch ms; users.fail_count / locked_until count one name over all
+    // addresses (MAX_NAME_FAILS). login_fails was the counter before it, per name and address.
+    sql.exec('CREATE TABLE IF NOT EXISTS address_fails (ip TEXT PRIMARY KEY, count INTEGER NOT NULL, last_at INTEGER NOT NULL)');
+    sql.exec('DROP TABLE IF EXISTS login_fails');
     // Migration: an older users table gets the columns below here, once each; its rows and payloads are untouched.
     // `rev` counts the saves of an account (PUT /api/progress is conditional on it), rows start at 0.
     // `fail_since` (epoch ms) is when the current window of the name-wide wrong-PIN count began (afterBadPinForName), NULL = none.
@@ -144,8 +143,6 @@ export class KimachaUsers extends DurableObject<Env> {
     sql.exec('CREATE TABLE IF NOT EXISTS board_joins (ip TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, day))');
     // The accounts one address made per UTC day (NEW_ACCOUNTS_PER_DAY); past days are deleted with the next new account.
     sql.exec('CREATE TABLE IF NOT EXISTS signups (ip TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, day))');
-    // The wrong PINs of one address per UTC day, over all names (MAX_ADDRESS_FAILS_PER_DAY); past days go with the next wrong PIN.
-    sql.exec('CREATE TABLE IF NOT EXISTS address_fails (ip TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, day))');
     // An account that left the board (DELETE /api/board/me) stays off it: its next automatic push would otherwise put it back.
     sql.exec('CREATE TABLE IF NOT EXISTS board_optout (name_key TEXT PRIMARY KEY)');
     // Anonymous daily totals per shared-link label; no identifier, no address.
@@ -280,8 +277,8 @@ export class KimachaUsers extends DurableObject<Env> {
     return token;
   }
 
-  // The lock is per name AND address: the 5th wrong PIN from one address locks that address for the name, so a stranger who
-  // knows only the name locks himself out, not the owner. All addresses together lock the whole name only at MAX_NAME_FAILS inside one window.
+  // Wrong PINs ban the address they come from, over all names (banSec), so a stranger who knows only a name shuts himself out, not the
+  // owner. All addresses together lock one name only at MAX_NAME_FAILS inside one window.
   // A device that already holds a token of this account (Authorization: Bearer) is not held back by either lock, and its
   // wrong PINs are not counted.
   private async login(body: unknown, req: Request): Promise<Response> {
@@ -314,34 +311,30 @@ export class KimachaUsers extends DurableObject<Env> {
     return json({ token: this.newToken(key, now), displayName: user.display_name, created: false, payload: user.payload, updatedAt: user.updated_at, rev: user.rev });
   }
 
-  // The PIN against the account, behind the two locks above: null when it is right (the counters are then cleared), else the
+  // The PIN against the account, behind the two locks above: null when it is right (the counter of the name is then cleared), else the
   // answer to send. `trusted`: neither held back by a lock nor counted.
   private async checkPin(user: UserRow, key: string, req: Request, pin: string, now: number, trusted: boolean): Promise<Response | null> {
     const sql = this.ctx.storage.sql;
     const ip = this.address(req);
-    const day = new Date(now).toISOString().slice(0, 10);
-    const today = sql.exec<{ count: number }>('SELECT count FROM address_fails WHERE ip = ? AND day = ?', ip, day).toArray()[0]?.count ?? 0;
-    const here = sql.exec<{ fail_count: number; locked_until: number | null }>('SELECT fail_count, locked_until FROM login_fails WHERE name_key = ? AND ip = ?', key, ip).toArray()[0];
+    const row = sql.exec<{ count: number; last_at: number }>('SELECT count, last_at FROM address_fails WHERE ip = ?', ip).toArray()[0];
+    const fails = row && now - row.last_at < FORGET_SEC * 1000 ? row.count : 0;
     if (!trusted) {
-      if (today >= MAX_ADDRESS_FAILS_PER_DAY) return json({ error: 'locked', retryAfterSec: secondsToNextUtcDay(now) }, 429);
-      const wait = Math.max(lockRemainingSec(here?.locked_until ?? null, now), lockRemainingSec(user.locked_until, now));
+      const wait = Math.max(fails ? lockRemainingSec(row.last_at + banSec(fails) * 1000, now) : 0, lockRemainingSec(user.locked_until, now));
       if (wait > 0) return json({ error: 'locked', retryAfterSec: wait }, 429);
     }
     if (!safeEqual(await sha256Hex(user.salt + pin), user.pin_hash)) {
       if (!trusted) {
-        const mine = afterBadPin(here?.fail_count ?? 0, now);
-        sql.exec('INSERT OR REPLACE INTO login_fails (name_key, ip, fail_count, locked_until) VALUES (?, ?, ?, ?)', key, ip, mine.failCount, mine.lockedUntil);
         const name = afterBadPinForName(user.fail_count, user.fail_since, now);
         sql.exec('UPDATE users SET fail_count = ?, locked_until = ?, fail_since = ? WHERE name_key = ?', name.failCount, name.lockedUntil, name.failSince, key);
-        sql.exec('DELETE FROM address_fails WHERE day < ?', day);
-        sql.exec('INSERT INTO address_fails (ip, day, count) VALUES (?, ?, 1) ON CONFLICT (ip, day) DO UPDATE SET count = count + 1', ip, day);
-        if (today + 1 >= MAX_ADDRESS_FAILS_PER_DAY) this.reportGuess({ app: 'Kimacha', kind: 'address', fails: today + 1, from: [ip, req.headers.get('CF-IPCountry')].filter(Boolean).join(', ') });
+        sql.exec('DELETE FROM address_fails WHERE last_at <= ?', now - FORGET_SEC * 1000);
+        sql.exec('INSERT OR REPLACE INTO address_fails (ip, count, last_at) VALUES (?, ?, ?)', ip, fails + 1, now);
+        const ban = banSec(fails + 1);
+        if (ban > 0) this.reportGuess({ app: 'Kimacha', kind: 'address', fails: fails + 1, minutes: ban / 60, from: [ip, req.headers.get('CF-IPCountry')].filter(Boolean).join(', ') });
         if (name.lockedUntil !== null) this.reportGuess({ app: 'Kimacha', kind: 'account', fails: MAX_NAME_FAILS });
       }
       return json({ error: 'bad_pin' }, 401);
     }
     sql.exec('UPDATE users SET fail_count = 0, locked_until = NULL WHERE name_key = ?', key);
-    sql.exec('DELETE FROM login_fails WHERE name_key = ? AND ip = ?', key, ip);
     return null;
   }
 

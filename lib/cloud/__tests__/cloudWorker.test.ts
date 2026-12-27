@@ -6,7 +6,7 @@
 // code does not have yet: they pass while the gap exists and go red the day it is fixed, so the `.failing` has to come off then.
 import { createHash } from 'crypto';
 import { SESSION_KEY } from '../session';
-import { FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, LOCK_SEC, MAX_FAILS, MAX_NAME_FAILS, MAX_PAYLOAD_CHARS, usageSummary } from '../../../cloud/logic';
+import { BAN_FIRST_SEC, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, LOCK_SEC, MAX_FAILS, MAX_NAME_FAILS, MAX_PAYLOAD_CHARS, usageSummary } from '../../../cloud/logic';
 
 jest.mock(
   'cloudflare:workers',
@@ -88,21 +88,18 @@ function makeSql(legacy = false) {
       return cursor([]);
     }
     // the counts per address and day: run for real in accountSafety.test.ts
-    if (q.includes('address_fails')) return cursor([]);
     if (q.startsWith('delete from signups') || q.startsWith('select count from signups') || q.startsWith('insert into signups')) return cursor([]);
     if (q === 'select name_key from tokens where token = ?') return cursor(tokens.has(b[0]) ? [{ name_key: tokens.get(b[0])!.name_key }] : []);
     if (q === 'select owner from board where name_key = ?') return cursor([]); // login asks whether a device holds the new name; the board itself is tested in boardWorker.test.ts
     if (q.startsWith('select display_name, substr(owner')) return cursor([]); // the admin page's players, same place
-    if (q === 'select fail_count, locked_until from login_fails where name_key = ? and ip = ?') {
-      const f = fails.get(b[0] + '|' + b[1]);
-      return cursor(f ? [{ fail_count: f.fail_count, locked_until: f.locked_until }] : []);
-    }
-    if (q === 'insert or replace into login_fails (name_key, ip, fail_count, locked_until) values (?, ?, ?, ?)') {
-      fails.set(b[0] + '|' + b[1], { fail_count: b[2], locked_until: b[3] });
+    if (q === 'drop table if exists login_fails') return cursor([]);
+    if (q === 'select count, last_at from address_fails where ip = ?') return cursor(fails.has(b[0]) ? [{ ...fails.get(b[0]) }] : []);
+    if (q === 'insert or replace into address_fails (ip, count, last_at) values (?, ?, ?)') {
+      fails.set(b[0], { count: b[1], last_at: b[2] });
       return cursor([]);
     }
-    if (q === 'delete from login_fails where name_key = ? and ip = ?') {
-      fails.delete(b[0] + '|' + b[1]);
+    if (q === 'delete from address_fails where last_at <= ?') {
+      for (const [ip, f] of fails) if (f.last_at <= b[0]) fails.delete(ip);
       return cursor([]);
     }
     if (q === 'select payload, updated_at, rev from users where name_key = ?') {
@@ -221,7 +218,7 @@ describe('login and the lock', () => {
     expect(cloud.sql.users.size).toBe(1);
   });
 
-  it('answers 401 bad_pin for a wrong PIN, and locks on the MAX_FAILS-th: 429 locked with the whole lock time', async () => {
+  it('answers 401 bad_pin for a wrong PIN, and bans on the MAX_FAILS-th: 429 locked with the whole time of the first ban', async () => {
     const cloud = startCloud();
     await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) {
@@ -231,7 +228,7 @@ describe('login and the lock', () => {
     }
     const locked = await cloud.login('Ana', '0000');
     expect(locked.status).toBe(429);
-    expect(locked.body).toEqual({ error: 'locked', retryAfterSec: LOCK_SEC });
+    expect(locked.body).toEqual({ error: 'locked', retryAfterSec: BAN_FIRST_SEC });
   });
 
   it('refuses even the right PIN from the locked address and issues no token for it, but lets the owner in from another address', async () => {
@@ -282,30 +279,19 @@ describe('login and the lock', () => {
     expect(cloud.sql.users.get('ana')?.fail_count).toBe(0);
   });
 
-  it('counts the name-wide wrong PINs inside one window only: 45 now and 45 a window later do not lock the name', async () => {
+  it('counts the name-wide wrong PINs inside one window only: 40 now and 40 a window later do not lock the name', async () => {
     const cloud = startCloud();
     await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
-    await guessFromAddresses(cloud, '7.1', 9);
+    await guessFromAddresses(cloud, '7.1', 4);
     clock = START + LOCK_SEC * 1000;
-    await guessFromAddresses(cloud, '7.2', 9);
+    await guessFromAddresses(cloud, '7.2', 4);
     expect((await cloud.login('Ana', '123456', { ip: '10.0.0.2' })).status).toBe(200);
   });
 
   it('does not lock the name for a guesser who spreads 60 wrong PINs over an hour, whatever the gaps', async () => {
     const cloud = startCloud();
     await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
-    await guessFromAddresses(cloud, '7.3', 12, 5 * 60 * 1000);
-    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.2' })).status).toBe(200);
-  });
-
-  it('does not lock the name for one address that guesses again every time its own lock has run out', async () => {
-    const cloud = startCloud();
-    await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
-    for (let window = 0; window < 12; window++) {
-      for (let i = 0; i < MAX_FAILS; i++) expect((await cloud.login('Ana', '0000', { ip: '7.4.0.1' })).status).toBe(401);
-      expect((await cloud.login('Ana', '0000', { ip: '7.4.0.1' })).status).toBe(429);
-      clock += LOCK_SEC * 1000;
-    }
+    await guessFromAddresses(cloud, '7.3', 6, 10 * 60 * 1000);
     expect((await cloud.login('Ana', '123456', { ip: '10.0.0.2' })).status).toBe(200);
   });
 
@@ -349,30 +335,22 @@ describe('login and the lock', () => {
     const cloud = startCloud();
     await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    clock = START + LOCK_SEC * 1000 - 1000;
+    clock = START + BAN_FIRST_SEC * 1000 - 1000;
     expect((await cloud.login('Ana', '123456')).body).toEqual({ error: 'locked', retryAfterSec: 1 });
-    clock = START + LOCK_SEC * 1000;
+    clock = START + BAN_FIRST_SEC * 1000;
     const ok = await cloud.login('Ana', '123456');
     expect(ok.status).toBe(200);
     expect(ok.body.created).toBe(false);
   });
 
-  it('starts the count again after the lock: it takes MAX_FAILS wrong PINs in the new round to lock again', async () => {
+  it('goes on counting after the ban and after a good login: one more wrong PIN bans twice as long', async () => {
     const cloud = startCloud();
     await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    clock = START + LOCK_SEC * 1000;
-    for (let i = 0; i < MAX_FAILS; i++) expect((await cloud.login('Ana', '0000')).status).toBe(401);
-    expect((await cloud.login('Ana', '0000')).status).toBe(429);
-  });
-
-  it('zeroes the count on a good login: the wrong PINs before it do not add up with the ones after it', async () => {
-    const cloud = startCloud();
-    await cloud.login('Ana', '123456');
-    for (let i = 0; i < MAX_FAILS - 1; i++) await cloud.login('Ana', '0000');
+    clock = START + BAN_FIRST_SEC * 1000;
     expect((await cloud.login('Ana', '123456')).status).toBe(200);
-    for (let i = 0; i < MAX_FAILS - 1; i++) expect((await cloud.login('Ana', '0000')).status).toBe(401);
-    expect((await cloud.login('Ana', '123456')).status).toBe(200);
+    expect((await cloud.login('Ana', '0000')).status).toBe(401);
+    expect((await cloud.login('Ana', '123456')).body).toEqual({ error: 'locked', retryAfterSec: 2 * BAN_FIRST_SEC });
   });
 
   it('trips the lock for a burst of parallel guesses: exactly MAX_FAILS are judged, the rest are refused', async () => {
@@ -383,12 +361,13 @@ describe('login and the lock', () => {
     expect(burst.filter((r) => r.status === 429)).toHaveLength(12 - MAX_FAILS);
   });
 
-  it('locks one name only: another account stays usable', async () => {
+  it('bans the address, not the names: another account stays usable from elsewhere', async () => {
     const cloud = startCloud();
     await cloud.login('Ana', '123456');
     await cloud.login('Bea', '567890');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    expect((await cloud.login('Bea', '567890')).status).toBe(200);
+    expect((await cloud.login('Bea', '567890')).status).toBe(429);
+    for (const [name, pin] of [['Ana', '123456'], ['Bea', '567890']]) expect((await cloud.login(name, pin, { ip: '10.0.0.9' })).status).toBe(200);
   });
 
   it('stores a salted hash, never the PIN: the same PIN gives two accounts two different hashes', async () => {

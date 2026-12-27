@@ -1,4 +1,4 @@
-import { LOCK_SEC, MAX_FAILS, MAX_NAME_FAILS, MAX_PAYLOAD_CHARS, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, clientIp, displayName, lockRemainingSec, parseBaseRev, parseLogin, parsePayload, safeEqual, toAdminStats, toHex, usageSummary } from '../../../cloud/logic';
+import { BAN_MAX_SEC, LOCK_SEC, MAX_FAILS, MAX_NAME_FAILS, MAX_PAYLOAD_CHARS, adminAuthorized, afterBadPin, afterBadPinForName, banSec, bearerToken, clientIp, displayName, lockRemainingSec, parseBaseRev, parseLogin, parsePayload, safeEqual, toAdminStats, toHex, usageSummary } from '../../../cloud/logic';
 import type { AdminUserRow, UsageSummary } from '../../../cloud/logic';
 import { MemoryStore } from '@/lib/database.web';
 import { PAYLOAD_VERSION } from '../sync';
@@ -89,16 +89,22 @@ describe('lockRemainingSec', () => {
   });
 });
 
+describe('banSec', () => {
+  it('is 3 minutes at the 10th wrong PIN, doubles with every further one, and stops at a day', () => {
+    expect([0, 9, 10, 11, 12, 13, 18].map(banSec)).toEqual([0, 0, 180, 360, 720, 1440, 46_080]);
+    for (const n of [19, 20, 5000]) expect(banSec(n)).toBe(BAN_MAX_SEC);
+  });
+});
+
 describe('afterBadPin', () => {
   it('counts the wrong PINs without a lock until the limit', () => {
-    expect(afterBadPin(0, 5000)).toEqual({ failCount: 1, lockedUntil: null });
-    expect(afterBadPin(MAX_FAILS - 2, 5000)).toEqual({ failCount: MAX_FAILS - 1, lockedUntil: null });
+    expect(afterBadPin(0, 5000, MAX_FAILS)).toEqual({ failCount: 1, lockedUntil: null });
+    expect(afterBadPin(MAX_FAILS - 2, 5000, MAX_FAILS)).toEqual({ failCount: MAX_FAILS - 1, lockedUntil: null });
   });
 
   it('locks for 15 minutes on the MAX_FAILS-th wrong PIN and restarts the count', () => {
-    expect(MAX_FAILS).toBe(5);
     expect(LOCK_SEC).toBe(900);
-    expect(afterBadPin(MAX_FAILS - 1, 5000)).toEqual({ failCount: 0, lockedUntil: 5000 + 900_000 });
+    expect(afterBadPin(MAX_FAILS - 1, 5000, MAX_FAILS)).toEqual({ failCount: 0, lockedUntil: 5000 + 900_000 });
   });
 
   it('takes the limit as a third argument: the name-wide lock comes much later than the lock of one address', () => {

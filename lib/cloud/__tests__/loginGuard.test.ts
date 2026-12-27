@@ -12,7 +12,7 @@ const T = 1_700_000_000_000;
 describe('lock rule over a whole sequence', () => {
   const wrong = (n: number, from = { failCount: 0, lockedUntil: null as number | null }) => {
     let state = from;
-    for (let i = 0; i < n; i++) state = afterBadPin(state.failCount, T);
+    for (let i = 0; i < n; i++) state = afterBadPin(state.failCount, T, MAX_FAILS);
     return state;
   };
 
@@ -29,7 +29,7 @@ describe('lock rule over a whole sequence', () => {
 
   it('still locks and restarts from a damaged count at or above the limit', () => {
     for (const bad of [MAX_FAILS, MAX_FAILS + 1, 99]) {
-      expect(afterBadPin(bad, T)).toEqual({ failCount: 0, lockedUntil: T + LOCK_SEC * 1000 });
+      expect(afterBadPin(bad, T, MAX_FAILS)).toEqual({ failCount: 0, lockedUntil: T + LOCK_SEC * 1000 });
     }
   });
 });

@@ -110,7 +110,7 @@ describe('POST /api/pin', () => {
   it('locks a signed-in device that guesses the current PIN', async () => {
     const cloud = await startCloud();
     const token = (await cloud.login('Ana', '123456')).body.token as string;
-    for (let i = 0; i < 5; i++) expect((await cloud.changePin(token, '000000', '654321')).status).toBe(401);
+    for (let i = 0; i < 10; i++) expect((await cloud.changePin(token, '000000', '654321')).status).toBe(401);
     expect((await cloud.changePin(token, '123456', '654321')).status).toBe(429);
   });
 });
@@ -129,20 +129,26 @@ describe('the board never shows an account name', () => {
 });
 
 describe('someone guessing PINs', () => {
-  it('is blocked for the day after 20 wrong PINs over any names, and reported once', async () => {
+  it('is banned for 3 minutes after 10 wrong PINs over any names, then twice as long for each further one, and reported each time', async () => {
     const guess = jest.fn().mockRejectedValue(new Error('monitor down')); // which must not reach the sign-in
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const cloud = await startCloud(guess);
     const mine = (await cloud.login('User 0', '123456')).body.token as string;
     for (let i = 1; i < 8; i++) await cloud.login('User ' + i, '123456');
-    for (let i = 0; i < 25; i++) await cloud.login('User ' + (i % 8), '000000', { ip: '6.6.6.6' });
-    expect(guess.mock.calls).toEqual([[{ app: 'Kimacha', kind: 'address', fails: 20, from: '6.6.6.6' }]]);
-    const blocked = await cloud.login('User 7', '123456', { ip: '6.6.6.6' });
-    expect(blocked).toEqual({ status: 429, body: { error: 'locked', retryAfterSec: 43200 } });
-    expect((await cloud.login('User 0', '123456', { ip: '6.6.6.6', token: mine })).status).toBe(200); // already signed in
-    expect((await cloud.login('User 7', '123456')).status).toBe(200); // another address
-    clock += 86_400_000;
-    expect((await cloud.login('User 7', '123456', { ip: '6.6.6.6' })).status).toBe(200);
+    const from = { ip: '6.6.6.6' };
+    for (let i = 0; i < 9; i++) expect((await cloud.login('User ' + (i % 8), '000000', from)).status).toBe(401);
+    expect(guess).not.toHaveBeenCalled();
+    for (const minutes of [3, 6, 12, 24, 48, 96, 192, 384, 768, 1440]) {
+      expect((await cloud.login('User 1', '000000', from)).status).toBe(401);
+      expect(guess).toHaveBeenLastCalledWith(expect.objectContaining({ app: 'Kimacha', kind: 'address', minutes, from: '6.6.6.6' }));
+      expect(await cloud.login('User 7', '123456', from)).toEqual({ status: 429, body: { error: 'locked', retryAfterSec: minutes * 60 } });
+      expect((await cloud.login('User 0', '123456', { ...from, token: mine })).status).toBe(200); // already signed in
+      expect((await cloud.login('User 7', '123456')).status).toBe(200); // another address
+      clock += minutes * 60_000;
+    }
+    expect(guess).toHaveBeenCalledTimes(10);
+    for (let i = 0; i < 9; i++) expect((await cloud.login('User 1', '000000', from)).status).toBe(401); // a day later all is forgotten
+    expect((await cloud.login('User 7', '123456', from)).status).toBe(200);
   });
 
   it('from many addresses at one account is reported, without the name', async () => {
@@ -170,7 +176,7 @@ describe('limits for one sender', () => {
   it('counts the wrong PINs of one IPv6 line together', async () => {
     const cloud = await startCloud();
     await cloud.login('Ana', '123456');
-    for (let i = 0; i < 5; i++) await cloud.login('Ana', '000000', { ip: '2001:db8:1:2::' + i });
+    for (let i = 0; i < 10; i++) await cloud.login('Ana', '000000', { ip: '2001:db8:1:2::' + i });
     expect((await cloud.login('Ana', '000000', { ip: '2001:db8:1:2::99' })).status).toBe(429);
   });
 
