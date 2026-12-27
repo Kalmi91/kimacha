@@ -67,6 +67,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     act(() => noteSpeechTouch());
     const view = render(<Card />);
+    await act(async () => {});
     expect(view.queryByTestId('web-sound-hint')).toBeNull(); // the voice list is not known yet
     await act(async () => { await loadVoices(); });
     expect(view.getByText('This browser has no Hungarian voice.')).toBeTruthy();
@@ -93,10 +94,11 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     clip.mockRestore();
   });
 
-  it('(c) a browser without speechSynthesis says it cannot read aloud', () => {
+  it('(c) a browser without speechSynthesis says it cannot read aloud', async () => {
     Reflect.deleteProperty(globalThis, 'speechSynthesis');
     act(() => noteSpeechTouch());
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.getByText('This browser cannot read aloud.')).toBeTruthy();
   });
 
@@ -105,6 +107,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     await act(async () => { await loadVoices(); });
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.getByText('Ebben a böngészőben nincs magyar hang.')).toBeTruthy();
   });
 
@@ -112,6 +115,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     act(() => noteSpeechTouch());
     await act(async () => { await loadVoices(); });
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.queryByTestId('web-sound-hint')).toBeNull();
   });
 
@@ -121,6 +125,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     await act(async () => { await loadVoices(); });
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.queryByTestId('web-sound-hint')).toBeNull();
   });
 });
