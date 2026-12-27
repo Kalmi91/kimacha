@@ -3,7 +3,9 @@
 // focused one is asked for only when a message needs the place.
 import type { View } from 'react-native';
 
-type HeaderGap = { view: () => View | null; isFocused: () => boolean };
+// `inTitle`: the gap of a title that fills the header itself (lib/feedbackHeader.tsx HeaderTitleGap); it wins over the one
+// in front of the feedback button, which has no room left then.
+type HeaderGap = { view: () => View | null; isFocused: () => boolean; inTitle?: boolean };
 export type GapRect = { x: number; y: number; width: number; height: number };
 
 const gaps = new Set<HeaderGap>();
@@ -17,7 +19,8 @@ export function addHeaderGap(gap: HeaderGap): () => void {
 
 /** The focused header's gap, relative to `origin`; null when there is none. */
 export function measureHeaderGap(origin: View | null, done: (rect: GapRect | null) => void): void {
-  const gap = [...gaps].find((g) => g.isFocused())?.view();
+  const focused = [...gaps].filter((g) => g.isFocused());
+  const gap = (focused.find((g) => g.inTitle) ?? focused[0])?.view();
   if (!gap || !origin) {
     done(null);
     return;
