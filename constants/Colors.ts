@@ -103,6 +103,7 @@ const THEMES = {
   'radio-dark': skinColors('radio', 'dark'),
   'verseny-light': skinColors('verseny', 'light'),
   'verseny-dark': skinColors('verseny', 'dark'),
+  'nepi-dark': skinColors('nepi', 'dark'),
   'botanikus-light': skinColors('botanikus', 'light'),
   'botanikus-dark': skinColors('botanikus', 'dark'),
   'zen-light': skinColors('zen', 'light'),

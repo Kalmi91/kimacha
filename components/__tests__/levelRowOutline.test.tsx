@@ -27,7 +27,7 @@ function draw(look: SkinId, state: { active?: boolean; done?: boolean }) {
   };
 }
 
-describe.each(['night', 'radio', 'verseny'] as const)('%s', (look) => {
+describe.each(['night', 'radio', 'verseny', 'nepi'] as const)('%s', (look) => {
   it('the active row: paper, with the accent on the frame, the name and the bar', () => {
     const { view, skin, row, fill, title } = draw(look, { active: true });
     expect(row.backgroundColor).toBe(skin.paper);

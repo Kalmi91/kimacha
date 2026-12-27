@@ -93,8 +93,8 @@ describe('Onboarding: the three looks', () => {
   it('offers five looks, each with its picture and name, and no old look; says where the others are', async () => {
     await toThemeStep();
     const rows = screen.getAllByTestId(/^onboarding-theme-(?!name-|next|art-)/);
-    expect(rows.map((n) => n.props.testID)).toEqual(['onboarding-theme-night', 'onboarding-theme-vonal', 'onboarding-theme-edes', 'onboarding-theme-radio', 'onboarding-theme-verseny']);
-    for (const id of ['night', 'vonal', 'edes', 'radio', 'verseny']) expect(screen.getByTestId(`onboarding-theme-art-${id}`)).toBeTruthy();
+    expect(rows.map((n) => n.props.testID)).toEqual(['onboarding-theme-night', 'onboarding-theme-vonal', 'onboarding-theme-edes', 'onboarding-theme-radio', 'onboarding-theme-verseny', 'onboarding-theme-nepi']);
+    for (const id of ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi']) expect(screen.getByTestId(`onboarding-theme-art-${id}`)).toBeTruthy();
     expect(screen.queryByTestId('onboarding-theme-brutal')).toBeNull();
     expect(screen.getByText('24 more looks are in Settings.')).toBeTruthy();
   });

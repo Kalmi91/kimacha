@@ -141,6 +141,7 @@ const de: typeof en = {
       edes: 'Süß',
       radio: 'Küchenradio',
       verseny: 'Renntag',
+      nepi: 'Volkskunst bei Nacht',
       botanikus: 'Botanisch',
       zen: 'Zen',
       diszlexia: 'Legasthenie-Schrift',

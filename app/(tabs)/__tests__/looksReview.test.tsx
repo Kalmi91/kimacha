@@ -84,7 +84,7 @@ describe('R3: a My mix has no look', () => {
   });
 
   it('no part of a mix brings a look with it', () => {
-    for (const font of ['night', 'vonal', 'edes', 'radio', 'verseny'] as const) {
+    for (const font of ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as const) {
       expect(composeSkin('mix', { ...DEFAULT_SKIN_MIX, font, shape: font, colors: font }, 'brand').look).toBeUndefined();
     }
   });

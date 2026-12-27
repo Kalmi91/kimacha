@@ -49,7 +49,9 @@ export function rowScale(width: number, fontScale: number, level: string, column
 export default function LookHeader({ level, onLevel, showTired, tired, onTired, onUndo, counts, showCounts, pct }: Props) {
   const g = useGrammarColors();
   // Text scales the line height by this (Race day), the fixed height has to follow
-  const skinScale = useSkin().skin.fontScale;
+  const { fontScale: skinScale, look } = useSkin().skin;
+  // Folk night: the big numbers stand in its display font, as on its word card
+  const numbers = look === 'folk' ? 'word' : 'body';
   const s = t();
   const wide = useWideLayout();
   const { width, fontScale } = useWindowDimensions();
@@ -72,13 +74,13 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
     <View testID="learn-look-header" style={styles.wrap}>
       <View testID="learn-look-row" style={styles.row}>
         <Pressable testID="learn-level-chip" accessibilityRole="button" onPress={onLevel} style={styles.level}>
-          <Text allowFontScaling={false} style={[styles.bold, { color: g.ink, fontSize: SIZE.level * scale, lineHeight: 34 * scale }]}>{level}</Text>
+          <Text variant={numbers} allowFontScaling={false} style={[styles.bold, { color: g.ink, fontSize: SIZE.level * scale, lineHeight: 34 * scale }]}>{level}</Text>
           <LineIcon name={{ ios: 'chevron.down', android: 'keyboard_arrow_down', web: 'keyboard_arrow_down' }} color={g.ink} size={18} />
         </Pressable>
         <View style={[styles.counts, wide && styles.countsWide]}>
           {showCounts && columns.map((c) => (
             <View key={c.id} testID={`learn-count-${c.id}`} style={[styles.column, wide && styles.columnWide]} accessible accessibilityLabel={c.a11y}>
-              <Text testID={`learn-count-${c.id}-value`} numberOfLines={1} allowFontScaling={false} style={[styles.bold, valueLine, { color: c.color }]}>
+              <Text variant={numbers} testID={`learn-count-${c.id}-value`} numberOfLines={1} allowFontScaling={false} style={[styles.bold, valueLine, { color: c.color }]}>
                 {c.value}
                 {c.small ? <Text allowFontScaling={false} style={[styles.goal, { color: g.mu, fontSize: SIZE.goal * scale, lineHeight: 15 * scale }]}>{c.small}</Text> : null}
               </Text>
