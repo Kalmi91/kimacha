@@ -15,7 +15,7 @@ import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
@@ -84,8 +84,8 @@ const styles = StyleSheet.create({
   card: { width: '100%', alignItems: 'center', gap: 6 },
   badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15, fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
-  word: { flexShrink: 1, textAlign: 'center' },
+  word: { ...rowText.centered, textAlign: 'center' },
   meaning: { fontSize: 20, textAlign: 'center' },
-  example: { fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  example: { ...rowText.centered, fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center' },
   exampleTr: { fontSize: 17, lineHeight: 23, textAlign: 'center' },
 });

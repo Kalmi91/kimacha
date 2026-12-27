@@ -11,6 +11,7 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
+import { rowText } from '@/components/learn/wordCardParts';
 import DockedAction from '@/components/learn/DockedAction';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { styles as pcicStyles } from './pcicStyles';
@@ -93,8 +94,8 @@ export default function IntroCard({ sides, target, colors, onLearned, onNotYet, 
 }
 
 const styles = StyleSheet.create({
-  word: { fontSize: 36, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  word: { ...rowText.centered, fontSize: 36, fontWeight: '700', textAlign: 'center' },
   translation: { fontSize: 24, textAlign: 'center', marginTop: 12, marginBottom: 8 },
   exampleBlock: { marginTop: 12, alignItems: 'center' },
-  example: { fontSize: 18, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  example: { ...rowText.centered, fontSize: 18, lineHeight: 26, textAlign: 'center' },
 });

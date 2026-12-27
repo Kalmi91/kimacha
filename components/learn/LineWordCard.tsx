@@ -14,7 +14,7 @@ import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   artRow: { flexDirection: 'row', alignSelf: 'stretch' },
   text: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 28, paddingTop: 18 },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  word: { flexShrink: 1, letterSpacing: -1 },
+  word: { ...rowText.wide, letterSpacing: -1 },
   meaning: { fontSize: 23, lineHeight: 32 },
   exampleRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingTop: 22 },
   exampleText: { flex: 1 },

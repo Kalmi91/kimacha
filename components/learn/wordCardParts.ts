@@ -1,8 +1,21 @@
 // What the three new-word cards (night, line, sweet) share: the two speakers and the word's size on the line and sweet cards.
+import { Platform } from 'react-native';
+
 import { speak, speakerGenderFor } from '@/lib/speech';
 import { speechLang } from '@/lib/languages';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
+
+/**
+ * A word or an example between or beside other things in a row never gets a box of exactly its own width: on Android the text
+ * may then need a pixel or two more than was measured, its last word goes to a line that is not drawn, and "a víz" shows only
+ * "a" (4.3.6, Race day and Sweet; which words, depends on the screen). `wide` takes all the free width; `centered` takes
+ * a part of it, so that the speaker stays close to a centered text (a browser measures right and needs no more room).
+ */
+export const rowText = {
+  wide: { flex: 1 },
+  centered: { flexShrink: 1, flexGrow: Platform.OS === 'web' ? 0 : 0.3 },
+};
 
 export function wordSpeakers(sides: IntroSides, target: Lang) {
   const locale = speechLang(target);
