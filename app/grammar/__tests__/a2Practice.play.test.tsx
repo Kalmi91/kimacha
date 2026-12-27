@@ -57,7 +57,8 @@ async function answer(e: RoundEntry, ok: boolean, next = true) {
   const cats = practiceOf().a2!.cats.length;
   if (e.view === 'pick') {
     const it = e.item as unknown as A2PickItem;
-    await press(`practice-option-${ok ? it.cat : (it.cat + 1) % cats}`);
+    const right = 'options' in it && it.options ? 0 : it.cat; // an item with its own options: the first is right
+    await press(`practice-option-${ok ? right : (right + 1) % cats}`);
   } else if (e.view === 'match') {
     await press(`practice-option-${ok ? 0 : 1}`);
   } else if (e.view === 'why') {

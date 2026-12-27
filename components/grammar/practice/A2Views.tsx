@@ -66,10 +66,15 @@ function FlagRow({ text }: { text: string }) {
 // ---- pick: which category?
 
 export function A2PickView({ item, ctx }: { item: A2PickItem; ctx: ViewCtx }) {
-  const { a2, name, color, so } = useCats(ctx);
+  const { a2, name, color } = useCats(ctx);
   const [sel, setSel] = useState<number | null>(null);
   const [showTr, setShowTr] = useState(false);
   const rule = 'rule' in item;
+  // The tiles: the lesson's categories in their own order, or the item's own reasons (options[0] is right) shuffled.
+  const reasons = rule ? undefined : item.options;
+  const order = useMemo(() => (reasons ? shuffledIndexes(reasons.length, ctx.seed ^ hashString(item.id)) : a2.cats.map((_, k) => k)), [reasons, a2, item.id, ctx.seed]);
+  const right = reasons ? 0 : item.cat;
+  const label = (k: number): string => (reasons ? textOf(a2.reasons![reasons[k]], ctx.contentLang) : name(k));
   const answered = sel !== null;
   const actions = usePracticeActions({ answered, hasCheck: false, onNext: ctx.next });
   const shown = rule ? textOf(item.rule, ctx.contentLang) : plainMarkup(item.sentence);
@@ -79,7 +84,7 @@ export function A2PickView({ item, ctx }: { item: A2PickItem; ctx: ViewCtx }) {
     if (answered) return;
     setSel(k);
     setShowTr(true);
-    ctx.report(k === item.cat, { prompt: shown, given: cap(name(k)), correct: cap(name(item.cat)) }, spoken);
+    ctx.report(k === right, { prompt: shown, given: cap(label(k)), correct: cap(label(right)) }, spoken);
   };
   return (
     <View style={styles.stack}>
@@ -87,12 +92,12 @@ export function A2PickView({ item, ctx }: { item: A2PickItem; ctx: ViewCtx }) {
       <SentenceCard>{rule ? <MarkupText text={shown} style={styles.sentence} /> : <MarkupText text={item.sentence} markColor={paint} style={styles.sentence} />}</SentenceCard>
       {rule ? null : <TranslationRow text={textOf(item.tr, ctx.contentLang)} show={showTr} onToggle={() => setShowTr((v) => !v)} />}
       <Options>
-        {a2.cats.map((_, k) => (
-          <OptionTile key={k} testID={`practice-option-${k}`} style={styles.half} label={cap(name(k))} state={stateOf(answered, k, item.cat, sel)} onPress={() => choose(k)} />
+        {order.map((k) => (
+          <OptionTile key={k} testID={`practice-option-${k}`} style={styles.half} label={cap(label(k))} state={stateOf(answered, k, right, sel)} onPress={() => choose(k)} />
         ))}
       </Options>
       {answered ? (
-        <Feedback spoken={spoken} ok={sel === item.cat}>
+        <Feedback spoken={spoken} ok={sel === right}>
           {rule ? (
             <>
               <Line>{`${shown}: ${tenseInSentence(name(item.cat), ctx.contentLang)}.`}</Line>
@@ -101,7 +106,7 @@ export function A2PickView({ item, ctx }: { item: A2PickItem; ctx: ViewCtx }) {
           ) : (
             <Line>
               <MarkupText text={textOf(item.why, ctx.contentLang)} markColor={paint} />
-              {so(item.cat)}
+              {` ${t().grammar.practice.so(tenseInSentence(label(right), ctx.contentLang))}`}
             </Line>
           )}
           <Region text={item.region} />
