@@ -1,5 +1,6 @@
 // Plays the bundled sounds of the letter lesson (assets/letter-sounds, made by scripts/letter-sounds.py), on the phone and on
 // the web: a speech engine reads a lone letter by its name, not by its sound, and not every device has a voice of the language.
+import { freePlayer } from './freePlayer';
 import { otherAudioStarts } from './listening/audioInterrupt';
 import type { Lang } from './languagePair';
 import { makeLetterSoundPlayer } from './letterSoundPlayer';
@@ -30,8 +31,7 @@ export function playLetterSound(key: string, lang: Lang): void {
       if (released) return;
       released = true;
       sub.remove();
-      player.pause();
-      player.remove();
+      freePlayer(player);
     };
     const sub = player.addListener('playbackStatusUpdate', (status) => {
       if (status.didJustFinish) release();

@@ -16,6 +16,7 @@ import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import { freePlayer } from '@/lib/freePlayer';
 import { makeListeningPlayer } from '@/lib/listeningPlayer';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import {
@@ -141,11 +142,10 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
       if (wrongTimer.current) clearTimeout(wrongTimer.current);
       try {
         sub?.remove?.();
-        p.pause();
-        p.remove();
       } catch (e) {
-        console.warn('listen: could not release the player', e);
+        console.warn('listen: could not remove the listener', e);
       }
+      freePlayer(p);
       player.current = null;
     };
   }, [data, n, questions, runKey, quizKey]);
