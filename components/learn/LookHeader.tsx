@@ -6,6 +6,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { DAILY_XP_GOAL } from '@/lib/dailyXp';
 import { t } from '@/lib/i18n';
+import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 // The Learn header of the four looks (the older themes keep the header inside PcicCardView). Same testIDs, actions and
@@ -47,6 +48,8 @@ export function rowScale(width: number, fontScale: number, level: string, column
 
 export default function LookHeader({ level, onLevel, showTired, tired, onTired, onUndo, counts, showCounts, pct }: Props) {
   const g = useGrammarColors();
+  // Text scales the line height by this (Race day), the fixed height has to follow
+  const skinScale = useSkin().skin.fontScale;
   const s = t();
   const wide = useWideLayout();
   const { width, fontScale } = useWindowDimensions();
@@ -62,7 +65,7 @@ export default function LookHeader({ level, onLevel, showTired, tired, onTired, 
     { id: 'xp', value: xpValue, small: xpGoal ? `/${xpGoal}` : '', label: 'XP', a11y: s.pcic.badgeXpA11y(counts.xp, DAILY_XP_GOAL), color: g.ink },
   ];
   const scale = rowScale(width, fontScale, level, columns);
-  const valueLine = { fontSize: SIZE.value * scale, lineHeight: 30 * scale, height: 30 * scale };
+  const valueLine = { fontSize: SIZE.value * scale, lineHeight: 30 * scale, height: 30 * scale * skinScale };
   const labelLine = { fontSize: SIZE.label * scale, lineHeight: 15 * scale };
 
   return (

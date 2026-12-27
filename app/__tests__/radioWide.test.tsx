@@ -106,7 +106,7 @@ describe('Kitchen radio on a laptop', () => {
     expect(style(view.getByTestId('learn-dock')).position).toBe('relative');
   });
 
-  it('the four looks stand side by side at the first start', async () => {
+  it('the five looks stand side by side at the first start', async () => {
     const view = await open(<OnboardingThemeStep titleStyle={{}} onNext={() => {}} />);
     expect(style(view.getByTestId('onboarding-looks-row')).flexDirection).toBe('row');
     expect(view.getByTestId('onboarding-theme-radio')).toBeTruthy();

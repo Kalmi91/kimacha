@@ -16,6 +16,7 @@ import PlacementEntry from './exam/PlacementEntry';
 import { EXAM_LEVELS } from '@/lib/exam/types';
 import type { ExamLevelStatus } from '@/lib/exam/unlock';
 import { useWideDialog } from '@/lib/useWideLayout';
+import { useModalInsets } from '@/lib/useModalInsets';
 
 type ColorScheme = (typeof Colors)['light'];
 
@@ -55,6 +56,7 @@ export default function LevelPickerSheet({ visible, active, activeBand, cards, s
   const today = srsDay ?? localDateString();
   const g = useGrammarColors();
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const levelLabels: Partial<Record<PcicLevel, string>> = {
     A1: s.pcic.levelBeginner,
     A2: s.pcic.levelElementary,
@@ -72,7 +74,7 @@ export default function LevelPickerSheet({ visible, active, activeBand, cards, s
       <Pressable style={[styles.overlay, dialog.overlay]} onPress={onClose}>
         {/* The sheet content swallows the tap with its own Pressable so that the
             empty area between the rows does not close the sheet (as the overlay would). */}
-        <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]} onPress={() => {}}>
+        <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), modalInsets.sheet(32), dialog.box]} onPress={() => {}}>
           <TitleText variant="title" style={[styles.title, { color: colors.text }]}>{title}</TitleText>
           {/* five levels + four exam rows do not fit on a short phone, so the rows are scrollable
               (the title stays on top, the sheet is at most 90% of the screen). */}

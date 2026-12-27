@@ -12,7 +12,7 @@ import Colors from '@/constants/Colors';
 import { SKINS } from '@/constants/Skins';
 import { grammarColorsFor } from '@/lib/grammarColors';
 
-const LOOKS = ['night', 'vonal', 'edes', 'radio'] as const;
+const LOOKS = ['night', 'vonal', 'edes', 'radio', 'verseny'] as const;
 
 function seen(style: ViewStyle, ground: string): boolean {
   const edge = !!style.borderWidth && !!style.borderColor && style.borderColor !== ground;

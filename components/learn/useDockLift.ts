@@ -56,9 +56,10 @@ export function useDockLift() {
     return () => { show.remove(); hide.remove(); };
   }, []);
 
-  // how far the docked bar has to sit above the bottom of this screen. With the
-  // keyboard closed that is just the navigation bar; with it open, the keys plus the bar.
-  const dockLift = kbHeight > 0 ? kbHeight + insets.bottom : insets.bottom;
+  // how far the docked bar has to sit above the bottom of this screen. With the keyboard closed: nothing, the screen
+  // itself already ends above the navigation bar (the tab bar or lib/bottomGutter.ts holds that room; adding it here
+  // too left an empty band as high as the three buttons under the docked bar). With it open, the keys plus the bar.
+  const dockLift = kbHeight > 0 ? kbHeight + insets.bottom : 0;
 
   return { dockLift, kbHeight };
 }

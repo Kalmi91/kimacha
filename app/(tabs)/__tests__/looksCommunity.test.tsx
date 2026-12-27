@@ -62,7 +62,7 @@ async function community(skin: SkinId, width: number) {
   return (focused: boolean) => render(<Btn aria-selected={focused} />);
 }
 
-describe.each<SkinId>(['night', 'vonal', 'edes', 'radio'])('Community tab in %s', (skin) => {
+describe.each<SkinId>(['night', 'vonal', 'edes', 'radio', 'verseny'])('Community tab in %s', (skin) => {
   it('laptop side bar: line icon, label, red dot, active mark', async () => {
     const press = await community(skin, 1440);
     const on = press(true);
@@ -91,6 +91,6 @@ describe.each<SkinId>(['night', 'vonal', 'edes', 'radio'])('Community tab in %s'
   it('the red dot sits on the corner of the icon, not above it (Sweet and Kitchen radio have a taller slot)', async () => {
     const press = await community(skin, 390);
     const top = StyleSheet.flatten(press(false).getByTestId('tab-dot-community').props.style).top;
-    expect(top).toBe(skin === 'edes' || skin === 'radio' ? 7 : 0);
+    expect(top).toBe(skin === 'edes' || skin === 'radio' || skin === 'verseny' ? 7 : 0);
   });
 });

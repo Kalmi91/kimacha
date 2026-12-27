@@ -6,6 +6,7 @@ import { LOOK_ART } from '@/constants/lookArt';
 import { ONBOARDING_SKINS, SKINS, SKIN_IDS, legibleOn, type SkinId } from '@/constants/Skins';
 import { radiusStyle, roleColor } from '@/components/grammar/Brutal';
 import { STAGE_CONTENT } from '@/components/StartStage';
+import SlantFill from '@/components/SlantFill';
 import { ActionButton } from '@/components/grammar/Themed';
 import { useGrammarColors, grammarColorsFor } from '@/lib/grammarColors';
 import { getPcicTarget } from '@/data/pcic';
@@ -80,9 +81,7 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
   const art = LOOK_ART[skin.look ?? 'night'];
   const font = (name: string | null) => (name ? { fontFamily: name } : null);
   const radius = radiusStyle(skin.shape.radius);
-  // Four looks under each other on a phone: smaller rows, so that "Continue" stays on the screen.
-  const compact = !wide;
-  const artWidth = compact ? 108 : 130;
+  const slant = skin.shape.slant;
   return (
     <Pressable
       testID={`onboarding-theme-${id}`}
@@ -92,25 +91,29 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
       accessibilityState={{ selected }}
       style={[styles.ring, radius, wide && styles.wideRing, { borderColor: selected ? active.ink : 'transparent' }]}
     >
-      <View style={[styles.sample, compact && styles.compactSample, wide && styles.wideSample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
+      <View style={[styles.sample, wide && styles.wideSample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
         <View style={styles.sampleText}>
-          <RNText style={[styles.word, compact && styles.compactWord, { color: skin.look === 'line' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
-          <View style={[styles.know, { backgroundColor: c.a, ...radiusStyle(skin.shape.buttonRadius) }]}>
+          <RNText style={[styles.word, { color: skin.look === 'line' || skin.look === 'race' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
+          {/* the name beside the pill: five looks stand under each other on a phone, and "Continue" stays on the screen */}
+          <View style={styles.sampleFoot}>
+          <View style={[styles.know, slant ? null : { backgroundColor: c.a, ...radiusStyle(skin.shape.buttonRadius) }]}>
+            {slant ? <SlantFill color={c.a} cut={8} height={29} /> : null}
             <RNText style={[styles.knowText, { color: c.onA }, font(skin.fonts.body)]}>{o.know}</RNText>
           </View>
           <RNText testID={`onboarding-theme-name-${id}`} style={[styles.name, { color: c.ink }, font(skin.fonts.body)]}>
             {t().skins.names[id]}
           </RNText>
+          </View>
         </View>
         <View testID={`onboarding-theme-art-${id}`}>
-          <Image source={art.source} style={{ width: artWidth, height: artWidth / art.ratio, borderRadius: skin.look === 'night' ? 10 : 0 }} resizeMode="contain" accessible={false} />
+          <Image source={art.source} style={{ width: ART_WIDTH, height: ART_WIDTH / art.ratio, borderRadius: skin.look === 'night' ? 10 : 0 }} resizeMode="contain" accessible={false} />
         </View>
       </View>
     </Pressable>
   );
 }
 
-// The theme step: the four looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
+// The theme step: the five looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
 export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleProp<TextStyle>; onNext: () => void }) {
   const { theme, setSkin, keepStartSkin } = useTheme();
   const g = useGrammarColors();
@@ -136,6 +139,7 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
   );
 }
 
+const ART_WIDTH = 100;
 const STAGE_LOOKS = 640;
 
 const styles = StyleSheet.create({
@@ -157,12 +161,11 @@ const styles = StyleSheet.create({
   wideBtn: { alignSelf: 'stretch' },
   ring: { alignSelf: 'stretch', borderWidth: 3, padding: 3 },
   wideRing: { flexGrow: 1, flexBasis: '45%' },
-  compactSample: { minHeight: 100, paddingVertical: 4 },
-  compactWord: { fontSize: 26 },
-  wideSample: { flex: 1, minHeight: 170 },
-  sample: { minHeight: 120, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
+  wideSample: { flex: 1, minHeight: 116 },
+  sampleFoot: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2 },
+  sample: { minHeight: 82, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 3 },
   sampleText: { flexShrink: 1, alignItems: 'flex-start', gap: 6 },
-  word: { fontSize: 32 },
+  word: { fontSize: 26 },
   know: { paddingHorizontal: 14, paddingVertical: 6 },
   knowText: { fontSize: 14 },
   name: { fontSize: 13 },

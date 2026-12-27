@@ -10,9 +10,9 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 
 describe('useDockLift', () => {
-  it('lifts by keyboard height + bottom inset while open, drops to the inset when closed', () => {
+  it('lifts by keyboard height + bottom inset while open, adds nothing when closed', () => {
     const { result } = renderHook(() => useDockLift());
-    expect(result.current.dockLift).toBe(48); // closed: just the inset
+    expect(result.current.dockLift).toBe(0); // closed: the screen already ends above the navigation bar
 
     act(() => {
       DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates: { height: 300 } });
@@ -24,7 +24,7 @@ describe('useDockLift', () => {
       DeviceEventEmitter.emit('keyboardDidHide', {});
     });
     expect(result.current.kbHeight).toBe(0);
-    expect(result.current.dockLift).toBe(48);
+    expect(result.current.dockLift).toBe(0);
   });
 
   // the web build: react-native-web fires no Keyboard events, the visual viewport is the only signal.
@@ -63,7 +63,7 @@ describe('useDockLift', () => {
       vv.height = 800;
       fire('resize');
       expect(result.current.kbHeight).toBe(0);
-      expect(result.current.dockLift).toBe(48);
+      expect(result.current.dockLift).toBe(0);
     });
 
     it('counts the visual viewport scrolling down the page, and ignores a gap under 80 px', () => {
@@ -96,7 +96,7 @@ describe('useDockLift', () => {
       Reflect.deleteProperty(window, 'visualViewport');
       const { result } = renderHook(() => useDockLift());
       expect(result.current.kbHeight).toBe(0);
-      expect(result.current.dockLift).toBe(48);
+      expect(result.current.dockLift).toBe(0);
     });
   });
 });

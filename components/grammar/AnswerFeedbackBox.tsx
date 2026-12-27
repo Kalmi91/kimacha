@@ -118,7 +118,7 @@ export default function AnswerFeedbackBox({
     );
   }
   return (
-    <View testID={testID} style={[{ backgroundColor: fill, borderWidth: 2, borderRadius: 16, padding: 16, gap: 8 }, style, border]}>
+    <View testID={testID} style={[{ backgroundColor: fill, borderWidth: 2, borderRadius: g.soft && g.soft.radius < 8 ? 0 : 16, padding: 16, gap: 8 }, style, border]}>
       {badge}
       {children}
     </View>
