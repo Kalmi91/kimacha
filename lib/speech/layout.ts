@@ -18,6 +18,8 @@ export const TOP_ROW = tapTarget + spacing.sm + spacing.md;
 export const MIN_UPPER = tapTarget * 2;
 /** While Help is open (the list of what can be said) the upper part keeps room for about three rows and scrolls (Help closes the keyboard first). */
 export const MIN_HELP = tapTarget * 3;
+/** By typing, the chat above keeps room for the answer field (its last row) with the keyboard closed: a long Help list must not push it out of sight. */
+export const TYPE_ROOM = tapTarget * 2;
 
 /**
  * The tallest the scrollable upper part of the footer may be.
@@ -30,5 +32,5 @@ export const MIN_HELP = tapTarget * 3;
 export function upperFooterMax({ room, windowH, kbHeight, topH, fixedH, voice, help = false }: { room: number; windowH: number; kbHeight: number; topH: number; fixedH: number; voice: boolean; help?: boolean }): number {
   const left = room - FOOTER_PAD - fixedH;
   if (kbHeight > 0) return Math.max(0, Math.floor(left));
-  return Math.max(help ? MIN_HELP : MIN_UPPER, Math.floor(left - topH - (voice ? windowH / 3 : 0)));
+  return Math.max(help ? MIN_HELP : MIN_UPPER, Math.floor(left - topH - (voice ? windowH / 3 : TYPE_ROOM)));
 }

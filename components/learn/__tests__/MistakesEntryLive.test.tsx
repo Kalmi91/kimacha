@@ -20,7 +20,7 @@ import Colors from '@/constants/Colors';
 import { pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { answerLog } from '@/lib/answerLog';
-import { MISSED_GAME_ID, clearMissedWords, recordWordAnswer, resetMissedSeedCache } from '@/lib/missedWords';
+import { MISSED_GAME_ID, clearMissedWords, recordWordAnswer, resetMissedSeedCache, MISTAKES_MIN_MISSES } from '@/lib/missedWords';
 import en from '@/lib/i18n/en';
 import es from '@/lib/i18n/es';
 import de from '@/lib/i18n/de';
@@ -39,8 +39,16 @@ describe('MistakesEntry follows the missed words live', () => {
     await getDb().clearMistakes();
     await getDb().resetGameProgress(MISSED_GAME_ID);
     await getDb().setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
+    // one miss away from the report's list, which is what the link counts
+    for (const w of words.slice(0, 3)) await getDb().setGameProgress(MISSED_GAME_ID, w.id, 'active', { misses: MISTAKES_MIN_MISSES - 1, streak: 0 });
   });
   afterEach(() => jest.restoreAllMocks());
+
+  it('0. words the report does not list yet: no link to its empty page', async () => {
+    const { toJSON } = render(<MistakesEntry colors={Colors.light} />);
+    await flush();
+    expect(toJSON()).toBeNull();
+  });
 
   it('1. no word: no link; a miss recorded through the write path shows (1) without a focus event', async () => {
     const { queryByText, toJSON } = render(<MistakesEntry colors={Colors.light} />);
@@ -62,7 +70,7 @@ describe('MistakesEntry follows the missed words live', () => {
   });
 
   it('3. the list emptied: the link is gone without a focus event', async () => {
-    await getDb().setGameProgress(MISSED_GAME_ID, words[0].id, 'active', { misses: 2, streak: 0 });
+    await getDb().setGameProgress(MISSED_GAME_ID, words[0].id, 'active', { misses: MISTAKES_MIN_MISSES, streak: 0 });
     const { queryByText, toJSON } = render(<MistakesEntry colors={Colors.light} />);
     await flush();
     expect(queryByText('📕 My mistakes (1)')).toBeTruthy();

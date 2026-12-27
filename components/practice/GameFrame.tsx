@@ -74,10 +74,12 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const scroll = useRef<ScrollView>(null);
   // A new dock action (e.g. Next after an answer) scrolls to the end, so the feedback under the options is not left
   // behind the dock (emulator 2026-10-22: "The opposite: …" half hidden under Next). So does a change of `scrollKey`.
+  // The footer is measured after that: when it grew (the Speak tab's Help list) the end has moved, so it scrolls again.
   const dockId = dock?.testID;
+  const footerRoom = footer && scrollKey !== undefined ? footerH : 0;
   useEffect(() => {
     if ((dockId && scrollToEndOnDock) || scrollKey !== undefined) scroll.current?.scrollToEnd({ animated: true });
-  }, [dockId, scrollKey, scrollToEndOnDock]);
+  }, [dockId, scrollKey, scrollToEndOnDock, footerRoom]);
   const keyboardOpen = kbHeight > 0;
   const firstKeyboard = useRef(true);
   useEffect(() => {

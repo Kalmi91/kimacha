@@ -69,7 +69,7 @@ export function LessonGlossProvider({ lesson, learnedLang, contentLang, children
 
 const EMPTY = new Map<string, GlossInfo>();
 
-function runsOf(ctx: Ctx | null, colors: (typeof Colors)['light'], text: string): ReactNode {
+function runsOf(ctx: Ctx | null, colors: (typeof Colors)['light'], text: string, keepColor = false): ReactNode {
   if (!ctx) return text;
   const map = ctx.mapFor(text);
   if (map.size === 0) return text;
@@ -80,7 +80,7 @@ function runsOf(ctx: Ctx | null, colors: (typeof Colors)['light'], text: string)
         const info = map.get(normalizeWordToken(part));
         if (!info) return part;
         const style = info.isNew
-          ? { color: colors.tabIconDefault, textDecorationLine: 'underline' as const, textDecorationStyle: 'dotted' as const }
+          ? { ...(keepColor ? null : { color: colors.tabIconDefault }), textDecorationLine: 'underline' as const, textDecorationStyle: 'dotted' as const }
           : undefined;
         return (
           <Text key={i} testID="gloss-word" onPress={() => ctx.open(info)} suppressHighlighting style={style}>
@@ -92,11 +92,14 @@ function runsOf(ctx: Ctx | null, colors: (typeof Colors)['light'], text: string)
   );
 }
 
-/** A Spanish text as the child of a <Text>: its tappable words are nested tappable <Text>, the rest stays plain. */
-export function GlossRuns({ text }: { text: string }) {
+/**
+ * A Spanish text as the child of a <Text>: its tappable words are nested tappable <Text>, the rest stays plain.
+ * `keepColor`: the words keep the parent's colour (on a coloured ground, or where the colour itself says something).
+ */
+export function GlossRuns({ text, keepColor }: { text: string; keepColor?: boolean }) {
   const ctx = useContext(LessonGlossContext);
   const { theme } = useTheme();
-  return <>{runsOf(ctx, Colors[theme], text)}</>;
+  return <>{runsOf(ctx, Colors[theme], text, keepColor)}</>;
 }
 
 /**
