@@ -57,7 +57,7 @@ it('the title, word and body font of each of the three looks holds every accente
   }
 });
 
-it('the bold face of One line holds them too', () => {
-  const has = codePoints(FILES['Jost-Bold']);
+it.each(['Jost-Bold', 'Lexend-SemiBold'])('the bold face %s holds them too', (name) => {
+  const has = codePoints(FILES[name] ?? `${name}.ttf`);
   expect([...LETTERS].filter((ch) => !has.has(ch.codePointAt(0)!))).toEqual([]);
 });

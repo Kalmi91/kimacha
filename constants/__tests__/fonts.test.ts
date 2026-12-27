@@ -10,8 +10,8 @@ const ROOT = join(__dirname, '..', '..');
 const FONTS_TS = readFileSync(join(ROOT, 'constants', 'Fonts.ts'), 'utf8');
 
 describe('constants/Fonts.ts', () => {
-  it('35 unique font names, the theme font list (Spectral-Light instead of ShipporiMincho)', () => {
-    expect(FONT_NAMES).toHaveLength(35);
+  it('36 unique font names, the theme font list (Spectral-Light instead of ShipporiMincho)', () => {
+    expect(FONT_NAMES).toHaveLength(36);
     expect(new Set(FONT_NAMES).size).toBe(FONT_NAMES.length);
     expect(FONT_NAMES).toContain('Spectral-Light');
     expect(FONT_NAMES).not.toContain('ShipporiMincho');

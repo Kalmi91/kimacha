@@ -145,6 +145,7 @@ from there; OpenDyslexic comes from its own repository.
 - Atkinson Hyperlegible (`assets/fonts/AtkinsonHyperlegible-Regular.ttf`, https://fonts.google.com/specimen/Atkinson+Hyperlegible): Copyright 2020 Braille Institute of America, Inc.
 - Atkinson Hyperlegible (`assets/fonts/AtkinsonHyperlegible-Bold.ttf`, https://fonts.google.com/specimen/Atkinson+Hyperlegible): Copyright 2020 Braille Institute of America, Inc.
 - Lexend (`assets/fonts/Lexend-Regular.ttf`, https://fonts.google.com/specimen/Lexend): Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
+- Lexend (`assets/fonts/Lexend-SemiBold.ttf`, https://fonts.google.com/specimen/Lexend): Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
 - VT323 (`assets/fonts/VT323-Regular.ttf`, https://fonts.google.com/specimen/VT323): Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
 - Syne (`assets/fonts/Syne-ExtraBold.ttf`, https://fonts.google.com/specimen/Syne): Copyright 2019 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
 - Fredoka (`assets/fonts/Fredoka-Medium.ttf`, https://fonts.google.com/specimen/Fredoka): Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
