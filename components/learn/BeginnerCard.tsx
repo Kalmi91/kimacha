@@ -82,7 +82,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
         ) : look === 'radio' ? (
           <RadioWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'race' ? (
-          <RaceWordCard sides={sides} target={target} colors={colors} g={g} />
+          <RaceWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'folk' ? (
           <FolkWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : g.soft ? (

@@ -31,5 +31,6 @@ export const WORD_ART_LOOKS: Looks = {
   get line() { return own('line'); },
   get sweet() { return own('sweet'); },
   get radio() { return own('radio'); },
+  get race() { return own('race'); },
   get folk() { return own('folk'); },
 };
