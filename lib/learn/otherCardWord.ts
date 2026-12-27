@@ -3,8 +3,9 @@ import type { Lang } from '@/lib/languagePair';
 import { gradePcicAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import { wordIn } from '@/lib/pcicItemText';
 
-// The " / " alternatives of a prompt, without punctuation. The parentheses' text stays: it tells two meanings apart.
-const meanings = (text: string | undefined) => (text ?? '').split(' / ')
+// The alternatives of a prompt (split at " / ", and at a comma or semicolon outside parentheses: "to know, can"), without
+// punctuation. The parentheses' text stays: it tells two meanings apart.
+const meanings = (text: string | undefined) => (text ?? '').split(/ \/ |[,;] (?![^(]*\))/)
   .map((a) => a.normalize('NFC').toLowerCase().replace(/[.,;:!?¡¿"'„“”‘’()]/g, (c) => (c === '(' || c === ')' ? c : '')).trim())
   .filter(Boolean);
 

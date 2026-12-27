@@ -31,6 +31,10 @@ it('finds elvétve on ritkán where the translations are the same', () => {
   expect(find('es', 'elvétve', 'h9852')).toBeNull(); // "rara vez" and "muy de vez en cuando"
 });
 
+it('finds tud on the ismer card: "to know" is one of the meanings of "to know, can"', () => {
+  expect(find('en', 'tud', 'h20025')).toBe('tud');
+});
+
 it('keeps the parentheses of the prompt in the comparison', () => {
   expect(find('en', 'a nátha', 'h6159')).toBeNull(); // "cold" and "cold (illness)"
   expect(find('es', 'vizet', 'h6160')).toBeNull(); // "el agua" and "el agua (objeto directo)"
@@ -46,7 +50,7 @@ it('does nothing for another target language', () => {
   expect(otherCardWord('megbízik', item, 'en', 'es', false)).toBeNull();
 });
 
-const meanings = (text: string) => text.split(' / ')
+const meanings = (text: string) => text.split(/ \/ |[,;] (?![^(]*\))/)
   .map((a) => a.normalize('NFC').toLowerCase().replace(/[.,;:!?¡¿"'„“”‘’()]/g, (c) => (c === '(' || c === ')' ? c : '')).trim())
   .filter(Boolean);
 
