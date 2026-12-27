@@ -14,6 +14,7 @@ import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
 import { handleUpdates } from './updates';
+import { handleWordArt } from './wordArt';
 
 interface Env {
   ASSETS: Fetcher;
@@ -604,6 +605,8 @@ export default {
     if (book) return book;
     const update = await handleUpdates(req, env);
     if (update) return update;
+    const picture = await handleWordArt(req, env);
+    if (picture) return picture;
     const moved = await handleMove(req, env);
     if (moved) return moved;
     return env.ASSETS.fetch(req);

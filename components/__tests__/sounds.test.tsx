@@ -123,7 +123,7 @@ describe.each(COURSES)('the data of %s', (lang, count, sources) => {
     const arts = Object.values(words).flatMap((w) => w.art ?? []);
     expect(arts.length).toBeGreaterThan(50);
     expect(arts.filter((id) => !wordArtFor(id))).toEqual([]);
-    expect(arts.filter((id) => !(['line', 'sweet', 'radio', 'race'] as const).every((look) => ownWordArtFor(id, look)))).toEqual([]);
+    expect(arts.filter((id) => !(['line', 'sweet', 'radio', 'race', 'folk'] as const).every((look) => ownWordArtFor(id, look)))).toEqual([]);
   });
 });
 

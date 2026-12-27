@@ -1,4 +1,4 @@
-// The word pictures of the light looks (assets/word-art/line, sweet, radio, race): each look has its own drawings, made in its own
+// The word pictures of the light looks (assets/word-art/line, sweet, radio, race, folk): each look has its own drawings, made in its own
 // style, and shows only those. The sets grow on their own, so their keys may differ.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { ownWordArtFor, WORD_ART } from '../wordArt';
 import { WORD_ART_LOOKS } from '../wordArtLooks';
 
 const DIR = path.resolve(__dirname, '..', '..', 'assets', 'word-art');
-const LOOKS = ['line', 'sweet', 'radio', 'race'] as const;
+const LOOKS = ['line', 'sweet', 'radio', 'race', 'folk'] as const;
 
 describe('data/wordArtLooks.ts', () => {
   it.each(LOOKS)('%s: every key is a picture of the map with its own webp of at most 16 KB, no file without a key', (look) => {
@@ -33,7 +33,7 @@ describe('data/wordArtLooks.ts', () => {
     expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...own].sort());
   });
 
-  it.each([['One line', 'line'], ['Kitchen radio', 'radio'], ['Race day', 'race']] as const)('%s has its own drawing for every picture of the map', (_, look) => {
+  it.each([['One line', 'line'], ['Kitchen radio', 'radio'], ['Race day', 'race'], ['Folk night', 'folk']] as const)('%s has its own drawing for every picture of the map', (_, look) => {
     expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS[look][k])).toEqual([]);
   });
 
