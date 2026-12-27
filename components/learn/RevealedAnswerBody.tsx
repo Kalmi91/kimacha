@@ -14,6 +14,7 @@ import { sourceFor, type Lang } from '@/lib/languagePair';
 import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import SpeakButton from '@/components/SpeakButton';
 import AnswerWordArt from '@/components/learn/AnswerWordArt';
+import { useSadLook } from '@/components/SadVerdict';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
@@ -44,7 +45,7 @@ export default function RevealedAnswerBody({
   target,
   sourceLang,
   noArt,
-  compact,
+  compact: noRoom,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -60,6 +61,9 @@ export default function RevealedAnswerBody({
   compact?: boolean;
 }) {
   const diff = useDiffStyles();
+  // After a wrong answer the looks have the word's picture on top of the box: the lines stand closer to leave it the room.
+  const wrongLook = !!useSadLook() && nextGrade !== 'good';
+  const compact = noRoom || wrongLook;
   const example = currentItem ? exampleIn(currentItem, target) : undefined;
   const exampleGloss = currentItem ? exampleIn(currentItem, sourceLang ?? sourceFor(target)) : undefined;
   const sentenceForms = target === 'es' || (sourceLang ?? sourceFor(target)) === 'es'
@@ -155,7 +159,7 @@ export default function RevealedAnswerBody({
         {nextGrade !== 'good' && currentItem.kind !== 'sentence' && typedSentenceForWord(typedAnswer, grade.best) && (
           <Text testID="pcic-word-only-hint" style={[styles.accentNote,{ color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
         )}
-        {!noArt && <AnswerWordArt item={currentItem} small={showAllAccepted} />}
+        {!noArt && !wrongLook && <AnswerWordArt item={currentItem} />}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).
             It is in the target language, the other language is the gloss. */}

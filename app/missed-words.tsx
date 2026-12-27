@@ -7,6 +7,7 @@ import { TitleText, BackButton, ActionButton } from '@/components/grammar/Themed
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import AnswerInput from '@/components/learn/AnswerInput';
+import { useWrongAnswerPicture } from '@/components/learn/AnswerWordArt';
 import RevealedAnswerBody from '@/components/learn/RevealedAnswerBody';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { ArticleRow, PosChip, PromptWord, cardPos } from '@/components/learn/AnswerPrompt';
@@ -77,6 +78,7 @@ export default function MissedWordsScreen() {
   useLoadOnMount(load);
 
   const current = round[0];
+  const picture = useWrongAnswerPicture(current?.item);
   const answerText = current ? wordIn(current.item, target) : undefined;
 
   useStopSpeechOnLeave();
@@ -163,7 +165,7 @@ export default function MissedWordsScreen() {
             />
             {result ? (
               <>
-                <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame style={styles.resultBox}>
+                <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame picture={picture} style={styles.resultBox}>
                   <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} />
                 </AnswerFeedbackBox>
                 {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.successText }]}>{m.cleared}</Text> : null}

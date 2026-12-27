@@ -4,6 +4,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { BrutalBox } from '@/components/grammar/Brutal';
 import ResultBadge from '@/components/ResultBadge';
+import AnswerPicture, { type AnswerPictureProps } from '@/components/AnswerPicture';
 import { SadFigure, useSadLook } from '@/components/SadVerdict';
 import Colors, { RESULT_TINT } from '@/constants/Colors';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -44,6 +45,7 @@ export default function AnswerFeedbackBox({
   frame,
   verdict,
   beside,
+  picture,
 }: {
   correct: boolean;
   children?: ReactNode;
@@ -57,6 +59,9 @@ export default function AnswerFeedbackBox({
   verdict?: boolean;
   // A box without content (matching's wrong pair) or a tall one (the word's picture): the figure stands beside the words.
   beside?: boolean;
+  // A wrong word card in the looks: the word's picture across the top of the box with the verdict as a small label on it
+  // (null = no picture: the label alone).
+  picture?: AnswerPictureProps | null;
 }) {
   const g = useGrammarColors();
   const { theme } = useTheme();
@@ -107,7 +112,9 @@ export default function AnswerFeedbackBox({
       </View>
     );
   }
-  const badge = <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} verdict={verdict} beside={beside} />;
+  const badge = sad && picture !== undefined
+    ? <AnswerPicture {...picture} label={badgeLabel ?? t().games.wrongFeedback} testID={badgeTestID} />
+    : <ResultBadge correct={correct} label={badgeLabel} testID={badgeTestID} borderless={!!g.soft} verdict={verdict} beside={beside} />;
   if (g.brutal && !g.soft) {
     const { outer, inner } = splitMargin(style);
     return (
@@ -118,7 +125,7 @@ export default function AnswerFeedbackBox({
     );
   }
   return (
-    <View testID={testID} style={[{ backgroundColor: fill, borderWidth: 2, borderRadius: g.soft && g.soft.radius < 8 ? 0 : 16, padding: 16, gap: 8 }, style, border]}>
+    <View testID={testID} style={[{ backgroundColor: fill, borderWidth: 2, borderRadius: g.soft && g.soft.radius < 8 ? 0 : 16, padding: 16, gap: 8 }, style, border, sad && picture ? { overflow: 'hidden' } : null]}>
       {badge}
       {children}
     </View>

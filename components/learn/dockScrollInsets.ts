@@ -33,7 +33,11 @@ export function answeredScrollTarget(rowTarget: number, boxY: number): number {
 }
 /** The result box and the row under it are taller than the viewport together: the top of the box would be cut. */
 export function resultBoxCut(rowTarget: number, boxY: number): boolean {
-  return rowTarget > 0 && Math.round(boxY + RESULT_MARGIN) < rowTarget - ROW_GAP;
+  return missingRoom(rowTarget, boxY) > 0;
+}
+/** How many dp of the box's top would be cut. */
+export function missingRoom(rowTarget: number, boxY: number): number {
+  return rowTarget > 0 ? Math.max(0, rowTarget - ROW_GAP - Math.round(boxY + RESULT_MARGIN)) : 0;
 }
 
 // On a short screen the header, the keys and the docked bar leave no room for the field itself (a field is ~58 dp plus a
