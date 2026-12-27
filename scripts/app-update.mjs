@@ -16,6 +16,7 @@ import { releaseGate } from './release-gate.mjs';
 const require = createRequire(import.meta.url);
 const { LIMIT_BYTES, bytesAfter } = require('./lib/bookUpload.cjs');
 const { emptyNotebook, sha256, readZipEntry, cut, manifestOf, assetsToSend, enterUpdate, unused, whyNotJs } = require('./lib/appUpdate.cjs');
+const { LOOKS } = require('../plugins/withWordArt.js');
 
 const HELP = `Publishes an update of the sideload app. Without --send it only says what it would do.
 
@@ -59,12 +60,13 @@ const putJson = (key, value) => putFile(key, tempFile(JSON.stringify(value)), 'a
 /** The names of the variables Metro puts into the bundle: an update made without one of them would lose a feature. */
 const envNames = () => Object.keys(process.env).filter((name) => name.startsWith('EXPO_PUBLIC_') && process.env[name]).sort();
 
-/** Changes when the native part does; the version numbers alone do not count. */
+/** Changes when the native part does; the version numbers alone do not count. The looks' word pictures lie in the APK, not in the bundle. */
 async function nativeFingerprint() {
   const { createFingerprintAsync, SourceSkips } = createRequire(require.resolve('expo-updates/package.json'))('@expo/fingerprint');
   const { hash } = await createFingerprintAsync(ROOT, {
     platforms: ['android'],
     ignorePaths: ['android/**/*', 'ios/**/*'],
+    extraSources: LOOKS.map((look) => ({ type: 'dir', filePath: `assets/word-art/${look}`, reasons: ['wordArt'] })),
     sourceSkips: SourceSkips.ExpoConfigVersions | SourceSkips.ExpoConfigRuntimeVersionIfString | SourceSkips.PackageJsonScriptsAll | SourceSkips.GitIgnore,
   });
   return hash;

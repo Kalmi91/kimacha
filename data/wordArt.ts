@@ -3,6 +3,7 @@
 // (data/wordArtMap*.ts); data/__tests__/wordArt.test.ts checks that the files, the sizes and the card ids agree.
 // Each map file has its own numbered picture folder: Metro lists a picture's whole folder again for every picture, so one folder
 // of thousands makes every build slow (6742 pictures: over 20 minutes). Keep a folder under about 600 pictures.
+// The other looks' sets (wordArtLooks.ts) lie as files in the APK on Android: run node scripts/word-art-keys.mjs after a change there.
 // The pictures are shared by every learned language: the ids are the card ids of the same meaning in the word lists, A0 to C1
 // (h = Hungarian, o = Spanish, e = English, d = German). Same meaning, not the same spelling; no word list is changed.
 // Every card has a picture or a photo; the test fails when a new card comes without one.
