@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import DoneBadge from '@/components/DoneBadge';
@@ -11,6 +11,7 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
 import { findPcicItem } from '@/data/pcic';
 import { requestGate, useIsCloudGuest } from '@/lib/cloud/guest';
+import { getDb } from '@/lib/database';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -71,21 +72,10 @@ const newWordsLeft = ({ newOrder, allCards }: Props) => newOrder.some((id) => (a
 // More words than this would push the buttons off a phone; the newest ones stay.
 const SHOWN_WORDS = 5;
 
-function FirstDay(props: Props & { words: string[] }) {
-  const { words, allCards, srsDay, today, parkedCards, flowRows, target, sourceLang, dailyNewLimit = DEFAULT_DAILY_NEW_LIMIT, onMoreNew } = props;
+function WideButton({ testID, label, onPress, fill }: { testID: string; label: string; onPress: () => void; fill: BrutalFill }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
-  const { shape } = useSkin().skin;
-  const guest = useIsCloudGuest();
-  const s = t();
-  const rows = words.slice(-SHOWN_WORDS).flatMap((id) => {
-    const item = findPcicItem(id);
-    const sides = item && introSides(item, target, sourceLang);
-    return sides ? [{ id, ...sides }] : [];
-  });
-  const corner = g.brutal ? radiusStyle(shape.radius) : { borderRadius: radius.md };
-  const button = (testID: string, label: string, onPress: () => void, fill: BrutalFill) => (
+  return (
     <ActionButton
       testID={testID}
       label={label}
@@ -95,6 +85,46 @@ function FirstDay(props: Props & { words: string[] }) {
       classicTextStyle={[pcicStyles.checkBtnText, { color: colors.onTint }]}
     />
   );
+}
+
+// To a web guest: an account. Every day, not only the first: a guest's words stay on this browser, so guests come back.
+function SaveWords() {
+  const { theme } = useTheme();
+  const guest = useIsCloudGuest();
+  const s = t().cloud;
+  if (!guest) return null;
+  return (
+    <View style={styles.save}>
+      <WideButton testID="learn-save-words" label={s.saveWords} onPress={() => requestGate('create')} fill="a" />
+      <Text style={[styles.note, { color: Colors[theme].textMuted }]}>{s.saveNote}</Text>
+    </View>
+  );
+}
+
+// The learning days in a row, from the second one on.
+function Streak({ color }: { color: string }) {
+  const [days, setDays] = useState(0);
+  useEffect(() => {
+    let live = true;
+    getDb().getStreak().then((r) => { if (live) setDays(r?.current_count ?? 0); }, () => {});
+    return () => { live = false; };
+  }, []);
+  return days > 1 ? <Text testID="learn-streak" style={[styles.streak, { color }]}>{t().stats.streakNote(days)}</Text> : null;
+}
+
+function FirstDay(props: Props & { words: string[] }) {
+  const { words, allCards, srsDay, today, parkedCards, flowRows, target, sourceLang, dailyNewLimit = DEFAULT_DAILY_NEW_LIMIT, onMoreNew } = props;
+  const { theme } = useTheme();
+  const colors = Colors[theme];
+  const g = useGrammarColors();
+  const { shape } = useSkin().skin;
+  const s = t();
+  const rows = words.slice(-SHOWN_WORDS).flatMap((id) => {
+    const item = findPcicItem(id);
+    const sides = item && introSides(item, target, sourceLang);
+    return sides ? [{ id, ...sides }] : [];
+  });
+  const corner = g.brutal ? radiusStyle(shape.radius) : { borderRadius: radius.md };
   return (
     <ScrollView testID="learn-first-day" style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <TitleText variant="title" style={[pcicStyles.title, { color: colors.text }]}>{s.pcic.firstDayTitle(words.length)}</TitleText>
@@ -107,13 +137,8 @@ function FirstDay(props: Props & { words: string[] }) {
         ))}
       </View>
       <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} flowRows={flowRows} today={today} color={colors.text} line={(n) => s.pcic.firstDayTomorrow(n, dailyNewLimit)} />
-      {guest ? (
-        <View style={styles.save}>
-          {button('learn-save-words', s.cloud.saveWords, () => requestGate('create'), 'a')}
-          <Text style={[styles.note, { color: colors.textMuted }]}>{s.cloud.saveNote}</Text>
-        </View>
-      ) : null}
-      {newWordsLeft(props) ? button('learn-more-new-5', s.pcic.moreNew(PCIC_NEW_BONUS_STEPS[0]), () => onMoreNew(PCIC_NEW_BONUS_STEPS[0]), 'paper') : null}
+      <SaveWords />
+      {newWordsLeft(props) ? <WideButton testID="learn-more-new-5" label={s.pcic.moreNew(PCIC_NEW_BONUS_STEPS[0])} onPress={() => onMoreNew(PCIC_NEW_BONUS_STEPS[0])} fill="paper" /> : null}
     </ScrollView>
   );
 }
@@ -135,7 +160,9 @@ function DayDone(props: Props) {
         <DoneBadge />
         <TitleText variant="title" style={[pcicStyles.title, { color: colors.text }]}>{s.pcic.doneTitle}</TitleText>
       </View>
+      <Streak color={colors.text} />
       <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} flowRows={flowRows} today={today} color={colors.text} />
+      <SaveWords />
       {g.brutal ? (
         <View style={pcicStyles.tilesRow}>
           {([['b', sessionAnswered, s.pcic.tileAnswered], ['paper', sessionNew, s.pcic.tileNew], ['a', sessionAgain, s.pcic.tileAgain]] as const).map(([fill, n, label]) => (
@@ -203,5 +230,6 @@ const styles = StyleSheet.create({
   source: { fontSize: fontSize.md, flexShrink: 1 },
   save: { gap: spacing.xs },
   button: { marginTop: 0 },
+  streak: { fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'center' },
   note: { fontSize: fontSize.sm, textAlign: 'center' },
 });

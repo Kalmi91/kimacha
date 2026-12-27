@@ -26,7 +26,7 @@ export default {
     welcomeSkip: 'Skip',
     welcomeCancel: 'Cancel',
     saveWords: 'Save my words',
-    saveNote: 'Without saving, your words are lost when you close the tab.',
+    saveNote: 'With an account you can go on with them on any device. Without one they stay only in this browser.',
     errorBadPin: 'Wrong PIN. Try again.',
     errorLocked: (minutes: number) => `Too many wrong PINs. Try again in ${minutes} min.`,
     errorNetwork: 'No connection. Check your internet and try again.',

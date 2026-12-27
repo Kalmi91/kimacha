@@ -7,7 +7,8 @@ import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useLearner } from '@/lib/learner';
-import { t, setLanguage } from '@/lib/i18n';
+import { currentLanguage, t, setLanguage } from '@/lib/i18n';
+import { learnLinkTarget } from '@/lib/learnLink';
 import { PCIC_VIEW_LEVELS, pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { fontSize, spacing, tapTarget } from '@/constants/Theme';
 import { requestGate, useIsCloudGuest, type GateRequest } from '@/lib/cloud/guest';
@@ -49,13 +50,19 @@ function OnboardingStepView({ wide }: { wide: boolean }) {
   // on the brutalist palette a large, uppercase, ink-coloured title.
   const welcomeStyle = [styles.welcome, { color: colors.tintText }, g.brutal && [styles.brutalWelcome, { color: g.ink }], wide && [stageTitle, styles.wideWelcome]];
   const s = t();
-  const [step, setStep] = useState<'language' | 'target' | 'know' | 'theme' | 'level'>('language');
-  const [source, setSource] = useState<string>('en');
-  const [target, setTarget] = useState<PcicTarget>('es');
+  // A link with ?learn= (lib/learnLink.ts) has answered both language questions.
+  const [linked] = useState(() => learnLinkTarget(currentLanguage()));
+  const [step, setStep] = useState<'language' | 'target' | 'know' | 'theme' | 'level'>(linked ? 'know' : 'language');
+  const [source, setSource] = useState<string>(() => (linked ? currentLanguage() : 'en'));
+  const [target, setTarget] = useState<PcicTarget>(linked ?? 'es');
   // Where the answer to "how much do you know" leads, after the look picker.
   const [answer, setAnswer] = useState<'new' | 'test' | 'level'>('new');
   const { previewTarget, setOnboarding, setLevel } = useLearner();
   const guest = useIsCloudGuest();
+  useEffect(() => {
+    if (linked) previewTarget(linked, source);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the screen opens
+  }, []);
 
   // The targets the supported pairs allow for the chosen source.
   const targetsOf = (src: string) => supportedPairs.filter(([from]) => from === src).map(([, to]) => to);

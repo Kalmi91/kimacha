@@ -4,6 +4,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { setPcicTarget, pcicItemsForLevel } from '@/data/pcic';
 import { setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
+import { getDb } from '@/lib/database';
+import type { MemoryDB } from '@/lib/database.web';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 import LearnDone, { firstDayWords } from '../LearnDone';
 
@@ -64,4 +66,14 @@ it('a later day shows the counts, and the tomorrow line counts the beginner word
   expect(screen.getByText('Done for today')).toBeTruthy();
   expect(screen.getByTestId('learn-tomorrow').props.children).toBe('2 words are waiting for you tomorrow.');
   expect(screen.getByTestId('learn-more-new')).toBeTruthy();
+});
+
+it('a later day still offers the save to a web guest, and says the days in a row', async () => {
+  const db = getDb() as unknown as MemoryDB;
+  db.__setStreakForTest({ current_count: 4, last_date: TODAY, longest_count: 4 });
+  act(() => setCloudGuest(true));
+  show(deck(learned(ids[0], '2026-12-23'), learned(ids[1])));
+  expect(await screen.findByText('Day 4 in a row!')).toBeTruthy();
+  expect(screen.getByTestId('learn-save-words')).toBeTruthy();
+  db.__setStreakForTest();
 });
