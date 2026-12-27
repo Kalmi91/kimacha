@@ -6,6 +6,7 @@ import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
@@ -81,6 +82,7 @@ export type SettingsSection = 'home' | 'learning' | 'voice' | 'data';
 
 export default function SettingsScreen({ section = 'home' }: { section?: SettingsSection }) {
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const grid = useWideGrid(300).box;
   const { theme } = useTheme();
   // The active theme in the Themes row (name + sample).
@@ -425,11 +427,10 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
 
       <ScreenFeedback placement="header" level={level} languagePair={direction.join('→')} currentCard={section === 'home' ? 'settings-tab' : `settings-${section}`} />
 
-      {/* small sheet with the two directions, the
-          current one ticked, modeled on LevelPickerSheet (components/LevelPickerSheet.tsx). */}
+      {/* the sheet of the directions, the current one ticked, modeled on components/LevelPickerSheet.tsx. */}
       <Modal visible={section === 'learning' && directionSheetOpen} transparent animationType="slide" onRequestClose={() => setDirectionSheetOpen(false)}>
         <Pressable style={[styles.sheetOverlay, dialog.overlay]} onPress={() => setDirectionSheetOpen(false)}>
-          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]} onPress={() => {}}>
+          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), modalInsets.sheet(32), dialog.box]} onPress={() => {}}>
             <TitleText style={[styles.sheetTitle, { color: colors.text }]}>{s.settings.chooseDirection}</TitleText>
             <ScrollView style={{ maxHeight: sheetListMax }}>
             {supportedPairs.map(([src, tgt]) => {
@@ -486,8 +487,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
   },
-  // The direction switch's small sheet, modeled on the
-  // overlay/sheet styles of components/LevelPickerSheet.tsx.
+  // The direction switch's small sheet, modeled on components/LevelPickerSheet.tsx.
   sheetOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

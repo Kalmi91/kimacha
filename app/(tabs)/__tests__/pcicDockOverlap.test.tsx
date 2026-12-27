@@ -1,6 +1,6 @@
 // A tall word card (article buttons, accepted forms, example sentence) after Check: its "Knew it" / "Didn't know"
-// row sits in the card's scroller, "Next" in the docked bar. The bar is lifted `dockLift` (the navigation-bar inset)
-// above the tab bar, and a scroller that only had bottom padding let the card show through under / below the bar,
+// row sits in the card's scroller, "Next" in the docked bar. The bar sits on
+// the tab bar, and a scroller that only had bottom padding let the card show through under / below the bar,
 // over "Next". The scroller's viewport has to end at the bar's top edge. Mock pattern: pcicCardShell.test.tsx.
 
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
@@ -79,7 +79,8 @@ describe('PCIC tab: the card never runs under the docked Next bar', () => {
 
     // distance of the scroller's bottom edge / of the bar's top edge above the container's bottom edge
     const scrollerBottom = (container.padding as number) + ((scroller.marginBottom as number) ?? 0);
-    const barTop = NAV_BAR + DOCK_H;
+    // the tab bar holds the navigation bar's room, so the docked bar sits right on the container's bottom edge
+    const barTop = DOCK_H;
     // the card gets all the room above the bar (the 💬 button no longer floats over the bottom edge, it is in the tab's header)
     expect(scrollerBottom).toBeGreaterThanOrEqual(barTop);
     expect(scrollerBottom).toBeLessThan(barTop + FAB_CLEARANCE);

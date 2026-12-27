@@ -17,6 +17,7 @@ import { NAME_MAX } from '@/lib/cloud/validate';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { useWideDialog } from '@/lib/useWideLayout';
 
 // A guest opens the sign-in chooser over the app, as the Settings row does. With a stored session (the server refused its
@@ -215,6 +216,7 @@ export function ConfirmBox({ id, question, yes, request, onDone, onClose }: {
   const s = t().community;
   const { sending, failure, clear, run } = useSend(id);
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const close = () => {
     clear();
     onClose();
@@ -229,7 +231,7 @@ export function ConfirmBox({ id, question, yes, request, onDone, onClose }: {
   );
   return (
     <Modal visible transparent animationType="fade" onRequestClose={close}>
-      <View testID="forum-confirm" style={[styles.overlay, { backgroundColor: colors.overlay }]}>
+      <View testID="forum-confirm" style={[styles.overlay, { backgroundColor: colors.overlay }, modalInsets.overlay(spacing.xl)]}>
         {g.brutal ? (
           <BrutalBox style={dialog.frame} boxStyle={styles.box}>{content}</BrutalBox>
         ) : (

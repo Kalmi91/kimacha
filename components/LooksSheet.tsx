@@ -16,6 +16,7 @@ import { useLearnTip } from '@/lib/learnTips';
 import { isLooksSheetDue, markLooksSheetSeen } from '@/lib/looksSheet';
 import { themeKeyFor } from '@/lib/skinTheme';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { openVotePage } from '@/lib/voteLink';
 
 // Each little picture with the skin it belongs to: its tile has that look's own ground, so a white drawing does not
@@ -47,6 +48,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
   const colors = Colors[theme];
   const g = useGrammarColors();
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const s = t();
   const names = s.skins.names;
   const button = (testID: string, label: string, onPress: () => void) => (
@@ -58,7 +60,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
     <Modal transparent animationType="slide" onRequestClose={onClose}>
       <Pressable testID="looks-sheet-backdrop" accessible={false} style={[styles.overlay, dialog.overlay]} onPress={onClose}>
         {/* swallows the tap, so only the area around the sheet closes it */}
-        <Pressable testID="looks-sheet" accessible={false} style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]} onPress={() => {}}>
+        <Pressable testID="looks-sheet" accessible={false} style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), modalInsets.sheet(spacing.xl), dialog.box]} onPress={() => {}}>
           <ScrollView showsVerticalScrollIndicator={false}>
             <Text variant="title" style={[styles.title, { color: colors.text }]}>{s.looksNews.title}</Text>
             <View style={styles.pictures}>
