@@ -14,25 +14,26 @@ import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
+import PlainWordArt from '@/components/learn/PlainWordArt';
 import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { ownWordArtFor } from '@/data/wordArt';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
-// Look B (Race day), the new-word card: an orange race car at speed over a black panel with a cut corner, "New word" on a
-// slanted orange tag, the word in white capitals with a slanted speaker. Short screen / large font: the car shrinks and
-// goes first. Wide window: the car stands beside the panel. Always the car, no word picture: every look has word pictures in
-// its own style only, and this one has none yet.
+// Look B (Race day), the new-word card: the word's picture from the world of cars over a black panel with a cut corner, "New word" on a
+// slanted orange tag, the word in white capitals with a slanted speaker. Short screen / large font: the picture shrinks
+// and goes first. Wide window: it stands beside the panel. A word without its own drawing shows the race car at speed.
 
 const PAD = 22;
 const CORNER = 28;
 const SPEAKER = 54;
 const TAG_CUT = 8;
 
-type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+type Props = { sides: IntroSides; itemId?: string; target: Lang; colors: ColorScheme; g: GrammarColors };
 
-export default function RaceWordCard({ sides, target, colors, g }: Props) {
+export default function RaceWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
   const { width, height, fontScale } = useWindowDimensions();
   const column = Math.min(width, NIGHT_MAX_WIDTH) - 40;
@@ -42,6 +43,7 @@ export default function RaceWordCard({ sides, target, colors, g }: Props) {
   const wide = useWideLayout();
   const scale = wide ? 1 : artScale(height - TAB_HEADER_HEIGHT, fontScale);
   const art = lookArtFor('race', useSkin().mode);
+  const picture = itemId && ownWordArtFor(itemId, 'race') ? itemId : undefined;
   const { panel, onPanel, panelMu } = g.extra;
   // the speaker's tones on the black panel
   const tones = { bg: onPanel, icon: panel };
@@ -72,7 +74,12 @@ export default function RaceWordCard({ sides, target, colors, g }: Props) {
           </View>
         )}
       </View>
-      {!sides.image && scale > 0 && (
+      {!sides.image && scale > 0 && picture && (
+        <View style={[styles.art, wide && styles.side]}>
+          <PlainWordArt itemId={picture} look="race" width={wide ? '100%' : column * scale} />
+        </View>
+      )}
+      {!sides.image && scale > 0 && !picture && (
         <View testID="look-art" style={[styles.art, wide && styles.side]}>
           {/* height: 'auto' as in CardNote: on web the file's own pixel height would override the aspect ratio. */}
           <Image source={art.source} style={wide ? [styles.carWide, { aspectRatio: art.ratio }] : { width: column * scale, height: (column * scale) / art.ratio }} accessible={false} />
