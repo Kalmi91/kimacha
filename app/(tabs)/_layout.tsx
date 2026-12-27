@@ -22,7 +22,7 @@ import { useSkinDecor } from '@/components/skins';
 import { t } from '@/lib/i18n';
 import { useHasSession } from '@/lib/cloud/useHasSession';
 import { loadNews, useNewsUnseen } from '@/lib/cloud/news';
-import { FeedbackHeaderProvider } from '@/lib/feedbackHeader';
+import { FeedbackHeaderProvider, type HeaderRow, type HeaderTitleProps } from '@/lib/feedbackHeader';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import { useWebKeyboardOpen } from '@/lib/webKeyboard';
 import { SIDE_BAR, useWideLayout } from '@/lib/useWideLayout';
@@ -30,7 +30,8 @@ import { SIDE_BAR, useWideLayout } from '@/lib/useWideLayout';
 type TabOptions = Exclude<NonNullable<ComponentProps<typeof Tabs.Screen>['options']>, (...args: never[]) => unknown>;
 type TabButtonProps = Parameters<NonNullable<TabOptions['tabBarButton']>>[0];
 
-function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitle>) {
+// `row`: what the screen draws around its own title (the Learn tab of the looks), see lib/feedbackHeader.tsx.
+function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof HeaderTitle> & { row?: HeaderRow }) {
   const { name } = useRoute();
   const beta = name === 'sentences' || name === 'speak' || name === 'exam-tab' || name === 'practice';
   const { theme } = useTheme();
@@ -55,8 +56,10 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
       </Text>
     </HeaderOrnament>
   ) : (
-    <HeaderTitle {...props} style={[props.style, big]} onLayout={beta ? undefined : onLayout} />
+    // with a row under it the title grows only a little with a large system font: the header's height is fixed
+    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} style={[props.style, big]} onLayout={beta || row ? undefined : onLayout} />
   );
+  if (row) return <View onLayout={onLayout}>{row(title)}</View>;
   if (!beta) return title;
   return (
     <View onLayout={onLayout} style={styles.headerRow}>
@@ -65,6 +68,8 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
     </View>
   );
 }
+
+const tabTitle = (props: HeaderTitleProps, row?: HeaderRow) => <TabHeaderTitle {...props} row={row} />;
 
 export default function TabLayout() {
   const { theme } = useTheme();
@@ -151,7 +156,7 @@ export default function TabLayout() {
       // every screen can put its 💬 button into its header (headerRight), see lib/feedbackHeader.tsx; the frame draws it
       // from the card the screen names (lib/screenFeedback.tsx)
       screenLayout={({ navigation, children }) => (
-        <FeedbackHeaderProvider navigation={navigation}>
+        <FeedbackHeaderProvider navigation={navigation} title={tabTitle}>
           <WideColumn>
             <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>
           </WideColumn>
@@ -202,7 +207,7 @@ export default function TabLayout() {
         // On the brutalist palette an ink-lined, uppercase header (classic: empty).
         ...brutalHeaderOptions(g, skin),
         // One shared header on every tab, no tab draws its own (tabsUnified.test.tsx); its route decides whether the title needs a beta sticker.
-        headerTitle: (props) => <TabHeaderTitle {...props} />,
+        headerTitle: (props) => tabTitle(props),
       }}>
       <Tabs.Screen
         name="index"

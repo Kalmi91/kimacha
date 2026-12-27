@@ -8,9 +8,11 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
 import { getDb } from '@/lib/database';
+import { loadBand } from '@/lib/pcicBands';
 import { setLanguage } from '@/lib/i18n';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
 import OnboardingScreen from '../onboarding';
+import { OnboardingThemeStep } from '@/components/OnboardingSteps';
 import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(30000);
@@ -23,8 +25,8 @@ function ActiveTheme() {
 }
 
 const App = () => (
-  <ThemeProvider>
-    <OnboardingScreen />
+  <ThemeProvider newVisitor>
+    <OnboardingThemeStep titleStyle={{}} onNext={() => {}} />
     <ActiveTheme />
   </ThemeProvider>
 );
@@ -43,27 +45,8 @@ describe('Onboarding: the three looks', () => {
   async function toThemeStep() {
     const view = render(<App />);
     await flush();
-    fireEvent.press(view.getByText('English'));
-    fireEvent.press(view.getByText('Español'));
-    fireEvent.press(view.getByTestId('onboarding-start'));
-    fireEvent.press(view.getByTestId('onboarding-intro-start'));
     return view;
   }
-
-  it('a new user is in Rooftop night on every onboarding step', async () => {
-    const view = render(<App />);
-    await flush();
-    expect(active()).toBe('night|night-dark');
-    fireEvent.press(view.getByText('English'));
-    expect(active()).toBe('night|night-dark');
-    fireEvent.press(view.getByText('Español'));
-    expect(active()).toBe('night|night-dark');
-    fireEvent.press(view.getByTestId('onboarding-start'));
-    expect(active()).toBe('night|night-dark');
-    fireEvent.press(view.getByTestId('onboarding-intro-start'));
-    expect(active()).toBe('night|night-dark');
-    expect(selected('night')).toBe(true);
-  });
 
   it('going on without a tap saves Rooftop night', async () => {
     await toThemeStep();
@@ -97,6 +80,23 @@ describe('Onboarding: the three looks', () => {
     for (const id of ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi']) expect(screen.getByTestId(`onboarding-theme-art-${id}`)).toBeTruthy();
     expect(screen.queryByTestId('onboarding-theme-brutal')).toBeNull();
     expect(screen.getByText('24 more looks are in Settings.')).toBeTruthy();
+  });
+
+  it('a new user is in Rooftop night on every onboarding step, and the last answer saves it', async () => {
+    const view = render(<ThemeProvider><OnboardingScreen /><ActiveTheme /></ThemeProvider>);
+    await flush();
+    expect(active()).toBe('night|night-dark');
+    fireEvent.press(view.getByText('English'));
+    expect(active()).toBe('night|night-dark');
+    fireEvent.press(view.getByText('Magyar'));
+    expect(active()).toBe('night|night-dark');
+    fireEvent.press(view.getByTestId('onboarding-know-new'));
+    expect(selected('night')).toBe(true);
+    fireEvent.press(view.getByTestId('onboarding-theme-next'));
+    await flush();
+    expect(await getDb().getSkin()).toBe('night');
+    expect(await getDb().getPcicLevel()).toBe('A1');
+    expect(await loadBand(getDb(), 'A1')).toBe('easy');
   });
 
   it('an existing user with no saved look keeps the old one', async () => {

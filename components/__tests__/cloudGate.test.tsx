@@ -1,11 +1,11 @@
-// The web gate's guest mode: a first visit sees the how-to video, a later one meets the welcome screen, the save offer comes after
-// five graded cards, and a guest who signs in keeps the cards. Mock pattern: lib/cloud/__tests__/sync.test.ts.
+// The web gate's guest mode: a first visit goes straight to the app, a later one meets the welcome screen, a screen of the app can
+// open the how-to video and the sign-in, and a guest who signs in keeps the cards. Mock pattern: lib/cloud/__tests__/sync.test.ts.
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import { StyleSheet, Text } from 'react-native';
 
 import CloudGate, { SLOW_LOAD_MS } from '@/components/cloud/CloudGate';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
-import { GUEST_OFFER_AFTER, OFFER_DONE_KEY, VISITED_KEY, noteCardGraded, requestCloudSignIn, resetGuestStateForTests, useIsCloudGuest } from '@/lib/cloud/guest';
+import { VISITED_KEY, requestCloudSignIn, requestGate, resetGuestStateForTests, useIsCloudGuest } from '@/lib/cloud/guest';
 import * as howto from '@/lib/cloud/howto';
 import { SESSION_KEY, loadSession } from '@/lib/cloud/session';
 import { makeFlush } from '@/test-utils/flush';
@@ -67,13 +67,6 @@ const gate = () =>
     </CloudGate>,
   );
 
-async function gradeCards(n: number) {
-  await act(async () => {
-    for (let i = 0; i < n; i++) noteCardGraded();
-  });
-  await flush();
-}
-
 async function signInAs(name: string, pin: string) {
   fireEvent.changeText(screen.getByTestId('cloud-login-name'), name);
   fireEvent.changeText(screen.getByTestId('cloud-login-pin'), pin);
@@ -112,8 +105,7 @@ describe('CloudGate: the lesson packs', () => {
 
     await act(async () => done());
     await flush();
-    expect(screen.getByTestId('howto-screen')).toBeTruthy();
-    expect(screen.queryByTestId('app')).toBeNull();
+    expect(screen.getByTestId('app')).toBeTruthy();
     expect(store.map.has(VISITED_KEY)).toBe(true);
   });
 
@@ -135,7 +127,7 @@ describe('CloudGate: the lesson packs', () => {
     }
     await act(async () => done());
     await flush();
-    expect(screen.getByTestId('howto-screen')).toBeTruthy();
+    expect(screen.getByTestId('app')).toBeTruthy();
   });
 
   it('a failed fetch shows the lesson error; Try again fetches again and goes on', async () => {
@@ -152,112 +144,76 @@ describe('CloudGate: the lesson packs', () => {
     });
     await flush();
     expect(mockPrefetch).toHaveBeenCalledTimes(2);
-    expect(screen.getByTestId('howto-screen')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('howto-skip'));
     expect(screen.getByTestId('app')).toBeTruthy();
   });
 });
 
 describe('CloudGate: the first visit', () => {
-  it('shows the how-to video first, remembers the visit, and Skip opens the app as a guest', async () => {
+  it('opens the app at once as a guest, and remembers the visit', async () => {
     const store = memoryStorage();
     const guest = renderHook(useIsCloudGuest);
     gate();
     await flush();
-    expect(screen.getByTestId('howto-screen')).toBeTruthy();
-    expect(screen.queryByTestId('app')).toBeNull();
-    expect(guest.result.current).toBe(false);
-    expect(screen.queryByTestId('cloud-login')).toBeNull();
-    expect(screen.queryByTestId('cloud-welcome')).toBeNull();
-    expect(store.map.has(VISITED_KEY)).toBe(true);
-    fireEvent.press(screen.getByTestId('howto-skip'));
     expect(screen.getByTestId('app')).toBeTruthy();
     expect(screen.queryByTestId('howto-screen')).toBeNull();
+    expect(screen.queryByTestId('cloud-welcome')).toBeNull();
     expect(guest.result.current).toBe(true);
+    expect(store.map.has(VISITED_KEY)).toBe(true);
     // a guest: no restore, no sync
     expect(mockGetProgress).not.toHaveBeenCalled();
     expect(mockStartSync).not.toHaveBeenCalled();
   });
 
-  it('the video ending opens the app as a guest', async () => {
+  it.each(['skip', 'the end of the video'])('the how-to video opens over the app on request, and %s closes it', async (way) => {
     memoryStorage();
-    const guest = renderHook(useIsCloudGuest);
     gate();
     await flush();
-    fireEvent(screen.root.findByType('video'), 'ended');
-    expect(screen.getByTestId('app')).toBeTruthy();
+    act(() => void requestGate('howto'));
+    expect(screen.getByTestId('howto-screen')).toBeTruthy();
+    if (way === 'skip') fireEvent.press(screen.getByTestId('howto-skip'));
+    else fireEvent(screen.UNSAFE_getByType('video' as never), 'ended');
     expect(screen.queryByTestId('howto-screen')).toBeNull();
-    expect(guest.result.current).toBe(true);
-    expect(mockGetProgress).not.toHaveBeenCalled();
-    expect(mockStartSync).not.toHaveBeenCalled();
+    expect(screen.getByTestId('app')).toBeTruthy();
   });
 
-  it('Sign in on the how-to screen opens the welcome screen, not the app', async () => {
+  it('Sign in on the how-to screen opens the chooser', async () => {
     memoryStorage();
-    const guest = renderHook(useIsCloudGuest);
     gate();
     await flush();
+    act(() => void requestGate('howto'));
     fireEvent.press(screen.getByTestId('howto-signin'));
     expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
     expect(screen.queryByTestId('howto-screen')).toBeNull();
-    expect(screen.queryByTestId('app')).toBeNull();
-    expect(guest.result.current).toBe(false);
   });
 
-  it('reloading during the video goes to the returning visitor welcome screen', async () => {
+  it('a reload goes to the returning visitor welcome screen', async () => {
     memoryStorage();
     const first = gate();
     await flush();
-    expect(screen.getByTestId('howto-screen')).toBeTruthy();
     first.unmount();
     gate();
     await flush();
     expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
-    expect(screen.queryByTestId('howto-screen')).toBeNull();
+    expect(screen.queryByTestId('app')).toBeNull();
   });
 
-  it('offers the save after five graded cards; No explains the Settings route and the offer never comes back', async () => {
-    const store = memoryStorage();
-    gate();
-    await flush();
-    fireEvent.press(screen.getByTestId('howto-skip'));
-    await gradeCards(GUEST_OFFER_AFTER - 1);
-    expect(screen.queryByText('Save your progress?')).toBeNull();
-
-    await gradeCards(1);
-    expect(screen.getByText('Save your progress?')).toBeTruthy();
-
-    fireEvent.press(screen.getByTestId('cloud-ask-no'));
-    expect(store.map.has(OFFER_DONE_KEY)).toBe(true);
-    expect(screen.getByText(/Settings → Sign in/)).toBeTruthy();
-
-    fireEvent.press(screen.getByTestId('cloud-declined-ok'));
-    expect(screen.queryByText(/Settings → Sign in/)).toBeNull();
-    await gradeCards(GUEST_OFFER_AFTER);
-    expect(screen.queryByText('Save your progress?')).toBeNull();
-  });
-
-  it('Yes opens the create-account form that explains name and PIN; its Back button leads to the Settings note', async () => {
+  it('the save request opens the create-account form that explains name and PIN; Back closes it', async () => {
     memoryStorage();
     gate();
     await flush();
-    fireEvent.press(screen.getByTestId('howto-skip'));
-    await gradeCards(GUEST_OFFER_AFTER);
-
-    fireEvent.press(screen.getByTestId('cloud-ask-yes'));
+    act(() => void requestGate('create'));
     expect(screen.getByText('PIN (4 digits, you make it up)')).toBeTruthy();
     expect(screen.getByText(/Pick a name/)).toBeTruthy();
-
     fireEvent.press(screen.getByTestId('cloud-login-back'));
-    expect(screen.getByText(/Settings → Sign in/)).toBeTruthy();
+    expect(screen.queryByTestId('cloud-login')).toBeNull();
+    expect(screen.getByTestId('app')).toBeTruthy();
   });
 
   it('the Settings request opens the chooser, whose third button closes it (Cancel)', async () => {
     memoryStorage();
     gate();
     await flush();
-    fireEvent.press(screen.getByTestId('howto-skip'));
-    act(() => requestCloudSignIn());
+    act(() => void requestCloudSignIn());
     expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
     expect(screen.getByText('Cancel')).toBeTruthy();
 
@@ -403,8 +359,8 @@ describe('CloudGate: a saved session', () => {
     expect(mockStartSync).toHaveBeenCalledWith('tok', 'snap', expect.any(Function), 2);
     expect(screen.getByTestId('app')).toBeTruthy();
     expect(screen.queryByTestId('cloud-welcome')).toBeNull();
-    await gradeCards(GUEST_OFFER_AFTER);
-    expect(screen.queryByText('Save your progress?')).toBeNull();
+    // no guest: a request has nobody to answer it
+    expect(requestGate('create')).toBe(false);
   });
 
   it('a dead token lands on the welcome screen', async () => {
@@ -421,9 +377,7 @@ describe('CloudGate: a guest signs in', () => {
   async function toCreateForm() {
     gate();
     await flush();
-    fireEvent.press(screen.getByTestId('howto-skip'));
-    await gradeCards(GUEST_OFFER_AFTER);
-    fireEvent.press(screen.getByTestId('cloud-ask-yes'));
+    act(() => void requestGate('create'));
   }
 
   it('a new account takes the guest progress over: the sync starts from nothing, no reload, the app stays', async () => {
@@ -518,6 +472,7 @@ describe('CloudGate: the remembered language', () => {
     memoryStorage();
     const first = gate();
     await flush();
+    act(() => void requestGate('howto'));
     expect(screen.getByText(en.cloud.howtoTitle)).toBeTruthy();
     fireEvent.press(screen.getByTestId('gate-lang-hu'));
     expect(screen.getByText(hu.cloud.howtoTitle)).toBeTruthy();
@@ -556,17 +511,15 @@ describe('CloudGate: the remembered language', () => {
 });
 
 describe('CloudGate: the note buttons on a wide screen', () => {
-  // Kálmán's report (2026-12-10, web on a desktop): the "declined" note's OK button sat at the left edge, the text in the middle.
+  // Kálmán's report (2026-12-10, web on a desktop): a note's button sat at the left edge, the text in the middle.
   // A stretched button with a max width starts at the left edge once the screen is wider than the cap.
-  it('the capped-width OK button of the declined note is centred, not stretched from the left edge', async () => {
+  it('the capped-width button of a note is centred, not stretched from the left edge', async () => {
     memoryStorage();
+    mockPrefetch.mockRejectedValueOnce(new Error('offline'));
     gate();
     await flush();
-    fireEvent.press(screen.getByTestId('howto-skip'));
-    await gradeCards(GUEST_OFFER_AFTER);
-    fireEvent.press(screen.getByTestId('cloud-ask-no'));
 
-    let node: ReturnType<typeof screen.getByTestId> | null = screen.getByTestId('cloud-declined-ok');
+    let node: ReturnType<typeof screen.getByTestId> | null = screen.getByTestId('cloud-retry');
     let capped: { alignSelf?: string; maxWidth?: unknown } | null = null;
     while (node && !capped) {
       const style = StyleSheet.flatten(node.props.style) as { alignSelf?: string; maxWidth?: unknown } | undefined;

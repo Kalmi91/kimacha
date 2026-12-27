@@ -3,6 +3,9 @@
 // dist/content/<pack>.json (scripts/build-web-content.mjs), fetched by the web gate (components/cloud/CloudGate.tsx) before the app mounts.
 import { WEB_PACKS } from './webPacks.generated';
 
+// the list of the looks' word pictures (data/wordArtLooks.web.ts) comes the same way
+const NAMES = [...WEB_PACKS.map((p) => p.name), 'word-art'];
+
 const cache = new Map<string, Record<string, unknown>>();
 let inflight: Promise<void> | null = null;
 
@@ -18,7 +21,7 @@ export function packEntry<T>(pack: string, id: string): T {
 export function prefetchContentPacks(): Promise<void> {
   if (!inflight) {
     const run = Promise.all(
-      WEB_PACKS.map(async ({ name }) => {
+      NAMES.map(async (name) => {
         // no-cache: the pack's URL stays the same across deploys, so the browser revalidates it (a 304 when unchanged) instead of
         // serving an old pack to a new bundle
         const res = await fetch(`/content/${name}.json`, { cache: 'no-cache' });

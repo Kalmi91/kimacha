@@ -32,14 +32,13 @@ import MistakesEntry from '@/components/learn/MistakesEntry'; import OtherWordNo
 import LookHeader from '@/components/learn/LookHeader';
 import { useSkin } from '@/lib/useSkin';
 import { ColumnWidth, useWideLayout } from '@/lib/useWideLayout';
-import TomorrowNote from '@/components/learn/TomorrowNote';
+import LearnDone from '@/components/learn/LearnDone';
 import MoreNewAsk from '@/components/learn/MoreNewAsk';
 import FatigueOffer from '@/components/learn/FatigueOffer';
 import RetypePractice, { useRetypeRowScroll, type RetypeHandle } from '@/components/learn/RetypePractice';
 import LevelPickerSheet from '@/components/LevelPickerSheet'; import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
 import { infoButtonVisible, questionSentenceOf } from '@/lib/infoGate';
 import { noteLessonFor } from '@/lib/grammar/noteLesson';
-import DoneBadge from '@/components/DoneBadge';
 import type { usePcicSession } from '@/lib/learn/usePcicSession';
 import { styles } from './pcicStyles';
 import { levelName, type PcicBand } from '@/lib/pcicBands';
@@ -47,7 +46,7 @@ import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
 // The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
-type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'recallCard' | 'handleRecall' | 'flowRows';
+type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'recallCard' | 'handleRecall' | 'flowRows' | 'dailyNewLimit';
 export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | 'otherWord' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null; otherWord?: string | null }
   & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
@@ -110,7 +109,7 @@ export default function PcicCardView({
   handleCheck,
   handleGrade,
   handleDontLearn,
-  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, otherWord,
+  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, flowRows, dailyNewLimit, otherWord,
 }: PcicCardViewProps) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -314,76 +313,13 @@ export default function PcicCardView({
   }
 
   if (!current || !currentItem) {
-    // How many PCIC items are already introduced (lib/pcicLevels.ts isIntroduced) in the whole
-    // list, for the done screen's own progress bar.
-    const introducedCount = [...allCards.values()].filter(isIntroduced).length;
-    const introducedPct = newOrder.length > 0 ? (introducedCount / newOrder.length) * 100 : 0;
     return (
-      <View style={[styles.container, styles.doneContainer, { backgroundColor: colors.background }]}>
-        <SkinBackdrop />
-        {headerRow}
-        {levelSheet}
-        <View style={styles.doneHeader}>
-          {/* drawn badge (check mark + confetti) instead of the 🎉 emoji, in the neo-brutalist style. */}
-          <DoneBadge />
-          <TitleText variant="title" style={[styles.title, { color: colors.text }]}>{s.pcic.doneTitle}</TitleText>
-        </View>
-        <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} color={colors.text} />
-        {g.brutal ? (
-          <View style={styles.tilesRow}>
-            {([['b', sessionAnswered, s.pcic.tileAnswered], ['paper', sessionNew, s.pcic.tileNew], ['a', sessionAgain, s.pcic.tileAgain]] as const).map(([fill, n, label]) => (
-              <BrutalBox key={label} testID="learn-done-tile" fill={fill} style={styles.brutalTile} boxStyle={styles.brutalTileBox}>
-                <Text style={[styles.tileNumber, { color: textOnFill(g, fill), fontWeight: '500' }]}>{n}</Text>
-                <Text style={[styles.tileLabel, { color: textOnFill(g, fill) }]}>{label}</Text>
-              </BrutalBox>
-            ))}
-          </View>
-        ) : (
-        <View style={styles.tilesRow}>
-          <View style={[styles.tile, { backgroundColor: '#38BDF8' }]}>
-            <Text style={styles.tileNumber}>{sessionAnswered}</Text>
-            <Text style={styles.tileLabel}>{s.pcic.tileAnswered}</Text>
-          </View>
-          <View style={[styles.tile, { backgroundColor: colors.successFill }]}>
-            <Text style={styles.tileNumber}>{sessionNew}</Text>
-            <Text style={styles.tileLabel}>{s.pcic.tileNew}</Text>
-          </View>
-          <View style={[styles.tile, { backgroundColor: '#F472B6' }]}>
-            <Text style={styles.tileNumber}>{sessionAgain}</Text>
-            <Text style={styles.tileLabel}>{s.pcic.tileAgain}</Text>
-          </View>
-        </View>
-        )}
-        <View style={styles.introducedBlock}>
-          <Text style={[styles.introducedLabel, { color: colors.tabIconDefault }]}>
-            {s.pcic.introduced(introducedCount, newOrder.length)}
-          </Text>
-          <ProgressBar pct={introducedPct} trackStyle={styles.introducedTrack} trackColor={colors.card} fillStyle={styles.introducedFill} fillColor="#38BDF8" />
-        </View>
-        {newOrder.some((id) => !allCards.has(id) || allCards.get(id)!.state === 'new') && (
-          // +5 / +10 / +15 new words, in one row (the +10 testID is unchanged: learn-more-new).
-          <View style={styles.moreNewBlock}>
-            <Text style={[styles.moreNewHint, { color: colors.tabIconDefault }]}>{s.pcic.moreNewHint}</Text>
-            <View style={styles.moreNewRow}>
-              {PCIC_NEW_BONUS_STEPS.map((n) => {
-                const testID = n === PCIC_NEW_BONUS_STEP ? 'learn-more-new' : `learn-more-new-${n}`;
-                return (
-                  <ActionButton
-                    key={n}
-                    testID={testID}
-                    accessibilityLabel={s.pcic.moreNew(n)}
-                    label={s.pcic.moreNewShort(n)}
-                    onPress={() => handleMoreNew(n)}
-                    brutalStyle={styles.moreNewBtn}
-                    classicStyle={[styles.checkBtn, styles.moreNewBtn, { backgroundColor: '#38BDF8' }]}
-                    classicTextStyle={styles.checkBtnText}
-                  />
-                );
-              })}
-            </View>
-          </View>
-        )}
-      </View>
+      <LearnDone
+        header={<>{headerRow}{levelSheet}</>}
+        allCards={allCards} allLevelCards={allLevelCards} newOrder={newOrder} flowRows={flowRows} parkedCards={parkedCards} today={today} srsDay={srsDay}
+        target={target} sourceLang={sourceLang} dailyNewLimit={dailyNewLimit}
+        sessionAnswered={sessionAnswered} sessionNew={sessionNew} sessionAgain={sessionAgain} onMoreNew={handleMoreNew}
+      />
     );
   }
 
@@ -433,7 +369,7 @@ export default function PcicCardView({
   );
   const revealed = (show?: 'answer' | 'grades') => grade && (
     <PcicRevealedAnswer
-      show={show} noArt={rowScroll.tight} compact={rowScroll.compact}
+      show={show} noArt={rowScroll.tight} shrink={rowScroll.shrink} compact={rowScroll.compact}
       colors={colors}
       s={s}
       typedAnswer={typedAnswer}

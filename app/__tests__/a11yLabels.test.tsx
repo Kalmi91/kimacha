@@ -61,7 +61,7 @@ describe('a11y: back arrow of the sub-screens', () => {
 describe('a11y: onboarding controls', () => {
   afterEach(() => setLanguage('en'));
 
-  it('language, start and theme controls are named buttons; a theme tile is named by its theme', async () => {
+  it('language, level and look controls are named buttons; a theme tile is named by its theme', async () => {
     await getDb().setGrammarPalette('classic');
     const view = render(<ThemeProvider><OnboardingScreen /></ThemeProvider>);
     await flush();
@@ -72,9 +72,9 @@ describe('a11y: onboarding controls', () => {
     // the "I learn" step has named buttons too
     expect(view.getByRole('button', { name: 'Magyar' })).toBeTruthy();
     fireEvent.press(view.getByRole('button', { name: 'Español' }));
-    fireEvent.press(view.getByRole('button', { name: 'Get started' }));
-    fireEvent.press(view.getByRole('button', { name: "Let's start" }));
-    // theme step: every tile is a button whose name is the theme's name, not the sample text.
+    for (const name of ["I'm new to it", 'I know some: 3-minute test', 'I know my level']) expect(view.getByRole('button', { name })).toBeTruthy();
+    fireEvent.press(view.getByRole('button', { name: "I'm new to it" }));
+    // look picker: every tile is a button whose name is the theme's name, not the sample text.
     for (const id of ONBOARDING_SKINS) {
       const tile = view.getByTestId(`onboarding-theme-${id}`);
       expect(tile.props.accessibilityRole).toBe('button');

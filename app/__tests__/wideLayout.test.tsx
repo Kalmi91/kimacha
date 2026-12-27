@@ -226,11 +226,11 @@ describe('the side bar', () => {
 
 describe('the new-word card', () => {
   const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la madre.', translation: 'This is the mother.' } };
-  const card = (skin: SkinId) =>
+  const card = (skin: SkinId, itemId = 'h20011') =>
     open(
       skin,
       <WideColumn>
-        <BeginnerCard sides={sides} itemId="h20011" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />
+        <BeginnerCard sides={sides} itemId={itemId} target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={70} />
       </WideColumn>,
     );
 
@@ -242,17 +242,22 @@ describe('the new-word card', () => {
     expect(style(view.getByTestId('wide-column')).maxWidth).toBe(960);
   });
 
-  it('sweet: the cup beside the card', async () => {
+  // h20011 (madre) has its own drawing; a card id without one shows the cup
+  it.each([
+    ['h20011', 'word-art', 'look-art'],
+    ['no-drawing', 'look-art', 'word-art'],
+  ])('sweet, %s: the %s beside the card', async (itemId, shown, absent) => {
     size(1280, 720);
-    const view = await card('edes');
+    const view = await card('edes', itemId);
     expect(style(view.getByTestId('sweet-word')).flexDirection).toBe('row-reverse');
-    expect(view.getByTestId('look-art')).toBeTruthy();
+    expect(view.getByTestId(shown)).toBeTruthy();
+    expect(view.queryByTestId(absent)).toBeNull();
   });
 
   it('line: the line runs across the whole content area', async () => {
     const view = await card('vonal');
     expect(style(view.getByTestId('wide-column')).maxWidth).toBe('100%');
-    expect(view.getByTestId('look-art')).toBeTruthy();
+    expect(view.getByTestId('word-art')).toBeTruthy();
   });
 
   it.each(['night', 'vonal', 'edes'] as const)('%s: both buttons are keyboard buttons', async (skin) => {

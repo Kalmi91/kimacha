@@ -50,6 +50,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { readWordArt } from './lib/word-art-packs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -84,8 +85,7 @@ const CHROME_CANDIDATES = [
 // `steps`: buttons clicked through on a not-yet-onboarded (onboarded=0) route.
 const LANG = { testId: 'onboarding-lang-en', text: 'English' };
 const TARGET = { testId: 'onboarding-target-es', text: 'Español' };
-const START = { testId: 'onboarding-start', text: 'Get started' };
-const INTRO_START = { testId: 'onboarding-intro-start' };
+const KNOW = { testId: 'onboarding-know-new' };
 // A sheet or dialog lies over the page on purpose, so the overlap check has nothing to say there.
 const OVER_PAGE = ['clip', 'offscreen', 'navbar'];
 const ROUTES = {
@@ -95,8 +95,8 @@ const ROUTES = {
   settings: { path: '/settings', onboarded: true },
   themes: { path: '/themes', onboarded: true, file: 'app/themes.tsx' },
   'theme-mix': { path: '/theme-mix', onboarded: true, file: 'app/theme-mix.tsx' },
-  'onboarding-intro': { path: '/', onboarded: false, steps: [LANG, TARGET, START], ready: 'onboarding-intro' },
-  'onboarding-theme': { path: '/', onboarded: false, steps: [LANG, TARGET, START, INTRO_START], ready: 'onboarding-theme' },
+  'onboarding-know': { path: '/', onboarded: false, steps: [LANG, TARGET], ready: 'onboarding-know-new' },
+  'onboarding-theme': { path: '/', onboarded: false, steps: [LANG, TARGET, KNOW], ready: 'onboarding-theme' },
   // The state after Check: `reveal` = the text typed into the answer field (wrong: "xyz"; ok: the card's correct
   // answer, which is read from the revealed answer after a preliminary "xyz" + Check, then the page is reloaded).
   // `seed`: a new learner starts with a card that has no answer field, a card due for review asks for typing.
@@ -207,6 +207,11 @@ function startServer() {
     let file = null;
     if (p.startsWith(DIST)) {
       file = [p, `${p}.html`, path.join(p, 'index.html')].find(isFile) ?? null;
+    }
+    const picture = file ? null : readWordArt(DIST, urlPath);
+    if (picture) {
+      res.writeHead(200, { 'Content-Type': 'image/webp' }).end(picture);
+      return;
     }
     // A missing file with an extension (asset): 404; every other route: the SPA entry.
     if (!file && path.extname(urlPath) && path.extname(urlPath) !== '.html') {
@@ -914,9 +919,7 @@ async function main() {
       await loaded;
       // the app has rendered (empty until the fonts load)
       if (!(await poll('document.body.innerText.trim().length > 0', 30000))) throw new Error('nem renderelt semmit');
-      await poll(`!!document.querySelector('[data-testid="howto-skip"]') || !document.querySelector('[data-testid="cloud-notice"]')`, 30000);
-      const howto = await cdp.evaluate(`(${pageFindTarget})({ testId: 'howto-skip' })`);
-      if (howto) await click(howto);
+      await poll(`!document.querySelector('[data-testid="cloud-notice"]')`, 30000);
     };
     // Types the text into the Learn answer field, presses Check, waits for the revealed state.
     const typeAndCheck = async (text) => {

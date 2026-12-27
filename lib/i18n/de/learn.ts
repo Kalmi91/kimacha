@@ -92,6 +92,8 @@ const de: typeof en = {
     },
     tired: 'Ich bin müde',
     tomorrowNote: (n: number) => `${n} ${n === 1 ? 'Wort wartet' : 'Wörter warten'} morgen auf dich.`,
+    firstDayTitle: (n: number) => `Du hast ${n} ${n === 1 ? 'Wort' : 'Wörter'} gelernt!`,
+    firstDayTomorrow: (n: number, fresh: number) => `Morgen ${n === 1 ? 'kommt dieses Wort' : `kommen diese ${n} Wörter`} zurück, und ${fresh} neue warten auf dich.`,
     remindAsk: 'Erinnere mich morgen',
     remindOn: 'Du bekommst morgen eine Erinnerung.',
     remindDenied: 'Benachrichtigungen für Kimacha sind ausgeschaltet. Schalte sie in den Telefoneinstellungen ein.',
