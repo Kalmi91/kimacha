@@ -62,7 +62,9 @@
     "sentence_de": "Meine Schwester wohnt in London.",
     "sentence_es": "Mi hermana vive en Londres.",
     "sentence_en": "My sister lives in London.",
-    "sentence_hu": "A testvérem Londonban lakik."
+    "sentence_hu": "A testvérem Londonban lakik.",
+    "es": "el hermano / la hermana",
+    "en": "the brother / the sister"
   },
   "h6230": {
     "sentence_de": "Ich arbeite in London.",
@@ -146,7 +148,8 @@
     "sentence_de": "Ich versuche, Spanisch zu sprechen.",
     "sentence_es": "Intento hablar español.",
     "sentence_en": "I try to speak Spanish.",
-    "sentence_hu": "Próbálok spanyolul beszélni."
+    "sentence_hu": "Próbálok spanyolul beszélni.",
+    "es": "intento"
   },
   "h9565": {
     "sentence_de": "Ich fliege nach London.",
@@ -174,7 +177,10 @@
   "o3573": {
     "en": "district office",
     "hu": "kerületi hivatal",
-    "sentence_en": "I pay the water bill at the district office."
+    "sentence_en": "I picked up my new ID at the district office.",
+    "sentence_de": "Ich habe meinen neuen Ausweis im Bezirksamt abgeholt.",
+    "sentence_es": "Recogí mi identificación nueva en la alcaldía.",
+    "sentence_hu": "Az új igazolványomat a kerületi hivatalban vettem át."
   },
   "h24399": {
     "de": "zeugen von",
@@ -619,7 +625,7 @@
     "en": "to be about time",
     "sentence_de": "Es wäre an der Zeit, über die Arbeit im Haushalt zu sprechen.",
     "sentence_es": "Sería oportuno hablar de las tareas de la casa.",
-    "sentence_en": "It would be about time to talk about the housework.",
+    "sentence_en": "It's about time we talked about the housework.",
     "sentence_hu": "Időszerű lenne beszélni a házimunkáról."
   },
   "h24900": {
@@ -867,7 +873,7 @@
     "sentence_hu": "Az első tengerparti utam felejthetetlen volt."
   },
   "o3728": {
-    "sentence_de": "Katzen sind Tiere der Nacht und schlafen tagsüber.",
+    "sentence_de": "Katzen sind Nachttiere und schlafen tagsüber.",
     "sentence_es": "Los gatos son animales nocturnos y duermen durante el día.",
     "sentence_en": "Cats are nocturnal animals and sleep during the day.",
     "sentence_hu": "A macskák éjszakai állatok, és nappal alszanak."
@@ -885,7 +891,7 @@
     "sentence_hu": "Egy kis lámpa éjszaka bevilágítja az egész szobát."
   },
   "o4410": {
-    "sentence_de": "Vorsicht: Das Auto fährt rückwärts und sieht die Kinder hinten nicht.",
+    "sentence_de": "Vorsicht: Das Auto setzt zurück und sieht die Kinder hinten nicht.",
     "sentence_es": "Cuidado: el carro retrocede y no ve a los niños atrás.",
     "sentence_en": "Careful: the car is backing up and does not see the children behind.",
     "sentence_hu": "Vigyázat: az autó tolat, és nem látja a gyerekeket mögötte."
@@ -1530,7 +1536,7 @@
   "h24684": {
     "sentence_de": "Anna ist mit Leib und Seele Lehrerin und liebt ihre Schüler.",
     "sentence_es": "Anna es maestra con alma y corazón y quiere mucho a sus alumnos.",
-    "sentence_en": "Anna is a teacher with her heart and soul and loves her students.",
+    "sentence_en": "Anna is a teacher heart and soul and loves her students.",
     "sentence_hu": "Anna szívvel-lélekkel tanárnő, és szereti a diákjait."
   },
   "h24687": {
@@ -1602,7 +1608,7 @@
   "h24726": {
     "sentence_de": "Du bist wohl mit dem linken Fuß aufgestanden, alles stört dich.",
     "sentence_es": "Seguro que te levantaste con el pie izquierdo, todo te molesta.",
-    "sentence_en": "You must have got up on the wrong side of the bed; everything annoys you.",
+    "sentence_en": "You must have gotten up on the wrong side of the bed; everything annoys you.",
     "sentence_hu": "Biztos bal lábbal keltél fel, minden zavar."
   },
   "h24732": {
@@ -1726,7 +1732,7 @@
     "sentence_hu": "A konyha plafonján van egy lámpa."
   },
   "o1598": {
-    "sentence_de": "Das Baby ist schon eingeschlafen in meinem Bett.",
+    "sentence_de": "Das Baby ist in meinem Bett schon eingeschlafen.",
     "sentence_es": "El bebé ya está dormido en mi cama.",
     "sentence_en": "The baby is already asleep in my bed.",
     "sentence_hu": "A baba már alszik az ágyamban."
@@ -1738,7 +1744,7 @@
     "sentence_hu": "Anyukám diót tesz a tortába."
   },
   "o1735": {
-    "sentence_de": "Morgen ist der Abschluss meiner Tochter.",
+    "sentence_de": "Morgen ist die Abschlussfeier meiner Tochter.",
     "sentence_es": "Mañana es la graduación de mi hija.",
     "sentence_en": "Tomorrow is my daughter's graduation.",
     "sentence_hu": "Holnap van a lányom ballagása."
@@ -1768,7 +1774,7 @@
     "sentence_hu": "Meglöknél a hintán?"
   },
   "o2245": {
-    "sentence_de": "Wir kaufen einen längeren Schlauch für den Garten.",
+    "sentence_de": "Wir kaufen einen längeren Gartenschlauch.",
     "sentence_es": "Compramos una manguera más larga para el jardín.",
     "sentence_en": "We buy a longer hose for the garden.",
     "sentence_hu": "Hosszabb tömlőt veszünk a kertbe."
@@ -1786,7 +1792,7 @@
     "sentence_hu": "Sok szomorúság van a szemében."
   },
   "o2292": {
-    "sentence_de": "Ich wohne drei Straßen vom Markt entfernt.",
+    "sentence_de": "Ich wohne drei Häuserblocks vom Markt entfernt.",
     "sentence_es": "Vivo a tres cuadras del mercado.",
     "sentence_en": "I live three blocks from the market.",
     "sentence_hu": "Három saroknyira lakom a piactól."
@@ -1828,10 +1834,10 @@
     "sentence_hu": "A csapból hideg vízsugár jön."
   },
   "o3318": {
-    "sentence_de": "Schade! Ich kann nicht zu deiner Party kommen.",
-    "sentence_es": "¡Qué pena! No puedo ir a tu fiesta.",
-    "sentence_en": "What a pity! I cannot go to your party.",
-    "sentence_hu": "Milyen kár! Nem tudok elmenni a bulidra."
+    "sentence_de": "Aus Scheu sagt das Kind nichts.",
+    "sentence_es": "Por pena, el niño no dice nada.",
+    "sentence_en": "Out of shyness, the child says nothing.",
+    "sentence_hu": "A gyerek szégyenlősségből nem mond semmit."
   },
   "o3321": {
     "sentence_de": "Es ist mir ein Vergnügen, dich kennenzulernen.",
@@ -1864,7 +1870,7 @@
     "sentence_hu": "Amikor megérkeznek a barátaim, mindig megkínálom őket kávéval."
   },
   "o306": {
-    "sentence_de": "Nach langer Zeit haben wir beschlossen, in einer anderen Stadt zu wohnen.",
+    "sentence_de": "Nach langem Überlegen haben wir beschlossen, in einer anderen Stadt zu wohnen.",
     "sentence_es": "Después de pensarlo mucho, decidimos vivir en otra ciudad.",
     "sentence_en": "After thinking about it a lot, we decided to live in another city.",
     "sentence_hu": "Hosszas gondolkodás után úgy döntöttünk, hogy másik városban élünk."
@@ -1924,7 +1930,7 @@
     "sentence_hu": "Indulás előtt kikapcsolom a gázt és a tévét."
   },
   "o596": {
-    "sentence_de": "Wir sind an einem Nachmittag zu Fuß durch die ganze Innenstadt gelaufen.",
+    "sentence_de": "Wir haben an einem Nachmittag zu Fuß die ganze Innenstadt erkundet.",
     "sentence_es": "Recorrimos todo el centro caminando en una tarde.",
     "sentence_en": "We covered the whole downtown on foot in one afternoon.",
     "sentence_hu": "Egy délután alatt gyalog bejártuk az egész belvárost."
@@ -2035,7 +2041,9 @@
     "sentence_de": "Sie fordert ihr Team heraus, zehn Kilometer zu laufen.",
     "sentence_es": "Ella desafía a su equipo a correr diez kilómetros.",
     "sentence_en": "She challenges her team to run ten kilometers.",
-    "sentence_hu": "Kihívja a csapatát, hogy fusson tíz kilométert."
+    "sentence_hu": "Kihívja a csapatát, hogy fusson tíz kilométert.",
+    "en": "to challenge, to defy",
+    "hu": "kihívni, dacolni"
   },
   "o2446": {
     "sentence_de": "Die Nachbarn leben in diesem Haus in Harmonie.",
@@ -2044,7 +2052,7 @@
     "sentence_hu": "A szomszédok harmóniában élnek ebben az épületben."
   },
   "o3446": {
-    "sentence_de": "Meine Mannschaft steht in der Liga auf dem ersten Platz.",
+    "sentence_de": "Meine Mannschaft steht in der Liga auf Position eins.",
     "sentence_es": "Mi equipo está en la primera posición de la liga.",
     "sentence_en": "My team is in first position in the league.",
     "sentence_hu": "A csapatom az első helyen áll a ligában."
@@ -2230,7 +2238,7 @@
     "sentence_hu": "Tedd arrébb a ládát, kérlek, különben útban lesz nekünk!"
   },
   "o1361": {
-    "sentence_de": "Wenn wir in einen kostenlosen Kurs investieren, kurbeln wir die Beschäftigung in armen Vierteln an.",
+    "sentence_de": "Wenn wir in kostenlose Kurse investieren, kurbeln wir die Beschäftigung in armen Vierteln an.",
     "sentence_es": "Si invertimos en cursos gratis, vamos a impulsar el empleo en los barrios pobres.",
     "sentence_en": "If we invest in free courses, we will boost employment in poor neighborhoods.",
     "sentence_hu": "Ha ingyenes tanfolyamokba fektetünk, fellendítjük a foglalkoztatást a szegény negyedekben."
@@ -3041,7 +3049,7 @@
     "sentence_hu": "Kanállal eszem a levest."
   },
   "o965": {
-    "sentence_de": "Ein Socken liegt unter dem Bett.",
+    "sentence_de": "Eine Socke liegt unter dem Bett.",
     "sentence_es": "Un calcetín está debajo de la cama.",
     "sentence_en": "A sock is under the bed.",
     "sentence_hu": "Egy zokni van az ágy alatt."
@@ -3212,7 +3220,7 @@
     "sentence_de": "Vielen Dank! Gern geschehen.",
     "sentence_es": "¡Muchas gracias! De nada.",
     "sentence_en": "Thank you very much! You're welcome.",
-    "sentence_hu": "Köszönöm szépen, szívesen!"
+    "sentence_hu": "Köszönöm szépen! Szívesen."
   },
   "h6113": {
     "sentence_de": "Verzeihung, wo ist die Toilette?",
@@ -3263,10 +3271,11 @@
     "sentence_hu": "Sietek, a vonat most indul."
   },
   "o771": {
-    "sentence_de": "Mir ist der Preis egal.",
+    "sentence_de": "Der Preis ist mir nicht wichtig.",
     "sentence_es": "No me importa el precio.",
     "sentence_en": "I don't care about the price.",
-    "sentence_hu": "Nem érdekel az ár."
+    "sentence_hu": "Nem érdekel az ár.",
+    "de": "wichtig sein"
   },
   "o345": {
     "sentence_de": "In der Küche fehlt Milch.",
@@ -3281,7 +3290,7 @@
     "sentence_hu": "Milyen szép ma a tenger."
   },
   "o1016": {
-    "sentence_de": "Kann ich mich bitte hier setzen?",
+    "sentence_de": "Kann ich mich bitte hierher setzen?",
     "sentence_es": "¿Puedo sentarme aquí, por favor?",
     "sentence_en": "May I sit down here, please?",
     "sentence_hu": "Leülhetek ide, kérem?"
@@ -3299,7 +3308,7 @@
     "sentence_hu": "Levennéd a táskát a székről, kérlek?"
   },
   "o1059": {
-    "sentence_de": "Reden wir nach dem Unterricht ein bisschen?",
+    "sentence_de": "Plaudern wir nach dem Unterricht ein bisschen?",
     "sentence_es": "¿Platicamos un rato después de la clase?",
     "sentence_en": "Shall we chat for a while after class?",
     "sentence_hu": "Beszélgetünk egy kicsit az óra után?"
@@ -3347,7 +3356,7 @@
     "sentence_hu": "Hol van a fogkefém?"
   },
   "o1550": {
-    "sentence_de": "Gibt es in der Nähe der Schule ein Schreibwarengeschäft?",
+    "sentence_de": "Gibt es in der Nähe der Schule einen Schreibwarenladen?",
     "sentence_es": "¿Hay una papelería cerca de la escuela?",
     "sentence_en": "Is there a stationery shop near the school?",
     "sentence_hu": "Van papírbolt az iskola közelében?"
@@ -3377,10 +3386,10 @@
     "sentence_hu": "Hétvégén vidéken lovagolunk."
   },
   "o1591": {
-    "sentence_de": "Ein Quadrat hat vier Seiten.",
-    "sentence_es": "El cuadrado tiene cuatro lados.",
-    "sentence_en": "A square has four sides.",
-    "sentence_hu": "A négyzetnek négy oldala van."
+    "sentence_de": "Unser Tisch ist quadratisch.",
+    "sentence_es": "Nuestra mesa es cuadrada.",
+    "sentence_en": "Our table is square-shaped.",
+    "sentence_hu": "Az asztalunk négyzet alakú."
   },
   "o1593": {
     "sentence_de": "Einen mittelgroßen Kaffee, bitte.",
@@ -3413,10 +3422,10 @@
     "sentence_hu": "Izzadok a déli napsütésben."
   },
   "o1666": {
-    "sentence_de": "Nach der Arbeit tut mir die Taille weh.",
-    "sentence_es": "Me duele la cintura después de trabajar.",
-    "sentence_en": "My waist hurts after work.",
-    "sentence_hu": "Munka után fáj a derekam."
+    "sentence_de": "Das Kleid ist mir an der Taille zu eng.",
+    "sentence_es": "El vestido me queda muy apretado en la cintura.",
+    "sentence_en": "The dress is too tight for me at the waist.",
+    "sentence_hu": "A ruha derékban túl szűk nekem."
   },
   "o1669": {
     "sentence_de": "Die Augenbrauen sind über den Augen.",
@@ -3445,7 +3454,7 @@
   "o2115": {
     "sentence_de": "Wenn es keinen Strom gibt, benutzen wir Kerzen.",
     "sentence_es": "Cuando no hay luz, usamos velas.",
-    "sentence_en": "When there is no light, we use candles.",
+    "sentence_en": "When there is no power, we use candles.",
     "sentence_hu": "Ha nincs áram, gyertyát használunk."
   },
   "o2132": {
@@ -3503,16 +3512,18 @@
     "sentence_hu": "Az atolét kukoricából és tejből készítik."
   },
   "o2302": {
-    "sentence_de": "Häng die Wäsche auf die Leine, die Sonne scheint.",
+    "sentence_de": "Häng die Kleidung auf die Wäscheleine, die Sonne scheint.",
     "sentence_es": "Pon la ropa en el tendedero, hace sol.",
     "sentence_en": "Put the clothes on the line, it is sunny.",
     "sentence_hu": "Tedd a ruhát a szárítókötélre, süt a nap."
   },
   "o2306": {
-    "sentence_de": "Für mich ist die heiße Jahreszeit die beste.",
-    "sentence_es": "Para mí, la temporada de calor es la mejor.",
-    "sentence_en": "For me, the hot season is the best.",
-    "sentence_hu": "Számomra a meleg évszak a legjobb."
+    "sentence_de": "Im Sommer beginnt hier die Saison.",
+    "sentence_es": "En verano empieza aquí la temporada.",
+    "sentence_en": "The season starts here in summer.",
+    "sentence_hu": "Nyáron kezdődik itt a szezon.",
+    "en": "season (tourism, sports)",
+    "hu": "szezon, idény"
   },
   "o2313": {
     "sentence_de": "Die Gezeiten wechseln zweimal am Tag.",
@@ -3533,7 +3544,7 @@
     "sentence_hu": "Hány oldala van egy háromszögnek?"
   },
   "o2698": {
-    "sentence_de": "Wem gehört dieser Schultisch?",
+    "sentence_de": "Wem gehört diese Schulbank?",
     "sentence_es": "¿De quién es este pupitre?",
     "sentence_en": "Whose desk is this?",
     "sentence_hu": "Kié ez a pad?"
@@ -3563,10 +3574,10 @@
     "sentence_hu": "Teszel tejszínt a kávédba?"
   },
   "o2784": {
-    "sentence_de": "Ich bestelle eine kalte Orangenlimonade, bitte.",
-    "sentence_es": "Pido una naranjada fría, por favor.",
-    "sentence_en": "I order a cold orangeade, please.",
-    "sentence_hu": "Egy hideg narancslevet kérek."
+    "sentence_de": "Ich möchte eine kalte Orangenlimonade, bitte.",
+    "sentence_es": "Quiero una naranjada fría, por favor.",
+    "sentence_en": "I would like a cold orangeade, please.",
+    "sentence_hu": "Egy hideg narancsitalt kérek."
   },
   "o2787": {
     "sentence_de": "Habt ihr Vanilleeis?",
@@ -3614,7 +3625,9 @@
     "sentence_de": "Die Aussicht vom Turm ist schön.",
     "sentence_es": "La vista desde la torre es bonita.",
     "sentence_en": "The view from the tower is pretty.",
-    "sentence_hu": "A torony kilátása szép."
+    "sentence_hu": "A toronyból szép a kilátás.",
+    "en": "eyesight; view",
+    "hu": "látás, kilátás"
   },
   "o3296": {
     "sentence_de": "Am Anfang verstehe ich nichts.",
@@ -3635,7 +3648,7 @@
     "sentence_hu": "A tea jó gyógymód köhögés ellen."
   },
   "o3325": {
-    "sentence_de": "Welche Geschmacksrichtung hat dieses Eis?",
+    "sentence_de": "Welchen Geschmack hat dieses Eis?",
     "sentence_es": "¿De qué sabor es este helado?",
     "sentence_en": "What flavor is this ice cream?",
     "sentence_hu": "Milyen ízű ez a fagylalt?"
@@ -3677,7 +3690,7 @@
     "sentence_hu": "Három sárga csibe van az udvaron."
   },
   "o4360": {
-    "sentence_de": "Im Juni regnet es hier viel.",
+    "sentence_de": "Der Juni ist hier ein sehr regnerischer Monat.",
     "sentence_es": "Junio es un mes muy lluvioso aquí.",
     "sentence_en": "June is a very rainy month here.",
     "sentence_hu": "A június itt nagyon esős hónap."
@@ -3701,10 +3714,11 @@
     "sentence_hu": "A húgom játszik velem, de a nővérem nem."
   },
   "o4421": {
-    "sentence_de": "Du wirst gleich vom Stuhl fallen!",
-    "sentence_es": "¡Te vas a caer de la silla!",
-    "sentence_en": "You are going to fall off the chair!",
-    "sentence_hu": "Le fogsz esni a székről!"
+    "sentence_de": "Lauf nicht so schnell, du wirst hinfallen!",
+    "sentence_es": "¡No corras tan rápido, te vas a caer!",
+    "sentence_en": "Don't run so fast, you are going to fall down!",
+    "sentence_hu": "Ne fuss olyan gyorsan, el fogsz esni!",
+    "hu": "elesni"
   },
   "o4443": {
     "sentence_de": "Katzen haben ein sehr gutes Gehör.",
@@ -3731,7 +3745,7 @@
     "sentence_hu": "Igyekszik korán lefeküdni, hogy holnap jól legyen."
   },
   "o307": {
-    "sentence_de": "Möchtest du den Film für heute Abend auswählen?",
+    "sentence_de": "Möchtest du den Film für heute Abend aussuchen?",
     "sentence_es": "¿Quieres elegir tú la película de esta noche?",
     "sentence_en": "Do you want to choose tonight's movie yourself?",
     "sentence_hu": "Te szeretnéd kiválasztani a mai esti filmet?"
@@ -3956,7 +3970,8 @@
     "sentence_de": "Für dieses Brot brauche ich ein spezielles Messer.",
     "sentence_es": "Para este pan necesito un cuchillo especial.",
     "sentence_en": "For this bread I need a special knife.",
-    "sentence_hu": "Ehhez a kenyérhez különleges kés kell."
+    "sentence_hu": "Ehhez a kenyérhez különleges kés kell.",
+    "de": "speziell / besonderer"
   },
   "o434": {
     "sentence_de": "Ist das der einzige Laden, der zu dieser Uhrzeit geöffnet ist?",
@@ -4001,16 +4016,16 @@
     "sentence_hu": "Miért sír a baba? Éhes?"
   },
   "o1184": {
-    "sentence_de": "Begleitest du mich, ein Geschenk zu kaufen?",
+    "sentence_de": "Begleitest du mich in die Stadt, um ein Geschenk zu kaufen?",
     "sentence_es": "¿Me acompañas a comprar un regalo?",
     "sentence_en": "Will you come with me to buy a gift?",
     "sentence_hu": "Elkísérsz ajándékot venni?"
   },
   "o1185": {
-    "sentence_de": "Komm, rück ein bisschen näher an den Tisch.",
-    "sentence_es": "Ven, acércate un poco más a la mesa.",
-    "sentence_en": "Come, get a little closer to the table.",
-    "sentence_hu": "Gyere, húzódj közelebb az asztalhoz."
+    "sentence_de": "Der Hund nähert sich langsam dem Tisch.",
+    "sentence_es": "El perro se acerca despacio a la mesa.",
+    "sentence_en": "The dog is slowly approaching the table.",
+    "sentence_hu": "A kutya lassan közeledik az asztalhoz."
   },
   "o1192": {
     "sentence_de": "Um das Baby zu beruhigen, singt sie ihm ein Lied.",
@@ -4085,10 +4100,10 @@
     "sentence_hu": "Észrevetted, hogy a bolt már nem árul kenyeret?"
   },
   "o1228": {
-    "sentence_de": "Ich nehme den Bus, der vor meinem Haus hält.",
+    "sentence_de": "Ich nehme den Bus, der vor meinem Haus anhält.",
     "sentence_es": "Tomo el autobús que para frente a mi casa.",
     "sentence_en": "I take the bus that stops in front of my house.",
-    "sentence_hu": "Azt a buszt veszem, amelyik a házam előtt megáll."
+    "sentence_hu": "Azzal a busszal megyek, amelyik a házam előtt megáll."
   },
   "o1231": {
     "sentence_de": "Wem gehört das große Haus an der Ecke?",
@@ -4112,10 +4127,11 @@
     "sentence_de": "Ich hole das frische Brot ab, bevor ich nach Hause komme.",
     "sentence_es": "Recojo el pan fresco antes de llegar a casa.",
     "sentence_en": "I pick up the fresh bread before getting home.",
-    "sentence_hu": "Hazafelé felveszem a friss kenyeret."
+    "sentence_hu": "Hazafelé elhozom a friss kenyeret.",
+    "hu": "elhozni (valakit, valamit), összeszedni"
   },
   "o1238": {
-    "sentence_de": "Ich respektiere meine Lehrer, weil sie mir viel zeigen.",
+    "sentence_de": "Ich respektiere meine Lehrer, weil sie mir viel beibringen.",
     "sentence_es": "Respeto a mis profesores porque me enseñan mucho.",
     "sentence_en": "I respect my teachers because they teach me a lot.",
     "sentence_hu": "Tisztelem a tanáraimat, mert sokat tanítanak."
@@ -4244,7 +4260,8 @@
     "sentence_de": "Wenn die Glocke läutet, gehen die Kinder in den Unterricht.",
     "sentence_es": "Cuando suena la campana, los niños entran a clase.",
     "sentence_en": "When the bell rings, the children go into class.",
-    "sentence_hu": "Amikor megszólal a csengő, a gyerekek bemennek az órára."
+    "sentence_hu": "Amikor megszólal a csengő, a gyerekek bemennek az órára.",
+    "hu": "harang, csengő"
   },
   "o1632": {
     "sentence_de": "Vom Hügel aus sieht man die ganze Stadt.",
@@ -4547,7 +4564,7 @@
     "sentence_hu": "Ha a vonat nem érkezik meg hamarosan, elkésünk."
   },
   "o506": {
-    "sentence_de": "Unser Laden war vom ersten Monat an erfolgreich.",
+    "sentence_de": "Unser Laden war vom ersten Monat an ein Erfolg.",
     "sentence_es": "Nuestra tienda tuvo éxito desde el primer mes.",
     "sentence_en": "Our shop was a success from the first month.",
     "sentence_hu": "Az üzletünk az első hónaptól sikeres volt."
@@ -4615,7 +4632,7 @@
   "o819": {
     "sentence_de": "Mit großem Bedauern sagte sie das Fest ab.",
     "sentence_es": "Con gran pesar, canceló la fiesta.",
-    "sentence_en": "With great regret, she cancelled the party.",
+    "sentence_en": "With great regret, she canceled the party.",
     "sentence_hu": "Nagy sajnálattal lemondta a bulit."
   },
   "o821": {
@@ -4649,10 +4666,10 @@
     "sentence_hu": "Az új munkához kell igazítanom az időbeosztásomat."
   },
   "o1337": {
-    "sentence_de": "Ein heißes Bad lindert es, wenn mir der Rücken wehtut.",
-    "sentence_es": "Un baño caliente me alivia cuando me duele la espalda.",
-    "sentence_en": "A hot bath relieves me when my back hurts.",
-    "sentence_hu": "A forró fürdő enyhít, ha fáj a hátam."
+    "sentence_de": "Ein heißes Bad lindert meine Rückenschmerzen.",
+    "sentence_es": "Un baño caliente alivia mi dolor de espalda.",
+    "sentence_en": "A hot bath relieves my back pain.",
+    "sentence_hu": "A forró fürdő enyhíti a hátfájásomat."
   },
   "o1338": {
     "sentence_de": "Wenn wir mehr Geld verdienen, erweitern wir die Küche.",
@@ -4691,10 +4708,10 @@
     "sentence_hu": "Ezzel a rossz hozzáállással senki sem akar veled dolgozni."
   },
   "o1398": {
-    "sentence_de": "Als ich die Zahlen sah, wurde mir das Problem bewusst.",
-    "sentence_es": "Cuando vi los números, tomé conciencia del problema.",
-    "sentence_en": "When I saw the numbers, I became aware of the problem.",
-    "sentence_hu": "Amikor megláttam a számokat, tudatosult bennem a probléma."
+    "sentence_de": "Ich habe ein schlechtes Gewissen, weil ich gelogen habe.",
+    "sentence_es": "Tengo la conciencia intranquila porque mentí.",
+    "sentence_en": "I have a guilty conscience because I lied.",
+    "sentence_hu": "Rossz a lelkiismeretem, mert hazudtam."
   },
   "o1404": {
     "sentence_de": "Zehn Minuten ohne Pause zu laufen war eine große Herausforderung für mich.",
@@ -4718,7 +4735,8 @@
     "sentence_de": "Die Identität eines Menschen hängt nicht von seiner Kleidung ab.",
     "sentence_es": "La identidad de una persona no depende de su ropa.",
     "sentence_en": "A person's identity does not depend on their clothes.",
-    "sentence_hu": "Az ember identitása nem a ruháitól függ."
+    "sentence_hu": "Az ember identitása nem a ruháitól függ.",
+    "de": "die Identität"
   },
   "o1429": {
     "sentence_de": "Für das Lernen einer Sprache gibt es keine Altersgrenze.",
@@ -4775,7 +4793,7 @@
     "sentence_hu": "Mindannyiunknak meg kell őriznünk a vizet a következő évekre."
   },
   "o1996": {
-    "sentence_de": "Ich bin nicht sicher, dass sie morgen kommt.",
+    "sentence_de": "Ich habe keine Gewissheit, dass sie morgen kommt.",
     "sentence_es": "No tengo la certeza de que ella venga mañana.",
     "sentence_en": "I am not certain that she will come tomorrow.",
     "sentence_hu": "Nem vagyok biztos benne, hogy holnap eljön."
@@ -4789,7 +4807,7 @@
   "o2024": {
     "sentence_de": "Am Wochenende ist die Frequenz der Busse viel geringer.",
     "sentence_es": "El fin de semana la frecuencia de los camiones es mucho menor.",
-    "sentence_en": "At the weekend the frequency of the buses is much lower.",
+    "sentence_en": "On the weekend the frequency of the buses is much lower.",
     "sentence_hu": "Hétvégén a buszok gyakorisága sokkal kisebb."
   },
   "o2032": {
@@ -4901,13 +4919,13 @@
     "sentence_hu": "Ezzel a szerződéssel az üzlet megerősíti a pozícióját, és újabb fiókot nyit."
   },
   "o1963": {
-    "sentence_de": "Ich höre einen Sender, der jede Nacht ruhige Musik zum Einschlafen spielt.",
+    "sentence_de": "Ich höre einen Sender, der jede Nacht ruhige Musik zum Einschlafen sendet.",
     "sentence_es": "Escucho una estación que emite música tranquila para dormir cada noche.",
     "sentence_en": "I listen to a station that broadcasts calm music for sleeping every night.",
     "sentence_hu": "Egy olyan adót hallgatok, amely minden éjjel nyugtató zenét sugároz alváshoz."
   },
   "o1964": {
-    "sentence_de": "Bevor man das Foto macht, muss man die Kamera gut auf das Gesicht richten.",
+    "sentence_de": "Bevor man das Foto macht, muss man die Kamera gut auf das Gesicht fokussieren.",
     "sentence_es": "Antes de tomar la foto, hay que enfocar bien la cámara en la cara.",
     "sentence_en": "Before taking the photo, you have to focus the camera on the face.",
     "sentence_hu": "Fénykép előtt jól kell fókuszálni a kamerát az arcra."
@@ -5021,7 +5039,7 @@
     "sentence_hu": "Nyár kellős közepén vagyunk, ezért sok vizet iszom, és nagyon korán indulok."
   },
   "o3819": {
-    "sentence_de": "Mit etwas Einfallsreichtum reparierte er das Fahrrad mit einem Seil und einem Bleistift.",
+    "sentence_de": "Mit etwas Einfallsreichtum reparierte er das Fahrrad mit einer Büroklammer und einem Bleistift.",
     "sentence_es": "Con un poco de ingenio, arregló la bicicleta con un clip y un lápiz.",
     "sentence_en": "With a little ingenuity, he fixed the bicycle with a clip and a pencil.",
     "sentence_hu": "Egy kis leleménnyel egy kapoccsal és egy ceruzával megjavította a biciklit."
@@ -5113,7 +5131,8 @@
     "sentence_de": "Folge der Straße bis zur Bank."
   },
   "o707": {
-    "sentence_de": "Gestern Nacht habe ich zehn Stunden geschlafen."
+    "sentence_de": "Gestern Nacht habe ich zehn Stunden geschlafen.",
+    "hu": "tegnap éjjel"
   },
   "o718": {
     "sentence_de": "Ich mag die Stille am Morgen.",
@@ -5201,7 +5220,8 @@
     "sentence_de": "Ich schreibe meine Ideen in ein kleines Notizbuch."
   },
   "o1559": {
-    "sentence_de": "Gibt es im Hotel ein Schwimmbad?"
+    "sentence_de": "Gibt es im Hotel ein Schwimmbad?",
+    "hu": "uszoda, medence"
   },
   "o1634": {
     "sentence_de": "Die Sterne leuchten heute Nacht sehr schön.",
@@ -5288,7 +5308,8 @@
     "sentence_de": "Hast du Granola ohne Zucker?"
   },
   "o2797": {
-    "sentence_de": "Dieser Herr ist unsympathisch, er grüßt nie."
+    "sentence_de": "Dieser Herr ist unsympathisch, er grüßt nie.",
+    "en": "unlikeable, unfriendly"
   },
   "o2821": {
     "sentence_de": "Ich habe ein kastanienbraunes und ein schwarzes Pferd.",
@@ -5329,7 +5350,8 @@
     "sentence_de": "Ich glaube diesen Tratsch nicht, er stimmt nicht."
   },
   "o2920": {
-    "sentence_de": "Du bist aber weinerlich, es ist doch nichts!"
+    "sentence_de": "Du bist aber weinerlich, es ist doch nichts!",
+    "sentence_hu": "De sírós vagy, nincs semmi baj!"
   },
   "o2924": {
     "sentence_de": "Der Junge ist verlegen, er will nicht sprechen."
@@ -5418,7 +5440,9 @@
   "o3376": {
     "sentence_de": "Schweig mal kurz, ich höre etwas.",
     "sentence_es": "Cállate un momento, escucho algo.",
-    "sentence_en": "Be quiet for a moment, I hear something."
+    "sentence_en": "Be quiet for a moment, I hear something.",
+    "en": "to be silent, to stay silent",
+    "hu": "hallgatni, csendben lenni"
   },
   "o3378": {
     "sentence_de": "Addiere die Zahlen auf der Liste."
@@ -5600,7 +5624,8 @@
     "sentence_de": "Der Journalist kommentiert das Fußballspiel im Radio.",
     "sentence_es": "El periodista comenta el partido de futbol en la radio.",
     "sentence_en": "The journalist comments on the soccer match on the radio.",
-    "sentence_hu": "Az újságíró a rádióban kommentálja a focimeccset."
+    "sentence_hu": "Az újságíró a rádióban kommentálja a focimeccset.",
+    "de": "kommentieren"
   },
   "o1804": {
     "sentence_de": "Schließ das Handy an; der Akku ist leer.",
@@ -5737,7 +5762,8 @@
     "sentence_de": "Ich verdächtige meinen Kollegen, meinen Kaffee genommen zu haben.",
     "sentence_es": "Sospecho que mi compañero tomó mi café.",
     "sentence_en": "I suspect my colleague of taking my coffee.",
-    "sentence_hu": "Gyanítom, hogy a kollégám vette el a kávémat."
+    "sentence_hu": "Gyanítom, hogy a kollégám vette el a kávémat.",
+    "hu": "gyanúsítani"
   },
   "o2896": {
     "sentence_de": "Wir haben heute Morgen die Wasserleitung im Bad repariert."
@@ -5816,7 +5842,9 @@
     "sentence_de": "Ich nehme Medizin gegen die Infektion im Hals."
   },
   "o3047": {
-    "sentence_de": "Nach dem Diebstahl haben wir die Polizei gerufen."
+    "sentence_de": "Nach dem Diebstahl haben wir die Polizei gerufen.",
+    "sentence_en": "We called the police after the theft.",
+    "sentence_hu": "A lopás után felhívtuk a rendőrséget."
   },
   "o3055": {
     "sentence_de": "Im Ruhestand werde ich durchs Land reisen."
@@ -5897,7 +5925,7 @@
     "sentence_de": "Ich habe eine Vorliebe für Kaffee ohne Zucker."
   },
   "o3458": {
-    "sentence_de": "Der See hat hier zehn Meter Tiefe.",
+    "sentence_de": "Der See hat hier eine Tiefe von zehn Metern.",
     "sentence_es": "Aquí el lago tiene diez metros de profundidad.",
     "sentence_en": "The lake is ten meters deep here.",
     "sentence_hu": "A tó mélysége itt tíz méter."
@@ -5984,7 +6012,9 @@
     "sentence_de": "Es gab eine Verwirrung bei den Namen, und ich kam am falschen Ort an."
   },
   "o3589": {
-    "sentence_de": "Gibt es Neuigkeiten zur Prüfung morgen?"
+    "sentence_de": "Gibt es Neuigkeiten zur Prüfung morgen?",
+    "hu": "hír, újdonság",
+    "sentence_hu": "Van valami hír a holnapi vizsgáról?"
   },
   "o3598": {
     "sentence_de": "Auf dem Formular fehlt noch der Stempel der Schule.",
@@ -6245,7 +6275,8 @@
     "sentence_de": "Können wir die Besprechung auf Donnerstag verlegen?"
   },
   "o4491": {
-    "sentence_de": "Ich habe das Hotel mit einem Monat Vorlaufzeit gebucht."
+    "sentence_de": "Ich habe das Hotel mit einem Monat Vorlaufzeit gebucht.",
+    "hu": "előkészületi idő (mennyivel előre)"
   },
   "o4495": {
     "sentence_de": "Ich habe keine großen Scheine, nur Kleingeld in der Tasche.",
@@ -6361,7 +6392,8 @@
     "sentence_hu": "A főutcán főleg üzletek és éttermek vannak."
   },
   "o568": {
-    "sentence_de": "Wie kurios: Meine Katze schläft immer am gleichen Platz."
+    "sentence_de": "Wie kurios: Meine Katze schläft immer am gleichen Platz.",
+    "hu": "különös, kíváncsi"
   },
   "o585": {
     "sentence_de": "Morgens trinkt man häufig Kaffee mit süßem Brot."
@@ -6436,10 +6468,10 @@
     "sentence_hu": "Pueblába helyeztek át minket, amikor bezárt a gyár."
   },
   "o1396": {
-    "sentence_de": "Prüfe die Kapazität des Rucksacks vor der Reise.",
-    "sentence_es": "Revisa la capacidad de la mochila antes del viaje.",
-    "sentence_en": "Check the capacity of the backpack before the trip.",
-    "sentence_hu": "Ellenőrizd a hátizsák kapacitását az utazás előtt."
+    "sentence_de": "Der Saal hat eine Kapazität von zweihundert Personen.",
+    "sentence_es": "La sala tiene una capacidad de doscientas personas.",
+    "sentence_en": "The hall has a capacity of two hundred people.",
+    "sentence_hu": "A terem befogadóképessége kétszáz fő."
   },
   "o1422": {
     "sentence_de": "Eine gute Verwaltung des Geldes hilft, jeden Monat zu sparen."
@@ -6554,7 +6586,7 @@
     "sentence_de": "Bewahr das Obst im Kühlschrank auf, damit es frisch bleibt."
   },
   "o3150": {
-    "sentence_de": "Bitte liste die Kosten der Party detailliert auf."
+    "sentence_de": "Bitte erläutere die Kosten der Party in einer Liste."
   },
   "o3179": {
     "sentence_de": "Im Unterricht führen wir die Fotos von der Reise vor.",
@@ -6608,7 +6640,9 @@
     "sentence_de": "Ist diese Brücke solide? Viele Autos fahren darüber."
   },
   "o3759": {
-    "sentence_de": "Mein Arbeitsplan ist wechselhaft, er ändert sich jede Woche."
+    "sentence_de": "Mein Arbeitsplan ist wechselhaft, er ändert sich jede Woche.",
+    "en": "variable",
+    "sentence_en": "My work schedule is variable; it changes every week."
   },
   "o3779": {
     "sentence_de": "Der Verkehr erschwert es, pünktlich zur Schule zu kommen."
@@ -6666,7 +6700,8 @@
     "sentence_de": "Heute habe ich keine offene Aufgabe, ich kann früh gehen."
   },
   "o4245": {
-    "sentence_de": "Ich will in meinem Job befördert werden, um mehr zu verdienen."
+    "sentence_de": "Ich will in meinem Job befördert werden, um mehr zu verdienen.",
+    "hu": "előlépni, előléptetést kapni"
   },
   "o4289": {
     "sentence_de": "Ich habe eine Schleiereule nahe bei meinem Fenster gehört.",
@@ -6757,7 +6792,7 @@
     "sentence_de": "Wo finde ich die Konfiguration für den Ton am Telefon?"
   },
   "o4630": {
-    "sentence_de": "Ich mache eine Anpassung an meinem Zeitplan, um früher anzukommen.",
+    "sentence_de": "Ich nehme eine Anpassung an meinem Zeitplan vor, um früher anzukommen.",
     "sentence_es": "Hago un ajuste en mi horario para llegar más temprano.",
     "sentence_en": "I am making an adjustment to my schedule to arrive earlier.",
     "sentence_hu": "Módosítok a beosztásomon, hogy korábban érkezzek."
@@ -6800,7 +6835,7 @@
     "sentence_de": "Wer zählt die Stimmen und verkündet die Gewinnerin der Wahl?"
   },
   "o1986": {
-    "sentence_de": "Die Anschaffung eines neuen Motorrads hat mich zwei Monate Ersparnisse gekostet."
+    "sentence_de": "Die Anschaffung eines neuen Motorrads hat mich die Ersparnisse von zwei Monaten gekostet."
   },
   "o1991": {
     "sentence_de": "Der größte Reiz dieses Dorfes ist für Touristen sein Markt."
@@ -7064,7 +7099,7 @@
     "sentence_de": "Nach sieben Jahren Beziehung fingen sie an, vom Heiraten zu sprechen."
   },
   "o4913": {
-    "sentence_de": "Vor der Untersuchung des Blutes ist ein Fasten von acht Stunden nötig.",
+    "sentence_de": "Vor der Blutuntersuchung sind acht Stunden Fasten nötig.",
     "sentence_es": "Antes del análisis de sangre necesitas un ayuno de ocho horas.",
     "sentence_en": "Before the blood test you need to fast for eight hours.",
     "sentence_hu": "A vérvizsgálat előtt nyolc órán át koplalni kell."
@@ -7139,7 +7174,8 @@
     "sentence_hu": "Hogy spóroljon, a gyár kiszervezte a takarítást."
   },
   "o4738": {
-    "sentence_de": "Wir können die Tatsache nicht übergehen, dass das halbe Viertel kein Wasser hat."
+    "sentence_de": "Wir können die Tatsache nicht übergehen, dass das halbe Viertel kein Wasser hat.",
+    "sentence_en": "We cannot skirt around the fact that half the neighborhood has no water."
   },
   "o4766": {
     "sentence_de": "Lesen Sie vor dem Unterschreiben jede Klausel genau, auch die kleine Schrift.",
@@ -7249,8 +7285,9 @@
   "o4757": {
     "sentence_de": "Der Vorschlag wurde von den Nachbarn mit großer Skepsis aufgenommen.",
     "sentence_es": "La propuesta fue recibida con gran escepticismo por parte de los vecinos.",
-    "sentence_en": "The proposal was received with great scepticism by the neighbours.",
-    "sentence_hu": "A javaslatot a szomszédok nagy kétkedéssel fogadták."
+    "sentence_en": "The proposal was received with great skepticism by the neighbors.",
+    "sentence_hu": "A javaslatot a szomszédok nagy kétkedéssel fogadták.",
+    "en": "skepticism"
   },
   "o4759": {
     "sentence_de": "Nach einem Vortrag von zwei Stunden fing sogar ich an zu gähnen.",
@@ -7357,7 +7394,7 @@
   "o4819": {
     "sentence_de": "In vielen Ländern ist es eine strafbare Handlung, Tiere zu schlagen.",
     "sentence_es": "En muchos países, golpear a los animales es un acto punible.",
-    "sentence_en": "In many countries, beating animals is a punishable offence.",
+    "sentence_en": "In many countries, beating animals is a punishable offense.",
     "sentence_hu": "Sok országban az állatok verése büntetendő cselekmény."
   },
   "o4820": {
@@ -7399,7 +7436,7 @@
   "o4838": {
     "sentence_de": "Der Chef trifft morgen eine Entscheidung von großer Tragweite für die Zukunft der Firma.",
     "sentence_es": "El jefe tomará mañana una decisión trascendental para el futuro de la empresa.",
-    "sentence_en": "Tomorrow the boss will take a momentous decision for the company's future.",
+    "sentence_en": "Tomorrow the boss will make a momentous decision for the company's future.",
     "sentence_hu": "A főnök holnap a cég jövője szempontjából sorsdöntő határozatot hoz."
   },
   "o4841": {
@@ -7417,7 +7454,7 @@
   "o4850": {
     "sentence_de": "Es wird mich sehr belasten, vor dem Urlaub so viele offene Aufgaben zu haben.",
     "sentence_es": "Me va a agobiar tener tantas tareas pendientes antes de las vacaciones.",
-    "sentence_en": "It is going to weigh on me to have so many open tasks before the holidays.",
+    "sentence_en": "It is going to weigh on me to have so many open tasks before my vacation.",
     "sentence_hu": "Nyomasztani fog, hogy a nyaralás előtt ennyi elintézetlen feladatom van."
   },
   "o4851": {
@@ -7483,7 +7520,7 @@
   "o4920": {
     "sentence_de": "Mir fallen die Augenlider zu, ich kann nicht mehr lesen.",
     "sentence_es": "Se me cierran los párpados; ya no puedo leer.",
-    "sentence_en": "My eyelids are closing; I cannot read any more.",
+    "sentence_en": "My eyelids are closing; I cannot read anymore.",
     "sentence_hu": "Lecsukódnak a szemhéjaim, már nem tudok olvasni."
   },
   "o4922": {
@@ -7573,7 +7610,7 @@
   "o4990": {
     "sentence_de": "Vom Hafen aus sahen wir den Sonnenuntergang und gingen dann ins Hotel zurück.",
     "sentence_es": "Desde el puerto contemplamos el ocaso y después volvimos al hotel.",
-    "sentence_en": "From the harbour we watched the sunset and then went back to the hotel.",
+    "sentence_en": "From the harbor we watched the sunset and then went back to the hotel.",
     "sentence_hu": "A kikötőből néztük az alkonyt, aztán visszamentünk a szállodába."
   },
   "o4991": {
@@ -7779,7 +7816,7 @@
   "h25238": {
     "sentence_de": "Unsere Nachbarin ist verwitwet.",
     "sentence_es": "Nuestra vecina es viuda.",
-    "sentence_en": "Our neighbour is widowed.",
+    "sentence_en": "Our neighbor is widowed.",
     "sentence_hu": "A szomszédasszonyunk özvegy."
   },
   "h25240": {
@@ -7920,7 +7957,7 @@
     "sentence_de": "Die Fünfzehnjährige tanzte mit ihrem Papa, und er weinte mehr als sie."
   },
   "o5056": {
-    "sentence_de": "Ich fühle Ekel, wenn ich Haare in der Suppe finde.",
+    "sentence_de": "Ich empfinde Ekel, wenn ich Haare in der Suppe finde.",
     "sentence_es": "Me da asco encontrar pelos en la sopa.",
     "sentence_en": "I feel disgust when I find hairs in my soup.",
     "sentence_hu": "Undort érzek, ha hajszálat találok a levesben."
@@ -7953,7 +7990,8 @@
     "sentence_hu": "Rossz volt a PIN-kódom, és most oda a kártyám."
   },
   "o5068": {
-    "sentence_de": "Mein Vater schreit jeden Abend die Nachrichtensendung an, und niemand antwortet ihm."
+    "sentence_de": "Mein Vater schreit jeden Abend die Nachrichtensendung an, und niemand antwortet ihm.",
+    "en": "news program, newscast"
   },
   "o5069": {
     "de": "die Telenovela / die Seifenoper"
@@ -7972,7 +8010,7 @@
     "hu": "halottak napi oltár"
   },
   "o5079": {
-    "sentence_de": "Ich war in Biologie schlecht, weil ich den Frosch nicht öffnen wollte.",
+    "sentence_de": "Ich war in Biologie schlecht, weil ich den Frosch nicht aufschneiden wollte.",
     "sentence_es": "Salí mal en biología porque no quise abrir la rana.",
     "sentence_en": "I did badly in biology because I didn't want to open up the frog.",
     "sentence_hu": "Rosszul ment a biológia, mert nem akartam felvágni a békát."
@@ -8026,7 +8064,8 @@
     "de": "nervig / unangenehm"
   },
   "o5094": {
-    "sentence_de": "Wie heuchlerisch: Er kritisiert alle, die rauchen, und raucht, wenn es niemand sieht."
+    "sentence_de": "Wie heuchlerisch: Er kritisiert alle, die rauchen, und raucht, wenn es niemand sieht.",
+    "sentence_en": "What a hypocrite: he criticizes people who smoke and smokes when nobody sees him."
   },
   "o5095": {
     "de": "unwissend / ignorant"
@@ -8035,13 +8074,14 @@
     "de": "stumm / sprachlos"
   },
   "o5098": {
-    "de": "hochnäsig / unausstehlich"
+    "de": "hochnäsig / unausstehlich",
+    "sentence_en": "Why is the new boss so snooty in the elevator?"
   },
   "o5099": {
     "de": "verbogen / verdreht",
     "sentence_de": "Du hast die Gabel so verbogen, dass man sie nicht mehr benutzen kann.",
     "sentence_es": "Dejaste el tenedor tan torcido que ya no se puede usar.",
-    "sentence_en": "You've bent the fork so badly that nobody can use it any more.",
+    "sentence_en": "You've bent the fork so badly that nobody can use it anymore.",
     "sentence_hu": "Annyira elgörbítetted a villát, hogy már nem lehet használni."
   },
   "o5102": {
@@ -8061,13 +8101,17 @@
     "de": "die Kolik / der Krampf"
   },
   "o5109": {
-    "sentence_de": "Ich habe mein erstes graues Haar bekommen und ihm deinen Namen gegeben."
+    "sentence_de": "Ich habe mein erstes graues Haar bekommen und ihm deinen Namen gegeben.",
+    "en": "gray hair",
+    "sentence_en": "I got my first gray hair and I named it after you."
   },
   "o5112": {
     "sentence_de": "Ich habe so gelacht, dass mir der Kiefer wehtat."
   },
   "o5113": {
-    "de": "der Po / die Pobacke"
+    "de": "der Po / die Pobacke",
+    "en": "buttock, butt",
+    "sentence_en": "The doctor gave me the injection in my butt."
   },
   "o5114": {
     "sentence_de": "Die Mücken haben mich in die Beine gestochen, alles voller Quaddeln."
@@ -8076,7 +8120,8 @@
     "sentence_de": "Das Gaspedal blieb hängen, und ich habe voller Angst gebremst."
   },
   "o5118": {
-    "sentence_de": "Pass auf, in diesen Pick-up kommt Diesel, kein Benzin."
+    "sentence_de": "Pass auf, in diesen Pick-up kommt Diesel, kein Benzin.",
+    "sentence_en": "Watch out, you put diesel in this pickup, not gasoline."
   },
   "o5121": {
     "sentence_de": "Er hat den Blinker nach links gesetzt und ist rechts abgebogen."
@@ -8101,9 +8146,10 @@
   },
   "o5132": {
     "de": "die Alufolie",
-    "en": "aluminium foil",
+    "en": "aluminum foil",
     "hu": "alufólia",
-    "sentence_de": "Pack die Tacos in Alufolie, damit sie warm ankommen."
+    "sentence_de": "Pack die Tacos in Alufolie, damit sie warm ankommen.",
+    "sentence_en": "Wrap the tacos in aluminum foil so they arrive warm."
   },
   "o5133": {
     "de": "der Ton / der Lehm",
@@ -8149,7 +8195,8 @@
     "de": ""
   },
   "o5144": {
-    "sentence_de": "Vorsicht, Briefträger, der Junge hat eine Pistole voller Wasser!"
+    "sentence_de": "Vorsicht, Briefträger, der Junge hat eine Pistole voller Wasser!",
+    "sentence_en": "Watch out, mailman, the boy has a water pistol!"
   },
   "o5153": {
     "de": "die Elektrolytlösung",
@@ -8158,7 +8205,9 @@
     "sentence_de": "Trink die Elektrolytlösung langsam, bis der Schwindel vorbei ist."
   },
   "o5154": {
-    "sentence_de": "Laut meiner Frau habe ich unter Narkose über Tacos geredet."
+    "sentence_de": "Laut meiner Frau habe ich unter Narkose über Tacos geredet.",
+    "en": "anesthetic, anesthesia",
+    "sentence_en": "Under the anesthetic I talked about tacos, according to my wife."
   },
   "o5157": {
     "sentence_de": "Mit sehr viel Geduld brachte ihr Stiefvater ihr das Fahren bei.",
@@ -8177,7 +8226,7 @@
     "en": "close female friend",
     "hu": "legjobb barátnő",
     "sentence_de": "Meine Mutter und ihre beste Freundin reden drei Stunden, und der Abschied dauert dann noch eine.",
-    "sentence_en": "My mum and her best friend talk for three hours and then say goodbye for another one.",
+    "sentence_en": "My mom and her best friend talk for three hours and then say goodbye for another one.",
     "sentence_hu": "Anyám és a legjobb barátnője három órát beszélgetnek, aztán még egyet búcsúzkodnak."
   },
   "o5165": {
@@ -8186,7 +8235,8 @@
   "o5166": {
     "de": "das Temperament",
     "en": "temper",
-    "hu": "természet, vérmérséklet"
+    "hu": "természet, vérmérséklet",
+    "sentence_en": "Have you seen the temper my neighbor has in the mornings?"
   },
   "o5168": {
     "de": "die Vorfreude",
@@ -8207,13 +8257,17 @@
     "sentence_hu": "Amikor a nagyapám a tej fölét keni a kenyérre, nevet, mint egy gyerek."
   },
   "o5179": {
-    "sentence_de": "Bei diesem Wind mach an jede Socke zwei Wäscheklammern."
+    "sentence_de": "Bei diesem Wind mach an jede Socke zwei Wäscheklammern.",
+    "en": "clothespin; clip",
+    "sentence_en": "With this wind, put two clothespins on every sock."
   },
   "o5181": {
     "de": ""
   },
   "o5184": {
-    "de": "der Krach / der Ärger"
+    "de": "der Krach / der Ärger",
+    "en": "quarrel, fight",
+    "sentence_en": "A fight broke out at the meeting over the parking space."
   },
   "o5186": {
     "de": "der Rest / das Übriggebliebene"
@@ -8229,7 +8283,8 @@
   },
   "o5197": {
     "sentence_de": "Die Dürre hat den Anbau von Mais im ganzen Tal zerstört.",
-    "sentence_hu": "Az aszály az egész völgyben tönkretette a kukoricatermesztést."
+    "sentence_hu": "Az aszály az egész völgyben tönkretette a kukoricatermesztést.",
+    "sentence_en": "The drought ruined corn cultivation across the whole valley."
   },
   "o5199": {
     "de": "die Gräte",
@@ -8313,7 +8368,7 @@
   "o5237": {
     "sentence_de": "Er hat den Tisch mit der Handsäge kürzer gemacht, und jetzt steht er nicht mehr gerade.",
     "sentence_es": "Cortó la mesa con un serrucho y ahora quedó chueca.",
-    "sentence_en": "He made the table shorter with a handsaw and now it isn't level any more.",
+    "sentence_en": "He made the table shorter with a handsaw and now it isn't level anymore.",
     "sentence_hu": "Kézifűrésszel vágta rövidebbre az asztalt, és most ferdén áll."
   },
   "o5239": {
@@ -8340,7 +8395,7 @@
   },
   "o5254": {
     "de": "schrubben / abwaschen",
-    "en": "to scrub, to wash up",
+    "en": "to scrub, to wash dishes",
     "hu": "súrolni, mosogatni",
     "sentence_de": "Heute muss ich den Topf schrubben, in dem jemand das Essen verbrannt hat.",
     "sentence_es": "Hoy me toca fregar la olla en la que alguien quemó la comida.",
@@ -8416,7 +8471,7 @@
     "sentence_en": "In the old days people worked with oxen; now the tractor is broken."
   },
   "o5284": {
-    "sentence_de": "Es ist kein Bruch, sondern eine Verstauchung, aber es tut genau so weh."
+    "sentence_de": "Es ist kein Bruch, sondern eine Verstauchung, aber es tut genauso weh."
   },
   "o5290": {
     "de": "der Anhänger",
@@ -8447,7 +8502,8 @@
   },
   "o5299": {
     "de": "grell / knallig",
-    "sentence_de": "Sie hat das Haus in einem grellen Rosa gestrichen, und die Nachbarn grüßen sie immer noch nicht."
+    "sentence_de": "Sie hat das Haus in einem grellen Rosa gestrichen, und die Nachbarn grüßen sie immer noch nicht.",
+    "sentence_en": "She painted the house a garish pink and the neighbors still don't say hello to her."
   },
   "o5301": {
     "sentence_de": "Früher kam der Kautschuk von den Bäumen im Dschungel."
@@ -8522,11 +8578,12 @@
   },
   "o5329": {
     "de": "die Sicherung (Strom)",
-    "sentence_de": "Genau beim Tor war eine Sicherung kaputt."
+    "sentence_de": "Genau beim Tor ist eine Sicherung durchgebrannt."
   },
   "o5330": {
     "de": "die Platte / die Bodenfliese",
-    "sentence_de": "Auf dem Gehweg liegt eine Platte, die wackelt und alle nass spritzt."
+    "sentence_de": "Auf dem Gehweg liegt eine Platte, die wackelt und alle nass spritzt.",
+    "sentence_en": "There's a loose tile on the sidewalk that splashes everyone."
   },
   "o5331": {
     "de": "der Spickzettel",
@@ -8637,7 +8694,7 @@
   "o5367": {
     "sentence_de": "Altes Öl darf man nicht mit dem Küchenmüll entsorgen.",
     "sentence_es": "El aceite usado no se debe desechar con la basura de la cocina.",
-    "sentence_en": "You must not throw away old oil with kitchen rubbish.",
+    "sentence_en": "You must not throw away old oil with kitchen garbage.",
     "sentence_hu": "A régi olajat nem szabad a konyhai szemétbe dobni."
   },
   "o5368": {
@@ -8645,10 +8702,12 @@
   },
   "o5369": {
     "de": "durchstechen",
-    "sentence_de": "Ein einziger Nagel reicht, um den Reifen zu durchstechen."
+    "sentence_de": "Ein einziger Nagel reicht, um den Reifen zu durchstechen.",
+    "sentence_en": "A single nail is enough to puncture the tire."
   },
   "o5370": {
-    "sentence_de": "Er riss den Umschlag so schnell auf, dass er auch den Scheck kaputt machte."
+    "sentence_de": "Er riss den Umschlag so schnell auf, dass er auch den Scheck kaputt machte.",
+    "sentence_en": "Tearing the envelope open in such a hurry, he ripped the check too."
   },
   "o5371": {
     "de": "kratzen / schaben",
@@ -8661,7 +8720,9 @@
     "sentence_de": "Den Fleck sollte man nicht kräftig reiben, sonst wird er größer."
   },
   "o5374": {
-    "de": "genießen / auskosten"
+    "de": "genießen / auskosten",
+    "en": "to savor",
+    "sentence_en": "She gets up early to savor the first coffee in peace."
   },
   "o5375": {
     "de": "anbraten / andünsten"
@@ -8681,7 +8742,7 @@
   "o5222": {
     "sentence_de": "Im Dezember läuft das ganze Viertel zur Jungfrau.",
     "sentence_es": "En diciembre todo el barrio camina a ver a la Virgen.",
-    "sentence_en": "In December the whole neighbourhood walks to see the Virgin.",
+    "sentence_en": "In December the whole neighborhood walks to see the Virgin.",
     "sentence_hu": "Decemberben az egész negyed gyalog megy a Szűzanyához."
   },
   "h25083": {
@@ -8713,5 +8774,15 @@
   "h25268": {
     "de": "das heißt also",
     "sentence_de": "Morgen ist Feiertag, das heißt also, wir arbeiten nicht."
+  },
+  "o4091": {
+    "de": "der Lebensmittelladen",
+    "es": "la tienda de abarrotes",
+    "en": "grocery store",
+    "hu": "vegyesbolt, élelmiszerbolt",
+    "sentence_de": "Im Lebensmittelladen kaufe ich Milch und Brot.",
+    "sentence_es": "Compro leche y pan en la tienda de abarrotes.",
+    "sentence_en": "I buy milk and bread at the grocery store.",
+    "sentence_hu": "A közértben veszek tejet és kenyeret."
   }
 }
