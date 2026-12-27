@@ -62,7 +62,7 @@ export default function RaceWordCard({ sides, itemId, target, colors, g }: Props
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={SPEAKER} round tones={tones} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: onPanel }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} ground={panel} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} ground={panel} />
         <CardNote image={sides.image} colors={colors} linkColor={panelMu} />
         {sides.example && (
           <View>

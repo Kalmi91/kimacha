@@ -7,7 +7,10 @@ Run it with the venv that has sherpa_onnx + soundfile + numpy, always isolated, 
 Commands:
   selftest                      hash/check test vectors + a pack/index round trip in a temp dir (no audio)
   count                         unique texts per language (A0-A2 screens), characters, recorded/missing per es/en voice
-  gen --lang hu|de --models DIR [--shard I/N] [--limit N] [--threads 1] [--gain 1.0]
+  gen --lang hu --models DIR [--shard I/N] [--limit N] [--threads 1] [--listener DIR]
+                                Supertonic 3 clips into STORE/clips/hu/supertonic/ (resumable). --listener = the folder of
+                                sherpa-onnx-whisper-turbo: a clip it hears wrong is said again, the best of 3 is kept
+  gen --lang de --models DIR [--shard I/N] [--limit N] [--threads 1] [--gain 1.0]
                                 Piper clips into STORE/clips/<lang>/<voice>/<name>.mp3 (resumable)
   gen --lang es|en [--shard I/N] [--limit N] [--threads 1]
                                 the es/en texts that no Kokoro pack has yet, both voices (f, m), with tts-pack.py's
@@ -19,8 +22,9 @@ Commands:
   verify [--sample 200]         reads STORE/out/audio like the web client and decodes a random sample per voice
 
 STORE = env KIMACHA_WEB_AUDIO_DIR, default <repo root>/../_work/web-audio.
-Voices: es/en are the Kokoro clips of scripts/tts-pack.py (words + sentences), hu is Piper Imre (--gain 1.2),
-de is Piper Thorsten (--gain 1.0); the gains bring Piper to the loudness of the Kokoro clips.
+Voices: es/en are the Kokoro clips of scripts/tts-pack.py (words + sentences), hu is Supertonic 3 (Piper swallows
+sounds in short texts: "az apa" came out as "a apa"), de is Piper Thorsten. The hu index also holds the explanations of the
+Hungarian lessons' read-aloud (en, es) in the same voice, so that one person reads the whole text.
 
 What the site serves at /audio/ (the reader is lib/webVoices.ts):
   manifest.json           {"v": 1, "voices": {"es": {"f": "es-f.<hash8>.idx", "m": "es-m.<hash8>.idx"}, ...}}
@@ -71,9 +75,10 @@ DECKS = (
 # voice dir -> (lang, gender); hu/de have one voice, listed under f and m
 VOICES = {"es-f": ("es", "f"), "es-m": ("es", "m"), "en-f": ("en", "f"), "en-m": ("en", "m"), "hu-x": ("hu", "x"), "de-x": ("de", "x")}
 PIPER = {
-    "hu": ("imre", "vits-piper-hu_HU-imre-medium-int8"),
     "de": ("thorsten", "vits-piper-de_DE-thorsten-medium-int8"),
 }
+SUPERTONIC = {"hu": ("supertonic", "sherpa-onnx-supertonic-3-tts-int8-2026-05-11")}
+ONE_VOICE = {**SUPERTONIC, **PIPER}
 MAX_PACK = 24 * 1048576
 MAX_FILES = 15000
 MIN_DUR = 0.08
@@ -87,6 +92,11 @@ def rj(p: Path):
         return json.loads(p.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def bare_noun(word: str) -> str:
+    """The noun as a grammar lesson's bubble says it, without its article (components/grammar/LessonGloss.tsx)."""
+    return re.sub(r"^az? (?=[^\W\d_])", "", word)
 
 
 def collect():
@@ -145,6 +155,8 @@ def collect():
                         else:
                             notes["gloss_miss"] = notes.get("gloss_miss", 0) + 1
                     put_word(u, lang, w)
+                    if deck == "hu" and lang == "hu" and isinstance(w, str):
+                        put(u, lang, bare_noun(w), "word")
                     put(u, lang, s, "sentence")
                 if deck == "open":
                     card_level[ck] = lvl
@@ -205,6 +217,8 @@ def collect():
                         continue
                     for text, lang in tp.split_by_markers(own, d, content):
                         put(u, lang, text, "readaloud")
+                        if d == "hu" and lang != d:
+                            put(u, d, text, f"readaloud-{lang}")
             for b in lesson.get("body") or []:
                 if not isinstance(b, dict):
                     continue
@@ -272,8 +286,8 @@ def clip_names(keys):
     return out
 
 
-def piper_dir(lang):
-    return STORE / "clips" / lang / PIPER[lang][0]
+def clip_dir(lang):
+    return STORE / "clips" / lang / ONE_VOICE[lang][0]
 
 
 def load_kokoro_indexes():
@@ -301,14 +315,14 @@ class Clips:
         self.names = {}
         first = first_appearance(units)
         self.kfiles = kokoro_names(first)
-        for lang in PIPER:
+        for lang in ONE_VOICE:
             self.names[lang] = clip_names(list(first[lang].keys()))
 
     def path(self, voice, key):
         lang, g = VOICES[voice]
-        if lang in PIPER:
+        if lang in ONE_VOICE:
             n = self.names[lang].get(key)
-            p = piper_dir(lang) / f"{n}.mp3"
+            p = clip_dir(lang) / f"{n}.mp3"
             return p if n and p.is_file() else None
         for work, files in self.kokoro:
             r = (files.get(lang) or {}).get(f"{g}|{key}")
@@ -426,6 +440,11 @@ def cmd_selftest(args):
         ok = gh == h and gc == c
         bad += not ok
         print(("ok   " if ok else "FAIL ") + f"{k!r}: hash {gh:08x} check {gc:08x}")
+    said = {"az apa": "Az apa.", "a dzsem": "A džem.", "Zsuzsa": "Žuža.", "ő (férfi)": "Ő, férfi.", "jó napot / szia": "Jó napot, szia.", "Ki az?": "Ki az?"}
+    bare = {"az alma": "alma", "a kutya": "kutya", "az": "az", "alma": "alma", "az (ott)": "az (ott)"}
+    ok = all(supertonic_text(k) == v for k, v in said.items()) and all(bare_noun(k) == v for k, v in bare.items())
+    print("ok   spoken forms" if ok else "FAIL spoken forms")
+    bad += not ok
     # name function: repeat hash gets -2, -3
     nm = clip_names(["a", "b", "a"])
     print("ok   names" if len(set(nm.values())) == len(nm) else "FAIL names")
@@ -596,9 +615,105 @@ def cmd_gen_kokoro(args):
     return 0
 
 
+def supertonic_text(key: str) -> str:
+    """What the voice is given. It says a Hungarian zs as s but a ž right, and it needs a sentence, not a bare word."""
+    text = re.sub(r"\s*/\s*", ", ", key)
+    text = re.sub(r"\s*\(([^)]*)\)", r", \1", text).strip(" ,")
+    for written, said in (("ddzs", "ddž"), ("dzs", "dž"), ("Dzs", "Dž"), ("zzs", "žž"), ("zs", "ž"), ("Zs", "Ž")):
+        text = text.replace(written, said)
+    text = text[:1].upper() + text[1:]
+    return text if text[-1:] in (".", "?", "!") else text.rstrip(",:;") + "."
+
+
+def cmd_gen_supertonic(args):
+    import difflib
+
+    import numpy as np
+    import sherpa_onnx
+    import soundfile as sf
+
+    lang = args.lang
+    si, sn = (int(x) for x in args.shard.split("/"))
+    if not args.models or not 0 <= si < sn:
+        print("need --models DIR, and --shard I/N with 0 <= I < N")
+        return 1
+    d = Path(args.models) / SUPERTONIC[lang][1]
+    files = {n: str(d / f"{n}.int8.onnx") for n in ("duration_predictor", "text_encoder", "vector_estimator", "vocoder")}
+    tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+        supertonic=sherpa_onnx.OfflineTtsSupertonicModelConfig(
+            **files, tts_json=str(d / "tts.json"), unicode_indexer=str(d / "unicode_indexer.bin"), voice_style=str(d / "voice.bin")),
+        num_threads=args.threads)))
+    ears = {}
+
+    def heard(audio, rate, spoken):
+        if spoken not in ears:
+            w = Path(args.listener)
+            ears[spoken] = sherpa_onnx.OfflineRecognizer.from_whisper(
+                encoder=str(w / "turbo-encoder.int8.onnx"), decoder=str(w / "turbo-decoder.int8.onnx"),
+                tokens=str(w / "turbo-tokens.txt"), language=spoken, num_threads=args.threads)
+        stream = ears[spoken].create_stream()
+        # without silence around it Whisper leaves out the last word
+        stream.accept_waveform(rate, np.concatenate([np.zeros(rate // 2, dtype="float32"), audio, np.zeros(rate, dtype="float32")]))
+        ears[spoken].decode_stream(stream)
+        return stream.result.text
+
+    letters = lambda t: re.sub(r"[\W_]", "", t.lower())
+    units, _ = collect()
+    first = first_appearance(units)[lang]
+    # a text that is also Hungarian somewhere is said in Hungarian
+    own = {key for u in units for l, key, kind in u["items"] if l == lang and not kind.startswith("readaloud-")}
+    keys = list(first)
+    names = clip_names(keys)
+    outdir = clip_dir(lang)
+    outdir.mkdir(parents=True, exist_ok=True)
+    doubt = STORE / "clips" / f"{lang}-supertonic.doubt-{si}.txt"
+    t0 = time.time()
+    written = failed = 0
+    todo = [k for pos, k in enumerate(keys) if pos % sn == si and not (outdir / f"{names[k]}.mp3").is_file()]
+    for key in todo[:args.limit or None]:
+        kind = first[key][1]
+        spoken = lang if key in own else kind.split("-")[1]
+        text = supertonic_text(key) if spoken == lang else (key if key[-1] in ".?!" else key.rstrip(",:;") + ",")
+        best = None
+        listen = args.listener and len(letters(key)) > 3  # Whisper does not know a word this short
+        for _ in range(3 if listen else 1):
+            config = sherpa_onnx.GenerationConfig()
+            config.sid, config.speed, config.num_steps, config.extra = 0, 0.85 if spoken == lang else 0.92, 16, {"lang": spoken}
+            made = tts.generate(text, config)
+            rate = int(made.sample_rate)
+            s = trim_silence(np.asarray(made.samples, dtype="float32"), rate, 0.004, 60)
+            peak = float(np.abs(s).max()) if s.size else 0.0
+            if len(s) / max(rate, 1) < MIN_DUR or peak <= MIN_PEAK:
+                continue
+            s = s * (0.8 / peak)
+            text_heard = heard(s, rate, spoken) if listen else key
+            match = difflib.SequenceMatcher(None, letters(key), letters(text_heard)).ratio()
+            if best is None or match > best[0]:
+                best = (match, text_heard, s, rate)
+            if match >= 0.85:
+                break
+        if best is None:
+            failed += 1
+            continue
+        if best[0] < 0.85:
+            with doubt.open("a", encoding="utf-8") as f:
+                f.write(f"{best[0]:.2f}\t{key}\t{best[1].strip()}\n")
+        path = outdir / f"{names[key]}.mp3"
+        tmp = path.with_name(path.name + ".part")
+        sf.write(str(tmp), best[2], best[3], format="MP3", subtype="MPEG_LAYER_III", compression_level=0.7, bitrate_mode="VARIABLE")
+        os.replace(tmp, path)
+        written += 1
+        if written % 100 == 0:
+            print(f"{lang} shard {si}/{sn}: {written}/{len(todo)}, failed {failed}, {time.time() - t0:.0f} s", flush=True)
+    print(f"done {lang} shard {si}/{sn}: written {written}, failed {failed}, {time.time() - t0:.0f} s", flush=True)
+    return 1 if failed else 0
+
+
 def cmd_gen(args):
     if args.lang in ("es", "en"):
         return cmd_gen_kokoro(args)
+    if args.lang in SUPERTONIC:
+        return cmd_gen_supertonic(args)
     import numpy as np
     import soundfile as sf
 
@@ -633,7 +748,7 @@ def cmd_gen(args):
     names = clip_names(keys)
     if args.limit:
         keys = keys[:args.limit]
-    outdir = piper_dir(lang)
+    outdir = clip_dir(lang)
     outdir.mkdir(parents=True, exist_ok=True)
     failf = STORE / "clips" / f"{lang}-{voice}.fail-{si}.txt"
 
@@ -829,6 +944,7 @@ def main():
     g = sub.add_parser("gen")
     g.add_argument("--lang", choices=("es", "en", "hu", "de"), required=True)
     g.add_argument("--models")
+    g.add_argument("--listener")
     g.add_argument("--shard", default="0/1")
     g.add_argument("--limit", type=int, default=0)
     g.add_argument("--threads", type=int, default=1)

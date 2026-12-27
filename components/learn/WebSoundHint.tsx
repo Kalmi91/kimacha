@@ -6,11 +6,11 @@ import { legibleOn } from '@/constants/Skins';
 import { t } from '@/lib/i18n';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useScreenFocused } from '@/lib/useScreenFocused';
-import { noteMissingShown, useWebSoundHint } from '@/lib/webSoundHint';
+import { type CardTexts, noteMissingShown, useWebSoundHint } from '@/lib/webSoundHint';
 
 // Row 768: one short line on a web card whose read-aloud cannot be heard (lib/webSoundHint.ts); nothing on Android.
-export default function WebSoundHint({ langs, color, ground }: { langs: string[]; color: string; ground?: string }) {
-  const hint = useWebSoundHint(langs);
+export default function WebSoundHint({ texts, color, ground }: { texts: CardTexts; color: string; ground?: string }) {
+  const hint = useWebSoundHint(texts);
   const g = useGrammarColors();
   const missing = useScreenFocused() && !!hint && hint.kind !== 'tap';
   useEffect(() => (missing ? noteMissingShown() : undefined), [missing]);

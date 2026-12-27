@@ -66,7 +66,7 @@ export default function LineWordCard({ sides, itemId, target, colors, g }: Props
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={44} round tones={{ bg: 'transparent', icon: g.ink }} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <View style={styles.exampleRow}>

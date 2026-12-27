@@ -52,7 +52,7 @@ export default function RadioWordCard({ sides, itemId, target, colors, g }: Prop
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={60} round tones={{ bg: g.a, icon: g.onA }} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.ink }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <View>

@@ -95,7 +95,7 @@ export default function NightWordCard({ sides, itemId, target, colors, g }: Prop
           {speakBtn('intro-speak-word', say.word)}
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.text }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <View style={styles.exampleBlock}>

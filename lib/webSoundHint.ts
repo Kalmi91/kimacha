@@ -1,5 +1,7 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
+
+import { hasWebClip } from './webVoices';
 
 // Feedback row 768 (web): "haven't figured out yet how i get sound". On the web a card's own read-aloud can be silent
 // for three reasons the learner could not see: it waits for the first touch (lib/speech.ts speakAuto), the browser has
@@ -39,17 +41,40 @@ export function useMissingShown(): boolean {
   return useSyncExternalStore(subscribe, () => missingShown > 0, () => false);
 }
 
-// The first problem of the card's languages (base codes, 'hu'); a missing voice comes before the touch, a tap would not help.
-export function webSoundHint(langs: string[]): WebSoundHint {
+/** The text a card reads aloud in each of its languages (base codes, 'hu'). */
+export type CardTexts = Partial<Record<string, string>>;
+
+// Whether the site has its own recording of a text, by language and text. A recording needs no browser voice.
+const recorded = new Map<string, boolean>();
+const keyOf = (lang: string, text: string) => `${lang}|${text}`;
+
+function noteRecorded(lang: string, text: string): void {
+  void hasWebClip(lang, text).then((has) => {
+    if (recorded.get(keyOf(lang, text)) === has) return;
+    recorded.set(keyOf(lang, text), has);
+    state = { ...state };
+    listeners.forEach((listener) => listener());
+  });
+}
+
+// The first problem of the card's texts; a missing voice comes before the touch, a tap would not help.
+function webSoundHint(texts: CardTexts): WebSoundHint {
   if (Platform.OS !== 'web') return null;
-  if (!globalThis.speechSynthesis) return { kind: 'noEngine' };
+  // not known yet = no line, so that a line does not flash up and go
+  const silent = Object.keys(texts).filter((lang) => recorded.get(keyOf(lang, texts[lang] ?? '')) === false);
+  if (!globalThis.speechSynthesis && silent.length > 0) return { kind: 'noEngine' };
   const voices = state.voiceLangs; // null = the browser did not list its voices: unknown, no line
-  const missing = voices ? langs.find((lang) => !voices.has(lang)) : undefined;
+  const missing = voices ? silent.find((lang) => !voices.has(lang)) : undefined;
   if (missing) return { kind: 'noVoice', lang: missing };
   return state.waitingForTouch ? { kind: 'tap' } : null;
 }
 
-export function useWebSoundHint(langs: string[]): WebSoundHint {
+export function useWebSoundHint(texts: CardTexts): WebSoundHint {
   useSyncExternalStore(subscribe, () => state, () => state);
-  return webSoundHint(langs);
+  const asked = JSON.stringify(texts);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    for (const [lang, text] of Object.entries(JSON.parse(asked) as CardTexts)) noteRecorded(lang, text ?? '');
+  }, [asked]);
+  return webSoundHint(texts);
 }
