@@ -9,6 +9,16 @@ import { WORD_ART_SWEET_3 } from './wordArtSweet3';
 import { WORD_ART_RADIO } from './wordArtRadio';
 import { WORD_ART_RADIO_2 } from './wordArtRadio2';
 import { WORD_ART_RADIO_3 } from './wordArtRadio3';
+import { WORD_ART_RADIO_4 } from './wordArtRadio4';
+import { WORD_ART_RADIO_5 } from './wordArtRadio5';
+import { WORD_ART_RADIO_6 } from './wordArtRadio6';
+import { WORD_ART_RADIO_7 } from './wordArtRadio7';
+import { WORD_ART_RADIO_8 } from './wordArtRadio8';
+import { WORD_ART_RADIO_9 } from './wordArtRadio9';
+import { WORD_ART_RADIO_10 } from './wordArtRadio10';
+import { WORD_ART_RADIO_11 } from './wordArtRadio11';
+import { WORD_ART_RADIO_12 } from './wordArtRadio12';
+import { WORD_ART_RADIO_13 } from './wordArtRadio13';
 import { WORD_ART_RACE } from './wordArtRace';
 import { WORD_ART_RACE_2 } from './wordArtRace2';
 import { WORD_ART_RACE_3 } from './wordArtRace3';
@@ -22,6 +32,9 @@ import { WORD_ART_RACE_9 } from './wordArtRace9';
 export const WORD_ART_LOOKS: Record<'line' | 'sweet' | 'radio' | 'race', Record<string, { source: ImageSourcePropType }>> = {
   line: { ...WORD_ART_LINE, ...WORD_ART_LINE_2, ...WORD_ART_LINE_3 },
   sweet: { ...WORD_ART_SWEET, ...WORD_ART_SWEET_2, ...WORD_ART_SWEET_3 },
-  radio: { ...WORD_ART_RADIO, ...WORD_ART_RADIO_2, ...WORD_ART_RADIO_3 },
+  radio: {
+    ...WORD_ART_RADIO, ...WORD_ART_RADIO_2, ...WORD_ART_RADIO_3, ...WORD_ART_RADIO_4, ...WORD_ART_RADIO_5, ...WORD_ART_RADIO_6, ...WORD_ART_RADIO_7,
+    ...WORD_ART_RADIO_8, ...WORD_ART_RADIO_9, ...WORD_ART_RADIO_10, ...WORD_ART_RADIO_11, ...WORD_ART_RADIO_12, ...WORD_ART_RADIO_13,
+  },
   race: { ...WORD_ART_RACE, ...WORD_ART_RACE_2, ...WORD_ART_RACE_3, ...WORD_ART_RACE_4, ...WORD_ART_RACE_5, ...WORD_ART_RACE_6, ...WORD_ART_RACE_7, ...WORD_ART_RACE_8, ...WORD_ART_RACE_9 },
 };

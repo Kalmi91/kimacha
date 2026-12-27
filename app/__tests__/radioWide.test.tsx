@@ -97,12 +97,19 @@ describe('Kitchen radio on a laptop', () => {
     expect(JSON.stringify(on.toJSON())).toContain('#F2C14E');
   });
 
-  it.each([[1440, 900], [1280, 720]])('%i x %i: the shelf stands beside the card, the buttons under them', async (w, h) => {
+  // h20011 (madre) has its own drawing; a card id without one shows the look's shelf
+  it.each([
+    [1440, 900, 'h20011', 'word-art', 'look-art'],
+    [1280, 720, 'h20011', 'word-art', 'look-art'],
+    [1440, 900, 'no-drawing', 'look-art', 'word-art'],
+    [1280, 720, 'no-drawing', 'look-art', 'word-art'],
+  ])('%i x %i, %s: the %s stands beside the card, the buttons under them', async (w, h, itemId, shown, absent) => {
     size(w, h);
     const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la madre.', translation: 'This is the mother.' } };
-    const view = await open(<BeginnerCard sides={sides} itemId="h20011" target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={0} />);
+    const view = await open(<BeginnerCard sides={sides} itemId={itemId} target="es" colors={Colors.light} onLearned={() => {}} onNotYet={() => {}} onDockHeight={() => {}} dockH={0} />);
     expect(style(view.getByTestId('radio-word')).flexDirection).toBe('row-reverse');
-    expect(view.getByTestId('look-art')).toBeTruthy();
+    expect(view.getByTestId(shown)).toBeTruthy();
+    expect(view.queryByTestId(absent)).toBeNull();
     expect(style(view.getByTestId('learn-dock')).position).toBe('relative');
   });
 

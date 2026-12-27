@@ -109,6 +109,20 @@ describe('UsageToast position', () => {
       screen.unmount();
     });
 
+    // A changed zIndex re-sorts the native siblings: Android detaches the navigator for a moment and an open keyboard closes.
+    it.each([
+      ['the header', '(tabs)', 160, 'usage-toast-header'],
+      ['the slot', 'grammar/random', 160, 'usage-toast-slot'],
+    ])('keeps its zIndex from the first frame to %s, so the keyboard stays open', async (_place, route, width, placed) => {
+      const screen = await start(route);
+      const zIndex = (id: string) => StyleSheet.flatten(screen.getByTestId(id, hidden).props.style).zIndex;
+      const first = zIndex('usage-toast-slot');
+      layout(screen, width);
+      expect(first).toBe(1);
+      expect(zIndex(placed)).toBe(first);
+      screen.unmount();
+    });
+
     it('a too wide message is shortened, and takes the slot when even that does not fit', async () => {
       const screen = await start('(tabs)/sentences');
       layout(screen, 195);
