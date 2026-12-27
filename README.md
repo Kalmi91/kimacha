@@ -33,7 +33,7 @@ you are signed in.
 - **Weekly leaderboard**: the XP of the week; optional.
 - **Stats**: study minutes, streak, weekly goal, and the practice exams from A1 to C1.
 - **Community** (web only): news and a forum.
-- **Settings**: direction (any pair of the four languages), 29 themes plus a custom mix, colour palettes,
+- **Settings**: direction (any pair of the four languages), 30 themes plus a custom mix, colour palettes,
   backup and restore to a file, credits, feedback.
 
 ## How learning works

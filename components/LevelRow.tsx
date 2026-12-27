@@ -40,7 +40,7 @@ export default function LevelRow({ level, name = level, label, introduced, total
   if (g.brutal) {
     // Night, Kitchen radio, Race day: their bar has the colour of the filled row and vanished on it, so the active and the done
     // row stay on paper, and the frame, the name, the check and the bar carry the colour.
-    const outlined = look === 'night' || look === 'radio' || look === 'race';
+    const outlined = look === 'night' || look === 'radio' || look === 'race' || look === 'folk';
     const tone = !outlined ? undefined : done ? (look === 'night' ? colors.successFill : colors.success) : active ? g.a : undefined;
     const ink = outlined ? (tone && legibleOn(tone, g.paper)) ?? g.ink : done ? ON_FILL : active ? g.onFill : g.ink;
     const muted = outlined ? g.mu : done ? ON_FILL : active ? g.onFill : g.mu;

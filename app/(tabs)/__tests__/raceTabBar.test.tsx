@@ -1,4 +1,4 @@
-// The tab bar of Race day: black ground, the active icon ink on an orange parallelogram, clear of the phone's own buttons.
+// The tab bars of Race day (the active icon on an orange parallelogram) and Folk night (on a yellow circle), clear of the phone's own buttons.
 let mockBottom = 0;
 jest.mock('react-native-safe-area-context', () => ({
   ...jest.requireActual('react-native-safe-area-context'),
@@ -66,6 +66,23 @@ describe('tab bar in Race day', () => {
   it.each([0, 24, 48])('a system bar of %i px comes under the 74 px of the tab bar', async (bottom) => {
     mockBottom = bottom;
     const { tabBar } = await bar('verseny', '#0E1116');
+    expect(tabBar.height).toBe(74 + bottom);
+  });
+});
+
+describe('tab bar in Folk night', () => {
+  it('the active icon is dark on a yellow circle, the others are pale green', async () => {
+    const { press } = await bar('nepi', '#081F1B');
+    const on = press(true);
+    expect(on.getByTestId('sym-school').props.accessibilityHint).toBe('#0C2B26');
+    expect(style(on.getByTestId('tab-icon-active'))).toMatchObject({ backgroundColor: '#F6B93B', borderRadius: 24 });
+    on.unmount();
+    expect(press(false).getByTestId('sym-school').props.accessibilityHint).toBe('#BFD6CC');
+  });
+
+  it.each([0, 48])('a system bar of %i px comes under the 74 px of the tab bar', async (bottom) => {
+    mockBottom = bottom;
+    const { tabBar } = await bar('nepi', '#081F1B');
     expect(tabBar.height).toBe(74 + bottom);
   });
 });

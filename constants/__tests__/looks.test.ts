@@ -49,7 +49,7 @@ describe('the three looks', () => {
   });
 
   it('old looks have no look field', () => {
-    for (const id of SKIN_IDS.filter((i) => ![...LOOKS, 'radio', 'verseny'].includes(i))) {
+    for (const id of SKIN_IDS.filter((i) => ![...LOOKS, 'radio', 'verseny', 'nepi'].includes(i))) {
       expect({ id, look: SKINS[id].look }).toEqual({ id, look: undefined });
     }
   });
@@ -59,12 +59,12 @@ describe('the three looks', () => {
     expect(DEFAULT_SKIN).toBe('brutal');
   });
 
-  it('the first-start picker offers exactly E, H, D, A, B', () => {
-    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio', 'verseny']);
+  it('the first-start picker offers exactly E, H, D, A, B, C', () => {
+    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi']);
   });
 
-  it('the first Settings group is the five new looks, and the groups hold every skin once', () => {
-    expect(SKIN_GROUPS[0]).toEqual({ id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny'] });
+  it('the first Settings group is the six new looks, and the groups hold every skin once', () => {
+    expect(SKIN_GROUPS[0]).toEqual({ id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] });
     const flat: SkinId[] = SKIN_GROUPS.flatMap((g) => g.skins);
     expect([...flat].sort()).toEqual([...SKIN_IDS].sort());
     for (const group of SKIN_GROUPS) for (const id of group.skins) expect(SKINS[id].group).toBe(group.id);
