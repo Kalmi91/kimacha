@@ -171,6 +171,8 @@ from there; OpenDyslexic comes from its own repository.
 - Barlow Condensed (`assets/fonts/BarlowCondensed-MediumItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 500 weight, italic.
 - Barlow Condensed (`assets/fonts/BarlowCondensed-BoldItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 700 weight, italic.
 - Barlow Condensed (`assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 800 weight, italic.
+- Karla (`assets/fonts/Karla-Regular.ttf`, https://fonts.google.com/specimen/Karla): Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla). Latin subset of the variable font, 400 weight.
+- Karla (`assets/fonts/Karla-Bold.ttf`, https://fonts.google.com/specimen/Karla): Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla). Latin subset of the variable font, 700 weight.
 - Space Mono (`assets/fonts/SpaceMono-Regular.ttf`): Copyright 2016 Google Inc. All Rights Reserved.
 
 The full licence text is also embedded in the metadata of the font files and is reproduced below

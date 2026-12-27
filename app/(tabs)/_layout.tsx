@@ -88,7 +88,7 @@ export default function TabLayout() {
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
   // The three looks (skin.tabIcons 'alt'): Light-weight alternative icons. The active one: night in a pink-cyan capsule,
-  // One line in red, Sweet white in a filled circle, Kitchen radio and Race day ink on their own colour (filledBar).
+  // One line in red, Sweet white in a filled circle, Kitchen radio, Race day and Folk night ink on their own colour (filledBar).
   const alt = skin.tabIcons === 'alt' && !!g.soft;
   const bar = filledBar(skin.look, g);
   const tabIcon = (name: SymbolViewProps['name'], color: ColorValue, focused: boolean) => {
@@ -176,7 +176,7 @@ export default function TabLayout() {
           ...(skin.look === 'line' ? { backgroundColor: g.bg, borderTopLeftRadius: 0, borderTopRightRadius: 0 } : null),
           ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70 + navigationBar, paddingTop: 8 } : null),
           ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
-          ...(skin.look === 'race' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
+          ...(skin.look === 'race' || skin.look === 'folk' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
           // tabBarHideOnKeyboard listens for Keyboard events, which the web build never gets.
           ...(wide ? { width: SIDE_BAR, minWidth: SIDE_BAR, height: '100%', paddingTop: 72, borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, borderRightWidth: 1, borderRightColor: g.border } : null),
           ...(webKeyboardOpen ? { display: 'none' } : null),

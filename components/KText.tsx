@@ -54,6 +54,10 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
     next.fontFamily = 'BarlowCondensed-Bold';
     changed = true;
   }
+  if (skin.boldAs === 'karla' && family === 'Karla' && (bold || flat?.fontWeight === '600')) {
+    next.fontFamily = 'Karla-Bold';
+    changed = true;
+  }
   if (bold && nested && skin.boldAs === 'accent' && !flat?.color) {
     next.color = skin.colors[mode === 'dark' ? 'dark' : 'light']!.a;
     changed = true;

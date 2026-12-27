@@ -1,5 +1,5 @@
-// The little picture of each look: the night scene (E), the one-line cat (H), the teacup (D), the radio shelf (A), the race car (B).
-// Only the picture of the look on screen is mounted (the picker mounts all five while its step is open).
+// The little picture of each look: the night scene (E), the one-line cat (H), the teacup (D), the radio shelf (A), the race car (B), the garland (C).
+// Only the picture of the look on screen is mounted (the picker mounts all six while its step is open).
 import type { ImageSourcePropType } from 'react-native';
 
 import type { Skin, SkinMode } from '@/constants/Skins';
@@ -12,6 +12,7 @@ export const LOOK_ART: Record<NonNullable<Skin['look']>, { source: ImageSourcePr
   sweet: { source: require('../assets/looks/teacup.webp'), ratio: 210 / 166 },
   radio: { source: require('../assets/looks/radio-shelf.webp'), ratio: 350 / 172 },
   race: { source: require('../assets/looks/race-car.webp'), ratio: 350 / 164 },
+  folk: { source: require('../assets/looks/folk-garland.webp'), ratio: 410 / 128 },
 };
 
 // The same figure, sad, on a wrong answer (components/SadVerdict.tsx).
@@ -21,6 +22,7 @@ export const SAD_ART: typeof LOOK_ART = {
   sweet: { source: require('../assets/looks/sad-cup.webp'), ratio: 126 / 88 },
   radio: { source: require('../assets/looks/sad-radio.webp'), ratio: 140 / 88 },
   race: { source: require('../assets/looks/sad-race.webp'), ratio: 422 / 264 },
+  folk: { source: require('../assets/looks/sad-folk.webp'), ratio: 120 / 88 },
 };
 
 // The night drawing of a look with a dark mode; a look that is not here keeps its one picture.

@@ -94,7 +94,7 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
       <View style={[styles.sample, wide && styles.wideSample, { backgroundColor: c.bg, borderColor: id === 'night' ? c.border : c.mu }, radius]}>
         <View style={styles.sampleText}>
           <RNText style={[styles.word, { color: skin.look === 'line' || skin.look === 'race' ? c.ink : c.a }, font(skin.fonts.word)]}>{sampleWordFor(getPcicTarget())}</RNText>
-          {/* the name beside the pill: five looks stand under each other on a phone, and "Continue" stays on the screen */}
+          {/* the name beside the pill: six looks stand under each other on a phone */}
           <View style={styles.sampleFoot}>
           <View style={[styles.know, slant ? null : { backgroundColor: c.a, ...radiusStyle(skin.shape.buttonRadius) }]}>
             {slant ? <SlantFill color={c.a} cut={8} height={29} /> : null}
@@ -113,7 +113,8 @@ function LookSampleRow({ id, selected, wide, onPress }: { id: SkinId; selected: 
   );
 }
 
-// The theme step: the five looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
+// The theme step: the six looks (ONBOARDING_SKINS); tapping applies one at once, "Continue" moves on.
+// On a phone six rows are taller than a small screen: "Continue" stands under the scroller, always in view.
 export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleProp<TextStyle>; onNext: () => void }) {
   const { theme, setSkin, keepStartSkin } = useTheme();
   const g = useGrammarColors();
@@ -121,21 +122,21 @@ export function OnboardingThemeStep({ titleStyle, onNext }: { titleStyle: StyleP
   const o = t().onboardingTheme;
   // A wide window: the looks two by two beside the picture of the chosen one (components/StartStage.tsx).
   const wide = useWideLayout();
+  const next = <StartButton testID="onboarding-theme-next" label={o.next} onPress={() => { keepStartSkin?.(); onNext(); }} />;
   return (
-    <ScrollView
-      testID="onboarding-theme"
-      style={{ backgroundColor: Colors[theme].background }}
-      contentContainerStyle={[styles.scroll, wide && styles.wideLooksScroll]}
-    >
-      <Text variant="title" style={[titleStyle, wide && styles.wideTitle]}>{o.title}</Text>
-      <View testID="onboarding-looks-row" style={[styles.looks, wide && styles.wideLooks]}>
-        {ONBOARDING_SKINS.map((skinId) => (
-          <LookSampleRow key={skinId} id={skinId} selected={id === skinId} wide={wide} onPress={() => setSkin(skinId)} />
-        ))}
-      </View>
-      <Text style={[styles.later, { color: g.mu }]}>{o.later(SKIN_IDS.length - ONBOARDING_SKINS.length)}</Text>
-      <StartButton testID="onboarding-theme-next" label={o.next} onPress={() => { keepStartSkin?.(); onNext(); }} />
-    </ScrollView>
+    <View style={[styles.fill, { backgroundColor: Colors[theme].background }]}>
+      <ScrollView testID="onboarding-theme" style={styles.fill} contentContainerStyle={[styles.scroll, wide ? styles.wideLooksScroll : styles.looksScroll]}>
+        <Text variant="title" style={[titleStyle, wide ? styles.wideTitle : styles.looksTitle]}>{o.title}</Text>
+        <View testID="onboarding-looks-row" style={[styles.looks, wide && styles.wideLooks]}>
+          {ONBOARDING_SKINS.map((skinId) => (
+            <LookSampleRow key={skinId} id={skinId} selected={id === skinId} wide={wide} onPress={() => setSkin(skinId)} />
+          ))}
+        </View>
+        <Text style={[styles.later, { color: g.mu }]}>{o.later(SKIN_IDS.length - ONBOARDING_SKINS.length)}</Text>
+        {wide ? next : null}
+      </ScrollView>
+      {wide ? null : <View style={styles.footer}>{next}</View>}
+    </View>
   );
 }
 
@@ -144,6 +145,10 @@ const STAGE_LOOKS = 640;
 
 const styles = StyleSheet.create({
   scroll: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 12 },
+  fill: { flex: 1 },
+  looksScroll: { paddingVertical: 12, gap: 4 },
+  looksTitle: { marginBottom: 8 },
+  footer: { alignItems: 'center', paddingVertical: 10 },
   brutalBtn: { minWidth: 240 },
   startBtn: { paddingVertical: 16, paddingHorizontal: 40, borderRadius: 14 },
   startBtnText: { color: '#FFF', fontSize: 18, fontWeight: '700' },
@@ -153,8 +158,8 @@ const styles = StyleSheet.create({
   rowText: { flex: 1 },
   bullet: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
   closing: { fontSize: 14, textAlign: 'center', marginTop: 4, marginBottom: 12 },
-  looks: { alignSelf: 'stretch', gap: 8 },
-  wideLooks: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'center', width: '100%', maxWidth: STAGE_LOOKS },
+  looks: { alignSelf: 'stretch', gap: 4 },
+  wideLooks: { gap: 8, flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'center', width: '100%', maxWidth: STAGE_LOOKS },
   wideScroll: { alignSelf: 'center', width: '100%', maxWidth: STAGE_CONTENT + 48 },
   wideLooksScroll: { alignSelf: 'center', width: '100%', maxWidth: STAGE_LOOKS + 48 },
   wideTitle: { alignSelf: 'stretch' },
