@@ -78,6 +78,7 @@
       "./plugins/withPlaySigning",
       "./plugins/withNativeDebugSymbols",
       "./plugins/withSelfUpdate",
+      "./plugins/withWordArt",
       [
         "expo-build-properties",
         {
