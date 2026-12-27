@@ -72,9 +72,9 @@ async function reveal(skin: SkinId, typed = 'xyz') {
 
 const picture = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('word-art').findByType(RN.Image).props.source;
 
-describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in the %s look', (skin) => {
-  const own = skin === 'vonal' ? LOOK_ART.line : skin === 'edes' ? LOOK_ART.sweet : LOOK_ART.radio;
-  const look = skin === 'vonal' ? 'line' : skin === 'edes' ? 'sweet' : 'radio';
+describe.each(['vonal', 'edes', 'radio', 'verseny'] as const)('Learn tab: word pictures in the %s look', (skin) => {
+  const own = skin === 'vonal' ? LOOK_ART.line : skin === 'edes' ? LOOK_ART.sweet : skin === 'verseny' ? LOOK_ART.race : LOOK_ART.radio;
+  const look = skin === 'vonal' ? 'line' : skin === 'edes' ? 'sweet' : skin === 'verseny' ? 'race' : 'radio';
   const background = (view: Awaited<ReturnType<typeof open>>) => RN.StyleSheet.flatten(view.getByTestId('word-art').props.style).backgroundColor;
   beforeEach(() => {
     jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => {});
@@ -93,11 +93,11 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
     expect(view.queryByTestId('look-art')).toBeNull();
   });
 
-  it("an A1 word shows the picture drawn in this look's style, on One line without a box", async () => {
+  it("an A1 word shows the picture drawn in this look's style, on One line and Race day without a box", async () => {
     const view = await open(skin, true);
     expect(picture(view)).toEqual(WORD_ART_LOOKS[look].cat.source);
-    for (const other of (['line', 'sweet', 'radio'] as const).filter((l) => l !== look)) expect(picture(view)).not.toEqual(WORD_ART_LOOKS[other].cat.source);
-    expect(!!background(view)).toBe(look !== 'line');
+    for (const other of (['line', 'sweet', 'radio', 'race'] as const).filter((l) => l !== look)) expect(picture(view)).not.toEqual(WORD_ART_LOOKS[other].cat.source);
+    expect(!!background(view)).toBe(look !== 'line' && look !== 'race');
   });
 
   it("a word this look has no drawing of keeps the look art, never another look's picture", async () => {
