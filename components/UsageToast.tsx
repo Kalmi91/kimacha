@@ -216,10 +216,12 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
 
 const styles = StyleSheet.create({
   // the content hangs from the slot's lower edge, so it slides down as the slot opens.
-  slot: { overflow: 'hidden', justifyContent: 'flex-end' },
+  slot: { overflow: 'hidden', justifyContent: 'flex-end', zIndex: 1 },
   content: { flexShrink: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
   origin: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
   // over the navigator, which is drawn after it. No elevation: Android draws its shadow as a grey bar across the header while the view fades.
+  // Same zIndex as the slot it is measured in: a zIndex that changes while the toast is up re-sorts the native siblings, Android
+  // takes the navigator out and puts it back, and the field being typed in loses its focus and the keyboard (every minute, 4.3.5).
   inHeader: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
   toast: { maxWidth: '90%' },
   pill: { borderRadius: 999 },

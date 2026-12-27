@@ -35,16 +35,19 @@ describe('data/wordArt.ts word pictures', () => {
 
   it('every picture file exists, is a webp under 14 KB, and the folder holds exactly the mapped files plus the default scene', () => {
     const bad: string[] = [];
+    // one numbered folder per map file (see data/wordArt.ts)
+    const files = (fs.readdirSync(DIR, { recursive: true }) as string[]).filter((f) => f.endsWith('.webp') && f !== 'default-scene.webp');
+    const fileOf = new Map(files.map((f) => [path.basename(f, '.webp'), path.join(DIR, f)]));
     for (const k of keys) {
-      const file = path.join(DIR, `${k}.webp`);
-      if (!fs.existsSync(file)) { bad.push(`${k}: no file`); continue; }
+      const file = fileOf.get(k);
+      if (!file) { bad.push(`${k}: no file`); continue; }
       const buf = fs.readFileSync(file);
       if (buf.length > MAX_BYTES) bad.push(`${k}: ${buf.length} bytes`);
       if (buf.subarray(0, 4).toString() !== 'RIFF' || buf.subarray(8, 12).toString() !== 'WEBP') bad.push(`${k}: not a webp`);
     }
     expect(bad).toEqual([]);
     expect(fs.statSync(path.join(DIR, 'default-scene.webp')).size).toBeLessThanOrEqual(MAX_BYTES);
-    expect(fs.readdirSync(DIR).filter((f) => f !== 'default-scene.webp').sort()).toEqual(keys.map((k) => `${k}.webp`).sort());
+    expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...keys].sort());
   });
 
   it('every picture is a separate source, none is the default scene', () => {
