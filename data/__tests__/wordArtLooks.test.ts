@@ -13,16 +13,24 @@ describe('data/wordArtLooks.ts', () => {
     const own = Object.keys(WORD_ART_LOOKS[look]);
     expect(own.length).toBeGreaterThanOrEqual(1262);
     const bad: string[] = [];
+    // a look's pictures may be split into numbered folders (see data/wordArt.ts)
+    const files = (fs.readdirSync(path.join(DIR, look), { recursive: true }) as string[]).filter((f) => f.endsWith('.webp'));
+    const fileOf = new Map(files.map((f) => [path.basename(f, '.webp'), f]));
     for (const k of own) {
       if (!WORD_ART[k]) bad.push(`${k}: no such picture`);
-      const buf = fs.readFileSync(path.join(DIR, look, `${k}.webp`));
+      const file = fileOf.get(k);
+      if (!file) {
+        bad.push(`${k}: no file`);
+        continue;
+      }
+      const buf = fs.readFileSync(path.join(DIR, look, file));
       // lossless webp: signature byte, width and height in 28 bits, then the alpha bit; Race day's
       // pictures bring their own ground, so they are not transparent
       if (buf.subarray(8, 16).toString() !== 'WEBPVP8L' || !!((buf.readUInt32LE(21) >>> 28) & 1) === (look === 'race')) bad.push(`${k}: wrong kind of webp`);
       if (buf.length > 16 * 1024) bad.push(`${k}: ${buf.length} bytes`);
     }
     expect(bad).toEqual([]);
-    expect(fs.readdirSync(path.join(DIR, look)).sort()).toEqual(own.map((k) => `${k}.webp`).sort());
+    expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...own].sort());
   });
 
   it('a look shows its own drawing or none, never the picture of another look', () => {
