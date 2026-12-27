@@ -94,6 +94,16 @@ describe('applyWebTestParams', () => {
     expect(card.introducedAt).toBe(card.lastReview);
   });
 
+  it('seed=done writes a finished later day: five words are new today, the others came earlier, nothing is due today', async () => {
+    const db = fakeDb();
+    await applyWebTestParams(db as never, { seed: 'done' });
+    const cards = db.upsertPcicCard.mock.calls.map(([c]) => c);
+    const today = cards[0].introducedAt;
+    expect(cards.filter((c) => c.introducedAt === today)).toHaveLength(5);
+    expect(cards.filter((c) => c.introducedAt < today)).toHaveLength(cards.length - 5);
+    expect(cards.every((c) => c.due > today)).toBe(true);
+  });
+
   it('without parameters it writes nothing', async () => {
     const db = fakeDb();
     await applyWebTestParams(db as never, {});

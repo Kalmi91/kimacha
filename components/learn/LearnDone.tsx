@@ -23,7 +23,7 @@ import type { Sm2Card } from '@/lib/sm2';
 import { useTheme } from '@/lib/ThemeContext';
 import { DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { useSkin } from '@/lib/useSkin';
-import { styles as pcicStyles } from './pcicStyles';
+import { SCREEN_PADDING, styles as pcicStyles } from './pcicStyles';
 
 type Props = {
   /** The count row and the level sheet, the same as over a card. */
@@ -154,7 +154,7 @@ function DayDone(props: Props) {
   const introducedCount = [...allCards.values()].filter(isIntroduced).length;
   const introducedPct = newOrder.length > 0 ? (introducedCount / newOrder.length) * 100 : 0;
   return (
-    <>
+    <ScrollView testID="learn-day-done" style={styles.scroll} contentContainerStyle={styles.dayContent} showsVerticalScrollIndicator={false}>
       <View style={pcicStyles.doneHeader}>
         {/* drawn badge (check mark + confetti) instead of the 🎉 emoji, in the neo-brutalist style. */}
         <DoneBadge />
@@ -217,13 +217,15 @@ function DayDone(props: Props) {
           </View>
         </View>
       )}
-    </>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { flex: 1 },
-  content: { gap: spacing.md, paddingBottom: spacing.lg },
+  // As wide as the screen, with the padding inside: a scroller clips at its edges, and a wide font reaches a little past the text column.
+  scroll: { flex: 1, marginHorizontal: -SCREEN_PADDING },
+  content: { gap: spacing.md, paddingHorizontal: SCREEN_PADDING, paddingBottom: spacing.lg },
+  dayContent: { gap: 16, paddingHorizontal: SCREEN_PADDING, paddingBottom: spacing.lg },
   words: { gap: spacing.sm },
   word: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, borderWidth: 1, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   target: { fontSize: fontSize.lg, fontWeight: fontWeight.bold, flexShrink: 1 },
