@@ -1,9 +1,10 @@
 // The gate of data/wordArt.ts (the Rooftop-night word pictures): every picture file exists, is a small webp and is used once,
-// every card id exists in its A1, A2, B1 or B2 list with an English meaning the generator saw for that picture; no card id has two pictures.
+// every card id exists in its level list with an English meaning the generator saw for that picture; no card id has two pictures;
+// and no card of the four languages is left without a picture (a card with a photo shows the photo).
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_SCENE, WORD_ART, wordArtFor } from '../wordArt';
-import { findPcicItem, levelOfItem, setPcicTarget, type PcicTarget } from '../pcic';
+import { findPcicItem, pcicItemsForLevel, PCIC_LEVELS, setPcicTarget, type PcicTarget } from '../pcic';
 import meanings from './wordArtMeanings.json';
 
 const DIR = path.resolve(__dirname, '..', '..', 'assets', 'word-art', 'rooftop');
@@ -13,15 +14,15 @@ const TARGET: Record<string, PcicTarget> = { h: 'hu', o: 'es', e: 'en', d: 'de' 
 // (the plural and the everyday synonym count: "the dogs", "mom", "cash", "cup").
 const MEANING: Record<string, RegExp> = {
   cat: /\bcats?\b/, dog: /\bdogs?\b/, mug: /\b(mug|cup)\b/, water: /\bwater\b/, coffee: /\bcoffee\b/, house: /\bhouses?\b/,
-  night: /\bnight\b/, mother: /\b(mother|mom)\b/, father: /\b(father|dad)\b/, friend: /\bfriends?\b/, family: /\bfamily\b/,
+  night: /\b(night|dark sky)\b/, mother: /\b(mother|mom|mama)\b/, father: /\b(father|dad)\b/, friend: /\bfriends?\b/, family: /\bfamily\b/,
   child: /\b(child|children)\b/, bread: /\bbread\b/, money: /\b(money|cash|banknote)\b/, beer: /\bbeer\b/, ticket: /\bticket\b/,
-  doctor: /\bdoctor\b/, street: /\bstreet\b/, bus: /\bbus\b/, train: /\btrain\b/, food: /\bfood\b/,
-  day: /\bdays?\b/, evening: /\bevening\b/, shop: /\b(shops?|store)\b/,
+  doctor: /\bdoctors?\b/, street: /\bstreets?\b/, bus: /\b(bus|buses)\b/, train: /\btrain\b/, food: /\b(food|meal)\b/,
+  day: /\bdays?\b/, evening: /\bevening\b/, shop: /\b(shops?|stores?)\b/,
 };
 const keys = Object.keys(WORD_ART);
 const MEANINGS = meanings as Record<string, string[]>;
 // What gen_map.py prints.
-const PICTURES = 5397;
+const PICTURES = 6742;
 
 describe('data/wordArt.ts word pictures', () => {
   afterEach(() => setPcicTarget('es'));
@@ -66,7 +67,7 @@ describe('data/wordArt.ts word pictures', () => {
     expect(wordArtFor('h1')).toBeUndefined();
   });
 
-  it('every id is a card of its A1, A2, B1 or B2 list, and its English meaning fits the picture', () => {
+  it('every id is a card of its language, and its English meaning fits the picture', () => {
     const bad: string[] = [];
     for (const k of keys) {
       for (const id of WORD_ART[k].ids) {
@@ -75,7 +76,6 @@ describe('data/wordArt.ts word pictures', () => {
         setPcicTarget(target);
         const item = findPcicItem(id);
         if (!item) bad.push(`${id}: no such card`);
-        else if (!['A1', 'A2', 'B1', 'B2'].includes(levelOfItem(id) ?? '')) bad.push(`${id}: not A1, A2, B1 or B2`);
         else if (item.image) bad.push(`${id}: the card has a photo`);
         else if (!MEANINGS[k]?.includes(item.en)) bad.push(`${id}: "${item.en}" is not a meaning of ${k}`);
         else if (MEANING[k] && !MEANING[k].test(item.en.toLowerCase())) bad.push(`${id}: "${item.en}" does not fit ${k}`);
@@ -84,8 +84,10 @@ describe('data/wordArt.ts word pictures', () => {
     expect(bad).toEqual([]);
   });
 
-  it('every picture has a Hungarian or a Spanish card', () => {
-    expect(keys.filter((k) => !WORD_ART[k].ids.some((id) => /^[ho]/.test(id)))).toEqual([]);
+  it.each(Object.values(TARGET))('every %s card has a picture or a photo, on every level', (target) => {
+    setPcicTarget(target);
+    const missing = PCIC_LEVELS.flatMap((level) => pcicItemsForLevel(level).filter((item) => !item.image && !wordArtFor(item.id)).map((item) => `${level} ${item.id}: ${item.en}`));
+    expect(missing).toEqual([]);
   });
 
   it('every picture of the generated map is a getter, so none is required at startup', () => {

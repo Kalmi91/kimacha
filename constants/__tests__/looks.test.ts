@@ -27,13 +27,13 @@ describe('the three looks', () => {
     }
   });
 
-  it('One line and Sweet have a night version, with the mockup colours by day (Sweet text in Lexend: Fredoka has no ő ű)', () => {
+  it("One line and Sweet have a night version, with the mockup colours by day (Sweet text in Lexend: Quicksand's lone I is a bare stroke)", () => {
     expect(SKINS.vonal.modes).toEqual(['light', 'dark']);
     expect(SKINS.edes.modes).toEqual(['light', 'dark']);
     expect(SKINS.vonal.colors.light).toMatchObject({ bg: '#FFFFFF', paper: '#FFFFFF', ink: '#15171C', mu: '#5B6069', a: '#15171C', onA: '#FFFFFF', border: '#E6E7EA' });
     expect(SKINS.edes.colors.light).toMatchObject({ bg: '#FFD3E4', paper: '#FFFFFF', ink: '#5A1238', mu: '#8A3F66', a: '#B5135B', onA: '#FFFFFF', b: '#FF8DB8', c: '#E3D0FF' });
     expect(SKINS.vonal.fonts).toEqual({ title: 'Jost', word: 'Jost', body: 'Jost' });
-    expect(SKINS.edes.fonts).toEqual({ title: 'Lexend', word: 'Pacifico', body: 'Lexend' });
+    expect(SKINS.edes.fonts).toEqual({ title: 'Lexend-SemiBold', word: 'Pacifico', body: 'Lexend' });
   });
 
   it('the red of One line is readable as a fill with white text', () => {

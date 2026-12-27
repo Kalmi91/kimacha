@@ -4,7 +4,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { lookArtFor } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
-import { wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -39,7 +39,7 @@ export default function RadioWordCard({ sides, itemId, target, colors, g }: Prop
   const size = fitLookWord(sides.word, 56, column - 40 - 70, 0.64, fontScale, 0.59);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
-  const picture = itemId && wordArtFor(itemId) ? itemId : undefined;
+  const picture = itemId && ownWordArtFor(itemId, 'radio') ? itemId : undefined;
   const scale = wide ? 1 : artScale(picture ? height : height - TAB_HEADER_HEIGHT, fontScale);
   const art = lookArtFor('radio', useSkin().mode);
   return (

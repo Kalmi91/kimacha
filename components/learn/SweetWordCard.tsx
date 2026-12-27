@@ -4,7 +4,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { lookArtFor } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
-import { wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -47,7 +47,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   const cup = lookArtFor('sweet', useSkin().mode);
-  const art = itemId && wordArtFor(itemId) ? itemId : undefined;
+  const art = itemId && ownWordArtFor(itemId, 'sweet') ? itemId : undefined;
   // beside the card (wide window) the cup is bigger and does not take the card's height
   // a word picture takes more height than the cup: at most three quarters, so that all of it is above the buttons
   const scale = wide ? 1.5 : Math.min(artScale(height - TAB_HEADER_HEIGHT, fontScale), art ? 0.75 : 1);
@@ -105,10 +105,10 @@ const styles = StyleSheet.create({
   bumpTop: { borderTopLeftRadius: 999, borderTopRightRadius: 999 },
   bumpBottom: { borderBottomLeftRadius: 999, borderBottomRightRadius: 999 },
   card: { width: '100%', paddingVertical: 10, paddingHorizontal: 20, alignItems: 'center', gap: 6 },
-  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15 },
-  meaning: { fontSize: 20, textAlign: 'center' },
+  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15, fontWeight: '700' },
+  meaning: { fontSize: 20, fontWeight: '600', textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   word: { flexShrink: 1, textAlign: 'center' },
-  example: { fontSize: 20, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  example: { fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
   exampleTr: { fontSize: 16, lineHeight: 22, textAlign: 'center' },
 });

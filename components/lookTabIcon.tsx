@@ -25,7 +25,7 @@ export function lookTabIcon(name: SymbolViewProps['name'], focused: boolean, loo
   if (bar) {
     const slanted = look === 'race';
     return (
-      <View testID="tab-icon-active" collapsable={false} style={[styles.square, slanted ? null : { backgroundColor: bar.active }, look === 'folk' && styles.circle]}>
+      <View testID="tab-icon-active" collapsable={false} style={[styles.square, slanted ? null : { backgroundColor: bar.active }, look === 'folk' && styles.round]}>
         {slanted ? <SlantFill color={bar.active} cut={10} /> : null}
         <SymbolView name={name} tintColor={bar.onActive} size={28} weight={light} />
       </View>
@@ -57,6 +57,7 @@ export function lookTabIcon(name: SymbolViewProps['name'], focused: boolean, loo
 const styles = StyleSheet.create({
   capsule: { width: 54, maxWidth: '100%', height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   capsuleClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 17, overflow: 'hidden' },
-  circle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  circle: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   square: { width: 48, height: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  round: { borderRadius: 24 },
 });
