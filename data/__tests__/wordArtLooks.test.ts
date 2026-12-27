@@ -24,6 +24,10 @@ describe('data/wordArtLooks.ts', () => {
     expect(fs.readdirSync(path.join(DIR, look)).sort()).toEqual(own.map((k) => `${k}.webp`).sort());
   });
 
+  it('One line has its own drawing for every picture of the map', () => {
+    expect(Object.keys(WORD_ART).filter((k) => !WORD_ART_LOOKS.line[k])).toEqual([]);
+  });
+
   it('a look shows its own drawing or none, never the picture of another look', () => {
     for (const look of LOOKS) {
       const wrong = Object.keys(WORD_ART).filter((k) => ownWordArtFor(WORD_ART[k].ids[0], look) !== WORD_ART_LOOKS[look][k]?.source);
