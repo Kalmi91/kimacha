@@ -45,8 +45,8 @@ const MAX_FONT_SCALE = 1.15;
 const MIN_SCALE = 0.75;
 const COLUMN_GAP = 9;
 const WORD_GAP = 3;
-// What stands beside the title row in the navigator's header: its margin, the gap, the feedback button and its margin.
-const BESIDE_TITLE = 16 + 8 + 48 + 20;
+// What stands beside the title row in the navigator's header: the title's margin on both sides, the feedback button and its margin.
+const BESIDE_TITLE = 2 * 16 + 48 + 20;
 
 /** The scale at which the four counts fit in one line of `room` px: a cut number would be a wrong number. */
 export function lineScale(room: number, fontScale: number, columns: Pick<Column, 'value' | 'small' | 'label'>[]): number {
