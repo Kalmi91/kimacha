@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
@@ -18,6 +18,7 @@ import { sourceFor } from '@/lib/languagePair';
 import { countLearningToday } from '@/lib/learningDay';
 import type { RoundStats } from '@/components/grammar/GrammarDrill';
 import { useDockSlot } from '@/components/learn/DockSlot';
+import { kindSeenKey } from '@/lib/grammar/kindRounds';
 import { withTopicAliases } from '@/lib/grammar/topicAlias';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
@@ -30,6 +31,9 @@ export type ProgressRow = { itemId: string; state: string; data: unknown };
 // Buttons appear in this order, only for the kinds
 // the lesson has items for.
 export const KIND_ORDER: GrammarKind[] = ['choice', 'article', 'match', 'form', 'why', 'transform', 'spot', 'order', 'dictation', 'noun', 'opencloze', 'fix', 'bank', 'write'];
+
+// one object, so a kind without a row does not change identity on every saved answer
+const NONE_SEEN: Record<string, number> = {};
 
 export function useGrammarTopic() {
   const { theme } = useTheme();
@@ -61,9 +65,6 @@ export function useGrammarTopic() {
   // the V2 lesson's single (play → stop) button for reading lesson.speak
   // aloud; it stops on button press, on a phase change and on unmount.
   const [speaking, setSpeaking] = useState(false);
-  // how many times each transform item has been practiced (itemId -> n);
-  // this decides the order of the next round of 10 (least practiced first).
-  const [transformSeen, setTransformSeen] = useState<Record<string, number>>({});
   // the lesson's progress rows (game_progress), from which each kind gets
   // its best finished round (best) and its abandoned round (run);
   // the lesson % is the average over ALL kinds (lib/grammar/lessonScore.ts), a kind not yet done counts as 0.
@@ -84,12 +85,8 @@ export function useGrammarTopic() {
     const loadedLesson = lessonFor(target, String(topicId)) ?? null;
     setLesson(loadedLesson);
     if (loadedLesson) {
-      // before the round starts, load how many times each transform item
-      // has been practiced, so the least practiced can come first.
       // the rows of a lesson merged into this one count as this lesson's (lib/grammar/topicAlias.ts)
       const progressRows = withTopicAliases(await db.getGameProgress(GRAMMAR_PROGRESS_KEY));
-      const seenRow = progressRows.find((r) => r.itemId === `${String(topicId)}:transform:seen`);
-      setTransformSeen((seenRow?.data as Record<string, number>) ?? {});
       // the kinds' best/run/old rows come from the same query.
       setProgressRows(progressRows);
       // if the app was closed during this practice, reopen in it (the round continues from the saved run).
@@ -112,7 +109,6 @@ export function useGrammarTopic() {
         }
       }
     } else {
-      setTransformSeen({});
       setProgressRows([]);
     }
     setDrillResumeReady(true);
@@ -179,6 +175,12 @@ export function useGrammarTopic() {
   const lessonScoreOf = (rows: ProgressRow[]) =>
     lessonScore(scoredKinds(lesson!).map((k) => kindProgressFromRows(rows, String(topicId), k)));
 
+  // how many times each item of the current kind has been practised (itemId -> n): the next round takes the least practised
+  const kindSeen = useMemo(
+    () => (progressRows.find((r) => r.itemId === kindSeenKey(String(topicId), drillKind))?.data as Record<string, number> | undefined) ?? NONE_SEEN,
+    [progressRows, topicId, drillKind]
+  );
+
   const finish = async (correct: number, total: number, roundItemIds?: string[]) => {
     setPrevPct(lessonScoreOf(progressRows));
     setScore({ correct, total });
@@ -197,11 +199,10 @@ export function useGrammarTopic() {
     saveRow(kindRunKey(String(topicId), drillKind), 'run', null);
     // the round's items become "practiced", right and wrong answers
     // both count; one write at the end of the round, not per item.
-    if (drillKind === 'transform' && roundItemIds && roundItemIds.length) {
-      const updated = { ...transformSeen };
+    if (roundItemIds && roundItemIds.length) {
+      const updated = { ...kindSeen };
       for (const id of roundItemIds) updated[id] = (updated[id] ?? 0) + 1;
-      setTransformSeen(updated);
-      persistRow(GRAMMAR_PROGRESS_KEY, `${String(topicId)}:transform:seen`, 'seen', updated);
+      saveRow(kindSeenKey(String(topicId), drillKind), 'seen', updated);
     }
   };
 
@@ -226,7 +227,7 @@ export function useGrammarTopic() {
     dock,
     scrollRef,
     speaking,
-    transformSeen,
+    kindSeen,
     progressRows,
     roundStats,
     setRoundStats,

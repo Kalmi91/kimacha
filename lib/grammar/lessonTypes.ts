@@ -35,6 +35,25 @@ export type TenseId =
   | 'pluscuamperfecto'
   | 'subjuntivo-perfecto'
   | 'futuro-condicional-perfecto'
+  // Spanish sentence rewrites that are not a change of tense (number, voice, one sentence out of two ...)
+  | 'singular'
+  | 'plural'
+  | 'afirmativa'
+  | 'negativa'
+  | 'activa'
+  | 'pasiva'
+  | 'se'
+  | 'subjuntivo-imperfecto'
+  | 'dos-frases'
+  | 'una-frase'
+  | 'oracion'
+  | 'infinitivo'
+  | 'gerundio'
+  | 'participio'
+  | 'sustantivo'
+  | 'pronombre'
+  | 'neutra'
+  | 'enfasis'
   // English lessons (E195): the forms a sentence is rewritten between
   | 'en-statement'
   | 'en-negative'
@@ -55,6 +74,24 @@ export const TENSE_IDS: readonly TenseId[] = [
   'pluscuamperfecto',
   'subjuntivo-perfecto',
   'futuro-condicional-perfecto',
+  'singular',
+  'plural',
+  'afirmativa',
+  'negativa',
+  'activa',
+  'pasiva',
+  'se',
+  'subjuntivo-imperfecto',
+  'dos-frases',
+  'una-frase',
+  'oracion',
+  'infinitivo',
+  'gerundio',
+  'participio',
+  'sustantivo',
+  'pronombre',
+  'neutra',
+  'enfasis',
   'en-statement',
   'en-negative',
   'en-question',
@@ -92,6 +129,24 @@ export const TENSE_NAMES: Record<TenseId, Lang4> = {
     hu: 'befejezett jövő idő és feltételes múlt',
     de: 'Futur II und Konditional II',
   },
+  singular: { en: 'singular', es: 'singular', hu: 'egyes szám', de: 'Singular' },
+  plural: { en: 'plural', es: 'plural', hu: 'többes szám', de: 'Plural' },
+  afirmativa: { en: 'affirmative form', es: 'forma afirmativa', hu: 'állító alak', de: 'bejahte Form' },
+  negativa: { en: 'negative form', es: 'forma negativa', hu: 'tagadó alak', de: 'verneinte Form' },
+  activa: { en: 'active voice', es: 'voz activa', hu: 'cselekvő alak', de: 'Aktiv' },
+  pasiva: { en: 'passive voice with ser', es: 'voz pasiva con ser', hu: 'szenvedő alak (ser)', de: 'Passiv mit ser' },
+  se: { en: 'form with se', es: 'forma con se', hu: 'se-szerkezet', de: 'Form mit se' },
+  'subjuntivo-imperfecto': { en: 'imperfect subjunctive', es: 'Pretérito imperfecto de subjuntivo', hu: 'múlt idejű kötőmód', de: 'Subjuntivo (Imperfekt)' },
+  'dos-frases': { en: 'form with two sentences', es: 'dos frases', hu: 'két mondat', de: 'zwei Sätze' },
+  'una-frase': { en: 'form of one sentence', es: 'una sola frase', hu: 'egyetlen mondat', de: 'ein einziger Satz' },
+  oracion: { en: 'form with a full clause', es: 'oración con verbo conjugado', hu: 'ragozott igés mondatrész', de: 'Form mit konjugiertem Verb' },
+  infinitivo: { en: 'form with an infinitive', es: 'forma con infinitivo', hu: 'főnévi igeneves alak', de: 'Form mit Infinitiv' },
+  gerundio: { en: 'form with a gerund', es: 'forma con gerundio', hu: 'gerundiumos alak', de: 'Form mit Gerundium' },
+  participio: { en: 'form with a participle', es: 'forma con participio', hu: 'melléknévi igeneves alak', de: 'Form mit Partizip' },
+  sustantivo: { en: 'form with a noun', es: 'forma con sustantivo', hu: 'főneves alak', de: 'Form mit Substantiv' },
+  pronombre: { en: 'form with a pronoun', es: 'forma con pronombre', hu: 'névmásos alak', de: 'Form mit Pronomen' },
+  neutra: { en: 'neutral form', es: 'forma neutra', hu: 'semleges alak', de: 'neutrale Form' },
+  enfasis: { en: 'emphatic form', es: 'forma enfática', hu: 'nyomatékos alak', de: 'betonte Form' },
   'en-statement': { en: 'statement', es: 'afirmación', hu: 'állító mondat', de: 'Aussagesatz' },
   'en-negative': { en: 'negative sentence', es: 'negación', hu: 'tagadó mondat', de: 'verneinter Satz' },
   'en-question': { en: 'question', es: 'pregunta', hu: 'kérdő mondat', de: 'Fragesatz' },

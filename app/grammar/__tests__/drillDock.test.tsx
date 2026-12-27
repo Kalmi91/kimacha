@@ -27,12 +27,11 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { getDb } from '@/lib/database.web';
 import { GRAMMAR_PROGRESS_KEY } from '@/lib/grammar/syllabus';
-import { buildGrammarRound } from '@/lib/games/grammarChoice';
 import { getGrammarTopic, isFormItem } from '@/lib/games/content';
-import { hashString } from '@/lib/shuffle';
 import { speechLang } from '@/lib/languages';
 import { speak } from '@/lib/speech';
 import GrammarLessonScreen from '../[topic]';
+import { kindRound } from '@/test-utils/kindRound';
 import { makeFlush } from '@/test-utils/flush';
 
 const flush = makeFlush(3);
@@ -115,9 +114,7 @@ describe('grammar drill: the correct conjugated form is spoken', () => {
   // the clock is fixed, and FIRST is the answer of the round's first form item.
   const NOW = 1700000000000;
   const FIRST = (
-    buildGrammarRound(getGrammarTopic('es', 'ser-estar')!, hashString(`ser-estar:${NOW}`)).find((r) =>
-      isFormItem(r.item as never)
-    )!.item as { answer: string }
+    kindRound(getGrammarTopic('es', 'ser-estar')!, 'form', NOW, (r) => isFormItem(r.item as never))[0].item as { answer: string }
   ).answer;
   beforeEach(() => {
     (speak as jest.Mock).mockClear();

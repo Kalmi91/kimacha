@@ -519,6 +519,13 @@
         "en": "call me (llamar + me, command)",
         "es": "llámame (imperativo de llamar + me)"
       }
+    },
+    {
+      "word": "dimitido",
+      "gloss": {
+        "en": "resigned",
+        "es": "participio de dimitir: dejar un cargo"
+      }
     }
   ],
   "items": [
@@ -1428,6 +1435,951 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "sp2-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "Ana has arrived safely. (Begin: Me alegro de que…)",
+        "es": "Ana ha llegado bien."
+      },
+      "answer": "Me alegro de que Ana haya llegado bien.",
+      "accept": [
+        "Me alegra que Ana haya llegado bien."
+      ],
+      "wordIds": [
+        "105",
+        "149",
+        "3",
+        "812"
+      ],
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya llegado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya llegado)."
+      }
+    },
+    {
+      "id": "sp2-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "The neighbours have moved. (Begin: No creo que…)",
+        "es": "Los vecinos se han mudado."
+      },
+      "answer": "No creo que los vecinos se hayan mudado.",
+      "accept": [
+        "No creo que se hayan mudado los vecinos."
+      ],
+      "wordIds": [
+        "385",
+        "105",
+        "1065",
+        "215"
+      ],
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (se hayan mudado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (se hayan mudado)."
+      }
+    },
+    {
+      "id": "sp2-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "You have lost your passport. (Begin: Es una pena que…)",
+        "es": "Has perdido el pasaporte."
+      },
+      "answer": "Es una pena que hayas perdido el pasaporte.",
+      "accept": [
+        "Es una pena que tú hayas perdido el pasaporte."
+      ],
+      "wordIds": [
+        "105",
+        "233"
+      ],
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (hayas perdido).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (hayas perdido)."
+      }
+    },
+    {
+      "id": "sp2-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "We have solved the problem. (Begin: Ojalá…)",
+        "es": "Hemos resuelto el problema."
+      },
+      "answer": "Ojalá hayamos resuelto el problema.",
+      "accept": [
+        "Ojalá que hayamos resuelto el problema."
+      ],
+      "wordIds": [
+        "105",
+        "481",
+        "789"
+      ],
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (hayamos resuelto).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (hayamos resuelto)."
+      }
+    },
+    {
+      "id": "sp2-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "Someone has seen my dog. (Begin: Espero que…)",
+        "es": "Alguien ha visto mi perro."
+      },
+      "answer": "Espero que alguien haya visto mi perro.",
+      "accept": [
+        "Espero que alguien haya visto a mi perro."
+      ],
+      "wordIds": [
+        "163",
+        "105",
+        "78",
+        "150"
+      ],
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya visto).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya visto)."
+      }
+    },
+    {
+      "id": "sp2-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "It bothers me that they haven't let us know. (Begin: Me molestó…)",
+        "es": "Me molesta que no hayan avisado."
+      },
+      "answer": "Me molestó que no hubieran avisado.",
+      "accept": [
+        "Me molestó que no hubiesen avisado."
+      ],
+      "wordIds": [
+        "765",
+        "105",
+        "1633"
+      ],
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubieran avisado).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubieran avisado)."
+      }
+    },
+    {
+      "id": "sp2-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "It is strange that Luis hasn't called. (Begin: Era raro…)",
+        "es": "Es raro que Luis no haya llamado."
+      },
+      "answer": "Era raro que Luis no hubiera llamado.",
+      "accept": [
+        "Era raro que Luis no hubiese llamado."
+      ],
+      "wordIds": [
+        "879",
+        "105",
+        "89",
+        "11"
+      ],
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubiera llamado).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubiera llamado)."
+      }
+    },
+    {
+      "id": "sp2-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I doubt that you have read the contract. (Begin: Dudaba…)",
+        "es": "Dudo que hayas leído el contrato."
+      },
+      "answer": "Dudaba que hubieras leído el contrato.",
+      "accept": [
+        "Dudaba que hubieses leído el contrato."
+      ],
+      "wordIds": [
+        "817",
+        "105",
+        "145",
+        "1347"
+      ],
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubieras leído).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubieras leído)."
+      }
+    },
+    {
+      "id": "sp2-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I hope I have passed the exam. (Now wish for what did not happen.)",
+        "es": "Ojalá haya aprobado el examen."
+      },
+      "answer": "Ojalá hubiera aprobado el examen.",
+      "accept": [
+        "Ojalá hubiese aprobado el examen."
+      ],
+      "wordIds": [
+        "789",
+        "105",
+        "781"
+      ],
+      "why": {
+        "en": "Something that did not happen in the past: hubiera + participle (ojalá hubiera aprobado).",
+        "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá hubiera aprobado)."
+      }
+    },
+    {
+      "id": "sp2-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I don't think they have lied to us. (Begin: No creía…)",
+        "es": "No creo que nos hayan mentido."
+      },
+      "answer": "No creía que nos hubieran mentido.",
+      "accept": [
+        "No creía que nos hubiesen mentido."
+      ],
+      "wordIds": [
+        "215",
+        "105",
+        "1220"
+      ],
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubieran mentido).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubieran mentido)."
+      }
+    },
+    {
+      "id": "sp2-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me alegro de que ___ encontrado trabajo; ojalá lo ___ encontrado antes. (haber, tú)",
+      "answers": [
+        "hayas",
+        "hubieras"
+      ],
+      "accept": [
+        [],
+        [
+          "hubieses"
+        ]
+      ],
+      "tr": {
+        "en": "I'm glad you have found a job; I wish you had found it earlier.",
+        "es": "Me alegro de que hayas encontrado trabajo; ojalá lo hubieras encontrado antes. (haber, tú)"
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (hayas encontrado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (hayas encontrado)."
+      }
+    },
+    {
+      "id": "sp2-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ojalá ___ salido antes; es posible que ya ___ perdido el vuelo. (haber, nosotros)",
+      "answers": [
+        "hubiéramos",
+        "hayamos"
+      ],
+      "accept": [
+        [
+          "hubiésemos"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "I wish we had left earlier; it is possible that we have already missed the flight.",
+        "es": "Ojalá hubiéramos salido antes; es posible que ya hayamos perdido el vuelo. (haber, nosotros)"
+      },
+      "why": {
+        "en": "Something that did not happen in the past: hubiera + participle (ojalá hubiéramos salido).",
+        "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá hubiéramos salido)."
+      }
+    },
+    {
+      "id": "sp2-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando ___ terminado la obra, dudo que el teatro ___ igual. (haber; seguir)",
+      "answers": [
+        "hayan",
+        "siga"
+      ],
+      "tr": {
+        "en": "When they have finished the work, I doubt that the theatre will be the same.",
+        "es": "Cuando hayan terminado la obra, dudo que el teatro siga igual. (haber; seguir)"
+      },
+      "why": {
+        "en": "Cuando + something completed in the future takes haya + participle (hayan terminado).",
+        "es": "Cuando + futuro ya terminado lleva haya + participio (hayan terminado)."
+      }
+    },
+    {
+      "id": "sp2-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Sé que Marta ___ vuelto, pero no creo que ___ deshecho la maleta. (haber)",
+      "answers": [
+        "ha",
+        "haya"
+      ],
+      "tr": {
+        "en": "I know that Marta has come back, but I don't think she has unpacked.",
+        "es": "Sé que Marta ha vuelto, pero no creo que haya deshecho la maleta. (haber)"
+      },
+      "why": {
+        "en": "It is a certain fact, so it takes the indicative (sé que ha vuelto).",
+        "es": "Es un hecho seguro, por eso va en indicativo (sé que ha vuelto)."
+      }
+    },
+    {
+      "id": "sp2-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me sorprendió que nadie ___ dicho nada; esperaba que ___ protestado. (haber)",
+      "answers": [
+        "hubiera",
+        "hubieran"
+      ],
+      "accept": [
+        [
+          "hubiese"
+        ],
+        [
+          "hubiesen"
+        ]
+      ],
+      "tr": {
+        "en": "I was surprised that nobody had said anything; I expected them to have protested.",
+        "es": "Me sorprendió que nadie hubiera dicho nada; esperaba que hubieran protestado. (haber)"
+      },
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubiera dicho).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubiera dicho)."
+      }
+    },
+    {
+      "id": "sp2-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es posible que los ladrones ___ ___ por el balcón. (haber; entrar)",
+      "answers": [
+        "hayan",
+        "entrado"
+      ],
+      "tr": {
+        "en": "It is possible that the thieves came in through the balcony.",
+        "es": "Es posible que los ladrones hayan entrado por el balcón. (haber; entrar)"
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (hayan entrado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (hayan entrado)."
+      }
+    },
+    {
+      "id": "sp2-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Busco a alguien que ___ ___ en Perú. (haber; vivir)",
+      "answers": [
+        "haya",
+        "vivido"
+      ],
+      "tr": {
+        "en": "I am looking for someone who has lived in Peru.",
+        "es": "Busco a alguien que haya vivido en Perú. (haber; vivir)"
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya vivido).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya vivido)."
+      }
+    },
+    {
+      "id": "sp2-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Habló como si no ___ ___ nada. (haber; pasar)",
+      "answers": [
+        "hubiera",
+        "pasado"
+      ],
+      "accept": [
+        [
+          "hubiese"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "He spoke as if nothing had happened.",
+        "es": "Habló como si no hubiera pasado nada. (haber; pasar)"
+      },
+      "why": {
+        "en": "Something that did not happen in the past: hubiera + participle (como si no hubiera pasado).",
+        "es": "Algo que no pasó en el pasado: hubiera + participio (como si no hubiera pasado)."
+      }
+    },
+    {
+      "id": "sp2-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Te llamaré en cuanto ___ ___ con el abogado. (haber, yo; hablar)",
+      "answers": [
+        "haya",
+        "hablado"
+      ],
+      "tr": {
+        "en": "I'll call you as soon as I have spoken to the lawyer.",
+        "es": "Te llamaré en cuanto haya hablado con el abogado. (haber, yo; hablar)"
+      },
+      "why": {
+        "en": "Cuando + something completed in the future takes haya + participle (haya hablado).",
+        "es": "Cuando + futuro ya terminado lleva haya + participio (haya hablado)."
+      }
+    },
+    {
+      "id": "sp2-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No había nadie que ___ ___ el accidente. (haber; ver)",
+      "answers": [
+        "hubiera",
+        "visto"
+      ],
+      "accept": [
+        [
+          "hubiese"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "There was nobody who had seen the accident.",
+        "es": "No había nadie que hubiera visto el accidente. (haber; ver)"
+      },
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubiera visto).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubiera visto)."
+      }
+    },
+    {
+      "id": "sp2-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "No creo que ellos han pagado la cuenta.",
+      "wrongIndex": 4,
+      "answer": "hayan",
+      "explain": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (hayan pagado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (hayan pagado)."
+      },
+      "tr": {
+        "en": "I don't think they have paid the bill.",
+        "es": "No creo que ellos hayan pagado la cuenta."
+      }
+    },
+    {
+      "id": "sp2-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá lo había sabido yo antes.",
+      "wrongIndex": 2,
+      "answer": "hubiera",
+      "explain": {
+        "en": "Something that did not happen in the past: hubiera + participle (ojalá lo hubiera sabido).",
+        "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá lo hubiera sabido)."
+      },
+      "tr": {
+        "en": "I wish I had known it earlier.",
+        "es": "Ojalá lo hubiera sabido yo antes."
+      }
+    },
+    {
+      "id": "sp2-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me gustó que hayas preparado la cena.",
+      "wrongIndex": 3,
+      "answer": "hubieras",
+      "explain": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (me gustó que hubieras).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (me gustó que hubieras)."
+      },
+      "tr": {
+        "en": "I liked that you had prepared dinner.",
+        "es": "Me gustó que hubieras preparado la cena."
+      }
+    },
+    {
+      "id": "sp2-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá que mi hija haya escribido ya.",
+      "wrongIndex": 5,
+      "answer": "escrito",
+      "explain": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya escrito).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya escrito)."
+      },
+      "tr": {
+        "en": "I hope my daughter has already written.",
+        "es": "Ojalá que mi hija haya escrito ya."
+      }
+    },
+    {
+      "id": "sp2-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Estoy seguro de que hayan mentido.",
+      "wrongIndex": 4,
+      "answer": "han",
+      "explain": {
+        "en": "It is a certain fact, so it takes the indicative (estoy seguro de que han mentido).",
+        "es": "Es un hecho seguro, por eso va en indicativo (estoy seguro de que han mentido)."
+      },
+      "tr": {
+        "en": "I am sure that they have lied.",
+        "es": "Estoy seguro de que han mentido."
+      }
+    },
+    {
+      "id": "sp2-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando has comido, sal a jugar.",
+      "wrongIndex": 1,
+      "answer": "hayas",
+      "explain": {
+        "en": "Cuando + something completed in the future takes haya + participle (cuando hayas comido).",
+        "es": "Cuando + futuro ya terminado lleva haya + participio (cuando hayas comido)."
+      },
+      "tr": {
+        "en": "When you have eaten, go out and play.",
+        "es": "Cuando hayas comido, sal a jugar."
+      }
+    },
+    {
+      "id": "sp2-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es una lástima que nosotros no hemos ganado.",
+      "wrongIndex": 6,
+      "answer": "hayamos",
+      "explain": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (hayamos ganado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (hayamos ganado)."
+      },
+      "tr": {
+        "en": "It's a pity that we haven't won.",
+        "es": "Es una lástima que nosotros no hayamos ganado."
+      }
+    },
+    {
+      "id": "sp2-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Dudaba que el tren haya salido.",
+      "wrongIndex": 4,
+      "answer": "hubiera",
+      "explain": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (dudaba que hubiera salido).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (dudaba que hubiera salido)."
+      },
+      "tr": {
+        "en": "I doubted that the train had left.",
+        "es": "Dudaba que el tren hubiera salido."
+      }
+    },
+    {
+      "id": "sp2-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quizás se hayan perdidos en el bosque.",
+      "wrongIndex": 3,
+      "answer": "perdido",
+      "explain": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (se hayan perdido, el participio no cambia).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (se hayan perdido, el participio no cambia)."
+      },
+      "tr": {
+        "en": "Perhaps they have got lost in the forest.",
+        "es": "Quizás se hayan perdido en el bosque."
+      }
+    },
+    {
+      "id": "sp2-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá yo he nacido en otra época.",
+      "wrongIndex": 2,
+      "answer": "hubiera",
+      "explain": {
+        "en": "Something that did not happen in the past: hubiera + participle (ojalá hubiera nacido).",
+        "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá hubiera nacido)."
+      },
+      "tr": {
+        "en": "I wish I had been born in another era.",
+        "es": "Ojalá yo hubiera nacido en otra época."
+      }
+    },
+    {
+      "id": "sp2-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "romper",
+        "morir"
+      ],
+      "es": "Dudo que el museo ya ___.",
+      "word": "abrir",
+      "answer": "haya abierto",
+      "tr": {
+        "en": "I doubt that the museum has opened yet.",
+        "es": "Dudo que el museo ya haya abierto."
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya abierto).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya abierto)."
+      }
+    },
+    {
+      "id": "sp2-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "romper",
+        "morir"
+      ],
+      "es": "Siento que se te ___ el reloj.",
+      "word": "romper",
+      "answer": "haya roto",
+      "tr": {
+        "en": "I'm sorry that your watch has broken.",
+        "es": "Siento que se te haya roto el reloj."
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (se te haya roto).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (se te haya roto)."
+      }
+    },
+    {
+      "id": "sp2-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "romper",
+        "morir"
+      ],
+      "es": "Es una pena que tu perro ___.",
+      "word": "morir",
+      "answer": "haya muerto",
+      "tr": {
+        "en": "It is a pity that your dog has died.",
+        "es": "Es una pena que tu perro haya muerto."
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya muerto).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya muerto)."
+      }
+    },
+    {
+      "id": "sp2-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ayudar",
+        "comer",
+        "ver"
+      ],
+      "es": "Me alegra mucho que me ___.",
+      "word": "ayudar",
+      "answer": "hayas ayudado",
+      "tr": {
+        "en": "I am very glad that you have helped me.",
+        "es": "Me alegra mucho que me hayas ayudado."
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (me hayas ayudado).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (me hayas ayudado)."
+      }
+    },
+    {
+      "id": "sp2-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ayudar",
+        "comer",
+        "ver"
+      ],
+      "es": "Ojalá no ___ tanto anoche.",
+      "word": "comer",
+      "answer": "hubiéramos comido",
+      "tr": {
+        "en": "I wish we hadn't eaten so much last night.",
+        "es": "Ojalá no hubiéramos comido tanto anoche."
+      },
+      "why": {
+        "en": "Something that did not happen in the past: hubiera + participle (ojalá no hubiéramos comido).",
+        "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá no hubiéramos comido)."
+      }
+    },
+    {
+      "id": "sp2-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ayudar",
+        "comer",
+        "ver"
+      ],
+      "es": "Es la persona más amable que yo ___.",
+      "word": "ver",
+      "answer": "haya visto",
+      "tr": {
+        "en": "She is the kindest person I have ever seen.",
+        "es": "Es la persona más amable que yo haya visto."
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya visto).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya visto)."
+      }
+    },
+    {
+      "id": "sp2-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "haya",
+        "hubiera",
+        "ha"
+      ],
+      "es": "Mi padre negó que ___ vendido el terreno.",
+      "word": "hubiera",
+      "answer": "hubiera",
+      "tr": {
+        "en": "My father denied that he had sold the land.",
+        "es": "Mi padre negó que hubiera vendido el terreno."
+      },
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (negó que hubiera).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (negó que hubiera)."
+      }
+    },
+    {
+      "id": "sp2-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "haya",
+        "hubiera",
+        "ha"
+      ],
+      "es": "No me extraña que Carlos ___ dimitido.",
+      "word": "haya",
+      "answer": "haya",
+      "tr": {
+        "en": "I'm not surprised that Carlos has resigned.",
+        "es": "No me extraña que Carlos haya dimitido."
+      },
+      "why": {
+        "en": "The main verb is present or future and the action is earlier: haya + participle (haya dimitido).",
+        "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (haya dimitido)."
+      }
+    },
+    {
+      "id": "sp2-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "haya",
+        "hubiera",
+        "ha"
+      ],
+      "es": "Está claro que la reunión ___ sido un desastre.",
+      "word": "ha",
+      "answer": "ha",
+      "tr": {
+        "en": "It is clear that the meeting was a disaster.",
+        "es": "Está claro que la reunión ha sido un desastre."
+      },
+      "why": {
+        "en": "It is a certain fact, so it takes the indicative (está claro que ha sido).",
+        "es": "Es un hecho seguro, por eso va en indicativo (está claro que ha sido)."
+      }
+    },
+    {
+      "id": "sp2-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poner",
+        "decir",
+        "hacer"
+      ],
+      "es": "Me extrañó que Ana no me ___ la verdad.",
+      "word": "decir",
+      "answer": "hubiera dicho",
+      "tr": {
+        "en": "I found it odd that Ana hadn't told me the truth.",
+        "es": "Me extrañó que Ana no me hubiera dicho la verdad."
+      },
+      "why": {
+        "en": "The main verb is past and the action is earlier: hubiera + participle (hubiera dicho).",
+        "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (hubiera dicho)."
+      }
+    },
+    {
+      "id": "sp2-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I hope you have slept well.",
+        "es": "Espero que hayas dormido bien."
+      },
+      "es": "Espero que hayas dormido bien."
+    },
+    {
+      "id": "sp2-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish I had met you earlier.",
+        "es": "Ojalá te hubiera conocido antes."
+      },
+      "es": "Ojalá te hubiera conocido antes."
+    },
+    {
+      "id": "sp2-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is possible that they have already left.",
+        "es": "Es posible que ya se hayan ido."
+      },
+      "es": "Es posible que ya se hayan ido."
+    },
+    {
+      "id": "sp2-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't think it was a mistake.",
+        "es": "No creo que haya sido un error."
+      },
+      "es": "No creo que haya sido un error."
+    },
+    {
+      "id": "sp2-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish you had seen his face.",
+        "es": "Ojalá hubieras visto su cara."
+      },
+      "es": "Ojalá hubieras visto su cara."
+    },
+    {
+      "id": "sp2-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm surprised they haven't answered.",
+        "es": "Me extraña que no hayan contestado."
+      },
+      "es": "Me extraña que no hayan contestado."
+    },
+    {
+      "id": "sp2-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We feared that something serious had happened.",
+        "es": "Temíamos que hubiera pasado algo grave."
+      },
+      "es": "Temíamos que hubiera pasado algo grave.",
+      "accept": [
+        "Temíamos que algo grave hubiera pasado"
+      ]
+    },
+    {
+      "id": "sp2-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When we have had dinner, we'll watch the film.",
+        "es": "Cuando hayamos cenado, veremos la película."
+      },
+      "es": "Cuando hayamos cenado, veremos la película.",
+      "accept": [
+        "Veremos la película cuando hayamos cenado"
+      ]
+    },
+    {
+      "id": "sp2-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm glad that everyone has come.",
+        "es": "Me alegra que hayan venido todos."
+      },
+      "es": "Me alegra que hayan venido todos.",
+      "accept": [
+        "Me alegra que todos hayan venido"
+      ]
+    },
+    {
+      "id": "sp2-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He spends as if he had won the lottery.",
+        "es": "Gasta como si hubiera ganado la lotería."
+      },
+      "es": "Gasta como si hubiera ganado la lotería."
     }
   ]
 }

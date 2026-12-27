@@ -53,6 +53,8 @@ export interface LessonTestResult {
   lastAt: string;
   /** Ids of the items missed in the latest attempt: the next attempt pulls these forward. */
   missed: string[];
+  /** Ids asked in the current pass over the lesson's questions: the next test asks the others first. Absent in results saved before. */
+  asked?: string[];
 }
 
 type Row = { itemId: string; state: string; data: unknown };
@@ -82,6 +84,13 @@ export function mergeLessonTestResult(
     lastAt: date,
     missed,
   };
+}
+
+/** The ids asked in the current pass after a test: once every question of the lesson was asked, a new pass starts with this test. */
+export function askedAfterTest(lesson: GrammarTopicData, before: Iterable<string>, now: readonly string[], learnedLang: string, contentLang: string): string[] {
+  const pool = buildLessonTest(lesson, { seed: 1, learnedLang, contentLang, size: Number.MAX_SAFE_INTEGER }).map((q) => q.id);
+  const asked = new Set([...before, ...now]);
+  return pool.every((id) => asked.has(id)) ? [...now] : pool.filter((id) => asked.has(id));
 }
 
 /** A lesson's test result from the progress rows, or null if it has not been tested yet. */

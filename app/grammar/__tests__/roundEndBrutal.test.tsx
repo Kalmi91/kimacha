@@ -19,12 +19,12 @@ jest.mock('expo-router', () => ({
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database.web';
-import { lessonFor } from '@/lib/grammar/syllabus';
-import { buildGrammarRound, isChoiceRoundItem } from '@/lib/games/grammarChoice';
-import { hashString } from '@/lib/shuffle';
+import { GRAMMAR_PROGRESS_KEY, lessonFor } from '@/lib/grammar/syllabus';
+import { isChoiceRoundItem } from '@/lib/games/grammarChoice';
 import { isMarkItem } from '@/lib/games/content';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import GrammarLessonScreen from '../[topic]';
+import { kindRound } from '@/test-utils/kindRound';
 import { makeFlush } from '@/test-utils/flush';
 
 const flush = makeFlush(4);
@@ -36,13 +36,15 @@ describe.each(['classic', 'brand'] as const)('round end, %s palette', (palette) 
     await db.setOnboarding('en', 'es');
     (db as any).__setLevelForTest('A1');
     await db.setGrammarPalette(palette);
+    // nothing practised yet: an earlier test's round would change this one
+    await db.setGameProgress(GRAMMAR_PROGRESS_KEY, 'ser-estar:choice:seen', 'cleared', null);
     jest.spyOn(Date, 'now').mockReturnValue(now);
   });
   afterEach(() => (Date.now as jest.Mock).mockRestore());
 
   const play = async (wrongAt: number | null) => {
     const lesson = lessonFor('es', 'ser-estar')!;
-    const round = buildGrammarRound(lesson, hashString(`${lesson.topic}:${now}`)).filter(isChoiceRoundItem);
+    const round = kindRound(lesson, 'choice', now, isChoiceRoundItem);
     render(<ThemeProvider><GrammarLessonScreen /></ThemeProvider>);
     await flush();
     fireEvent.press(screen.getByTestId('grammar-start-choice'));

@@ -458,6 +458,69 @@
         "en": "cars",
         "es": "los carros"
       }
+    },
+    {
+      "word": "alemán",
+      "gloss": {
+        "en": "German",
+        "es": "de Alemania"
+      }
+    },
+    {
+      "word": "primero",
+      "gloss": {
+        "en": "first",
+        "es": "el número uno en un orden"
+      }
+    },
+    {
+      "word": "piso",
+      "gloss": {
+        "en": "floor, storey",
+        "es": "cada nivel de un edificio"
+      }
+    },
+    {
+      "word": "simpático",
+      "gloss": {
+        "en": "nice, friendly",
+        "es": "agradable con los demás"
+      }
+    },
+    {
+      "word": "habitación",
+      "gloss": {
+        "en": "room",
+        "es": "cuarto de una casa o de un hotel"
+      }
+    },
+    {
+      "word": "habitaciones",
+      "gloss": {
+        "en": "rooms",
+        "es": "cuartos de una casa o de un hotel"
+      }
+    },
+    {
+      "word": "lección",
+      "gloss": {
+        "en": "lesson",
+        "es": "parte de un curso"
+      }
+    },
+    {
+      "word": "cómoda",
+      "gloss": {
+        "en": "comfortable",
+        "es": "que da comodidad"
+      }
+    },
+    {
+      "word": "alemanas",
+      "gloss": {
+        "en": "German (feminine plural)",
+        "es": "de Alemania, femenino plural"
+      }
     }
   ],
   "items": [
@@ -1343,6 +1406,880 @@
     {"id": "ac-noun-01", "kind": "noun", "trial": true, "base": "el chico alto", "ask": {"en": "Give the plural, with its article", "es": "Escribe el plural, con su artículo"}, "answer": "los chicos altos", "why": {"en": "Article, noun and adjective all take the plural: el chico alto, los chicos altos.", "es": "El artículo, el sustantivo y el adjetivo pasan al plural: el chico alto, los chicos altos."}},
     {"id": "ac-cloze-01", "kind": "opencloze", "trial": true, "text": "Mi padre es alto y delgado. Mi madre es ___ y delgada. Mis hermanos son ___ y delgados.", "answers": ["alta", "altos"], "tr": {"en": "My father is tall and thin. My mother is tall and thin. My brothers are tall and thin.", "es": "Mi padre es alto y delgado. Mi madre es alta y delgada. Mis hermanos son altos y delgados."}, "why": {"en": "The adjective agrees in gender and number: alta (feminine), altos (masculine plural).", "es": "El adjetivo concuerda en género y número: alta (femenino), altos (masculino plural)."}},
     {"id": "ac-fix-01", "kind": "fix", "trial": true, "es": "Las casas son blancos.", "wrongIndex": 3, "answer": "blancas", "explain": {"en": "Casas is feminine plural, so the adjective is blancas.", "es": "Casas es femenino plural, así que el adjetivo es blancas."}, "tr": {"en": "The houses are white.", "es": "Las casas son blancas."}},
-    {"id": "ac-bank-01", "kind": "bank", "trial": true, "bank": ["alto", "rojo", "pequeño"], "es": "Los coches ___ son nuevos.", "word": "rojo", "answer": "rojos", "accept": ["altos"], "tr": {"en": "The red cars are new.", "es": "Los coches rojos son nuevos."}, "why": {"en": "The adjective agrees with coches: masculine plural, rojos.", "es": "El adjetivo concuerda con coches: masculino plural, rojos."}}
+    {"id": "ac-bank-01", "kind": "bank", "trial": true, "bank": ["alto", "rojo", "pequeño"], "es": "Los coches ___ son nuevos.", "word": "rojo", "answer": "rojos", "accept": ["altos"], "tr": {"en": "The red cars are new.", "es": "Los coches rojos son nuevos."}, "why": {"en": "The adjective agrees with coches: masculine plural, rojos.", "es": "El adjetivo concuerda con coches: masculino plural, rojos."}},
+    {
+      "id": "ac-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The chair is comfortable.",
+        "es": "La silla es cómoda."
+      },
+      "answer": "Las sillas son cómodas.",
+      "wordIds": [
+        "612",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the noun, the verb and also the adjective change: cómoda → cómodas.",
+        "es": "En plural cambian el sustantivo, el verbo y también el adjetivo: cómoda → cómodas."
+      }
+    },
+    {
+      "id": "ac-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The exam is easy.",
+        "es": "El examen es fácil."
+      },
+      "answer": "Los exámenes son fáciles.",
+      "wordIds": [
+        "139",
+        "610",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the noun, the verb and also the adjective change: fácil → fáciles.",
+        "es": "En plural cambian el sustantivo, el verbo y también el adjetivo: fácil → fáciles."
+      }
+    },
+    {
+      "id": "ac-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The flower is red.",
+        "es": "La flor es roja."
+      },
+      "answer": "Las flores son rojas.",
+      "wordIds": [
+        "616",
+        "608",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the noun, the verb and also the adjective change: roja → rojas.",
+        "es": "En plural cambian el sustantivo, el verbo y también el adjetivo: roja → rojas."
+      }
+    },
+    {
+      "id": "ac-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The man is tired.",
+        "es": "El hombre está cansado."
+      },
+      "answer": "Los hombres están cansados.",
+      "wordIds": [
+        "2",
+        "69",
+        "43"
+      ],
+      "why": {
+        "en": "In the plural the noun, the verb and also the adjective change: cansado → cansados.",
+        "es": "En plural cambian el sustantivo, el verbo y también el adjetivo: cansado → cansados."
+      }
+    },
+    {
+      "id": "ac-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The girl is sad.",
+        "es": "La niña está triste."
+      },
+      "answer": "Las niñas están tristes.",
+      "wordIds": [
+        "2",
+        "292",
+        "4369"
+      ],
+      "why": {
+        "en": "In the plural the noun, the verb and also the adjective change: triste → tristes.",
+        "es": "En plural cambian el sustantivo, el verbo y también el adjetivo: triste → tristes."
+      }
+    },
+    {
+      "id": "ac-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The dogs are intelligent.",
+        "es": "Los perros son inteligentes."
+      },
+      "answer": "El perro es inteligente.",
+      "wordIds": [
+        "112",
+        "11",
+        "602"
+      ],
+      "why": {
+        "en": "In the singular the noun, the verb and also the adjective change: inteligentes → inteligente.",
+        "es": "En singular cambian el sustantivo, el verbo y también el adjetivo: inteligentes → inteligente."
+      }
+    },
+    {
+      "id": "ac-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The streets are long.",
+        "es": "Las calles son largas."
+      },
+      "answer": "La calle es larga.",
+      "wordIds": [
+        "120",
+        "11",
+        "290"
+      ],
+      "why": {
+        "en": "In the singular the noun, the verb and also the adjective change: largas → larga.",
+        "es": "En singular cambian el sustantivo, el verbo y también el adjetivo: largas → larga."
+      }
+    },
+    {
+      "id": "ac-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The hotels are full.",
+        "es": "Los hoteles están llenos."
+      },
+      "answer": "El hotel está lleno.",
+      "wordIds": [
+        "255",
+        "2"
+      ],
+      "why": {
+        "en": "In the singular the noun, the verb and also the adjective change: llenos → lleno.",
+        "es": "En singular cambian el sustantivo, el verbo y también el adjetivo: llenos → lleno."
+      }
+    },
+    {
+      "id": "ac-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The teachers are Spanish.",
+        "es": "Las profesoras son españolas."
+      },
+      "answer": "La profesora es española.",
+      "wordIds": [
+        "4384",
+        "11"
+      ],
+      "why": {
+        "en": "In the singular the noun, the verb and also the adjective change: españolas → española.",
+        "es": "En singular cambian el sustantivo, el verbo y también el adjetivo: españolas → española."
+      }
+    },
+    {
+      "id": "ac-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The shoes are blue.",
+        "es": "Los zapatos son azules."
+      },
+      "answer": "El zapato es azul.",
+      "wordIds": [
+        "604",
+        "11",
+        "688"
+      ],
+      "why": {
+        "en": "In the singular the noun, the verb and also the adjective change: azules → azul.",
+        "es": "En singular cambian el sustantivo, el verbo y también el adjetivo: azules → azul."
+      }
+    },
+    {
+      "id": "ac-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi casa es ___, pero mis sillas son ___. (viejo; nuevo)",
+      "answers": [
+        "vieja",
+        "nuevas"
+      ],
+      "tr": {
+        "en": "My house is old, but my chairs are new.",
+        "es": "Mi casa es vieja, pero mis sillas son nuevas. (viejo; nuevo)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: casa vieja, sillas nuevas.",
+        "es": "Cada adjetivo concuerda con su sustantivo: casa vieja, sillas nuevas."
+      }
+    },
+    {
+      "id": "ac-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana y Luis están ___ y su hija está ___. (cansado; enfermo)",
+      "answers": [
+        "cansados",
+        "enferma"
+      ],
+      "tr": {
+        "en": "Ana and Luis are tired and their daughter is ill.",
+        "es": "Ana y Luis están cansados y su hija está enferma. (cansado; enfermo)"
+      },
+      "why": {
+        "en": "With a mixed masculine and feminine group the adjective is masculine plural: Ana y Luis, cansados.",
+        "es": "Con un grupo de masculino y femenino, el adjetivo va en masculino plural: Ana y Luis, cansados."
+      }
+    },
+    {
+      "id": "ac-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La sopa está ___ y los tacos están ___. (frío; caliente)",
+      "answers": [
+        "fría",
+        "calientes"
+      ],
+      "tr": {
+        "en": "The soup is cold and the tacos are hot.",
+        "es": "La sopa está fría y los tacos están calientes. (frío; caliente)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: sopa fría, tacos calientes.",
+        "es": "Cada adjetivo concuerda con su sustantivo: sopa fría, tacos calientes."
+      }
+    },
+    {
+      "id": "ac-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hermano es ___ y mis hermanas son ___. (alto)",
+      "answers": [
+        "alto",
+        "altas"
+      ],
+      "tr": {
+        "en": "My brother is tall and my sisters are tall.",
+        "es": "Mi hermano es alto y mis hermanas son altas. (alto)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: hermano alto, hermanas altas.",
+        "es": "Cada adjetivo concuerda con su sustantivo: hermano alto, hermanas altas."
+      }
+    },
+    {
+      "id": "ac-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es un ___ restaurante y la comida es ___. (bueno)",
+      "answers": [
+        "buen",
+        "buena"
+      ],
+      "tr": {
+        "en": "It is a good restaurant and the food is good.",
+        "es": "Es un buen restaurante y la comida es buena. (bueno)"
+      },
+      "why": {
+        "en": "Before a masculine singular noun, bueno → buen.",
+        "es": "Delante de un sustantivo masculino singular, bueno → buen."
+      }
+    },
+    {
+      "id": "ac-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Llevo una camisa ___ y unos zapatos ___. (blanco; negro)",
+      "answers": [
+        "blanca",
+        "negros"
+      ],
+      "tr": {
+        "en": "I am wearing a white shirt and black shoes.",
+        "es": "Llevo una camisa blanca y unos zapatos negros. (blanco; negro)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: camisa blanca, zapatos negros.",
+        "es": "Cada adjetivo concuerda con su sustantivo: camisa blanca, zapatos negros."
+      }
+    },
+    {
+      "id": "ac-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las clases son ___ y el profesor es ___. (interesante; simpático)",
+      "answers": [
+        "interesantes",
+        "simpático"
+      ],
+      "tr": {
+        "en": "The classes are interesting and the teacher is nice.",
+        "es": "Las clases son interesantes y el profesor es simpático. (interesante; simpático)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: clases interesantes, profesor simpático.",
+        "es": "Cada adjetivo concuerda con su sustantivo: clases interesantes, profesor simpático."
+      }
+    },
+    {
+      "id": "ac-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi amiga es ___ y su novio es ___. (mexicano; español)",
+      "answers": [
+        "mexicana",
+        "español"
+      ],
+      "tr": {
+        "en": "My friend is Mexican and her boyfriend is Spanish.",
+        "es": "Mi amiga es mexicana y su novio es español. (mexicano; español)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: amiga mexicana, novio español.",
+        "es": "Cada adjetivo concuerda con su sustantivo: amiga mexicana, novio español."
+      }
+    },
+    {
+      "id": "ac-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El hotel es ___, pero las habitaciones son ___. (barato; pequeño)",
+      "answers": [
+        "barato",
+        "pequeñas"
+      ],
+      "tr": {
+        "en": "The hotel is cheap, but the rooms are small.",
+        "es": "El hotel es barato, pero las habitaciones son pequeñas. (barato; pequeño)"
+      },
+      "why": {
+        "en": "Each adjective agrees with its own noun: hotel barato, habitaciones pequeñas.",
+        "es": "Cada adjetivo concuerda con su sustantivo: hotel barato, habitaciones pequeñas."
+      }
+    },
+    {
+      "id": "ac-cloze-11",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los libros son ___, pero la lección es ___. (difícil; fácil)",
+      "answers": [
+        "difíciles",
+        "fácil"
+      ],
+      "tr": {
+        "en": "The books are difficult, but the lesson is easy.",
+        "es": "Los libros son difíciles, pero la lección es fácil. (difícil; fácil)"
+      },
+      "why": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: difícil → difíciles.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: difícil → difíciles."
+      }
+    },
+    {
+      "id": "ac-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi madre es muy guapo.",
+      "wrongIndex": 4,
+      "answer": "guapa",
+      "explain": {
+        "en": "Guapa agrees with madre: same gender and same number.",
+        "es": "Guapa concuerda con madre: mismo género y mismo número."
+      },
+      "tr": {
+        "en": "My mother is very pretty.",
+        "es": "Mi madre es muy guapa."
+      }
+    },
+    {
+      "id": "ac-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los coches son rápido.",
+      "wrongIndex": 3,
+      "answer": "rápidos",
+      "explain": {
+        "en": "Rápidos agrees with coches: same gender and same number.",
+        "es": "Rápidos concuerda con coches: mismo género y mismo número."
+      },
+      "tr": {
+        "en": "The cars are fast.",
+        "es": "Los coches son rápidos."
+      }
+    },
+    {
+      "id": "ac-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es un bueno médico.",
+      "wrongIndex": 2,
+      "answer": "buen",
+      "explain": {
+        "en": "Before a masculine singular noun, bueno → buen.",
+        "es": "Delante de un sustantivo masculino singular, bueno → buen."
+      },
+      "tr": {
+        "en": "He is a good doctor.",
+        "es": "Es un buen médico."
+      }
+    },
+    {
+      "id": "ac-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo dos camisas verde.",
+      "wrongIndex": 3,
+      "answer": "verdes",
+      "explain": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: verde → verdes.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: verde → verdes."
+      },
+      "tr": {
+        "en": "I have two green shirts.",
+        "es": "Tengo dos camisas verdes."
+      }
+    },
+    {
+      "id": "ac-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi padre y mi madre son altas.",
+      "wrongIndex": 6,
+      "answer": "altos",
+      "explain": {
+        "en": "With a mixed masculine and feminine group the adjective is masculine plural: padre y madre, altos.",
+        "es": "Con un grupo de masculino y femenino, el adjetivo va en masculino plural: padre y madre, altos."
+      },
+      "tr": {
+        "en": "My father and my mother are tall.",
+        "es": "Mi padre y mi madre son altos."
+      }
+    },
+    {
+      "id": "ac-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "La puerta está abierto.",
+      "wrongIndex": 3,
+      "answer": "abierta",
+      "explain": {
+        "en": "Abierta agrees with puerta: same gender and same number.",
+        "es": "Abierta concuerda con puerta: mismo género y mismo número."
+      },
+      "tr": {
+        "en": "The door is open.",
+        "es": "La puerta está abierta."
+      }
+    },
+    {
+      "id": "ac-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Son dos mujeres muy fuerte.",
+      "wrongIndex": 4,
+      "answer": "fuertes",
+      "explain": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: una mujer fuerte, dos mujeres fuertes.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: una mujer fuerte, dos mujeres fuertes."
+      },
+      "tr": {
+        "en": "They are two very strong women.",
+        "es": "Son dos mujeres muy fuertes."
+      }
+    },
+    {
+      "id": "ac-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las manzanas son muy bueno.",
+      "wrongIndex": 4,
+      "answer": "buenas",
+      "explain": {
+        "en": "Buenas agrees with manzanas: same gender and same number.",
+        "es": "Buenas concuerda con manzanas: mismo género y mismo número."
+      },
+      "tr": {
+        "en": "The apples are very good.",
+        "es": "Las manzanas son muy buenas."
+      }
+    },
+    {
+      "id": "ac-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi profesora es español.",
+      "wrongIndex": 3,
+      "answer": "española",
+      "explain": {
+        "en": "Nationality adjectives ending in a consonant add -a in the feminine: español → española.",
+        "es": "Los adjetivos de nacionalidad en consonante añaden -a en femenino: español → española."
+      },
+      "tr": {
+        "en": "My teacher is Spanish.",
+        "es": "Mi profesora es española."
+      }
+    },
+    {
+      "id": "ac-fix-11",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hace malo tiempo hoy.",
+      "wrongIndex": 1,
+      "answer": "mal",
+      "explain": {
+        "en": "Before a masculine singular noun, malo → mal.",
+        "es": "Delante de un sustantivo masculino singular, malo → mal."
+      },
+      "tr": {
+        "en": "The weather is bad today.",
+        "es": "Hace mal tiempo hoy."
+      }
+    },
+    {
+      "id": "ac-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "corto",
+        "feliz",
+        "limpio"
+      ],
+      "es": "Las noches de verano son ___.",
+      "word": "corto",
+      "answer": "cortas",
+      "tr": {
+        "en": "Summer nights are short.",
+        "es": "Las noches de verano son cortas."
+      },
+      "why": {
+        "en": "Cortas agrees with noches: same gender and same number.",
+        "es": "Cortas concuerda con noches: mismo género y mismo número."
+      }
+    },
+    {
+      "id": "ac-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "corto",
+        "feliz",
+        "limpio"
+      ],
+      "es": "Mis padres están muy ___.",
+      "word": "feliz",
+      "answer": "felices",
+      "tr": {
+        "en": "My parents are very happy.",
+        "es": "Mis padres están muy felices."
+      },
+      "why": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: feliz → felices.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: feliz → felices."
+      }
+    },
+    {
+      "id": "ac-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "corto",
+        "feliz",
+        "limpio"
+      ],
+      "es": "La cocina está ___.",
+      "word": "limpio",
+      "answer": "limpia",
+      "tr": {
+        "en": "The kitchen is clean.",
+        "es": "La cocina está limpia."
+      },
+      "why": {
+        "en": "Limpia agrees with cocina: same gender and same number.",
+        "es": "Limpia concuerda con cocina: mismo género y mismo número."
+      }
+    },
+    {
+      "id": "ac-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alemán",
+        "joven",
+        "gris"
+      ],
+      "es": "Las chicas de mi clase son ___.",
+      "word": "alemán",
+      "answer": "alemanas",
+      "tr": {
+        "en": "The girls in my class are German.",
+        "es": "Las chicas de mi clase son alemanas."
+      },
+      "why": {
+        "en": "Nationality adjectives ending in a consonant add -a in the feminine: alemán → alemana.",
+        "es": "Los adjetivos de nacionalidad en consonante añaden -a en femenino: alemán → alemana."
+      }
+    },
+    {
+      "id": "ac-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alemán",
+        "joven",
+        "gris"
+      ],
+      "es": "Los médicos de este hospital son ___.",
+      "word": "joven",
+      "answer": "jóvenes",
+      "tr": {
+        "en": "The doctors of this hospital are young.",
+        "es": "Los médicos de este hospital son jóvenes."
+      },
+      "why": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: joven → jóvenes.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: joven → jóvenes."
+      }
+    },
+    {
+      "id": "ac-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alemán",
+        "joven",
+        "gris"
+      ],
+      "es": "Tengo dos gatos ___.",
+      "word": "gris",
+      "answer": "grises",
+      "tr": {
+        "en": "I have two grey cats.",
+        "es": "Tengo dos gatos grises."
+      },
+      "why": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: gris → grises.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: gris → grises."
+      }
+    },
+    {
+      "id": "ac-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "grande",
+        "primero",
+        "caro"
+      ],
+      "es": "Es una ___ ciudad.",
+      "word": "grande",
+      "answer": "gran",
+      "tr": {
+        "en": "It is a great city.",
+        "es": "Es una gran ciudad."
+      },
+      "why": {
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: delante de cualquier singular, grande → gran.",
+        "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: delante de cualquier singular, grande → gran."
+      }
+    },
+    {
+      "id": "ac-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "grande",
+        "primero",
+        "caro"
+      ],
+      "es": "Vivo en el ___ piso.",
+      "word": "primero",
+      "answer": "primer",
+      "tr": {
+        "en": "I live on the first floor.",
+        "es": "Vivo en el primer piso."
+      },
+      "why": {
+        "en": "Before a masculine singular noun, primero → primer.",
+        "es": "Delante de un sustantivo masculino singular, primero → primer."
+      }
+    },
+    {
+      "id": "ac-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "grande",
+        "primero",
+        "caro"
+      ],
+      "es": "Esta camisa y estos zapatos son ___.",
+      "word": "caro",
+      "answer": "caros",
+      "tr": {
+        "en": "This shirt and these shoes are expensive.",
+        "es": "Esta camisa y estos zapatos son caros."
+      },
+      "why": {
+        "en": "With a mixed masculine and feminine group the adjective is masculine plural: camisa y zapatos, caros.",
+        "es": "Con un grupo de masculino y femenino, el adjetivo va en masculino plural: camisa y zapatos, caros."
+      }
+    },
+    {
+      "id": "ac-bank-11",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "delgado",
+        "cerrado",
+        "importante"
+      ],
+      "es": "Las tiendas están ___ hoy.",
+      "word": "cerrado",
+      "answer": "cerradas",
+      "tr": {
+        "en": "The shops are closed today.",
+        "es": "Las tiendas están cerradas hoy."
+      },
+      "why": {
+        "en": "Cerradas agrees with tiendas: same gender and same number.",
+        "es": "Cerradas concuerda con tiendas: mismo género y mismo número."
+      }
+    },
+    {
+      "id": "ac-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother has a white house.",
+        "es": "Mi abuela tiene una casa blanca."
+      },
+      "es": "Mi abuela tiene una casa blanca."
+    },
+    {
+      "id": "ac-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The streets of the centre are very pretty.",
+        "es": "Las calles del centro son muy bonitas."
+      },
+      "es": "Las calles del centro son muy bonitas."
+    },
+    {
+      "id": "ac-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brothers are tall and strong.",
+        "es": "Mis hermanos son altos y fuertes."
+      },
+      "es": "Mis hermanos son altos y fuertes.",
+      "accept": [
+        "Mis hermanos son fuertes y altos"
+      ]
+    },
+    {
+      "id": "ac-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want to buy some black shoes.",
+        "es": "Quiero comprar unos zapatos negros."
+      },
+      "es": "Quiero comprar unos zapatos negros."
+    },
+    {
+      "id": "ac-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Mexican food is very good.",
+        "es": "La comida mexicana es muy buena."
+      },
+      "es": "La comida mexicana es muy buena."
+    },
+    {
+      "id": "ac-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The girls are very happy today.",
+        "es": "Hoy las niñas están muy contentas."
+      },
+      "es": "Hoy las niñas están muy contentas.",
+      "accept": [
+        "Las niñas están muy contentas hoy",
+        "Las niñas hoy están muy contentas"
+      ]
+    },
+    {
+      "id": "ac-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We have two old cars.",
+        "es": "Tenemos dos coches viejos."
+      },
+      "es": "Tenemos dos coches viejos."
+    },
+    {
+      "id": "ac-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is a very interesting book.",
+        "es": "Es un libro muy interesante."
+      },
+      "es": "Es un libro muy interesante."
+    },
+    {
+      "id": "ac-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The room is small but comfortable.",
+        "es": "La habitación es pequeña pero cómoda."
+      },
+      "es": "La habitación es pequeña pero cómoda."
+    },
+    {
+      "id": "ac-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My cousin is a good student.",
+        "es": "Mi primo es un buen estudiante."
+      },
+      "es": "Mi primo es un buen estudiante."
+    }
   ]
 }

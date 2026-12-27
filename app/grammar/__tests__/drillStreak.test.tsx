@@ -31,7 +31,7 @@ import { makeFlush } from '@/test-utils/flush';
 
 const flush = makeFlush(3);
 
-// ser-estar's form answers (a round of 10). The form block is mixed per round, so a "right" answer here may be
+// ser-estar's form answers (a pool of 10, a round of 5). The form block is mixed per round, so a "right" answer here may be
 // marked wrong; the streak counts every answered item, so no assertion below depends on it.
 const FORM_ANSWERS = ['soy', 'estoy', 'eres', 'estás', 'es', 'está', 'somos', 'estamos', 'son', 'están'];
 
@@ -68,7 +68,7 @@ describe('grammar drill: the daily streak', () => {
 
     await answerForm(0);
     expect(await getDb().getStreak()).toEqual({ current_count: 5, last_date: TODAY, longest_count: 5 });
-    for (let i = 1; i < 10; i++) await answerForm(i);
+    for (let i = 1; i < 5; i++) await answerForm(i);
     await flush(2);
     expect(screen.getByTestId('grammar-score')).toBeTruthy();
     expect(screen.queryByText('🔥 5')).toBeNull();

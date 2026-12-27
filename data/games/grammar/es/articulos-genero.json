@@ -428,6 +428,41 @@
         "en": "cars",
         "es": "los carros"
       }
+    },
+    {
+      "word": "escucho",
+      "gloss": {
+        "en": "I listen",
+        "es": "oigo con atención"
+      }
+    },
+    {
+      "word": "radio",
+      "gloss": {
+        "en": "radio",
+        "es": "aparato para oír música y noticias"
+      }
+    },
+    {
+      "word": "pie",
+      "gloss": {
+        "en": "foot",
+        "es": "parte del cuerpo para caminar"
+      }
+    },
+    {
+      "word": "cerveza",
+      "gloss": {
+        "en": "beer",
+        "es": "bebida de cebada, con alcohol"
+      }
+    },
+    {
+      "word": "bar",
+      "gloss": {
+        "en": "bar",
+        "es": "lugar para beber algo"
+      }
     }
   ],
   "items": [
@@ -952,6 +987,903 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "ag-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The book is new.",
+        "es": "El libro es nuevo."
+      },
+      "answer": "Los libros son nuevos.",
+      "wordIds": [
+        "67",
+        "124",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the article changes: el → los.",
+        "es": "En plural el artículo cambia: el → los."
+      }
+    },
+    {
+      "id": "ag-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The window is small.",
+        "es": "La ventana es pequeña."
+      },
+      "answer": "Las ventanas son pequeñas.",
+      "wordIds": [
+        "61",
+        "270",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the article changes: la → las.",
+        "es": "En plural el artículo cambia: la → las."
+      }
+    },
+    {
+      "id": "ag-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The hand is cold.",
+        "es": "La mano está fría."
+      },
+      "answer": "Las manos están frías.",
+      "wordIds": [
+        "2",
+        "138",
+        "266"
+      ],
+      "why": {
+        "en": "In the plural the article changes: la mano → las manos.",
+        "es": "En plural el artículo cambia: la mano → las manos."
+      }
+    },
+    {
+      "id": "ag-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The hotel is expensive.",
+        "es": "El hotel es caro."
+      },
+      "answer": "Los hoteles son caros.",
+      "wordIds": [
+        "135",
+        "255",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the article changes: el → los.",
+        "es": "En plural el artículo cambia: el → los."
+      }
+    },
+    {
+      "id": "ag-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The city is pretty.",
+        "es": "La ciudad es bonita."
+      },
+      "answer": "Las ciudades son bonitas.",
+      "wordIds": [
+        "134",
+        "51",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the article changes: la → las.",
+        "es": "En plural el artículo cambia: la → las."
+      }
+    },
+    {
+      "id": "ag-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The days are long.",
+        "es": "Los días son largos."
+      },
+      "answer": "El día es largo.",
+      "wordIds": [
+        "53",
+        "11",
+        "290"
+      ],
+      "why": {
+        "en": "In the singular the article changes: los días → el día.",
+        "es": "En singular el artículo cambia: los días → el día."
+      }
+    },
+    {
+      "id": "ag-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The nights are cold.",
+        "es": "Las noches son frías."
+      },
+      "answer": "La noche es fría.",
+      "wordIds": [
+        "55",
+        "11",
+        "138"
+      ],
+      "why": {
+        "en": "In the singular the article changes: las → la.",
+        "es": "En singular el artículo cambia: las → la."
+      }
+    },
+    {
+      "id": "ag-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The problems are difficult.",
+        "es": "Los problemas son difíciles."
+      },
+      "answer": "El problema es difícil.",
+      "wordIds": [
+        "129",
+        "11",
+        "140"
+      ],
+      "why": {
+        "en": "In the singular the article changes: los problemas → el problema.",
+        "es": "En singular el artículo cambia: los problemas → el problema."
+      }
+    },
+    {
+      "id": "ag-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The songs are very good.",
+        "es": "Las canciones son muy buenas."
+      },
+      "answer": "La canción es muy buena.",
+      "wordIds": [
+        "1001",
+        "11",
+        "62"
+      ],
+      "why": {
+        "en": "In the singular the article changes: las → la.",
+        "es": "En singular el artículo cambia: las → la."
+      }
+    },
+    {
+      "id": "ag-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The cars are red.",
+        "es": "Los coches son rojos."
+      },
+      "answer": "El coche es rojo.",
+      "wordIds": [
+        "114",
+        "11",
+        "616"
+      ],
+      "why": {
+        "en": "In the singular the article changes: los → el.",
+        "es": "En singular el artículo cambia: los → el."
+      }
+    },
+    {
+      "id": "ag-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tengo ___ gato y ___ gata. ___ gato es negro.",
+      "answers": [
+        "un",
+        "una",
+        "El"
+      ],
+      "tr": {
+        "en": "I have a male cat and a female cat. The male cat is black.",
+        "es": "Tengo un gato y una gata. El gato es negro."
+      },
+      "why": {
+        "en": "Un / una introduces something new; el / la refers to something already known: un gato → el gato.",
+        "es": "Un / una habla de una cosa nueva; el / la, de una cosa ya conocida: un gato → el gato."
+      }
+    },
+    {
+      "id": "ag-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En mi calle hay ___ tienda. ___ tienda abre a las nueve.",
+      "answers": [
+        "una",
+        "La"
+      ],
+      "tr": {
+        "en": "There is a shop on my street. The shop opens at nine.",
+        "es": "En mi calle hay una tienda. La tienda abre a las nueve."
+      },
+      "why": {
+        "en": "Un / una introduces something new; el / la refers to something already known: una tienda → la tienda.",
+        "es": "Un / una habla de una cosa nueva; el / la, de una cosa ya conocida: una tienda → la tienda."
+      }
+    },
+    {
+      "id": "ag-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ padre de Ana es médico y ___ madre es profesora.",
+      "answers": [
+        "El",
+        "la"
+      ],
+      "tr": {
+        "en": "Ana's father is a doctor and the mother is a teacher.",
+        "es": "El padre de Ana es médico y la madre es profesora."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: el padre, la madre.",
+        "es": "Cada sustantivo lleva el artículo de su género: el padre, la madre."
+      }
+    },
+    {
+      "id": "ag-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ lunes trabajo por ___ tarde.",
+      "answers": [
+        "El",
+        "la"
+      ],
+      "tr": {
+        "en": "On Monday I work in the afternoon.",
+        "es": "El lunes trabajo por la tarde."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: el lunes, la tarde.",
+        "es": "Cada sustantivo lleva el artículo de su género: el lunes, la tarde."
+      }
+    },
+    {
+      "id": "ag-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ niños comen ___ pan y ___ manzanas.",
+      "answers": [
+        "Los",
+        "el",
+        "las"
+      ],
+      "tr": {
+        "en": "The children eat the bread and the apples.",
+        "es": "Los niños comen el pan y las manzanas."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: los niños, el pan, las manzanas.",
+        "es": "Cada sustantivo lleva el artículo de su género: los niños, el pan, las manzanas."
+      }
+    },
+    {
+      "id": "ag-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hay ___ problema con ___ llave de mi casa.",
+      "answers": [
+        "un",
+        "la"
+      ],
+      "tr": {
+        "en": "There is a problem with the key to my house.",
+        "es": "Hay un problema con la llave de mi casa."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: un problema, la llave.",
+        "es": "Cada sustantivo lleva el artículo de su género: un problema, la llave."
+      }
+    },
+    {
+      "id": "ag-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ mano derecha y ___ pie derecho.",
+      "answers": [
+        "La",
+        "el"
+      ],
+      "tr": {
+        "en": "The right hand and the right foot.",
+        "es": "La mano derecha y el pie derecho."
+      },
+      "why": {
+        "en": "The ending of mano points to the other gender; learn it with its article: la mano.",
+        "es": "Mano termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: la mano."
+      }
+    },
+    {
+      "id": "ag-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero ___ cerveza y ___ café.",
+      "answers": [
+        "una",
+        "un"
+      ],
+      "tr": {
+        "en": "I want a beer and a coffee.",
+        "es": "Quiero una cerveza y un café."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: una cerveza, un café.",
+        "es": "Cada sustantivo lleva el artículo de su género: una cerveza, un café."
+      }
+    },
+    {
+      "id": "ag-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ tren llega a ___ estación a las ocho.",
+      "answers": [
+        "El",
+        "la"
+      ],
+      "tr": {
+        "en": "The train arrives at the station at eight.",
+        "es": "El tren llega a la estación a las ocho."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: el tren, la estación.",
+        "es": "Cada sustantivo lleva el artículo de su género: el tren, la estación."
+      }
+    },
+    {
+      "id": "ag-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ llaves están en ___ coche.",
+      "answers": [
+        "Las",
+        "el"
+      ],
+      "tr": {
+        "en": "The keys are in the car.",
+        "es": "Las llaves están en el coche."
+      },
+      "why": {
+        "en": "Each noun takes the article of its gender: las llaves, el coche.",
+        "es": "Cada sustantivo lleva el artículo de su género: las llaves, el coche."
+      }
+    },
+    {
+      "id": "ag-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "La problema es muy grande.",
+      "wrongIndex": 0,
+      "answer": "El",
+      "explain": {
+        "en": "The ending of problema points to the other gender; learn it with its article: el problema.",
+        "es": "Problema termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: el problema."
+      },
+      "tr": {
+        "en": "The problem is very big.",
+        "es": "El problema es muy grande."
+      }
+    },
+    {
+      "id": "ag-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo el mano fría.",
+      "wrongIndex": 1,
+      "answer": "la",
+      "explain": {
+        "en": "The ending of mano points to the other gender; learn it with its article: la mano.",
+        "es": "Mano termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: la mano."
+      },
+      "tr": {
+        "en": "My hand is cold.",
+        "es": "Tengo la mano fría."
+      }
+    },
+    {
+      "id": "ag-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "El noche es larga.",
+      "wrongIndex": 0,
+      "answer": "La",
+      "explain": {
+        "en": "Noche is feminine: la noche.",
+        "es": "Noche es femenino: la noche."
+      },
+      "tr": {
+        "en": "The night is long.",
+        "es": "La noche es larga."
+      }
+    },
+    {
+      "id": "ag-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quiero una vaso de agua.",
+      "wrongIndex": 1,
+      "answer": "un",
+      "explain": {
+        "en": "Vaso is masculine: un vaso.",
+        "es": "Vaso es masculino: un vaso."
+      },
+      "tr": {
+        "en": "I want a glass of water.",
+        "es": "Quiero un vaso de agua."
+      }
+    },
+    {
+      "id": "ag-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "La agua está caliente.",
+      "wrongIndex": 0,
+      "answer": "El",
+      "explain": {
+        "en": "Agua is feminine but begins with a stressed a: in the singular it takes el or un, and the adjective stays feminine: el agua fría, las aguas.",
+        "es": "Agua es femenino, pero empieza con una a tónica: en singular lleva el o un, y el adjetivo sigue en femenino: el agua fría, las aguas."
+      },
+      "tr": {
+        "en": "The water is hot.",
+        "es": "El agua está caliente."
+      }
+    },
+    {
+      "id": "ag-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermano compra un camisa.",
+      "wrongIndex": 3,
+      "answer": "una",
+      "explain": {
+        "en": "Camisa is feminine: una camisa.",
+        "es": "Camisa es femenino: una camisa."
+      },
+      "tr": {
+        "en": "My brother buys a shirt.",
+        "es": "Mi hermano compra una camisa."
+      }
+    },
+    {
+      "id": "ag-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los mujeres trabajan en el hospital.",
+      "wrongIndex": 0,
+      "answer": "Las",
+      "explain": {
+        "en": "Mujer is feminine: la mujer, las mujeres.",
+        "es": "Mujer es femenino: la mujer, las mujeres."
+      },
+      "tr": {
+        "en": "The women work in the hospital.",
+        "es": "Las mujeres trabajan en el hospital."
+      }
+    },
+    {
+      "id": "ag-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hoy es una día muy bueno.",
+      "wrongIndex": 2,
+      "answer": "un",
+      "explain": {
+        "en": "The ending of día points to the other gender; learn it with its article: el día.",
+        "es": "Día termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: el día."
+      },
+      "tr": {
+        "en": "Today is a very good day.",
+        "es": "Hoy es un día muy bueno."
+      }
+    },
+    {
+      "id": "ag-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "El zapatos son de mi padre.",
+      "wrongIndex": 0,
+      "answer": "Los",
+      "explain": {
+        "en": "In the plural the article changes: el zapato → los zapatos.",
+        "es": "En plural el artículo cambia: el zapato → los zapatos."
+      },
+      "tr": {
+        "en": "The shoes are my father's.",
+        "es": "Los zapatos son de mi padre."
+      }
+    },
+    {
+      "id": "ag-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Vivo en un ciudad pequeña.",
+      "wrongIndex": 2,
+      "answer": "una",
+      "explain": {
+        "en": "Ciudad is feminine: la ciudad.",
+        "es": "Ciudad es femenino: la ciudad."
+      },
+      "tr": {
+        "en": "I live in a small city.",
+        "es": "Vivo en una ciudad pequeña."
+      }
+    },
+    {
+      "id": "ag-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "___ mesa de la cocina es blanca.",
+      "word": "la",
+      "answer": "La",
+      "tr": {
+        "en": "The kitchen table is white.",
+        "es": "La mesa de la cocina es blanca."
+      },
+      "why": {
+        "en": "Mesa is feminine: la mesa.",
+        "es": "Mesa es femenino: la mesa."
+      }
+    },
+    {
+      "id": "ag-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "___ sol está muy fuerte hoy.",
+      "word": "el",
+      "answer": "El",
+      "tr": {
+        "en": "The sun is very strong today.",
+        "es": "El sol está muy fuerte hoy."
+      },
+      "why": {
+        "en": "Sol is masculine: el sol.",
+        "es": "Sol es masculino: el sol."
+      }
+    },
+    {
+      "id": "ag-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "___ martes voy al cine.",
+      "word": "los",
+      "answer": "Los",
+      "tr": {
+        "en": "On Tuesdays I go to the cinema.",
+        "es": "Los martes voy al cine."
+      },
+      "why": {
+        "en": "In the plural the article changes: el martes → los martes.",
+        "es": "En plural el artículo cambia: el martes → los martes."
+      }
+    },
+    {
+      "id": "ag-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "Son ___ cinco de la tarde.",
+      "word": "las",
+      "answer": "las",
+      "tr": {
+        "en": "It is five in the afternoon.",
+        "es": "Son las cinco de la tarde."
+      },
+      "why": {
+        "en": "Hora is feminine: la hora, las horas.",
+        "es": "Hora es femenino: la hora, las horas."
+      }
+    },
+    {
+      "id": "ag-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "un",
+        "una"
+      ],
+      "es": "Mi tío tiene ___ hotel en México.",
+      "word": "un",
+      "answer": "un",
+      "tr": {
+        "en": "My uncle has a hotel in Mexico.",
+        "es": "Mi tío tiene un hotel en México."
+      },
+      "why": {
+        "en": "Hotel is masculine: un hotel.",
+        "es": "Hotel es masculino: un hotel."
+      }
+    },
+    {
+      "id": "ag-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "un",
+        "una"
+      ],
+      "es": "Escribo ___ carta a mi abuela.",
+      "word": "una",
+      "answer": "una",
+      "tr": {
+        "en": "I write a letter to my grandmother.",
+        "es": "Escribo una carta a mi abuela."
+      },
+      "why": {
+        "en": "Carta is feminine: una carta.",
+        "es": "Carta es femenino: una carta."
+      }
+    },
+    {
+      "id": "ag-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "___ mapa de México está en la pared.",
+      "word": "el",
+      "answer": "El",
+      "tr": {
+        "en": "The map of Mexico is on the wall.",
+        "es": "El mapa de México está en la pared."
+      },
+      "why": {
+        "en": "The ending of mapa points to the other gender; learn it with its article: el mapa.",
+        "es": "Mapa termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: el mapa."
+      }
+    },
+    {
+      "id": "ag-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "Escucho ___ radio por la mañana.",
+      "word": "la",
+      "answer": "la",
+      "tr": {
+        "en": "I listen to the radio in the morning.",
+        "es": "Escucho la radio por la mañana."
+      },
+      "why": {
+        "en": "The ending of radio points to the other gender; learn it with its article: la radio.",
+        "es": "Radio termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: la radio."
+      }
+    },
+    {
+      "id": "ag-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "un",
+        "una"
+      ],
+      "es": "¿Tienes ___ foto de tu familia?",
+      "word": "una",
+      "answer": "una",
+      "tr": {
+        "en": "Do you have a photo of your family?",
+        "es": "¿Tienes una foto de tu familia?"
+      },
+      "why": {
+        "en": "The ending of foto points to the other gender; learn it with its article: la foto.",
+        "es": "Foto termina de una forma y tiene el otro género; hay que aprenderlo con su artículo: la foto."
+      }
+    },
+    {
+      "id": "ag-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "___ hijos de Ana estudian mucho.",
+      "word": "los",
+      "answer": "Los",
+      "tr": {
+        "en": "Ana's children study a lot.",
+        "es": "Los hijos de Ana estudian mucho."
+      },
+      "why": {
+        "en": "Hijo is masculine: el hijo, los hijos.",
+        "es": "Hijo es masculino: el hijo, los hijos."
+      }
+    },
+    {
+      "id": "ag-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The dog is in the kitchen.",
+        "es": "El perro está en la cocina."
+      },
+      "es": "El perro está en la cocina.",
+      "accept": [
+        "En la cocina está el perro"
+      ]
+    },
+    {
+      "id": "ag-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The door of the house is red.",
+        "es": "La puerta de la casa es roja."
+      },
+      "es": "La puerta de la casa es roja."
+    },
+    {
+      "id": "ag-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have a son and a daughter.",
+        "es": "Tengo un hijo y una hija."
+      },
+      "es": "Tengo un hijo y una hija.",
+      "accept": [
+        "Tengo una hija y un hijo"
+      ]
+    },
+    {
+      "id": "ag-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The problem is not the money.",
+        "es": "El problema no es el dinero."
+      },
+      "es": "El problema no es el dinero.",
+      "accept": [
+        "El dinero no es el problema"
+      ]
+    },
+    {
+      "id": "ag-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The flowers are for my mother.",
+        "es": "Las flores son para mi madre."
+      },
+      "es": "Las flores son para mi madre."
+    },
+    {
+      "id": "ag-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want to buy a new phone.",
+        "es": "Quiero comprar un teléfono nuevo."
+      },
+      "es": "Quiero comprar un teléfono nuevo."
+    },
+    {
+      "id": "ag-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The day is long and the night is short.",
+        "es": "El día es largo y la noche es corta."
+      },
+      "es": "El día es largo y la noche es corta.",
+      "accept": [
+        "La noche es corta y el día es largo"
+      ]
+    },
+    {
+      "id": "ag-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The men are in the bar.",
+        "es": "Los hombres están en el bar."
+      },
+      "es": "Los hombres están en el bar.",
+      "accept": [
+        "En el bar están los hombres"
+      ]
+    },
+    {
+      "id": "ag-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is a church in the square.",
+        "es": "Hay una iglesia en la plaza."
+      },
+      "es": "Hay una iglesia en la plaza.",
+      "accept": [
+        "En la plaza hay una iglesia"
+      ]
+    },
+    {
+      "id": "ag-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The Spanish class starts at ten.",
+        "es": "La clase de español empieza a las diez."
+      },
+      "es": "La clase de español empieza a las diez.",
+      "accept": [
+        "A las diez empieza la clase de español"
+      ]
     }
   ]
 }
