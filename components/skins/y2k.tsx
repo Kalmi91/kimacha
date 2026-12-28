@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import type { SkinDecor } from '@/components/skins/types';
+import { bestOn } from '@/constants/Skins';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 
@@ -15,22 +16,23 @@ function Star({ style, size }: { style: object; size: number }) {
   const g = useGrammarColors();
   return (
     <View testID="decor-y2k-star" pointerEvents="none" style={[styles.star, style]}>
-      <Text style={{ color: g.ink, fontSize: size }}>✦</Text>
+      <Text style={{ color: g.extra.star ?? g.ink, fontSize: size }}>✦</Text>
     </View>
   );
 }
 
 function Y2kCardFrame({ children }: { children: ReactNode }) {
   const g = useGrammarColors();
+  const sticker = g.extra.sticker ?? STICKER_FALLBACK;
   return (
     <View testID="skin-y2k-frame">
       {children}
       <View
         testID="decor-y2k-sticker"
         pointerEvents="none"
-        style={[styles.sticker, { backgroundColor: g.extra.sticker ?? STICKER_FALLBACK, borderColor: g.ink }]}
+        style={[styles.sticker, { backgroundColor: sticker, borderColor: g.ink }]}
       >
-        <Text numberOfLines={1} style={[styles.stickerText, { color: g.ink }]}>
+        <Text numberOfLines={1} style={[styles.stickerText, { color: bestOn(sticker, [g.ink, g.onInk]) }]}>
           {t().settings.themes.newWord}
         </Text>
       </View>

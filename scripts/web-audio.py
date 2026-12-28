@@ -168,9 +168,15 @@ def collect():
                     for p in chunks.get(ck) or []:
                         for lang in ("es", "en"):
                             put(u, lang, p.get(lang), "chunk")
-                    for es, en in grow.get(ck) or []:
+                    for es, en in grow.pop(ck, None) or []:
                         put(u, "es", es.split(" / ")[0], "chunk")
                         put(u, "en", en.split(" / ")[0], "chunk")
+    # the B1 cards themselves are not recorded, their growing sentences are
+    for ck, steps in grow.items():
+        u = unit(f"grow/es/{ck}", "sentence-grow")
+        for es, en in steps:
+            put(u, "es", es.split(" / ")[0], "chunk")
+            put(u, "en", en.split(" / ")[0], "chunk")
     # ---- conversations of the Sentences tab ----
     for talk in talks:
         u = unit(f"talk/es/{talk['id']}", "sentence-talks")
