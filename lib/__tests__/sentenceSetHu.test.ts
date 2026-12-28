@@ -170,12 +170,13 @@ describe('the round', () => {
     expect(newWordsIn('Vizet iszom.', vocab)).toEqual(['h6160']);
   });
 
-  it('there is a round at every point of the first 640 words, all of it readable', () => {
-    const items = pcicItemsForLevel('A1');
-    for (let n = 20; n <= 640; n += 62) {
-      const cards = items.slice(0, n).map((i) => learned(i.id));
+  it.each(['A1', 'A2'] as const)('there is a round at every point of %s, all of it readable', (level) => {
+    const before = level === 'A2' ? pcicItemsForLevel('A1') : [];
+    const items = pcicItemsForLevel(level);
+    for (let n = 20; n <= items.length; n += 90) {
+      const cards = [...before, ...items.slice(0, n)].map((i) => learned(i.id));
       const vocab = vocabOf(cards);
-      const round = buildGrowRound({ cards, items, vocab, day: DAY, level: 'A1', adapt: START, data: setOf('en').grow })!;
+      const round = buildGrowRound({ cards, items, vocab, day: DAY, level, adapt: START, data: setOf('en').grow })!;
       expect([n, round?.words.length]).toEqual([n, 3]);
       for (const word of round.words) for (const [text] of word.steps) expect(unknownTokensIn(text, 'hu', vocab.wider)).toEqual([]);
     }
