@@ -16,7 +16,7 @@ const hu: typeof en = {
     words: (n: number) => `${n} szó`,
     soon: 'Ez következik',
     newWord: 'Új szó',
-    again: 'Most egy hasonló mondat jön ugyanezzel a szóval',
+    again: 'Most egy hasonló mondat jön azzal a szóval, amit elrontottál',
     score: (right: number, all: number) => `${all} válaszból ${right} jó`,
     length: (n: number) => `Most ${n} szavas mondatoknál tartasz`,
     growDone: 'Kész a kör',

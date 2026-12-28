@@ -106,6 +106,17 @@ describe('the growing sentence', () => {
   });
 });
 
+describe('a learner who starts at A2', () => {
+  it('has a growing sentence with no word learned yet', async () => {
+    await getDb().resetPcicCards();
+    await saveSentenceLevel(getDb(), 'en→es', 'A2');
+    const r = render(<SentencesScreen />);
+    await flush();
+    expect(r.queryByTestId('sentence-mode-empty')).toBeNull();
+    expect(r.getByTestId('grow-word')).toBeTruthy();
+  });
+});
+
 describe('the conversation', () => {
   it('is a choice that is kept, and runs from Ana to the learner', async () => {
     const r = render(<SentencesScreen />);
@@ -149,6 +160,14 @@ describe('Hungarian from Spanish', () => {
     fireEvent.press(r.getByTestId('sentence-mode-talk'));
     await flush();
     expect(r.getByTestId('sentence-mode-task').props.children).toBe('What does Anna say?');
+  });
+
+  it('has a growing sentence at A2 with no word learned yet', async () => {
+    await saveSentenceLevel(getDb(), 'es→hu', 'A2');
+    const r = render(<SentencesScreen />);
+    await flush();
+    expect(r.queryByTestId('sentence-mode-empty')).toBeNull();
+    expect(r.getByTestId('grow-word')).toBeTruthy();
   });
 });
 
