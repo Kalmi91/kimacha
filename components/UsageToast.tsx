@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, Platform, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
@@ -20,6 +20,8 @@ import { isLongHaulMilestone, pickMilestoneLine } from '@/lib/usageMilestones';
 // Mounted once in the root layout, in the flow between the status bar strip and
 // the navigator: it opens a slot of its own height and the screen below gets
 // that much shorter, so it never covers a title or a button on any screen/tab.
+// The slot opens and closes in one step and only the box in it moves, on the native side. A slot whose height was animated
+// laid out the whole screen again in every frame: on a long grammar lesson on a phone the message stuttered and got stuck.
 // On a phone, on a tab, a message that fits between the header's title and its
 // feedback button goes there instead, and the screen does not move at all.
 //
@@ -35,9 +37,11 @@ const ANIM_MS = 250;
 const PHONE_MAX = 600; // a window narrower than this is a phone
 const SLOT_PADDING = 4; // above and below the box
 const GAP_MARGIN = 6; // left and right of the box in the header
+const SLIDE = 12; // how far above its place the box starts
+const NATIVE = Platform.OS !== 'web';
 
-// Where the toast stands: null until its box is measured, then the slot, or the box's place in the header of `route`.
-type Place = null | 'slot' | { route: string; shiftX: number; top: number };
+// Where the toast stands: null until its box is measured, then the height of the slot, or the box's place in the header of `route`.
+type Place = null | number | { route: string; shiftX: number; top: number };
 
 // `hidden` (during onboarding) draws nothing, so it does not cover the title.
 // `route`: the current route's segments; only the tabs have a header with a gap in it.
@@ -59,13 +63,13 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   const origin = useRef<View>(null);
   // Lazy useState rather than useRef().current: the animated values must
   // survive re-renders, but reading a ref during render is not allowed.
-  const [open] = useState(() => new Animated.Value(0)); // 0 = closed slot, 1 = fully open
-  const [contentHeight] = useState(() => new Animated.Value(0)); // measured, a long line wraps
-  const [slotHeight] = useState(() => Animated.multiply(open, contentHeight));
+  const [open] = useState(() => new Animated.Value(0)); // 0 = the box is not seen, 1 = in its place
+  const [slide] = useState(() => open.interpolate({ inputRange: [0, 1], outputRange: [-SLIDE, 0] }));
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Which toast is up. A slide-out's end callback hides the toast only if it is still its own: a new
   // toast's own slide ends the old slide-out early, and that callback must not hide it.
   const toastSeq = useRef(0);
+  const [turn, setTurn] = useState(0); // the same number, for the effect that slides the box in
   // language being learned, for the milestone text. Read once on mount,
   // it only changes on the onboarding screen (before this toast can fire).
   const learnedLang = useRef<string>('es');
@@ -98,14 +102,12 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
       setShortMessage(short);
       setIsMilestone(milestone);
       setVisible(true);
-      // From where the slot stands: a toast that replaces another one does not close it first. Height has no native driver.
-      Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: false }).start();
+      setTurn(seq);
       hideTimer.current = setTimeout(() => {
-        Animated.timing(open, { toValue: 0, duration: ANIM_MS, useNativeDriver: false }).start(() => {
+        Animated.timing(open, { toValue: 0, duration: ANIM_MS, useNativeDriver: NATIVE }).start(() => {
           if (toastSeq.current !== seq) return;
           setVisible(false);
           setPlace(null);
-          contentHeight.setValue(0);
         });
       }, visibleMs ?? (milestone ? MILESTONE_VISIBLE_MS : VISIBLE_MS));
     };
@@ -145,17 +147,20 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
       unsubscribeGoal();
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
-    // open and contentHeight are stable useState values; they are listed only because show() sets them.
-  }, [greeting, open, contentHeight]);
+    // open is a stable useState value, listed only because show() uses it.
+  }, [greeting, open]);
+
+  // In only when the box has its place. A toast that replaces another one starts from where that one stands.
+  const placed = place !== null;
+  useEffect(() => {
+    if (visible && placed) Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: NATIVE }).start();
+  }, [visible, placed, turn, open]);
 
   const onBoxLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
-    const openSlot = () => {
-      contentHeight.setValue(height + 2 * SLOT_PADDING);
-      setPlace('slot');
-    };
+    const openSlot = () => setPlace(height + 2 * SLOT_PADDING);
     // an open slot stays the place of the message that replaces the one in it
-    if (place === 'slot' || windowWidth >= PHONE_MAX || !route.startsWith('(tabs)')) {
+    if (typeof place === 'number' || windowWidth >= PHONE_MAX || !route.startsWith('(tabs)')) {
       openSlot();
       return;
     }
@@ -173,7 +178,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
     });
   };
 
-  const inHeader = place !== null && place !== 'slot';
+  const inHeader = place !== null && typeof place !== 'number';
   // the learner has left the header it was placed in: the next one's title may be longer
   if (!visible || hidden || (inHeader && place.route !== route)) return null;
 
@@ -181,12 +186,12 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   return (
     <>
     <View ref={origin} collapsable={false} style={styles.origin} />
-    <Animated.View
+    <View
       pointerEvents="none"
       testID={inHeader ? 'usage-toast-header' : 'usage-toast-slot'}
-      style={inHeader ? [styles.inHeader, { top: place.top, opacity: open, transform: [{ translateX: place.shiftX }] }] : [styles.slot, windowWidth >= PHONE_MAX && styles.wideSlot, { height: slotHeight, backgroundColor: g.bg }]}
+      style={inHeader ? [styles.inHeader, { top: place.top, transform: [{ translateX: place.shiftX }] }] : [styles.slot, windowWidth >= PHONE_MAX && styles.wideSlot, { height: place ?? 0, backgroundColor: g.bg }]}
     >
-      <View style={styles.content}>
+      <Animated.View testID="usage-toast-content" style={[styles.content, { opacity: open, transform: [{ translateY: slide }] }]}>
         {g.brutal ? (
           // brutalist palette: BrutalBox (corner 0, solid shadow), not a pill.
           <View testID="usage-toast" style={styles.toast} onLayout={onBoxLayout}>
@@ -208,14 +213,13 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
             <Text style={[styles.text, !isMilestone && { color: colors.onTint }, isMilestone && styles.milestoneText]}>{message}</Text>
           </View>
         )}
-      </View>
-    </Animated.View>
+      </Animated.View>
+    </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  // the content hangs from the slot's lower edge, so it slides down as the slot opens.
   slot: { overflow: 'hidden', justifyContent: 'flex-end', zIndex: 1 },
   // On a laptop the feedback button stands in the window's corner, beside the message, not under it.
   wideSlot: { zIndex: 0 },

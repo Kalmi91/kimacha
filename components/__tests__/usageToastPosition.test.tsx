@@ -26,7 +26,7 @@ jest.mock('@/lib/headerGap', () => ({ addHeaderGap: () => () => {}, measureHeade
 import * as fs from 'fs';
 import * as path from 'path';
 import { act, fireEvent, render } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 
 import { getDb } from '@/lib/database';
 import { measureHeaderGap } from '@/lib/headerGap';
@@ -59,12 +59,19 @@ describe('UsageToast position', () => {
     act(() => __fireMinute());
     const slotStyle = () => StyleSheet.flatten(screen.getByTestId('usage-toast-slot', { includeHiddenElements: true }).props.style);
     expect(slotStyle().height).toBe(0);
+    const boxStyle = () => StyleSheet.flatten(screen.getByTestId('usage-toast-content', { includeHiddenElements: true }).props.style);
+    expect(boxStyle().opacity).toBe(0);
+    const slides = jest.spyOn(Animated, 'timing');
     fireEvent(screen.getByTestId('usage-toast', { includeHiddenElements: true }), 'layout', { nativeEvent: { layout: { width: 160, height: 42 } } });
+    // the whole slot at once: a height that changes in every frame lays out the whole screen each time (stuttered on a phone's long lessons)
+    expect(slotStyle().height).toBe(50);
     act(() => {
       jest.advanceTimersByTime(1000);
     });
     expect(slotStyle().height).toBe(50); // the box and 4 px above and below
     expect(slotStyle().position).toBeUndefined();
+    expect(slides.mock.calls.map(([, c]) => [c.toValue, c.useNativeDriver])).toEqual([[1, true]]); // the box slides in on the native side
+    slides.mockRestore();
     act(() => {
       jest.advanceTimersByTime(2000);
     });
