@@ -8,7 +8,7 @@ import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { mixColor } from '@/lib/mixColor';
 
-// Poster: a diagonal red band (-22°) and a black circle on the right in the background, a
+// Poster: a diagonal red band (-22°) and an ink circle (black, cream at night) on the right in the background, a
 // slogan strip with a megaphone icon under the header. The word's -6° rotation is the theme's `wordRotate` field
 // (KText). No hammer and sickle or red star (forbidden motif).
 
