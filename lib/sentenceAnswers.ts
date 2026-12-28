@@ -117,9 +117,9 @@ const PRONOUNS: Record<string, readonly string[]> = {
   i: ['yo'], "i'm": ['yo'], we: ['nosotros', 'nosotras'], "we're": ['nosotros', 'nosotras'], you: ['tú'], "you're": ['tú'],
   he: ['él'], "he's": ['él'], she: ['ella'], "she's": ['ella'], they: ['ellos', 'ellas'], "they're": ['ellos', 'ellas'],
 };
-const MOVABLE = ['hoy', 'ahora', 'mañana', 'ahorita', 'aquí', 'también', 'siempre'];
+const MOVABLE = ['hoy', 'ahora', 'mañana', 'ahorita', 'aquí', 'también', 'siempre', 'ayer', 'anoche'];
 // Words that may stand before a verb with no subject of its own ("Hoy no estoy cansado").
-const NO_SUBJECT = new Set(['no', 'hoy', 'ya', 'sí', 'hola', 'gracias', 'ahora', 'ahorita', 'pero', 'también', 'yo', 'tú']);
+const NO_SUBJECT = new Set(['no', 'hoy', 'ya', 'sí', 'hola', 'gracias', 'ahora', 'ahorita', 'pero', 'también', 'yo', 'tú', 'ayer', 'anoche']);
 
 const plainWords = (sentence: string): string[] => stripSentencePunct(sentence).toLowerCase().split(' ').filter(Boolean);
 
@@ -187,7 +187,7 @@ function spanishForms(sentence: string, prompt: string): string[] {
   if (own) {
     grow((words) => {
       if (PRONOUNS[own].some((p) => words.includes(p))) return;
-      const at = words.findIndex((w) => !/^(sí|no|hoy|hola|gracias|ahora|mañana)$/.test(w));
+      const at = words.findIndex((w) => !/^(sí|no|hoy|hola|gracias|ahora|mañana|ayer|anoche)$/.test(w));
       const verb = at > 0 && words[at - 1] === 'no' ? at - 1 : Math.max(0, at);
       for (const p of PRONOUNS[own]) add([...words.slice(0, verb), p, ...words.slice(verb)]);
     });

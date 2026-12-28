@@ -123,8 +123,9 @@ def collect():
 
     chunks = rj(DATA / "sentences" / "chunks.json") or {}
     # the two modes of the Sentences tab (lib/sentenceGrow.ts, lib/sentenceTalk.ts): the Spanish sentence and the English shown for it
-    grow = rj(DATA / "sentences" / "grow.json") or {}
-    talks = rj(DATA / "sentences" / "talks.json") or []
+    # (at B1 the other correct Spanish orders stand after the first one, which is the one shown and said)
+    grow = {**(rj(DATA / "sentences" / "grow.json") or {}), **(rj(DATA / "sentences" / "grow-b1.json") or {})}
+    talks = (rj(DATA / "sentences" / "talks.json") or []) + (rj(DATA / "sentences" / "talks-b1.json") or [])
     card_level = {}
     # ---- decks ----
     for deck, rel in DECKS:
@@ -168,14 +169,14 @@ def collect():
                         for lang in ("es", "en"):
                             put(u, lang, p.get(lang), "chunk")
                     for es, en in grow.get(ck) or []:
-                        put(u, "es", es, "chunk")
+                        put(u, "es", es.split(" / ")[0], "chunk")
                         put(u, "en", en.split(" / ")[0], "chunk")
     # ---- conversations of the Sentences tab ----
     for talk in talks:
         u = unit(f"talk/es/{talk['id']}", "sentence-talks")
         for turn in talk["turns"]:
             for es, en in turn["lines"]:
-                put(u, "es", es, "sentence")
+                put(u, "es", es.split(" / ")[0], "sentence")
                 put(u, "en", en.split(" / ")[0], "sentence")
     # asked after a mistake in either mode (lib/sentenceSimilar.ts)
     u = unit("similar/es", "sentence-similar")
