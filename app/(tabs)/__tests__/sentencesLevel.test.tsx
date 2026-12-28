@@ -32,6 +32,7 @@ jest.mock('@/data/pcic', () => {
     findPcicItem: (id: string) => all.find((i) => i.id === id),
     levelOfItem: (id: string) => (id.startsWith('b2') ? 'B2' : 'A1'),
     setPcicTarget: () => {},
+    getPcicTarget: () => 'es',
   };
 });
 

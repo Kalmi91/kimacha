@@ -3,12 +3,15 @@
 // between them, the first one is the one shown), and the rules here add what never needs to be written out: English
 // contractions, "I'm eating" for "I eat", mom / mother; Spanish left-out or added pronoun, "Hoy no trabajo" / "No trabajo hoy",
 // "Tengo perro" / "Tengo un perro", the regional word (carro / coche) and the learner's own gender (cansado / cansada); Hungarian left-out or added pronoun, kis /
-// kicsi, anya / anyu. Pure.
+// kicsi, anya / anyu; German in lib/sentenceGerman.ts. What a learner of German or English writes in their own language is taken
+// more loosely (lib/sentenceOwn.ts). Pure.
 
 import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import { stripSentencePunct } from '@/lib/sentenceCards';
+import { germanForms, germanTyped, plainGerman } from '@/lib/sentenceGerman';
+import { ownKey } from '@/lib/sentenceOwn';
 
-export type AnswerSide = 'en' | 'es' | 'hu';
+export type AnswerSide = 'en' | 'es' | 'hu' | 'de';
 
 export interface SentenceCheck {
   ok: boolean;
@@ -34,7 +37,9 @@ const EN_SAME: Record<string, string> = {
   neighbourhood: 'neighborhood', film: 'movie', tv: 'television', shop: 'store', big: 'large', little: 'small', pretty: 'beautiful',
   smart: 'intelligent', hard: 'difficult', sick: 'ill', phone: 'telephone', bike: 'bicycle', speak: 'talk', speaks: 'talks', cafe: 'coffee shop',
   quickly: 'fast', begin: 'start', begins: 'starts', everybody: 'everyone', somebody: 'someone', nobody: 'no one', anybody: 'anyone',
-  sofa: 'couch', maybe: 'perhaps', kilometre: 'kilometer', kilometres: 'kilometers', travelling: 'traveling',
+  sofa: 'couch', maybe: 'perhaps', flat: 'apartment', football: 'soccer', trousers: 'pants', autumn: 'fall', kid: 'child', kids: 'children', cinema: 'movies',
+  airplane: 'plane', aeroplane: 'plane', refrigerator: 'fridge', gift: 'present', picture: 'photo', photograph: 'photo', coworker: 'colleague', coworkers: 'colleagues', town: 'city',
+  journey: 'trip', shut: 'close', afraid: 'scared', lovely: 'beautiful', granddad: 'grandfather', granny: 'grandmother', gran: 'grandmother', kilometre: 'kilometer', kilometres: 'kilometers', travelling: 'traveling',
 };
 // Dropped on both sides: they do not change what the sentence says at this level.
 const EN_FILLER = new Set(['any', 'some']);
@@ -46,6 +51,13 @@ export function canonicalEnglish(sentence: string): string {
     .replace(/\bwon't\b/g, 'will not')
     .replace(/n't\b/g, ' not')
     .replace(/\blet's\b/g, 'let us')
+    .replace(/\b(have|has|'ve|'s) got\b/g, (_, have: string) => (have === 'has' || have === "'s" ? ' has' : ' have'))
+    .replace(/\b(have|has)(?: not|n't) got\b/g, (_, have: string) => (have === 'has' ? 'does not have' : 'do not have'))
+    .replace(/\b(?:cell|mobile) ?phone\b/g, 'phone')
+    .replace(/\b(at \w+) o'?clock\b/g, '$1')
+    .replace(/\ba (little )?bit( of)?\b/g, 'a little')
+    .replace(/\blots\b/g, 'a lot')
+    .replace(/\bin the (spring|summer|fall|autumn|winter)\b/g, 'in $1')
     .replace(/'m\b/g, ' am')
     .replace(/'re\b/g, ' are')
     .replace(/'ll\b/g, ' will')
@@ -72,9 +84,53 @@ function ingBases(word: string): string[] {
 const thirdPerson = (verb: string): string =>
   /[^aeiou]y$/.test(verb) ? `${verb.slice(0, -1)}ies` : /(s|x|z|ch|sh|o)$/.test(verb) ? `${verb}es` : `${verb}s`;
 
+const EN_TIME = "(?:today|tomorrow|yesterday|now|tonight|every (?:day|morning|evening|night)|on (?:mon|tues|wednes|thurs|fri|satur|sun)days?|in (?:the (?:morning|afternoon|evening)|spring|summer|fall|winter)|at night)";
+const TIME_FIRST = new RegExp(`^((?:yes |no )?)(${EN_TIME}) (.+)$`);
+/** One order for the words that may stand in several places: "Today I work." = "I work today.", "I also sing." = "I sing too." */
+function englishOrder(text: string): string {
+  let out = TIME_FIRST.test(text) ? text.replace(TIME_FIRST, '$1$3 $2') : text;
+  for (const [word, last] of [['also', 'too'], ['sometimes', 'sometimes'], ['as well', 'too']]) {
+    if (` ${out} `.includes(` ${word} `)) out = `${` ${out} `.replace(` ${word} `, ' ').trim()} ${last}`;
+  }
+  // "today too" = "too today"
+  return out.replace(new RegExp(`^(.*) (${EN_TIME}) too$`), '$1 too $2');
+}
+
+const PLURAL = /(?:^|\b)(?:i|you|we|they|children|people|parents|\w+ and \w+|\w+s)$/;
+/** "would like" = "want", "have to" = "must", "has no" = "does not have a": the verb still has to fit the person before it. */
+function englishSame(text: string): string[] {
+  const out: string[] = [];
+  const at = (re: RegExp, make: (before: string, plural: boolean, rest: string[]) => string | null) => {
+    const m = re.exec(text);
+    if (!m) return;
+    const said = make(m[1].trim(), PLURAL.test(m[1].trim()), m.slice(2));
+    if (said) out.push(said.replace(/\s+/g, ' ').trim());
+  };
+  at(/^(.*\b\w+) would like (.*)$/, (who, plural, [what]) => `${who} ${plural ? 'want' : 'wants'} ${what}`);
+  at(/^(.*)\bwould (\w+) like (.*)$/, (before, _, [who, what]) => `${before} ${/^(he|she|it)$/.test(who) ? 'does' : 'do'} ${who} want ${what}`);
+  at(/^(.*\b\w+) (has|have|needs|need) to (.*)$/, (who, plural, [verb, what]) => (plural === /^(have|need)$/.test(verb) ? `${who} must ${what}` : null));
+  at(/^(.*\b\w+) (?:do|does) not have (?:an? )?(.*)$/, (who, plural, [what]) => `${who} ${plural ? 'have' : 'has'} no ${what}`);
+  at(/^(.*)\b(there is|there are) not (?:an? )?(.*)$/, (before, _, [there, what]) => `${before} ${there} no ${what}`);
+  at(/^(.*\b\w+) (?:do|does) not (\w+) anything(.*)$/, (who, plural, [verb, more]) => `${who} ${plural ? verb : thirdPerson(verb)} nothing${more}`);
+  at(/^(.*) not (\w+ing) anything(.*)$/, (who, _, [verb, more]) => `${who} ${verb} nothing${more}`);
+  at(/^(.*)\breally (?!like|love|want)(.*)$/, (before, _, [what]) => `${before} very ${what}`);
+  at(/^(.*)\breally ((?:like|love)s?) (.*)$/, (before, _, [verb, what]) => `${before} ${verb} ${what} a lot`);
+  at(/^(.*) very much$/, (before) => `${before} a lot`);
+  at(/^(.* not .*) much$/, (before) => `${before} a lot`);
+  at(/^((?:.*\b(?!(?:how|too|so|very)\b)\w+)?) ?\bmany (.*)$/, (before, _, [what]) => (/\b(how|too|so|very)$/.test(before) ? null : `${before} a lot of ${what}`));
+  return out;
+}
+
 /** The sentence and, when it is progressive, its simple form(s): Spanish "como" is both "I eat" and "I'm eating". */
 function englishForms(sentence: string): Set<string> {
-  const base = canonicalEnglish(sentence);
+  const forms = progressiveForms(englishOrder(canonicalEnglish(sentence)));
+  // "the food's ready" (or "the teacher's name", which stays as it is above)
+  if (/\w['’]s\b/.test(sentence)) for (const form of progressiveForms(englishOrder(canonicalEnglish(sentence.replace(/(\w)['’]s\b/g, '$1 is'))))) forms.add(form);
+  for (const form of [...forms]) for (const one of englishSame(form)) forms.add(englishOrder(one)).add(englishOrder(englishSame(one)[0] ?? one));
+  return forms;
+}
+
+function progressiveForms(base: string): Set<string> {
   const forms = new Set([base]);
   const add = (text: string) => forms.add(text.replace(/\s+/g, ' ').trim());
   // "i like eating" = "i like to eat"
@@ -95,9 +151,23 @@ function englishForms(sentence: string): Set<string> {
   return forms;
 }
 
-function englishRight(typed: string, accepted: readonly string[]): string | undefined {
-  const own = englishForms(typed);
-  return accepted.find((answer) => [...englishForms(answer)].some((form) => own.has(form)));
+/** Other ways to say an answer that are not true the other way round ("It is raining." is not "This is raining."). */
+function englishAlso(answer: string): string[] {
+  const out = [answer];
+  const add = (from: RegExp, to: readonly string[]) => {
+    for (const text of [...out]) if (from.test(text)) for (const one of to) out.push(text.replace(from, one));
+  };
+  add(/^((?:yes,? |no,? |thanks,? |thank you,? )?)(?:this is|that's|that is) /i, ['$1this is ', '$1that is ', '$1it is ']);
+  add(/^Mom /, ['My mother ']);
+  add(/\bbeautiful\b/i, ['nice']);
+  add(/\bkind\b(?! of)/i, ['nice', 'friendly']);
+  add(/\bnice\b(?=[.!?]?$)/i, ['kind']);
+  return out;
+}
+
+function englishRight(typed: string, accepted: readonly string[], more: boolean): string | undefined {
+  const own = englishForms(more ? typed.replace(/\b(?:older|younger|elder|big|little) (?=brother|sister)/i, '') : typed);
+  return accepted.find((answer) => (more ? englishAlso(answer) : [answer]).some((one) => [...englishForms(one)].some((form) => own.has(form))));
 }
 
 // ---- Spanish ----
@@ -381,9 +451,9 @@ function spanishForms(sentence: string, prompt: string): string[] {
 
 const GERUNDS: Record<string, string> = { duerm: 'durmiendo', hierv: 'hirviendo', vien: 'viniendo', llueve: 'lloviendo', dice: 'diciendo', ca: 'cayendo', caig: 'cayendo', le: 'leyendo' };
 
-/** "Está llegando" where the data has "Llega": right when the English sentence says "is arriving". The typed gerund must belong to the verb of the answer. */
-function progressiveRight(typed: string, forms: readonly string[], english: string, strictAccents: boolean): string | undefined {
-  if (!/(?:'m|'re|'s|\b(?:am|is|are)) (?:not |\w+ )?\w{2,}ing\b/.test(english.toLowerCase())) return undefined;
+/** "Está llegando" where the data has "Llega": right when the English sentence says "is arriving". The typed gerund must belong to the verb of the answer. `english` null: not asked. */
+function progressiveRight(typed: string, forms: readonly string[], english: string | null, strictAccents: boolean): string | undefined {
+  if (english !== null && !/(?:'m|'re|'s|\b(?:am|is|are)) (?:not |\w+ )?\w{2,}ing\b/.test(english.toLowerCase())) return undefined;
   if (!/\best(?:oy|ás|as|á|a|amos|án|an) \w+ndo\b/.test(plainWords(typed).join(' '))) return undefined;
   for (const form of forms) {
     const words = form.split(' ');
@@ -435,15 +505,54 @@ function hungarianForms(sentence: string, english: string): string[] {
 
 // ---- all ----
 
+// Numbers typed as digits ("um 8 Uhr", "10-kor"): the word is what the data has.
+const NUMBERS: Record<AnswerSide, Record<string, string>> = {
+  en: { 1: 'one', 2: 'two', 3: 'three', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 12: 'twelve', 20: 'twenty', 30: 'thirty', 80: 'eighty' },
+  de: { 1: 'ein', 2: 'zwei', 3: 'drei', 5: 'fünf', 6: 'sechs', 7: 'sieben', 8: 'acht', 9: 'neun', 10: 'zehn', 12: 'zwölf', 20: 'zwanzig', 30: 'dreißig', 80: 'achtzig' },
+  hu: { 1: 'egy', 2: 'két', 3: 'három', 5: 'öt', 6: 'hat', 7: 'hét', 8: 'nyolc', 9: 'kilenc', 10: 'tíz', 12: 'tizenkét', 20: 'húsz', 30: 'harminc', 80: 'nyolcvan' },
+  es: { 1: 'una', 2: 'dos', 3: 'tres', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez', 12: 'doce', 20: 'veinte', 30: 'treinta', 80: 'ochenta' },
+};
+const spelled = (typed: string, side: AnswerSide): string => typed.replace(/\b(\d+)(?:-(?=\p{L}))?/gu, (all, n: string) => NUMBERS[side][n] ?? all);
+
+function germanRight(typed: string, answers: readonly string[], english: string, strictAccents: boolean): string | undefined {
+  const own = germanTyped(typed);
+  const forms = answers.map((answer) => germanForms(answer, english));
+  const at = forms.findIndex((all) => own.some((one) => all.includes(one)));
+  if (at >= 0) return answers[at];
+  return answers.find((_, i) => forms[i].some((form) => suggestedGrade(gradeSentenceAnswer(own[0], form, strictAccents, 'de')) === 'good'));
+}
+
 /**
  * Checks a typed translation. `accepted` = the text of the data, its alternatives between ' / '; `prompt` = the sentence that was
  * to be translated (its English when that is another language). An answer that is right by one of the rules is right; else the closest accepted one is shown.
+ * `wide`: the sentences of German and English learners (lib/sentenceSet.ts): digits are numbers, and `own` = the learner writes in their own language.
  */
-export function checkTranslation(typed: string, accepted: string, side: AnswerSide, prompt: string, strictAccents = false): SentenceCheck {
+export function checkTranslation(typed: string, accepted: string, side: AnswerSide, prompt: string, strictAccents = false, wide?: { own: boolean }): SentenceCheck {
   const answers = acceptedAnswers(accepted);
   if (typed.trim() === '') return { ok: false, best: answers[0] };
+  if (wide) {
+    const text = spelled(typed, side);
+    if (wide.own && (side === 'hu' || side === 'es')) {
+      const key = ownKey(text, side, strictAccents);
+      const hit = answers.find((answer) => ownKey(answer, side, strictAccents) === key);
+      if (hit) return { ok: true, best: hit };
+      const said = side === 'es' ? answers.find((answer) => progressiveRight(text, spanishForms(answer, prompt), null, strictAccents)) : undefined;
+      if (said) return { ok: true, best: said };
+    }
+    if (text !== typed) return checkTranslation(text, accepted, side, prompt, strictAccents, wide);
+  }
+  if (side === 'de') {
+    const hit = germanRight(typed, answers, prompt, strictAccents);
+    if (hit) return { ok: true, best: hit };
+    const own = new Set(plainGerman(typed).split(' '));
+    const shared = (answer: string) => {
+      const list = plainGerman(answer).split(' ');
+      return list.filter((w) => own.has(w)).length / Math.max(list.length, own.size);
+    };
+    return { ok: false, best: answers.reduce((a, b) => (shared(b) > shared(a) ? b : a)) };
+  }
   if (side === 'en') {
-    const hit = englishRight(typed, answers);
+    const hit = englishRight(typed, answers, wide !== undefined);
     if (hit) return { ok: true, best: hit };
     const own = new Set(canonicalEnglish(typed).split(' '));
     const shared = (answer: string) => {

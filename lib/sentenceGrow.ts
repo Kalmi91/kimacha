@@ -2,11 +2,11 @@
 // last of them one that comes next in the Words tab, and each word gets its own sentences from 2 words up to 5
 // (data/sentences/grow.json: "Bebo leche." -> "No bebo leche en casa."). The direction turns with every sentence, English to
 // Spanish and Spanish to English. How long the sentences are follows lib/sentenceAdapt.ts. Everything here is pure; the screen is
-// components/sentences/SentenceModes.tsx. The sentences here are the Spanish ones; the Hungarian ones are in lib/sentenceSet.ts.
+// components/sentences/SentenceModes.tsx. The sentences here are the Spanish ones; the Hungarian, German and English ones are in lib/sentenceSet.ts.
 
 import growData from '@/data/sentences/grow.json';
 import type { PcicItem } from '@/data/pcic';
-import { isKnownWord, isSentenceKnownIn, knownTokens, sentenceTokens, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
+import { isKnownWord, isSentenceKnownIn, knownTokens, unknownTokensIn, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
 import { learnedEntries, learnedEntryOf, tileWords } from '@/lib/sentenceCards';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 import type { Adapt } from '@/lib/sentenceAdapt';
@@ -25,12 +25,17 @@ export const SOON_WORDS = 20;
 const FRESH_POOL = 12;
 
 // The names the sentences use: a name is never an unknown word, not even at the start of a sentence.
-const NAMES = ['ana', 'max', 'pablo', 'luna', 'méxico'];
+const NAMES: Partial<Record<ModeLang, readonly string[]>> = {
+  es: ['ana', 'max', 'pablo', 'luna', 'méxico'],
+  de: ['anna', 'annas', 'tom', 'toms', 'alex', 'lena', 'berlin', 'london', 'ungarn', 'deutsch'],
+  // "Let's go!": no card has the word, and the sentence explains it
+  en: ['anna', 'tom', 'alex', 'emma', 'berlin', 'london', 'hungary', 'german', "let's"],
+};
 // Hungarian names take suffixes (Annát, Budapesten), so they go through the gate as learned words.
 const HU_NAMES: LearnedEntry[] = ['Anna', 'Péter', 'Budapest', 'Mexikó', 'Magyarország'].map((text) => ({ text, pos: 'noun' }));
 
 /** The languages with sentences for the two modes. */
-export type ModeLang = 'es' | 'hu';
+export type ModeLang = 'es' | 'hu' | 'de' | 'en';
 
 export const wordCount = (sentence: string): number => tileWords(sentence).length;
 
@@ -86,7 +91,7 @@ export function vocabularyOf(cards: readonly Sm2Card[], items: readonly PcicItem
   const tenses = new Set<ResolvedTense>([...unlocked, 'presente']);
   const names = lang === 'hu' ? HU_NAMES : [];
   const known = knownTokens(lang, { learned: [...names, ...learnedEntries(cards, lang, findItem)], tenses });
-  if (lang === 'es') for (const name of NAMES) known.add(name);
+  for (const name of NAMES[lang] ?? []) known.add(name);
   const wider = new Set(known);
   const soon: Vocabulary['soon'] = [];
   for (const item of nextWords(items, cards).slice(0, SOON_WORDS)) {
@@ -102,8 +107,11 @@ export function vocabularyOf(cards: readonly Sm2Card[], items: readonly PcicItem
 /** The not yet learned words of a sentence: their meaning is shown with it. */
 export function newWordsIn(sentence: string, vocab: Vocabulary): string[] {
   const { lang, known, soon } = vocab;
-  const unknown = sentenceTokens(sentence, lang).filter((t) => !isKnownWord(t, lang, known));
-  return [...new Set(unknown.flatMap((t) => soon.find(({ tokens }) => isKnownWord(t, lang, tokens))?.id ?? []))];
+  // read with the whole sentence: a German verb may stand apart from its prefix ("Ich stehe um sieben auf.")
+  const unknown = unknownTokensIn(sentence, lang, known);
+  if (unknown.length === 0) return [];
+  const missing = soon.map(({ id, tokens }) => ({ id, left: new Set(unknownTokensIn(sentence, lang, tokens)) }));
+  return [...new Set(unknown.flatMap((t) => missing.find(({ left }) => !left.has(t))?.id ?? []))];
 }
 
 export interface GrowDeps {
@@ -152,6 +160,8 @@ export function buildGrowRound({ cards, items, vocab, day, level, adapt: state, 
         if (out.length >= count) return out;
         if ([...taken, ...out].some((w) => w.id === id)) continue;
         const steps = readable(id, words);
+        // two cards of one word ("trinken", "ich trinke") have the same sentences: one of them is enough
+        if ([...taken, ...out].some((w) => w.steps[0][0] === steps[0]?.[0])) continue;
         if (steps.length >= 2) out.push({ id, soon, steps });
       }
     }

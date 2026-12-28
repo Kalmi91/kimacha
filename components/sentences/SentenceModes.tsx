@@ -47,9 +47,9 @@ import { useSingleFlight } from '@/lib/useSingleFlight';
 import { awardXp, isHardSentence } from '@/lib/xpAward';
 
 // The Sentences tab at A1 and A2 (Spanish from English at B1 too) of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
-// English or Spanish; Kálmán 2026-12-27): two modes, both typed, both in the two
+// English or Spanish, German and English from the others; Kálmán 2026-12-27): two modes, both typed, both in the two
 // directions. "Growing sentence" (lib/sentenceGrow.ts) builds up a sentence around a freshly learned word; "Conversation"
-// (lib/sentenceTalk.ts) is a short talk with Ana (Anna in Hungarian). The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
+// (lib/sentenceTalk.ts) is a short talk with Ana (Anna in Hungarian, Lena in German, Emma in English). The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
 // other level and language pair keeps the ladder of app/(tabs)/sentences.tsx.
 
 type Mode = 'grow' | 'talk';
@@ -72,7 +72,7 @@ interface Learner {
 
 /** A sentence that was typed in the learned language credits its learned words, like the typing step of the ladder. */
 async function creditWords(learner: Learner, { target, source }: SentenceSet, [text, translations]: SentencePair, typed: string, correct: boolean, strictAccents: boolean): Promise<void> {
-  const example = { en: 'exampleEn', es: 'exampleEs', hu: 'exampleHu' } as const;
+  const example = { en: 'exampleEn', es: 'exampleEs', hu: 'exampleHu', de: 'exampleDe' } as const;
   const item = { ...learner.items[0], id: 'sentence-mode', [example[target]]: text, [example[source]]: acceptedAnswers(translations)[0] };
   const [entry] = buildSentenceQueue({ target, cards: learner.cards, tenses: learner.tenses, items: [item], findItem: findPcicItem, levelOf: levelOfItem, today: learner.srsDay });
   if (!entry) return;
@@ -181,7 +181,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
     const [text, translations, english] = pair ?? ['', ''];
     const shown = acceptedAnswers(translations)[0];
     // The prompt is given in English: it says who the sentence speaks about.
-    return dir === 'en-es' ? checkTranslation(typed, set.accepted(text, shown), target, english ?? shown, strictAccents) : checkTranslation(typed, translations, source, english ?? text);
+    return dir === 'en-es' ? checkTranslation(typed, set.accepted(text, shown), target, english ?? shown, strictAccents, set.wide ? { own: false } : undefined) : checkTranslation(typed, translations, source, english ?? text, false, set.wide ? { own: true } : undefined);
   };
   const alt = (mode === 'grow' ? grow?.alt : talk?.alt) ?? null;
 
@@ -304,8 +304,8 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
   const item = word ? findPcicItem(word.id) : undefined;
   const focal = word ? meaning(word.id) : null;
   const answering = mode === 'talk' && !alt;
-  const write = { en: s.writeEn, es: s.writeEs, hu: s.writeHu };
-  const answer = { es: s.answerEs, hu: s.answerHu };
+  const write = { en: s.writeEn, es: s.writeEs, hu: s.writeHu, de: s.writeDe };
+  const answer = { en: s.answerEn, es: s.answerEs, hu: s.answerHu, de: s.answerDe };
   const task = dir === 'en-es' ? (answering ? answer[target] : write[target]) : answering ? s.partnerSays(set.partner) : write[source];
 
   const top = (

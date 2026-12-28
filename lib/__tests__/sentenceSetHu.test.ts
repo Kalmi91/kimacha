@@ -32,7 +32,7 @@ describe('which pairs have sentences', () => {
   it('Spanish from English, Hungarian from English and Spanish', () => {
     expect(sentenceSetFor('es', 'en')!.partner).toBe('Ana');
     expect(sentenceSetFor('es', 'hu')).toBeNull();
-    expect(sentenceSetFor('en', 'es')).toBeNull();
+    expect(sentenceSetFor('es', 'de')).toBeNull();
     expect(sentenceSetFor('hu', 'de')).toBeNull();
     expect(setOf('es')).toMatchObject({ target: 'hu', source: 'es', partner: 'Anna' });
     expect(setOf('es')).toBe(setOf('es'));

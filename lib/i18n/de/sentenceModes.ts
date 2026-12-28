@@ -1,4 +1,4 @@
-// The two modes of the Sentences tab at A1 and A2 of Spanish and Hungarian (components/sentences/SentenceModes.tsx).
+// The two modes of the Sentences tab (components/sentences/SentenceModes.tsx).
 import type en from '../en/sentenceModes';
 
 const de: typeof en = {
@@ -9,9 +9,12 @@ const de: typeof en = {
     writeEs: 'Schreib es auf Spanisch',
     writeEn: 'Schreib es auf Englisch',
     writeHu: 'Schreib es auf Ungarisch',
+    writeDe: 'Schreib es auf Deutsch',
     partnerSays: (name: string) => `Was sagt ${name}?`,
     answerEs: 'Antworte auf Spanisch',
     answerHu: 'Antworte auf Ungarisch',
+    answerDe: 'Antworte auf Deutsch',
+    answerEn: 'Antworte auf Englisch',
     wordOf: (n: number, total: number) => `Wort ${n} von ${total}`,
     words: (n: number) => (n === 1 ? '1 Wort' : `${n} Wörter`),
     soon: 'Kommt als Nächstes',
